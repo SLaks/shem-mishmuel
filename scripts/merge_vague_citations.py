@@ -302,6 +302,35 @@ def _validate_no_duplicate_citations(mid: str, citations: list[dict[str, Any]]) 
         seen_anchors.add(key)
 
 
+def is_blind_verdict_accepted(verdict_value: str | None) -> bool:
+    """Return True only when a blind verdict explicitly confirms or girsa-confirms a citation."""
+    return str(verdict_value or "") in ("accepted", "accepted_with_girsa_note")
+
+
+def restore_existing_vague_citation(
+    target_mid: str,
+    target_cid: str,
+    *,
+    shard_docs: dict[str, dict[str, Any]],
+    existing_cits_by_mid_cid: dict[tuple[str, str], dict[str, Any]],
+    existing_audits_by_id: dict[str, dict[str, Any]],
+    new_audits: list[dict[str, Any]],
+    restored_cids: set[tuple[str, str]],
+    restored_aids: set[str],
+) -> bool:
+    """Preserve a pre-existing verified `cit-vag-*` citation and its accepted audit if a backfill rejects."""
+    orig_cit = existing_cits_by_mid_cid.get((target_mid, target_cid))
+    if orig_cit is None or (target_mid, target_cid) in restored_cids:
+        return False
+    restored_cids.add((target_mid, target_cid))
+    shard_docs[target_mid]["citations"].append(orig_cit)
+    orig_aid = str((orig_cit.get("verification") or {}).get("audit_id") or "").strip()
+    if orig_aid and orig_aid in existing_audits_by_id and orig_aid not in restored_aids:
+        restored_aids.add(orig_aid)
+        new_audits.append(existing_audits_by_id[orig_aid])
+    return True
+
+
 def record_vague_run_feedback(
     store: AdaptiveLearningStore,
     run_id: str,
@@ -327,7 +356,7 @@ def record_vague_run_feedback(
         seen_bids.add(bid)
         meta = blind_meta[bid]
         verd = v.get("verdict") or v.get("v")
-        accepted = verd in ("accepted", "accepted_with_girsa_note")
+        accepted = is_blind_verdict_accepted(verd)
         obs = "accept" if accepted else "reject"
         sref = str(meta.get("candidate_sefaria_ref") or "").strip()
         cue = spvb.strip_nikud(str(inv_it.get("cue") or "")).strip()
@@ -456,13 +485,20 @@ def main() -> int:
 
     shard_paths: dict[str, Path] = {}
     shard_docs: dict[str, dict[str, Any]] = {}
+    existing_cits_by_mid_cid: dict[tuple[str, str], dict[str, Any]] = {}
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))
         mid = doc["maamar_id"]
         if scoped_mids is None:
             doc["citations"] = [c for c in doc.get("citations", []) if not c["citation_id"].startswith("cit-vag-")]
         elif mid in scoped_mids:
-            doc["citations"] = [c for c in doc.get("citations", []) if c["citation_id"] not in run_cids]
+            kept_cits: list[dict[str, Any]] = []
+            for c in doc.get("citations", []):
+                if c["citation_id"] in run_cids:
+                    existing_cits_by_mid_cid[(mid, c["citation_id"])] = c
+                else:
+                    kept_cits.append(c)
+            doc["citations"] = kept_cits
         shard_paths[mid] = sp
         shard_docs[mid] = doc
 
@@ -472,9 +508,29 @@ def main() -> int:
         return aid in run_aids or any(aid.startswith(f"{base}-w") for base in run_aids)
 
     audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
-    base_audits = [a for a in audits_doc["audits"] if not _is_in_run_audit_scope(a["audit_id"])]
+    base_audits: list[dict[str, Any]] = []
+    existing_audits_by_id: dict[str, dict[str, Any]] = {}
+    for a in audits_doc["audits"]:
+        if _is_in_run_audit_scope(a["audit_id"]):
+            existing_audits_by_id[a["audit_id"]] = a
+        else:
+            base_audits.append(a)
 
     new_audits: list[dict[str, Any]] = []
+    restored_cids: set[tuple[str, str]] = set()
+    restored_aids: set[str] = set()
+
+    def _restore_existing(target_mid: str, target_cid: str) -> bool:
+        return restore_existing_vague_citation(
+            target_mid,
+            target_cid,
+            shard_docs=shard_docs,
+            existing_cits_by_mid_cid=existing_cits_by_mid_cid,
+            existing_audits_by_id=existing_audits_by_id,
+            new_audits=new_audits,
+            restored_cids=restored_cids,
+            restored_aids=restored_aids,
+        )
     counts = {
         "accepted_sefaria": 0,
         "accepted_girsa": 0,
@@ -560,11 +616,12 @@ def main() -> int:
                 f"Anchor slice mismatch on {vid} ({mid}:{seg_idx})",
             )
 
-            if res == "unresolved":
-                continue
-
             cid = str(inv_it.get("existing_citation_id") or f"cit-{vid}")
             aid = f"aud-{cid}"
+
+            if res == "unresolved":
+                _restore_existing(mid, cid)
+                continue
 
             if res == "external_print":
                 ext_he = dec["external_title_he"].strip()
@@ -721,6 +778,7 @@ def main() -> int:
             )
 
             accepted_witnesses: list[tuple[str, dict[str, Any], dict[str, Any]]] = []
+            vid_audits: list[dict[str, Any]] = []
             for w_bid in bids_for_vid:
                 w_meta = blind_meta[w_bid]
                 w_v = verdicts[w_bid]
@@ -730,7 +788,7 @@ def main() -> int:
                 w_idx = int(w_meta.get("witness_index") or 0)
                 w_aid = aid if w_role == "primary" else f"{aid}-w{w_idx}"
                 w_cid = cid if w_role == "primary" else f"{cid}-w{w_idx}"
-                new_audits.append(
+                vid_audits.append(
                     {
                         "audit_id": w_aid,
                         "connection_class": "citation",
@@ -758,19 +816,22 @@ def main() -> int:
                             "notes": w_note
                             or (
                                 "Accepted by stateless context-free verifier."
-                                if w_verd == "accepted"
+                                if is_blind_verdict_accepted(w_verd)
                                 else "Rejected by stateless context-free verifier."
                             ),
                         },
                         "verdict": w_verd,
                     }
                 )
-                if w_verd != "rejected":
+                if is_blind_verdict_accepted(w_verd):
                     accepted_witnesses.append((w_bid, w_meta, w_v))
 
             if not accepted_witnesses:
+                if not _restore_existing(mid, cid):
+                    new_audits.extend(vid_audits)
                 counts["rejected_blind"] += 1
                 continue
+            new_audits.extend(vid_audits)
 
             # Primary witness is first accepted (usually authored primary; promotes first accepted additional witness if primary was rejected)
             p_bid, meta, v = accepted_witnesses[0]

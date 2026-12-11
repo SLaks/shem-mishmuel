@@ -473,6 +473,51 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
         )
         self.assertIsNone(vid_dup_cit)
 
+    def test_merge_marked_unconfirmed_gating_and_backfill_preservation(self) -> None:
+        self.assertTrue(mvc.is_blind_verdict_accepted("accepted"))
+        self.assertTrue(mvc.is_blind_verdict_accepted("accepted_with_girsa_note"))
+        self.assertFalse(mvc.is_blind_verdict_accepted("marked_unconfirmed"))
+        self.assertFalse(mvc.is_blind_verdict_accepted("rejected"))
+
+        orig_cit = {
+            "citation_id": "cit-vag-vayeshev-5677-01-08-072",
+            "seg_index": 8,
+            "sefaria_ref": "Sefer HaIkkarim, Maamar 4:26:10",
+            "verification": {"status": "verified_paraphrase", "audit_id": "aud-cit-vag-vayeshev-5677-01-08-072"},
+        }
+        orig_audit = {"audit_id": "aud-cit-vag-vayeshev-5677-01-08-072", "verdict": "accepted"}
+        shard_docs = {"vayeshev-5677-01": {"citations": []}}
+        new_audits: list[dict[str, object]] = []
+        restored_cids: set[tuple[str, str]] = set()
+        restored_aids: set[str] = set()
+
+        did_restore = mvc.restore_existing_vague_citation(
+            "vayeshev-5677-01",
+            "cit-vag-vayeshev-5677-01-08-072",
+            shard_docs=shard_docs,
+            existing_cits_by_mid_cid={("vayeshev-5677-01", "cit-vag-vayeshev-5677-01-08-072"): orig_cit},
+            existing_audits_by_id={"aud-cit-vag-vayeshev-5677-01-08-072": orig_audit},
+            new_audits=new_audits,
+            restored_cids=restored_cids,
+            restored_aids=restored_aids,
+        )
+        self.assertTrue(did_restore)
+        self.assertEqual(shard_docs["vayeshev-5677-01"]["citations"], [orig_cit])
+        self.assertEqual(new_audits, [orig_audit])
+        # Second restore attempt is idempotent
+        self.assertFalse(
+            mvc.restore_existing_vague_citation(
+                "vayeshev-5677-01",
+                "cit-vag-vayeshev-5677-01-08-072",
+                shard_docs=shard_docs,
+                existing_cits_by_mid_cid={("vayeshev-5677-01", "cit-vag-vayeshev-5677-01-08-072"): orig_cit},
+                existing_audits_by_id={"aud-cit-vag-vayeshev-5677-01-08-072": orig_audit},
+                new_audits=new_audits,
+                restored_cids=restored_cids,
+                restored_aids=restored_aids,
+            )
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
