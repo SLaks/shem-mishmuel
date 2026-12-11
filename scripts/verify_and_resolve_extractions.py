@@ -373,7 +373,10 @@ def run_check_extract(run_dir: str | Path | None = None) -> int:
             for z in zones:
                 z_len_w = z["end_w"] - z["start_w"] + 1
                 z_has_specific_locator = z_len_w >= 2 and any(
-                    re.search(r"\([א-ת\"׳']{1,5}[:.]?\)|שם$|^אמור$|^תצא$|^בראשית$|^שמות$|^ויקרא$|^במדבר$|^דברים$", tokens[k]["raw"].strip(",.;:"))
+                    re.search(
+                        r"\([א-ת\"׳']{1,5}[:.]?\)|שם$|^אמור$|^תצא$|^בראשית$|^שמות$|^ויקרא$|^במדבר$|^דברים$",
+                        tokens[k]["raw"].strip(",.;:"),
+                    )
                     for k in range(z["start_w"], min(len(tokens), z["end_w"] + 1))
                 )
                 if z["cue_kind"] in STRICT_EXPLICIT_KINDS and (z_len_w >= 4 or z_has_specific_locator):
@@ -557,9 +560,7 @@ def run_resolve_refs(
     store = AdaptiveLearningStore.load(eff_lp) if eff_lp and eff_lp.exists() else None
     rejected_citation_refs = store.get_active_set("core_citation", "rejected_citation_refs") if store else set()
     rejected_citation_pairs = store.get_active_set("core_citation", "rejected_citation_pairs") if store else set()
-    learned_witness_upgrades = (
-        store.get_active_payloads("core_citation", "learned_witness_upgrades") if store else {}
-    )
+    learned_witness_upgrades = store.get_active_payloads("core_citation", "learned_witness_upgrades") if store else {}
     skips = SkipCounter("resolve_refs", logger=log)
 
     hrr._load_local_cache(force=True)

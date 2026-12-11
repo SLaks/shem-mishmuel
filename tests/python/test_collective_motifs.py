@@ -55,7 +55,7 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
                 self.assertIsNotNone(rx.search(phrase), f"Expected regex to match {phrase!r}")
 
             self.assertEqual(classify_cue_multiplicity("והקשו בספרים"), "collective_plural")
-            self.assertEqual(classify_cue_multiplicity("בכתבי האריז\"ל"), "singular")
+            self.assertEqual(classify_cue_multiplicity('בכתבי האריז"ל'), "singular")
 
     def test_cross_year_motif_clustering_and_registry_hit(self) -> None:
         items = [
@@ -64,18 +64,14 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
                 "cue": "והקשו בספרים",
                 "cue_family": "seforim_general",
                 "base_locus_ref": "Shabbat 21b",
-                "source_anchor": {
-                    "exact_text": "והקשו בספרים למה המתינו עד שנה אחרת ולא קבעו תיכף כשראו הנס"
-                },
+                "source_anchor": {"exact_text": "והקשו בספרים למה המתינו עד שנה אחרת ולא קבעו תיכף כשראו הנס"},
             },
             {
                 "vague_id": "vag-chanukah-5673-04-04-002",
                 "cue": "ותמהו המפרשים",
                 "cue_family": "mefarshim",
                 "base_locus_ref": "Shabbat 21b",
-                "source_anchor": {
-                    "exact_text": "ותמהו המפרשים למה המתינו עד שנה האחרת ולא קבעו תיכף"
-                },
+                "source_anchor": {"exact_text": "ותמהו המפרשים למה המתינו עד שנה האחרת ולא קבעו תיכף"},
             },
             {
                 "vague_id": "vag-vayeshev-5675-08-06-003",
@@ -112,9 +108,7 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
                 "cue": "מקשים המפרשים",
                 "cue_family": "mefarshim",
                 "base_locus_ref": "Shabbat 21b",
-                "source_anchor": {
-                    "exact_text": "מקשים המפרשים מדוע המתינו לשנה אחרת ולא קבעו תיכף"
-                },
+                "source_anchor": {"exact_text": "מקשים המפרשים מדוע המתינו לשנה אחרת ולא קבעו תיכף"},
             }
         ]
         cluster_vague_items_into_motifs(new_items, registry_doc=reg_doc)
@@ -128,27 +122,21 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
                 "cue": "נתקשו המפרשים",
                 "cue_family": "mefarshim",
                 "base_locus_ref": "Shabbat 21b",
-                "source_anchor": {
-                    "exact_text": "וכבר נתקשו המפרשים הלא טומאה דחויה בציבור ואמאי איצטריך נס בפך השמן"
-                },
+                "source_anchor": {"exact_text": "וכבר נתקשו המפרשים הלא טומאה דחויה בציבור ואמאי איצטריך נס בפך השמן"},
             },
             {
                 "vague_id": "vag-chanukah-5677-01-02-002",
                 "cue": "קושית המפרשים",
                 "cue_family": "mefarshim",
                 "base_locus_ref": "Yoma 6b",
-                "source_anchor": {
-                    "exact_text": "כקושית המפרשים הא טומאה דחויה היא בציבור ומדוע הוצרכו לפך השמן הטהור"
-                },
+                "source_anchor": {"exact_text": "כקושית המפרשים הא טומאה דחויה היא בציבור ומדוע הוצרכו לפך השמן הטהור"},
             },
             {
                 "vague_id": "vag-miketz-5680-01-09-003",
                 "cue": "תמהו הספרים",
                 "cue_family": "seforim_general",
                 "base_locus_ref": "Micah 7:20",
-                "source_anchor": {
-                    "exact_text": "ותמהו הספרים הא טומאה דחויה בציבור היא ולמה לא הדליקו בטומאה"
-                },
+                "source_anchor": {"exact_text": "ותמהו הספרים הא טומאה דחויה בציבור היא ולמה לא הדליקו בטומאה"},
             },
         ]
         groups = cluster_vague_items_into_motifs(items)
@@ -157,9 +145,7 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
         self.assertEqual(items[1]["motif_id"], items[2]["motif_id"])
 
     def test_cross_provider_dedup_intra_work_folding_and_lineage_hints(self) -> None:
-        shared_txt = (
-            "לשנה אחרת קבעום בהלל והודאה ולכאורה תמוה הלא זריזים מקדימין למצוה ומדוע המתינו לשנה האחרת"
-        )
+        shared_txt = "לשנה אחרת קבעום בהלל והודאה ולכאורה תמוה הלא זריזים מקדימין למצוה ומדוע המתינו לשנה האחרת"
         cands = [
             {
                 "sefaria_ref": "Otzaria:ספר עבודת ישראל מהמגיד מקאזניץ#181",
@@ -240,8 +226,7 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
             "דלמה המתינו על שנה אחרת הוה להו לתקן תיכף אחר הנס"
         )
         wrong_q = (
-            "בטור הביא לשנה אחרת קבעום ח ימים טובים הקשה הבית יוסף למה קבעו ח ימים "
-            "הלא בשמן שבפך היה בו להדליק ליל אחד"
+            "בטור הביא לשנה אחרת קבעום ח ימים טובים הקשה הבית יוסף למה קבעו ח ימים הלא בשמן שבפך היה בו להדליק ליל אחד"
         )
         b_dual = question_window_boost(dual_q, stems, is_kushya=True)
         b_wrong = question_window_boost(wrong_q, stems, is_kushya=True)
@@ -367,7 +352,11 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
                     {
                         "citation_id": "cit-vag-1",
                         "seg_index": 2,
-                        "source_anchor": {"char_start": 0, "char_end": 35, "exact_text": "והקשו בספרים למה המתינו עד שנה אחרת"},
+                        "source_anchor": {
+                            "char_start": 0,
+                            "char_end": 35,
+                            "exact_text": "והקשו בספרים למה המתינו עד שנה אחרת",
+                        },
                         "display_ref_he": "עבודת ישראל, חנוכה א׳",
                         "sefaria_ref": "Avodat Yisrael, Sefer Bereshit, Teachings on Chanukah 1",
                         "sefaria_url": "https://www.sefaria.org/Avodat_Yisrael",
@@ -383,7 +372,12 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
                                 "note_he": "מקשה מדוע המתינו.",
                             }
                         ],
-                        "verification": {"status": "verified_paraphrase", "method": "context_free_verifier_agent", "confidence": 0.92, "audit_id": "aud-1"},
+                        "verification": {
+                            "status": "verified_paraphrase",
+                            "method": "context_free_verifier_agent",
+                            "confidence": 0.92,
+                            "audit_id": "aud-1",
+                        },
                     }
                 ],
             }
@@ -556,7 +550,9 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
             ],
         }
         shard_docs = {"chanukah-5672-04": doc}
-        scored = mvc.score_scoped_vague_shards(shard_docs, {"chanukah-5672-04"}, sqlite_path=Path("nonexistent_db.sqlite"))
+        scored = mvc.score_scoped_vague_shards(
+            shard_docs, {"chanukah-5672-04"}, sqlite_path=Path("nonexistent_db.sqlite")
+        )
         self.assertEqual(scored, 1)
         cits = doc["citations"]
         if not isinstance(cits, list) or not isinstance(cits[0], dict):

@@ -68,9 +68,7 @@ _CANONICAL_DOUBLED_BASES: dict[str, tuple[str, tuple[str, ...]]] = {
     "פלסופים": ("פילוסופים", ("", "ה")),
 }
 MODERN_DOUBLED_PAIRS: dict[str, list[str]] = {
-    f"{pref}{base}": [f"{pref}{dbl}"]
-    for base, (dbl, prefs) in _CANONICAL_DOUBLED_BASES.items()
-    for pref in prefs
+    f"{pref}{base}": [f"{pref}{dbl}"] for base, (dbl, prefs) in _CANONICAL_DOUBLED_BASES.items() for pref in prefs
 }
 
 
@@ -778,8 +776,7 @@ def load_rabbinic_nikud_rules(path: Path | None = None) -> list[dict[str, Any]]:
             raise ValueError(f"Rabbinic nikud rule {rid!r} missing stem or target_pointed")
         if strip_diacritics(pointed) != strip_diacritics(stem):
             raise ValueError(
-                f"Rabbinic nikud rule {rid!r} violates consonant lock: "
-                f"strip_diacritics({pointed!r}) != {stem!r}"
+                f"Rabbinic nikud rule {rid!r} violates consonant lock: strip_diacritics({pointed!r}) != {stem!r}"
             )
     return rules
 
@@ -900,7 +897,9 @@ def _rule_matches_token(
         nr = int(req_any_win.get("next_radius", 3))
         before = set(stripped[max(0, i - pr) : i])
         after = set(stripped[i + 1 : min(n, i + nr + 1)])
-        if not ((before & set(req_any_win.get("prev_tokens") or [])) or (after & set(req_any_win.get("next_tokens") or []))):
+        if not (
+            (before & set(req_any_win.get("prev_tokens") or [])) or (after & set(req_any_win.get("next_tokens") or []))
+        ):
             return None
 
     req_seg = rule.get("require_segment_tokens")
@@ -1001,11 +1000,7 @@ def apply_collocation_guardrails(
                 picked_opt = None
                 if pref_subs:
                     picked_opt = next(
-                        (
-                            o
-                            for o in opts
-                            if any(s in o for s in pref_subs) and not any(b in o for b in forb_subs)
-                        ),
+                        (o for o in opts if any(s in o for s in pref_subs) and not any(b in o for b in forb_subs)),
                         None,
                     )
                 if picked_opt:
@@ -1328,9 +1323,7 @@ def classify_morph_clash(
     Respects `AdaptiveLearningStore` (`nikud.suppressed_morph_rules`) and returns
     `(rule_tag, augmented_options)` or `(None, opts)`.
     """
-    rule_tag, cand_opts = _classify_morph_clash_inner(
-        raw_tok, chosen, opts, morph_list, stripped, tok_idx, layer_tags
-    )
+    rule_tag, cand_opts = _classify_morph_clash_inner(raw_tok, chosen, opts, morph_list, stripped, tok_idx, layer_tags)
     if rule_tag is None:
         return None, cand_opts
     supp = suppressed_rules

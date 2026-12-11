@@ -249,7 +249,11 @@ class AdaptiveLearningStore:
                         source_id=mid,
                         run_id=run_id,
                         example=anchor[:120],
-                        payload={"stems": stems, "sefaria_ref": sref, "default_role": str(row.get("usage_role") or "proof_text")},
+                        payload={
+                            "stems": stems,
+                            "sefaria_ref": sref,
+                            "default_role": str(row.get("usage_role") or "proof_text"),
+                        },
                     )
                 counts["accepts"] += 1
             elif verdict == "witness_upgrade":
@@ -785,7 +789,9 @@ def sync_contextual_overrides_to_learning(
 
 def _main() -> int:
     ap = argparse.ArgumentParser(description="Adaptive Learning Store CLI")
-    ap.add_argument("--sync-nikud-overrides", action="store_true", help="Sync contextual nikud overrides to bigram rules")
+    ap.add_argument(
+        "--sync-nikud-overrides", action="store_true", help="Sync contextual nikud overrides to bigram rules"
+    )
     ap.add_argument("--learning-path", default=str(DEFAULT_LEARNING_PATH))
     args = ap.parse_args()
     if args.sync_nikud_overrides:

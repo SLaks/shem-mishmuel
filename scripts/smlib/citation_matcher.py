@@ -553,6 +553,7 @@ def find_anchor_span_in_segment(
     if best_range is None:
         return None
     wi, wj = best_range
+
     # Extend boundaries by 1 adjacent token when proclitic/inflectional prefix or suffix caused a boundary drop
     # (e.g., `משהרס ... נבנית` around `הקב"ה עצתן של שבטים עוד לא`).
     def _token_hits_target(tok_raw: str) -> bool:
@@ -565,7 +566,24 @@ def find_anchor_span_in_segment(
                 return True
             # Strip proclitics dynamically (e.g., משהרס -> הרס)
             for p_len in (1, 2):
-                if len(w) >= p_len + 3 and w[:p_len] in ("ו", "ה", "ב", "כ", "ל", "מ", "ש", "וש", "וכ", "וב", "ול", "ומ", "מש", "כש", "לש", "בש"):
+                if len(w) >= p_len + 3 and w[:p_len] in (
+                    "ו",
+                    "ה",
+                    "ב",
+                    "כ",
+                    "ל",
+                    "מ",
+                    "ש",
+                    "וש",
+                    "וכ",
+                    "וב",
+                    "ול",
+                    "ומ",
+                    "מש",
+                    "כש",
+                    "לש",
+                    "בש",
+                ):
                     sub_w = w[p_len:]
                     if sub_w in t_words or skeleton_word_clean(sub_w) in t_skels:
                         return True

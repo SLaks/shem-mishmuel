@@ -345,9 +345,7 @@ _SEED_AUTHORITIES: list[dict[str, Any]] = [
 ]
 
 _CANONICAL_KNOWN_ROOTS: frozenset[str] = frozenset(
-    al
-    for item in _SEED_AUTHORITIES
-    for al in item.get("aliases_he", [])
+    al for item in _SEED_AUTHORITIES for al in item.get("aliases_he", [])
 )
 
 
@@ -360,6 +358,7 @@ def match_authority_alias(
     if res is None:
         return None
     return alias_lookup.get(res[1])
+
 
 _FRAMING_CUES_HE = (
     'כמ"ש',
@@ -695,9 +694,10 @@ def _cue_is_covered(
                     # A bare inner Tanach citation after a non-Tanach cue (e.g. המהר"ל: בבל... צלמו של נבוכדנצר)
                     # only covers the cue if the anchor starts immediately (<= 6 chars) or category matches.
                     c_cat = c.get("category", "")
-                    if (
-                        auth_cat == c_cat
-                        or (acs - ce <= 4 and c_cat != "tanach" and auth_cat in ("bavli", "midrash_aggadah", "zohar_kabbalah", "maharal", "rishonim"))
+                    if auth_cat == c_cat or (
+                        acs - ce <= 4
+                        and c_cat != "tanach"
+                        and auth_cat in ("bavli", "midrash_aggadah", "zohar_kabbalah", "maharal", "rishonim")
                     ):
                         return True
     return False
@@ -986,7 +986,10 @@ def scan_uncovered_cues(
                 all_cue_starts = [x[0] for x in found_cues]
                 seen_sub_clauses: set[tuple[int, int]] = set()
                 for cs, ce, rtok, auth in found_cues:
-                    if _norm_cue(rtok) in non_citational_cues or strip_proclitic_prefix(_norm_cue(rtok), non_citational_cues) is not None:
+                    if (
+                        _norm_cue(rtok) in non_citational_cues
+                        or strip_proclitic_prefix(_norm_cue(rtok), non_citational_cues) is not None
+                    ):
                         continue
                     if _cue_is_covered(cs, ce, auth["category"], scits, raw):
                         continue

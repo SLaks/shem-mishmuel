@@ -187,7 +187,9 @@ def _build_book_locator_stems() -> frozenset[str]:
 
 
 _BOOK_LOCATOR_TOKENS: frozenset[str] = _build_book_locator_stems()
-TRAILING_META_TOKENS: frozenset[str] = frozenset({'עכ"ל', 'עכ"ד', 'עי"ש', 'עיי"ש', 'ע"ש', "וכו'", "וגו'", "וכולי", "בלבד"})
+TRAILING_META_TOKENS: frozenset[str] = frozenset(
+    {'עכ"ל', 'עכ"ד', 'עי"ש', 'עיי"ש', 'ע"ש', "וכו'", "וגו'", "וכולי", "בלבד"}
+)
 
 
 _NO_PROCLITIC_WRAPPER_STEMS: frozenset[str] = frozenset({"שם", "דף", "אות", "סוף"})
@@ -204,6 +206,7 @@ def is_leading_intro_token(token: str) -> bool:
     if hit is None or not hit[0]:
         return False
     return len(hit[1]) >= 3 and hit[1] not in _NO_PROCLITIC_WRAPPER_STEMS
+
 
 _PROCLITICS_SET = set("מבלכהושד")
 _QUOTE_CONT_RE = re.compile(r'^\s*(?:עפ"י|על\s+פי|ע"פ|ע"י|על\s+ידי|באופן|מפני|מחמת|לפי|כפי|במה\s+ש)')
@@ -330,13 +333,17 @@ def _strip_intro_for_quote(
         # Alignment-first boundary snap via Smith-Waterman alignment (for multi-word introducer wrappers)
         cur_cs_sub = max(cs, tokens[w0]["cs"])
         cur_ce_sub = min(ce, tokens[w1]["ce"])
-        sub_txt = (raw_full[cur_cs_sub:cur_ce_sub] if raw_full else " ".join(tokens[k]["raw"] for k in range(w0, w1 + 1)))
+        sub_txt = raw_full[cur_cs_sub:cur_ce_sub] if raw_full else " ".join(tokens[k]["raw"] for k in range(w0, w1 + 1))
         al_bounds = ch.aligned_anchor_bounds(sub_txt, source_text_he)
         if al_bounds is not None:
             al_cs, al_ce = cur_cs_sub + al_bounds[0], cur_cs_sub + al_bounds[1]
             while w0 < w1 and tokens[w0]["ce"] <= al_cs and not _token_matches_source(tokens[w0]["raw"], src_stems):
                 rt = _clean_tok_for_quote(tokens[w0]["raw"])
-                if _is_wrapper_token(rt) or matches_with_proclitics(rt, _BOOK_LOCATOR_TOKENS) or rt in ("על", "בן", "בר", "רב", "רבי", "בשם", "של"):
+                if (
+                    _is_wrapper_token(rt)
+                    or matches_with_proclitics(rt, _BOOK_LOCATOR_TOKENS)
+                    or rt in ("על", "בן", "בר", "רב", "רבי", "בשם", "של")
+                ):
                     w0 += 1
                 else:
                     break

@@ -425,7 +425,9 @@ def cmd_prepare_author_batches(
         atomic_write_json(out_p, batch, indent=None)
         print(f"  Wrote {out_p.name}: {len(batch)} items, {b_len:,} bytes")
 
-    print(f"Prepared {len(batches)} author batch(es) covering {len(compact_items)} motif group(s) -> {author_batch_dir}.")
+    print(
+        f"Prepared {len(batches)} author batch(es) covering {len(compact_items)} motif group(s) -> {author_batch_dir}."
+    )
     return 0
 
 
@@ -538,7 +540,9 @@ def cmd_build_blind_batches(run_dir: Path | None = None) -> int:
             mkey = str(inv_it.get("motif_id") or vid)
             members = motif_members.get(mkey, [vid])
 
-            witness_specs: list[tuple[str, str, int, str, str]] = [(sel_ref, "primary", 0, "originator", dec["attribution_note_he"])]
+            witness_specs: list[tuple[str, str, int, str, str]] = [
+                (sel_ref, "primary", 0, "originator", dec["attribution_note_he"])
+            ]
             for w_idx, aw in enumerate(dec.get("additional_witnesses") or [], 1):
                 w_ref = str(aw.get("sefaria_ref") or "").strip()
                 if not w_ref or w_ref == sel_ref:
@@ -716,7 +720,9 @@ def main() -> int:
     ap.add_argument("--run-dir", required=True, help="Run directory containing vague_candidates_shortlist.json")
     ap.add_argument("--prepare-author-batches", action="store_true")
     ap.add_argument("--build-blind-batches", action="store_true")
-    ap.add_argument("--force-reauthor", action="store_true", help="Re-author even when motif matches collective_motif_registry.json")
+    ap.add_argument(
+        "--force-reauthor", action="store_true", help="Re-author even when motif matches collective_motif_registry.json"
+    )
     args = ap.parse_args()
     run_dir = Path(args.run_dir)
     if args.prepare_author_batches:

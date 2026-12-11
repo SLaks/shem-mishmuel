@@ -245,7 +245,10 @@ def audit_cross_corpus_citations(
             if _ZOHAR_COARSE_RE.match(sref):
                 coarse_zohar.append({"maamar_id": mid, "citation_id": cid, "sefaria_ref": sref, "exact_text": ex[:80]})
 
-            if cit.get("citation_mode") == "direct_quote" and (cit.get("verification") or {}).get("status") == "verified_exact":
+            if (
+                cit.get("citation_mode") == "direct_quote"
+                and (cit.get("verification") or {}).get("status") == "verified_exact"
+            ):
                 toks = [st for _, _, _, st in _tokenize_with_spans(ex) if st]
                 if len(toks) >= 3:
                     for i in range(len(toks) - 2):
@@ -278,7 +281,11 @@ def audit_cross_corpus_citations(
                                 )
 
                 ver_st = (cit.get("verification") or {}).get("status")
-                if ver_st == "verified_girsa_variant" and not cid.startswith("cit-vag-") and rare_checks_done < max_rare_witness_checks:
+                if (
+                    ver_st == "verified_girsa_variant"
+                    and not cid.startswith("cit-vag-")
+                    and rare_checks_done < max_rare_witness_checks
+                ):
                     rare_checks_done += 1
                     if full_txt:
                         cur_stems = ccb._stem_set_for_text(full_txt)
@@ -454,9 +461,13 @@ def run_citation_scoring_audit(
         except Exception as exc:
             log.debug("Skipping unreadable shard %s: %s", sp, exc)
 
-    ctx = CitationCorpusContext.from_sqlite(sqlite_path, needed_refs=needed_refs) if sqlite_path.exists() else CitationCorpusContext()
+    ctx = (
+        CitationCorpusContext.from_sqlite(sqlite_path, needed_refs=needed_refs)
+        if sqlite_path.exists()
+        else CitationCorpusContext()
+    )
     docs = [d for _p, d in docs_with_paths]
-    with (open_sqlite(sqlite_path, readonly=True) if sqlite_path.exists() else nullcontext(None)) as conn:
+    with open_sqlite(sqlite_path, readonly=True) if sqlite_path.exists() else nullcontext(None) as conn:
         queue_doc = build_remediation_queue(docs, ctx, sqlite_conn=conn, write_into_docs=write_scores_to_shards)
 
     if write_scores_to_shards:
@@ -471,7 +482,9 @@ def run_citation_scoring_audit(
 def main() -> int:
     ap = argparse.ArgumentParser(description="Audit corpus-wide citation & nikud consistency telemetry")
     ap.add_argument("--report", action="store_true", help="Write local_db/logs/corpus_health_report.json")
-    ap.add_argument("--score-citations", action="store_true", help="Run 8-dimension citation scorer & write remediation queue")
+    ap.add_argument(
+        "--score-citations", action="store_true", help="Run 8-dimension citation scorer & write remediation queue"
+    )
     ap.add_argument("--write-scores", action="store_true", help="Backfill verification.accuracy_scores onto all shards")
     ap.add_argument("--out", default=str(DEFAULT_REPORT_PATH))
     ap.add_argument("--queue-out", default=str(DEFAULT_QUEUE_PATH))

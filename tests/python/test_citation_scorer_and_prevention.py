@@ -43,7 +43,7 @@ def _make_ctx() -> cs_mod.CitationCorpusContext:
         "Ohr HaChammah on Zohar 1:113:16": {
             "sefaria_ref": "Ohr HaChammah on Zohar 1:113:16",
             "category": "zohar_kabbalah",
-            "he_text": "כי סאיב מקדשא ר\"ל כי יש יכולת בנחש ליכנס אל הקדש לקטרג",
+            "he_text": 'כי סאיב מקדשא ר"ל כי יש יכולת בנחש ליכנס אל הקדש לקטרג',
             "he_consonants": "",
             "he_ref": "אור החמה על הזוהר א:קיג:טז",
         },
@@ -52,14 +52,14 @@ def _make_ctx() -> cs_mod.CitationCorpusContext:
             "category": "rishonim",
             "he_text": "דקא קשיא לך יום טוב שאסור בעשיית מלאכה ההוא קרא דכתיב שמחה ומשתה",
             "he_consonants": "",
-            "he_ref": "רש\"י על מגילה ה ע\"ב",
+            "he_ref": 'רש"י על מגילה ה ע"ב',
         },
         "Tosafot on Chagigah 25a:10:1": {
             "sefaria_ref": "Tosafot on Chagigah 25a:10:1",
             "category": "rishonim",
             "he_text": "מצינו לשון נקבה אנר נר חנוכה כבתה אין זקוק לה",
             "he_consonants": "",
-            "he_ref": "תוספות על חגיגה כה ע\"א",
+            "he_ref": 'תוספות על חגיגה כה ע"א',
         },
         "Tractate Soferim 20:6": {
             "sefaria_ref": "Tractate Soferim 20:6",
@@ -71,7 +71,7 @@ def _make_ctx() -> cs_mod.CitationCorpusContext:
         "Peri Tzadik, Chanukah 9:1": {
             "sefaria_ref": "Peri Tzadik, Chanukah 9:1",
             "category": "acharonim_chassidus",
-            "he_text": "ולא לגוף כלל וביוהכ\"פ אין בו מצות שמחה כלל כי השמחה היא במצוה",
+            "he_text": 'ולא לגוף כלל וביוהכ"פ אין בו מצות שמחה כלל כי השמחה היא במצוה',
             "he_consonants": "",
             "he_ref": "פרי צדיק, חנוכה ט:א",
         },
@@ -87,7 +87,7 @@ def _make_ctx() -> cs_mod.CitationCorpusContext:
             "category": "rishonim",
             "he_text": "עשאום ימים טובים בהלל והודאה לא שאסורין במלאכה שלא נקבעו אלא לקרות הלל ולומר על הנסים",
             "he_consonants": "",
-            "he_ref": "רש\"י על שבת כא ע\"ב",
+            "he_ref": 'רש"י על שבת כא ע"ב',
         },
         "Mishnah Rosh Hashanah 4:2": {
             "sefaria_ref": "Mishnah Rosh Hashanah 4:2",
@@ -145,7 +145,12 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
             "display_ref_he": "זוהר הקדוש, אמור א:ג",
             "sefaria_ref": "Zohar, Emor 1:3",
             "source_text_available": True,
-            "verification": {"status": "verified_exact", "method": "deterministic_ngram", "confidence": 0.95, "audit_id": "a1"},
+            "verification": {
+                "status": "verified_exact",
+                "method": "deterministic_ngram",
+                "confidence": 0.95,
+                "audit_id": "a1",
+            },
         }
         s1 = cs_mod.score_citation(cit1, raw1, doc, ctx, seg_cits=[cit1])
         self.assertEqual(s1["triage_tier"], "escalate")
@@ -162,14 +167,19 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
             "display_ref_he": "זוהר הקדוש, כי תצא ד:ד",
             "sefaria_ref": "Zohar, Ki Teitzei 4:4",
             "source_text_available": True,
-            "verification": {"status": "verified_exact", "method": "deterministic_ngram", "confidence": 0.95, "audit_id": "a2"},
+            "verification": {
+                "status": "verified_exact",
+                "method": "deterministic_ngram",
+                "confidence": 0.95,
+                "audit_id": "a2",
+            },
         }
         s2 = cs_mod.score_citation(cit2, raw2, doc, ctx, seg_cits=[cit2])
         self.assertIn("PARSHA_POSITION_MISMATCH", s2["action_flags"])
         self.assertEqual(s2["triage_tier"], "escalate")
 
         # 3. Supercommentary over base work (`Ohr HaChammah` when `כבזוה"ק` cued)
-        raw3 = 'קודש דהוא מלה בגרמי\' לבין קדוש שפירושו שנמשך עליו קדושה מקודש כבזוה"ק'
+        raw3 = "קודש דהוא מלה בגרמי' לבין קדוש שפירושו שנמשך עליו קדושה מקודש כבזוה\"ק"
         cit3 = {
             "citation_id": "cit-3",
             "seg_index": 2,
@@ -179,7 +189,12 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
             "display_ref_he": "אור החמה על הזוהר א:קיג:טז",
             "sefaria_ref": "Ohr HaChammah on Zohar 1:113:16",
             "source_text_available": True,
-            "verification": {"status": "verified_girsa_variant", "method": "context_free_verifier_agent", "confidence": 0.89, "audit_id": "a3"},
+            "verification": {
+                "status": "verified_girsa_variant",
+                "method": "context_free_verifier_agent",
+                "confidence": 0.89,
+                "audit_id": "a3",
+            },
         }
         s3 = cs_mod.score_citation(cit3, raw3, doc, ctx, seg_cits=[cit3])
         self.assertIn("SUPERCOMMENTARY_OVER_BASE", s3["action_flags"])
@@ -200,17 +215,22 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
             "source_anchor": {"char_start": 29, "char_end": len(raw4), "exact_text": 'פירש"י לא שאסור בעשיית מלאכה'},
             "category": "rishonim",
             "citation_mode": "paraphrase",
-            "display_ref_he": "רש\"י על מגילה ה ע\"ב",
+            "display_ref_he": 'רש"י על מגילה ה ע"ב',
             "sefaria_ref": "Rashi on Megillah 5b:8:2",
             "source_text_available": True,
-            "verification": {"status": "verified_paraphrase", "method": "context_free_verifier_agent", "confidence": 0.9, "audit_id": "a4"},
+            "verification": {
+                "status": "verified_paraphrase",
+                "method": "context_free_verifier_agent",
+                "confidence": 0.9,
+                "audit_id": "a4",
+            },
         }
         s4 = cs_mod.score_citation(cit4, raw4, doc, ctx, seg_cits=[c_bavli, cit4])
         self.assertIn("CONTEXT_TRACTATE_CONFLICT", s4["action_flags"])
         self.assertLess(s4["dimensions"]["surrounding_context"], 0.35)
 
         # 5. Liturgical wording conflict (`Tractate Soferim 20:6` with prayer wording divergence)
-        raw5 = 'וזה שאנו אומרים הנרות הללו קודש הם'
+        raw5 = "וזה שאנו אומרים הנרות הללו קודש הם"
         cit5 = {
             "citation_id": "cit-5",
             "seg_index": 2,
@@ -220,8 +240,17 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
             "display_ref_he": "מסכת סופרים כ:ו",
             "sefaria_ref": "Tractate Soferim 20:6",
             "source_text_available": True,
-            "diyuk_check": {"has_verbal_diyuk": True, "diyuk_phrase_in_sefaria": True, "girsa_variant_note_he": "בשונה מנוסח התפילה"},
-            "verification": {"status": "verified_girsa_variant", "method": "context_free_verifier_agent", "confidence": 0.89, "audit_id": "a5"},
+            "diyuk_check": {
+                "has_verbal_diyuk": True,
+                "diyuk_phrase_in_sefaria": True,
+                "girsa_variant_note_he": "בשונה מנוסח התפילה",
+            },
+            "verification": {
+                "status": "verified_girsa_variant",
+                "method": "context_free_verifier_agent",
+                "confidence": 0.89,
+                "audit_id": "a5",
+            },
         }
         s5 = cs_mod.score_citation(cit5, raw5, doc, ctx, seg_cits=[cit5])
         self.assertIn("LITURGY_VARIANT_CONFLICT", s5["action_flags"])
@@ -237,7 +266,12 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
             "display_ref_he": "פרי צדיק, חנוכה ט:א",
             "sefaria_ref": "Peri Tzadik, Chanukah 9:1",
             "source_text_available": True,
-            "verification": {"status": "verified_exact", "method": "deterministic_ngram", "confidence": 0.85, "audit_id": "a6"},
+            "verification": {
+                "status": "verified_exact",
+                "method": "deterministic_ngram",
+                "confidence": 0.85,
+                "audit_id": "a6",
+            },
         }
         s6 = cs_mod.score_citation(cit6, raw6, doc, ctx, seg_cits=[cit6])
         self.assertIn("UNATTRIBUTED_LATE_CONCURRENCY", s6["action_flags"])
@@ -255,7 +289,12 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
             "display_ref_he": "בראשית רבה צא:א",
             "sefaria_ref": "Bereshit Rabbah 91:1",
             "source_text_available": True,
-            "verification": {"status": "verified_exact", "method": "deterministic_ngram", "confidence": 0.99, "audit_id": "a7"},
+            "verification": {
+                "status": "verified_exact",
+                "method": "deterministic_ngram",
+                "confidence": 0.99,
+                "audit_id": "a7",
+            },
         }
         s7 = cs_mod.score_citation(cit7, raw7, doc, ctx, seg_cits=[cit7])
         self.assertIn("TRUNCATED_QUOTE_EDGE", s7["action_flags"])
@@ -274,7 +313,12 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
             "sefaria_ref": "Mishnah Rosh Hashanah 4:2",
             "source_text_available": True,
             "quote_spans": [[0, 35]],
-            "verification": {"status": "verified_exact", "method": "context_free_verifier_agent", "confidence": 0.96, "audit_id": "a8"},
+            "verification": {
+                "status": "verified_exact",
+                "method": "context_free_verifier_agent",
+                "confidence": 0.96,
+                "audit_id": "a8",
+            },
         }
         s8 = cs_mod.score_citation(cit8, raw8, doc, ctx, seg_cits=[cit8])
         self.assertEqual(s8["triage_tier"], "high")
@@ -283,7 +327,7 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
     def test_chain_builder_blocks_bare_dalet_and_container_stealing(self) -> None:
         seg_raw = (
             'דוגמת גזירת יון תבעל לטפסר תחילה, וכענין שהגיד כ"ק אבי אדמו"ר זצלה"ה '
-            'בטעם דשריפת בת כהן הי\' ע"י פתילה של אבר והי\' השריפה מבפנים שריפת נשמה וגוף קיים עכ"ד'
+            "בטעם דשריפת בת כהן הי' ע\"י פתילה של אבר והי' השריפה מבפנים שריפת נשמה וגוף קיים עכ\"ד"
         )
         c_rashi = {
             "citation_id": "cit-rashi",
@@ -319,11 +363,15 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
             },
             "category": "bavli",
             "sefaria_ref": "Sanhedrin 52a",
-            "display_ref_he": "סנהדרין נב ע\"א",
+            "display_ref_he": 'סנהדרין נב ע"א',
             "source_text_available": True,
             "source_provider": "sefaria",
         }
-        doc = {"maamar_id": "test-chain", "segments": [{"seg_index": 2, "source_raw": seg_raw}], "citations": [c_rashi, c_avnei, c_sanh]}
+        doc = {
+            "maamar_id": "test-chain",
+            "segments": [{"seg_index": 2, "source_raw": seg_raw}],
+            "citations": [c_rashi, c_avnei, c_sanh],
+        }
         ccb.link_citation_chains(doc)
         via_items = c_sanh.get("cited_via")
         via_ids = [v["citation_id"] for v in via_items] if isinstance(via_items, list) else []
@@ -346,7 +394,20 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
 
     def test_rabbinic_nikud_rules_and_adaptive_core_feedback(self) -> None:
         rules = rnh.load_rabbinic_nikud_rules()
-        raw_words = ["דמספר", "שבעה", "קדושה", "מקודש", "שנס", "חנוכה", "העובר", "על", "המראתו", "המראה", "כשהוצרכו", "ישבו"]
+        raw_words = [
+            "דמספר",
+            "שבעה",
+            "קדושה",
+            "מקודש",
+            "שנס",
+            "חנוכה",
+            "העובר",
+            "על",
+            "המראתו",
+            "המראה",
+            "כשהוצרכו",
+            "ישבו",
+        ]
         choices = list(raw_words)
         tags = ["dicta_ktm"] * len(raw_words)
         all_opts = [[] for _ in raw_words]
@@ -365,8 +426,19 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
             cnt = store.record_core_citation_feedback(
                 "run-test",
                 [
-                    {"maamar_id": "m1", "sefaria_ref": "Peri Tzadik, Chanukah 9:1", "anchor_text": "הגוף אין בו שמחה", "verdict": "rejected"},
-                    {"maamar_id": "m2", "sefaria_ref": "Zohar, Emor 24:13", "anchor_text": "Ohr HaChammah", "old_ref": "Ohr HaChammah on Zohar 1:113:16", "verdict": "witness_upgrade"},
+                    {
+                        "maamar_id": "m1",
+                        "sefaria_ref": "Peri Tzadik, Chanukah 9:1",
+                        "anchor_text": "הגוף אין בו שמחה",
+                        "verdict": "rejected",
+                    },
+                    {
+                        "maamar_id": "m2",
+                        "sefaria_ref": "Zohar, Emor 24:13",
+                        "anchor_text": "Ohr HaChammah",
+                        "old_ref": "Ohr HaChammah on Zohar 1:113:16",
+                        "verdict": "witness_upgrade",
+                    },
                 ],
             )
             self.assertEqual(cnt["rejects"], 1)
@@ -382,7 +454,9 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
         tk_tier, tk_yr = chron.classify_witness_chronology("Tosefta Kifshutah on Yevamot 6:8:1", "mishnah_tosefta")
         self.assertEqual(tk_tier, chron.TIER_MODERN_OR_SELF)
         self.assertEqual(tk_yr, 1983)
-        mv_tier, mv_yr = chron.classify_witness_chronology("Machzor Vitry, Laws of the Four Species 381:1", "mishnah_tosefta")
+        mv_tier, mv_yr = chron.classify_witness_chronology(
+            "Machzor Vitry, Laws of the Four Species 381:1", "mishnah_tosefta"
+        )
         self.assertEqual(mv_tier, chron.TIER_RISHONIM)
         self.assertEqual(mv_yr, 1105)
         self.assertFalse(
@@ -461,7 +535,11 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
                     "display_ref_he": "זוהר, אמור כב:א",
                     "source_provider": "sefaria",
                     "source_anchor": {"char_start": 0, "char_end": 72, "exact_text": seg_raw_z[:72]},
-                    "verification": {"status": "verified_paraphrase", "method": "context_free_verifier_agent", "confidence": 0.9},
+                    "verification": {
+                        "status": "verified_paraphrase",
+                        "method": "context_free_verifier_agent",
+                        "confidence": 0.9,
+                    },
                 }
                 c_ritva = {
                     "citation_id": "c-ritva",
@@ -472,9 +550,17 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
                     "display_ref_he": "ריטבא ראש השנה כט",
                     "source_provider": "sefaria",
                     "source_anchor": {"char_start": 73, "char_end": len(seg_raw_z), "exact_text": seg_raw_z[73:]},
-                    "verification": {"status": "verified_paraphrase", "method": "context_free_verifier_agent", "confidence": 0.9},
+                    "verification": {
+                        "status": "verified_paraphrase",
+                        "method": "context_free_verifier_agent",
+                        "confidence": 0.9,
+                    },
                 }
-                doc = {"maamar_id": "t-witness-guard", "segments": [{"seg_index": 2, "source_raw": seg_raw_z}], "citations": [c_zohar, c_ritva]}
+                doc = {
+                    "maamar_id": "t-witness-guard",
+                    "segments": [{"seg_index": 2, "source_raw": seg_raw_z}],
+                    "citations": [c_zohar, c_ritva],
+                }
                 changed = ccb.repair_wrong_witness_citations(doc, conn.cursor())
                 self.assertFalse(changed)
                 self.assertEqual(c_zohar["sefaria_ref"], "Zohar, Emor 22:1")
@@ -488,11 +574,13 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
                     "category": "bavli",
                     "citation_mode": "paraphrase",
                     "sefaria_ref": "Sukkah 46a:9",
-                    "display_ref_he": "סוכה מו ע\"א",
+                    "display_ref_he": 'סוכה מו ע"א',
                     "source_provider": "sefaria",
                     "source_anchor": {"char_start": 0, "char_end": len(seg_mv), "exact_text": seg_mv},
                 }
-                s_ok, f_ok = cs_mod.score_work_authority_for_candidate(c_suk_mv, seg_mv, sefaria_ref="Sukkah 46a:9", category="bavli")
+                s_ok, f_ok = cs_mod.score_work_authority_for_candidate(
+                    c_suk_mv, seg_mv, sefaria_ref="Sukkah 46a:9", category="bavli"
+                )
                 s_bad, f_bad = cs_mod.score_work_authority_for_candidate(
                     c_suk_mv,
                     seg_mv,
@@ -522,6 +610,33 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
                 mem_changed = ccb.backfill_known_distinctive_citations(doc_mem, conn.cursor(), memory_doc=mem_doc)
                 self.assertFalse(mem_changed)
                 self.assertEqual(doc_mem["citations"], [])
+
+    def test_from_sqlite_non_default_db_does_not_overwrite_global_idf_cache(self) -> None:
+        from smlib.io import open_sqlite
+
+        before_bytes = cs_mod.DEFAULT_IDF_CACHE_PATH.read_bytes() if cs_mod.DEFAULT_IDF_CACHE_PATH.exists() else None
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            tmp_db = td_p / "tmp_sefaria.sqlite"
+            with open_sqlite(tmp_db) as conn:
+                conn.execute(
+                    "CREATE TABLE segments (sefaria_ref TEXT PRIMARY KEY, category TEXT, he_text TEXT, he_consonants TEXT, he_ref TEXT)"
+                )
+                conn.execute(
+                    "INSERT INTO segments VALUES ('Genesis 1:1', 'tanach', 'בְּרֵאשִׁית בָּרָא', 'בראשית ברא', 'בראשית א:א')"
+                )
+                conn.commit()
+
+            ctx = cs_mod.CitationCorpusContext.from_sqlite(tmp_db, needed_refs={"Genesis 1:1"})
+            self.assertEqual(ctx.total_docs, 1)
+            self.assertIn("Genesis 1:1", ctx.segments_by_ref)
+
+            after_bytes = cs_mod.DEFAULT_IDF_CACHE_PATH.read_bytes() if cs_mod.DEFAULT_IDF_CACHE_PATH.exists() else None
+            self.assertEqual(after_bytes, before_bytes)
+
+            explicit_cache = td_p / "explicit_idf.json"
+            cs_mod.CitationCorpusContext.from_sqlite(tmp_db, idf_cache_path=explicit_cache)
+            self.assertTrue(explicit_cache.exists())
 
 
 if __name__ == "__main__":

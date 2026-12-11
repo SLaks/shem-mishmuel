@@ -131,7 +131,7 @@ class TestQuoteIntroducerStripping(unittest.TestCase):
     def test_validate_data_catches_leading_introducer_in_quote(self) -> None:
         self.assertTrue(vd.has_leading_intro_quote("שכתוב ואני אהי' לה חומת אש סביב"))
         self.assertTrue(vd.has_leading_intro_quote("כבמדרש בראשית וחושך זה יון"))
-        self.assertTrue(vd.has_leading_intro_quote('עפימ"ש והי\' בית יעקב'))
+        self.assertTrue(vd.has_leading_intro_quote("עפימ\"ש והי' בית יעקב"))
         self.assertFalse(vd.has_leading_intro_quote("ואני אהי' לה חומת אש סביב"))
 
 

@@ -339,11 +339,7 @@ def score_scoped_vague_shards(
     sqlite_path: Path = SQLITE_PATH,
 ) -> int:
     """Attach 8-dimension `verification.accuracy_scores` onto all scoped shards after Step 6B merging."""
-    target_docs = [
-        doc
-        for mid, doc in sorted(shard_docs.items())
-        if scoped_mids is None or mid in scoped_mids
-    ]
+    target_docs = [doc for mid, doc in sorted(shard_docs.items()) if scoped_mids is None or mid in scoped_mids]
     if not target_docs:
         return 0
     needed_refs = {
@@ -426,7 +422,9 @@ def record_vague_run_feedback(
             )
         if cue:
             store.record_observation("vague", "learned_collective_cues", cue, outcome=obs, source_id=mid, run_id=run_id)
-            store.record_observation("vague", "suppressed_collective_cues", cue, outcome=obs, source_id=mid, run_id=run_id)
+            store.record_observation(
+                "vague", "suppressed_collective_cues", cue, outcome=obs, source_id=mid, run_id=run_id
+            )
         processed += 1
 
     for vid, inv_it in sorted(inv_by_id.items()):
@@ -566,6 +564,7 @@ def main() -> int:
             restored_cids=restored_cids,
             restored_aids=restored_aids,
         )
+
     counts = {
         "accepted_sefaria": 0,
         "accepted_girsa": 0,
@@ -958,7 +957,9 @@ def main() -> int:
             }
             if src_url and src_url.startswith(("http://", "https://")):
                 new_vag_entry["source_url"] = src_url
-            if motif_id and (collective_witnesses or mult == "collective_plural" or inv_raw.get("motif_groups", {}).get(motif_id, [])):
+            if motif_id and (
+                collective_witnesses or mult == "collective_plural" or inv_raw.get("motif_groups", {}).get(motif_id, [])
+            ):
                 if collective_witnesses or mult == "collective_plural":
                     new_vag_entry["motif_id"] = motif_id
             if collective_witnesses:

@@ -383,7 +383,9 @@ def migrate_sqlite_chronology(db_path: Path = DEFAULT_SQLITE_PATH, *, batch_size
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Witness chronology tiering and Sefaria SQLite migration")
-    ap.add_argument("--migrate-sqlite", action="store_true", help="Populate chronology_tier and era_year in sefaria.sqlite")
+    ap.add_argument(
+        "--migrate-sqlite", action="store_true", help="Populate chronology_tier and era_year in sefaria.sqlite"
+    )
     ap.add_argument("--db", default=str(DEFAULT_SQLITE_PATH), help="Path to sefaria.sqlite")
     args = ap.parse_args()
     if args.migrate_sqlite:

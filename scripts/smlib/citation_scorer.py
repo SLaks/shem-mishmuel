@@ -86,9 +86,7 @@ DIMENSIONS: tuple[str, ...] = (
 )
 
 # Generic structural regexes (no work-specific or phrase-specific literals)
-_CLAUSE_CROSSING_RE = re.compile(
-    r",\s*(?:ו?ע\"כ|ולכן|לכן|לכך|אך|אבל|דהיינו|וזהו|וכיון|ונמצא|ויש לומר|וי\"ל|וא\"כ)\b"
-)
+_CLAUSE_CROSSING_RE = re.compile(r",\s*(?:ו?ע\"כ|ולכן|לכן|לכך|אך|אבל|דהיינו|וזהו|וכיון|ונמצא|ויש לומר|וי\"ל|וא\"כ)\b")
 _DANGLING_TAIL_TOKENS: frozenset[str] = frozenset(
     {"של", "על", "אל", "כי", "אשר", "שלא", "לא", "עוד לא", "עוד", "אם", "או", "גם", "רק", "אך"}
 )
@@ -185,7 +183,21 @@ _COMMENTARY_CUE_TOKENS: tuple[str, ...] = ('רש"י', 'פירש"י', "תוס'", 
 
 # Unambiguous tractate names that rarely function as ordinary prose nouns
 _UNAMBIGUOUS_TRACTATE_STEMS: frozenset[str] = frozenset(
-    {"עירובין", "פסחים", "חגיגה", "יבמות", "כתובות", "גיטין", "קידושין", "בבא קמא", "בבא מציעא", "בבא בתרא", "סוטה", "כריתות", "מעילה"}
+    {
+        "עירובין",
+        "פסחים",
+        "חגיגה",
+        "יבמות",
+        "כתובות",
+        "גיטין",
+        "קידושין",
+        "בבא קמא",
+        "בבא מציעא",
+        "בבא בתרא",
+        "סוטה",
+        "כריתות",
+        "מעילה",
+    }
 )
 _TALMUDIC_CONTEXT_MARKERS: tuple[str, ...] = (
     'ש"ס',
@@ -212,14 +224,45 @@ _TALMUDIC_CONTEXT_MARKERS: tuple[str, ...] = (
 _STRATUM_CATEGORY_RULES: tuple[tuple[tuple[str, ...], int, tuple[str, ...]], ...] = (
     (('זוה"ק', 'זה"ק', "זוהר", "תיקונים", 'ת"ז'), chron.TIER_GEONIM_ZOHAR, ("zohar_kabbalah",)),
     (('אריז"ל', 'כתבי האריז"ל', 'אר"י', "המקובלים"), chron.TIER_EARLY_ACHARONIM, ("zohar_kabbalah",)),
-    (("מדרש", 'מד"ר', 'מ"ר', "במדרש", "רבה", "תנחומא", "פסיקתא", "ילקוט"), chron.TIER_CHAZAL, ("midrash_aggadah", "midrash_halacha")),
+    (
+        ("מדרש", 'מד"ר', 'מ"ר', "במדרש", "רבה", "תנחומא", "פסיקתא", "ילקוט"),
+        chron.TIER_CHAZAL,
+        ("midrash_aggadah", "midrash_halacha"),
+    ),
     (('רמב"ם',), chron.TIER_RISHONIM, ("rishonim",)),
 )
 
 _AUTHORITY_CUE_PREFIXES: tuple[str, ...] = (
-    'שנא\'', "שנאמר", "דכתיב", "וכתיב", "כתיב", 'כמ"ש', 'וכמ"ש', "תנן", "תניא", 'ז"ל', "אמרו",
-    "במדרש", 'במד"ר', 'בזוה"ק', 'ובזוה"ק', 'בש"ס', 'וכבש"ס', "בגמ'", "ובגמ'", "במשנה", "בירושלמי",
-    'פירש"י', 'וברש"י', "בתוס'", "בריטב\"א", 'כ"ק', "רבי", "הרב", "ספר", "אדמו\"ר",
+    "שנא'",
+    "שנאמר",
+    "דכתיב",
+    "וכתיב",
+    "כתיב",
+    'כמ"ש',
+    'וכמ"ש',
+    "תנן",
+    "תניא",
+    'ז"ל',
+    "אמרו",
+    "במדרש",
+    'במד"ר',
+    'בזוה"ק',
+    'ובזוה"ק',
+    'בש"ס',
+    'וכבש"ס',
+    "בגמ'",
+    "ובגמ'",
+    "במשנה",
+    "בירושלמי",
+    'פירש"י',
+    'וברש"י',
+    "בתוס'",
+    'בריטב"א',
+    'כ"ק',
+    "רבי",
+    "הרב",
+    "ספר",
+    'אדמו"ר',
 )
 _HONORIFIC_ATTRIBUTION_RE = re.compile(
     r"(?:שמעתי\s+בשם|הגיד|בשם|אמר\s+הר|זצלה\"ה|זצללה\"ה|ז\"ל|כ\"ק|מוהר\"|בעל\s+ה|אדמו\"ר)"
@@ -275,7 +318,25 @@ def _expand_proclitic_abbrs(text: str) -> str:
         if exp == tok and '"' in tok and len(tok) >= 4:
             for p_len in (1, 2):
                 if len(tok) > p_len + 2 and tok[:p_len] in (
-                    "ו", "ה", "ב", "כ", "ל", "מ", "ש", "ד", "דב", "דל", "דמ", "וכ", "וב", "ול", "ומ", "וש", "כב", "מש", "כש"
+                    "ו",
+                    "ה",
+                    "ב",
+                    "כ",
+                    "ל",
+                    "מ",
+                    "ש",
+                    "ד",
+                    "דב",
+                    "דל",
+                    "דמ",
+                    "וכ",
+                    "וב",
+                    "ול",
+                    "ומ",
+                    "וש",
+                    "כב",
+                    "מש",
+                    "כש",
                 ):
                     sub = hn.expand_search_abbreviations(tok[p_len:], include_aramaic=True)
                     if sub != tok[p_len:]:
@@ -360,7 +421,8 @@ def _has_talmudic_context_marker(probe: str, he_name: str) -> bool:
         return True
     # Also accept proclitic-prefixed `<tractate>` (e.g. `ובסוכה`) + Talmudic citation marker in same clause
     if re.search(rf"(?:^|[\s(\[])[ובכמלהדש]{{0,3}}(?:מסכת\s+)?{re.escape(he_name)}(?:$|[\s)\],.:;])", probe) and any(
-        tc in probe for tc in ('ש"ס', "גמ'", "גמרא", "מייתי", "תוס'", 'רש"י', 'ריטב"א', "בפרק", 'פ"ק', 'פ"ב', 'פ"ג', 'פ"ד')
+        tc in probe
+        for tc in ('ש"ס', "גמ'", "גמרא", "מייתי", "תוס'", 'רש"י', 'ריטב"א', "בפרק", 'פ"ק', 'פ"ב', 'פ"ג', 'פ"ד')
     ):
         return True
     return False
@@ -416,6 +478,14 @@ class CitationCorpusContext:
         if not Path(sqlite_path).exists():
             return cls()
 
+        # Never read or overwrite the global production IDF cache when operating on a
+        # non-default/temporary SQLite database unless the caller explicitly opted in.
+        effective_idf_cache_path: Path | None
+        if idf_cache_path is DEFAULT_IDF_CACHE_PATH and Path(sqlite_path).resolve() != DEFAULT_SQLITE_PATH.resolve():
+            effective_idf_cache_path = None
+        else:
+            effective_idf_cache_path = idf_cache_path
+
         segments_by_ref: dict[str, dict[str, Any]] = {}
         zohar_max: dict[str, int] = {}
         token_df: dict[str, int] = {}
@@ -457,16 +527,16 @@ class CitationCorpusContext:
                         }
 
             loaded_idf = False
-            if idf_cache_path and idf_cache_path.exists():
+            if effective_idf_cache_path and effective_idf_cache_path.exists():
                 try:
-                    raw_idf = json.loads(idf_cache_path.read_text(encoding="utf-8"))
+                    raw_idf = json.loads(effective_idf_cache_path.read_text(encoding="utf-8"))
                     if isinstance(raw_idf, dict) and int(raw_idf.get("total_docs", 0)) == total_docs:
                         df_map = raw_idf.get("token_df")
                         if isinstance(df_map, dict):
                             token_df = {str(k): int(v) for k, v in df_map.items()}
                             loaded_idf = True
                 except Exception as exc:
-                    log.debug("Could not load IDF cache %s: %s", idf_cache_path, exc)
+                    log.debug("Could not load IDF cache %s: %s", effective_idf_cache_path, exc)
 
             if not loaded_idf:
                 df_counter: Counter[str] = Counter()
@@ -480,15 +550,15 @@ class CitationCorpusContext:
                             seen_stems.add(sk)
                     df_counter.update(seen_stems)
                 token_df = {k: v for k, v in df_counter.items() if v >= 2}
-                if idf_cache_path:
+                if effective_idf_cache_path:
                     try:
                         atomic_write_json(
-                            idf_cache_path,
+                            effective_idf_cache_path,
                             {"schema_version": "1.0.0", "total_docs": total_docs, "token_df": token_df},
                             indent=None,
                         )
                     except OSError as exc:
-                        log.debug("Could not write IDF cache %s: %s", idf_cache_path, exc)
+                        log.debug("Could not write IDF cache %s: %s", effective_idf_cache_path, exc)
 
         return cls(
             segments_by_ref=segments_by_ref,
@@ -524,7 +594,9 @@ def _best_window_stem_overlap(anchor_stems: list[str], target_stems: list[str]) 
     if not anchor_stems or not target_stems:
         return 0.0, None
     t_variants = {v for ts in target_stems for v in _stem_with_proclitic_variants(ts)}
-    global_rec = sum(1 for a in set(anchor_stems) if _stem_matches_target(a, t_variants)) / max(1, len(set(anchor_stems)))
+    global_rec = sum(1 for a in set(anchor_stems) if _stem_matches_target(a, t_variants)) / max(
+        1, len(set(anchor_stems))
+    )
     win = max(len(anchor_stems) + 6, 12)
     if len(target_stems) <= win:
         return global_rec, (0, len(target_stems))
@@ -569,7 +641,9 @@ def _score_lexical_fidelity(
     a_bi = {(a_stems[i], a_stems[i + 1]) for i in range(len(a_stems) - 1)}
     for t_stems in (t_stems_raw, t_stems_qere):
         win_ov, bounds = _best_window_stem_overlap(a_stems, t_stems)
-        raw_ov = hn.asymmetric_word_overlap(anchor_text, target_text) if hasattr(hn, "asymmetric_word_overlap") else win_ov
+        raw_ov = (
+            hn.asymmetric_word_overlap(anchor_text, target_text) if hasattr(hn, "asymmetric_word_overlap") else win_ov
+        )
         t_bi = {(t_stems[i], t_stems[i + 1]) for i in range(len(t_stems) - 1)}
         bi_rec = (len(a_bi & t_bi) / max(1, len(a_bi))) if a_bi else win_ov
         sc = min(1.0, max(win_ov, raw_ov) * 0.65 + bi_rec * 0.35)
@@ -627,7 +701,9 @@ def _score_relevance(
 
     idf_ov = (matched_w / total_w) if total_w > 0 else 0.0
     cat = str(cit.get("category") or "")
-    is_short_classical_exact = cat in ("tanach", "bavli", "mishnah_tosefta") and len(set(a_stems)) <= 4 and lexical_fidelity >= 0.72
+    is_short_classical_exact = (
+        cat in ("tanach", "bavli", "mishnah_tosefta") and len(set(a_stems)) <= 4 and lexical_fidelity >= 0.72
+    )
 
     if mode == "direct_quote" and rare_matched < 2 and len(set(a_stems)) >= 3 and not is_short_classical_exact:
         idf_ov *= 0.58
@@ -815,7 +891,11 @@ def _score_work_authority_match(
     seg_meta = ctx.segments_by_ref.get(sref) or {}
     sql_cat = str(seg_meta.get("category") or "")
     target_tier, _yr = chron.classify_witness_chronology(sref, sql_cat)
-    target_cat = hrr.citation_category_for_ref(sref, sql_cat) if sref and not sref.startswith("External:") else str(cit.get("category") or "")
+    target_cat = (
+        hrr.citation_category_for_ref(sref, sql_cat)
+        if sref and not sref.startswith("External:")
+        else str(cit.get("category") or "")
+    )
 
     # 1. Generic supercommentary-over-base-work detection (`<Acharon> on <BaseWork>` when BaseWork is cued)
     if " on " in sref and target_tier >= chron.TIER_EARLY_ACHARONIM:
@@ -833,7 +913,9 @@ def _score_work_authority_match(
             flags.append("SUPERCOMMENTARY_OVER_BASE")
 
     # 2. Generic oral/liturgical framing or explicit prayer-text variant conflict on non-liturgical source
-    is_liturgical_ref = sref.startswith(("Siddur ", "Machzor ", "Pesach Haggadah", "Piyyut")) or "liturgy" in sql_cat.lower()
+    is_liturgical_ref = (
+        sref.startswith(("Siddur ", "Machzor ", "Pesach Haggadah", "Piyyut")) or "liturgy" in sql_cat.lower()
+    )
     if not is_liturgical_ref:
         diyuk = cit.get("diyuk_check") or {}
         g_note = strip_diacritics(str(diyuk.get("girsa_variant_note_he") or ""))
@@ -852,7 +934,9 @@ def _score_work_authority_match(
                 if target_tier > max_expected_tier:
                     score = min(score, 0.22)
                     flags.append("EXPLICIT_WORK_MISMATCH")
-                elif max_expected_tier == chron.TIER_GEONIM_ZOHAR and not (is_inner_quote and target_tier <= chron.TIER_CHAZAL):
+                elif max_expected_tier == chron.TIER_GEONIM_ZOHAR and not (
+                    is_inner_quote and target_tier <= chron.TIER_CHAZAL
+                ):
                     score = min(score, 0.25)
                     flags.append("EXPLICIT_WORK_MISMATCH")
 
@@ -927,9 +1011,7 @@ def _score_span_boundary_integrity(
     # 1. Mid-word slice check
     left_mid = cs > 0 and bool(_HE_LETTER_RE.match(seg_raw[cs - 1])) and bool(exact and _HE_LETTER_RE.match(exact[0]))
     right_mid = (
-        ce < len(seg_raw)
-        and bool(_HE_LETTER_RE.match(seg_raw[ce]))
-        and bool(exact and _HE_LETTER_RE.match(exact[-1]))
+        ce < len(seg_raw) and bool(_HE_LETTER_RE.match(seg_raw[ce])) and bool(exact and _HE_LETTER_RE.match(exact[-1]))
     )
     if left_mid or right_mid:
         score -= 0.70
@@ -947,14 +1029,30 @@ def _score_span_boundary_integrity(
             if t_stems:
                 if len(t_stems) <= win_sz:
                     t_vars = {v for ts in t_stems for v in _stem_with_proclitic_variants(ts)}
-                    pre_hit = (sum(1 for s in pre_stems if _stem_matches_target(s, t_vars)) / max(1, len(pre_stems))) if pre_stems else 1.0
-                    post_hit = (sum(1 for s in post_stems if _stem_matches_target(s, t_vars)) / max(1, len(post_stems))) if post_stems else 1.0
+                    pre_hit = (
+                        (sum(1 for s in pre_stems if _stem_matches_target(s, t_vars)) / max(1, len(pre_stems)))
+                        if pre_stems
+                        else 1.0
+                    )
+                    post_hit = (
+                        (sum(1 for s in post_stems if _stem_matches_target(s, t_vars)) / max(1, len(post_stems)))
+                        if post_stems
+                        else 1.0
+                    )
                     co_occurs_locally = pre_hit >= 0.65 and post_hit >= 0.65
                 else:
                     for st_i in range(0, len(t_stems) - win_sz + 1, 3):
                         w_vars = {v for ts in t_stems[st_i : st_i + win_sz] for v in _stem_with_proclitic_variants(ts)}
-                        pre_hit = (sum(1 for s in pre_stems if _stem_matches_target(s, w_vars)) / max(1, len(pre_stems))) if pre_stems else 1.0
-                        post_hit = (sum(1 for s in post_stems if _stem_matches_target(s, w_vars)) / max(1, len(post_stems))) if post_stems else 1.0
+                        pre_hit = (
+                            (sum(1 for s in pre_stems if _stem_matches_target(s, w_vars)) / max(1, len(pre_stems)))
+                            if pre_stems
+                            else 1.0
+                        )
+                        post_hit = (
+                            (sum(1 for s in post_stems if _stem_matches_target(s, w_vars)) / max(1, len(post_stems)))
+                            if post_stems
+                            else 1.0
+                        )
                         if pre_hit >= 0.65 and post_hit >= 0.65:
                             co_occurs_locally = True
                             break
@@ -1002,14 +1100,18 @@ def _score_span_boundary_integrity(
             post_m = re.match(r"^\s+(\S+)", post_gap)
             if post_m and not re.match(r"^[.,;:?!]", post_gap):
                 tok_clean = post_m.group(1).strip(".,;:?!()[]\"'׳״")
-                if tok_clean not in _EDITORIAL_META_TOKENS and not tok_clean.startswith(("ע\"כ", "עכ\"")):
+                if tok_clean not in _EDITORIAL_META_TOKENS and not tok_clean.startswith(('ע"כ', 'עכ"')):
                     r_stems = _content_stems(tok_clean)
                     if r_stems and all(_stem_matches_target(s, t_variants) for s in r_stems):
                         score -= 0.35
                         if "TRUNCATED_QUOTE_EDGE" not in flags:
                             flags.append("TRUNCATED_QUOTE_EDGE")
 
-    if cit.get("citation_mode") == "direct_quote" and cit.get("source_text_available", True) and not cit.get("quote_spans"):
+    if (
+        cit.get("citation_mode") == "direct_quote"
+        and cit.get("source_text_available", True)
+        and not cit.get("quote_spans")
+    ):
         score -= 0.12
 
     return round(min(1.0, max(0.0, score)), 4), flags
@@ -1122,7 +1224,7 @@ def _score_chronological_plausibility(
         len(title_tokens) >= 2 and all(t in probe for t in title_tokens[:2])
     )
     has_honorific = bool(_HONORIFIC_ATTRIBUTION_RE.search(probe)) and bool(
-        any(t in probe for t in title_tokens) or "אדמו\"ר" in probe or "מגור" in probe or "זצ" in probe
+        any(t in probe for t in title_tokens) or 'אדמו"ר' in probe or "מגור" in probe or "זצ" in probe
     )
     if has_work_title or has_honorific:
         return 0.95, flags
@@ -1150,7 +1252,12 @@ def _recommended_action(weakest: str, flags: list[str], triage_tier: str) -> str
         return "prefer_liturgical_witness"
     if "PARSHA_POSITION_MISMATCH" in flags or "OFF_TOPIC_SOURCE" in flags or "MULTI_CHAPTER_SPAN" in flags:
         return "re_retrieve_with_topic_and_position_constraint"
-    if "CROSSES_INTERVENING_BLOCK" in flags or "CHAIN_CROSSES_DELIM" in flags or "CHAIN_BACKWARD_INVERSION" in flags or "MULTI_PARENT_NO_CONTAINMENT" in flags:
+    if (
+        "CROSSES_INTERVENING_BLOCK" in flags
+        or "CHAIN_CROSSES_DELIM" in flags
+        or "CHAIN_BACKWARD_INVERSION" in flags
+        or "MULTI_PARENT_NO_CONTAINMENT" in flags
+    ):
         return "repair_chain_links"
     if "MID_WORD_SLICE" in flags or "TRUNCATED_QUOTE_EDGE" in flags or "CLAUSE_CROSSING_SPAN" in flags:
         return "snap_or_trim_anchor_span"
@@ -1192,9 +1299,7 @@ def score_citation(
     )
     ctx_s, f_ctx = _score_surrounding_context(cit, seg_raw, seg_cits, maamar_doc, target_text)
     wrk_s, f_wrk = _score_work_authority_match(cit, seg_raw, ctx, lexical_fidelity=lex_s)
-    spn_s, f_spn = _score_span_boundary_integrity(
-        cit, seg_raw, target_text, matched_win_bounds=matched_bounds
-    )
+    spn_s, f_spn = _score_span_boundary_integrity(cit, seg_raw, target_text, matched_win_bounds=matched_bounds)
     chn_s, f_chn = _score_chain_coherence(cit, seg_raw, seg_cits)
     chr_s, f_chr = _score_chronological_plausibility(cit, seg_raw, ctx)
 
@@ -1246,7 +1351,11 @@ def score_citation(
         "LEXICAL_COLLAPSE",
         "CLAUSE_CROSSING_SPAN",
     }
-    if min_dim < thresholds.escalate_min_dim or composite < thresholds.escalate_composite_max or (set(all_flags) & hard_flags):
+    if (
+        min_dim < thresholds.escalate_min_dim
+        or composite < thresholds.escalate_composite_max
+        or (set(all_flags) & hard_flags)
+    ):
         triage_tier = "escalate"
     elif min_dim < thresholds.high_min_dim or composite < thresholds.high_composite_min or all_flags:
         triage_tier = "review"
@@ -1405,7 +1514,9 @@ def find_cross_maamar_witness_upgrades(
         mid = str(doc.get("maamar_id") or "")
         for c in doc.get("citations") or []:
             anc = str((c.get("source_anchor") or {}).get("exact_text") or "")
-            stems = sorted({st for st in _content_stems(anc) if ctx.token_df.get(st, 0) <= max(50, int(ctx.total_docs * 0.03))})
+            stems = sorted(
+                {st for st in _content_stems(anc) if ctx.token_df.get(st, 0) <= max(50, int(ctx.total_docs * 0.03))}
+            )
             if len(stems) < 3:
                 continue
             sig = tuple(stems[:4])
@@ -1424,7 +1535,9 @@ def find_cross_maamar_witness_upgrades(
 
     proposals: list[dict[str, Any]] = []
     for sig, members in sorted(clusters.items()):
-        refs = {m["sefaria_ref"] for m in members if m["sefaria_ref"] and not str(m["sefaria_ref"]).startswith("External:")}
+        refs = {
+            m["sefaria_ref"] for m in members if m["sefaria_ref"] and not str(m["sefaria_ref"]).startswith("External:")
+        }
         if len(refs) <= 1:
             continue
         best = max(members, key=lambda m: (m["composite_score"], 1 if " on " not in str(m["sefaria_ref"]) else 0))
@@ -1465,7 +1578,14 @@ def build_remediation_queue(
 
     queue = [item for item in all_scored if item["triage_tier"] != "high"]
     tier_rank = {"escalate": 0, "review": 1, "high": 2}
-    queue.sort(key=lambda it: (tier_rank.get(it["triage_tier"], 2), it["composite_score"], it["maamar_id"] or "", it["citation_id"] or ""))
+    queue.sort(
+        key=lambda it: (
+            tier_rank.get(it["triage_tier"], 2),
+            it["composite_score"],
+            it["maamar_id"] or "",
+            it["citation_id"] or "",
+        )
+    )
 
     cross_upgrades = find_cross_maamar_witness_upgrades(docs, ctx)
     return {

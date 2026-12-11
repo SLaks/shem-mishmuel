@@ -347,8 +347,14 @@ def compile_vague_cue_pattern(
     learned: set[str] = set()
     if use_learning:
         active_store = store or AdaptiveLearningStore.load(learning_path or DEFAULT_LEARNING_PATH)
-        suppressed = {strip_diacritics(norm_quotes(x)).strip() for x in active_store.get_active_set("vague", "suppressed_collective_cues")}
-        learned = {strip_diacritics(norm_quotes(x)).strip() for x in active_store.get_active_set("vague", "learned_collective_cues")}
+        suppressed = {
+            strip_diacritics(norm_quotes(x)).strip()
+            for x in active_store.get_active_set("vague", "suppressed_collective_cues")
+        }
+        learned = {
+            strip_diacritics(norm_quotes(x)).strip()
+            for x in active_store.get_active_set("vague", "learned_collective_cues")
+        }
 
     verbs_alt = "|".join(_ATTRIBUTION_VERBS_PREFIX_FREE)
     nouns_alt = "|".join(_COLLECTIVE_NOUNS_PREFIX_FREE)
@@ -593,9 +599,7 @@ def _stems_match(stems_a: set[str], stems_b: set[str], same_locus: bool) -> bool
     if same_locus:
         return len(shared) >= 2 and (jacc >= 0.30 or len(shared) >= 3)
     containment = len(shared) / max(1, min(len(stems_a), len(stems_b)))
-    return (len(shared) >= 4 and containment >= 0.50) or (
-        len(shared) >= 3 and (jacc >= 0.38 or containment >= 0.60)
-    )
+    return (len(shared) >= 4 and containment >= 0.50) or (len(shared) >= 3 and (jacc >= 0.38 or containment >= 0.60))
 
 
 def match_item_to_registry(
@@ -607,7 +611,12 @@ def match_item_to_registry(
     if not isinstance(motifs, dict) or not motifs:
         return None
     base = normalize_base_locus(str(item.get("base_locus_ref") or ""))
-    stems = set(item.get("motif_stems") or motif_content_stems(str((item.get("source_anchor") or {}).get("exact_text") or ""), str(item.get("cue") or "")))
+    stems = set(
+        item.get("motif_stems")
+        or motif_content_stems(
+            str((item.get("source_anchor") or {}).get("exact_text") or ""), str(item.get("cue") or "")
+        )
+    )
     sig = str(item.get("motif_signature") or "")
     for mid, ent in motifs.items():
         if not isinstance(ent, dict):
@@ -666,7 +675,13 @@ def cluster_vague_items_into_motifs(
             it["registry_witnesses"] = reg_hit.get("witnesses") or []
             groups[chosen_mid].append(str(it["vague_id"]))
             if not any(m == chosen_mid for m, _, _ in cluster_meta):
-                cluster_meta.append((chosen_mid, base or str(reg_hit.get("base_locus_ref") or ""), stems_set | set(reg_hit.get("motif_stems") or [])))
+                cluster_meta.append(
+                    (
+                        chosen_mid,
+                        base or str(reg_hit.get("base_locus_ref") or ""),
+                        stems_set | set(reg_hit.get("motif_stems") or []),
+                    )
+                )
             continue
 
         it["registry_hit"] = False
@@ -737,7 +752,11 @@ def is_eligible_classical_witness(
     if not sref or sref.startswith("Shem MiShmuel") or "שם משמואל" in (work_he or ""):
         return False, 1926
     reg = get_works_registry()
-    src_tbl = "external_segments" if sref.startswith(("External:", "Otzaria:", "JewishBooks:", "Wikisource:", "Dicta:")) else "segments"
+    src_tbl = (
+        "external_segments"
+        if sref.startswith(("External:", "Otzaria:", "JewishBooks:", "Wikisource:", "Dicta:"))
+        else "segments"
+    )
     if reg.is_post_1926_or_copyrighted(sref, work_he, source_table=src_tbl, cutoff_year=cutoff_year):
         return False, None
     tier, era_yr = classify_witness_chronology(sref, category)
@@ -781,7 +800,9 @@ def deduplicate_and_fold_candidates(
         candidates,
         key=lambda c: (
             -float(c.get("score") or 0.0),
-            PROVIDER_PRECEDENCE.get(str(c.get("source_provider") or extract_provider_from_ref(str(c.get("sefaria_ref") or ""))), 50),
+            PROVIDER_PRECEDENCE.get(
+                str(c.get("source_provider") or extract_provider_from_ref(str(c.get("sefaria_ref") or ""))), 50
+            ),
             str(c.get("sefaria_ref") or ""),
         ),
     )
@@ -816,7 +837,11 @@ def deduplicate_and_fold_candidates(
         dup_merged = False
         for idx, ex in enumerate(kept):
             ex_txt = str(ex.get("full_he") or ex.get("centered_excerpt_he") or "")
-            if ex.get("sefaria_ref") == sref or (ex.get("work_key") == wkey and _passage_similar(txt, ex_txt, 0.65)) or _passage_similar(txt, ex_txt, 0.78):
+            if (
+                ex.get("sefaria_ref") == sref
+                or (ex.get("work_key") == wkey and _passage_similar(txt, ex_txt, 0.65))
+                or _passage_similar(txt, ex_txt, 0.78)
+            ):
                 ex_prec = PROVIDER_PRECEDENCE.get(str(ex.get("source_provider") or "unavailable"), 99)
                 cur_prec = PROVIDER_PRECEDENCE.get(prov, 99)
                 if cur_prec < ex_prec:
@@ -929,7 +954,22 @@ def question_window_boost(
         return 0.0
     clean = strip_diacritics(norm_quotes(cand_text))
     words = [(m.group(0), m.start(), m.end()) for m in re.finditer(r"\S+", clean)]
-    q_markers = ("למה", "מדוע", "אמאי", "קשה", "הקשו", "מקשים", "מקשין", "תמוה", "תימא", "לכאורה", 'צ"ע', "צריך עיון", "מפני מה", "מה טעם")
+    q_markers = (
+        "למה",
+        "מדוע",
+        "אמאי",
+        "קשה",
+        "הקשו",
+        "מקשים",
+        "מקשין",
+        "תמוה",
+        "תימא",
+        "לכאורה",
+        'צ"ע',
+        "צריך עיון",
+        "מפני מה",
+        "מה טעם",
+    )
     best_boost = 0.0
     for i in range(len(words)):
         chunk = " ".join(w[0] for w in words[i : i + 10])
@@ -981,7 +1021,9 @@ def build_collective_motif_registry(
                     "display_ref_he": str(cit.get("display_ref_he") or ""),
                     "relation_to_primary": "originator",
                     "is_primary": True,
-                    "source_provider": str(cit.get("source_provider") or extract_provider_from_ref(str(cit.get("sefaria_ref") or ""))),
+                    "source_provider": str(
+                        cit.get("source_provider") or extract_provider_from_ref(str(cit.get("sefaria_ref") or ""))
+                    ),
                     "source_url": str(cit.get("source_url") or ""),
                     "sefaria_url": str(cit.get("sefaria_url") or ""),
                     "note_he": str(cit.get("attribution_note_he") or ""),
@@ -1014,7 +1056,9 @@ def build_collective_motif_registry(
                 "base_locus_ref": base_ref or existing_ent.get("base_locus_ref") or "",
                 "base_locus_he": base_he or existing_ent.get("base_locus_he") or "",
                 "motif_stems": sorted(set(existing_ent.get("motif_stems") or []) | set(stems)),
-                "title_he": existing_ent.get("title_he") or strip_diacritics(exact_text)[:110] or str(seg.get("step_he") or ""),
+                "title_he": existing_ent.get("title_he")
+                or strip_diacritics(exact_text)[:110]
+                or str(seg.get("step_he") or ""),
                 "primary_sefaria_ref": str(cit.get("sefaria_ref") or ""),
                 "primary_display_ref_he": str(cit.get("display_ref_he") or ""),
                 "attribution_note_he": str(cit.get("attribution_note_he") or ""),
@@ -1036,7 +1080,19 @@ def _lookup_sqlite_excerpt(cur: sqlite3.Cursor | None, ref_str: str) -> tuple[st
     """Return `(he_text, work_he, era_year, stream)` from SQLite for a Sefaria or external ref."""
     if cur is None or not ref_str:
         return "", "", None, ""
-    if ref_str.startswith(("Otzaria:", "JewishBooks:", "Wikisource:", "Dicta:", "ChabadLibrary:", "Daat:", "BenYehuda:", "OpenSiddur:", "Tashma:")):
+    if ref_str.startswith(
+        (
+            "Otzaria:",
+            "JewishBooks:",
+            "Wikisource:",
+            "Dicta:",
+            "ChabadLibrary:",
+            "Daat:",
+            "BenYehuda:",
+            "OpenSiddur:",
+            "Tashma:",
+        )
+    ):
         row = cur.execute(
             "SELECT he_text, work_he, category FROM external_segments WHERE ext_ref = ?",
             (ref_str,),
@@ -1128,7 +1184,12 @@ def build_collective_motifs_index(
                 cue_fam = classify_cue_family(exact_text)
                 bucket = {
                     "motif_id": motif_id,
-                    "title_he": str(reg_ent.get("title_he") or strip_diacritics(exact_text)[:110] or (segs_by_idx.get(s_idx) or {}).get("step_he") or motif_id),
+                    "title_he": str(
+                        reg_ent.get("title_he")
+                        or strip_diacritics(exact_text)[:110]
+                        or (segs_by_idx.get(s_idx) or {}).get("step_he")
+                        or motif_id
+                    ),
                     "cue_family": cue_fam,
                     "base_locus_ref": base_ref or str(reg_ent.get("base_locus_ref") or ""),
                     "base_locus_he": base_he or str(reg_ent.get("base_locus_he") or ""),
@@ -1192,7 +1253,13 @@ def build_collective_motifs_index(
                     p_entry["era_year"] = int(p_yr)
                 if p_stream:
                     p_entry["stream"] = p_stream
-                for opt_k in ("source_url", "sefaria_url", "source_license", "source_license_url", "source_version_title"):
+                for opt_k in (
+                    "source_url",
+                    "sefaria_url",
+                    "source_license",
+                    "source_license_url",
+                    "source_version_title",
+                ):
                     if pcit.get(opt_k):
                         p_entry[opt_k] = pcit[opt_k]
                 if pcit.get("quote_spans"):

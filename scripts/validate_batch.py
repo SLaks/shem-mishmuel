@@ -670,7 +670,9 @@ def validate_vague_author(in_items: list[Any], out_items: list[Any]) -> tuple[in
             if mvid and str(mvid) != str(row.get("vague_id")) and str(mvid) in exp_by_id
         )
 
-    out_by_id = _check_id_parity(list(exp_by_id.keys()), expanded_out, lambda x: x.get("vague_id"), "vague_author", errors)
+    out_by_id = _check_id_parity(
+        list(exp_by_id.keys()), expanded_out, lambda x: x.get("vague_id"), "vague_author", errors
+    )
     valid_rels = {"originator", "independent", "echoes_earlier", "same_lineage"}
 
     for vid, src in exp_by_id.items():

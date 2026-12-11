@@ -52,6 +52,8 @@ def has_leading_intro_quote(text: str) -> bool:
     """Return True if `text` starts with a citation introducer before an opening quote mark."""
     toks = (text or "").lstrip().split()
     return bool(toks) and mec.is_leading_intro_token(toks[0])
+
+
 CORRUPT_RT_PREFIXES = ("האמר רבי", "לבעולם", "הרבי משה", "ברבי שלמה", "המורנו הרב", "במורנו הרב")
 HOMOGRAPH_TRAP_PATTERNS = [
     ("שֶׁלָּוָה", "Wrong homograph שֶׁלָּוָה ('who borrowed') instead of שַׁלְוָה"),
@@ -312,7 +314,9 @@ def validate_graph_integrity(
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Validate Shem MiShmuel data schemas, invariants & referential integrity")
-    ap.add_argument("--report", action="store_true", help="Run non-fatal corpus health telemetry report after validation")
+    ap.add_argument(
+        "--report", action="store_true", help="Run non-fatal corpus health telemetry report after validation"
+    )
     args = ap.parse_args(argv)
     errs = ValidationErrorList()
 
@@ -1046,8 +1050,15 @@ def main(argv: list[str] | None = None) -> int:
                                 )
                             # Reject mid-word Hebrew slicing (e.g. 'תבעל' inside 'שתבעל')
                             if (
-                                (cs_a > 0 and re.match(r"[\u05D0-\u05EA]", seg["source_raw"][cs_a - 1]) and sliced and re.match(r"[\u05D0-\u05EA]", sliced[0]))
-                                or (ce_a < len(seg["source_raw"]) and re.match(r"[\u05D0-\u05EA]", seg["source_raw"][ce_a]) and sliced and re.match(r"[\u05D0-\u05EA]", sliced[-1]))
+                                cs_a > 0
+                                and re.match(r"[\u05D0-\u05EA]", seg["source_raw"][cs_a - 1])
+                                and sliced
+                                and re.match(r"[\u05D0-\u05EA]", sliced[0])
+                            ) or (
+                                ce_a < len(seg["source_raw"])
+                                and re.match(r"[\u05D0-\u05EA]", seg["source_raw"][ce_a])
+                                and sliced
+                                and re.match(r"[\u05D0-\u05EA]", sliced[-1])
                             ):
                                 errs.add(
                                     f"maamar({mid}).cit({cid})",
@@ -1382,7 +1393,10 @@ def main(argv: list[str] | None = None) -> int:
                     f"occurrences parity mismatch: index={len(occ_keys)} vs shards={len(exp_occ_keys)}",
                 )
     elif shard_motif_cits:
-        errs.add("collective_motifs.json", "Shards contain motif_id citations but data/indexes/collective_motifs.json is missing")
+        errs.add(
+            "collective_motifs.json",
+            "Shards contain motif_id citations but data/indexes/collective_motifs.json is missing",
+        )
 
     for mid, srid, t_mid in total_delayed_target_mids:
         if t_mid not in maamarim_by_id:

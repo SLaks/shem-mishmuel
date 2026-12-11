@@ -140,42 +140,46 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
   test("navigates multi-hop citation chains inside drawer and displays vague attribution notes", async ({
     page,
   }) => {
-    const brIdx =
+    const childIdx =
       richMaamar.citations.findIndex(
         (c) =>
-          c.sefaria_ref === "Bereshit Rabbah 84:7" &&
           Array.isArray(c.cited_via) &&
-          c.cited_via.length > 0
+          c.cited_via.some((v) =>
+            richMaamar.citations.some((p) => p.citation_id === v.citation_id)
+          )
       ) + 1;
-    const mkIdx =
-      richMaamar.citations.findIndex((c) =>
-        c.sefaria_ref.startsWith("Matnot Kehunah on Bereshit Rabbah")
-      ) + 1;
-    expect(brIdx).toBeGreaterThan(0);
-    expect(mkIdx).toBeGreaterThan(0);
+    expect(childIdx).toBeGreaterThan(0);
+    const childCit = richMaamar.citations[childIdx - 1];
+    const viaEntry = childCit.cited_via.find((v) =>
+      richMaamar.citations.some((p) => p.citation_id === v.citation_id)
+    );
+    const parentIdx =
+      richMaamar.citations.findIndex((c) => c.citation_id === viaEntry.citation_id) + 1;
+    expect(parentIdx).toBeGreaterThan(0);
+    const parentCit = richMaamar.citations[parentIdx - 1];
 
-    await page.goto(`/maamar/${RICH_MAAMAR_ID}?footnote=${brIdx}`);
+    await page.goto(`/maamar/${RICH_MAAMAR_ID}?footnote=${childIdx}`);
     await waitForReaderReady(page, richMaamar.title.header_he);
 
-    const drawerBr = page.getByRole("dialog", {
-      name: /עיין בפנים: בראשית רבה פ״ד:ז׳/,
+    const childDrawer = page.getByRole("dialog", {
+      name: new RegExp(`עיין בפנים: ${childCit.display_ref_he}`),
     });
-    await expect(drawerBr).toBeVisible();
-    await expect(drawerBr.getByText("מובא דרך:")).toBeVisible();
+    await expect(childDrawer).toBeVisible();
+    await expect(childDrawer.getByText("מובא דרך:")).toBeVisible();
 
-    // Click interactive cited_via chip -> jumps to Matnot Kehunah footnote
-    await drawerBr
-      .getByRole("link", { name: /מתנות כהונה על בראשית רבה/ })
+    // Click interactive cited_via chip -> jumps to intermediary citation footnote
+    await childDrawer
+      .getByRole("link", { name: new RegExp(viaEntry.display_he) })
       .click();
-    await expect(page).toHaveURL(new RegExp(`footnote=${mkIdx}`));
+    await expect(page).toHaveURL(new RegExp(`footnote=${parentIdx}`));
 
-    const drawerMk = page.getByRole("dialog", {
-      name: /עיין בפנים: מתנות כהונה על בראשית רבה/,
+    const parentDrawer = page.getByRole("dialog", {
+      name: new RegExp(`עיין בפנים: ${parentCit.display_ref_he}`),
     });
-    await expect(drawerMk).toBeVisible();
-    await expect(drawerMk.getByText("מקורות פנימיים בקישור זה:")).toBeVisible();
+    await expect(parentDrawer).toBeVisible();
+    await expect(parentDrawer.getByText("מקורות פנימיים בקישור זה:")).toBeVisible();
     await expect(
-      drawerMk.getByRole("link", { name: "בראשית רבה פ״ד:ז׳" })
+      parentDrawer.getByRole("link", { name: childCit.display_ref_he })
     ).toBeVisible();
 
     // Vague attribution note on chanukah-5685-01

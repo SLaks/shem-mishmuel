@@ -516,11 +516,7 @@ def rebuild_and_commit_corpus_indexes(
 
     workspace_local_db = d_dir.parent / "local_db"
     collective_motifs_path = d_dir / "indexes" / "collective_motifs.json"
-    has_motif_cits = any(
-        bool(c.get("motif_id"))
-        for doc in shard_docs.values()
-        for c in (doc.get("citations") or [])
-    )
+    has_motif_cits = any(bool(c.get("motif_id")) for doc in shard_docs.values() for c in (doc.get("citations") or []))
     if has_motif_cits or collective_motifs_path.exists():
         from .collective_motifs import build_collective_motifs_index
 

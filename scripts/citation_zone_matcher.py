@@ -80,7 +80,22 @@ MIDRASH_CUES = {
     'בפרדר"א',
     'באבות דר"נ',
 }
-BAVLI_CUES = {'ש"ס', 'בש"ס', 'ובש"ס', "בגמרא", "ובגמרא", "בגמ'", "ובגמ'", "גמרא", "גמ'", 'ת"ר', "דתניא", "תניא", 'חגי"ר', 'חז"ל'}
+BAVLI_CUES = {
+    'ש"ס',
+    'בש"ס',
+    'ובש"ס',
+    "בגמרא",
+    "ובגמרא",
+    "בגמ'",
+    "ובגמ'",
+    "גמרא",
+    "גמ'",
+    'ת"ר',
+    "דתניא",
+    "תניא",
+    'חגי"ר',
+    'חז"ל',
+}
 YERUSHALMI_CUES = {"בירושלמי", "ובירושלמי", "ירושלמי"}
 MISHNAH_CUES = {"במשנה", "ובמשנה", "במשניות", "דתנן", "תנן", "באבות", "בתוספתא", "ובתוספתא"}
 ZOHAR_CUES = {
@@ -480,6 +495,7 @@ def find_zone_constrained_anchor(
         return None
 
     wi, wj = best_tok_range
+
     # Expand boundary by 1 token if proclitic/inflectional edge word (`משהרס ... נבנית`) matches target_words
     def _edge_tok_matches(tok_raw: str) -> bool:
         c_str = norm_cons(tok_raw)
@@ -488,7 +504,24 @@ def find_zone_constrained_anchor(
             if w in target_words:
                 return True
             for p_len in (1, 2):
-                if len(w) >= p_len + 3 and w[:p_len] in ("ו", "ה", "ב", "כ", "ל", "מ", "ש", "וש", "וכ", "וב", "ול", "ומ", "מש", "כש", "לש", "בש"):
+                if len(w) >= p_len + 3 and w[:p_len] in (
+                    "ו",
+                    "ה",
+                    "ב",
+                    "כ",
+                    "ל",
+                    "מ",
+                    "ש",
+                    "וש",
+                    "וכ",
+                    "וב",
+                    "ול",
+                    "ומ",
+                    "מש",
+                    "כש",
+                    "לש",
+                    "בש",
+                ):
                     if w[p_len:] in target_words:
                         return True
             if len(w) >= 4 and any(tw.startswith(w[:3]) for tw in target_words if len(tw) >= 4):

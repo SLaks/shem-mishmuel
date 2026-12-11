@@ -499,14 +499,10 @@ def strip_proclitic_prefix(
     if len(parts) == 1:
         return _match_single_word_proclitic(norm, stem_set, allow_leading_he_drop=allow_leading_he_drop)
     tail = " " + " ".join(parts[1:])
-    matching_first_words = {
-        s[: -len(tail)] for s in stem_set if s.endswith(tail) and len(s) > len(tail)
-    }
+    matching_first_words = {s[: -len(tail)] for s in stem_set if s.endswith(tail) and len(s) > len(tail)}
     if not matching_first_words:
         return None
-    res = _match_single_word_proclitic(
-        parts[0], matching_first_words, allow_leading_he_drop=allow_leading_he_drop
-    )
+    res = _match_single_word_proclitic(parts[0], matching_first_words, allow_leading_he_drop=allow_leading_he_drop)
     if res is None:
         return None
     return res[0], res[1] + tail
@@ -524,7 +520,11 @@ def _split_first_pointed_cluster(pointed: str) -> tuple[str, str, str]:
     c0 = pointed[0]
     idx = 1
     marks: list[str] = []
-    while idx < len(pointed) and "\u0591" <= pointed[idx] <= "\u05c7" and pointed[idx] not in ("\u05be", "\u05c0", "\u05c3", "\u05c6"):
+    while (
+        idx < len(pointed)
+        and "\u0591" <= pointed[idx] <= "\u05c7"
+        and pointed[idx] not in ("\u05be", "\u05c0", "\u05c3", "\u05c6")
+    ):
         marks.append(pointed[idx])
         idx += 1
     return c0, "".join(marks), pointed[idx:]

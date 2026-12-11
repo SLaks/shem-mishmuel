@@ -1377,7 +1377,9 @@ def main() -> int:
             words = [
                 w
                 for w in cleaned.split()
-                if len(w) >= 2 and w not in GENERIC_CUE_TOKENS and re.sub(r"(?<=.)[וי](?=.)", "", w) not in GENERIC_CUE_TOKENS
+                if len(w) >= 2
+                and w not in GENERIC_CUE_TOKENS
+                and re.sub(r"(?<=.)[וי](?=.)", "", w) not in GENERIC_CUE_TOKENS
             ]
             # Deduplicate preserving order
             uniq: list[str] = []
@@ -1416,7 +1418,9 @@ def main() -> int:
         refs_by_base_locus: dict[str, list[str]] = {bl: [] for bl in unique_loci}
         if unique_loci:
             loci_pairs = [(bl, bl.lower()) for bl in unique_loci]
-            non_sm_refs = sorted((r for r in existing_refs if "Shem MiShmuel" not in r), key=lambda r: (0 if " on " in r else 1, r))
+            non_sm_refs = sorted(
+                (r for r in existing_refs if "Shem MiShmuel" not in r), key=lambda r: (0 if " on " in r else 1, r)
+            )
             for r in non_sm_refs:
                 rl = r.lower()
                 for bl, bl_low in loci_pairs:
@@ -1592,7 +1596,19 @@ def main() -> int:
                         url = f"https://www.sefaria.org/{sref.strip().replace(' ', '_').replace(':', '.')}"
                         ws = cons.split()
                         new_segments.append(
-                            (sref, url, book_he, author_he, cat, stream, stream_lbl, he_txt, cons, len(ws), resolved_href)
+                            (
+                                sref,
+                                url,
+                                book_he,
+                                author_he,
+                                cat,
+                                stream,
+                                stream_lbl,
+                                he_txt,
+                                cons,
+                                len(ws),
+                                resolved_href,
+                            )
                         )
                     if sref not in existing_fts_refs:
                         existing_fts_refs.add(sref)

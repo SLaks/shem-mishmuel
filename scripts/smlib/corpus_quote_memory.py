@@ -319,9 +319,9 @@ def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list
             if all(_stem_equiv(window[k][4], stems[k]) for k in range(1, n)):
                 cs_span = window[0][1]
                 ce_span = window[-1][2]
-                while cs_span < ce_span and raw_text[cs_span] in "([\"״”’":
+                while cs_span < ce_span and raw_text[cs_span] in '(["״”’':
                     cs_span += 1
-                while ce_span > cs_span and raw_text[ce_span - 1] in ".,;:?!)]\"״“‘":
+                while ce_span > cs_span and raw_text[ce_span - 1] in '.,;:?!)]"״“‘':
                     ce_span -= 1
                 if ce_span > cs_span:
                     hits.append((cs_span, ce_span, ent["sefaria_ref"], ent.get("default_role", "proof_text")))

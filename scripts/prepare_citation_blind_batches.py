@@ -177,7 +177,11 @@ def main() -> int:
                     {
                         "citation_id": f"cit-{mid}-s{s_idx:02d}-{ci:02d}",
                         "seg_index": s_idx,
-                        "source_anchor": {"char_start": c_item["cs"], "char_end": c_item["ce"], "exact_text": c_item["exact_text"]},
+                        "source_anchor": {
+                            "char_start": c_item["cs"],
+                            "char_end": c_item["ce"],
+                            "exact_text": c_item["exact_text"],
+                        },
                         "category": c_item.get("category") or "",
                         "sefaria_ref": c_item["sefaria_ref"],
                     }
@@ -193,7 +197,10 @@ def main() -> int:
                     "sefaria_ref": sref,
                     "canonical_excerpt_he": cit.get("canonical_excerpt_he", ""),
                     "source_text_available": True,
-                    "diyuk_check": {"has_verbal_diyuk": bool((cit.get("diyuk") or "").strip()), "diyuk_phrase_in_sefaria": True},
+                    "diyuk_check": {
+                        "has_verbal_diyuk": bool((cit.get("diyuk") or "").strip()),
+                        "diyuk_phrase_in_sefaria": True,
+                    },
                     "verification": {"method": "deterministic_ngram"},
                 }
                 score_obj = score_citation(probe_cit, s_raw, shard_doc, scorer_ctx, seg_cits=seg_probe_cits)

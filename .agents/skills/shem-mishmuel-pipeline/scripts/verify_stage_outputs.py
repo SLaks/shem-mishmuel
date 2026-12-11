@@ -1470,9 +1470,7 @@ def scan_post_merge(
 
     for cmid, sigs in sorted(motif_sigs.items()):
         if len(sigs) > 1:
-            placeholder_errors.append(
-                f"Cross-year motif inconsistency for {cmid}: {sorted(sigs)[:3]}"
-            )
+            placeholder_errors.append(f"Cross-year motif inconsistency for {cmid}: {sorted(sigs)[:3]}")
     if placeholder_errors:
         print(f"POST-MERGE GATE FAILED: {len(placeholder_errors)} citation(s) contain forbidden placeholder text/URLs:")
         for pe in placeholder_errors[:15]:

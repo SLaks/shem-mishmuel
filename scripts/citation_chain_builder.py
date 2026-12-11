@@ -438,9 +438,7 @@ def _base_ref_of_commentary(sref: str) -> str:
 
 
 _CHAIN_BLOCK_DELIMS = ('עכ"ד', 'עכ"ל', 'כ"ק אבי אדמו"ר', 'אבי אדמו"ר')
-_CHAIN_GAP_CUE_RE = re.compile(
-    r"(?:^|[\s,(\[])(?:שכתב|שמפרש|בשם|דאיתא|שנאמר|שנא'|דכתיב|כתיב|כמ\"ש|בפ'|בס'|במאמר|על\s)"
-)
+_CHAIN_GAP_CUE_RE = re.compile(r"(?:^|[\s,(\[])(?:שכתב|שמפרש|בשם|דאיתא|שנאמר|שנא'|דכתיב|כתיב|כמ\"ש|בפ'|בס'|במאמר|על\s)")
 
 
 def _are_chained_outer_inner(
@@ -1253,7 +1251,9 @@ def repair_wrong_witness_citations(
         cur_ref = (cit.get("sefaria_ref") or "").strip()
         cur_sql_row = sqlite_cur.execute("SELECT category FROM segments WHERE sefaria_ref=?", (cur_ref,)).fetchone()
         cur_sql_cat = (cur_sql_row[0] if cur_sql_row else "") or cit.get("category") or ""
-        cur_canon_cat = hrr.citation_category_for_ref(cur_ref, cur_sql_cat) if cur_ref else str(cit.get("category") or "")
+        cur_canon_cat = (
+            hrr.citation_category_for_ref(cur_ref, cur_sql_cat) if cur_ref else str(cit.get("category") or "")
+        )
         seg_raw = seg_raw_by_idx.get(int(cit.get("seg_index") or 0), "")
         cur_auth_score, _ = (
             score_work_authority_for_candidate(
@@ -1426,7 +1426,11 @@ def backfill_known_distinctive_citations(
             ex = raw[cs:ce]
             # Deterministic stem-coverage gate prevents false positives from corpus quote memory
             t_stems = _stem_set_for_text(t_he)
-            ex_cw = [w for w in czm.norm_cons(czm.expand_aramaic_abbrs(ex)).split() if len(w) >= 3 and w not in czm.STOPWORDS_HE]
+            ex_cw = [
+                w
+                for w in czm.norm_cons(czm.expand_aramaic_abbrs(ex)).split()
+                if len(w) >= 3 and w not in czm.STOPWORDS_HE
+            ]
             if ex_cw and sum(1 for w in ex_cw if _word_matches_stems(w, t_stems)) / len(ex_cw) < 0.65:
                 continue
             existing_same = next(

@@ -207,7 +207,9 @@ def main() -> int:
             ch.annotate_citation(cit, segs_by_idx.get(cit["seg_index"]), maamar_id=mid, overrides=overrides)
             changed_mids.add(mid)
     if escalated_overrides:
-        print(f"WARNING: {len(escalated_overrides)} override(s) flagged escalate by citation_scorer: {escalated_overrides[:5]}")
+        print(
+            f"WARNING: {len(escalated_overrides)} override(s) flagged escalate by citation_scorer: {escalated_overrides[:5]}"
+        )
 
     # Check if confirmed_oral_by_unresolved_id updates unresolved_sources.json even if no shards matched
     oral_needs_update = False

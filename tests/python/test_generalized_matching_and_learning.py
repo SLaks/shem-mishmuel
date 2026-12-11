@@ -176,9 +176,15 @@ class TestChronologyAndQuoteMemory(unittest.TestCase):
         self.assertGreater(shulchan_t, TIER_RISHONIM)
         self.assertEqual(arukh_t, TIER_LATE_ACHARONIM)
         self.assertTrue(is_primary_classical_witness("Rashi on Shabbat 23a:2:1", "rishonim"))
-        self.assertFalse(is_primary_classical_witness("Ohr Sameach on Mishneh Torah, Divorce 11:26:1", "mishnah_tosefta"))
-        self.assertFalse(is_chronologically_eligible_upgrade("Ketubot 3b:4", "bavli", "Ohr Sameach, Divorce 1:1", "mishnah_tosefta"))
-        self.assertTrue(is_chronologically_eligible_upgrade("Ketubot 3b:4", "bavli", "Rashi on Shabbat 23a:2:1", "rishonim"))
+        self.assertFalse(
+            is_primary_classical_witness("Ohr Sameach on Mishneh Torah, Divorce 11:26:1", "mishnah_tosefta")
+        )
+        self.assertFalse(
+            is_chronologically_eligible_upgrade("Ketubot 3b:4", "bavli", "Ohr Sameach, Divorce 1:1", "mishnah_tosefta")
+        )
+        self.assertTrue(
+            is_chronologically_eligible_upgrade("Ketubot 3b:4", "bavli", "Rashi on Shabbat 23a:2:1", "rishonim")
+        )
 
         with tempfile.TemporaryDirectory() as tmp:
             db_p = Path(tmp) / "test.sqlite"
