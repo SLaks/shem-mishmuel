@@ -12,8 +12,12 @@ export interface ExcerptSpan {
   end: number;
 }
 
-/** HTML-escaping function applied to every rendered text segment. */
-export type EscapeFn = (str: string) => string;
+/** Contiguous formatted slice within a highlighted citation excerpt. */
+export interface ExcerptHighlightRun {
+  readonly text: string;
+  readonly isQuote: boolean;
+  readonly isDiyuk: boolean;
+}
 
 export interface HighlightOptions {
   /** Raw `[start, end]` tuples or `{ start, end }` objects. */
@@ -26,15 +30,13 @@ export function normalizeExcerptSpans(rawSpans: unknown, maxLen: number): Excerp
 
 export function normalizeDiyukSpan(rawSpan: unknown, maxLen: number): ExcerptSpan | null;
 
-export function highlightCitationExcerpt(
+export function buildExcerptHighlightRuns(
   rawExcerpt: string | null | undefined,
   options?: HighlightOptions | null,
-  escFn?: EscapeFn,
-): string;
+): ExcerptHighlightRun[];
 
-export function buildCenteredExcerptPreview(
+export function buildCenteredExcerptPreviewRuns(
   rawExcerpt: string | null | undefined,
   options?: HighlightOptions | null,
-  escFn?: EscapeFn,
   maxChars?: number,
-): string;
+): ExcerptHighlightRun[];

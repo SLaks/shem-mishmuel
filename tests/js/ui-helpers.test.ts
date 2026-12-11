@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
-  esc,
   EXTERNAL_REF_PREFIXES,
   formatOccasionLabel,
   formatRefUi,
@@ -12,27 +11,9 @@ import {
   isSourceTextUnavailable,
   resolveCitationParam,
   safeHttpUrl,
-  setsEqual,
   stripExtPrefix,
 } from "../../web/ui-helpers.js";
-
-describe("esc", () => {
-  it("escapes &, <, >, and double quotes (ampersand first, so no double-escaping)", () => {
-    assert.equal(esc('<a href="x">&amp;</a>'), "&lt;a href=&quot;x&quot;&gt;&amp;amp;&lt;/a&gt;");
-  });
-
-  it("coerces null/undefined to an empty string and non-strings via String()", () => {
-    assert.equal(esc(null), "");
-    assert.equal(esc(undefined), "");
-    assert.equal(esc(0), "0");
-    assert.equal(esc(false), "false");
-  });
-
-  it("leaves Hebrew, nikud, maqaf, and single quotes untouched", () => {
-    const he = "וְהִנֵּה־עַל־כֵּן ר' יהודה";
-    assert.equal(esc(he), he);
-  });
-});
+import { cssEscapeId, stripNikudStr } from "../../web/src/utils/format.ts";
 
 describe("intToGematria", () => {
   it("renders single letters with geresh and multi-letter numbers with gershayim before the last letter", () => {
@@ -148,13 +129,17 @@ describe("isSourceTextUnavailable", () => {
   });
 });
 
-describe("setsEqual", () => {
-  it("compares size and membership irrespective of insertion order", () => {
-    assert.equal(setsEqual(new Set(["a", "b"]), new Set(["b", "a"])), true);
-    assert.equal(setsEqual(new Set(), new Set()), true);
-    assert.equal(setsEqual(new Set(["a"]), new Set(["a", "b"])), false);
-    assert.equal(setsEqual(new Set(["a", "c"]), new Set(["a", "b"])), false);
-    assert.equal(setsEqual(new Set([1]), new Set(["1"])), false);
+describe("stripNikudStr / cssEscapeId", () => {
+  it("strips Hebrew nikud and cantillation while preserving maqaf", () => {
+    assert.equal(stripNikudStr("וְהִנֵּה־עַל־כֵּן"), "והנה־על־כן");
+    assert.equal(stripNikudStr(""), "");
+    assert.equal(stripNikudStr(null), "");
+    assert.equal(stripNikudStr(undefined), "");
+  });
+
+  it("escapes quotes and backslashes for attribute selectors when CSS.escape is absent", () => {
+    assert.equal(cssEscapeId('par"a\\b'), 'par\\"a\\\\b');
+    assert.equal(cssEscapeId("cit-5672-01"), "cit-5672-01");
   });
 });
 

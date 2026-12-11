@@ -1,15 +1,7 @@
 /**
- * Thin client-side renderer for precomputed quoted-phrase (`quote_spans`) and
- * verbal-diyuk (`diyuk_span`) citation excerpt highlights.
+ * Pure client-side normalizer and run partitioner for precomputed quoted-phrase
+ * (`quote_spans`) and verbal-diyuk (`diyuk_span`) citation excerpt highlights.
  */
-
-function defaultEsc(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
 
 function parseSpanPair(raw, maxLen) {
   if (!raw || !Number.isFinite(maxLen) || maxLen <= 0) return null;
@@ -61,13 +53,14 @@ export function normalizeDiyukSpan(rawSpan, maxLen) {
   return parseSpanPair(rawSpan, maxLen);
 }
 
-function renderSpansSweep(text, quoteSpans, diyukSpan, escFn) {
-  const esc = typeof escFn === "function" ? escFn : defaultEsc;
-  if (!text) return "";
+function partitionHighlightRuns(text, quoteSpans, diyukSpan) {
+  if (!text) return [];
 
   const qList = normalizeExcerptSpans(quoteSpans, text.length);
   const dSpan = normalizeDiyukSpan(diyukSpan, text.length);
-  if (!qList.length && !dSpan) return esc(text);
+  if (!qList.length && !dSpan) {
+    return [{ text, isQuote: false, isDiyuk: false }];
+  }
 
   const bounds = new Set([0, text.length]);
   for (const s of qList) {
@@ -80,55 +73,44 @@ function renderSpansSweep(text, quoteSpans, diyukSpan, escFn) {
   }
 
   const sorted = Array.from(bounds).sort((a, b) => a - b);
-  let out = "";
+  const runs = [];
   for (let i = 0; i < sorted.length - 1; i++) {
     const a = sorted[i];
     const b = sorted[i + 1];
     if (a >= b) continue;
     const mid = (a + b) / 2;
-    const inQ = qList.some((s) => mid >= s.start && mid <= s.end);
-    const inD = Boolean(dSpan && mid >= dSpan.start && mid <= dSpan.end);
-    const seg = esc(text.slice(a, b));
-    if (inQ && inD) {
-      out += `<mark class="cit-quote-mark diyuk-mark">${seg}</mark>`;
-    } else if (inQ) {
-      out += `<mark class="cit-quote-mark">${seg}</mark>`;
-    } else if (inD) {
-      out += `<mark class="diyuk-mark">${seg}</mark>`;
-    } else {
-      out += seg;
-    }
+    const isQuote = qList.some((s) => mid >= s.start && mid <= s.end);
+    const isDiyuk = Boolean(dSpan && mid >= dSpan.start && mid <= dSpan.end);
+    runs.push({ text: text.slice(a, b), isQuote, isDiyuk });
   }
-  return out;
+  return runs;
 }
 
 /**
- * Render precomputed `quoteSpans` and `diyukSpan` inside a full citation excerpt.
+ * Partition `rawExcerpt` into contiguous runs with `isQuote` and `isDiyuk` flags.
  */
-export function highlightCitationExcerpt(rawExcerpt, options = {}, escFn = defaultEsc) {
-  if (!rawExcerpt) return "";
+export function buildExcerptHighlightRuns(rawExcerpt, options = {}) {
+  if (!rawExcerpt) return [];
   const opts = options || {};
-  return renderSpansSweep(rawExcerpt, opts.quoteSpans, opts.diyukSpan, escFn);
+  return partitionHighlightRuns(rawExcerpt, opts.quoteSpans, opts.diyukSpan);
 }
 
 /**
- * Build a compact hover-preview snippet centered around the first precomputed
+ * Build centered hover-preview runs wrapped at `maxChars` around the first precomputed
  * highlight span when `rawExcerpt` exceeds `maxChars`.
  */
-export function buildCenteredExcerptPreview(
+export function buildCenteredExcerptPreviewRuns(
   rawExcerpt,
   options = {},
-  escFn = defaultEsc,
   maxChars = 200
 ) {
-  const esc = typeof escFn === "function" ? escFn : defaultEsc;
-  if (!rawExcerpt) return "";
+  if (!rawExcerpt) return [];
   const opts = options || {};
   const quoteSpans = normalizeExcerptSpans(opts.quoteSpans, rawExcerpt.length);
   const diyukSpan = normalizeDiyukSpan(opts.diyukSpan, rawExcerpt.length);
 
-  if (rawExcerpt.length <= maxChars) {
-    return renderSpansSweep(rawExcerpt, quoteSpans, diyukSpan, esc);
+  if (!Number.isFinite(maxChars) || maxChars <= 0 || rawExcerpt.length <= maxChars) {
+    return partitionHighlightRuns(rawExcerpt, quoteSpans, diyukSpan);
   }
 
   const focus = quoteSpans[0] || diyukSpan;
@@ -137,7 +119,7 @@ export function buildCenteredExcerptPreview(
     const cut = sp >= maxChars * 0.55 ? sp : maxChars;
     const slice = rawExcerpt.slice(0, cut);
     const suffix = /(?:\u2026|\.{3})$/.test(slice) ? "" : "…";
-    return `${esc(slice)}${suffix}`;
+    return [{ text: `${slice}${suffix}`, isQuote: false, isDiyuk: false }];
   }
 
   const lead = Math.min(48, Math.max(20, Math.floor((maxChars - (focus.end - focus.start)) / 2)));
@@ -166,7 +148,49 @@ export function buildCenteredExcerptPreview(
   const winQuotes = quoteSpans.map(clipSpan).filter(Boolean);
   const winDiyuk = clipSpan(diyukSpan);
 
+  const runs = partitionHighlightRuns(slice, winQuotes, winDiyuk);
   const prefix = winStart > 0 && !/^(?:\u2026|\.{3})/.test(slice) ? "…" : "";
   const suffix = winEnd < rawExcerpt.length && !/(?:\u2026|\.{3})$/.test(slice) ? "…" : "";
-  return `${prefix}${renderSpansSweep(slice, winQuotes, winDiyuk, esc)}${suffix}`;
+
+  if (prefix) {
+    const first = runs[0];
+    if (first && !first.isQuote && !first.isDiyuk) {
+      runs[0] = { text: `${prefix}${first.text}`, isQuote: false, isDiyuk: false };
+    } else {
+      runs.unshift({ text: prefix, isQuote: false, isDiyuk: false });
+    }
+  }
+  if (suffix) {
+    const last = runs[runs.length - 1];
+    if (last && !last.isQuote && !last.isDiyuk) {
+      runs[runs.length - 1] = { text: `${last.text}${suffix}`, isQuote: false, isDiyuk: false };
+    } else {
+      runs.push({ text: suffix, isQuote: false, isDiyuk: false });
+    }
+  }
+  return runs;
+}
+
+// Thin HTML adapters retained solely for the untracked `demos.html` Rollup entry (`web/demos/makor-renderer.js`);
+// deliberately omitted from `citation-highlight.d.ts` so strict TS production code and tests use structured runs.
+function defaultHtmlEsc(str) {
+  return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function runsToHtml(runs, escFn) {
+  const esc = typeof escFn === "function" ? escFn : defaultHtmlEsc;
+  return runs.map((r) => {
+    const s = esc(r.text);
+    if (r.isQuote && r.isDiyuk) return `<mark class="cit-quote-mark diyuk-mark">${s}</mark>`;
+    if (r.isQuote) return `<mark class="cit-quote-mark">${s}</mark>`;
+    return r.isDiyuk ? `<mark class="diyuk-mark">${s}</mark>` : s;
+  }).join("");
+}
+
+export function highlightCitationExcerpt(rawExcerpt, options = {}, escFn = defaultHtmlEsc) {
+  return runsToHtml(buildExcerptHighlightRuns(rawExcerpt, options), escFn);
+}
+
+export function buildCenteredExcerptPreview(rawExcerpt, options = {}, escFn = defaultHtmlEsc, maxChars = 200) {
+  return runsToHtml(buildCenteredExcerptPreviewRuns(rawExcerpt, options, maxChars), escFn);
 }

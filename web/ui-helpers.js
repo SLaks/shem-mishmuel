@@ -1,8 +1,6 @@
 /**
- * Pure, zero-DOM UI helpers shared by `app.js`.
- *
- * Everything here is deterministic and free of module state so it can be
- * unit-tested directly under Node.js (`tests/js/ui-helpers.test.ts`).
+ * Pure, zero-DOM UI helpers shared by the web frontend and Node unit tests
+ * (`tests/js/ui-helpers.test.ts`).
  */
 
 export const EXTERNAL_REF_PREFIXES = [
@@ -23,15 +21,6 @@ export const EXTERNAL_REF_PREFIXES = [
 export const HEB_NIGHT_MAP = {
   "א": 1, "ב": 2, "ג": 3, "ד": 4, "ה": 5, "ו": 6, "ז": 7, "ח": 8,
 };
-
-/** HTML-escape text for safe interpolation into element content and quoted attributes. */
-export function esc(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
 
 const GEMATRIA_VALUES = [
   [400, "ת"], [300, "ש"], [200, "ר"], [100, "ק"],
@@ -99,15 +88,6 @@ export function isSourceTextUnavailable(cit) {
       cit.verification?.status === "unconfirmed_marked_circle" ||
       !(cit.canonical_excerpt_he || "").trim()
   );
-}
-
-/** Shallow set equality (same size and membership). */
-export function setsEqual(a, b) {
-  if (a.size !== b.size) return false;
-  for (const item of a) {
-    if (!b.has(item)) return false;
-  }
-  return true;
 }
 
 /** Attach 1-based footnote numbers (`_num`) to a maamar's citations in document order. */

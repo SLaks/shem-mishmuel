@@ -1,11 +1,10 @@
 /**
- * Type declarations for `ui-helpers.js` (pure, zero-DOM helpers used by `app.js`).
+ * Type declarations for `ui-helpers.js` (pure, zero-DOM helpers shared by the web frontend).
  */
 
 export const EXTERNAL_REF_PREFIXES: readonly string[];
 export const HEB_NIGHT_MAP: Readonly<Record<string, number>>;
 
-export function esc(str: unknown): string;
 export function intToGematria(n: unknown): string;
 export function safeHttpUrl(url: unknown): string;
 export function stripExtPrefix(sref: string | null | undefined): string | null;
@@ -19,7 +18,6 @@ export interface CitationAvailabilityFields {
 }
 
 export function isSourceTextUnavailable(cit: CitationAvailabilityFields | null | undefined): boolean;
-export function setsEqual(a: ReadonlySet<unknown>, b: ReadonlySet<unknown>): boolean;
 
 export type Numbered<T> = T & { _num: number };
 
