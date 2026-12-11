@@ -667,6 +667,9 @@ def resolve_hebrew_ref(sefaria_ref: str, fallback_he: str = "", allow_book_fallb
 
     ext_prov, ext_body = strip_external_ref_prefix(sref)
     if ext_prov is not None:
+        fb_clean = DOUBLE_SPACE_RE.sub(" ", (fallback_he or "").strip())
+        if fb_clean and not ASCII_ALPHA_RE.search(fb_clean):
+            return fb_clean
         if not ext_body or ASCII_ALPHA_RE.search(ext_body):
             raise ValueError(f"Invalid {ext_prov} ref '{sref}'")
         return DOUBLE_SPACE_RE.sub(" ", ext_body)

@@ -130,6 +130,13 @@ class TestHebrewRefResolver(unittest.TestCase):
         self.assertEqual(hrr.resolve_hebrew_ref("Shabbat 21b"), "שבת כ״א ע״ב")
         self.assertEqual(hrr.resolve_hebrew_ref("Zohar 2:85a"), "זוהר הקדוש ח״ב, דף פ״ה ע״א")
         self.assertEqual(hrr.resolve_hebrew_ref("External:אבני נזר, או״ח סי׳ א׳"), "אבני נזר, או״ח סי׳ א׳")
+        self.assertEqual(
+            hrr.resolve_hebrew_ref(
+                "JewishBooks:אבודרהם/סדר תפילות הפסח [bcad88]#39",
+                "אבודרהם, סדר תפילות הפסח",
+            ),
+            "אבודרהם, סדר תפילות הפסח",
+        )
 
         with self.assertRaises(ValueError):
             hrr.resolve_hebrew_ref("")
