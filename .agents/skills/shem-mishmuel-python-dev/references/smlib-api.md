@@ -6,7 +6,7 @@ All modules live under `scripts/smlib/` and use Python stdlib only. Add `scripts
 Single source of truth for Hebrew diacritic/punctuation sanitization:
 - `DIACRITICS_RE`: Regex matching Hebrew cantillation and nikud marks (`\u0591-\u05BD`, `\u05BF`, `\u05C1-\u05C2`, `\u05C4-\u05C5`, `\u05C7`), explicitly **excluding** *maqaf* (`U+05BE`), *paseq* (`U+05C0`), *sof pasuq* (`U+05C3`), and *nun hafukha* (`U+05C6`). Never use `[\u0591-\u05C7]`.
 - `PUNCT_SEP_RE`, `HEBREW_LETTER_RE`, `LEGACY_NIKUD_RE`, `HTML_TAG_RE`
-- `strip_diacritics(s: str | None) -> str`
+- `strip_diacritics(s: str | None, *, strip_nun_hafukha: bool = False) -> str`
 - `norm_search_consonants(s: str | None) -> str` (turns punctuation/maqaf/paseq/sof-pasuq into spaces, strips diacritics, collapses whitespace)
 - `has_diacritics(s: str | None) -> bool`
 - `clean_html(s: str | None) -> str`
@@ -18,6 +18,9 @@ Crash-safe, fast-serialized JSON, SQLite lifecycle, and Windows lock-tolerant fi
 - `atomic_write_text(path, content, *, encoding="utf-8", retries=8) -> Path`: writes temp sibling in destination directory, flushes, swaps via `atomic_replace_file`, cleans temp on error.
 - `atomic_write_json(path, obj, *, ensure_ascii=False, indent=2, sort_keys=False, trailing_newline=False, retries=8, pre_serialized=None) -> Path`: uses `orjson` fast compact dumps when `indent is None` and `ensure_ascii=False` (stdlib `json` fallback), serializing in memory before touching disk.
 - `fast_loads(raw: str | bytes) -> Any`: parses JSON via `orjson` when installed, falling back cleanly to stdlib `json.loads`.
+- `safe_slug(text: str, max_len: int = 80) -> str` and `hashed_slug(text: str, *, max_len: int = 80, empty_prefix: str = "") -> str`: canonical filename sluggers (preserving deterministic SHA-1 cache-key suffixes when `hashed_slug` is used).
+- `file_lock(path, *, timeout_s=30.0, stale_after_s=120.0)`: cross-platform advisory lockfile context manager for shared JSON stores.
+- `get_sqlite_corpus_epoch(db_or_conn) -> int` and `bump_sqlite_corpus_epoch(conn) -> int`: monotonic SQLite `corpus_meta` epoch counter shared by SQLite mutators and downstream epoch-keyed caches.
 - `open_sqlite(path, *, timeout=30.0, busy_timeout_ms=5000, readonly=False) -> Generator[sqlite3.Connection, None, None]`: context manager that configures `PRAGMA busy_timeout`, supports read-only URI opens (`?mode=ro`), and always closes connections in `finally` (unlike `with sqlite3.connect(...)`, which only commits/rolls back).
 
 ## `smlib.logging_utils`
@@ -33,7 +36,7 @@ Resilient HTTP client (`httpx.Client` connection pooling in production, auto-fal
 - `HostRateLimiter(rate_per_sec=2.0, burst=4, per_host=None, clock=time.monotonic, sleep=time.sleep)`: thread-safe `.acquire(url_or_host)`.
 - `parse_retry_after(value, *, now=None) -> float | None`
 - `http_request(url, *, method="GET", headers=None, data=None, parse="json", timeout=20.0, max_retries=3, allow_statuses=(), rate_limiter=None, opener=None, ...) -> HttpResult`
-- `http_get_json(...)`, `http_post_json(url, payload, ...)`, `http_get_bytes(...)`.
+- `http_get_json(...)`, `http_post_json(url, payload, ...)`, `http_get_json_data(...)`, `http_post_json_data(...)`, `http_get_status_json(...)`, `http_post_status_json(...)`, `http_get_bytes(...)`.
 - Never write negative caches when `res.transient` is True (`res.ok` False and `not res.definitive_failure`).
 
 ## `smlib.sefaria_client`
@@ -63,8 +66,8 @@ Non-`assert` verification gates (enforced even under `python -O`):
 
 ## `smlib.corpus_commit`
 - `commit_corpus_files(shard_writes, index_writes, manifest_write, *, pre_checks=(), ensure_ascii=False, indent=2, sort_keys=False, trailing_newline=False, stage="corpus_commit", log_path=None) -> dict`
-- `rebuild_sources_index(shard_docs, *, generated_at=None, schema_version="2.0.0") -> dict`
-- `rebuild_and_commit_corpus_indexes(shard_writes, shard_docs, manifest_path, manifest_doc, *, sources_path, audits_doc=None, audits_path=None, graph_builder=None, graph_path=None, extra_index_writes=(), pre_checks=(), verify_citation_audits=False, ...) -> dict`
+- `rebuild_sources_index(shard_docs, *, match_book_fn=None, resolve_he_ref_fn=None, is_curated_composite_fn=None) -> dict`
+- `rebuild_and_commit_corpus_indexes(*, data_dir, shard_docs, changed_shard_writes=(), audits_doc=None, extra_meta_by_cid=None, pre_checks=(), local_db_indexed_segments=None, verify_citation_audits=True, stage="corpus_index_commit", log_path=None, prebuilt_toc_doc=None, topics_doc=None, themes_doc=None, extra_index_writes=(), build_graph_fn=None, manifest_overrides=None, sqlite_path=None) -> dict` (supports both delta commits and full-range assembly commits, refreshing `corpus_quote_memory.json` and `collective_motif_registry.json` cleanly).
 
 ---
 
@@ -99,7 +102,7 @@ Non-`assert` verification gates (enforced even under `python -O`):
 ## `smlib/hebrew_norm.py` (Unified Hebrew/Aramaic Search & Acronym Normalization)
 
 - Loaded from shared lexicon `web/matching-lexicon.json`: `load_matching_lexicon()`, `STOPWORDS_HE`, `STOPWORDS_SKEL`, `ARAMAIC_STOPWORDS_SKEL`, `FINAL_LETTER_TRANS`.
-- `norm_quotes(text)`, `fold_final_letters(text)`, `expand_piotrkow_contractions(text)`, `expand_search_abbreviations(text, *, include_aramaic=True)`.
+- `norm_quotes(text)`, `expand_divine_name(text, *, include_elokim=True)`, `fold_final_letters(text)`, `expand_piotrkow_contractions(text)`, `expand_search_abbreviations(text, *, include_aramaic=True)`.
 - `norm_search_text(text, *, expand_abbr=False, normalize_divine=True, fold_finals=False)`: maqaf-safe consonantal normalization unifying Divine-Name spellings and collapsing punctuation to spaces.
 - `skeleton_vav_yod(text)`, `strip_proclitics(word, *, max_strip=2, min_stem_len=3)`, `is_valid_proclitic_prefix(prefix)`, `canonical_prefix_free_stem(token, *, min_core_len=2)`, `strip_proclitic_prefix(token, known_stems, *, allow_leading_he_drop=True)`, `matches_with_proclitics(token, stems)`, `point_proclitic_prefix(prefix, pointed_stem)`, `deduplicate_proclitic_aliases(aliases, *, known_roots=(), min_core_len=2)`, `core_hebrew_stem(word, *, fold_finals=False)`, `aramaic_stem_norm(word)`, `aramaic_skeleton(text)`, `stem_hebrew_word(word, *, aramaic=False, skeleton=True, fold_finals=False)`, `tokenize_hebrew(...)`.
 - `parse_hebrew_gematria(tok, *, max_val=1000)`, `int_to_hebrew_gematria(n)`, `center_excerpt(raw_he, query_text, *, max_len=560, anchor_char_pos=None)`.
@@ -138,7 +141,7 @@ Non-`assert` verification gates (enforced even under `python -O`):
 - `AdaptiveLearningStore.load(path=None)` / `.save()`: atomic JSON persistence with corruption recovery, per-run idempotency (`has_applied_run`, `mark_run_applied`), hysteresis promotion/auto-demotion (`record_observation`, `get_active_set`, `get_active_payloads`), immutable human overrides (`pin`, `revoke`), channel precision/drift tracking (`record_channel_metric`, `detect_channel_drift`, `summary_report`), and `record_core_citation_feedback(run_id, outcomes, ...)`.
 - `record_typo_run_feedback(...)`: records Stage 1 + Stage 2 typo/nikud outcomes strictly post-Canary while skipping `is_canary` / `tid.startswith("canary")` decoys and respecting `protected_geresh`.
 - `sync_contextual_overrides_to_learning(overrides_path, shards_dir, store, ...)`: extracts surrounding contexts from `local_db/nikud_contextual_overrides.json`, cross-checks corpus-wide bigram agreement + consonant invariance, and auto-promotes recurring patterns into `nikud.learned_bigram_overrides`.
-- **Unit-test isolation**: Always pass an explicit temp `learning_path` or `use_learning=False` in offline tests; production write hooks run only when operating on real repo data after `enforce_canary_gate` passes.
+- `make_core_pair_key(anchor_text, sefaria_ref)`, `make_witness_upgrade_key(old_ref, new_ref)`, `resolve_learning_path(run_dir, learning_path=None, use_learning=True, *, repo_root=None)`: canonical key builders and shared run-dir isolation helper (temp directories outside `repo_root` return `None`).
 
 ---
 

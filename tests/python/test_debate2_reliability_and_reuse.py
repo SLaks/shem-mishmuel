@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -306,7 +307,10 @@ class TestAtomicCommitNikudAndParallelIsolation(unittest.TestCase):
                 ],
             }
 
-            with self.assertRaises(GateError):
+            with (
+                mock.patch.dict(os.environ, {"SM_ISSUES_LOG_PATH": str(root_p / "pipeline_issues.jsonl")}),
+                self.assertRaises(GateError),
+            ):
                 rebuild_and_commit_corpus_indexes(
                     data_dir=data_dir,
                     shard_docs={"m1": shard_doc},
@@ -315,9 +319,11 @@ class TestAtomicCommitNikudAndParallelIsolation(unittest.TestCase):
                     pre_checks=[lambda: ["synthetic precheck error"]],
                     prebuilt_toc_doc=toc_doc,
                     sqlite_path=db_p,
+                    log_path=root_p / "pipeline_issues.jsonl",
                 )
             self.assertFalse(shard_path.exists())
             self.assertFalse((data_dir / "manifest.json").exists())
+            self.assertTrue((root_p / "pipeline_issues.jsonl").exists())
 
             def _fake_graph(
                 sdocs: dict[str, dict[str, Any]], db_path: Path, out_path: Path | None = None
@@ -336,6 +342,7 @@ class TestAtomicCommitNikudAndParallelIsolation(unittest.TestCase):
                 manifest_overrides={"dataset_stage": "pilot_sections"},
                 sqlite_path=db_p,
                 local_db_indexed_segments=2,
+                log_path=root_p / "pipeline_issues.jsonl",
             )
             self.assertTrue(shard_path.exists())
             self.assertTrue((data_dir / "toc.json").exists())

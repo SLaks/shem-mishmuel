@@ -41,7 +41,7 @@ import fetch_tanach_and_refs as ftr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 from smlib import net as smnet  # noqa: E402
 from smlib.catalog import STREAM_LABELS_HE, classify_stream  # noqa: E402
-from smlib.io import atomic_write_json, atomic_write_text, open_sqlite  # noqa: E402
+from smlib.io import atomic_write_json, atomic_write_text, bump_sqlite_corpus_epoch, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
 
@@ -479,8 +479,12 @@ def index_export_phase(*, skip_links: bool = False) -> dict[str, Any]:
                         cat_hint=cat_hint,
                     )
                 if idx % 20 == 0:
+                    if segs_added:
+                        bump_sqlite_corpus_epoch(con)
                     con.commit()
                     print(f"  [export index] {idx}/{len(work_files)} works processed (+{segs_added} segs)", flush=True)
+            if segs_added:
+                bump_sqlite_corpus_epoch(con)
             con.commit()
 
         # Reclassify all segments using updated works_registry
@@ -495,6 +499,7 @@ def index_export_phase(*, skip_links: bool = False) -> dict[str, Any]:
             con.executemany(
                 "UPDATE segments SET intellectual_stream = ?, stream_label_he = ? WHERE sefaria_ref = ?", reclass
             )
+            bump_sqlite_corpus_epoch(con)
             con.commit()
 
         # Topic graph & topic_refs from misc/

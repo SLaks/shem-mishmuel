@@ -22,7 +22,7 @@ import citation_highlighter as ch  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import select_and_prepare_vague_blind as spvb  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
-from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore, resolve_learning_path  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.blind import enforce_canary_gate, gate, load_verdicts_deterministic  # noqa: E402
 from smlib.catalog import (  # noqa: E402
@@ -53,6 +53,7 @@ MANIFEST_PATH = DATA_DIR / "manifest.json"
 LOCAL_DB = ROOT / "local_db"
 SQLITE_PATH = LOCAL_DB / "sefaria.sqlite"
 INVENTORY_PATH = LOCAL_DB / "vague_refs_inventory.json"
+_ORIG_DEFAULT_LEARNING_PATH = DEFAULT_LEARNING_PATH
 AUTHORED_PATH = LOCAL_DB / "vague_authored" / "vauthored_consolidated.json"
 BLIND_KEY_PATH = LOCAL_DB / "vague_blind_key.json"
 VERDICTS_DIR = LOCAL_DB / "vague_blind_verdicts"
@@ -1045,17 +1046,23 @@ def main() -> int:
         verify_citation_audits=True,
         stage="merge_vague_citations",
     )
-    vstore = AdaptiveLearningStore.load(DEFAULT_LEARNING_PATH)
-    record_vague_run_feedback(
-        vstore,
-        run_dir.name,
-        inv_by_id,
-        authored_by_id,
-        blind_meta,
-        real_bid_by_vid,
-        verdicts,
+    eff_lp = (
+        DEFAULT_LEARNING_PATH
+        if DEFAULT_LEARNING_PATH != _ORIG_DEFAULT_LEARNING_PATH
+        else resolve_learning_path(run_dir)
     )
-    vstore.save()
+    if eff_lp is not None:
+        vstore = AdaptiveLearningStore.load(eff_lp)
+        record_vague_run_feedback(
+            vstore,
+            run_dir.name,
+            inv_by_id,
+            authored_by_id,
+            blind_meta,
+            real_bid_by_vid,
+            verdicts,
+        )
+        vstore.save()
     cnts = commit_summary["counts"]
     print("Merged vague citations successfully:", counts)
     print(

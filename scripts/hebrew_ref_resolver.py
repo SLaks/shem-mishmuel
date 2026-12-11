@@ -342,82 +342,82 @@ def _load_local_cache(force: bool = False) -> None:
             _SORTED_PREFIX_HE_KEYS = ()
             _CACHE_LOADED = False
 
-    skips = SkipCounter("hebrew_ref_resolver_cache", logger=LOG)
-    stats: dict[str, Any] = {"sqlite_rows": 0, "index_files": 0, "text_files": 0, "link_files": 0}
+        skips = SkipCounter("hebrew_ref_resolver_cache", logger=LOG)
+        stats: dict[str, Any] = {"sqlite_rows": 0, "index_files": 0, "text_files": 0, "link_files": 0}
 
-    if DB_PATH.exists():
-        stats["sqlite_rows"] = _load_sqlite_he_refs()
+        if DB_PATH.exists():
+            stats["sqlite_rows"] = _load_sqlite_he_refs()
 
-    if RAW_DIR.exists():
-        # Index JSON trees (both root index_*.json and vague_sources/indexes/*.json)
-        idx_files = sorted(RAW_DIR.glob("index_*.json")) + sorted(
-            (RAW_DIR / "vague_sources" / "indexes").glob("*.json")
-        )
-        stats["index_files"] = len(idx_files)
-        for jf in idx_files:
-            ok, data = _read_cache_json(jf, skips)
-            if not ok:
-                continue
-            if isinstance(data, dict) and "schema" in data:
-                _walk_schema_node(data["schema"])
-
-        # Text JSON payloads (corpus/*.json + vague_sources/texts/*.json)
-        txt_files = sorted((RAW_DIR / "corpus").glob("*.json")) + sorted(
-            (RAW_DIR / "vague_sources" / "texts").glob("*.json")
-        )
-        stats["text_files"] = len(txt_files)
-        for tf in txt_files:
-            ok, data = _read_cache_json(tf, skips)
-            if not ok:
-                continue
-            if not isinstance(data, dict):
-                skips.add("text_payload_not_object", example=str(tf))
-                continue
-            for ek, hk in (("ref", "heRef"), ("sectionRef", "heSectionRef"), ("indexTitle", "heTitle")):
-                ev = (data.get(ek) or "").strip()
-                hv = _strip_html(data.get(hk) or "")
-                if ev and hv and not ASCII_ALPHA_RE.search(hv):
-                    if ek == "indexTitle":
-                        _PREFIX_HE_MAP.setdefault(ev, hv)
-                    else:
-                        _EXACT_HE_REFS.setdefault(ev, hv)
-
-        # Link & cocitation JSON payloads (`sourceHeRef` / `heRef` / `collectiveTitle.he`)
-        link_files = sorted(RAW_DIR.glob("shem_mishmuel_*_links.json")) + sorted(
-            (RAW_DIR / "cocitations").glob("*.json")
-        )
-        stats["link_files"] = len(link_files)
-        for lf in link_files:
-            ok, raw = _read_cache_json(lf, skips)
-            if not ok:
-                continue
-            if isinstance(raw, list):
-                items = raw
-            elif isinstance(raw, dict):
-                items = raw.get("links", [])
-            else:
-                skips.add("link_payload_unexpected_shape", example=str(lf))
-                items = []
-            for lk in items:
-                if not isinstance(lk, dict):
+        if RAW_DIR.exists():
+            # Index JSON trees (both root index_*.json and vague_sources/indexes/*.json)
+            idx_files = sorted(RAW_DIR.glob("index_*.json")) + sorted(
+                (RAW_DIR / "vague_sources" / "indexes").glob("*.json")
+            )
+            stats["index_files"] = len(idx_files)
+            for jf in idx_files:
+                ok, data = _read_cache_json(jf, skips)
+                if not ok:
                     continue
-                ev = (lk.get("sourceRef") or lk.get("ref") or "").strip()
-                hv = _strip_html(lk.get("sourceHeRef") or lk.get("heRef") or "")
-                if ev and hv and not ASCII_ALPHA_RE.search(hv):
-                    _EXACT_HE_REFS.setdefault(ev, hv)
-                ct = lk.get("collectiveTitle")
-                if isinstance(ct, dict) and ct.get("en") and ct.get("he") and not ASCII_ALPHA_RE.search(ct["he"]):
-                    _PREFIX_HE_MAP.setdefault(ct["en"].strip(), _strip_html(ct["he"]))
+                if isinstance(data, dict) and "schema" in data:
+                    _walk_schema_node(data["schema"])
 
-    stats["skipped"] = skips.total
-    stats["skipped_by_reason"] = dict(skips.counts)
-    CACHE_LOAD_STATS.clear()
-    CACHE_LOAD_STATS.update(stats)
-    if skips:
-        skips.log_summary()
-        skips.flush(stage=ISSUE_STAGE, code="cache_files_skipped", log_path=ISSUES_LOG_PATH)
-    _SORTED_PREFIX_HE_KEYS = tuple(sorted(_PREFIX_HE_MAP.keys(), key=len, reverse=True))
-    _CACHE_LOADED = True
+            # Text JSON payloads (corpus/*.json + vague_sources/texts/*.json)
+            txt_files = sorted((RAW_DIR / "corpus").glob("*.json")) + sorted(
+                (RAW_DIR / "vague_sources" / "texts").glob("*.json")
+            )
+            stats["text_files"] = len(txt_files)
+            for tf in txt_files:
+                ok, data = _read_cache_json(tf, skips)
+                if not ok:
+                    continue
+                if not isinstance(data, dict):
+                    skips.add("text_payload_not_object", example=str(tf))
+                    continue
+                for ek, hk in (("ref", "heRef"), ("sectionRef", "heSectionRef"), ("indexTitle", "heTitle")):
+                    ev = (data.get(ek) or "").strip()
+                    hv = _strip_html(data.get(hk) or "")
+                    if ev and hv and not ASCII_ALPHA_RE.search(hv):
+                        if ek == "indexTitle":
+                            _PREFIX_HE_MAP.setdefault(ev, hv)
+                        else:
+                            _EXACT_HE_REFS.setdefault(ev, hv)
+
+            # Link & cocitation JSON payloads (`sourceHeRef` / `heRef` / `collectiveTitle.he`)
+            link_files = sorted(RAW_DIR.glob("shem_mishmuel_*_links.json")) + sorted(
+                (RAW_DIR / "cocitations").glob("*.json")
+            )
+            stats["link_files"] = len(link_files)
+            for lf in link_files:
+                ok, raw = _read_cache_json(lf, skips)
+                if not ok:
+                    continue
+                if isinstance(raw, list):
+                    items = raw
+                elif isinstance(raw, dict):
+                    items = raw.get("links", [])
+                else:
+                    skips.add("link_payload_unexpected_shape", example=str(lf))
+                    items = []
+                for lk in items:
+                    if not isinstance(lk, dict):
+                        continue
+                    ev = (lk.get("sourceRef") or lk.get("ref") or "").strip()
+                    hv = _strip_html(lk.get("sourceHeRef") or lk.get("heRef") or "")
+                    if ev and hv and not ASCII_ALPHA_RE.search(hv):
+                        _EXACT_HE_REFS.setdefault(ev, hv)
+                    ct = lk.get("collectiveTitle")
+                    if isinstance(ct, dict) and ct.get("en") and ct.get("he") and not ASCII_ALPHA_RE.search(ct["he"]):
+                        _PREFIX_HE_MAP.setdefault(ct["en"].strip(), _strip_html(ct["he"]))
+
+        stats["skipped"] = skips.total
+        stats["skipped_by_reason"] = dict(skips.counts)
+        CACHE_LOAD_STATS.clear()
+        CACHE_LOAD_STATS.update(stats)
+        if skips:
+            skips.log_summary()
+            skips.flush(stage=ISSUE_STAGE, code="cache_files_skipped", log_path=ISSUES_LOG_PATH)
+        _SORTED_PREFIX_HE_KEYS = tuple(sorted(_PREFIX_HE_MAP.keys(), key=len, reverse=True))
+        _CACHE_LOADED = True
 
 
 def _normalize_hebrew_ref(raw_he: str, sefaria_ref: str = "") -> str:

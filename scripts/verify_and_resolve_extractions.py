@@ -573,7 +573,9 @@ def run_resolve_refs(
             anc_k = czm.norm_cons(str(u_meta.get("anchor_text") or ""))
             if anc_k:
                 upgrades_by_old_anchor[(old_r, anc_k)] = new_r
-            upgrades_by_old.setdefault(old_r, new_r)
+                upgrades_by_old_anchor[(old_r, anc_k[:120])] = new_r
+            else:
+                upgrades_by_old.setdefault(old_r, new_r)
     skips = SkipCounter("resolve_refs", logger=log)
 
     hrr._load_local_cache(force=True)
@@ -606,7 +608,9 @@ def run_resolve_refs(
             up_ref = ""
             if norm_ex_key and (req_sref, norm_ex_key) in upgrades_by_old_anchor:
                 up_ref = upgrades_by_old_anchor[(req_sref, norm_ex_key)]
-            elif req_sref in upgrades_by_old and not upgrades_by_old_anchor:
+            elif norm_ex_key and (req_sref, norm_ex_key[:120]) in upgrades_by_old_anchor:
+                up_ref = upgrades_by_old_anchor[(req_sref, norm_ex_key[:120])]
+            elif req_sref in upgrades_by_old:
                 up_ref = upgrades_by_old[req_sref]
             elif norm_ex_key and f"{req_sref}|{norm_ex_key}" in raw_witness_upgrades:
                 up_meta = raw_witness_upgrades[f"{req_sref}|{norm_ex_key}"]

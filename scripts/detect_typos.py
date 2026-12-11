@@ -1380,6 +1380,7 @@ def _extract_sm_bigrams_from_sqlite(con: sqlite3.Connection) -> Counter[str]:
 
 
 CLASSICAL_VOCAB_CACHE_PATH = ROOT / "local_db" / "classical_vocab_stats.json"
+_DEFAULT_SQLITE_PATH = SQLITE_PATH
 
 
 def _build_or_load_vocab_stats(
@@ -1389,7 +1390,7 @@ def _build_or_load_vocab_stats(
     sqlite_path: Path = SQLITE_PATH,
 ) -> tuple[Counter[str], Counter[str], Counter[str]]:
     """Build or load cached word-frequency + 68-volume bigram tables from SQLite."""
-    use_global_classical = sqlite_path.resolve() == SQLITE_PATH.resolve()
+    use_global_classical = sqlite_path.resolve() == _DEFAULT_SQLITE_PATH.resolve()
     cur_epoch = get_sqlite_corpus_epoch(sqlite_path) if sqlite_path.exists() else 0
     cur_seg_cnt = 0
     if sqlite_path.exists():

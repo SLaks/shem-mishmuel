@@ -556,9 +556,10 @@ def rebuild_and_commit_corpus_indexes(
         if "out_path" in g_params:
             g_kwargs["out_path"] = None
         graph_doc = build_graph_fn(shard_docs, **g_kwargs)
-        if "out_path" in g_params:
+        if graph_doc is not None and "out_path" in g_params:
             index_writes.append((graph_path, graph_doc))
-        eps["beit_midrash_graph"] = "data/indexes/graph.json"
+        if graph_doc is not None or graph_path.exists():
+            eps["beit_midrash_graph"] = "data/indexes/graph.json"
     elif graph_path.exists():
         eps["beit_midrash_graph"] = "data/indexes/graph.json"
 

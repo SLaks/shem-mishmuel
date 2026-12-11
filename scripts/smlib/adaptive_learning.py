@@ -60,6 +60,11 @@ def make_witness_upgrade_key(old_ref: str, new_ref: str) -> str:
     return f"{str(old_ref or '').strip()}=>{str(new_ref or '').strip()}"
 
 
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_LEARNING_PATH = ROOT / "local_db" / "pipeline_learning.json"
+SCHEMA_VERSION = "1.0.0"
+
+
 def resolve_learning_path(
     run_dir: Path | None,
     learning_path: Path | None = None,
@@ -76,15 +81,15 @@ def resolve_learning_path(
     if run_dir is not None:
         try:
             if Path(run_dir).resolve().is_relative_to(root.resolve()):
-                return DEFAULT_LEARNING_PATH
+                return (
+                    (Path(repo_root) / "local_db" / "pipeline_learning.json")
+                    if repo_root is not None
+                    else DEFAULT_LEARNING_PATH
+                )
         except OSError:
             pass
     return None
 
-
-ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_LEARNING_PATH = ROOT / "local_db" / "pipeline_learning.json"
-SCHEMA_VERSION = "1.0.0"
 
 log = get_logger("smlib.adaptive_learning")
 
@@ -277,7 +282,7 @@ class AdaptiveLearningStore:
                     example=anchor[:120],
                 )
                 stems = [w for w in anchor.split() if len(w) >= 3][:5]
-                if len(stems) >= 3:
+                if len(stems) >= 3 and any("\u05d0" <= ch <= "\u05ea" for ch in anchor):
                     self.record_observation(
                         "core_citation",
                         "learned_quote_witnesses",

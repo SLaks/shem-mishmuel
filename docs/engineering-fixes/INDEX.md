@@ -142,6 +142,9 @@ Every topic document follows a uniform two-tier structure:
 - **[41 — Full-Coverage Zero-DOM UI Unit Tests, Router/Bottom-Sheet Race Fixes & `ui-helpers.js` Extraction](./41-full-coverage-ui-unit-tests-and-race-fixes.md)**  
   Grows `tests/js/` to 168 tests across 7 suites covering every zero-DOM UI module (router under both `URLPattern` and RegExp matchers plus History/Navigation API runtimes, study store, bottom sheet with `mock.timers`, and pure helpers extracted from `app.js` into `web/ui-helpers.js`). Fixes a post-`destroy()` `onDismiss`, a stale snap-back timer wiping a new drag, re-grab during a committed dismiss, synchronous router handler throws and unhandled `popstate` rejections, an `intToGematria` infinite loop on fractions, an occasion-label Hebrew leak, and CRLF double-spacing in mistake prompts.
 
+- **[42 — Codebase Reliability, Scalability, Epoch-Keyed Caching & Reuse Hardening](./42-codebase-reliability-scalability-and-reuse-hardening.md)**  
+  Resolves silent correctness, blind-gate, stale-cache, O(N * M)/O(C^2) scalability, memory, and code-duplication findings across the Python pipeline: adds `corpus_epoch` cache invalidation across all `8` SQLite mutators + IDF/vocab/embedding caches, unifies `assemble_and_merge.py` onto atomic `smlib.corpus_commit` with content-gated shard writes and preserved `topic_id`s, isolates Stage 1/Stage 2 parallel verdicts and `intra_sm` self-loops, harmonizes `core_citation` keys onto `=>`, shrinks `validate_data.py` peak RAM, removes duplicate local helpers onto `scripts/smlib/` backed by AST codebase guards and [tests/python/test_debate2_reliability_and_reuse.py](../../tests/python/test_debate2_reliability_and_reuse.py), and adds `.agents/skills/shem-mishmuel-python-review`.
+
 ---
 
 ## How to Maintain This Directory

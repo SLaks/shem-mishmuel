@@ -45,7 +45,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 from smlib.blind import gate  # noqa: E402
 from smlib.citation_matcher import calibrated_dense_min_score  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, strip_diacritics  # noqa: E402
-from smlib.io import get_sqlite_corpus_epoch, open_sqlite  # noqa: E402
+from smlib.io import bump_sqlite_corpus_epoch, get_sqlite_corpus_epoch, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.work_matcher import canonical_work_key  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
@@ -1447,6 +1447,7 @@ def ensure_clean_fts_maqaf(con: sqlite3.Connection) -> int:
         updates.append((s, rid))
     con.executemany("UPDATE segments SET he_consonants=? WHERE rowid=?", updates)
     con.execute("INSERT INTO segments_fts(segments_fts) VALUES('rebuild')")
+    bump_sqlite_corpus_epoch(con)
     con.commit()
     return len(updates)
 
