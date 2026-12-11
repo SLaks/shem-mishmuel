@@ -89,8 +89,7 @@ SUPPORTED_SCHEMA_TYPES = frozenset({"object", "array", "string", "integer", "num
 _REF_META_KEYS = frozenset({"$ref", "description", "title"})
 
 
-def strip_nikud(text: str) -> str:
-    return strip_diacritics(text)
+strip_nikud = strip_diacritics
 
 
 def _validate_excerpt_spans(
@@ -1260,6 +1259,8 @@ def main(argv: list[str] | None = None) -> int:
                             f"maamar({mid}).nikud",
                             f"Vocalization ratio {shard_pointed_tokens}/{shard_voc_tokens} ({shard_pointed_tokens / shard_voc_tokens:.2%}) < 97.0%",
                         )
+                    # Replace full shard dict with lightweight metadata needed by downstream index/graph checks.
+                    maamarim_by_id[mid] = {"maamar_id": mid, "year": maamar.get("year") or {}}
 
     # Validate chronological_years and special_occasions_index foreign keys
     for cy in toc.get("chronological_years", []):

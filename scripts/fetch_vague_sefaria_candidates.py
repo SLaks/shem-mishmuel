@@ -25,6 +25,7 @@ import sys
 import urllib.parse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import functools
 from pathlib import Path
 from typing import Any
 
@@ -52,7 +53,7 @@ from smlib.hebrew_text import (  # noqa: E402
     norm_search_consonants,
     strip_diacritics,
 )
-from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.watchdog import ProgressWatchdog  # noqa: E402
 
@@ -460,33 +461,24 @@ def safe_name(s: str) -> str:
     return f"{slug}_{h}"
 
 
-def http_get_json(url: str, retries: int = 2, timeout: int = 25) -> Any:
-    res = smnet.http_get_json(url, headers=HEADERS, max_retries=retries, timeout=timeout, rate_limiter=RATE_LIMITER)
-    if not res.ok:
-        raise RuntimeError(f"GET {url} failed: status={res.status} err={res.error}")
-    return res.data
-
-
-def http_post_json(url: str, payload: dict[str, Any], timeout: int = 25) -> Any:
-    res = smnet.http_post_json(
-        url,
-        payload,
-        headers=HEADERS,
-        max_retries=1,
-        timeout=timeout,
-        rate_limiter=RATE_LIMITER,
-    )
-    if not res.ok:
-        raise RuntimeError(f"POST {url} failed: status={res.status} err={res.error}")
-    return res.data
+http_get_json = functools.partial(
+    smnet.http_get_json_data,
+    headers=HEADERS,
+    rate_limiter=RATE_LIMITER,
+)
+http_post_json = functools.partial(
+    smnet.http_post_json_data,
+    headers=HEADERS,
+    retries=1,
+    rate_limiter=RATE_LIMITER,
+)
 
 
 def clean_he(text: str) -> str:
     return _sm_clean_he(text)
 
 
-def strip_nikud(s: str) -> str:
-    return strip_diacritics(s)
+strip_nikud = strip_diacritics
 
 
 ABBR_NORM = {
@@ -1421,13 +1413,29 @@ def main() -> int:
         )
         refs_by_base_locus: dict[str, list[str]] = {bl: [] for bl in unique_loci}
         if unique_loci:
-            loci_pairs = [(bl, bl.lower()) for bl in unique_loci]
+            loci_by_token: dict[str, list[tuple[str, str]]] = defaultdict(list)
+            always_check_loci: list[tuple[str, str]] = []
+            for bl in unique_loci:
+                bl_low = bl.lower()
+                toks = re.findall(r"[a-z\u05d0-\u05ea]{3,}", bl_low)
+                if toks:
+                    anchor = max(toks, key=len)
+                    loci_by_token[anchor].append((bl, bl_low))
+                else:
+                    always_check_loci.append((bl, bl_low))
+            tok_keys = set(loci_by_token.keys())
             non_sm_refs = sorted(
                 (r for r in existing_refs if "Shem MiShmuel" not in r), key=lambda r: (0 if " on " in r else 1, r)
             )
             for r in non_sm_refs:
                 rl = r.lower()
-                for bl, bl_low in loci_pairs:
+                matched_toks = tok_keys & set(re.findall(r"[a-z\u05d0-\u05ea]{3,}", rl))
+                if matched_toks:
+                    for tk in matched_toks:
+                        for bl, bl_low in loci_by_token[tk]:
+                            if len(refs_by_base_locus[bl]) < 250 and bl_low in rl:
+                                refs_by_base_locus[bl].append(r)
+                for bl, bl_low in always_check_loci:
                     if len(refs_by_base_locus[bl]) < 250 and bl_low in rl:
                         refs_by_base_locus[bl].append(r)
 
@@ -1635,27 +1643,30 @@ def main() -> int:
             cur.execute("INSERT OR REPLACE INTO seg_he_refs VALUES (?, ?)", (k89, combined_href))
             ws89 = combined_cons.split()
             sh89 = " ".join("_".join(ws89[i : i + 4]) for i in range(max(0, len(ws89) - 3)))
-            if k89 not in existing_refs:
-                existing_refs.add(k89)
-                cur.execute(
-                    "INSERT OR IGNORE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                    (
-                        k89,
-                        combined_url,
-                        "שער הפסוקים",
-                        'רבי חיים ויטאל (מהרח"ו משם האריז"ל)',
-                        "zohar_kabbalah",
-                        "kabbalah_rishonim",
-                        "זוהר וקבלה",
-                        combined_he,
-                        combined_cons,
-                        len(ws89),
-                        combined_href,
-                    ),
-                )
-            if k89 not in existing_fts_refs:
-                existing_fts_refs.add(k89)
-                cur.execute("INSERT INTO segments_fts VALUES (?,?,?)", (k89, combined_cons, sh89))
+        k89_inserted = False
+        if k89 not in existing_refs:
+            existing_refs.add(k89)
+            k89_inserted = True
+            cur.execute(
+                "INSERT OR IGNORE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                (
+                    k89,
+                    combined_url,
+                    "שער הפסוקים",
+                    'רבי חיים ויטאל (מהרח"ו משם האריז"ל)',
+                    "zohar_kabbalah",
+                    "kabbalah_rishonim",
+                    "זוהר וקבלה",
+                    combined_he,
+                    combined_cons,
+                    len(ws89),
+                    combined_href,
+                ),
+            )
+        if k89 not in existing_fts_refs:
+            existing_fts_refs.add(k89)
+            k89_inserted = True
+            cur.execute("INSERT INTO segments_fts VALUES (?,?,?)", (k89, combined_cons, sh89))
 
         if new_segments:
             cur.executemany(
@@ -1666,6 +1677,8 @@ def main() -> int:
             cur.executemany("INSERT INTO segments_fts VALUES (?,?,?)", new_fts)
         if new_he_refs:
             cur.executemany("INSERT OR IGNORE INTO seg_he_refs VALUES (?,?)", new_he_refs)
+        if k89_inserted or new_segments or new_fts:
+            bump_sqlite_corpus_epoch(conn)
         conn.commit()
     print(
         f"   Added {len(new_segments)} new segments, {len(new_fts)} FTS rows, and {len(new_he_refs)} he_refs to sefaria.sqlite (cand_pool={len(cand_pool):,})."

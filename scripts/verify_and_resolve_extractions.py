@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 from contextlib import ExitStack, contextmanager
+import functools
 import json
 import re
 import sqlite3
@@ -530,12 +531,7 @@ def run_check_extract(run_dir: str | Path | None = None) -> int:
     return 0
 
 
-def _effective_learning_path(
-    run_dir: Path | None,
-    learning_path: Path | None = None,
-    use_learning: bool = True,
-) -> Path | None:
-    return resolve_learning_path(run_dir, learning_path=learning_path, use_learning=use_learning, repo_root=ROOT)
+_effective_learning_path = functools.partial(resolve_learning_path, repo_root=ROOT)
 
 
 def run_resolve_refs(

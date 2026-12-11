@@ -40,6 +40,10 @@ __all__ = [
     "http_request",
     "http_get_json",
     "http_post_json",
+    "http_get_json_data",
+    "http_post_json_data",
+    "http_get_status_json",
+    "http_post_status_json",
     "http_get_bytes",
 ]
 
@@ -345,6 +349,110 @@ def http_post_json(
         opener=opener,
         **kwargs,
     )
+
+
+def http_get_json_data(
+    url: str,
+    retries: int = 3,
+    timeout: float = 25.0,
+    *,
+    headers: dict[str, str] | None = None,
+    rate_limiter: HostRateLimiter | None = None,
+    opener: Callable[..., Any] | None = None,
+) -> Any:
+    """GET `url`, raising `RuntimeError` on failure and returning parsed JSON directly."""
+    res = http_get_json(
+        url,
+        headers=headers,
+        max_retries=retries,
+        timeout=float(timeout),
+        rate_limiter=rate_limiter,
+        opener=opener,
+    )
+    if not res.ok:
+        raise RuntimeError(f"Failed GET {url}: status={res.status} err={res.error}")
+    return res.data
+
+
+def http_post_json_data(
+    url: str,
+    payload: Any,
+    timeout: float = 25.0,
+    *,
+    retries: int = 2,
+    headers: dict[str, str] | None = None,
+    rate_limiter: HostRateLimiter | None = None,
+    opener: Callable[..., Any] | None = None,
+) -> Any:
+    """POST `payload` as JSON, raising `RuntimeError` on failure and returning parsed JSON."""
+    res = http_post_json(
+        url,
+        payload,
+        headers=headers,
+        max_retries=retries,
+        timeout=float(timeout),
+        rate_limiter=rate_limiter,
+        opener=opener,
+    )
+    if not res.ok:
+        raise RuntimeError(f"Failed POST {url}: status={res.status} err={res.error}")
+    return res.data
+
+
+def http_get_status_json(
+    url: str,
+    retries: int = 3,
+    timeout: float = 30.0,
+    *,
+    headers: dict[str, str] | None = None,
+    rate_limiter: HostRateLimiter | None = None,
+    opener: Callable[..., Any] | None = None,
+    not_found_statuses: Collection[int] = (400, 404, 410),
+    sefaria_error_as_404: bool = True,
+) -> tuple[int, Any]:
+    """GET `url` and return `(status, data)`, returning `(status, {'error': ...})` for 4xx/handled statuses."""
+    res = http_get_json(
+        url,
+        headers=headers,
+        timeout=float(timeout),
+        max_retries=max(0, retries),
+        rate_limiter=rate_limiter,
+        opener=opener,
+    )
+    if not res.ok:
+        if not not_found_statuses or res.status in not_found_statuses:
+            err_body = res.data if isinstance(res.data, dict) else {"error": res.error or f"HTTP {res.status}"}
+            return res.status, err_body
+        raise RuntimeError(f"HTTP GET failed after {retries} attempts for {url}: {res.error}")
+    data = res.data
+    if sefaria_error_as_404 and isinstance(data, dict) and data.get("error"):
+        return 404, data
+    return (res.status or 200), data
+
+
+def http_post_status_json(
+    url: str,
+    payload: Any,
+    timeout: float = 22.0,
+    *,
+    headers: dict[str, str] | None = None,
+    rate_limiter: HostRateLimiter | None = None,
+    opener: Callable[..., Any] | None = None,
+    max_retries: int = 3,
+) -> tuple[int, Any]:
+    """POST `payload` as JSON and return `(status, data)` (`status=0, data=None` on transient failure)."""
+    res = http_post_json(
+        url,
+        payload,
+        headers=headers,
+        timeout=float(timeout),
+        max_retries=max_retries,
+        rate_limiter=rate_limiter,
+        opener=opener,
+    )
+    if res.ok:
+        return int(res.status), res.data
+    return (0 if res.transient else (int(res.status) or 0)), None
 
 
 def http_get_bytes(

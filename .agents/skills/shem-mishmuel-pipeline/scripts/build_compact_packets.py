@@ -40,7 +40,7 @@ from smlib.batching import pack_batches  # noqa: E402
 from smlib.catalog import CHASSIDIC_MAHARAL_CATALOG, YEAR_MAP, era_for_year  # noqa: E402
 from smlib.hebrew_norm import STOPWORDS_HE, expand_divine_name, int_to_hebrew_gematria  # noqa: E402
 from smlib.hebrew_text import clean_html, norm_search_consonants  # noqa: E402
-from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, open_sqlite, safe_slug  # noqa: E402
 from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
 from smlib.watchdog import ProgressWatchdog  # noqa: E402
 
@@ -341,6 +341,8 @@ def ensure_sqlite_updated() -> None:
                 )
         if new_edges:
             conn.executemany("INSERT OR IGNORE INTO cocitations VALUES (?,?,?)", new_edges)
+        if new_segs or new_edges:
+            bump_sqlite_corpus_epoch(conn)
         conn.commit()
     skips.log_summary()
     ftr.index_cached_tanach()
@@ -358,10 +360,6 @@ def asymmetric_quote_overlap(anchor_text: str, target_he: str) -> float:
     from smlib.citation_matcher import asymmetric_word_overlap
 
     return asymmetric_word_overlap(anchor_text, target_he)
-
-
-def safe_slug(s: str) -> str:
-    return re.sub(r"[^a-z0-9_]+", "_", s.lower()).strip("_")
 
 
 def _compact_json_bytes(obj: Any) -> int:

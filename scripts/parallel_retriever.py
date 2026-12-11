@@ -285,8 +285,7 @@ STOPWORDS = czm.STOPWORDS_HE | {
 }
 
 
-def strip_nikud(text: str) -> str:
-    return strip_diacritics(text or "")
+strip_nikud = strip_diacritics
 
 
 def _trim_at_word_boundary(text: str, max_chars: int) -> str:

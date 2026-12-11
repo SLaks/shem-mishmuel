@@ -67,8 +67,7 @@ PINNED_REFS: dict[str, str] = {
 }
 
 
-def strip_nikud(text: str) -> str:
-    return strip_diacritics(text or "")
+strip_nikud = strip_diacritics
 
 
 def clean_he(text: str) -> str:

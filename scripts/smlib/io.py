@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Generator
 from contextlib import contextmanager
+import hashlib
 import json
 import os
 import sqlite3
@@ -31,6 +32,7 @@ __all__ = [
     "fast_loads",
     "file_lock",
     "safe_slug",
+    "hashed_slug",
     "open_sqlite",
     "get_sqlite_corpus_epoch",
     "bump_sqlite_corpus_epoch",
@@ -43,6 +45,17 @@ def safe_slug(text: str, max_len: int = 80) -> str:
     if max_len > 0 and len(slug) > max_len:
         slug = slug[:max_len].rstrip("_.-")
     return slug or "item"
+
+
+def hashed_slug(text: str, *, max_len: int = 80, empty_prefix: str = "") -> str:
+    """Convert `text` into a case-preserving slug with a short SHA-1 suffix for cache stability."""
+    h = hashlib.sha1((text or "").encode("utf-8")).hexdigest()[:8]
+    stem = re.sub(r"[^A-Za-z0-9_.-]+", "_", text or "").strip("_")
+    if max_len > 0:
+        stem = stem[:max_len]
+    if not stem and empty_prefix:
+        return f"{empty_prefix}_{h}"
+    return f"{stem}_{h}"
 
 
 @contextmanager

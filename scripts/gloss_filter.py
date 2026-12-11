@@ -62,9 +62,7 @@ QUOTE_CHARS: tuple[str, ...] = ('"', "'", "״", "׳")
 GERSHAYIM_CHARS: tuple[str, ...] = ('"', "״")
 
 
-def strip_nikud(text: str) -> str:
-    """Legacy name: thin wrapper over `smlib.hebrew_text.strip_diacritics` (keeps maqaf)."""
-    return ht.strip_diacritics(text)
+strip_nikud = ht.strip_diacritics
 
 
 def _norm_words(text: str) -> list[str]:

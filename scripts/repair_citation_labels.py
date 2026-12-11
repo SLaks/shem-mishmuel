@@ -39,7 +39,7 @@ from smlib.blind import gate  # noqa: E402
 from smlib.catalog import SECTION_META_BY_ID  # noqa: E402
 from smlib.corpus_commit import commit_corpus_files, rebuild_sources_index  # noqa: E402
 from smlib.hebrew_text import norm_search_consonants  # noqa: E402
-from smlib.io import open_sqlite  # noqa: E402
+from smlib.io import bump_sqlite_corpus_epoch, open_sqlite  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -159,6 +159,7 @@ def migrate_and_clean_sqlite() -> int:
                 seg_updates,
             )
         cur.executemany("INSERT OR REPLACE INTO seg_he_refs (sefaria_ref, he_ref) VALUES (?,?)", shr_upserts)
+        bump_sqlite_corpus_epoch(conn)
         conn.commit()
 
         bad_sqlite = cur.execute("SELECT COUNT(*) FROM segments WHERE he_ref = '' OR book_he = ''").fetchone()[0]

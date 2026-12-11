@@ -31,6 +31,7 @@ import threading
 import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import functools
 from pathlib import Path
 from typing import Any
 
@@ -55,8 +56,11 @@ from smlib.hebrew_text import (  # noqa: E402
     clean_he as _sm_clean_he,
     norm_search_consonants,
 )
-from smlib.io import atomic_write_json, atomic_write_text, open_sqlite  # noqa: E402
+from smlib.io import atomic_write_json, atomic_write_text, bump_sqlite_corpus_epoch, open_sqlite  # noqa: E402
+from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.sefaria_client import verify_title_match  # noqa: E402
+
+log = get_logger("expand_parallel_corpus")
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
@@ -222,17 +226,13 @@ def is_curated_cocite_target(target_ref: str, category: str) -> bool:
     return False
 
 
-def http_get_json(url: str, retries: int = 2, timeout: int = 25) -> tuple[int, Any]:
-    res = smnet.http_get_json(
-        url,
-        headers=HEADERS,
-        timeout=float(timeout),
-        max_retries=max(0, retries),
-        rate_limiter=RATE_LIMITER,
-    )
-    if res.ok:
-        return (res.status or 200), res.data
-    return res.status, {"error": res.error or f"HTTP {res.status}"}
+http_get_json = functools.partial(
+    smnet.http_get_status_json,
+    headers=HEADERS,
+    rate_limiter=RATE_LIMITER,
+    not_found_statuses=(),
+    sefaria_error_as_404=False,
+)
 
 
 def verify_sefaria_title_match(requested_ref: str, data: dict[str, Any]) -> bool:
@@ -453,8 +453,8 @@ def fetch_liturgy_and_rescue_phase(dry_run: bool = False) -> None:
                 ):
                     ok_dir += 1
                     continue
-            except Exception:
-                pass
+            except (OSError, ValueError) as exc:
+                log.debug("Ignoring unreadable direct ref cache %s (%s)", cfile, exc)
         resolved_ref, st, data, extras = ftr.resolve_sefaria_ref_with_rescue(sref)
         if st == 200 and ftr.verify_fetched_ref_matches_requested(sref, data):
             atomic_write_json(
@@ -718,6 +718,7 @@ def _index_all_with_con(con: sqlite3.Connection) -> None:
         if bad_rowids:
             con.executemany("DELETE FROM segments_fts WHERE rowid = ?", bad_rowids)
         con.execute("DROP TABLE IF EXISTS _polluted_refs")
+        bump_sqlite_corpus_epoch(con)
         con.commit()
         safe_print(f"[cleanup] Removed {len(p_refs)} polluted Gemara-fallback rows under Chiddushei Ag* refs.")
 
@@ -752,7 +753,8 @@ def _index_all_with_con(con: sqlite3.Connection) -> None:
         for cf in sorted(COCITE_DIR.glob("*.json")):
             try:
                 rows = json.loads(cf.read_text(encoding="utf-8"))
-            except Exception:
+            except (OSError, ValueError) as exc:
+                log.debug("Skipping unreadable cocitation file %s (%s)", cf, exc)
                 continue
             if not isinstance(rows, list):
                 continue
@@ -778,6 +780,8 @@ def _index_all_with_con(con: sqlite3.Connection) -> None:
                         book_he_hint=item.get("book_he", ""),
                         cat_hint=cat,
                     )
+    if reclass_updates or cocite_inserted or cocite_segs_added:
+        bump_sqlite_corpus_epoch(con)
     con.commit()
     safe_print(
         f"[cocitations index] Processed {cocite_inserted} link pairs; added {cocite_segs_added} new target segments."
@@ -791,7 +795,8 @@ def _index_all_with_con(con: sqlite3.Connection) -> None:
                 continue
             try:
                 d = json.loads(pf.read_text(encoding="utf-8"))
-            except Exception:
+            except (OSError, ValueError) as exc:
+                log.debug("Skipping unreadable parallel_works file %s (%s)", pf, exc)
                 continue
             if not isinstance(d, dict) or d.get("error"):
                 continue
@@ -804,6 +809,8 @@ def _index_all_with_con(con: sqlite3.Connection) -> None:
                 pw_segs_added += upsert_segment_row(
                     con, existing_seg_refs, existing_fts_refs, sref, txt, he_ref=href, book_he_hint=base_he
                 )
+    if pw_segs_added:
+        bump_sqlite_corpus_epoch(con)
     con.commit()
     safe_print(f"[parallel_works index] Added {pw_segs_added} new segments.")
 
@@ -910,6 +917,8 @@ def _index_all_with_con(con: sqlite3.Connection) -> None:
                     )
                     existing_sm_fts.add(unit_ref)
 
+    if sm_added:
+        bump_sqlite_corpus_epoch(con)
     con.commit()
     ext_coc_stats = bec.build_all(con)
     safe_print(

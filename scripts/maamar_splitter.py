@@ -43,7 +43,7 @@ from smlib.blind import gate, load_verdicts_deterministic  # noqa: E402
 from smlib.catalog import CANONICAL_YEAR_HE, YEAR_MAP, era_for_year, section_title_he  # noqa: E402
 from smlib.hebrew_norm import norm_quotes as _sm_norm_quotes  # noqa: E402
 from smlib.hebrew_text import clean_html  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json, safe_slug  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 
 _YEAR_MAP_SORTED: list[tuple[str, int]] = sorted(YEAR_MAP.items(), key=lambda kv: len(kv[0]), reverse=True)
@@ -82,10 +82,6 @@ FRESH_TOPIC_OPEN_RE = re.compile(
 
 def strip_html(s: str) -> str:
     return clean_html(s)
-
-
-def safe_slug(s: str) -> str:
-    return re.sub(r"[^a-z0-9_]+", "_", s.lower()).strip("_")
 
 
 def extract_bold_prefix(html_seg: str) -> str:

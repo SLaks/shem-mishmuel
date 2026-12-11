@@ -21,6 +21,7 @@ import re
 import sys
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import functools
 from pathlib import Path
 from typing import Any
 
@@ -33,7 +34,7 @@ import nikud_aligner as na  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import expand_parallel_corpus as epc  # noqa: E402
 from smlib import hebrew_text as ht, net as smnet  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json, safe_slug  # noqa: E402
 from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
 
 log = get_logger("ingest_range")
@@ -72,8 +73,7 @@ def strip_html(s: str) -> str:
     return ht.clean_html(s)
 
 
-def strip_nikud(s: str) -> str:
-    return ht.strip_diacritics(s)
+strip_nikud = ht.strip_diacritics
 
 
 def enforce_exact_consonants(raw: str, pointed: str) -> str:
@@ -95,17 +95,12 @@ def enforce_exact_consonants(raw: str, pointed: str) -> str:
     return res if strip_nikud(res) == raw_base else raw
 
 
-def http_get_json(url: str, retries: int = 3) -> Any:
-    res = smnet.http_get_json(
-        url,
-        headers={"User-Agent": "ShemMiShmuelStudyEdition/1.0"},
-        timeout=30.0,
-        max_retries=max(0, retries - 1),
-        rate_limiter=RATE_LIMITER,
-    )
-    if not res.ok:
-        raise RuntimeError(f"HTTP GET failed (status={res.status}) for {url}: {res.error}")
-    return res.data
+http_get_json = functools.partial(
+    smnet.http_get_json_data,
+    headers={"User-Agent": "ShemMiShmuelStudyEdition/1.0"},
+    timeout=30.0,
+    rate_limiter=RATE_LIMITER,
+)
 
 
 _OVERRIDES_CACHE: dict[str, dict[str, str]] = {}
@@ -160,10 +155,6 @@ def vocalize_segment(seg_raw: str, retries: int = 3) -> tuple[str, bool]:
             if attempt + 1 < retries:
                 continue
     return (seg_raw, False)
-
-
-def safe_slug(s: str) -> str:
-    return re.sub(r"[^a-z0-9_]+", "_", s.lower()).strip("_")
 
 
 def ingest_node(target: dict[str, Any]) -> dict[str, int]:

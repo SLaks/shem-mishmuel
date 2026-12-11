@@ -296,7 +296,8 @@ class SourceLicenseResolver:
                 continue
             try:
                 obj = json.loads(p.read_text(encoding="utf-8"))
-            except Exception:
+            except (OSError, ValueError) as exc:
+                log.debug("Skipping unreadable Sefaria cache %s (%s)", p, exc)
                 continue
             if not isinstance(obj, dict):
                 continue
@@ -376,7 +377,8 @@ class SourceLicenseResolver:
             for df in sorted(DICTA_DIR.glob("*.json")):
                 try:
                     doc = json.loads(df.read_text(encoding="utf-8"))
-                except Exception:
+                except (OSError, ValueError) as exc:
+                    log.debug("Skipping unreadable Dicta file %s (%s)", df, exc)
                     continue
                 t = str(doc.get("title") or "").strip()
                 if t and doc.get("url"):
@@ -409,7 +411,8 @@ class SourceLicenseResolver:
             for of in sorted(OTZARIA_DIR.glob("*.json")):
                 try:
                     doc = json.loads(of.read_text(encoding="utf-8"))
-                except Exception:
+                except (OSError, ValueError) as exc:
+                    log.debug("Skipping unreadable Otzaria file %s (%s)", of, exc)
                     continue
                 t = str(doc.get("title") or "").strip()
                 if t:

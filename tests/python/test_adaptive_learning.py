@@ -33,6 +33,7 @@ import temporal_selfref_resolver as tsr  # noqa: E402
 from smlib.adaptive_learning import (  # noqa: E402
     PIPELINE_POLICIES,
     AdaptiveLearningStore,
+    make_core_pair_key,
     record_typo_run_feedback,
 )
 from smlib.blind import GateError  # noqa: E402
@@ -641,7 +642,10 @@ class TestRemainingSixPipelinesSelfHealing(unittest.TestCase):
                 anchor_by_obj_id={"cit-m1-01": norm_ex},
             )
             self.assertEqual(core_res["recorded"], 4)
-            self.assertIn(f"{norm_ex}|Genesis 99:9", store.get_active_set("core_citation", "rejected_citation_pairs"))
+            self.assertIn(
+                make_core_pair_key(norm_ex, "Genesis 99:9"),
+                store.get_active_set("core_citation", "rejected_citation_pairs"),
+            )
             self.assertIn("m1|BadPar 3:3", store.get_active_set("parallel", "rejected_pairs"))
             self.assertNotIn("Canary 2:2", store.doc["pipelines"]["core_citation"]["rejected_citation_refs"])
 

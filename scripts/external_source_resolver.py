@@ -43,6 +43,7 @@ import zipfile
 import zlib
 from collections import Counter
 from datetime import datetime, timezone
+import functools
 from pathlib import Path
 from typing import Any
 
@@ -67,7 +68,7 @@ from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.blind import gate  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
 from smlib.hebrew_text import clean_he  # noqa: E402,F401  (re-exported as `esr.clean_he`)
-from smlib.io import atomic_write_json, atomic_write_text, open_sqlite  # noqa: E402
+from smlib.io import atomic_write_json, atomic_write_text, bump_sqlite_corpus_epoch, hashed_slug, open_sqlite  # noqa: E402
 from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
 from smlib.watchdog import ProgressWatchdog  # noqa: E402
 
@@ -310,10 +311,7 @@ JEWISHBOOKS_TITLE_HINTS: dict[str, list[str]] = {
 }
 
 
-def safe_slug(s: str) -> str:
-    h = hashlib.sha1(s.encode("utf-8")).hexdigest()[:8]
-    stem = re.sub(r"[^A-Za-z0-9_.-]+", "_", s).strip("_")[:64]
-    return f"{stem}_{h}" if stem else f"item_{h}"
+safe_slug = functools.partial(hashed_slug, max_len=64, empty_prefix="item")
 
 
 def _legacy_status(res: net.HttpResult) -> int:
@@ -420,28 +418,12 @@ def _download_dicta_zip_text(
     return status, raw_bytes.decode("utf-8-sig", errors="replace")[:4_000_000]
 
 
-def http_post_json(
-    url: str,
-    payload: dict[str, Any],
-    timeout: int = 22,
-    *,
-    opener: Any = None,
-    max_retries: int | None = None,
-) -> tuple[int, Any]:
-    """POST `payload` as JSON; returns `(status, data)` with the same contract as `http_get_json_or_text`."""
-    res = net.http_post_json(
-        url,
-        payload,
-        headers=dict(HEADERS),
-        timeout=float(timeout),
-        max_retries=HTTP_MAX_RETRIES if max_retries is None else max_retries,
-        rate_limiter=RATE_LIMITER,
-        opener=opener,
-    )
-    if res.ok:
-        return int(res.status), res.data
-    log.debug("POST failed (%s, transient=%s): %s", res.error, res.transient, url)
-    return _legacy_status(res), None
+http_post_json = functools.partial(
+    net.http_post_status_json,
+    headers=dict(HEADERS),
+    rate_limiter=RATE_LIMITER,
+    max_retries=HTTP_MAX_RETRIES,
+)
 
 
 def _read_json_cache(path: Path, reason: str) -> Any:
@@ -2358,6 +2340,8 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
                 "INSERT INTO external_segments_fts (ext_ref, work_he, he_consonants, shingles_4gram) VALUES (?,?,?,?)",
                 rows_fts,
             )
+        if rows_seg or rows_fts or stale_refs_to_delete:
+            bump_sqlite_corpus_epoch(conn)
         conn.commit()
         total_ext = conn.execute("SELECT COUNT(*) FROM external_segments").fetchone()[0]
     fp_path.parent.mkdir(parents=True, exist_ok=True)

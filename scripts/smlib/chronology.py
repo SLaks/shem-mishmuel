@@ -28,7 +28,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import hebrew_ref_resolver as hrr  # noqa: E402
-from smlib.io import open_sqlite  # noqa: E402
+from smlib.io import bump_sqlite_corpus_epoch, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
 
@@ -373,6 +373,8 @@ def migrate_sqlite_chronology(db_path: Path = DEFAULT_SQLITE_PATH, *, batch_size
                     updates[start : start + batch_size],
                 )
             conn.execute("CREATE INDEX IF NOT EXISTS idx_segments_chronology_tier ON segments(chronology_tier)")
+            if updates:
+                bump_sqlite_corpus_epoch(conn)
             conn.commit()
         except sqlite3.Error:
             conn.rollback()

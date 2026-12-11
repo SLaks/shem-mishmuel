@@ -73,7 +73,11 @@ from smlib.hebrew_text import (  # noqa: E402
     norm_search_consonants,
     strip_diacritics,
 )
-from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.io import (  # noqa: E402
+    atomic_write_json,
+    get_sqlite_corpus_epoch,
+    open_sqlite,
+)
 from smlib.logging_utils import get_logger, record_pipeline_issue  # noqa: E402
 from smlib.net import HostRateLimiter, http_get_json, http_post_json  # noqa: E402
 
@@ -157,8 +161,8 @@ def resolve_typo_candidates_path(run_dir: Path) -> Path:
                 cands = doc["candidates"]
                 if not cands or (isinstance(cands[0], dict) and "tid" in cands[0]):
                     return legacy
-        except Exception:
-            pass
+        except (OSError, ValueError) as exc:
+            log.debug("Could not inspect legacy typo candidates %s (%s)", legacy, exc)
     return p
 
 
@@ -1062,8 +1066,8 @@ def download_berel_model(model_id: str = DEFAULT_CONFIG.berel_model_id) -> int:
             cfg_p = Path(hf_hub_download(model_id, cfg_name, local_files_only=True))
             if cfg_name == "error_detection_config.json":
                 print("error_detection_config.json:", cfg_p.read_text(encoding="utf-8").strip())
-        except Exception:
-            pass
+        except (OSError, ValueError) as exc:
+            log.debug("Could not inspect cached HF config %s for %s (%s)", cfg_name, model_id, exc)
     return 0
 
 
@@ -1375,6 +1379,9 @@ def _extract_sm_bigrams_from_sqlite(con: sqlite3.Connection) -> Counter[str]:
     return bigrams
 
 
+CLASSICAL_VOCAB_CACHE_PATH = ROOT / "local_db" / "classical_vocab_stats.json"
+
+
 def _build_or_load_vocab_stats(
     run_dir: Path,
     shards: list[tuple[Path, dict[str, Any]]],
@@ -1382,31 +1389,52 @@ def _build_or_load_vocab_stats(
     sqlite_path: Path = SQLITE_PATH,
 ) -> tuple[Counter[str], Counter[str], Counter[str]]:
     """Build or load cached word-frequency + 68-volume bigram tables from SQLite."""
+    use_global_classical = sqlite_path.resolve() == SQLITE_PATH.resolve()
+    cur_epoch = get_sqlite_corpus_epoch(sqlite_path) if sqlite_path.exists() else 0
+    cur_seg_cnt = 0
+    if sqlite_path.exists():
+        with open_sqlite(sqlite_path, readonly=True) as con_meta:
+            row_m = con_meta.execute("SELECT COUNT(*) FROM segments").fetchone()
+            cur_seg_cnt = int(row_m[0]) if row_m else 0
+
     existing_p = resolve_typo_vocab_path(run_dir)
     if existing_p.exists():
         data = json.loads(existing_p.read_text(encoding="utf-8"))
-        sm_bg_raw = data.get("sm_bigrams")
-        if isinstance(sm_bg_raw, dict):
-            return (
-                Counter(data.get("sm_counts", {})),
-                Counter(data.get("classical_counts", {})),
-                Counter(sm_bg_raw),
-            )
-        sm_bg: Counter[str] = Counter()
-        if sqlite_path.exists():
-            with open_sqlite(sqlite_path, readonly=True) as con:
-                sm_bg = Counter({k: c for k, c in _extract_sm_bigrams_from_sqlite(con).items() if c >= 3})
-        return Counter(data.get("sm_counts", {})), Counter(data.get("classical_counts", {})), sm_bg
+        cached_epoch = data.get("corpus_epoch")
+        epoch_ok = (cached_epoch is None and not use_global_classical) or (
+            cached_epoch == cur_epoch and int(data.get("segments_count", cur_seg_cnt)) == cur_seg_cnt
+        )
+        if epoch_ok:
+            sm_bg_raw = data.get("sm_bigrams")
+            if isinstance(sm_bg_raw, dict):
+                return (
+                    Counter(data.get("sm_counts", {})),
+                    Counter(data.get("classical_counts", {})),
+                    Counter(sm_bg_raw),
+                )
+            sm_bg: Counter[str] = Counter()
+            if sqlite_path.exists():
+                with open_sqlite(sqlite_path, readonly=True) as con:
+                    sm_bg = Counter({k: c for k, c in _extract_sm_bigrams_from_sqlite(con).items() if c >= 3})
+            return Counter(data.get("sm_counts", {})), Counter(data.get("classical_counts", {})), sm_bg
 
     cache_p = run_dir / "typo_vocab_stats.json"
     sm_counts: Counter[str] = Counter()
     sm_bigrams_full: Counter[str] = Counter()
-    classical_counts: Counter[str] = Counter()
-    shard_words_set: set[str] = set()
-    for _sp, doc in shards:
-        for seg in doc.get("segments", []):
-            for w in re.findall(r"[\u05D0-\u05EA]+", seg.get("source_raw", "")):
-                shard_words_set.add(w)
+    compact_classical: dict[str, int] = {}
+
+    if use_global_classical and CLASSICAL_VOCAB_CACHE_PATH.exists():
+        try:
+            gc_doc = json.loads(CLASSICAL_VOCAB_CACHE_PATH.read_text(encoding="utf-8"))
+            if (
+                isinstance(gc_doc, dict)
+                and int(gc_doc.get("schema_version", 0)) == 1
+                and int(gc_doc.get("corpus_epoch", -1)) == cur_epoch
+                and int(gc_doc.get("segments_count", -1)) == cur_seg_cnt
+            ):
+                compact_classical = {str(k): int(v) for k, v in (gc_doc.get("classical_counts") or {}).items()}
+        except (OSError, json.JSONDecodeError, ValueError):
+            compact_classical = {}
 
     with open_sqlite(sqlite_path, readonly=True) as con:
         cur = con.cursor()
@@ -1417,17 +1445,32 @@ def _build_or_load_vocab_stats(
                 if i + 1 < len(words):
                     sm_bigrams_full[f"{w} {words[i + 1]}"] += 1
 
-        print("[Vocab] Counting classical Hebrew words across 715K SQLite segments...", flush=True)
-        for (txt,) in cur.execute("SELECT he_consonants FROM segments"):
-            for w in re.findall(r"[\u05D0-\u05EA]+", txt or ""):
-                classical_counts[w] += 1
+        if not compact_classical:
+            classical_counts: Counter[str] = Counter()
+            print("[Vocab] Counting classical Hebrew words across SQLite segments...", flush=True)
+            for (txt,) in cur.execute("SELECT he_consonants FROM segments"):
+                for w in re.findall(r"[\u05D0-\u05EA]+", txt or ""):
+                    classical_counts[w] += 1
+            # Store all c >= 2 globally without leaking run-specific shard_words_set into the shared cache
+            compact_classical = {w: c for w, c in classical_counts.items() if c >= 2}
+            if use_global_classical:
+                atomic_write_json(
+                    CLASSICAL_VOCAB_CACHE_PATH,
+                    {
+                        "schema_version": 1,
+                        "corpus_epoch": cur_epoch,
+                        "segments_count": cur_seg_cnt,
+                        "classical_counts": compact_classical,
+                    },
+                    indent=None,
+                )
 
-    # Compact cache: keep all SM words, all shard words, classical >= 3, and SM bigrams >= 3
-    compact_classical = {w: c for w, c in classical_counts.items() if c >= 3 or w in shard_words_set or w in sm_counts}
     compact_bigrams = {k: c for k, c in sm_bigrams_full.items() if c >= 3}
     atomic_write_json(
         cache_p,
         {
+            "corpus_epoch": cur_epoch,
+            "segments_count": cur_seg_cnt,
             "sm_counts": dict(sm_counts),
             "classical_counts": compact_classical,
             "sm_bigrams": compact_bigrams,

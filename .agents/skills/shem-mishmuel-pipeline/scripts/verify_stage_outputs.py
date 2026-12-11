@@ -46,7 +46,7 @@ from smlib.batching import pack_batches  # noqa: E402
 from smlib.blind import GateError, enforce_canary_gate, gate, load_verdicts_map  # noqa: E402
 from smlib.catalog import STREAM_LABELS_HE, VALID_RELS, VALID_ROLES  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
-from smlib.io import atomic_write_json, atomic_write_text, file_lock, open_sqlite  # noqa: E402
+from smlib.io import atomic_write_json, atomic_write_text, file_lock, open_sqlite, safe_slug  # noqa: E402
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 NAKDAN_DIR = RAW_DIR / "nakdan"
@@ -64,10 +64,6 @@ EXPLICIT_CUE_RE = re.compile(r"\b(כתיב|שנאמר|דכתיב|במדרש|במ
 from smlib.collective_motifs import compile_vague_cue_pattern  # noqa: E402
 
 VAGUE_CUE_RE = compile_vague_cue_pattern(use_learning=False)
-
-
-def safe_slug(s: str) -> str:
-    return re.sub(r"[^a-z0-9_]+", "_", s.lower()).strip("_")
 
 
 def _effective_issues_path() -> tuple[Path, bool]:

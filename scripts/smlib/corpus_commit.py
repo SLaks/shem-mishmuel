@@ -422,14 +422,25 @@ def rebuild_and_commit_corpus_indexes(
     sources_builder: Callable[[Mapping[str, Mapping[str, Any]]], dict[str, Any]] | None = None,
     unresolved_builder: Callable[..., dict[str, Any]] | None = None,
     manifest_licenses_builder: Callable[..., Any] | None = None,
+    prebuilt_toc_doc: dict[str, Any] | None = None,
+    topics_doc: dict[str, Any] | None = None,
+    themes_doc: dict[str, Any] | None = None,
+    extra_index_writes: WriteSpec = (),
+    build_graph_fn: Callable[..., dict[str, Any]] | None = None,
+    manifest_overrides: Mapping[str, Any] | None = None,
+    sqlite_path: PathLike | None = None,
 ) -> dict[str, Any]:
-    """Compute toc, sources, unresolved_sources, audits, and manifest in memory, validate, and commit atomically."""
+    """Compute toc, sources, unresolved_sources, audits, optional topics/themes/graph, and manifest, validate, and commit atomically."""
     d_dir = Path(data_dir)
     toc_path = d_dir / "toc.json"
     sources_path = d_dir / "indexes" / "sources.json"
+    topics_path = d_dir / "indexes" / "topics.json"
+    themes_path = d_dir / "themes.json"
     unresolved_path = d_dir / "unresolved_sources.json"
     manifest_path = d_dir / "manifest.json"
     graph_path = d_dir / "indexes" / "graph.json"
+    workspace_local_db = d_dir.parent / "local_db"
+    sqlite_p = Path(sqlite_path) if sqlite_path is not None else (workspace_local_db / "sefaria.sqlite")
 
     # Compute citation verification summary counts & per-maamar citation counts in memory
     det_total = 0
@@ -454,7 +465,9 @@ def rebuild_and_commit_corpus_indexes(
 
     index_writes: list[tuple[Path, Any]] = []
 
-    if toc_path.exists():
+    if prebuilt_toc_doc is not None:
+        index_writes.append((toc_path, prebuilt_toc_doc))
+    elif toc_path.exists():
         toc_doc = json.loads(toc_path.read_text(encoding="utf-8"))
         for vol in toc_doc.get("volumes", []):
             for sec in vol.get("sections", []):
@@ -468,6 +481,16 @@ def rebuild_and_commit_corpus_indexes(
     build_sources = sources_builder or rebuild_sources_index
     sources_doc = build_sources(shard_docs)
     index_writes.append((sources_path, sources_doc))
+
+    if topics_doc is not None:
+        index_writes.append((topics_path, topics_doc))
+    if themes_doc is not None:
+        index_writes.append((themes_path, themes_doc))
+    if isinstance(extra_index_writes, Mapping):
+        extra_map = cast(Mapping[PathLike, Any], extra_index_writes)
+        index_writes.extend((Path(k), v) for k, v in extra_map.items())
+    else:
+        index_writes.extend((Path(p), obj) for p, obj in extra_index_writes)
 
     if unresolved_builder is None:
         import unresolved_sources_store as uss
@@ -503,24 +526,47 @@ def rebuild_and_commit_corpus_indexes(
     else:
         licenses_fn = manifest_licenses_builder
 
-    manifest_doc = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest_doc: dict[str, Any] = (
+        json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    )
+    if manifest_overrides:
+        for mk, mv in manifest_overrides.items():
+            if mk in ("provenance", "verification_summary", "entrypoints") and isinstance(mv, Mapping):
+                manifest_doc.setdefault(mk, {}).update(mv)
+            else:
+                manifest_doc[mk] = mv
     manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
     eps = manifest_doc.setdefault("entrypoints", {})
     eps["unresolved_sources"] = "data/unresolved_sources.json"
+    if topics_doc is not None or topics_path.exists():
+        eps["topic_index"] = "data/indexes/topics.json"
+    if themes_doc is not None or themes_path.exists():
+        eps["themes"] = "data/themes.json"
     if audits_doc is not None:
         eps["audits"] = "data/audits/index.json"
         eps["audits_shard_pattern"] = "data/audits/{section_id}.json"
         eps["audits_global"] = "data/audits/global.json"
-    if graph_path.exists():
+
+    graph_doc: dict[str, Any] | None = None
+    if build_graph_fn is not None:
+        g_params = inspect.signature(build_graph_fn).parameters
+        g_kwargs: dict[str, Any] = {}
+        if "db_path" in g_params:
+            g_kwargs["db_path"] = sqlite_p
+        if "out_path" in g_params:
+            g_kwargs["out_path"] = None
+        graph_doc = build_graph_fn(shard_docs, **g_kwargs)
+        if "out_path" in g_params:
+            index_writes.append((graph_path, graph_doc))
+        eps["beit_midrash_graph"] = "data/indexes/graph.json"
+    elif graph_path.exists():
         eps["beit_midrash_graph"] = "data/indexes/graph.json"
 
-    workspace_local_db = d_dir.parent / "local_db"
     collective_motifs_path = d_dir / "indexes" / "collective_motifs.json"
     has_motif_cits = any(bool(c.get("motif_id")) for doc in shard_docs.values() for c in (doc.get("citations") or []))
     if has_motif_cits or collective_motifs_path.exists():
         from .collective_motifs import build_collective_motifs_index
 
-        sqlite_p = workspace_local_db / "sefaria.sqlite"
         collective_motifs_doc = build_collective_motifs_index(
             shard_docs,
             sqlite_path=sqlite_p if sqlite_p.exists() else None,
@@ -568,12 +614,12 @@ def rebuild_and_commit_corpus_indexes(
         legacy_monolith = d_dir / "audits" / LEGACY_MONOLITHIC_FILENAME
         legacy_monolith.unlink(missing_ok=True)
     # Refresh auto-mined Corpus Quote Memory & Collective Motif Registry whenever committing
-    if (workspace_local_db / "sefaria.sqlite").exists():
+    if sqlite_p.exists():
         from .corpus_quote_memory import build_corpus_quote_memory
 
         build_corpus_quote_memory(
             shard_docs=dict(shard_docs),
-            sqlite_path=workspace_local_db / "sefaria.sqlite",
+            sqlite_path=sqlite_p,
             learning_path=workspace_local_db / "pipeline_learning.json",
             out_path=workspace_local_db / "corpus_quote_memory.json",
             write=True,
@@ -596,6 +642,7 @@ def rebuild_and_commit_corpus_indexes(
             },
             "sources_doc": sources_doc,
             "unresolved_doc": unresolved_doc,
+            "graph_doc": graph_doc,
             "manifest_doc": manifest_doc,
         }
     )

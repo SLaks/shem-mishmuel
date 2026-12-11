@@ -151,14 +151,7 @@ EXPLICIT_GERESH_EXPANSIONS: dict[str, str] = {
 }
 
 
-def strip_nikud(s: str) -> str:
-    """Remove Hebrew cantillation and vowel/nikud marks (consonant-lock form).
-
-    Masoretic punctuation (U+05BE maqaf, U+05C0 paseq, U+05C3 sof pasuq, U+05C6 nun hafukha)
-    is PRESERVED, so a dropped or invented maqaf is visible to consonant-invariance checks.
-    Thin wrapper over `smlib.hebrew_text.strip_diacritics`.
-    """
-    return ht.strip_diacritics(s)
+strip_nikud = ht.strip_diacritics
 
 
 def clean_dicta_option(opt: str) -> str:

@@ -11,6 +11,7 @@ hijacks (e.g. Bereishit Rabbah hijacking an identically worded phrase inside Ras
 
 from __future__ import annotations
 
+import functools
 import re
 import sqlite3
 import sys
@@ -169,9 +170,7 @@ STOPWORDS_HE: set[str] = set(hn.STOPWORDS_HE)
 HILCHOT_ENGLISH_KEYWORDS: list[tuple[tuple[str, ...], tuple[str, ...]]] = derive_hilchot_keyword_map()
 
 
-def strip_nikud(text: str) -> str:
-    """Strip nikud/cantillation, keep maqaf/paseq/sof-pasuq; ALSO drop U+05C6 (legacy, byte-identical)."""
-    return ht.strip_diacritics(text).replace("\u05c6", "")
+strip_nikud = functools.partial(ht.strip_diacritics, strip_nun_hafukha=True)
 
 
 def norm_cons(text: str) -> str:

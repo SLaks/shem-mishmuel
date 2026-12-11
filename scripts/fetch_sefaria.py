@@ -29,6 +29,7 @@ import re
 import sys
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import functools
 from pathlib import Path
 from typing import Any
 
@@ -59,34 +60,24 @@ RATE_LIMITER = smnet.HostRateLimiter(rate_per_sec=5.0, burst=10)
 
 NIKUD_RE = DIACRITICS_RE
 
-
-def strip_nikud(text: str) -> str:
-    return strip_diacritics(text)
+strip_nikud = strip_diacritics
 
 
 def safe_filename(name: str) -> str:
     return re.sub(r"[^A-Za-z0-9_.-]+", "_", name).strip("_")[:120]
 
 
-def http_get_json(url: str, retries: int = 3, timeout: int = 25) -> Any:
-    res = smnet.http_get_json(url, headers=HEADERS, max_retries=retries, timeout=timeout, rate_limiter=RATE_LIMITER)
-    if not res.ok:
-        raise RuntimeError(f"Failed GET {url}: status={res.status} err={res.error}")
-    return res.data
-
-
-def http_post_json(url: str, payload: dict[str, Any], timeout: int = 25) -> Any:
-    res = smnet.http_post_json(
-        url,
-        payload,
-        headers=HEADERS,
-        max_retries=2,
-        timeout=timeout,
-        rate_limiter=RATE_LIMITER,
-    )
-    if not res.ok:
-        raise RuntimeError(f"Failed POST {url}: status={res.status} err={res.error}")
-    return res.data
+http_get_json = functools.partial(
+    smnet.http_get_json_data,
+    headers=HEADERS,
+    rate_limiter=RATE_LIMITER,
+)
+http_post_json = functools.partial(
+    smnet.http_post_json_data,
+    headers=HEADERS,
+    retries=2,
+    rate_limiter=RATE_LIMITER,
+)
 
 
 def summarize_schema_nodes(node: dict[str, Any], prefix: str = "") -> list[dict[str, Any]]:
@@ -207,8 +198,8 @@ def fetch_sefaria_text_ref(ref: str) -> dict[str, Any] | None:
     if fname.exists():
         try:
             return json.loads(fname.read_text(encoding="utf-8"))
-        except Exception:
-            pass
+        except (OSError, ValueError) as exc:
+            log.debug("Ignoring corrupt Sefaria cache %s (%s)", fname, exc)
     try:
         enc = urllib.parse.quote(ref)
         data = http_get_json(
@@ -322,7 +313,8 @@ def discover_chassidus_and_maharal_refs() -> list[str]:
                             k in (leaf.get("he") or "") for k in ["וישב", "מקץ", "חנוכה", "כסלו", "טבת"]
                         ):
                             refs.append(rp)
-        except Exception:
+        except (RuntimeError, OSError, ValueError) as exc:
+            log.debug("Skipping schema discovery for %s (%s)", book, exc)
             continue
 
     return list(dict.fromkeys(refs))

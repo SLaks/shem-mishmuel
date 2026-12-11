@@ -36,7 +36,7 @@ import external_source_resolver as esr  # noqa: E402
 import fetch_tanach_and_refs as ftr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 from smlib import net as smnet  # noqa: E402
-from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.works_registry import WorkEntry, get_works_registry  # noqa: E402
 
@@ -304,6 +304,8 @@ def index_gap_works() -> dict[str, int]:
                 "INSERT INTO external_segments_fts (ext_ref, work_he, he_consonants, shingles_4gram) VALUES (?,?,?,?)",
                 fts_rows,
             )
+        if seg_rows or fts_rows:
+            bump_sqlite_corpus_epoch(con)
         con.commit()
 
         bec_stats = bec.build_all(con)

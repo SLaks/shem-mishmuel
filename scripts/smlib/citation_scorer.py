@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -39,7 +40,7 @@ if __package__ in (None, ""):
     from smlib import chronology as chron
     from smlib import hebrew_norm as hn
     from smlib.hebrew_text import strip_diacritics
-    from smlib.io import atomic_write_json, open_sqlite
+    from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite
     from smlib.logging_utils import get_logger
 else:
     import hebrew_ref_data as hrd  # type: ignore[import-not-found]
@@ -47,7 +48,7 @@ else:
     from . import chronology as chron
     from . import hebrew_norm as hn
     from .hebrew_text import strip_diacritics
-    from .io import atomic_write_json, open_sqlite
+    from .io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite
     from .logging_utils import get_logger
 
 __all__ = [
@@ -494,11 +495,10 @@ class CitationCorpusContext:
         with open_sqlite(sqlite_path, readonly=True) as conn:
             row_cnt_row = conn.execute("SELECT COUNT(*) FROM segments").fetchone()
             total_docs = max(1, int(row_cnt_row[0]) if row_cnt_row else 1)
-
-            for (zref,) in conn.execute("SELECT sefaria_ref FROM segments WHERE sefaria_ref LIKE 'Zohar, %'"):
-                parsha, _ch1, ch2 = _zohar_parsha_and_chapter(zref)
-                if parsha and ch2 is not None and ch2 > zohar_max.get(parsha, 0):
-                    zohar_max[parsha] = ch2
+            corpus_epoch = get_sqlite_corpus_epoch(conn)
+            sw_hash = hashlib.sha256(
+                "|".join(sorted(hn.STOPWORDS_HE) + sorted(hn.ARAMAIC_STOPWORDS_SKEL)).encode("utf-8")
+            ).hexdigest()[:16]
 
             cols_info = {r[1] for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
             has_chron = "chronology_tier" in cols_info and "era_year" in cols_info
@@ -527,16 +527,32 @@ class CitationCorpusContext:
                         }
 
             loaded_idf = False
+            loaded_zohar = False
             if effective_idf_cache_path and effective_idf_cache_path.exists():
                 try:
                     raw_idf = json.loads(effective_idf_cache_path.read_text(encoding="utf-8"))
-                    if isinstance(raw_idf, dict) and int(raw_idf.get("total_docs", 0)) == total_docs:
+                    if (
+                        isinstance(raw_idf, dict)
+                        and int(raw_idf.get("total_docs", 0)) == total_docs
+                        and int(raw_idf.get("corpus_epoch", 0)) == corpus_epoch
+                        and raw_idf.get("stopword_schema_hash") == sw_hash
+                    ):
                         df_map = raw_idf.get("token_df")
                         if isinstance(df_map, dict):
                             token_df = {str(k): int(v) for k, v in df_map.items()}
                             loaded_idf = True
+                        z_map = raw_idf.get("zohar_max_chapters")
+                        if isinstance(z_map, dict):
+                            zohar_max = {str(k): int(v) for k, v in z_map.items()}
+                            loaded_zohar = True
                 except Exception as exc:
                     log.debug("Could not load IDF cache %s: %s", effective_idf_cache_path, exc)
+
+            if not loaded_zohar:
+                for (zref,) in conn.execute("SELECT sefaria_ref FROM segments WHERE sefaria_ref LIKE 'Zohar, %'"):
+                    parsha, _ch1, ch2 = _zohar_parsha_and_chapter(zref)
+                    if parsha and ch2 is not None and ch2 > zohar_max.get(parsha, 0):
+                        zohar_max[parsha] = ch2
 
             if not loaded_idf:
                 df_counter: Counter[str] = Counter()
@@ -550,15 +566,23 @@ class CitationCorpusContext:
                             seen_stems.add(sk)
                     df_counter.update(seen_stems)
                 token_df = {k: v for k, v in df_counter.items() if v >= 2}
-                if effective_idf_cache_path:
-                    try:
-                        atomic_write_json(
-                            effective_idf_cache_path,
-                            {"schema_version": "1.0.0", "total_docs": total_docs, "token_df": token_df},
-                            indent=None,
-                        )
-                    except OSError as exc:
-                        log.debug("Could not write IDF cache %s: %s", effective_idf_cache_path, exc)
+
+            if (not loaded_idf or not loaded_zohar) and effective_idf_cache_path:
+                try:
+                    atomic_write_json(
+                        effective_idf_cache_path,
+                        {
+                            "schema_version": "1.1.0",
+                            "corpus_epoch": corpus_epoch,
+                            "total_docs": total_docs,
+                            "stopword_schema_hash": sw_hash,
+                            "zohar_max_chapters": zohar_max,
+                            "token_df": token_df,
+                        },
+                        indent=None,
+                    )
+                except OSError as exc:
+                    log.debug("Could not write IDF cache %s: %s", effective_idf_cache_path, exc)
 
         return cls(
             segments_by_ref=segments_by_ref,

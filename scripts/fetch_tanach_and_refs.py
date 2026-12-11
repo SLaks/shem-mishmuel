@@ -15,13 +15,13 @@ Supports split network/local execution for strict sandboxing:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 import sqlite3
 import sys
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import functools
 from pathlib import Path
 from typing import Any
 
@@ -36,7 +36,7 @@ from smlib import hebrew_text as ht  # noqa: E402
 from smlib import net as smnet  # noqa: E402
 from smlib.blind import gate  # noqa: E402
 from smlib.catalog import classify_stream  # noqa: E402
-from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, hashed_slug, open_sqlite  # noqa: E402
 from smlib.logging_utils import record_pipeline_issue  # noqa: E402
 from smlib.sefaria_client import norm_book_family, verify_title_match  # noqa: E402
 from smlib.work_matcher import (  # noqa: E402
@@ -113,10 +113,7 @@ TANACH_BOOKS: list[str] = [
 ]
 
 
-def safe_slug(name: str) -> str:
-    h = hashlib.sha1(name.encode("utf-8")).hexdigest()[:8]
-    stem = re.sub(r"[^A-Za-z0-9_.-]+", "_", name).strip("_")[:90]
-    return f"{stem}_{h}"
+safe_slug = functools.partial(hashed_slug, max_len=90)
 
 
 def tanach_cache_path(book: str) -> Path:
@@ -152,23 +149,13 @@ def ref_to_sefaria_url(ref: str) -> str:
     return f"https://www.sefaria.org/{r}"
 
 
-def http_get_json(url: str, retries: int = 3, timeout: int = 30) -> tuple[int, Any]:
-    res = smnet.http_get_json(
-        url,
-        headers=HEADERS,
-        max_retries=retries,
-        timeout=timeout,
-        rate_limiter=RATE_LIMITER,
-    )
-    if not res.ok:
-        if res.status in _NOT_FOUND_STATUSES:
-            err_body = res.data if isinstance(res.data, dict) else {"error": f"HTTP {res.status}"}
-            return res.status, err_body
-        raise RuntimeError(f"HTTP GET failed after {retries} attempts for {url}: {res.error}")
-    data = res.data
-    if isinstance(data, dict) and data.get("error"):
-        return 404, data
-    return 200, data
+http_get_json = functools.partial(
+    smnet.http_get_status_json,
+    headers=HEADERS,
+    rate_limiter=RATE_LIMITER,
+    not_found_statuses=_NOT_FOUND_STATUSES,
+    sefaria_error_as_404=True,
+)
 
 
 def fetch_single_tanach_book(book: str) -> tuple[str, int, str]:
@@ -349,6 +336,8 @@ def upsert_sqlite_segments(conn: sqlite3.Connection, rows: list[tuple[str, str, 
             "INSERT INTO segments_fts (sefaria_ref, he_consonants, shingles_4gram) VALUES (?,?,?)",
             fts_batch,
         )
+    if seg_batch or fts_batch:
+        bump_sqlite_corpus_epoch(conn)
     conn.commit()
     return len(seg_batch)
 
@@ -575,6 +564,8 @@ def purge_polluted_sefaria_rows(conn: sqlite3.Connection) -> int:
             "AND ref_key IN (SELECT ref FROM _purge_refs)"
         )
     cur.execute("DROP TABLE IF EXISTS _purge_refs")
+    if deleted:
+        bump_sqlite_corpus_epoch(conn)
     conn.commit()
     return deleted
 
@@ -652,6 +643,12 @@ def fetch_refs_list(refs_file: Path) -> int:
         existing_segs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments").fetchall()}
 
     CITED_REFS_DIR.mkdir(parents=True, exist_ok=True)
+    existing_parent_prefixes: set[str] = set()
+    for es in existing_segs:
+        cur_p = es
+        while ":" in cur_p:
+            cur_p = cur_p.rsplit(":", 1)[0]
+            existing_parent_prefixes.add(cur_p)
     to_fetch: list[str] = []
     cached_hits = 0
     db_hits = 0
@@ -661,7 +658,7 @@ def fetch_refs_list(refs_file: Path) -> int:
         if not sref or hrr.strip_external_ref_prefix(sref)[0] is not None or hrr.is_non_classical_ref(sref):
             continue
         aliases = ref_aliases(sref)
-        if any(a in existing_segs or any(es.startswith(a + ":") for es in existing_segs) for a in aliases):
+        if any(a in existing_segs or a in existing_parent_prefixes for a in aliases):
             db_hits += 1
             continue
         cfile = CITED_REFS_DIR / f"{safe_slug(sref)}.json"
@@ -813,6 +810,7 @@ def index_cached_cited_refs(refs_file: Path | None = None, out_map_path: Path | 
                 temp_hints.append((sref, hrr._normalize_hebrew_ref(he_hint, sref)))
         if temp_hints:
             conn.executemany("INSERT OR IGNORE INTO seg_he_refs (sefaria_ref, he_ref) VALUES (?,?)", temp_hints)
+            bump_sqlite_corpus_epoch(conn)
             conn.commit()
             hrr._load_local_cache(force=True)
 
@@ -832,12 +830,18 @@ def index_cached_cited_refs(refs_file: Path | None = None, out_map_path: Path | 
             # Also include already-present refs from refs_file
             if refs_file and refs_file.exists():
                 db_existing = {r[0]: r[1] for r in conn.execute("SELECT sefaria_ref, he_ref FROM segments").fetchall()}
+                db_by_parent_prefix: dict[str, str] = {}
+                for k in sorted(db_existing):
+                    cur_p = k
+                    while ":" in cur_p:
+                        cur_p = cur_p.rsplit(":", 1)[0]
+                        db_by_parent_prefix.setdefault(cur_p, k)
                 for r in json.loads(refs_file.read_text(encoding="utf-8")):
                     rs = str(r or "").strip()
                     if rs not in req_to_canon:
                         matched = next((a for a in ref_aliases(rs) if a in db_existing), None)
                         if not matched:
-                            matched = next((k for k in db_existing if k.startswith(rs + ":")), None)
+                            matched = db_by_parent_prefix.get(rs)
                         if matched:
                             req_to_canon[rs] = {
                                 "status": "ok",

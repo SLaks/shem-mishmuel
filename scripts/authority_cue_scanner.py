@@ -37,7 +37,11 @@ import merge_vague_citations as mvc  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
-from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
+import functools
+from smlib.adaptive_learning import (  # noqa: E402
+    AdaptiveLearningStore,
+    resolve_learning_path,
+)
 from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import enforce_canary_gate, gate, load_verdicts_deterministic  # noqa: E402
@@ -888,22 +892,7 @@ def _search_candidates_for_clause(
     return sorted(chosen.values(), key=lambda x: -x["score"])[:6]
 
 
-def _effective_learning_path(
-    run_dir: Path | None,
-    learning_path: Path | None = None,
-    use_learning: bool = True,
-) -> Path | None:
-    if not use_learning:
-        return None
-    if learning_path is not None:
-        return Path(learning_path)
-    if run_dir is not None:
-        try:
-            if Path(run_dir).resolve().is_relative_to(ROOT.resolve()):
-                return DEFAULT_LEARNING_PATH
-        except OSError:
-            pass
-    return None
+_effective_learning_path = functools.partial(resolve_learning_path, repo_root=ROOT)
 
 
 def scan_uncovered_cues(

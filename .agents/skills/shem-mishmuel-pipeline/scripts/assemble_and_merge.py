@@ -22,7 +22,7 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+import functools
 from pathlib import Path
 from typing import Any
 
@@ -52,19 +52,17 @@ from smlib.adaptive_learning import (  # noqa: E402
     AdaptiveLearningStore,
     resolve_learning_path,
 )
-from smlib.audits_store import load_audits_doc, save_sharded_audits  # noqa: E402
+from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.blind import enforce_canary_gate  # noqa: E402
+from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
 from smlib.topic_matcher import cluster_topics  # noqa: E402
 from smlib.catalog import (  # noqa: E402
-    CORPUS_META,
     HISTORICAL_NOTES_HE,
-    ROLE_HE_MAP,
     SECTION_META_BY_ID,
     VALID_RELS,
     VALID_ROLES,
     VOLUME_META,
     classify_citation_usage,
-    compute_sort_key,
 )
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
 from smlib.io import atomic_write_json, atomic_write_text, open_sqlite  # noqa: E402
@@ -78,9 +76,7 @@ DATA_DIR = ROOT / "data"
 NIKUD_RE = DIACRITICS_RE
 NON_HEB_RE = re.compile(r"[^\u05D0-\u05EA\s]")
 
-
-def strip_nikud(s: str) -> str:
-    return strip_diacritics(s)
+strip_nikud = strip_diacritics
 
 
 def enforce_exact_consonants(raw: str, pointed: str) -> str:
@@ -339,12 +335,7 @@ def _canary_audit_id(run_dir_name: str, object_id: str) -> str:
     return f"aud-{run_slug}-{obj_slug}"
 
 
-def _effective_learning_path(
-    run_dir: Path | None,
-    learning_path: Path | None = None,
-    use_learning: bool = True,
-) -> Path | None:
-    return resolve_learning_path(run_dir, learning_path=learning_path, use_learning=use_learning, repo_root=ROOT)
+_effective_learning_path = functools.partial(resolve_learning_path, repo_root=ROOT)
 
 
 def record_core_citation_feedback(
@@ -390,7 +381,7 @@ def record_core_citation_feedback(
                         "verdict": "accepted" if is_acc else "rejected",
                     }
                 )
-                cit_recorded += 1
+                cit_recorded += 1 if is_acc else 2
         elif cclass != "citation" and not par_already:
             sc_raw = v.get("sc")
             if isinstance(sc_raw, list) and len(sc_raw) == 3:
@@ -1417,13 +1408,38 @@ def upgrade_and_rebuild_global_indexes(
         "halacha_and_lomdus",
     }
 
+    prior_id_by_mid_term: dict[tuple[str, str], str] = {}
+    prior_id_by_term: dict[str, str] = {}
+    prior_topics_path = DATA_DIR / "indexes" / "topics.json"
+    if prior_topics_path.exists():
+        try:
+            prior_doc = json.loads(prior_topics_path.read_text(encoding="utf-8"))
+            for prev_top in prior_doc.get("topics", []):
+                prev_tid = str(prev_top.get("topic_id") or "").strip()
+                if not prev_tid:
+                    continue
+                aliases = [prev_top.get("term_he") or ""] + list(prev_top.get("aliases_he") or [])
+                for al in aliases:
+                    al_norm = strip_nikud(str(al)).strip()
+                    if not al_norm:
+                        continue
+                    prior_id_by_term.setdefault(al_norm, prev_tid)
+                    for occ in prev_top.get("occurrences") or []:
+                        omid = str(occ.get("maamar_id") or "").strip()
+                        if omid:
+                            prior_id_by_mid_term.setdefault((omid, al_norm), prev_tid)
+        except (OSError, ValueError) as exc:
+            log.warning("Could not read prior topics index %s (%s); assigning fresh topic IDs.", prior_topics_path, exc)
+
     raw_topic_dicts: list[dict[str, Any]] = []
     for mid, term, facet, s_idxs, ang in raw_topic_Stream:
         if facet not in valid_facets:
             facet = "avodas_hashem_and_nefesh"
+        term_norm = strip_nikud(term).strip()
+        prior_tid = prior_id_by_mid_term.get((mid, term_norm)) or prior_id_by_term.get(term_norm) or ""
         raw_topic_dicts.append(
             {
-                "topic_id": "",
+                "topic_id": prior_tid,
                 "facet_id": facet,
                 "term_he": term,
                 "glossary_definition_he": ang,
@@ -1439,7 +1455,7 @@ def upgrade_and_rebuild_global_indexes(
                 ],
             }
         )
-    canonical_clusters: list[dict[str, Any]] = cluster_topics(raw_topic_dicts, preserve_ids=False)
+    canonical_clusters: list[dict[str, Any]] = cluster_topics(raw_topic_dicts, preserve_ids=True)
     maamar_to_topics: dict[str, list[str]] = defaultdict(list)
     for cl in canonical_clusters:
         for occ in cl["occurrences"]:
@@ -1586,22 +1602,19 @@ def upgrade_and_rebuild_global_indexes(
             }
         )
 
-    # Save updated shards & accumulate ToC + Reverse Sources
+    # Collect changed shards (hash/content-gated) & accumulate ToC stats
     toc_by_vol_sec_yr: dict[str, dict[str, dict[int, list[dict[str, Any]]]]] = defaultdict(
         lambda: defaultdict(lambda: defaultdict(list))
     )
     year_maamarim: dict[int, list[str]] = defaultdict(list)
     occasion_buckets: dict[str, list[str]] = defaultdict(list)
-    reverse_sources: dict[tuple[str, str, str, int], dict[str, dict[str, Any]]] = defaultdict(dict)
 
     total_segs = 0
-    det_cits = 0
-    blind_cits = 0
-    unconf_cits = 0
     blind_pars = 0
     tier1_iyun_pars = 0
     tier2_ayen_pars = 0
     lic_resolver = slr.SourceLicenseResolver()
+    changed_shard_writes: list[tuple[Path, dict[str, Any]]] = []
 
     tsr.backfill_assembled_selfref_targets({m: d for m, (_p, d) in all_shards.items()})
 
@@ -1609,7 +1622,15 @@ def upgrade_and_rebuild_global_indexes(
         doc["theme_memberships"] = maamar_theme_map.get(mid, [])
         ccb.process_shard_chains_and_diyuk(doc)
         slr.enrich_shard_licenses(doc, lic_resolver)
-        atomic_write_json(sp, doc)
+        candidate_serialized = json.dumps(doc, ensure_ascii=False, indent=2)
+        prior_serialized: str | None = None
+        if sp.exists():
+            try:
+                prior_serialized = sp.read_text(encoding="utf-8")
+            except OSError:
+                prior_serialized = None
+        if prior_serialized != candidate_serialized:
+            changed_shard_writes.append((sp, doc))
 
         sec_id = doc["section_id"]
         vol_id = doc["volume_id"]
@@ -1617,7 +1638,6 @@ def upgrade_and_rebuild_global_indexes(
             sec_id,
             {"title_he": sec_id, "order": 99, "section_type": "parsha", "sefaria_book_ref": f"Shem MiShmuel, {sec_id}"},
         )
-        sec_title_he = sec_meta["title_he"]
         yr_num = doc["year"]["numeric"]
         num_s = len(doc["segments"])
         total_segs += num_s
@@ -1626,6 +1646,7 @@ def upgrade_and_rebuild_global_indexes(
         ayen_cnt = sum(1 for p in doc["parallels"] if p.get("tier") == "ayen_od")
         tier1_iyun_pars += iyun_cnt
         tier2_ayen_pars += ayen_cnt
+        blind_pars += len(doc["parallels"])
 
         shard_rel = f"data/maamarim/{sec_id}/{mid}.json"
         toc_entry = {
@@ -1653,95 +1674,6 @@ def upgrade_and_rebuild_global_indexes(
         year_maamarim[yr_num].append(mid)
         for otag in doc["occasion"]["tags"]:
             occasion_buckets[otag].append(mid)
-
-        # Reverse sources from citations
-        for cit in doc["citations"]:
-            st = cit["verification"]["status"]
-            if st == "unconfirmed_marked_circle" or cit.get("source_text_available") is False:
-                unconf_cits += 1
-                continue
-            if cit["verification"]["method"] == "deterministic_ngram":
-                det_cits += 1
-            else:
-                blind_cits += 1
-
-            s_ref = cit["sefaria_ref"]
-            corp_id, bk_slug, bk_he, bk_ord = hrr.resolve_book_meta(s_ref, cit.get("category", ""))
-            matched_bk = (corp_id, bk_slug, bk_he, bk_ord)
-            loc_dict = reverse_sources[matched_bk]
-            if s_ref not in loc_dict:
-                cit_disp = (
-                    cit["display_ref_he"]
-                    if hrr.is_curated_composite_ref_he(s_ref, cit.get("display_ref_he", ""))
-                    else hrr.resolve_hebrew_ref(s_ref, cit.get("display_ref_he", ""))
-                )
-                loc_obj: dict[str, Any] = {
-                    "sefaria_ref": s_ref,
-                    "sefaria_url": cit["sefaria_url"],
-                    "display_ref_he": cit_disp,
-                    "sort_key": compute_sort_key(s_ref),
-                    "canonical_snippet_he": cit["canonical_excerpt_he"][:180],
-                    "appearances": [],
-                }
-                if cit.get("source_provider") and cit["source_provider"] != "unavailable":
-                    loc_obj["source_provider"] = cit["source_provider"]
-                if cit.get("source_url"):
-                    loc_obj["source_url"] = cit["source_url"]
-                for lk in ("source_license", "source_license_url", "source_version_title"):
-                    if cit.get(lk):
-                        loc_obj[lk] = cit[lk]
-                loc_dict[s_ref] = loc_obj
-            loc_dict[s_ref]["appearances"].append(
-                {
-                    "maamar_id": mid,
-                    "seg_index": cit["seg_index"],
-                    "reference_kind": "citation",
-                    "ref_id": cit["citation_id"],
-                    "role_in_maamar": cit["usage_role"],
-                    "role_label_he": ROLE_HE_MAP.get(cit["usage_role"], "מקור"),
-                    "year_he": doc["year"]["hebrew"],
-                    "section_title_he": sec_title_he,
-                    "maamar_header_he": doc["title"]["header_he"],
-                }
-            )
-
-        # Reverse sources from parallels
-        for par in doc["parallels"]:
-            blind_pars += 1
-            s_ref = par["sefaria_ref"]
-            corp_id, bk_slug, bk_he, bk_ord = hrr.resolve_book_meta(s_ref, par["target_work"]["intellectual_stream"])
-            bk_key = (corp_id, bk_slug, bk_he, bk_ord)
-            loc_dict = reverse_sources[bk_key]
-            if s_ref not in loc_dict:
-                par_loc: dict[str, Any] = {
-                    "sefaria_ref": s_ref,
-                    "sefaria_url": par["sefaria_url"],
-                    "display_ref_he": hrr.resolve_hebrew_ref(s_ref, par.get("display_ref_he", "")),
-                    "sort_key": compute_sort_key(s_ref),
-                    "canonical_snippet_he": par["target_excerpt_he"][:180],
-                    "appearances": [],
-                }
-                if par.get("source_provider"):
-                    par_loc["source_provider"] = par["source_provider"]
-                if par.get("source_url"):
-                    par_loc["source_url"] = par["source_url"]
-                for lk in ("source_license", "source_license_url", "source_version_title"):
-                    if par.get(lk):
-                        par_loc[lk] = par[lk]
-                loc_dict[s_ref] = par_loc
-            loc_dict[s_ref]["appearances"].append(
-                {
-                    "maamar_id": mid,
-                    "seg_index": par["seg_index"],
-                    "reference_kind": "parallel_footnote",
-                    "ref_id": par["parallel_id"],
-                    "role_in_maamar": par["relationship_type"],
-                    "role_label_he": ROLE_HE_MAP.get(par["relationship_type"], "השוואה"),
-                    "year_he": doc["year"]["hebrew"],
-                    "section_title_he": sec_title_he,
-                    "maamar_header_he": doc["title"]["header_he"],
-                }
-            )
 
     # Build multi-volume `toc.json`
     built_volumes = []
@@ -1884,51 +1816,13 @@ def upgrade_and_rebuild_global_indexes(
         },
     ]
 
-    atomic_write_json(
-        DATA_DIR / "toc.json",
-        {
-            "schema_version": "1.0.0",
-            "volumes": built_volumes,
-            "chronological_years": chronological_years,
-            "special_occasions_index": special_occasions_index,
-        },
-    )
+    prebuilt_toc_doc = {
+        "schema_version": "1.0.0",
+        "volumes": built_volumes,
+        "chronological_years": chronological_years,
+        "special_occasions_index": special_occasions_index,
+    }
 
-    # Write `sources.json` (deduplicating same book_slug within a corpus, e.g. Bereishit vs Bereshit Rabbah)
-    corpora_groups: dict[str, dict[str, tuple[str, int, dict[str, dict[str, Any]]]]] = defaultdict(dict)
-    for (corp_id, bk_slug, bk_he, bk_ord), loc_dict in reverse_sources.items():
-        if bk_slug not in corpora_groups[corp_id]:
-            corpora_groups[corp_id][bk_slug] = (bk_he, bk_ord, dict(loc_dict))
-        else:
-            existing_he, existing_ord, merged_loci = corpora_groups[corp_id][bk_slug]
-            for s_ref, loc in loc_dict.items():
-                if s_ref not in merged_loci:
-                    merged_loci[s_ref] = loc
-                else:
-                    merged_loci[s_ref]["appearances"].extend(loc["appearances"])
-            corpora_groups[corp_id][bk_slug] = (existing_he, min(existing_ord, bk_ord), merged_loci)
-
-    built_corpora = []
-    for corp_id, (corp_he, corp_ord) in sorted(CORPUS_META.items(), key=lambda kv: kv[1][1]):
-        slug_map = corpora_groups.get(corp_id)
-        if not slug_map:
-            continue
-        bks_sorted = sorted(
-            [
-                (bk_slug, bk_he, bk_ord, sorted(loci.values(), key=lambda loc: loc["sort_key"]))
-                for bk_slug, (bk_he, bk_ord, loci) in slug_map.items()
-            ],
-            key=lambda x: (x[2], x[1]),
-        )
-        built_books = [
-            {"book_slug": bk_slug, "title_he": bk_he, "canonical_order": i_b, "loci": sorted_loci}
-            for i_b, (bk_slug, bk_he, _, sorted_loci) in enumerate(bks_sorted, 1)
-        ]
-        built_corpora.append({"corpus_id": corp_id, "title_he": corp_he, "order": corp_ord, "books": built_books})
-
-    atomic_write_json(DATA_DIR / "indexes" / "sources.json", {"schema_version": "1.0.0", "corpora": built_corpora})
-
-    # Write `topics.json` (strip private `_clean` / `_toks` helper keys)
     facets_list = [
         {
             "facet_id": "yosf_and_shvatim",
@@ -1965,24 +1859,10 @@ def upgrade_and_rebuild_global_indexes(
         [{k: v for k, v in cl.items() if not k.startswith("_")} for cl in canonical_clusters],
         key=lambda t: (-len(t["occurrences"]), t["term_he"]),
     )
-    atomic_write_json(
-        DATA_DIR / "indexes" / "topics.json",
-        {"schema_version": "1.0.0", "facets": facets_list, "topics": public_topics},
-    )
-
-    # Write `themes.json`
-    atomic_write_json(DATA_DIR / "themes.json", {"schema_version": "1.0.0", "themes": themes_list})
-
-    # Write section-sharded `data/audits/` (`index.json`, `<section>.json`, `global.json`)
+    topics_doc = {"schema_version": "1.0.0", "facets": facets_list, "topics": public_topics}
+    themes_doc = {"schema_version": "1.0.0", "themes": themes_list}
     all_final_audits = list(existing_audits.values()) + theme_audits + topic_audits
-    save_sharded_audits(
-        {"schema_version": "1.0.0", "audits": all_final_audits},
-        audits_dir=DATA_DIR / "audits",
-        root=ROOT,
-        known_sections=set(SECTION_META_BY_ID.keys()),
-    )
 
-    # Write `manifest.json`
     with open_sqlite(DB_PATH, readonly=True) as conn:
         local_db_cnt = conn.execute("SELECT COUNT(*) FROM segments").fetchone()[0]
 
@@ -1992,24 +1872,11 @@ def upgrade_and_rebuild_global_indexes(
         if a.get("connection_class") == "parallel_footnote" and a.get("verdict") == "rejected"
     )
     distinct_sections = {d["section_id"] for _, d in all_shards.values()}
-
-    # Rebuild `unresolved_sources.json` & Beit Midrash Knowledge Graph (`data/indexes/graph.json`)
     all_shard_docs = {mid: doc for mid, (_, doc) in all_shards.items()}
-    uss.rebuild_unresolved_sources_from_shards(
-        all_shard_docs,
-        out_path=DATA_DIR / "unresolved_sources.json",
-    )
-    graph_doc = bbmg.build_graph(
-        all_shard_docs,
-        db_path=DB_PATH,
-        out_path=DATA_DIR / "indexes" / "graph.json",
-    )
-    print(f"Built Beit Midrash Knowledge Graph -> data/indexes/graph.json ({graph_doc.get('stats')})")
 
-    manifest_doc = {
+    manifest_overrides = {
         "schema_version": "1.0.0",
         "dataset_stage": "pilot_sections",
-        "generated_at": datetime.now(timezone.utc).isoformat(),
         "work": {
             "title_he": "שם משמואל",
             "author_he": "רבי שמואל בורנשטיין מסוכטשוב (בעל ה'שם משמואל')",
@@ -2023,16 +1890,11 @@ def upgrade_and_rebuild_global_indexes(
             "nikud_pipeline": "דיקטה נקדן רבני + שער בקרת אותיות קשיח (0 שינויי כתיב)",
             "license_note": "Public Domain (נחלת הכלל)",
             "ai_disclosure_he": "מהדורת עיון דיגיטלית: הכותרות, המבואות, מפות הקושיות, הביאורים, המפתחות וההשוואות נערכו בסיוע סוכני בינה מלאכותית ונבדקו מול מאגר ספריא מקומי באמצעות סוכן אימות עצמאי חסר-הקשר (Blind Mashgiach) לרבות בדיקת מסיחים שליליים. מקורות שטרם אומתו במלואם מסומנים בעיגול (○).",
-            "source_licenses": slr.build_manifest_source_licenses([doc for _, doc in all_shards.values()]),
         },
         "verification_summary": {
             "total_sections": len(distinct_sections),
             "total_maamarim": len(all_shards),
             "total_segments": total_segs,
-            "local_db_indexed_segments": local_db_cnt,
-            "citations_verified_deterministic": det_cits,
-            "citations_verified_blind_agent": blind_cits,
-            "citations_unconfirmed_marked": unconf_cits,
             "parallels_verified_blind_agent": blind_pars,
             "parallels_tier1_iyun": tier1_iyun_pars,
             "parallels_tier2_ayen_od": tier2_ayen_pars,
@@ -2045,17 +1907,29 @@ def upgrade_and_rebuild_global_indexes(
             "source_index": "data/indexes/sources.json",
             "themes": "data/themes.json",
             "maamar_shard_pattern": "data/maamarim/{section_id}/{maamar_id}.json",
-            "audits": "data/audits/index.json",
-            "audits_shard_pattern": "data/audits/{section_id}.json",
-            "audits_global": "data/audits/global.json",
-            "unresolved_sources": "data/unresolved_sources.json",
-            "beit_midrash_graph": "data/indexes/graph.json",
         },
     }
-    atomic_write_json(DATA_DIR / "manifest.json", manifest_doc)
 
+    commit_res = rebuild_and_commit_corpus_indexes(
+        data_dir=DATA_DIR,
+        shard_docs=all_shard_docs,
+        changed_shard_writes=changed_shard_writes,
+        audits_doc={"schema_version": "1.0.0", "audits": all_final_audits},
+        local_db_indexed_segments=local_db_cnt,
+        verify_citation_audits=True,
+        stage="assemble_and_merge",
+        prebuilt_toc_doc=prebuilt_toc_doc,
+        topics_doc=topics_doc,
+        themes_doc=themes_doc,
+        build_graph_fn=bbmg.build_graph,
+        manifest_overrides=manifest_overrides,
+        sqlite_path=DB_PATH,
+    )
+    graph_doc = commit_res.get("graph_doc") or {}
+    print(f"Built Beit Midrash Knowledge Graph -> data/indexes/graph.json ({graph_doc.get('stats')})")
     print(
-        f"MERGED CORPUS READY: {len(distinct_sections)} section(s), {len(all_shards)} maamarim, "
+        f"MERGED CORPUS READY: {len(distinct_sections)} section(s), {len(all_shards)} maamarim "
+        f"({len(changed_shard_writes)} shard write(s)), "
         f"{len(public_topics)} canonical topics, {len(themes_list)} themes, {len(all_final_audits)} audits."
     )
 

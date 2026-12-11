@@ -33,7 +33,11 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import citation_zone_matcher as czm  # noqa: E402
-from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
+import functools
+from smlib.adaptive_learning import (  # noqa: E402
+    AdaptiveLearningStore,
+    resolve_learning_path,
+)
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import enforce_canary_gate, gate, load_verdicts_deterministic  # noqa: E402
 from smlib.catalog import (  # noqa: E402
@@ -810,22 +814,7 @@ def _find_shared_citation_refs(doc: dict[str, Any], seg_idx: int, cue_ce: int, f
     return out
 
 
-def _effective_learning_path(
-    run_dir: Path | None,
-    learning_path: Path | None = None,
-    use_learning: bool = True,
-) -> Path | None:
-    if not use_learning:
-        return None
-    if learning_path is not None:
-        return Path(learning_path)
-    if run_dir is not None:
-        try:
-            if Path(run_dir).resolve().is_relative_to(ROOT.resolve()):
-                return DEFAULT_LEARNING_PATH
-        except OSError:
-            pass
-    return None
+_effective_learning_path = functools.partial(resolve_learning_path, repo_root=ROOT)
 
 
 def _norm_selfref_phrase(text: str) -> str:

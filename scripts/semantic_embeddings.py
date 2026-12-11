@@ -31,6 +31,7 @@ import re
 import sqlite3
 import sys
 import time
+from collections import OrderedDict
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -44,7 +45,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 from smlib.blind import gate  # noqa: E402
 from smlib.citation_matcher import calibrated_dense_min_score  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, strip_diacritics  # noqa: E402
-from smlib.io import open_sqlite  # noqa: E402
+from smlib.io import get_sqlite_corpus_epoch, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.work_matcher import canonical_work_key  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
@@ -239,7 +240,8 @@ def _sqlite_cache_identity(con: sqlite3.Connection, count_sql: str, *extra: Any)
     row_db = con.execute("PRAGMA database_list").fetchone()
     db_path = (row_db[2] if row_db and len(row_db) > 2 else "") or f"mem:{id(con)}"
     row_cnt = int(con.execute(count_sql).fetchone()[0])
-    return (db_path, row_cnt, *extra)
+    corpus_epoch = get_sqlite_corpus_epoch(con)
+    return (db_path, corpus_epoch, row_cnt, *extra)
 
 
 def ensure_embeddings_table(con: sqlite3.Connection) -> None:
@@ -841,7 +843,10 @@ def compute_stream_centroids(
     dim = int(_infer_existing_embed_dim(con) or active_cfg.embed_dim)
     sums: dict[str, Any] = {}
     counts: dict[str, int] = {}
-    cur = con.execute("SELECT stream, vec FROM passage_embeddings")
+    cur = con.execute(
+        "SELECT stream, vec FROM passage_embeddings "
+        "WHERE source_table != 'shem_mishmuel_corpus' AND stream NOT IN ('shem_mishmuel', 'self')"
+    )
     while True:
         rows = cur.fetchmany(20_000)
         if not rows:
@@ -1379,19 +1384,23 @@ def search_citation_rescue_dense(
         ).fetchall()
         rows = [r for r in rows if not (r[0] == "external_segments" and r[1] in dup_ext_refs)]
         if not rows:
-            _RESCUE_MATRIX_CACHE = (db_path_key, [], np.zeros((0, dim), dtype=np.float32))
+            _RESCUE_MATRIX_CACHE = (db_path_key, [], np.zeros((0, dim), dtype=np.float16))
         else:
             keys = [(r[0], r[1]) for r in rows]
-            mat = (
-                np.frombuffer(b"".join(r[2] for r in rows), dtype=np.float16).reshape(len(rows), dim).astype(np.float32)
-            )
+            mat = np.frombuffer(b"".join(r[2] for r in rows), dtype=np.float16).reshape(len(rows), dim)
             _RESCUE_MATRIX_CACHE = (db_path_key, keys, mat)
 
     _k, keys, mat = _RESCUE_MATRIX_CACHE
     if len(keys) == 0:
         return []
     qvec = encode_queries([quote_he], config=active_cfg, prompt_kind="sources")[0]
-    sims = mat @ qvec
+    if len(keys) <= 50_000:
+        sims = mat.astype(np.float32) @ qvec
+    else:
+        sims = np.empty(len(keys), dtype=np.float32)
+        for s_i in range(0, len(keys), 50_000):
+            e_i = min(len(keys), s_i + 50_000)
+            sims[s_i:e_i] = mat[s_i:e_i].astype(np.float32) @ qvec
     k = min(top_k, len(keys))
     top_idxs = np.argpartition(-sims, kth=k - 1)[:k]
     ranked = sorted(((float(sims[i]), keys[i]) for i in top_idxs if sims[i] >= eff_min), key=lambda x: -x[0])
@@ -1613,7 +1622,8 @@ def cmd_build_citation_works(
     return 0
 
 
-_BOOK_EMBED_CACHE: dict[tuple[Any, ...], tuple[list[tuple[str, str]], Any]] = {}
+_BOOK_EMBED_CACHE: OrderedDict[tuple[Any, ...], tuple[list[tuple[str, str]], Any]] = OrderedDict()
+_MAX_BOOK_EMBED_CACHE = 128
 _SM_EMBED_CACHE: tuple[tuple[Any, ...], list[str], Any] | None = None
 
 
@@ -1665,6 +1675,8 @@ def search_book_scoped_dense(
         *params,
     )
     cached = _BOOK_EMBED_CACHE.get(cache_key)
+    if cached is not None:
+        _BOOK_EMBED_CACHE.move_to_end(cache_key)
     if cached is None:
         like_clauses = " OR ".join("ref_key LIKE ?" for _ in params)
         rows_all: list[tuple[str, str, bytes]] = []
@@ -1688,20 +1700,20 @@ def search_book_scoped_dense(
 
         if not rows_all:
             _BOOK_EMBED_CACHE[cache_key] = ([], None)
+            if len(_BOOK_EMBED_CACHE) > _MAX_BOOK_EMBED_CACHE:
+                _BOOK_EMBED_CACHE.popitem(last=False)
             return _fast_fallback()
         meta = [(r[0], r[1]) for r in rows_all]
-        mat = (
-            np.frombuffer(b"".join(r[2] for r in rows_all), dtype=np.float16)
-            .reshape(len(rows_all), dim)
-            .astype(np.float32)
-        )
+        mat = np.frombuffer(b"".join(r[2] for r in rows_all), dtype=np.float16).reshape(len(rows_all), dim)
         cached = (meta, mat)
         _BOOK_EMBED_CACHE[cache_key] = cached
+        if len(_BOOK_EMBED_CACHE) > _MAX_BOOK_EMBED_CACHE:
+            _BOOK_EMBED_CACHE.popitem(last=False)
 
     meta, mat = cached
     if mat is None or not meta:
         return _fast_fallback()
-    sims = mat @ qvec
+    sims = mat.astype(np.float32) @ qvec
     best_by_ref: dict[tuple[str, str], float] = {}
     for idx, sc_raw in enumerate(sims):
         sc = float(sc_raw)
@@ -1914,8 +1926,8 @@ def _collect_unresolved_prefixes(unresolved_path: Path | None) -> list[str]:
                     base = re.sub(r"[\s,:]+\d.*$", "", rr).strip()
                     if base and f"{base}%" not in prefixes and not base.startswith("Shem MiShmuel"):
                         prefixes.append(f"{base}%")
-        except Exception:
-            pass
+        except (OSError, ValueError, TypeError) as exc:
+            log.debug("Failed reading unresolved refs %s (%s)", p, exc)
     return list(dict.fromkeys(prefixes))
 
 
@@ -1950,8 +1962,8 @@ def _select_citation_fast_tasks(
                         if base and not any(base.startswith(ex.rstrip("%")) for ex in prefixes):
                             if base not in ("Mishneh Torah", "Shulchan Arukh"):
                                 prefixes.append(f"{base}%")
-            except Exception:
-                pass
+            except (OSError, ValueError, TypeError) as exc:
+                log.debug("Failed reading unresolved refs for citation fast %s (%s)", p, exc)
         prefixes = list(dict.fromkeys(prefixes))
     else:
         prefixes = _collect_unresolved_prefixes(unresolved_path)

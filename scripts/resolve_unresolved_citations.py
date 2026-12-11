@@ -40,7 +40,11 @@ import semantic_embeddings as se  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
 from smlib import hebrew_text as ht  # noqa: E402
-from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
+import functools
+from smlib.adaptive_learning import (  # noqa: E402
+    AdaptiveLearningStore,
+    resolve_learning_path,
+)
 from smlib.batching import pack_batches  # noqa: E402
 from smlib.blind import enforce_canary_gate, gate, inject_canary_decoys, load_verdicts_map  # noqa: E402
 from smlib.io import atomic_write_json  # noqa: E402
@@ -807,22 +811,7 @@ def mode_reharvest_hyde(run_dir: Path, cfg: HunterConfig) -> int:
     return 0
 
 
-def _effective_learning_path(
-    run_dir: Path | None,
-    learning_path: Path | None = None,
-    use_learning: bool = True,
-) -> Path | None:
-    if not use_learning:
-        return None
-    if learning_path is not None:
-        return Path(learning_path)
-    if run_dir is not None:
-        try:
-            if Path(run_dir).resolve().is_relative_to(ROOT.resolve()):
-                return DEFAULT_LEARNING_PATH
-        except OSError:
-            pass
-    return None
+_effective_learning_path = functools.partial(resolve_learning_path, repo_root=ROOT)
 
 
 def mode_rerank(

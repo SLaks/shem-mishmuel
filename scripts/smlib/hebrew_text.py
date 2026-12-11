@@ -52,9 +52,10 @@ HTML_TAG_RE = _TAG_RE
 _ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d\u200e\u200f\u2060\ufeff]")
 
 
-def strip_diacritics(s: str | None) -> str:
-    """Remove nikud and cantillation; keep letters, maqaf, paseq, sof pasuq, nun hafukha."""
-    return DIACRITICS_RE.sub("", s or "")
+def strip_diacritics(s: str | None, *, strip_nun_hafukha: bool = False) -> str:
+    """Remove nikud and cantillation; keep letters, maqaf, paseq, sof pasuq (and nun hafukha unless requested)."""
+    out = DIACRITICS_RE.sub("", s or "")
+    return out.replace("\u05c6", "") if strip_nun_hafukha else out
 
 
 def norm_search_consonants(s: str | None) -> str:

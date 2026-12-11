@@ -418,26 +418,38 @@ def cluster_topics(
         final_groups.append(sorted(kept_grp))
         final_groups.extend([out_i] for out_i in sorted(rejected_outliers))
 
-    # Assemble clustered topic objects
-    use_existing_ids = preserve_ids and all(re.match(r"^[a-z0-9-]+$", r["topic_id"]) for r in records)
+    # Assemble clustered topic objects (preserving prior valid IDs even when mixed with brand-new topics)
+    reserved_ids: set[str] = (
+        {r["topic_id"] for r in records if re.match(r"^[a-z0-9-]+$", r["topic_id"])} if preserve_ids else set()
+    )
     clusters: list[dict[str, Any]] = []
     cluster_sigs: list[TopicSignature] = []
     cluster_vecs: list[list[float] | None] = []
     used_ids: set[str] = set()
+    next_seq = 1
 
-    for grp_idx, grp in enumerate(final_groups, 1):
+    for grp in final_groups:
         # Canonical representative: highest occ count, then cleanest concise title
         rep_idx = max(
             grp,
             key=lambda i: (len(records[i]["occurrences"]), -len(records[i]["term_he"]), records[i]["topic_id"]),
         )
         rep = records[rep_idx]
-        tid = rep["topic_id"] if (use_existing_ids and rep["topic_id"] and rep["topic_id"] not in used_ids) else ""
+        tid = ""
+        if preserve_ids:
+            if re.match(r"^[a-z0-9-]+$", rep["topic_id"]) and rep["topic_id"] not in used_ids:
+                tid = rep["topic_id"]
+            else:
+                for cand_i in sorted(grp, key=lambda i: (-len(records[i]["occurrences"]), records[i]["topic_id"])):
+                    cand_tid = records[cand_i]["topic_id"]
+                    if re.match(r"^[a-z0-9-]+$", cand_tid) and cand_tid not in used_ids:
+                        tid = cand_tid
+                        break
         if not tid:
-            seq = grp_idx
-            while f"top-{seq:04d}" in used_ids:
-                seq += 1
-            tid = f"top-{seq:04d}"
+            while f"top-{next_seq:04d}" in used_ids or f"top-{next_seq:04d}" in reserved_ids:
+                next_seq += 1
+            tid = f"top-{next_seq:04d}"
+            next_seq += 1
         used_ids.add(tid)
 
         canonical_title = rep["term_he"]
@@ -509,34 +521,61 @@ def cluster_topics(
     cluster_sigs = [cluster_sigs[i] for i in order_idxs]
     cluster_vecs = [cluster_vecs[i] for i in order_idxs]
 
-    # Compute hybrid `related_topic_ids` using maamar co-occurrence + lexical + synonym + dense embeddings
+    # Compute hybrid `related_topic_ids` using maamar co-occurrence + lexical + synonym + dense embeddings.
+    # Pre-bucket clusters by shared stems/roots/maamarim so pairs with zero overlap bypass O(C^2) similarity calls.
     mid_to_cidxs: dict[str, list[int]] = defaultdict(list)
+    rel_stem_postings: dict[str, list[int]] = defaultdict(list)
+    rel_root_postings: dict[str, list[int]] = defaultdict(list)
+    has_vecs = any(v is not None for v in cluster_vecs)
+    min_embed_only = (config.related_min_score - 0.04) / max(1e-6, config.related_embed_weight)
     for c_i, cl in enumerate(clusters):
         for occ in cl["occurrences"]:
             mid_to_cidxs[occ["maamar_id"]].append(c_i)
+        sig_c = cluster_sigs[c_i]
+        for st in sig_c.title_stems | sig_c.glossary_stems:
+            rel_stem_postings[st].append(c_i)
+        for rt in sig_c.canonical_roots:
+            rel_root_postings[rt].append(c_i)
 
+    vec_indices = [i for i, v in enumerate(cluster_vecs) if v is not None] if has_vecs else []
     base_sim_cache: dict[tuple[int, int], float] = {}
-    for c_i in range(len(clusters)):
+    for c_i, cl in enumerate(clusters):
         v_a = cluster_vecs[c_i]
         sig_a = cluster_sigs[c_i]
-        for o_i in range(c_i + 1, len(clusters)):
-            v_b = cluster_vecs[o_i]
-            ecos = _cosine_dot(v_a, v_b) if (v_a is not None and v_b is not None) else None
-            base_sim, _ = topic_similarity(sig_a, cluster_sigs[o_i], embed_cos=ecos, config=config)
-            base_sim_cache[(c_i, o_i)] = base_sim
+        cand_others: set[int] = set()
+        for occ in cl["occurrences"]:
+            cand_others.update(mid_to_cidxs[occ["maamar_id"]])
+        for st in sig_a.title_stems | sig_a.glossary_stems:
+            cand_others.update(rel_stem_postings[st])
+        for rt in sig_a.canonical_roots:
+            cand_others.update(rel_root_postings[rt])
+        if v_a is not None:
+            cand_others.update(vec_indices)
+        cand_others.discard(c_i)
 
-    for c_i, cl in enumerate(clusters):
         co_scores: Counter[int] = Counter()
         for occ in cl["occurrences"]:
             for other_i in mid_to_cidxs[occ["maamar_id"]]:
                 if other_i != c_i:
                     co_scores[other_i] += 1
+
         scored_rels: list[tuple[float, str]] = []
-        for o_i, o_cl in enumerate(clusters):
-            if o_i == c_i:
-                continue
+        for o_i in cand_others:
+            o_cl = clusters[o_i]
             pair_k = (c_i, o_i) if c_i < o_i else (o_i, c_i)
-            base_sim = base_sim_cache[pair_k]
+            base_sim = base_sim_cache.get(pair_k)
+            if base_sim is None:
+                v_b = cluster_vecs[o_i]
+                ecos = _cosine_dot(v_a, v_b) if (v_a is not None and v_b is not None) else None
+                if ecos is not None and ecos < min_embed_only and co_scores[o_i] == 0:
+                    sig_b = cluster_sigs[o_i]
+                    if not (sig_a.canonical_roots & sig_b.canonical_roots) and not (
+                        (sig_a.title_stems | sig_a.glossary_stems) & (sig_b.title_stems | sig_b.glossary_stems)
+                    ):
+                        base_sim_cache[pair_k] = 0.0
+                        continue
+                base_sim, _ = topic_similarity(sig_a, cluster_sigs[o_i], embed_cos=ecos, config=config)
+                base_sim_cache[pair_k] = base_sim
             co_boost = config.related_cooccur_weight * min(1.0, co_scores[o_i] / 2.0)
             tot = base_sim + co_boost
             if cl["facet_id"] == o_cl["facet_id"] and tot > 0:
