@@ -279,4 +279,32 @@ test.describe("Modals, Keyboard Shortcuts & Secondary Index Views", () => {
     await expect(page).toHaveURL(new RegExp(`/maamar/${firstStepMaamarId}$`));
     await waitForReaderReady(page);
   });
+
+  test("Topics /motifs subtab renders collective motifs, filters by query, and navigates to occurrence maamar", async ({
+    page,
+  }) => {
+    await page.goto("/topics/motifs");
+
+    await expect(
+      page.getByRole("link", { name: "קושיות ומקורות שבספרים", exact: true })
+    ).toHaveAttribute("aria-current", "page");
+    await expect(
+      page.getByRole("heading", {
+        level: 3,
+        name: "מקורות קבוצתיים שבספרים ובמפרשים לאורך השנים",
+      })
+    ).toBeVisible({ timeout: 15_000 });
+
+    const topicSearch = page.getByPlaceholder("סנן מושגים, הגדרות או קושיות...");
+    await topicSearch.fill("טומאה");
+    await expect(
+      page.getByRole("heading", { level: 3, name: /טומאה דחוי/ }).first()
+    ).toBeVisible();
+
+    const firstMotifOcc = page.getByRole("link", { name: /חנוכה/ }).first();
+    await expect(firstMotifOcc).toBeVisible();
+    await firstMotifOcc.click();
+    await expect(page).toHaveURL(/\/maamar\/chanukah-/);
+    await waitForReaderReady(page);
+  });
 });

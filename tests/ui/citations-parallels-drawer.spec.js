@@ -480,4 +480,44 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     const yerMarkText = stripNk(await yerMarks.first().innerText());
     expect(yerMarkText).toContain("המגילה הזאת נאמרה למשה מסיני");
   });
+
+  test("renders multi-witness collective sources and cross-year motif navigation, keeping Hebrew RTL in EN mode", async ({
+    page,
+  }) => {
+    const ch5672 = loadMaamar("chanukah-5672-04");
+    const colIdx =
+      ch5672.citations.findIndex((c) => c.citation_id === "cit-vag-chanukah-5672-04-02-006") + 1;
+    expect(colIdx).toBeGreaterThan(0);
+
+    await page.goto(`/maamar/chanukah-5672-04?footnote=${colIdx}`);
+    await waitForReaderReady(page, ch5672.title.header_he);
+
+    const drawer = page.getByRole("dialog", { name: /עיין בפנים:/ });
+    await expect(drawer).toBeVisible({ timeout: 15_000 });
+    await expect(drawer.getByText(/בספרים · \d+ מקורות/)).toBeVisible();
+    await expect(drawer.getByText(/מקורות נוספים בספרים \(\d+\)/)).toBeVisible();
+
+    const firstSummary = drawer.getByText("הצג לשון המקור").first();
+    await expect(firstSummary).toBeVisible();
+    await firstSummary.click();
+    await expect(drawer.locator("details[open]").first()).toBeVisible();
+
+    await expect(drawer.getByText(/מופיע גם בשם משמואל \(\d+\)/)).toBeVisible();
+    const crossYearLink = drawer.getByRole("link", { name: /חנוכה.*תרע"ג/ }).first();
+    await expect(crossYearLink).toBeVisible();
+
+    // Dock drawer so header controls are unobstructed, then switch interface to EN mode
+    await drawer.getByRole("button", { name: "הצמד חלונית לצד הדף" }).click();
+    await page.getByRole("button", { name: "EN", exact: true }).click();
+    const enDialog = page.getByRole("dialog");
+    await expect(enDialog.getByText(/Additional Classical Sources \(\d+\)/)).toBeVisible();
+    const heRefEl = enDialog.getByText(ch5672.citations[colIdx - 1].collective_witnesses[0].display_ref_he).first();
+    await expect(heRefEl).toHaveAttribute("dir", "rtl");
+
+    // Click cross-year link -> navigates cleanly to chanukah-5673-04
+    await page.getByRole("button", { name: "עב", exact: true }).click();
+    await drawer.getByRole("link", { name: /חנוכה.*תרע"ג/ }).first().click();
+    await expect(page).toHaveURL(/\/maamar\/chanukah-5673-04/);
+    await waitForReaderReady(page);
+  });
 });

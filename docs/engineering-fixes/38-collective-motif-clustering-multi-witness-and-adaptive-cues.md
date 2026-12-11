@@ -24,5 +24,16 @@ A passage quoting a shared base Gemara phrase (such as `לשנה אחרת קבע
   - **Citation Drawer**: Displays a collective source-count badge, `"Additional Classical Sources"` (`מקורות נוספים בספרים`) cards with relation/era/provider tags and expandable `<details>` highlighted excerpts, and `"Also Discussed in Shem MiShmuel"` (`מופיע גם בשם משמואל`) cross-year navigation chips.
   - **Topics Subtab (`/topics/motifs`)**: Searchable index of all clustered collective motifs with witness breakdowns and clickable cross-year occurrences.
 
-### 4. Verification
-- Covered by `tests/python/test_collective_motifs.py` (`uv run ruff check`, `uv run ty check`, `uv run pytest -n auto`, `uv run python -m unittest discover -s tests/python`, `uv run python -O -m unittest discover -s tests/python`, and `uv run python scripts/verify_docs.py`).
+### 4. Pilot Backfill Verification Results (210 Shards)
+- **Extraction & Cross-Year / Cross-Locus Clustering (`local_db/runs/collective_motifs_pilot`)**:
+  - `extract_vague_refs.py --include-existing-collective --collective-only` extracted `90` collective/unresolved vague items across `210` imported shards (`chanukah`, `miketz`, `vayeshev`), clustered into `82` motifs including `7` multi-occurrence motifs across years and base loci (e.g., `motif-shabbat-21b-mtnv-ad-2ae599` spanning `chanukah-5672-04` and `chanukah-5673-04`; `motif-yoma-6b-la-tmah-09ddaf` on `טומאה דחויה בציבור` spanning `chanukah-5674-02`, `chanukah-5677-01`, and `chanukah-5680-03`).
+  - `allocate_unique_vague_id()` prevents new cue IDs from colliding with reused `cit-vag-*` IDs in the same segment and skips duplicate emissions per resolved citation anchor.
+- **Harvest, Authoring & Blind Verification**:
+  - Offline SQLite + external-provider candidate harvest built `cand_pool = 10,313` segments across `26` authored batches; `verify_stage_outputs.py --stage vague-author` passed `90/90` items.
+  - `select_and_prepare_vague_blind.py --build-blind-batches` produced `4` blind batches (`67` real witness pairs + `11` provably-disjoint Canary decoys = `14.1%`); stateless `blind-mashgiach` passed `verify_stage_outputs.py --stage vague-blind` with `78/78` verdicts and `0/11` Canary false accepts.
+- **Merge, Integrity Fixes & Global Corpus Validation**:
+  - Fixed `merge_vague_citations.py` via `is_blind_verdict_accepted()` (gating `marked_unconfirmed` verdicts identically to rejections so non-accepted citations are never written as `verified_paraphrase`) and `restore_existing_vague_citation()` (preserving pre-existing verified `cit-vag-*` citations and their `cited_via` links when a backfill is unresolved or blind-rejected), plus `hebrew_ref_resolver.py` ASCII-free `fallback_he` precedence for external provider refs carrying hex chunk tags (e.g. `JewishBooks:... [bcad88]#39`).
+  - Merged `33` accepted Sefaria matches (`4` blind rejections, `1` external circle, `11` Canary rejections), populating `data/indexes/collective_motifs.json` (`28` motifs, `55` witnesses, `33` occurrences, `4` multi-occurrence motifs) and `local_db/collective_motif_registry.json` (`28` motifs). `validate_data.py` passed with `0` errors across all `210` shards, `3,358` citations, and `5,044` audits.
+
+### 5. Verification
+- Covered by `tests/python/test_collective_motifs.py`, `tests/python/test_gloss_filter_and_refs.py`, `tests/ui/citations-parallels-drawer.spec.js`, and `tests/ui/modals-and-views.spec.js` (`uv run ruff check`, `uv run ty check`, `uv run pytest -n auto`, `uv run python -m unittest discover -s tests/python`, `uv run python -O -m unittest discover -s tests/python`, `uv run python scripts/verify_docs.py`, `npx playwright test`, and `npm run build`).
