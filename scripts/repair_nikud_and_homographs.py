@@ -1620,7 +1620,25 @@ def save_contextual_overrides(ov_map: dict[str, str]) -> None:
     )
 
 
-def run_layers_1_to_3(sqlite_conn: sqlite3.Connection) -> tuple[dict[str, dict[int, dict[str, Any]]], dict[str, int]]:
+def _scoped_mids_from_run_dir(run_dir: Path | None) -> set[str] | None:
+    if run_dir is None:
+        return None
+    for fname in ("tokens_index.json", "raw_ingested.json"):
+        p = run_dir / fname
+        if p.exists():
+            data = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and isinstance(data.get("maamarim"), list):
+                return {str(m["maamar_id"]) for m in data["maamarim"] if m.get("maamar_id")}
+            if isinstance(data, dict):
+                return {str(k) for k in data.keys()}
+    return None
+
+
+def run_layers_1_to_3(
+    sqlite_conn: sqlite3.Connection,
+    *,
+    scope_mids: set[str] | None = None,
+) -> tuple[dict[str, dict[int, dict[str, Any]]], dict[str, int]]:
     """Run Layers 1-3 + existing/contextual overrides across all shards and return rich state per segment."""
     overrides = na.load_overrides(OVERRIDES_PATH)
     ctx_overrides = load_contextual_overrides()
@@ -1640,6 +1658,8 @@ def run_layers_1_to_3(sqlite_conn: sqlite3.Connection) -> tuple[dict[str, dict[i
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))
         mid = doc["maamar_id"]
+        if scope_mids is not None and mid not in scope_mids:
+            continue
         cpath = CACHE_DIR / f"{mid}.json"
         gate(
             cpath.exists(),
@@ -1757,15 +1777,17 @@ def run_layers_1_to_3(sqlite_conn: sqlite3.Connection) -> tuple[dict[str, dict[i
     return shard_state, stats
 
 
-def cmd_prepare_homograph_batches() -> int:
+def cmd_prepare_homograph_batches(run_dir: Path | None = None) -> int:
     from collections import Counter
 
-    BATCH_DIR.mkdir(parents=True, exist_ok=True)
-    for f in BATCH_DIR.glob("*.json"):
+    batch_dir = (run_dir / "nikud_batches") if run_dir is not None else BATCH_DIR
+    batch_dir.mkdir(parents=True, exist_ok=True)
+    for f in batch_dir.glob("*.json"):
         f.unlink()
 
+    scope_mids = _scoped_mids_from_run_dir(run_dir)
     with open_sqlite(SQLITE_PATH) as conn:
-        shard_state, stats = run_layers_1_to_3(conn)
+        shard_state, stats = run_layers_1_to_3(conn, scope_mids=scope_mids)
     print("Layers 1-3 stats:", stats)
 
     # Rule 9d pre-pass: detect within-maamar minority outliers among dicta_ktm tokens
@@ -1886,7 +1908,7 @@ def cmd_prepare_homograph_batches() -> int:
             batches.pop()
 
     for b_idx, batch in enumerate(batches, 1):
-        bp = BATCH_DIR / f"nhbatch_{b_idx:02d}.json"
+        bp = batch_dir / f"nhbatch_{b_idx:02d}.json"
         txt = json.dumps(batch, ensure_ascii=False, separators=(",", ":"))
         atomic_write_json(bp, batch, indent=None)
         print(f"  Wrote {bp.name}: {len(batch)} items, {len(txt.encode('utf-8')):,} bytes")
@@ -1969,18 +1991,21 @@ def cmd_overlay_only() -> int:
     return 0
 
 
-def cmd_apply() -> int:
+def cmd_apply(run_dir: Path | None = None) -> int:
+    scope_mids = _scoped_mids_from_run_dir(run_dir)
     with open_sqlite(SQLITE_PATH) as conn:
-        shard_state, stats = run_layers_1_to_3(conn)
+        shard_state, stats = run_layers_1_to_3(conn, scope_mids=scope_mids)
 
+    batch_dir = (run_dir / "nikud_batches") if run_dir is not None else BATCH_DIR
+    authored_dir = (run_dir / "nikud_authored") if run_dir is not None else AUTHORED_DIR
     queue_by_id: dict[str, dict[str, Any]] = {}
-    for bp in sorted(BATCH_DIR.glob("nhbatch_*.json")):
+    for bp in sorted(batch_dir.glob("nhbatch_*.json")):
         for it in json.loads(bp.read_text(encoding="utf-8")):
             queue_by_id[it["item_id"]] = it
 
     authored_by_id: dict[str, dict[str, Any]] = {}
-    if AUTHORED_DIR.exists():
-        for ap in sorted(AUTHORED_DIR.glob("nhauthored_*.json")):
+    if authored_dir.exists():
+        for ap in sorted(authored_dir.glob("nhauthored_*.json")):
             for row in json.loads(ap.read_text(encoding="utf-8")):
                 authored_by_id[row["item_id"]] = row
 
@@ -2043,6 +2068,8 @@ def cmd_apply() -> int:
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))
         mid = doc["maamar_id"]
+        if mid not in shard_state:
+            continue
         for seg in doc["segments"]:
             s_idx = seg["seg_index"]
             st = shard_state[mid][s_idx]
@@ -2081,14 +2108,16 @@ def main() -> int:
     ap.add_argument("--prepare-homograph-batches", action="store_true")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--overlay-only", action="store_true")
+    ap.add_argument("--run-dir", default="", help="Optional run directory to scope Layer 4 homograph batches/apply")
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
+    rdir = Path(args.run_dir) if args.run_dir else None
     if args.fetch_dicta:
         return cmd_fetch_dicta(args.limit, refresh_morph=args.refresh_morph)
     if args.prepare_homograph_batches:
-        return cmd_prepare_homograph_batches()
+        return cmd_prepare_homograph_batches(run_dir=rdir)
     if args.apply:
-        return cmd_apply()
+        return cmd_apply(run_dir=rdir)
     if args.overlay_only:
         return cmd_overlay_only()
     ap.print_help()

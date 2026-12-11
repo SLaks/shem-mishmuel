@@ -245,6 +245,27 @@ _SEED_AUTHORITIES: list[dict[str, Any]] = [
         "status": "active",
     },
     {
+        "authority_id": "ritva",
+        "category": "rishonim",
+        "aliases_he": ['ריטב"א'],
+        "sefaria_book_prefixes": ["Ritva on %", "Chiddushei HaRitva%"],
+        "status": "active",
+    },
+    {
+        "authority_id": "ran",
+        "category": "rishonim",
+        "aliases_he": ['ר"ן'],
+        "sefaria_book_prefixes": ["Ran on %", "Derashot HaRan%", "Chiddushei HaRan%"],
+        "status": "active",
+    },
+    {
+        "authority_id": "rashba",
+        "category": "rishonim",
+        "aliases_he": ['רשב"א'],
+        "sefaria_book_prefixes": ["Rashba on %", "Chiddushei HaRashba%"],
+        "status": "active",
+    },
+    {
         "authority_id": "maharsha",
         "category": "acharonim_chassidus",
         "aliases_he": ['מהרש"א'],
@@ -676,8 +697,7 @@ def _cue_is_covered(
                     c_cat = c.get("category", "")
                     if (
                         auth_cat == c_cat
-                        or auth_cat in ("bavli", "midrash_aggadah", "zohar_kabbalah", "maharal", "rishonim")
-                        and (acs - ce <= 6 or c_cat not in ("tanach",))
+                        or (acs - ce <= 4 and c_cat != "tanach" and auth_cat in ("bavli", "midrash_aggadah", "zohar_kabbalah", "maharal", "rishonim"))
                     ):
                         return True
     return False

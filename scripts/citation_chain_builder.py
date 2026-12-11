@@ -435,10 +435,17 @@ def _base_ref_of_commentary(sref: str) -> str:
     return ""
 
 
+_CHAIN_BLOCK_DELIMS = ('עכ"ד', 'עכ"ל', 'כ"ק אבי אדמו"ר', 'אבי אדמו"ר')
+_CHAIN_GAP_CUE_RE = re.compile(
+    r"(?:^|[\s,(\[])(?:שכתב|שמפרש|בשם|דאיתא|שנאמר|שנא'|דכתיב|כתיב|כמ\"ש|בפ'|בס'|במאמר|על\s)"
+)
+
+
 def _are_chained_outer_inner(
     outer: dict[str, Any],
     inner: dict[str, Any],
     seg_raw: str,
+    seg_cits: list[dict[str, Any]] | None = None,
 ) -> bool:
     """
     Determine whether `outer` quotes/introduces `inner` in the same segment.
@@ -452,15 +459,19 @@ def _are_chained_outer_inner(
     o_cs, o_ce = int(o_anc["char_start"]), int(o_anc["char_end"])
     i_cs, i_ce = int(i_anc["char_start"]), int(i_anc["char_end"])
 
-    # 1. Strict anchor span containment (e.g., External:אבני נזר wrapping Genesis 27:1 / Yoma 28b)
+    # 1. Strict anchor span containment (e.g., External:אבני נזר wrapping Sanhedrin 52a / Genesis 27:1)
     if o_cs <= i_cs and i_ce <= o_ce and (o_ce - o_cs) > (i_ce - i_cs):
         return True
 
-    # 2. Structural "<Commentator> on <BaseRef>" quoting inner <BaseRef> in same segment
+    # 2. Structural "<Commentator> on <BaseRef>" quoting inner <BaseRef> at or after the commentary cue
     o_sref = (outer.get("sefaria_ref") or "").strip()
     i_sref = (inner.get("sefaria_ref") or "").strip()
     base_of_o = _base_ref_of_commentary(o_sref)
-    if base_of_o and (i_sref == base_of_o or i_sref.startswith(base_of_o + ":") or base_of_o.startswith(i_sref + ":")):
+    if (
+        base_of_o
+        and i_cs >= o_cs - 10
+        and (i_sref == base_of_o or i_sref.startswith(base_of_o + ":") or base_of_o.startswith(i_sref + ":"))
+    ):
         return True
 
     # 3. Close sequential intermediary window (outer appears within 48 chars before inner)
@@ -468,11 +479,25 @@ def _are_chained_outer_inner(
     primary_cats = {"tanach", "bavli", "yerushalmi", "mishnah_tosefta", "midrash_aggadah", "midrash_halacha"}
     is_outer_cand = outer.get("source_text_available") is False or outer.get("category") in secondary_cats
     if is_outer_cand and inner.get("category") in primary_cats and 0 <= (i_cs - o_ce) <= 48:
+        # Never steal an inner citation that is already strictly contained inside another outer block
+        if seg_cits and any(
+            other.get("citation_id") not in (outer["citation_id"], inner["citation_id"])
+            and int((other.get("source_anchor") or {}).get("char_start") or 0) <= i_cs
+            and i_ce <= int((other.get("source_anchor") or {}).get("char_end") or 0)
+            and (
+                int((other.get("source_anchor") or {}).get("char_end") or 0)
+                - int((other.get("source_anchor") or {}).get("char_start") or 0)
+            )
+            > (i_ce - i_cs)
+            for other in seg_cits
+        ):
+            return False
         gap = seg_raw[o_ce:i_cs]
         if (
             "." not in gap
             and "?" not in gap
-            and any(cue in gap for cue in ("שכתב", "שמפרש", "בשם", "דאיתא", "שנאמר", "בפ'", "בס'", "על", "ד", "במאמר"))
+            and not any(d in gap for d in _CHAIN_BLOCK_DELIMS)
+            and _CHAIN_GAP_CUE_RE.search(gap)
         ):
             return True
 
@@ -501,7 +526,7 @@ def link_citation_chains(doc: dict[str, Any]) -> bool:
 
         for outer in seg_cits:
             for inner in seg_cits:
-                if _are_chained_outer_inner(outer, inner, seg_raw):
+                if _are_chained_outer_inner(outer, inner, seg_raw, seg_cits=seg_cits):
                     parents_by_cid[inner["citation_id"]].append(_to_chain_node(outer))
                     children_by_cid[outer["citation_id"]].append(_to_chain_node(inner))
 
@@ -827,6 +852,16 @@ def _find_verse_subspan_in_anchor(
     v_bi = {f"{v_tokens[i]} {v_tokens[i + 1]}" for i in range(len(v_tokens) - 1)}
 
     cs0, ce0 = int(anc["char_start"]), int(anc["char_end"])
+    # Widen slightly backward inside the same clause to catch introductory verses (`הן יהרוס ולא יבנה` before `משהרס...`)
+    if cs0 > 0:
+        widen_lo = max(0, cs0 - 36)
+        for sep in (".", "?", ";", ":"):
+            sp = seg_raw.rfind(sep, widen_lo, cs0)
+            if sp != -1:
+                widen_lo = max(widen_lo, sp + 1)
+        while widen_lo > 0 and not seg_raw[widen_lo - 1].isspace():
+            widen_lo -= 1
+        cs0 = widen_lo
     sub_raw = seg_raw[cs0:ce0]
     raw_toks: list[tuple[int, int, str, str]] = []
     for m in re.finditer(r"\S+", sub_raw):

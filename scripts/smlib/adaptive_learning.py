@@ -190,6 +190,85 @@ class AdaptiveLearningStore:
                 log.warning("Could not parse %s (%s); backed up to %s and starting fresh store.", target, exc, bak)
         return cls(target, _empty_doc())
 
+    def record_core_citation_feedback(
+        self,
+        run_id: str,
+        outcomes: list[dict[str, Any]],
+        *,
+        force_replay: bool = False,
+    ) -> dict[str, int]:
+        """Record verified core-citation blind verdicts / scorer rejections into `core_citation` buckets."""
+        if not force_replay and self.has_applied_run("core_citation", run_id):
+            return {"skipped_already_applied": 1}
+        counts = {"accepts": 0, "rejects": 0, "upgrades": 0}
+        for row in outcomes:
+            mid = str(row.get("maamar_id") or "")
+            sref = str(row.get("sefaria_ref") or "").strip()
+            anchor = _strip_edge_punct(str(row.get("anchor_text") or ""))
+            verdict = str(row.get("verdict") or "")
+            if not sref or not anchor:
+                continue
+            pair_key = f"{anchor[:80]}=>{sref}"
+            if verdict in ("rejected", "escalate_rejected", "wrong_source"):
+                self.record_observation(
+                    "core_citation",
+                    "rejected_citation_refs",
+                    sref,
+                    outcome="reject",
+                    source_id=mid,
+                    run_id=run_id,
+                    example=anchor[:120],
+                )
+                self.record_observation(
+                    "core_citation",
+                    "rejected_citation_pairs",
+                    pair_key,
+                    outcome="reject",
+                    source_id=mid,
+                    run_id=run_id,
+                    example=str(row.get("reason") or anchor[:120]),
+                )
+                counts["rejects"] += 1
+            elif verdict in ("accepted", "accepted_with_girsa_note"):
+                self.record_observation(
+                    "core_citation",
+                    "rejected_citation_refs",
+                    sref,
+                    outcome="accept",
+                    source_id=mid,
+                    run_id=run_id,
+                    example=anchor[:120],
+                )
+                stems = [w for w in anchor.split() if len(w) >= 3][:5]
+                if len(stems) >= 3:
+                    self.record_observation(
+                        "core_citation",
+                        "learned_quote_witnesses",
+                        f"{' '.join(stems)}=>{sref}",
+                        outcome="accept",
+                        source_id=mid,
+                        run_id=run_id,
+                        example=anchor[:120],
+                        payload={"stems": stems, "sefaria_ref": sref, "default_role": str(row.get("usage_role") or "proof_text")},
+                    )
+                counts["accepts"] += 1
+            elif verdict == "witness_upgrade":
+                old_ref = str(row.get("old_ref") or "").strip()
+                if old_ref:
+                    self.record_observation(
+                        "core_citation",
+                        "learned_witness_upgrades",
+                        f"{old_ref}=>{sref}",
+                        outcome="accept",
+                        source_id=mid,
+                        run_id=run_id,
+                        example=anchor[:120],
+                        payload={"old_ref": old_ref, "new_ref": sref},
+                    )
+                    counts["upgrades"] += 1
+        self.mark_run_applied("core_citation", run_id)
+        return counts
+
     def save(self) -> Path:
         self.doc["updated_at"] = _utc_now()
         return atomic_write_json(self.path, self.doc, indent=2)

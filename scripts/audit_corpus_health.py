@@ -42,6 +42,7 @@ import citation_chain_builder as ccb  # noqa: E402
 import citation_zone_matcher as czm  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 from smlib.chronology import is_chronologically_eligible_upgrade  # noqa: E402
+from smlib.citation_scorer import CitationCorpusContext, build_remediation_queue  # noqa: E402
 from smlib.corpus_quote_memory import _tokenize_with_spans  # noqa: E402
 from smlib.hebrew_norm import norm_quotes  # noqa: E402
 from smlib.hebrew_text import strip_diacritics  # noqa: E402
@@ -56,6 +57,7 @@ LOCAL_DB = ROOT / "local_db"
 SQLITE_PATH = LOCAL_DB / "sefaria.sqlite"
 CACHE_DIR = LOCAL_DB / "nakdan_ktivmale_cache"
 DEFAULT_REPORT_PATH = LOCAL_DB / "logs" / "corpus_health_report.json"
+DEFAULT_QUEUE_PATH = LOCAL_DB / "logs" / "citation_accuracy_queue.json"
 DEFAULT_ROUTED_TYPOS_PATH = LOCAL_DB / "nikud_routed_typo_candidates.json"
 
 _ZOHAR_COARSE_RE = re.compile(r"^Zohar\s+[123]:\d+[ab]$")
@@ -429,11 +431,64 @@ def print_health_summary(report: dict[str, Any]) -> None:
     print(f"  Nikud->typo queued items:    {nk['routed_typo_queue_count']}")
 
 
+def run_citation_scoring_audit(
+    *,
+    shards_dir: Path = SHARDS_DIR,
+    sqlite_path: Path = SQLITE_PATH,
+    queue_path: Path = DEFAULT_QUEUE_PATH,
+    write_queue: bool = True,
+    write_scores_to_shards: bool = False,
+) -> dict[str, Any]:
+    """Score every citation across all assembled shards and emit a ranked remediation queue."""
+    shard_paths: list[Path] = sorted(shards_dir.rglob("*.json")) if shards_dir.exists() else []
+    docs_with_paths: list[tuple[Path, dict[str, Any]]] = []
+    needed_refs: set[str] = set()
+    for sp in shard_paths:
+        try:
+            doc = json.loads(sp.read_text(encoding="utf-8"))
+            docs_with_paths.append((sp, doc))
+            for c in doc.get("citations") or []:
+                sr = str(c.get("sefaria_ref") or "").strip()
+                if sr and not sr.startswith("External:"):
+                    needed_refs.add(sr)
+        except Exception as exc:
+            log.debug("Skipping unreadable shard %s: %s", sp, exc)
+
+    ctx = CitationCorpusContext.from_sqlite(sqlite_path, needed_refs=needed_refs) if sqlite_path.exists() else CitationCorpusContext()
+    docs = [d for _p, d in docs_with_paths]
+    with (open_sqlite(sqlite_path, readonly=True) if sqlite_path.exists() else nullcontext(None)) as conn:
+        queue_doc = build_remediation_queue(docs, ctx, sqlite_conn=conn, write_into_docs=write_scores_to_shards)
+
+    if write_scores_to_shards:
+        for sp, doc in docs_with_paths:
+            atomic_write_json(sp, doc)
+
+    if write_queue:
+        atomic_write_json(queue_path, queue_doc, indent=2)
+    return queue_doc
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Audit corpus-wide citation & nikud consistency telemetry")
     ap.add_argument("--report", action="store_true", help="Write local_db/logs/corpus_health_report.json")
+    ap.add_argument("--score-citations", action="store_true", help="Run 8-dimension citation scorer & write remediation queue")
+    ap.add_argument("--write-scores", action="store_true", help="Backfill verification.accuracy_scores onto all shards")
     ap.add_argument("--out", default=str(DEFAULT_REPORT_PATH))
+    ap.add_argument("--queue-out", default=str(DEFAULT_QUEUE_PATH))
     args = ap.parse_args()
+    if args.score_citations or args.write_scores:
+        qdoc = run_citation_scoring_audit(
+            queue_path=Path(args.queue_out),
+            write_queue=True,
+            write_scores_to_shards=bool(args.write_scores),
+        )
+        print(
+            f"Citation Accuracy Scorer ({qdoc['scorer_version']}): total={qdoc['total_citations']} "
+            f"tiers={qdoc['tier_counts']} gaps={qdoc['completeness_gap_count']} "
+            f"cross_upgrades={len(qdoc['cross_maamar_upgrades'])}"
+        )
+        if not args.report:
+            return 0
     rep = run_corpus_health_audit(report_path=Path(args.out), write=bool(args.report))
     print_health_summary(rep)
     return 0

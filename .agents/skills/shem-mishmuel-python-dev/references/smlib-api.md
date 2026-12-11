@@ -135,7 +135,7 @@ Non-`assert` verification gates (enforced even under `python -O`):
 ## `smlib/adaptive_learning.py` (Post-Canary Self-Healing Learning Store)
 
 - `DEFAULT_LEARNING_PATH` (`local_db/pipeline_learning.json`), `RulePolicy(mode, min_count, min_distinct_sources, min_rate)`, `PIPELINE_POLICIES` across all `8` pipelines (`typo`, `parallel`, `vague`, `authority_cue`, `selfref`, `unresolved_hunter`, `core_citation`, `nikud`).
-- `AdaptiveLearningStore.load(path=None)` / `.save()`: atomic JSON persistence with corruption recovery, per-run idempotency (`has_applied_run`, `mark_run_applied`), hysteresis promotion/auto-demotion (`record_observation`, `get_active_set`, `get_active_payloads`), immutable human overrides (`pin`, `revoke`), and channel precision/drift tracking (`record_channel_metric`, `detect_channel_drift`, `summary_report`).
+- `AdaptiveLearningStore.load(path=None)` / `.save()`: atomic JSON persistence with corruption recovery, per-run idempotency (`has_applied_run`, `mark_run_applied`), hysteresis promotion/auto-demotion (`record_observation`, `get_active_set`, `get_active_payloads`), immutable human overrides (`pin`, `revoke`), channel precision/drift tracking (`record_channel_metric`, `detect_channel_drift`, `summary_report`), and `record_core_citation_feedback(run_id, outcomes, ...)`.
 - `record_typo_run_feedback(...)`: records Stage 1 + Stage 2 typo/nikud outcomes strictly post-Canary while skipping `is_canary` / `tid.startswith("canary")` decoys and respecting `protected_geresh`.
 - `sync_contextual_overrides_to_learning(overrides_path, shards_dir, store, ...)`: extracts surrounding contexts from `local_db/nikud_contextual_overrides.json`, cross-checks corpus-wide bigram agreement + consonant invariance, and auto-promotes recurring patterns into `nikud.learned_bigram_overrides`.
 - **Unit-test isolation**: Always pass an explicit temp `learning_path` or `use_learning=False` in offline tests; production write hooks run only when operating on real repo data after `enforce_canary_gate` passes.
@@ -163,6 +163,13 @@ Non-`assert` verification gates (enforced even under `python -O`):
 - `extract_base_locus_ref(...)`, `motif_content_stems(...)`, `compute_motif_signature(...)`, `cluster_vague_items_into_motifs(...)`, `match_item_to_registry(...)`.
 - `deduplicate_and_fold_candidates(candidates, *, max_candidates=10)`, `detect_lineage_hints(candidates)`, `is_interrogative_cue(...)`, `question_window_boost(...)`.
 - `build_collective_motifs_index(...)` and `build_collective_motif_registry(...)`: Option C dual-layer index and persistent registry builders.
+
+---
+
+## `smlib/citation_scorer.py` (Multi-Dimensional Citation Accuracy Scoring)
+
+- `SCORER_VERSION`, `DIMENSIONS`, `ScoringWeights`, `AccuracyThresholds`, `DEFAULT_WEIGHTS`, `DEFAULT_THRESHOLDS`, `CitationCorpusContext` (`.from_sqlite(...)`, `.fetch_ref(...)`, `.idf(...)`).
+- `score_citation(...)`, `score_maamar_citations(...)`, `should_auto_accept(cit, score_obj, ...)`, `audit_segment_completeness(doc)`, `find_cross_maamar_witness_upgrades(docs, ctx)`, `build_remediation_queue(docs, ctx, ...)`.
 
 ---
 

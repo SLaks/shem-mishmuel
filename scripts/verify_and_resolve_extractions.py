@@ -371,7 +371,12 @@ def run_check_extract(run_dir: str | Path | None = None) -> int:
             covered_w = [(c["w"][0], c["w"][1]) for c in norm_cits] + [(v[0], v[1]) for v in vag_ranges]
 
             for z in zones:
-                if z["cue_kind"] in STRICT_EXPLICIT_KINDS and (z["end_w"] - z["start_w"] + 1) >= 4:
+                z_len_w = z["end_w"] - z["start_w"] + 1
+                z_has_specific_locator = z_len_w >= 2 and any(
+                    re.search(r"\([א-ת\"׳']{1,5}[:.]?\)|שם$|^אמור$|^תצא$|^בראשית$|^שמות$|^ויקרא$|^במדבר$|^דברים$", tokens[k]["raw"].strip(",.;:"))
+                    for k in range(z["start_w"], min(len(tokens), z["end_w"] + 1))
+                )
+                if z["cue_kind"] in STRICT_EXPLICIT_KINDS and (z_len_w >= 4 or z_has_specific_locator):
                     if not any(cw1 >= z["start_w"] and cw0 <= z["end_w"] for cw0, cw1 in covered_w):
                         reasons.append(f"uncovered_explicit_zone:{z['cue_kind']}@{z['start_w']}")
 

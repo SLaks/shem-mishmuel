@@ -9,6 +9,7 @@ Modules:
 - `smlib.work_matcher`      Unified Sefer/work identity, external resolution, 83 Hilchot & 54 Parsha mapping, ref aliasing.
 - `smlib.topic_matcher`     Order-independent topic clustering, synonym expansion, hybrid relatedness & mashal/topic graph.
 - `smlib.citation_matcher`  Unified overlap scoring, FTS query extraction, zone anchor alignment & calibrated dense thresholds.
+- `smlib.citation_scorer`   Multi-dimensional 8-factor citation accuracy scorer, completeness audit & remediation queues.
 - `smlib.chronology`        Chronological witness tiering (`TIER_TANAKH`..`TIER_MODERN`) and SQLite migration.
 - `smlib.collective_motifs` Collective motif clustering, adaptive cue compilation, and Option C dual-layer builders.
 - `smlib.io`                Atomic text/JSON writes with Windows `PermissionError` retry and `open_sqlite`.
@@ -35,6 +36,7 @@ __all__ = [
     "catalog",
     "chronology",
     "citation_matcher",
+    "citation_scorer",
     "collective_motifs",
     "corpus_commit",
     "corpus_quote_memory",

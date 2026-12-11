@@ -553,6 +553,32 @@ def find_anchor_span_in_segment(
     if best_range is None:
         return None
     wi, wj = best_range
+    # Extend boundaries by 1 adjacent token when proclitic/inflectional prefix or suffix caused a boundary drop
+    # (e.g., `משהרס ... נבנית` around `הקב"ה עצתן של שבטים עוד לא`).
+    def _token_hits_target(tok_raw: str) -> bool:
+        exp_c = norm_search_text(expand_search_abbreviations(tok_raw, include_aramaic=True))
+        ws = [w for w in exp_c.split() if len(w) >= 2]
+        if not ws:
+            return False
+        for w in ws:
+            if w in t_words or skeleton_word_clean(w) in t_skels or aramaic_stem_norm(w) in t_aram:
+                return True
+            # Strip proclitics dynamically (e.g., משהרס -> הרס)
+            for p_len in (1, 2):
+                if len(w) >= p_len + 3 and w[:p_len] in ("ו", "ה", "ב", "כ", "ל", "מ", "ש", "וש", "וכ", "וב", "ול", "ומ", "מש", "כש", "לש", "בש"):
+                    sub_w = w[p_len:]
+                    if sub_w in t_words or skeleton_word_clean(sub_w) in t_skels:
+                        return True
+            # Strip feminine/plural/construct suffix (e.g., נבנית -> נבנ)
+            if len(w) >= 4 and any(tw.startswith(w[:3]) for tw in t_words if len(tw) >= 4):
+                return True
+        return False
+
+    if wi > z_sw and _token_hits_target(tokens[wi - 1]["raw"]):
+        wi -= 1
+    if wj < z_ew and _token_hits_target(tokens[wj + 1]["raw"]):
+        wj += 1
+    # Guard against trailing clause-crossing transitions (`הגוף, וע"כ ...` -> drop pre-comma unrelated head or trailing particle)
     if wj + 1 < len(tokens):
         nxt_raw = tokens[wj + 1]["raw"].strip(",.;:")
         if nxt_raw in ("וכו'", "וכו׳", "וגו'", "וגו׳"):
@@ -564,6 +590,11 @@ def find_anchor_span_in_segment(
         ce -= 1
     while ce > cs and source_raw[ce - 1] in ",.;:?!":
         ce -= 1
+    # Trim leading/trailing clause-crossing conjunctions if unsupported by target_he
+    span_txt = source_raw[cs:ce]
+    m_cc = re.match(r"^([^,]{1,24}),\s*(?:ו?ע\"כ|ולכן|לכן|לכך|אך|אבל)\s+(.+)$", span_txt)
+    if m_cc and not _token_hits_target(m_cc.group(1)):
+        cs += m_cc.start(2)
     return cs, ce, source_raw[cs:ce], round(min(1.0, best_score), 3)
 
 

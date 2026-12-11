@@ -465,7 +465,66 @@
               "enum": ["deterministic_ngram", "sefaria_link_plus_ngram", "context_free_verifier_agent"]
             },
             "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
-            "audit_id": { "type": "string" }
+            "audit_id": { "type": "string" },
+            "accuracy_scores": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "scorer_version",
+                "composite_score",
+                "weakest_dimension",
+                "triage_tier",
+                "dimensions",
+                "action_flags"
+              ],
+              "properties": {
+                "scorer_version": { "type": "string", "minLength": 1 },
+                "composite_score": { "type": "number", "minimum": 0, "maximum": 1 },
+                "weakest_dimension": {
+                  "type": "string",
+                  "enum": [
+                    "lexical_fidelity",
+                    "relevance",
+                    "topic_alignment",
+                    "surrounding_context",
+                    "work_authority_match",
+                    "span_boundary_integrity",
+                    "chain_coherence",
+                    "chronological_plausibility"
+                  ]
+                },
+                "triage_tier": { "type": "string", "enum": ["high", "review", "escalate"] },
+                "action_flags": {
+                  "type": "array",
+                  "items": { "type": "string", "minLength": 1 }
+                },
+                "recommended_action": { "type": "string" },
+                "dimensions": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "lexical_fidelity",
+                    "relevance",
+                    "topic_alignment",
+                    "surrounding_context",
+                    "work_authority_match",
+                    "span_boundary_integrity",
+                    "chain_coherence",
+                    "chronological_plausibility"
+                  ],
+                  "properties": {
+                    "lexical_fidelity": { "type": "number", "minimum": 0, "maximum": 1 },
+                    "relevance": { "type": "number", "minimum": 0, "maximum": 1 },
+                    "topic_alignment": { "type": "number", "minimum": 0, "maximum": 1 },
+                    "surrounding_context": { "type": "number", "minimum": 0, "maximum": 1 },
+                    "work_authority_match": { "type": "number", "minimum": 0, "maximum": 1 },
+                    "span_boundary_integrity": { "type": "number", "minimum": 0, "maximum": 1 },
+                    "chain_coherence": { "type": "number", "minimum": 0, "maximum": 1 },
+                    "chronological_plausibility": { "type": "number", "minimum": 0, "maximum": 1 }
+                  }
+                }
+              }
+            }
           }
         }
       }

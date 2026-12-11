@@ -29,6 +29,7 @@ import hebrew_ref_resolver as hrr  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
+from smlib.citation_scorer import CitationCorpusContext, score_citation  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
 
 DATA_DIR = ROOT / "data"
@@ -107,6 +108,10 @@ def main() -> int:
     confirmed_oral_uids = {str(u).strip() for u in confirmed_oral.keys() if str(u).strip()}
 
     shard_docs: dict[str, dict[str, Any]] = {}
+    scored_overrides = 0
+    escalated_overrides: list[str] = []
+    scorer_ctx = CitationCorpusContext.from_sqlite()
+
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))
         shard_docs[doc["maamar_id"]] = doc
@@ -166,11 +171,27 @@ def main() -> int:
                 "diyuk_phrase_in_sefaria": prov == "sefaria",
             }
             aid = cit["verification"]["audit_id"]
+            seg_obj = segs_by_idx.get(cit["seg_index"]) or {}
+            seg_raw = str(seg_obj.get("source_raw") or "")
+            seg_cits = [c for c in doc.get("citations", []) if int(c.get("seg_index") or 0) == int(cit["seg_index"])]
+            score_obj = score_citation(cit, seg_raw, doc, scorer_ctx, seg_cits=seg_cits)
+            real_lex = float(score_obj["dimensions"]["lexical_fidelity"])
+            real_work = float(score_obj["dimensions"]["work_authority_match"])
+            real_top = float(score_obj["dimensions"]["topic_alignment"])
+            scored_overrides += 1
+            if score_obj["triage_tier"] == "escalate":
+                escalated_overrides.append(f"{cid}->{sref}({score_obj['action_flags']})")
+            ver_status = (
+                "verified_exact"
+                if real_lex >= 0.65 and real_work >= 0.70 and real_top >= 0.55
+                else "verified_paraphrase"
+            )
             cit["verification"] = {
-                "status": "verified_exact",
+                "status": ver_status,
                 "method": "deterministic_ngram",
-                "confidence": 0.95,
+                "confidence": round(max(0.75, min(0.95, score_obj["composite_score"])), 2),
                 "audit_id": aid,
+                "accuracy_scores": score_obj,
             }
             aud = audits_by_id.get(aid)
             if aud:
@@ -179,11 +200,14 @@ def main() -> int:
                 aud["deterministic_checks"] = {
                     "ref_exists_in_local_sefaria_db": prov == "sefaria",
                     "anchor_substring_exact": True,
-                    "ngram_jaccard_overlap": 1.0,
+                    "ngram_jaccard_overlap": round(real_lex, 4),
+                    "accuracy_triage_tier": score_obj["triage_tier"],
                 }
                 aud["verdict"] = "accepted"
             ch.annotate_citation(cit, segs_by_idx.get(cit["seg_index"]), maamar_id=mid, overrides=overrides)
             changed_mids.add(mid)
+    if escalated_overrides:
+        print(f"WARNING: {len(escalated_overrides)} override(s) flagged escalate by citation_scorer: {escalated_overrides[:5]}")
 
     # Check if confirmed_oral_by_unresolved_id updates unresolved_sources.json even if no shards matched
     oral_needs_update = False

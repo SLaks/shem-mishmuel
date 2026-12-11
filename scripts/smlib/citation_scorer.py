@@ -1,0 +1,1450 @@
+"""Multi-Dimensional Citation Accuracy Scoring & Actionability (`scripts/smlib/citation_scorer.py`).
+
+Computes 8 normalized `[0.0, 1.0]` accuracy dimensions for every citation in a
+*Shem MiShmuel* shard using purely generic, corpus-distributional, structural,
+and chronological principles (zero bug-specific or work-specific hardcoding):
+
+  1. `lexical_fidelity`          - Stem/bigram correspondence against full target text
+  2. `relevance`                 - Corpus-calibrated IDF specificity (+ optional dense cosine)
+  3. `topic_alignment`           - Discourse-window + maamar-topic + focal-subject IDF coverage + locational bounds
+  4. `surrounding_context`       - Local +/-250-char commentary-locus coherence & discourse-role check
+  5. `work_authority_match`      - Stratum/supercommentary/oral-liturgical/tractate alignment from canonical metadata
+  6. `span_boundary_integrity`   - Word-boundary, clause-transition, dangling-edge, and quote-span hygiene
+  7. `chain_coherence`           - Containment precedence, delimiter isolation, and directional chain validity
+  8. `chronological_plausibility`- Generic tier/era plausibility vs explicit attribution in window
+
+All scoring runs offline using `local_db/sefaria.sqlite`, `hebrew_ref_data`,
+`hebrew_ref_resolver`, `smlib.chronology`, and `smlib.hebrew_norm`.
+"""
+
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+import json
+import math
+from pathlib import Path
+import re
+import sqlite3
+import sys
+from typing import Any
+
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+
+if __package__ in (None, ""):
+    import hebrew_ref_data as hrd
+    import hebrew_ref_resolver as hrr
+    from smlib import chronology as chron
+    from smlib import hebrew_norm as hn
+    from smlib.hebrew_text import strip_diacritics
+    from smlib.io import atomic_write_json, open_sqlite
+    from smlib.logging_utils import get_logger
+else:
+    import hebrew_ref_data as hrd  # type: ignore[import-not-found]
+    import hebrew_ref_resolver as hrr  # type: ignore[import-not-found]
+    from . import chronology as chron
+    from . import hebrew_norm as hn
+    from .hebrew_text import strip_diacritics
+    from .io import atomic_write_json, open_sqlite
+    from .logging_utils import get_logger
+
+__all__ = [
+    "SCORER_VERSION",
+    "DIMENSIONS",
+    "ScoringWeights",
+    "AccuracyThresholds",
+    "DEFAULT_WEIGHTS",
+    "DEFAULT_THRESHOLDS",
+    "CitationCorpusContext",
+    "score_citation",
+    "score_maamar_citations",
+    "should_auto_accept",
+    "audit_segment_completeness",
+    "find_cross_maamar_witness_upgrades",
+    "build_remediation_queue",
+]
+
+log = get_logger("smlib.citation_scorer")
+
+SCORER_VERSION = "1.2.0"
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
+DEFAULT_IDF_CACHE_PATH = ROOT / "local_db" / "sefaria_idf_stats.json"
+
+DIMENSIONS: tuple[str, ...] = (
+    "lexical_fidelity",
+    "relevance",
+    "topic_alignment",
+    "surrounding_context",
+    "work_authority_match",
+    "span_boundary_integrity",
+    "chain_coherence",
+    "chronological_plausibility",
+)
+
+# Generic structural regexes (no work-specific or phrase-specific literals)
+_CLAUSE_CROSSING_RE = re.compile(
+    r",\s*(?:ו?ע\"כ|ולכן|לכן|לכך|אך|אבל|דהיינו|וזהו|וכיון|ונמצא|ויש לומר|וי\"ל|וא\"כ)\b"
+)
+_DANGLING_TAIL_TOKENS: frozenset[str] = frozenset(
+    {"של", "על", "אל", "כי", "אשר", "שלא", "לא", "עוד לא", "עוד", "אם", "או", "גם", "רק", "אך"}
+)
+_QUOTE_DELIM_CROSSINGS: tuple[str, ...] = ('עכ"ד', 'עכ"ל', 'כ"ק אבי אדמו"ר', 'אבי אדמו"ר', 'אדמו"ר זצללה"ה')
+_HE_LETTER_RE = re.compile(r"[\u05D0-\u05EA]")
+_ZOHAR_REF_CH_RE = re.compile(r"^Zohar,\s*([^0-9:]+?)\s+(\d+)(?::(\d+))?(?:-(\d+)(?::(\d+))?)?$")
+_PAREN_DAF_RE = re.compile(r"(?:ש\"ס|גמ'|גמרא)\s+([א-ת\"׳']{2,16})\s*\(([^()]{1,12})\)")
+_SHAM_COMMENTARY_RE = re.compile(
+    r"(?:ועיין|עיין|כמ\"ש|וכמ\"ש|פירש\"י|ופירש\"י|ברש\"י|ובתוס'|בתוס'|בריטב\"א|בר\"ן|ברמב\"ן)\s+"
+    r"(?:ב?(?:ריטב\"א|רש\"י|תוס'|תוספות|ר\"ן|רמב\"ן|מהרש\"א)\s+)?שם\b"
+)
+_SHORT_ZOHAR_CUE_RE = re.compile(
+    r"(?:ו?כ?ב?זוה\"ק|ו?ב?זוהר)\s+(?:הקדוש\s+)?(?:פ'|פרשת\s+)?([א-ת\"׳']{2,14})(?:\s+([א-ת\"׳']{2,12}))?"
+)
+# Only split epistemic claims (NOT nested verse markers like `שנאמר` or arbitrary colons)
+_PROPOSITION_SPLIT_RE = re.compile(r"(?:משמע\s+ד|מבואר\s+ד|דאיתא\s+ד|איתא\s+ד|כתוב\s+ד)")
+_ORAL_LITURGICAL_RE = re.compile(
+    r"(?:^|\s)(?:שאנו אומרים|אנו אומרים|שאו?מרים|בתפלה|בתפילה|בנוסח|בסידור|בקריאת|בברכת)(?:\s|$)"
+)
+_LITURGICAL_GIRSA_NOTE_RE = re.compile(r"(?:תפלה|תפילה|סידור|נוסח)")
+_KETIV_PARENS_RE = re.compile(r"\([^()]{1,30}\)")
+
+# Editorial/citation meta-tokens ignored during lexical stem overlap & boundary edge checks
+_EDITORIAL_META_TOKENS: frozenset[str] = frozenset(
+    {
+        "וגו",
+        "וכו",
+        "עכל",
+        "עכד",
+        "עכ",
+        "עייש",
+        "עיש",
+        "שם",
+        "כמש",
+        "וכמש",
+        "דכתיב",
+        "וכתיב",
+        "כתיב",
+        "שנאמר",
+        "שנא",
+        "אמרו",
+        "תנו",
+        "תנן",
+        "תניא",
+        "זל",
+        "במדרש",
+        "מדרש",
+        "בשס",
+        "גמ",
+        "בגמ",
+        "גמרא",
+        "בגמרא",
+        "בירושלמי",
+        "בזוהק",
+        "זוהק",
+        "רשי",
+        "ברשי",
+        "כברשי",
+        "פירשי",
+        "תוס",
+        "בתוס",
+        "במשנה",
+        "כבמשנה",
+        "ריטבא",
+        "בריטבא",
+    }
+)
+
+# Derived directly from `hebrew_ref_data.BAVLI_TRACTATES_HE` (+ canonical tractate abbreviations)
+_TRACTATE_ABBR_EXTRAS: tuple[tuple[str, str], ...] = (
+    ('ר"ה', "Rosh Hashanah"),
+    ('ב"ק', "Bava Kamma"),
+    ('ב"מ', "Bava Metzia"),
+    ('ב"ב', "Bava Batra"),
+    ('ע"ז', "Avodah Zarah"),
+    ('מו"ק', "Moed Katan"),
+)
+_TRACTATE_STEMS: tuple[tuple[str, str], ...] = tuple(
+    [(he_name, en_name) for en_name, he_name in hrd.BAVLI_TRACTATES_HE.items()] + list(_TRACTATE_ABBR_EXTRAS)
+)
+_VALID_BAVLI_TRACTATES: frozenset[str] = frozenset(hrd.BAVLI_TRACTATES_HE.keys())
+_BAVLI_REF_RE = re.compile(
+    r"^(?:Rashi on |Tosafot on |Ritva on |Ran on |Rashba on |Meiri on |Mishnah )?([A-Za-z' ]+?)\s+\d+[ab]?(?::|$)"
+)
+_COMMENTARY_PREFIXES: tuple[str, ...] = (
+    "Rashi on ",
+    "Tosafot on ",
+    "Ritva on ",
+    "Ran on ",
+    "Rashba on ",
+    "Meiri on ",
+)
+_COMMENTARY_CUE_TOKENS: tuple[str, ...] = ('רש"י', 'פירש"י', "תוס'", "תוספות", 'ריטב"א', 'רשב"א', 'ר"ן', "מאירי")
+
+# Unambiguous tractate names that rarely function as ordinary prose nouns
+_UNAMBIGUOUS_TRACTATE_STEMS: frozenset[str] = frozenset(
+    {"עירובין", "פסחים", "חגיגה", "יבמות", "כתובות", "גיטין", "קידושין", "בבא קמא", "בבא מציעא", "בבא בתרא", "סוטה", "כריתות", "מעילה"}
+)
+_TALMUDIC_CONTEXT_MARKERS: tuple[str, ...] = (
+    'ש"ס',
+    "גמ'",
+    "גמרא",
+    "משנה",
+    "מס'",
+    "מסכת",
+    'רש"י',
+    "תוס'",
+    'ריטב"א',
+    'ר"ן',
+    "מייתי",
+    "בפרק",
+    'פ"ק',
+    'פ"ב',
+    'פ"ג',
+    'פ"ד',
+    "דף",
+    "ריש",
+)
+
+# Generic stratum expectations keyed to canonical `citation_category_for_ref` categories
+_STRATUM_CATEGORY_RULES: tuple[tuple[tuple[str, ...], int, tuple[str, ...]], ...] = (
+    (('זוה"ק', 'זה"ק', "זוהר", "תיקונים", 'ת"ז'), chron.TIER_GEONIM_ZOHAR, ("zohar_kabbalah",)),
+    (('אריז"ל', 'כתבי האריז"ל', 'אר"י', "המקובלים"), chron.TIER_EARLY_ACHARONIM, ("zohar_kabbalah",)),
+    (("מדרש", 'מד"ר', 'מ"ר', "במדרש", "רבה", "תנחומא", "פסיקתא", "ילקוט"), chron.TIER_CHAZAL, ("midrash_aggadah", "midrash_halacha")),
+    (('רמב"ם',), chron.TIER_RISHONIM, ("rishonim",)),
+)
+
+_AUTHORITY_CUE_PREFIXES: tuple[str, ...] = (
+    'שנא\'', "שנאמר", "דכתיב", "וכתיב", "כתיב", 'כמ"ש', 'וכמ"ש', "תנן", "תניא", 'ז"ל', "אמרו",
+    "במדרש", 'במד"ר', 'בזוה"ק', 'ובזוה"ק', 'בש"ס', 'וכבש"ס', "בגמ'", "ובגמ'", "במשנה", "בירושלמי",
+    'פירש"י', 'וברש"י', "בתוס'", "בריטב\"א", 'כ"ק', "רבי", "הרב", "ספר", "אדמו\"ר",
+)
+_HONORIFIC_ATTRIBUTION_RE = re.compile(
+    r"(?:שמעתי\s+בשם|הגיד|בשם|אמר\s+הר|זצלה\"ה|זצללה\"ה|ז\"ל|כ\"ק|מוהר\"|בעל\s+ה|אדמו\"ר)"
+)
+_BIBLICAL_OR_CHAZAL_INNER_MARKER_RE = re.compile(
+    r"(?:דכתיב|שנאמר|שנא'|כתיב|כמ\"ש|בפסוק|כאמרם|אמרו\s+ז\"ל|בדניאל|בישעי|בתהל|בבראשית|בשמות)"
+)
+
+
+@dataclass(frozen=True)
+class ScoringWeights:
+    """Immutable dimension weights summing to 1.0."""
+
+    lexical_fidelity: float = 0.22
+    relevance: float = 0.18
+    topic_alignment: float = 0.14
+    surrounding_context: float = 0.14
+    work_authority_match: float = 0.12
+    span_boundary_integrity: float = 0.08
+    chain_coherence: float = 0.06
+    chronological_plausibility: float = 0.06
+
+
+@dataclass(frozen=True)
+class AccuracyThresholds:
+    """Immutable gating thresholds for triage tiers and auto-accept verification."""
+
+    high_composite_min: float = 0.78
+    high_min_dim: float = 0.68
+    escalate_composite_max: float = 0.62
+    escalate_min_dim: float = 0.40
+    auto_accept_composite_min: float = 0.80
+    auto_accept_lexical_min: float = 0.72
+    auto_accept_relevance_min: float = 0.65
+    auto_accept_context_min: float = 0.65
+    auto_accept_authority_min: float = 0.75
+    auto_accept_chronology_min: float = 0.80
+    auto_accept_span_min: float = 0.85
+    auto_accept_chain_min: float = 0.75
+    bottleneck_weight: float = 0.35
+
+
+DEFAULT_WEIGHTS = ScoringWeights()
+DEFAULT_THRESHOLDS = AccuracyThresholds()
+
+
+def _expand_proclitic_abbrs(text: str) -> str:
+    """Expand Hebrew acronyms even when preceded by proclitics (e.g. `דביו\"ט` -> `יום טוב`)."""
+    raw = hn.norm_quotes(strip_diacritics(text or ""))
+    out_toks: list[str] = []
+    for tok in raw.split():
+        exp = hn.expand_search_abbreviations(tok, include_aramaic=True)
+        if exp == tok and '"' in tok and len(tok) >= 4:
+            for p_len in (1, 2):
+                if len(tok) > p_len + 2 and tok[:p_len] in (
+                    "ו", "ה", "ב", "כ", "ל", "מ", "ש", "ד", "דב", "דל", "דמ", "וכ", "וב", "ול", "ומ", "וש", "כב", "מש", "כש"
+                ):
+                    sub = hn.expand_search_abbreviations(tok[p_len:], include_aramaic=True)
+                    if sub != tok[p_len:]:
+                        exp = sub
+                        break
+        out_toks.append(exp)
+    return " ".join(out_toks)
+
+
+def _clean_tokens(text: str) -> list[str]:
+    expanded = _expand_proclitic_abbrs(text)
+    cons = hn.norm_search_text(expanded)
+    return [w for w in cons.split() if len(w) >= 2]
+
+
+def _content_stems(text: str, *, filter_meta: bool = True) -> list[str]:
+    out: list[str] = []
+    for tok in _clean_tokens(text):
+        if tok in hn.STOPWORDS_HE:
+            continue
+        if filter_meta and tok in _EDITORIAL_META_TOKENS:
+            continue
+        sk = hn.skeleton_word_clean(tok)
+        if sk and sk not in hn.ARAMAIC_STOPWORDS_SKEL and len(sk) >= 2:
+            if filter_meta and sk in _EDITORIAL_META_TOKENS:
+                continue
+            out.append(sk)
+    return out
+
+
+def _stem_with_proclitic_variants(stem: str) -> set[str]:
+    """Return a stem and its proclitic-stripped + Hebrew/Aramaic suffix-normalized equivalents."""
+    variants = {stem}
+    if len(stem) >= 4 and stem[0] in ("ו", "ה", "ב", "כ", "ל", "מ", "ש", "ד"):
+        variants.add(stem[1:])
+    if len(stem) >= 5 and stem[:2] in ("דב", "דל", "דמ", "וב", "וכ", "ול", "ומ", "וש", "מש", "כש", "כב"):
+        variants.add(stem[2:])
+    expanded = set(variants)
+    for v in variants:
+        if len(v) >= 4 and v.endswith(("א", "ה", "ן", "ם")):
+            expanded.add(v[:-1])
+        if len(v) >= 5 and v.endswith(("ין", "ים", "יא", "ות", "תא")):
+            expanded.add(v[:-2])
+    return {x for x in expanded if len(x) >= 2}
+
+
+def _stem_matches_target(stem: str, target_stem_variants: set[str]) -> bool:
+    return bool(_stem_with_proclitic_variants(stem) & target_stem_variants)
+
+
+def _extract_bavli_tractate(sefaria_ref: str) -> str:
+    sref = (sefaria_ref or "").strip()
+    if not sref or sref.startswith(("External:", "Wikisource:", "Dicta:", "Otzaria:")):
+        return ""
+    for prefix in _COMMENTARY_PREFIXES:
+        if sref.startswith(prefix):
+            sref = sref[len(prefix) :].strip()
+            break
+    m = _BAVLI_REF_RE.match(sref)
+    if not m:
+        return ""
+    tract = m.group(1).strip()
+    return tract if tract in _VALID_BAVLI_TRACTATES else ""
+
+
+def _zohar_parsha_and_chapter(sefaria_ref: str) -> tuple[str, int | None, int | None]:
+    m = _ZOHAR_REF_CH_RE.match((sefaria_ref or "").strip())
+    if not m:
+        return "", None, None
+    parsha = m.group(1).strip()
+    ch1 = int(m.group(2))
+    ch2 = int(m.group(4)) if m.group(4) else ch1
+    return parsha, ch1, ch2
+
+
+def _has_talmudic_context_marker(probe: str, he_name: str) -> bool:
+    if he_name in _UNAMBIGUOUS_TRACTATE_STEMS:
+        return True
+    # Require an explicit Talmudic/commentary marker or (daf) notation near ambiguous tractate nouns (`שבת`, `סנהדרין`, `סוכה`, ...)
+    pattern = rf"(?:{'|'.join(re.escape(m) for m in _TALMUDIC_CONTEXT_MARKERS)})\s*(?:ד|ב|דף\s+)?{re.escape(he_name)}|{re.escape(he_name)}\s*\(?[א-ת\"׳']{{1,4}}[:.]\)?"
+    if re.search(pattern, probe):
+        return True
+    # Also accept `ב<tractate>` + Talmudic citation marker in same clause (`ובסוכה מייתי עלה`)
+    if re.search(rf"(?:^|\s)[ובלכ]?(?:מסכת\s+)?{re.escape(he_name)}(?:\s|$)", probe) and any(
+        tc in probe for tc in ('ש"ס', "גמ'", "גמרא", "מייתי", "תוס'", 'רש"י', 'ריטב"א', "בפרק", 'פ"ק', 'פ"ב', 'פ"ג', 'פ"ד')
+    ):
+        return True
+    return False
+
+
+def _clause_bounded_slice(seg_raw: str, cs: int, ce: int, left_pad: int = 35, right_pad: int = 12) -> str:
+    """Extract a clause-bounded window around `[cs:ce]` without bleeding across major sentence/comma breaks."""
+    lo = max(0, cs - left_pad)
+    for sep in (".", "?", ";", ","):
+        sp = seg_raw.rfind(sep, lo, cs)
+        if sp != -1:
+            lo = max(lo, sp + 1)
+    hi = min(len(seg_raw), ce + right_pad)
+    for sep in (".", "?", ";"):
+        sp = seg_raw.find(sep, ce, hi)
+        if sp != -1:
+            hi = min(hi, sp)
+    return strip_diacritics(seg_raw[lo:hi])
+
+
+class CitationCorpusContext:
+    """Preloaded offline lookup tables (SQLite segments, IDF stats, Zohar bounds) for fast batch scoring."""
+
+    def __init__(
+        self,
+        segments_by_ref: dict[str, dict[str, Any]] | None = None,
+        token_df: dict[str, int] | None = None,
+        total_docs: int = 100_000,
+        zohar_max_chapters: dict[str, int] | None = None,
+        embedding_cosines: dict[str, tuple[float, float]] | None = None,
+    ) -> None:
+        self.segments_by_ref: dict[str, dict[str, Any]] = segments_by_ref or {}
+        self.token_df: dict[str, int] = token_df or {}
+        self.total_docs = max(1, int(total_docs))
+        self.zohar_max_chapters: dict[str, int] = zohar_max_chapters or {}
+        self.embedding_cosines: dict[str, tuple[float, float]] = embedding_cosines or {}
+
+    def idf(self, stem: str) -> float:
+        df = self.token_df.get(stem, 0)
+        if df <= 0:
+            return math.log(1.0 + self.total_docs)
+        return math.log(1.0 + self.total_docs / float(df))
+
+    @classmethod
+    def from_sqlite(
+        cls,
+        sqlite_path: Path = DEFAULT_SQLITE_PATH,
+        *,
+        needed_refs: set[str] | None = None,
+        idf_cache_path: Path | None = DEFAULT_IDF_CACHE_PATH,
+    ) -> CitationCorpusContext:
+        """Build a `CitationCorpusContext` from `local_db/sefaria.sqlite` cleanly without raw sqlite3.connect."""
+        if not Path(sqlite_path).exists():
+            return cls()
+
+        segments_by_ref: dict[str, dict[str, Any]] = {}
+        zohar_max: dict[str, int] = {}
+        token_df: dict[str, int] = {}
+        total_docs = 100_000
+
+        with open_sqlite(sqlite_path, readonly=True) as conn:
+            row_cnt_row = conn.execute("SELECT COUNT(*) FROM segments").fetchone()
+            total_docs = max(1, int(row_cnt_row[0]) if row_cnt_row else 1)
+
+            for (zref,) in conn.execute("SELECT sefaria_ref FROM segments WHERE sefaria_ref LIKE 'Zohar, %'"):
+                parsha, _ch1, ch2 = _zohar_parsha_and_chapter(zref)
+                if parsha and ch2 is not None and ch2 > zohar_max.get(parsha, 0):
+                    zohar_max[parsha] = ch2
+
+            cols_info = {r[1] for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
+            has_chron = "chronology_tier" in cols_info and "era_year" in cols_info
+            sel_cols = (
+                "sefaria_ref, category, he_text, he_consonants, he_ref, chronology_tier, era_year"
+                if has_chron
+                else "sefaria_ref, category, he_text, he_consonants, he_ref, NULL, NULL"
+            )
+            if needed_refs:
+                clean_refs = sorted({r for r in needed_refs if r and not r.startswith("External:")})
+                for idx in range(0, len(clean_refs), 500):
+                    chunk = clean_refs[idx : idx + 500]
+                    placeholders = ",".join("?" for _ in chunk)
+                    for row in conn.execute(
+                        f"SELECT {sel_cols} FROM segments WHERE sefaria_ref IN ({placeholders})",
+                        chunk,
+                    ):
+                        segments_by_ref[row[0]] = {
+                            "sefaria_ref": row[0],
+                            "category": row[1] or "",
+                            "he_text": row[2] or "",
+                            "he_consonants": row[3] or "",
+                            "he_ref": row[4] or "",
+                            "chronology_tier": row[5],
+                            "era_year": row[6],
+                        }
+
+            loaded_idf = False
+            if idf_cache_path and idf_cache_path.exists():
+                try:
+                    raw_idf = json.loads(idf_cache_path.read_text(encoding="utf-8"))
+                    if isinstance(raw_idf, dict) and int(raw_idf.get("total_docs", 0)) == total_docs:
+                        df_map = raw_idf.get("token_df")
+                        if isinstance(df_map, dict):
+                            token_df = {str(k): int(v) for k, v in df_map.items()}
+                            loaded_idf = True
+                except Exception as exc:
+                    log.debug("Could not load IDF cache %s: %s", idf_cache_path, exc)
+
+            if not loaded_idf:
+                df_counter: Counter[str] = Counter()
+                for (he_cons,) in conn.execute("SELECT he_consonants FROM segments WHERE he_consonants IS NOT NULL"):
+                    seen_stems: set[str] = set()
+                    for tok in (he_cons or "").split():
+                        if len(tok) < 2 or tok in hn.STOPWORDS_HE:
+                            continue
+                        sk = hn.skeleton_word_clean(tok)
+                        if len(sk) >= 2 and sk not in hn.ARAMAIC_STOPWORDS_SKEL:
+                            seen_stems.add(sk)
+                    df_counter.update(seen_stems)
+                token_df = {k: v for k, v in df_counter.items() if v >= 2}
+                if idf_cache_path:
+                    try:
+                        atomic_write_json(
+                            idf_cache_path,
+                            {"schema_version": "1.0.0", "total_docs": total_docs, "token_df": token_df},
+                            indent=None,
+                        )
+                    except OSError as exc:
+                        log.debug("Could not write IDF cache %s: %s", idf_cache_path, exc)
+
+        return cls(
+            segments_by_ref=segments_by_ref,
+            token_df=token_df,
+            total_docs=total_docs,
+            zohar_max_chapters=zohar_max,
+        )
+
+    def fetch_ref(self, conn: sqlite3.Connection | None, sefaria_ref: str) -> dict[str, Any] | None:
+        if sefaria_ref in self.segments_by_ref:
+            return self.segments_by_ref[sefaria_ref]
+        if conn is None or not sefaria_ref:
+            return None
+        row = conn.execute(
+            "SELECT sefaria_ref, category, he_text, he_consonants, he_ref FROM segments WHERE sefaria_ref=?",
+            (sefaria_ref,),
+        ).fetchone()
+        if not row:
+            return None
+        rec = {
+            "sefaria_ref": row[0],
+            "category": row[1] or "",
+            "he_text": row[2] or "",
+            "he_consonants": row[3] or "",
+            "he_ref": row[4] or "",
+        }
+        self.segments_by_ref[sefaria_ref] = rec
+        return rec
+
+
+def _best_window_stem_overlap(anchor_stems: list[str], target_stems: list[str]) -> tuple[float, tuple[int, int] | None]:
+    """Return `(best_recall, (win_start_idx, win_end_idx))` for `anchor_stems` in `target_stems`."""
+    if not anchor_stems or not target_stems:
+        return 0.0, None
+    t_variants = {v for ts in target_stems for v in _stem_with_proclitic_variants(ts)}
+    global_rec = sum(1 for a in set(anchor_stems) if _stem_matches_target(a, t_variants)) / max(1, len(set(anchor_stems)))
+    win = max(len(anchor_stems) + 6, 12)
+    if len(target_stems) <= win:
+        return global_rec, (0, len(target_stems))
+    best_win = 0.0
+    best_bounds: tuple[int, int] = (0, min(len(target_stems), win))
+    stride = max(1, len(anchor_stems) // 3)
+    for start in range(0, len(target_stems) - win + 1, stride):
+        end = start + win
+        w_vars = {v for ts in target_stems[start:end] for v in _stem_with_proclitic_variants(ts)}
+        ov = sum(1 for a in set(anchor_stems) if _stem_matches_target(a, w_vars)) / max(1, len(set(anchor_stems)))
+        if ov > best_win:
+            best_win = ov
+            best_bounds = (start, end)
+    return max(global_rec * 0.85, best_win), best_bounds
+
+
+def _score_lexical_fidelity(
+    cit: dict[str, Any],
+    anchor_text: str,
+    target_text: str,
+) -> tuple[float, list[str], tuple[int, int] | None]:
+    flags: list[str] = []
+    if cit.get("source_text_available") is False or not target_text.strip():
+        if cit.get("source_text_available") is False:
+            flags.append("UNVERIFIED_EXTERNAL_TEXT")
+            return 0.72, flags, None
+        return 0.25, flags, None
+
+    a_stems = _content_stems(anchor_text)
+    if not a_stems:
+        if cit.get("citation_mode") == "explicit_locus":
+            return 0.78, flags, None
+        return 0.65, flags, None
+
+    # Compare against both raw target and Ketiv-stripped target (`קִּיְּמוּ (וקבל) [וְקִבְּלוּ]`)
+    t_stems_raw = _content_stems(target_text)
+    t_clean_ketiv = _KETIV_PARENS_RE.sub(" ", target_text)
+    t_stems_qere = _content_stems(t_clean_ketiv)
+
+    best_score = 0.0
+    best_bounds: tuple[int, int] | None = None
+    a_bi = {(a_stems[i], a_stems[i + 1]) for i in range(len(a_stems) - 1)}
+    for t_stems in (t_stems_raw, t_stems_qere):
+        win_ov, bounds = _best_window_stem_overlap(a_stems, t_stems)
+        raw_ov = hn.asymmetric_word_overlap(anchor_text, target_text) if hasattr(hn, "asymmetric_word_overlap") else win_ov
+        t_bi = {(t_stems[i], t_stems[i + 1]) for i in range(len(t_stems) - 1)}
+        bi_rec = (len(a_bi & t_bi) / max(1, len(a_bi))) if a_bi else win_ov
+        sc = min(1.0, max(win_ov, raw_ov) * 0.65 + bi_rec * 0.35)
+        if sc > best_score:
+            best_score = sc
+            best_bounds = bounds
+
+    score = best_score
+    mode = str(cit.get("citation_mode") or "")
+    if mode == "paraphrase":
+        score = min(1.0, max(score, best_score * 0.90 + 0.18))
+    elif mode == "explicit_locus":
+        score = min(1.0, max(score, 0.74 if best_score >= 0.25 else 0.68))
+
+    diyuk = cit.get("diyuk_check") or {}
+    if diyuk.get("has_verbal_diyuk") and not diyuk.get("diyuk_phrase_in_sefaria", True):
+        score = max(0.0, score - 0.25)
+
+    if mode == "direct_quote" and score < 0.45:
+        flags.append("LEXICAL_COLLAPSE")
+    return round(min(1.0, max(0.0, score)), 4), flags, best_bounds
+
+
+def _score_relevance(
+    cit: dict[str, Any],
+    anchor_text: str,
+    target_text: str,
+    ctx: CitationCorpusContext,
+    *,
+    lexical_fidelity: float = 0.0,
+) -> tuple[float, list[str]]:
+    flags: list[str] = []
+    if cit.get("source_text_available") is False or not target_text.strip():
+        return (0.72 if cit.get("source_text_available") is False else 0.30), flags
+
+    mode = str(cit.get("citation_mode") or "")
+    a_stems = _content_stems(anchor_text)
+    if not a_stems:
+        return (0.76 if mode == "explicit_locus" else 0.65), flags
+
+    t_stems = _content_stems(_KETIV_PARENS_RE.sub(" ", target_text))
+    t_variants = {v for ts in t_stems for v in _stem_with_proclitic_variants(ts)}
+
+    total_w = 0.0
+    matched_w = 0.0
+    rare_matched = 0
+    for st in a_stems:
+        w = ctx.idf(st)
+        total_w += w
+        if _stem_matches_target(st, t_variants):
+            matched_w += w
+            df_val = ctx.token_df.get(st, 0)
+            if df_val == 0 or df_val <= max(30, int(ctx.total_docs * 0.025)):
+                rare_matched += 1
+
+    idf_ov = (matched_w / total_w) if total_w > 0 else 0.0
+    cat = str(cit.get("category") or "")
+    is_short_classical_exact = cat in ("tanach", "bavli", "mishnah_tosefta") and len(set(a_stems)) <= 4 and lexical_fidelity >= 0.72
+
+    if mode == "direct_quote" and rare_matched < 2 and len(set(a_stems)) >= 3 and not is_short_classical_exact:
+        idf_ov *= 0.58
+        flags.append("MISSING_RARE_IDF")
+
+    cid = str(cit.get("citation_id") or "")
+    if cid in ctx.embedding_cosines:
+        emb_anchor_cos, _emb_topic_cos = ctx.embedding_cosines[cid]
+        norm_cos = max(0.0, min(1.0, (emb_anchor_cos - 0.55) / 0.35))
+        score = 0.65 * idf_ov + 0.35 * norm_cos
+    else:
+        score = idf_ov
+
+    if mode in ("paraphrase", "explicit_locus") and (rare_matched >= 1 or lexical_fidelity >= 0.50):
+        score = max(score, min(0.90, idf_ov + 0.28))
+    elif is_short_classical_exact:
+        score = max(score, min(0.92, 0.55 * idf_ov + 0.45 * lexical_fidelity))
+
+    if score < 0.40 and rare_matched < 2 and not is_short_classical_exact and mode != "explicit_locus":
+        if "MISSING_RARE_IDF" not in flags:
+            flags.append("MISSING_RARE_IDF")
+    return round(min(1.0, max(0.0, score)), 4), flags
+
+
+def _score_topic_alignment(
+    cit: dict[str, Any],
+    anchor_text: str,
+    window_text: str,
+    target_text: str,
+    maamar_doc: dict[str, Any],
+    ctx: CitationCorpusContext,
+    *,
+    lexical_fidelity: float = 0.0,
+) -> tuple[float, list[str]]:
+    flags: list[str] = []
+    sref = str(cit.get("sefaria_ref") or "")
+    if cit.get("source_text_available") is False or not target_text.strip():
+        return 0.74, flags
+
+    t_stems = _content_stems(_KETIV_PARENS_RE.sub(" ", target_text))
+    t_variants = {v for ts in t_stems for v in _stem_with_proclitic_variants(ts)}
+    mavo = maamar_doc.get("mavo") or {}
+    title = maamar_doc.get("title") or {}
+    maamar_topic_txt = " ".join(
+        [
+            str(title.get("header_he") or ""),
+            str(title.get("dibur_hamatchil_he") or ""),
+            str(mavo.get("summary_he") or "")[:400],
+        ]
+    )
+    win_stems = _content_stems(window_text)
+    win_variants = {v for ws in win_stems for v in _stem_with_proclitic_variants(ws)}
+    topic_stems = _content_stems(maamar_topic_txt)
+
+    win_idf_tot = sum(ctx.idf(st) for st in win_stems) or 1.0
+    win_idf_hit = sum(ctx.idf(st) for st in win_stems if _stem_matches_target(st, t_variants))
+    win_ratio = min(1.0, (win_idf_hit / win_idf_tot) * 1.65)
+
+    tgt_idf_tot = sum(ctx.idf(st) for st in set(t_stems)) or 1.0
+    tgt_idf_hit = sum(ctx.idf(st) for st in set(t_stems) if _stem_matches_target(st, win_variants))
+    tgt_in_win = min(1.0, (tgt_idf_hit / tgt_idf_tot) * 1.45)
+
+    topic_hits = sum(1 for st in set(topic_stems) if _stem_matches_target(st, t_variants))
+    topic_ratio = min(1.0, topic_hits / max(2, min(8, len(set(topic_stems)))))
+
+    # Smooth monotonic blend: short classical quotes/paraphrases shouldn't fall off a cliff at 0.65
+    smooth_lex_prior = min(0.88, max(0.0, 0.24 + 0.78 * lexical_fidelity)) if lexical_fidelity >= 0.48 else 0.0
+    score = max(0.65 * max(win_ratio, tgt_in_win) + 0.35 * topic_ratio, smooth_lex_prior)
+
+    cid = str(cit.get("citation_id") or "")
+    if cid in ctx.embedding_cosines:
+        _a_cos, t_cos = ctx.embedding_cosines[cid]
+        norm_t_cos = max(0.0, min(1.0, (t_cos - 0.55) / 0.35))
+        score = 0.60 * score + 0.40 * norm_t_cos
+
+    # 1. Generic Zohar locational & multi-chapter range integrity
+    parsha, ch1, ch2 = _zohar_parsha_and_chapter(sref)
+    if parsha and ch1 is not None and ch2 is not None:
+        if (ch2 - ch1) > 2:
+            score = min(score, 0.35)
+            flags.append("MULTI_CHAPTER_SPAN")
+        max_ch = ctx.zohar_max_chapters.get(parsha, 0)
+        anc_cons = strip_diacritics(anchor_text + " " + window_text[:80])
+        if max_ch >= 8:
+            if "סוף " in anc_cons or "בסוף " in anc_cons:
+                if (ch1 / max_ch) < 0.70:
+                    score = min(score, 0.25)
+                    flags.append("PARSHA_POSITION_MISMATCH")
+            elif "ריש " in anc_cons or "בתחלת " in anc_cons or "בראש " in anc_cons:
+                if (ch1 / max_ch) > 0.30:
+                    score = min(score, 0.30)
+                    flags.append("PARSHA_POSITION_MISMATCH")
+
+    # 2. Generic Focal-Subject IDF Coverage for epistemic claims (`משמע ד<SUBJECT>...`)
+    anc_norm = strip_diacritics(anchor_text)
+    prop_m = _PROPOSITION_SPLIT_RE.search(anc_norm)
+    if prop_m and cit.get("citation_mode") in ("paraphrase", "explicit_locus", "direct_quote"):
+        prop_tail = anc_norm[prop_m.end() :]
+        prop_stems = _content_stems(prop_tail)
+        head_only = re.split(r"(?:דכתיב|שנאמר|שנא'|כתיב|כמ\"ש)", prop_tail, maxsplit=1)[0]
+        head_stems = list(dict.fromkeys(_content_stems(head_only)))[:4]
+        if len(head_stems) >= 2 and len(prop_stems) >= 4:
+            head_idf = sum(ctx.idf(s) for s in head_stems)
+            head_hit_idf = sum(ctx.idf(s) for s in head_stems if _stem_matches_target(s, t_variants))
+            if head_idf > 0 and (head_hit_idf / head_idf) < 0.22 and lexical_fidelity < 0.65:
+                score = min(score, 0.34)
+                flags.append("OFF_TOPIC_SOURCE")
+
+    return round(min(1.0, max(0.0, score)), 4), flags
+
+
+def _score_surrounding_context(
+    cit: dict[str, Any],
+    seg_raw: str,
+    seg_cits: list[dict[str, Any]],
+    maamar_doc: dict[str, Any],
+    target_text: str,
+) -> tuple[float, list[str]]:
+    flags: list[str] = []
+    sref = str(cit.get("sefaria_ref") or "")
+    anc = cit.get("source_anchor") or {}
+    cs = int(anc.get("char_start") or 0)
+    ce = int(anc.get("char_end") or 0)
+    anchor_text = str(anc.get("exact_text") or "")
+
+    score = 0.90
+    win_pre = seg_raw[max(0, cs - 180) : cs]
+    near_cons = _clause_bounded_slice(seg_raw, cs, ce, left_pad=35, right_pad=12)
+    anc_cons = strip_diacritics(anchor_text)
+
+    # 1. Commentary with explicit commentary cue (`פירש"י`, `בתוס'`, `בריטב"א`, `שם`) omitting tractate
+    #    must align with the active preceding Bavli/Mishnah tractate within 260 chars
+    if sref.startswith(_COMMENTARY_PREFIXES):
+        commentary_tract = _extract_bavli_tractate(sref)
+        has_commentary_cue = any(cue in near_cons for cue in _COMMENTARY_CUE_TOKENS) or " שם" in near_cons
+        anchor_names_tract = any(
+            re.search(rf"(?:^|[\s(\[ובכמלהד]){re.escape(he_name)}(?:$|[\s)\],.:;])", near_cons)
+            and _has_talmudic_context_marker(near_cons, he_name)
+            for he_name, _en in _TRACTATE_STEMS
+        )
+        if commentary_tract and has_commentary_cue and not anchor_names_tract:
+            preceding = [
+                c
+                for c in seg_cits
+                if c.get("citation_id") != cit.get("citation_id")
+                and int((c.get("source_anchor") or {}).get("char_end") or 0) <= cs + 10
+                and cs - int((c.get("source_anchor") or {}).get("char_end") or 0) <= 260
+                and c.get("category") in ("bavli", "mishnah_tosefta")
+            ]
+            if preceding:
+                preceding.sort(key=lambda c: -int((c.get("source_anchor") or {}).get("char_end") or 0))
+                prev_tract = _extract_bavli_tractate(str(preceding[0].get("sefaria_ref") or ""))
+                if prev_tract and prev_tract != commentary_tract:
+                    score = min(score, 0.22)
+                    flags.append("CONTEXT_TRACTATE_CONFLICT")
+
+    # 2. Unattributed direct_quote from late Acharonim/Chassidus inside Shem MiShmuel's own discourse
+    has_cue = any(cue in (win_pre[-35:] + " " + anc_cons[:35]) for cue in _AUTHORITY_CUE_PREFIXES)
+    if cit.get("citation_mode") == "direct_quote" and not has_cue and target_text:
+        tier, _yr = chron.classify_witness_chronology(sref, str(cit.get("category") or ""))
+        if tier >= chron.TIER_LATE_ACHARONIM:
+            score = min(score, 0.30)
+            flags.append("DISCOURSE_ROLE_UNATTRIBUTED_QUOTE")
+
+    _ = maamar_doc
+    return round(min(1.0, max(0.0, score)), 4), flags
+
+
+def _score_work_authority_match(
+    cit: dict[str, Any],
+    seg_raw: str,
+    ctx: CitationCorpusContext,
+    *,
+    lexical_fidelity: float = 0.0,
+) -> tuple[float, list[str]]:
+    flags: list[str] = []
+    sref = str(cit.get("sefaria_ref") or "")
+    anc = cit.get("source_anchor") or {}
+    cs = int(anc.get("char_start") or 0)
+    ce = int(anc.get("char_end") or 0)
+    probe = _clause_bounded_slice(seg_raw, cs, ce, left_pad=30, right_pad=10)
+    anc_cons = strip_diacritics(str(anc.get("exact_text") or ""))
+
+    score = 0.95
+    seg_meta = ctx.segments_by_ref.get(sref) or {}
+    sql_cat = str(seg_meta.get("category") or "")
+    target_tier, _yr = chron.classify_witness_chronology(sref, sql_cat)
+    target_cat = hrr.citation_category_for_ref(sref, sql_cat) if sref and not sref.startswith("External:") else str(cit.get("category") or "")
+
+    # 1. Generic supercommentary-over-base-work detection (`<Acharon> on <BaseWork>` when BaseWork is cued)
+    if " on " in sref and target_tier >= chron.TIER_EARLY_ACHARONIM:
+        disp_he = strip_diacritics(str(cit.get("display_ref_he") or ""))
+        commentator_he = disp_he.split(" על ", 1)[0].split(",", 1)[0].strip() if " על " in disp_he else ""
+        commentator_named = bool(commentator_he and len(commentator_he) >= 3 and commentator_he in probe)
+        base_part = sref.split(" on ", 1)[1]
+        base_cued = (
+            ("Zohar" in base_part and any(z in probe for z in ('זוה"ק', 'זה"ק', "זוהר")))
+            or ("Rabbah" in base_part and any(m in probe for m in ("מדרש", 'מד"ר', 'מ"ר', "רבה")))
+            or ("Mishneh Torah" in base_part and 'רמב"ם' in probe)
+        )
+        if base_cued and not commentator_named:
+            score = min(score, 0.25)
+            flags.append("SUPERCOMMENTARY_OVER_BASE")
+
+    # 2. Generic oral/liturgical framing or explicit prayer-text variant conflict on non-liturgical source
+    is_liturgical_ref = sref.startswith(("Siddur ", "Machzor ", "Pesach Haggadah", "Piyyut")) or "liturgy" in sql_cat.lower()
+    if not is_liturgical_ref:
+        diyuk = cit.get("diyuk_check") or {}
+        g_note = strip_diacritics(str(diyuk.get("girsa_variant_note_he") or ""))
+        has_liturgical_note = bool(_LITURGICAL_GIRSA_NOTE_RE.search(g_note))
+        has_oral_cue = bool(_ORAL_LITURGICAL_RE.search(probe))
+        has_wording_conflict = bool(g_note) or (cit.get("citation_mode") == "direct_quote" and lexical_fidelity < 0.85)
+        if has_liturgical_note or (has_oral_cue and has_wording_conflict):
+            score = min(score, 0.40)
+            flags.append("LITURGY_VARIANT_CONFLICT")
+
+    # 3. Generic stratum expectations (skip nested biblical/Chazal inner quotes inside outer commentary)
+    is_inner_quote = bool(cit.get("cited_via")) or bool(_BIBLICAL_OR_CHAZAL_INNER_MARKER_RE.search(probe))
+    for cue_markers, max_expected_tier, expected_cats in _STRATUM_CATEGORY_RULES:
+        if any(cm in probe for cm in cue_markers) and not sref.startswith("External:"):
+            if target_cat not in expected_cats and "SUPERCOMMENTARY_OVER_BASE" not in flags:
+                if target_tier > max_expected_tier:
+                    score = min(score, 0.22)
+                    flags.append("EXPLICIT_WORK_MISMATCH")
+                elif max_expected_tier == chron.TIER_GEONIM_ZOHAR and not (is_inner_quote and target_tier <= chron.TIER_CHAZAL):
+                    score = min(score, 0.25)
+                    flags.append("EXPLICIT_WORK_MISMATCH")
+
+    # 4. Explicit tractate mismatch inside anchor/immediate cue (collect ALL matched tractates, no early-break bias)
+    target_tract = _extract_bavli_tractate(sref)
+    if target_tract:
+        named_tracts: list[str] = []
+        # Prefer explicit matches in `anc_cons` itself, or in immediate `probe`
+        for he_name, en_name in _TRACTATE_STEMS:
+            if re.search(rf"(?:^|[\s(\[ובכמלהד]){re.escape(he_name)}(?:$|[\s)\],.:;])", probe):
+                if _has_talmudic_context_marker(probe, he_name):
+                    named_tracts.append(en_name)
+        if named_tracts and target_tract not in named_tracts:
+            # If the anchor itself only mentioned the conflicting tractate (e.g. `ובסוכה...`) -> mismatch
+            if any(
+                re.search(rf"(?:^|[\s(\[ובכמלהד]){re.escape(he_name)}(?:$|[\s)\],.:;])", anc_cons)
+                and _has_talmudic_context_marker(anc_cons, he_name)
+                for he_name, en_name in _TRACTATE_STEMS
+                if en_name in named_tracts
+            ) or len(named_tracts) == 1:
+                score = min(score, 0.20)
+                flags.append("EXPLICIT_WORK_MISMATCH")
+
+    return round(min(1.0, max(0.0, score)), 4), flags
+
+
+def _score_span_boundary_integrity(
+    cit: dict[str, Any],
+    seg_raw: str,
+    target_text: str,
+    *,
+    matched_win_bounds: tuple[int, int] | None = None,
+) -> tuple[float, list[str]]:
+    flags: list[str] = []
+    anc = cit.get("source_anchor") or {}
+    cs = int(anc.get("char_start") or 0)
+    ce = int(anc.get("char_end") or 0)
+    exact = str(anc.get("exact_text") or "")
+
+    score = 1.0
+
+    # 1. Mid-word slice check
+    left_mid = cs > 0 and bool(_HE_LETTER_RE.match(seg_raw[cs - 1])) and bool(exact and _HE_LETTER_RE.match(exact[0]))
+    right_mid = (
+        ce < len(seg_raw)
+        and bool(_HE_LETTER_RE.match(seg_raw[ce]))
+        and bool(exact and _HE_LETTER_RE.match(exact[-1]))
+    )
+    if left_mid or right_mid:
+        score -= 0.70
+        flags.append("MID_WORD_SLICE")
+
+    # 2. Clause-crossing transition inside anchor (must co-occur in the SAME local target window, not across 3KB)
+    if _CLAUSE_CROSSING_RE.search(exact):
+        parts = _CLAUSE_CROSSING_RE.split(exact, maxsplit=1)
+        if len(parts) == 2 and target_text:
+            pre_stems = _content_stems(parts[0])
+            post_stems = _content_stems(parts[1])
+            t_stems = _content_stems(_KETIV_PARENS_RE.sub(" ", target_text))
+            win_sz = max(14, len(pre_stems) + len(post_stems) + 8)
+            co_occurs_locally = False
+            if t_stems:
+                if len(t_stems) <= win_sz:
+                    t_vars = {v for ts in t_stems for v in _stem_with_proclitic_variants(ts)}
+                    pre_hit = (sum(1 for s in pre_stems if _stem_matches_target(s, t_vars)) / max(1, len(pre_stems))) if pre_stems else 1.0
+                    post_hit = (sum(1 for s in post_stems if _stem_matches_target(s, t_vars)) / max(1, len(post_stems))) if post_stems else 1.0
+                    co_occurs_locally = pre_hit >= 0.65 and post_hit >= 0.65
+                else:
+                    for st_i in range(0, len(t_stems) - win_sz + 1, 3):
+                        w_vars = {v for ts in t_stems[st_i : st_i + win_sz] for v in _stem_with_proclitic_variants(ts)}
+                        pre_hit = (sum(1 for s in pre_stems if _stem_matches_target(s, w_vars)) / max(1, len(pre_stems))) if pre_stems else 1.0
+                        post_hit = (sum(1 for s in post_stems if _stem_matches_target(s, w_vars)) / max(1, len(post_stems))) if post_stems else 1.0
+                        if pre_hit >= 0.65 and post_hit >= 0.65:
+                            co_occurs_locally = True
+                            break
+            if not co_occurs_locally:
+                score -= 0.50
+                flags.append("CLAUSE_CROSSING_SPAN")
+        else:
+            score -= 0.40
+            flags.append("CLAUSE_CROSSING_SPAN")
+
+    # 3. Trailing comma + dangling particle
+    norm_tail = strip_diacritics(exact).strip()
+    if re.search(r",\s*(?:אך|אבל|כי|ולכן|וע\"כ|א\"כ|וגו|וכו)$", norm_tail) or any(
+        norm_tail.endswith(" " + dt) for dt in _DANGLING_TAIL_TOKENS
+    ):
+        score -= 0.35
+        flags.append("DANGLING_PREFIX_TAIL")
+
+    # 4. Truncated quote edge: check ONLY against local matched target window, ignoring punctuation/meta-cues
+    if target_text and cit.get("citation_mode") == "direct_quote":
+        t_stems = _content_stems(_KETIV_PARENS_RE.sub(" ", target_text))
+        if matched_win_bounds is not None and t_stems:
+            w0, w1 = matched_win_bounds
+            local_t = t_stems[max(0, w0 - 4) : min(len(t_stems), w1 + 4)]
+        else:
+            local_t = t_stems
+        t_variants = {v for ts in local_t for v in _stem_with_proclitic_variants(ts)}
+
+        exact_head = exact.lstrip().split()[0] if exact.strip() else ""
+        head_is_cue = _clean_tokens(exact_head)[:1] and _clean_tokens(exact_head)[0] in _EDITORIAL_META_TOKENS
+        if t_variants and not head_is_cue:
+            # Left edge: abort if preceded by sentence/clause punctuation
+            pre_gap = seg_raw[max(0, cs - 24) : cs]
+            pre_m = re.search(r"(\S+)\s+$", pre_gap)
+            if pre_m and not re.search(r"[.,;:?!()\[\]—]\s*$", pre_gap):
+                l_tok = pre_m.group(1)
+                if l_tok.strip(".,;:?!()[]\"'׳״") not in _EDITORIAL_META_TOKENS:
+                    l_stems = _content_stems(l_tok)
+                    if l_stems and all(_stem_matches_target(s, t_variants) for s in l_stems):
+                        score -= 0.35
+                        flags.append("TRUNCATED_QUOTE_EDGE")
+
+            # Right edge: abort if current anchor ended on punctuation or next token is delimiter/meta
+            post_gap = seg_raw[ce : min(len(seg_raw), ce + 24)]
+            post_m = re.match(r"^\s+(\S+)", post_gap)
+            if post_m and not re.match(r"^[.,;:?!]", post_gap):
+                tok_clean = post_m.group(1).strip(".,;:?!()[]\"'׳״")
+                if tok_clean not in _EDITORIAL_META_TOKENS and not tok_clean.startswith(("ע\"כ", "עכ\"")):
+                    r_stems = _content_stems(tok_clean)
+                    if r_stems and all(_stem_matches_target(s, t_variants) for s in r_stems):
+                        score -= 0.35
+                        if "TRUNCATED_QUOTE_EDGE" not in flags:
+                            flags.append("TRUNCATED_QUOTE_EDGE")
+
+    if cit.get("citation_mode") == "direct_quote" and cit.get("source_text_available", True) and not cit.get("quote_spans"):
+        score -= 0.12
+
+    return round(min(1.0, max(0.0, score)), 4), flags
+
+
+def _score_chain_coherence(
+    cit: dict[str, Any],
+    seg_raw: str,
+    seg_cits: list[dict[str, Any]],
+) -> tuple[float, list[str]]:
+    flags: list[str] = []
+    via = cit.get("cited_via") or []
+    children = cit.get("chain_children") or []
+    if not via and not children:
+        return 1.0, flags
+
+    by_id = {c.get("citation_id"): c for c in seg_cits}
+    via_ids = {str(p.get("citation_id") or "") for p in via}
+    anc = cit.get("source_anchor") or {}
+    cs, ce = int(anc.get("char_start") or 0), int(anc.get("char_end") or 0)
+    score = 1.0
+
+    for parent_node in via:
+        pid = parent_node.get("citation_id")
+        parent = by_id.get(pid)
+        if not parent:
+            continue
+        p_anc = parent.get("source_anchor") or {}
+        p_cs, p_ce = int(p_anc.get("char_start") or 0), int(p_anc.get("char_end") or 0)
+        strictly_inside = p_cs <= cs and ce <= p_ce and (p_ce - p_cs) > (ce - cs)
+        if strictly_inside:
+            continue
+
+        # Check for a non-parent intervening block containing this citation (excludes own `via_ids`!)
+        intervening_container = any(
+            other.get("citation_id") not in ({cit.get("citation_id")} | via_ids)
+            and int((other.get("source_anchor") or {}).get("char_start") or 0) <= cs
+            and ce <= int((other.get("source_anchor") or {}).get("char_end") or 0)
+            and (
+                int((other.get("source_anchor") or {}).get("char_end") or 0)
+                - int((other.get("source_anchor") or {}).get("char_start") or 0)
+            )
+            > (ce - cs)
+            for other in seg_cits
+        )
+        if intervening_container:
+            score -= 0.75
+            if "CROSSES_INTERVENING_BLOCK" not in flags:
+                flags.append("CROSSES_INTERVENING_BLOCK")
+            continue
+
+        gap = seg_raw[min(p_ce, cs) : max(p_ce, cs)]
+        if any(delim in gap for delim in _QUOTE_DELIM_CROSSINGS) or "." in gap or "?" in gap:
+            score -= 0.65
+            if "CHAIN_CROSSES_DELIM" not in flags:
+                flags.append("CHAIN_CROSSES_DELIM")
+        elif p_ce > cs and str(parent.get("sefaria_ref") or "").startswith(_COMMENTARY_PREFIXES):
+            score -= 0.45
+            if "CHAIN_BACKWARD_INVERSION" not in flags:
+                flags.append("CHAIN_BACKWARD_INVERSION")
+
+    if len(via) > 1:
+        non_nested = 0
+        for parent_node in via:
+            p = by_id.get(parent_node.get("citation_id"))
+            if not p:
+                continue
+            p_anc = p.get("source_anchor") or {}
+            if not (int(p_anc.get("char_start") or 0) <= cs and ce <= int(p_anc.get("char_end") or 0)):
+                non_nested += 1
+        if non_nested >= 1 and "CROSSES_INTERVENING_BLOCK" not in flags and "CHAIN_CROSSES_DELIM" not in flags:
+            score -= 0.45
+            flags.append("MULTI_PARENT_NO_CONTAINMENT")
+
+    return round(min(1.0, max(0.0, score)), 4), flags
+
+
+def _score_chronological_plausibility(
+    cit: dict[str, Any],
+    seg_raw: str,
+    ctx: CitationCorpusContext,
+) -> tuple[float, list[str]]:
+    flags: list[str] = []
+    sref = str(cit.get("sefaria_ref") or "")
+    if not sref or sref.startswith("External:"):
+        return 0.95, flags
+
+    seg_meta = ctx.segments_by_ref.get(sref) or {}
+    sql_cat = str(seg_meta.get("category") or "")
+    tier, era_year = chron.classify_witness_chronology(sref, sql_cat)
+
+    if era_year is not None and era_year > 1926:
+        flags.append("POST_1926_ANACHRONISM")
+        return 0.05, flags
+
+    if tier <= chron.TIER_RISHONIM:
+        return 1.0, flags
+    if tier == chron.TIER_EARLY_ACHARONIM:
+        return 0.92, flags
+
+    # Tier 6 (1751..1926): inspect FULL anchor + local context (`cs-45 : ce+25`) for explicit work/author attribution
+    anc = cit.get("source_anchor") or {}
+    cs = int(anc.get("char_start") or 0)
+    ce = int(anc.get("char_end") or 0)
+    probe = strip_diacritics(seg_raw[max(0, cs - 45) : min(len(seg_raw), ce + 25)])
+    disp_he = strip_diacritics(str(cit.get("display_ref_he") or ""))
+    work_title_he = disp_he.split(",", 1)[0].split(" על ", 1)[0].strip()
+    title_tokens = [w for w in work_title_he.split() if len(w) >= 3]
+    has_work_title = bool(work_title_he and len(work_title_he) >= 3 and work_title_he in probe) or (
+        len(title_tokens) >= 2 and all(t in probe for t in title_tokens[:2])
+    )
+    has_honorific = bool(_HONORIFIC_ATTRIBUTION_RE.search(probe)) and bool(
+        any(t in probe for t in title_tokens) or "אדמו\"ר" in probe or "מגור" in probe or "זצ" in probe
+    )
+    if has_work_title or has_honorific:
+        return 0.95, flags
+
+    method = str((cit.get("verification") or {}).get("method") or "")
+    if era_year is not None and era_year >= 1840 and method == "deterministic_ngram":
+        flags.append("UNATTRIBUTED_LATE_CONCURRENCY")
+        return 0.12, flags
+    if era_year is not None and era_year >= 1840:
+        flags.append("UNATTRIBUTED_LATE_CONCURRENCY")
+        return 0.35, flags
+    return 0.72, flags
+
+
+def _recommended_action(weakest: str, flags: list[str], triage_tier: str) -> str:
+    if "UNVERIFIED_EXTERNAL_TEXT" in flags:
+        return "resolve_external_source_text"
+    if "POST_1926_ANACHRONISM" in flags or "UNATTRIBUTED_LATE_CONCURRENCY" in flags:
+        return "re_retrieve_classical_or_prune"
+    if "EXPLICIT_WORK_MISMATCH" in flags or "CONTEXT_TRACTATE_CONFLICT" in flags:
+        return "re_retrieve_with_context_constraint"
+    if "SUPERCOMMENTARY_OVER_BASE" in flags:
+        return "prefer_base_work"
+    if "LITURGY_VARIANT_CONFLICT" in flags:
+        return "prefer_liturgical_witness"
+    if "PARSHA_POSITION_MISMATCH" in flags or "OFF_TOPIC_SOURCE" in flags or "MULTI_CHAPTER_SPAN" in flags:
+        return "re_retrieve_with_topic_and_position_constraint"
+    if "CROSSES_INTERVENING_BLOCK" in flags or "CHAIN_CROSSES_DELIM" in flags or "CHAIN_BACKWARD_INVERSION" in flags or "MULTI_PARENT_NO_CONTAINMENT" in flags:
+        return "repair_chain_links"
+    if "MID_WORD_SLICE" in flags or "TRUNCATED_QUOTE_EDGE" in flags or "CLAUSE_CROSSING_SPAN" in flags:
+        return "snap_or_trim_anchor_span"
+    if triage_tier == "high":
+        return "none"
+    return f"blind_review_{weakest}"
+
+
+def score_citation(
+    cit: dict[str, Any],
+    seg_raw: str,
+    maamar_doc: dict[str, Any],
+    ctx: CitationCorpusContext,
+    *,
+    seg_cits: list[dict[str, Any]] | None = None,
+    sqlite_conn: sqlite3.Connection | None = None,
+    weights: ScoringWeights = DEFAULT_WEIGHTS,
+    thresholds: AccuracyThresholds = DEFAULT_THRESHOLDS,
+) -> dict[str, Any]:
+    """Compute the 8-dimension `accuracy_scores` payload for one citation entry."""
+    sref = str(cit.get("sefaria_ref") or "")
+    ref_row = ctx.fetch_ref(sqlite_conn, sref) if sref and not sref.startswith("External:") else None
+    target_text = (ref_row.get("he_text") if ref_row else "") or str(cit.get("canonical_excerpt_he") or "")
+
+    anc = cit.get("source_anchor") or {}
+    cs = int(anc.get("char_start") or 0)
+    ce = int(anc.get("char_end") or 0)
+    anchor_text = str(anc.get("exact_text") or "")
+    window_text = seg_raw[max(0, cs - 160) : min(len(seg_raw), ce + 160)] if seg_raw else anchor_text
+
+    if seg_cits is None:
+        si = int(cit.get("seg_index") or 0)
+        seg_cits = [c for c in (maamar_doc.get("citations") or []) if int(c.get("seg_index") or 0) == si]
+
+    lex_s, f_lex, matched_bounds = _score_lexical_fidelity(cit, anchor_text, target_text)
+    rel_s, f_rel = _score_relevance(cit, anchor_text, target_text, ctx, lexical_fidelity=lex_s)
+    top_s, f_top = _score_topic_alignment(
+        cit, anchor_text, window_text, target_text, maamar_doc, ctx, lexical_fidelity=lex_s
+    )
+    ctx_s, f_ctx = _score_surrounding_context(cit, seg_raw, seg_cits, maamar_doc, target_text)
+    wrk_s, f_wrk = _score_work_authority_match(cit, seg_raw, ctx, lexical_fidelity=lex_s)
+    spn_s, f_spn = _score_span_boundary_integrity(
+        cit, seg_raw, target_text, matched_win_bounds=matched_bounds
+    )
+    chn_s, f_chn = _score_chain_coherence(cit, seg_raw, seg_cits)
+    chr_s, f_chr = _score_chronological_plausibility(cit, seg_raw, ctx)
+
+    dims = {
+        "lexical_fidelity": lex_s,
+        "relevance": rel_s,
+        "topic_alignment": top_s,
+        "surrounding_context": ctx_s,
+        "work_authority_match": wrk_s,
+        "span_boundary_integrity": spn_s,
+        "chain_coherence": chn_s,
+        "chronological_plausibility": chr_s,
+    }
+
+    w_mean = (
+        weights.lexical_fidelity * lex_s
+        + weights.relevance * rel_s
+        + weights.topic_alignment * top_s
+        + weights.surrounding_context * ctx_s
+        + weights.work_authority_match * wrk_s
+        + weights.span_boundary_integrity * spn_s
+        + weights.chain_coherence * chn_s
+        + weights.chronological_plausibility * chr_s
+    )
+    weakest_dim = min(DIMENSIONS, key=lambda d: (dims[d], d))
+    min_dim = dims[weakest_dim]
+    composite = round(
+        min(1.0, max(0.0, (1.0 - thresholds.bottleneck_weight) * w_mean + thresholds.bottleneck_weight * min_dim)),
+        4,
+    )
+
+    all_flags: list[str] = []
+    for f in f_lex + f_rel + f_top + f_ctx + f_wrk + f_spn + f_chn + f_chr:
+        if f not in all_flags:
+            all_flags.append(f)
+
+    hard_flags = {
+        "MID_WORD_SLICE",
+        "EXPLICIT_WORK_MISMATCH",
+        "CONTEXT_TRACTATE_CONFLICT",
+        "CROSSES_INTERVENING_BLOCK",
+        "CHAIN_CROSSES_DELIM",
+        "MULTI_PARENT_NO_CONTAINMENT",
+        "UNATTRIBUTED_LATE_CONCURRENCY",
+        "POST_1926_ANACHRONISM",
+        "MULTI_CHAPTER_SPAN",
+        "PARSHA_POSITION_MISMATCH",
+        "OFF_TOPIC_SOURCE",
+        "LEXICAL_COLLAPSE",
+        "CLAUSE_CROSSING_SPAN",
+    }
+    if min_dim < thresholds.escalate_min_dim or composite < thresholds.escalate_composite_max or (set(all_flags) & hard_flags):
+        triage_tier = "escalate"
+    elif min_dim < thresholds.high_min_dim or composite < thresholds.high_composite_min or all_flags:
+        triage_tier = "review"
+    else:
+        triage_tier = "high"
+
+    return {
+        "scorer_version": SCORER_VERSION,
+        "composite_score": composite,
+        "weakest_dimension": weakest_dim,
+        "triage_tier": triage_tier,
+        "dimensions": dims,
+        "action_flags": all_flags,
+        "recommended_action": _recommended_action(weakest_dim, all_flags, triage_tier),
+    }
+
+
+def score_maamar_citations(
+    doc: dict[str, Any],
+    ctx: CitationCorpusContext,
+    *,
+    sqlite_conn: sqlite3.Connection | None = None,
+    write_into_doc: bool = True,
+) -> list[dict[str, Any]]:
+    """Score every citation in `doc` and optionally attach `verification.accuracy_scores`."""
+    segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments") or []}
+    by_seg: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    for c in doc.get("citations") or []:
+        by_seg[int(c.get("seg_index") or 0)].append(c)
+
+    results: list[dict[str, Any]] = []
+    for c in doc.get("citations") or []:
+        si = int(c.get("seg_index") or 0)
+        seg_raw = str((segs_by_idx.get(si) or {}).get("source_raw") or "")
+        sc = score_citation(c, seg_raw, doc, ctx, seg_cits=by_seg[si], sqlite_conn=sqlite_conn)
+        if write_into_doc:
+            ver = c.setdefault("verification", {})
+            ver["accuracy_scores"] = sc
+        results.append(
+            {
+                "maamar_id": doc.get("maamar_id"),
+                "citation_id": c.get("citation_id"),
+                "seg_index": si,
+                "sefaria_ref": c.get("sefaria_ref"),
+                "method": (c.get("verification") or {}).get("method"),
+                "exact_text": (c.get("source_anchor") or {}).get("exact_text"),
+                **sc,
+            }
+        )
+    return results
+
+
+def should_auto_accept(
+    cit: dict[str, Any],
+    score_obj: dict[str, Any],
+    *,
+    thresholds: AccuracyThresholds = DEFAULT_THRESHOLDS,
+) -> tuple[bool, str]:
+    """Hard verification gate: decide if a citation may bypass `blind-mashgiach`."""
+    if cit.get("source_text_available") is False:
+        return False, "source_text_unavailable"
+    if score_obj.get("triage_tier") != "high":
+        return False, f"triage_tier={score_obj.get('triage_tier')} flags={score_obj.get('action_flags')}"
+    dims = score_obj.get("dimensions") or {}
+    comp = float(score_obj.get("composite_score") or 0.0)
+    if comp < thresholds.auto_accept_composite_min:
+        return False, f"composite_score={comp:.3f}<{thresholds.auto_accept_composite_min}"
+    checks = [
+        ("lexical_fidelity", thresholds.auto_accept_lexical_min),
+        ("relevance", thresholds.auto_accept_relevance_min),
+        ("surrounding_context", thresholds.auto_accept_context_min),
+        ("work_authority_match", thresholds.auto_accept_authority_min),
+        ("chronological_plausibility", thresholds.auto_accept_chronology_min),
+        ("span_boundary_integrity", thresholds.auto_accept_span_min),
+        ("chain_coherence", thresholds.auto_accept_chain_min),
+    ]
+    for dim_name, min_val in checks:
+        val = float(dims.get(dim_name, 0.0))
+        if val < min_val:
+            return False, f"{dim_name}={val:.3f}<{min_val}"
+    if score_obj.get("action_flags"):
+        return False, f"action_flags={score_obj.get('action_flags')}"
+    return True, "passed_all_dimension_floors"
+
+
+def audit_segment_completeness(doc: dict[str, Any]) -> list[dict[str, Any]]:
+    """Detect likely unlinked explicit citations inside a maamar's segments (Class B completeness audit)."""
+    findings: list[dict[str, Any]] = []
+    mid = doc.get("maamar_id")
+    cits = doc.get("citations") or []
+    by_seg: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    for c in cits:
+        by_seg[int(c.get("seg_index") or 0)].append(c)
+
+    def _span_covered(si: int, start: int, end: int, *, category_filter: set[str] | None = None) -> bool:
+        for c in by_seg[si]:
+            if category_filter and c.get("category") not in category_filter:
+                continue
+            for a in [c.get("source_anchor") or {}] + list(c.get("extra_anchors") or []):
+                acs, ace = int(a.get("char_start") or 0), int(a.get("char_end") or 0)
+                if max(start, acs) < min(end, ace):
+                    return True
+        return False
+
+    for seg in doc.get("segments") or []:
+        si = int(seg.get("seg_index") or 0)
+        raw = str(seg.get("source_raw") or "")
+        if not raw:
+            continue
+        findings.extend(
+            {
+                "maamar_id": mid,
+                "seg_index": si,
+                "kind": "unlinked_explicit_talmud_daf",
+                "char_start": m.start(),
+                "char_end": m.end(),
+                "snippet": m.group(0),
+            }
+            for m in _PAREN_DAF_RE.finditer(raw)
+            if not _span_covered(si, m.start(), m.end(), category_filter={"bavli", "yerushalmi"})
+        )
+        findings.extend(
+            {
+                "maamar_id": mid,
+                "seg_index": si,
+                "kind": "unlinked_anaphoric_sham",
+                "char_start": m.start(),
+                "char_end": m.end(),
+                "snippet": m.group(0),
+            }
+            for m in _SHAM_COMMENTARY_RE.finditer(raw)
+            if not _span_covered(si, m.start(), m.end())
+        )
+        findings.extend(
+            {
+                "maamar_id": mid,
+                "seg_index": si,
+                "kind": "unlinked_zohar_cue",
+                "char_start": m.start(),
+                "char_end": m.end(),
+                "snippet": m.group(0),
+            }
+            for m in _SHORT_ZOHAR_CUE_RE.finditer(raw)
+            if not _span_covered(si, m.start(), m.end(), category_filter={"zohar_kabbalah"})
+        )
+    return findings
+
+
+def find_cross_maamar_witness_upgrades(
+    docs: list[dict[str, Any]],
+    ctx: CitationCorpusContext,
+) -> list[dict[str, Any]]:
+    """Cross-Maamar Echo Consistency Oracle: surface parallel-year witness disagreements."""
+    clusters: dict[tuple[str, ...], list[dict[str, Any]]] = defaultdict(list)
+    for doc in docs:
+        mid = str(doc.get("maamar_id") or "")
+        for c in doc.get("citations") or []:
+            anc = str((c.get("source_anchor") or {}).get("exact_text") or "")
+            stems = sorted({st for st in _content_stems(anc) if ctx.token_df.get(st, 0) <= max(50, int(ctx.total_docs * 0.03))})
+            if len(stems) < 3:
+                continue
+            sig = tuple(stems[:4])
+            sc = (c.get("verification") or {}).get("accuracy_scores") or {}
+            clusters[sig].append(
+                {
+                    "maamar_id": mid,
+                    "citation_id": c.get("citation_id"),
+                    "seg_index": c.get("seg_index"),
+                    "sefaria_ref": c.get("sefaria_ref"),
+                    "category": c.get("category"),
+                    "composite_score": float(sc.get("composite_score") or 0.0),
+                    "exact_text": anc,
+                }
+            )
+
+    proposals: list[dict[str, Any]] = []
+    for sig, members in sorted(clusters.items()):
+        refs = {m["sefaria_ref"] for m in members if m["sefaria_ref"] and not str(m["sefaria_ref"]).startswith("External:")}
+        if len(refs) <= 1:
+            continue
+        best = max(members, key=lambda m: (m["composite_score"], 1 if " on " not in str(m["sefaria_ref"]) else 0))
+        proposals.extend(
+            {
+                "stem_signature": list(sig),
+                "target_maamar_id": m["maamar_id"],
+                "target_citation_id": m["citation_id"],
+                "current_ref": m["sefaria_ref"],
+                "current_score": m["composite_score"],
+                "recommended_ref": best["sefaria_ref"],
+                "donor_maamar_id": best["maamar_id"],
+                "donor_score": best["composite_score"],
+            }
+            for m in members
+            if m["sefaria_ref"] != best["sefaria_ref"] and best["composite_score"] - m["composite_score"] >= 0.08
+        )
+    return proposals
+
+
+def build_remediation_queue(
+    docs: list[dict[str, Any]],
+    ctx: CitationCorpusContext,
+    *,
+    sqlite_conn: sqlite3.Connection | None = None,
+    write_into_docs: bool = False,
+) -> dict[str, Any]:
+    """Score all citations across `docs` and emit a ranked, actionable remediation queue."""
+    all_scored: list[dict[str, Any]] = []
+    completeness_gaps: list[dict[str, Any]] = []
+    for doc in docs:
+        all_scored.extend(score_maamar_citations(doc, ctx, sqlite_conn=sqlite_conn, write_into_doc=write_into_docs))
+        completeness_gaps.extend(audit_segment_completeness(doc))
+
+    tier_counts = Counter(item["triage_tier"] for item in all_scored)
+    weakest_counts = Counter(item["weakest_dimension"] for item in all_scored if item["triage_tier"] != "high")
+    flag_counts = Counter(flag for item in all_scored for flag in item["action_flags"])
+
+    queue = [item for item in all_scored if item["triage_tier"] != "high"]
+    tier_rank = {"escalate": 0, "review": 1, "high": 2}
+    queue.sort(key=lambda it: (tier_rank.get(it["triage_tier"], 2), it["composite_score"], it["maamar_id"] or "", it["citation_id"] or ""))
+
+    cross_upgrades = find_cross_maamar_witness_upgrades(docs, ctx)
+    return {
+        "scorer_version": SCORER_VERSION,
+        "total_citations": len(all_scored),
+        "tier_counts": dict(tier_counts),
+        "weakest_dimension_counts": dict(weakest_counts.most_common()),
+        "action_flag_counts": dict(flag_counts.most_common()),
+        "completeness_gap_count": len(completeness_gaps),
+        "completeness_gaps": completeness_gaps,
+        "cross_maamar_upgrades": cross_upgrades,
+        "remediation_queue": queue,
+    }

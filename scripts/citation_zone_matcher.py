@@ -80,7 +80,7 @@ MIDRASH_CUES = {
     'בפרדר"א',
     'באבות דר"נ',
 }
-BAVLI_CUES = {'בש"ס', 'ובש"ס', "בגמרא", "ובגמרא", "בגמ'", "ובגמ'", 'ת"ר', "דתניא", "תניא", 'חגי"ר', 'חז"ל'}
+BAVLI_CUES = {'ש"ס', 'בש"ס', 'ובש"ס', "בגמרא", "ובגמרא", "בגמ'", "ובגמ'", "גמרא", "גמ'", 'ת"ר', "דתניא", "תניא", 'חגי"ר', 'חז"ל'}
 YERUSHALMI_CUES = {"בירושלמי", "ובירושלמי", "ירושלמי"}
 MISHNAH_CUES = {"במשנה", "ובמשנה", "במשניות", "דתנן", "תנן", "באבות", "בתוספתא", "ובתוספתא"}
 ZOHAR_CUES = {
@@ -115,12 +115,16 @@ POSEK_CUES = {
     'בב"י',
     "באבודרהם",
 }
+RITVA_CUES = {'ריטב"א'}
+RAN_CUES = {'ר"ן'}
 TANACH_CUES = {"כתיב", "דכתיב", "וכתיב", "שנאמר", "ושנאמר", "דכתי'", 'כמ"ש', 'וכמ"ש', 'דכמ"ש', "בפסוק", "ובפסוק"}
 
 ALL_CUE_SETS: list[tuple[str, set[str]]] = [
     ("rashi", RASHI_CUES),
     ("ramban", RAMBAN_CUES),
     ("tosafot", TOSAFOT_CUES),
+    ("ritva", RITVA_CUES),
+    ("ran", RAN_CUES),
     ("rambam", RAMBAM_CUES),
     ("yerushalmi", YERUSHALMI_CUES),
     ("mishnah_tosefta", MISHNAH_CUES),
@@ -222,6 +226,8 @@ def classify_cue_at(tokens: list[dict[str, Any]], idx: int) -> str | None:
         return None
     for kind, cset in ALL_CUE_SETS:
         if qtok in cset or bare in cset:
+            return kind
+        if hn.strip_proclitic_prefix(qtok, cset, allow_leading_he_drop=False) is not None:
             return kind
     # Check "א\"ר" + name (often introduces Midrash/Gemara quote)
     if qtok in {'א"ר', 'וא"ר', 'דא"ר'}:
@@ -474,6 +480,28 @@ def find_zone_constrained_anchor(
         return None
 
     wi, wj = best_tok_range
+    # Expand boundary by 1 token if proclitic/inflectional edge word (`משהרס ... נבנית`) matches target_words
+    def _edge_tok_matches(tok_raw: str) -> bool:
+        c_str = norm_cons(tok_raw)
+        ws = [w for w in c_str.split() if len(w) >= 2]
+        for w in ws:
+            if w in target_words:
+                return True
+            for p_len in (1, 2):
+                if len(w) >= p_len + 3 and w[:p_len] in ("ו", "ה", "ב", "כ", "ל", "מ", "ש", "וש", "וכ", "וב", "ול", "ומ", "מש", "כש", "לש", "בש"):
+                    if w[p_len:] in target_words:
+                        return True
+            if len(w) >= 4 and any(tw.startswith(w[:3]) for tw in target_words if len(tw) >= 4):
+                return True
+        return False
+
+    if wi > 0 and _edge_tok_matches(tokens[wi - 1]["raw"]):
+        # Only extend backward within same zone/sentence
+        if not any(ch in tokens[wi - 1]["raw"] for ch in (".", "?", ";")):
+            wi -= 1
+    if wj + 1 < len(tokens) and _edge_tok_matches(tokens[wj + 1]["raw"]):
+        if not any(ch in tokens[wj]["raw"] for ch in (".", "?", ";")):
+            wj += 1
     # Extend trailing "וכו'" / "וגו'" if immediately following the matched quote in the same zone
     if wj + 1 < len(tokens):
         nxt_raw = tokens[wj + 1]["raw"].strip(",.;:")
@@ -481,6 +509,10 @@ def find_zone_constrained_anchor(
             wj += 1
 
     cs, ce, ex = trim_char_span(source_raw, tokens[wi]["cs"], tokens[wj]["ce"])
+    m_cc = re.match(r"^([^,]{1,24}),\s*(?:ו?ע\"כ|ולכן|לכן|לכך|אך|אבל)\s+(.+)$", ex)
+    if m_cc and not _edge_tok_matches(m_cc.group(1)):
+        cs += m_cc.start(2)
+        ex = source_raw[cs:ce]
     return cs, ce, ex, round(min(1.0, best_score), 3)
 
 

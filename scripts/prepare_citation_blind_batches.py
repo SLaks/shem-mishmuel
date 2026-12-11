@@ -34,6 +34,7 @@ import merge_extracted_citations as mec  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import verify_and_resolve_extractions as vre  # noqa: E402
 from smlib.batching import derive_run_seed  # noqa: E402
+from smlib.citation_scorer import CitationCorpusContext, score_citation, should_auto_accept  # noqa: E402
 from smlib.hebrew_norm import matches_with_proclitics  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, clean_html, strip_diacritics  # noqa: E402
 from smlib.io import atomic_write_json, atomic_write_text, open_sqlite  # noqa: E402
@@ -104,6 +105,15 @@ def main() -> int:
         if cat in ("tanach", "bavli", "midrash_aggadah", "rishonim", "zohar_kabbalah") and len(txt) >= 35
     ]
 
+    all_needed_refs = {
+        str(cit.get("sefaria_ref") or "")
+        for segs_dict in resolved_all.values()
+        for sobj in segs_dict.values()
+        for cit in sobj.get("cits", [])
+        if cit.get("sefaria_ref")
+    }
+    scorer_ctx = CitationCorpusContext.from_sqlite(DB_PATH, needed_refs=all_needed_refs)
+
     det_audits: list[dict[str, Any]] = []
     det_records: list[dict[str, Any]] = []
     ext_records: list[dict[str, Any]] = []
@@ -161,13 +171,41 @@ def main() -> int:
                     )
                     continue
 
-                # Deterministic exact check: >= 0.80 overlap, direct_quote, >= 3 content words, no diyuk, no girsa note
+                # Hard multi-dimensional gate: only auto-accept when overlap, IDF specificity, chronology,
+                # surrounding context, work authority, and span boundaries all clear strict floors.
+                seg_probe_cits = [
+                    {
+                        "citation_id": f"cit-{mid}-s{s_idx:02d}-{ci:02d}",
+                        "seg_index": s_idx,
+                        "source_anchor": {"char_start": c_item["cs"], "char_end": c_item["ce"], "exact_text": c_item["exact_text"]},
+                        "category": c_item.get("category") or "",
+                        "sefaria_ref": c_item["sefaria_ref"],
+                    }
+                    for ci, c_item in enumerate(sobj["cits"], 1)
+                ]
+                probe_cit = {
+                    "citation_id": obj_id,
+                    "seg_index": s_idx,
+                    "source_anchor": {"char_start": cit["cs"], "char_end": cit["ce"], "exact_text": ex},
+                    "category": cit.get("category") or "",
+                    "citation_mode": cit.get("m") or "",
+                    "display_ref_he": cit.get("display_ref_he") or "",
+                    "sefaria_ref": sref,
+                    "canonical_excerpt_he": cit.get("canonical_excerpt_he", ""),
+                    "source_text_available": True,
+                    "diyuk_check": {"has_verbal_diyuk": bool((cit.get("diyuk") or "").strip()), "diyuk_phrase_in_sefaria": True},
+                    "verification": {"method": "deterministic_ngram"},
+                }
+                score_obj = score_citation(probe_cit, s_raw, shard_doc, scorer_ctx, seg_cits=seg_probe_cits)
+                auto_ok, _auto_reason = should_auto_accept(probe_cit, score_obj)
+
                 if (
                     cit.get("m") == "direct_quote"
                     and ov >= 0.80
                     and content_word_count(ex) >= 3
                     and not (cit.get("g") or "").strip()
                     and not (cit.get("diyuk") or "").strip()
+                    and auto_ok
                 ):
                     aid = f"aud-{obj_id}"
                     provider = str(cit.get("source_provider") or "sefaria")

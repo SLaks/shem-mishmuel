@@ -32,9 +32,11 @@ import hebrew_ref_data as hrd  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
+from smlib.adaptive_learning import AdaptiveLearningStore, DEFAULT_LEARNING_PATH  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.blind import enforce_canary_gate, gate  # noqa: E402
 from smlib.catalog import classify_citation_usage  # noqa: E402
+from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
 from smlib.hebrew_norm import (  # noqa: E402
     canonical_prefix_free_stem,
@@ -940,6 +942,7 @@ def main() -> int:
         merged_new_by_mid_seg.setdefault((mid, s_idx), []).append(entry)
 
     # 3. Blind Mashgiach verdicts
+    learning_outcomes: list[dict[str, Any]] = []
     for bid, meta in sorted(internal_mapping.items()):
         v = verdicts[bid]
         verd = v.get("v") or v.get("verdict")
@@ -1031,6 +1034,15 @@ def main() -> int:
 
         if eff_verd == "rejected":
             stats["blind_rej"] += 1
+            learning_outcomes.append(
+                {
+                    "maamar_id": mid,
+                    "sefaria_ref": cit["sefaria_ref"],
+                    "anchor_text": cit["exact_text"],
+                    "verdict": "rejected",
+                    "reason": v.get("notes") or "blind_mashgiach_rejected",
+                }
+            )
             continue
 
         doc = shard_docs[mid]
@@ -1112,6 +1124,15 @@ def main() -> int:
                 "audit_id": meta["audit_id"],
             },
         }
+        learning_outcomes.append(
+            {
+                "maamar_id": mid,
+                "sefaria_ref": cit["sefaria_ref"],
+                "anchor_text": cit["exact_text"],
+                "verdict": eff_verd,
+                "usage_role": u_role,
+            }
+        )
         if cit.get("source_url"):
             blind_entry["source_url"] = cit["source_url"]
         merged_new_by_mid_seg.setdefault((mid, s_idx), []).append(blind_entry)
@@ -1120,6 +1141,18 @@ def main() -> int:
     changed_shard_writes: list[tuple[Path, dict[str, Any]]] = []
     ed_counts = {"segs_with_punct": 0, "total_punct_edits": 0, "segs_split": 0, "total_subs": 0}
     sqlite_p = ROOT / "local_db" / "sefaria.sqlite"
+    needed_score_refs = {
+        str(c.get("sefaria_ref") or "")
+        for m_id, d in shard_docs.items()
+        if m_id in scoped_mids
+        for c in d.get("citations", [])
+        if c.get("sefaria_ref")
+    }
+    scorer_ctx = (
+        CitationCorpusContext.from_sqlite(sqlite_p, needed_refs=needed_score_refs)
+        if sqlite_p.exists()
+        else CitationCorpusContext()
+    )
     with open_sqlite(sqlite_p, readonly=True) if sqlite_p.exists() else nullcontext(None) as nk_con:
         for mid, doc in sorted(shard_docs.items()):
             if mid in scoped_mids:
@@ -1191,6 +1224,12 @@ def main() -> int:
                     rnh.apply_post_merge_overlay_to_doc(doc, nk_con.cursor())
                 slr.enrich_shard_licenses(doc)
                 ch.annotate_shard_citations(doc)
+                score_maamar_citations(
+                    doc,
+                    scorer_ctx,
+                    sqlite_conn=nk_con,
+                    write_into_doc=True,
+                )
                 changed_shard_writes.append((shard_paths[mid], doc))
             else:
                 lic_changed = slr.enrich_shard_licenses(doc)
@@ -1246,6 +1285,14 @@ def main() -> int:
         old_pv.unlink()
     for vf in sorted(verdicts_dir.glob("verdicts_*.json")):
         shutil.copy2(vf, PERSIST_VERDICTS_DIR / f"{verdict_prefix}{vf.name}")
+
+    if learning_outcomes and run_dir.resolve().is_relative_to(ROOT.resolve()):
+        try:
+            l_store = AdaptiveLearningStore.load(DEFAULT_LEARNING_PATH)
+            l_store.record_core_citation_feedback(run_dir.name, learning_outcomes)
+            l_store.save()
+        except OSError:
+            pass
 
     print("Merged citations & editorial overlays successfully!")
     print("  Blind stats:", stats)

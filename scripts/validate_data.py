@@ -1044,6 +1044,15 @@ def main(argv: list[str] | None = None) -> int:
                                     f"maamar({mid}).cit({cid})",
                                     f"Anchor[{a_idx}] [{cs_a}:{ce_a}]='{sliced}' != '{cur_anc['exact_text']}'",
                                 )
+                            # Reject mid-word Hebrew slicing (e.g. 'תבעל' inside 'שתבעל')
+                            if (
+                                (cs_a > 0 and re.match(r"[\u05D0-\u05EA]", seg["source_raw"][cs_a - 1]) and sliced and re.match(r"[\u05D0-\u05EA]", sliced[0]))
+                                or (ce_a < len(seg["source_raw"]) and re.match(r"[\u05D0-\u05EA]", seg["source_raw"][ce_a]) and sliced and re.match(r"[\u05D0-\u05EA]", sliced[-1]))
+                            ):
+                                errs.add(
+                                    f"maamar({mid}).cit({cid})",
+                                    f"Anchor[{a_idx}] [{cs_a}:{ce_a}] slices mid-word in '{sliced}'",
+                                )
                             if cs_a < prev_end:
                                 errs.add(
                                     f"maamar({mid}).cit({cid})",
