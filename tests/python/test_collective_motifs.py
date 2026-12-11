@@ -15,6 +15,7 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import extract_vague_refs as evr  # noqa: E402
 import merge_vague_citations as mvc  # noqa: E402
 import select_and_prepare_vague_blind as spvb  # noqa: E402
 import validate_batch as vb  # noqa: E402
@@ -400,6 +401,77 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
             self.assertEqual(verr.errors, [])
             self.assertEqual(cm_doc["summary"]["total_motifs"], 1)
             self.assertEqual(cm_doc["summary"]["total_witnesses"], 2)
+
+    def test_validate_vague_author_multi_occurrence_member_vague_ids_and_unique_allocation(self) -> None:
+        in_items = [
+            {
+                "vague_id": "vag-chanukah-5672-04-02-006",
+                "motif_id": "motif-shabbat-21b-mtnv-ad-2ae599",
+                "member_vague_ids": ["vag-chanukah-5672-04-02-006", "vag-chanukah-5673-04-04-014"],
+                "candidates": [
+                    {"sefaria_ref": "Avodat Yisrael, Sefer Bereshit, Teachings on Chanukah 1"},
+                    {"sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 2:1"},
+                ],
+            }
+        ]
+        good_out = [
+            {
+                "vague_id": "vag-chanukah-5672-04-02-006",
+                "motif_id": "motif-shabbat-21b-mtnv-ad-2ae599",
+                "member_vague_ids": ["vag-chanukah-5672-04-02-006", "vag-chanukah-5673-04-04-014"],
+                "resolution": "sefaria_match",
+                "selected_sefaria_ref": "Avodat Yisrael, Sefer Bereshit, Teachings on Chanukah 1",
+                "attribution_note_he": "קושיה זו מובאת בעבודת ישראל ובספרים רבים",
+                "additional_witnesses": [
+                    {
+                        "sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 2:1",
+                        "relation_to_primary": "same_lineage",
+                        "note_he": "מביא אותה קושיה בסגנון דומה",
+                    }
+                ],
+            }
+        ]
+        _, errs_ok, _ = vb.validate_vague_author(in_items, good_out)
+        self.assertEqual(errs_ok, [])
+
+        dropped_out = [{k: v for k, v in good_out[0].items() if k != "member_vague_ids"}]
+        _, errs_drop, _ = vb.validate_vague_author(in_items, dropped_out)
+        self.assertTrue(any("Dropped member_vague_ids" in e for e in errs_drop))
+
+        seen_vids: set[str] = set()
+        existing_shard_vids = {"vag-chanukah-5672-04-02-006"}
+        emitted_cids: set[str] = set()
+        existing_cit = {"citation_id": "cit-vag-chanukah-5672-04-02-006"}
+        vid_new_first = evr.allocate_unique_vague_id(
+            "chanukah-5672-04",
+            2,
+            None,
+            base_seq=6,
+            seen_vague_ids=seen_vids,
+            existing_shard_vids=existing_shard_vids,
+            emitted_existing_cids=emitted_cids,
+        )
+        self.assertEqual(vid_new_first, "vag-chanukah-5672-04-02-007")
+        vid_existing = evr.allocate_unique_vague_id(
+            "chanukah-5672-04",
+            2,
+            existing_cit,
+            base_seq=7,
+            seen_vague_ids=seen_vids,
+            existing_shard_vids=existing_shard_vids,
+            emitted_existing_cids=emitted_cids,
+        )
+        self.assertEqual(vid_existing, "vag-chanukah-5672-04-02-006")
+        vid_dup_cit = evr.allocate_unique_vague_id(
+            "chanukah-5672-04",
+            2,
+            existing_cit,
+            base_seq=8,
+            seen_vague_ids=seen_vids,
+            existing_shard_vids=existing_shard_vids,
+            emitted_existing_cids=emitted_cids,
+        )
+        self.assertIsNone(vid_dup_cit)
 
 
 if __name__ == "__main__":

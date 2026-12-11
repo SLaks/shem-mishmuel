@@ -220,6 +220,38 @@ def compute_clause_anchor(raw: str, cue_start: int, cue_end: int) -> tuple[int, 
     return cs, ce, raw[cs:ce]
 
 
+def allocate_unique_vague_id(
+    mid: str,
+    s_idx: int,
+    matched_cit: dict[str, Any] | None,
+    *,
+    base_seq: int,
+    seen_vague_ids: set[str],
+    existing_shard_vids: set[str],
+    emitted_existing_cids: set[str],
+) -> str | None:
+    """Allocate a globally unique `vague_id`, skipping duplicate re-emissions of one existing citation."""
+    if matched_cit is not None:
+        cid = str(matched_cit.get("citation_id") or "")
+        if cid:
+            if cid in emitted_existing_cids:
+                return None
+            if cid.startswith("cit-vag-"):
+                cand_vid = cid.removeprefix("cit-")
+                if cand_vid not in seen_vague_ids:
+                    emitted_existing_cids.add(cid)
+                    seen_vague_ids.add(cand_vid)
+                    return cand_vid
+            emitted_existing_cids.add(cid)
+    seq = max(1, int(base_seq))
+    while True:
+        vid = f"vag-{mid}-{s_idx:02d}-{seq:03d}"
+        if vid not in seen_vague_ids and vid not in existing_shard_vids:
+            seen_vague_ids.add(vid)
+            return vid
+        seq += 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Extract vague source attributions across Shem MiShmuel shards.")
     ap.add_argument(
@@ -277,6 +309,7 @@ def main() -> int:
     raw_hits = 0
     already_resolved = []
     items: list[dict[str, Any]] = []
+    seen_vague_ids: set[str] = set()
     family_counts = Counter()
 
     for sf in shards:
@@ -291,6 +324,12 @@ def main() -> int:
         scanned_mids.append(mid)
         scanned_docs.append(doc)
         resolved_cits = [c for c in doc.get("citations", []) if c.get("attribution_note_he")]
+        existing_shard_vids = {
+            str(c.get("citation_id", "")).removeprefix("cit-")
+            for c in doc.get("citations", [])
+            if str(c.get("citation_id", "")).startswith("cit-vag-")
+        }
+        emitted_existing_cids: set[str] = set()
         cits_by_seg: dict[int, list[dict[str, Any]]] = {}
         for c in resolved_cits:
             cits_by_seg.setdefault(c["seg_index"], []).append(c)
@@ -334,16 +373,24 @@ def main() -> int:
                 if args.collective_only and mult != "collective_plural":
                     continue
 
+                vid = allocate_unique_vague_id(
+                    mid,
+                    s_idx,
+                    matched_cit,
+                    base_seq=len(items) + 1,
+                    seen_vague_ids=seen_vague_ids,
+                    existing_shard_vids=existing_shard_vids,
+                    emitted_existing_cids=emitted_existing_cids,
+                )
+                if vid is None:
+                    continue
+
                 base_ref, base_he = extract_base_locus_ref(doc, s_idx, cue_s, cue_e)
                 family_counts[fam] += 1
                 ctx_s = max(0, min(cs, cue_s) - 45)
                 ctx_e = min(len(raw), max(ce + 60, cue_e + 180))
                 item_obj: dict[str, Any] = {
-                    "vague_id": (
-                        str(matched_cit["citation_id"]).removeprefix("cit-")
-                        if (matched_cit is not None and str(matched_cit.get("citation_id", "")).startswith("cit-vag-"))
-                        else f"vag-{mid}-{s_idx:02d}-{len(items) + 1:03d}"
-                    ),
+                    "vague_id": vid,
                     "maamar_id": mid,
                     "section_id": sec_id,
                     "seg_index": s_idx,

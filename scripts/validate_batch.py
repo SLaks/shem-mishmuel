@@ -667,7 +667,7 @@ def validate_vague_author(in_items: list[Any], out_items: list[Any]) -> tuple[in
         expanded_out.extend(
             {**row, "vague_id": str(mvid)}
             for mvid in (row.get("member_vague_ids") or [])
-            if mvid and str(mvid) != str(row.get("vague_id"))
+            if mvid and str(mvid) != str(row.get("vague_id")) and str(mvid) in exp_by_id
         )
 
     out_by_id = _check_id_parity(list(exp_by_id.keys()), expanded_out, lambda x: x.get("vague_id"), "vague_author", errors)
@@ -677,6 +677,12 @@ def validate_vague_author(in_items: list[Any], out_items: list[Any]) -> tuple[in
         dec = out_by_id.get(vid)
         if not dec:
             continue
+        exp_members = [str(m) for m in (src.get("member_vague_ids") or []) if m]
+        if len(exp_members) > 1:
+            got_members = [str(m) for m in (dec.get("member_vague_ids") or []) if m]
+            missing_members = [m for m in exp_members if m not in got_members]
+            if missing_members:
+                errors.append(f"[{vid}] Dropped member_vague_ids: {', '.join(missing_members)}")
         res = dec.get("resolution")
         if res not in ("sefaria_match", "external_print", "unresolved"):
             errors.append(f"[{vid}] Invalid resolution {res!r}")
