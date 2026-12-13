@@ -57,14 +57,14 @@ for sec in ["chanukah", "miketz", "vayeshev"]:
 
 ## Step 2 — Low-Cost Parallel Flash Fan-Out
 
-Dispatch read-only `research` subagents pinned to `Model: "flash"` — one worker per section (or per 5-shard batch) in a **single turn** with zero polling (`schedule()` is prohibited). If fanning out across `>= 4` batches, prefer `run_workflow` via [run_batch_wave.py](../../shem-mishmuel-pipeline/scripts/run_batch_wave.py) so completions wake the coordinator once per wave.
+Dispatch read-only `research` subagents pinned to `Model: "flash"` — one worker per section (or per 5-shard batch) in a **single turn** paired with a one-shot conditional `schedule(DurationSeconds=180, TimerCondition="any", Prompt="Watchdog: check nikud-review workers")` watchdog timer (no recurring polling loops; kill and respawn if a worker stalls). If fanning out across `>= 4` batches, prefer `run_workflow` via [run_batch_wave.py](../../shem-mishmuel-pipeline/scripts/run_batch_wave.py) (which enforces `worker_timeout_s=420`) so completions wake the coordinator once per wave.
 
 ### Reusable Flash Reviewer Prompt Template
 
 ```text
 You are a Rabbinic Hebrew & Chassidic nikud reviewer auditing a representative sample of 5 <SECTION> maamarim from Shem MiShmuel for genuine `source_nikud` errors.
 
-Files to inspect (read ONLY the `source_nikud` fields of each segment in these 5 files; do not read unrelated repo files):
+Files to inspect (read ONLY the `source_nikud` fields of each segment in these 5 files; do not read unrelated repo files; never spawn nested subagents or background commands, and never invoke interactive pagers):
 1. `<ABS_PATH_1>`
 2. `<ABS_PATH_2>`
 3. `<ABS_PATH_3>`

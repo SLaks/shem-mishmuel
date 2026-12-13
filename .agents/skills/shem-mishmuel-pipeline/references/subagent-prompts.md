@@ -5,8 +5,8 @@ Every worker subagent follows a strict **3-turn execution contract**:
 2. **Turn 2**: Single `write_file` call producing the complete `<OUT_FILE>` JSON array.
 3. **Turn 3**: Run `uv run python scripts/validate_batch.py --kind <KIND> --in <IN_FILE> --out <OUT_FILE>` in one command, send a **1-line** `send_message` confirmation (`"Wrote <OUT_FILE> (<N> items)"`), and end with `"Done."`.
 
-> **Mandatory Anti-Exploration Rule (Include in Every Worker Prompt):**  
-> *"Do NOT read any files in `scripts/`, `schema/`, `data/`, or `local_db/` other than your assigned `<IN_FILE>`. Do NOT write inline Python checks; run ONLY `uv run python scripts/validate_batch.py`."*
+> **Mandatory Anti-Exploration & Anti-Hang Rules (Include in Every Worker Prompt):**  
+> *"Do NOT read any files in `scripts/`, `schema/`, `data/`, or `local_db/` other than your assigned `<IN_FILE>`. Do NOT write inline Python checks; run ONLY `uv run python scripts/validate_batch.py`. Never invoke interactive pagers (always `git --no-pager`); pass `WaitMsBeforeAsync: 10000` and `NotificationTimeoutSeconds: 60` on any shell command; never spawn nested subagents or leave background commands running."*
 
 ---
 

@@ -361,6 +361,8 @@ class TestSiblingPipelineFixes(unittest.TestCase):
         script_path = PIPELINE_SCRIPTS_DIR / "run_batch_wave.py"
         src = script_path.read_text(encoding="utf-8")
         compile(src, str(script_path), "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+        self.assertIn("asyncio.wait_for", src)
+        self.assertIn("worker_timeout_s", src)
 
         ns: dict[str, Any] = {}
         body = src.rsplit("\nawait _execute_wave()", 1)[0]
@@ -372,6 +374,78 @@ class TestSiblingPipelineFixes(unittest.TestCase):
             mapper(Path("/tmp/in/pbbatch_s2_03.json"), out_dir, "pbverdict_s2"), out_dir / "pbverdict_s2_03.json"
         )
         self.assertEqual(mapper(Path("/tmp/in/tbatch_02.json"), out_dir, "tverdict"), out_dir / "tverdict_02.json")
+
+        def _drive_coro(coro):
+            try:
+                while True:
+                    coro.send(None)
+            except StopIteration:
+                return
+
+        seen_prompts: list[str] = []
+
+        async def _fake_agent(prompt: str = "", **_kwargs):
+            seen_prompts.append(prompt)
+            return {"out_file": str(Path("/tmp/out/authored_01.json")), "items": 1, "status": "ok"}
+
+        async def _fake_parallel(items, fn):
+            return [await fn(x) for x in items]
+
+        async def _fake_pipeline(chunks, fn):
+            return [await fn(c) for c in chunks]
+
+        with tempfile.TemporaryDirectory() as td:
+            tdir = Path(td)
+            bdir = tdir / "batches"
+            odir = tdir / "out"
+            bdir.mkdir()
+            (bdir / "batch_01.json").write_text("[]", encoding="utf-8")
+
+            ns["agent"] = _fake_agent
+            ns["parallel"] = _fake_parallel
+            ns["pipeline"] = _fake_pipeline
+            ns["phase"] = lambda _name: None
+            ns["log"] = lambda *_a: None
+
+            # Timeout triggered when asyncio.wait_for raises TimeoutError
+            seen_wait_for_timeouts: list[float] = []
+
+            async def _fake_wait_for_timeout(awaitable, timeout: float | None = None):
+                seen_wait_for_timeouts.append(-1.0 if timeout is None else float(timeout))
+                awaitable.close()
+                raise TimeoutError
+
+            ns["args"] = {
+                "stage": "test_timeout",
+                "batches_dir": str(bdir),
+                "out_dir": str(odir),
+                "batch_glob": "batch_*.json",
+                "out_prefix": "authored",
+                "validate_kind": "option_c",
+                "prompt_template": "Read {IN_FILE} -> {OUT_FILE}",
+                "worker_timeout_s": 12.5,
+            }
+            buf_to = io.StringIO()
+            with (
+                mock.patch.object(ns["asyncio"], "wait_for", side_effect=_fake_wait_for_timeout),
+                redirect_stdout(buf_to),
+            ):
+                _drive_coro(ns["_execute_wave"]())
+            res_to = json.loads(buf_to.getvalue().strip())
+            self.assertEqual(seen_wait_for_timeouts, [12.5])
+            self.assertEqual(res_to["results"][0]["status"], "timeout")
+
+            # worker_timeout_s=0 disables asyncio.wait_for bypass cleanly and injects ANTI-HANG RULE
+            ns["args"] = {**ns["args"], "stage": "test_no_timeout", "worker_timeout_s": 0}
+            buf_ok = io.StringIO()
+            with (
+                mock.patch.object(ns["asyncio"], "wait_for", side_effect=AssertionError("should bypass wait_for")),
+                redirect_stdout(buf_ok),
+            ):
+                _drive_coro(ns["_execute_wave"]())
+            res_ok = json.loads(buf_ok.getvalue().strip())
+            self.assertEqual(res_ok["results"][0]["status"], "ok")
+            self.assertTrue(any("ANTI-HANG RULE" in p and "git --no-pager" in p for p in seen_prompts))
 
 
 class TestStaticCodebaseGuards(unittest.TestCase):

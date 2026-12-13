@@ -5,7 +5,15 @@ description: Lightweight fresh-subagent code reviewer for Python changes under `
 
 # Shem MiShmuel Python Code Review Checklist
 
-Run this review in a **fresh read-only `research` subagent** (`invoke_subagent`) after every non-trivial Python change before final verification and commit. Inspect the actual diff (`git diff <base>..HEAD` or unstaged `git diff` plus newly added files) rather than relying on memory or summaries.
+Run this review in a **fresh read-only `research` subagent** (`invoke_subagent`) after every non-trivial Python change before final verification and commit. Inspect the actual diff (`git --no-pager diff <base>..HEAD` or unstaged `git --no-pager diff` plus newly added files) rather than relying on memory or summaries.
+
+## Invocation & Anti-Hang Protocol
+
+1. **Coordinator Watchdog (Mandatory)**: Immediately pair the `invoke_subagent` review call with a one-shot conditional timer `schedule(DurationSeconds=180, TimerCondition=<reviewer_conversation_id>, Prompt="Watchdog: check Post-Change Reviewer progress")` (which auto-cancels the instant the reviewer replies). If the timer fires, run `manage_subagents(Action="list")` + `manage_task(Action="list")`; if the reviewer is stuck (`waiting_for_dependents` or idle without output), immediately `kill` it and respawn a fresh reviewer (preferring `Model: "flash"` if an `inherit` reviewer stalled).
+2. **Reviewer Anti-Hang Rules (Include in Every Review Prompt)**:
+   - Never invoke interactive pagers: always pass `git --no-pager diff` (never bare `git diff`).
+   - Always pass `WaitMsBeforeAsync: 10000` and `NotificationTimeoutSeconds: 60` on shell commands.
+   - Never spawn nested subagents or background commands; complete directly and send the review via `send_message`.
 
 ## Review Rubric (Check Every Applicable Item)
 

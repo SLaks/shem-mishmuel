@@ -21,10 +21,12 @@ Expected `Args` keys:
   skip_existing   Optional: skip batches whose non-empty output file already exists (default True)
   strip_prefix    Optional: explicit input filename prefix to strip before `_<suffix>`
   workspace       Optional: "inherit" (default), "share", or "branch"
+  worker_timeout_s Optional: per-worker wall-clock cap in seconds (default 420; <=0 disables)
 """
 
 from __future__ import annotations
 
+import asyncio
 import json
 from pathlib import Path
 from typing import Any
@@ -83,6 +85,8 @@ async def _execute_wave() -> None:
     skip_existing = bool(cfg.get("skip_existing", True))
     strip_prefix = str(cfg["strip_prefix"]) if cfg.get("strip_prefix") else None
     workspace = str(cfg.get("workspace") or "inherit")
+    raw_timeout = cfg.get("worker_timeout_s")
+    worker_timeout_s = 420.0 if raw_timeout in (None, "") else float(raw_timeout)
 
     if not batches_dir.exists():
         raise FileNotFoundError(f"batches_dir not found: {batches_dir}")
@@ -122,11 +126,14 @@ async def _execute_wave() -> None:
             .replace("{VALIDATE_KIND}", validate_kind)
         )
         prompt += (
-            f"\n\nWhen `{opath_posix}` is written and verified, call `finish` with "
+            "\n\nANTI-HANG RULE: Never invoke interactive pagers (always `git --no-pager`); "
+            "pass `WaitMsBeforeAsync=10000` and `NotificationTimeoutSeconds=60` on shell commands; "
+            "never spawn nested subagents or leave background tasks running.\n"
+            f"When `{opath_posix}` is written and verified, call `finish` with "
             f'`{{"out_file": "{opath_posix}", "items": <count>, "status": "ok"}}`.'
         )
         try:
-            res = await agent(
+            coro = agent(
                 prompt=prompt,
                 schema=RESULT_SCHEMA,
                 role=f"{stage} {idx:02d}",
@@ -134,7 +141,12 @@ async def _execute_wave() -> None:
                 workspace=workspace,
                 model=model,
             )
+            res = await asyncio.wait_for(coro, timeout=worker_timeout_s) if worker_timeout_s > 0 else await coro
             return dict(res or {"out_file": opath_posix, "status": "ok"})
+        except TimeoutError:
+            err_msg = f"Timed out after {worker_timeout_s:.0f}s"
+            log(f"[{stage}] Batch {bpath.name} TIMED OUT after {worker_timeout_s:.0f}s")
+            return {"out_file": opath_posix, "status": "timeout", "error": err_msg}
         except Exception as exc:
             err_msg = f"{type(exc).__name__}: {exc}"
             log(f"[{stage}] Batch {bpath.name} failed: {err_msg}")
