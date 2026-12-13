@@ -30,6 +30,7 @@ from .hebrew_norm import (
     expand_piotrkow_contractions,
     expand_search_abbreviations,
     fold_final_letters,
+    matches_with_proclitics,
     norm_quotes,
     norm_search_text,
     skeleton_vav_yod,
@@ -50,6 +51,7 @@ __all__ = [
     "parse_coarse_tanach_bounds",
     "is_coarse_tanach_ref",
     "calibrated_dense_min_score",
+    "close_citation_spans",
 ]
 
 _INTRO_STRIP_WORDS = frozenset(
@@ -752,3 +754,179 @@ def calibrated_dense_min_score(
     if task == "topic_related":
         return 0.50 if is_ein_mishpat else 0.78
     return config.ein_mishpat_citation_min if is_ein_mishpat else config.e5_citation_min
+
+
+def _fold_mem_nun_stem(word: str) -> str:
+    s = fold_final_letters(word)
+    if len(s) >= 4 and s.endswith(("הנ", "ינ", "כנ", "תנ")):
+        s = s[:-1] + "מ"
+    return fold_final_letters(skeleton_vav_yod(s))
+
+
+def _canonical_stem_set(text: str) -> set[str]:
+    out: set[str] = set()
+    for w in norm_search_text(expand_search_abbreviations(text or "", include_aramaic=True)).split():
+        if not w:
+            continue
+        out.add(_fold_mem_nun_stem(w))
+        st = strip_proclitics(w, max_strip=2, min_stem_len=3)
+        if st:
+            out.add(_fold_mem_nun_stem(st))
+    return out
+
+
+def _gap_words_align_to_canonical(gap_text: str, canonical_stems: set[str]) -> bool:
+    """True when every non-trivial content token in `gap_text` (1..5 words) aligns to `canonical_stems`."""
+    raw_words = [w for w in (gap_text or "").split() if w.strip(".,;:?!()[]\"'׳״")]
+    if not (1 <= len(raw_words) <= 5):
+        return False
+    if any(ch in gap_text for ch in ".?!"):
+        return False
+    cons_words = norm_search_text(expand_search_abbreviations(gap_text, include_aramaic=True)).split()
+    content = [w for w in cons_words if len(w) >= 2 and w not in STOPWORDS_HE]
+    if not content:
+        return True
+    for w in content:
+        st = strip_proclitics(w, max_strip=2, min_stem_len=3)
+        if _fold_mem_nun_stem(w) in canonical_stems or _fold_mem_nun_stem(st) in canonical_stems:
+            continue
+        return False
+    return True
+
+
+def close_citation_spans(
+    raw: str,
+    citations: list[dict[str, Any]],
+    *,
+    seg_index: int | None = None,
+    seg_subs: list[dict[str, Any]] | None = None,
+) -> bool:
+    """Post-mutation span closure: bridge canonical-aligned holes, trim introducers/tails, and clip chain children."""
+    if not raw or not citations:
+        return False
+
+    from .editorial_sync import CLAUSE_BREAK_STEMS, TRAILING_META_TOKENS, _clean_tok, _is_intro_or_wrapper
+
+    def _same_sub(cs: int, ce: int) -> bool:
+        if not seg_subs:
+            return True
+        return any(int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"]) for sb in seg_subs)
+
+    changed = False
+    for cit in citations:
+        if seg_index is not None and int(cit.get("seg_index") or 0) != seg_index:
+            continue
+        if cit.get("source_text_available") is False:
+            continue
+        excerpt = str(cit.get("canonical_excerpt_he") or "").strip()
+        if not excerpt:
+            continue
+        can_stems = _canonical_stem_set(excerpt)
+
+        # 1. Bridge 1..5 word canonical-aligned holes between source_anchor and extra_anchors
+        anchors = [dict(cit["source_anchor"])] + [dict(ea) for ea in (cit.get("extra_anchors") or [])]
+        anchors.sort(key=lambda a: (int(a["char_start"]), int(a["char_end"])))
+        if len(anchors) > 1:
+            bridged: list[dict[str, Any]] = [anchors[0]]
+            did_bridge = False
+            for nxt in anchors[1:]:
+                prev = bridged[-1]
+                p_cs, p_ce = int(prev["char_start"]), int(prev["char_end"])
+                n_cs, n_ce = int(nxt["char_start"]), int(nxt["char_end"])
+                if n_cs <= p_ce:
+                    if n_ce > p_ce and _same_sub(p_cs, n_ce):
+                        prev["char_end"] = n_ce
+                        prev["exact_text"] = raw[p_cs:n_ce]
+                        did_bridge = True
+                    continue
+                gap_txt = raw[p_ce:n_cs]
+                nxt_stems = _canonical_stem_set(str(nxt.get("excerpt_he") or excerpt))
+                if _same_sub(p_cs, n_ce) and _gap_words_align_to_canonical(gap_txt, can_stems | nxt_stems):
+                    prev["char_end"] = n_ce
+                    prev["exact_text"] = raw[p_cs:n_ce]
+                    if "excerpt_he" in prev or "excerpt_he" in nxt:
+                        prev.pop("excerpt_he", None)
+                    did_bridge = True
+                else:
+                    bridged.append(nxt)
+            if did_bridge:
+                # Re-identify primary anchor (longest or first)
+                prim_idx = max(
+                    range(len(bridged)), key=lambda i: int(bridged[i]["char_end"]) - int(bridged[i]["char_start"])
+                )
+                cit["source_anchor"] = {
+                    "char_start": int(bridged[prim_idx]["char_start"]),
+                    "char_end": int(bridged[prim_idx]["char_end"]),
+                    "exact_text": str(bridged[prim_idx]["exact_text"]),
+                }
+                rem = [b for j, b in enumerate(bridged) if j != prim_idx]
+                if rem:
+                    cit["extra_anchors"] = rem
+                else:
+                    cit.pop("extra_anchors", None)
+                cit.pop("quote_spans", None)
+                changed = True
+
+        # 2. Trim swallowed leading introducers / trailing meta-conjunctions, and clip chain children
+        is_chain_child = bool(cit.get("cited_via"))
+        for anc_idx, anc in enumerate([cit["source_anchor"]] + list(cit.get("extra_anchors") or [])):
+            cs, ce = int(anc["char_start"]), int(anc["char_end"])
+            if cs < 0 or ce <= cs or ce > len(raw):
+                continue
+            anc_ex = str(anc.get("excerpt_he") or excerpt)
+            anc_stems = _canonical_stem_set(anc_ex)
+            toks = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", raw[cs:ce])]
+            if len(toks) < 2:
+                continue
+            w0, w1 = 0, len(toks) - 1
+            while w0 < w1 and _is_intro_or_wrapper(toks[w0][2]):
+                w_norm = norm_search_text(expand_search_abbreviations(_clean_tok(toks[w0][2]), include_aramaic=True))
+                if not w_norm or not any(_fold_mem_nun_stem(p) in anc_stems for p in w_norm.split()):
+                    w0 += 1
+                else:
+                    break
+            while w1 > w0:
+                rt = _clean_tok(toks[w1][2])
+                prev_raw = toks[w1 - 1][2]
+                is_meta_or_conj = rt in TRAILING_META_TOKENS or matches_with_proclitics(rt, CLAUSE_BREAK_STEMS)
+                if is_meta_or_conj or (
+                    prev_raw.endswith((",", ";", ":")) and not _gap_words_align_to_canonical(rt, anc_stems)
+                ):
+                    w_norm = norm_search_text(expand_search_abbreviations(rt, include_aramaic=True))
+                    if not w_norm or not any(_fold_mem_nun_stem(p) in anc_stems for p in w_norm.split()):
+                        w1 -= 1
+                        continue
+                break
+            new_cs = cs + toks[w0][0]
+            new_ce = cs + toks[w1][1]
+            while new_ce > new_cs and raw[new_ce - 1] in ",.;:?! ":
+                new_ce -= 1
+
+            # Chain-child sequential clipping (e.g. `הראש תבואתה לראש יוסף` -> `תבואתה לראש יוסף`)
+            if is_chain_child and anc_idx == 0 and new_ce > new_cs:
+                ch_mod = None
+                try:
+                    import citation_highlighter as ch  # type: ignore[import-not-found]
+
+                    ch_mod = ch
+                except ImportError:
+                    ch_mod = None
+                if ch_mod is not None:
+                    al = ch_mod.aligned_anchor_bounds(raw[new_cs:new_ce], anc_ex)
+                    if al is not None and al[0] > 0:
+                        sub_toks = [(m.start(), m.end()) for m in re.finditer(r"\S+", raw[new_cs:new_ce])]
+                        snapped = next((new_cs + ts for ts, te in sub_toks if te > al[0]), new_cs)
+                        if new_ce - snapped >= 6:
+                            new_cs = snapped
+
+            if (new_cs, new_ce) != (cs, ce) and new_ce > new_cs:
+                anc["char_start"] = new_cs
+                anc["char_end"] = new_ce
+                anc["exact_text"] = raw[new_cs:new_ce]
+                if anc_idx == 0:
+                    cit.pop("quote_spans", None)
+                else:
+                    anc.pop("quote_spans", None)
+                changed = True
+
+    return changed

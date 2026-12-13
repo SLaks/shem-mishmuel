@@ -3,18 +3,21 @@
 Modules:
 - `smlib.adaptive_learning` Post-Canary self-healing adaptive learning store (`pipeline_learning.json`).
 - `smlib.audits_store`      Section-sharded verification audit reader & writer (`data/audits/`).
+- `smlib.citation_actions`  Self-tuning Tier D/R/B citation flag action executor & rollback journal.
 - `smlib.hebrew_text`       Hebrew diacritic / punctuation normalization (base primitive).
 - `smlib.hebrew_norm`       Unified Rabbinic/Aramaic normalization, stemming, abbreviations, gematria, excerpt centering.
 - `smlib.works_registry`    Canonical 10-stream / 11-court work metadata registry (`local_db/works_registry.json`).
 - `smlib.work_matcher`      Unified Sefer/work identity, external resolution, 83 Hilchot & 54 Parsha mapping, ref aliasing.
 - `smlib.topic_matcher`     Order-independent topic clustering, synonym expansion, hybrid relatedness & mashal/topic graph.
-- `smlib.citation_matcher`  Unified overlap scoring, FTS query extraction, zone anchor alignment & calibrated dense thresholds.
-- `smlib.citation_scorer`   Multi-dimensional 8-factor citation accuracy scorer, completeness audit & remediation queues.
+- `smlib.citation_matcher`  Unified overlap scoring, FTS query extraction, zone anchor alignment, span closure & calibrated dense thresholds.
+- `smlib.citation_scorer`   Multi-dimensional 8-factor citation accuracy scorer, status lattice & remediation queues.
 - `smlib.chronology`        Chronological witness tiering (`TIER_TANAKH`..`TIER_MODERN`) and SQLite migration.
 - `smlib.collective_motifs` Collective motif clustering, adaptive cue compilation, and Option C dual-layer builders.
+- `smlib.editorial_sync`    Cross-layer editorial `punct_edits`/`sub_segments` sync, quote-core computation & parity check.
 - `smlib.io`                Atomic text/JSON writes with Windows `PermissionError` retry and `open_sqlite`.
 - `smlib.logging_utils`     Module loggers, `pipeline_issues.jsonl` recording, skip counters.
 - `smlib.net`               Resilient HTTP client (pooled `httpx` / `urllib`, backoff, jitter, Retry-After, per-host limiter).
+- `smlib.obligation_ledger` Two-tier Reference Obligation Ledger, locator resolution & ratchet checks.
 - `smlib.sefaria_client`    Sefaria v1 texts client with cache envelopes and title-mismatch guard.
 - `smlib.catalog`           Canonical 68-node catalog, stream/book metadata, sort keys, and enums.
 - `smlib.batching`          UTF-8 byte-capped batch packing, tail-merging, and run-seed derivation.
@@ -35,16 +38,19 @@ __all__ = [
     "blind",
     "catalog",
     "chronology",
+    "citation_actions",
     "citation_matcher",
     "citation_scorer",
     "collective_motifs",
     "corpus_commit",
     "corpus_quote_memory",
+    "editorial_sync",
     "hebrew_norm",
     "hebrew_text",
     "io",
     "logging_utils",
     "net",
+    "obligation_ledger",
     "sefaria_client",
     "topic_matcher",
     "watchdog",

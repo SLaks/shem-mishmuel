@@ -66,6 +66,7 @@ from smlib.citation_scorer import (  # noqa: E402
     should_auto_accept,
 )
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
+from smlib.editorial_sync import solve_sub_segment_boundaries, sync_shard_editorial  # noqa: E402
 from smlib.topic_matcher import cluster_topics  # noqa: E402
 from smlib.catalog import (  # noqa: E402
     HISTORICAL_NOTES_HE,
@@ -270,73 +271,8 @@ def _align_sub_segments_to_citations(
     seg_cits: list[dict[str, Any]],
     seg_self_refs: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Shift `sub_segments` boundaries so no citation or self-reference anchor crosses a split."""
-    if len(subs) < 2 or (not seg_cits and not seg_self_refs):
-        return subs
-    cit_anchors = [
-        (int(anc["char_start"]), int(anc["char_end"]))
-        for cit in seg_cits
-        for anc in ([cit["source_anchor"]] + list(cit.get("extra_anchors") or []))
-    ]
-    for sr in seg_self_refs or []:
-        anc = sr.get("source_anchor")
-        if anc and "char_start" in anc and "char_end" in anc:
-            cit_anchors.append((int(anc["char_start"]), int(anc["char_end"])))
-    if not cit_anchors:
-        return subs
-
-    for i in range(len(subs) - 1):
-        cur_sub = subs[i]
-        nxt_sub = subs[i + 1]
-        cur_end = int(cur_sub["raw_end"])
-        nxt_start = int(nxt_sub["raw_start"])
-        crossing = [(cs, ce) for cs, ce in cit_anchors if cs < nxt_start and ce > cur_end]
-        if not crossing:
-            continue
-
-        grp_lo = min(cs for cs, _ in crossing)
-        grp_hi = max(ce for _, ce in crossing)
-
-        cand_left = grp_lo
-        while cand_left > int(cur_sub["raw_start"]) and not raw[cand_left - 1].isspace():
-            cand_left -= 1
-        left_end = cand_left
-        while left_end > int(cur_sub["raw_start"]) and raw[left_end - 1].isspace():
-            left_end -= 1
-        left_next = cand_left
-        while left_next < int(nxt_sub["raw_end"]) and raw[left_next].isspace():
-            left_next += 1
-
-        cand_right = grp_hi
-        while cand_right < int(nxt_sub["raw_end"]) and not raw[cand_right].isspace():
-            cand_right += 1
-        right_end = cand_right
-        while right_end > int(cur_sub["raw_start"]) and raw[right_end - 1].isspace():
-            right_end -= 1
-        right_next = cand_right
-        while right_next < int(nxt_sub["raw_end"]) and raw[right_next].isspace():
-            right_next += 1
-
-        def _valid(
-            a_end: int,
-            b_start: int,
-            *,
-            cur_start: int = int(cur_sub["raw_start"]),
-            nxt_end: int = int(nxt_sub["raw_end"]),
-        ) -> bool:
-            if a_end <= cur_start or b_start >= nxt_end or a_end > b_start:
-                return False
-            if raw[a_end:b_start].strip() != "":
-                return False
-            return not any(cs < b_start and ce > a_end for cs, ce in cit_anchors)
-
-        if _valid(left_end, left_next):
-            cur_sub["raw_end"] = left_end
-            nxt_sub["raw_start"] = left_next
-        elif _valid(right_end, right_next):
-            cur_sub["raw_end"] = right_end
-            nxt_sub["raw_start"] = right_next
-    return subs
+    """Shift `sub_segments` boundaries using bidirectional constraint solver (span + introducer + step_he)."""
+    return solve_sub_segment_boundaries(raw, subs, seg_cits, seg_self_refs)
 
 
 def _canary_audit_id(run_dir_name: str, object_id: str) -> str:
@@ -1061,6 +997,8 @@ def compile_run_shards(
 def upgrade_and_rebuild_global_indexes(
     extra_audits: list[dict[str, Any]] | None = None,
     extra_topics: list[tuple[str, dict[str, Any]]] | None = None,
+    *,
+    run_mids: set[str] | None = None,
 ) -> None:
     """
     Loads ALL shards currently under `data/maamarim/*/*.json`, applies deterministic quality
@@ -1704,7 +1642,10 @@ def upgrade_and_rebuild_global_indexes(
                     doc, cur_score, audits_by_id=existing_audits, lic_resolver=lic_resolver
                 ):
                     shards_needing_score.add(mid)
-            ccb.process_shard_chains_and_diyuk(doc)
+            is_run_shard = run_mids is not None and mid in run_mids
+            ccb.process_shard_chains_and_diyuk(doc, close_spans=is_run_shard)
+            if is_run_shard:
+                sync_shard_editorial(doc, create_if_missing=True)
             if mid in shards_needing_score and (doc.get("citations") or []):
                 score_maamar_citations(doc, score_ctx, sqlite_conn=conn_score, write_into_doc=True)
             slr.enrich_shard_licenses(doc, lic_resolver)
@@ -2300,19 +2241,21 @@ def main() -> int:
 
     extra_audits: list[dict[str, Any]] = []
     extra_topics: list[tuple[str, dict[str, Any]]] = []
+    run_mids: set[str] | None = None
     lp = Path(args.learning_path) if args.learning_path else None
     if args.merge_option_c:
         if not args.run_dir:
             ap.error("--merge-option-c requires --run-dir")
         extra_topics = merge_option_c_existing(Path(args.run_dir))
     elif args.run_dir:
-        _, extra_audits, extra_topics = compile_run_shards(
+        built_shards, extra_audits, extra_topics = compile_run_shards(
             Path(args.run_dir),
             learning_path=lp,
             use_learning=not args.ignore_learning,
         )
+        run_mids = {str(d["maamar_id"]) for d in built_shards if d.get("maamar_id")}
 
-    upgrade_and_rebuild_global_indexes(extra_audits, extra_topics)
+    upgrade_and_rebuild_global_indexes(extra_audits, extra_topics, run_mids=run_mids)
     return 0
 
 

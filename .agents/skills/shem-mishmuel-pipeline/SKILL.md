@@ -171,7 +171,9 @@ uv run python scripts/temporal_selfref_resolver.py --prepare-blind --run-dir loc
 # Run blind-mashgiach (Model: inherit, --kind selfref_blind) -> selfref_blind_verdicts/srbverdict_*.json
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage selfref-blind --run-dir local_db/runs/<run_id>
 uv run python scripts/temporal_selfref_resolver.py --merge --scope-to-run --run-dir local_db/runs/<run_id>
-uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage post-merge --run-dir local_db/runs/<run_id> --require-vague-pass --require-typo-pass --require-selfref-pass
+# Run RT-aware authority-cue rescan (Step 6C-bis) when uncovered Tier 1 obligations remain:
+#   uv run python scripts/authority_cue_scanner.py --scan-uncovered --run-dir local_db/runs/<run_id>
+uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage post-merge --run-dir local_db/runs/<run_id> --require-vague-pass --require-typo-pass --require-selfref-pass --require-obligations-discharged
 ```
 *(After importing any standalone new range without running Step 6E on older sections, run `uv run python scripts/temporal_selfref_resolver.py --backfill-targets` — also invoked automatically during Step 6 `assemble_and_merge.py` — so older `self_refs` and `intra_shem_mishmuel` parallels link automatically to newly assembled `target_maamar_id` and exact `target_seg_index`.)*
 

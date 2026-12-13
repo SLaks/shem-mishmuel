@@ -646,6 +646,7 @@ def _build_packets_with_conn(
             cat_raw = lk.get("category") or ""
             if (
                 not sref
+                or sref.startswith("Shem MiShmuel")
                 or hrr.is_non_classical_ref(sref)
                 or cat_raw not in ("Tanakh", "Talmud", "Midrash", "Kabbalah", "Commentary")
             ):
@@ -718,6 +719,8 @@ def _build_packets_with_conn(
             toks_seg, zones_seg = _get_seg_analysis(s_idx)
             for fh in czm.scan_fts_candidates_in_segment(conn, s_raw, zones_seg, toks_seg, fts_cache=fts_scan_cache):
                 r_sref = fh["sefaria_ref"]
+                if not r_sref or r_sref.startswith("Shem MiShmuel") or hrr.is_non_classical_ref(r_sref):
+                    continue
                 if (s_idx, r_sref) in seen_cit_refs or fh["overlap"] < 0.72:
                     continue
                 seen_cit_refs.add((s_idx, r_sref))

@@ -147,6 +147,16 @@ PIPELINE_POLICIES: dict[str, dict[str, RulePolicy]] = {
         "learned_bigram_overrides": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.95),
         "suppressed_morph_rules": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.85),
     },
+    "obligation_ledger": {
+        "obligation_thresholds": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.80),
+        "waived_obligations": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.90),
+    },
+    "citation_actions": {
+        "action_handler_precision": RulePolicy("accept", min_count=3, min_distinct_sources=2, min_rate=0.85),
+    },
+    "detector_recall": {
+        "class_recall": RulePolicy("accept", min_count=1, min_distinct_sources=1, min_rate=0.80),
+    },
 }
 
 
@@ -516,6 +526,77 @@ class AdaptiveLearningStore:
             "pipelines": pipelines_summary,
             "drift_alerts": self.detect_channel_drift(),
         }
+
+    def record_handler_outcome(
+        self,
+        handler_name: str,
+        *,
+        accepted: bool,
+        source_id: str = "",
+        run_id: str = "",
+        example: str = "",
+    ) -> tuple[str, str]:
+        """Track precision of a `citation_actions` repair handler for Tier D -> Tier B auto-degradation."""
+        return self.record_observation(
+            "citation_actions",
+            "action_handler_precision",
+            handler_name,
+            outcome=("accept" if accepted else "reject"),
+            source_id=source_id,
+            run_id=run_id,
+            example=example,
+        )
+
+    def should_degrade_handler(
+        self,
+        handler_name: str,
+        *,
+        min_samples: int = 4,
+        min_precision: float = 0.70,
+    ) -> bool:
+        """True when a deterministic/retrieval handler fell below `min_precision` and must escalate to Tier B."""
+        bucket = self.doc.get("pipelines", {}).get("citation_actions", {}).get("action_handler_precision", {})
+        entry = bucket.get(str(handler_name or "").strip())
+        if not isinstance(entry, dict):
+            return False
+        if entry.get("status") == "revoked":
+            return True
+        if entry.get("status") == "pinned":
+            return False
+        acc = int(entry.get("accepts", 0))
+        rej = int(entry.get("rejects", 0))
+        tot = acc + rej
+        if tot < min_samples:
+            return False
+        return (acc / tot) < min_precision
+
+    def get_obligation_threshold(self, key: str, default: float) -> float:
+        """Read an adaptive obligation threshold (e.g. `register_idiom_min_df`) from active payloads."""
+        payloads = self.get_active_payloads("obligation_ledger", "obligation_thresholds")
+        pay = payloads.get(key)
+        if isinstance(pay, dict) and isinstance(pay.get("value"), (int, float)):
+            return float(pay["value"])
+        return float(default)
+
+    def record_detector_recall(
+        self,
+        defect_class: str,
+        *,
+        detected: bool,
+        source_id: str = "",
+        run_id: str = "",
+        example: str = "",
+    ) -> tuple[str, str]:
+        """Track per-defect-class recall when ingesting user reports or regression canaries."""
+        return self.record_observation(
+            "detector_recall",
+            "class_recall",
+            defect_class,
+            outcome=("accept" if detected else "reject"),
+            source_id=source_id,
+            run_id=run_id,
+            example=example,
+        )
 
 
 def load_learning_store(path: Path | str | None = None) -> AdaptiveLearningStore:

@@ -53,6 +53,7 @@ from smlib.hebrew_norm import (  # noqa: E402
 )
 from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
+from smlib.obligation_ledger import fold_construct_he, strip_trailing_locator  # noqa: E402
 
 log = get_logger("authority_cue_scanner")
 
@@ -361,10 +362,17 @@ def match_authority_alias(
     alias_lookup: dict[str, dict[str, Any]],
 ) -> dict[str, Any] | None:
     """Resolve a possibly proclitic-prefixed authority phrase against prefix-free `alias_lookup`."""
-    res = strip_proclitic_prefix(_norm_cue(phrase), alias_lookup, allow_leading_he_drop=True)
-    if res is None:
+    norm = _norm_cue(phrase)
+    if not norm:
         return None
-    return alias_lookup.get(res[1])
+    work_only, _ = strip_trailing_locator(norm)
+    for cand in (norm, fold_construct_he(norm), work_only, fold_construct_he(work_only)):
+        if not cand:
+            continue
+        res = strip_proclitic_prefix(cand, alias_lookup, allow_leading_he_drop=True)
+        if res is not None and res[1] in alias_lookup:
+            return alias_lookup[res[1]]
+    return None
 
 
 _FRAMING_CUES_HE = (
@@ -488,7 +496,7 @@ def bootstrap_registry() -> dict[str, Any]:
             cid = corp.get("corpus_id", "acharonim_chassidus")
             for bk in corp.get("books", []):
                 raw_t = re.sub(r"\s*\([^)]*\)?", "", bk.get("title_he", "")).strip()
-                t_he = _norm_cue(raw_t)
+                t_he, _ = strip_trailing_locator(_norm_cue(raw_t))
                 slug = bk.get("book_slug", "")
                 loci = bk.get("loci", [])
                 pref = _book_prefix_from_ref(loci[0]["sefaria_ref"]) if loci else ""
@@ -557,6 +565,8 @@ def bootstrap_registry() -> dict[str, Any]:
         'פע"ח',
         'ב"י',
         'ט"ז',
+        'יע"ד',
+        'יש"מ',
     }
 
     shards = _load_shard_docs()
@@ -895,12 +905,31 @@ def _search_candidates_for_clause(
 _effective_learning_path = functools.partial(resolve_learning_path, repo_root=ROOT)
 
 
+def _load_run_scoped_mids(run_dir: Path) -> set[str] | None:
+    det_p = run_dir / "deterministic_packets.json"
+    if det_p.exists():
+        mids = {
+            str(p.get("maamar_id") or "") for p in json.loads(det_p.read_text(encoding="utf-8")) if p.get("maamar_id")
+        }
+        if mids:
+            return mids
+    split_p = run_dir / "split_units.json"
+    if split_p.exists():
+        raw_su = json.loads(split_p.read_text(encoding="utf-8"))
+        units = raw_su.get("units", []) if isinstance(raw_su, dict) else raw_su
+        mids = {str(u.get("maamar_id") or "") for u in units if isinstance(u, dict) and u.get("maamar_id")}
+        if mids:
+            return mids
+    return None
+
+
 def scan_uncovered_cues(
     run_dir: Path,
     use_dense: bool = True,
     *,
     learning_path: Path | None = None,
     use_learning: bool = True,
+    all_shards: bool = False,
 ) -> int:
     reg = load_registry()
     if not reg.get("authorities"):
@@ -917,9 +946,24 @@ def scan_uncovered_cues(
         if auth.get("status") != "active":
             continue
         for al in auth.get("aliases_he", []):
-            alias_lookup[_norm_cue(al)] = auth
+            na = _norm_cue(al)
+            work_only, _ = strip_trailing_locator(na)
+            for v in {na, fold_construct_he(na), work_only, fold_construct_he(work_only)}:
+                if v:
+                    alias_lookup[v] = auth
 
     shards = _load_shard_docs()
+    if not all_shards:
+        scoped_mids = _load_run_scoped_mids(run_dir)
+        if scoped_mids:
+            shards = {mid: pair for mid, pair in shards.items() if mid in scoped_mids}
+        elif (run_dir / "range_plan.json").exists():
+            plan = json.loads((run_dir / "range_plan.json").read_text(encoding="utf-8"))
+            secs = {str(t.get("section_id") or "").lower() for t in (plan.get("targets") or []) if t.get("section_id")}
+            if secs:
+                shards = {
+                    mid: (sp, d) for mid, (sp, d) in shards.items() if str(d.get("section_id") or "").lower() in secs
+                }
     with ExitStack() as stack:
         con = stack.enter_context(open_sqlite(SQLITE_PATH, readonly=True))
         ext_matcher = esr.LocalMultiProviderMatcher()
@@ -974,6 +1018,20 @@ def scan_uncovered_cues(
                             for k in range(span_len):
                                 consumed_tok_idxs.add(i + k)
                             break
+
+                # Also match via rashei_tevos[].expanded_he (e.g. תקה"ז -> תיקוני הזוהר, ביע"ד -> ביערות דבש)
+                for rt_ent in seg.get("rashei_tevos") or []:
+                    rts = int(rt_ent.get("char_start") or 0)
+                    rte = int(rt_ent.get("char_end") or 0)
+                    if any(max(rts, fcs) < min(rte, fce) for fcs, fce, _, _ in found_cues):
+                        continue
+                    exp_he = str(rt_ent.get("expanded_he") or "")
+                    abbr_he = str(rt_ent.get("abbr") or "")
+                    auth = match_authority_alias(abbr_he, alias_lookup) or (
+                        match_authority_alias(exp_he, alias_lookup) if exp_he else None
+                    )
+                    if auth is not None:
+                        found_cues.append((rts, rte, raw[rts:rte], auth))
 
                 all_cue_starts = [x[0] for x in found_cues]
                 seen_sub_clauses: set[tuple[int, int]] = set()
@@ -1678,6 +1736,7 @@ def main() -> int:
     ap.add_argument("--no-dense", action="store_true", help="Disable E5 dense candidate search during scan")
     ap.add_argument("--learning-path", default=None, help="Optional override path to pipeline_learning.json")
     ap.add_argument("--ignore-learning", action="store_true", help="Disable reading/writing adaptive learning store")
+    ap.add_argument("--all-shards", action="store_true", help="Scan all corpus shards instead of scoping to --run-dir")
     ap.add_argument("--run-dir", default=None, help="Explicit working directory under local_db/runs/<run_id>")
     args = ap.parse_args()
 
@@ -1694,7 +1753,11 @@ def main() -> int:
         did = True
     if args.scan_uncovered and run_dir is not None:
         scan_uncovered_cues(
-            run_dir, use_dense=not args.no_dense, learning_path=lp, use_learning=not args.ignore_learning
+            run_dir,
+            use_dense=not args.no_dense,
+            learning_path=lp,
+            use_learning=not args.ignore_learning,
+            all_shards=args.all_shards,
         )
         did = True
     if args.prepare_blind and run_dir is not None:

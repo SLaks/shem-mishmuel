@@ -37,6 +37,8 @@ import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
 from smlib.audits_store import INDEX_FILENAME as AUDITS_INDEX_FILENAME, load_audits_doc  # noqa: E402
+from smlib.citation_scorer import check_status_lattice  # noqa: E402
+from smlib.editorial_sync import verify_segment_editorial_parity  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
 
@@ -316,7 +318,25 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--report", action="store_true", help="Run non-fatal corpus health telemetry report after validation"
     )
+    ap.add_argument(
+        "--strict-editorial",
+        action="store_true",
+        help="Fail on editorial punct_edits/sub_segments parity violations across checked shards",
+    )
+    ap.add_argument(
+        "--strict-status-lattice",
+        action="store_true",
+        help="Fail when verified_exact citations carry severe action_flags without blind re-verification",
+    )
+    ap.add_argument(
+        "--strict-maamar-ids",
+        default="",
+        help="Comma-separated maamar_ids where editorial parity and status lattice checks are always hard errors",
+    )
     args = ap.parse_args(argv)
+    strict_mids = {m.strip() for m in str(args.strict_maamar_ids or "").split(",") if m.strip()}
+    editorial_warnings: list[str] = []
+    lattice_warnings: list[str] = []
     errs = ValidationErrorList()
 
     schemas = {
@@ -522,6 +542,12 @@ def main(argv: list[str] | None = None) -> int:
                             errs.add(f"maamar({mid})", f"Unknown theme_id '{tid}'")
 
                     segs_by_idx: dict[int, dict[str, Any]] = {}
+                    shard_cits_by_seg: dict[int, list[dict[str, Any]]] = {}
+                    for _c in maamar.get("citations") or []:
+                        shard_cits_by_seg.setdefault(int(_c.get("seg_index") or 0), []).append(_c)
+                    shard_srefs_by_seg: dict[int, list[dict[str, Any]]] = {}
+                    for _sr in maamar.get("self_refs") or []:
+                        shard_srefs_by_seg.setdefault(int(_sr.get("seg_index") or 0), []).append(_sr)
                     shard_voc_tokens = 0
                     shard_pointed_tokens = 0
                     kushya_ids = {k["kushya_id"] for k in maamar["mavo"]["kushyos"]}
@@ -876,6 +902,17 @@ def main(argv: list[str] | None = None) -> int:
                                         f"Trailing text outside last sub_segment: {raw[prev_end:]!r}",
                                     )
 
+                        parity_issues = verify_segment_editorial_parity(
+                            seg,
+                            shard_cits_by_seg.get(sidx, []),
+                            shard_srefs_by_seg.get(sidx, []),
+                        )
+                        for p_msg in parity_issues:
+                            if args.strict_editorial or mid in strict_mids:
+                                errs.add(f"maamar({mid}).seg[{sidx}].editorial_parity", p_msg)
+                            else:
+                                editorial_warnings.append(f"maamar({mid}).seg[{sidx}]: {p_msg}")
+
                     seen_norm_seg_refs: set[tuple[int, str]] = set()
                     for cit in maamar["citations"]:
                         cid = cit["citation_id"]
@@ -1109,6 +1146,12 @@ def main(argv: list[str] | None = None) -> int:
                                     f"maamar({mid}).cit({cid})",
                                     f"Accepted audit '{aid}' has target_text_fetched_from_local_db=false",
                                 )
+                        lattice_issues = check_status_lattice(cit, audits_by_id)
+                        for l_msg in lattice_issues:
+                            if args.strict_status_lattice or mid in strict_mids:
+                                errs.add(f"maamar({mid}).cit({cid}).status_lattice", l_msg)
+                            else:
+                                lattice_warnings.append(f"maamar({mid}).cit({cid}): {l_msg}")
 
                     # Validate inline author self_refs
                     sr_prev_by_seg: dict[int, int] = {}
@@ -1453,6 +1496,10 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"  Vocalizable coverage:     {corpus_pointed_tokens}/{corpus_voc_tokens} ({corpus_pointed_tokens / max(1, corpus_voc_tokens):.2%})"
     )
+    if editorial_warnings:
+        print(f"  Editorial parity warns:   {len(editorial_warnings)} (pass --strict-editorial to fail)")
+    if lattice_warnings:
+        print(f"  Status lattice warns:     {len(lattice_warnings)} (pass --strict-status-lattice to fail)")
     if args.report:
         import audit_corpus_health as ach
 

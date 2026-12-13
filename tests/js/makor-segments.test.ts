@@ -157,3 +157,41 @@ test("buildAnnotatedMakorNodes suppresses punct edits when showPunct is false an
   // Without punct_edits or nikud, flattened visible text equals source_raw verbatim
   assert.equal(flattenVisibleText(nodes), seg.source_raw);
 });
+
+test("buildAnnotatedMakorNodes classifies opening vs closing quote glyphs by glyph identity", () => {
+  // Opening quote immediately after a citation end + letter boundary must stay after the
+  // prior citation's superscript (afterSupInsertsMap), while closing quote precedes the superscript.
+  const segment: Segment = {
+    seg_index: 1,
+    source_raw: "אמר רב פלוני שהצדיקים יושבים",
+    source_nikud: "אָמַר רַב פְּלוֹנִי שֶׁהַצַּדִּיקִים יוֹשְׁבִים",
+    editorial: {
+      punct_edits: [
+        { raw_pos: 13, replace_len: 0, text: "”" },
+        { raw_pos: 28, replace_len: 0, text: "“" },
+      ],
+    },
+  };
+  const citations: readonly NumberedCitation[] = [
+    {
+      citation_id: "cit-prev",
+      seg_index: 1,
+      _num: 1,
+      display_ref_he: "מקור א׳",
+      sefaria_ref: "Gen 1:1",
+      source_anchor: { char_start: 0, char_end: 13, exact_text: "אמר רב פלוני " },
+    },
+    {
+      citation_id: "cit-quote",
+      seg_index: 1,
+      _num: 2,
+      display_ref_he: "ברכות י״ז ע״א",
+      sefaria_ref: "Berakhot 17a:12",
+      source_anchor: { char_start: 13, char_end: 28, exact_text: "שהצדיקים יושבים" },
+    },
+  ];
+  const nodes = buildAnnotatedMakorNodes({ segment, citations, showNikud: false, showPunct: true });
+  const visibleOrder = nodes.map((n) => (n.kind === "cit-sup" ? `[${String(n.num)}]` : flattenVisibleText([n]))).join("");
+  // Opening ” at 13 must appear AFTER [1], while closing “ at 28 must appear BEFORE [2]
+  assert.equal(visibleOrder, "אמר רב פלוני [1]”שהצדיקים יושבים“[2]");
+});

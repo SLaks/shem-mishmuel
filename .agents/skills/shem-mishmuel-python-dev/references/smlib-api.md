@@ -182,3 +182,23 @@ Non-`assert` verification gates (enforced even under `python -O`):
 Hang-detection heartbeats, slow-item warnings, and hard stage/item deadlines:
 - `WatchdogTimeoutError(RuntimeError)` with `.stage`, `.item_id`, `.elapsed_s`.
 - `ProgressWatchdog(stage, total=None, *, heartbeat_s=15.0, warn_item_s=15.0, max_item_s=None, max_stage_s=None, logger=None)`: tracks stage start and per-item timing (`start_item`, `finish_item`, `tick`, `check_stage_deadline`) with non-TTY heartbeat flushes.
+
+## `smlib.editorial_sync`
+
+- `compute_quote_core(raw_full, cs, ce, canonical_excerpt_he="", *, tokens=None, suppress_proclitic_opening_quotes=False)`: computes whole-token `[q_cs, q_ce]` quote boundaries via Smith-Waterman alignment with conjunction/meta-tail trimming and zero mid-word slicing (D1: places `”` before proclitic `ש-` by default).
+- `solve_sub_segment_boundaries(raw, subs, seg_cits, seg_self_refs=None, *, seg=None)`: bidirectional split-constraint solver honoring span/introducer vetoes, minimum displacement, rhetoric cues, and `step_he` lexical affinity.
+- `sync_segment_editorial(seg, seg_cits, seg_self_refs=None, *, create_if_missing=True, suppress_proclitic_opening_quotes=False)` / `sync_shard_editorial(doc, ...)`: reconciles `sub_segments`, terminal punctuation, and `punct_edits` quote pairs (including unsplit segments).
+- `verify_segment_editorial_parity(seg, seg_cits, seg_self_refs=None)`: in-memory cross-layer editorial parity check returning issue strings (zero schema changes).
+
+## `smlib.obligation_ledger`
+
+- `fold_construct_he(phrase)` / `strip_trailing_locator(phrase)`: normalize construct-chain definite articles (`תיקוני הזוהר` <-> `תיקוני זוהר`) and split trailing locators (`יערות דבש חלק ב` -> `יערות דבש`, `חלק ב`).
+- `extract_segment_obligations(seg, *, alias_lookup, non_source_aliases=None, store=None, sqlite_cur=None)` / `audit_maamar_obligations(doc, ...)`: harvests Two-Tier Reference Obligations across `rashei_tevos[].expanded_he`, raw aliases, syntactic markers, and `glosses_he`, with intra-maamar anaphora resolution and `AdaptiveLearningStore` thresholds.
+- `resolve_locator_obligation(clause_raw, book_prefixes, sqlite_cur, *, locator_prefix_override="", low_overlap_locator_policy="blind_first", limit=3)`: scoped SQLite search inside explicit locators with D2 blind-first top-3 escalation.
+- `verify_obligations_discharged(docs, ...)` / `check_obligations_ratchet(summary, baseline_path)`: post-merge discharge verification and monotonically non-increasing corpus ratchet.
+
+## `smlib.citation_actions`
+
+- `ACTION_REGISTRY` / `execute_citation_action(doc, cit, *, flag, ctx=None, sqlite_cur=None, store=None, journal_path=None, registry_path=None, run_id="action_exec")`: self-tuning Tier D (span closure, self-citation drop), Tier R (named-work re-retrieval), and Tier B (canary-gated blind packet) flag executor with precision auto-degradation.
+- `build_blind_action_packet(doc, cit, candidates, *, canary_decoys=None, seed=0)`: builds stateless `blind-mashgiach` packet hiding current pick and flag.
+- `rollback_citation_action(journal_path, action_id, doc)`: restores `cit` from its `citation_actions.jsonl` `before_snapshot`.

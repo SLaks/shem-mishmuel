@@ -38,6 +38,7 @@ from smlib.blind import enforce_canary_gate, gate  # noqa: E402
 from smlib.catalog import classify_citation_usage  # noqa: E402
 from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
+from smlib.editorial_sync import CLAUSE_BREAK_STEMS  # noqa: E402
 from smlib.hebrew_norm import (  # noqa: E402
     canonical_prefix_free_stem,
     matches_with_proclitics,
@@ -280,6 +281,8 @@ def _strip_intro_for_quote(
     ce: int,
     source_text_he: str = "",
     raw_full: str = "",
+    *,
+    suppress_proclitic_opening_quotes: bool = False,
 ) -> tuple[int, int] | None:
     """
     Find token boundaries `[q_cs, q_ce]` of genuine direct quotation inside `[cs, ce]`:
@@ -349,7 +352,13 @@ def _strip_intro_for_quote(
                     break
             while w1 > w0 and tokens[w1]["cs"] >= al_ce and not _token_matches_source(tokens[w1]["raw"], src_stems):
                 rt = _clean_tok_for_quote(tokens[w1]["raw"])
-                if rt in TRAILING_META_TOKENS or _is_wrapper_token(rt):
+                prev_raw = str(tokens[w1 - 1]["raw"])
+                if (
+                    rt in TRAILING_META_TOKENS
+                    or _is_wrapper_token(rt)
+                    or matches_with_proclitics(rt, CLAUSE_BREAK_STEMS)
+                    or prev_raw.endswith((",", ";", ":"))
+                ):
                     w1 -= 1
                 else:
                     break
@@ -367,7 +376,12 @@ def _strip_intro_for_quote(
                 break
         while w1 > w0 and not _token_matches_source(tokens[w1]["raw"], src_stems):
             rt = _clean_tok_for_quote(tokens[w1]["raw"])
-            if rt in TRAILING_META_TOKENS:
+            prev_raw = str(tokens[w1 - 1]["raw"])
+            if (
+                rt in TRAILING_META_TOKENS
+                or matches_with_proclitics(rt, CLAUSE_BREAK_STEMS)
+                or prev_raw.endswith((",", ";", ":"))
+            ):
                 w1 -= 1
             else:
                 break
@@ -389,16 +403,25 @@ def _strip_intro_for_quote(
             if hits / len(content_toks) < 0.50:
                 return None
 
-        # Indirect-speech guard: leading subordinating ש-/ד- not matched by source first word
-        first_c = czm.norm_cons(_clean_tok_for_quote(tokens[w0]["raw"]))
-        if len(first_c) >= 4 and first_c[0] in ("ש", "ד") and not has_explicit_marker:
-            sk_full = czm.skeleton_vav_yod(first_c)
-            sk_root = czm.skeleton_vav_yod(first_c[1:])
-            if sk_full not in src_stems and sk_root in src_stems:
-                return None
+        # D1: by default place opening quote before whole proclitic token (never mid-word);
+        # optional suppression remains configurable via `suppress_proclitic_opening_quotes`.
+        if suppress_proclitic_opening_quotes and not has_explicit_marker:
+            first_c = czm.norm_cons(_clean_tok_for_quote(tokens[w0]["raw"]))
+            if len(first_c) >= 4 and first_c[0] in ("ש", "ד"):
+                sk_full = czm.skeleton_vav_yod(first_c)
+                sk_root = czm.skeleton_vav_yod(first_c[1:])
+                if sk_full not in src_stems and sk_root in src_stems:
+                    return None
 
-    q_cs = max(cs, tokens[w0]["cs"])
-    q_ce = min(ce, tokens[w1]["ce"])
+    # Snap strictly to whole whitespace-token bounds (zero mid-word slicing),
+    # then trim trailing sentence punctuation and leading whitespace from raw_full.
+    q_cs = int(tokens[w0]["cs"])
+    q_ce = int(tokens[w1]["ce"])
+    if raw_full:
+        while q_ce > q_cs and raw_full[q_ce - 1] in ",.;:?! ":
+            q_ce -= 1
+        while q_cs < q_ce and raw_full[q_cs] in " ,.;:?!":
+            q_cs += 1
     return q_cs, q_ce
 
 
@@ -425,6 +448,8 @@ def _finalize_quote_punct_edits(
     base_punct_edits: list[dict[str, Any]],
     final_seg_cits: list[dict[str, Any]],
     extra_nested_quotes: list[list[int]] | None = None,
+    *,
+    suppress_proclitic_opening_quotes: bool = False,
 ) -> list[dict[str, Any]]:
     """
     Combine terminal punctuation edits with constrained hybrid quotation marks,
@@ -462,6 +487,7 @@ def _finalize_quote_punct_edits(
                 int(anc["char_end"]),
                 source_text_he=anc_txt,
                 raw_full=raw,
+                suppress_proclitic_opening_quotes=suppress_proclitic_opening_quotes,
             )
             if not stripped:
                 continue
@@ -549,14 +575,23 @@ def _finalize_quote_punct_edits(
     return clean_edits
 
 
-def repair_segment_editorial_punct(seg: dict[str, Any], seg_cits: list[dict[str, Any]]) -> bool:
+def repair_segment_editorial_punct(
+    seg: dict[str, Any],
+    seg_cits: list[dict[str, Any]],
+    *,
+    create_if_missing: bool = False,
+    suppress_proclitic_opening_quotes: bool = False,
+) -> bool:
     """
     Idempotently repair existing segment `editorial.punct_edits` (fixing indirect '?',
     misplaced '”...“' around introducers/locators and 'עכ"ל', and paraphrases).
+    When `create_if_missing=True`, also syncs quote marks on unsplit segments.
     """
     ed = seg.get("editorial")
     if not ed:
-        return False
+        if not create_if_missing:
+            return False
+        ed = {}
     raw = seg.get("source_raw", "")
     tokens = [
         {"w": idx, "cs": m.start(), "ce": m.end(), "raw": m.group(0)} for idx, m in enumerate(re.finditer(r"\S+", raw))
@@ -604,16 +639,24 @@ def repair_segment_editorial_punct(seg: dict[str, Any], seg_cits: list[dict[str,
             kept_non_quotes.append(pe)
 
     new_edits = _finalize_quote_punct_edits(
-        raw, tokens, rt_spans, sub_segments, kept_non_quotes, seg_cits, extra_nested_quotes=extra_nested
+        raw,
+        tokens,
+        rt_spans,
+        sub_segments,
+        kept_non_quotes,
+        seg_cits,
+        extra_nested_quotes=extra_nested,
+        suppress_proclitic_opening_quotes=suppress_proclitic_opening_quotes,
     )
     if new_edits == old_edits:
         return False
     if new_edits:
         ed["punct_edits"] = new_edits
+        seg["editorial"] = ed
     else:
         ed.pop("punct_edits", None)
-    if not ed:
-        seg.pop("editorial", None)
+        if not ed:
+            seg.pop("editorial", None)
     return True
 
 

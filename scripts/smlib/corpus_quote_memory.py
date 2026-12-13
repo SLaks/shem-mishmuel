@@ -31,6 +31,7 @@ if __package__ in (None, ""):
     from smlib.hebrew_norm import (
         STOPWORDS_HE,
         expand_search_abbreviations,
+        fold_final_letters,
         norm_search_text,
         skeleton_word_clean,
         strip_proclitics,
@@ -43,6 +44,7 @@ else:
     from .hebrew_norm import (
         STOPWORDS_HE,
         expand_search_abbreviations,
+        fold_final_letters,
         norm_search_text,
         skeleton_word_clean,
         strip_proclitics,
@@ -68,14 +70,23 @@ log = get_logger("smlib.corpus_quote_memory")
 _WS_TOK_RE = re.compile(r"\S+")
 
 
+def _fold_suffix_mem_nun(word: str) -> str:
+    """Normalize final letters and plural/pronominal `ם`/`ן` suffixes (`ראשיהם` <-> `ראשיהן`, `יושבין` <-> `יושבים`)."""
+    s = fold_final_letters(word)
+    if len(s) >= 4 and s.endswith(("הנ", "ינ", "כנ", "תנ")):
+        return s[:-1] + "מ"
+    return s
+
+
 def _content_stem(word: str) -> str:
-    """Reduce one Hebrew word to a proclitic-stripped vav/yod skeleton."""
+    """Reduce one Hebrew word to a proclitic-stripped, final-folded vav/yod skeleton."""
     norm = norm_search_text(expand_search_abbreviations(word))
     if not norm:
         return ""
     w = norm.split()[0]
-    st = strip_proclitics(w, max_strip=2, min_stem_len=3)
-    return skeleton_word_clean(st) or st
+    st = _fold_suffix_mem_nun(strip_proclitics(w, max_strip=2, min_stem_len=3))
+    sk = skeleton_word_clean(st) or st
+    return _fold_suffix_mem_nun(sk)
 
 
 def _tokenize_with_spans(text: str) -> list[tuple[int, int, str, str]]:
@@ -97,13 +108,16 @@ def _tokenize_with_spans(text: str) -> list[tuple[int, int, str, str]]:
 
 
 def _stem_equiv(a: str, b: str) -> bool:
-    if a == b:
+    fa, fb = _fold_suffix_mem_nun(a), _fold_suffix_mem_nun(b)
+    if fa == fb:
+        return True
+    if len(fa) >= 4 and len(fb) >= 4 and fa[:-1] == fb[:-1] and {fa[-1], fb[-1]} == {"מ", "נ"}:
         return True
     # Allow shared 3+ char verbal root (e.g. תבעל vs היבעל -> בעל)
-    for x in (a, b):
+    for x in (fa, fb):
         if len(x) >= 4 and x[0] in ("ת", "א", "מ", "י", "ה", "נ"):
             root = x[1:]
-            other = b if x == a else a
+            other = fb if x == fa else fa
             if len(root) >= 3 and (other == root or other.endswith(root)):
                 return True
     return False
@@ -334,7 +348,14 @@ def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list
             continue
         accepted.append(h)
     accepted.sort(key=lambda h: h[0])
-    return accepted
+    merged: list[tuple[int, int, str, str]] = []
+    for cs_h, ce_h, ref_h, role_h in accepted:
+        if merged and merged[-1][2] == ref_h and raw_text[merged[-1][1] : cs_h].strip() == "":
+            prev_cs, _prev_ce, prev_ref, prev_role = merged[-1]
+            merged[-1] = (prev_cs, max(_prev_ce, ce_h), prev_ref, prev_role)
+        else:
+            merged.append((cs_h, ce_h, ref_h, role_h))
+    return merged
 
 
 def main() -> int:

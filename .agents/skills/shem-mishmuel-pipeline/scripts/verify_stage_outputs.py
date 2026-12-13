@@ -47,6 +47,7 @@ from smlib.blind import GateError, enforce_canary_gate, gate, load_verdicts_map 
 from smlib.catalog import STREAM_LABELS_HE, VALID_RELS, VALID_ROLES  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
 from smlib.io import atomic_write_json, atomic_write_text, file_lock, open_sqlite, safe_slug  # noqa: E402
+from smlib.obligation_ledger import verify_obligations_discharged  # noqa: E402
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 NAKDAN_DIR = RAW_DIR / "nakdan"
@@ -1166,6 +1167,7 @@ def scan_post_merge(
     require_vague_pass: bool = False,
     require_typo_pass: bool = False,
     require_selfref_pass: bool = False,
+    require_obligations_discharged: bool = False,
     log_issues: bool = True,
 ) -> int:
     """
@@ -1238,10 +1240,15 @@ def scan_post_merge(
                     }
                 )
 
+    run_docs: list[dict[str, Any]] = []
     motif_sigs: dict[str, set[tuple[str, tuple[str, ...]]]] = {}
     for sp in sorted((DATA_DIR / "maamarim").rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))
         mid = doc["maamar_id"]
+        if (run_mids is not None and mid in run_mids) or (
+            run_secs is not None and str(doc.get("section_id") or "").lower() in run_secs
+        ):
+            run_docs.append(doc)
         cit_segs = {c["seg_index"] for c in doc["citations"]}
 
         oa = doc["mavo"]["opening_anchor"]
@@ -1581,6 +1588,16 @@ def scan_post_merge(
             print(
                 f"POST-MERGE GATE FAILED: {sr_cand_p} has {len(sr_cand_doc['items'])} self-ref candidate(s), "
                 f"but selfref_blind_key.json is missing in {run_dir}!"
+            )
+            return 2
+
+    if require_obligations_discharged and run_dir:
+        ob_summary = verify_obligations_discharged(run_docs)
+        if int(ob_summary.get("tier1_undischarged_count", 0)) > 0:
+            sample = ob_summary["tier1_undischarged"][:5]
+            print(
+                f"POST-MERGE GATE FAILED: {ob_summary['tier1_undischarged_count']} Tier 1 undischarged "
+                f"reference obligation(s) in {run_dir}: {sample}"
             )
             return 2
     return 0
@@ -2273,6 +2290,11 @@ def main() -> int:
         help="In post-merge, fail (exit 2) if run is missing Step 6E selfref candidates/blind/unresolved artifacts",
     )
     ap.add_argument(
+        "--require-obligations-discharged",
+        action="store_true",
+        help="In post-merge, fail (exit 2) if run shards have undischarged Tier 1 reference obligations",
+    )
+    ap.add_argument(
         "--no-log",
         action="store_true",
         help="Skip appending to local_db/logs/pipeline_issues.jsonl (useful for dry smoke tests)",
@@ -2302,11 +2324,16 @@ def main() -> int:
 
     if (
         args.stage == "post-merge"
-        and (args.require_vague_pass or args.require_typo_pass or args.require_selfref_pass)
+        and (
+            args.require_vague_pass
+            or args.require_typo_pass
+            or args.require_selfref_pass
+            or args.require_obligations_discharged
+        )
         and not args.run_dir
     ):
         ap.error(
-            "--run-dir is required when --require-vague-pass, --require-typo-pass, or --require-selfref-pass is set"
+            "--run-dir is required when --require-vague-pass, --require-typo-pass, --require-selfref-pass, or --require-obligations-discharged is set"
         )
 
     if args.stage == "corpus-coverage":
@@ -2345,6 +2372,7 @@ def main() -> int:
         require_vague_pass=args.require_vague_pass,
         require_typo_pass=args.require_typo_pass,
         require_selfref_pass=args.require_selfref_pass,
+        require_obligations_discharged=args.require_obligations_discharged,
         log_issues=not args.no_log,
     )
 

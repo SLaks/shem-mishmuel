@@ -56,6 +56,7 @@ else:
 __all__ = [
     "SCORER_VERSION",
     "DIMENSIONS",
+    "SEVERE_ACTION_FLAGS",
     "ScoringWeights",
     "AccuracyThresholds",
     "DEFAULT_WEIGHTS",
@@ -65,6 +66,7 @@ __all__ = [
     "score_maamar_citations",
     "score_work_authority_for_candidate",
     "should_auto_accept",
+    "check_status_lattice",
     "audit_segment_completeness",
     "find_cross_maamar_witness_upgrades",
     "build_remediation_queue",
@@ -1469,6 +1471,43 @@ def should_auto_accept(
     if score_obj.get("action_flags"):
         return False, f"action_flags={score_obj.get('action_flags')}"
     return True, "passed_all_dimension_floors"
+
+
+SEVERE_ACTION_FLAGS: frozenset[str] = frozenset(
+    {
+        "EXPLICIT_WORK_MISMATCH",
+        "UNATTRIBUTED_LATE_CONCURRENCY",
+        "LEXICAL_COLLAPSE",
+        "POST_1926_ANACHRONISM",
+        "TRUNCATED_QUOTE_EDGE",
+        "DANGLING_PREFIX_TAIL",
+    }
+)
+
+
+def check_status_lattice(
+    cit: dict[str, Any],
+    audits_by_id: dict[str, dict[str, Any]] | None = None,
+) -> list[str]:
+    """Verify status lattice invariant: `verified_exact` requires zero severe flags (or blind re-verification)."""
+    ver = cit.get("verification") or {}
+    if str(ver.get("status") or "") != "verified_exact":
+        return []
+    scores = ver.get("accuracy_scores") or {}
+    flags = {str(f) for f in (scores.get("action_flags") or [])}
+    severe = sorted(flags & SEVERE_ACTION_FLAGS)
+    if not severe:
+        return []
+    aid = str(ver.get("audit_id") or "")
+    if audits_by_id and aid in audits_by_id:
+        aud = audits_by_id[aid]
+        det_chk = aud.get("deterministic_checks") or {}
+        if str(aud.get("verdict") or "").startswith("accepted") and (
+            aud.get("blind_reverified_after_flags") or det_chk.get("reverified_after_flags")
+        ):
+            return []
+    cid = str(cit.get("citation_id") or "")
+    return [f"Citation {cid} has status='verified_exact' despite severe action_flags={severe}"]
 
 
 def audit_segment_completeness(doc: dict[str, Any]) -> list[dict[str, Any]]:

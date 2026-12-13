@@ -429,6 +429,7 @@ def rebuild_and_commit_corpus_indexes(
     build_graph_fn: Callable[..., dict[str, Any]] | None = None,
     manifest_overrides: Mapping[str, Any] | None = None,
     sqlite_path: PathLike | None = None,
+    sync_editorial: bool = False,
 ) -> dict[str, Any]:
     """Compute toc, sources, unresolved_sources, audits, optional topics/themes/graph, and manifest, validate, and commit atomically."""
     d_dir = Path(data_dir)
@@ -602,6 +603,20 @@ def rebuild_and_commit_corpus_indexes(
             )
 
         checks.append(_check_audits_complete)
+
+    if sync_editorial:
+        from .editorial_sync import sync_shard_editorial
+
+        if isinstance(changed_shard_writes, Mapping):
+            for doc in changed_shard_writes.values():
+                if isinstance(doc, dict):
+                    sync_shard_editorial(doc, create_if_missing=True)
+        else:
+            changed_list = list(changed_shard_writes)
+            for _p, doc in changed_list:
+                if isinstance(doc, dict):
+                    sync_shard_editorial(doc, create_if_missing=True)
+            changed_shard_writes = changed_list
 
     result = commit_corpus_files(
         shard_writes=changed_shard_writes,

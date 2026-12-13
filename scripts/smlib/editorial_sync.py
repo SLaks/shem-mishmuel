@@ -1,0 +1,805 @@
+"""Deterministic cross-layer editorial synchronization (`scripts/smlib/editorial_sync.py`).
+
+Pure Python stdlib module keeping `segments[].editorial.sub_segments` and
+`segments[].editorial.punct_edits` strictly synchronized with active citations,
+`self_refs`, `rashei_tevos`, `glosses_he`, and `typos`:
+  - Whole-token quote-core computation (`compute_quote_core`) via Smith-Waterman
+    alignment with conjunction/meta-tail trimming and zero mid-word slicing.
+  - Bidirectional constraint solver (`solve_sub_segment_boundaries`) replacing
+    left-biased shifting, honoring span vetoes, introducer vetoes, rhetoric cues,
+    minimum displacement, and `step_he` lexical affinity.
+  - Full segment/shard editorial sync (`sync_segment_editorial`,
+    `sync_shard_editorial`) including unsplit segments and terminal punctuation.
+  - In-memory parity checker (`verify_segment_editorial_parity`) for `validate_data.py`
+    without adding schema fields.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+import re
+import sys
+from typing import Any
+
+_SCRIPTS_ROOT = str(Path(__file__).resolve().parents[1])
+if _SCRIPTS_ROOT not in sys.path:
+    sys.path.insert(0, _SCRIPTS_ROOT)
+
+from .hebrew_norm import (  # noqa: E402
+    STOPWORDS_HE,
+    expand_search_abbreviations,
+    fold_final_letters,
+    matches_with_proclitics,
+    norm_quotes,
+    norm_search_text,
+    skeleton_vav_yod,
+    strip_proclitic_prefix,
+)
+from .hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
+
+__all__ = [
+    "TRAILING_META_TOKENS",
+    "CLAUSE_BREAK_STEMS",
+    "OPEN_INTRODUCER_STEMS",
+    "compute_quote_core",
+    "solve_sub_segment_boundaries",
+    "sync_segment_editorial",
+    "sync_shard_editorial",
+    "verify_segment_editorial_parity",
+]
+
+_WS_TOK_RE = re.compile(r"\S+")
+_HE_LETTER_RE = re.compile(r"[\u05D0-\u05EA]")
+_PROCLITICS_SET = frozenset("מבלכהושד")
+
+TRAILING_META_TOKENS: frozenset[str] = frozenset(
+    {'עכ"ל', 'עכ"ד', 'עי"ש', 'עיי"ש', 'ע"ש', "וכו'", "וגו'", "וכולי", "בלבד", "וגומר"}
+)
+
+CLAUSE_BREAK_STEMS: frozenset[str] = frozenset(
+    {"אך", "אבל", "ואולם", 'ע"כ', "לכן", "לכך", "דהיינו", "זהו", "נמצא", 'י"ל', 'א"כ'}
+)
+
+OPEN_INTRODUCER_STEMS: frozenset[str] = frozenset(
+    {
+        "כמו",
+        "שכתוב",
+        'כמ"ש',
+        "שנאמר",
+        "דכתיב",
+        "כתיב",
+        "איתא",
+        "דאיתא",
+        "תניא",
+        "דתניא",
+        "תנו",
+        'ת"ר',
+        "אמר",
+        "אמרו",
+        "שאמרו",
+        "דאמרו",
+        "במדרש",
+        'במד"ר',
+        'ז"ל',
+        'וז"ל',
+        "לשון",
+        "כלשון",
+        "להלן",
+        "לעיל",
+        "הלוא",
+        "הלא",
+        "מבואר",
+        "דמבואר",
+        "דאמרינן",
+    }
+)
+
+_ALWAYS_INTRO_STEMS: frozenset[str] = frozenset(
+    {
+        "כמו",
+        "שכתוב",
+        'כמ"ש',
+        "שנאמר",
+        "דכתיב",
+        "כתיב",
+        "דאיתא",
+        "איתא",
+        "דתניא",
+        "תניא",
+        'ת"ר',
+        'ז"ל',
+        "דאמרינן",
+        "כדאיתא",
+        "כדכתיב",
+        "וכדכתיב",
+    }
+)
+
+_CONTEXT_INTRO_STEMS: frozenset[str] = frozenset(
+    {
+        "מדרש",
+        'מד"ר',
+        'ש"ס',
+        "גמרא",
+        "גמ'",
+        "זוהר",
+        'זוה"ק',
+        'תקה"ז',
+        "פסוק",
+        'פירש"י',
+        'רש"י',
+        'רמב"ן',
+        'רמב"ם',
+        'מהר"ל',
+        'מהרש"א',
+        'ריטב"א',
+        'רשב"א',
+        "תנחומא",
+        "פסיקתא",
+        "ילקוט",
+        'ילק"ש',
+        'יע"ד',
+        'יש"מ',
+    }
+)
+
+_RHETORIC_SPLIT_STEMS: frozenset[str] = frozenset(
+    {
+        "אך",
+        "אבל",
+        "ואולם",
+        "הנה",
+        "נראה",
+        'לפי"ז',
+        'ע"כ',
+        'הנ"ל',
+        'להנ"ל',
+        "במדרש",
+        "אמנם",
+        "ועוד",
+        'י"ל',
+    }
+)
+
+_EXTRA_WRAPPER_TOKENS: frozenset[str] = frozenset(
+    {"בשינוי", "לשון", "מעט", "הצריך", "לענינינו", "לעניינינו", "על", "בן", "בר", "רב", "רבי", "בשם", "של"}
+)
+
+
+def _tokenize_raw(raw: str) -> list[dict[str, Any]]:
+    return [
+        {"w": idx, "cs": m.start(), "ce": m.end(), "raw": m.group(0)}
+        for idx, m in enumerate(_WS_TOK_RE.finditer(raw or ""))
+    ]
+
+
+def _clean_tok(raw_tok: str) -> str:
+    return norm_quotes(strip_diacritics(raw_tok or "")).strip(".,;:?!()[]”’“‘ \t\n")
+
+
+def _is_intro_or_wrapper(raw_tok: str) -> bool:
+    clean = _clean_tok(raw_tok)
+    if not clean:
+        return False
+    if clean in TRAILING_META_TOKENS or clean in _EXTRA_WRAPPER_TOKENS:
+        return True
+    if matches_with_proclitics(clean, _ALWAYS_INTRO_STEMS) or matches_with_proclitics(clean, OPEN_INTRODUCER_STEMS):
+        return True
+    hit = strip_proclitic_prefix(clean, _CONTEXT_INTRO_STEMS)
+    if hit is not None and hit[0] and len(hit[1]) >= 3:
+        return True
+    if '"' in clean and re.match(r"^(?:[פדמבלכהו])?[\u05D0-\u05EA]{1,3}\"[\u05D0-\u05EA]{0,2}$", clean):
+        return True
+    if (
+        "'" in clean
+        and clean not in ("הי'", "והי'", "יהי'", "אהי'", "בני'")
+        and re.match(r"^(?:[פדמבלכהו])?[\u05D0-\u05EA]{1,2}'$", clean)
+    ):
+        return True
+    return False
+
+
+def _is_trailing_open_introducer(raw_tok: str) -> bool:
+    """True if `raw_tok` sitting right before a split boundary introduces the next clause's quote."""
+    clean = _clean_tok(raw_tok)
+    if not clean:
+        return False
+    if matches_with_proclitics(clean, OPEN_INTRODUCER_STEMS):
+        return True
+    hit = strip_proclitic_prefix(clean, _CONTEXT_INTRO_STEMS)
+    return hit is not None and len(hit[1]) >= 3
+
+
+def _source_stem_set(source_text_he: str) -> set[str]:
+    norm_txt = norm_search_text(expand_search_abbreviations(source_text_he or "", include_aramaic=True))
+    src_tokens = [fold_final_letters(skeleton_vav_yod(w)) for w in norm_txt.split() if w]
+    stems = set(src_tokens)
+    for sw in src_tokens:
+        if len(sw) >= 4 and sw[0] in _PROCLITICS_SET:
+            stems.add(sw[1:])
+    return stems
+
+
+def _token_matches_source(raw_tok: str, src_stems: set[str]) -> bool:
+    clean = _clean_tok(raw_tok)
+    if not clean:
+        return False
+    c_no_q = clean.rstrip("'")
+    nc = norm_search_text(expand_search_abbreviations(c_no_q, include_aramaic=True))
+    if not nc:
+        return False
+    for part in nc.split():
+        sk = fold_final_letters(skeleton_vav_yod(part))
+        if sk in src_stems:
+            return True
+        if len(part) >= 4 and part[0] in _PROCLITICS_SET:
+            if fold_final_letters(skeleton_vav_yod(part[1:])) in src_stems:
+                return True
+        if clean.endswith("'") and len(sk) >= 2 and any(st.startswith(sk) for st in src_stems):
+            return True
+    return False
+
+
+def _aligned_bounds(sub_txt: str, source_text_he: str) -> tuple[int, int] | None:
+    try:
+        import citation_highlighter as ch  # type: ignore[import-not-found]
+    except ImportError:
+        return None
+    return ch.aligned_anchor_bounds(sub_txt, source_text_he)
+
+
+def compute_quote_core(
+    raw_full: str,
+    cs: int,
+    ce: int,
+    canonical_excerpt_he: str = "",
+    *,
+    tokens: list[dict[str, Any]] | None = None,
+    suppress_proclitic_opening_quotes: bool = False,
+) -> tuple[int, int] | None:
+    """Compute whole-token `[q_cs, q_ce]` quote boundaries inside `[cs, ce]`.
+
+    Never slices mid-word (always snaps to whitespace-token boundaries), trims
+    leading introducers/locators and trailing meta tokens or unaligned conjunctions
+    (`, אך`, `, אבל`, `, וע"כ`), and honors D1 (opening `”` before proclitic `ש-`
+    unless `suppress_proclitic_opening_quotes=True`).
+    """
+    toks = tokens if tokens is not None else _tokenize_raw(raw_full)
+    tok_idxs = [int(t["w"]) for t in toks if int(t["ce"]) > cs and int(t["cs"]) < ce]
+    if not tok_idxs:
+        return None
+    w0, w1 = tok_idxs[0], tok_idxs[-1]
+
+    while w0 < w1 and _is_intro_or_wrapper(toks[w0]["raw"]):
+        w0 += 1
+
+    while w1 > w0 and _clean_tok(toks[w1]["raw"]) in TRAILING_META_TOKENS:
+        w1 -= 1
+
+    if w1 - w0 < 1:
+        return None
+
+    if canonical_excerpt_he.strip():
+        src_stems = _source_stem_set(canonical_excerpt_he)
+        win_ctx = raw_full[max(0, cs - 12) : min(len(raw_full), ce + 14)] if raw_full else ""
+        has_explicit_marker = any(mk in win_ctx for mk in ('עכ"ל', 'עכ"ד', 'וז"ל', 'ז"ל'))
+
+        cur_cs_sub = int(toks[w0]["cs"])
+        cur_ce_sub = int(toks[w1]["ce"])
+        sub_txt = (
+            raw_full[cur_cs_sub:cur_ce_sub] if raw_full else " ".join(str(toks[k]["raw"]) for k in range(w0, w1 + 1))
+        )
+        al_bounds = _aligned_bounds(sub_txt, canonical_excerpt_he)
+        if al_bounds is not None:
+            al_cs, al_ce = cur_cs_sub + al_bounds[0], cur_cs_sub + al_bounds[1]
+            while (
+                w0 < w1
+                and int(toks[w0]["ce"]) <= al_cs
+                and not _token_matches_source(toks[w0]["raw"], src_stems)
+                and _is_intro_or_wrapper(toks[w0]["raw"])
+            ):
+                w0 += 1
+            while w1 > w0 and int(toks[w1]["cs"]) >= al_ce and not _token_matches_source(toks[w1]["raw"], src_stems):
+                rt = _clean_tok(toks[w1]["raw"])
+                prev_raw = str(toks[w1 - 1]["raw"])
+                if (
+                    rt in TRAILING_META_TOKENS
+                    or _is_intro_or_wrapper(toks[w1]["raw"])
+                    or matches_with_proclitics(rt, CLAUSE_BREAK_STEMS)
+                    or prev_raw.endswith((",", ";", ":"))
+                ):
+                    w1 -= 1
+                else:
+                    break
+
+        while (
+            w0 < w1 and not _token_matches_source(toks[w0]["raw"], src_stems) and _is_intro_or_wrapper(toks[w0]["raw"])
+        ):
+            w0 += 1
+
+        while w1 > w0 and not _token_matches_source(toks[w1]["raw"], src_stems):
+            rt = _clean_tok(toks[w1]["raw"])
+            prev_raw = str(toks[w1 - 1]["raw"])
+            if (
+                rt in TRAILING_META_TOKENS
+                or matches_with_proclitics(rt, CLAUSE_BREAK_STEMS)
+                or prev_raw.endswith((",", ";", ":"))
+            ):
+                w1 -= 1
+            else:
+                break
+
+        while w0 < w1 and _is_trailing_open_introducer(toks[w0]["raw"]):
+            w0 += 1
+
+        if w1 - w0 < 1:
+            return None
+
+        span_toks = [str(toks[k]["raw"]) for k in range(w0, w1 + 1)]
+        content_toks = [
+            t for t in span_toks if len(norm_search_text(_clean_tok(t))) >= 3 and _clean_tok(t) not in STOPWORDS_HE
+        ]
+        if len(content_toks) >= 3 and not has_explicit_marker:
+            hits = sum(1 for t in content_toks if _token_matches_source(t, src_stems))
+            if hits / len(content_toks) < 0.50:
+                return None
+
+        if suppress_proclitic_opening_quotes and not has_explicit_marker:
+            first_c = norm_search_text(_clean_tok(toks[w0]["raw"]))
+            if len(first_c) >= 4 and first_c[0] in ("ש", "ד"):
+                sk_full = fold_final_letters(skeleton_vav_yod(first_c))
+                sk_root = fold_final_letters(skeleton_vav_yod(first_c[1:]))
+                if sk_full not in src_stems and sk_root in src_stems:
+                    return None
+
+    q_cs = int(toks[w0]["cs"])
+    q_ce = int(toks[w1]["ce"])
+    while q_ce > q_cs and q_ce <= len(raw_full) and raw_full[q_ce - 1] in ",.;:?!":
+        q_ce -= 1
+    if q_ce <= q_cs:
+        return None
+    return q_cs, q_ce
+
+
+def _protected_spans(
+    seg: dict[str, Any] | None,
+    seg_cits: list[dict[str, Any]],
+    seg_self_refs: list[dict[str, Any]] | None = None,
+) -> list[tuple[int, int]]:
+    spans: list[tuple[int, int]] = []
+    for cit in seg_cits:
+        for anc in [cit.get("source_anchor") or {}] + list(cit.get("extra_anchors") or []):
+            if "char_start" in anc and "char_end" in anc:
+                cs, ce = int(anc["char_start"]), int(anc["char_end"])
+                if ce > cs:
+                    spans.append((cs, ce))
+    for sr in seg_self_refs or []:
+        anc = sr.get("source_anchor") or {}
+        if "char_start" in anc and "char_end" in anc:
+            cs, ce = int(anc["char_start"]), int(anc["char_end"])
+            if ce > cs:
+                spans.append((cs, ce))
+    if seg is not None:
+        for coll_key in ("rashei_tevos", "glosses_he", "typos"):
+            for ent in seg.get(coll_key) or []:
+                if "char_start" in ent and "char_end" in ent:
+                    cs, ce = int(ent["char_start"]), int(ent["char_end"])
+                    if ce > cs:
+                        spans.append((cs, ce))
+    return spans
+
+
+def _stem_set(text: str) -> set[str]:
+    cons = norm_search_text(expand_search_abbreviations(text or "", include_aramaic=True))
+    out: set[str] = set()
+    for w in cons.split():
+        if len(w) >= 2 and w not in STOPWORDS_HE:
+            out.add(fold_final_letters(skeleton_vav_yod(w)))
+    return out
+
+
+def solve_sub_segment_boundaries(
+    raw: str,
+    subs: list[dict[str, Any]],
+    seg_cits: list[dict[str, Any]],
+    seg_self_refs: list[dict[str, Any]] | None = None,
+    *,
+    seg: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """Bidirectionally solve `sub_segments` split positions using hard vetoes and `step_he` affinity."""
+    if len(subs) < 2 or not raw:
+        return subs
+
+    toks = _tokenize_raw(raw)
+    if len(toks) < 2:
+        return subs
+    protected = _protected_spans(seg, seg_cits, seg_self_refs)
+
+    def _is_valid_split(a_end: int, b_start: int, cur_start: int, nxt_end: int, w_left: int) -> bool:
+        if a_end <= cur_start or b_start >= nxt_end or a_end > b_start:
+            return False
+        if raw[a_end:b_start].strip() != "":
+            return False
+        if any(cs < b_start and ce > a_end for cs, ce in protected):
+            return False
+        if _is_trailing_open_introducer(toks[w_left]["raw"]):
+            return False
+        return True
+
+    for i in range(len(subs) - 1):
+        cur_sub = subs[i]
+        nxt_sub = subs[i + 1]
+        cur_start = int(cur_sub["raw_start"])
+        cur_end = int(cur_sub["raw_end"])
+        nxt_start = int(nxt_sub["raw_start"])
+        nxt_end = int(nxt_sub["raw_end"])
+
+        # Normalize trailing spaces on raw_end first
+        norm_end = cur_end
+        while norm_end > cur_start and raw[norm_end - 1].isspace():
+            norm_end -= 1
+        norm_next = nxt_start
+        while norm_next < nxt_end and raw[norm_next].isspace():
+            norm_next += 1
+        if norm_end != cur_end or norm_next != nxt_start:
+            cur_sub["raw_end"] = norm_end
+            nxt_sub["raw_start"] = norm_next
+            cur_end, nxt_start = norm_end, norm_next
+
+        # Check whether the current boundary violates a protected span, introducer, or word boundary
+        crosses_protected = any(cs < nxt_start and ce > cur_end for cs, ce in protected)
+        prev_tok_idx = max(
+            (int(t["w"]) for t in toks if int(t["ce"]) <= cur_end),
+            default=-1,
+        )
+        breaks_after_intro = prev_tok_idx >= 0 and _is_trailing_open_introducer(toks[prev_tok_idx]["raw"])
+        mid_word_split = (
+            cur_end > 0
+            and nxt_start < len(raw)
+            and cur_end == nxt_start
+            and not raw[cur_end - 1].isspace()
+            and not raw[nxt_start].isspace()
+        )
+        if not crosses_protected and not breaks_after_intro and not mid_word_split:
+            continue
+
+        cur_step_stems = _stem_set(str(cur_sub.get("step_he") or ""))
+        nxt_step_stems = _stem_set(str(nxt_sub.get("step_he") or ""))
+
+        best_score: float | None = None
+        best_pair: tuple[int, int] | None = None
+        for w_idx in range(len(toks) - 1):
+            cand_end = int(toks[w_idx]["ce"])
+            cand_next = int(toks[w_idx + 1]["cs"])
+            if not _is_valid_split(cand_end, cand_next, cur_start, nxt_end, w_idx):
+                continue
+            disp = abs(cand_end - cur_end)
+            score = -disp * 0.05
+            if raw[cand_end - 1] in ",;:.?!":
+                score += 4.0
+            nxt_clean = _clean_tok(toks[w_idx + 1]["raw"])
+            if matches_with_proclitics(nxt_clean, _RHETORIC_SPLIT_STEMS):
+                score += 3.5
+            if nxt_step_stems:
+                post_txt = " ".join(str(toks[k]["raw"]) for k in range(w_idx + 1, min(len(toks), w_idx + 10)))
+                post_stems = _stem_set(post_txt)
+                if post_stems:
+                    score += 2.5 * (len(post_stems & nxt_step_stems) / max(1, len(nxt_step_stems)))
+            if cur_step_stems:
+                pre_txt = " ".join(str(toks[k]["raw"]) for k in range(max(0, w_idx - 8), w_idx + 1))
+                pre_stems = _stem_set(pre_txt)
+                if pre_stems:
+                    score += 1.5 * (len(pre_stems & cur_step_stems) / max(1, len(cur_step_stems)))
+
+            if best_score is None or score > best_score:
+                best_score = score
+                best_pair = (cand_end, cand_next)
+
+        if best_pair is not None:
+            cur_sub["raw_end"] = best_pair[0]
+            nxt_sub["raw_start"] = best_pair[1]
+
+    return subs
+
+
+def _rt_overlaps(cs: int, ce: int, rt_spans: list[tuple[int, int]]) -> bool:
+    return any(not (ce <= rs or cs >= re_p) for rs, re_p in rt_spans)
+
+
+def sync_segment_editorial(
+    seg: dict[str, Any],
+    seg_cits: list[dict[str, Any]],
+    seg_self_refs: list[dict[str, Any]] | None = None,
+    *,
+    create_if_missing: bool = True,
+    suppress_proclitic_opening_quotes: bool = False,
+) -> bool:
+    """Synchronize `sub_segments` boundaries, terminal marks, and `punct_edits` quotes with active citations."""
+    raw = str(seg.get("source_raw") or "")
+    if not raw.strip():
+        return False
+    ed = seg.get("editorial")
+    if ed is None and not create_if_missing:
+        return False
+    toks = _tokenize_raw(raw)
+    if len(toks) < 3:
+        return False
+
+    orig_ed = {
+        "sub_segments": [dict(sb) for sb in (ed or {}).get("sub_segments", [])],
+        "punct_edits": [dict(pe) for pe in (ed or {}).get("punct_edits", [])],
+    }
+
+    subs = [dict(sb) for sb in (ed or {}).get("sub_segments", [])]
+    if subs:
+        solve_sub_segment_boundaries(raw, subs, seg_cits, seg_self_refs, seg=seg)
+        # Strip trailing whitespace on final sub_segment as well
+        last_end = int(subs[-1]["raw_end"])
+        while last_end > int(subs[-1]["raw_start"]) and raw[last_end - 1].isspace():
+            last_end -= 1
+        subs[-1]["raw_end"] = last_end
+
+    rt_spans = [(int(r["char_start"]), int(r["char_end"])) for r in seg.get("rashei_tevos", [])]
+    old_edits = list((ed or {}).get("punct_edits") or [])
+    kept_non_quotes: list[dict[str, Any]] = []
+    extra_nested: list[list[int]] = []
+    nested_starts: list[int] = []
+
+    for pe in old_edits:
+        txt = str(pe.get("text") or "")
+        rp = int(pe["raw_pos"])
+        rl = int(pe.get("replace_len", 0))
+        if txt == "’":
+            nested_starts.append(rp)
+        elif txt == "‘" and nested_starts:
+            ns = nested_starts.pop()
+            w_hits = [int(t["w"]) for t in toks if int(t["ce"]) > ns and int(t["cs"]) < rp]
+            if len(w_hits) >= 2:
+                extra_nested.append([w_hits[0], w_hits[-1]])
+        elif txt in ("”", "“"):
+            continue
+        else:
+            kept_non_quotes.append({"raw_pos": rp, "replace_len": rl, "text": txt})
+
+    # Ensure every sub_segment ends with terminal punctuation (. / ? / :) rather than a dangling comma
+    if subs:
+        replace_positions = {
+            (int(pe["raw_pos"]), int(pe.get("replace_len", 0)))
+            for pe in kept_non_quotes
+            if int(pe.get("replace_len", 0)) > 0
+        }
+        for sb in subs:
+            re_end = int(sb["raw_end"])
+            if re_end <= 0 or re_end > len(raw):
+                continue
+            last_ch = raw[re_end - 1]
+            if last_ch in (".", "?", ":", "!"):
+                continue
+            if last_ch == ",":
+                if (re_end - 1, 1) not in replace_positions and not _rt_overlaps(re_end - 1, re_end, rt_spans):
+                    kept_non_quotes.append({"raw_pos": re_end - 1, "replace_len": 1, "text": "."})
+                    replace_positions.add((re_end - 1, 1))
+            elif not any(int(pe["raw_pos"]) == re_end and int(pe.get("replace_len", 0)) == 0 for pe in kept_non_quotes):
+                if not _rt_overlaps(re_end, re_end, rt_spans):
+                    kept_non_quotes.append({"raw_pos": re_end, "replace_len": 0, "text": "."})
+
+    used_replace_ranges = [
+        (int(pe["raw_pos"]), int(pe["raw_pos"]) + int(pe["replace_len"]))
+        for pe in kept_non_quotes
+        if int(pe.get("replace_len", 0)) > 0
+    ]
+
+    dir_quotes = [
+        c
+        for c in seg_cits
+        if c.get("citation_mode") == "direct_quote"
+        and (c.get("verification") or {}).get("status") != "unconfirmed_marked_circle"
+        and (
+            int((c.get("source_anchor") or {}).get("char_end", 0))
+            - int((c.get("source_anchor") or {}).get("char_start", 0))
+        )
+        >= 12
+    ]
+    raw_q_ranges: list[tuple[int, int]] = []
+    for c in dir_quotes:
+        src_txt = str(c.get("canonical_excerpt_he") or "")
+        for anc in [c["source_anchor"]] + list(c.get("extra_anchors") or []):
+            anc_txt = str(anc.get("excerpt_he") or src_txt)
+            q_bounds = compute_quote_core(
+                raw,
+                int(anc["char_start"]),
+                int(anc["char_end"]),
+                anc_txt,
+                tokens=toks,
+                suppress_proclitic_opening_quotes=suppress_proclitic_opening_quotes,
+            )
+            if not q_bounds:
+                continue
+            q_cs, q_ce = q_bounds
+            if _rt_overlaps(q_cs, q_cs, rt_spans) or _rt_overlaps(q_ce, q_ce, rt_spans):
+                continue
+            if subs and not any(int(sb["raw_start"]) <= q_cs and q_ce <= int(sb["raw_end"]) for sb in subs):
+                continue
+            if q_ce - q_cs >= 8:
+                raw_q_ranges.append((q_cs, q_ce))
+
+    quote_spans: list[tuple[int, int, str]] = []
+    for q_cs, q_ce in sorted(set(raw_q_ranges), key=lambda x: (x[0], -(x[1] - x[0]))):
+        is_nested = any(ocs <= q_cs and q_ce <= oce and (ocs, oce) != (q_cs, q_ce) for ocs, oce, _ in quote_spans)
+        if any(not (q_ce <= ocs or q_cs >= oce) and not (ocs <= q_cs and q_ce <= oce) for ocs, oce, _ in quote_spans):
+            continue
+        if any(ocs == q_cs or oce == q_ce for ocs, oce, _ in quote_spans):
+            continue
+        if (q_cs < len(raw) and raw[q_cs] in '"”“') or (q_ce > 0 and raw[q_ce - 1] in '"”“'):
+            continue
+        quote_spans.append((q_cs, q_ce, "nested" if is_nested else "outer"))
+
+    for qw in extra_nested:
+        w0, w1 = qw[0], qw[1]
+        if not (0 <= w0 <= w1 < len(toks)):
+            continue
+        q_cs, q_ce = int(toks[w0]["cs"]), int(toks[w1]["ce"])
+        while q_ce > q_cs and raw[q_ce - 1] in ",.;:?!":
+            q_ce -= 1
+        if q_ce <= q_cs:
+            continue
+        if (q_cs < len(raw) and raw[q_cs] in '"”“') or (q_ce > 0 and raw[q_ce - 1] in '"”“'):
+            continue
+        if any(not (q_ce <= ocs or q_cs >= oce) for ocs, oce, _ in quote_spans):
+            continue
+        if subs and not any(int(sb["raw_start"]) <= q_cs and q_ce <= int(sb["raw_end"]) for sb in subs):
+            continue
+        quote_spans.append((q_cs, q_ce, "nested"))
+
+    all_edits = list(kept_non_quotes)
+    for q_cs, q_ce, qkind in quote_spans:
+        op_ch, cl_ch = ("”", "“") if qkind == "outer" else ("’", "‘")
+        if any(a <= q_cs < b for a, b in used_replace_ranges) or any(a < q_ce < b for a, b in used_replace_ranges):
+            continue
+        all_edits.append({"raw_pos": q_cs, "replace_len": 0, "text": op_ch})
+        all_edits.append({"raw_pos": q_ce, "replace_len": 0, "text": cl_ch})
+
+    def _ed_sort_key(e: dict[str, Any]) -> tuple[int, int, str]:
+        rp = int(e["raw_pos"])
+        rl = int(e["replace_len"])
+        txt = str(e["text"])
+        if rl == 0 and txt in ("“", "‘"):
+            prio = 0
+        elif rl > 0:
+            prio = 1
+        else:
+            prio = 2
+        return (rp, prio, txt)
+
+    all_edits.sort(key=_ed_sort_key)
+
+    clean_edits: list[dict[str, Any]] = []
+    prev_end = -1
+    for pe in all_edits:
+        rp = int(pe["raw_pos"])
+        rl = int(pe["replace_len"])
+        txt = str(pe["text"])
+        if DIACRITICS_RE.search(txt) or re.search(r"[\u05D0-\u05EA\"']", txt):
+            continue
+        if rl > 0 and _rt_overlaps(rp, rp + rl, rt_spans):
+            continue
+        if rp < prev_end:
+            continue
+        if subs and not any(int(sb["raw_start"]) <= rp and rp + rl <= int(sb["raw_end"]) for sb in subs):
+            continue
+        clean_edits.append({"raw_pos": rp, "replace_len": rl, "text": txt})
+        prev_end = rp + rl
+
+    new_ed: dict[str, Any] = {}
+    if subs:
+        new_ed["sub_segments"] = subs
+    if clean_edits:
+        new_ed["punct_edits"] = clean_edits
+
+    changed = (subs != orig_ed["sub_segments"]) or (clean_edits != orig_ed["punct_edits"])
+    if not changed:
+        return False
+
+    if new_ed:
+        seg["editorial"] = new_ed
+    else:
+        seg.pop("editorial", None)
+    return True
+
+
+def sync_shard_editorial(
+    doc: dict[str, Any],
+    *,
+    create_if_missing: bool = True,
+    suppress_proclitic_opening_quotes: bool = False,
+) -> bool:
+    """Run `sync_segment_editorial` across every segment in a maamar shard."""
+    cits_by_seg: dict[int, list[dict[str, Any]]] = {}
+    for c in doc.get("citations") or []:
+        cits_by_seg.setdefault(int(c.get("seg_index") or 0), []).append(c)
+    srefs_by_seg: dict[int, list[dict[str, Any]]] = {}
+    for sr in doc.get("self_refs") or []:
+        srefs_by_seg.setdefault(int(sr.get("seg_index") or 0), []).append(sr)
+
+    changed = False
+    for seg in doc.get("segments") or []:
+        si = int(seg.get("seg_index") or 0)
+        if sync_segment_editorial(
+            seg,
+            cits_by_seg.get(si, []),
+            srefs_by_seg.get(si, []),
+            create_if_missing=create_if_missing,
+            suppress_proclitic_opening_quotes=suppress_proclitic_opening_quotes,
+        ):
+            changed = True
+    return changed
+
+
+def verify_segment_editorial_parity(
+    seg: dict[str, Any],
+    seg_cits: list[dict[str, Any]],
+    seg_self_refs: list[dict[str, Any]] | None = None,
+) -> list[str]:
+    """In-memory cross-layer editorial parity check (zero schema bloat)."""
+    issues: list[str] = []
+    raw = str(seg.get("source_raw") or "")
+    ed = seg.get("editorial") or {}
+    punct = list(ed.get("punct_edits") or [])
+    subs = list(ed.get("sub_segments") or [])
+
+    dir_anchors: list[tuple[int, int]] = []
+    for c in seg_cits:
+        if c.get("citation_mode") == "direct_quote":
+            dir_anchors.extend(
+                (int(anc["char_start"]), int(anc["char_end"]))
+                for anc in [c.get("source_anchor") or {}] + list(c.get("extra_anchors") or [])
+                if "char_start" in anc and "char_end" in anc
+            )
+
+    # 1. Check quote pairing, mid-word slicing, and orphan/overshoot quote marks
+    open_stack: list[int] = []
+    for pe in punct:
+        txt = str(pe.get("text") or "")
+        rp = int(pe.get("raw_pos", 0))
+        rl = int(pe.get("replace_len", 0))
+        if txt in ("”", "“", "’", "‘") and rl == 0:
+            if 0 < rp < len(raw) and _HE_LETTER_RE.match(raw[rp - 1]) and _HE_LETTER_RE.match(raw[rp]):
+                issues.append(f"Mid-word quote {txt!r} inserted at raw_pos={rp}")
+        if txt == "”":
+            open_stack.append(rp)
+        elif txt == "“":
+            if not open_stack:
+                issues.append(f"Unmatched closing quote '“' at raw_pos={rp}")
+            else:
+                q_s = open_stack.pop()
+                q_e = rp
+                if not any(acs <= q_s and q_e <= ace + 2 for acs, ace in dir_anchors):
+                    # Allow up to +2 chars only for punctuation trimming, NOT whole conjunctions
+                    issues.append(f"Orphaned or overshot quote pair [{q_s}:{q_e}] without matching direct_quote anchor")
+    if open_stack:
+        issues.append(f"Unclosed opening quote(s) at {open_stack}")
+
+    # 2. Check sub-segment boundary invariants
+    if subs:
+        toks = _tokenize_raw(raw)
+        protected = _protected_spans(seg, seg_cits, seg_self_refs)
+        for idx in range(len(subs) - 1):
+            cur_end = int(subs[idx]["raw_end"])
+            nxt_start = int(subs[idx + 1]["raw_start"])
+            if 0 < cur_end <= len(raw) and raw[cur_end - 1] == ",":
+                has_term = any(
+                    int(pe.get("raw_pos", -1)) == cur_end - 1
+                    and int(pe.get("replace_len", 0)) == 1
+                    and str(pe.get("text") or "") in (".", "?", ":", "!")
+                    for pe in punct
+                )
+                if not has_term:
+                    issues.append(f"Sub-segment {idx + 1} ends with dangling comma at {cur_end}")
+            if any(cs < nxt_start and ce > cur_end for cs, ce in protected):
+                issues.append(f"Sub-segment split [{cur_end}:{nxt_start}] crosses protected span")
+            prev_tok = max((int(t["w"]) for t in toks if int(t["ce"]) <= cur_end), default=-1)
+            if prev_tok >= 0 and _is_trailing_open_introducer(toks[prev_tok]["raw"]):
+                issues.append(
+                    f"Sub-segment split [{cur_end}:{nxt_start}] immediately follows introducer {toks[prev_tok]['raw']!r}"
+                )
+    return issues

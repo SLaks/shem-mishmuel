@@ -23,7 +23,7 @@ from smlib.chronology import (
     is_chronologically_eligible_upgrade,
     is_primary_classical_witness,
 )
-from smlib.citation_matcher import is_coarse_tanach_ref
+from smlib.citation_matcher import close_citation_spans, is_coarse_tanach_ref
 from smlib.citation_scorer import score_work_authority_for_candidate
 from smlib.corpus_quote_memory import (
     DEFAULT_MEMORY_PATH,
@@ -1466,6 +1466,7 @@ def backfill_known_distinctive_citations(
                     existing_same["extra_anchors"] = deduped[1:]
                 else:
                     existing_same.pop("extra_anchors", None)
+                close_citation_spans(raw, [existing_same], seg_index=si, seg_subs=subs)
                 changed = True
                 continue
 
@@ -1855,11 +1856,28 @@ def trim_kushya_anchors_and_recenter(
     return changed
 
 
+def close_shard_citation_spans(doc: dict[str, Any]) -> bool:
+    """Apply `close_citation_spans` across every segment in a maamar shard."""
+    cits = doc.get("citations") or []
+    if not cits:
+        return False
+    segs_by_idx = {int(s["seg_index"]): s for s in (doc.get("segments") or []) if s.get("seg_index") is not None}
+    changed = False
+    for si, seg in segs_by_idx.items():
+        raw = str(seg.get("source_raw") or "")
+        subs = list((seg.get("editorial") or {}).get("sub_segments") or [])
+        if close_citation_spans(raw, cits, seg_index=si, seg_subs=subs):
+            changed = True
+    return changed
+
+
 def process_shard_chains_and_diyuk(
     doc: dict[str, Any],
     sqlite_cur: sqlite3.Cursor | None = None,
     audits_by_id: dict[str, dict[str, Any]] | None = None,
     lic_resolver: Any = None,
+    *,
+    close_spans: bool = False,
 ) -> bool:
     """Apply all deterministic citation refinements to one Maamar shard in canonical order."""
     ch0 = normalize_spaced_sefaria_refs(doc, sqlite_cur, audits_by_id)
@@ -1876,7 +1894,8 @@ def process_shard_chains_and_diyuk(
     ch6 = resync_opening_catalyst(doc)
     ch7 = link_citation_chains(doc)
     ch8 = run_semantic_diyuk_check(doc)
-    if any((ch0, ch0a, ch0b, ch0c, ch0d, ch0e, ch1, ch2, ch3, ch4)):
+    ch9 = close_shard_citation_spans(doc) if close_spans else False
+    if any((ch0, ch0a, ch0b, ch0c, ch0d, ch0e, ch1, ch2, ch3, ch4, ch9)):
         doc["citations"] = sorted(
             doc.get("citations") or [],
             key=lambda c: (
@@ -1886,4 +1905,4 @@ def process_shard_chains_and_diyuk(
                 c.get("sefaria_ref", ""),
             ),
         )
-    return any((ch0, ch0a, ch0b, ch0c, ch0d, ch0e, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8))
+    return any((ch0, ch0a, ch0b, ch0c, ch0d, ch0e, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9))

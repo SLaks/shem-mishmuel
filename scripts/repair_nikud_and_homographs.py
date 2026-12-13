@@ -25,14 +25,19 @@ from smlib import net as smnet  # noqa: E402
 from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.blind import gate  # noqa: E402
 from smlib.hebrew_norm import (  # noqa: E402
+    expand_search_abbreviations,
+    fold_final_letters,
     is_valid_proclitic_prefix,
     matches_with_proclitics,
     norm_quotes,
+    norm_search_text,
     point_proclitic_prefix,
+    skeleton_vav_yod,
     strip_proclitic_prefix,
+    strip_proclitics,
 )
 from smlib.hebrew_text import strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 
 log = get_logger("repair_nikud_and_homographs")
@@ -42,12 +47,17 @@ SHARDS_DIR = DATA_DIR / "maamarim"
 MANIFEST_PATH = DATA_DIR / "manifest.json"
 LOCAL_DB = ROOT / "local_db"
 SQLITE_PATH = LOCAL_DB / "sefaria.sqlite"
+NAKDAN_RAW_DIR = LOCAL_DB / "sefaria_raw" / "nakdan"
 CACHE_DIR = LOCAL_DB / "nakdan_ktivmale_cache"
 BATCH_DIR = LOCAL_DB / "nikud_homograph_batches"
 AUTHORED_DIR = LOCAL_DB / "nikud_homograph_authored"
 OVERRIDES_PATH = LOCAL_DB / "rabbinic_nikud_overrides.json"
 CONTEXTUAL_OVERRIDES_PATH = LOCAL_DB / "nikud_contextual_overrides.json"
 RABBINIC_RULES_PATH = LOCAL_DB / "rabbinic_nikud_rules.json"
+PROVENANCE_PATH = LOCAL_DB / "nikud_overlay_provenance.json"
+
+_PAUSAL_CANTILLATION_RE = re.compile(r"[\u0591\u05C3]")
+_SHINGLE_INDEX_CACHE: dict[tuple[str, int], dict[tuple[str, ...], list[tuple[str, list[str]]]]] = {}
 
 DICTA_ENDPOINTS = list(na.DICTA_ENDPOINTS)
 
@@ -729,6 +739,299 @@ def _align_anchor_to_sefaria(
     return [(anchor_indices[a], sub_sef[b]) for a, b in top_chain]
 
 
+def _is_pausal_contextual_shift(pausal_tok: str, cand_tok: str) -> bool:
+    """True when `cand_tok` differs from `pausal_tok` only by a classical pausal vowel shift (e.g. אָרֶץ -> אֶרֶץ)."""
+    if pausal_tok == cand_tok or strip_diacritics(pausal_tok) != strip_diacritics(cand_tok):
+        return False
+    p_clusters = na.cluster_hebrew(pausal_tok)
+    c_clusters = na.cluster_hebrew(cand_tok)
+    if len(p_clusters) != len(c_clusters):
+        return False
+    diffs = 0
+    for (pb, pm), (cb, cm) in zip(p_clusters, c_clusters, strict=True):
+        if pb != cb:
+            return False
+        if pm == cm:
+            continue
+        # Only allow qamatz <-> patach or qamatz <-> segol (preserving dagesh / shin-sin / other vowels)
+        pm_v = "".join(na.VOWEL_ONLY_RE.findall(pm))
+        cm_v = "".join(na.VOWEL_ONLY_RE.findall(cm))
+        pm_other = na.VOWEL_ONLY_RE.sub("", pm)
+        cm_other = na.VOWEL_ONLY_RE.sub("", cm)
+        if pm_other != cm_other:
+            return False
+        if {pm_v, cm_v} not in ({"\u05b8", "\u05b7"}, {"\u05b8", "\u05b6"}):
+            return False
+        diffs += 1
+    return 1 <= diffs <= 2
+
+
+def _pausal_positions_in_raw_source(raw_source: str) -> list[bool]:
+    """Return per-pointed-token bools indicating whether the raw Masoretic source had Etnachta/Sof-Pasuq."""
+    clean_raw = re.sub(r"<[^>]+>", " ", raw_source or "").replace("&nbsp;", " ")
+    out: list[bool] = []
+    for raw_t in clean_raw.split():
+        cleaned = na.clean_sefaria_for_alignment(raw_t)
+        is_pausal = bool(_PAUSAL_CANTILLATION_RE.search(raw_t))
+        out.extend(is_pausal for sub_t in cleaned.split() if na.has_vowel(sub_t))
+    return out
+
+
+def hydrate_maamar_nakdan_cache(
+    maamar_id: str,
+    doc: dict[str, Any],
+    *,
+    cache_dir: Path = CACHE_DIR,
+    nakdan_raw_dir: Path = NAKDAN_RAW_DIR,
+) -> Path | None:
+    """Hydrate missing per-maamar `nakdan_ktivmale_cache/<mid>.json` offline from raw chapter Nakdan caches or `source_nikud`."""
+    cpath = cache_dir / f"{maamar_id}.json"
+    if cpath.exists():
+        return cpath
+
+    sec_id = str(doc.get("section_id") or "")
+    sec_slug = re.sub(r"[^a-z0-9]+", "_", sec_id.lower()).strip("_")
+    raw_by_cons: dict[str, list[str]] = {}
+    if sec_slug and nakdan_raw_dir.exists():
+        for ch_file in sorted(nakdan_raw_dir.glob(f"nakdan_{sec_slug}_*.json")):
+            try:
+                ch_doc = json.loads(ch_file.read_text(encoding="utf-8"))
+                for nk_seg in ch_doc.get("nikud") or []:
+                    if isinstance(nk_seg, str) and nk_seg.strip():
+                        cons_k = strip_diacritics(nk_seg)
+                        raw_by_cons[cons_k] = [m.group(0) for m in re.finditer(r"\S+", nk_seg)]
+            except (OSError, json.JSONDecodeError):
+                continue
+
+    segs_out: dict[str, dict[str, Any]] = {}
+    for seg in doc.get("segments") or []:
+        s_idx = int(seg.get("seg_index") or 0)
+        raw = str(seg.get("source_raw") or "")
+        raw_toks = [m.group(0) for m in re.finditer(r"\S+", raw)]
+        nk_toks = raw_by_cons.get(strip_diacritics(raw))
+        if nk_toks is None or len(nk_toks) != len(raw_toks):
+            existing_nk = str(seg.get("source_nikud") or "")
+            cand_toks = [m.group(0) for m in re.finditer(r"\S+", existing_nk)]
+            if len(cand_toks) == len(raw_toks) and strip_diacritics(existing_nk) == strip_diacritics(raw):
+                nk_toks = cand_toks
+            else:
+                nk_toks = list(raw_toks)
+
+        opts: list[list[str]] = []
+        for rt, nt in zip(raw_toks, nk_toks, strict=True):
+            if strip_diacritics(nt) == strip_diacritics(rt) and na.has_vowel(nt):
+                opts.append([nt])
+            else:
+                opts.append([])
+        segs_out[str(s_idx)] = {
+            "raw_toks": raw_toks,
+            "opts": opts,
+            "morph": [[] for _ in raw_toks],
+            "seg_raw_sha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
+        }
+
+    if not segs_out:
+        return None
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    atomic_write_json(
+        cpath,
+        {"maamar_id": maamar_id, "schema_version": "1.0.0", "segments": segs_out},
+        indent=None,
+    )
+    return cpath
+
+
+def _shingle_token_key(tok: str) -> str:
+    core = strip_diacritics(tok or "").strip(na.PUNCT_TRIM)
+    norm = norm_search_text(expand_search_abbreviations(core))
+    if not norm:
+        return ""
+    w = norm.split()[0]
+    st = fold_final_letters(strip_proclitics(w, max_strip=1, min_stem_len=3))
+    if len(st) >= 4 and st.endswith(("הנ", "ינ", "כנ", "תנ")):
+        st = st[:-1] + "מ"
+    sk = fold_final_letters(skeleton_vav_yod(st) or st)
+    return sk
+
+
+def build_tanach_shingle_index(
+    sqlite_cur: sqlite3.Cursor,
+    *,
+    categories: tuple[str, ...] = ("tanach",),
+) -> dict[tuple[str, ...], list[tuple[str, list[str]]]]:
+    """Build an unambiguous 3-gram `skeleton_vav_yod` + `ם`/`ן`-folded index over pointed canonical segments."""
+    db_file = next(
+        (str(row[2] or "") for row in sqlite_cur.execute("PRAGMA database_list").fetchall() if row[1] == "main"),
+        "",
+    )
+    cache_key: tuple[str, int] | None = None
+    if db_file:
+        epoch = get_sqlite_corpus_epoch(sqlite_cur.connection)
+        cache_key = (f"{Path(db_file).resolve()}:{','.join(categories)}", epoch)
+        if cache_key in _SHINGLE_INDEX_CACHE:
+            return _SHINGLE_INDEX_CACHE[cache_key]
+
+    cols = {str(r[1]) for r in sqlite_cur.execute("PRAGMA table_info(segments)").fetchall()}
+    placeholders = ",".join("?" for _ in categories)
+    if "word_count" in cols:
+        rows = sqlite_cur.execute(
+            f"SELECT sefaria_ref, he_text FROM segments WHERE category IN ({placeholders}) AND word_count <= 2500",
+            categories,
+        ).fetchall()
+    else:
+        rows = sqlite_cur.execute(
+            f"SELECT sefaria_ref, he_text FROM segments WHERE category IN ({placeholders})",
+            categories,
+        ).fetchall()
+
+    postings: dict[tuple[str, ...], list[tuple[str, list[str]]]] = defaultdict(list)
+    for sref, he_txt in rows:
+        if not he_txt or ("word_count" not in cols and len(str(he_txt).split()) > 2500):
+            continue
+        cleaned = na.clean_sefaria_for_alignment(he_txt)
+        toks = [t for t in cleaned.split() if na.has_vowel(t)]
+        keys = [_shingle_token_key(t) for t in toks]
+        if len(toks) < 3:
+            continue
+        for i in range(len(toks) - 2):
+            sig = (keys[i], keys[i + 1], keys[i + 2])
+            if not all(sig):
+                continue
+            if sum(len(s) for s in sig) < 6:
+                continue
+            postings[sig].append((str(sref), toks[i : i + 3]))
+
+    # Keep only unambiguous (single canonical ref) shingles
+    clean_idx: dict[tuple[str, ...], list[tuple[str, list[str]]]] = {}
+    for sig, plist in postings.items():
+        refs = {r for r, _ in plist}
+        if len(refs) == 1:
+            clean_idx[sig] = [plist[0]]
+    if cache_key is not None:
+        _SHINGLE_INDEX_CACHE.clear()
+        _SHINGLE_INDEX_CACHE[cache_key] = clean_idx
+    return clean_idx
+
+
+def overlay_uncited_shingles(
+    tok_spans: list[tuple[int, int, str]],
+    shingle_index: dict[tuple[str, ...], list[tuple[str, list[str]]]],
+    cur_choices: list[str],
+    layer_tags: list[str],
+    *,
+    all_opts: list[list[str]] | None = None,
+    provenance_out: dict[str, Any] | None = None,
+    prov_prefix: str = "",
+) -> int:
+    """Overlay canonical Masoretic vocalization onto uncited Tanach 3-grams via `skeleton_vav_yod`."""
+    if not shingle_index or len(tok_spans) < 3:
+        return 0
+    raw_words = [t[2] for t in tok_spans]
+    keys = ["" if na.should_skip_token_nikud(w) else _shingle_token_key(w) for w in raw_words]
+    applied = 0
+    for i in range(len(tok_spans) - 2):
+        sig = (keys[i], keys[i + 1], keys[i + 2])
+        if not all(sig):
+            continue
+        hits = shingle_index.get(sig)
+        if not hits:
+            continue
+        # Require >= 9 raw Hebrew letters across the 3 tokens to prevent short-word false matches
+        raw_letters = sum(len(na.HEBREW_LETTER_RE.findall(strip_diacritics(raw_words[i + k]))) for k in range(3))
+        if raw_letters < 9:
+            continue
+        sref, src_toks = hits[0]
+        for k in range(3):
+            idx = i + k
+            if layer_tags[idx] in ("skip", "sefaria_overlay", "ctx_override"):
+                continue
+            rtok = raw_words[idx]
+            st = src_toks[k]
+            proj = na.project_nikud_onto_raw(rtok, st)
+            if proj is None:
+                proj = na.project_proclitic_root_nikud(rtok, st)
+            if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
+                if cur_choices[idx] != proj:
+                    applied += 1
+                cur_choices[idx] = proj
+                layer_tags[idx] = "shingle_overlay"
+                if provenance_out is not None and prov_prefix:
+                    provenance_out[f"{prov_prefix}:{idx}"] = {
+                        "layer": "shingle_overlay",
+                        "source_ref": sref,
+                        "pointed": proj,
+                    }
+    return applied
+
+
+def propagate_canonical_vocalization_in_maamar(
+    seg_records: list[dict[str, Any]],
+    *,
+    mid: str = "",
+    provenance_out: dict[str, Any] | None = None,
+) -> int:
+    """Propagate canonical-overlay vocalization to every same-stem repeat in the maamar (even when citation is anaphoric)."""
+    bigram_map: dict[tuple[str, str], set[str]] = defaultdict(set)
+    next_bigram_map: dict[tuple[str, str], set[str]] = defaultdict(set)
+    unigram_map: dict[str, set[str]] = defaultdict(set)
+
+    for rec in seg_records:
+        raw_words = rec["raw_words"]
+        choices = rec["choices"]
+        tags = rec["layer_tags"]
+        cores = [strip_diacritics(w).strip(na.PUNCT_TRIM) for w in raw_words]
+        for idx, (core, ch, tg) in enumerate(zip(cores, choices, tags, strict=True)):
+            if tg not in ("sefaria_overlay", "shingle_overlay") or not na.has_vowel(ch):
+                continue
+            _, ch_core, _ = strip_outer_punct(ch)
+            if len(na.HEBREW_LETTER_RE.findall(core)) < 2:
+                continue
+            unigram_map[core].add(ch_core)
+            if idx > 0 and cores[idx - 1]:
+                bigram_map[(cores[idx - 1], core)].add(ch_core)
+            if idx + 1 < len(cores) and cores[idx + 1]:
+                next_bigram_map[(core, cores[idx + 1])].add(ch_core)
+
+    propagated = 0
+    for rec in seg_records:
+        s_idx = int(rec.get("seg_index") or 0)
+        raw_words = rec["raw_words"]
+        choices = rec["choices"]
+        tags = rec["layer_tags"]
+        cores = [strip_diacritics(w).strip(na.PUNCT_TRIM) for w in raw_words]
+        for idx, (rtok, core, ch, tg) in enumerate(zip(raw_words, cores, choices, tags, strict=True)):
+            if tg in ("skip", "sefaria_overlay", "shingle_overlay", "ctx_override"):
+                continue
+            if len(na.HEBREW_LETTER_RE.findall(core)) < 2:
+                continue
+            target_core = ""
+            if idx > 0 and (cores[idx - 1], core) in bigram_map and len(bigram_map[(cores[idx - 1], core)]) == 1:
+                target_core = next(iter(bigram_map[(cores[idx - 1], core)]))
+            elif (
+                idx + 1 < len(cores)
+                and (core, cores[idx + 1]) in next_bigram_map
+                and len(next_bigram_map[(core, cores[idx + 1])]) == 1
+            ):
+                target_core = next(iter(next_bigram_map[(core, cores[idx + 1])]))
+            elif len(na.HEBREW_LETTER_RE.findall(core)) >= 3 and len(unigram_map.get(core, set())) == 1:
+                target_core = next(iter(unigram_map[core]))
+            if not target_core:
+                continue
+            lead, _, trail = strip_outer_punct(rtok)
+            proj = na.project_nikud_onto_raw(rtok, f"{lead}{target_core}{trail}")
+            if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj) and proj != ch:
+                choices[idx] = proj
+                tags[idx] = "canonical_repeat_overlay"
+                propagated += 1
+                if provenance_out is not None and mid:
+                    provenance_out[f"{mid}:{s_idx}:{idx}"] = {
+                        "layer": "canonical_repeat_overlay",
+                        "source_ref": "intra_maamar_repeat",
+                        "pointed": proj,
+                    }
+    return propagated
+
+
 def overlay_sefaria_citations(
     doc: dict[str, Any],
     seg: dict[str, Any],
@@ -736,9 +1039,13 @@ def overlay_sefaria_citations(
     sqlite_cur: sqlite3.Cursor,
     cur_choices: list[str],
     layer_tags: list[str],
+    *,
+    all_opts: list[list[str]] | None = None,
+    provenance_out: dict[str, Any] | None = None,
 ) -> None:
     """Layer 3: overlay pointed Sefaria words inside verified citations[].source_anchor and extra_anchors."""
     s_idx = seg["seg_index"]
+    mid = str(doc.get("maamar_id") or "")
     cits = [
         c
         for c in doc.get("citations", [])
@@ -754,12 +1061,18 @@ def overlay_sefaria_citations(
         raw_source = _fetch_citation_source_text(cit, sqlite_cur)
         if not raw_source:
             continue
+        pausal_flags = _pausal_positions_in_raw_source(raw_source)
         sef_text = na.clean_sefaria_for_alignment(raw_source)
         sef_toks = [t for t in sef_text.split() if na.has_vowel(t)]
         if not sef_toks:
             continue
+        pausal_by_tok: dict[str, bool] = {}
+        for st_val, p_flag in zip(sef_toks, pausal_flags, strict=False):
+            if p_flag:
+                pausal_by_tok[st_val] = True
 
         is_tan = cit.get("category") == "tanach"
+        sref = str(cit.get("sefaria_ref") or "")
         for anc in [cit["source_anchor"]] + list(cit.get("extra_anchors") or []):
             cs = int(anc["char_start"])
             ce = int(anc["char_end"])
@@ -777,8 +1090,22 @@ def overlay_sefaria_citations(
                 if proj is None:
                     proj = na.project_proclitic_root_nikud(rtok, st)
                 if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
+                    # Pausal-to-contextual guard: when mid-clause in Shem MiShmuel matches a Masoretic pausal
+                    # accent and Dicta offers a same-lemma contextual vowel shift, prefer the contextual form.
+                    if is_tan and pausal_by_tok.get(st, False) and all_opts is not None and idx < len(all_opts):
+                        if not rtok.endswith((",", ".", ";", ":", "?", "!")):
+                            for cand_opt in all_opts[idx]:
+                                if _is_pausal_contextual_shift(proj, cand_opt):
+                                    proj = cand_opt
+                                    break
                     cur_choices[idx] = proj
                     layer_tags[idx] = "sefaria_overlay"
+                    if provenance_out is not None and mid:
+                        provenance_out[f"{mid}:{s_idx}:{idx}"] = {
+                            "layer": "sefaria_overlay",
+                            "source_ref": sref,
+                            "pointed": proj,
+                        }
 
 
 def load_rabbinic_nikud_rules(path: Path | None = None) -> list[dict[str, Any]]:
@@ -1650,11 +1977,14 @@ def run_layers_1_to_3(
     sqlite_conn: sqlite3.Connection,
     *,
     scope_mids: set[str] | None = None,
+    provenance_out: dict[str, Any] | None = None,
+    use_shingle_overlay: bool = True,
 ) -> tuple[dict[str, dict[int, dict[str, Any]]], dict[str, int]]:
     """Run Layers 1-3 + existing/contextual overrides across all shards and return rich state per segment."""
     overrides = na.load_overrides(OVERRIDES_PATH)
     ctx_overrides = load_contextual_overrides()
     cur = sqlite_conn.cursor()
+    shingle_index = build_tanach_shingle_index(cur) if use_shingle_overlay else {}
     stats = {
         "total_tokens": 0,
         "skipped": 0,
@@ -1662,6 +1992,8 @@ def run_layers_1_to_3(
         "residual_oov": 0,
         "retained_old_fallback": 0,
         "sefaria_overlays": 0,
+        "shingle_overlays": 0,
+        "repeat_propagations": 0,
         "colloc_fixes": 0,
         "ctx_overrides_applied": 0,
     }
@@ -1673,6 +2005,8 @@ def run_layers_1_to_3(
         if scope_mids is not None and mid not in scope_mids:
             continue
         cpath = CACHE_DIR / f"{mid}.json"
+        if not cpath.exists():
+            hydrate_maamar_nakdan_cache(mid, doc, cache_dir=CACHE_DIR, nakdan_raw_dir=NAKDAN_RAW_DIR)
         gate(
             cpath.exists(),
             "repair_nikud_and_homographs",
@@ -1736,12 +2070,32 @@ def run_layers_1_to_3(
                     choices.append(rtok)
                     layer_tags.append("unpointed")
 
-            # Layer 3A: Sefaria citation overlay
+            # Layer 3A: Sefaria citation overlay + uncited Tanach shingle overlay
             before_sef = list(layer_tags)
-            overlay_sefaria_citations(doc, seg, tok_spans, cur, choices, layer_tags)
+            overlay_sefaria_citations(
+                doc,
+                seg,
+                tok_spans,
+                cur,
+                choices,
+                layer_tags,
+                all_opts=all_opts,
+                provenance_out=provenance_out,
+            )
             for idx in range(len(raw_words)):
                 if layer_tags[idx] == "sefaria_overlay" and before_sef[idx] != "sefaria_overlay":
                     stats["sefaria_overlays"] += 1
+
+            if shingle_index:
+                stats["shingle_overlays"] += overlay_uncited_shingles(
+                    tok_spans,
+                    shingle_index,
+                    choices,
+                    layer_tags,
+                    all_opts=all_opts,
+                    provenance_out=provenance_out,
+                    prov_prefix=f"{mid}:{s_idx}",
+                )
 
             # Layer 3B: deterministic collocations + Chassidic register lexicon
             before_col = list(layer_tags)
@@ -1749,19 +2103,6 @@ def run_layers_1_to_3(
             for idx in range(len(raw_words)):
                 if layer_tags[idx].startswith("colloc_") and not before_col[idx].startswith("colloc_"):
                     stats["colloc_fixes"] += 1
-
-            # Layer 3C: persistent contextual overrides (preserving sefaria_overlay precedence)
-            for idx, rtok in enumerate(raw_words):
-                if layer_tags[idx] in ("skip", "sefaria_overlay"):
-                    continue
-                core_cons = na.strip_nikud(rtok)
-                ckey = f"{mid}:{s_idx}:{idx}:{core_cons}"
-                if ckey in ctx_overrides:
-                    proj = na.project_nikud_onto_raw(rtok, ctx_overrides[ckey])
-                    if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
-                        choices[idx] = proj
-                        layer_tags[idx] = "ctx_override"
-                        stats["ctx_overrides_applied"] += 1
 
             # Tally coverage
             oov_indices: list[int] = []
@@ -1785,6 +2126,7 @@ def run_layers_1_to_3(
                         stats["residual_oov"] += 1
 
             shard_state[mid][s_idx] = {
+                "seg_index": s_idx,
                 "tok_spans": tok_spans,
                 "raw_words": raw_words,
                 "all_opts": all_opts,
@@ -1794,6 +2136,36 @@ def run_layers_1_to_3(
                 "oov_indices": oov_indices,
                 "step_he": seg.get("step_he") or doc.get("mavo", {}).get("summary_he", ""),
             }
+
+        # Propagate canonical vocalizations across intra-maamar repeats (decoupled from citation anaphora)
+        stats["repeat_propagations"] += propagate_canonical_vocalization_in_maamar(
+            list(shard_state[mid].values()),
+            mid=mid,
+            provenance_out=provenance_out,
+        )
+
+        # Layer 3C: persistent contextual overrides (preserve Sefaria, shingle, and repeat overlays)
+        for s_idx, st in shard_state[mid].items():
+            st_raw = st["raw_words"]
+            st_choices = st["choices"]
+            st_tags = st["layer_tags"]
+            st_oov = set(st["oov_indices"])
+            for idx, rtok in enumerate(st_raw):
+                if st_tags[idx] in ("skip", "sefaria_overlay", "shingle_overlay", "canonical_repeat_overlay"):
+                    continue
+                core_cons = na.strip_nikud(rtok)
+                ckey = f"{mid}:{s_idx}:{idx}:{core_cons}"
+                if ckey in ctx_overrides:
+                    proj = na.project_nikud_onto_raw(rtok, ctx_overrides[ckey])
+                    if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
+                        st_choices[idx] = proj
+                        st_tags[idx] = "ctx_override"
+                        stats["ctx_overrides_applied"] += 1
+                        if idx in st_oov:
+                            st_oov.remove(idx)
+                            stats["residual_oov"] = max(0, stats["residual_oov"] - 1)
+                            stats["pointed_layers_1_3"] += 1
+            st["oov_indices"] = sorted(st_oov)
 
     return shard_state, stats
 
@@ -1959,12 +2331,19 @@ def apply_post_merge_overlay_to_doc(
     doc: dict[str, Any],
     sqlite_cur: sqlite3.Cursor | None,
     ctx_overrides: dict[str, str] | None = None,
+    *,
+    shingle_index: dict[tuple[str, ...], list[tuple[str, list[str]]]] | None = None,
+    provenance_out: dict[str, Any] | None = None,
 ) -> bool:
-    """Apply Sefaria citation overlay, collocation guardrails, and contextual overrides onto an already-vocalized Maamar shard."""
+    """Apply Sefaria citation overlay, shingle overlay, repeat propagation, collocation guardrails, and overrides."""
     if ctx_overrides is None:
         ctx_overrides = load_contextual_overrides()
     mid = doc.get("maamar_id", "")
     changed = False
+    if shingle_index is None and sqlite_cur is not None:
+        shingle_index = build_tanach_shingle_index(sqlite_cur)
+
+    seg_records: list[dict[str, Any]] = []
     for seg in doc.get("segments", []):
         raw = seg.get("source_raw", "")
         old_nk = seg.get("source_nikud", "")
@@ -1974,14 +2353,57 @@ def apply_post_merge_overlay_to_doc(
             continue
         choices = list(nk_spans)
         tags = ["skip" if na.should_skip_token_nikud(t[2]) else "existing" for t in tok_spans]
-        all_opts = [[] for _ in tok_spans]
+        all_opts: list[list[str]] = [[] for _ in tok_spans]
         if sqlite_cur is not None:
-            overlay_sefaria_citations(doc, seg, tok_spans, sqlite_cur, choices, tags)
+            overlay_sefaria_citations(
+                doc,
+                seg,
+                tok_spans,
+                sqlite_cur,
+                choices,
+                tags,
+                all_opts=all_opts,
+                provenance_out=provenance_out,
+            )
+            if shingle_index:
+                overlay_uncited_shingles(
+                    tok_spans,
+                    shingle_index,
+                    choices,
+                    tags,
+                    all_opts=all_opts,
+                    provenance_out=provenance_out,
+                    prov_prefix=f"{mid}:{seg.get('seg_index')}",
+                )
+        seg_records.append(
+            {
+                "seg": seg,
+                "seg_index": int(seg.get("seg_index") or 0),
+                "raw": raw,
+                "old_nk": old_nk,
+                "tok_spans": tok_spans,
+                "raw_words": [t[2] for t in tok_spans],
+                "choices": choices,
+                "layer_tags": tags,
+            }
+        )
+
+    if seg_records:
+        propagate_canonical_vocalization_in_maamar(seg_records, mid=mid, provenance_out=provenance_out)
+
+    for rec in seg_records:
+        seg = rec["seg"]
+        raw = rec["raw"]
+        old_nk = rec["old_nk"]
+        tok_spans = rec["tok_spans"]
+        choices = rec["choices"]
+        tags = rec["layer_tags"]
+        all_opts = [[] for _ in tok_spans]
         apply_collocation_guardrails([t[2] for t in tok_spans], all_opts, choices, tags)
         if ctx_overrides and mid:
             s_idx = seg.get("seg_index")
             for idx, (_, _, rtok) in enumerate(tok_spans):
-                if tags[idx] in ("skip", "sefaria_overlay"):
+                if tags[idx] in ("skip", "sefaria_overlay", "shingle_overlay", "canonical_repeat_overlay"):
                     continue
                 ckey = f"{mid}:{s_idx}:{idx}:{na.strip_nikud(rtok)}"
                 if ckey in ctx_overrides:
@@ -1997,17 +2419,27 @@ def apply_post_merge_overlay_to_doc(
 
 
 def cmd_overlay_only() -> int:
-    """Re-run Sefaria citation overlay + collocations onto existing shards without regenerating Layer 4."""
+    """Re-run Sefaria citation overlay + shingle overlay + collocations onto existing shards."""
     updated = 0
     shards = sorted(SHARDS_DIR.rglob("*.json"))
     ctx_overrides = load_contextual_overrides()
+    provenance_out: dict[str, Any] = {}
     with open_sqlite(SQLITE_PATH, readonly=True) as conn:
         cur = conn.cursor()
+        shingle_index = build_tanach_shingle_index(cur)
         for sp in shards:
             doc = json.loads(sp.read_text(encoding="utf-8"))
-            if apply_post_merge_overlay_to_doc(doc, cur, ctx_overrides=ctx_overrides):
+            if apply_post_merge_overlay_to_doc(
+                doc,
+                cur,
+                ctx_overrides=ctx_overrides,
+                shingle_index=shingle_index,
+                provenance_out=provenance_out,
+            ):
                 atomic_write_json(sp, doc)
                 updated += 1
+    if provenance_out:
+        atomic_write_json(PROVENANCE_PATH, {"schema_version": "1.0.0", "entries": provenance_out}, indent=None)
     print(f"Overlay-only complete: {updated}/{len(shards)} shards updated.")
     return 0
 

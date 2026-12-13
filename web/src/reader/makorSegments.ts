@@ -331,10 +331,11 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
       replaceAtStart.set(pos, { end: pos + repLen, text: ed.text });
     } else {
       const txt = ed.text || "";
-      const prevChar = pos > 0 ? (raw[pos - 1] ?? "") : "";
-      const isOpening = pos === rStart || /[\s,;:(]/.test(prevChar);
-      const isQuoteChar = /^[”’“‘׳]+$/.test(txt);
-      const targetMap = !isOpening && isQuoteChar ? closeInsertsMap : afterSupInsertsMap;
+      // Classify opening (”/’) vs closing (“/‘/׳) quotes strictly by glyph identity
+      // rather than prevChar whitespace heuristics so opening quotes after letters
+      // or punctuation are never misrouted into closeInsertsMap.
+      const isClosingQuote = /^[“‘׳]+$/.test(txt);
+      const targetMap = isClosingQuote ? closeInsertsMap : afterSupInsertsMap;
       let list = targetMap.get(pos);
       if (!list) {
         list = [];
