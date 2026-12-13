@@ -22,12 +22,19 @@ Expected `Args` keys:
   strip_prefix    Optional: explicit input filename prefix to strip before `_<suffix>`
   workspace       Optional: "inherit" (default), "share", or "branch"
   worker_timeout_s Optional: per-worker wall-clock cap in seconds (default 420; <=0 disables)
+  run_dir         Optional: run directory where `red_flag_pause.json` is written on mid-wave pause
+  fail_pause_threshold Optional: chunk failure count threshold to pause wave (default 2; <=0 disables)
+  verify_output_exists Optional: verify `ok` workers wrote valid non-empty JSON on disk (default False)
 """
 
 from __future__ import annotations
 
 import asyncio
 import json
+import os
+import re
+from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -37,6 +44,7 @@ RESULT_SCHEMA: dict[str, Any] = {
         "out_file": {"type": "string"},
         "items": {"type": "integer"},
         "status": {"type": "string"},
+        "error": {"type": "string"},
     },
     "required": ["out_file", "status"],
 }
@@ -70,6 +78,111 @@ def chunk_list(items: list[Any], chunk_size: int) -> list[list[Any]]:
     return [items[i : i + step] for i in range(0, len(items), step)]
 
 
+_WAVE_ID_RE = re.compile(r"\b(?:batch[^\s:,]*|[a-z]+-\d{4}-\d{2}|(?:pb|tb|srb)-\d+|typo-\d+|rt_\d+)\b")
+_WAVE_NUM_RE = re.compile(r"\b\d+\b")
+
+
+def _normalize_worker_error(msg: str) -> str:
+    txt = " ".join((msg or "").split())
+    if not txt:
+        return "unknown_worker_error"
+    txt = _WAVE_ID_RE.sub("<ID>", txt)
+    txt = _WAVE_NUM_RE.sub("<N>", txt)
+    return txt[:180]
+
+
+def _detect_wave_red_flags(
+    chunk_results: list[dict[str, Any]],
+    all_results: list[dict[str, Any]],
+    fail_pause_threshold: int,
+) -> list[dict[str, Any]]:
+    flags: list[dict[str, Any]] = []
+    explicit_rf = [r for r in chunk_results if r.get("status") == "red_flag"]
+    if explicit_rf:
+        flags.append(
+            {
+                "kind": "worker_reported_red_flag",
+                "count": len(explicit_rf),
+                "examples": [f"{r.get('out_file')}: {r.get('error') or 'red_flag'}" for r in explicit_rf[:5]],
+                "message": f"{len(explicit_rf)} worker(s) explicitly reported a systemic red_flag",
+            }
+        )
+
+    if fail_pause_threshold > 0:
+        chunk_failures = [r for r in chunk_results if r.get("status") not in ("ok", "red_flag")]
+        if len(chunk_failures) >= fail_pause_threshold:
+            flags.append(
+                {
+                    "kind": "chunk_failure_cluster",
+                    "count": len(chunk_failures),
+                    "threshold": fail_pause_threshold,
+                    "examples": [
+                        f"{r.get('out_file')}: [{r.get('status')}] {r.get('error') or ''}".strip()
+                        for r in chunk_failures[:5]
+                    ],
+                    "message": (
+                        f"{len(chunk_failures)} worker failure(s) in a single chunk (threshold={fail_pause_threshold})"
+                    ),
+                }
+            )
+
+        sig_threshold = max(3, fail_pause_threshold)
+        sig_counts: Counter[str] = Counter()
+        sig_examples: dict[str, list[str]] = {}
+        for r in all_results:
+            st = str(r.get("status") or "")
+            if st == "ok":
+                continue
+            sig = f"{st}:{_normalize_worker_error(str(r.get('error') or st))}"
+            sig_counts[sig] += 1
+            bucket = sig_examples.setdefault(sig, [])
+            if len(bucket) < 5:
+                bucket.append(f"{r.get('out_file')}: {r.get('error') or st}")
+        for sig, cnt in sorted(sig_counts.items()):
+            if cnt >= sig_threshold:
+                flags.append(
+                    {
+                        "kind": "cumulative_similar_worker_errors",
+                        "signature": sig,
+                        "count": cnt,
+                        "examples": sig_examples[sig],
+                        "message": f"{cnt} cumulative similar worker failure(s) matching '{sig}'",
+                    }
+                )
+    return flags
+
+
+def _write_wave_pause_report(
+    run_dir: Path,
+    stage: str,
+    flags: list[dict[str, Any]],
+    remaining_batches: list[str],
+    completed_chunks: int,
+    total_chunks: int,
+) -> Path:
+    run_dir.mkdir(parents=True, exist_ok=True)
+    report_path = run_dir / "red_flag_pause.json"
+    tmp_path = run_dir / f".red_flag_pause.{os.getpid()}.tmp"
+    payload = {
+        "stage": stage,
+        "triggered": True,
+        "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "flags": flags,
+        "remaining_batches": remaining_batches,
+        "completed_chunks": completed_chunks,
+        "total_chunks": total_chunks,
+        "recommended_actions": [
+            "1. PAUSE: Do not launch the remaining batch chunks.",
+            "2. INVESTIGATE: Inspect red_flag_pause.json and the failing batch inputs/outputs.",
+            "3. FIX ROOT CAUSE: Repair the systemic script, prompt, or input issue.",
+            "4. RERUN: Re-run the stage after fixing the root cause.",
+        ],
+    }
+    tmp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp_path, report_path)
+    return report_path
+
+
 async def _execute_wave() -> None:
     cfg = dict(args or {})
     stage = str(cfg.get("stage") or "batch_wave")
@@ -87,6 +200,10 @@ async def _execute_wave() -> None:
     workspace = str(cfg.get("workspace") or "inherit")
     raw_timeout = cfg.get("worker_timeout_s")
     worker_timeout_s = 420.0 if raw_timeout in (None, "") else float(raw_timeout)
+    run_dir = Path(str(cfg["run_dir"])) if cfg.get("run_dir") else None
+    raw_fail_thresh = cfg.get("fail_pause_threshold")
+    fail_pause_threshold = 2 if raw_fail_thresh in (None, "") else int(raw_fail_thresh)
+    verify_output_exists = bool(cfg.get("verify_output_exists", False))
 
     if not batches_dir.exists():
         raise FileNotFoundError(f"batches_dir not found: {batches_dir}")
@@ -113,7 +230,19 @@ async def _execute_wave() -> None:
     )
     if not pending:
         print(
-            json.dumps({"stage": stage, "total": len(batch_files), "skipped": skipped, "completed": 0, "results": []})
+            json.dumps(
+                {
+                    "stage": stage,
+                    "total": len(batch_files),
+                    "skipped": skipped,
+                    "completed": 0,
+                    "completed_chunks": 0,
+                    "total_chunks": 0,
+                    "paused_for_red_flags": False,
+                    "red_flags": [],
+                    "results": [],
+                }
+            )
         )
         return
 
@@ -129,6 +258,10 @@ async def _execute_wave() -> None:
             "\n\nANTI-HANG RULE: Never invoke interactive pagers (always `git --no-pager`); "
             "pass `WaitMsBeforeAsync=10000` and `NotificationTimeoutSeconds=60` on shell commands; "
             "never spawn nested subagents or leave background tasks running.\n"
+            "RED-FLAG RULE: If `<IN_FILE>` contains systematic/repeated structural errors across multiple items, "
+            "do NOT invent placeholder outputs; instead call `finish` with "
+            f'`{{"out_file": "{opath_posix}", "items": 0, "status": "red_flag", '
+            '"error": "<brief root-cause summary>"}}`.\n'
             f"When `{opath_posix}` is written and verified, call `finish` with "
             f'`{{"out_file": "{opath_posix}", "items": <count>, "status": "ok"}}`.'
         )
@@ -153,8 +286,53 @@ async def _execute_wave() -> None:
             return {"out_file": opath_posix, "status": "error", "error": err_msg}
 
     chunks = chunk_list(pending, chunk_size)
-    chunk_results = await pipeline(chunks, lambda chunk: parallel(chunk, _run_one))
-    flat_results = [row for chunk in chunk_results for row in chunk]
+    flat_results: list[dict[str, Any]] = []
+    for chunk_idx, chunk in enumerate(chunks, 1):
+        res_chunk = await parallel(chunk, _run_one)
+        if verify_output_exists:
+            for row in res_chunk:
+                if row.get("status") == "ok":
+                    out_p = Path(str(row.get("out_file") or ""))
+                    valid_file = False
+                    if out_p.exists() and out_p.stat().st_size > 2:
+                        try:
+                            json.loads(out_p.read_text(encoding="utf-8"))
+                            valid_file = True
+                        except (OSError, ValueError):
+                            valid_file = False
+                    if not valid_file:
+                        row["status"] = "missing_output"
+                        row["error"] = "Worker reported ok but output file is missing or invalid JSON"
+
+        flat_results.extend(res_chunk)
+        flags = _detect_wave_red_flags(res_chunk, flat_results, fail_pause_threshold)
+        if flags:
+            remaining_batches = [bpath.as_posix() for rem_chunk in chunks[chunk_idx:] for _, bpath, _ in rem_chunk]
+            if run_dir is not None:
+                _write_wave_pause_report(run_dir, stage, flags, remaining_batches, chunk_idx, len(chunks))
+            log(
+                f"[{stage}] RED FLAG PAUSE after chunk {chunk_idx}/{len(chunks)}: "
+                f"{flags[0]['message']} ({len(remaining_batches)} remaining batch(es) halted)."
+            )
+            print(
+                json.dumps(
+                    {
+                        "stage": stage,
+                        "total": len(batch_files),
+                        "skipped": skipped,
+                        "completed": len(flat_results),
+                        "completed_chunks": chunk_idx,
+                        "total_chunks": len(chunks),
+                        "paused_for_red_flags": True,
+                        "red_flags": flags,
+                        "remaining_batches": remaining_batches,
+                        "results": flat_results,
+                    },
+                    ensure_ascii=False,
+                )
+            )
+            return
+
     log(f"[{stage}] Completed {len(flat_results)}/{len(pending)} pending batch(es).")
     print(
         json.dumps(
@@ -163,6 +341,10 @@ async def _execute_wave() -> None:
                 "total": len(batch_files),
                 "skipped": skipped,
                 "completed": len(flat_results),
+                "completed_chunks": len(chunks),
+                "total_chunks": len(chunks),
+                "paused_for_red_flags": False,
+                "red_flags": [],
                 "results": flat_results,
             },
             ensure_ascii=False,

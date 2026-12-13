@@ -160,6 +160,9 @@ Every topic document follows a uniform two-tier structure:
 - **[47 — Two-Tier Reference Obligation Ledger, Cross-Layer Editorial Sync, Shingle Vocalization & Self-Tuning Citation Actions](./47-obligation-ledger-editorial-sync-and-vocalization-layers.md)**  
   Resolves the `8` reported mistake classes from `miketz-5671-01` (`תקה"ז`, `וַיָּרוֹנּוּ מִטּוֹב לֵב`, `ביע"ד`/`יש"מ`, `בתי גואי ובתי בראי`, severed `שֶׁאָמְרוּ / ”יָפָה שָׁעָה`, `אַךְ“`, `”הַגּוּף`, and `Berakhot 17a:12` `בראשיהם` span hole) and establishes four systemic prevention layers: `smlib.editorial_sync` + `makorSegments.ts` glyph classification + `close_citation_spans` + `SEVERE_ACTION_FLAGS` status lattice (`P0`), `smlib.obligation_ledger` + RT-aware `authority_cue_scanner` + `--require-obligations-discharged` (`P1`), Vayigash Nakdan cache hydration + `skeleton_vav_yod` Tanach shingle overlay + intra-maamar repeat propagation + pausal-to-contextual guard (`P2`), and self-tuning Tier D/R/B `smlib.citation_actions` + `scripts/ingest_user_report.py` with `8/8` never-forget recall canaries (`P3`).
 
+- **[48 — Stop-the-Line Red-Flag Pause, Loop Circuit Breakers & Root-Cause Rerun Protocol](./48-red-flag-pause-circuit-breaker-and-root-cause-rerun.md)**  
+  Adds `scripts/smlib/red_flags.py` (`normalize_error_signature`, `evaluate_stage_red_flags`, `CircuitBreaker`, `EXIT_RED_FLAG_PAUSE = 4`, `red_flag_pause.json`), wires early circuit breakers into `ingest_range.py`, adds chunk-level mid-wave halting into `run_batch_wave.py` (`paused_for_red_flags`, `fail_pause_threshold`, worker `status: "red_flag"`), integrates systemic red-flag gating across all `13` stages in `verify_stage_outputs.py` (preserving exit `2` for isolated `1–2` item retries and `3` for Canary hard failures), and codifies the Pause -> Investigate -> Fix -> Rerun workflow across `AGENTS.md` and `.agents/skills/` (`tests/python/test_red_flag_pause.py`).
+
 ---
 
 ## How to Maintain This Directory

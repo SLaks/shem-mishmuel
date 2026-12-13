@@ -14,6 +14,14 @@ All corpus shards use `schema_version: "2.0.0"` under the Option C editorial mod
 3. **3-Turn Worker Budget & Pre-Built Self-Validator**: Always copy the exact prompt + 1-item golden example from [subagent-prompts.md](./references/subagent-prompts.md) (including *"Do NOT read any files in `scripts/`, `schema/`, `data/`, or `local_db/` other than your assigned `<IN_FILE>`"*). Every batch worker runs `uv run python scripts/validate_batch.py --kind <kind> --in <in> --out <out>` in one command instead of writing inline PowerShell checks.
 4. **Zero Verdict Re-Typing (Option A Default)**: Grant `blind-mashgiach` write access scoped by instruction to its assigned `verdicts_*.json` / `pbverdict_*.json` file and require a 1-line `send_message` confirmation (`"Wrote <file> (<N> items)"`) + `"Done."`. Epistemic isolation is enforced by fresh stateless context, `>= 12%` shuffled Canary Decoys, and reading ONLY `<IN_FILE>`. (Option B read-only fallback: emit JSON once inside `send_message` and extract via `scripts/collect_blind_verdicts.py`.)
 5. **Virtual Environment (`uv`)**: ALWAYS run every pipeline, ML, NLP, OCR, and verification Python command (`detect_typos.py`, `semantic_embeddings.py`, `build_external_cocitations.py`, `ocr_scan_witness.py`, `validate_batch.py`, `validate_data.py`, `verify_stage_outputs.py`, `verify_docs.py`) inside the `uv`-managed `.venv` via `uv run python ...` — NEVER fall back to bare system `python`. `.venv` includes all repository dependencies (`numpy`, CPU `torch`, `transformers`, `sentence-transformers`, `huggingface-hub`, `pillow`, `pypdf`) via `pyproject.toml` / `uv.lock` (run `uv sync --locked` if `.venv` is missing or out of sync; if a new dependency is needed, add it to `pyproject.toml` and run `uv sync`).
+6. **Stop-the-Line Red-Flag Pause Protocol (Mandatory)**: Whenever multiple similar errors or other import red flags appear, **ALWAYS pause, investigate, fix the root cause so it cannot recur, and then rerun that task** — never blindly retry failing batches or proceed downstream:
+   - **Automatic Circuit Breakers & Gate Exit Codes**:
+     - `0`: Stage passed cleanly (clears any stale `<run_dir>/red_flag_pause.json`).
+     - `2`: Isolated `1–2` missing/invalid item(s) — process the emitted `retry_*` batch and re-verify.
+     - `3`: Canary Decoy gate failed — treat as a critical red flag (`red_flag_pause.json` is written alongside exit `3`); audit blind prompts/items, fix, and rerun.
+     - `4` (`EXIT_RED_FLAG_PAUSE`): Systemic red-flag pause (`>= 3` similar normalized error signatures or skips, `>= 20%` failure rate on `>= 3` items, `>= 85%` blind rejection rate on `>= 10` items, `0` accepted on `>= 5` items, any non-zero Canary decoy false-accept, or `ingest_range.py` circuit breaker after `3` consecutive/similar Nakdan or co-citation errors).
+   - **Mid-Wave Pause (`run_batch_wave.py`)**: Pass `run_dir` in `Args` so `run_batch_wave.py` halts after any chunk with `>= 2` worker failures (`fail_pause_threshold`, or `>= 3` cumulative similar errors, or any worker returning `status: "red_flag"`), leaving `remaining_batches` unexecuted and writing `<run_dir>/red_flag_pause.json` with `"paused_for_red_flags": true`.
+   - **Mandatory 4-Step Recovery**: (1) **Pause** immediately when exit `3`/`4`, `paused_for_red_flags: true`, or repeated identical errors appear; (2) **Investigate** `<run_dir>/red_flag_pause.json`, `local_db/logs/INVESTIGATION_SUMMARY.md`, and sample failing inputs/outputs; (3) **Fix** the underlying code, prompt, registry, or cache bug (and add a regression test); (4) **Rerun** the paused task cleanly until exit `0`. Reserve `--ack-red-flags` strictly for verified false alarms after full investigation (never use it to bypass an unfixed error).
 
 ### Model Tiering & Wave Sizing Reference
 
@@ -48,7 +56,7 @@ uv run python .agents/skills/shem-mishmuel-pipeline/scripts/ingest_range.py --pl
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage ingest --run-dir local_db/runs/<run_id>
 uv run python scripts/repair_rashei_tevos.py --audit --run-dir local_db/runs/<run_id>
 ```
-If `verify_stage_outputs.py` returns exit code 2, inspect `retry_ingest.json` and retry until exit code is 0. **`repair_rashei_tevos.py --audit --run-dir` is a blocking pre-split gate (`exit 0`, `Unknown G2 == 0`)**: add any new parsha acronyms (`scripts/rashei_tevos_resolver.py` + `tests/python/test_nikud_and_rt.py`) before proceeding to Step 2B/Step 3 so assembly/validation never fails at Step 7.
+If `verify_stage_outputs.py` returns exit code `2` (isolated `1–2` failures), inspect `retry_ingest.json` and retry until exit code is `0`. If `ingest_range.py` or `verify_stage_outputs.py` returns exit code `4` (`EXIT_RED_FLAG_PAUSE`) and writes `<run_dir>/red_flag_pause.json`, **pause immediately**, investigate the grouped error cluster/circuit-breaker cause, fix the root cause (e.g., Nakdan hint/API/cache issue), and rerun the task until exit `0`. **`repair_rashei_tevos.py --audit --run-dir` is a blocking pre-split gate (`exit 0`, `Unknown G2 == 0`)**: add any new parsha acronyms (`scripts/rashei_tevos_resolver.py` + `tests/python/test_nikud_and_rt.py`) before proceeding to Step 2B/Step 3 so assembly/validation never fails at Step 7.
 
 ### Step 2B: Multi-Maamar Chapter Splitting (`maamar_splitter.py`)
 Sefaria chapters often bundle multiple distinct discourses under a single year header. Split multi-segment chapters cleanly into individual maamarim:
@@ -87,7 +95,7 @@ Use the prompt templates in [subagent-prompts.md](./references/subagent-prompts.
 ```powershell
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage author --run-dir local_db/runs/<run_id>
 ```
-If exit code is 2, process `retry_author_batches/retry_batch_*.json` (`retry_batch_full_*.json` on `inherit`, `retry_batch_delta_*.json` on `flash`) until exit 0.
+If exit code is `2` (isolated failures), process `retry_author_batches/retry_batch_*.json` (`retry_batch_full_*.json` on `inherit`, `retry_batch_delta_*.json` on `flash`) until exit `0`. If `run_batch_wave.py` reports `paused_for_red_flags: true` or `verify_stage_outputs.py` returns exit code `4` (`red_flag_pause.json`), **pause immediately**, investigate the repeated error pattern, fix the systemic prompt/packet/validator bug, and rerun the stage.
 
 ### Step 5: Stateless Core Citation Blind Verification (`blind-mashgiach`)
 ```powershell

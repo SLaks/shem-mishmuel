@@ -30,6 +30,7 @@ All pipeline and maintenance scripts under `scripts/` and `.agents/skills/shem-m
 
 3. **Optimize-Safe (`python -O`) Verification Gates & Strict Validation**
    - **Never use raw `assert` in production scripts**: `python -O` strips all `assert` statements (enforced by Ruff `S101` and AST guard tests). Always call `smlib.blind.gate(...)` or `smlib.blind.enforce_canary_gate(..., min_decoys=...)`, which log to `pipeline_issues.jsonl` and raise `GateError`.
+   - **Pause & Surface Systemic Red Flags (`smlib.red_flags`)**: Long-running import/processing loops and stage gates must use `CircuitBreaker` and `evaluate_stage_red_flags` (`EXIT_RED_FLAG_PAUSE = 4`, writing `<run_dir>/red_flag_pause.json`) so repeated similar errors or high failure/rejection rates halt execution immediately for root-cause repair instead of churning through broken batches.
    - **Fail loudly in schema validators**: Keep `validate_data.py`'s strict JSON Schema checks (`jsonschema` + `validate_against_schema` checks, `NODE_CATALOG` parity with `schema/toc.schema.json`, and `validate_graph_integrity` year parity across all `5` Beit Midrash Graph layers).
 
 4. **CLI Hygiene, Run-Dir Auto-Scoping, Option-C/Standalone Parity & Legacy Quarantine**

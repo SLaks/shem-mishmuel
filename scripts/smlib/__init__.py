@@ -18,6 +18,7 @@ Modules:
 - `smlib.logging_utils`     Module loggers, `pipeline_issues.jsonl` recording, skip counters.
 - `smlib.net`               Resilient HTTP client (pooled `httpx` / `urllib`, backoff, jitter, Retry-After, per-host limiter).
 - `smlib.obligation_ledger` Two-tier Reference Obligation Ledger, locator resolution & ratchet checks.
+- `smlib.red_flags`         Stop-the-Line red-flag clustering, circuit breakers, and pause reporting.
 - `smlib.sefaria_client`    Sefaria v1 texts client with cache envelopes and title-mismatch guard.
 - `smlib.catalog`           Canonical 68-node catalog, stream/book metadata, sort keys, and enums.
 - `smlib.batching`          UTF-8 byte-capped batch packing, tail-merging, and run-seed derivation.
@@ -51,6 +52,7 @@ __all__ = [
     "logging_utils",
     "net",
     "obligation_ledger",
+    "red_flags",
     "sefaria_client",
     "topic_matcher",
     "watchdog",

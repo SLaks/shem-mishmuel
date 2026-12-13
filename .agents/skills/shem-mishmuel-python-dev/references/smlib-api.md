@@ -183,6 +183,14 @@ Hang-detection heartbeats, slow-item warnings, and hard stage/item deadlines:
 - `WatchdogTimeoutError(RuntimeError)` with `.stage`, `.item_id`, `.elapsed_s`.
 - `ProgressWatchdog(stage, total=None, *, heartbeat_s=15.0, warn_item_s=15.0, max_item_s=None, max_stage_s=None, logger=None)`: tracks stage start and per-item timing (`start_item`, `finish_item`, `tick`, `check_stage_deadline`) with non-TTY heartbeat flushes.
 
+## `smlib.red_flags`
+Stop-the-Line red-flag clustering, thread-safe loop circuit breakers, and pause reporting:
+- `EXIT_RED_FLAG_PAUSE` (`4`), `RedFlagPauseError(RuntimeError)`, `RedFlagThresholds`, `DEFAULT_RED_FLAG_THRESHOLDS`, `RedFlagReport`.
+- `normalize_error_signature(raw_msg)`: strips maamar/blind/batch IDs, long quoted payloads, hex hashes, and numeric literals so similar failures cluster together.
+- `evaluate_stage_red_flags(stage, *, errors=(), total_items=None, accepted_count=None, rejected_count=None, canary_false_accepts=0, canary_total=0, skip_summary=None, watchdog_summary=None, extra_flags=(), thresholds=DEFAULT_RED_FLAG_THRESHOLDS) -> RedFlagReport`.
+- `CircuitBreaker(thresholds=...)`: thread-safe `.record_success()`, `.record_error(reason, *, item_id="", detail="")`, `.triggered`, `.tripped_flag`, `.to_report(stage, *, total_items=None)`.
+- `write_red_flag_pause_report(report, *, run_dir=None, log_path=None, log_issue=True)`, `clear_red_flag_pause_report(run_dir)`, `format_red_flag_banner(report, *, report_path=None)`.
+
 ## `smlib.editorial_sync`
 
 - `compute_quote_core(raw_full, cs, ce, canonical_excerpt_he="", *, tokens=None, suppress_proclitic_opening_quotes=False)`: computes whole-token `[q_cs, q_ce]` quote boundaries via Smith-Waterman alignment with conjunction/meta-tail trimming and zero mid-word slicing (D1: places `”` before proclitic `ש-` by default).

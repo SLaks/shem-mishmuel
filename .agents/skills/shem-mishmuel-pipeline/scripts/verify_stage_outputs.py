@@ -25,6 +25,7 @@ import os
 import re
 import sys
 from collections import Counter
+from collections.abc import Mapping, Sequence
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -48,6 +49,13 @@ from smlib.catalog import STREAM_LABELS_HE, VALID_RELS, VALID_ROLES  # noqa: E40
 from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
 from smlib.io import atomic_write_json, atomic_write_text, file_lock, open_sqlite, safe_slug  # noqa: E402
 from smlib.obligation_ledger import verify_obligations_discharged  # noqa: E402
+from smlib.red_flags import (  # noqa: E402
+    EXIT_RED_FLAG_PAUSE,
+    clear_red_flag_pause_report,
+    evaluate_stage_red_flags,
+    format_red_flag_banner,
+    write_red_flag_pause_report,
+)
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 NAKDAN_DIR = RAW_DIR / "nakdan"
@@ -136,7 +144,7 @@ def write_summary_markdown() -> None:
     lines = [
         "# Pipeline Failure & Investigation Log Summary",
         "",
-        f"Total unique logged items: `{len(entries)}` (`retry_required`: `{by_sev.get('retry_required', 0)}`, `investigate`: `{by_sev.get('investigate', 0)}`, `info`: `{by_sev.get('info', 0)}`)",
+        f"Total unique logged items: `{len(entries)}` (`red_flag_pause`: `{by_sev.get('red_flag_pause', 0)}`, `retry_required`: `{by_sev.get('retry_required', 0)}`, `investigate`: `{by_sev.get('investigate', 0)}`, `info`: `{by_sev.get('info', 0)}`)",
         "",
         "## Counts by Issue Category",
         "",
@@ -144,6 +152,7 @@ def write_summary_markdown() -> None:
         "| :--- | ---: | :--- |",
     ]
     descriptions = {
+        "red_flag_pause": "Stop-the-line pause triggered by systemic error cluster, high failure/rejection rate, or Canary decoy failure.",
         "missing_nakdan_or_unvocalized": "Segment returned zero/low nikud vowels from Dicta Nakdan and requires vocalization retry.",
         "missing_authored_maamar": "Authoring batch omitted an expected maamar_id.",
         "blank_or_invalid_authored_field": "Authoring output had a blank, too-short, fallback-copy, or misaligned field.",
@@ -192,10 +201,49 @@ def nikud_word_ratio(pointed_text: str) -> tuple[int, int, float]:
     return (vocalized_words, plain_words, vocalized_words / plain_words)
 
 
-def check_ingest_stage(run_dir: Path, log_issues: bool = True) -> int:
+def _finalize_stage_red_flags(
+    stage: str,
+    run_dir: Path | None,
+    *,
+    issues: Sequence[Mapping[str, Any]] = (),
+    errors: Sequence[str | Mapping[str, Any]] = (),
+    total_items: int | None = None,
+    accepted_count: int | None = None,
+    rejected_count: int | None = None,
+    canary_false_accepts: int = 0,
+    canary_total: int = 0,
+    extra_flags: Sequence[Mapping[str, Any]] = (),
+    log_issues: bool = True,
+    ack_red_flags: bool = False,
+    base_rc: int = 0,
+) -> int:
+    combined_errors: list[str | Mapping[str, Any]] = list(issues) + list(errors)
+    report = evaluate_stage_red_flags(
+        stage,
+        errors=combined_errors,
+        total_items=total_items,
+        accepted_count=accepted_count,
+        rejected_count=rejected_count,
+        canary_false_accepts=canary_false_accepts,
+        canary_total=canary_total,
+        extra_flags=extra_flags,
+    )
+    if report.triggered and not ack_red_flags:
+        report_path = write_red_flag_pause_report(report, run_dir=run_dir, log_issue=log_issues)
+        if log_issues:
+            write_summary_markdown()
+        print(format_red_flag_banner(report, report_path=report_path), flush=True)
+        return 3 if base_rc == 3 else EXIT_RED_FLAG_PAUSE
+    if not report.triggered and base_rc == 0:
+        clear_red_flag_pause_report(run_dir)
+    return base_rc
+
+
+def check_ingest_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
     plan = json.loads((run_dir / "range_plan.json").read_text(encoding="utf-8"))
     retry_items: list[dict[str, Any]] = []
     issues: list[dict[str, Any]] = []
+    total_checked = 0
 
     for tgt in plan["targets"]:
         sec_id = tgt["section_id"]
@@ -203,6 +251,7 @@ def check_ingest_stage(run_dir: Path, log_issues: bool = True) -> int:
         t_file = RAW_DIR / f"shem_mishmuel_{sec_slug}_text.json"
         l_file = RAW_DIR / f"shem_mishmuel_{sec_slug}_links.json"
         if not t_file.exists() or not l_file.exists():
+            total_checked += 1
             retry_items.append(
                 {
                     "section_id": sec_id,
@@ -237,6 +286,7 @@ def check_ingest_stage(run_dir: Path, log_issues: bool = True) -> int:
             elif sec_nk and ch_num <= len(sec_nk):
                 nk_segs = sec_nk[ch_num - 1]
             else:
+                total_checked += 1
                 retry_items.append({"section_id": sec_id, "chapter": ch_num, "reason": "missing_nakdan_chapter"})
                 issues.append(
                     {
@@ -251,6 +301,7 @@ def check_ingest_stage(run_dir: Path, log_issues: bool = True) -> int:
 
             expected_segs = len(he_chs[ch_num - 1]) if 1 <= ch_num <= len(he_chs) else 0
             if expected_segs > 0 and len(nk_segs) != expected_segs:
+                total_checked += 1
                 retry_items.append(
                     {
                         "section_id": sec_id,
@@ -269,6 +320,7 @@ def check_ingest_stage(run_dir: Path, log_issues: bool = True) -> int:
                 )
                 continue
 
+            total_checked += len(nk_segs)
             for s_idx, n_txt in enumerate(nk_segs, 1):
                 voc, tot, ratio = nikud_word_ratio(n_txt)
                 if tot >= 5 and (voc == 0 or ratio < 0.90):
@@ -297,10 +349,26 @@ def check_ingest_stage(run_dir: Path, log_issues: bool = True) -> int:
         retry_path = run_dir / "retry_ingest.json"
         atomic_write_json(retry_path, retry_items)
         print(f"INGEST CHECK FAILED: {len(retry_items)} item(s) need retry -> {retry_path}")
-        return 2
+        return _finalize_stage_red_flags(
+            "ingest",
+            run_dir,
+            issues=issues,
+            total_items=total_checked,
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=2,
+        )
 
     print("INGEST CHECK PASSED: All chapters & vocalizations present with zero unvocalized fallbacks.")
-    return 0
+    return _finalize_stage_red_flags(
+        "ingest",
+        run_dir,
+        issues=issues,
+        total_items=total_checked,
+        log_issues=log_issues,
+        ack_red_flags=ack_red_flags,
+        base_rc=0,
+    )
 
 
 def _is_valid_unpointed_he(text: Any, min_len: int = 4, max_len: int = 140) -> bool:
@@ -332,7 +400,7 @@ def _load_authored_map(directory: Path, primary_glob: str, retry_glob: str) -> d
     return out
 
 
-def check_author_stage(run_dir: Path, log_issues: bool = True) -> int:
+def check_author_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
     pkts = json.loads((run_dir / "deterministic_packets.json").read_text(encoding="utf-8"))
     authored_by_id = _load_authored_map(run_dir / "authored", "authored_*.json", "authored_retry_*.json")
 
@@ -581,13 +649,29 @@ def check_author_stage(run_dir: Path, log_issues: bool = True) -> int:
             print(
                 f"AUTHOR CHECK FAILED: {len(failed_lean_items)} maamar(im) require retry -> {retry_dir} ({b_idx} batch(es))."
             )
-        return 2
+        return _finalize_stage_red_flags(
+            "author",
+            run_dir,
+            issues=issues,
+            total_items=len(pkts),
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=2,
+        )
 
     print(f"AUTHOR CHECK PASSED: All {len(pkts)} maamar(im) complete with zero blank, missing, or hallucinated fields.")
-    return 0
+    return _finalize_stage_red_flags(
+        "author",
+        run_dir,
+        issues=issues,
+        total_items=len(pkts),
+        log_issues=log_issues,
+        ack_red_flags=ack_red_flags,
+        base_rc=0,
+    )
 
 
-def check_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
+def check_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
     key_doc = json.loads((run_dir / "blind_internal_key.json").read_text(encoding="utf-8"))
     internal_mapping: dict[str, dict[str, Any]] = key_doc["internal_mapping"]
 
@@ -605,6 +689,8 @@ def check_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
     retry_envelopes: dict[str, list[dict[str, Any]]] = {}
     issues: list[dict[str, Any]] = []
     missing_unmapped = 0
+    accepted_real_cnt = 0
+    rejected_real_cnt = 0
 
     for bid, meta in internal_mapping.items():
         v = verdicts_by_bid.get(bid)
@@ -648,6 +734,12 @@ def check_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
                 retry_envelopes.setdefault(sm_he, []).append(it_obj)
             else:
                 missing_unmapped += 1
+        elif not meta.get("is_canary") and v is not None:
+            verd_val = v.get("v") or v.get("verdict") or ""
+            if verd_val == "rejected":
+                rejected_real_cnt += 1
+            else:
+                accepted_real_cnt += 1
 
     if log_issues and issues:
         append_issues(issues)
@@ -665,7 +757,15 @@ def check_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
         )
         total_missing = sum(len(x["items"]) for x in envs) + missing_unmapped
         print(f"BLIND CHECK FAILED: {total_missing} blind item(s) missing/invalid -> {retry_dir} ({c_idx} chunk(s)).")
-        return 2
+        return _finalize_stage_red_flags(
+            "blind",
+            run_dir,
+            issues=issues,
+            total_items=len(internal_mapping),
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=2,
+        )
 
     canary_tot = sum(1 for meta in internal_mapping.values() if meta.get("is_canary"))
     real_tot = len(internal_mapping) - canary_tot
@@ -685,15 +785,39 @@ def check_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
         )
     except GateError as exc:
         print(f"BLIND GATE FAILED: {exc}")
-        return 3
+        return _finalize_stage_red_flags(
+            "blind",
+            run_dir,
+            issues=issues,
+            total_items=len(internal_mapping),
+            accepted_count=accepted_real_cnt,
+            rejected_count=rejected_real_cnt,
+            canary_false_accepts=canary_fa,
+            canary_total=canary_tot,
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=3,
+        )
 
     print(
         f"BLIND CHECK PASSED: All {len(internal_mapping)} blind verdict(s) present and well-formed (Canary FA: {canary_fa}/{canary_tot})."
     )
-    return 0
+    return _finalize_stage_red_flags(
+        "blind",
+        run_dir,
+        issues=issues,
+        total_items=len(internal_mapping),
+        accepted_count=accepted_real_cnt,
+        rejected_count=rejected_real_cnt,
+        canary_false_accepts=canary_fa,
+        canary_total=canary_tot,
+        log_issues=log_issues,
+        ack_red_flags=ack_red_flags,
+        base_rc=0,
+    )
 
 
-def check_vague_author_stage(run_dir: Path, log_issues: bool = True) -> int:
+def check_vague_author_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
     shortlist_path = run_dir / "vague_candidates_shortlist.json"
     if not shortlist_path.exists():
         print(
@@ -859,13 +983,29 @@ def check_vague_author_stage(run_dir: Path, log_issues: bool = True) -> int:
             b_idx += 1
             atomic_write_json(retry_dir / f"retry_vbatch_{b_idx:02d}.json", cur, indent=None)
         print(f"VAGUE-AUTHOR CHECK FAILED: {len(failed_items)} item(s) need retry -> {retry_dir} ({b_idx} batch(es)).")
-        return 2
+        return _finalize_stage_red_flags(
+            "vague-author",
+            run_dir,
+            issues=issues,
+            total_items=len(items),
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=2,
+        )
 
     print(f"VAGUE-AUTHOR CHECK PASSED: All {len(items)} vague-attribution item(s) authored and SQLite-grounded.")
-    return 0
+    return _finalize_stage_red_flags(
+        "vague-author",
+        run_dir,
+        issues=issues,
+        total_items=len(items),
+        log_issues=log_issues,
+        ack_red_flags=ack_red_flags,
+        base_rc=0,
+    )
 
 
-def check_vague_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
+def check_vague_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
     key_path = run_dir / "vague_blind_key.json"
     if not key_path.exists():
         print(
@@ -908,6 +1048,8 @@ def check_vague_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
     failed_items: list[dict[str, Any]] = []
     missing_unmapped = 0
     issues: list[dict[str, Any]] = []
+    accepted_real_cnt = 0
+    rejected_real_cnt = 0
     for bid, meta in sorted(blind_meta.items()):
         v = verdicts_by_bid.get(bid)
         reasons: list[str] = []
@@ -936,6 +1078,12 @@ def check_vague_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
                 failed_items.append(orig_by_bid[bid])
             else:
                 missing_unmapped += 1
+        elif not meta.get("is_canary") and v is not None:
+            verd = v.get("verdict") or v.get("v") or ""
+            if verd == "rejected":
+                rejected_real_cnt += 1
+            else:
+                accepted_real_cnt += 1
 
     if log_issues and issues:
         append_issues(issues)
@@ -947,7 +1095,15 @@ def check_vague_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
         )
         total_fail = len(failed_items) + missing_unmapped
         print(f"VAGUE-BLIND CHECK FAILED: {total_fail} verdict(s) missing/invalid -> {retry_dir} ({b_idx} batch(es)).")
-        return 2
+        return _finalize_stage_red_flags(
+            "vague-blind",
+            run_dir,
+            issues=issues,
+            total_items=len(blind_meta),
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=2,
+        )
 
     canary_tot = sum(1 for meta in blind_meta.values() if meta.get("is_canary"))
     real_tot = len(blind_meta) - canary_tot
@@ -967,15 +1123,39 @@ def check_vague_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
         )
     except GateError as exc:
         print(f"VAGUE-BLIND GATE FAILED: {exc}")
-        return 3
+        return _finalize_stage_red_flags(
+            "vague-blind",
+            run_dir,
+            issues=issues,
+            total_items=len(blind_meta),
+            accepted_count=accepted_real_cnt,
+            rejected_count=rejected_real_cnt,
+            canary_false_accepts=canary_fa,
+            canary_total=canary_tot,
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=3,
+        )
 
     print(
         f"VAGUE-BLIND CHECK PASSED: All {len(blind_meta)} vague blind verdict(s) present and well-formed (Canary FA: {canary_fa}/{canary_tot})."
     )
-    return 0
+    return _finalize_stage_red_flags(
+        "vague-blind",
+        run_dir,
+        issues=issues,
+        total_items=len(blind_meta),
+        accepted_count=accepted_real_cnt,
+        rejected_count=rejected_real_cnt,
+        canary_false_accepts=canary_fa,
+        canary_total=canary_tot,
+        log_issues=log_issues,
+        ack_red_flags=ack_red_flags,
+        base_rc=0,
+    )
 
 
-def check_selfref_author_stage(run_dir: Path, log_issues: bool = True) -> int:
+def check_selfref_author_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
     """Validate all Step 6E self-ref author selections (`selfref_authored/srauthored_*.json`)."""
     in_dir = run_dir / "selfref_author_batches"
     if not in_dir.is_dir():
@@ -1046,13 +1226,29 @@ def check_selfref_author_stage(run_dir: Path, log_issues: bool = True) -> int:
     if failed_items:
         n_rb = _pack_retry_batches(failed_items, retry_dir, "retry_srabatch", MAX_AUTHOR_RETRY_BYTES)
         print(f"SELFREF-AUTHOR CHECK FAILED: {len(failed_items)} item(s) need retry -> {retry_dir} ({n_rb} batch(es)).")
-        return 2
+        return _finalize_stage_red_flags(
+            "selfref-author",
+            run_dir,
+            issues=issues,
+            total_items=len(in_items),
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=2,
+        )
 
     print(f"SELFREF-AUTHOR CHECK PASSED: All {len(in_items)} self-ref selection(s) valid.")
-    return 0
+    return _finalize_stage_red_flags(
+        "selfref-author",
+        run_dir,
+        issues=issues,
+        total_items=len(in_items),
+        log_issues=log_issues,
+        ack_red_flags=ack_red_flags,
+        base_rc=0,
+    )
 
 
-def check_selfref_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
+def check_selfref_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
     """Validate Step 6E blind self-ref verdicts (`selfref_blind_verdicts/srbverdict_*.json`) and Canary < 3%."""
     key_path = run_dir / "selfref_blind_key.json"
     if not key_path.exists():
@@ -1097,6 +1293,8 @@ def check_selfref_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
     failed_items: list[dict[str, Any]] = []
     missing_unmapped = 0
     issues: list[dict[str, Any]] = []
+    accepted_real_cnt = 0
+    rejected_real_cnt = 0
     for bid, meta in sorted(blind_meta.items()):
         v = verdicts_by_bid.get(bid)
         reasons: list[str] = []
@@ -1124,6 +1322,12 @@ def check_selfref_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
                 failed_items.append(orig_by_bid[bid])
             else:
                 missing_unmapped += 1
+        elif not meta.get("is_canary") and v is not None:
+            verd = v.get("verdict") or v.get("v") or ""
+            if verd == "accepted":
+                accepted_real_cnt += 1
+            else:
+                rejected_real_cnt += 1
 
     if log_issues and issues:
         append_issues(issues)
@@ -1133,7 +1337,15 @@ def check_selfref_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
         n_rb = _pack_retry_batches(failed_items, retry_dir, "retry_srbbatch", MAX_BLIND_RETRY_BYTES, clean_dir=False)
         total_fail = len(failed_items) + missing_unmapped
         print(f"SELFREF-BLIND CHECK FAILED: {total_fail} verdict(s) missing/invalid -> {retry_dir} ({n_rb} batch(es)).")
-        return 2
+        return _finalize_stage_red_flags(
+            "selfref-blind",
+            run_dir,
+            issues=issues,
+            total_items=len(blind_meta),
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=2,
+        )
 
     canary_tot = sum(1 for meta in blind_meta.values() if meta.get("is_canary"))
     real_tot = len(blind_meta) - canary_tot
@@ -1153,13 +1365,37 @@ def check_selfref_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
         )
     except GateError as exc:
         print(f"SELFREF-BLIND GATE FAILED: {exc}")
-        return 3
+        return _finalize_stage_red_flags(
+            "selfref-blind",
+            run_dir,
+            issues=issues,
+            total_items=len(blind_meta),
+            accepted_count=accepted_real_cnt,
+            rejected_count=rejected_real_cnt,
+            canary_false_accepts=canary_fa,
+            canary_total=canary_tot,
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=3,
+        )
 
     print(
         f"SELFREF-BLIND CHECK PASSED: All {len(blind_meta)} self-ref blind verdict(s) valid "
         f"(Canary FA: {canary_fa}/{canary_tot})."
     )
-    return 0
+    return _finalize_stage_red_flags(
+        "selfref-blind",
+        run_dir,
+        issues=issues,
+        total_items=len(blind_meta),
+        accepted_count=accepted_real_cnt,
+        rejected_count=rejected_real_cnt,
+        canary_false_accepts=canary_fa,
+        canary_total=canary_tot,
+        log_issues=log_issues,
+        ack_red_flags=ack_red_flags,
+        base_rc=0,
+    )
 
 
 def scan_post_merge(
@@ -1169,6 +1405,7 @@ def scan_post_merge(
     require_selfref_pass: bool = False,
     require_obligations_discharged: bool = False,
     log_issues: bool = True,
+    ack_red_flags: bool = False,
 ) -> int:
     """
     Scans assembled `data/` shards and `data/audits/audits.json` to populate
@@ -1599,8 +1836,50 @@ def scan_post_merge(
                 f"POST-MERGE GATE FAILED: {ob_summary['tier1_undischarged_count']} Tier 1 undischarged "
                 f"reference obligation(s) in {run_dir}: {sample}"
             )
-            return 2
-    return 0
+            return _finalize_stage_red_flags(
+                "post-merge",
+                run_dir,
+                errors=[
+                    {
+                        "issue_type": "undischarged_tier1_obligation",
+                        "target_id": str(ob.get("maamar_id") or run_dir.name),
+                        "detail": f"Undischarged Tier 1 obligation: {ob.get('cue') or ob}",
+                    }
+                    for ob in ob_summary["tier1_undischarged"]
+                ],
+                log_issues=log_issues,
+                ack_red_flags=ack_red_flags,
+                base_rc=2,
+            )
+
+    _RED_FLAG_ISSUE_TYPES = {
+        "invalid_or_incomplete_display_ref",
+        "missing_or_invalid_step_he",
+        "low_nikud_segment",
+        "unexpanded_rashei_tevos",
+        "missing_dicta_cache",
+    }
+    scoped_red_flag_issues: list[dict[str, Any]] = []
+    for iss in issues:
+        if iss.get("issue_type") not in _RED_FLAG_ISSUE_TYPES:
+            continue
+        if run_mids is not None or run_secs is not None:
+            tgt_str = str(iss.get("target_id") or "")
+            tgt_mid = tgt_str.split(":", 1)[0].split(" ", 1)[0]
+            in_scope = (run_mids is not None and tgt_mid in run_mids) or (
+                run_secs is not None and any(tgt_mid.lower().startswith(f"{sec}-") for sec in run_secs)
+            )
+            if not in_scope and iss.get("issue_type") != "missing_dicta_cache":
+                continue
+        scoped_red_flag_issues.append(iss)
+    return _finalize_stage_red_flags(
+        "post-merge",
+        run_dir,
+        issues=scoped_red_flag_issues,
+        log_issues=log_issues,
+        ack_red_flags=ack_red_flags,
+        base_rc=0,
+    )
 
 
 def _pack_retry_batches(
@@ -1638,7 +1917,7 @@ def _pack_retry_batches(
     return len(batches)
 
 
-def check_parallel_author_stage(run_dir: Path, log_issues: bool = True) -> int:
+def check_parallel_author_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
     in_items: dict[str, dict[str, Any]] = {}
     in_dir = run_dir / "parallel_author_batches"
     if not in_dir.is_dir():
@@ -1701,9 +1980,25 @@ def check_parallel_author_stage(run_dir: Path, log_issues: bool = True) -> int:
     )
     if failed:
         print(f"PARALLEL-AUTHOR CHECK FAILED: {len(failed)} maamar(im) failed -> {n_rb} retry batch(es).")
-        return 2
+        return _finalize_stage_red_flags(
+            "parallel-author",
+            run_dir,
+            issues=issues,
+            total_items=len(in_items),
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=2,
+        )
     print(f"PARALLEL-AUTHOR CHECK PASSED: {len(in_items)} maamar(im) verified with zero hallucinations.")
-    return 0
+    return _finalize_stage_red_flags(
+        "parallel-author",
+        run_dir,
+        issues=issues,
+        total_items=len(in_items),
+        log_issues=log_issues,
+        ack_red_flags=ack_red_flags,
+        base_rc=0,
+    )
 
 
 def _iter_pbbatch_entries(batch_data: Any) -> list[tuple[str, str, dict[str, Any]]]:
@@ -1810,7 +2105,7 @@ def _eval_pb_canary_stats(
     return canary_fa, canary_tot, fa_rate
 
 
-def check_parallel_blind_s1_stage(run_dir: Path) -> int:
+def check_parallel_blind_s1_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
     internal_key: dict[str, dict[str, Any]] = json.loads(
         (run_dir / "blind_internal_key.json").read_text(encoding="utf-8")
     )
@@ -1829,14 +2124,28 @@ def check_parallel_blind_s1_stage(run_dir: Path) -> int:
     verdicts = _load_pb_verdict_files(s1_files)
 
     failed_entries: list[tuple[str, str, dict[str, Any]]] = []
+    issues: list[dict[str, Any]] = []
     missing_unmapped = 0
     for bid in internal_key:
         reasons = _validate_pb_verdict_row(verdicts.get(bid))
         if reasons:
+            issues.append(
+                {
+                    "stage": "parallel-blind-s1",
+                    "severity": "retry_required",
+                    "issue_type": "missing_or_invalid_parallel_blind",
+                    "target_id": bid,
+                    "detail": ", ".join(reasons),
+                }
+            )
             if bid in orig_items:
                 failed_entries.append(orig_items[bid])
             else:
                 missing_unmapped += 1
+
+    if log_issues and issues:
+        append_issues(issues)
+        write_summary_markdown()
 
     n_rb = _pack_grouped_pbbatch_retries(
         failed_entries, run_dir / "retry_parallel_blind_s1_batches", "retry_pbbatch_s1"
@@ -1845,22 +2154,18 @@ def check_parallel_blind_s1_stage(run_dir: Path) -> int:
         print(
             f"PARALLEL-BLIND-S1 CHECK FAILED: {len(failed_entries) + missing_unmapped} verdict(s) missing/invalid -> {n_rb} retry batch(es)."
         )
-        return 2
+        return _finalize_stage_red_flags(
+            "parallel-blind-s1",
+            run_dir,
+            issues=issues,
+            total_items=len(internal_key),
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=2,
+        )
 
     cnry_fa, cnry_tot, fa_rate = _eval_pb_canary_stats(internal_key, verdicts)
     real_s1 = len(internal_key) - cnry_tot
-    try:
-        enforce_canary_gate(
-            cnry_tot,
-            cnry_fa,
-            max_rate=0.03,
-            min_decoys=(1 if real_s1 > 0 else 0),
-            stage="parallel_blind_s1",
-        )
-    except GateError as exc:
-        print(f"PARALLEL-BLIND-S1 GATE FAILED: {exc}")
-        return 3
-
     auto_rej_real = 0
     s2_surv_real = 0
     for bid, meta in internal_key.items():
@@ -1872,15 +2177,51 @@ def check_parallel_blind_s1_stage(run_dir: Path) -> int:
         else:
             s2_surv_real += 1
 
+    try:
+        enforce_canary_gate(
+            cnry_tot,
+            cnry_fa,
+            max_rate=0.03,
+            min_decoys=(1 if real_s1 > 0 else 0),
+            stage="parallel_blind_s1",
+        )
+    except GateError as exc:
+        print(f"PARALLEL-BLIND-S1 GATE FAILED: {exc}")
+        return _finalize_stage_red_flags(
+            "parallel-blind-s1",
+            run_dir,
+            issues=issues,
+            total_items=len(internal_key),
+            accepted_count=s2_surv_real,
+            rejected_count=auto_rej_real,
+            canary_false_accepts=cnry_fa,
+            canary_total=cnry_tot,
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=3,
+        )
+
     print(
         f"PARALLEL-BLIND-S1 CHECK PASSED: {len(internal_key)} verdicts valid. "
         f"Canary FA: {cnry_fa}/{cnry_tot} ({fa_rate:.2%}). "
         f"Triage: {auto_rej_real} auto-rejected, {s2_surv_real} survivors for Stage 2."
     )
-    return 0
+    return _finalize_stage_red_flags(
+        "parallel-blind-s1",
+        run_dir,
+        issues=issues,
+        total_items=len(internal_key),
+        accepted_count=s2_surv_real,
+        rejected_count=auto_rej_real,
+        canary_false_accepts=cnry_fa,
+        canary_total=cnry_tot,
+        log_issues=log_issues,
+        ack_red_flags=ack_red_flags,
+        base_rc=0,
+    )
 
 
-def check_parallel_blind_stage(run_dir: Path) -> int:
+def check_parallel_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
     internal_key: dict[str, dict[str, Any]] = json.loads(
         (run_dir / "blind_internal_key.json").read_text(encoding="utf-8")
     )
@@ -1921,25 +2262,56 @@ def check_parallel_blind_stage(run_dir: Path) -> int:
         s2_verdicts = _load_pb_verdict_files(s2_files)
 
         failed_s2: list[tuple[str, str, dict[str, Any]]] = []
+        issues_s2: list[dict[str, Any]] = []
         missing_s2_unmapped = 0
         for bid in s2_key:
-            if _validate_pb_verdict_row(s2_verdicts.get(bid)):
+            s2_reasons = _validate_pb_verdict_row(s2_verdicts.get(bid))
+            if s2_reasons:
+                issues_s2.append(
+                    {
+                        "stage": "parallel-blind",
+                        "severity": "retry_required",
+                        "issue_type": "missing_or_invalid_parallel_blind",
+                        "target_id": bid,
+                        "detail": ", ".join(s2_reasons),
+                    }
+                )
                 if bid in orig_s2:
                     failed_s2.append(orig_s2[bid])
                 else:
                     missing_s2_unmapped += 1
+
+        if log_issues and issues_s2:
+            append_issues(issues_s2)
+            write_summary_markdown()
 
         n_rb = _pack_grouped_pbbatch_retries(failed_s2, run_dir / "retry_parallel_blind_batches", "retry_pbbatch_s2")
         if failed_s2 or missing_s2_unmapped > 0:
             print(
                 f"PARALLEL-BLIND CHECK FAILED: {len(failed_s2) + missing_s2_unmapped} Stage-2 verdict(s) missing/invalid -> {n_rb} retry batch(es)."
             )
-            return 2
+            return _finalize_stage_red_flags(
+                "parallel-blind",
+                run_dir,
+                issues=issues_s2,
+                total_items=len(s2_key),
+                log_issues=log_issues,
+                ack_red_flags=ack_red_flags,
+                base_rc=2,
+            )
 
         s1_fa, s1_tot, s1_rate = _eval_pb_canary_stats(internal_key, s1_settled_verdicts)
         s2_fa, s2_tot, s2_rate = _eval_pb_canary_stats(s2_key, s2_verdicts)
         real_s1 = sum(1 for m in internal_key.values() if m.get("kind") != "canary_decoy")
         real_s2 = len(s2_key) - s2_tot
+        s2_acc = sum(
+            1
+            for bid, meta in s2_key.items()
+            if meta.get("kind") != "canary_decoy"
+            and int((s2_verdicts[bid].get("scores") or {}).get("conceptual_depth", 0)) >= 2
+            and int((s2_verdicts[bid].get("scores") or {}).get("total", 0)) >= 6
+        )
+        s2_rej = real_s2 - s2_acc
         try:
             enforce_canary_gate(
                 s1_tot,
@@ -1957,14 +2329,38 @@ def check_parallel_blind_stage(run_dir: Path) -> int:
             )
         except GateError as exc:
             print(f"PARALLEL-BLIND GATE FAILED: {exc}")
-            return 3
+            return _finalize_stage_red_flags(
+                "parallel-blind",
+                run_dir,
+                issues=issues_s2,
+                total_items=len(s2_key),
+                accepted_count=s2_acc,
+                rejected_count=s2_rej,
+                canary_false_accepts=s1_fa + s2_fa,
+                canary_total=s1_tot + s2_tot,
+                log_issues=log_issues,
+                ack_red_flags=ack_red_flags,
+                base_rc=3,
+            )
 
         print(
             f"PARALLEL-BLIND CHECK PASSED (Two-Stage): Stage 1 settled={len(s1_settled_expected)}, "
             f"Stage 2 verified={len(s2_key)}. "
             f"S1 Canary FA: {s1_fa}/{s1_tot} ({s1_rate:.2%}); S2 Canary FA: {s2_fa}/{s2_tot} ({s2_rate:.2%})."
         )
-        return 0
+        return _finalize_stage_red_flags(
+            "parallel-blind",
+            run_dir,
+            issues=issues_s2,
+            total_items=len(s2_key),
+            accepted_count=s2_acc,
+            rejected_count=s2_rej,
+            canary_false_accepts=s1_fa + s2_fa,
+            canary_total=s1_tot + s2_tot,
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=0,
+        )
 
     # Classic single-stage verification (supports both grouped and legacy flat pbbatch_*.json)
     orig_env_items: dict[str, tuple[str, str, dict[str, Any]]] = {}
@@ -1979,22 +2375,53 @@ def check_parallel_blind_stage(run_dir: Path) -> int:
     verdicts = _load_pb_verdict_files(v_files)
 
     failed_items: list[tuple[str, str, dict[str, Any]]] = []
+    issues_classic: list[dict[str, Any]] = []
     missing_unmapped = 0
     for bid in internal_key:
-        if _validate_pb_verdict_row(verdicts.get(bid)):
+        c_reasons = _validate_pb_verdict_row(verdicts.get(bid))
+        if c_reasons:
+            issues_classic.append(
+                {
+                    "stage": "parallel-blind",
+                    "severity": "retry_required",
+                    "issue_type": "missing_or_invalid_parallel_blind",
+                    "target_id": bid,
+                    "detail": ", ".join(c_reasons),
+                }
+            )
             if bid in orig_env_items:
                 failed_items.append(orig_env_items[bid])
             else:
                 missing_unmapped += 1
+
+    if log_issues and issues_classic:
+        append_issues(issues_classic)
+        write_summary_markdown()
 
     n_rb = _pack_grouped_pbbatch_retries(failed_items, run_dir / "retry_parallel_blind_batches", "retry_pbbatch")
     if failed_items or missing_unmapped > 0:
         print(
             f"PARALLEL-BLIND CHECK FAILED: {len(failed_items) + missing_unmapped} verdict(s) missing/invalid -> {n_rb} retry batch(es)."
         )
-        return 2
+        return _finalize_stage_red_flags(
+            "parallel-blind",
+            run_dir,
+            issues=issues_classic,
+            total_items=len(internal_key),
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=2,
+        )
     canary_fa, canary_tot, fa_rate = _eval_pb_canary_stats(internal_key, verdicts)
     real_tot = len(internal_key) - canary_tot
+    real_acc = sum(
+        1
+        for bid, meta in internal_key.items()
+        if meta.get("kind") != "canary_decoy"
+        and int((verdicts[bid].get("scores") or {}).get("conceptual_depth", 0)) >= 2
+        and int((verdicts[bid].get("scores") or {}).get("total", 0)) >= 6
+    )
+    real_rej = real_tot - real_acc
     try:
         enforce_canary_gate(
             canary_tot,
@@ -2005,14 +2432,38 @@ def check_parallel_blind_stage(run_dir: Path) -> int:
         )
     except GateError as exc:
         print(f"PARALLEL-BLIND GATE FAILED: {exc}")
-        return 3
+        return _finalize_stage_red_flags(
+            "parallel-blind",
+            run_dir,
+            issues=issues_classic,
+            total_items=len(internal_key),
+            accepted_count=real_acc,
+            rejected_count=real_rej,
+            canary_false_accepts=canary_fa,
+            canary_total=canary_tot,
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=3,
+        )
     print(
         f"PARALLEL-BLIND CHECK PASSED: {len(internal_key)} verdicts valid. Canary FA: {canary_fa}/{canary_tot} ({fa_rate:.2%})."
     )
-    return 0
+    return _finalize_stage_red_flags(
+        "parallel-blind",
+        run_dir,
+        issues=issues_classic,
+        total_items=len(internal_key),
+        accepted_count=real_acc,
+        rejected_count=real_rej,
+        canary_false_accepts=canary_fa,
+        canary_total=canary_tot,
+        log_issues=log_issues,
+        ack_red_flags=ack_red_flags,
+        base_rc=0,
+    )
 
 
-def check_typo_triage_stage(run_dir: Path, log_issues: bool = True) -> int:
+def check_typo_triage_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
     """Validate all Step 6D typo triage verdicts (`typo_triage_authored/tverdict_*.json`)."""
     cand_p = dt.resolve_typo_candidates_path(run_dir)
     if not cand_p.exists():
@@ -2071,7 +2522,15 @@ def check_typo_triage_stage(run_dir: Path, log_issues: bool = True) -> int:
         print(
             f"TYPO-TRIAGE CHECK FAILED: {len(failed_items)} candidate(s) missing/invalid -> {retry_dir} ({n_rb} batch(es))."
         )
-        return 2
+        return _finalize_stage_red_flags(
+            "typo-triage",
+            run_dir,
+            issues=issues,
+            total_items=len(candidates),
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=2,
+        )
 
     print(
         f"TYPO-TRIAGE CHECK PASSED: All {len(candidates)} candidate(s) valid "
@@ -2079,10 +2538,18 @@ def check_typo_triage_stage(run_dir: Path, log_issues: bool = True) -> int:
         f"nikud_only={dec_counts.get('nikud_only', 0)}, "
         f"false_positive={dec_counts.get('false_positive', 0)})."
     )
-    return 0
+    return _finalize_stage_red_flags(
+        "typo-triage",
+        run_dir,
+        issues=issues,
+        total_items=len(candidates),
+        log_issues=log_issues,
+        ack_red_flags=ack_red_flags,
+        base_rc=0,
+    )
 
 
-def check_typo_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
+def check_typo_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
     """Validate Step 6D blind verdicts (`typo_blind_verdicts/tbverdict_*.json`) and Canary FA < 3%."""
     key_p = run_dir / "typo_blind_key.json"
     if not key_p.exists():
@@ -2116,6 +2583,8 @@ def check_typo_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
     issues: list[dict[str, Any]] = []
     accepted_cnt = 0
     rejected_cnt = 0
+    accepted_real_cnt = 0
+    rejected_real_cnt = 0
 
     for meta in key_items:
         bid = meta["bid"]
@@ -2151,8 +2620,12 @@ def check_typo_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
         else:
             if (v.get("v") or v.get("verdict")) == "accepted":
                 accepted_cnt += 1
+                if not meta.get("is_canary"):
+                    accepted_real_cnt += 1
             else:
                 rejected_cnt += 1
+                if not meta.get("is_canary"):
+                    rejected_real_cnt += 1
 
     if log_issues and issues:
         append_issues(issues)
@@ -2163,7 +2636,15 @@ def check_typo_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
         print(
             f"TYPO-BLIND CHECK FAILED: {len(failed_items)} verdict(s) missing/invalid -> {retry_dir} ({n_rb} batch(es))."
         )
-        return 2
+        return _finalize_stage_red_flags(
+            "typo-blind",
+            run_dir,
+            issues=issues,
+            total_items=len(key_items),
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=2,
+        )
 
     canary_tot = sum(1 for meta in key_items if meta.get("is_canary"))
     real_tot = len(key_items) - canary_tot
@@ -2184,14 +2665,38 @@ def check_typo_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
         )
     except GateError as exc:
         print(f"TYPO-BLIND GATE FAILED: Canary FA {canary_fa}/{canary_tot} ({fa_rate:.2%}) >= 3.0%! ({exc})")
-        return 3
+        return _finalize_stage_red_flags(
+            "typo-blind",
+            run_dir,
+            issues=issues,
+            total_items=len(key_items),
+            accepted_count=accepted_real_cnt,
+            rejected_count=rejected_real_cnt,
+            canary_false_accepts=canary_fa,
+            canary_total=canary_tot,
+            log_issues=log_issues,
+            ack_red_flags=ack_red_flags,
+            base_rc=3,
+        )
 
     print(
         f"TYPO-BLIND CHECK PASSED: All {len(key_items)} verdict(s) valid "
         f"(accepted={accepted_cnt}, rejected={rejected_cnt}). "
         f"Canary FA: {canary_fa}/{canary_tot} ({fa_rate:.2%})."
     )
-    return 0
+    return _finalize_stage_red_flags(
+        "typo-blind",
+        run_dir,
+        issues=issues,
+        total_items=len(key_items),
+        accepted_count=accepted_real_cnt,
+        rejected_count=rejected_real_cnt,
+        canary_false_accepts=canary_fa,
+        canary_total=canary_tot,
+        log_issues=log_issues,
+        ack_red_flags=ack_red_flags,
+        base_rc=0,
+    )
 
 
 def check_corpus_coverage_stage(log_issues: bool = True) -> int:
@@ -2299,6 +2804,11 @@ def main() -> int:
         action="store_true",
         help="Skip appending to local_db/logs/pipeline_issues.jsonl (useful for dry smoke tests)",
     )
+    ap.add_argument(
+        "--ack-red-flags",
+        action="store_true",
+        help="Allow proceeding past a red-flag pause ONLY after investigating and fixing the root cause",
+    )
     args = ap.parse_args()
 
     if (
@@ -2340,33 +2850,45 @@ def main() -> int:
         return check_corpus_coverage_stage(log_issues=not args.no_log)
 
     if args.stage == "ingest":
-        return check_ingest_stage(Path(args.run_dir), log_issues=not args.no_log)
+        return check_ingest_stage(Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags)
     if args.stage == "split":
         import maamar_splitter as ms  # noqa: E402
 
         return ms.verify_split_outputs(Path(args.run_dir))
     if args.stage == "author":
-        return check_author_stage(Path(args.run_dir), log_issues=not args.no_log)
+        return check_author_stage(Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags)
     if args.stage == "blind":
-        return check_blind_stage(Path(args.run_dir), log_issues=not args.no_log)
+        return check_blind_stage(Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags)
     if args.stage == "parallel-author":
-        return check_parallel_author_stage(Path(args.run_dir), log_issues=not args.no_log)
+        return check_parallel_author_stage(
+            Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags
+        )
     if args.stage == "parallel-blind-s1":
-        return check_parallel_blind_s1_stage(Path(args.run_dir))
+        return check_parallel_blind_s1_stage(
+            Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags
+        )
     if args.stage == "parallel-blind":
-        return check_parallel_blind_stage(Path(args.run_dir))
+        return check_parallel_blind_stage(
+            Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags
+        )
     if args.stage == "vague-author":
-        return check_vague_author_stage(Path(args.run_dir), log_issues=not args.no_log)
+        return check_vague_author_stage(
+            Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags
+        )
     if args.stage == "vague-blind":
-        return check_vague_blind_stage(Path(args.run_dir), log_issues=not args.no_log)
+        return check_vague_blind_stage(Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags)
     if args.stage == "selfref-author":
-        return check_selfref_author_stage(Path(args.run_dir), log_issues=not args.no_log)
+        return check_selfref_author_stage(
+            Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags
+        )
     if args.stage == "selfref-blind":
-        return check_selfref_blind_stage(Path(args.run_dir), log_issues=not args.no_log)
+        return check_selfref_blind_stage(
+            Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags
+        )
     if args.stage == "typo-triage":
-        return check_typo_triage_stage(Path(args.run_dir), log_issues=not args.no_log)
+        return check_typo_triage_stage(Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags)
     if args.stage == "typo-blind":
-        return check_typo_blind_stage(Path(args.run_dir), log_issues=not args.no_log)
+        return check_typo_blind_stage(Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags)
     return scan_post_merge(
         Path(args.run_dir) if args.run_dir else None,
         require_vague_pass=args.require_vague_pass,
@@ -2374,6 +2896,7 @@ def main() -> int:
         require_selfref_pass=args.require_selfref_pass,
         require_obligations_discharged=args.require_obligations_discharged,
         log_issues=not args.no_log,
+        ack_red_flags=args.ack_red_flags,
     )
 
 

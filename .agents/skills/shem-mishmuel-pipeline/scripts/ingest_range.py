@@ -36,6 +36,14 @@ import expand_parallel_corpus as epc  # noqa: E402
 from smlib import hebrew_text as ht, net as smnet  # noqa: E402
 from smlib.io import atomic_write_json, safe_slug  # noqa: E402
 from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
+from smlib.red_flags import (  # noqa: E402
+    EXIT_RED_FLAG_PAUSE,
+    CircuitBreaker,
+    clear_red_flag_pause_report,
+    evaluate_stage_red_flags,
+    format_red_flag_banner,
+    write_red_flag_pause_report,
+)
 
 log = get_logger("ingest_range")
 SKIPS = SkipCounter("ingest_range", logger=log)
@@ -157,7 +165,7 @@ def vocalize_segment(seg_raw: str, retries: int = 3) -> tuple[str, bool]:
     return (seg_raw, False)
 
 
-def ingest_node(target: dict[str, Any]) -> dict[str, int]:
+def ingest_node(target: dict[str, Any], *, breaker: CircuitBreaker | None = None) -> dict[str, int]:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     COCITE_DIR.mkdir(parents=True, exist_ok=True)
     NAKDAN_DIR.mkdir(parents=True, exist_ok=True)
@@ -214,6 +222,8 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
 
     failed_nakdan_segs = 0
     for ch_num in range(ch_start, ch_end + 1):
+        if breaker is not None and breaker.triggered:
+            break
         ch_ref = (
             f"{book_ref} {ch_num}" if len(he_chapters) > 1 or target["sefaria_node"] != "Introduction" else book_ref
         )
@@ -227,12 +237,27 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
         raw_segs = [strip_html(s) for s in he_chapters[ch_num - 1]]
         pointed_segs: list[str] = []
         ch_ok = True
-        for s in raw_segs:
+        broke_early = False
+        for seg_idx, s in enumerate(raw_segs, 1):
             pt, ok = vocalize_segment(s)
             pointed_segs.append(pt)
-            if not ok:
+            if ok:
+                if breaker is not None:
+                    breaker.record_success()
+            else:
                 ch_ok = False
                 failed_nakdan_segs += 1
+                if breaker is not None:
+                    breaker.record_error(
+                        "nakdan_vocalization_failed",
+                        item_id=f"{sec_slug}:{ch_num}:{seg_idx}",
+                        detail="Dicta Nakdan vocalization failed or returned unpointed segment",
+                    )
+                    if breaker.triggered:
+                        broke_early = True
+                        break
+        if broke_early:
+            break
         atomic_write_json(
             nak_file,
             {
@@ -247,11 +272,12 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
         vocalized_chs += 1
 
     uncached_anchors = []
-    for aref in sorted(anchor_refs_to_expand):
-        h = hashlib.md5(aref.encode("utf-8")).hexdigest()[:12]
-        cpath = COCITE_DIR / f"cocite_{safe_slug(aref)[:40]}_{h}.json"
-        if not cpath.exists():
-            uncached_anchors.append((aref, cpath))
+    if not (breaker is not None and breaker.triggered):
+        for aref in sorted(anchor_refs_to_expand):
+            h = hashlib.md5(aref.encode("utf-8")).hexdigest()[:12]
+            cpath = COCITE_DIR / f"cocite_{safe_slug(aref)[:40]}_{h}.json"
+            if not cpath.exists():
+                uncached_anchors.append((aref, cpath))
 
     expanded = 0
     if uncached_anchors:
@@ -259,6 +285,8 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
 
         def _fetch_one(pair: tuple[str, Path]) -> int:
             aref, cpath = pair
+            if breaker is not None and breaker.triggered:
+                return 0
             try:
                 all_lks = http_get_json(f"{SEFARIA_API}/links/{urllib.parse.quote(aref)}?with_text=1")
                 kept = []
@@ -284,14 +312,24 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
                             }
                         )
                 atomic_write_json(cpath, kept)
+                if breaker is not None:
+                    breaker.record_success()
                 return 1
             except Exception as exc:
                 SKIPS.add("cocite_fetch_error", example=f"{aref}: {exc}")
+                if breaker is not None:
+                    breaker.record_error("cocite_fetch_error", item_id=aref, detail=str(exc))
                 return 0
 
         with ThreadPoolExecutor(max_workers=6) as pool:
-            for f in as_completed([pool.submit(_fetch_one, item) for item in uncached_anchors]):
-                expanded += f.result()
+            futures = [pool.submit(_fetch_one, item) for item in uncached_anchors]
+            for f in as_completed(futures):
+                if not f.cancelled():
+                    expanded += f.result()
+                if breaker is not None and breaker.triggered:
+                    for pending_fut in futures:
+                        pending_fut.cancel()
+                    break
 
     return {
         "chapters_checked": ch_end - ch_start + 1,
@@ -305,14 +343,34 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Incrementally ingest Sefaria texts, links & Dicta nikud")
     ap.add_argument("--plan", required=True, help="Path to range_plan.json")
+    ap.add_argument(
+        "--ack-red-flags",
+        action="store_true",
+        help="Acknowledge systemic red-flag pause after investigation so rerun may proceed",
+    )
     args = ap.parse_args()
 
-    plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
+    plan_path = Path(args.plan)
+    run_dir = plan_path.parent
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    breaker = None if args.ack_red_flags else CircuitBreaker()
     for t in plan["targets"]:
-        stats = ingest_node(t)
+        if breaker is not None and breaker.triggered:
+            break
+        stats = ingest_node(t, breaker=breaker)
         print(f"[{t['sefaria_book_ref']}] {stats}")
+    skip_snap = SKIPS.summary()
     SKIPS.flush()
     SKIPS.log_summary()
+
+    extra_flags = [breaker.tripped_flag] if breaker is not None and breaker.tripped_flag is not None else []
+    report = evaluate_stage_red_flags("ingest_range", skip_summary=skip_snap, extra_flags=extra_flags)
+    if report.triggered and not args.ack_red_flags:
+        report_path = write_red_flag_pause_report(report, run_dir=run_dir)
+        print(format_red_flag_banner(report, report_path=report_path), flush=True)
+        return EXIT_RED_FLAG_PAUSE
+
+    clear_red_flag_pause_report(run_dir)
     return 0
 
 
