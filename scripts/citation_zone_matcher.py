@@ -25,6 +25,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
+from smlib import chronology as chron  # noqa: E402
 from smlib import citation_matcher as cm  # noqa: E402
 from smlib import hebrew_norm as hn  # noqa: E402
 from smlib import hebrew_text as ht  # noqa: E402
@@ -547,6 +548,61 @@ def find_zone_constrained_anchor(
     return cs, ce, ex, round(min(1.0, best_score), 3)
 
 
+def resolve_coarse_tanach_ref(
+    conn: sqlite3.Connection | sqlite3.Cursor,
+    sref: str,
+    anchor_text: str,
+    *,
+    min_overlap: float = 0.55,
+) -> tuple[str, str, str, float] | None:
+    """Resolve a chapter/parsha Tanach container ref (`Genesis 44`, `Genesis 41:1-44:17`)
+    down to the best-scoring single verse row in SQLite `segments`.
+    """
+    if not cm.is_coarse_tanach_ref(sref):
+        return None
+    bounds = cm.parse_coarse_tanach_bounds(sref)
+    if bounds is None or not (anchor_text or "").strip():
+        return None
+    book_en, ch1, v1, ch2, v2 = bounds
+    if (ch2 - ch1) > 20:
+        ch2 = ch1 + 20
+
+    best: tuple[float, str, str, str] | None = None
+    for ch in range(ch1, ch2 + 1):
+        try:
+            rows = conn.execute(
+                """
+                SELECT sefaria_ref,
+                       COALESCE(NULLIF(he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref = segments.sefaria_ref)),
+                       he_text
+                FROM segments
+                WHERE sefaria_ref LIKE ? AND sefaria_ref NOT LIKE '%-%' AND category = 'tanach'
+                """,
+                (f"{book_en} {ch}:%",),
+            ).fetchall()
+        except sqlite3.Error as exc:
+            log.debug("resolve_coarse_tanach_ref query failed for %s ch %d: %s", book_en, ch, exc)
+            continue
+        for rsref, rhref, rhe in rows:
+            if not rhe:
+                continue
+            vb = cm.parse_coarse_tanach_bounds(rsref)
+            if vb is None or vb[1] != ch or vb[2] != vb[4]:
+                continue
+            v_num = vb[2]
+            if ch == ch1 and v_num < v1:
+                continue
+            if ch == ch2 and v_num > v2:
+                continue
+            ov = asymmetric_word_overlap(anchor_text, rhe)
+            if best is None or ov > best[0]:
+                best = (ov, rsref, rhref or "", rhe)
+
+    if best is None or best[0] < min_overlap:
+        return None
+    return best[1], best[2], best[3], round(best[0], 3)
+
+
 def scan_fts_candidates_in_segment(
     conn: sqlite3.Connection,
     source_raw: str,
@@ -651,8 +707,21 @@ def scan_fts_candidates_in_segment(
                 if hrr.is_non_classical_ref(r_sref):
                     continue
                 canon_cat = hrr.citation_category_for_ref(r_sref, r_cat)
+                tier, era_year = chron.classify_witness_chronology(r_sref, r_cat or canon_cat)
+                if era_year is not None and era_year > 1926:
+                    continue
+                if z["cue_kind"] in ("opening", "discourse") and (
+                    canon_cat == "acharonim_chassidus" or tier >= chron.TIER_LATE_ACHARONIM
+                ):
+                    continue
                 if not compatible_zone_for_ref(z, r_sref, overlap=0.90 if canon_cat == "tanach" else 0.0):
                     continue
+                if canon_cat == "tanach" and cm.is_coarse_tanach_ref(r_sref):
+                    resolved = resolve_coarse_tanach_ref(conn, r_sref, phrase_raw)
+                    if resolved is not None:
+                        r_sref, r_he_ref, r_he, _ov_r = resolved
+                    elif len(r_he.split()) > 120:
+                        continue
                 ov = asymmetric_word_overlap(phrase_raw, r_he)
                 if not compatible_zone_for_ref(z, r_sref, overlap=ov):
                     continue
@@ -692,6 +761,8 @@ def scan_fts_candidates_in_segment(
             if nxt in ("וכו'", "וכו׳", "וגו'", "וגו׳"):
                 w1 += 1
         cs, ce, ex = trim_char_span(source_raw, tokens[w0]["cs"], tokens[w1]["ce"])
+        if len(cm.extract_content_words(ex)) < 3:
+            continue
         out.append(
             {
                 "w": [w0, w1],

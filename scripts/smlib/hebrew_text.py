@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import html
 import re
+import unicodedata
 
 __all__ = [
     "DIACRITICS_RE",
@@ -30,6 +31,7 @@ __all__ = [
     "HTML_TAG_RE",
     "strip_diacritics",
     "norm_search_consonants",
+    "canonicalize_pointed_hebrew_key",
     "has_diacritics",
     "clean_html",
     "clean_he",
@@ -62,6 +64,16 @@ def norm_search_consonants(s: str | None) -> str:
     """Search key: punctuation separators -> spaces, then strip diacritics, collapse whitespace."""
     spaced = PUNCT_SEP_RE.sub(" ", s or "")
     return _WS_RE.sub(" ", DIACRITICS_RE.sub("", spaced)).strip()
+
+
+def canonicalize_pointed_hebrew_key(s: str | None) -> str:
+    """Return a combining-mark-canonicalized comparison key for pointed Hebrew tokens.
+
+    Normalizes to Unicode NFC (unifying shin/sin-dot, dagesh, and vowel mark ordering) and
+    maps kamatz-katan (`U+05C7`) to standard kamatz (`U+05B8`) so typographic combining drift
+    is collapsed while genuine vocalization differences remain distinct.
+    """
+    return unicodedata.normalize("NFC", s or "").replace("\u05c7", "\u05b8")
 
 
 def has_diacritics(s: str | None) -> bool:

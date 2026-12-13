@@ -39,6 +39,7 @@ if __package__ in (None, ""):
     import hebrew_ref_resolver as hrr
     from smlib import chronology as chron
     from smlib import hebrew_norm as hn
+    from smlib.citation_matcher import is_coarse_tanach_ref
     from smlib.hebrew_text import strip_diacritics
     from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite
     from smlib.logging_utils import get_logger
@@ -47,6 +48,7 @@ else:
     import hebrew_ref_resolver as hrr  # type: ignore[import-not-found]
     from . import chronology as chron
     from . import hebrew_norm as hn
+    from .citation_matcher import is_coarse_tanach_ref
     from .hebrew_text import strip_diacritics
     from .io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite
     from .logging_utils import get_logger
@@ -803,7 +805,11 @@ def _score_topic_alignment(
         norm_t_cos = max(0.0, min(1.0, (t_cos - 0.55) / 0.35))
         score = 0.60 * score + 0.40 * norm_t_cos
 
-    # 1. Generic Zohar locational & multi-chapter range integrity
+    # 1. Generic Zohar & Tanach locational / multi-chapter container integrity
+    if is_coarse_tanach_ref(sref):
+        score = min(score, 0.35)
+        if "MULTI_CHAPTER_SPAN" not in flags:
+            flags.append("MULTI_CHAPTER_SPAN")
     parsha, ch1, ch2 = _zohar_parsha_and_chapter(sref)
     if parsha and ch1 is not None and ch2 is not None:
         if (ch2 - ch1) > 2:

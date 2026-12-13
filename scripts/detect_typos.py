@@ -642,9 +642,11 @@ class TypoDetectionConfig:
 
     berel_model_id: str = "Sefaria/BEREL_3.0-hebrew-error-detector"
     berel_high_threshold: float = 0.872
-    berel_triage_threshold: float = 0.82
-    berel_common_word_threshold: float = 0.90
+    berel_triage_threshold: float = 0.86
+    berel_common_word_threshold: float = 0.94
     berel_common_word_min_sm: int = 20
+    berel_attested_threshold: float = 0.92
+    berel_attested_classical_min: int = 25
     berel_corrob_threshold: float = 0.35
     berel_rt_override_threshold: float = 0.96
     window_words: int = 140
@@ -2910,7 +2912,11 @@ def scan_corpus_candidates(
                     eff_berel_thresh = (
                         cfg.berel_common_word_threshold
                         if (is_plain and sm_c >= cfg.berel_common_word_min_sm)
-                        else cfg.berel_triage_threshold
+                        else (
+                            cfg.berel_attested_threshold
+                            if (is_plain and cl_c >= cfg.berel_attested_classical_min)
+                            else cfg.berel_triage_threshold
+                        )
                     )
                     a_high = (not is_exempt_abbr) and (orig not in learned_known_good) and (b_prob >= eff_berel_thresh)
                     a_corrob = (

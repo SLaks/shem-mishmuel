@@ -582,6 +582,25 @@ class TestStaticCodebaseGuards(unittest.TestCase):
                     bad.append(f"{rel}:{node.lineno}")
         self.assertEqual(bad, [], msg=f"Use smlib.hebrew_norm.expand_divine_name instead of raw .replace: {bad}")
 
+    def test_option_c_blind_prep_calls_should_auto_accept_and_clis_support_all_shards(self) -> None:
+        pbb_path = PIPELINE_SCRIPTS_DIR / "prepare_blind_batches.py"
+        pbb_tree = ast.parse(pbb_path.read_text(encoding="utf-8"), filename=str(pbb_path))
+        called_names = {
+            node.func.id
+            for node in ast.walk(pbb_tree)
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+        } | {
+            node.func.attr
+            for node in ast.walk(pbb_tree)
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+        }
+        self.assertIn("should_auto_accept", called_names)
+        self.assertIn("score_citation", called_names)
+
+        for cli_path in (SCRIPTS_DIR / "parallel_retriever.py", SCRIPTS_DIR / "temporal_selfref_resolver.py"):
+            txt = cli_path.read_text(encoding="utf-8")
+            self.assertIn("--all-shards", txt, msg=f"{cli_path.name} missing --all-shards opt-out flag")
+
 
 if __name__ == "__main__":
     unittest.main()

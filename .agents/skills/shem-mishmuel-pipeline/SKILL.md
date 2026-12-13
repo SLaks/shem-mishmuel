@@ -41,14 +41,14 @@ uv run python .agents/skills/shem-mishmuel-pipeline/scripts/resolve_range.py "<u
 ```
 Outputs `local_db/runs/<run_id>/range_plan.json` across the 68 canonical nodes and virtual slices (e.g., Arba Parshiyos).
 
-### Step 2: Ingest Sefaria & Dicta Nikud (`ingest_range.py`) + Stage Gate
+### Step 2: Ingest Sefaria & Dicta Nikud (`ingest_range.py`) + Blocking RT Audit Gate
 Fetch uncached chapter texts, Sefaria links, co-citations (using the expanded 95-work classical prefix whitelist), and Dicta Rabbinic Nakdan vocalizations with `enforce_exact_consonants`:
 ```powershell
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/ingest_range.py --plan local_db/runs/<run_id>/range_plan.json
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage ingest --run-dir local_db/runs/<run_id>
 uv run python scripts/repair_rashei_tevos.py --audit --run-dir local_db/runs/<run_id>
 ```
-If `verify_stage_outputs.py` returns exit code 2, inspect `retry_ingest.json` and retry until exit code is 0. Running `repair_rashei_tevos.py --audit --run-dir` immediately after ingest surfaces any unknown parsha acronyms early before downstream splitting or assembly.
+If `verify_stage_outputs.py` returns exit code 2, inspect `retry_ingest.json` and retry until exit code is 0. **`repair_rashei_tevos.py --audit --run-dir` is a blocking pre-split gate (`exit 0`, `Unknown G2 == 0`)**: add any new parsha acronyms (`scripts/rashei_tevos_resolver.py` + `tests/python/test_nikud_and_rt.py`) before proceeding to Step 2B/Step 3 so assembly/validation never fails at Step 7.
 
 ### Step 2B: Multi-Maamar Chapter Splitting (`maamar_splitter.py`)
 Sefaria chapters often bundle multiple distinct discourses under a single year header. Split multi-segment chapters cleanly into individual maamarim:
@@ -73,7 +73,7 @@ uv run python scripts/semantic_embeddings.py --recompute-centroids     # Fast li
 uv run python scripts/semantic_embeddings.py --sync-meta               # Sync embedding_meta row (model, embed_dim) without recomputing vectors
 uv run python scripts/semantic_embeddings.py --build
 ```
-Generate `deterministic_packets.json`, `segment_tokens_index.json`, and compact `<= 38 KB` (tail-merged `<= 44 KB`) Option C authoring batches (`author_batches/batch_*.json`) using `split_units.json` and the pre-filtered 6-channel Dense+Hybrid parallel retriever:
+Generate `deterministic_packets.json`, `segment_tokens_index.json`, and compact `<= 38 KB` (tail-merged `<= 44 KB`) Option C authoring batches (`author_batches/batch_*.json`) using `split_units.json` (by default `build_compact_packets.py` omits `c_pars` so Step 4 focuses on `mavo`/`tops`/`step`/`gl` without duplicating Step 6A `parallel_retriever.py`; pass `--include-c-pars` only for legacy single-pass parallel experiments):
 ```powershell
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/build_compact_packets.py --plan local_db/runs/<run_id>/range_plan.json
 ```
@@ -89,23 +89,26 @@ uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs
 ```
 If exit code is 2, process `retry_author_batches/retry_batch_*.json` (`retry_batch_full_*.json` on `inherit`, `retry_batch_delta_*.json` on `flash`) until exit 0.
 
-### Step 5: Stateless Blind Verification (`blind-mashgiach`) + Two-Stage Parallel Verification
-
-**A. Core Citation / Option C Blind Pass (`prepare_blind_batches.py`):**
+### Step 5: Stateless Core Citation Blind Verification (`blind-mashgiach`)
 ```powershell
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/prepare_blind_batches.py --run-dir local_db/runs/<run_id>
 ```
-Dispatch stateless scoped-write `blind-mashgiach` workers (`10–15` per wave, prompt from `references/subagent-prompts.md`) over grouped `blind_batches/blind_*.json` (`24–30` items, `<= 42 KB` / tail-merged `<= 44.8 KB`), writing `blind_verdicts/verdicts_*.json` directly (validated with `scripts/validate_batch.py --kind blind`), or run Option B via `scripts/collect_blind_verdicts.py --kind blind`. Gate before merge:
+(`prepare_blind_batches.py` enforces `citation_scorer.should_auto_accept()` + `score_citation()` + `>= 3` content words before auto-accepting any citation, routing questionable/late/coarse citations to `blind-mashgiach` with `cls: "cit"` Canary Decoys.) Dispatch stateless scoped-write `blind-mashgiach` workers (`10–15` per wave, prompt from `references/subagent-prompts.md`) over grouped `blind_batches/blind_*.json` (`24–30` items, `<= 42 KB` / tail-merged `<= 44.8 KB`), writing `blind_verdicts/verdicts_*.json` directly (validated with `scripts/validate_batch.py --kind blind`), or run Option B via `scripts/collect_blind_verdicts.py --kind blind`. Gate before merge:
 ```powershell
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage blind --run-dir local_db/runs/<run_id>
 ```
 
-**B. Standalone Two-Stage Parallel Retrieval & Verification (`parallel_retriever.py`):**
+### Step 6: Incremental Merge (`assemble_and_merge.py`) & Post-Merge Steps (6A–6F)
+```powershell
+uv run python .agents/skills/shem-mishmuel-pipeline/scripts/assemble_and_merge.py --run-dir local_db/runs/<run_id>
+```
+*(Both `--run-dir` and `--rebuild-existing` preserve prior `topic_id`s alongside newly added topics via `cluster_topics(..., preserve_ids=True)`, content-gate shard writes into `changed_shard_writes`, resolve coarse Tanach container refs down to exact verses and compute 8-dimension `verification.accuracy_scores` across 100% of citations via `citation_scorer.score_maamar_citations`, automatically apply `repair_nikud_and_homographs.apply_post_merge_overlay_to_doc` for Sefaria citation nikud overlays and deterministic Rabbinic homograph guardrails such as shin-dotted `חוֹשֶׁךְ`, replay persistent `local_db/typo_overrides.json` diplomatic typo annotations and `local_db/nikud_contextual_overrides.json` contextual homograph fixes, align `sub_segments` cleanly outside citation and `self_refs` anchors, backfill `target_maamar_id` and `target_seg_index` across all assembled shards via `temporal_selfref_resolver.backfill_assembled_selfref_targets`, run `citation_chain_builder.py` for multi-hop citation chains, same-segment `extra_anchors`, `opening_anchor` resync, and verbal diyuk verification, and atomically commit changed shards + indexes + sharded audits + `data/indexes/graph.json` + `data/manifest.json` + `local_db/corpus_quote_memory.json` via `smlib.corpus_commit.rebuild_and_commit_corpus_indexes`.)*
+
+**Step 6A. Standalone Two-Stage Parallel Retrieval & Verification (`parallel_retriever.py`, run AFTER Step 6 merge):**
+`parallel_retriever.py --retrieve` auto-scopes to `<run_dir>/range_plan.json` whenever present (pass `--all-shards` only for full-corpus sweeps). Reuses `local_db/query_embedding_cache.sqlite` across reruns/stages, and `--backfill-zero-parallels` automatically archives prior `parallel_*` pass artifacts into `parallel_pass_archive/` while keeping Step 5 `blind_internal_key.json` untouched:
 ```powershell
 # 1. Pre-filtered 6-channel candidate retrieval + parallel authoring (Model: inherit)
-#    (Automatically widens strict_prefilter for any maamar that yields 0 candidates)
 uv run python scripts/parallel_retriever.py --run-dir local_db/runs/<run_id> --retrieve
-# (Or backfill any shard still at 0 parallels after Stage 2 with --backfill-zero-parallels --scope-to-run)
 uv run python scripts/parallel_retriever.py --run-dir local_db/runs/<run_id> --prepare-author-batches
 # Run shem-author (Model: inherit, --kind parallel) -> parallel_authored/pauthored_*.json
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage parallel-author --run-dir local_db/runs/<run_id>
@@ -120,15 +123,13 @@ uv run python scripts/parallel_retriever.py --run-dir local_db/runs/<run_id> --p
 # Run blind-mashgiach (Model: inherit, writing parallel_blind_verdicts/pbverdict_s2_*.json + validate_batch.py --kind parallel_blind)
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage parallel-blind --run-dir local_db/runs/<run_id>
 uv run python scripts/parallel_retriever.py --run-dir local_db/runs/<run_id> --merge
+# If any run shard still has 0 parallels after merge:
+# uv run python scripts/parallel_retriever.py --run-dir local_db/runs/<run_id> --retrieve --backfill-zero-parallels
 ```
 Canary Decoy false-accept rate MUST remain strictly `< 3%` (and non-empty stages must satisfy `min_decoys > 0`) on both Stage 1 and Stage 2 or merge aborts. *(If running Option B strictly read-only `blind-mashgiach`, extract verdicts from transcript via `uv run python scripts/collect_blind_verdicts.py --transcript <transcript.jsonl> --out-dir <verdicts_dir> --kind parallel_blind --key <key.json> --batches-dir <batches_dir> --prefix pbverdict`.)*
 
-### Step 6: Incremental Merge (`assemble_and_merge.py`) & Post-Merge Steps (6B & 6C)
-```powershell
-uv run python .agents/skills/shem-mishmuel-pipeline/scripts/assemble_and_merge.py --run-dir local_db/runs/<run_id>
-```
-*(Both `--run-dir` and `--rebuild-existing` preserve prior `topic_id`s alongside newly added topics via `cluster_topics(..., preserve_ids=True)`, content-gate shard writes into `changed_shard_writes`, automatically apply `repair_nikud_and_homographs.apply_post_merge_overlay_to_doc` for Sefaria citation nikud overlays and deterministic Rabbinic homograph guardrails such as shin-dotted `חוֹשֶׁךְ`, replay persistent `local_db/typo_overrides.json` diplomatic typo annotations and `local_db/nikud_contextual_overrides.json` contextual homograph fixes, align `sub_segments` cleanly outside citation and `self_refs` anchors, backfill `target_maamar_id` and `target_seg_index` across all assembled shards via `temporal_selfref_resolver.backfill_assembled_selfref_targets`, run `citation_chain_builder.py` for multi-hop citation chains, same-segment `extra_anchors`, `opening_anchor` resync, and verbal diyuk verification, and atomically commit changed shards + indexes + sharded audits + `data/indexes/graph.json` + `data/manifest.json` + `local_db/corpus_quote_memory.json` via `smlib.corpus_commit.rebuild_and_commit_corpus_indexes`.)*
-Then execute Step 6B vague-attribution resolution & Step 6C external-source resolution scoped to `--run-dir` (using `references/subagent-prompts.md` + `scripts/validate_batch.py` for `--kind vague_author` / `vague_blind`; `extract_vague_refs.py` clusters cross-year motifs and checks `local_db/collective_motif_registry.json`, `fetch_vague_sefaria_candidates.py` harvests local-first across `segments_fts` + `external_segments_fts` + base-locus commentaries with `10` work-diverse slots for `collective_plural` cues, and `merge_vague_citations.py` propagates verified primary + `collective_witnesses[]` + `motif_id` uniformly across sibling years and rebuilds `data/indexes/collective_motifs.json`; run `external_source_resolver.py --fetch-only --run-dir` outside sandbox when new external print works appear before `--apply --run-dir`):
+**Step 6B & 6C. Vague-Attribution & External-Source Resolution:**
+Execute Step 6B vague-attribution resolution & Step 6C external-source resolution scoped to `--run-dir` (using `references/subagent-prompts.md` + `scripts/validate_batch.py` for `--kind vague_author` / `vague_blind`; `extract_vague_refs.py` clusters cross-year motifs and checks `local_db/collective_motif_registry.json`, `fetch_vague_sefaria_candidates.py` harvests local-first across `segments_fts` + `external_segments_fts` + base-locus commentaries with `10` work-diverse slots for `collective_plural` cues, and `merge_vague_citations.py` propagates verified primary + `collective_witnesses[]` + `motif_id` uniformly across sibling years and rebuilds `data/indexes/collective_motifs.json`; run `external_source_resolver.py --fetch-only --run-dir` outside sandbox when new external print works appear before `--apply --run-dir`):
 ```powershell
 uv run python scripts/extract_vague_refs.py --run-dir local_db/runs/<run_id>
 uv run python scripts/fetch_vague_sefaria_candidates.py --run-dir local_db/runs/<run_id>
@@ -184,6 +185,14 @@ uv run python scripts/pipeline_learning_cli.py --pin <pipeline> <list_name> <key
 uv run python scripts/pipeline_learning_cli.py --revoke <pipeline> <list_name> <key> --note "reason"
 ```
 Commit updates to `local_db/pipeline_learning.json`, `local_db/authority_cues_registry.json`, `local_db/rabbinic_nikud_rules.json`, and `local_db/corpus_quote_memory.json` in separate **data** Git commits per `AGENTS.md` Rule 2.
+
+### Step 6F: Contextual Rashei Tevos Disambiguation (`repair_rashei_tevos.py`)
+Before running Step 7 validation, disambiguate any newly added polysemous *rashei tevos* spans across the assembled shards (using `run_batch_wave.py` with `batch_glob: "rtbatch_[0-9]*.json"` and `Model: "flash"` when batches exist):
+```powershell
+uv run python scripts/repair_rashei_tevos.py --prepare-batches
+# Run shem-author (Model: flash, --kind rtbatch) -> local_db/rt_disambig_authored/rtauthored_*.json
+uv run python scripts/repair_rashei_tevos.py --apply
+```
 
 ### Step 7: End-to-End Validation & Health Telemetry
 Run the deterministic schema, consonant, nikud (`>= 97%`), per-paragraph `step_he`, anti-RT-mirror `glosses_he` (`scripts/gloss_filter.py`), Two-Tier parallel, cross-index gates (plus non-fatal cross-corpus citation drift, Dicta cache coverage, and Global Nikud Consistency Sieve telemetry via `--report`), and docs check:

@@ -32,8 +32,9 @@ All pipeline and maintenance scripts under `scripts/` and `.agents/skills/shem-m
    - **Never use raw `assert` in production scripts**: `python -O` strips all `assert` statements (enforced by Ruff `S101` and AST guard tests). Always call `smlib.blind.gate(...)` or `smlib.blind.enforce_canary_gate(..., min_decoys=...)`, which log to `pipeline_issues.jsonl` and raise `GateError`.
    - **Fail loudly in schema validators**: Keep `validate_data.py`'s strict JSON Schema checks (`jsonschema` + `validate_against_schema` checks, `NODE_CATALOG` parity with `schema/toc.schema.json`, and `validate_graph_integrity` year parity across all `5` Beit Midrash Graph layers).
 
-4. **CLI Hygiene, Frozen Configs & Legacy Quarantine**
-   - **Require explicit `--run-dir` on run-scoped CLIs**: Never add default historical run directories (e.g., old pilot paths). Fail via `argparse` if `--run-dir` is omitted.
+4. **CLI Hygiene, Run-Dir Auto-Scoping, Option-C/Standalone Parity & Legacy Quarantine**
+   - **Require explicit `--run-dir` and default to run scoping**: Never add default historical run directories (e.g., old pilot paths); fail via `argparse` if `--run-dir` is omitted. When a `--run-dir` CLI scans `data/maamarim/` (`parallel_retriever.py`, `temporal_selfref_resolver.py`), default to scoping to `<run_dir>/range_plan.json` sections whenever present, requiring an explicit `--all-shards` flag for full-corpus sweeps.
+   - **Preserve Option-C vs. standalone parity**: Keep Option C verification/assembly scripts (`prepare_blind_batches.py`, `assemble_and_merge.py`) strictly aligned with standalone scripts on `citation_scorer.should_auto_accept()`, `score_maamar_citations()`, coarse Tanach verse resolution (`is_coarse_tanach_ref`), and `POST_1926` / `>= 3` content-word guards.
    - **Externalize numeric thresholds**: Keep retrieval/embedding hyperparameters in frozen `@dataclass(frozen=True)` configs (`RetrievalConfig`, `EmbeddingSearchConfig`) rather than magic literals scattered in scoring loops. Keep `embedding_meta` synchronized when modifying `local_db/sefaria.sqlite` vectors (`--sync-meta`).
    - **Never import from `scripts/legacy/`**: Legacy pilot scripts (`assemble_corpus.py`, `build_local_db.py`, `enrich_and_repack.py`, `prepare_blind_packets.py`) are quarantined under `scripts/legacy/` (and destructive rebuilds require `--force`).
 

@@ -38,6 +38,7 @@ import fetch_tanach_and_refs as ftr  # noqa: E402
 import prepare_citation_batches as pcb  # noqa: E402
 from smlib.batching import pack_batches  # noqa: E402
 from smlib.catalog import CHASSIDIC_MAHARAL_CATALOG, YEAR_MAP, era_for_year  # noqa: E402
+from smlib.citation_matcher import is_coarse_tanach_ref  # noqa: E402
 from smlib.hebrew_norm import STOPWORDS_HE, expand_divine_name, int_to_hebrew_gematria  # noqa: E402
 from smlib.hebrew_text import clean_html, norm_search_consonants  # noqa: E402
 from smlib.io import (  # noqa: E402
@@ -419,20 +420,23 @@ def _build_lean_author_item(pkt: dict[str, Any], max_item_bytes: int = 43_500) -
         "occ": pkt["occasion"]["label_he"],
         "segs": segs_payload,
         "c_cits": c_cits,
-        "c_pars": c_pars,
     }
+    if c_pars:
+        item["c_pars"] = c_pars
     if _compact_json_bytes(item) <= max_item_bytes:
         return item
 
     # Progressive trim 1: tighten excerpt previews
     item["c_cits"] = [[c[0], c[1], c[2], c[3][:24]] for c in c_cits]
-    item["c_pars"] = [{**p, "txt": p["txt"][:140]} for p in c_pars]
+    if c_pars:
+        item["c_pars"] = [{**p, "txt": p["txt"][:140]} for p in c_pars]
     if _compact_json_bytes(item) <= max_item_bytes:
         return item
 
     # Progressive trim 2: drop exact_text snippet in c_cits & cap c_pars to top 4
     item["c_cits"] = [[c[0], c[1], c[2]] for c in c_cits]
-    item["c_pars"] = [{**p, "txt": p["txt"][:120]} for p in c_pars[:4]]
+    if c_pars:
+        item["c_pars"] = [{**p, "txt": p["txt"][:120]} for p in c_pars[:4]]
     if _compact_json_bytes(item) <= max_item_bytes:
         return item
 
@@ -448,6 +452,11 @@ def main() -> int:
     ap.add_argument(
         "--repack-only", action="store_true", help="Repack author_batches from existing deterministic_packets.json"
     )
+    ap.add_argument(
+        "--include-c-pars",
+        action="store_true",
+        help="Legacy opt-in: also retrieve candidate_parallels (c_pars) for Step 4 instead of Step 6A parallel_retriever",
+    )
     args = ap.parse_args()
 
     plan_path = Path(args.plan)
@@ -461,7 +470,7 @@ def main() -> int:
         full_packets = json.loads(det_out.read_text(encoding="utf-8"))
         print(f"Loaded {len(full_packets)} existing packet(s) from {det_out} (--repack-only).", flush=True)
     else:
-        full_packets = _build_packets_from_sqlite(plan, run_dir)
+        full_packets = _build_packets_from_sqlite(plan, run_dir, include_c_pars=bool(args.include_c_pars))
 
     # Build word-token index & split hints for Option C unified single-pass authoring
     segment_tokens_index: dict[str, dict[str, list[dict[str, Any]]]] = {}
@@ -517,10 +526,17 @@ def main() -> int:
     return 0
 
 
-def _build_packets_from_sqlite(plan: dict[str, Any], run_dir: Path) -> list[dict[str, Any]]:
+def _build_packets_from_sqlite(
+    plan: dict[str, Any],
+    run_dir: Path,
+    *,
+    include_c_pars: bool = False,
+) -> list[dict[str, Any]]:
     ensure_sqlite_updated()
     with open_sqlite(DB_PATH) as conn:
-        full_packets = _build_packets_with_conn(conn, plan, run_dir)
+        full_packets = _build_packets_with_conn(conn, plan, run_dir, include_c_pars=include_c_pars)
+    if not include_c_pars:
+        return full_packets
     # Try enriching candidate_parallels with the 6-channel Dense+Hybrid retriever across all 9 streams
     try:
         import parallel_retriever as pr  # noqa: E402
@@ -536,41 +552,50 @@ def _build_packets_from_sqlite(plan: dict[str, Any], run_dir: Path) -> list[dict
     return full_packets
 
 
-def _build_packets_with_conn(conn: sqlite3.Connection, plan: dict[str, Any], run_dir: Path) -> list[dict[str, Any]]:
-
-    # Preload whitelisted classical Chassidic/Maharal TF-IDF vectors + IAF co-citation weights
+def _build_packets_with_conn(
+    conn: sqlite3.Connection,
+    plan: dict[str, Any],
+    run_dir: Path,
+    *,
+    include_c_pars: bool = False,
+) -> list[dict[str, Any]]:
     classical_docs: dict[str, tuple[str, tuple[str, str, str, str], Counter[str]]] = {}
     df_terms: Counter[str] = Counter()
-    for sref, he_raw, he_cons in conn.execute("SELECT sefaria_ref, he_text, he_consonants FROM segments"):
-        cat_meta = match_catalog(sref)
-        if not cat_meta or "Shem MiShmuel" in sref:
-            continue
-        toks = [w for w in he_cons.split() if len(w) >= 3 and w not in STOPWORDS]
-        if len(toks) < 8:
-            continue
-        tf = Counter(toks)
-        classical_docs[sref] = (he_raw, cat_meta, tf)
-        for w in tf:
-            df_terms[w] += 1
-
-    n_docs = max(1, len(classical_docs))
-    idf = {w: math.log((n_docs + 1) / (df + 1)) + 1.0 for w, df in df_terms.items()}
-
-    # Pre-compute document norms and inverted postings index for sub-second cosine scoring
     doc_norms: dict[str, float] = {}
     postings: dict[str, list[tuple[str, float]]] = defaultdict(list)
-    for tref, (_he_raw, _cat_meta, t_tf) in classical_docs.items():
-        sq = 0.0
-        for w, c in t_tf.items():
-            wt = (1.0 + math.log(c)) * idf.get(w, 1.0)
-            sq += wt * wt
-            postings[w].append((tref, wt))
-        doc_norms[tref] = math.sqrt(sq) or 1.0
-
     cocite_targets_by_anchor: dict[str, list[str]] = defaultdict(list)
-    for aref, tref in conn.execute("SELECT anchor_ref, target_ref FROM cocitations"):
-        if tref in classical_docs:
-            cocite_targets_by_anchor[aref].append(tref)
+    n_docs = 1
+    idf: dict[str, float] = {}
+
+    if include_c_pars:
+        # Preload whitelisted classical Chassidic/Maharal TF-IDF vectors + IAF co-citation weights
+        for sref, he_raw, he_cons in conn.execute("SELECT sefaria_ref, he_text, he_consonants FROM segments"):
+            cat_meta = match_catalog(sref)
+            if not cat_meta or "Shem MiShmuel" in sref:
+                continue
+            toks = [w for w in he_cons.split() if len(w) >= 3 and w not in STOPWORDS]
+            if len(toks) < 8:
+                continue
+            tf = Counter(toks)
+            classical_docs[sref] = (he_raw, cat_meta, tf)
+            for w in tf:
+                df_terms[w] += 1
+
+        n_docs = max(1, len(classical_docs))
+        idf = {w: math.log((n_docs + 1) / (df + 1)) + 1.0 for w, df in df_terms.items()}
+
+        # Pre-compute document norms and inverted postings index for sub-second cosine scoring
+        for tref, (_he_raw, _cat_meta, t_tf) in classical_docs.items():
+            sq = 0.0
+            for w, c in t_tf.items():
+                wt = (1.0 + math.log(c)) * idf.get(w, 1.0)
+                sq += wt * wt
+                postings[w].append((tref, wt))
+            doc_norms[tref] = math.sqrt(sq) or 1.0
+
+        for aref, tref in conn.execute("SELECT anchor_ref, target_ref FROM cocitations"):
+            if tref in classical_docs:
+                cocite_targets_by_anchor[aref].append(tref)
 
     full_packets: list[dict[str, Any]] = []
     fts_scan_cache: dict[str, list[tuple[str, str, str, str]]] = {}
@@ -652,9 +677,25 @@ def _build_packets_with_conn(conn: sqlite3.Connection, plan: dict[str, Any], run
                 "Kabbalah": "zohar_kabbalah",
                 "Commentary": "rishonim",
             }
-            cited_anchors_for_iaf.append(sref)
             cit_cat = hrr.citation_category_for_ref(sref, cat_map.get(cat_raw, "rishonim"))
-            disp_he = hrr.resolve_hebrew_ref(sref, flatten_he(lk.get("sourceHeRef") or lk.get("heRef") or ""))
+            src_he_ref = flatten_he(lk.get("sourceHeRef") or lk.get("heRef") or "")
+            if cit_cat == "tanach" and is_coarse_tanach_ref(sref):
+                resolved_v = czm.resolve_coarse_tanach_ref(conn, sref, z_res[2])
+                if resolved_v is not None:
+                    v_sref, v_href, v_he, v_ov = resolved_v
+                    if (s_idx, v_sref) in seen_cit_refs:
+                        continue
+                    seen_cit_refs.add((s_idx, v_sref))
+                    sref = v_sref
+                    he_exc = v_he
+                    src_he_ref = v_href
+                    z_res_v = czm.find_zone_constrained_anchor(seg_raw, v_he, v_sref, zones_seg, toks_seg)
+                    if z_res_v is not None and z_res_v[3] >= z_res[3]:
+                        z_res = z_res_v
+                    elif v_ov > z_res[3]:
+                        z_res = (z_res[0], z_res[1], z_res[2], round(min(1.0, v_ov), 3))
+            cited_anchors_for_iaf.append(sref)
+            disp_he = hrr.resolve_hebrew_ref(sref, src_he_ref)
             cand_cits.append(
                 {
                     "seg_index": s_idx,
@@ -730,6 +771,8 @@ def _build_packets_with_conn(conn: sqlite3.Connection, plan: dict[str, Any], run
     def _fallback_tfidf_parallels(
         raw_segs: list[str], cited_anchors_for_iaf: list[str], built_segs: list[dict[str, Any]]
     ) -> list[dict[str, Any]]:
+        if not include_c_pars:
+            return []
         maamar_cons = norm_cons(" ".join(raw_segs))
         m_toks = [w for w in maamar_cons.split() if len(w) >= 3 and w not in STOPWORDS]
         m_tf = Counter(m_toks)

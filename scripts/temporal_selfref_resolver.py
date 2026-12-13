@@ -1342,6 +1342,13 @@ def _prepare_candidates_with_con(
                     item["target_seg_index"] = top_c.get("target_seg_index") or 1
                 candidates_out.append(item)
 
+    if (target_mids is not None or target_secs is not None) and not scoped_mids:
+        print(
+            f"[scope] WARNING: 0 assembled shards matched --run-dir {run_dir.name} sections "
+            f"{sorted(target_secs or ())}; run assemble_and_merge.py first.",
+            flush=True,
+        )
+
     atomic_write_json(
         run_dir / "selfref_candidates.json",
         {
@@ -2438,7 +2445,16 @@ def main() -> int:
     ap.add_argument("--backfill-targets", action="store_true")
     ap.add_argument("--build-beit-abba-echoes", action="store_true")
     ap.add_argument("--no-dense", action="store_true")
-    ap.add_argument("--scope-to-run", action="store_true", help="Restrict extraction/merging to shards in --run-dir")
+    ap.add_argument(
+        "--scope-to-run",
+        action="store_true",
+        help="Restrict extraction/merging to shards in --run-dir (default when range_plan.json exists)",
+    )
+    ap.add_argument(
+        "--all-shards",
+        action="store_true",
+        help="Scan/merge all assembled shards even when <run_dir>/range_plan.json exists",
+    )
     ap.add_argument("--sections", default=None, help="Optional comma-separated section_id filter")
     ap.add_argument("--learning-path", default=None, help="Optional override path to pipeline_learning.json")
     ap.add_argument("--ignore-learning", action="store_true", help="Disable reading/writing adaptive learning store")
@@ -2452,6 +2468,17 @@ def main() -> int:
             "--run-dir is required for --prepare-candidates, --prepare-author-batches, --prepare-blind, and --merge"
         )
 
+    run_path = Path(args.run_dir) if args.run_dir else None
+    eff_scope = False
+    if run_path is not None and not args.all_shards and not args.sections:
+        has_run_manifest = (run_path / "range_plan.json").exists() or (run_path / "deterministic_packets.json").exists()
+        eff_scope = bool(args.scope_to_run or has_run_manifest)
+        if eff_scope and not args.scope_to_run and (args.prepare_candidates or args.merge):
+            print(
+                f"[scope] Scoped to --run-dir {run_path.name} sections (pass --all-shards to scan full corpus)",
+                flush=True,
+            )
+
     lp = Path(args.learning_path) if args.learning_path else None
     did = False
     if args.build_beit_abba_echoes:
@@ -2459,12 +2486,13 @@ def main() -> int:
         print(f"Built {len(clusters)} beit_abba_echo clusters in {SQLITE_PATH}")
         did = True
     if args.prepare_candidates:
+        assert_run = Path(args.run_dir)
         prepare_inline_selfref_candidates(
-            Path(args.run_dir),
+            assert_run,
             use_dense=not args.no_dense,
             learning_path=lp,
             use_learning=not args.ignore_learning,
-            scope_to_run=args.scope_to_run,
+            scope_to_run=eff_scope,
             sections=args.sections,
         )
         did = True
@@ -2479,7 +2507,7 @@ def main() -> int:
             Path(args.run_dir),
             learning_path=lp,
             use_learning=not args.ignore_learning,
-            scope_to_run=args.scope_to_run,
+            scope_to_run=eff_scope,
             sections=args.sections,
         )
         did = True

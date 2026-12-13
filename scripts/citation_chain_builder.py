@@ -23,6 +23,7 @@ from smlib.chronology import (
     is_chronologically_eligible_upgrade,
     is_primary_classical_witness,
 )
+from smlib.citation_matcher import is_coarse_tanach_ref
 from smlib.citation_scorer import score_work_authority_for_candidate
 from smlib.corpus_quote_memory import (
     DEFAULT_MEMORY_PATH,
@@ -1538,6 +1539,59 @@ def backfill_known_distinctive_citations(
     return changed
 
 
+def resolve_coarse_tanach_citations(
+    doc: dict[str, Any],
+    sqlite_cur: sqlite3.Cursor | None,
+    audits_by_id: dict[str, dict[str, Any]] | None = None,
+    lic_resolver: Any = None,
+) -> bool:
+    """Upgrade coarse Tanach chapter/parsha container refs (`Genesis 44`, `Genesis 41:1-44:17`)
+    down to the exact matching verse when SQLite is available.
+    """
+    if sqlite_cur is None:
+        return False
+    cits = doc.get("citations") or []
+    if not cits:
+        return False
+    changed = False
+    for cit in cits:
+        if cit.get("source_provider", "sefaria") != "sefaria" or not cit.get("source_text_available", True):
+            continue
+        sref = str(cit.get("sefaria_ref") or "").strip()
+        if not is_coarse_tanach_ref(sref):
+            continue
+        ex = str((cit.get("source_anchor") or {}).get("exact_text") or "").strip()
+        if not ex:
+            continue
+        resolved = czm.resolve_coarse_tanach_ref(sqlite_cur, sref, ex)
+        if resolved is None:
+            continue
+        new_ref, new_href, new_full, _ov = resolved
+        if new_ref == sref:
+            continue
+        cit["sefaria_ref"] = new_ref
+        cit["sefaria_url"] = f"https://www.sefaria.org/{new_ref.replace(' ', '_').replace(':', '.')}"
+        try:
+            cit["display_ref_he"] = hrr.resolve_hebrew_ref(new_ref, new_href or cit.get("display_ref_he") or "")
+        except ValueError:
+            pass
+        cit["canonical_excerpt_he"] = _center_excerpt_for_anchor(new_full, ex, max_len=560)
+        cit.pop("quote_spans", None)
+        if lic_resolver is not None:
+            lic_meta = lic_resolver.resolve("sefaria", sefaria_ref=new_ref, sefaria_url=cit["sefaria_url"])
+            for lk in ("source_license", "source_license_url", "source_version_title", "source_version_url"):
+                if lic_meta.get(lk):
+                    cit[lk] = lic_meta[lk]
+        if audits_by_id is not None:
+            aid = (cit.get("verification") or {}).get("audit_id")
+            if aid and aid in audits_by_id:
+                bi = audits_by_id[aid].get("blind_inputs")
+                if isinstance(bi, dict):
+                    bi["candidate_sefaria_ref"] = new_ref
+        changed = True
+    return changed
+
+
 def _resolve_singleton_zohar_daf(
     sref: str,
     ex: str,
@@ -1809,6 +1863,7 @@ def process_shard_chains_and_diyuk(
 ) -> bool:
     """Apply all deterministic citation refinements to one Maamar shard in canonical order."""
     ch0 = normalize_spaced_sefaria_refs(doc, sqlite_cur, audits_by_id)
+    ch0a = resolve_coarse_tanach_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0b = repair_wrong_witness_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0c = backfill_known_distinctive_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0d = canonicalize_zohar_and_repeated_quotes(doc, sqlite_cur, audits_by_id, lic_resolver)
@@ -1821,7 +1876,7 @@ def process_shard_chains_and_diyuk(
     ch6 = resync_opening_catalyst(doc)
     ch7 = link_citation_chains(doc)
     ch8 = run_semantic_diyuk_check(doc)
-    if any((ch0, ch0b, ch0c, ch0d, ch0e, ch1, ch2, ch3, ch4)):
+    if any((ch0, ch0a, ch0b, ch0c, ch0d, ch0e, ch1, ch2, ch3, ch4)):
         doc["citations"] = sorted(
             doc.get("citations") or [],
             key=lambda c: (
@@ -1831,4 +1886,4 @@ def process_shard_chains_and_diyuk(
                 c.get("sefaria_ref", ""),
             ),
         )
-    return any((ch0, ch0b, ch0c, ch0d, ch0e, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8))
+    return any((ch0, ch0a, ch0b, ch0c, ch0d, ch0e, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8))

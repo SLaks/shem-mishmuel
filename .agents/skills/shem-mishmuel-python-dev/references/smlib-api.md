@@ -8,6 +8,7 @@ Single source of truth for Hebrew diacritic/punctuation sanitization:
 - `PUNCT_SEP_RE`, `HEBREW_LETTER_RE`, `LEGACY_NIKUD_RE`, `HTML_TAG_RE`
 - `strip_diacritics(s: str | None, *, strip_nun_hafukha: bool = False) -> str`
 - `norm_search_consonants(s: str | None) -> str` (turns punctuation/maqaf/paseq/sof-pasuq into spaces, strips diacritics, collapses whitespace)
+- `canonicalize_pointed_hebrew_key(s: str | None) -> str` (Unicode NFC combining-mark normalization + `U+05C7` -> `U+05B8` mapping for pointed-Hebrew bigram/drift comparisons)
 - `has_diacritics(s: str | None) -> bool`
 - `clean_html(s: str | None) -> str`
 - `clean_he(s: str | None) -> str` (normalizes HTML, NBSP, zero-width controls while preserving *maqaf* and nikud)
@@ -132,7 +133,7 @@ Non-`assert` verification gates (enforced even under `python -O`):
 
 - `CitationMatchConfig` (`skeleton_weight=0.96`, `aramaic_weight=0.91`, `phonetic_weight=0.85`, profile-calibrated `ein_mishpat_*` and `e5_*` min thresholds), `DEFAULT_CITATION_CONFIG`.
 - `expand_quote_for_matching(exact_text)`, `extract_content_words(text, *, strip_author_cues=False)`, `extract_query_terms_for_fts(text)`, `extract_directional_claim_window(...)`.
-- `asymmetric_word_overlap(phrase_text, target_he)`, `compute_strict_overlap(quote_text, candidate_he)`, `find_anchor_span_in_segment(source_raw, quote_text)`, `calibrated_dense_min_score(config_or_name, *, task="citation")`.
+- `asymmetric_word_overlap(phrase_text, target_he)`, `compute_strict_overlap(quote_text, candidate_he)`, `find_anchor_span_in_segment(source_raw, quote_text)`, `parse_coarse_tanach_bounds(sref)`, `is_coarse_tanach_ref(sref, *, max_verse_span=3)`, `calibrated_dense_min_score(config_or_name, *, task="citation")`.
 
 ---
 

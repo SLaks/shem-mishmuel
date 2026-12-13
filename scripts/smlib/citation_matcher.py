@@ -8,10 +8,18 @@ constrained anchor span alignment, and embedding-profile-calibrated dense score 
 from __future__ import annotations
 
 import functools
+from pathlib import Path
 import re
+import sys
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
+
+_SCRIPTS_ROOT = str(Path(__file__).resolve().parents[1])
+if _SCRIPTS_ROOT not in sys.path:
+    sys.path.insert(0, _SCRIPTS_ROOT)
+
+import hebrew_ref_data as _hrd  # noqa: E402  # type: ignore[import-not-found]
 
 from .hebrew_norm import (
     ARAMAIC_STOPWORDS_SKEL,
@@ -39,6 +47,8 @@ __all__ = [
     "asymmetric_word_overlap",
     "compute_strict_overlap",
     "find_anchor_span_in_segment",
+    "parse_coarse_tanach_bounds",
+    "is_coarse_tanach_ref",
     "calibrated_dense_min_score",
 ]
 
@@ -659,6 +669,58 @@ def find_anchor_span_in_segment(
     if m_cc and not _token_hits_target(m_cc.group(1)):
         cs += m_cc.start(2)
     return cs, ce, source_raw[cs:ce], round(min(1.0, best_score), 3)
+
+
+_TANACH_LOCATOR_RE = re.compile(r"^(.+?)\s+(\d+)(?::(\d+))?(?:[-–](\d+)(?::(\d+))?)?$")
+
+
+def parse_coarse_tanach_bounds(sref: str | None) -> tuple[str, int, int, int, int] | None:
+    """Parse canonical Tanach `sefaria_ref` into `(book_en, ch1, v1, ch2, v2)` bounds."""
+    s = (sref or "").strip()
+    if not s or s.startswith(_hrd.EXTERNAL_REF_PREFIXES) or "," in s or " on " in s:
+        return None
+    m = _TANACH_LOCATOR_RE.match(s)
+    if not m:
+        return None
+    book_en = m.group(1).strip()
+    if book_en not in _hrd.TANACH_BOOKS_HE:
+        return None
+    ch1 = int(m.group(2))
+    v1_s, n4_s, v2_s = m.group(3), m.group(4), m.group(5)
+    if v1_s is None:
+        ch2 = int(n4_s) if n4_s is not None else ch1
+        if ch2 < ch1:
+            ch1, ch2 = ch2, ch1
+        return (book_en, ch1, 1, ch2, 999)
+    v1 = int(v1_s)
+    if n4_s is None:
+        return (book_en, ch1, v1, ch1, v1)
+    if v2_s is None:
+        v2 = int(n4_s)
+        if v2 < v1:
+            v1, v2 = v2, v1
+        return (book_en, ch1, v1, ch1, v2)
+    ch2 = int(n4_s)
+    v2 = int(v2_s)
+    if (ch2, v2) < (ch1, v1):
+        ch1, v1, ch2, v2 = ch2, v2, ch1, v1
+    return (book_en, ch1, v1, ch2, v2)
+
+
+def is_coarse_tanach_ref(sref: str | None, *, max_verse_span: int = 3) -> bool:
+    """True when a Tanach ref names a chapter/parsha container (`Genesis 44`, `Genesis 41:1-44:17`)
+    or spans more than `max_verse_span` verses (`v2 - v1 > max_verse_span`).
+    """
+    bounds = parse_coarse_tanach_bounds(sref)
+    if bounds is None:
+        return False
+    _book, ch1, v1, ch2, v2 = bounds
+    if ch2 > ch1:
+        return True
+    s = (sref or "").strip()
+    if ":" not in s:
+        return True
+    return (v2 - v1) > max_verse_span
 
 
 def calibrated_dense_min_score(

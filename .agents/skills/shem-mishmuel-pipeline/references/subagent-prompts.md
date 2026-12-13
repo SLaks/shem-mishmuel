@@ -46,7 +46,7 @@ Rules:
 - Header-only seg (`hdr_only: true`): emit `{"s": 1, "r": "year_header", "rk": []}`.
 - Body seg: emit `step` (4-12 unpointed words, distinct from source), `r` (`opening_quote|kushya|mashal|yesod|diyuk|development|tirutz|avodah_application|chasima`), `rk` (kushya labels resolved), and 0-2 surgical `gl` (`[verbatim_phrase_from_raw, 3-15_word_unpointed_gloss]`) ONLY for genuinely non-obvious Aramaic, Kabbalistic, rare loanword, or cryptic lomdic terms (`0` glosses is expected on straightforward segments). NEVER gloss `rashei_tevos` abbreviations (already expanded automatically!), NEVER start/end `gl` with a gershayim acronym, NEVER gloss plain Hebrew, famous verses/Avot, text-self-explained phrases, or duplicate phrases in the same maamar.
 - If input seg has `subs` (`N >= 2`), emit `sub_steps` with exact length `N`. If input seg has `toks` and you emit `splits` (strictly ascending int word indexes), `sub_steps` MUST have length `len(splits) + 1`.
-- If `c_pars` is present, select 1-4 `iyun` (`gq` required) and 1-6 `ayen_od` (`note` required) using ONLY `cid`/`sref` from `c_pars`.
+- By default `c_pars` is omitted (parallels run later via Step 6A `parallel_retriever.py`); ONLY if non-empty `c_pars` is present (legacy `--include-c-pars`), select 1-4 `iyun` (`gq` required) and 1-6 `ayen_od` (`note` required) using ONLY `cid`/`sref` from `c_pars`.
 
 Golden 1-item output format:
 [

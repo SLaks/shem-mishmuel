@@ -25,6 +25,7 @@ import random
 import re
 import sys
 from collections import defaultdict
+from contextlib import ExitStack
 from pathlib import Path
 from typing import Any
 
@@ -33,7 +34,10 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import citation_zone_matcher as czm  # noqa: E402
 from smlib.batching import derive_run_seed  # noqa: E402
+from smlib.citation_matcher import extract_content_words  # noqa: E402
+from smlib.citation_scorer import CitationCorpusContext, score_citation, should_auto_accept  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, clean_html, strip_diacritics  # noqa: E402
 from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 
@@ -75,143 +79,228 @@ def main() -> int:
                 if mid:
                     authored_by_id[mid] = it
 
-    with open_sqlite(DB_PATH, readonly=True) as conn:
-        db_texts = dict(conn.execute("SELECT sefaria_ref, he_text FROM segments").fetchall())
-        if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments'").fetchone():
-            db_texts.update(dict(conn.execute("SELECT ext_ref, he_text FROM external_segments").fetchall()))
-        if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='shem_mishmuel_corpus'").fetchone():
-            db_texts.update(dict(conn.execute("SELECT unit_ref, he_text FROM shem_mishmuel_corpus").fetchall()))
-        decoy_stream_rows = conn.execute(
-            """SELECT sefaria_ref, he_text FROM segments
-               WHERE word_count BETWEEN 30 AND 140 AND category NOT IN ('tanach', 'bavli')
-                 AND intellectual_stream IN ('parshanut_aggadah', 'lomdus_halacha', 'maharal', 'kabbalah_rishonim', 'kotzk_gur_peshischa', 'izhbitz_radzin_lublin', 'classic_chassidus')"""
-        ).fetchall()
+    needed_refs = {
+        str(cit.get("sefaria_ref") or "").strip()
+        for pkt in pkts
+        for cit in pkt.get("candidate_citations") or []
+        if cit.get("sefaria_ref") and not cit.get("unconfirmed_external")
+    }
+    scorer_ctx = (
+        CitationCorpusContext.from_sqlite(DB_PATH, needed_refs=needed_refs)
+        if DB_PATH.exists()
+        else CitationCorpusContext()
+    )
 
     det_audits: list[dict[str, Any]] = []
     internal_mapping: dict[str, dict[str, Any]] = {}
     grouped_by_passage: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    cit_canary_pool: list[tuple[str, str, str]] = []
     gate0_rejects = 0
     seq = 0
 
-    for pkt in pkts:
-        mid = pkt["maamar_id"]
-        segs_by_idx = {s["seg_index"]: s["source_raw"] for s in pkt["segments"]}
-        auth = authored_by_id.get(mid, {})
+    with ExitStack() as stack:
+        conn = stack.enter_context(open_sqlite(DB_PATH, readonly=True)) if DB_PATH.exists() else None
+        if conn is not None:
+            db_texts = dict(conn.execute("SELECT sefaria_ref, he_text FROM segments").fetchall())
+            if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments'").fetchone():
+                db_texts.update(dict(conn.execute("SELECT ext_ref, he_text FROM external_segments").fetchall()))
+            if conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='shem_mishmuel_corpus'"
+            ).fetchone():
+                db_texts.update(dict(conn.execute("SELECT unit_ref, he_text FROM shem_mishmuel_corpus").fetchall()))
+            decoy_stream_rows = conn.execute(
+                """SELECT sefaria_ref, he_text FROM segments
+                   WHERE word_count BETWEEN 30 AND 140 AND category NOT IN ('tanach', 'bavli')
+                     AND intellectual_stream IN ('parshanut_aggadah', 'lomdus_halacha', 'maharal', 'kabbalah_rishonim', 'kotzk_gur_peshischa', 'izhbitz_radzin_lublin', 'classic_chassidus')"""
+            ).fetchall()
+        else:
+            db_texts = {}
+            decoy_stream_rows = []
 
-        # 1. Citations
-        for c_i, cit in enumerate(pkt["candidate_citations"], 1):
-            cid = f"cit-{mid}-{c_i:02d}"
-            ov = cit.get("ngram_overlap", 0.0)
-            s_raw = segs_by_idx.get(cit["seg_index"], "")
-
-            if cit.get("unconfirmed_external"):
-                det_audits.append(
+        for pkt in pkts:
+            mid = pkt["maamar_id"]
+            segs_by_idx = {s["seg_index"]: s["source_raw"] for s in pkt["segments"]}
+            auth = authored_by_id.get(mid, {})
+            shard_doc = {
+                "maamar_id": mid,
+                "section_id": pkt.get("section_id", ""),
+                "title": {
+                    "header_he": (pkt.get("dibur_hamatchil_he") or ""),
+                    "dibur_hamatchil_he": (pkt.get("dibur_hamatchil_he") or ""),
+                },
+                "mavo": {"summary_he": (pkt.get("dibur_hamatchil_he") or "")},
+                "segments": [
                     {
-                        "audit_id": f"aud-{cid}",
-                        "connection_class": "citation",
-                        "target_object_id": cid,
-                        "context_isolation_guarantee": {
-                            "fresh_stateless_session": True,
-                            "generator_cot_excluded": True,
-                            "generator_rationale_excluded_in_stage1": True,
-                            "target_text_fetched_from_local_db": True,
+                        "seg_index": int(s["seg_index"]),
+                        "source_raw": str(s.get("source_raw") or ""),
+                        "discourse_role": "year_header" if s.get("is_year_header") else "opening_quote",
+                    }
+                    for s in pkt["segments"]
+                ],
+                "citations": pkt.get("candidate_citations") or [],
+            }
+            seg_cits_by_idx: dict[int, list[dict[str, Any]]] = defaultdict(list)
+            for c_pos, c_item in enumerate(pkt["candidate_citations"], 1):
+                c_si = int(c_item["seg_index"])
+                c_anc = c_item.get("source_anchor") or {}
+                seg_cits_by_idx[c_si].append(
+                    {
+                        "citation_id": f"cit-{mid}-{c_pos:02d}",
+                        "seg_index": c_si,
+                        "source_anchor": {
+                            "char_start": int(c_anc.get("char_start") or 0),
+                            "char_end": int(c_anc.get("char_end") or 0),
+                            "exact_text": str(c_anc.get("exact_text") or ""),
                         },
-                        "blind_inputs": {
-                            "shem_mishmuel_ref": f"{pkt['sefaria_ref']}:{cit['seg_index']}",
-                            "candidate_sefaria_ref": cit["sefaria_ref"],
-                            "input_payload_sha256": sha256_str(f"{cid}:{cit['sefaria_ref']}"),
-                        },
-                        "deterministic_checks": {
-                            "ref_exists_in_local_sefaria_db": False,
-                            "anchor_substring_exact": True,
-                            "ngram_jaccard_overlap": 0.0,
-                        },
-                        "verdict": "marked_unconfirmed",
+                        "category": c_item.get("category") or "",
+                        "sefaria_ref": c_item.get("sefaria_ref") or "",
                     }
                 )
-                continue
 
-            if ov >= 0.85:
-                det_audits.append(
-                    {
-                        "audit_id": f"aud-{cid}",
-                        "connection_class": "citation",
-                        "target_object_id": cid,
-                        "context_isolation_guarantee": {
-                            "fresh_stateless_session": True,
-                            "generator_cot_excluded": True,
-                            "generator_rationale_excluded_in_stage1": True,
-                            "target_text_fetched_from_local_db": True,
-                        },
-                        "blind_inputs": {
-                            "shem_mishmuel_ref": f"{pkt['sefaria_ref']}:{cit['seg_index']}",
-                            "candidate_sefaria_ref": cit["sefaria_ref"],
-                            "input_payload_sha256": sha256_str(f"{s_raw[:200]}||{cit['canonical_excerpt_he']}"),
-                        },
-                        "deterministic_checks": {
-                            "ref_exists_in_local_sefaria_db": True,
-                            "anchor_substring_exact": True,
-                            "ngram_jaccard_overlap": ov,
-                        },
-                        "verdict": "accepted",
-                    }
+            # 1. Citations
+            for c_i, cit in enumerate(pkt["candidate_citations"], 1):
+                cid = f"cit-{mid}-{c_i:02d}"
+                ov = float(cit.get("ngram_overlap", 0.0))
+                s_idx = int(cit["seg_index"])
+                s_raw = segs_by_idx.get(s_idx, "")
+                anc = cit["source_anchor"]
+                ex = str(anc.get("exact_text") or "")
+
+                if cit.get("unconfirmed_external"):
+                    det_audits.append(
+                        {
+                            "audit_id": f"aud-{cid}",
+                            "connection_class": "citation",
+                            "target_object_id": cid,
+                            "context_isolation_guarantee": {
+                                "fresh_stateless_session": True,
+                                "generator_cot_excluded": True,
+                                "generator_rationale_excluded_in_stage1": True,
+                                "target_text_fetched_from_local_db": True,
+                            },
+                            "blind_inputs": {
+                                "shem_mishmuel_ref": f"{pkt['sefaria_ref']}:{s_idx}",
+                                "candidate_sefaria_ref": cit["sefaria_ref"],
+                                "input_payload_sha256": sha256_str(f"{cid}:{cit['sefaria_ref']}"),
+                            },
+                            "deterministic_checks": {
+                                "ref_exists_in_local_sefaria_db": False,
+                                "anchor_substring_exact": True,
+                                "ngram_jaccard_overlap": 0.0,
+                            },
+                            "verdict": "marked_unconfirmed",
+                        }
+                    )
+                    continue
+
+                probe_cit = {
+                    "citation_id": cid,
+                    "seg_index": s_idx,
+                    "source_anchor": {
+                        "char_start": int(anc.get("char_start") or 0),
+                        "char_end": int(anc.get("char_end") or 0),
+                        "exact_text": ex,
+                    },
+                    "category": cit.get("category") or "",
+                    "citation_mode": "direct_quote" if ov >= 0.85 else "paraphrase",
+                    "display_ref_he": cit.get("display_ref_he") or "",
+                    "sefaria_ref": cit["sefaria_ref"],
+                    "canonical_excerpt_he": cit.get("canonical_excerpt_he", ""),
+                    "source_text_available": True,
+                    "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
+                    "verification": {"method": "deterministic_ngram"},
+                }
+                score_obj = score_citation(
+                    probe_cit,
+                    s_raw,
+                    shard_doc,
+                    scorer_ctx,
+                    seg_cits=seg_cits_by_idx.get(s_idx, []),
+                    sqlite_conn=conn,
                 )
-                continue
+                auto_ok, _auto_reason = should_auto_accept(probe_cit, score_obj)
 
-            # Route non-exact citation to Blind Mashgiach (windowed ±200 chars around anchor)
-            anc = cit["source_anchor"]
-            w_start = max(0, anc["char_start"] - 180)
-            w_end = min(len(s_raw), anc["char_end"] + 200)
-            sm_win = s_raw[w_start:w_end]
-            keep_masora = any(k in sm_win for k in ("נקוד", "שלשלת", "טעם", "פסיק"))
-            tgt_clean = clean_for_blind_llm(db_texts.get(cit["sefaria_ref"], cit["canonical_excerpt_he"]), keep_masora)[
-                :420
-            ]
+                if ov >= 0.85 and len(extract_content_words(ex)) >= 3 and auto_ok:
+                    det_audits.append(
+                        {
+                            "audit_id": f"aud-{cid}",
+                            "connection_class": "citation",
+                            "target_object_id": cid,
+                            "context_isolation_guarantee": {
+                                "fresh_stateless_session": True,
+                                "generator_cot_excluded": True,
+                                "generator_rationale_excluded_in_stage1": True,
+                                "target_text_fetched_from_local_db": True,
+                            },
+                            "blind_inputs": {
+                                "shem_mishmuel_ref": f"{pkt['sefaria_ref']}:{s_idx}",
+                                "candidate_sefaria_ref": cit["sefaria_ref"],
+                                "input_payload_sha256": sha256_str(f"{s_raw[:200]}||{cit['canonical_excerpt_he']}"),
+                            },
+                            "deterministic_checks": {
+                                "ref_exists_in_local_sefaria_db": True,
+                                "anchor_substring_exact": True,
+                                "ngram_jaccard_overlap": ov,
+                            },
+                            "verdict": "accepted",
+                        }
+                    )
+                    continue
 
-            seq += 1
-            bid = f"bp-{seq:04d}"
-            p_hash = sha256_str(f"{sm_win}||{tgt_clean}")
-            internal_mapping[bid] = {
-                "object_id": cid,
-                "connection_class": "citation",
-                "is_canary": False,
-                "shem_mishmuel_ref": f"{pkt['sefaria_ref']}:{cit['seg_index']}",
-                "candidate_sefaria_ref": cit["sefaria_ref"],
-                "ngram_overlap": ov,
-                "payload_hash": p_hash,
-            }
-            grouped_by_passage[sm_win].append(
-                {"bid": bid, "cls": "cit", "sref": cit["sefaria_ref"], "tgt_he": tgt_clean}
-            )
+                # Route to Blind Mashgiach (windowed +/-200 chars around anchor)
+                w_start = max(0, int(anc["char_start"]) - 180)
+                w_end = min(len(s_raw), int(anc["char_end"]) + 200)
+                sm_win = s_raw[w_start:w_end]
+                keep_masora = any(k in sm_win for k in ("נקוד", "שלשלת", "טעם", "פסיק"))
+                tgt_clean = clean_for_blind_llm(
+                    db_texts.get(cit["sefaria_ref"], cit.get("canonical_excerpt_he", "")), keep_masora
+                )[:420]
 
-        # 2. Parallels (support both compact `pars` and legacy `selected_parallels`)
-        raw_pars = auth.get("pars") if "pars" in auth else auth.get("selected_parallels", [])
-        for p_i, spar in enumerate(raw_pars or [], 1):
-            pid = f"par-{mid}-{p_i:02d}"
-            sref = spar.get("sref") or spar.get("sefaria_ref") or ""
-            tgt_raw = db_texts.get(sref)
-            if not tgt_raw:
-                gate0_rejects += 1
-                continue
-            s_idx = int(spar.get("s") or spar.get("seg_index") or (2 if len(pkt["segments"]) > 1 else 1))
-            sm_seg = segs_by_idx.get(s_idx) or pkt["segments"][-1]["source_raw"]
-            sm_trim = clean_for_blind_llm(sm_seg)[:650]
-            tgt_clean = clean_for_blind_llm(tgt_raw)[:520]
+                seq += 1
+                bid = f"bp-{seq:04d}"
+                p_hash = sha256_str(f"{sm_win}||{ex}||{tgt_clean}")
+                cit_canary_pool.append((f"{pkt['sefaria_ref']}:{s_idx}", sm_win, ex))
+                internal_mapping[bid] = {
+                    "object_id": cid,
+                    "connection_class": "citation",
+                    "is_canary": False,
+                    "shem_mishmuel_ref": f"{pkt['sefaria_ref']}:{s_idx}",
+                    "candidate_sefaria_ref": cit["sefaria_ref"],
+                    "ngram_overlap": ov,
+                    "payload_hash": p_hash,
+                }
+                grouped_by_passage[sm_win].append(
+                    {"bid": bid, "cls": "cit", "anchor": ex, "sref": cit["sefaria_ref"], "tgt_he": tgt_clean}
+                )
 
-            seq += 1
-            bid = f"bp-{seq:04d}"
-            internal_mapping[bid] = {
-                "object_id": pid,
-                "connection_class": "parallel_footnote",
-                "is_canary": False,
-                "shem_mishmuel_ref": f"{pkt['sefaria_ref']}:{s_idx}",
-                "candidate_sefaria_ref": sref,
-                "ngram_overlap": 0.15,
-                "payload_hash": sha256_str(f"{sm_trim}||{tgt_clean}"),
-            }
-            grouped_by_passage[sm_trim].append({"bid": bid, "cls": "par", "sref": sref, "tgt_he": tgt_clean})
+            # 2. Parallels (support both compact `pars` and legacy `selected_parallels`)
+            raw_pars = auth.get("pars") if "pars" in auth else auth.get("selected_parallels", [])
+            for p_i, spar in enumerate(raw_pars or [], 1):
+                pid = f"par-{mid}-{p_i:02d}"
+                sref = spar.get("sref") or spar.get("sefaria_ref") or ""
+                tgt_raw = db_texts.get(sref)
+                if not tgt_raw:
+                    gate0_rejects += 1
+                    continue
+                par_si = int(spar.get("s") or spar.get("seg_index") or (2 if len(pkt["segments"]) > 1 else 1))
+                sm_seg = segs_by_idx.get(par_si) or pkt["segments"][-1]["source_raw"]
+                sm_trim = clean_for_blind_llm(sm_seg)[:650]
+                tgt_clean = clean_for_blind_llm(tgt_raw)[:520]
 
-    # 3. Inject >= 12% Multi-Stream Negative Canary Decoys (min 2 when blind items > 0)
+                seq += 1
+                bid = f"bp-{seq:04d}"
+                internal_mapping[bid] = {
+                    "object_id": pid,
+                    "connection_class": "parallel_footnote",
+                    "is_canary": False,
+                    "shem_mishmuel_ref": f"{pkt['sefaria_ref']}:{par_si}",
+                    "candidate_sefaria_ref": sref,
+                    "ngram_overlap": 0.15,
+                    "payload_hash": sha256_str(f"{sm_trim}||{tgt_clean}"),
+                }
+                grouped_by_passage[sm_trim].append({"bid": bid, "cls": "par", "sref": sref, "tgt_he": tgt_clean})
+
+    # 3. Inject >= 12% Multi-Stream Negative Canary Decoys (matching item class shape in batch)
     rng = random.Random(derive_run_seed(run_dir.name, "blind"))
     all_par_targets = [(sref, clean_for_blind_llm(txt)[:480]) for sref, txt in decoy_stream_rows]
     if not all_par_targets:
@@ -231,24 +320,48 @@ def main() -> int:
                     "Derashot HaRan",
                 )
             )
-        ]
+        ] or [(sref, clean_for_blind_llm(txt)[:480]) for sref, txt in list(db_texts.items())[:25]]
+    has_pars = any(m.get("connection_class") == "parallel_footnote" for m in internal_mapping.values())
     n_canaries = max(2, round(0.12 * seq)) if seq > 0 and all_par_targets else 0
     for c_idx in range(1, n_canaries + 1):
-        pkt = rng.choice(pkts)
-        sm_trim = clean_for_blind_llm(pkt["segments"][-1]["source_raw"])[:550]
-        decoy_ref, decoy_txt = rng.choice(all_par_targets)
-        seq += 1
-        bid = f"bp-{seq:04d}"
-        internal_mapping[bid] = {
-            "object_id": f"canary-{c_idx:02d}",
-            "connection_class": "parallel_footnote",
-            "is_canary": True,
-            "shem_mishmuel_ref": f"{pkt['sefaria_ref']}:1",
-            "candidate_sefaria_ref": decoy_ref,
-            "ngram_overlap": 0.02,
-            "payload_hash": sha256_str(f"{sm_trim}||{decoy_txt}"),
-        }
-        grouped_by_passage[sm_trim].append({"bid": bid, "cls": "par", "sref": decoy_ref, "tgt_he": decoy_txt})
+        if not has_pars and cit_canary_pool:
+            sm_seg_ref, sm_trim, anc_ex = rng.choice(cit_canary_pool)
+            decoy_ref, decoy_txt = rng.choice(all_par_targets)
+            for _try in range(40):
+                cand_ref, cand_txt = rng.choice(all_par_targets)
+                if czm.asymmetric_word_overlap(anc_ex or sm_trim, cand_txt) < 0.08:
+                    decoy_ref, decoy_txt = cand_ref, cand_txt
+                    break
+            seq += 1
+            bid = f"bp-{seq:04d}"
+            internal_mapping[bid] = {
+                "object_id": f"canary-{c_idx:02d}",
+                "connection_class": "citation",
+                "is_canary": True,
+                "shem_mishmuel_ref": sm_seg_ref,
+                "candidate_sefaria_ref": decoy_ref,
+                "ngram_overlap": 0.02,
+                "payload_hash": sha256_str(f"{sm_trim}||{anc_ex}||{decoy_txt}"),
+            }
+            grouped_by_passage[sm_trim].append(
+                {"bid": bid, "cls": "cit", "anchor": anc_ex, "sref": decoy_ref, "tgt_he": decoy_txt}
+            )
+        else:
+            pkt = rng.choice(pkts)
+            sm_trim = clean_for_blind_llm(pkt["segments"][-1]["source_raw"])[:550]
+            decoy_ref, decoy_txt = rng.choice(all_par_targets)
+            seq += 1
+            bid = f"bp-{seq:04d}"
+            internal_mapping[bid] = {
+                "object_id": f"canary-{c_idx:02d}",
+                "connection_class": "parallel_footnote",
+                "is_canary": True,
+                "shem_mishmuel_ref": f"{pkt['sefaria_ref']}:1",
+                "candidate_sefaria_ref": decoy_ref,
+                "ngram_overlap": 0.02,
+                "payload_hash": sha256_str(f"{sm_trim}||{decoy_txt}"),
+            }
+            grouped_by_passage[sm_trim].append({"bid": bid, "cls": "par", "sref": decoy_ref, "tgt_he": decoy_txt})
 
     # Shuffle passage groups so decoys are indistinguishable
     envelopes = [{"sm_he": k, "items": v} for k, v in grouped_by_passage.items()]

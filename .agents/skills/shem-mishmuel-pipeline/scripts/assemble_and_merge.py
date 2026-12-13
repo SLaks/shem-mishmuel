@@ -16,6 +16,7 @@ Features:
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack
 import difflib
 import hashlib
 import json
@@ -40,6 +41,7 @@ from build_compact_packets import (
 import build_beit_midrash_graph as bbmg  # noqa: E402
 import citation_chain_builder as ccb  # noqa: E402
 import citation_highlighter as ch  # noqa: E402
+import citation_zone_matcher as czm  # noqa: E402
 import detect_typos as dt  # noqa: E402
 import gloss_filter as gf  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
@@ -54,6 +56,15 @@ from smlib.adaptive_learning import (  # noqa: E402
 )
 from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.blind import enforce_canary_gate  # noqa: E402
+from smlib.chronology import TIER_LATE_ACHARONIM, classify_witness_chronology  # noqa: E402
+from smlib.citation_matcher import extract_content_words, is_coarse_tanach_ref  # noqa: E402
+from smlib.citation_scorer import (  # noqa: E402
+    SCORER_VERSION,
+    CitationCorpusContext,
+    score_citation,
+    score_maamar_citations,
+    should_auto_accept,
+)
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
 from smlib.topic_matcher import cluster_topics  # noqa: E402
 from smlib.catalog import (  # noqa: E402
@@ -444,6 +455,12 @@ def compile_run_shards(
     key_doc = json.loads((run_dir / "blind_internal_key.json").read_text(encoding="utf-8"))
     internal_mapping: dict[str, dict[str, Any]] = key_doc["internal_mapping"]
     new_audits: list[dict[str, Any]] = list(key_doc["deterministic_audits"])
+    det_cit_audits_by_id = {str(a.get("audit_id") or ""): a for a in new_audits}
+    routed_cit_ids = {
+        str(m.get("object_id") or "")
+        for m in internal_mapping.values()
+        if not m.get("is_canary") and m.get("connection_class") == "citation"
+    }
     tok_idx_path = run_dir / "segment_tokens_index.json"
     tokens_by_mid = json.loads(tok_idx_path.read_text(encoding="utf-8")) if tok_idx_path.exists() else {}
 
@@ -500,7 +517,7 @@ def compile_run_shards(
             new_audits.append(
                 {
                     "audit_id": _canary_audit_id(run_dir.name, meta["object_id"]),
-                    "connection_class": "parallel_footnote",
+                    "connection_class": str(meta.get("connection_class") or "parallel_footnote"),
                     "target_object_id": meta["object_id"],
                     "context_isolation_guarantee": {
                         "fresh_stateless_session": True,
@@ -739,6 +756,7 @@ def compile_run_shards(
             for c_i, cit in enumerate(pkt["candidate_citations"], 1):
                 cid = f"cit-{mid}-{c_i:02d}"
                 ov = cit.get("ngram_overlap", 0.0)
+                det_aud = det_cit_audits_by_id.get(f"aud-{cid}")
                 if cit.get("unconfirmed_external"):
                     v_status, v_method, aid, g_note, diyuk_ok = (
                         "unconfirmed_marked_circle",
@@ -747,7 +765,9 @@ def compile_run_shards(
                         "",
                         False,
                     )
-                elif ov >= 0.85:
+                elif (det_aud is not None and det_aud.get("verdict") == "accepted") or (
+                    ov >= 0.85 and cid not in routed_cit_ids and det_aud is None
+                ):
                     v_status, v_method, aid, g_note, diyuk_ok = (
                         "verified_exact",
                         "deterministic_ngram",
@@ -768,7 +788,7 @@ def compile_run_shards(
                         if acc["verdict"] == "marked_unconfirmed"
                         else "verified_girsa_variant"
                         if (acc["verdict"] == "accepted_with_girsa_note" or g_note)
-                        else "verified_paraphrase"
+                        else ("verified_exact" if ov >= 0.85 else "verified_paraphrase")
                     )
                 u_role, diyuk_ph = classify_citation_usage(
                     c_i,
@@ -854,8 +874,8 @@ def compile_run_shards(
                         b_seg["source_raw"], seg_subs, seg_cits_s, seg_srefs_s
                     )
 
-            cand_par_by_ref = {cp["sefaria_ref"]: cp for cp in pkt["candidate_parallels"]}
-            cand_par_by_cid = {cp["cid"]: cp for cp in pkt["candidate_parallels"] if cp.get("cid")}
+            cand_par_by_ref = {cp["sefaria_ref"]: cp for cp in (pkt.get("candidate_parallels") or [])}
+            cand_par_by_cid = {cp["cid"]: cp for cp in (pkt.get("candidate_parallels") or []) if cp.get("cid")}
             raw_pars = auth.get("pars") if "pars" in auth else auth.get("selected_parallels", [])
             built_parallels = []
             for p_i, spar in enumerate(raw_pars or [], 1):
@@ -1084,14 +1104,16 @@ def upgrade_and_rebuild_global_indexes(
     fts_skips = SkipCounter("assemble_fts_backfill", logger=log)
 
     all_shards: dict[str, tuple[Path, dict[str, Any]]] = {}
-    with open_sqlite(DB_PATH, readonly=True) as conn_fts:
+    fts_scorer_ctx: CitationCorpusContext | None = None
+    with ExitStack() as fts_stack:
+        conn_fts = fts_stack.enter_context(open_sqlite(DB_PATH, readonly=True)) if DB_PATH.exists() else None
         for sp in sorted((DATA_DIR / "maamarim").rglob("*.json")):
             doc = json.loads(sp.read_text(encoding="utf-8"))
             mid = doc["maamar_id"]
             sec_id = doc["section_id"]
             segs_map = {s["seg_index"]: s for s in doc["segments"]}
 
-            # Deterministically backfill exact local FTS5 citations (>=0.85) & explicit ○ circle refs on un-cited segments
+            # Deterministically backfill exact local FTS5 citations (>=0.85) & explicit circle refs on un-cited segments
             covered_segs = {c["seg_index"] for c in doc["citations"]}
             next_c_num = len(doc["citations"]) + 1
             for bseg in doc["segments"]:
@@ -1104,6 +1126,8 @@ def upgrade_and_rebuild_global_indexes(
                 s_raw = bseg["source_raw"]
                 added_on_seg = False
                 for m_q in cue_pat.finditer(s_raw):
+                    if conn_fts is None:
+                        break
                     grp = 1 if m_q.group(1) else 2
                     raw_span = m_q.group(grp)
                     lead_ws = len(raw_span) - len(raw_span.lstrip())
@@ -1112,7 +1136,7 @@ def upgrade_and_rebuild_global_indexes(
                     ce_trim = m_q.end(grp) - trail_ws
                     phrase_raw = s_raw[cs_trim:ce_trim]
                     q_words = [w for w in norm_cons(phrase_raw).split() if len(w) >= 2 and w not in {"וגו", "וכו"}]
-                    if len(q_words) < 3 or ce_trim <= cs_trim:
+                    if len(q_words) < 3 or ce_trim <= cs_trim or len(extract_content_words(phrase_raw)) < 3:
                         continue
                     fts_q = " ".join(f'"{w}"' for w in q_words[:4])
                     try:
@@ -1141,8 +1165,17 @@ def upgrade_and_rebuild_global_indexes(
                             continue
                         if hrr.is_non_classical_ref(r_sref):
                             continue
-                        ov = asymmetric_quote_overlap(phrase_raw, r_he)
                         canon_cat = hrr.citation_category_for_ref(r_sref, r_cat)
+                        tier, era_year = classify_witness_chronology(r_sref, r_cat or canon_cat)
+                        if (era_year is not None and era_year > 1926) or tier >= TIER_LATE_ACHARONIM:
+                            continue
+                        if canon_cat == "tanach" and is_coarse_tanach_ref(r_sref):
+                            resolved_t = czm.resolve_coarse_tanach_ref(conn_fts, r_sref, phrase_raw)
+                            if resolved_t is not None:
+                                r_sref, r_he_ref, r_he, _ = resolved_t
+                            elif len(r_he.split()) > 120:
+                                continue
+                        ov = asymmetric_quote_overlap(phrase_raw, r_he)
                         score_key = (ov, -CLASSICAL_CAT_PRIORITY.get(canon_cat, 50))
                         if score_key > best_key:
                             best_key = score_key
@@ -1154,7 +1187,28 @@ def upgrade_and_rebuild_global_indexes(
                         except ValueError as exc:
                             fts_skips.add("unmapped_he_ref", example=f"{r_sref}: {exc}")
                             continue
+                        if fts_scorer_ctx is None:
+                            fts_scorer_ctx = CitationCorpusContext.from_sqlite(DB_PATH, needed_refs={r_sref})
+                        elif r_sref not in fts_scorer_ctx.segments_by_ref:
+                            fts_scorer_ctx.fetch_ref(conn_fts, r_sref)
                         cid = f"cit-{mid}-fts{next_c_num:02d}"
+                        probe_cit = {
+                            "citation_id": cid,
+                            "seg_index": s_idx,
+                            "source_anchor": {"char_start": cs_trim, "char_end": ce_trim, "exact_text": phrase_raw},
+                            "category": canon_cat,
+                            "citation_mode": "direct_quote",
+                            "display_ref_he": disp_he,
+                            "sefaria_ref": r_sref,
+                            "canonical_excerpt_he": r_he[:360],
+                            "source_text_available": True,
+                            "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
+                            "verification": {"method": "deterministic_ngram"},
+                        }
+                        sc_obj = score_citation(probe_cit, s_raw, doc, fts_scorer_ctx, sqlite_conn=conn_fts)
+                        auto_ok, _ = should_auto_accept(probe_cit, sc_obj)
+                        if not auto_ok:
+                            continue
                         aid = f"aud-{cid}"
                         next_c_num += 1
                         covered_segs.add(s_idx)
@@ -1328,7 +1382,7 @@ def upgrade_and_rebuild_global_indexes(
                     synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", "")
                 )
             doc["mavo"]["opening_anchor"] = synced_oa
-            rnh.apply_post_merge_overlay_to_doc(doc, conn_fts.cursor())
+            rnh.apply_post_merge_overlay_to_doc(doc, conn_fts.cursor() if conn_fts is not None else None)
             dt.apply_persisted_nikud_overrides_to_shard(doc, nikud_ctx_overrides)
             dt.apply_persisted_typo_overrides_to_shard(doc, typo_overrides)
             all_shards[mid] = (sp, doc)
@@ -1618,62 +1672,99 @@ def upgrade_and_rebuild_global_indexes(
 
     tsr.backfill_assembled_selfref_targets({m: d for m, (_p, d) in all_shards.items()})
 
-    for mid, (sp, doc) in sorted(all_shards.items()):
-        doc["theme_memberships"] = maamar_theme_map.get(mid, [])
-        ccb.process_shard_chains_and_diyuk(doc)
-        slr.enrich_shard_licenses(doc, lic_resolver)
-        candidate_serialized = json.dumps(doc, ensure_ascii=False, indent=2)
-        prior_serialized: str | None = None
-        if sp.exists():
-            try:
-                prior_serialized = sp.read_text(encoding="utf-8")
-            except OSError:
-                prior_serialized = None
-        if prior_serialized != candidate_serialized:
-            changed_shard_writes.append((sp, doc))
-
-        sec_id = doc["section_id"]
-        vol_id = doc["volume_id"]
-        sec_meta = SECTION_META_BY_ID.get(
-            sec_id,
-            {"title_he": sec_id, "order": 99, "section_type": "parsha", "sefaria_book_ref": f"Shem MiShmuel, {sec_id}"},
+    shards_needing_score = {
+        mid
+        for mid, (_sp, d) in all_shards.items()
+        if any(
+            ((c.get("verification") or {}).get("accuracy_scores") or {}).get("scorer_version") != SCORER_VERSION
+            for c in (d.get("citations") or [])
         )
-        yr_num = doc["year"]["numeric"]
-        num_s = len(doc["segments"])
-        total_segs += num_s
-        words = sum(len(s["source_raw"].split()) for s in doc["segments"])
-        iyun_cnt = sum(1 for p in doc["parallels"] if (p.get("tier") or "iyun") == "iyun")
-        ayen_cnt = sum(1 for p in doc["parallels"] if p.get("tier") == "ayen_od")
-        tier1_iyun_pars += iyun_cnt
-        tier2_ayen_pars += ayen_cnt
-        blind_pars += len(doc["parallels"])
+    }
+    needed_score_refs = {
+        str(c.get("sefaria_ref") or "").strip()
+        for mid in shards_needing_score
+        for c in (all_shards[mid][1].get("citations") or [])
+        if c.get("sefaria_ref") and not str(c.get("sefaria_ref")).startswith("External:")
+    }
+    score_ctx = (
+        CitationCorpusContext.from_sqlite(DB_PATH, needed_refs=needed_score_refs)
+        if (shards_needing_score and DB_PATH.exists())
+        else CitationCorpusContext()
+    )
 
-        shard_rel = f"data/maamarim/{sec_id}/{mid}.json"
-        toc_entry = {
-            "maamar_id": mid,
-            "sequence_in_year": doc["sequence_in_year"],
-            "occasion_tags": doc["occasion"]["tags"],
-            "occasion_label_he": doc["occasion"]["label_he"],
-            "header_he": doc["title"]["header_he"],
-            "dibur_hamatchil_he": doc["title"]["dibur_hamatchil_he"],
-            "one_line_summary_he": _trim_summary_line(doc["mavo"]["summary_he"], 240),
-            "sefaria_ref": doc["provenance"]["sefaria_ref"],
-            "shard_path": shard_rel,
-            "stats": {
-                "segment_count": num_s,
-                "word_count": words,
-                "estimated_minutes": max(2, round(words / 140)),
-                "citation_count": len(doc["citations"]),
-                "parallel_count": len(doc["parallels"]),
-                "iyun_count": iyun_cnt,
-                "ayen_od_count": ayen_cnt,
-            },
-            "theme_ids": [tm["theme_id"] for tm in doc["theme_memberships"]],
-        }
-        toc_by_vol_sec_yr[vol_id][sec_id][yr_num].append(toc_entry)
-        year_maamarim[yr_num].append(mid)
-        for otag in doc["occasion"]["tags"]:
-            occasion_buckets[otag].append(mid)
+    with ExitStack() as score_stack:
+        conn_score = score_stack.enter_context(open_sqlite(DB_PATH, readonly=True)) if DB_PATH.exists() else None
+        cur_score = conn_score.cursor() if conn_score is not None else None
+        for mid, (sp, doc) in sorted(all_shards.items()):
+            doc["theme_memberships"] = maamar_theme_map.get(mid, [])
+            if cur_score is not None and any(
+                is_coarse_tanach_ref(str(c.get("sefaria_ref") or "")) for c in (doc.get("citations") or [])
+            ):
+                if ccb.resolve_coarse_tanach_citations(
+                    doc, cur_score, audits_by_id=existing_audits, lic_resolver=lic_resolver
+                ):
+                    shards_needing_score.add(mid)
+            ccb.process_shard_chains_and_diyuk(doc)
+            if mid in shards_needing_score and (doc.get("citations") or []):
+                score_maamar_citations(doc, score_ctx, sqlite_conn=conn_score, write_into_doc=True)
+            slr.enrich_shard_licenses(doc, lic_resolver)
+            candidate_serialized = json.dumps(doc, ensure_ascii=False, indent=2)
+            prior_serialized: str | None = None
+            if sp.exists():
+                try:
+                    prior_serialized = sp.read_text(encoding="utf-8")
+                except OSError:
+                    prior_serialized = None
+            if prior_serialized != candidate_serialized:
+                changed_shard_writes.append((sp, doc))
+
+            sec_id = doc["section_id"]
+            vol_id = doc["volume_id"]
+            sec_meta = SECTION_META_BY_ID.get(
+                sec_id,
+                {
+                    "title_he": sec_id,
+                    "order": 99,
+                    "section_type": "parsha",
+                    "sefaria_book_ref": f"Shem MiShmuel, {sec_id}",
+                },
+            )
+            yr_num = doc["year"]["numeric"]
+            num_s = len(doc["segments"])
+            total_segs += num_s
+            words = sum(len(s["source_raw"].split()) for s in doc["segments"])
+            iyun_cnt = sum(1 for p in doc["parallels"] if (p.get("tier") or "iyun") == "iyun")
+            ayen_cnt = sum(1 for p in doc["parallels"] if p.get("tier") == "ayen_od")
+            tier1_iyun_pars += iyun_cnt
+            tier2_ayen_pars += ayen_cnt
+            blind_pars += len(doc["parallels"])
+
+            shard_rel = f"data/maamarim/{sec_id}/{mid}.json"
+            toc_entry = {
+                "maamar_id": mid,
+                "sequence_in_year": doc["sequence_in_year"],
+                "occasion_tags": doc["occasion"]["tags"],
+                "occasion_label_he": doc["occasion"]["label_he"],
+                "header_he": doc["title"]["header_he"],
+                "dibur_hamatchil_he": doc["title"]["dibur_hamatchil_he"],
+                "one_line_summary_he": _trim_summary_line(doc["mavo"]["summary_he"], 240),
+                "sefaria_ref": doc["provenance"]["sefaria_ref"],
+                "shard_path": shard_rel,
+                "stats": {
+                    "segment_count": num_s,
+                    "word_count": words,
+                    "estimated_minutes": max(2, round(words / 140)),
+                    "citation_count": len(doc["citations"]),
+                    "parallel_count": len(doc["parallels"]),
+                    "iyun_count": iyun_cnt,
+                    "ayen_od_count": ayen_cnt,
+                },
+                "theme_ids": [tm["theme_id"] for tm in doc["theme_memberships"]],
+            }
+            toc_by_vol_sec_yr[vol_id][sec_id][yr_num].append(toc_entry)
+            year_maamarim[yr_num].append(mid)
+            for otag in doc["occasion"]["tags"]:
+                occasion_buckets[otag].append(mid)
 
     # Build multi-volume `toc.json`
     built_volumes = []

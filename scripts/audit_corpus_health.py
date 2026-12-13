@@ -45,8 +45,8 @@ from smlib.chronology import is_chronologically_eligible_upgrade  # noqa: E402
 from smlib.citation_scorer import CitationCorpusContext, build_remediation_queue  # noqa: E402
 from smlib.corpus_quote_memory import _tokenize_with_spans  # noqa: E402
 from smlib.hebrew_norm import norm_quotes  # noqa: E402
-from smlib.hebrew_text import strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.hebrew_text import canonicalize_pointed_hebrew_key, strip_diacritics  # noqa: E402
+from smlib.io import atomic_write_json, open_sqlite, safe_slug  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 
 log = get_logger("audit_corpus_health")
@@ -56,6 +56,7 @@ SHARDS_DIR = DATA_DIR / "maamarim"
 LOCAL_DB = ROOT / "local_db"
 SQLITE_PATH = LOCAL_DB / "sefaria.sqlite"
 CACHE_DIR = LOCAL_DB / "nakdan_ktivmale_cache"
+NAKDAN_RAW_DIR = LOCAL_DB / "sefaria_raw" / "nakdan"
 DEFAULT_REPORT_PATH = LOCAL_DB / "logs" / "corpus_health_report.json"
 DEFAULT_QUEUE_PATH = LOCAL_DB / "logs" / "citation_accuracy_queue.json"
 DEFAULT_ROUTED_TYPOS_PATH = LOCAL_DB / "nikud_routed_typo_candidates.json"
@@ -156,8 +157,8 @@ def audit_global_nikud_consistency(
     max_minority_count: int = 2,
 ) -> list[dict[str, Any]]:
     """Flag minority bigram vocalizations contradicted by >=90% usage across >=5 maamarim."""
-    # Map (dir, nbr_cons, core_cons) -> {pointed_core: [(mid, si, ti, raw_tok, ctx), ...]}
-    bigram_occ: dict[tuple[str, str, str], dict[str, list[tuple[str, int, int, str, str]]]] = defaultdict(
+    # Map (dir, nbr_cons, core_cons) -> {canon_pointed_key: [(mid, si, ti, raw_tok, ctx, orig_pointed), ...]}
+    bigram_occ: dict[tuple[str, str, str], dict[str, list[tuple[str, int, int, str, str, str]]]] = defaultdict(
         lambda: defaultdict(list)
     )
     for mid, doc in sorted(shard_docs.items()):
@@ -174,11 +175,12 @@ def audit_global_nikud_consistency(
                 pc = n_toks[ti].strip(_EDGE_PUNCT)
                 if not pc or strip_diacritics(pc) != rc:
                     continue
+                pk = canonicalize_pointed_hebrew_key(pc)
                 ctx = " ".join(r_toks[max(0, ti - 2) : min(len(r_toks), ti + 3)])
                 if ti + 1 < len(cleaned) and len(cleaned[ti + 1]) >= 2:
-                    bigram_occ[("next", cleaned[ti + 1], rc)][pc].append((mid, si, ti, r_toks[ti], ctx))
+                    bigram_occ[("next", cleaned[ti + 1], rc)][pk].append((mid, si, ti, r_toks[ti], ctx, pc))
                 if ti >= 1 and len(cleaned[ti - 1]) >= 2:
-                    bigram_occ[("prev", cleaned[ti - 1], rc)][pc].append((mid, si, ti, r_toks[ti], ctx))
+                    bigram_occ[("prev", cleaned[ti - 1], rc)][pk].append((mid, si, ti, r_toks[ti], ctx, pc))
 
     outliers: list[dict[str, Any]] = []
     seen_pos: set[tuple[str, int, int, str]] = set()
@@ -186,7 +188,8 @@ def audit_global_nikud_consistency(
         if len(forms) < 2:
             continue
         ranked = sorted(forms.items(), key=lambda kv: (-len(kv[1]), -len({x[0] for x in kv[1]}), kv[0]))
-        dom_form, dom_occs = ranked[0]
+        _dom_key, dom_occs = ranked[0]
+        dom_form = dom_occs[0][5]
         dom_mids = {x[0] for x in dom_occs}
         if len(dom_mids) < min_dominant_maamarim:
             continue
@@ -194,10 +197,10 @@ def audit_global_nikud_consistency(
         dom_share = len(dom_occs) / max(1, total_cnt)
         if dom_share < min_dominant_share:
             continue
-        for min_form, min_occs in ranked[1:]:
+        for _min_key, min_occs in ranked[1:]:
             if len(min_occs) > max_minority_count:
                 continue
-            for mid, si, ti, rtok, ctx in min_occs:
+            for mid, si, ti, rtok, ctx, min_form in min_occs:
                 pos_k = (mid, si, ti, min_form)
                 if pos_k in seen_pos:
                     continue
@@ -364,11 +367,44 @@ def audit_cross_corpus_citations(
     }
 
 
+_CH_REF_NUM_RE = re.compile(r"\s(\d+)(?::\d+(?:[-–]\d+)?)?$")
+
+
+def _has_dicta_cache_for_shard(
+    mid: str,
+    doc: dict[str, Any],
+    *,
+    cache_dir: Path,
+    nakdan_dir: Path,
+    sec_nikud_cache: dict[str, bool] | None = None,
+) -> bool:
+    """True when either legacy `nakdan_ktivmale_cache/<mid>.json` or ingest `nakdan/` chapter cache exists."""
+    if (cache_dir / f"{mid}.json").exists():
+        return True
+    sec_id = str(doc.get("section_id") or "").strip()
+    if not sec_id:
+        return False
+    sec_slug = safe_slug(sec_id)
+    prov = doc.get("provenance") or {}
+    ch_ref = str(prov.get("source_chapter_ref") or prov.get("sefaria_ref") or "").strip()
+    m_ch = _CH_REF_NUM_RE.search(ch_ref)
+    if m_ch and (nakdan_dir / f"nakdan_{sec_slug}_{int(m_ch.group(1)):03d}.json").exists():
+        return True
+    if sec_nikud_cache is None or sec_slug not in sec_nikud_cache:
+        sec_p = nakdan_dir / f"shem_mishmuel_{sec_slug}_nikud.json"
+        has_sec = sec_p.exists() and sec_p.stat().st_size > 2
+        if sec_nikud_cache is not None:
+            sec_nikud_cache[sec_slug] = has_sec
+        return has_sec
+    return sec_nikud_cache[sec_slug]
+
+
 def run_corpus_health_audit(
     *,
     shards_dir: Path = SHARDS_DIR,
     sqlite_path: Path = SQLITE_PATH,
     cache_dir: Path = CACHE_DIR,
+    nakdan_dir: Path = NAKDAN_RAW_DIR,
     report_path: Path | None = DEFAULT_REPORT_PATH,
     write: bool = True,
 ) -> dict[str, Any]:
@@ -383,7 +419,14 @@ def run_corpus_health_audit(
             except Exception as exc:
                 log.debug("Skipping unreadable shard %s: %s", sp, exc)
 
-    missing_cache = sorted(mid for mid in shard_docs if not (cache_dir / f"{mid}.json").exists())
+    sec_nikud_cache: dict[str, bool] = {}
+    missing_cache = sorted(
+        mid
+        for mid, doc in shard_docs.items()
+        if not _has_dicta_cache_for_shard(
+            mid, doc, cache_dir=cache_dir, nakdan_dir=nakdan_dir, sec_nikud_cache=sec_nikud_cache
+        )
+    )
     nikud_outliers = audit_global_nikud_consistency(shard_docs)
 
     use_db = sqlite_path.exists()

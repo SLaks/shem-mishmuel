@@ -53,6 +53,7 @@ from smlib.works_registry import get_works_registry  # noqa: E402
 log = get_logger("semantic_embeddings")
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
+DEFAULT_QUERY_CACHE_PATH = ROOT / "local_db" / "query_embedding_cache.sqlite"
 REGISTRY_PATH = ROOT / "local_db" / "authority_cues_registry.json"
 MODEL_PROFILES: dict[str, dict[str, Any]] = {
     "ein-mishpat-ai-1.7b": {
@@ -1075,14 +1076,39 @@ def _get_cached_model(config: EmbeddingSearchConfig) -> Any:
     return model
 
 
+def _resolve_query_cache_path(cache_path: Path | None = None) -> Path | None:
+    """Resolve persistent query cache path, skipping production cache when DB_PATH is a test/temp DB."""
+    if cache_path is not None:
+        return Path(cache_path)
+    if Path(DB_PATH).resolve() == (ROOT / "local_db" / "sefaria.sqlite").resolve():
+        return DEFAULT_QUERY_CACHE_PATH
+    return None
+
+
+def _ensure_query_cache_table(con: sqlite3.Connection) -> None:
+    con.execute(
+        """CREATE TABLE IF NOT EXISTS query_embedding_cache (
+            model_name TEXT NOT NULL,
+            prompt_kind TEXT NOT NULL,
+            embed_dim INTEGER NOT NULL,
+            text_sha256 TEXT NOT NULL,
+            vec BLOB NOT NULL,
+            updated_at TEXT NOT NULL,
+            PRIMARY KEY (model_name, prompt_kind, embed_dim, text_sha256)
+        )"""
+    )
+
+
 def encode_queries(
     texts: list[str],
     *,
     config: EmbeddingSearchConfig | None = None,
     prompt_kind: str = "parallels",
+    cache_path: Path | None = None,
+    use_cache: bool = True,
 ) -> Any:
-    """Encode Hebrew query strings into L2-normalized float32 matrix `(N, embed_dim)`."""
-    np, torch, _st = _import_ml()
+    """Encode Hebrew query strings into L2-normalized float32 matrix `(N, embed_dim)` with SQLite hash cache."""
+    np = _import_numpy()
     active_cfg = config
     if active_cfg is None:
         if DB_PATH.exists():
@@ -1092,17 +1118,91 @@ def encode_queries(
             active_cfg = DEFAULT_CONFIG
     if not texts:
         return np.zeros((0, active_cfg.embed_dim), dtype=np.float32)
-    model = _get_cached_model(active_cfg)
+
     prepared = [
         ("query: " + clean_passage_text(t, max_chars=900))
         if active_cfg.use_e5_prefix
         else clean_passage_text(t, max_chars=900)
         for t in texts
     ]
-    p_name = _resolve_prompt_name(model, prompt_kind=prompt_kind) if not active_cfg.use_e5_prefix else None
-    with torch.inference_mode():
-        vecs = _encode_text_batch(model, prepared, batch_size=32, prompt_name=p_name)
-    return np.asarray(vecs, dtype=np.float32)
+    hashes = [hashlib.sha256(p.encode("utf-8")).hexdigest() for p in prepared]
+    eff_cache = _resolve_query_cache_path(cache_path) if use_cache else None
+    vec_by_hash: dict[str, Any] = {}
+    expected_bytes = active_cfg.embed_dim * 2
+
+    if eff_cache is not None and eff_cache.exists():
+        try:
+            with open_sqlite(eff_cache, readonly=True) as qcon:
+                has_tbl = qcon.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='query_embedding_cache'"
+                ).fetchone()
+                if has_tbl:
+                    uniq_hashes = list(dict.fromkeys(hashes))
+                    for off in range(0, len(uniq_hashes), 400):
+                        chunk_h = uniq_hashes[off : off + 400]
+                        ph = ",".join("?" for _ in chunk_h)
+                        rows = qcon.execute(
+                            f"""
+                            SELECT text_sha256, vec
+                            FROM query_embedding_cache
+                            WHERE model_name = ? AND prompt_kind = ? AND embed_dim = ?
+                              AND text_sha256 IN ({ph})
+                            """,
+                            (active_cfg.model_name, prompt_kind, active_cfg.embed_dim, *chunk_h),
+                        ).fetchall()
+                        for sh, blob in rows:
+                            if isinstance(blob, (bytes, bytearray, memoryview)) and len(blob) == expected_bytes:
+                                vec = np.frombuffer(blob, dtype=np.float16).astype(np.float32)
+                                nrm = float(np.linalg.norm(vec))
+                                vec_by_hash[sh] = vec / max(nrm, 1e-8)
+        except sqlite3.Error as exc:
+            log.debug("Could not read query embedding cache %s: %s", eff_cache, exc)
+
+    missing_items: list[tuple[str, str]] = []
+    seen_missing: set[str] = set()
+    for sh, prep in zip(hashes, prepared, strict=True):
+        if sh not in vec_by_hash and sh not in seen_missing:
+            seen_missing.add(sh)
+            missing_items.append((sh, prep))
+
+    if missing_items:
+        _np, torch, _st = _import_ml()
+        model = _get_cached_model(active_cfg)
+        p_name = _resolve_prompt_name(model, prompt_kind=prompt_kind) if not active_cfg.use_e5_prefix else None
+        with torch.inference_mode():
+            enc_vecs = _encode_text_batch(model, [p for _sh, p in missing_items], batch_size=32, prompt_name=p_name)
+        enc_f32 = np.asarray(enc_vecs, dtype=np.float32)
+        new_rows: list[tuple[str, str, int, str, bytes, str]] = []
+        now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        for idx_m, (sh, _prep) in enumerate(missing_items):
+            vec_by_hash[sh] = enc_f32[idx_m]
+            new_rows.append(
+                (
+                    active_cfg.model_name,
+                    prompt_kind,
+                    active_cfg.embed_dim,
+                    sh,
+                    np.asarray(enc_f32[idx_m], dtype=np.float16).tobytes(),
+                    now_iso,
+                )
+            )
+        if eff_cache is not None and new_rows:
+            try:
+                eff_cache.parent.mkdir(parents=True, exist_ok=True)
+                with open_sqlite(eff_cache) as qcon:
+                    qcon.execute("PRAGMA journal_mode=WAL")
+                    _ensure_query_cache_table(qcon)
+                    qcon.executemany(
+                        """INSERT OR REPLACE INTO query_embedding_cache
+                           (model_name, prompt_kind, embed_dim, text_sha256, vec, updated_at)
+                           VALUES (?, ?, ?, ?, ?, ?)""",
+                        new_rows,
+                    )
+                    qcon.commit()
+            except sqlite3.Error as exc:
+                log.debug("Could not write query embedding cache %s: %s", eff_cache, exc)
+
+    return np.stack([vec_by_hash[sh] for sh in hashes]).astype(np.float32)
 
 
 def _debias_query_matrix(q_mat: Any, centroids: dict[str, Any], alpha: float = 0.5) -> Any:

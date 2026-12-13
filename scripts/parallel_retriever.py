@@ -29,6 +29,7 @@ import json
 import math
 import random
 import re
+import shutil
 import sqlite3
 import sys
 import urllib.parse
@@ -2106,15 +2107,65 @@ def _load_run_section_ids(run_dir: Path) -> set[str] | None:
     return secs or None
 
 
+_PARALLEL_PASS_ARTIFACTS: tuple[str, ...] = (
+    "candidates.json",
+    "proposed_parallels.json",
+    "parallel_author_batches",
+    "parallel_authored",
+    "parallel_blind_batches",
+    "parallel_blind_verdicts_s1",
+    "parallel_blind_batches_s2",
+    "parallel_blind_verdicts",
+    "parallel_blind_internal_key.json",
+    "parallel_blind_internal_key_s2.json",
+    "propose_batches",
+    "proposed_authored",
+)
+
+
+def _archive_prior_parallel_pass(run_dir: Path) -> Path | None:
+    """Move prior parallel-pass artifacts into `parallel_pass_archive/pass_NN/` without touching Step 5A files."""
+    existing = [run_dir / name for name in _PARALLEL_PASS_ARTIFACTS if (run_dir / name).exists()]
+    if not existing:
+        return None
+    archive_root = run_dir / "parallel_pass_archive"
+    archive_root.mkdir(parents=True, exist_ok=True)
+    idx = 1
+    while (archive_root / f"pass_{idx:02d}").exists():
+        idx += 1
+    dest = archive_root / f"pass_{idx:02d}"
+    dest.mkdir(parents=True, exist_ok=True)
+    for src in existing:
+        shutil.move(str(src), str(dest / src.name))
+    print(f"[backfill] Archived {len(existing)} prior parallel pass artifact(s) -> {dest}", flush=True)
+    return dest
+
+
 def cmd_retrieve(
     run_dir: Path,
     require_embeddings: bool = False,
     strict_prefilter: bool = True,
     backfill_zero_parallels: bool = False,
-    scope_to_run: bool = False,
+    scope_to_run: bool | None = None,
+    all_shards: bool = False,
 ) -> int:
     run_dir.mkdir(parents=True, exist_ok=True)
-    run_sections = _load_run_section_ids(run_dir) if scope_to_run else None
+    if all_shards:
+        eff_scope = False
+    elif scope_to_run is not None:
+        eff_scope = bool(scope_to_run)
+    else:
+        eff_scope = (run_dir / "range_plan.json").exists()
+
+    if backfill_zero_parallels:
+        _archive_prior_parallel_pass(run_dir)
+
+    run_sections = _load_run_section_ids(run_dir) if eff_scope else None
+    if eff_scope and run_sections:
+        print(
+            f"[scope] Restricting --retrieve to run sections {sorted(run_sections)} (pass --all-shards to scan full corpus)",
+            flush=True,
+        )
     units: list[dict[str, Any]] = []
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))
@@ -2123,6 +2174,13 @@ def cmd_retrieve(
         if backfill_zero_parallels and doc.get("parallels"):
             continue
         units.append(doc)
+
+    if eff_scope and not backfill_zero_parallels and not units:
+        print(
+            f"[scope] WARNING: 0 assembled shards in {SHARDS_DIR} matched {sorted(run_sections or ())}; "
+            "run assemble_and_merge.py before parallel_retriever.py --retrieve.",
+            flush=True,
+        )
 
     target_k = 10 if backfill_zero_parallels else 8
     use_prefilter = False if backfill_zero_parallels else strict_prefilter
@@ -3358,7 +3416,14 @@ def main() -> int:
         "--backfill-zero-parallels", action="store_true", help="Restrict --retrieve to maamarim with 0 parallels"
     )
     ap.add_argument(
-        "--scope-to-run", action="store_true", help="Restrict --retrieve to sections in <run_dir>/range_plan.json"
+        "--scope-to-run",
+        action="store_true",
+        help="Restrict --retrieve to sections in <run_dir>/range_plan.json (default when range_plan.json exists)",
+    )
+    ap.add_argument(
+        "--all-shards",
+        action="store_true",
+        help="Scan all shards in data/maamarim/ even when <run_dir>/range_plan.json exists",
     )
     ap.add_argument("--s2-canary-ratio", type=float, default=0.14, help="Canary ratio for Stage 2 blind batches")
     ap.add_argument("--auto-tighten-from", help="Optional prior run_dir containing auto_tightened_thresholds.json")
@@ -3379,7 +3444,8 @@ def main() -> int:
             require_embeddings=args.require_embeddings,
             strict_prefilter=not args.no_strict_prefilter,
             backfill_zero_parallels=args.backfill_zero_parallels,
-            scope_to_run=args.scope_to_run,
+            scope_to_run=(True if args.scope_to_run else None),
+            all_shards=args.all_shards,
         )
     if args.ground_proposals:
         return cmd_ground_proposals(run_dir, fetch_proposed=False)
