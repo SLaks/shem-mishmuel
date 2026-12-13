@@ -377,7 +377,24 @@ def _stem_with_proclitic_variants(stem: str) -> set[str]:
     variants = {stem}
     if len(stem) >= 4 and stem[0] in ("ו", "ה", "ב", "כ", "ל", "מ", "ש", "ד"):
         variants.add(stem[1:])
-    if len(stem) >= 5 and stem[:2] in ("דב", "דל", "דמ", "וב", "וכ", "ול", "ומ", "וש", "מש", "כש", "כב"):
+    if len(stem) >= 5 and stem[:2] in (
+        "דב",
+        "דל",
+        "דמ",
+        "וב",
+        "וכ",
+        "ול",
+        "ומ",
+        "וש",
+        "מש",
+        "כש",
+        "כב",
+        "שה",
+        "בה",
+        "לה",
+        "כה",
+        "מה",
+    ):
         variants.add(stem[2:])
     expanded = set(variants)
     for v in variants:
@@ -1117,17 +1134,40 @@ def _score_span_boundary_integrity(
             for i in win_slice
             if a_stems and _stem_matches_target(a_stems[0], _stem_with_proclitic_variants(t_stems[i]))
         ]
+        if not first_hits and len(a_stems) >= 2:
+            first_hits = [
+                max(0, i - 1)
+                for i in win_slice
+                if _stem_matches_target(a_stems[1], _stem_with_proclitic_variants(t_stems[i]))
+            ]
         last_hits = [
             i
             for i in win_slice
             if a_stems and _stem_matches_target(a_stems[-1], _stem_with_proclitic_variants(t_stems[i]))
         ]
+        if not last_hits and len(a_stems) >= 2:
+            last_hits = [
+                min(len(t_stems) - 1, i + 1)
+                for i in win_slice
+                if _stem_matches_target(a_stems[-2], _stem_with_proclitic_variants(t_stems[i]))
+            ]
         right_pos = last_hits[-1] if last_hits else None
         left_candidates = [i for i in first_hits if right_pos is None or i <= right_pos] or first_hits
         left_pos = left_candidates[0] if left_candidates else None
 
-        left_t = t_stems[max(0, left_pos - 2) : left_pos] if left_pos is not None else t_stems
-        right_t = t_stems[right_pos + 1 : min(len(t_stems), right_pos + 3)] if right_pos is not None else t_stems
+        if left_pos is not None:
+            left_t = t_stems[max(0, left_pos - 2) : left_pos]
+        elif matched_win_bounds is None:
+            left_t = t_stems
+        else:
+            left_t = []
+
+        if right_pos is not None:
+            right_t = t_stems[right_pos + 1 : min(len(t_stems), right_pos + 3)]
+        elif matched_win_bounds is None:
+            right_t = t_stems
+        else:
+            right_t = []
         left_variants = {v for ts in left_t for v in _stem_with_proclitic_variants(ts)}
         right_variants = {v for ts in right_t for v in _stem_with_proclitic_variants(ts)}
 

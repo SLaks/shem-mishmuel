@@ -573,6 +573,50 @@ class TestObligationLedgerAndActions(unittest.TestCase):
         self.assertNotIn("TRUNCATED_QUOTE_EDGE", sc["action_flags"])
         self.assertEqual(check_status_lattice(cit), [])
 
+    def test_berakhot_sheha_proclitic_opening_has_no_false_truncated_edge(self) -> None:
+        raw = 'ומעין עוה"ב שהצדיקים יושבין ועטרותיהם בראשיהם ונהנים מזיו השכינה, וממה שאמרו'
+        berakhot_txt = (
+            "מרגלא בפומיה דרב לא כעולם הזה העולם הבא העולם הבא אין בו לא אכילה ולא שתיה "
+            "אלא צדיקים יושבין ועטרותיהם בראשיהם ונהנים מזיו השכינה"
+        )
+        ver: dict[str, Any] = {"status": "verified_exact", "audit_id": "aud-cit-ber-dir"}
+        cit: dict[str, Any] = {
+            "citation_id": "cit-ber-dir",
+            "seg_index": 3,
+            "category": "bavli",
+            "citation_mode": "direct_quote",
+            "usage_role": "supporting_illustration",
+            "sefaria_ref": "Berakhot 17a:12",
+            "canonical_excerpt_he": berakhot_txt,
+            "quote_spans": [[60, 120]],
+            "source_anchor": {
+                "char_start": raw.index("שהצדיקים"),
+                "char_end": raw.index(", וממה"),
+                "exact_text": "שהצדיקים יושבין ועטרותיהם בראשיהם ונהנים מזיו השכינה",
+            },
+            "verification": ver,
+        }
+        ctx = CitationCorpusContext(
+            segments_by_ref={
+                "Berakhot 17a:12": {
+                    "sefaria_ref": "Berakhot 17a:12",
+                    "category": "bavli",
+                    "he_text": berakhot_txt,
+                    "he_consonants": berakhot_txt,
+                    "he_ref": "ברכות י״ז ע״א",
+                }
+            }
+        )
+        doc: dict[str, Any] = {
+            "maamar_id": "miketz-5671-01",
+            "segments": [{"seg_index": 3, "source_raw": raw}],
+            "citations": [cit],
+        }
+        sc = score_citation(cit, raw, doc, ctx)
+        ver["accuracy_scores"] = sc
+        self.assertNotIn("TRUNCATED_QUOTE_EDGE", sc["action_flags"])
+        self.assertEqual(check_status_lattice(cit), [])
+
 
 if __name__ == "__main__":
     unittest.main()
