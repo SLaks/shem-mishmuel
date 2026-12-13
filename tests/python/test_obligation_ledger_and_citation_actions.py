@@ -27,7 +27,7 @@ from smlib.citation_actions import (  # noqa: E402
     rollback_citation_action,
 )
 from smlib.citation_matcher import close_citation_spans  # noqa: E402
-from smlib.citation_scorer import check_status_lattice  # noqa: E402
+from smlib.citation_scorer import CitationCorpusContext, check_status_lattice, score_citation  # noqa: E402
 from smlib.corpus_quote_memory import _content_stem, _stem_equiv, build_corpus_quote_memory, find_memory_quote_matches  # noqa: E402
 from smlib.obligation_ledger import (  # noqa: E402
     audit_maamar_obligations,
@@ -530,6 +530,47 @@ class TestObligationLedgerAndActions(unittest.TestCase):
         self.assertEqual(cit["sefaria_ref"], "Zohar, Vayeishev 182b:1")
         self.assertEqual(cit["category"], "zohar_kabbalah")
         self.assertTrue(cit.get("display_ref_he"))
+        self.assertEqual(check_status_lattice(cit), [])
+
+    def test_directional_truncated_quote_edge_ignores_later_matching_parent_word(self) -> None:
+        raw = 'ואני הראש תבואתה לראש יוסף ע"כ'
+        deut_target = "וּמִמֶּגֶד אֶרֶץ וּמְלֹאָהּ וּרְצוֹן שֹׁכְנִי סְנֶה תָּבוֹאתָה לְרֹאשׁ יוֹסֵף וּלְקׇדְקֹד נְזִיר אֶחָיו"
+        ver: dict[str, Any] = {"status": "verified_exact", "audit_id": "aud-cit-deut-dir"}
+        cit: dict[str, Any] = {
+            "citation_id": "cit-deut-dir",
+            "seg_index": 3,
+            "category": "tanach",
+            "citation_mode": "direct_quote",
+            "usage_role": "proof_text",
+            "sefaria_ref": "Deuteronomy 33:16",
+            "canonical_excerpt_he": deut_target,
+            "quote_spans": [[45, 70]],
+            "source_anchor": {
+                "char_start": raw.index("תבואתה"),
+                "char_end": raw.index(' ע"כ'),
+                "exact_text": "תבואתה לראש יוסף",
+            },
+            "verification": ver,
+        }
+        ctx = CitationCorpusContext(
+            segments_by_ref={
+                "Deuteronomy 33:16": {
+                    "sefaria_ref": "Deuteronomy 33:16",
+                    "category": "tanach",
+                    "he_text": deut_target,
+                    "he_consonants": "וממגד ארץ ומלאה ורצון שכני סנה תבואתה לראש יוסף ולקדקד נזיר אחיו",
+                    "he_ref": "דברים ל״ג:ט״ז",
+                }
+            }
+        )
+        doc: dict[str, Any] = {
+            "maamar_id": "miketz-5671-01",
+            "segments": [{"seg_index": 3, "source_raw": raw}],
+            "citations": [cit],
+        }
+        sc = score_citation(cit, raw, doc, ctx)
+        ver["accuracy_scores"] = sc
+        self.assertNotIn("TRUNCATED_QUOTE_EDGE", sc["action_flags"])
         self.assertEqual(check_status_lattice(cit), [])
 
 

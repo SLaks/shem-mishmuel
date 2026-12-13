@@ -67,7 +67,8 @@
           "properties": {
             "ref_exists_in_local_sefaria_db": { "type": "boolean" },
             "anchor_substring_exact": { "type": "boolean" },
-            "ngram_jaccard_overlap": { "type": "number", "minimum": 0, "maximum": 1 }
+            "ngram_jaccard_overlap": { "type": "number", "minimum": 0, "maximum": 1 },
+            "reverified_after_flags": { "type": "boolean" }
           }
         },
         "blind_agent_evaluation": {
@@ -88,7 +89,8 @@
         "verdict": {
           "type": "string",
           "enum": ["accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"]
-        }
+        },
+        "blind_reverified_after_flags": { "type": "boolean" }
       }
     }
   }

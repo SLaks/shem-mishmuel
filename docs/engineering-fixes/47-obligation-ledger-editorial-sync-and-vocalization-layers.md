@@ -28,7 +28,7 @@ Implements the `P0–P3` prevention architecture while preserving `schema/maamar
 - **Span Closure & Status Lattice (`corpus_quote_memory.py`, `citation_matcher.py`, `citation_chain_builder.py`, `citation_scorer.py`)**:
   - Added `ם`/`ן` and plural `הנ`/`ינ` folding in `corpus_quote_memory._content_stem` and `_stem_equiv` so `בראשיהם` and `בראשיהן` unify without splitting `Berakhot 17a:12`.
   - `close_citation_spans` bridges 1–5 word canonical-aligned holes between `source_anchor` and `extra_anchors`, trims swallowed introducers/conjunctions, and sequentially clips `cited_via` chain children (`Deut 33:16` `הראש תבואתה...` -> `תבואתה לראש יוסף`).
-  - `check_status_lattice` flags `verified_exact` citations carrying `SEVERE_ACTION_FLAGS` without post-flag blind re-verification (`--strict-status-lattice` in `validate_data.py`).
+  - `check_status_lattice` flags `verified_exact` citations carrying `SEVERE_ACTION_FLAGS` without post-flag blind re-verification (`--strict-status-lattice` in `validate_data.py`), supported in `schema/verification-audit.schema.json` via optional `blind_reverified_after_flags` / `reverified_after_flags` booleans; `_score_span_boundary_integrity` scopes left/right `TRUNCATED_QUOTE_EDGE` checks directionally (`[w0-3:w0]` / `[w1:w1+3]`) so preceded parent tokens sharing downstream stems (e.g. `הראש` before `תבואתה לראש יוסף`) never trigger false truncation flags.
 
 ### 2. Two-Tier Reference Obligation Ledger (`P1`)
 

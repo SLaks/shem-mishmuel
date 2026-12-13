@@ -1103,41 +1103,61 @@ def _score_span_boundary_integrity(
         score -= 0.35
         flags.append("DANGLING_PREFIX_TAIL")
 
-    # 4. Truncated quote edge: check ONLY against local matched target window, ignoring punctuation/meta-cues
+    # 4. Truncated quote edge: check directionally against stems adjacent to the aligned anchor endpoints
     if target_text and cit.get("citation_mode") == "direct_quote":
         t_stems = _content_stems(_KETIV_PARENS_RE.sub(" ", target_text))
-        if matched_win_bounds is not None and t_stems:
-            w0, w1 = matched_win_bounds
-            local_t = t_stems[max(0, w0 - 4) : min(len(t_stems), w1 + 4)]
-        else:
-            local_t = t_stems
-        t_variants = {v for ts in local_t for v in _stem_with_proclitic_variants(ts)}
+        a_stems = _content_stems(exact)
+        win_slice = (
+            range(matched_win_bounds[0], min(len(t_stems), matched_win_bounds[1]))
+            if matched_win_bounds is not None and t_stems
+            else range(len(t_stems))
+        )
+        first_hits = [
+            i
+            for i in win_slice
+            if a_stems and _stem_matches_target(a_stems[0], _stem_with_proclitic_variants(t_stems[i]))
+        ]
+        last_hits = [
+            i
+            for i in win_slice
+            if a_stems and _stem_matches_target(a_stems[-1], _stem_with_proclitic_variants(t_stems[i]))
+        ]
+        right_pos = last_hits[-1] if last_hits else None
+        left_candidates = [i for i in first_hits if right_pos is None or i <= right_pos] or first_hits
+        left_pos = left_candidates[0] if left_candidates else None
+
+        left_t = t_stems[max(0, left_pos - 2) : left_pos] if left_pos is not None else t_stems
+        right_t = t_stems[right_pos + 1 : min(len(t_stems), right_pos + 3)] if right_pos is not None else t_stems
+        left_variants = {v for ts in left_t for v in _stem_with_proclitic_variants(ts)}
+        right_variants = {v for ts in right_t for v in _stem_with_proclitic_variants(ts)}
 
         exact_head = exact.lstrip().split()[0] if exact.strip() else ""
         head_is_cue = _clean_tokens(exact_head)[:1] and _clean_tokens(exact_head)[0] in _EDITORIAL_META_TOKENS
-        if t_variants and not head_is_cue:
+        if not head_is_cue:
             # Left edge: abort if preceded by sentence/clause punctuation
-            pre_gap = seg_raw[max(0, cs - 24) : cs]
-            pre_m = re.search(r"(\S+)\s+$", pre_gap)
-            if pre_m and not re.search(r"[.,;:?!()\[\]—]\s*$", pre_gap):
-                l_tok = pre_m.group(1)
-                if l_tok.strip(".,;:?!()[]\"'׳״") not in _EDITORIAL_META_TOKENS:
-                    l_stems = _content_stems(l_tok)
-                    if l_stems and all(_stem_matches_target(s, t_variants) for s in l_stems):
-                        score -= 0.35
-                        flags.append("TRUNCATED_QUOTE_EDGE")
+            if left_variants:
+                pre_gap = seg_raw[max(0, cs - 24) : cs]
+                pre_m = re.search(r"(\S+)\s+$", pre_gap)
+                if pre_m and not re.search(r"[.,;:?!()\[\]—]\s*$", pre_gap):
+                    l_tok = pre_m.group(1)
+                    if l_tok.strip(".,;:?!()[]\"'׳״") not in _EDITORIAL_META_TOKENS:
+                        l_stems = _content_stems(l_tok)
+                        if l_stems and all(_stem_matches_target(s, left_variants) for s in l_stems):
+                            score -= 0.35
+                            flags.append("TRUNCATED_QUOTE_EDGE")
 
             # Right edge: abort if current anchor ended on punctuation or next token is delimiter/meta
-            post_gap = seg_raw[ce : min(len(seg_raw), ce + 24)]
-            post_m = re.match(r"^\s+(\S+)", post_gap)
-            if post_m and not re.match(r"^[.,;:?!]", post_gap):
-                tok_clean = post_m.group(1).strip(".,;:?!()[]\"'׳״")
-                if tok_clean not in _EDITORIAL_META_TOKENS and not tok_clean.startswith(('ע"כ', 'עכ"')):
-                    r_stems = _content_stems(tok_clean)
-                    if r_stems and all(_stem_matches_target(s, t_variants) for s in r_stems):
-                        score -= 0.35
-                        if "TRUNCATED_QUOTE_EDGE" not in flags:
-                            flags.append("TRUNCATED_QUOTE_EDGE")
+            if right_variants:
+                post_gap = seg_raw[ce : min(len(seg_raw), ce + 24)]
+                post_m = re.match(r"^\s+(\S+)", post_gap)
+                if post_m and not re.match(r"^[.,;:?!]", post_gap):
+                    tok_clean = post_m.group(1).strip(".,;:?!()[]\"'׳״")
+                    if tok_clean not in _EDITORIAL_META_TOKENS and not tok_clean.startswith(('ע"כ', 'עכ"')):
+                        r_stems = _content_stems(tok_clean)
+                        if r_stems and all(_stem_matches_target(s, right_variants) for s in r_stems):
+                            score -= 0.35
+                            if "TRUNCATED_QUOTE_EDGE" not in flags:
+                                flags.append("TRUNCATED_QUOTE_EDGE")
 
     if (
         cit.get("citation_mode") == "direct_quote"
