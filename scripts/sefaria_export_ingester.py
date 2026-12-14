@@ -41,7 +41,13 @@ import fetch_tanach_and_refs as ftr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 from smlib import net as smnet  # noqa: E402
 from smlib.catalog import STREAM_LABELS_HE, classify_stream  # noqa: E402
-from smlib.io import atomic_write_json, atomic_write_text, bump_sqlite_corpus_epoch, open_sqlite  # noqa: E402
+from smlib.io import (  # noqa: E402
+    atomic_write_json,
+    atomic_write_text,
+    bump_sqlite_corpus_epoch,
+    ensure_sefaria_indexes,
+    open_sqlite,
+)
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
 
@@ -350,7 +356,7 @@ def ensure_topic_tables(con: sqlite3.Connection) -> None:
         """
     )
     con.execute("CREATE INDEX IF NOT EXISTS idx_topic_refs_ref ON topic_refs(ref)")
-    con.execute("CREATE INDEX IF NOT EXISTS idx_topic_refs_slug ON topic_refs(topic_slug)")
+    ensure_sefaria_indexes(con)
 
 
 def compute_corpus_coverage(con: sqlite3.Connection) -> dict[str, Any]:
@@ -577,6 +583,7 @@ def index_export_phase(*, skip_links: bool = False) -> dict[str, Any]:
                 links_added += len(link_batch)
             con.commit()
 
+        ensure_sefaria_indexes(con)
         cov = compute_corpus_coverage(con)
     atomic_write_json(COVERAGE_PATH, cov)
     print(

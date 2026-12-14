@@ -45,7 +45,12 @@ if str(SCRIPTS_DIR) not in sys.path:
 from smlib.blind import gate  # noqa: E402
 from smlib.citation_matcher import calibrated_dense_min_score  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, strip_diacritics  # noqa: E402
-from smlib.io import bump_sqlite_corpus_epoch, get_sqlite_corpus_epoch, open_sqlite  # noqa: E402
+from smlib.io import (  # noqa: E402
+    bump_sqlite_corpus_epoch,
+    ensure_sefaria_indexes,
+    get_sqlite_corpus_epoch,
+    open_sqlite,
+)
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.work_matcher import canonical_work_key  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
@@ -268,7 +273,6 @@ def ensure_embeddings_table(con: sqlite3.Connection) -> None:
             PRIMARY KEY (source_table, ref_key, chunk_idx)
         )"""
     )
-    con.execute("CREATE INDEX IF NOT EXISTS idx_emb_chunks_tbl_ref ON passage_embeddings_chunks(source_table, ref_key)")
     con.execute(
         """CREATE TABLE IF NOT EXISTS stream_centroids (
             stream TEXT PRIMARY KEY,
@@ -282,6 +286,7 @@ def ensure_embeddings_table(con: sqlite3.Connection) -> None:
             value TEXT NOT NULL
         )"""
     )
+    ensure_sefaria_indexes(con)
 
 
 def _infer_existing_embed_dim(con: sqlite3.Connection) -> int | None:
@@ -1097,6 +1102,7 @@ def _ensure_query_cache_table(con: sqlite3.Connection) -> None:
             PRIMARY KEY (model_name, prompt_kind, embed_dim, text_sha256)
         )"""
     )
+    con.execute("CREATE INDEX IF NOT EXISTS idx_qcache_updated_at ON query_embedding_cache(updated_at)")
 
 
 def encode_queries(
@@ -1958,13 +1964,13 @@ def ensure_citation_fast_tables(con: sqlite3.Connection) -> None:
         )"""
     )
     con.execute("CREATE INDEX IF NOT EXISTS idx_cite_fast_tbl_work ON citation_embeddings_fast(source_table, work_key)")
-    con.execute("CREATE INDEX IF NOT EXISTS idx_cite_fast_ref ON citation_embeddings_fast(source_table, ref_key)")
     con.execute(
         """CREATE TABLE IF NOT EXISTS citation_embedding_meta (
             key TEXT PRIMARY KEY,
             value TEXT NOT NULL
         )"""
     )
+    ensure_sefaria_indexes(con)
 
 
 def ensure_citation_rerank_cache(con: sqlite3.Connection) -> None:
@@ -1979,6 +1985,7 @@ def ensure_citation_rerank_cache(con: sqlite3.Connection) -> None:
             PRIMARY KEY (model_name, source_table, ref_key, chunk_idx)
         )"""
     )
+    ensure_sefaria_indexes(con)
 
 
 def has_citation_fast_embeddings(con: sqlite3.Connection) -> bool:

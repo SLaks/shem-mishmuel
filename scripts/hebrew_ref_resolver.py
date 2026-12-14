@@ -294,10 +294,28 @@ def _load_sqlite_he_refs() -> int:
                             n += 1
                 cols = {r[1] for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
                 if "he_ref" in cols:
-                    for sref, href in conn.execute("SELECT sefaria_ref, he_ref FROM segments WHERE he_ref != ''"):
-                        if sref and href and not ASCII_ALPHA_RE.search(href):
-                            _EXACT_HE_REFS[sref] = href
-                            n += 1
+                    if has_shr and n > 0:
+                        # Scan only the compact PK index in-memory instead of probing seg_he_refs 728K times.
+                        missing_refs = [
+                            r[0]
+                            for r in conn.execute("SELECT sefaria_ref FROM segments")
+                            if r[0] and r[0] not in _EXACT_HE_REFS
+                        ]
+                        for off in range(0, len(missing_refs), 500):
+                            chunk = missing_refs[off : off + 500]
+                            ph = ",".join("?" for _ in chunk)
+                            for sref, href in conn.execute(
+                                f"SELECT sefaria_ref, he_ref FROM segments WHERE sefaria_ref IN ({ph}) AND he_ref != ''",
+                                chunk,
+                            ):
+                                if sref and href and not ASCII_ALPHA_RE.search(href):
+                                    _EXACT_HE_REFS[sref] = href
+                                    n += 1
+                    else:
+                        for sref, href in conn.execute("SELECT sefaria_ref, he_ref FROM segments WHERE he_ref != ''"):
+                            if sref and href and not ASCII_ALPHA_RE.search(href):
+                                _EXACT_HE_REFS[sref] = href
+                                n += 1
             except sqlite3.Error as exc:
                 LOG.warning("SQLite he_ref query failed on %s (loaded %d rows before error): %s", DB_PATH, n, exc)
                 record_pipeline_issue(

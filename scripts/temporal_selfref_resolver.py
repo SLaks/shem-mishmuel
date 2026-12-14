@@ -45,7 +45,7 @@ from smlib.catalog import (  # noqa: E402
     is_chronologically_prior_sm,
 )
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.io import atomic_write_json, ensure_sefaria_indexes, open_sqlite  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -2427,6 +2427,7 @@ def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[dict[str, Any]]:
                 (m["unit_ref"], cl["cluster_id"], m["section_id"], m["span_he"], m["cue_he"]),
             )
     con.commit()
+    ensure_sefaria_indexes(con)
     return clusters
 
 

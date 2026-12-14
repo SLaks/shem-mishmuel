@@ -53,7 +53,7 @@ from smlib.hebrew_text import (  # noqa: E402
     norm_search_consonants,
     strip_diacritics,
 )
-from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, open_sqlite  # noqa: E402
+from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, open_sqlite, sql_prefix_range  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.watchdog import ProgressWatchdog  # noqa: E402
 
@@ -1517,14 +1517,15 @@ def main() -> int:
                                 source_url=row[7] or "",
                             )
                     if has_cocit:
+                        c_lo, c_hi = sql_prefix_range(base_locus)
                         for c_row in cur.execute(
                             f"SELECT s.sefaria_ref, s.category, s.he_text, "
                             f"COALESCE(NULLIF(s.he_ref, ''), h.he_ref, ''), s.book_he, {era_sel}, {stream_sel}, s.sefaria_url "
                             "FROM cocitations c JOIN segments s ON s.sefaria_ref = c.target_ref "
                             "LEFT JOIN seg_he_refs h ON s.sefaria_ref = h.sefaria_ref "
-                            "WHERE c.anchor_ref LIKE ? AND s.word_count <= 2500 "
+                            "WHERE c.anchor_ref >= ? AND c.anchor_ref < ? AND s.word_count <= 2500 "
                             "AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' LIMIT 150",
-                            (f"{base_locus}%",),
+                            (c_lo, c_hi),
                         ).fetchall():
                             locus_hits_by_vid[vid].add(c_row[0])
                             _add_cand_row(
@@ -1539,11 +1540,12 @@ def main() -> int:
                                 source_url=c_row[7] or "",
                             )
                     if has_ext_cocit:
+                        ec_lo, ec_hi = sql_prefix_range(base_locus)
                         for ec_row in cur.execute(
                             "SELECT e.ext_ref, e.category, e.he_text, e.he_ref, e.work_he, e.provider, e.source_url "
                             "FROM external_cocitations c JOIN external_segments e ON e.ext_ref = c.ext_ref "
-                            "WHERE c.anchor_ref LIKE ? AND e.word_count <= 2500 LIMIT 120",
-                            (f"{base_locus}%",),
+                            "WHERE c.anchor_ref >= ? AND c.anchor_ref < ? AND e.word_count <= 2500 LIMIT 120",
+                            (ec_lo, ec_hi),
                         ).fetchall():
                             locus_hits_by_vid[vid].add(ec_row[0])
                             _add_cand_row(

@@ -36,7 +36,7 @@ import external_source_resolver as esr  # noqa: E402
 import fetch_tanach_and_refs as ftr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 from smlib import net as smnet  # noqa: E402
-from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, open_sqlite  # noqa: E402
+from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, ensure_sefaria_indexes, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.works_registry import WorkEntry, get_works_registry  # noqa: E402
 
@@ -309,6 +309,7 @@ def index_gap_works() -> dict[str, int]:
         con.commit()
 
         bec_stats = bec.build_all(con)
+        ensure_sefaria_indexes(con)
         tot_ext = con.execute("SELECT COUNT(*) FROM external_segments").fetchone()[0]
     print(
         f"[gap_fill index] added={len(seg_rows)} new external segments (total={tot_ext:,}, "

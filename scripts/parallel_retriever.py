@@ -1123,11 +1123,13 @@ def _score_calendar_anchored_channel(
         if ext_rows is None:
             try:
                 rows = con.execute(
-                    """SELECT e.ext_ref, e.he_text FROM external_segments e
-                       JOIN external_segments_meta m ON m.ext_ref = e.ext_ref
-                       WHERE COALESCE(m.is_duplicate, 0) = 0
-                         AND e.word_count >= 20
+                    """SELECT e.ext_ref, e.he_text
+                       FROM external_segments_meta m
+                       CROSS JOIN external_segments e ON e.ext_ref = m.ext_ref
+                       WHERE m.is_duplicate = 0
+                         AND m.siman_header_he != ''
                          AND (m.siman_header_he = ? OR m.siman_header_he LIKE ? OR m.siman_header_he LIKE ?)
+                         AND e.word_count >= 20
                        LIMIT 70""",
                     (sec_he, f"% {sec_he} %", f"{sec_he} %"),
                 ).fetchall()

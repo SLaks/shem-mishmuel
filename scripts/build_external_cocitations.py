@@ -27,7 +27,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import hebrew_ref_resolver as hrr  # noqa: E402
 from smlib.hebrew_norm import parse_hebrew_gematria  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
-from smlib.io import open_sqlite  # noqa: E402
+from smlib.io import ensure_sefaria_indexes, open_sqlite  # noqa: E402
 from smlib.work_matcher import canonical_work_key as _smlib_canonical_work_key  # noqa: E402
 
 NER_MODEL_ID = "Sefaria/berel-linker-ner"
@@ -151,9 +151,6 @@ def ensure_external_cocitation_tables(con: sqlite3.Connection) -> None:
         )"""
     )
     con.execute(
-        "CREATE INDEX IF NOT EXISTS idx_ext_meta_dup ON external_segments_meta(is_duplicate, canonical_work_key)"
-    )
-    con.execute(
         """CREATE TABLE IF NOT EXISTS external_cocitations (
             anchor_ref TEXT NOT NULL,
             ext_ref TEXT NOT NULL,
@@ -161,7 +158,7 @@ def ensure_external_cocitation_tables(con: sqlite3.Connection) -> None:
             PRIMARY KEY (anchor_ref, ext_ref)
         )"""
     )
-    con.execute("CREATE INDEX IF NOT EXISTS idx_ext_cocite_anchor ON external_cocitations(anchor_ref)")
+    ensure_sefaria_indexes(con)
 
 
 def _build_anchor_patterns(

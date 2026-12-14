@@ -36,7 +36,13 @@ from smlib import hebrew_text as ht  # noqa: E402
 from smlib import net as smnet  # noqa: E402
 from smlib.blind import gate  # noqa: E402
 from smlib.catalog import classify_stream  # noqa: E402
-from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, hashed_slug, open_sqlite  # noqa: E402
+from smlib.io import (  # noqa: E402
+    atomic_write_json,
+    bump_sqlite_corpus_epoch,
+    ensure_sefaria_indexes,
+    hashed_slug,
+    open_sqlite,
+)
 from smlib.logging_utils import record_pipeline_issue  # noqa: E402
 from smlib.sefaria_client import norm_book_family, verify_title_match  # noqa: E402
 from smlib.work_matcher import (  # noqa: E402
@@ -289,6 +295,7 @@ def ensure_db_schema(conn: sqlite3.Connection) -> None:
     cols = {r[1] for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
     if "he_ref" not in cols:
         conn.execute("ALTER TABLE segments ADD COLUMN he_ref TEXT NOT NULL DEFAULT ''")
+    ensure_sefaria_indexes(conn)
 
 
 def upsert_sqlite_segments(conn: sqlite3.Connection, rows: list[tuple[str, str, str, str, str, str]]) -> int:

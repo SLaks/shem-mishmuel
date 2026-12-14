@@ -68,7 +68,15 @@ from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.blind import gate  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
 from smlib.hebrew_text import clean_he  # noqa: E402,F401  (re-exported as `esr.clean_he`)
-from smlib.io import atomic_write_json, atomic_write_text, bump_sqlite_corpus_epoch, hashed_slug, open_sqlite  # noqa: E402
+from smlib.io import (  # noqa: E402
+    atomic_write_json,
+    atomic_write_text,
+    bump_sqlite_corpus_epoch,
+    ensure_sefaria_indexes,
+    hashed_slug,
+    open_sqlite,
+    sql_prefix_range,
+)
 from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
 from smlib.watchdog import ProgressWatchdog  # noqa: E402
 
@@ -2343,6 +2351,7 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
         if rows_seg or rows_fts or stale_refs_to_delete:
             bump_sqlite_corpus_epoch(conn)
         conn.commit()
+        ensure_sefaria_indexes(conn)
         total_ext = conn.execute("SELECT COUNT(*) FROM external_segments").fetchone()[0]
     fp_path.parent.mkdir(parents=True, exist_ok=True)
     atomic_write_json(fp_path, cur_fp, indent=None)
@@ -2460,11 +2469,12 @@ def find_cocitation_candidates(
         # Also match Talmud daf prefix (`Megillah 7a` -> `Megillah 7a:%`) via B-tree range seek (`:` to `;`)
         for a in anchors[:6]:
             if re.search(r"\s\d+[ab]$", a):
+                lo, hi = sql_prefix_range(f"{a}:")
                 rows.extend(
                     conn.execute(
                         "SELECT anchor_ref, target_ref, category FROM cocitations "
                         "WHERE anchor_ref >= ? AND anchor_ref < ? LIMIT 200",
-                        (f"{a}:", f"{a};"),
+                        (lo, hi),
                     ).fetchall()
                 )
         for _anc, tgt, cat in rows:

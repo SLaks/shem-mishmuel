@@ -34,7 +34,11 @@ __all__ = [
     "safe_slug",
     "hashed_slug",
     "open_sqlite",
+    "sql_prefix_range",
     "ensure_sefaria_indexes",
+    "drop_redundant_sefaria_indexes",
+    "optimize_sqlite",
+    "sqlite_health_report",
     "get_sqlite_corpus_epoch",
     "bump_sqlite_corpus_epoch",
 ]
@@ -198,6 +202,9 @@ def fast_loads(raw: str | bytes) -> Any:
     return json.loads(raw)
 
 
+_VALID_SQLITE_SYNC_MODES = frozenset({"OFF", "NORMAL", "FULL", "EXTRA"})
+
+
 @contextmanager
 def open_sqlite(
     path: str | os.PathLike[str],
@@ -206,10 +213,23 @@ def open_sqlite(
     busy_timeout_ms: int = 5000,
     readonly: bool = False,
     cache_kb: int = 65536,
+    mmap_mb: int = 256,
+    wal: bool = True,
+    synchronous: str | None = "NORMAL",
+    optimize_on_close: bool = False,
 ) -> Generator[sqlite3.Connection, None, None]:
     """Open a SQLite connection and guarantee `.close()` on exit (unlike `with sqlite3.connect`)."""
+    sync_mode: str | None = None
+    if synchronous is not None:
+        sync_mode = str(synchronous).strip().upper()
+        if sync_mode not in _VALID_SQLITE_SYNC_MODES:
+            raise ValueError(
+                f"Invalid SQLite synchronous mode {synchronous!r}; expected one of {sorted(_VALID_SQLITE_SYNC_MODES)}"
+            )
+
     p = Path(path)
-    if readonly and str(path) != ":memory:":
+    is_memory = str(path) == ":memory:"
+    if readonly and not is_memory:
         uri = f"{p.resolve().as_uri()}?mode=ro"
         con = sqlite3.connect(uri, uri=True, timeout=timeout)
     else:
@@ -217,12 +237,48 @@ def open_sqlite(
     try:
         if busy_timeout_ms > 0:
             con.execute(f"PRAGMA busy_timeout = {int(busy_timeout_ms)}")
-        if cache_kb > 0 and str(path) != ":memory:":
-            con.execute(f"PRAGMA cache_size = -{int(cache_kb)}")
+        if not is_memory:
+            if cache_kb > 0:
+                con.execute(f"PRAGMA cache_size = -{int(cache_kb)}")
             con.execute("PRAGMA temp_store = MEMORY")
+            if mmap_mb > 0:
+                try:
+                    con.execute(f"PRAGMA mmap_size = {int(mmap_mb) * 1024 * 1024}")
+                except sqlite3.OperationalError:
+                    pass
+            if not readonly:
+                if wal:
+                    try:
+                        con.execute("PRAGMA journal_mode = WAL")
+                    except sqlite3.OperationalError:
+                        pass
+                if sync_mode is not None:
+                    try:
+                        con.execute(f"PRAGMA synchronous = {sync_mode}")
+                    except sqlite3.OperationalError:
+                        pass
         yield con
     finally:
-        con.close()
+        try:
+            if optimize_on_close and not readonly and not is_memory:
+                try:
+                    con.execute("PRAGMA optimize")
+                except sqlite3.Error:
+                    pass
+        finally:
+            con.close()
+
+
+def sql_prefix_range(prefix: str) -> tuple[str, str]:
+    """Return `(lo, hi)` bounds for binary-collation B-tree prefix range seeks (`col >= ? AND col < ?`)."""
+    if not prefix:
+        raise ValueError("sql_prefix_range requires a non-empty prefix")
+    chars = list(prefix)
+    for i in range(len(chars) - 1, -1, -1):
+        code = ord(chars[i])
+        if code < 0x10FFFF:
+            return prefix, "".join(chars[:i]) + chr(code + 1)
+    raise ValueError(f"Cannot compute exclusive upper bound for prefix {prefix!r}")
 
 
 _SEFARIA_INDEX_SPECS: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
@@ -245,6 +301,12 @@ _SEFARIA_INDEX_SPECS: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         "CREATE INDEX IF NOT EXISTS idx_segments_ref_nocase ON segments(sefaria_ref COLLATE NOCASE)",
     ),
     (
+        "idx_segments_book_wc",
+        "segments",
+        ("book_he", "sefaria_ref", "word_count"),
+        "CREATE INDEX IF NOT EXISTS idx_segments_book_wc ON segments(book_he, sefaria_ref, word_count) WHERE book_he != ''",
+    ),
+    (
         "idx_cocite_target",
         "cocitations",
         ("target_ref",),
@@ -257,10 +319,46 @@ _SEFARIA_INDEX_SPECS: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         "CREATE INDEX IF NOT EXISTS idx_cocite_anchor_cat ON cocitations(anchor_ref, category)",
     ),
     (
+        "idx_ext_cocite_ext_ref",
+        "external_cocitations",
+        ("ext_ref",),
+        "CREATE INDEX IF NOT EXISTS idx_ext_cocite_ext_ref ON external_cocitations(ext_ref)",
+    ),
+    (
+        "idx_ext_meta_is_dup_ref",
+        "external_segments_meta",
+        ("is_duplicate", "ext_ref"),
+        "CREATE INDEX IF NOT EXISTS idx_ext_meta_is_dup_ref ON external_segments_meta(ext_ref) WHERE is_duplicate = 1",
+    ),
+    (
+        "idx_ext_meta_siman_active",
+        "external_segments_meta",
+        ("is_duplicate", "siman_header_he", "ext_ref"),
+        "CREATE INDEX IF NOT EXISTS idx_ext_meta_siman_active ON external_segments_meta(siman_header_he, ext_ref) WHERE is_duplicate = 0 AND siman_header_he != ''",
+    ),
+    (
         "idx_ext_segments_wc",
         "external_segments",
         ("word_count",),
         "CREATE INDEX IF NOT EXISTS idx_ext_segments_wc ON external_segments(word_count)",
+    ),
+    (
+        "idx_ext_segments_cat_wc",
+        "external_segments",
+        ("category", "word_count"),
+        "CREATE INDEX IF NOT EXISTS idx_ext_segments_cat_wc ON external_segments(category, word_count)",
+    ),
+    (
+        "idx_ext_segments_provider_work",
+        "external_segments",
+        ("provider", "work_he"),
+        "CREATE INDEX IF NOT EXISTS idx_ext_segments_provider_work ON external_segments(provider, work_he)",
+    ),
+    (
+        "idx_cite_rerank_model_ref",
+        "citation_rerank_cache",
+        ("model_name", "ref_key"),
+        "CREATE INDEX IF NOT EXISTS idx_cite_rerank_model_ref ON citation_rerank_cache(model_name, ref_key)",
     ),
     (
         "idx_emb_ref_key",
@@ -268,6 +366,45 @@ _SEFARIA_INDEX_SPECS: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         ("ref_key",),
         "CREATE INDEX IF NOT EXISTS idx_emb_ref_key ON passage_embeddings(ref_key)",
     ),
+    (
+        "idx_emb_ref_key_nocase",
+        "passage_embeddings",
+        ("source_table", "ref_key"),
+        "CREATE INDEX IF NOT EXISTS idx_emb_ref_key_nocase ON passage_embeddings(source_table, ref_key COLLATE NOCASE)",
+    ),
+    (
+        "idx_emb_chunks_tbl_ref_nocase",
+        "passage_embeddings_chunks",
+        ("source_table", "ref_key"),
+        "CREATE INDEX IF NOT EXISTS idx_emb_chunks_tbl_ref_nocase ON passage_embeddings_chunks(source_table, ref_key COLLATE NOCASE)",
+    ),
+    (
+        "idx_sm_corpus_section_year",
+        "shem_mishmuel_corpus",
+        ("section_id", "year_num"),
+        "CREATE INDEX IF NOT EXISTS idx_sm_corpus_section_year ON shem_mishmuel_corpus(section_id, year_num)",
+    ),
+    (
+        "idx_sm_corpus_wc",
+        "shem_mishmuel_corpus",
+        ("word_count",),
+        "CREATE INDEX IF NOT EXISTS idx_sm_corpus_wc ON shem_mishmuel_corpus(word_count)",
+    ),
+)
+
+_REDUNDANT_SEFARIA_INDEXES: tuple[str, ...] = (
+    "idx_cocite_anchor",
+    "idx_ext_cocite_anchor",
+    "idx_ext_meta_dup",
+    "idx_cite_fast_ref",
+    "idx_emb_chunks_tbl_ref",
+    "idx_topic_refs_slug",
+)
+
+_FTS5_TABLES: tuple[str, ...] = (
+    "segments_fts",
+    "external_segments_fts",
+    "shem_mishmuel_corpus_fts",
 )
 
 
@@ -295,6 +432,215 @@ def ensure_sefaria_indexes(conn: sqlite3.Connection) -> list[str]:
     if created:
         conn.commit()
     return created
+
+
+def drop_redundant_sefaria_indexes(conn: sqlite3.Connection) -> list[str]:
+    """Drop known 100%-redundant indexes (strict leading prefixes of existing composite PKs)."""
+    existing_explicit = {
+        r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='index' AND sql IS NOT NULL").fetchall()
+    }
+    dropped: list[str] = []
+    for idx_name in _REDUNDANT_SEFARIA_INDEXES:
+        if idx_name not in existing_explicit:
+            continue
+        conn.execute(f'DROP INDEX IF EXISTS "{idx_name}"')
+        dropped.append(idx_name)
+    if dropped:
+        conn.commit()
+    return dropped
+
+
+def optimize_sqlite(
+    conn_or_path: sqlite3.Connection | str | os.PathLike[str],
+    *,
+    drop_redundant: bool = True,
+    run_analyze: bool = True,
+    analysis_limit: int = 0,
+    optimize_fts: bool = False,
+    fts_merge_pages: int | None = None,
+    checkpoint_wal: bool = True,
+    vacuum: bool = False,
+) -> dict[str, Any]:
+    """Run non-destructive SQLite index, ANALYZE, FTS5 compaction, and WAL maintenance.
+
+    Does NOT bump `corpus_epoch` because corpus content and IDF statistics are unchanged.
+    """
+    t0 = time.perf_counter()
+
+    def _run(conn: sqlite3.Connection) -> dict[str, Any]:
+        indexes_created = ensure_sefaria_indexes(conn)
+        indexes_dropped = drop_redundant_sefaria_indexes(conn) if drop_redundant else []
+
+        analyzed = False
+        if run_analyze:
+            lim = max(0, int(analysis_limit))
+            try:
+                conn.execute(f"PRAGMA analysis_limit = {lim}")
+            except sqlite3.OperationalError:
+                pass
+            conn.execute("ANALYZE")
+            conn.execute("PRAGMA optimize")
+            conn.commit()
+            analyzed = True
+
+        tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+        fts_optimized: list[str] = []
+        for tbl in _FTS5_TABLES:
+            if tbl not in tables:
+                continue
+            if optimize_fts:
+                conn.execute(f"INSERT INTO {tbl}({tbl}) VALUES('optimize')")
+                conn.commit()
+                fts_optimized.append(f"{tbl}:optimize")
+            elif fts_merge_pages is not None and int(fts_merge_pages) > 0:
+                conn.execute(f"INSERT INTO {tbl}({tbl}, rank) VALUES('merge', ?)", (int(fts_merge_pages),))
+                conn.commit()
+                fts_optimized.append(f"{tbl}:merge({int(fts_merge_pages)})")
+
+        wal_checkpoint: list[int] | None = None
+        if checkpoint_wal:
+            try:
+                row = conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
+                if row is not None:
+                    wal_checkpoint = [int(row[0]), int(row[1]), int(row[2])]
+            except sqlite3.Error:
+                wal_checkpoint = None
+
+        vacuumed = False
+        if vacuum:
+            conn.commit()
+            conn.execute("VACUUM")
+            vacuumed = True
+            if checkpoint_wal:
+                try:
+                    row = conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
+                    if row is not None:
+                        wal_checkpoint = [int(row[0]), int(row[1]), int(row[2])]
+                except sqlite3.Error:
+                    pass
+
+        return {
+            "indexes_created": indexes_created,
+            "indexes_dropped": indexes_dropped,
+            "analyzed": analyzed,
+            "fts_optimized": fts_optimized,
+            "wal_checkpoint": wal_checkpoint,
+            "vacuumed": vacuumed,
+            "elapsed_s": round(time.perf_counter() - t0, 3),
+        }
+
+    if isinstance(conn_or_path, sqlite3.Connection):
+        return _run(conn_or_path)
+    with open_sqlite(conn_or_path) as con:
+        return _run(con)
+
+
+def sqlite_health_report(conn_or_path: sqlite3.Connection | str | os.PathLike[str]) -> dict[str, Any]:
+    """Inspect SQLite schema, index coverage, ANALYZE statistics, FTS5 segments, and PRAGMAs."""
+
+    def _inspect(conn: sqlite3.Connection, db_file: Path | None) -> dict[str, Any]:
+        if db_file is None:
+            for _seq, name, fname in conn.execute("PRAGMA database_list").fetchall():
+                if name == "main" and fname:
+                    db_file = Path(fname)
+                    break
+
+        file_size_bytes = db_file.stat().st_size if db_file and db_file.exists() else 0
+        wal_path = Path(f"{db_file}-wal") if db_file else None
+        wal_size_bytes = wal_path.stat().st_size if wal_path and wal_path.exists() else 0
+
+        def _pragma_scalar(name: str, default: Any = None) -> Any:
+            row = conn.execute(f"PRAGMA {name}").fetchone()
+            return row[0] if row else default
+
+        page_size = int(_pragma_scalar("page_size", 0) or 0)
+        page_count = int(_pragma_scalar("page_count", 0) or 0)
+        freelist_count = int(_pragma_scalar("freelist_count", 0) or 0)
+        freelist_pct = round((freelist_count * 100.0 / page_count), 3) if page_count > 0 else 0.0
+        journal_mode = str(_pragma_scalar("journal_mode", "") or "")
+        synchronous = int(_pragma_scalar("synchronous", -1))
+        mmap_size = int(_pragma_scalar("mmap_size", 0) or 0)
+        cache_size = int(_pragma_scalar("cache_size", 0) or 0)
+        corpus_epoch = get_sqlite_corpus_epoch(conn)
+
+        tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+        existing_idx = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='index'").fetchall()}
+        explicit_idx = {
+            r[0]
+            for r in conn.execute("SELECT name FROM sqlite_master WHERE type='index' AND sql IS NOT NULL").fetchall()
+        }
+
+        has_stat1 = "sqlite_stat1" in tables
+        stat1_entries = int(conn.execute("SELECT COUNT(*) FROM sqlite_stat1").fetchone()[0]) if has_stat1 else 0
+
+        table_cols: dict[str, set[str]] = {}
+        indexes_missing: list[str] = []
+        for idx_name, tbl_name, req_cols, _ddl in _SEFARIA_INDEX_SPECS:
+            if idx_name in existing_idx or tbl_name not in tables:
+                continue
+            cols = table_cols.get(tbl_name)
+            if cols is None:
+                cols = {r[1] for r in conn.execute(f"PRAGMA table_info({tbl_name})").fetchall()}
+                table_cols[tbl_name] = cols
+            if set(req_cols).issubset(cols):
+                indexes_missing.append(idx_name)
+
+        indexes_redundant = [idx_name for idx_name in _REDUNDANT_SEFARIA_INDEXES if idx_name in explicit_idx]
+
+        fts_fragmentation: dict[str, dict[str, int]] = {}
+        for tbl in _FTS5_TABLES:
+            idx_tbl = f"{tbl}_idx"
+            docsize_tbl = f"{tbl}_docsize"
+            if tbl not in tables or idx_tbl not in tables:
+                continue
+            segs, idx_rows = conn.execute(f'SELECT COUNT(DISTINCT segid), COUNT(*) FROM "{idx_tbl}"').fetchone()
+            docs = conn.execute(f'SELECT COUNT(*) FROM "{docsize_tbl}"').fetchone()[0] if docsize_tbl in tables else 0
+            fts_fragmentation[tbl] = {
+                "segments": int(segs or 0),
+                "idx_rows": int(idx_rows or 0),
+                "docs": int(docs or 0),
+            }
+
+        recommendations: list[str] = []
+        if indexes_missing:
+            recommendations.append(f"Create {len(indexes_missing)} missing index(es): {', '.join(indexes_missing)}")
+        if indexes_redundant:
+            recommendations.append(f"Drop {len(indexes_redundant)} redundant index(es): {', '.join(indexes_redundant)}")
+        if not has_stat1 or stat1_entries == 0:
+            recommendations.append("Run bounded ANALYZE (sqlite_stat1 is missing or empty)")
+        if freelist_pct >= 5.0:
+            recommendations.append(f"Consider VACUUM (freelist is {freelist_pct:.1f}% of pages)")
+        frag_fts = [f"{k} ({v['segments']} segments)" for k, v in fts_fragmentation.items() if v["segments"] > 2]
+        if frag_fts:
+            recommendations.append(f"Compact fragmented FTS5 index(es): {', '.join(frag_fts)}")
+
+        return {
+            "sqlite_version": sqlite3.sqlite_version,
+            "file_size_bytes": file_size_bytes,
+            "wal_size_bytes": wal_size_bytes,
+            "page_size": page_size,
+            "page_count": page_count,
+            "freelist_count": freelist_count,
+            "freelist_pct": freelist_pct,
+            "journal_mode": journal_mode,
+            "synchronous": synchronous,
+            "mmap_size": mmap_size,
+            "cache_size": cache_size,
+            "corpus_epoch": corpus_epoch,
+            "has_stat1": has_stat1,
+            "stat1_entries": stat1_entries,
+            "indexes_present_count": len(existing_idx),
+            "indexes_missing": indexes_missing,
+            "indexes_redundant": indexes_redundant,
+            "fts_fragmentation": fts_fragmentation,
+            "recommendations": recommendations,
+        }
+
+    if isinstance(conn_or_path, sqlite3.Connection):
+        return _inspect(conn_or_path, None)
+    p = Path(conn_or_path)
+    with open_sqlite(p, readonly=True) as con:
+        return _inspect(con, p)
 
 
 def get_sqlite_corpus_epoch(conn_or_path: sqlite3.Connection | str | os.PathLike[str]) -> int:
