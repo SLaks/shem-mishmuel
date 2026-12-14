@@ -32,8 +32,11 @@ from smlib import hebrew_text as ht  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.watchdog import ProgressWatchdog  # noqa: E402
 from smlib.work_matcher import derive_hilchot_keyword_map  # noqa: E402
+from smlib.works_registry import get_works_registry  # noqa: E402
+import hebrew_ref_data as hrd  # noqa: E402
 
 log = get_logger("citation_zone_matcher")
+_REG = get_works_registry()
 
 # Legacy "narrow" class kept byte-identical: unlike smlib.hebrew_text.DIACRITICS_RE it also deletes
 # U+05C6 (nun hafukha) via the \u05C4-\u05C7 range. strip_nikud()/norm_cons() feed persisted
@@ -43,98 +46,54 @@ NON_HEB_RE = re.compile(r"[^\u05D0-\u05EA\s]")
 TRAILING_PUNCT_RE = re.compile(r"[,.;:?!\-–—]+$")
 
 CLASSICAL_CAT_PRIORITY: dict[str, int] = {
-    "tanach": 0,
-    "bavli": 1,
-    "yerushalmi": 2,
-    "mishnah_tosefta": 3,
-    "midrash_aggadah": 4,
-    "midrash_halacha": 5,
-    "zohar_kabbalah": 6,
-    "rishonim": 7,
-    "maharal": 8,
-    "chassidus_acharonim": 9,
+    c.citation_category: c.priority for c in sorted(_REG.corpora.values(), key=lambda x: x.priority)
 }
 
-# Explicit locus cue tokens/prefixes (normalized consonants + geresh/gershayim preserved in raw check)
-RASHI_CUES = {'ברש"י', 'וברש"י', 'פרש"י', 'ופרש"י', 'שפירש"י', 'כפרש"י', 'וכפרש"י', 'דרש"י', 'רש"י'}
-RAMBAN_CUES = {'ברמב"ן', 'וברמב"ן', 'דרמב"ן', 'הרמב"ן', 'רמב"ן'}
-TOSAFOT_CUES = {"בתוס'", "ובתוס'", "תוס'"}
-RAMBAM_CUES = {'ברמב"ם', 'וברמב"ם', 'הרמב"ם', 'דרמב"ם', 'רמב"ם', "מהל'", "בהל'", "ובהל'"}
+# Prefix-free locus cue stems; proclitic prefixes (`ב`, `וב`, `כ`, `ד`, `ל`, `מ`, `ש`, `ה`)
+# are stripped dynamically via `hn.strip_proclitic_prefix()` inside `classify_cue_at()`.
+RASHI_CUES = {'רש"י', 'פרש"י', 'פירש"י'}
+RAMBAN_CUES = {'רמב"ן'}
+TOSAFOT_CUES = {"תוס'", "תוספות"}
+RAMBAM_CUES = {'רמב"ם', "הל'"}
 MIDRASH_CUES = {
-    "במדרש",
-    "ובמדרש",
-    'במד"ר',
-    'ובמד"ר',
-    'במ"ר',
-    'ובמ"ר',
-    'במדר"ר',
-    "במכילתא",
-    "בספרי",
-    "בספרא",
-    "בתנחומא",
-    "ובתנחומא",
-    "בפסיקתא",
-    "ובפסיקתא",
-    "בילקוט",
-    "ובילקוט",
+    "מדרש",
+    'מד"ר',
+    'מ"ר',
+    'מדר"ר',
+    "מכילתא",
+    "ספרי",
+    "ספרא",
+    "תנחומא",
+    "פסיקתא",
+    "ילקוט",
     'ילק"ש',
     'שוח"ט',
-    'בפרדר"א',
-    'באבות דר"נ',
+    'פרדר"א',
+    'אבות דר"נ',
 }
-BAVLI_CUES = {
-    'ש"ס',
-    'בש"ס',
-    'ובש"ס',
-    "בגמרא",
-    "ובגמרא",
-    "בגמ'",
-    "ובגמ'",
-    "גמרא",
-    "גמ'",
-    'ת"ר',
-    "דתניא",
-    "תניא",
-    'חגי"ר',
-    'חז"ל',
-}
-YERUSHALMI_CUES = {"בירושלמי", "ובירושלמי", "ירושלמי"}
-MISHNAH_CUES = {"במשנה", "ובמשנה", "במשניות", "דתנן", "תנן", "באבות", "בתוספתא", "ובתוספתא"}
-ZOHAR_CUES = {
-    'בזוה"ק',
-    'ובזוה"ק',
-    'זוה"ק',
-    "בזוהר",
-    "ובזוהר",
-    "בתיקונים",
-    'בת"ז',
-    'ת"ז',
-    'בזה"ק',
-    'ובזה"ק',
-    'האר"י',
-    'בהאריז"ל',
-    'אריז"ל',
-    'האריז"ל',
-    'בכתבי האריז"ל',
-}
-MAHARAL_CUES = {'במהר"ל', 'ובמהר"ל', 'המהר"ל', 'מהר"ל', "בגור אריה", "בנר מצוה"}
-POSEK_CUES = {
-    "בטור",
-    "ובטור",
-    'בשו"ע',
-    'ובשו"ע',
-    'בט"ז',
-    'ובט"ז',
-    'במג"א',
-    'ובמג"א',
-    'בסמ"ג',
-    'ובסמ"ג',
-    'בב"י',
-    "באבודרהם",
-}
+BAVLI_CUES = {'ש"ס', "גמרא", "גמ'", 'ת"ר', "תניא", 'חגי"ר', 'חז"ל'}
+YERUSHALMI_CUES = {"ירושלמי"}
+MISHNAH_CUES = {"משנה", "משניות", "תנן", "אבות", "תוספתא"}
+ZOHAR_CUES = {'זוה"ק', "זוהר", "תיקונים", 'ת"ז', 'זה"ק', 'אר"י', 'אריז"ל', 'כתבי האריז"ל'}
+MAHARAL_CUES = {'מהר"ל', "גור אריה", "נר מצוה"}
+POSEK_CUES = {"טור", 'שו"ע', 'ט"ז', 'מג"א', 'סמ"ג', 'ב"י', "אבודרהם"}
 RITVA_CUES = {'ריטב"א'}
 RAN_CUES = {'ר"ן'}
-TANACH_CUES = {"כתיב", "דכתיב", "וכתיב", "שנאמר", "ושנאמר", "דכתי'", 'כמ"ש', 'וכמ"ש', 'דכמ"ש', "בפסוק", "ובפסוק"}
+TANACH_CUES = {"כתיב", "שנאמר", "כתי'", 'כמ"ש', "פסוק"}
+
+_HILCHOT_HE_WORDS: set[str] = set()
+for _h_title in hrd.MISHNEH_TORAH_HILCHOT_HE.values():
+    _clean_h = ht.strip_diacritics(_h_title)
+    for _pref_h in ('רמב"ם, הלכות ', "הלכות "):
+        if _clean_h.startswith(_pref_h):
+            _body_h = _clean_h[len(_pref_h) :].strip()
+            if _body_h:
+                _HILCHOT_HE_WORDS.add(_body_h.split()[0])
+_HILCHOT_HE_WORDS.update({"מלאכים", "תפלה"})
+_RAMBAM_HILCHOT_NAMES_ALT = "|".join(re.escape(w) for w in sorted(_HILCHOT_HE_WORDS, key=len, reverse=True))
+_RAMBAM_LOCUS_RE = re.compile(
+    rf"(?:^|\s)(?:ה'|הל'|מהל'|בהל'|ובהל'|הלכות|מהלכות|בהלכות)\s+(?:{_RAMBAM_HILCHOT_NAMES_ALT})"
+)
 
 ALL_CUE_SETS: list[tuple[str, set[str]]] = [
     ("rashi", RASHI_CUES),
@@ -230,10 +189,7 @@ def classify_cue_at(tokens: list[dict[str, Any]], idx: int) -> str | None:
     # Multi-word Rambam locus: "ה' מלכים" / "ה' מלאכים" / "הלכות תשובה" / "סוף ה' מלאכים"
     if qtok in {"ה'", "ובסוף", "בסוף", "הל'", "מהל'", "בהל'", "ובהל'", "הלכות", "בהלכות", "מהלכות"}:
         win = " ".join(_norm_cue_with_quotes(t["raw"]) for t in tokens[idx : min(len(tokens), idx + 3)])
-        if re.search(
-            r"(?:^|\s)(?:ה'|הל'|מהל'|בהל'|ובהל'|הלכות|מהלכות|בהלכות)\s+(?:מלאכים|מלכים|תשובה|חנוכה|מגילה|שבת|יסודי|דעות|תלמוד|תפלה|תפילה|קידוש|חמץ|שופר|לולב|סנהדרין)",
-            win,
-        ):
+        if _RAMBAM_LOCUS_RE.search(win):
             return "rambam"
     if qtok == "ה'" and idx > 0 and _norm_cue_with_quotes(tokens[idx - 1]["raw"]) in {"ובסוף", "בסוף"}:
         # handled at "ובסוף"
@@ -241,7 +197,7 @@ def classify_cue_at(tokens: list[dict[str, Any]], idx: int) -> str | None:
     for kind, cset in ALL_CUE_SETS:
         if qtok in cset or bare in cset:
             return kind
-        if hn.strip_proclitic_prefix(qtok, cset, allow_leading_he_drop=False) is not None:
+        if hn.strip_proclitic_prefix(qtok, cset, allow_leading_he_drop=True) is not None:
             return kind
     # Check "א\"ר" + name (often introduces Midrash/Gemara quote)
     if qtok in {'א"ר', 'וא"ר', 'דא"ר'}:
@@ -729,7 +685,8 @@ def scan_fts_candidates_in_segment(
                 min_thr = 0.72 if z["cue_kind"] not in ("opening", "discourse") else 0.78
                 if ov < min_thr:
                     continue
-                skey = (ov, -CLASSICAL_CAT_PRIORITY.get(canon_cat, 50))
+                norm_cat = _REG.normalize_citation_category(canon_cat)
+                skey = (ov, -CLASSICAL_CAT_PRIORITY.get(norm_cat, 50))
                 if skey > best_key:
                     best_key = skey
                     best_hit = (r_sref, r_he_ref, canon_cat, r_he, ov)

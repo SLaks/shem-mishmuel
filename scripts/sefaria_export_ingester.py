@@ -75,43 +75,11 @@ EXPORT_JSON_PREFIXES: tuple[str, ...] = (
 )
 
 # Explicit modern/post-1926 Sefaria work folder names or prefixes excluded from retrieval corpus
-MODERN_EXPORT_EXCLUDES: tuple[str, ...] = (
-    "steinsaltz",
-    "sulam",
-    "matok midevash",
-    "metok midevash",
-    "bilvavi",
-    "michtav meeliyahu",
-    "miktav meeliyahu",
-    "alei shur",
-    "pachad yitzchak",
-    "siftei chayim",
-    "netivot shalom",
-    "nesivot shalom",
-    "esh kodesh",
-    "derekh hamelekh",
-    "bnei machshava tova",
-    "hakhsharat haavrekhim",
-    "mevo hashearim",
-    "tzav v'ziruz",
-    "ohr layesharim",
-    "sichot avodat levi",
-    "pardes yosef",
-    "peninei halakhah",
-    "likkutei sichot",
-    "igrot kodesh",
-    "torat menachem",
-    "hayom yom",
-    "orot",
-    "ein ayeh",
-    "shemattata",
-    "chazon ish",
-    "birkat asher",
-    "be'er hachassidut",
-    "halakhah berurah",
-    "modern",
-    "koren",
-    "william davidson",
+MODERN_EXPORT_EXCLUDES: tuple[str, ...] = tuple(
+    sorted(
+        set(get_works_registry().get_non_classical_blacklist())
+        | set(get_works_registry().homonym_guards.noisy_external_excludes)
+    )
 )
 
 LINKS_CSVS: tuple[str, ...] = tuple(f"links/links{i}.csv" for i in range(18))
@@ -121,11 +89,11 @@ def _is_excluded_export_work(
     gcs_name: str, title: str, he_title: str = "", raw_meta: dict[str, Any] | None = None
 ) -> bool:
     low_all = f"{gcs_name} {title} {he_title}".lower()
-    if any(ex in low_all for ex in MODERN_EXPORT_EXCLUDES):
+    reg = get_works_registry()
+    if reg.is_non_classical_text(low_all) or any(ex in low_all for ex in reg.homonym_guards.noisy_external_excludes):
         return True
     if hrr.is_non_classical_ref(title) or "שטיינזלץ" in (he_title or ""):
         return True
-    reg = get_works_registry()
     if reg.is_post_1926_or_copyrighted(title, he_title, source_table="segments") or reg.is_circular(title, he_title):
         return True
     if raw_meta:
@@ -376,9 +344,8 @@ def compute_corpus_coverage(con: sqlite3.Connection) -> dict[str, Any]:
             else "SELECT ext_ref, work_he FROM external_segments"
         )
         for eref, whe in con.execute(q):
-            ent = reg.lookup_external(
-                "otzaria" if eref.startswith("Otzaria:") else eref.split(":", 1)[0].lower(), eref, work_he=whe or ""
-            )
+            prov = reg.extract_provider_from_ref(eref) or eref.split(":", 1)[0].lower()
+            ent = reg.lookup_external(prov, eref, work_he=whe or "")
             st = ent.intellectual_stream if ent else "kabbalah_rishonim"
             ext_by_stream[st] += 1
 

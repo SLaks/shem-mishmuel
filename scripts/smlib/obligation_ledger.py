@@ -33,6 +33,7 @@ from .hebrew_norm import (  # noqa: E402
     skeleton_vav_yod,
     strip_proclitic_prefix,
 )
+import hebrew_ref_data as hrd  # noqa: E402
 
 __all__ = [
     "DEFAULT_REGISTRY_PATH",
@@ -77,12 +78,26 @@ _LOCATOR_TAIL_RE = re.compile(
 _GLOSS_CORPUS_STEMS: frozenset[str] = frozenset(
     {"גמרא", "גמ'", "משנה", "מדרש", "זוהר", "פסוק", "תלמוד", "ברייתא", "ירושלמי", "תוספתא", "חגיגה", "ברכות", "שבת"}
 )
-_SPECIFIC_TRACTATE_OR_BOOK_RE = re.compile(
-    r"(?:^|\s)[ובלכמשה]?(?:גמרא\s+[בל]?(?:חגיגה|ברכות|שבת|סוטה|קידושין|יומא|סוכה|פסחים|מגילה|תענית|ראש\s+השנה|כתובות|בבא|סנהדרין|מנחות|זבחים|חולין|נדה)|"
-    r"מדרש\s+רבה|"
-    r"תיקוני\s+ה?זוהר|"
-    r"ישעיהו?|ירמיהו?|תהלים|משלי|איוב|שיר\s+השירים|בראשית|שמות|ויקרא|במדבר|דברים)"
+_BAVLI_HE_LIST = sorted({v for v in hrd.BAVLI_TRACTATES_HE.values() if v}, key=len, reverse=True)
+_TANACH_HE_LIST = sorted({v[0] for v in hrd.TANACH_BOOKS_HE.values() if v[0]}, key=len, reverse=True)
+_KNOWN_BOOKS_ALT = "|".join(
+    re.escape(name)
+    for name in (
+        *_BAVLI_HE_LIST,
+        "בבא",
+        *_TANACH_HE_LIST,
+        "ישעיה",
+        "ירמיה",
+        "מדרש רבה",
+        "תיקוני הזוהר",
+        "תיקוני זוהר",
+    )
 )
+_SPECIFIC_TRACTATE_OR_BOOK_RE = re.compile(
+    rf"(?:^|\s)[ובלכמשה]?(?:גמרא\s+[בל]?(?:{'|'.join(re.escape(t) for t in _BAVLI_HE_LIST)}|בבא)|"
+    rf"{_KNOWN_BOOKS_ALT})"
+)
+del _BAVLI_HE_LIST, _TANACH_HE_LIST, _KNOWN_BOOKS_ALT
 
 
 def _norm_tok(text: str) -> str:

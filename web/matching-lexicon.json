@@ -334,7 +334,7 @@
     "פירש\"י": "פירוש רש\"י",
     "ופירש\"י": "ופירוש רש\"י",
     "בפירש\"י": "בפירוש רש\"י",
-    "מהר\"י": "רבי יעקב",
+    "מהר\"י": "מורנו הרב יצחק",
     "רח\"ו": "רבי חיים ויטאל",
     "רשב\"י": "רבי שמעון בר יוחאי",
     "ריב\"ז": "רבי יוחנן בן זכאי",
@@ -374,13 +374,8 @@
     "מ\"מ": "מכל מקום",
     "א\"כ": "אם כן",
     "ע\"ז": "עבודה זרה",
-    "עוה\"ז": "עולם הזה",
-    "לעוה\"ז": "לעולם הזה",
-    "בעוה\"ז": "בעולם הזה",
     "מהעוה\"ז": "מהעולם הזה",
-    "העוה\"ז": "העולם הזה",
-    "עוה\"ב": "עולם הבא",
-    "לעוה\"ב": "לעולם הבא"
+    "העוה\"ז": "העולם הזה"
   },
   "aramaic_hebrew_equivalents": {
     "הקדוש": "קדש",
@@ -455,17 +450,111 @@
     "אימא": "אם"
   },
   "stopwords_he": [
-    "את", "של", "על", "אל", "כי", "אם", "או", "גם", "רק", "כל", "לא", "אין",
-    "יש", "הוא", "היא", "הם", "הן", "היה", "הי'", "להיות", "כמו", "כן", "אבל",
-    "אך", "עוד", "מה", "מי", "אשר", "בו", "בה", "לו", "לה", "לפי", "ענין",
-    "עניין", "דבר", "הנה", "נראה", "וכו", "וכו'", "וגו", "וגו'", "אמר",
-    "אמרו", "כתיב", "דכתיב", "וכתיב", "שנאמר", "ושנאמר", "איתא", "דאיתא",
-    "מבואר", "כמבואר", "כתוב", "שכתוב", "דאמר", "תנן", "תניא", "תנו",
-    "פירש", "שפירש", "בפירש", "דף", "פרק", "סימן", "פסוק", "עמוד",
-    "זה", "זו", "זאת", "אלו", "הללו", "כך", "לכן", "אלא", "בין", "נגד",
-    "לעומת", "עם", "בתוך", "אצל", "מאד", "מאוד", "הרי", "עכ\"ד", "עכ\"ל",
-    "ע\"כ", "וכן", "לפיכך", "משום", "מפני", "בגלל", "כדי", "אחר", "אחרי",
-    "לפני", "תחת", "דרך", "ע\"י", "עי\"ז", "א\"כ", "ג\"כ", "מ\"מ", "ידוע", "מן"
+    "את",
+    "של",
+    "על",
+    "אל",
+    "כי",
+    "אם",
+    "או",
+    "גם",
+    "רק",
+    "כל",
+    "לא",
+    "אין",
+    "יש",
+    "הוא",
+    "היא",
+    "הם",
+    "הן",
+    "היה",
+    "הי'",
+    "להיות",
+    "כמו",
+    "כן",
+    "אבל",
+    "אך",
+    "עוד",
+    "מה",
+    "מי",
+    "אשר",
+    "בו",
+    "בה",
+    "לו",
+    "לה",
+    "לפי",
+    "ענין",
+    "עניין",
+    "דבר",
+    "הנה",
+    "נראה",
+    "וכו",
+    "וכו'",
+    "וגו",
+    "וגו'",
+    "אמר",
+    "אמרו",
+    "כתיב",
+    "דכתיב",
+    "וכתיב",
+    "שנאמר",
+    "ושנאמר",
+    "איתא",
+    "דאיתא",
+    "מבואר",
+    "כמבואר",
+    "כתוב",
+    "שכתוב",
+    "דאמר",
+    "תנן",
+    "תניא",
+    "תנו",
+    "פירש",
+    "שפירש",
+    "בפירש",
+    "דף",
+    "פרק",
+    "סימן",
+    "פסוק",
+    "עמוד",
+    "זה",
+    "זו",
+    "זאת",
+    "אלו",
+    "הללו",
+    "כך",
+    "לכן",
+    "אלא",
+    "בין",
+    "נגד",
+    "לעומת",
+    "עם",
+    "בתוך",
+    "אצל",
+    "מאד",
+    "מאוד",
+    "הרי",
+    "עכ\"ד",
+    "עכ\"ל",
+    "ע\"כ",
+    "וכן",
+    "לפיכך",
+    "משום",
+    "מפני",
+    "בגלל",
+    "כדי",
+    "אחר",
+    "אחרי",
+    "לפני",
+    "תחת",
+    "דרך",
+    "ע\"י",
+    "עי\"ז",
+    "א\"כ",
+    "ג\"כ",
+    "מ\"מ",
+    "ידוע",
+    "מן"
   ],
   "intro_strip_phrases": [
     "כמו שכתוב",
@@ -506,7 +595,14 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "avnei-nezer",
       "order": 1,
-      "aliases": ["אבני נזר", "אבנ\"ז", "שו\"ת אבני נזר", "אבני נזר על התורה", "avnei nezer", "abnei nezer"]
+      "aliases": [
+        "אבני נזר",
+        "אבנ\"ז",
+        "שו\"ת אבני נזר",
+        "אבני נזר על התורה",
+        "avnei nezer",
+        "abnei nezer"
+      ]
     },
     {
       "work_key": "eglei_tal",
@@ -514,7 +610,11 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "eglei-tal",
       "order": 1,
-      "aliases": ["אגלי טל", "eglei tal", "aglei tal"]
+      "aliases": [
+        "אגלי טל",
+        "eglei tal",
+        "aglei tal"
+      ]
     },
     {
       "work_key": "shem_mishmuel",
@@ -522,7 +622,11 @@
       "corpus_id": "shem_mishmuel",
       "book_slug": "shem-mishmuel",
       "order": 1,
-      "aliases": ["שם משמואל", "shem mishmuel", "shem m'shmuel"]
+      "aliases": [
+        "שם משמואל",
+        "shem mishmuel",
+        "shem m'shmuel"
+      ]
     },
     {
       "work_key": "mishneh_torah",
@@ -530,7 +634,15 @@
       "corpus_id": "rishonim",
       "book_slug": "mishneh-torah",
       "order": 7,
-      "aliases": ["רמב\"ם", "הרמב\"ם", "משנה תורה", "יד החזקה", "mishneh torah", "rambam", "maimonides"]
+      "aliases": [
+        "רמב\"ם",
+        "הרמב\"ם",
+        "משנה תורה",
+        "יד החזקה",
+        "mishneh torah",
+        "rambam",
+        "maimonides"
+      ]
     },
     {
       "work_key": "rashi",
@@ -538,7 +650,13 @@
       "corpus_id": "rishonim",
       "book_slug": "rashi",
       "order": 1,
-      "aliases": ["רש\"י", "הרש\"י", "פירוש רש\"י", "פירש\"י", "rashi"]
+      "aliases": [
+        "רש\"י",
+        "הרש\"י",
+        "פירוש רש\"י",
+        "פירש\"י",
+        "rashi"
+      ]
     },
     {
       "work_key": "ramban",
@@ -546,7 +664,13 @@
       "corpus_id": "rishonim",
       "book_slug": "ramban-on-torah",
       "order": 4,
-      "aliases": ["רמב\"ן", "הרמב\"ן", "רבינו משה בן נחמן", "ramban", "nachmanides"]
+      "aliases": [
+        "רמב\"ן",
+        "הרמב\"ן",
+        "רבינו משה בן נחמן",
+        "ramban",
+        "nachmanides"
+      ]
     },
     {
       "work_key": "tosafot",
@@ -554,7 +678,13 @@
       "corpus_id": "rishonim",
       "book_slug": "tosafot",
       "order": 3,
-      "aliases": ["תוספות", "תוס'", "בעלי התוספות", "tosafot", "tosfos"]
+      "aliases": [
+        "תוספות",
+        "תוס'",
+        "בעלי התוספות",
+        "tosafot",
+        "tosfos"
+      ]
     },
     {
       "work_key": "baal_haturim",
@@ -562,7 +692,14 @@
       "corpus_id": "rishonim",
       "book_slug": "baal-haturim",
       "order": 6,
-      "aliases": ["בעל הטורים", "בראשית - בעל הטורים", "טור הארוך", "פירוש הטור", "ba'al haturim", "baal haturim"]
+      "aliases": [
+        "בעל הטורים",
+        "בראשית - בעל הטורים",
+        "טור הארוך",
+        "פירוש הטור",
+        "ba'al haturim",
+        "baal haturim"
+      ]
     },
     {
       "work_key": "tur",
@@ -570,39 +707,70 @@
       "corpus_id": "rishonim",
       "book_slug": "tur",
       "order": 11,
-      "aliases": ["טור", "ארבעה טורים", "טור אורח חיים", "טור יורה דעה", "tur"]
+      "aliases": [
+        "טור",
+        "ארבעה טורים",
+        "טור אורח חיים",
+        "טור יורה דעה",
+        "tur"
+      ]
     },
     {
       "work_key": "beit_yosef",
       "canonical_he": "בית יוסף",
-      "corpus_id": "rishonim",
+      "corpus_id": "chassidus_acharonim",
       "book_slug": "beit-yosef",
       "order": 12,
-      "aliases": ["בית יוסף", "ב\"י", "הב\"י", "beit yosef"]
+      "aliases": [
+        "בית יוסף",
+        "ב\"י",
+        "הב\"י",
+        "beit yosef"
+      ]
     },
     {
       "work_key": "shulchan_arukh",
       "canonical_he": "שולחן ערוך",
-      "corpus_id": "rishonim",
+      "corpus_id": "chassidus_acharonim",
       "book_slug": "shulchan-arukh",
       "order": 13,
-      "aliases": ["שולחן ערוך", "שלחן ערוך", "שו\"ע", "ש\"ע", "בשו\"ע", "שולחן ערוך אורח חיים", "שולחן ערוך יורה דעה", "shulchan arukh", "shulchan aruch"]
+      "aliases": [
+        "שולחן ערוך",
+        "שלחן ערוך",
+        "שו\"ע",
+        "ש\"ע",
+        "בשו\"ע",
+        "שולחן ערוך אורח חיים",
+        "שולחן ערוך יורה דעה",
+        "shulchan arukh",
+        "shulchan aruch"
+      ]
     },
     {
       "work_key": "bach",
       "canonical_he": "ב\"ח",
-      "corpus_id": "rishonim",
+      "corpus_id": "chassidus_acharonim",
       "book_slug": "bach",
       "order": 12,
-      "aliases": ["ב\"ח", "הב\"ח", "בית חדש", "bayit chadash"]
+      "aliases": [
+        "ב\"ח",
+        "הב\"ח",
+        "בית חדש",
+        "bayit chadash"
+      ]
     },
     {
       "work_key": "derishah",
       "canonical_he": "דרישה",
-      "corpus_id": "rishonim",
+      "corpus_id": "chassidus_acharonim",
       "book_slug": "derishah",
       "order": 13,
-      "aliases": ["דרישה", "פרישה ודרישה", "derishah", "drisha"]
+      "aliases": [
+        "דרישה",
+        "פרישה ודרישה",
+        "derishah",
+        "drisha"
+      ]
     },
     {
       "work_key": "sefer_mitzvot_gadol",
@@ -610,7 +778,15 @@
       "corpus_id": "rishonim",
       "book_slug": "sefer-mitzvot-gadol",
       "order": 8,
-      "aliases": ["ספר מצוות גדול", "סמ\"ג", "הסמ\"ג", "בסמ\"ג", "sefer mitzvot gadol", "semag", "smag"]
+      "aliases": [
+        "ספר מצוות גדול",
+        "סמ\"ג",
+        "הסמ\"ג",
+        "בסמ\"ג",
+        "sefer mitzvot gadol",
+        "semag",
+        "smag"
+      ]
     },
     {
       "work_key": "sefer_haittur",
@@ -618,7 +794,13 @@
       "corpus_id": "rishonim",
       "book_slug": "sefer-haittur",
       "order": 10,
-      "aliases": ["ספר העיטור", "העיטור", "עיטור", "sefer haittur", "ittur"]
+      "aliases": [
+        "ספר העיטור",
+        "העיטור",
+        "עיטור",
+        "sefer haittur",
+        "ittur"
+      ]
     },
     {
       "work_key": "chiddushei_haran",
@@ -626,7 +808,15 @@
       "corpus_id": "rishonim",
       "book_slug": "chiddushei-haran",
       "order": 6,
-      "aliases": ["חידושי הר\"ן", "חידושי הרן", "חדושי הר\"ן", "ר\"ן על", "הר\"ן", "chiddushei haran", "haran"]
+      "aliases": [
+        "חידושי הר\"ן",
+        "חידושי הרן",
+        "חדושי הר\"ן",
+        "ר\"ן על",
+        "הר\"ן",
+        "chiddushei haran",
+        "haran"
+      ]
     },
     {
       "work_key": "ritva",
@@ -634,7 +824,13 @@
       "corpus_id": "rishonim",
       "book_slug": "ritva",
       "order": 6,
-      "aliases": ["ריטב\"א", "הריטב\"א", "חידושי הריטב\"א", "מיוחס להריטבא", "ritva"]
+      "aliases": [
+        "ריטב\"א",
+        "הריטב\"א",
+        "חידושי הריטב\"א",
+        "מיוחס להריטבא",
+        "ritva"
+      ]
     },
     {
       "work_key": "milchemet_hashem",
@@ -642,7 +838,14 @@
       "corpus_id": "rishonim",
       "book_slug": "milchemet-hashem",
       "order": 6,
-      "aliases": ["מלחמת השם", "מלחמות השם", "מלחמת ה'", "רמב\"ן על הרי\"ף", "milchemet hashem", "milchamot hashem"]
+      "aliases": [
+        "מלחמת השם",
+        "מלחמות השם",
+        "מלחמת ה'",
+        "רמב\"ן על הרי\"ף",
+        "milchemet hashem",
+        "milchamot hashem"
+      ]
     },
     {
       "work_key": "teshuvot_harashba",
@@ -650,7 +853,11 @@
       "corpus_id": "rishonim",
       "book_slug": "teshuvot-harashba",
       "order": 14,
-      "aliases": ["שו\"ת הרשב\"א", "שאלות ותשובות הרשב\"א", "teshuvot harashba"]
+      "aliases": [
+        "שו\"ת הרשב\"א",
+        "שאלות ותשובות הרשב\"א",
+        "teshuvot harashba"
+      ]
     },
     {
       "work_key": "chiddushei_harashba",
@@ -658,7 +865,14 @@
       "corpus_id": "rishonim",
       "book_slug": "chiddushei-harashba",
       "order": 6,
-      "aliases": ["חידושי הרשב\"א", "חדושי הרשב\"א", "רשב\"א", "הרשב\"א", "chiddushei harashba", "rashba"]
+      "aliases": [
+        "חידושי הרשב\"א",
+        "חדושי הרשב\"א",
+        "רשב\"א",
+        "הרשב\"א",
+        "chiddushei harashba",
+        "rashba"
+      ]
     },
     {
       "work_key": "pnei_yehoshua",
@@ -666,7 +880,11 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "pnei-yehoshua",
       "order": 21,
-      "aliases": ["פני יהושע", "pnei yehoshua", "penei yehoshua"]
+      "aliases": [
+        "פני יהושע",
+        "pnei yehoshua",
+        "penei yehoshua"
+      ]
     },
     {
       "work_key": "shaagat_aryeh",
@@ -674,7 +892,13 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "shaagat-aryeh",
       "order": 22,
-      "aliases": ["שאגת אריה", "שאג\"א", "שו\"ת שאגת אריה", "shaagat aryeh", "sha'agat aryeh"]
+      "aliases": [
+        "שאגת אריה",
+        "שאג\"א",
+        "שו\"ת שאגת אריה",
+        "shaagat aryeh",
+        "sha'agat aryeh"
+      ]
     },
     {
       "work_key": "panim_yafot",
@@ -682,7 +906,10 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "panim-yafot",
       "order": 23,
-      "aliases": ["פנים יפות", "panim yafot"]
+      "aliases": [
+        "פנים יפות",
+        "panim yafot"
+      ]
     },
     {
       "work_key": "taalumot_chokhmah",
@@ -690,7 +917,11 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "taalumot-chokhmah",
       "order": 24,
-      "aliases": ["תעלומות חכמה", "taalumot chokhmah", "taalumot chochmah"]
+      "aliases": [
+        "תעלומות חכמה",
+        "taalumot chokhmah",
+        "taalumot chochmah"
+      ]
     },
     {
       "work_key": "sefer_yosippon",
@@ -698,7 +929,12 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "sefer-yosippon",
       "order": 30,
-      "aliases": ["ספר יוסיפון", "יוסיפון", "yosippon", "sefer yosippon"]
+      "aliases": [
+        "ספר יוסיפון",
+        "יוסיפון",
+        "yosippon",
+        "sefer yosippon"
+      ]
     },
     {
       "work_key": "piyut_yom_leyabasha",
@@ -706,7 +942,12 @@
       "corpus_id": "rishonim",
       "book_slug": "piyut-yom-leyabasha",
       "order": 26,
-      "aliases": ["יום ליבשה", "פיוט יום ליבשה", "יום ליבשה נהפכו מצולים", "yom leyabasha"]
+      "aliases": [
+        "יום ליבשה",
+        "פיוט יום ליבשה",
+        "יום ליבשה נהפכו מצולים",
+        "yom leyabasha"
+      ]
     },
     {
       "work_key": "piyut_maoz_tzur",
@@ -714,7 +955,12 @@
       "corpus_id": "rishonim",
       "book_slug": "piyut-maoz-tzur",
       "order": 24,
-      "aliases": ["מעוז צור", "פיוט מעוז צור", "maoz tzur", "ma'oz tzur"]
+      "aliases": [
+        "מעוז צור",
+        "פיוט מעוז צור",
+        "maoz tzur",
+        "ma'oz tzur"
+      ]
     },
     {
       "work_key": "zohar_chadash",
@@ -722,7 +968,13 @@
       "corpus_id": "zohar_kabbalah",
       "book_slug": "zohar-chadash",
       "order": 2,
-      "aliases": ["זוהר חדש", "הזוהר הקדוש - זוהר חדש", "ז\"ח", "zohar chadash", "magen david"]
+      "aliases": [
+        "זוהר חדש",
+        "הזוהר הקדוש - זוהר חדש",
+        "ז\"ח",
+        "zohar chadash",
+        "magen david"
+      ]
     },
     {
       "work_key": "tikkunei_zohar",
@@ -730,7 +982,14 @@
       "corpus_id": "zohar_kabbalah",
       "book_slug": "tikkunei-zohar",
       "order": 3,
-      "aliases": ["תיקוני זוהר", "תקוני זהר", "תיקוני הזוהר", "תקה\"ז", "ת\"ז", "tikkunei zohar"]
+      "aliases": [
+        "תיקוני זוהר",
+        "תקוני זהר",
+        "תיקוני הזוהר",
+        "תקה\"ז",
+        "ת\"ז",
+        "tikkunei zohar"
+      ]
     },
     {
       "work_key": "zohar",
@@ -738,7 +997,15 @@
       "corpus_id": "zohar_kabbalah",
       "book_slug": "zohar",
       "order": 1,
-      "aliases": ["זוהר הקדוש", "זוה\"ק", "ספר הזהר", "הזהר", "זוהר חלק", "זוהר", "zohar"]
+      "aliases": [
+        "זוהר הקדוש",
+        "זוה\"ק",
+        "ספר הזהר",
+        "הזהר",
+        "זוהר חלק",
+        "זוהר",
+        "zohar"
+      ]
     },
     {
       "work_key": "pri_etz_chaim",
@@ -746,7 +1013,11 @@
       "corpus_id": "zohar_kabbalah",
       "book_slug": "pri-etz-chaim",
       "order": 4,
-      "aliases": ["פרי עץ חיים", "פע\"ח", "pri etz chaim"]
+      "aliases": [
+        "פרי עץ חיים",
+        "פע\"ח",
+        "pri etz chaim"
+      ]
     },
     {
       "work_key": "shaar_hakavanot",
@@ -754,7 +1025,11 @@
       "corpus_id": "zohar_kabbalah",
       "book_slug": "sha-ar-hakavanot",
       "order": 5,
-      "aliases": ["שער הכוונות", "shaar hakavanot", "sha'ar hakavanot"]
+      "aliases": [
+        "שער הכוונות",
+        "shaar hakavanot",
+        "sha'ar hakavanot"
+      ]
     },
     {
       "work_key": "shaar_hapesukim",
@@ -762,7 +1037,11 @@
       "corpus_id": "zohar_kabbalah",
       "book_slug": "sha-ar-hapesukim",
       "order": 6,
-      "aliases": ["שער הפסוקים", "shaar hapesukim", "sha'ar hapesukim"]
+      "aliases": [
+        "שער הפסוקים",
+        "shaar hapesukim",
+        "sha'ar hapesukim"
+      ]
     },
     {
       "work_key": "asarah_maamarot",
@@ -770,7 +1049,13 @@
       "corpus_id": "zohar_kabbalah",
       "book_slug": "asarah-maamarot",
       "order": 17,
-      "aliases": ["עשרה מאמרות", "ספר עשרה מאמרות", "רמ\"ע מפאנו", "הרמ\"ע", "asarah maamarot"]
+      "aliases": [
+        "עשרה מאמרות",
+        "ספר עשרה מאמרות",
+        "רמ\"ע מפאנו",
+        "הרמ\"ע",
+        "asarah maamarot"
+      ]
     },
     {
       "work_key": "chikur_din",
@@ -778,7 +1063,12 @@
       "corpus_id": "zohar_kabbalah",
       "book_slug": "chikur-din",
       "order": 18,
-      "aliases": ["מאמר חקור דין", "ספר חקור דין", "חקור דין", "chikur din"]
+      "aliases": [
+        "מאמר חקור דין",
+        "ספר חקור דין",
+        "חקור דין",
+        "chikur din"
+      ]
     },
     {
       "work_key": "perush_haramaz",
@@ -786,15 +1076,30 @@
       "corpus_id": "zohar_kabbalah",
       "book_slug": "perush-haramaz",
       "order": 16,
-      "aliases": ["פירוש הרמ\"ז", "הרמ\"ז", "רבי משה זכות", "מקדש מלך", "ramaz", "mikdash melekh"]
+      "aliases": [
+        "פירוש הרמ\"ז",
+        "הרמ\"ז",
+        "רבי משה זכות",
+        "מקדש מלך",
+        "ramaz",
+        "mikdash melekh"
+      ]
     },
     {
       "work_key": "shela",
       "canonical_he": "שני לוחות הברית (של\"ה)",
-      "corpus_id": "chassidus_acharonim",
+      "corpus_id": "zohar_kabbalah",
       "book_slug": "shenei-luchot-haberit",
-      "order": 1,
-      "aliases": ["שני לוחות הברית", "של\"ה", "השל\"ה", "של\"ה הקדוש", "shenei luchot haberit", "shenei luchot habrit", "shelah"]
+      "order": 15,
+      "aliases": [
+        "שני לוחות הברית",
+        "של\"ה",
+        "השל\"ה",
+        "של\"ה הקדוש",
+        "shenei luchot haberit",
+        "shenei luchot habrit",
+        "shelah"
+      ]
     },
     {
       "work_key": "chidushei_agadot",
@@ -802,7 +1107,13 @@
       "corpus_id": "maharal",
       "book_slug": "chidushei-agadot",
       "order": 8,
-      "aliases": ["חידושי אגדות למהר\"ל", "חידושי אגדות מהר\"ל", "חדושי אגדות מהר\"ל", "חדושי אגדות למהר\"ל", "chidushei agadot"]
+      "aliases": [
+        "חידושי אגדות למהר\"ל",
+        "חידושי אגדות מהר\"ל",
+        "חדושי אגדות מהר\"ל",
+        "חדושי אגדות למהר\"ל",
+        "chidushei agadot"
+      ]
     },
     {
       "work_key": "maharal",
@@ -810,23 +1121,50 @@
       "corpus_id": "maharal",
       "book_slug": "maharal",
       "order": 1,
-      "aliases": ["מהר\"ל", "מהר\"ל מפראג", "המהר\"ל", "גור אריה", "גבורות ה'", "נצח ישראל", "נר מצוה", "תפארת ישראל", "נתיבות עולם", "דרך חיים", "באר הגולה", "אור חדש", "maharal"]
+      "aliases": [
+        "מהר\"ל",
+        "מהר\"ל מפראג",
+        "המהר\"ל",
+        "גור אריה",
+        "גבורות ה'",
+        "נצח ישראל",
+        "נר מצוה",
+        "תפארת ישראל",
+        "נתיבות עולם",
+        "דרך חיים",
+        "באר הגולה",
+        "אור חדש",
+        "maharal"
+      ]
     },
     {
       "work_key": "maharsha_aggadot",
       "canonical_he": "חידושי אגדות מהרש\"א",
-      "corpus_id": "rishonim",
+      "corpus_id": "chassidus_acharonim",
       "book_slug": "chiddushei-aggadot-maharsha",
       "order": 18,
-      "aliases": ["מהרש\"א", "המהרש\"א", "חידושי אגדות מהרש\"א", "חדושי אגדות מהרש\"א", "maharsha", "chiddushei aggadot", "chidushei aggadot"]
+      "aliases": [
+        "מהרש\"א",
+        "המהרש\"א",
+        "חידושי אגדות מהרש\"א",
+        "חדושי אגדות מהרש\"א",
+        "maharsha",
+        "chiddushei aggadot",
+        "chidushei aggadot"
+      ]
     },
     {
       "work_key": "maharsha_halachot",
       "canonical_he": "חידושי הלכות מהרש\"א",
-      "corpus_id": "bavli",
+      "corpus_id": "chassidus_acharonim",
       "book_slug": "chiddushei-halachot-maharsha",
       "order": 42,
-      "aliases": ["חידושי הלכות מהרש\"א", "חדושי הלכות מהרש\"א", "חידושי הלכות", "chiddushei halachot"]
+      "aliases": [
+        "חידושי הלכות מהרש\"א",
+        "חדושי הלכות מהרש\"א",
+        "חידושי הלכות",
+        "chiddushei halachot"
+      ]
     },
     {
       "work_key": "avodat_yisrael",
@@ -834,7 +1172,11 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "avodat-yisrael",
       "order": 2,
-      "aliases": ["עבודת ישראל", "ספר עבודת ישראל", "avodat yisrael"]
+      "aliases": [
+        "עבודת ישראל",
+        "ספר עבודת ישראל",
+        "avodat yisrael"
+      ]
     },
     {
       "work_key": "chiddushei_harim",
@@ -842,7 +1184,13 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "chiddushei-harim",
       "order": 7,
-      "aliases": ["חידושי הרי\"ם", "חדושי הרי\"ם", "חידושי הרים", "הרי\"ם", "chiddushei harim"]
+      "aliases": [
+        "חידושי הרי\"ם",
+        "חדושי הרי\"ם",
+        "חידושי הרים",
+        "הרי\"ם",
+        "chiddushei harim"
+      ]
     },
     {
       "work_key": "sefat_emet",
@@ -850,7 +1198,12 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "sefat-emet",
       "order": 10,
-      "aliases": ["שפת אמת", "שפ\"א", "sefat emet", "sfas emes"]
+      "aliases": [
+        "שפת אמת",
+        "שפ\"א",
+        "sefat emet",
+        "sfas emes"
+      ]
     },
     {
       "work_key": "peri_tzadik",
@@ -858,7 +1211,11 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "peri-tzadik",
       "order": 11,
-      "aliases": ["פרי צדיק", "peri tzadik", "pri tzadik"]
+      "aliases": [
+        "פרי צדיק",
+        "peri tzadik",
+        "pri tzadik"
+      ]
     },
     {
       "work_key": "kedushat_levi",
@@ -866,7 +1223,10 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "kedushat-levi",
       "order": 12,
-      "aliases": ["קדושת לוי", "kedushat levi"]
+      "aliases": [
+        "קדושת לוי",
+        "kedushat levi"
+      ]
     },
     {
       "work_key": "noam_elimelech",
@@ -874,7 +1234,12 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "noam-elimelech",
       "order": 13,
-      "aliases": ["נועם אלימלך", "נעם אלימלך", "noam elimelech", "noam elimelekh"]
+      "aliases": [
+        "נועם אלימלך",
+        "נעם אלימלך",
+        "noam elimelech",
+        "noam elimelekh"
+      ]
     },
     {
       "work_key": "maor_vashemesh",
@@ -882,7 +1247,10 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "maor-vashemesh",
       "order": 3,
-      "aliases": ["מאור ושמש", "maor vashemesh"]
+      "aliases": [
+        "מאור ושמש",
+        "maor vashemesh"
+      ]
     },
     {
       "work_key": "bnei_yissaschar",
@@ -890,7 +1258,10 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "bnei-yissaschar",
       "order": 4,
-      "aliases": ["בני יששכר", "bnei yissaschar"]
+      "aliases": [
+        "בני יששכר",
+        "bnei yissaschar"
+      ]
     },
     {
       "work_key": "agra_dekallah",
@@ -898,7 +1269,11 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "agra-dekallah",
       "order": 4,
-      "aliases": ["אגרא דכלה", "agra dekallah", "agra dekala"]
+      "aliases": [
+        "אגרא דכלה",
+        "agra dekallah",
+        "agra dekala"
+      ]
     },
     {
       "work_key": "tiferet_shlomo",
@@ -906,7 +1281,10 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "tiferet-shlomo",
       "order": 8,
-      "aliases": ["תפארת שלמה", "tiferet shlomo"]
+      "aliases": [
+        "תפארת שלמה",
+        "tiferet shlomo"
+      ]
     },
     {
       "work_key": "mei_hashiloach",
@@ -914,7 +1292,11 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "mei-hashiloach",
       "order": 14,
-      "aliases": ["מי השילוח", "מי השלח", "mei hashiloach"]
+      "aliases": [
+        "מי השילוח",
+        "מי השלח",
+        "mei hashiloach"
+      ]
     },
     {
       "work_key": "beit_yaakov",
@@ -922,7 +1304,11 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "beit-yaakov-on-torah",
       "order": 9,
-      "aliases": ["בית יעקב", "בית יעקב על התורה", "beit yaakov"]
+      "aliases": [
+        "בית יעקב",
+        "בית יעקב על התורה",
+        "beit yaakov"
+      ]
     },
     {
       "work_key": "likkutei_moharan",
@@ -930,7 +1316,12 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "likkutei-moharan",
       "order": 20,
-      "aliases": ["ליקוטי מוהר\"ן", "לקוטי מוהר\"ן", "likkutei moharan", "likutei moharan"]
+      "aliases": [
+        "ליקוטי מוהר\"ן",
+        "לקוטי מוהר\"ן",
+        "likkutei moharan",
+        "likutei moharan"
+      ]
     },
     {
       "work_key": "tanya",
@@ -938,7 +1329,12 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "tanya",
       "order": 20,
-      "aliases": ["תניא", "ליקוטי אמרים תניא", "לקוטי אמרים", "tanya"]
+      "aliases": [
+        "תניא",
+        "ליקוטי אמרים תניא",
+        "לקוטי אמרים",
+        "tanya"
+      ]
     },
     {
       "work_key": "torah_or",
@@ -946,23 +1342,36 @@
       "corpus_id": "chassidus_acharonim",
       "book_slug": "torah-or",
       "order": 18,
-      "aliases": ["תורה אור", "torah or", "torah ohr"]
+      "aliases": [
+        "תורה אור",
+        "torah or",
+        "torah ohr"
+      ]
     },
     {
       "work_key": "or_hachaim",
       "canonical_he": "אור החיים הקדוש",
-      "corpus_id": "rishonim",
+      "corpus_id": "chassidus_acharonim",
       "book_slug": "or-hachaim",
       "order": 16,
-      "aliases": ["אור החיים", "אור החיים הקדוש", "אוה\"ח", "or hachaim", "ohr hachaim"]
+      "aliases": [
+        "אור החיים",
+        "אור החיים הקדוש",
+        "אוה\"ח",
+        "or hachaim",
+        "ohr hachaim"
+      ]
     },
     {
       "work_key": "kli_yakar",
       "canonical_he": "כלי יקר",
-      "corpus_id": "rishonim",
+      "corpus_id": "chassidus_acharonim",
       "book_slug": "kli-yakar",
       "order": 15,
-      "aliases": ["כלי יקר", "kli yakar"]
+      "aliases": [
+        "כלי יקר",
+        "kli yakar"
+      ]
     },
     {
       "work_key": "sforno",
@@ -970,15 +1379,22 @@
       "corpus_id": "rishonim",
       "book_slug": "sforno",
       "order": 6,
-      "aliases": ["ספורנו", "הספורנו", "sforno"]
+      "aliases": [
+        "ספורנו",
+        "הספורנו",
+        "sforno"
+      ]
     },
     {
       "work_key": "nefesh_hachayim",
       "canonical_he": "נפש החיים",
-      "corpus_id": "rishonim",
+      "corpus_id": "chassidus_acharonim",
       "book_slug": "nefesh-hachayim",
       "order": 20,
-      "aliases": ["נפש החיים", "nefesh hachayim"]
+      "aliases": [
+        "נפש החיים",
+        "nefesh hachayim"
+      ]
     },
     {
       "work_key": "kuzari",
@@ -986,7 +1402,12 @@
       "corpus_id": "rishonim",
       "book_slug": "kuzari",
       "order": 9,
-      "aliases": ["כוזרי", "הכוזרי", "ספר הכוזרי", "kuzari"]
+      "aliases": [
+        "כוזרי",
+        "הכוזרי",
+        "ספר הכוזרי",
+        "kuzari"
+      ]
     },
     {
       "work_key": "chovot_halevavot",
@@ -994,7 +1415,11 @@
       "corpus_id": "rishonim",
       "book_slug": "chovot-halevavot",
       "order": 9,
-      "aliases": ["חובות הלבבות", "duties of the heart", "chovot halevavot"]
+      "aliases": [
+        "חובות הלבבות",
+        "duties of the heart",
+        "chovot halevavot"
+      ]
     },
     {
       "work_key": "moreh_nevukhim",
@@ -1002,15 +1427,22 @@
       "corpus_id": "rishonim",
       "book_slug": "moreh-nevukhim",
       "order": 9,
-      "aliases": ["מורה נבוכים", "moreh nevukhim", "guide for the perplexed"]
+      "aliases": [
+        "מורה נבוכים",
+        "moreh nevukhim",
+        "guide for the perplexed"
+      ]
     },
     {
       "work_key": "mesillat_yesharim",
       "canonical_he": "מסילת ישרים",
-      "corpus_id": "rishonim",
+      "corpus_id": "chassidus_acharonim",
       "book_slug": "mesillat-yesharim",
       "order": 19,
-      "aliases": ["מסילת ישרים", "mesillat yesharim"]
+      "aliases": [
+        "מסילת ישרים",
+        "mesillat yesharim"
+      ]
     },
     {
       "work_key": "shemot_rabbah",
@@ -1018,201 +1450,1268 @@
       "corpus_id": "midrash_aggadah",
       "book_slug": "shemot-rabbah",
       "order": 2,
-      "aliases": ["שמות רבה", "מדרש שמות רבה", "מדרש רבה שמות", "מדרש רבה על ויקהל", "מדרש רבה על משפטים", "מדרש רבה על יתרו", "shemot rabbah"]
+      "aliases": [
+        "שמות רבה",
+        "מדרש שמות רבה",
+        "מדרש רבה שמות",
+        "מדרש רבה על ויקהל",
+        "מדרש רבה על משפטים",
+        "מדרש רבה על יתרו",
+        "shemot rabbah"
+      ]
     }
   ],
   "topic_synonym_groups": [
     {
       "canonical_key": "bitul_anavah",
       "canonical_he": "ביטול העצמות וענווה",
-      "terms": ["ביטול", "בטול", "התבטלות", "ענווה", "ענוה", "שפלות", "הכנעה", "אין", "השפלת עצמו"]
+      "terms": [
+        "ביטול",
+        "בטול",
+        "התבטלות",
+        "ענווה",
+        "ענוה",
+        "שפלות",
+        "הכנעה",
+        "אין",
+        "השפלת עצמו"
+      ]
     },
     {
       "canonical_key": "deveikut",
       "canonical_he": "דבקות בהשם",
-      "terms": ["דבקות", "דביקות", "התדבקות", "דבק", "דבוק", "חיבור"]
+      "terms": [
+        "דבקות",
+        "דביקות",
+        "התדבקות",
+        "דבק",
+        "דבוק",
+        "חיבור"
+      ]
     },
     {
       "canonical_key": "mesirat_nefesh",
       "canonical_he": "מסירות נפש למעלה מן הטבע",
-      "terms": ["מסירות נפש", "מסירת נפש", "מס\"נ", "מוסר נפש", "מסרו נפשם"]
+      "terms": [
+        "מסירות נפש",
+        "מסירת נפש",
+        "מס\"נ",
+        "מוסר נפש",
+        "מסרו נפשם"
+      ]
     },
     {
       "canonical_key": "lemaala_min_hateva",
       "canonical_he": "הנהגה למעלה מן הטבע וסוד השמונה",
-      "terms": ["למעלה מן הטבע", "למעלה מהטבע", "מעל הטבע", "סוד השמיני", "שמיני", "היום השמיני", "מדת השמונה", "שמונה", "מעל הסדר"]
+      "terms": [
+        "למעלה מן הטבע",
+        "למעלה מהטבע",
+        "מעל הטבע",
+        "סוד השמיני",
+        "שמיני",
+        "היום השמיני",
+        "מדת השמונה",
+        "שמונה",
+        "מעל הסדר"
+      ]
     },
     {
       "canonical_key": "teva_sheva",
       "canonical_he": "טבע (שבע) ומחזור הזמן",
-      "terms": ["טבע", "הנהגת הטבע", "סדר הטבע", "הטבעיות", "שבע", "שבעה", "שבעת ימים"]
+      "terms": [
+        "טבע",
+        "הנהגת הטבע",
+        "סדר הטבע",
+        "הטבעיות",
+        "שבע",
+        "שבעה",
+        "שבעת ימים"
+      ]
     },
     {
       "canonical_key": "or_haganuz",
       "canonical_he": "האור הגנוז בנרות חנוכה",
-      "terms": ["אור הגנוז", "אור שבעת הימים", "אור קדמון", "נהורא עילאה"]
+      "terms": [
+        "אור הגנוז",
+        "אור שבעת הימים",
+        "אור קדמון",
+        "נהורא עילאה"
+      ]
     },
     {
       "canonical_key": "shemirat_habrit",
       "canonical_he": "קדושת הברית ושמירת העיניים והלשון",
-      "terms": ["שמירת הברית", "קדושת הברית", "ברית מילה", "פריעה", "אות ברית", "ברית הלשון", "ברית המעור", "מידת היסוד", "צדיק יסוד עולם"]
+      "terms": [
+        "שמירת הברית",
+        "קדושת הברית",
+        "ברית מילה",
+        "פריעה",
+        "אות ברית",
+        "ברית הלשון",
+        "ברית המעור",
+        "מידת היסוד",
+        "צדיק יסוד עולם"
+      ]
     },
     {
       "canonical_key": "shalvat_hatzadikim",
       "canonical_he": "שלוות הצדיקים וגזירת הגלות",
-      "terms": ["שלוות הצדיקים", "שלווה", "שלוה", "לישב בשלוה", "שקט ושלווה", "טרדה וצער", "גדר הגלות"]
+      "terms": [
+        "שלוות הצדיקים",
+        "שלווה",
+        "שלוה",
+        "לישב בשלוה",
+        "שקט ושלווה",
+        "טרדה וצער",
+        "גדר הגלות"
+      ]
     },
     {
       "canonical_key": "birur_nitzotzot",
       "canonical_he": "בירור ניצוצות הקדושה והרע",
-      "terms": ["בירור", "ניצוצות", "ניצוצי קדושה", "טוב ורע", "בירור טוב מרע", "הפרשת הרע", "ברר"]
+      "terms": [
+        "בירור",
+        "ניצוצות",
+        "ניצוצי קדושה",
+        "טוב ורע",
+        "בירור טוב מרע",
+        "הפרשת הרע",
+        "ברר"
+      ]
     },
     {
       "canonical_key": "mochin_lev",
       "canonical_he": "מוחין, לב וגוף-נפש-שכל",
-      "terms": ["מוחין", "מוחא", "מוח", "דעת", "שכל", "ליבא", "לב", "טמטום המוח", "מוחא ליבא כבדא", "פנימיות הלב"]
+      "terms": [
+        "מוחין",
+        "מוחא",
+        "מוח",
+        "דעת",
+        "שכל",
+        "ליבא",
+        "לב",
+        "טמטום המוח",
+        "מוחא ליבא כבדא",
+        "פנימיות הלב"
+      ]
     },
     {
       "canonical_key": "yavan_chochma",
       "canonical_he": "חכמת יוון מול קדושת התורה",
-      "terms": ["יוון", "יון", "יוונים", "יונים", "מלכות יוון", "חכמת יוון", "טומאת השמנים", "זוהמת יוון", "חשמונאים"]
+      "terms": [
+        "יוון",
+        "יון",
+        "יוונים",
+        "יונים",
+        "מלכות יוון",
+        "חכמת יוון",
+        "טומאת השמנים",
+        "זוהמת יוון",
+        "חשמונאים"
+      ]
     },
     {
       "canonical_key": "ner_chanukah",
       "canonical_he": "מצוות נר חנוכה והארת החוץ",
-      "terms": ["נר חנוכה", "נ\"ח", "נרות חנוכה", "רשות הרבים", "פתח הבית", "מבחוץ", "למטה מעשרה", "הדלקה"]
+      "terms": [
+        "נר חנוכה",
+        "נ\"ח",
+        "נרות חנוכה",
+        "רשות הרבים",
+        "פתח הבית",
+        "מבחוץ",
+        "למטה מעשרה",
+        "הדלקה"
+      ]
     },
     {
       "canonical_key": "seudah_chanukah",
       "canonical_he": "העדר סעודת משתה בחנוכה מול פורים",
-      "terms": ["סעודה בחנוכה", "סעודת משתה", "העדר סעודה", "משתה ושמחה", "סעודת חנוכה"]
+      "terms": [
+        "סעודה בחנוכה",
+        "סעודת משתה",
+        "העדר סעודה",
+        "משתה ושמחה",
+        "סעודת חנוכה"
+      ]
     },
     {
       "canonical_key": "galut_geulah",
       "canonical_he": "גלות וגאולה והתגלות השכינה",
-      "terms": ["גלות", "שעבוד", "גאולה", "פורקנא", "גלות מצרים", "ארבע מלכויות", "התגלות", "קץ הגלות"]
+      "terms": [
+        "גלות",
+        "שעבוד",
+        "גאולה",
+        "פורקנא",
+        "גלות מצרים",
+        "ארבע מלכויות",
+        "התגלות",
+        "קץ הגלות"
+      ]
     },
     {
       "canonical_key": "teshuvah",
       "canonical_he": "תשובה ותיקון הפגם",
-      "terms": ["תשובה", "בעלי תשובה", "שוב", "חזרה למוטב", "תיקון", "תקון", "חרטה"]
+      "terms": [
+        "תשובה",
+        "בעלי תשובה",
+        "שוב",
+        "חזרה למוטב",
+        "תיקון",
+        "תקון",
+        "חרטה"
+      ]
     },
     {
       "canonical_key": "klipah_yetzer",
       "canonical_he": "קליפה, יצר הרע והסתרא אחרא",
-      "terms": ["קליפה", "קליפות", "סטרא אחרא", "סט\"א", "יצר הרע", "יצה\"ר", "חיצונים", "שור וחמור", "חש\"ך", "עמלק", "עשו"]
+      "terms": [
+        "קליפה",
+        "קליפות",
+        "סטרא אחרא",
+        "סט\"א",
+        "יצר הרע",
+        "יצה\"ר",
+        "חיצונים",
+        "שור וחמור",
+        "חש\"ך",
+        "עמלק",
+        "עשו"
+      ]
     },
     {
       "canonical_key": "shabbat_chol",
       "canonical_he": "שבת קודש והמשכה לימי החול",
-      "terms": ["שבת", "נר שבת", "קדושת השבת", "הארת שבת", "ימי החול", "ערב שבת", "מוצאי שבת", "סעודה שלישית"]
+      "terms": [
+        "שבת",
+        "נר שבת",
+        "קדושת השבת",
+        "הארת שבת",
+        "ימי החול",
+        "ערב שבת",
+        "מוצאי שבת",
+        "סעודה שלישית"
+      ]
     },
     {
       "canonical_key": "tefillah_hallel",
       "canonical_he": "הלל, הודאה ועבודת התפילה",
-      "terms": ["הלל", "הודאה", "תפילה", "תפלה", "צלותא", "שירה", "על הנסים", "פרסומי ניסא"]
+      "terms": [
+        "הלל",
+        "הודאה",
+        "תפילה",
+        "תפלה",
+        "צלותא",
+        "שירה",
+        "על הנסים",
+        "פרסומי ניסא"
+      ]
     },
     {
       "canonical_key": "keli_or",
       "canonical_he": "כלים ואורות והכנת הלב",
-      "terms": ["כלי", "כלים", "אור", "אורות", "אור ורשימו", "צמצום", "התפשטות", "פך השמן"]
+      "terms": [
+        "כלי",
+        "כלים",
+        "אור",
+        "אורות",
+        "אור ורשימו",
+        "צמצום",
+        "התפשטות",
+        "פך השמן"
+      ]
     },
     {
       "canonical_key": "itaruta",
       "canonical_he": "אתערותא דלתתא ואתערותא דלעילא",
-      "terms": ["אתערותא דלתתא", "אתערותא דלעילא", "התעוררות מלמטה", "התעוררות מלמעלה"]
+      "terms": [
+        "אתערותא דלתתא",
+        "אתערותא דלעילא",
+        "התעוררות מלמטה",
+        "התעוררות מלמעלה"
+      ]
     },
     {
       "canonical_key": "ahavah_yirah",
       "canonical_he": "אהבה ויראה ולשם שמים",
-      "terms": ["אהבה", "אהבת ה'", "אהבת התורה", "יראה", "יראת שמים", "לשם שמים", "עול מלכות שמים", "עומ\"ש"]
+      "terms": [
+        "אהבה",
+        "אהבת ה'",
+        "אהבת התורה",
+        "יראה",
+        "יראת שמים",
+        "לשם שמים",
+        "עול מלכות שמים",
+        "עומ\"ש"
+      ]
     },
     {
       "canonical_key": "achdut_shvatim",
       "canonical_he": "אחדות השבטים ומחלוקת יוסף והאחים",
-      "terms": ["אחדות השבטים", "מחלוקת יוסף", "מכירת יוסף", "השבטים", "הצלת יוסף", "יעקב ויוסף", "ירידת יהודה"]
+      "terms": [
+        "אחדות השבטים",
+        "מחלוקת יוסף",
+        "מכירת יוסף",
+        "השבטים",
+        "הצלת יוסף",
+        "יעקב ויוסף",
+        "ירידת יהודה"
+      ]
     },
     {
       "canonical_key": "rosh_chodesh_tevet",
       "canonical_he": "ראש חודש טבת והתחדשות הלבנה",
-      "terms": ["ראש חודש", "טבת", "ירחין דעשו", "קידוש החודש", "מזל גדי", "התחדשות"]
+      "terms": [
+        "ראש חודש",
+        "טבת",
+        "ירחין דעשו",
+        "קידוש החודש",
+        "מזל גדי",
+        "התחדשות"
+      ]
     },
     {
       "canonical_key": "shamai_hillel",
       "canonical_he": "מחלוקת בית שמאי ובית הלל (מוסיף ופוחת)",
-      "terms": ["בית שמאי", "בית הלל", "ב\"ש", "ב\"ה", "מוסיף והולך", "פוחת והולך"]
+      "terms": [
+        "בית שמאי",
+        "בית הלל",
+        "ב\"ש",
+        "ב\"ה",
+        "מוסיף והולך",
+        "פוחת והולך"
+      ]
     },
     {
       "canonical_key": "tochechah_shetikah",
       "canonical_he": "תוכחה, שתיקה וקדושת הדיבור",
-      "terms": ["תוכחה", "שתיקה", "דיבור", "לשון הרע", "לה\"ר", "סגנון דיבור"]
+      "terms": [
+        "תוכחה",
+        "שתיקה",
+        "דיבור",
+        "לשון הרע",
+        "לה\"ר",
+        "סגנון דיבור"
+      ]
     },
     {
       "canonical_key": "avnei_nezer_beit_abba",
       "canonical_he": "מסורת ה'אבני נזר' ובית אבא",
-      "terms": ["אבני נזר", "אבנ\"ז", "בית אבא", "אאמו\"ר", "אבי אדמו\"ר"]
+      "terms": [
+        "אבני נזר",
+        "אבנ\"ז",
+        "בית אבא",
+        "אאמו\"ר",
+        "אבי אדמו\"ר"
+      ]
     }
   ],
   "mashal_motifs": [
     {
       "motif_id": "king_son",
       "title_he": "מלך ובן מלך / משל המלכות",
-      "keywords_he": ["בן מלך", "המלך", "היכל המלך", "פלטין", "מלך בשר ודם", "ארמון"]
+      "keywords_he": [
+        "בן מלך",
+        "המלך",
+        "היכל המלך",
+        "פלטין",
+        "מלך בשר ודם",
+        "ארמון"
+      ]
     },
     {
       "motif_id": "body_soul",
       "title_he": "גוף ונשמה / אברים וחוש השכל",
-      "keywords_he": ["אברי הגוף", "גוף ונפש", "כלי הדם", "חולי הגוף", "רפואה", "רופא", "איברים", "רמ\"ח"]
+      "keywords_he": [
+        "אברי הגוף",
+        "גוף ונפש",
+        "כלי הדם",
+        "חולי הגוף",
+        "רפואה",
+        "רופא",
+        "איברים",
+        "רמ\"ח"
+      ]
     },
     {
       "motif_id": "father_son",
       "title_he": "אב ובן / חינוך ולימוד",
-      "keywords_he": ["אב לבנו", "מלמד", "קטן המבין", "חמלת האב", "תינוק", "יניקה"]
+      "keywords_he": [
+        "אב לבנו",
+        "מלמד",
+        "קטן המבין",
+        "חמלת האב",
+        "תינוק",
+        "יניקה"
+      ]
     },
     {
       "motif_id": "light_vessel",
       "title_he": "אור, שמן, פתילה ונר",
-      "keywords_he": ["נר ושמן", "שלהבת", "פתילה", "עששית", "אספקלריא", "זכוכית", "מנורה"]
+      "keywords_he": [
+        "נר ושמן",
+        "שלהבת",
+        "פתילה",
+        "עששית",
+        "אספקלריא",
+        "זכוכית",
+        "מנורה"
+      ]
     },
     {
       "motif_id": "seed_tree",
       "title_he": "זריעה, אילן, שורש וענפים",
-      "keywords_he": ["אילן", "גרעין", "זריעה", "פרי העץ", "שורש וענף", "נטיעה", "קרקע"]
+      "keywords_he": [
+        "אילן",
+        "גרעין",
+        "זריעה",
+        "פרי העץ",
+        "שורש וענף",
+        "נטיעה",
+        "קרקע"
+      ]
     },
     {
       "motif_id": "garment_vessel",
       "title_he": "לבוש, צמצום והסתר",
-      "keywords_he": ["לבוש", "מחיצה", "מסך", "צמצום", "כלי קיבול", "אוצר", "סגירה"]
+      "keywords_he": [
+        "לבוש",
+        "מחיצה",
+        "מסך",
+        "צמצום",
+        "כלי קיבול",
+        "אוצר",
+        "סגירה"
+      ]
     },
     {
       "motif_id": "merchant_treasure",
       "title_he": "סוחר, מרגלית ואוצר גנוז",
-      "keywords_he": ["סוחר", "מרגלית", "אוצר המלך", "מטמון", "שטר חוב", "משכון", "קנין"]
+      "keywords_he": [
+        "סוחר",
+        "מרגלית",
+        "אוצר המלך",
+        "מטמון",
+        "שטר חוב",
+        "משכון",
+        "קנין"
+      ]
     },
     {
       "motif_id": "battle_guard",
       "title_he": "מלחמה, גיבור ואיש חיל",
-      "keywords_he": ["מלחמה", "אנשי חיל", "גיבור", "כלי זין", "מצור", "שבוי", "מבצר"]
+      "keywords_he": [
+        "מלחמה",
+        "אנשי חיל",
+        "גיבור",
+        "כלי זין",
+        "מצור",
+        "שבוי",
+        "מבצר"
+      ]
     },
     {
       "motif_id": "artisan_smith",
       "title_he": "אומן, נפח וזהבי",
-      "keywords_he": ["נפח", "זהבי", "אומן", "ציור", "כור הברזל", "חרש", "מעשה אומן"]
+      "keywords_he": [
+        "נפח",
+        "זהבי",
+        "אומן",
+        "ציור",
+        "כור הברזל",
+        "חרש",
+        "מעשה אומן"
+      ]
     },
     {
       "motif_id": "heavenly_luminaries",
       "title_he": "שמש, ירח וכוכבים",
-      "keywords_he": ["שמש", "לבנה", "ירח", "כוכבים", "אור החמה", "ליקוי", "גלגלים"]
+      "keywords_he": [
+        "שמש",
+        "לבנה",
+        "ירח",
+        "כוכבים",
+        "אור החמה",
+        "ליקוי",
+        "גלגלים"
+      ]
     },
     {
       "motif_id": "water_fountain",
       "title_he": "ים, מעיין וצינור המים",
-      "keywords_he": ["מעיין", "מעין", "צינור", "נהר", "תהום", "באר מים", "מבול"]
+      "keywords_he": [
+        "מעיין",
+        "מעין",
+        "צינור",
+        "נהר",
+        "תהום",
+        "באר מים",
+        "מבול"
+      ]
     },
     {
       "motif_id": "music_instrument",
       "title_he": "ניגון, כינור וכלי זמר",
-      "keywords_he": ["ניגון", "כינור", "כלי זמר", "זמרה", "שיר", "נימין"]
+      "keywords_he": [
+        "ניגון",
+        "כינור",
+        "כלי זמר",
+        "זמרה",
+        "שיר",
+        "נימין"
+      ]
     }
-  ]
+  ],
+  "taxonomy": {
+    "corpora": {
+      "tanach": {
+        "citation_category": "tanach",
+        "title_he": "תנ\"ך",
+        "title_en": "Tanach",
+        "category_he": "תנ\"ך",
+        "category_en": "Tanach",
+        "order": 1
+      },
+      "bavli": {
+        "citation_category": "bavli",
+        "title_he": "תלמוד בבלי",
+        "title_en": "Talmud Bavli",
+        "category_he": "תלמוד בבלי",
+        "category_en": "Talmud Bavli",
+        "order": 2
+      },
+      "yerushalmi": {
+        "citation_category": "yerushalmi",
+        "title_he": "תלמוד ירושלמי",
+        "title_en": "Talmud Yerushalmi",
+        "category_he": "תלמוד ירושלמי",
+        "category_en": "Talmud Yerushalmi",
+        "order": 3
+      },
+      "mishnah_tosefta": {
+        "citation_category": "mishnah_tosefta",
+        "title_he": "משנה ותוספתא",
+        "title_en": "Mishnah & Tosefta",
+        "category_he": "משנה ותוספתא",
+        "category_en": "Mishnah & Tosefta",
+        "order": 4
+      },
+      "midrash_aggadah": {
+        "citation_category": "midrash_aggadah",
+        "title_he": "מדרשי חז\"ל",
+        "title_en": "Midrash Chazal",
+        "category_he": "מדרש ואגדה",
+        "category_en": "Midrash Aggadah",
+        "order": 5
+      },
+      "midrash_halacha": {
+        "citation_category": "midrash_halacha",
+        "title_he": "מדרשי הלכה",
+        "title_en": "Halachic Midrash",
+        "category_he": "מדרש הלכה",
+        "category_en": "Midrash Halacha",
+        "order": 6
+      },
+      "zohar_kabbalah": {
+        "citation_category": "zohar_kabbalah",
+        "title_he": "זוהר וקבלה",
+        "title_en": "Zohar & Kabbalah",
+        "category_he": "זוהר וקבלה",
+        "category_en": "Zohar & Kabbalah",
+        "order": 7
+      },
+      "rishonim": {
+        "citation_category": "rishonim",
+        "title_he": "ראשונים ופוסקים",
+        "title_en": "Rishonim & Poskim",
+        "category_he": "ראשונים",
+        "category_en": "Rishonim",
+        "order": 8
+      },
+      "maharal": {
+        "citation_category": "maharal",
+        "title_he": "ספרי המהר\"ל מפראג",
+        "title_en": "Maharal of Prague",
+        "category_he": "ספרי מהר\"ל",
+        "category_en": "Maharal",
+        "order": 9
+      },
+      "chassidus_acharonim": {
+        "citation_category": "acharonim_chassidus",
+        "title_he": "ספרי החסידות והאחרונים",
+        "title_en": "Chassidus & Acharonim",
+        "category_he": "אחרונים וחסידות",
+        "category_en": "Acharonim & Chassidus",
+        "order": 10
+      },
+      "shem_mishmuel": {
+        "citation_category": "shem_mishmuel",
+        "title_he": "שם משמואל (מקבילות פנימיות)",
+        "title_en": "Shem MiShmuel (Internal Parallels)",
+        "category_he": "שם משמואל",
+        "category_en": "Shem MiShmuel",
+        "order": 11
+      }
+    },
+    "corpus_labels_he": {
+      "tanach": "תנ\"ך",
+      "bavli": "תלמוד בבלי",
+      "yerushalmi": "תלמוד ירושלמי",
+      "mishnah_tosefta": "משנה ותוספתא",
+      "midrash_aggadah": "מדרשי חז\"ל",
+      "midrash_halacha": "מדרשי הלכה",
+      "zohar_kabbalah": "זוהר וקבלה",
+      "rishonim": "ראשונים ופוסקים",
+      "maharal": "ספרי המהר\"ל מפראג",
+      "chassidus_acharonim": "ספרי החסידות והאחרונים",
+      "shem_mishmuel": "שם משמואל (מקבילות פנימיות)"
+    },
+    "corpus_labels_en": {
+      "tanach": "Tanach",
+      "bavli": "Talmud Bavli",
+      "yerushalmi": "Talmud Yerushalmi",
+      "mishnah_tosefta": "Mishnah & Tosefta",
+      "midrash_aggadah": "Midrash Chazal",
+      "midrash_halacha": "Halachic Midrash",
+      "zohar_kabbalah": "Zohar & Kabbalah",
+      "rishonim": "Rishonim & Poskim",
+      "maharal": "Maharal of Prague",
+      "chassidus_acharonim": "Chassidus & Acharonim"
+    },
+    "category_labels": {
+      "tanach": {
+        "he": "תנ\"ך",
+        "en": "Tanach"
+      },
+      "bavli": {
+        "he": "תלמוד בבלי",
+        "en": "Talmud Bavli"
+      },
+      "yerushalmi": {
+        "he": "תלמוד ירושלמי",
+        "en": "Talmud Yerushalmi"
+      },
+      "mishnah_tosefta": {
+        "he": "משנה ותוספתא",
+        "en": "Mishnah & Tosefta"
+      },
+      "midrash_aggadah": {
+        "he": "מדרש ואגדה",
+        "en": "Midrash Aggadah"
+      },
+      "midrash_halacha": {
+        "he": "מדרש הלכה",
+        "en": "Midrash Halacha"
+      },
+      "zohar_kabbalah": {
+        "he": "זוהר וקבלה",
+        "en": "Zohar & Kabbalah"
+      },
+      "rishonim": {
+        "he": "ראשונים",
+        "en": "Rishonim"
+      },
+      "maharal": {
+        "he": "ספרי מהר\"ל",
+        "en": "Maharal"
+      },
+      "acharonim_chassidus": {
+        "he": "אחרונים וחסידות",
+        "en": "Acharonim & Chassidus"
+      }
+    },
+    "streams": {
+      "sochatchov_avnei_nezer": {
+        "label_he": "בית אבא – אבני נזר / סוכטשוב",
+        "label_en": "Sochatchov (Avnei Nezer)",
+        "bucket": "A",
+        "order": 1
+      },
+      "kotzk_gur_peshischa": {
+        "label_he": "בית קוצק, פשיסחא וגור",
+        "label_en": "Peshischa · Kotzk · Gur",
+        "bucket": "A",
+        "order": 2
+      },
+      "izhbitz_radzin_lublin": {
+        "label_he": "איזביצה, ראדזין ולובלין",
+        "label_en": "Izhbitz · Radzin · Lublin",
+        "bucket": "A",
+        "order": 3
+      },
+      "classic_chassidus": {
+        "label_he": "חסידות קלאסית וחב\"ד",
+        "label_en": "Early Chassidus & Chabad",
+        "bucket": "A",
+        "order": 4
+      },
+      "maharal": {
+        "label_he": "תורת המהר\"ל מפראג",
+        "label_en": "Maharal of Prague",
+        "bucket": "B",
+        "order": 5
+      },
+      "parshanut_aggadah": {
+        "label_he": "פרשנות המקרא ואגדתא",
+        "label_en": "Biblical & Aggadic Exegesis",
+        "bucket": "B",
+        "order": 6
+      },
+      "lomdus_halacha": {
+        "label_he": "למדנות והלכה",
+        "label_en": "Halacha & Talmudic Analysis",
+        "bucket": "C",
+        "order": 7
+      },
+      "kabbalah_rishonim": {
+        "label_he": "קבלה, ראשונים ומחשבה",
+        "label_en": "Kabbalah & Rishonim",
+        "bucket": "C",
+        "order": 8
+      },
+      "mussar_machshavah": {
+        "label_he": "מוסר ומחשבה",
+        "label_en": "Mussar & Jewish Thought",
+        "bucket": "C",
+        "order": 9
+      },
+      "intra_shem_mishmuel": {
+        "label_he": "שם משמואל במקומות אחרים",
+        "label_en": "Elsewhere in Shem MiShmuel",
+        "bucket": "D",
+        "order": 10
+      }
+    },
+    "stream_labels_he": {
+      "sochatchov_avnei_nezer": "בית אבא – אבני נזר / סוכטשוב",
+      "kotzk_gur_peshischa": "בית קוצק, פשיסחא וגור",
+      "izhbitz_radzin_lublin": "איזביצה, ראדזין ולובלין",
+      "classic_chassidus": "חסידות קלאסית וחב\"ד",
+      "maharal": "תורת המהר\"ל מפראג",
+      "parshanut_aggadah": "פרשנות המקרא ואגדתא",
+      "lomdus_halacha": "למדנות והלכה",
+      "kabbalah_rishonim": "קבלה, ראשונים ומחשבה",
+      "mussar_machshavah": "מוסר ומחשבה",
+      "intra_shem_mishmuel": "שם משמואל במקומות אחרים"
+    },
+    "stream_labels_en": {
+      "sochatchov_avnei_nezer": "Sochatchov (Avnei Nezer)",
+      "kotzk_gur_peshischa": "Peshischa · Kotzk · Gur",
+      "izhbitz_radzin_lublin": "Izhbitz · Radzin · Lublin",
+      "classic_chassidus": "Early Chassidus & Chabad",
+      "maharal": "Maharal of Prague",
+      "parshanut_aggadah": "Biblical & Aggadic Exegesis",
+      "lomdus_halacha": "Halacha & Talmudic Analysis",
+      "kabbalah_rishonim": "Kabbalah & Rishonim",
+      "mussar_machshavah": "Mussar & Jewish Thought",
+      "intra_shem_mishmuel": "Elsewhere in Shem MiShmuel"
+    },
+    "courts": {
+      "sochatchov": {
+        "label_he": "סוכטשוב",
+        "label_en": "Sochatchov",
+        "stream": "sochatchov_avnei_nezer"
+      },
+      "kotzk": {
+        "label_he": "קוצק",
+        "label_en": "Kotzk",
+        "stream": "kotzk_gur_peshischa"
+      },
+      "peshischa": {
+        "label_he": "פשיסחא",
+        "label_en": "Peshischa",
+        "stream": "kotzk_gur_peshischa"
+      },
+      "gur": {
+        "label_he": "גור",
+        "label_en": "Gur",
+        "stream": "kotzk_gur_peshischa"
+      },
+      "izbica": {
+        "label_he": "איזביצא",
+        "label_en": "Izbica",
+        "stream": "izhbitz_radzin_lublin"
+      },
+      "radzin": {
+        "label_he": "ראדזין",
+        "label_en": "Radzin",
+        "stream": "izhbitz_radzin_lublin"
+      },
+      "lublin_kozhnitz": {
+        "label_he": "לובלין וקוזניץ",
+        "label_en": "Lublin & Kozhnitz",
+        "stream": "izhbitz_radzin_lublin"
+      },
+      "besht_maggid": {
+        "label_he": "הבעש״ט והמגיד",
+        "label_en": "Besht & Maggid",
+        "stream": "classic_chassidus"
+      },
+      "chabad": {
+        "label_he": "חב״ד",
+        "label_en": "Chabad",
+        "stream": "classic_chassidus"
+      },
+      "breslov": {
+        "label_he": "ברסלב",
+        "label_en": "Breslov",
+        "stream": "classic_chassidus"
+      },
+      "galicia_hungary": {
+        "label_he": "גליציה והונגריה",
+        "label_en": "Galicia & Hungary",
+        "stream": "classic_chassidus"
+      }
+    },
+    "court_labels_he": {
+      "sochatchov": "סוכטשוב",
+      "kotzk": "קוצק",
+      "peshischa": "פשיסחא",
+      "gur": "גור",
+      "izbica": "איזביצא",
+      "radzin": "ראדזין",
+      "lublin_kozhnitz": "לובלין וקוזניץ",
+      "besht_maggid": "הבעש״ט והמגיד",
+      "chabad": "חב״ד",
+      "breslov": "ברסלב",
+      "galicia_hungary": "גליציה והונגריה"
+    },
+    "court_labels_en": {
+      "sochatchov": "Sochatchov",
+      "kotzk": "Kotzk",
+      "peshischa": "Peshischa",
+      "gur": "Gur",
+      "izbica": "Izbica",
+      "radzin": "Radzin",
+      "lublin_kozhnitz": "Lublin & Kozhnitz",
+      "besht_maggid": "Besht & Maggid",
+      "chabad": "Chabad",
+      "breslov": "Breslov",
+      "galicia_hungary": "Galicia & Hungary"
+    },
+    "providers": {
+      "sefaria": {
+        "ref_prefix": "",
+        "label_he": "ספריא",
+        "label_en": "Sefaria",
+        "precedence": 0
+      },
+      "jewishbooks": {
+        "ref_prefix": "JewishBooks:",
+        "label_he": "אוצר הספרים היהודי",
+        "label_en": "JewishBooks Wiki",
+        "precedence": 1
+      },
+      "otzaria": {
+        "ref_prefix": "Otzaria:",
+        "label_he": "אוצריא",
+        "label_en": "Otzaria",
+        "precedence": 2
+      },
+      "wikisource_he": {
+        "ref_prefix": "Wikisource:",
+        "label_he": "ויקיטקסט העברי",
+        "label_en": "Hebrew Wikisource",
+        "precedence": 3
+      },
+      "dicta_library": {
+        "ref_prefix": "Dicta:",
+        "label_he": "ספריית דיקטה",
+        "label_en": "Dicta Library",
+        "precedence": 4
+      },
+      "alhatorah": {
+        "ref_prefix": "AlHaTorah:",
+        "label_he": "על התורה",
+        "label_en": "AlHaTorah",
+        "precedence": 5
+      },
+      "chabadlibrary": {
+        "ref_prefix": "ChabadLibrary:",
+        "label_he": "ספריית חב\"ד",
+        "label_en": "ChabadLibrary",
+        "precedence": 6
+      },
+      "daat": {
+        "ref_prefix": "Daat:",
+        "label_he": "אתר דעת",
+        "label_en": "Daat Library",
+        "precedence": 7
+      },
+      "benyehuda": {
+        "ref_prefix": "BenYehuda:",
+        "label_he": "פרויקט בן-יהודה",
+        "label_en": "Project Ben-Yehuda",
+        "precedence": 8
+      },
+      "opensiddur": {
+        "ref_prefix": "OpenSiddur:",
+        "label_he": "סידור פתוח",
+        "label_en": "Open Siddur",
+        "precedence": 9
+      },
+      "tashma": {
+        "ref_prefix": "Tashma:",
+        "label_he": "תא שמע",
+        "label_en": "Tashma Library",
+        "precedence": 10
+      },
+      "hebrewbooks": {
+        "ref_prefix": "HebrewBooks:",
+        "label_he": "היברובוקס",
+        "label_en": "HebrewBooks",
+        "precedence": 11
+      },
+      "curated_print": {
+        "ref_prefix": "Curated:",
+        "label_he": "מהדורה מודפסת",
+        "label_en": "Curated Print",
+        "precedence": 12
+      },
+      "unavailable": {
+        "ref_prefix": "",
+        "label_he": "לא זמין",
+        "label_en": "Unavailable",
+        "precedence": 99
+      }
+    },
+    "provider_labels": {
+      "sefaria": {
+        "he": "ספריא",
+        "en": "Sefaria"
+      },
+      "jewishbooks": {
+        "he": "אוצר הספרים היהודי",
+        "en": "JewishBooks Wiki"
+      },
+      "otzaria": {
+        "he": "אוצריא",
+        "en": "Otzaria"
+      },
+      "wikisource_he": {
+        "he": "ויקיטקסט העברי",
+        "en": "Hebrew Wikisource"
+      },
+      "dicta_library": {
+        "he": "ספריית דיקטה",
+        "en": "Dicta Library"
+      },
+      "alhatorah": {
+        "he": "על התורה",
+        "en": "AlHaTorah"
+      },
+      "chabadlibrary": {
+        "he": "ספריית חב\"ד",
+        "en": "ChabadLibrary"
+      },
+      "daat": {
+        "he": "אתר דעת",
+        "en": "Daat Library"
+      },
+      "benyehuda": {
+        "he": "פרויקט בן-יהודה",
+        "en": "Project Ben-Yehuda"
+      },
+      "opensiddur": {
+        "he": "סידור פתוח",
+        "en": "Open Siddur"
+      },
+      "tashma": {
+        "he": "תא שמע",
+        "en": "Tashma Library"
+      },
+      "hebrewbooks": {
+        "he": "היברובוקס",
+        "en": "HebrewBooks"
+      },
+      "curated_print": {
+        "he": "מהדורה מודפסת",
+        "en": "Curated Print"
+      },
+      "unavailable": {
+        "he": "לא זמין",
+        "en": "Unavailable"
+      }
+    },
+    "author_labels_en": {
+      "חז\"ל": "Chazal (Tannaim & Amoraim)",
+      "רז\"ל": "Chazal (Tannaim & Amoraim)",
+      "תנ\"ך": "Tanach",
+      "תנא רבי אליעזר": "Tanna R' Eliezer",
+      "רבי אליעזר בן הורקנוס": "Tanna R' Eliezer",
+      "רשב\"י (רבי שמעון בר יוחאי)": "R' Shimon bar Yochai (Rashbi)",
+      "רשב\"י": "R' Shimon bar Yochai (Rashbi)",
+      "רבי שמעון בר יוחאי": "R' Shimon bar Yochai (Rashbi)",
+      "רב יהודאי / רב אחאי גאון": "Geonim",
+      "אונקלוס הגר": "Onkelos",
+      "אונקלוס": "Onkelos",
+      "יונתן בן עוזיאל": "Yonatan ben Uziel",
+      "תרגום יונתן": "Yonatan ben Uziel",
+      "רבי שלמה יצחקי (רש\"י)": "Rashi (R' Shlomo Yitzchaki)",
+      "רש\"י": "Rashi (R' Shlomo Yitzchaki)",
+      "פרש\"י": "Rashi (R' Shlomo Yitzchaki)",
+      "פירש\"י": "Rashi (R' Shlomo Yitzchaki)",
+      "רבי שמואל בן מאיר (רשב\"ם)": "Rashbam (R' Shmuel ben Meir)",
+      "רשב\"ם": "Rashbam (R' Shmuel ben Meir)",
+      "רבי אברהם אבן עזרא": "Ibn Ezra (R' Avraham ibn Ezra)",
+      "אבן עזרא": "Ibn Ezra (R' Avraham ibn Ezra)",
+      "ראב\"ע": "Ibn Ezra (R' Avraham ibn Ezra)",
+      "רבי דוד קמחי (רד\"ק)": "Radak (R' David Kimchi)",
+      "רד\"ק": "Radak (R' David Kimchi)",
+      "רבי משה בן מימון (רמב\"ם)": "Rambam (Maimonides)",
+      "רמב\"ם": "Rambam (Maimonides)",
+      "רבי אברהם בן דוד (ראב\"ד)": "Ra'avad of Posquieres",
+      "ראב\"ד": "Ra'avad of Posquieres",
+      "רבי משה בן נחמן (הרמב\"ן)": "Ramban (Nachmanides)",
+      "רמב\"ן": "Ramban (Nachmanides)",
+      "בעלי התוספות": "Tosafot",
+      "תוספות": "Tosafot",
+      "תוס'": "Tosafot",
+      "רבנו גרשום מאור הגולה": "Rabbeinu Gershom",
+      "רגמ\"ה": "Rabbeinu Gershom",
+      "רבי מאיר הלוי אבולעפיה (רמ\"ה)": "Yad Ramah (R' Meir Abulafia)",
+      "רמ\"ה": "Yad Ramah (R' Meir Abulafia)",
+      "רבנו בחיי בן אשר": "Rabbeinu Bahya ben Asher",
+      "רבנו בחיי": "Rabbeinu Bahya ben Asher",
+      "רבי יעקב בן אשר (בעל הטורים)": "Ba'al HaTurim (R' Yaakov ben Asher)",
+      "בעל הטורים": "Ba'al HaTurim (R' Yaakov ben Asher)",
+      "הטור": "Ba'al HaTurim (R' Yaakov ben Asher)",
+      "רבי יוסף בכור שור": "R' Yosef Bekhor Shor",
+      "בכור שור": "R' Yosef Bekhor Shor",
+      "רבי חזקיה בן מנוח (חזקוני)": "Chizkuni",
+      "חזקוני": "Chizkuni",
+      "רבי עובדיה ספורנו": "R' Ovadiah Sforno",
+      "ספורנו": "R' Ovadiah Sforno",
+      "רבנו נסים בן ראובן גירונדי (הר\"ן)": "Ran (Rabbeinu Nissim of Girona)",
+      "ר\"ן": "Ran (Rabbeinu Nissim of Girona)",
+      "רבנו נסים בן ראובן (הר\"ן)": "Ran (Rabbeinu Nissim of Girona)",
+      "רבי שלמה בן אדרת (הרשב\"א)": "Rashba (R' Shlomo ibn Aderet)",
+      "רשב\"א": "Rashba (R' Shlomo ibn Aderet)",
+      "רבי יום טוב בן אברהם אלאשבילי (הריטב\"א)": "Ritva (R' Yom Tov Asevilli)",
+      "ריטב\"א": "Ritva (R' Yom Tov Asevilli)",
+      "רבי מנחם המאירי": "Meiri (R' Menachem HaMeiri)",
+      "מאירי": "Meiri (R' Menachem HaMeiri)",
+      "רבי דוד אבודרהם": "R' David Abudarham",
+      "אבודרהם": "R' David Abudarham",
+      "רבי לוי בן גרשום (רלב\"ג)": "Ralbag (Gersonides)",
+      "רלב\"ג": "Ralbag (Gersonides)",
+      "רבי מנחם רקנאטי": "R' Menachem Recanati",
+      "רקנאטי": "R' Menachem Recanati",
+      "רבי אברהם סבע (צרור המור)": "R' Avraham Saba (Tzror HaMor)",
+      "צרור המור": "R' Avraham Saba (Tzror HaMor)",
+      "דון יצחק אברבנאל": "Don Yitzchak Abarbanel",
+      "אברבנאל": "Don Yitzchak Abarbanel",
+      "רבי יהודה הלוי (ריה\"ל)": "R' Yehudah HaLevi",
+      "ריה\"ל": "R' Yehudah HaLevi",
+      "רבי יהודה הלוי": "R' Yehudah HaLevi",
+      "רבנו בחיי אבן פקודה": "Rabbeinu Bahya ibn Pakuda",
+      "רבי יוסף אלבו": "R' Yosef Albo",
+      "רב סעדיה גאון (רס\"ג)": "Saadia Gaon",
+      "רס\"ג": "Saadia Gaon",
+      "רבנו יונה מגירונדי": "Rabbeinu Yonah of Girona",
+      "רבנו יונה": "Rabbeinu Yonah of Girona",
+      "רבי יצחק עראמה": "R' Yitzchak Arama",
+      "רבי משה מקוצי (סמ\"ג)": "R' Moshe of Coucy (Semag)",
+      "סמ\"ג": "R' Moshe of Coucy (Semag)",
+      "רבי יצחק בן אבא מרי (בעל העיטור)": "R' Yitzchak ben Abba Mari (Ba'al HaIttur)",
+      "בעל העיטור": "R' Yitzchak ben Abba Mari (Ba'al HaIttur)",
+      "רבי אליעזר ממיץ (ספר יראים)": "R' Eliezer of Metz",
+      "יראים": "R' Eliezer of Metz",
+      "מחבר ספר החינוך": "Author of Sefer HaChinukh",
+      "רבי וידאל די טולושא (מגיד משנה)": "Maggid Mishneh",
+      "רבי יוסף גיקטיליה": "R' Yosef Gikatilla",
+      "רבי שלמה אבן גבירול (רשב\"ג)": "R' Shlomo ibn Gabirol",
+      "רבי יצחק אבוהב": "R' Yitzchak Aboab",
+      "רבי יעקב וייל (מהר\"י וייל)": "Mahari Weil",
+      "מהר\"י וייל": "Mahari Weil",
+      "רבי עזרא מגירונה": "R' Ezra of Girona",
+      "ראשונים / בעל אורחות צדיקים": "Author of Orchot Tzaddikim",
+      "רבי יהודה החסיד": "R' Yehudah HaChasid",
+      "רבי אלעזר מוורמייזא / חכמי אשכנז": "Rishonim",
+      "רבי חיים ויטאל (מהרח\"ו משם האריז\"ל)": "R' Chaim Vital (from the Arizal)",
+      "אריז\"ל": "R' Chaim Vital (from the Arizal)",
+      "אר\"י": "R' Chaim Vital (from the Arizal)",
+      "מהרח\"ו": "R' Chaim Vital (from the Arizal)",
+      "רח\"ו": "R' Chaim Vital (from the Arizal)",
+      "רבי משה קורדובירו (הרמ\"ק)": "Ramak (R' Moshe Cordovero)",
+      "רמ\"ק": "Ramak (R' Moshe Cordovero)",
+      "רבי אליהו די וידאש": "R' Eliyahu de Vidas",
+      "רבי נתן נטע שפירא מקראקא": "R' Natan Nata Spira",
+      "רבי מנחם עזריה מפאנו (הרמ\"ע מפאנו)": "Rama MiPano",
+      "רמ\"ע מפאנו": "Rama MiPano",
+      "הרמ\"ע": "Rama MiPano",
+      "רבי משה זכות (הרמ\"ז)": "Ramaz (R' Moshe Zacuto)",
+      "רמ\"ז": "Ramaz (R' Moshe Zacuto)",
+      "רבי ישעיה הורוביץ (השל\"ה)": "Shelah HaKadosh (R' Yeshayah Horowitz)",
+      "של\"ה": "Shelah HaKadosh (R' Yeshayah Horowitz)",
+      "רבי ישעיה הורוויץ (השל\"ה הקדוש)": "Shelah HaKadosh (R' Yeshayah Horowitz)",
+      "רבי חיים יוסף דוד אזולאי (החיד\"א)": "Chida",
+      "חיד\"א": "Chida",
+      "מהר\"ל מפראג": "Maharal of Prague",
+      "מהר\"ל": "Maharal of Prague",
+      "רבי שמואל אליעזר איידלס (מהרש\"א)": "Maharsha",
+      "מהרש\"א": "Maharsha",
+      "מרש\"א": "Maharsha",
+      "רבי משה אלשיך": "R' Moshe Alshich",
+      "אלשיך": "R' Moshe Alshich",
+      "רבי שלמה אפרים מלונטשיץ": "Kli Yakar (R' Shlomo Ephraim of Luntschitz)",
+      "רבי חיים בן עטר": "Or HaChaim (R' Chaim ibn Attar)",
+      "אוה\"ח": "Or HaChaim (R' Chaim ibn Attar)",
+      "רבי יוסף קארו": "R' Yosef Karo",
+      "מרן הבית יוסף": "R' Yosef Karo",
+      "רבי יואל סירקיש (הב\"ח)": "Bach (R' Yoel Sirkis)",
+      "ב\"ח": "Bach (R' Yoel Sirkis)",
+      "רבי יהושע פלק כץ (סמ\"ע)": "R' Yehoshua Falk (Sma)",
+      "סמ\"ע": "R' Yehoshua Falk (Sma)",
+      "רבי דוד הלוי סגל (הט\"ז)": "Taz (R' David HaLevi Segal)",
+      "ט\"ז": "Taz (R' David HaLevi Segal)",
+      "רבי שבתי כהן (הש\"ך)": "Shach (R' Shabbetai HaKohen)",
+      "ש\"ך": "Shach (R' Shabbetai HaKohen)",
+      "רבי מרדכי הכהן מצפת": "R' Mordechai HaKohen of Safed",
+      "רבי אברהם אבלי גומבינר": "Magen Avraham (R' Avraham Gombiner)",
+      "מג\"א": "Magen Avraham (R' Avraham Gombiner)",
+      "רבי משה רבקש": "R' Moshe Rivkes",
+      "רבי אליהו מזרחי (רא\"ם)": "R' Eliyahu Mizrachi",
+      "רא\"ם": "R' Eliyahu Mizrachi",
+      "רבי יעקב בן חביב": "R' Yaakov ibn Chaviv",
+      "רבי יעקב ריישר": "R' Yaakov Reischer",
+      "רבי חנוך זונדל ביאליסטוק": "R' Chanoch Zundel of Bialystok",
+      "רבי יששכר בער כ\"ץ": "R' Yissachar Ber Katz",
+      "רבי שמואל יפה אשכנזי": "R' Shmuel Yafeh Ashkenazi",
+      "רבי זאב וולף איינהורן (מהרז\"ו)": "Maharzu",
+      "מהרז\"ו": "Maharzu",
+      "רבי משה חיים לוצאטו (הרמח\"ל)": "Ramchal (R' Moshe Chaim Luzzatto)",
+      "רמח\"ל": "Ramchal (R' Moshe Chaim Luzzatto)",
+      "רבי חיים מוולוז'ין": "R' Chaim of Volozhin",
+      "הגאון מווילנא (הגר\"א)": "Vilna Gaon (Gra)",
+      "גר\"א": "Vilna Gaon (Gra)",
+      "רבי יעקב יהושע פלק": "R' Yaakov Yehoshua Falk (Pnei Yehoshua)",
+      "רבי אריה ליב גינצבורג": "R' Aryeh Leib Ginzburg (Sha'agat Aryeh)",
+      "רבי יחזקאל לנדא (נודע ביהודה)": "R' Yechezkel Landau (Noda BiYehudah)",
+      "רבי פנחס הלוי הורוויץ (בעל ההפלאה)": "Baal HaFla'ah (R' Pinchas HaLevi Horowitz)",
+      "רבי משה סופר (חתם סופר)": "Chatam Sofer (R' Moshe Sofer)",
+      "רבי אברהם שמואל בנימין סופר (כתב סופר)": "Ketav Sofer",
+      "רבי מאיר ליבוש (המלבי\"ם)": "Malbim",
+      "מלבי\"ם": "Malbim",
+      "הנצי\"ב מוולוז'ין": "Netziv of Volozhin (R' Naftali Tzvi Yehudah Berlin)",
+      "נצי\"ב": "Netziv of Volozhin (R' Naftali Tzvi Yehudah Berlin)",
+      "רבי מאיר שמחה הכהן מדווינסק": "Meshech Chokhmah (R' Meir Simchah of Dvinsk)",
+      "רבי מאיר דן פלוצקי": "R' Meir Dan Plotzki",
+      "רבי יוסף דב סולובייצ'יק": "Beit HaLevi",
+      "רבי יחיאל מיכל אפשטיין": "R' Yechiel Michel Epstein",
+      "החפץ חיים (רבי ישראל מאיר הכהן)": "Chafetz Chaim",
+      "חפץ חיים": "Chafetz Chaim",
+      "רבי ברוך הלוי אפשטיין": "R' Baruch HaLevi Epstein",
+      "רבי יוסף באב\"ד": "R' Yosef Babad",
+      "רבי יוסף חיים מבגדאד (בן איש חי)": "Ben Ish Hai",
+      "רבי שמואל שטראשון (רש\"ש)": "Rashash",
+      "רש\"ש": "Rashash",
+      "רבי יעקב עמדין (יעב\"ץ)": "Ya'avetz (R' Yaakov Emden)",
+      "יעב\"ץ": "Ya'avetz (R' Yaakov Emden)",
+      "רבי שבתי בס": "R' Shabbetai Bass",
+      "רבי דוד אלטשולר": "R' David Altschuler",
+      "רבי יהודה רוזאניס": "R' Yehudah Rosanes",
+      "רבי יהונתן אייבשיץ": "R' Yonatan Eybeschutz",
+      "רבי דוד בן זמרא (הרדב\"ז)": "Radbaz",
+      "רדב\"ז": "Radbaz",
+      "רבי שמואל בורנשטיין מסוכטשוב": "R' Shmuel Bornsztain of Sochatchov",
+      "שם משמואל": "R' Shmuel Bornsztain of Sochatchov",
+      "רבי אברהם בורנשטיין מסוכטשוב": "R' Avraham Bornsztain of Sochatchov",
+      "אבני נזר": "R' Avraham Bornsztain of Sochatchov",
+      "אאמו\"ר": "R' Avraham Bornsztain of Sochatchov",
+      "כ\"ק אאמו\"ר": "R' Avraham Bornsztain of Sochatchov",
+      "אבי אדמו\"ר": "R' Avraham Bornsztain of Sochatchov",
+      "כ\"ק אבי אדמו\"ר": "R' Avraham Bornsztain of Sochatchov",
+      "רבי יהודה אריה ליב אלתר מגור": "R' Yehudah Aryeh Leib Alter of Gur",
+      "שפת אמת": "R' Yehudah Aryeh Leib Alter of Gur",
+      "רבי יהודה אריה לייב אלתר מגור": "R' Yehudah Aryeh Leib Alter of Gur",
+      "רבי יהודה אריה לייב מאלתר מגור": "R' Yehudah Aryeh Leib Alter of Gur",
+      "רבי יצחק מאיר אלתר מגור": "R' Yitzchak Meir Alter of Gur",
+      "חידושי הרי\"ם": "R' Yitzchak Meir Alter of Gur",
+      "רי\"ם": "R' Yitzchak Meir Alter of Gur",
+      "הרי\"ם": "R' Yitzchak Meir Alter of Gur",
+      "רבי יצחק מאיר מאלתר מגור": "R' Yitzchak Meir Alter of Gur",
+      "רבי מנחם מנדל מקוצק": "Kotzker Rebbe (R' Menachem Mendel of Kotzk)",
+      "אדמו\"ר מקוצק": "Kotzker Rebbe (R' Menachem Mendel of Kotzk)",
+      "רבי שמחה בונם מפשיסחא": "R' Simchah Bunim of Peshischa",
+      "רבי מרדכי יוסף ליינר מאיזביצא": "R' Mordechai Yosef Leiner of Izhbitz",
+      "רבי מרדכי יוסף מאיזביצא": "R' Mordechai Yosef Leiner of Izhbitz",
+      "רבי מרדכי יוסף ליינר מאיזביצה": "R' Mordechai Yosef Leiner of Izhbitz",
+      "רבי יעקב ליינר מאיזביצא": "R' Yaakov Leiner of Izhbitz",
+      "רבי גרשון חנוך הניך ליינר מראדזין": "R' Gershon Chanoch Henoch Leiner of Radzin",
+      "רבי גרשון חנוך הניך ליינר מרדזין": "R' Gershon Chanoch Henoch Leiner of Radzin",
+      "רבי צדוק הכהן מלובלין": "R' Tzaddok HaKohen of Lublin",
+      "המגיד מקוזניץ (רבי ישראל הופשטיין)": "Maggid of Kozhnitz (R' Yisrael Hopstein)",
+      "רבי ישראל הופשטיין מקוז'ניץ": "Maggid of Kozhnitz (R' Yisrael Hopstein)",
+      "רבי יעקב יצחק הורוביץ (החוזה מלובלין)": "The Seer of Lublin (R' Yaakov Yitzchak Horowitz)",
+      "החוזה מלובלין": "The Seer of Lublin (R' Yaakov Yitzchak Horowitz)",
+      "רבי שניאור זלמן מלאדי (בעל התניא)": "R' Shneur Zalman of Liadi",
+      "בעל התניא": "R' Shneur Zalman of Liadi",
+      "אדמו\"ר הזקן": "R' Shneur Zalman of Liadi",
+      "רבי שניאור זלמן מלאדי": "R' Shneur Zalman of Liadi",
+      "רבי מנחם מנדל שניאורסון (הצמח צדק)": "Tzemach Tzedek (R' Menachem Mendel of Lubavitch)",
+      "צמח צדק": "Tzemach Tzedek (R' Menachem Mendel of Lubavitch)",
+      "רבי מנחם מנדל שניאורסון מליובאוויטש (צמח צדק)": "Tzemach Tzedek (R' Menachem Mendel of Lubavitch)",
+      "רבי שלמה זלמן שניאורסון מקאפוסט": "R' Shlomo Zalman Schneersohn of Kapust",
+      "רבי נחמן מברסלב": "R' Nachman of Breslov",
+      "רבי נתן מברסלב": "R' Natan of Breslov",
+      "רבי לוי יצחק מברדיטשוב": "R' Levi Yitzchak of Berditchev",
+      "רבי יעקב יוסף מפולנאה": "R' Yaakov Yosef of Polonne",
+      "רבי משה חיים אפרים מסדילקוב": "R' Moshe Chaim Ephraim of Sudylkov",
+      "רבי מנחם נחום מטשרנוביל": "R' Menachem Nachum of Chernobyl",
+      "רבי מנחם מנדל מוויטבסק": "R' Menachem Mendel of Vitebsk",
+      "רבי אברהם יהושע השיל מאפטא": "R' Avraham Yehoshua Heschel of Apta",
+      "רבי ישראל בעל שם טוב (הבעש\"ט)": "Baal Shem Tov",
+      "בעש\"ט": "Baal Shem Tov",
+      "בעל שם טוב": "Baal Shem Tov",
+      "רבי דב בער המגיד ממזריטש": "Maggid of Mezeritch (R' Dov Ber)",
+      "המגיד ממעזריטש": "Maggid of Mezeritch (R' Dov Ber)",
+      "רבי ברוך ממעזיבוז": "R' Baruch of Medzhybizh",
+      "רבי אלימלך מליז'ענסק": "R' Elimelech of Lizhensk",
+      "רבי אלימלך מליז'נסק": "R' Elimelech of Lizhensk",
+      "רבי קלונימוס קלמן אפשטיין מקראקא": "R' Kalonymus Kalman Epstein of Cracow",
+      "רבי קלונימוס קלמן הלוי מקראקא": "R' Kalonymus Kalman Epstein of Cracow",
+      "רבי צבי אלימלך שפירא מדינוב": "R' Tzvi Elimelech of Dinov",
+      "רבי צבי אלימלך מדינוב": "R' Tzvi Elimelech of Dinov",
+      "רבי שלמה הכהן מראדומסק": "R' Shlomo HaKohen of Radomsk",
+      "רבי שלמה הכהן מרדומסק": "R' Shlomo HaKohen of Radomsk",
+      "רבי משה טייטלבוים מאוהל": "R' Moshe Teitelbaum of Ujhely",
+      "רבי משה טייטלבוים מאוהעל": "R' Moshe Teitelbaum of Ujhely",
+      "רבי דוד שלמה אייבשיץ": "R' David Shlomo Eybeschutz",
+      "רבי חיים טירר מצ'רנוביץ": "R' Chaim Tirer of Chernowitz",
+      "רבי חיים מצ'רנוביץ": "R' Chaim Tirer of Chernowitz",
+      "רבי חיים טירר מטשרנוביץ": "R' Chaim Tirer of Chernowitz",
+      "רבי אברהם דב מאווריטש": "R' Avraham Dov of Avritsch",
+      "רבי אברהם דב מאבריטש": "R' Avraham Dov of Avritsch",
+      "רבי אהרן מקרלין": "R' Aharon of Karlin",
+      "רבי נפתלי צבי מרופשיץ": "R' Naftali Tzvi of Ropshitz",
+      "רבי חיים חייקל מאמדור": "R' Chaim Chaikel of Amdur",
+      "רבי משולם פייבוש מזברז'": "R' Meshulam Feibush of Zbarazh",
+      "רבי מאיר הלוי מאפטא": "R' Meir HaLevi of Apta",
+      "רבי זאב וולף מז'יטומיר": "R' Ze'ev Wolf of Zhitomir",
+      "רבי חיים הלברשטאם מצאנז": "R' Chaim Halberstam of Sanz",
+      "דברי חיים": "R' Chaim Halberstam of Sanz",
+      "רבי קלונימוס קלמן שפירא מפיאסצנא": "R' Kalonymus Kalman Shapira of Piaseczna",
+      "אריסטו (ספר המדות / אתיקה לניקומאכוס)": "Aristotle",
+      "אריסטו": "Aristotle",
+      "יוסיפון (דברי הימים לימי בית שני)": "Yosippon",
+      "נוסח התפילה והפיוטים": "Traditional Liturgy & Piyyut",
+      "רבי שלמה הלוי אלקבץ": "R' Shlomo HaLevi Alkabetz",
+      "תורת הסוד והזוהר": "Zohar & Kabbalistic Tradition"
+    },
+    "external_ref_prefixes": [
+      "External:",
+      "JewishBooks:",
+      "Otzaria:",
+      "Wikisource:",
+      "Dicta:",
+      "ChabadLibrary:",
+      "Daat:",
+      "BenYehuda:",
+      "OpenSiddur:",
+      "Tashma:",
+      "HebrewBooks:",
+      "Curated:"
+    ]
+  }
 }

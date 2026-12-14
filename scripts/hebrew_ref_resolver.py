@@ -44,7 +44,6 @@ if str(_SCRIPTS_DIR) not in sys.path:
 from hebrew_ref_data import *  # noqa: E402,F401,F403  (re-export every static table)
 from hebrew_ref_data import (  # noqa: E402
     EXTERNAL_REF_PREFIXES,
-    NON_CLASSICAL_BLACKLIST,
     CORPUS_META,
     EXACT_REF_OVERRIDES,
     BAVLI_TRACTATES_HE,
@@ -61,6 +60,7 @@ from smlib.hebrew_norm import int_to_hebrew_gematria as _smlib_int_to_hebrew_gem
 from smlib.io import open_sqlite  # noqa: E402
 from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue  # noqa: E402
 from smlib.work_matcher import norm_work_title, resolve_external_book_meta  # noqa: E402
+from smlib.works_registry import get_works_registry  # noqa: E402
 
 LOG = get_logger("hebrew_ref_resolver")
 ISSUE_STAGE = "hebrew_ref_resolver"
@@ -185,10 +185,7 @@ def is_non_classical_ref(sefaria_ref: str) -> bool:
     ext_prov, _ = strip_external_ref_prefix(sefaria_ref)
     if ext_prov is not None:
         return False
-    low = (sefaria_ref or "").strip().lower()
-    if not low:
-        return False
-    return any(tok in low for tok in NON_CLASSICAL_BLACKLIST)
+    return get_works_registry().is_non_classical_text(sefaria_ref)
 
 
 def int_to_hebrew_gematria(n: int) -> str:
@@ -882,30 +879,22 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
         except Exception:
             he_title = "מקור תורני"
 
-    cat_map = {
+    _sefaria_cat_aliases = {
         "tanakh": "tanach",
-        "tanach": "tanach",
         "talmud": "bavli",
-        "bavli": "bavli",
-        "yerushalmi": "yerushalmi",
         "mishnah": "mishnah_tosefta",
-        "mishnah_tosefta": "mishnah_tosefta",
         "midrash": "midrash_aggadah",
-        "midrash_aggadah": "midrash_aggadah",
-        "midrash_halacha": "midrash_halacha",
         "kabbalah": "zohar_kabbalah",
-        "zohar_kabbalah": "zohar_kabbalah",
-        "maharal": "maharal",
         "chasidut": "chassidus_acharonim",
         "chassidus": "chassidus_acharonim",
-        "chassidus_acharonim": "chassidus_acharonim",
-        "acharonim_chassidus": "chassidus_acharonim",
         "parshanut_aggadah": "rishonim",
         "lomdus_halacha": "rishonim",
-        "shem_mishmuel": "shem_mishmuel",
         "intra_shem_mishmuel": "shem_mishmuel",
     }
-    corp = cat_map.get((fallback_category or "").lower(), "rishonim")
+    fb_low = (fallback_category or "").lower()
+    corp_alias = _sefaria_cat_aliases.get(fb_low, fb_low)
+    norm_corp = get_works_registry().normalize_corpus_id(corp_alias)
+    corp = norm_corp if norm_corp in CORPUS_META else "rishonim"
     if sref.startswith("Shem MiShmuel"):
         corp = "shem_mishmuel"
     elif "Sifra DeTzniuta" in sref or "Sifra DiTzniuta" in sref:
@@ -919,7 +908,6 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
     else:
         try:
             from smlib.chronology import _UMBRELLA_WORK_IDS  # noqa: PLC0415
-            from smlib.works_registry import get_works_registry  # noqa: PLC0415
 
             reg_ent = get_works_registry().lookup_sefaria(sref, book_he=he_title)
             if reg_ent is not None and reg_ent.work_id not in _UMBRELLA_WORK_IDS:

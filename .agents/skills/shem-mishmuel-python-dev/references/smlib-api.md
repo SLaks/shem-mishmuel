@@ -78,24 +78,6 @@ Non-`assert` verification gates (enforced even under `python -O`):
 
 ---
 
-## `smlib/works_registry.py` (Canonical Work Metadata & Eligibility Registry)
-
-- `DEFAULT_REGISTRY_PATH`: `local_db/works_registry.json` (`10` streams, `11` courts, `51` canonical works).
-- `WorkEntry`: immutable dataclass (`work_id`, `sefer_he`, `author_he`, `intellectual_stream`, `court_id`, `category`, `author_death_year`, `published_year`, `license_class`, `reliability`, `register`, `sefaria_prefixes`, `provider_bindings`, `external_work_he_aliases`, `min_words_embed`, `is_circular()`, `is_post_1926_or_copyrighted(cutoff_year=1926)`).
-- `WorksRegistry`: indexed by Sefaria prefix (first-char bucketed O(1) lookup with `_book_he_cache`), Hebrew work aliases, and external provider bindings (`repo_path` + work title):
-  - `lookup_sefaria(ref_key, book_he="") -> WorkEntry | None`
-  - `lookup_external(provider, ref_key, work_he="", repo_path="") -> WorkEntry | None`
-  - `lookup_any(source_table, ref_key, work_he="", repo_path="") -> WorkEntry | None`
-  - `get_court_id(source_table, ref_key, work_he="", repo_path="") -> str | None`
-  - `get_register(source_table, ref_key, work_he="", category="", repo_path="") -> str`
-  - `get_reliability(source_table, ref_key, work_he="", repo_path="") -> str`
-  - `is_post_1926_or_copyrighted(ref_key, work_he="", *, source_table="segments", repo_path="", cutoff_year=1926) -> bool`
-  - `is_circular(ref_key, work_he="", *, source_table="segments", repo_path="") -> bool`
-  - `iter_otzaria_targets() -> list[tuple[WorkEntry, str]]`
-- `get_works_registry(path=None) -> WorksRegistry`: process-wide cached accessor (avoids repeated `Path.resolve()` calls in hot loops); reset via `clear_works_registry_cache()`.
-
----
-
 ## `smlib/audits_store.py` (Section-Sharded Audit Reader & Writer)
 
 - `audit_section_for_record(audit, known_sections=None) -> str`: maps maamar audits (`aud-cit-*`, `aud-cit-cue-*`, `aud-cit-iv-*`, `aud-cit-vag-*`, `aud-par-*`, `aud-sref-*`) to owning `section_id`, and routes `theme_cluster`, `topic_locus`, and canary records to `"global"`.
@@ -216,3 +198,12 @@ Stop-the-Line red-flag clustering, thread-safe loop circuit breakers, and pause 
 - `ACTION_REGISTRY` / `execute_citation_action(doc, cit, *, flag, ctx=None, sqlite_cur=None, store=None, journal_path=None, registry_path=None, run_id="action_exec")`: self-tuning Tier D (span closure, self-citation drop), Tier R (named-work re-retrieval), and Tier B (canary-gated blind packet) flag executor with precision auto-degradation.
 - `build_blind_action_packet(doc, cit, candidates, *, canary_decoys=None, seed=0)`: builds stateless `blind-mashgiach` packet hiding current pick and flag.
 - `rollback_citation_action(journal_path, action_id, doc)`: restores `cit` from its `citation_actions.jsonl` `before_snapshot`.
+
+---
+
+## `smlib/works_registry.py` (Canonical Works, Authors, Corpora, Streams & Providers SSOT)
+
+- Level-2 loader & projection API over v2.0.0 `local_db/works_registry.json` (`311` works, `151` authors, `14` providers, `11` corpora, `10` streams, `11` courts): `CorpusMeta`, `ProviderMeta`, `AuthorEntry`, `HomonymGuards`, `WorkEntry` (incl. `is_circular()`, `is_post_1926_or_copyrighted(cutoff_year=1926)`), `WorksRegistry`, `load_works_registry(path=None)`, `get_works_registry(path=None)`, `clear_works_registry_cache()`, `COURT_LABELS_HE`, `COURT_LABELS_EN`.
+- Normalized taxonomy projections: `normalize_corpus_id`, `normalize_citation_category`, `get_corpus_meta`, `get_stream_labels_he`, `get_stream_labels_en`, `get_bucket_for_stream`, `get_court_labels_he`, `get_court_labels_en`, `get_book_order_meta`, `get_canonical_book_order`, `get_external_he_book_meta`, `get_stream_prefix_rules`, `get_chassidic_maharal_catalog`, `get_book_meta`, `get_chronology_prefix_overrides`, `get_known_work_metadata`, `get_authority_cue_seeds`, `get_work_acronym_set`, `get_halachic_work_ids`, `get_multi_volume_work_keys`, `iter_otzaria_targets`, `get_court_id`, `get_register`, `get_reliability`, `is_circular`, `is_post_1926_or_copyrighted`, `is_active_classical_work`.
+- Provider, blacklist & homonym guards: `get_external_ref_prefixes`, `get_valid_providers`, `get_provider_precedence`, `get_provider_resolution_ranks`, `get_provider_prefix_map`, `is_external_ref`, `strip_external_ref_prefix`, `extract_provider_from_ref`, `normalize_provider_id`, `get_non_classical_blacklist`, `is_non_classical_text`, `get_generic_author_placeholders`, `check_external_homonym_guard`, `is_oral_family_work`.
+- Reference lookups & web sync CLI: `lookup_sefaria` (preserving trailing spaces on prefixes like `"Rashi on "`, with separator-boundary guards and non-umbrella priority), `lookup_external(provider, ref_key, work_he="", repo_path="")`, `lookup_any`, `export_web_taxonomy`, `export_web_sefer_aliases`, `sync_web_lexicon` (`python -m smlib.works_registry --sync-web` / `--check-web`).

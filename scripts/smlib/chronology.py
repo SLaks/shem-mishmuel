@@ -68,171 +68,8 @@ _UMBRELLA_WORK_IDS = frozenset({"parshanut_aggadah_works", "lomdus_halacha_works
 # Exact ref prefixes whose Sefaria SQLite `category` mislabels post-1500 works under
 # `rishonim`, `mishnah_tosefta`, or `midrash_aggadah`, plus major Rishonim on Mishnah/Talmud
 # when SQLite groups them under `mishnah_tosefta`.
-_PREFIX_TIER_OVERRIDES: tuple[tuple[str, int, int], ...] = (
-    # Late Acharonim / Chassidus (Tier 6)
-    ("Arukh HaShulchan", TIER_LATE_ACHARONIM, 1908),
-    ("Ohr Sameach", TIER_LATE_ACHARONIM, 1926),
-    ("Meshech Chokhmah", TIER_LATE_ACHARONIM, 1926),
-    ("Meshekh Chokhma", TIER_LATE_ACHARONIM, 1926),
-    ("Keli Chemdah", TIER_LATE_ACHARONIM, 1926),
-    ("Midrash Pinchas", TIER_LATE_ACHARONIM, 1796),
-    ("Ben Yehoyada", TIER_LATE_ACHARONIM, 1909),
-    ("Ben Ish Hai", TIER_LATE_ACHARONIM, 1909),
-    ("Rashash", TIER_LATE_ACHARONIM, 1872),
-    ("Haggahot Ya'avetz", TIER_LATE_ACHARONIM, 1776),
-    ("Haamek Davar", TIER_LATE_ACHARONIM, 1893),
-    ("Ha'amek Davar", TIER_LATE_ACHARONIM, 1893),
-    ("Malbim", TIER_LATE_ACHARONIM, 1879),
-    ("Nefesh HaChayim", TIER_LATE_ACHARONIM, 1821),
-    ("Torah Temimah", TIER_LATE_ACHARONIM, 1941),
-    ("Aderet Eliyahu", TIER_LATE_ACHARONIM, 1797),
-    ("Beit HaLevi", TIER_LATE_ACHARONIM, 1892),
-    ("Sha'agat Aryeh", TIER_LATE_ACHARONIM, 1785),
-    ("Chatam Sofer", TIER_LATE_ACHARONIM, 1839),
-    ("Ketav Sofer", TIER_LATE_ACHARONIM, 1871),
-    ("Peri Megadim", TIER_LATE_ACHARONIM, 1792),
-    ("HaKtav VeHaKabalah", TIER_LATE_ACHARONIM, 1865),
-    ("Reshimot Shiurim", TIER_MODERN_OR_SELF, 1993),
-    ("Mishnat Eretz Yisrael", TIER_MODERN_OR_SELF, 2005),
-    ("Tosefta Kifshutah", TIER_MODERN_OR_SELF, 1983),
-    # Early Acharonim (Tier 5)
-    ("Shulchan Arukh", TIER_EARLY_ACHARONIM, 1575),
-    ("Shulchan Aruch", TIER_EARLY_ACHARONIM, 1575),
-    ("Beit Yosef", TIER_EARLY_ACHARONIM, 1575),
-    ("Turei Zahav", TIER_EARLY_ACHARONIM, 1667),
-    ("Siftei Kohen", TIER_EARLY_ACHARONIM, 1662),
-    ("Magen Avraham", TIER_EARLY_ACHARONIM, 1682),
-    ("Bach", TIER_EARLY_ACHARONIM, 1640),
-    ("Bayit Chadash", TIER_EARLY_ACHARONIM, 1640),
-    ("Derishah", TIER_EARLY_ACHARONIM, 1614),
-    ("Alshich", TIER_EARLY_ACHARONIM, 1593),
-    ("Alshekh", TIER_EARLY_ACHARONIM, 1593),
-    ("Torat Moshe", TIER_EARLY_ACHARONIM, 1593),
-    ("Kli Yakar", TIER_EARLY_ACHARONIM, 1619),
-    ("Or HaChaim", TIER_EARLY_ACHARONIM, 1743),
-    ("Ohr HaChaim", TIER_EARLY_ACHARONIM, 1743),
-    ("Siftei Chakhamim", TIER_EARLY_ACHARONIM, 1718),
-    ("Metzudat David", TIER_EARLY_ACHARONIM, 1769),
-    ("Metzudat Zion", TIER_EARLY_ACHARONIM, 1769),
-    ("Metzudat Tzion", TIER_EARLY_ACHARONIM, 1769),
-    ("Maharsha", TIER_EARLY_ACHARONIM, 1631),
-    ("Chiddushei Halachot", TIER_EARLY_ACHARONIM, 1631),
-    ("Chiddushei Halakhot", TIER_EARLY_ACHARONIM, 1631),
-    ("Chidushei Halachot", TIER_EARLY_ACHARONIM, 1631),
-    ("Chiddushei Aggadot", TIER_EARLY_ACHARONIM, 1631),
-    ("Chidushei Aggadot", TIER_EARLY_ACHARONIM, 1631),
-    ("Mizrachi", TIER_EARLY_ACHARONIM, 1526),
-    ("Ein Yaakov", TIER_EARLY_ACHARONIM, 1516),
-    ("Iyun Yaakov", TIER_EARLY_ACHARONIM, 1733),
-    ("Etz Yosef", TIER_LATE_ACHARONIM, 1867),
-    ("Anaf Yosef", TIER_LATE_ACHARONIM, 1867),
-    ("Matnot Kehunah", TIER_EARLY_ACHARONIM, 1600),
-    ("Mesillat Yesharim", TIER_EARLY_ACHARONIM, 1746),
-    ("Derekh Hashem", TIER_EARLY_ACHARONIM, 1746),
-    ("Da'at Tevunot", TIER_EARLY_ACHARONIM, 1746),
-    ("Pnei Yehoshua", TIER_EARLY_ACHARONIM, 1756),
-    ("Pri Etz Chaim", TIER_EARLY_ACHARONIM, 1620),
-    ("Etz Chaim", TIER_EARLY_ACHARONIM, 1620),
-    ("Sha'ar ", TIER_EARLY_ACHARONIM, 1620),
-    ("Shaar ", TIER_EARLY_ACHARONIM, 1620),
-    ("Sefer HaLikkutim", TIER_EARLY_ACHARONIM, 1620),
-    ("Pardes Rimmonim", TIER_EARLY_ACHARONIM, 1570),
-    ("Pardes Rimonim", TIER_EARLY_ACHARONIM, 1570),
-    ("Tomer Devorah", TIER_EARLY_ACHARONIM, 1570),
-    ("Reshit Chokhmah", TIER_EARLY_ACHARONIM, 1587),
-    ("Reishit Chokhmah", TIER_EARLY_ACHARONIM, 1587),
-    ("Megalleh Amukkot", TIER_EARLY_ACHARONIM, 1633),
-    ("Megaleh Amukot", TIER_EARLY_ACHARONIM, 1633),
-    ("Taalumot Chokhmah", TIER_EARLY_ACHARONIM, 1630),
-    ("Ta'alumot Chokhmah", TIER_EARLY_ACHARONIM, 1630),
-    ("Chomat Anakh", TIER_LATE_ACHARONIM, 1806),
-    ("Har HaMoriyah", TIER_LATE_ACHARONIM, 1850),
-    ("Yekhahen Pe'er", TIER_LATE_ACHARONIM, 1850),
-    ("Ohr HaChammah", TIER_EARLY_ACHARONIM, 1643),
-    ("Or HaChamah", TIER_EARLY_ACHARONIM, 1643),
-    ("Mikdash Melech", TIER_LATE_ACHARONIM, 1755),
-    ("Matok MiDvash", TIER_MODERN_OR_SELF, 1995),
-    ("Nitzotzei Zohar", TIER_LATE_ACHARONIM, 1806),
-    ("Yefe Toar", TIER_EARLY_ACHARONIM, 1597),
-    ("Maharzu", TIER_LATE_ACHARONIM, 1850),
-    ("Avraham Yagel", TIER_EARLY_ACHARONIM, 1623),
-    ("Peri Tzadik", TIER_LATE_ACHARONIM, 1900),
-    ("Sefat Emet", TIER_LATE_ACHARONIM, 1905),
-    ("Tzidkath HaTzadik", TIER_LATE_ACHARONIM, 1900),
-    ("Tzidkat HaTzadik", TIER_LATE_ACHARONIM, 1900),
-    ("Hegyonot El Ami", TIER_MODERN_OR_SELF, 1980),
-    ("Hegyonot El Ammi", TIER_MODERN_OR_SELF, 1980),
-    # Classical Rishonim (Tier 4)
-    ("Rashi on ", TIER_RISHONIM, 1105),
-    ("Tosafot on ", TIER_RISHONIM, 1300),
-    ("Piskei Tosafot", TIER_RISHONIM, 1320),
-    ("Ramban on ", TIER_RISHONIM, 1270),
-    ("Chiddushei HaRamban", TIER_RISHONIM, 1270),
-    ("Hasagot HaRamban", TIER_RISHONIM, 1270),
-    ("Rashbam on ", TIER_RISHONIM, 1158),
-    ("Ibn Ezra on ", TIER_RISHONIM, 1167),
-    ("Radak on ", TIER_RISHONIM, 1235),
-    ("Sforno on ", TIER_RISHONIM, 1550),
-    ("Rabbeinu Bahya", TIER_RISHONIM, 1340),
-    ("Ba'al HaTurim", TIER_RISHONIM, 1343),
-    ("Baal HaTurim", TIER_RISHONIM, 1343),
-    ("Daat Zekenim", TIER_RISHONIM, 1300),
-    ("Chizkuni", TIER_RISHONIM, 1290),
-    ("Bekhor Shor", TIER_RISHONIM, 1190),
-    ("Mishneh Torah", TIER_RISHONIM, 1204),
-    ("Guide for the Perplexed", TIER_RISHONIM, 1204),
-    ("Rambam on Mishnah", TIER_RISHONIM, 1204),
-    ("Hasagot HaRa'avad", TIER_RISHONIM, 1198),
-    ("Tur,", TIER_RISHONIM, 1343),
-    ("Sefer HaChinukh", TIER_RISHONIM, 1300),
-    ("Sefer Mitzvot Gadol", TIER_RISHONIM, 1260),
-    ("Sefer HaIttur", TIER_RISHONIM, 1190),
-    ("Kuzari", TIER_RISHONIM, 1141),
-    ("Duties of the Heart", TIER_RISHONIM, 1080),
-    ("Chovot HaLevavot", TIER_RISHONIM, 1080),
-    ("Sefer HaIkkarim", TIER_RISHONIM, 1444),
-    ("Akeidat Yitzchak", TIER_RISHONIM, 1494),
-    ("Ran on ", TIER_RISHONIM, 1376),
-    ("Derashot HaRan", TIER_RISHONIM, 1376),
-    ("Chiddushei HaRan", TIER_RISHONIM, 1376),
-    ("Chiddushei HaRashba", TIER_RISHONIM, 1310),
-    ("Rashba on ", TIER_RISHONIM, 1310),
-    ("Teshuvot HaRashba", TIER_RISHONIM, 1310),
-    ("Ritva on ", TIER_RISHONIM, 1320),
-    ("Chiddushei HaRitva", TIER_RISHONIM, 1320),
-    ("Meiri on ", TIER_RISHONIM, 1315),
-    ("Rabbeinu Gershom", TIER_RISHONIM, 1028),
-    ("Yad Ramah", TIER_RISHONIM, 1244),
-    ("Menorat HaMaor", TIER_RISHONIM, 1380),
-    ("Abudarham", TIER_RISHONIM, 1340),
-    ("Milchemet Hashem", TIER_RISHONIM, 1344),
-    ("Milchamot Hashem", TIER_RISHONIM, 1344),
-    ("Ralbag", TIER_RISHONIM, 1344),
-    ("Recanati on ", TIER_RISHONIM, 1310),
-    ("Tzror HaMor", TIER_RISHONIM, 1508),
-    ("Abarbanel", TIER_RISHONIM, 1508),
-    ("Sha'arei Orah", TIER_RISHONIM, 1305),
-    ("Shaarei Orah", TIER_RISHONIM, 1305),
-    ("Siddur ", TIER_RISHONIM, 1200),
-    ("Machzor Vitry", TIER_RISHONIM, 1105),
-    ("Pesach Haggadah", TIER_RISHONIM, 1000),
-    ("Machzor ", TIER_RISHONIM, 1200),
-    ("Ma'oz Tzur", TIER_RISHONIM, 1250),
-    ("Maoz Tzur", TIER_RISHONIM, 1250),
-    # Geonim / Early Midrashic Compilations (Tier 3)
-    ("Halakhot Gedolot", TIER_GEONIM_ZOHAR, 825),
-    ("Pirkei DeRabbi Eliezer", TIER_GEONIM_ZOHAR, 800),
-    ("Zohar Chadash", TIER_GEONIM_ZOHAR, 1290),
-    ("Tikkunei Zohar", TIER_GEONIM_ZOHAR, 1300),
-    ("Zohar", TIER_GEONIM_ZOHAR, 1290),
-    ("Sefer Yetzirah", TIER_GEONIM_ZOHAR, 600),
-    # Targum / Chazal (Tier 2)
-    ("Onkelos ", TIER_CHAZAL, 300),
-    ("Targum ", TIER_CHAZAL, 450),
-    ("Mishnah ", TIER_CHAZAL, 220),
-    ("Tosefta ", TIER_CHAZAL, 250),
-    ("Pirkei Avot", TIER_CHAZAL, 220),
-    ("Avot DeRabbi Natan", TIER_CHAZAL, 300),
+_PREFIX_TIER_OVERRIDES: tuple[tuple[str, int, int | None], ...] = tuple(
+    get_works_registry().get_chronology_prefix_overrides()
 )
 
 
@@ -267,18 +104,19 @@ def classify_witness_chronology(sefaria_ref: str, sql_category: str = "") -> tup
 
     if sref.startswith("Shem MiShmuel") or low_sql == "shem_mishmuel":
         return TIER_MODERN_OR_SELF, 1926
-    if sref and hrr.is_non_classical_ref(sref):
-        return TIER_MODERN_OR_SELF, 1980
 
-    # 1. Exact ref-prefix table (overrides mislabeled SQLite buckets such as `mishnah_tosefta` or `rishonim`)
+    # 1. Exact ref-prefix table (overrides mislabeled SQLite buckets and preserves exact death years)
     for pref, tier, yr in _PREFIX_TIER_OVERRIDES:
         if sref.startswith(pref):
             return tier, yr
 
+    if sref and hrr.is_non_classical_ref(sref):
+        return TIER_MODERN_OR_SELF, 1980
+
     # 2. WorksRegistry exact single-work chronology
     reg = get_works_registry()
     w_ent = reg.lookup_sefaria(sref)
-    if w_ent is not None and w_ent.work_id not in _UMBRELLA_WORK_IDS:
+    if w_ent is not None and not w_ent.is_umbrella and w_ent.work_id not in _UMBRELLA_WORK_IDS:
         years = [y for y in (w_ent.author_death_year, w_ent.published_year) if y is not None]
         if years:
             yr = min(years)

@@ -2023,13 +2023,14 @@ def slice_text_around_fast_chunk(raw_text: str, chunk_idx: int, *, max_chars: in
 
 def _collect_unresolved_prefixes(unresolved_path: Path | None) -> list[str]:
     prefixes = list(_CITATION_FAST_SEFARIA_PREFIXES)
+    reg_fast = get_works_registry()
     p = unresolved_path or UNRESOLVED_PATH
     if p.exists():
         try:
             doc = json.loads(p.read_text(encoding="utf-8"))
             for ent in doc.get("entries", []):
                 for rr in ent.get("requested_refs", []):
-                    if not rr or rr.startswith("External:") or not re.search(r"[A-Za-z]", rr):
+                    if not rr or reg_fast.is_external_ref(rr) or not re.search(r"[A-Za-z]", rr):
                         continue
                     base = re.sub(r"[\s,:]+\d.*$", "", rr).strip()
                     if base and f"{base}%" not in prefixes and not base.startswith("Shem MiShmuel"):
@@ -2056,13 +2057,14 @@ def _select_citation_fast_tasks(
     }
     if tier == "unresolved":
         prefixes = list(_CITATION_FAST_SEFARIA_PREFIXES)
+        reg_fast = get_works_registry()
         p = unresolved_path or UNRESOLVED_PATH
         if p.exists():
             try:
                 doc = json.loads(p.read_text(encoding="utf-8"))
                 for ent in doc.get("entries", []):
                     for rr in ent.get("requested_refs", []):
-                        if not rr or rr.startswith("External:") or not re.search(r"[A-Za-z]", rr):
+                        if not rr or reg_fast.is_external_ref(rr) or not re.search(r"[A-Za-z]", rr):
                             continue
                         if rr.startswith(("Likkutei Torah", "Shem MiShmuel")):
                             continue

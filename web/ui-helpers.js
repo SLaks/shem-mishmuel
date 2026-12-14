@@ -3,20 +3,9 @@
  * (`tests/js/ui-helpers.test.ts`).
  */
 
-export const EXTERNAL_REF_PREFIXES = [
-  "External:",
-  "Wikisource:",
-  "JewishBooks:",
-  "Dicta:",
-  "Otzaria:",
-  "HebrewBooks:",
-  "ChabadLibrary:",
-  "Daat:",
-  "BenYehuda:",
-  "OpenSiddur:",
-  "Tashma:",
-  "Curated:",
-];
+import lexicon from "./matching-lexicon.json" with { type: "json" };
+
+export const EXTERNAL_REF_PREFIXES = lexicon.taxonomy.external_ref_prefixes;
 
 export const HEB_NIGHT_MAP = {
   "א": 1, "ב": 2, "ג": 3, "ד": 4, "ה": 5, "ו": 6, "ז": 7, "ח": 8,

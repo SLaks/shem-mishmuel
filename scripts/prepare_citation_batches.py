@@ -32,6 +32,7 @@ import citation_zone_matcher as czm  # noqa: E402
 from smlib.batching import pack_batches  # noqa: E402
 from smlib.blind import gate  # noqa: E402
 from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.works_registry import get_works_registry  # noqa: E402
 
 SHARDS_DIR = ROOT / "data" / "maamarim"
 TOC_PATH = ROOT / "data" / "toc.json"
@@ -267,24 +268,15 @@ def main() -> int:
                         continue
 
                     sref = c["sefaria_ref"]
+                    is_ext_sref = get_works_registry().is_external_ref(sref)
                     tgt_txt = db_texts.get(sref, c.get("canonical_excerpt_he", ""))
-                    ov = (
-                        czm.asymmetric_word_overlap(anc["exact_text"], tgt_txt)
-                        if not sref.startswith("External:")
-                        else 1.0
-                    )
+                    ov = czm.asymmetric_word_overlap(anc["exact_text"], tgt_txt) if not is_ext_sref else 1.0
                     # Find overlapping zones
                     z_hits = [z for z in zones if z["end_w"] >= w0 and z["start_w"] <= w1]
-                    z_ok = (
-                        any(czm.compatible_zone_for_ref(z, sref, ov) for z in z_hits)
-                        if not sref.startswith("External:")
-                        else True
-                    )
+                    z_ok = any(czm.compatible_zone_for_ref(z, sref, ov) for z in z_hits) if not is_ext_sref else True
                     trunc = is_truncated_trailing(anc["exact_text"])
 
-                    if not z_ok or (
-                        not sref.startswith("External:") and ov < 0.35 and c.get("citation_mode") == "direct_quote"
-                    ):
+                    if not z_ok or (not is_ext_sref and ov < 0.35 and c.get("citation_mode") == "direct_quote"):
                         tag = "suspect_crosswired"
                         stats["existing_suspect"] += 1
                     elif trunc:

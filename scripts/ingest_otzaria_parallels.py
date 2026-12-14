@@ -217,14 +217,14 @@ def index_gap_works() -> dict[str, int]:
                     skipped_homonyms += 1
                     continue
                 # Reject known unverified Otzaria homonym downloads when repo_path isn't bound
-                if not rpath and any(h in title for h in ("יהודה הלוי", "סידור תורת אמת", "גן הבשמים")):
+                if not rpath and any(h in title for h in reg.homonym_guards.reject_external_substrings):
                     skipped_homonyms += 1
                     continue
 
                 clean_title = re.sub(r"[A-Za-z_\-]+", " ", title).strip() or title
                 work_he = w_ent.sefer_he if w_ent else clean_title
                 author_he = w_ent.author_he if (w_ent and w_ent.author_he) else clean_title
-                cat = w_ent.category if w_ent else "acharonim_chassidus"
+                cat = reg.normalize_citation_category(w_ent.category if w_ent else "acharonim_chassidus")
                 url = str(doc.get("url") or "https://github.com/Otzaria/otzaria-library")
 
                 chunks = esr._chunk_external_text(txt)
@@ -275,7 +275,7 @@ def index_gap_works() -> dict[str, int]:
                 clean_title = re.sub(r"[A-Za-z_\-]+", " ", title).strip() or title
                 work_he = w_ent.sefer_he if w_ent else clean_title
                 author_he = w_ent.author_he if (w_ent and w_ent.author_he) else clean_title
-                cat = w_ent.category if w_ent else "acharonim_chassidus"
+                cat = reg.normalize_citation_category(w_ent.category if w_ent else "acharonim_chassidus")
                 url = str(doc.get("url") or def_url)
                 chunks = esr._chunk_external_text(txt)
                 for idx, ch in enumerate(chunks, 1):

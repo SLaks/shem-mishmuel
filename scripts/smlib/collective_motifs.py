@@ -82,22 +82,7 @@ DEFAULT_SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
 LOG = get_logger("smlib.collective_motifs")
 
-PROVIDER_PRECEDENCE: dict[str, int] = {
-    "sefaria": 0,
-    "jewishbooks": 1,
-    "otzaria": 2,
-    "wikisource_he": 3,
-    "dicta_library": 4,
-    "alhatorah": 5,
-    "chabadlibrary": 6,
-    "daat": 7,
-    "benyehuda": 8,
-    "opensiddur": 9,
-    "tashma": 10,
-    "hebrewbooks": 11,
-    "curated_print": 12,
-    "unavailable": 99,
-}
+PROVIDER_PRECEDENCE: dict[str, int] = get_works_registry().get_provider_precedence()
 
 VALID_RELATIONS: frozenset[str] = frozenset({"originator", "independent", "echoes_earlier", "same_lineage"})
 
@@ -478,7 +463,7 @@ def normalize_base_locus(sefaria_ref: str) -> str:
     sref = (sefaria_ref or "").strip()
     if not sref:
         return ""
-    if sref.startswith(("External:", "Otzaria:", "JewishBooks:", "Wikisource:", "Dicta:")):
+    if get_works_registry().is_external_ref(sref):
         return ""
     # Talmud daf: "Shabbat 21b:10" -> "Shabbat 21b"
     m_daf = re.match(r"^([A-Za-z'\s]+?\s+\d+[ab])(?::\d+(?:-\d+)?)?$", sref)
@@ -508,7 +493,7 @@ def extract_base_locus_ref(
         if cid.startswith("cit-vag-") or cit.get("attribution_note_he"):
             continue
         sref = str(cit.get("sefaria_ref") or "").strip()
-        if not sref or sref.startswith("External:"):
+        if not sref or get_works_registry().is_external_ref(sref):
             continue
         anc = cit.get("source_anchor") or {}
         cs = int(anc.get("char_start") or 0)
@@ -752,11 +737,7 @@ def is_eligible_classical_witness(
     if not sref or sref.startswith("Shem MiShmuel") or "שם משמואל" in (work_he or ""):
         return False, 1926
     reg = get_works_registry()
-    src_tbl = (
-        "external_segments"
-        if sref.startswith(("External:", "Otzaria:", "JewishBooks:", "Wikisource:", "Dicta:"))
-        else "segments"
-    )
+    src_tbl = "external_segments" if reg.is_external_ref(sref) else "segments"
     if reg.is_post_1926_or_copyrighted(sref, work_he, source_table=src_tbl, cutoff_year=cutoff_year):
         return False, None
     tier, era_yr = classify_witness_chronology(sref, category)
@@ -1080,19 +1061,7 @@ def _lookup_sqlite_excerpt(cur: sqlite3.Cursor | None, ref_str: str) -> tuple[st
     """Return `(he_text, work_he, era_year, stream)` from SQLite for a Sefaria or external ref."""
     if cur is None or not ref_str:
         return "", "", None, ""
-    if ref_str.startswith(
-        (
-            "Otzaria:",
-            "JewishBooks:",
-            "Wikisource:",
-            "Dicta:",
-            "ChabadLibrary:",
-            "Daat:",
-            "BenYehuda:",
-            "OpenSiddur:",
-            "Tashma:",
-        )
-    ):
+    if get_works_registry().is_external_ref(ref_str):
         row = cur.execute(
             "SELECT he_text, work_he, category FROM external_segments WHERE ext_ref = ?",
             (ref_str,),

@@ -54,6 +54,7 @@ from smlib.hebrew_norm import (  # noqa: E402
 from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.obligation_ledger import fold_construct_he, strip_trailing_locator  # noqa: E402
+from smlib.works_registry import get_works_registry  # noqa: E402
 
 log = get_logger("authority_cue_scanner")
 
@@ -74,283 +75,35 @@ MEMORY_PATH = LOCAL_DB / "citation_memory_cache.json"
 MAX_BATCH_BYTES = 41_500
 _PROCLITICS = set("מבלכהושד")
 
-_SEED_AUTHORITIES: list[dict[str, Any]] = [
-    {
-        "authority_id": "maharal",
-        "category": "maharal",
-        "aliases_he": [
-            'מהר"ל',
-            "מהרל",
-            "גור אריה",
-            "נר מצוה",
-            "נצח ישראל",
-            "תפארת ישראל",
-            "גבורות ה'",
-            "באר הגולה",
-        ],
-        "sefaria_book_prefixes": [
-            "Ner Mitzvah%",
-            "Netzach Yisrael%",
-            "Gevurot Hashem%",
-            "Tiferet Yisrael%",
-            "Chidushei Agadot%",
-            "Chiddushei Agadot%",
-            "Chiddushei Aggadot%",
-            "Chidushei Aggadot%",
-            "Gur Aryeh%",
-            "Be'er HaGolah, %",
-            "Derech Chaim%",
-            "Or Chadash%",
-            "Netivot Olam%",
-        ],
-        "status": "active",
-    },
-    {
-        "authority_id": "kuzari",
-        "category": "rishonim",
-        "aliases_he": ["כוזרי"],
-        "sefaria_book_prefixes": ["Kuzari%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "tikkunei_zohar",
-        "category": "zohar_kabbalah",
-        "aliases_he": ['תקה"ז', 'ת"ז', "תיקוני זוהר", "תיקונים"],
-        "sefaria_book_prefixes": ["Tikkunei Zohar%", "Zohar%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "zohar",
-        "category": "zohar_kabbalah",
-        "aliases_he": ['זוה"ק', 'זה"ק', "זוהר"],
-        "sefaria_book_prefixes": ["Zohar%", "Zohar Chadash%", "Tikkunei Zohar%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "ari",
-        "category": "zohar_kabbalah",
-        "aliases_he": [
-            'אריז"ל',
-            'אר"י',
-            'כתבי האר"י',
-            'כתבי האריז"ל',
-            "שער הכוונות",
-            "שער הפסוקים",
-            'פע"ח',
-            "פרי עץ חיים",
-            "עץ חיים",
-        ],
-        "sefaria_book_prefixes": ["Sha'ar %", "Pri Etz Chaim%", "Etz Chaim%", "Sefer HaLikkutim%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "midrash",
-        "category": "midrash_aggadah",
-        "aliases_he": [
-            "מדרש",
-            'מד"ר',
-            'מ"ר',
-            'מדר"ר',
-            'ב"ר',
-            'שמו"ר',
-            'ויק"ר',
-            'במדב"ר',
-            'דב"ר',
-            "תנחומא",
-            "פסיקתא",
-            "ילקוט",
-            'ילק"ש',
-            'שוח"ט',
-            'פרדר"א',
-        ],
-        "sefaria_book_prefixes": [
-            "Bereshit Rabbah%",
-            "Shemot Rabbah%",
-            "Vayikra Rabbah%",
-            "Bamidbar Rabbah%",
-            "Devarim Rabbah%",
-            "Midrash Tanchuma%",
-            "Pesikta%",
-            "Pirkei DeRabbi Eliezer%",
-            "Yalkut Shimoni%",
-            "Midrash Tehillim%",
-            "Eichah Rabbah%",
-            "Esther Rabbah%",
-            "Shir HaShirim Rabbah%",
-            "Kohelet Rabbah%",
-            "Ruth Rabbah%",
-        ],
-        "status": "active",
-    },
-    {
-        "authority_id": "rashi",
-        "category": "rishonim",
-        "aliases_he": ['רש"י', 'פירש"י', 'פרש"י'],
-        "sefaria_book_prefixes": ["Rashi on %"],
-        "status": "active",
-    },
-    {
-        "authority_id": "ramban",
-        "category": "rishonim",
-        "aliases_he": ['רמב"ן'],
-        "sefaria_book_prefixes": ["Ramban on %"],
-        "status": "active",
-    },
-    {
-        "authority_id": "rambam",
-        "category": "rishonim",
-        "aliases_he": ['רמב"ם'],
-        "sefaria_book_prefixes": ["Mishneh Torah,%", "Guide for the Perplexed%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "bavli",
-        "category": "bavli",
-        "aliases_he": ['ש"ס', "גמרא", "גמ'"],
-        "sefaria_book_prefixes": list(f"{t} %" for t in hrr.BAVLI_TRACTATES_HE.keys()),
-        "status": "active",
-    },
-    {
-        "authority_id": "yerushalmi",
-        "category": "yerushalmi",
-        "aliases_he": ["ירושלמי"],
-        "sefaria_book_prefixes": ["Jerusalem Talmud %"],
-        "status": "active",
-    },
-    {
-        "authority_id": "alshich",
-        "category": "acharonim_chassidus",
-        "aliases_he": ["אלשיך"],
-        "sefaria_book_prefixes": ["Alshich%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "ohr_hachaim",
-        "category": "acharonim_chassidus",
-        "aliases_he": ['אוה"ח', "אור החיים"],
-        "sefaria_book_prefixes": ["Ohr HaChaim%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "kli_yakar",
-        "category": "acharonim_chassidus",
-        "aliases_he": ["כלי יקר"],
-        "sefaria_book_prefixes": ["Kli Yakar%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "sefer_yetzirah",
-        "category": "zohar_kabbalah",
-        "aliases_he": ["ספר יצירה", 'ס"י'],
-        "sefaria_book_prefixes": ["Sefer Yetzirah%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "tosafot",
-        "category": "rishonim",
-        "aliases_he": ["תוס'", "תוספות"],
-        "sefaria_book_prefixes": ["Tosafot on %"],
-        "status": "active",
-    },
-    {
-        "authority_id": "ritva",
-        "category": "rishonim",
-        "aliases_he": ['ריטב"א'],
-        "sefaria_book_prefixes": ["Ritva on %", "Chiddushei HaRitva%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "ran",
-        "category": "rishonim",
-        "aliases_he": ['ר"ן'],
-        "sefaria_book_prefixes": ["Ran on %", "Derashot HaRan%", "Chiddushei HaRan%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "rashba",
-        "category": "rishonim",
-        "aliases_he": ['רשב"א'],
-        "sefaria_book_prefixes": ["Rashba on %", "Chiddushei HaRashba%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "maharsha",
-        "category": "acharonim_chassidus",
-        "aliases_he": ['מהרש"א'],
-        "sefaria_book_prefixes": ["Chiddushei Aggadot%", "Chidushei Aggadot%", "Maharsha%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "radak",
-        "category": "rishonim",
-        "aliases_he": ['רד"ק'],
-        "sefaria_book_prefixes": ["Radak on %"],
-        "status": "active",
-    },
-    {
-        "authority_id": "ibn_ezra",
-        "category": "rishonim",
-        "aliases_he": ["אבן עזרא", 'ראב"ע'],
-        "sefaria_book_prefixes": ["Ibn Ezra on %"],
-        "status": "active",
-    },
-    {
-        "authority_id": "targum",
-        "category": "midrash_aggadah",
-        "aliases_he": ["תרגום", "תרגום אונקלוס", "תרגום יונתן"],
-        "sefaria_book_prefixes": ["Onkelos%", "Targum Jonathan%", "Targum%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "zohar_chadash",
-        "category": "zohar_kabbalah",
-        "aliases_he": ["זוהר חדש", 'זוה"ח'],
-        "sefaria_book_prefixes": ["Zohar Chadash%", "Zohar%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "shelah",
-        "category": "acharonim_chassidus",
-        "aliases_he": ['של"ה'],
-        "sefaria_book_prefixes": ["Shenei Luchot HaBerit%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "bnei_yissaschar",
-        "category": "acharonim_chassidus",
-        "aliases_he": ["בני יששכר"],
-        "sefaria_book_prefixes": ["Bnei Yissaschar%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "sefat_emet",
-        "category": "acharonim_chassidus",
-        "aliases_he": ["שפת אמת"],
-        "sefaria_book_prefixes": ["Sefat Emet%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "kedushat_levi",
-        "category": "acharonim_chassidus",
-        "aliases_he": ["קדושת לוי"],
-        "sefaria_book_prefixes": ["Kedushat Levi%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "avnei_nezer",
-        "category": "acharonim_chassidus",
-        "aliases_he": ["אבני נזר", 'אאמו"ר', 'כ"ק אאמו"ר'],
-        "sefaria_book_prefixes": ["Avnei Nezer%", "Eglei Tal%"],
-        "status": "active",
-    },
-    {
-        "authority_id": "non_source_selfrefs",
-        "category": "non_source",
-        "aliases_he": ["לעיל", "לקמן", 'מק"א', "מקום אחר", "בפנים", 'כנ"ל', 'כמש"ל', 'ש"ק'],
-        "sefaria_book_prefixes": [],
-        "status": "non_source",
-    },
-]
+
+def _build_seed_authorities() -> list[dict[str, Any]]:
+    reg_s = get_works_registry()
+    out: list[dict[str, Any]] = []
+    for aid, (cat, aliases_he, prefs) in reg_s.get_authority_cue_seeds().items():
+        if aid == "non_source_selfrefs":
+            continue
+        out.append(
+            {
+                "authority_id": aid,
+                "category": reg_s.normalize_citation_category(cat),
+                "aliases_he": list(aliases_he),
+                "sefaria_book_prefixes": list(prefs),
+                "status": "active",
+            }
+        )
+    out.append(
+        {
+            "authority_id": "non_source_selfrefs",
+            "category": "non_source",
+            "aliases_he": ["לעיל", "לקמן", 'מק"א', "מקום אחר", "בפנים", 'כנ"ל', 'כמש"ל', 'ש"ק'],
+            "sefaria_book_prefixes": [],
+            "status": "non_source",
+        }
+    )
+    return out
+
+
+_SEED_AUTHORITIES: list[dict[str, Any]] = _build_seed_authorities()
 
 _CANONICAL_KNOWN_ROOTS: frozenset[str] = frozenset(
     al for item in _SEED_AUTHORITIES for al in item.get("aliases_he", [])
@@ -416,12 +169,12 @@ def _load_shard_docs() -> dict[str, tuple[Path, dict[str, Any]]]:
 
 def _book_prefix_from_ref(sref: str) -> str:
     s = (sref or "").strip()
-    if not s or s.startswith(hrr.EXTERNAL_REF_PREFIXES):
+    if not s or get_works_registry().is_external_ref(s):
         return ""
     # e.g. "Rashi on Genesis 37:14:1" -> "Rashi on %"; "Bereshit Rabbah 44:21" -> "Bereshit Rabbah%"
     if " on " in s:
         return s.split(" on ", 1)[0].strip() + " on %"
-    base = s.split(",", 1)[0].strip() if "," in s else re.sub(r"\s+\d+[ab]?(?::\d+(?:[-–]\d+)?)?$", "", s).strip()
+    base = s.split(",", 1)[0].strip() if "," in s else re.sub(r"\s+\d+[ab]?(?:[:\.]\d+(?:[-–]\d+)?)*$", "", s).strip()
     return f"{base}%" if base else ""
 
 
@@ -490,6 +243,7 @@ def bootstrap_registry() -> dict[str, Any]:
             prefix_to_id[p] = aid
 
     # Seed from sources.json (strip parenthetical edition notes)
+    reg_wr = get_works_registry()
     if SOURCES_PATH.exists():
         src_doc = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
         for corp in src_doc.get("corpora", []):
@@ -506,13 +260,18 @@ def bootstrap_registry() -> dict[str, Any]:
                     and pref
                     and pref not in prefix_to_id
                     and cid not in ("tanach", "bavli", "yerushalmi", "mishnah_tosefta")
+                    and not reg_wr.is_post_1926_or_copyrighted(pref.rstrip("% "), t_he)
+                    and not reg_wr.is_non_classical_text(pref.rstrip("% "))
+                    and not reg_wr.is_non_classical_text(t_he)
                 ):
                     if strip_proclitic_prefix(t_he, alias_to_id.keys()) is None:
                         aid = f"auto_{re.sub(r'[^a-z0-9]+', '_', slug).strip('_') or 'work'}"
                         if aid not in auth_by_id:
+                            w_match = reg_wr.lookup_sefaria(pref.rstrip("% "))
+                            cat_clean = reg_wr.normalize_citation_category(w_match.corpus_id if w_match else cid)
                             auth_by_id[aid] = {
                                 "authority_id": aid,
-                                "category": cid if cid != "chassidus_acharonim" else "acharonim_chassidus",
+                                "category": cat_clean,
                                 "aliases_he": [t_he],
                                 "sefaria_book_prefixes": [pref],
                                 "status": "active",

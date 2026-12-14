@@ -41,7 +41,9 @@ __all__ = [
 ]
 
 _EXT_PREFIX_RE = re.compile(
-    r"^(?:External|Wikisource|JewishBooks|Dicta|Otzaria|HebrewBooks|ChabadLibrary|Daat|BenYehuda|OpenSiddur|Tashma|Curated):",
+    r"^(?:"
+    + "|".join(re.escape(p.rstrip(":")) for p in get_works_registry().get_external_ref_prefixes(include_all=True))
+    + r"):",
     re.IGNORECASE,
 )
 
@@ -102,14 +104,6 @@ ZOHAR_DAF_RANGES: dict[int, list[tuple[float, float, str]]] = {
         (287.5, 296.5, "Zohar, Idra Zuta"),
         (287.5, 299.5, "Zohar, Ha'Azinu"),
     ],
-}
-
-_VOL_CHUMASH_TO_RAMBAN: dict[str, str] = {
-    "bereishis": "Ramban on Genesis",
-    "shemos": "Ramban on Exodus",
-    "vayikra": "Ramban on Leviticus",
-    "bamidbar": "Ramban on Numbers",
-    "devarim": "Ramban on Deuteronomy",
 }
 
 _VOL_CHUMASH_TO_RABBAH: dict[str, tuple[str, str, str, int]] = {
@@ -455,11 +449,12 @@ def canonical_work_key(
         _clean_punct_keep_words(cleaned, strip_quotes=True), with_quotes=False
     )
 
-    # Check homonym exclusions first (`סידור תורת אמת`, `שולחן ערוך באר הגולה`)
-    if "סידור תורת אמת" in cleaned or "גן הבשמים" in cleaned:
+    reg = get_works_registry()
+    guard_status, guard_ent = reg.check_external_homonym_guard(cleaned)
+    if guard_status == "reject":
         return cleaned_no_punct.replace(" ", "_")[:48] or "unknown"
-    if "שולחן ערוך" in cleaned and "באר הגולה" in cleaned:
-        return "beer_hagolah_halacha"
+    if guard_status == "redirect" and guard_ent is not None:
+        return guard_ent.work_id
 
     # 1. Lexicon sefer_aliases (with `X על Y` commentator scoping)
     lex_hit = _match_lexicon_sefer_item(cleaned_with_q, cleaned_no_punct)
@@ -471,7 +466,6 @@ def canonical_work_key(
 
     # 2. WorksRegistry lookup (for unknown `X על Y` titles, avoid matching RHS against base work)
     reg_query = raw.split(" על ", 1)[0].strip() if " על " in cleaned_no_punct else raw
-    reg = get_works_registry()
     if provider:
         ent = reg.lookup_external(provider, reg_query, work_he=reg_query, repo_path=repo_path)
     elif raw.startswith(tuple(k for k in CANONICAL_BOOK_ORDER)) or re.search(r"[A-Za-z]", raw):
@@ -1164,15 +1158,7 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: Sequence
     return list(dict.fromkeys(x for x in expanded if x))
 
 
-_ORAL_FAMILY_WORKS: tuple[str, ...] = (
-    "אבני נזר",
-    "אבני נזר (מסורת בית אבא)",
-    "החוזה מלובלין",
-    'אדמו"ר מקוצק',
-    "בעל שם טוב",
-    "המגיד ממעזריטש",
-    "בוצינא דנהורא",
-)
+_ORAL_FAMILY_WORKS: tuple[str, ...] = tuple(sorted(get_works_registry().homonym_guards.oral_family_works))
 
 
 def is_work_consistent(
@@ -1508,18 +1494,7 @@ def ref_matches_display_he(sefaria_ref: str, display_ref_he: str) -> bool:
     return ok_w
 
 
-GENERIC_AUTHOR_PLACEHOLDERS: frozenset[str] = frozenset(
-    {
-        "ראשונים / קבלה",
-        'אדמו"רי החסידות',
-        "אדמו״רי החסידות",
-        "גדולי החסידות",
-        "קבלה וראשונים",
-        "מפרשי המקרא והאגדתא",
-        "רבותינו הראשונים והאחרונים",
-        "בעלי המוסר והמחשבה",
-    }
-)
+GENERIC_AUTHOR_PLACEHOLDERS: frozenset[str] = get_works_registry().get_generic_author_placeholders()
 
 
 def prefer_author_he(cur_author: str, resolved_author: str, sefer_he: str = "") -> str:

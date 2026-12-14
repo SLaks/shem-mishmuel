@@ -224,18 +224,7 @@ def _stitch_adjacent_context(
 
 VALID_STREAMS = set(STREAM_LABELS_HE.keys())
 
-BUCKET_FOR_STREAM: dict[str, str] = {
-    "sochatchov_avnei_nezer": "A",
-    "kotzk_gur_peshischa": "A",
-    "izhbitz_radzin_lublin": "A",
-    "classic_chassidus": "A",
-    "parshanut_aggadah": "B",
-    "maharal": "B",
-    "lomdus_halacha": "C",
-    "kabbalah_rishonim": "C",
-    "mussar_machshavah": "C",
-    "intra_shem_mishmuel": "D",
-}
+BUCKET_FOR_STREAM: dict[str, str] = get_works_registry().get_bucket_for_stream()
 
 SELF_REF_RE = re.compile(
     r"(?:כמו\s+שכתבנו|וכבר\s+ביארנו|וכמו\s+שביארנו|כמו\s+שנתבאר|עיין\s+(?:לעיל|לקמן)|"
@@ -636,7 +625,7 @@ def build_unit_profile(unit: dict[str, Any], max_toks: int = 16) -> dict[str, An
     oa_obj = mavo.get("opening_anchor") or {}
     oa_ref = (oa_obj.get("sefaria_ref") or "").strip()
     oa_disp = (oa_obj.get("display_he") or "").strip()
-    if oa_ref and not oa_ref.startswith(("External:", "Otzaria:", "Dicta:", "Wikisource:")):
+    if oa_ref and not get_works_registry().is_external_ref(oa_ref):
         if any(oa_ref.startswith(bk) for bk in ("Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy")):
             cited_tanach.add(oa_ref.split(":")[0].strip())
 

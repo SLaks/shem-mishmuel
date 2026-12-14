@@ -43,6 +43,8 @@ from smlib.collective_motifs import (  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
 from smlib.io import open_sqlite  # noqa: E402
 
+from smlib.works_registry import get_works_registry  # noqa: E402
+
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
 TOC_PATH = DATA_DIR / "toc.json"
@@ -60,9 +62,7 @@ VERDICTS_DIR = LOCAL_DB / "vague_blind_verdicts"
 
 SORTED_BOOK_PREFIXES = sorted(CANONICAL_BOOK_ORDER.items(), key=lambda kv: len(kv[0]), reverse=True)
 
-CORPUS_TO_CITATION_CAT = {
-    "chassidus_acharonim": "acharonim_chassidus",
-}
+CORPUS_TO_CITATION_CAT = {cid: meta.citation_category for cid, meta in get_works_registry().corpora.items()}
 
 
 def slugify_book(prefix: str) -> str:
@@ -654,7 +654,13 @@ def main() -> int:
             if res == "external_print":
                 ext_he = dec["external_title_he"].strip()
                 sm_ref = f"{doc['provenance']['sefaria_ref']}:{seg_idx}"
-                cat = "zohar_kabbalah" if ("הארי" in ext_he or 'האר"י' in ext_he) else "acharonim_chassidus"
+                reg_m = get_works_registry()
+                w_ext = reg_m.lookup_external("otzaria", ext_he, work_he=ext_he)
+                cat = (
+                    reg_m.normalize_citation_category(w_ext.category)
+                    if w_ext is not None
+                    else ("zohar_kabbalah" if ("הארי" in ext_he or 'האר"י' in ext_he) else "acharonim_chassidus")
+                )
                 u_role, _ = classify_citation_usage(
                     len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"]
                 )

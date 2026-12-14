@@ -56,6 +56,7 @@ from smlib.hebrew_text import (  # noqa: E402
 from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, open_sqlite, sql_prefix_range  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.watchdog import ProgressWatchdog  # noqa: E402
+from smlib.works_registry import get_works_registry  # noqa: E402
 
 log = get_logger("fetch_vague_sefaria_candidates")
 
@@ -883,75 +884,11 @@ def int_to_gem_simple(n: int) -> str:
 
 BOOK_HE_FALLBACKS: list[tuple[str, str]] = sorted(
     [
-        ("Sha'ar HaPesukim", "שער הפסוקים"),
-        ("Sha'ar HaKavanot", "שער הכוונות"),
-        ("Sha'ar HaGilgulim", "שער הגלגולים"),
-        ("Pri Etz Chaim", "פרי עץ חיים"),
-        ("Sefer HaLikkutim", "ספר הליקוטים"),
-        ("Etz Chaim", "עץ חיים"),
-        ("Sefer Yetzirah", "ספר יצירה"),
-        ("Tikkunei Zohar", "תיקוני זוהר"),
-        ("Zohar Chadash", "זוהר חדש"),
-        ("Zohar", "זוהר הקדוש"),
-        ("Pardes Rimmonim", "פרדס רימונים"),
-        ("Beit Yosef", "בית יוסף"),
-        ("Tur", "טור"),
-        ("Turei Zahav on Shulchan Arukh, Orach Chayim", "טורי זהב על שולחן ערוך אורח חיים"),
-        ("Magen Avraham", "מגן אברהם"),
-        ("Shulchan Arukh, Orach Chayim", "שולחן ערוך אורח חיים"),
-        ("Hasagot HaRa'avad on Mishneh Torah", 'השגות הראב"ד על משנה תורה'),
-        ("Mishneh Torah", 'רמב"ם משנה תורה'),
-        ("Or HaChaim", "אור החיים"),
-        ("Kli Yakar", "כלי יקר"),
-        ("Sforno", "ספורנו"),
-        ("Rabbeinu Bahya", "רבינו בחיי"),
-        ("Ba'al HaTurim", "בעל הטורים"),
-        ("Daat Zekenim", "דעת זקנים"),
-        ("Chizkuni", "חזקוני"),
-        ("Torat HaAdam", "תורת האדם"),
-        ("Chovot HaLevavot", "חובות הלבבות"),
-        ("Duties of the Heart", "חובות הלבבות"),
-        ("Sefer HaIkkarim", "ספר העיקרים"),
-        ("Akeidat Yitzchak", "עקידת יצחק"),
-        ("Gevurot Hashem", "גבורות ה'"),
-        ("Chiddushei Agadot", 'חידושי אגדות מהר"ל'),
-        ("Ner Mitzvah", "נר מצוה"),
-        ("Gur Aryeh", "גור אריה"),
-        ("Tiferet Yisrael", "תפארת ישראל"),
-        ("Netzach Yisrael", "נצח ישראל"),
-        ("Avodat Yisrael", "עבודת ישראל"),
-        ("Beit Yaakov", "בית יעקב"),
-        ("Be'er Mayim Chaim", "באר מים חיים"),
-        ("Peri Tzadik", "פרי צדיק"),
-        ("Tiferet Shlomo", "תפארת שלמה"),
-        ("Ohev Yisrael", "אוהב ישראל"),
-        ("Bnei Yissaschar", "בני יששכר"),
-        ("Shenei Luchot HaBerit", 'שני לוחות הברית (של"ה)'),
-        ("Shenei Luchot HaBrit", 'שני לוחות הברית (של"ה)'),
-        ("Resisei Layla", "רסיסי לילה"),
-        ("Derekh Mitzvotekha", "דרך מצותיך"),
-        ("Tanya", "תניא"),
-        ("Torah Or", "תורה אור"),
-        ("Likkutei Torah", "ליקוטי תורה"),
-        ("Ramban", 'רמב"ן'),
-        ("Meshech Chokhmah", "משך חכמה"),
-        ("Haamek Davar", "העמק דבר"),
-        ("Panim Yafot", "פנים יפות"),
-        ("Kuzari", "ספר הכוזרי"),
-        ("Derashot HaRan", 'דרשות הר"ן'),
-        ("Mesillat Yesharim", "מסילת ישרים"),
-        ("Derekh Hashem", "דרך ה'"),
-        ("Da'at Tevunot", "דעת תבונות"),
-        ("Nefesh HaChayim", "נפש החיים"),
-        ("Tomer Devorah", "תומר דבורה"),
-        ("Derekh Chayim", "דרך חיים"),
-        ("Netivot Olam", "נתיבות עולם"),
-        ("Sefer HaChinukh", "ספר החינוך"),
-        ("Sefat Emet", "שפת אמת"),
-        ("Mei HaShiloach", "מי השילוח"),
-        ("Pri Tzadik", "פרי צדיק"),
-        ("Kedushat Levi", "קדושת לוי"),
-        ("Sod Yesharim", "סוד ישרים"),
+        (pref, w.sefer_he)
+        for w in get_works_registry().works
+        if not w.is_umbrella and w.sefer_he
+        for pref in w.sefaria_prefixes
+        if pref not in ("Sha'ar ", "Shaar ")
     ],
     key=lambda x: -len(x[0]),
 )
@@ -1019,9 +956,10 @@ def derive_dynamic_leaf_keywords(items: list[dict[str, Any]]) -> set[str]:
             doc = json.loads(sp.read_text(encoding="utf-8"))
         except Exception:
             continue
+        _reg_kws = get_works_registry()
         for c in doc.get("citations", []):
             sref = c.get("sefaria_ref") or ""
-            if sref.startswith("External:") or ":" not in sref:
+            if _reg_kws.is_external_ref(sref) or ":" not in sref:
                 continue
             m = re.match(r"^([A-Za-z' ]+\s+\d+[ab]?)", sref)
             if m:
@@ -1224,74 +1162,28 @@ def main() -> int:
         new_he_refs: list[tuple[str, str]] = []
 
         def classify_simple(ref: str, cat_raw: str) -> tuple[str, str, str, str, str]:
+            reg_c = get_works_registry()
+            w = reg_c.lookup_sefaria(ref)
+            if w is not None and reg_c.is_active_classical_work(w):
+                stream_labels = reg_c.get_stream_labels_he()
+                stream_val = w.intellectual_stream or (
+                    "maharal"
+                    if w.corpus_id == "maharal"
+                    else "classic_chassidus"
+                    if w.corpus_id == "chassidus_acharonim"
+                    else "kabbalah_rishonim"
+                )
+                return (
+                    w.sefer_he or ref.split(",")[0].split(" on ")[0],
+                    w.author_he or stream_labels.get(stream_val, ""),
+                    w.corpus_id,
+                    stream_val,
+                    stream_labels.get(stream_val, ""),
+                )
             cl = cat_raw.lower()
-            if (
-                any(
-                    x in ref
-                    for x in (
-                        "Sha'ar",
-                        "Pri Etz Chaim",
-                        "Etz Chaim",
-                        "Sefer HaLikkutim",
-                        "Sefer HaLikutim",
-                        "Zohar",
-                        "Tikkunei",
-                        "Sefer Yetzirah",
-                        "Pardes Rimmonim",
-                        "Tomer Devorah",
-                        "Seder Zemirot",
-                        "Siddur",
-                    )
-                )
-                or cl == "kabbalah"
-            ):
+            if cl == "kabbalah" or ref.startswith(("Seder Zemirot", "Siddur")):
                 return (ref.split(",")[0], 'מקובלים / האריז"ל', "zohar_kabbalah", "kabbalah_rishonim", "זוהר וקבלה")
-            if any(
-                x in ref
-                for x in (
-                    "Beit Yosef",
-                    "Tur",
-                    "Turei Zahav",
-                    "Magen Avraham",
-                    "Shulchan Arukh",
-                    "Mishneh Torah",
-                    "Hasagot HaRa'avad",
-                    "Rashi",
-                    "Rashbam",
-                    "Radak",
-                    "Metzudat",
-                    "Ramban",
-                    "Torat HaAdam",
-                    "Sforno",
-                    "Or HaChaim",
-                    "Kli Yakar",
-                    "Meshech Chokhmah",
-                    "Haamek Davar",
-                    "Panim Yafot",
-                    "Rabbeinu Bahya",
-                    "Rabeinu Bahya",
-                    "Ba'al HaTurim",
-                    "Baal HaTurim",
-                    "Daat Zekenim",
-                    "Chizkuni",
-                    "Maharsha",
-                    "Ran",
-                    "Ra'avad",
-                    "Abudraham",
-                    "Akeidat Yitzchak",
-                    "Chovot HaLevavot",
-                    "Duties of the Heart",
-                    "Sefer HaIkkarim",
-                    "Kuzari",
-                    "Derashot HaRan",
-                    "Sefer HaChinukh",
-                    "Mesillat Yesharim",
-                    "Derekh Hashem",
-                    "Da'at Tevunot",
-                    "Nefesh HaChayim",
-                    "Levush",
-                )
-            ) or cl in ("halakhah", "commentary", "jewish thought", "musar"):
+            if cl in ("halakhah", "commentary", "jewish thought", "musar"):
                 return (
                     ref.split(",")[0].split(" on ")[0],
                     "ראשונים ופוסקים",
@@ -1299,19 +1191,7 @@ def main() -> int:
                     "kabbalah_rishonim",
                     "ראשונים ופוסקים",
                 )
-            if "maharal" in cl or any(
-                x in ref
-                for x in (
-                    "Ner Mitzvah",
-                    "Gur Aryeh",
-                    "Gevurot Hashem",
-                    "Chiddushei Agadot",
-                    "Netzach Yisrael",
-                    "Tiferet Yisrael",
-                    "Derekh Chayim",
-                    "Netivot Olam",
-                )
-            ):
+            if "maharal" in cl:
                 return (ref.split(",")[0], 'מהר"ל מפראג', "maharal", "maharal", 'תורת המהר"ל מפראג')
             if cl == "tanakh":
                 return (ref.split()[0], 'תנ"ך', "tanach", "kabbalah_rishonim", 'תנ"ך')
@@ -1720,95 +1600,80 @@ def main() -> int:
     def bm25_tf(tf: int, dl: int) -> float:
         return (tf * (K1 + 1.0)) / (tf + K1 * (1.0 - B_NORM + B_NORM * (dl / avgdl)))
 
-    LURIANIC_BOOKS = (
-        "Sha'ar HaPesukim",
-        "Sefer HaLikkutim",
-        "Sefer HaLikutim",
-        "Pri Etz Chaim",
-        "Sha'ar HaKavanot",
-        "Sha'ar HaGilgulim",
-        "Etz Chaim",
-        "Siddur",
+    reg_rank = get_works_registry()
+    LURIANIC_BOOKS: tuple[str, ...] = tuple(
+        sorted(
+            {
+                p.rstrip(", ")
+                for w in reg_rank.works
+                if w.author_id == "vital_ari"
+                and not w.is_supercommentary_of
+                and not w.is_umbrella
+                and reg_rank.is_active_classical_work(w)
+                for p in w.sefaria_prefixes
+                if p not in ("Sha'ar ", "Shaar ")
+            }
+            | {"Siddur"}
+        )
     )
-    KABBALAH_BOOKS = LURIANIC_BOOKS + (
-        "Zohar",
-        "Sefer Yetzirah",
-        "Tikkunei Zohar",
-        "Pardes Rimmonim",
-        "Tomer Devorah",
-        "Shenei Luchot",
+    KABBALAH_BOOKS: tuple[str, ...] = LURIANIC_BOOKS + tuple(
+        sorted(
+            {
+                p.rstrip(", ")
+                for w in reg_rank.works
+                if w.corpus_id == "zohar_kabbalah" and not w.is_umbrella and reg_rank.is_active_classical_work(w)
+                for p in w.sefaria_prefixes
+            }
+            | {"Shenei Luchot"}
+        )
     )
-    MEFARSHIM_BOOKS = (
-        "Rashi",
-        "Rashbam",
-        "Ramban",
-        "Tosafot",
-        "Ran",
-        "Radak",
-        "Metzudat",
-        "Beit Yosef",
-        "Tur",
-        "Turei Zahav",
-        "Magen Avraham",
-        "Shulchan Arukh",
-        "Mishneh Torah",
-        "Hasagot HaRa'avad",
-        "Torat HaAdam",
-        "Or HaChaim",
-        "Kli Yakar",
-        "Sforno",
-        "Rabbeinu Bahya",
-        "Rabeinu Bahya",
-        "Ba'al HaTurim",
-        "Baal HaTurim",
-        "Daat Zekenim",
-        "Chizkuni",
-        "Akeidat Yitzchak",
-        "Meshech Chokhmah",
-        "Haamek Davar",
-        "Panim Yafot",
-        "Kuzari",
-        "Derashot HaRan",
-        "Sefer HaChinukh",
-        "Mesillat Yesharim",
-        "Derekh Hashem",
-        "Da'at Tevunot",
-        "Nefesh HaChayim",
-        "Chovot HaLevavot",
-        "Duties of the Heart",
-        "Sefer HaIkkarim",
-        "Maharsha",
-        "Ner Mitzvah",
-        "Gevurot Hashem",
-        "Gur Aryeh",
-        "Chiddushei Agadot",
-        "Netzach Yisrael",
-        "Tiferet Yisrael",
-        "Derekh Chayim",
-        "Netivot Olam",
+    MEFARSHIM_BOOKS: tuple[str, ...] = tuple(
+        sorted(
+            {
+                p.rstrip(", ")
+                for w in reg_rank.works
+                if not w.is_umbrella
+                and reg_rank.is_active_classical_work(w)
+                and (
+                    w.corpus_id in ("rishonim", "maharal")
+                    or w.intellectual_stream in ("parshanut_aggadah", "lomdus_halacha", "mussar_machshavah")
+                )
+                for p in w.sefaria_prefixes
+            }
+        )
     )
-    CHASSIDIC_HOMILETIC = (
-        "Beit Yaakov",
-        "Be'er Mayim Chaim",
-        "Peri Tzadik",
-        "Pri Tzadik",
-        "Tiferet Shlomo",
-        "Avodat Yisrael",
-        "Ohev Yisrael",
-        "Resisei Layla",
-        "Mei HaShiloach",
-        "Sefat Emet",
-        "Kedushat Levi",
-        "Bnei Yissaschar",
-        "Sod Yesharim",
+    CHASSIDIC_HOMILETIC: tuple[str, ...] = tuple(
+        sorted(
+            {
+                p.rstrip(", ")
+                for w in reg_rank.works
+                if not w.is_umbrella
+                and reg_rank.is_active_classical_work(w)
+                and w.corpus_id == "chassidus_acharonim"
+                and w.intellectual_stream
+                in ("sochatchov_avnei_nezer", "kotzk_gur_peshischa", "izhbitz_radzin_lublin", "classic_chassidus")
+                for p in w.sefaria_prefixes
+            }
+        )
+    )
+    _MAHARAL_BOOKS: tuple[str, ...] = tuple(
+        sorted(
+            {
+                p.rstrip(", ")
+                for w in reg_rank.works
+                if w.corpus_id == "maharal" and not w.is_umbrella
+                for p in w.sefaria_prefixes
+            }
+        )
     )
 
     def _external_bmak_match(cue_txt: str, sref_val: str, cat_val: str) -> bool:
         c_plain = strip_diacritics(cue_txt or "")
+        cat_norm = reg_rank.normalize_corpus_id(cat_val)
         if "זוה" in c_plain:
-            return any(b in sref_val for b in ("Zohar", "Tikkunei Zohar")) or cat_val == "zohar_kabbalah"
+            return any(b in sref_val for b in ("Zohar", "Tikkunei Zohar")) or cat_norm == "zohar_kabbalah"
         if "מדרש" in c_plain or 'מד"ר' in c_plain or "מד״ר" in c_plain:
-            return any(b in sref_val for b in ("Rabbah", "Tanchuma", "Midrash")) or cat_val == "midrash_aggadah"
+            return any(b in sref_val for b in ("Rabbah", "Tanchuma", "Midrash")) or cat_norm == "midrash_aggadah"
         if 'רש"י' in c_plain or "רש״י" in c_plain:
             return "Rashi" in sref_val
         if 'רמב"ן' in c_plain or "רמב״ן" in c_plain:
@@ -1816,21 +1681,11 @@ def main() -> int:
         if 'רמב"ם' in c_plain or "רמב״ם" in c_plain:
             return any(b in sref_val for b in ("Mishneh Torah", "Guide for the Perplexed", "Sefer HaMitzvot"))
         if "גמרא" in c_plain or 'ש"ס' in c_plain or "ש״ס" in c_plain:
-            return cat_val == "bavli"
+            return cat_norm == "bavli"
         if "ירושלמי" in c_plain:
-            return "Jerusalem Talmud" in sref_val or cat_val == "yerushalmi"
+            return "Jerusalem Talmud" in sref_val or cat_norm == "yerushalmi"
         if 'מהר"ל' in c_plain or "מהר״ל" in c_plain:
-            return cat_val == "maharal" or any(
-                b in sref_val
-                for b in (
-                    "Netzach Yisrael",
-                    "Tiferet Yisrael",
-                    "Gevurot Hashem",
-                    "Gur Aryeh",
-                    "Chiddushei Agadot",
-                    "Ner Mitzvah",
-                )
-            )
+            return cat_norm == "maharal" or any(b in sref_val for b in _MAHARAL_BOOKS)
         if 'אר"י' in c_plain or "אר״י" in c_plain or "אריז" in c_plain:
             return any(b in sref_val for b in LURIANIC_BOOKS)
         if "תוס" in c_plain:
@@ -2021,7 +1876,12 @@ def main() -> int:
                 elif any(b in sref for b in CHASSIDIC_HOMILETIC):
                     prior -= 14.0
             elif fam == "seforim_general":
-                if cat in ("chassidus_acharonim", "maharal", "zohar_kabbalah", "rishonim"):
+                if reg_rank.normalize_corpus_id(cat) in (
+                    "chassidus_acharonim",
+                    "maharal",
+                    "zohar_kabbalah",
+                    "rishonim",
+                ):
                     prior += 4.0
             elif fam == "external_work_bmak":
                 if _external_bmak_match(cue, sref, cat):
@@ -2033,9 +1893,7 @@ def main() -> int:
                 prior += 12.0
             q_boost = question_window_boost(he_txt, anc_stems, is_kushya=is_kushya)
 
-            if len(he_txt) < 28 or any(
-                bad in sref for bad in ("Glick", "Sermons Unto", "Contemporary", "Learning to Read")
-            ):
+            if len(he_txt) < 28 or reg_rank.is_non_classical_text(sref):
                 prior -= 18.0
 
             # Avoid recommending standalone Ecclesiastes 8 heading when combined 8-9 is available

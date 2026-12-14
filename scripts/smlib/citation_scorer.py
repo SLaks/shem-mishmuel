@@ -43,6 +43,7 @@ if __package__ in (None, ""):
     from smlib.hebrew_text import strip_diacritics
     from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite
     from smlib.logging_utils import get_logger
+    from smlib.works_registry import get_works_registry
 else:
     import hebrew_ref_data as hrd  # type: ignore[import-not-found]
     import hebrew_ref_resolver as hrr  # type: ignore[import-not-found]
@@ -52,6 +53,7 @@ else:
     from .hebrew_text import strip_diacritics
     from .io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite
     from .logging_utils import get_logger
+    from .works_registry import get_works_registry
 
 __all__ = [
     "SCORER_VERSION",
@@ -237,37 +239,35 @@ _STRATUM_CATEGORY_RULES: tuple[tuple[tuple[str, ...], int, tuple[str, ...]], ...
     (('רמב"ם',), chron.TIER_RISHONIM, ("rishonim",)),
 )
 
-_AUTHORITY_CUE_PREFIXES: tuple[str, ...] = (
-    "שנא'",
-    "שנאמר",
-    "דכתיב",
-    "וכתיב",
-    "כתיב",
-    'כמ"ש',
-    'וכמ"ש',
-    "תנן",
-    "תניא",
-    'ז"ל',
-    "אמרו",
-    "במדרש",
-    'במד"ר',
-    'בזוה"ק',
-    'ובזוה"ק',
-    'בש"ס',
-    'וכבש"ס',
-    "בגמ'",
-    "ובגמ'",
-    "במשנה",
-    "בירושלמי",
-    'פירש"י',
-    'וברש"י',
-    "בתוס'",
-    'בריטב"א',
-    'כ"ק',
-    "רבי",
-    "הרב",
-    "ספר",
-    'אדמו"ר',
+# Prefix-free authority cue stems; proclitics (`ד`, `ו`, `ב`, `כב`, etc.) are matched via `hn.matches_with_proclitics`.
+_AUTHORITY_CUE_ROOTS: frozenset[str] = frozenset(
+    {
+        "שנא",
+        "שנאמר",
+        "כתיב",
+        'כמ"ש',
+        "תנן",
+        "תניא",
+        'ז"ל',
+        "אמרו",
+        "מדרש",
+        'מד"ר',
+        'זוה"ק',
+        'ש"ס',
+        "גמ",
+        "משנה",
+        "ירושלמי",
+        'פירש"י',
+        'רש"י',
+        "תוס",
+        'ריטב"א',
+        'כ"ק',
+        "רבי",
+        "הרב",
+        "ספר",
+        'אדמו"ר',
+    }
+    | get_works_registry().get_work_acronym_set()
 )
 _HONORIFIC_ATTRIBUTION_RE = re.compile(
     r"(?:שמעתי\s+בשם|הגיד|בשם|אמר\s+הר|זצלה\"ה|זצללה\"ה|ז\"ל|כ\"ק|מוהר\"|בעל\s+ה|אדמו\"ר)"
@@ -411,7 +411,7 @@ def _stem_matches_target(stem: str, target_stem_variants: set[str]) -> bool:
 
 def _extract_bavli_tractate(sefaria_ref: str) -> str:
     sref = (sefaria_ref or "").strip()
-    if not sref or sref.startswith(("External:", "Wikisource:", "Dicta:", "Otzaria:")):
+    if not sref or get_works_registry().is_external_ref(sref):
         return ""
     for prefix in _COMMENTARY_PREFIXES:
         if sref.startswith(prefix):
@@ -529,7 +529,8 @@ class CitationCorpusContext:
                 else "sefaria_ref, category, he_text, he_consonants, he_ref, NULL, NULL"
             )
             if needed_refs:
-                clean_refs = sorted({r for r in needed_refs if r and not r.startswith("External:")})
+                reg = get_works_registry()
+                clean_refs = sorted({r for r in needed_refs if r and not reg.is_external_ref(r)})
                 amud_to_canon: dict[str, str] = {}
                 for cr in list(clean_refs):
                     am_ref = hrr.daf_to_1indexed_amud_ref(cr)
@@ -927,7 +928,12 @@ def _score_surrounding_context(
                     flags.append("CONTEXT_TRACTATE_CONFLICT")
 
     # 2. Unattributed direct_quote from late Acharonim/Chassidus inside Shem MiShmuel's own discourse
-    has_cue = any(cue in (win_pre[-35:] + " " + anc_cons[:35]) for cue in _AUTHORITY_CUE_PREFIXES)
+    cue_window = (win_pre[-35:] + " " + anc_cons[:35]).strip()
+    has_cue = any(
+        hn.matches_with_proclitics(tok.strip(".,;:?!()[]\"'״׳"), _AUTHORITY_CUE_ROOTS)
+        for tok in cue_window.split()
+        if tok
+    )
     if cit.get("citation_mode") == "direct_quote" and not has_cue and target_text:
         tier, _yr = chron.classify_witness_chronology(sref, str(cit.get("category") or ""))
         if tier >= chron.TIER_LATE_ACHARONIM:
@@ -954,25 +960,30 @@ def _score_work_authority_match(
     anc_cons = strip_diacritics(str(anc.get("exact_text") or ""))
 
     score = 0.95
+    reg = get_works_registry()
+    is_ext_ref = reg.is_external_ref(sref)
     seg_meta = ctx.segments_by_ref.get(sref) or {}
     sql_cat = str(seg_meta.get("category") or "")
     target_tier, _yr = chron.classify_witness_chronology(sref, sql_cat)
     target_cat = (
-        hrr.citation_category_for_ref(sref, sql_cat)
-        if sref and not sref.startswith("External:")
-        else str(cit.get("category") or "")
+        hrr.citation_category_for_ref(sref, sql_cat) if sref and not is_ext_ref else str(cit.get("category") or "")
     )
 
     # 1. Generic supercommentary-over-base-work detection (`<Acharon> on <BaseWork>` when BaseWork is cued)
-    if " on " in sref and target_tier >= chron.TIER_EARLY_ACHARONIM:
+    w_ent = reg.lookup_sefaria(sref) if sref and not is_ext_ref else None
+    super_of = w_ent.is_supercommentary_of if w_ent else None
+    if (" on " in sref or super_of) and target_tier >= chron.TIER_EARLY_ACHARONIM:
         disp_he = strip_diacritics(str(cit.get("display_ref_he") or ""))
         commentator_he = disp_he.split(" על ", 1)[0].split(",", 1)[0].strip() if " על " in disp_he else ""
         commentator_named = bool(commentator_he and len(commentator_he) >= 3 and commentator_he in probe)
-        base_part = sref.split(" on ", 1)[1]
+        base_part = sref.split(" on ", 1)[1] if " on " in sref else (super_of or "")
         base_cued = (
-            ("Zohar" in base_part and any(z in probe for z in ('זוה"ק', 'זה"ק', "זוהר")))
-            or ("Rabbah" in base_part and any(m in probe for m in ("מדרש", 'מד"ר', 'מ"ר', "רבה")))
-            or ("Mishneh Torah" in base_part and 'רמב"ם' in probe)
+            (("Zohar" in base_part or super_of == "zohar") and any(z in probe for z in ('זוה"ק', 'זה"ק', "זוהר")))
+            or (
+                ("Rabbah" in base_part or super_of == "midrash_rabbah")
+                and any(m in probe for m in ("מדרש", 'מד"ר', 'מ"ר', "רבה"))
+            )
+            or (("Mishneh Torah" in base_part or super_of == "mishneh_torah") and 'רמב"ם' in probe)
         )
         if base_cued and not commentator_named:
             score = min(score, 0.25)
@@ -980,7 +991,9 @@ def _score_work_authority_match(
 
     # 2. Generic oral/liturgical framing or explicit prayer-text variant conflict on non-liturgical source
     is_liturgical_ref = (
-        sref.startswith(("Siddur ", "Machzor ", "Pesach Haggadah", "Piyyut")) or "liturgy" in sql_cat.lower()
+        sref.startswith(("Siddur ", "Machzor ", "Pesach Haggadah", "Piyyut"))
+        or "liturgy" in sql_cat.lower()
+        or bool(w_ent and w_ent.author_id == "liturgy_tradition")
     )
     if not is_liturgical_ref:
         diyuk = cit.get("diyuk_check") or {}
@@ -995,7 +1008,7 @@ def _score_work_authority_match(
     # 3. Generic stratum expectations (skip nested biblical/Chazal inner quotes inside outer commentary)
     is_inner_quote = bool(cit.get("cited_via")) or bool(_BIBLICAL_OR_CHAZAL_INNER_MARKER_RE.search(probe))
     for cue_markers, max_expected_tier, expected_cats in _STRATUM_CATEGORY_RULES:
-        if any(cm in probe for cm in cue_markers) and not sref.startswith("External:"):
+        if any(cm in probe for cm in cue_markers) and not is_ext_ref:
             if target_cat not in expected_cats and "SUPERCOMMENTARY_OVER_BASE" not in flags:
                 if target_tier > max_expected_tier:
                     score = min(score, 0.22)
@@ -1015,7 +1028,7 @@ def _score_work_authority_match(
                 named_tracts.append(en_name)
     if (
         named_tracts
-        and not sref.startswith("External:")
+        and not is_ext_ref
         and target_tract not in named_tracts
         and not any(nt in sref for nt in named_tracts)
     ):
@@ -1305,7 +1318,7 @@ def _score_chronological_plausibility(
 ) -> tuple[float, list[str]]:
     flags: list[str] = []
     sref = str(cit.get("sefaria_ref") or "")
-    if not sref or sref.startswith("External:"):
+    if not sref or get_works_registry().is_external_ref(sref):
         return 0.95, flags
 
     seg_meta = ctx.segments_by_ref.get(sref) or {}
@@ -1388,7 +1401,7 @@ def score_citation(
 ) -> dict[str, Any]:
     """Compute the 8-dimension `accuracy_scores` payload for one citation entry."""
     sref = str(cit.get("sefaria_ref") or "")
-    ref_row = ctx.fetch_ref(sqlite_conn, sref) if sref and not sref.startswith("External:") else None
+    ref_row = ctx.fetch_ref(sqlite_conn, sref) if sref and not get_works_registry().is_external_ref(sref) else None
     target_text = (ref_row.get("he_text") if ref_row else "") or str(cit.get("canonical_excerpt_he") or "")
 
     anc = cit.get("source_anchor") or {}
@@ -1680,9 +1693,10 @@ def find_cross_maamar_witness_upgrades(
             )
 
     proposals: list[dict[str, Any]] = []
+    reg_u = get_works_registry()
     for sig, members in sorted(clusters.items()):
         refs = {
-            m["sefaria_ref"] for m in members if m["sefaria_ref"] and not str(m["sefaria_ref"]).startswith("External:")
+            m["sefaria_ref"] for m in members if m["sefaria_ref"] and not reg_u.is_external_ref(str(m["sefaria_ref"]))
         }
         if len(refs) <= 1:
             continue

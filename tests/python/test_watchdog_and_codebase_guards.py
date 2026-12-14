@@ -675,6 +675,95 @@ class TestStaticCodebaseGuards(unittest.TestCase):
             txt = cli_path.read_text(encoding="utf-8")
             self.assertIn("--all-shards", txt, msg=f"{cli_path.name} missing --all-shards opt-out flag")
 
+    def test_no_partial_external_prefix_tuples_outside_works_registry(self) -> None:
+        ext_prefixes = {
+            "External:",
+            "Wikisource:",
+            "JewishBooks:",
+            "Dicta:",
+            "Otzaria:",
+            "HebrewBooks:",
+            "ChabadLibrary:",
+            "Daat:",
+            "BenYehuda:",
+            "OpenSiddur:",
+            "Tashma:",
+            "Curated:",
+        }
+        reg_path = Path("scripts") / "smlib" / "works_registry.py"
+        bad: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT)
+            if rel == reg_path:
+                continue
+            src = p.read_text(encoding="utf-8")
+            try:
+                tree = ast.parse(src, filename=str(p))
+            except SyntaxError:
+                tree = compile(src, str(p), "exec", flags=ast.PyCF_ONLY_AST | ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.Tuple, ast.List, ast.Set)):
+                    consts = {
+                        elt.value for elt in node.elts if isinstance(elt, ast.Constant) and isinstance(elt.value, str)
+                    }
+                    hits = consts & ext_prefixes
+                    if len(hits) >= 2:
+                        bad.append(f"{rel}:{node.lineno} literal {sorted(hits)}")
+        self.assertEqual(bad, [], msg=f"Use works_registry.is_external_ref/get_external_ref_prefixes: {bad}")
+
+    def test_no_duplicate_taxonomy_dicts_outside_works_registry(self) -> None:
+        court_keys = {"sochatchov", "kotzk", "peshischa", "gur", "izbica", "radzin"}
+        stream_keys = {"sochatchov_avnei_nezer", "kotzk_gur_peshischa", "izhbitz_radzin_lublin", "classic_chassidus"}
+        corpus_keys = {"tanach", "bavli", "yerushalmi", "mishnah_tosefta", "zohar_kabbalah", "chassidus_acharonim"}
+        reg_path = Path("scripts") / "smlib" / "works_registry.py"
+        bad: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT)
+            if rel == reg_path:
+                continue
+            src = p.read_text(encoding="utf-8")
+            try:
+                tree = ast.parse(src, filename=str(p))
+            except SyntaxError:
+                tree = compile(src, str(p), "exec", flags=ast.PyCF_ONLY_AST | ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Dict):
+                    str_keys = {k.value for k in node.keys if isinstance(k, ast.Constant) and isinstance(k.value, str)}
+                    has_str_label = any(
+                        (isinstance(v, ast.Constant) and isinstance(v.value, str))
+                        or (
+                            isinstance(v, (ast.Tuple, ast.List))
+                            and any(isinstance(e, ast.Constant) and isinstance(e.value, str) for e in v.elts)
+                        )
+                        for v in node.values
+                    )
+                    if has_str_label and (
+                        len(str_keys & court_keys) >= 3
+                        or len(str_keys & stream_keys) >= 3
+                        or len(str_keys & corpus_keys) >= 5
+                    ):
+                        bad.append(f"{rel}:{node.lineno} duplicates canonical taxonomy keys")
+        self.assertEqual(bad, [], msg=f"Duplicate taxonomy dict literals outside works_registry.py: {bad}")
+
+    def test_works_registry_no_upward_imports(self) -> None:
+        reg_path = ROOT / "scripts" / "smlib" / "works_registry.py"
+        tree = ast.parse(reg_path.read_text(encoding="utf-8"), filename=str(reg_path))
+        forbidden_mods = {"hebrew_ref_data", "smlib.catalog", "catalog"}
+        bad: list[str] = []
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    if alias.name in forbidden_mods or alias.name.endswith(".catalog"):
+                        bad.append(f"line {node.lineno}: import {alias.name}")
+            elif isinstance(node, ast.ImportFrom):
+                mod = node.module or ""
+                if mod in forbidden_mods or mod.endswith(".catalog"):
+                    bad.append(f"line {node.lineno}: from {mod}")
+                for alias in node.names:
+                    if mod == "smlib" and alias.name == "catalog":
+                        bad.append(f"line {node.lineno}: from smlib import catalog")
+        self.assertEqual(bad, [], msg=f"Upward/circular imports in works_registry.py: {bad}")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -35,6 +35,7 @@ from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
 from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 from smlib.topic_matcher import match_mashal_motifs  # noqa: E402
 from smlib.work_matcher import canonical_work_key, ref_aliases  # noqa: E402
+from smlib.works_registry import get_works_registry  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -109,12 +110,13 @@ def _build_kushya_matrix(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str
             "",
         )
         seen_in_maamar: set[str] = set()
+        reg_bmg = get_works_registry()
         for c in cits:
             if c.get("usage_role") not in ("kushya_target", "opening_catalyst", "resolved_contradiction"):
                 continue
             sref = (c.get("sefaria_ref") or "").strip()
             disp = (c.get("display_ref_he") or sref).strip()
-            if not sref or sref.startswith("External:"):
+            if not sref or reg_bmg.is_external_ref(sref):
                 continue
             canon_ref = min(ref_aliases(sref)) if ref_aliases(sref) else sref
             if canon_ref in seen_in_maamar:
@@ -351,11 +353,12 @@ def _build_rare_pair_bridges(
     disp_for_ref: dict[str, str] = {}
     maamar_anchors: dict[str, dict[str, int]] = {}
 
+    reg_rp = get_works_registry()
     for mid, doc in sorted(shard_docs.items()):
         m_refs: dict[str, int] = {}
         for c in doc.get("citations") or []:
             sref = (c.get("sefaria_ref") or "").strip()
-            if not sref or sref.startswith(("External:", "Otzaria:", "Dicta:", "Wikisource:")):
+            if not sref or reg_rp.is_external_ref(sref):
                 continue
             disp_for_ref.setdefault(sref, c.get("display_ref_he") or sref)
             m_refs.setdefault(sref, int(c.get("seg_index", 1)))
@@ -466,23 +469,9 @@ def _build_rare_pair_bridges(
     return _collect_with_conn(None)
 
 
-_HALACHA_CANONICAL_KEYS: frozenset[str] = frozenset(
-    {
-        "mishneh_torah",
-        "shulchan_arukh",
-        "tur",
-        "bach",
-        "smg",
-        "sefer_haittur",
-        "sefer_hachinukh",
-        "pnei_yehoshua",
-        "shaagat_aryeh",
-        "avnei_nezer",
-        "eglei_tal",
-        "mahari_weil",
-        "duties_of_the_heart",
-    }
-)
+_HALACHA_CANONICAL_KEYS: frozenset[str] = frozenset(get_works_registry().get_halachic_work_ids()) | {
+    "duties_of_the_heart"
+}
 
 
 def _is_halachic_citation(cit: dict[str, Any]) -> tuple[bool, str, str]:

@@ -64,6 +64,7 @@ from smlib.io import (  # noqa: E402
     open_sqlite,
 )
 from smlib.logging_utils import get_logger  # noqa: E402
+from smlib.works_registry import get_works_registry  # noqa: E402
 from smlib.sefaria_client import verify_title_match  # noqa: E402
 
 log = get_logger("expand_parallel_corpus")
@@ -253,13 +254,14 @@ def verify_sefaria_title_match(requested_ref: str, data: dict[str, Any]) -> bool
 def fetch_cocitations_phase(dry_run: bool = False) -> None:
     COCITE_DIR.mkdir(parents=True, exist_ok=True)
     verified_refs: set[str] = set()
+    reg_epc = get_works_registry()
     for p in sorted(DATA_MAAMARIM.rglob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
         for c in d.get("citations", []):
             sr = (c.get("sefaria_ref") or "").strip()
             if not sr or c.get("source_text_available") is False:
                 continue
-            if sr.startswith(("External:", "Otzaria:", "Dicta:", "Wikisource:")):
+            if reg_epc.is_external_ref(sr):
                 continue
             verified_refs.add(sr)
 

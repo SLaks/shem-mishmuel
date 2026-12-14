@@ -79,6 +79,7 @@ from smlib.io import (  # noqa: E402
 )
 from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
 from smlib.watchdog import ProgressWatchdog  # noqa: E402
+from smlib.works_registry import get_works_registry  # noqa: E402
 
 log = get_logger("external_source_resolver")
 SKIPS = SkipCounter("external_source_resolver", logger=log)
@@ -216,35 +217,13 @@ WIKISOURCE_SUBPAGE_WORKS: tuple[str, ...] = (
     'חידושי הרי"ם על התורה',
 )
 
-PROVIDER_PREFIX_MAP = {
-    "sefaria": "",
-    "wikisource_he": "Wikisource:",
-    "jewishbooks": "JewishBooks:",
-    "dicta_library": "Dicta:",
-    "otzaria": "Otzaria:",
-    "hebrewbooks": "HebrewBooks:",
-    "chabadlibrary": "ChabadLibrary:",
-    "daat": "Daat:",
-    "benyehuda": "BenYehuda:",
-    "opensiddur": "OpenSiddur:",
-    "tashma": "Tashma:",
-    "curated_print": "Curated:",
-}
+_REG_ESR = get_works_registry()
+
+PROVIDER_PREFIX_MAP = _REG_ESR.get_provider_prefix_map()
 
 PROVIDER_PREFERENCE: dict[str, int] = {
     "sefaria": 0,
-    "otzaria": 1,
-    "wikisource_he": 2,
-    "jewishbooks": 3,
-    "alhatorah": 4,
-    "opensiddur": 5,
-    "benyehuda": 6,
-    "chabadlibrary": 7,
-    "daat": 8,
-    "tashma": 9,
-    "hebrewbooks": 10,
-    "curated_print": 11,
-    "dicta_library": 12,
+    **_REG_ESR.get_provider_resolution_ranks(),
 }
 
 BEN_YEHUDA_OTZARIA_ALLOWLIST: tuple[str, ...] = (
@@ -728,7 +707,7 @@ def recover_legacy_citation_context(
                     s_i = int(sk)
                     for c in sobj.get("cits", []):
                         sr = (c.get("sref") or "").strip()
-                        if sr and not sr.startswith("External:"):
+                        if sr and not _REG_ESR.is_external_ref(sr):
                             req_by_anchor.setdefault((mid, s_i, c["cs"], c["ce"]), []).append(sr)
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
             log.warning("Unreadable legacy resolved citations %s: %s", legacy_path, e)
@@ -2226,15 +2205,15 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
                     SKIPS.add("external_cache_json_unreadable", example=f"{pf.name}: {exc}")
                     continue
                 if doc.get("text") and doc.get("title"):
+                    w_jb = _REG_ESR.lookup_external("jewishbooks", doc["title"], work_he=doc["title"])
+                    jb_cat = _REG_ESR.normalize_citation_category(w_jb.category) if w_jb is not None else "rishonim"
                     _add_doc(
                         "jewishbooks",
                         "JewishBooks",
                         doc["title"],
                         doc.get("url", "https://wiki.jewishbooks.org.il/"),
                         doc["text"],
-                        cat="acharonim_chassidus"
-                        if "אבני נזר" in doc["title"] or "אגלי טל" in doc["title"]
-                        else "rishonim",
+                        cat=jb_cat,
                         doc_uid=pf.name,
                         refresh_existing=force,
                     )
@@ -2273,9 +2252,10 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
                         doc_uid=str(doc.get("path") or of.name),
                     )
 
+        liturgy_cat = _REG_ESR.normalize_citation_category("liturgy")
         for d_path, prov, pref, def_url, def_cat, use_os_title in (
             (BENYEHUDA_DIR, "benyehuda", "BenYehuda", "https://benyehuda.org/", "rishonim", False),
-            (OPENSIDDUR_DIR, "opensiddur", "OpenSiddur", "https://opensiddur.org/", "liturgy", True),
+            (OPENSIDDUR_DIR, "opensiddur", "OpenSiddur", "https://opensiddur.org/", liturgy_cat, True),
             (
                 CHABADLIB_DIR,
                 "chabadlibrary",

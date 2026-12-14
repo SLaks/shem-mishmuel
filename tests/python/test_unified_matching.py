@@ -72,12 +72,21 @@ class TestUnifiedWorkMatcherAndRegistry(unittest.TestCase):
 
     def test_commentary_lhs_scoping_and_fragment_title_cleanup(self) -> None:
         raw = 'Dicta:אברהם יגל על הרמב"ם (קטע שפ״ה)'
-        # Distinct commentator `X על Y` must NOT collapse into target work `Mishneh Torah`
-        self.assertIsNone(wm.resolve_external_book_meta(raw))
+        # Registered commentary resolves to its own canonical entry (`avraham-yagel`), never target `mishneh-torah`
+        res = wm.resolve_external_book_meta(raw)
+        self.assertIsNotNone(res)
+        assert res is not None
+        self.assertEqual(res[1], "avraham-yagel")
         corp, slug, bk_he, _ = hrr.resolve_book_meta(raw)
         self.assertNotEqual(slug, "mishneh-torah")
         self.assertEqual(bk_he, 'אברהם יגל על הרמב"ם')
         self.assertTrue(corp)
+
+        # Unregistered `X על Y` commentator must NOT collapse into target work `Mishneh Torah`
+        unreg = 'Dicta:פירוש אלמוני על הרמב"ם (קטע שפ״ה)'
+        self.assertIsNone(wm.resolve_external_book_meta(unreg))
+        _corp2, slug2, _bk2, _ = hrr.resolve_book_meta(unreg)
+        self.assertNotEqual(slug2, "mishneh-torah")
 
     def test_sifra_detzniuta_yerushalmi_demai_and_homonyms(self) -> None:
         corp_sdt, _, _, _ = hrr.resolve_book_meta("Beur HaGra on Sifra DeTzniuta 1:1")

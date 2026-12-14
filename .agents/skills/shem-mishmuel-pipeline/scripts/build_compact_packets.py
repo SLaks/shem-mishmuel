@@ -50,20 +50,13 @@ from smlib.io import (  # noqa: E402
 )
 from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
 from smlib.watchdog import ProgressWatchdog  # noqa: E402
+from smlib.works_registry import get_works_registry  # noqa: E402
 
 LOGGER = get_logger("build_compact_packets")
+_REG = get_works_registry()
 
 CLASSICAL_CAT_PRIORITY: dict[str, int] = {
-    "tanach": 0,
-    "bavli": 1,
-    "yerushalmi": 2,
-    "mishnah_tosefta": 3,
-    "midrash_aggadah": 4,
-    "midrash_halacha": 5,
-    "zohar_kabbalah": 6,
-    "rishonim": 7,
-    "maharal": 8,
-    "chassidus_acharonim": 9,
+    c.citation_category: c.priority for c in sorted(_REG.corpora.values(), key=lambda x: x.priority)
 }
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
@@ -242,7 +235,10 @@ def ensure_sqlite_updated() -> None:
             cat_meta = match_catalog(tref)
             if cat_meta:
                 sefer_he, author_he, stream, stream_he = cat_meta
-                if stream == "maharal":
+                w_ent = _REG.lookup_sefaria(tref)
+                if w_ent is not None:
+                    cat_norm = w_ent.corpus_id
+                elif stream == "maharal":
                     cat_norm = "maharal"
                 elif stream == "kabbalah_rishonim":
                     cat_norm = hrr.resolve_book_meta(tref, cat or idx_title)[0]

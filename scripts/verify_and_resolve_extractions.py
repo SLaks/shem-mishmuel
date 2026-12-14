@@ -37,6 +37,7 @@ import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402,F401  (kept: historical public import surface)
 from smlib import io as smio  # noqa: E402
+from smlib import work_matcher as wm  # noqa: E402
 from smlib.adaptive_learning import (  # noqa: E402
     AdaptiveLearningStore,
     make_core_pair_key,
@@ -44,6 +45,7 @@ from smlib.adaptive_learning import (  # noqa: E402
 )
 from smlib.chronology import classify_witness_chronology, is_primary_classical_witness  # noqa: E402
 from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue  # noqa: E402
+from smlib.works_registry import get_works_registry  # noqa: E402
 
 log = get_logger("verify_and_resolve_extractions")
 STAGE = "verify_and_resolve_extractions"
@@ -510,7 +512,7 @@ def run_check_extract(run_dir: str | Path | None = None) -> int:
             for c in sobj["cits"]:
                 total_ext_cits += 1
                 sr = c["sref"]
-                if not sr.startswith("External:") and not hrr.is_non_classical_ref(sr):
+                if not get_works_registry().is_external_ref(sr) and not hrr.is_non_classical_ref(sr):
                     all_srefs.add(sr)
 
     missing_srefs: list[str] = []
@@ -732,6 +734,7 @@ def run_resolve_refs(
                     skips.add("fts_query_error", example=f"{req_sref}: {e}")
                     fts_rows = []
                 fts_best = None
+                reg_v = get_works_registry()
                 norm_anchor = czm.norm_cons(exact_text) if hasattr(czm, "norm_cons") else ""
                 for (fsr,) in fts_rows:
                     if fsr in rejected_citation_refs:
@@ -748,9 +751,8 @@ def run_resolve_refs(
                     cand_cat = hrr.citation_category_for_ref(fsr, row[2])
                     if cand_cat == "shem_mishmuel":
                         continue
-                    if cand_cat in ("acharonim_chassidus", "chassidus_acharonim") and req_cat not in (
-                        "acharonim_chassidus",
-                        "chassidus_acharonim",
+                    if reg_v.normalize_citation_category(cand_cat) == "acharonim_chassidus" and (
+                        reg_v.normalize_citation_category(req_cat) != "acharonim_chassidus"
                     ):
                         continue
                     if rare_missing and not is_primary_classical_witness(fsr, row[2] or "", cand_cat):
@@ -769,7 +771,7 @@ def run_resolve_refs(
                     elif ov < 0.85:
                         continue
                     cand_tier, _ = classify_witness_chronology(fsr, row[2] or cand_cat)
-                    cat_p = czm.CLASSICAL_CAT_PRIORITY.get(cand_cat, 50)
+                    cat_p = czm.CLASSICAL_CAT_PRIORITY.get(reg_v.normalize_citation_category(cand_cat), 50)
                     same_cat_bonus = 1 if (req_cat == "tanach" and cand_cat == "tanach") else 0
                     cand_tuple = (same_cat_bonus, ov, -cand_tier, -cat_p, fsr, row)
                     if fts_best is None or cand_tuple > fts_best:
@@ -803,49 +805,10 @@ def run_resolve_refs(
         def map_to_external_fallback(sref: str) -> tuple[str, str] | None:
             """Convert genuine named classical, liturgical, or Vilna-Zohar refs absent from SQLite into clean Hebrew External refs."""
             sr = (sref or "").strip().rstrip(".,;: ")
+            reg = get_works_registry()
             if not sr or hrr.is_non_classical_ref(sr):
                 return None
 
-            liturgy_map: list[tuple[str, str]] = [
-                ("Al HaNissim", "תפילת על הנסים"),
-                ("Ma'oz Tzur", "פיוט מעוז צור"),
-                ("Maoz Tzur", "פיוט מעוז צור"),
-                ("Hanerot Halalu", "נוסח הנרות הללו"),
-                ("Hallel", "תפילת הלל"),
-                ("Arami Oved Avi", "הגדה של פסח (אנוס על פי הדיבור)"),
-                ("Pesach Haggadah", "הגדה של פסח"),
-                ("Passover Haggadah", "הגדה של פסח"),
-                ("Lekha Dodi", "פיוט לכה דודי"),
-                ("Zemirot", "זמירות שבת"),
-                ("Musaf for Festivals", "תפילת מוסף למועדים"),
-                ("Musaf for Rosh Chodesh", "תפילת מוסף לראש חודש"),
-                ("Musaf", "תפילת מוסף לשבת"),
-                ("Brachot Achronot", "ברכת המזון (נוסח אשכנז)"),
-                ("Kedushat HaYom", "קידוש וברכת היום"),
-                ("Sanctity of the Day", "קידוש וברכת היום"),
-                ("Kiddush", "קידוש לשבת"),
-                ("Zikhronot", "זכרונות לראש השנה"),
-                ("Zichronot", "זכרונות לראש השנה"),
-                ("Tachanun", "תפילת תחנון"),
-                ("David", "ברכת את צמח דוד (תפילת שמונה עשרה)"),
-                ("Modim", "ברכת מודים (תפילת שמונה עשרה)"),
-                ("Thanksgiving", "ברכת מודים (תפילת שמונה עשרה)"),
-                ("Candle Lighting", "סדר הדלקת נר חנוכה"),
-                ("Machzor Rosh Hashanah", "מחזור ראש השנה"),
-                ("Siddur Sefard", "סידור נוסח ספרד"),
-                ("Siddur Ashkenaz", "סידור נוסח אשכנז"),
-            ]
-            if sr.startswith(
-                ("Siddur ", "Machzor ", "Pesach Haggadah", "Passover Haggadah", "Ma'oz Tzur", "Maoz Tzur")
-            ):
-                for needle, he_lbl in liturgy_map:
-                    if needle in sr:
-                        return he_lbl, "rishonim"
-
-            if sr.startswith("Sefer Mitzvot Gadol"):
-                return 'ספר מצוות גדול (סמ"ג), הלכות חנוכה', "rishonim"
-            if sr.startswith("Duties of the Heart"):
-                return "חובות הלבבות, שער יחוד המעשה ה׳", "rishonim"
             m_z = re.match(r"^Zohar\s+(\d+):(\d+)([ab])$", sr)
             if m_z:
                 v_h = hrr.int_to_hebrew_gematria(int(m_z.group(1)))
@@ -855,14 +818,25 @@ def run_resolve_refs(
             if sr == "Zohar":
                 return "זוהר הקדוש", "zohar_kabbalah"
 
-            # Any other classical work resolvable via hebrew_ref_resolver with zero ASCII letters
+            # Canonical full Hebrew resolution via hebrew_ref_resolver
             try:
                 resolved_he = hrr.resolve_hebrew_ref(sr)
                 if resolved_he and not hrr.ASCII_ALPHA_RE.search(resolved_he):
-                    cat = hrr.citation_category_for_ref(sr)
+                    cat = reg.normalize_citation_category(hrr.citation_category_for_ref(sr))
                     return resolved_he, cat
             except (KeyError, ValueError, TypeError, IndexError, AttributeError) as e:
                 skips.add("external_fallback_label_error", example=f"{sr}: {type(e).__name__}: {e}")
+
+            # Fallback to canonical work title & category from WorksRegistry
+            w_ent = reg.lookup_sefaria(sr)
+            if (
+                w_ent is not None
+                and not w_ent.is_umbrella
+                and w_ent.sefer_he
+                and not hrr.ASCII_ALPHA_RE.search(w_ent.sefer_he)
+                and not reg.is_non_classical_text(w_ent.sefer_en)
+            ):
+                return w_ent.sefer_he, reg.normalize_citation_category(w_ent.category)
             return None
 
         resolved_all: dict[str, dict[str, Any]] = {}
@@ -879,6 +853,7 @@ def run_resolve_refs(
         ext_matcher = esr.LocalMultiProviderMatcher()
         stack.callback(ext_matcher.close)
 
+        reg_res = get_works_registry()
         for mid, segs_dict in sorted(norm_data.items()):
             resolved_all[mid] = {}
             for s_key, sobj in sorted(segs_dict.items(), key=lambda kv: int(kv[0])):
@@ -889,27 +864,22 @@ def run_resolve_refs(
                     ex = cit["exact_text"]
                     cmode = cit["m"]
 
-                    if sref.startswith("External:"):
-                        ext_title = sref[len("External:") :].strip()
+                    if reg_res.is_external_ref(sref):
+                        ext_title = reg_res.strip_external_ref_prefix(sref)
                         if hrr.ASCII_ALPHA_RE.search(ext_title) or not ext_title:
                             missing_report.append(
                                 {"mid": mid, "seg": s_key, "sref": sref, "reason": "bad_external_title"}
                             )
                             stats["dropped_missing"] += 1
                             continue
-                        cat = (
-                            "zohar_kabbalah" if ("הארי" in ext_title or 'האר"י' in ext_title) else "acharonim_chassidus"
-                        )
-                        if (
-                            'סמ"ג' in ext_title
-                            or "ספר מצות גדול" in ext_title
-                            or "ספר מצוות גדול" in ext_title
-                            or "אבודרהם" in ext_title
-                            or "רשב" in ext_title
-                        ):
-                            cat = "rishonim"
-                        elif "פסיקתא" in ext_title or "ילקוט" in ext_title or "מדרש" in ext_title:
-                            cat = "midrash_aggadah"
+                        w_ext = reg_res.lookup_any("external_segments", sref, work_he=ext_title)
+                        if w_ext is not None:
+                            cat = reg_res.normalize_citation_category(w_ext.category)
+                        else:
+                            meta_ext = wm.resolve_external_book_meta(sref)
+                            cat = (
+                                reg_res.normalize_citation_category(meta_ext[0]) if meta_ext else "acharonim_chassidus"
+                            )
 
                         ext_res = ext_matcher.resolve(f"ext-{mid}-s{s_key}", ext_title, ex, [sref], cat)
                         if ext_res["resolved"]:

@@ -201,7 +201,7 @@ def _build_stratified_citation_cases(
     for mid, doc in sorted(shards.items()):
         for cit in doc.get("citations") or []:
             sref = (cit.get("sefaria_ref") or "").strip()
-            if not sref or sref.startswith(("External:", "FamilyTradition:")):
+            if not sref or reg.is_external_ref(sref) or sref.startswith("FamilyTradition:"):
                 continue
             cat = cit.get("category") or ""
             # Skip bare Tanach verses as citation targets (always cited verbatim in text anyway)
