@@ -319,11 +319,10 @@
       "canonical_excerpt_he": "אֲבָל גַּבֵּי בֵּיצָה, אֵימַת גָּדְלָה? לְכִי מַסְרְחָא, וְכִי אַסְרַחָא — עַפְרָא בְּעָלְמָא הוּא, אֲפִילּוּ רַבִּי אֱלִיעֶזֶר מוֹדֶה! וְעוֹד, תַּנְיָא בְּהֶדְיָא: מוֹדֶה רַבִּי אֱלִיעֶזֶר לַחֲכָמִים בְּאֶפְרוֹחַ בֵּיצַת טְרֵפָה שֶׁמּוּתָּר! אֲמַר לֵיהּ: אִי תַּנְיָא — תַּנְיָא.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בגמ' תמורה ל\"א ע\"א: לכי מסרחא"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5671-01-s04-02",
@@ -386,23 +385,21 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s04-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.784,
+          "composite_score": 0.9247,
           "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.53,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.92
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -540,7 +537,7 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL01",
-      "one_line_note_he": "במאמר שלפנינו מבחין השם משמואל בין התעלות רגילה הדורשת שבירה והתבטלות לפני כל מדרגה לבין בחינת השבת שבה העליה נמשכת ברצף"
+      "one_line_note_he": "במאמר שלפנינו מבחין השם משמואל בין התעלות רגילה הדורשת שבירה והתבטלות לפני כל מדרגה לבין בחינת השבת שבה העליה נמשכת ברצף ובמנוחה."
     },
     {
       "parallel_id": "par-vayeshev-5671-02-03",
@@ -586,7 +583,7 @@
       "dibur_hamatchil_he": "מאלמים אלומים ותשתחוין לאלומתי",
       "target_work": {
         "sefer_he": "באר מים חיים",
-        "author_he": "אדמו\"רי החסידות",
+        "author_he": "רבי מנחם נחום מטשרנוביל",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד",
         "court_id": "besht_maggid",
@@ -623,7 +620,7 @@
       "dibur_hamatchil_he": "הענין ידוע דא\"א להיות עלי' לאדם",
       "target_work": {
         "sefer_he": "צרור המור",
-        "author_he": "ראשונים / קבלה",
+        "author_he": "רבותינו המפרשים וחז\"ל",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"

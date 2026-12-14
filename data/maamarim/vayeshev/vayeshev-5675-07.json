@@ -131,21 +131,20 @@
       "canonical_excerpt_he": "...דַּרְגִּין. וּגְזִירוּ דְּהַהוּא קַיָּימָא, לְאַעְבְּרָא הַהוּא עָרְלָה. מִקַּמֵּי בְּרִית. דְּהָא בְּהַהוּא זִמְנָא דְּמִתְכַּנְשֵׁי עַמָּא קַדִּישָׁא לְאַעְבְּרָא הַהוּא עָרְלָה מִקַּמֵּי בְּרִית, קוּדְשָׁא בְּרִיךְ הוּא כָּנִישׁ כָּל פָּמַלְיָא דִּילֵיהּ, וְאִתְגְּלֵי וַדַּאי לְאַעְבְּרָא לְהַהוּא עָרְלָה לְעֵילָּא, מִקַּמֵּי בְּרִית קַיָּימָא קַדִּישָׁא. דְּהָא כָּל עוֹבָדִין דְּיִשְׂרָאֵל עַבְדִּין לְתַתָּא, מִתְעָרֵי עוֹבָדָא לְעֵילָּא. וּבְהַהוּא זִמְנָא אִתְדַּחְיָיא הַהוּא עָרְלָה, מִכָּל עַמָּא קַדִּישָׁא לְעֵילָּא. וּלְהַהוּא עָרְלָה...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בזוהר הלשון המדויקת היא: 'קודשא בריך הוא כניש כל פמליא דיליה, ואתגלי ודאי לאעברא לההוא ערלה לעילא, מקמי ברית קיימא קדישא'."
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-02-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.644,
+          "composite_score": 0.6515,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6881,
+            "lexical_fidelity": 0.7401,
             "relevance": 0.9,
             "topic_alignment": 0.35,
             "surrounding_context": 0.9,
@@ -199,7 +198,7 @@
         "stream_label_he": "מוסר ומחשבה",
         "reliability": "primary"
       },
-      "display_ref_he": "נפש החיים/שער א/פרק ו#10",
+      "display_ref_he": "נפש החיים/שער א/פרק ו",
       "sefaria_ref": "Wikisource:נפש החיים/שער א/פרק ו#10",
       "sefaria_url": "",
       "source_provider": "wikisource_he",

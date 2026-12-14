@@ -45,6 +45,7 @@
         "question_he": "מדוע שחיטת השעיר בידי האחים נחשבה כעונש מידה כנגד מידה ליוסף על חשדו בהם באבר מן החי, והרי יכלו להרוג את השעיר בכל דרך לטבול את הכתונת",
         "raised_in_seg": 1,
         "resolved_in_segs": [
+          1,
           2
         ]
       }
@@ -146,6 +147,16 @@
           },
           {
             "raw_pos": 353,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 385,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 402,
             "replace_len": 0,
             "text": "“"
           },
@@ -565,23 +576,21 @@
         "audit_id": "aud-cit-iv-vayeshev-5679-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7871,
+          "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.53,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -878,11 +887,10 @@
       "canonical_excerpt_he": "וְ֭יֵקַר פִּדְי֥וֹן נַפְשָׁ֗ם וְחָדַ֥ל לְעוֹלָֽם׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "במקרא נאמר 'ויקר פדיון נפשם' בלשון רבים ובכתיב חסר, ובשם משמואל הוסב ליחיד 'וייקר פדיון נפשו'."
+        "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5679-01-s15-05",
@@ -917,7 +925,7 @@
       "parallel_id": "par-vayeshev-5679-02-01",
       "tier": "iyun",
       "seg_index": 1,
-      "dibur_hamatchil_he": "אינם אלא שוחטים ואוכלים וישחטו שעיר עזים",
+      "dibur_hamatchil_he": "אינם אלא שוחטים ואוכלים וישחטו שעיר",
       "target_work": {
         "sefer_he": "גור אריה",
         "author_he": "מהר\"ל מפראג",
@@ -953,10 +961,10 @@
       "parallel_id": "par-vayeshev-5679-02-02",
       "tier": "ayen_od",
       "seg_index": 1,
-      "dibur_hamatchil_he": "אפי' בשעת הקלקלה אינם אלא שוחטים ואוכלים",
+      "dibur_hamatchil_he": "אפי' בשעת הקלקלה אינם אלא שוחטים",
       "target_work": {
         "sefer_he": "באר מים חיים",
-        "author_he": "אדמו\"רי החסידות",
+        "author_he": "רבי מנחם נחום מטשרנוביל",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד",
         "court_id": "besht_maggid",

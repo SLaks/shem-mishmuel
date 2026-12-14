@@ -305,6 +305,16 @@
       "editorial": {
         "punct_edits": [
           {
+            "raw_pos": 50,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 73,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 188,
             "replace_len": 0,
             "text": "."
@@ -642,7 +652,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.6487,
+            "relevance": 0.6486,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -684,11 +694,10 @@
       "canonical_excerpt_he": "וְהָיָ֤ה אֽוֹר־יִשְׂרָאֵל֙ לְאֵ֔שׁ וּקְדוֹשׁ֖וֹ לְלֶהָבָ֑ה וּבָעֲרָ֗ה וְאָכְלָ֛ה שִׁית֥וֹ וּשְׁמִיר֖וֹ בְּי֥וֹם אֶחָֽד׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בשם משמואל נכתב 'ללהב' ובפסוק נאמר 'ללהבה'"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5681-06-s03-01",
@@ -879,6 +888,62 @@
         [
           211,
           261
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-mem-chanukah-5681-06-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 50,
+        "char_end": 73,
+        "exact_text": "שני משיחים משיח בן יוסף"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "נחל קדומים על תורה י״ד:ל״ד:א׳",
+      "sefaria_ref": "Nachal Kedumim on Torah, Leviticus 14:34:1",
+      "sefaria_url": "https://www.sefaria.org/Nachal_Kedumim_on_Torah%2C_Leviticus_14.34.1",
+      "canonical_excerpt_he": "...גלות בבל נבנה בית המקדש בשניה. ואם ישוב הנגע ופרח זה חרבן בית שני שחזרו וחטאו צרעת ממארת היא שנאמר במארה אתם נארים. והבא אל הבית כל ימי הסגיר אותו יטמא כלומר כל הימים שהסגיר הקב\"ה ביד אומה הבא לשם עובר בלאו בבלה יובאו ושמה יהיו עד יום פקדי אותם. ואם בא יבא הכהן שנא' אם יתמהמה חכה לו כי בא יבא. והנה לא פשה הנגע שנא' וברותי מכם המורדים וכתיב ואסירה כל בדיליך. וטהר הבית שנאמר וחטאת את הבית וכפרתהו. ולקח לחטא את הבית שתי צפרים שנאמר ולקחתי אתכם אחד מעיר ושנים ממשפחה. ד\"א שתי צפרים שני משיחים משיח בן יוסף ומשיח בן דוד ועץ ארז אלו ת\"ח כמ\"ש בשבת ונטעתי חמשה...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-chanukah-5681-06-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8672,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.72
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Nachal_Kedumim_on_Torah%2C_Leviticus_14.34.1",
+      "quote_spans": [
+        [
+          485,
+          508
         ]
       ]
     },

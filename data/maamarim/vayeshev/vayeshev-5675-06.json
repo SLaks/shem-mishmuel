@@ -492,7 +492,7 @@
         "char_end": 30,
         "exact_text": "יום ליבשה לר' יהודה הלוי"
       },
-      "category": "acharonim_chassidus",
+      "category": "rishonim",
       "citation_mode": "explicit_locus",
       "usage_role": "opening_catalyst",
       "display_ref_he": "[יום ליבשה נהפכו מצולים] (קטע א׳)",
@@ -510,9 +510,9 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5792,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "escalate",
+          "composite_score": 0.8274,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.74,
             "relevance": 0.9,
@@ -521,12 +521,10 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.92
           },
-          "action_flags": [
-            "UNATTRIBUTED_LATE_CONCURRENCY"
-          ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_text_available": true,
@@ -787,11 +785,10 @@
       "canonical_excerpt_he": "וְהַיְינוּ דַּאֲמַר לֵיהּ הָהוּא מִינָא לְרַב כָּהֲנָא: אָמְרִיתוּ נִדָּה שְׁרֵי לְיַיחוֹדֵי בַּהֲדֵי גַּבְרָא. אֶפְשָׁר אֵשׁ בִּנְעוֹרֶת וְאֵינָהּ מְהַבְהֶבֶת? אֲמַר לֵיהּ: הַתּוֹרָה הֵעִידָה עָלֵינוּ ״סוּגָה בַּשּׁוֹשַׁנִּים״, שֶׁאֲפִילּוּ כְּסוּגָה בַּשּׁוֹשַׁנִּים לֹא יִפְרְצוּ בָּהֶן פְּרָצוֹת.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בגמרא סנהדרין לז.: מין שאל את רב כהנא (כאן: מטרונה את ר\"י); יחוד (כאן: יחיד); מהבהבת (כאן: מבערת)"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-02-s03-07",
@@ -1003,11 +1000,10 @@
       "canonical_excerpt_he": "לֹ֣א אֶת־אֲבֹתֵ֔ינוּ כָּרַ֥ת יְהֹוָ֖ה אֶת־הַבְּרִ֣ית הַזֹּ֑את כִּ֣י אִתָּ֔נוּ אֲנַ֨חְנוּ אֵ֥לֶּה פֹ֛ה הַיּ֖וֹם כֻּלָּ֥נוּ חַיִּֽים׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בפסוק כתיב \"אנחנו אלה פה היום כלנו חיים\", ובשם משמואל נדפס \"פה חיים כולנו חיים\" (תיבת \"חיים\" במקום \"היום\")."
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-02-s04-03",
@@ -1059,11 +1055,10 @@
       "canonical_excerpt_he": "אֲשֶׁ֛ר עוֹד־בִּקְשָׁ֥ה נַפְשִׁ֖י וְלֹ֣א מָצָ֑אתִי אָדָ֞ם אֶחָ֤ד מֵאֶ֙לֶף֙ מָצָ֔אתִי וְאִשָּׁ֥ה בְכׇל־אֵ֖לֶּה לֹ֥א מָצָֽאתִי׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בפסוק: אדם אחד מאלף מצאתי"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-02-s04-04",

@@ -45,6 +45,7 @@
         "question_he": "מדוע המתין הקדוש ברוך הוא עם סורחן השרים עד לאחר מעשה אשת פוטיפר במקום להקדים רפואה למכה",
         "raised_in_seg": 1,
         "resolved_in_segs": [
+          1,
           4
         ]
       }
@@ -232,6 +233,16 @@
       ],
       "editorial": {
         "punct_edits": [
+          {
+            "raw_pos": 97,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 114,
+            "replace_len": 0,
+            "text": "“"
+          },
           {
             "raw_pos": 114,
             "replace_len": 1,
@@ -654,12 +665,12 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s08-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9123,
+          "composite_score": 0.9122,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9171,
-            "relevance": 0.9148,
+            "relevance": 0.9147,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -756,11 +767,10 @@
       "attribution_note_he": "דברי האריז\"ל המובאים בשם ליקוטי תורה מופיעים בהקבלה בשער הפסוקים (פרשת וישב, מ\"ג), שם מבואר כי שלושת שרי פרעה — שר המשקים, שר האופים ושר הטבחים — הם כנגד הקנה, הוושט והוורידין.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "המיפוי הזהה של שלשת השרים לקנה, ושט וורידין מובא כאן בחיבור המקביל של כתבי האר\"י (שער הפסוקים במקום ליקוטי התורה), ושם משויכים הפרטים למוחין (חכמה, בינה, דעת) בלי ההסבר הפיזיולוגי על שאיבת הריאה ובליעת המאכל."
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.88,
         "audit_id": "aud-cit-vag-vayeshev-5683-01-09-088",
@@ -792,6 +802,64 @@
         [
           112,
           122
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-mem-vayeshev-5683-02-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 97,
+        "char_end": 114,
+        "exact_text": "קנה וושט והורידין"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שער ההקדמות י״ב:ב׳",
+      "sefaria_ref": "Sha'ar HaHakdamot, Zeir Anpin 12:2",
+      "sefaria_url": "https://www.sefaria.org/Sha%27ar_HaHakdamot%2C_Zeir_Anpin_12.2",
+      "canonical_excerpt_he": "...החופין אל המוחין דגדלות ואמנ' ממה שירד אל הגרון נעשה ממנו בחי' הקנה והוושט והוורידין שהם שר המשקים ושר הטבחים ושר האופי' כנז' במקומו ולכן גרון בגי' ג\"פ אלהי\"ם עם הכולל שהם מוחין דקטנות כנז\"ל בדרוש שקדם לזה גם בענין הלשון והשפתי' והפה והשיני' כבר נת' אצלינו בסוף אדרת האזינו בענין (בדפו\"י ע\"ב) אחה\"ע גיכ\"ק וכו' כי ה' מוצאות אשר בפה שהם הגרון והחיך וכו' הם בחי' ה' גבו' מנצפ\"ך האמנ' כמו שביארנו בחי' הגרון איך נעשה מג' אלהי' דמוחין דקטנות גם נבאר עד\"ז בחי' שאר הה' מוצאות איך נעשי' מן האלהי' דקטנות הנז' וזה ענינם הנה הלשון אות ש' שבו הוא אלהי\"ם במלוי יודי\"ן...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayeshev-5683-02-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6575,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.4333,
+            "relevance": 0.6372,
+            "topic_alignment": 0.9503,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sha%27ar_HaHakdamot%2C_Zeir_Anpin_12.2",
+      "quote_spans": [
+        [
+          66,
+          87
         ]
       ]
     },
@@ -867,11 +935,10 @@
       "canonical_excerpt_he": "...שֶׁנֶּאֱמַר: וְהָיָה לָכֶם לְמִשְׁמֶרֶת. וְשַׁחֲטוּ אוֹתוֹ, אַתֶּם שׁוֹחֲטִים פֶּסַח וַאֲנִי שׁוֹחֵט בְּכוֹרִים. וְלָקְחוּ מִן הַדָּם וְנָתְנוּ עַל שְׁתֵּי הַמְזוּזֹת, שֶׁאֲנִי פּוֹסֵחַ וּמֵגֵן עֲלֵיכֶם. וְיִהְיוּ זְהִירִין בּוֹ, שֶׁבַּלַּיְלָה הוּא נֶאֱכָל, שֶׁנֶּאֱמַר: וְאָכְלוּ אֶת הַבָּשָׂר בַּלַּיְלָה הַזֶּה צְלִי אֵשׁ, בִּשְׁבִיל אַבְרָהָם שֶׁהִצַּלְתִּיו מִכִּבְשַׁן הָאֵשׁ. וּמַצּוֹת, בִּשְׁבִיל שָׂרָה שֶׁעָשְׂתָה לְמַלְאֲכֵי הַשָּׁרֵת עֻגוֹת וְלֹא טָעֲמוּ לֶחֶם. מְרֹרִים, בִּשְׁבִיל יַעֲקֹב, שֶׁכְּשֵׁם שֶׁנִּרְדְּפוּ בָּנָיו בְּמִצְרַיִם כָּךְ...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בשמות רבה שבספריא הנוסח הוא 'אתם שוחטים פסח ואני שוחט בכורים' ולא 'הפסחים' ו'הבכורות'."
+        "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5683-01-s09-03",
@@ -891,7 +958,6 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "LITURGY_VARIANT_CONFLICT",
             "EXPLICIT_WORK_MISMATCH"
           ],
           "recommended_action": "re_retrieve_with_context_constraint"
@@ -929,7 +995,7 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5683-01-s09-04",
@@ -941,7 +1007,7 @@
           "dimensions": {
             "lexical_fidelity": 0.3789,
             "relevance": 0.6771,
-            "topic_alignment": 0.7234,
+            "topic_alignment": 0.7233,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -1214,7 +1280,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3263,
-            "relevance": 0.5503,
+            "relevance": 0.5502,
             "topic_alignment": 0.3551,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1439,7 +1505,7 @@
       "dibur_hamatchil_he": "ואת שר האופים דחה בפתרון חלומו לרע",
       "target_work": {
         "sefer_he": "אגרא דכלה",
-        "author_he": "אדמו\"רי החסידות",
+        "author_he": "רבותינו גדולי החסידות בגליציה ופולין",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד",
         "court_id": "galicia_hungary",

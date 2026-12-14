@@ -407,7 +407,7 @@
           "char_start": 88,
           "char_end": 91,
           "abbr": "ז\"ל",
-          "expanded_he": "זכרונם לברכה"
+          "expanded_he": "זכרונו לברכה"
         }
       ],
       "resolves_kushya_ids": [
@@ -728,13 +728,13 @@
         "audit_id": "aud-cit-chanukah-5674-05-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6201,
+          "composite_score": 0.6237,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.401,
             "relevance": 0.6474,
-            "topic_alignment": 0.6666,
+            "topic_alignment": 0.7066,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -885,11 +885,10 @@
       "canonical_excerpt_he": "מַעְיַ֣ן גַּנִּ֔ים בְּאֵ֖ר מַ֣יִם חַיִּ֑ים וְנֹזְלִ֖ים מִן־לְבָנֽוֹן׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בשם משמואל נדפס בטעות 'מים איים' במקום 'מים חיים' שבפסוק, ו'הנובע תמיד' הוא פרפרזה ל'באר מים חיים'."
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5674-05-s02-05",
@@ -900,7 +899,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.3846,
+            "relevance": 0.3847,
             "topic_alignment": 0.1826,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -928,7 +927,7 @@
         "char_end": 69,
         "exact_text": "ספר יצירה המליך אות ע' ברוגז וכו' עד טבת בשנה"
       },
-      "category": "zohar_kabbalah",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "ספר יצירה ה׳:ב׳",
@@ -1015,11 +1014,10 @@
       "attribution_note_he": "בספר פרי צדיק (חנוכה ט\"ז:א') מובא בשם האריז\"ל שחודשי טבת ושבט הם העיניים, ומבואר שם שחודש טבת הוא בחינת עין ימין.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "המובאה היא מתוך החיבור המקביל פרי צדיק, המאשר במפורש \"שחודש טבת בחי' עין ימין\", אך בקטע זה אינו מביא זאת בשם האריז\"ל, אינו מזכיר את חילוק שאר החדשים לאברי הראש ואינו מביא את ספר יצירה."
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.88,
         "audit_id": "aud-cit-vag-chanukah-5674-05-03-022",
@@ -1031,7 +1029,7 @@
           "dimensions": {
             "lexical_fidelity": 0.5498,
             "relevance": 0.8429,
-            "topic_alignment": 0.7537,
+            "topic_alignment": 0.7538,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -1081,7 +1079,7 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-05-s03-02",
@@ -1147,7 +1145,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.21,
-            "relevance": 0.7879,
+            "relevance": 0.7878,
             "topic_alignment": 0.65,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
@@ -1240,11 +1238,10 @@
       "canonical_excerpt_he": "יַ֥חְפְּֽשׂוּ־עוֹלֹ֗ת תַּ֭מְנוּ חֵ֣פֶשׂ מְחֻפָּ֑שׂ וְקֶ֥רֶב אִ֝֗ישׁ וְלֵ֣ב עָמֹֽק׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בפסוק בתהלים נאמר 'וקרב איש ולב עמק', והשם משמואל משתמש בביטוי כמליצה 'מקרב ולב עמוק' בהשמטת תיבת 'איש'."
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5674-05-s04-03",
@@ -1306,7 +1303,7 @@
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9469,
+            "topic_alignment": 0.947,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

@@ -142,6 +142,16 @@
             "text": "."
           },
           {
+            "raw_pos": 173,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 195,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 241,
             "replace_len": 0,
             "text": ":"
@@ -440,11 +450,10 @@
       "attribution_note_he": "בפרי עץ חיים (שער ר\"ח חנוכה ופורים ד', י\"ד) מובאת כוונת הג' יחודים העולים בגימטריא נ\"ר בענייני חנוכה ונרותיה.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "המאמר בפרי עץ חיים פותח בלשון \"מהחברים\" ומפנה לג' ייחודים הנ\"ל שגימטרייתם \"נ\"ר\" בכוונת מילת \"נ\"ר\" שבברכה, בלי לקשר זאת לשלוש המצוות נרות, הלל והודאה."
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.88,
         "audit_id": "aud-cit-vag-chanukah-5675-01-02-024",
@@ -509,13 +518,13 @@
         "audit_id": "aud-cit-cue-chanukah-5675-01-s02-032",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5541,
+          "composite_score": 0.6186,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4144,
-            "relevance": 0.6177,
-            "topic_alignment": 0.3097,
+            "lexical_fidelity": 0.4794,
+            "relevance": 0.7551,
+            "topic_alignment": 0.3984,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

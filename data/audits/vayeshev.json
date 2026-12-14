@@ -723,7 +723,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:1-14:9",
-        "candidate_sefaria_ref": "Shabbat 111:16",
+        "candidate_sefaria_ref": "Shabbat 56a:16",
         "input_payload_sha256": "c6bbd15bebfd79bb9c226b498369309cee43b7898cd2bd89ea1a5d7307af4cc1"
       },
       "deterministic_checks": {
@@ -2326,6 +2326,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5674-01-s08-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5674-01-s08-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:1-11:8",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "fa51c22231c3fe763b4ea5c7a57b4c6926d96b0c3474afa8744a518139f11f16"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayeshev-5676-01-s07-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5676-01-s07-01",
@@ -2339,6 +2361,72 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 8:1-10:7",
         "candidate_sefaria_ref": "Rashi on Genesis 37:2:1",
         "input_payload_sha256": "07b4fd64371e2cb3ab6ac272597c34f2badaa5feb58d4dea2d6ea6dc974c1106"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5676-01-s10-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5676-01-s10-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 8:1-10:10",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "37a4468a252168fb20e65274bda2face258bad24ac7e905181ef60a55fcc0fa3"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5677-01-s04-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5677-01-s04-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:1-14:4",
+        "candidate_sefaria_ref": "Nachal Kedumim on Torah, Leviticus 14:34:1",
+        "input_payload_sha256": "171017fd46848f9808aed83544ab7813dcb27b238f8d4f80446ee421b41b3243"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5677-01-s05-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5677-01-s05-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:1-14:5",
+        "candidate_sefaria_ref": "Nachal Kedumim on Torah, Leviticus 14:34:1",
+        "input_payload_sha256": "58aff8998fc5e3e4fcfd9863ee9f3f73b36c00208c07a5964294aedd1e590424"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -2370,6 +2458,50 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5677-01-s10-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5677-01-s10-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:1-14:10",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "62708a0f0f58e6cf4f1298829e56ce693374e4d68ada8d273c343ae8cd277c37"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5677-02-s01-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5677-02-s01-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:15-20:1",
+        "candidate_sefaria_ref": "Sifrei Bamidbar 153:2",
+        "input_payload_sha256": "5f1633cb6e52bb2385679b4004073f97616c51c7a4c9bf6bc58d0f104009ef13"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayeshev-5678-01-s15-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5678-01-s15-01",
@@ -2383,6 +2515,50 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:1-19:15",
         "candidate_sefaria_ref": "Genesis 33:18",
         "input_payload_sha256": "ac74c57f591d1a78107560221265c64d752fab865c6ce4caa11ad924db1cbb38"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5678-01-s17-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5678-01-s17-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:1-19:17",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "1af533fca4f6e02761b594187cf61e3373f2264e1763a40d130bb83b25cc0a07"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5678-02-s05-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5678-02-s05-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:20-24:5",
+        "candidate_sefaria_ref": "Ezra ben Solomon on Song of Songs 6:5:41",
+        "input_payload_sha256": "748a35c0ef411267ad6111c609c5e4ccdf58e838c93628a992485375e232e914"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -2458,6 +2634,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5679-01-s12-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5679-01-s12-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:1-13:12",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "d143769c496680c9c572f0b0e93f3e7a38169f35ffc6e5e54e3284fe142a9a83"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayeshev-5679-04-s01-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5679-04-s01-01",
@@ -2471,6 +2669,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:18:1",
         "candidate_sefaria_ref": "Proverbs 10:25",
         "input_payload_sha256": "f97d0098e96ecdb60dd359932edaa2d65e907f935cb68da2348894a755952019"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5679-06-s01-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5679-06-s01-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:21-22:1",
+        "candidate_sefaria_ref": "Megalleh Amukkot on Torah, Miketz 8",
+        "input_payload_sha256": "96f2acf2005b882517090e700fdc8b97d433a98f040f0c566c85bfca0cf5d749"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -2515,6 +2735,50 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 12:4",
         "candidate_sefaria_ref": "Proverbs 10:25",
         "input_payload_sha256": "21267dc4bf66f141752fd89d1dc2fd42f26c89bf48169f90f466620ce89bf539"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5680-01-s04-03",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5680-01-s04-03",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 12:4",
+        "candidate_sefaria_ref": "Megalleh Amukkot on Torah, Miketz 8",
+        "input_payload_sha256": "475dec98fbd7a732f13f5ba2d897a91ff4b757de100fca2c79f5deae95d77efb"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5680-01-s07-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5680-01-s07-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 12:7",
+        "candidate_sefaria_ref": "Megalleh Amukkot on Torah, Miketz 8",
+        "input_payload_sha256": "b1f690fe04236437a2c6efa558fc80ad9a9131c2a1b2cc67ef76e979733078df"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -2612,6 +2876,50 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5681-01-s05-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5681-01-s05-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 13:5",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "7ce5b70d4f0a40caf202a1766a635261d9aaa395d0a6f58a3f33349e61005841"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5681-01-s10-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5681-01-s10-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 13:10",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "78ca93eec9f965baa89ec373a157617f94550503f47925efd53fab685051dc01"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayeshev-5682-01-s02-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5682-01-s02-01",
@@ -2656,6 +2964,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5683-02-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5683-02-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 15:8-11:2",
+        "candidate_sefaria_ref": "Sha'ar HaHakdamot, Zeir Anpin 12:2",
+        "input_payload_sha256": "804ccfc21bd0eb8ca0ca1b98c7162fe0126134077b41130d057544e224df65fb"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-vag-vayeshev-5672-01-03-052",
       "connection_class": "citation",
       "target_object_id": "cit-vag-vayeshev-5672-01-03-052",
@@ -2684,146 +3014,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-vag-vayeshev-5672-01-03-052-w1",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5672-01-03-052-w1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:3",
-        "candidate_sefaria_ref": "Be'er Mayim Chaim, Exodus 15:5:2",
-        "input_payload_sha256": "b52f5d3ded4c21cea03d574ad58f6a88c498a582c52877351e55ac7288a25345"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.562
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מחכמי האמת שפירוש שלט האדם באדם לרע לו הוא הוצאת החיות במצרים",
-        "independent_target_claim_he": "המקור מפרש שאשר שלט האדם באדם לרע לו הוא באדם בליעל המאבד חיותו במצרים",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-vayeshev-5672-01-03-052-w2",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5672-01-03-052-w2",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:3",
-        "candidate_sefaria_ref": "Ta'alumot Chokhmah on Ecclesiastes 8:9:1",
-        "input_payload_sha256": "a79a8e9a3bf0ec5ba086030a28162f8126497312c2cbc0468d26652ec0405e56"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.5
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מחכמי האמת שפירוש שלט האדם באדם לרע לו הוא הוצאת החיות מבליעל",
-        "independent_target_claim_he": "המקור מבאר בשם כתבי הארי שאדם בליעל השולט באדם הקדושה מפסיד בכך את הניצוצות",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-vayeshev-5672-01-03-052-w3",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5672-01-03-052-w3",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:3",
-        "candidate_sefaria_ref": "Nachal Eshkol on Ecclesiastes 8:9:1",
-        "input_payload_sha256": "d057ab622c8da1284b70855519ea4e819d300896601dfd71f524fa893b6ff9a3"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.5
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא פירוש המקובלים שאדם בליעל שולט באדם דקדושה לרע לבליעל שמוציא ממנו כל החיות",
-        "independent_target_claim_he": "המקור מפרש בשם הארי ששלטון האדם בליעל באדם דקדושה הוא לרע לו ומניחם ריקנים מטוב",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-vayeshev-5672-01-03-052-w4",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5672-01-03-052-w4",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:3",
-        "candidate_sefaria_ref": "Benayahu on Berakhot 33a:1",
-        "input_payload_sha256": "336d7fcd70107bf5a68f5662e6cc98a727a9451668a036aafc9f80ea582b362a"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.5
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מחכמי האמת שפירוש שלט האדם באדם לרע לו הוא הוצאת החיות מבליעל",
-        "independent_target_claim_he": "המקור מביא מן הארי פירוש הפסוק אשר שלט האדם באדם לרע לו לאדם בליעל",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-vayeshev-5672-01-03-052-w5",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5672-01-03-052-w5",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:3",
-        "candidate_sefaria_ref": "Poked Akarim 5:2",
-        "input_payload_sha256": "6301092e75acfe0f68f00bfb93d8fbe54cafce7834ed04bc1cc31eb6bcb78e05"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.5
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מחכמי האמת ששליטת אדם בליעל באדם דקדושה בגלות היא לרע לו להוצאת החיות",
-        "independent_target_claim_he": "המקור עוסק בהריגת יצר הרע בסעודת לויתן ומזכיר דרך אגב את שליטת הבליעל בקדושה כנודע",
-        "notes": "Rejected by stateless context-free verifier."
-      },
-      "verdict": "rejected"
-    },
-    {
       "audit_id": "aud-cit-vag-vayeshev-5672-01-05-064",
       "connection_class": "citation",
       "target_object_id": "cit-vag-vayeshev-5672-01-05-064",
@@ -2847,62 +3037,6 @@
         "verifier_model_tier": "blind-mashgiach",
         "independent_source_claim_he": "המאמר מביא מהספרים שכל נשמות הצדיקים נחשבות גרים בעולם הזה ומהות האבות בגלות",
         "independent_target_claim_he": "המקור מפרש שיעקב אמר שני מגורי כי כך דרך הצדיקים המחשיבים עצמם גרים בעולם הזה",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-vayeshev-5672-01-05-064-w1",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5672-01-05-064-w1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:5",
-        "candidate_sefaria_ref": "Abarbanel on Isaiah 5:17:1",
-        "input_payload_sha256": "bf4cb988adfd5ac1224785dc91b01af20200023c7440d9c875728a12969d3b75"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.25
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מספרים שכל נשמות הצדיקים נחשבים כגרים בעולם הזה ומהותם נקראת על שם הגלות",
-        "independent_target_claim_he": "המקור מביא מפרשים שפירשו גרים על הצדיקים המחזיקים עצמם בעולם הזה כגרים בארץ נכריה",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-vayeshev-5672-01-05-064-w2",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5672-01-05-064-w2",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:5",
-        "candidate_sefaria_ref": "Romemot El on Psalms 49:2:1",
-        "input_payload_sha256": "9f8edaaa3796b2e53d159ad1395d0369ff70b1302b4b513f5e0647f636111d45"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.375
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא בשם הספרים שכל נשמות הצדיקים נחשבות כגרים בעולם הזה כעניין גלות הנפש",
-        "independent_target_claim_he": "המקור מלמד שהצדיקים הם כגרים בעולם הזה ואינם עושים ממנו עיקר וישיבה קבועה",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -2992,34 +3126,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-vag-vayeshev-5673-01-03-069-w1",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5673-01-03-069-w1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:3",
-        "candidate_sefaria_ref": "Peri Tzadik, Noach 2:1",
-        "input_payload_sha256": "97a91c70353f705b916ee74aafae6de3fbf9db2ac5685e7eaa1787491fad2966"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.429
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא ממקובלים ששעבוד מצרים בעבודת פרך היה לתקן חטא דור המבול ומאה ושלשים שנה",
-        "independent_target_claim_he": "המקור מבאר שאברהם שאל במה אדע כי אירשנה מחשש שנשמות דור המבול יוקאו מארץ ישראל",
-        "notes": "Rejected by stateless context-free verifier."
-      },
-      "verdict": "rejected"
-    },
-    {
       "audit_id": "aud-cit-vag-vayeshev-5673-01-08-060",
       "connection_class": "citation",
       "target_object_id": "cit-vag-vayeshev-5673-01-08-060",
@@ -3071,62 +3177,6 @@
         "verifier_model_tier": "blind-mashgiach",
         "independent_source_claim_he": "המאמר מביא מפרשים שהשבטים אכלו משחיטה קודם יציאת הנפש ויוסף סבר שטרם יצאו מכלל בני נח",
         "independent_target_claim_he": "המקור מביא מפרשים שהאחים אכלו בשר מפרכסת ויוסף חלק עליהם שנותרו בדין בני נח להחמיר",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-vayeshev-5673-01-08-070-w1",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5673-01-08-070-w1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:8",
-        "candidate_sefaria_ref": "Levush HaOrah, Genesis 37:2:2",
-        "input_payload_sha256": "973fcf9daa14062db08911435c8583fdc98a11cf8fe41a022fe402834a8482b0"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.25
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מהמפרשים שהשבטים אכלו מן השחיטה קודם שיצאה נפשה ונחלקו עם יוסף בדינו",
-        "independent_target_claim_he": "המקור מפרש שדבת אבר מן החי היתה שחתכו בשר משחיטה בעודה מפרכסת ויוסף חשב שאסור",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-vayeshev-5673-01-08-070-w2",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5673-01-08-070-w2",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:8",
-        "candidate_sefaria_ref": "Keli Chemdah on Torah, Korach 4:13",
-        "input_payload_sha256": "1795932eb8b65a4b0e06ab6430e19fbf930910b5d47e921a78de1c70e472fc1d"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.5
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מפרשים שהשבטים אכלו משחיטה קודם שיצאה נשמה ויוסף חשש שדינם כבני נח לחומרא",
-        "independent_target_claim_he": "המקור מביא שיוסף האשים אחיו באבר מן החי כי אכלו מפרכסת ולדעתו דינם כבני נח להחמיר",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -3233,146 +3283,6 @@
         "verifier_model_tier": "blind-mashgiach",
         "independent_source_claim_he": "המאמר מביא מהראשונים שפסוק ביום הגמל את יצחק רומז למילה ביום השמיני בגימטריית הא וגימל",
         "independent_target_claim_he": "המקור מביא בשם רבינו תם שפסוק ביום הגמל רומז למילה ביום השמיני כמנין הא וגימל",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-vayeshev-5675-03-11-070-w1",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5675-03-11-070-w1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 7:11",
-        "candidate_sefaria_ref": "Rabbeinu Bahya, Bereshit 21:8:2-4",
-        "input_payload_sha256": "08eaf95c9b057e319f5965ebf65196c187a3399be00f782c8afc2d71e993c91c"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.438
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מדברי הראשונים שסעודת מילת יצחק רמוזה בפסוק ביום הגמל בגימטריא חמש ושלש מל",
-        "independent_target_claim_he": "המקור דורש ביום הגמל את יצחק שביום שמנה מל ועשה סעודה גדולה למילת בנו",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-vayeshev-5675-03-11-070-w2",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5675-03-11-070-w2",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 7:11",
-        "candidate_sefaria_ref": "Da'at Zekenim on Genesis 21:8:1",
-        "input_payload_sha256": "57e5ea2f7eaba094e32d1a2e51a04877cd22443cfff465d52d8c2df7e26c0ae3"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.438
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מדברי הראשונים שסעודת מילת יצחק רמוזה בפסוק ביום הגמל בגימטריא חמש ושלש מל",
-        "independent_target_claim_he": "המקור מפרש בקצרה את המלים ביום הגמל את יצחק שביום השמיני מל את יצחק",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-vayeshev-5675-03-11-070-w3",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5675-03-11-070-w3",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 7:11",
-        "candidate_sefaria_ref": "Tzror HaMor on Torah, Genesis 21:8:1",
-        "input_payload_sha256": "f04900fb92bbb9af6e9047aaa49c09c552e6ea6fdd5f6410588badad516b2bfd"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.5
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "הראשונים דרשו בפסוק ביום הגמל את יצחק שגימטריה הג היא שמונה כרמז למילה",
-        "independent_target_claim_he": "המקור מביא מן המדרש שביום הגמל את יצחק הוא רמז לשמיני למילה הג מל",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-vayeshev-5675-03-11-070-w4",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5675-03-11-070-w4",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 7:11",
-        "candidate_sefaria_ref": "Kad HaKemach, Circumcision 1:2",
-        "input_payload_sha256": "b4f7c67b6606207cc613c9080309ea9c2e7efe99647368d49db5f569819a33b5"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.5
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מדברי הראשונים שסעודת מילת יצחק רמוזה בפסוק ביום הגמל בגימטריא חמש ושלש מל",
-        "independent_target_claim_he": "המקור דורש שביום הגמל את יצחק רומז שביום שמנה מל ועשה אברהם סעודה גדולה במילה",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-vayeshev-5675-03-11-070-w5",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5675-03-11-070-w5",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 7:11",
-        "candidate_sefaria_ref": "Tiferet Yehonatan on Torah, Genesis 21:8:1",
-        "input_payload_sha256": "ceac092f6150c96551ce6fd0a64b96a93090636ba61006935bf4b2c7c01265e5"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.562
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מדברי הראשונים שסעודת מילת יצחק רמוזה בפסוק ביום הגמל בגימטריא חמש ושלש מל",
-        "independent_target_claim_he": "המקור מביא שעשה אברהם משתה ביום המילה כדרשת ביום הגמל שמנין אותיותיו שמונה למילה",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -3488,34 +3398,6 @@
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-vayeshev-5678-01-26-077",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5678-01-26-077",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:26",
-        "candidate_sefaria_ref": "Yismach Moshe, Vayeshev 12:1",
-        "input_payload_sha256": "f73423093ff4e72a4b330407c558790d7445bbc7e5af0a99147493309f7e192c"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.143
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מספרים קדושים שהאחים חשדו ביוסף שמתגאה למלוך עליהם ולכן חלם חלומות מהרהורי לבו",
-        "independent_target_claim_he": "המקור מבאר על פי זוהר חדש שיוסף היה השביעי וראוי למלוך לולי שכלל בני השפחות",
-        "notes": "Rejected by stateless context-free verifier."
-      },
-      "verdict": "rejected"
     },
     {
       "audit_id": "aud-cit-vag-vayeshev-5678-01-26-077-w1",
@@ -3708,62 +3590,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-vag-vayeshev-5679-01-15-083-w1",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5679-01-15-083-w1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:8",
-        "candidate_sefaria_ref": "Levush HaOrah, Genesis 37:2:2",
-        "input_payload_sha256": "973fcf9daa14062db08911435c8583fdc98a11cf8fe41a022fe402834a8482b0"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.25
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מהמפרשים שהשבטים אכלו מן השחיטה קודם שיצאה נפשה ונחלקו עם יוסף בדינו",
-        "independent_target_claim_he": "המקור מפרש שדבת אבר מן החי היתה שחתכו בשר משחיטה בעודה מפרכסת ויוסף חשב שאסור",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-vayeshev-5679-01-15-083-w2",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5679-01-15-083-w2",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:8",
-        "candidate_sefaria_ref": "Keli Chemdah on Torah, Korach 4:13",
-        "input_payload_sha256": "1795932eb8b65a4b0e06ab6430e19fbf930910b5d47e921a78de1c70e472fc1d"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.5
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מפרשים שהשבטים אכלו משחיטה קודם שיצאה נשמה ויוסף חשש שדינם כבני נח לחומרא",
-        "independent_target_claim_he": "המקור מביא שיוסף האשים אחיו באבר מן החי כי אכלו מפרכסת ולדעתו דינם כבני נח להחמיר",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-vag-vayeshev-5681-01-08-086",
       "connection_class": "citation",
       "target_object_id": "cit-vag-vayeshev-5681-01-08-086",
@@ -3840,34 +3666,6 @@
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-vayeshev-5681-01-11-090-w1",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-vayeshev-5681-01-11-090-w1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 13:11",
-        "candidate_sefaria_ref": "Peri Tzadik, Vayeshev 8:2",
-        "input_payload_sha256": "62247fbf5250e5766d2106eaf61da1a3b954abb56a35a0bae7046abe1e45c1b9"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.333
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מן המקובלים שיוסף נקרא ואו זעירא והיה דומה ליעקב בזיו איקונין",
-        "independent_target_claim_he": "המקור מכנה את מידת יוסף יוד זעירא ודורש ויבך אותו אביו על חסרון ההשפעה",
-        "notes": "Rejected by stateless context-free verifier."
-      },
-      "verdict": "rejected"
     },
     {
       "audit_id": "aud-cit-vag-vayeshev-5683-01-09-088",

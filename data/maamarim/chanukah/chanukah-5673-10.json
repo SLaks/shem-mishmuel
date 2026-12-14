@@ -548,7 +548,7 @@
         "char_end": 568,
         "exact_text": "דאיתא בספר עשרה מאמרות ויגד לשני אחיו בחוץ, חוץ הוא מקום החיצונים חוץ מגבול הקדושה והיינו שהמשיך קדושה להחיצונים עכ\"ד"
       },
-      "category": "acharonim_chassidus",
+      "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "ספר עשרה מאמרות (קטע רכ״ב)",
@@ -566,18 +566,18 @@
         "audit_id": "aud-cit-chanukah-5673-08-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6527,
+          "composite_score": 0.6819,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4483,
-            "relevance": 0.7363,
-            "topic_alignment": 0.6762,
+            "lexical_fidelity": 0.4794,
+            "relevance": 0.8357,
+            "topic_alignment": 0.7131,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 0.92
           },
           "action_flags": [],
           "recommended_action": "blind_review_lexical_fidelity"
@@ -789,23 +789,21 @@
         "audit_id": "aud-cit-chanukah-5673-08-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8354,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -838,11 +836,10 @@
       "attribution_note_he": "בספר פרי צדיק (חנוכה ט\"ז:א') מובא במפורש בשם האריז\"ל שחודשי טבת ושבט הם בחינת \"עיינין מלכא\".",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "הייחוס הוא לכתבי האריז\"ל, והטקסט שהובא הוא מספר פרי צדיק (חיבור חסידי מקביל) המצטט זאת מהאריז\"ל בנוסח \"עיינין מלכא\" ובהקשר לחדשי המלך ותיקון הברית."
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.88,
         "audit_id": "aud-cit-vag-chanukah-5673-08-02-017",
@@ -862,7 +859,6 @@
             "chronological_plausibility": 0.35
           },
           "action_flags": [
-            "LITURGY_VARIANT_CONFLICT",
             "EXPLICIT_WORK_MISMATCH",
             "UNATTRIBUTED_LATE_CONCURRENCY"
           ],

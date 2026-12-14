@@ -323,13 +323,13 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s13-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8441,
+          "composite_score": 0.8475,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
             "relevance": 0.8117,
-            "topic_alignment": 0.8503,
+            "topic_alignment": 0.8879,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -427,13 +427,13 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s13-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4759,
+          "composite_score": 0.4951,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4417,
-            "relevance": 0.3771,
-            "topic_alignment": 0.1873,
+            "relevance": 0.377,
+            "topic_alignment": 0.231,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -475,33 +475,30 @@
       "canonical_excerpt_he": "...כׇּל הָאָדָם״? — אָמַר רַבִּי (אֱלִיעֶזֶר) [אֶלְעָזָר]: כׇּל הָעוֹלָם כּוּלּוֹ לֹא נִבְרָא אֶלָּא בִּשְׁבִיל זֶה. רַבִּי אַבָּא בַּר כָּהֲנָא אָמַר: שָׁקוּל זֶה כְּנֶגֶד כׇּל הָעוֹלָם כּוּלּוֹ. שִׁמְעוֹן בֶּן עַזַּאי אוֹמֵר, וְאָמְרִי לַהּ שִׁמְעוֹן בֶּן זוֹמָא אוֹמֵר: לֹא נִבְרָא כׇּל הָעוֹלָם כּוּלּוֹ אֶלָּא לִצְווֹת לָזֶה. וּמַאי ״דְּבָרָיו סוֹתְרִין זֶה אֶת זֶה״? כְּתִיב: ״טוֹב כַּעַס מִשְּׂחוֹק״, וּכְתִיב ״לִשְׂחוֹק אָמַרְתִּי מְהוֹלָל״! כְּתִיב ״וְשִׁבַּחְתִּי אֲנִי אֶת הַשִּׂמְחָה״, וּכְתִיב ״וּלְשִׂמְחָה מַה זֹּה עוֹשָׂה! לָא קַשְׁיָא ״טוֹב...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בש״מ הלשון היא 'לומר כל העולם כולו לא נברא אלא בשבילי', ואילו בשבת ל ע״ב שבספריא הנוסח הוא 'כל העולם כולו לא נברא אלא בשביל זה'."
+        "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5673-01-s13-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6856,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "review",
+          "composite_score": 0.8785,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8288,
-            "relevance": 0.8877,
+            "relevance": 0.8876,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.4,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LITURGY_VARIANT_CONFLICT"
-          ],
-          "recommended_action": "prefer_liturgical_witness"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -533,11 +530,10 @@
       "canonical_excerpt_he": "...אֲנָא אֲמַר לָךְ צֵדוּ בִּישָׁא אַתְּ זָבַן לִי לִשָּׁן. אֲמַר לֵיהּ מִינָּהּ טָבְתָּא וּמִינָהּ בִּישְׁתָּא, כַּד הֲוָה טַב לֵית טָבָה מִנֵּיהּ, וְכַד בִּישׁ לֵית בִּישׁ מִנֵּיהּ. רַבִּי עָשָׂה סְעוּדָה לְתַלְמִידָיו, הֵבִיא לִפְנֵיהֶם לְשׁוֹנוֹת רַכִּים וּלְשׁוֹנוֹת קָשִׁים, הִתְחִילוּ בּוֹרְרִין בָּרַכִּים וּמַנִּיחִין הַקָּשִׁים, אָמַר לָהֶם דְּעוּ מָה אַתֶּם עוֹשִׂין כְּשֵׁם שֶׁאַתֶּם בּוֹרְרִין אֶת הָרַכִּין וּמַנִּיחִין אֶת הַקָּשִׁים כָּךְ יִהְיֶה לְשׁוֹנְכֶם רַךְ אֵלּוּ לָאֵלּוּ, לְפִיכָךְ משֶׁה מַזְהִיר אֶת יִשְׂרָאֵל וְכִי תִמְכְּרוּ מִמְכָּר.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בשם משמואל מובא 'ואי טב לית טב מיני'', ובמדרש רבה הגרסה 'כד הוה טב לית טבה מניה'"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5673-01-s13-05",
@@ -672,10 +668,10 @@
       "seg_index": 1,
       "dibur_hamatchil_he": "ששכם הוא לשון חלק",
       "target_work": {
-        "sefer_he": "ש\"ך על שולחן ערוך",
-        "author_he": "רבי שבתי כהן (הש\"ך)",
-        "intellectual_stream": "lomdus_halacha",
-        "stream_label_he": "למדנות והלכה",
+        "sefer_he": "שפתי כהן על התורה",
+        "author_he": "רבי מרדכי הכהן מצפת",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות המקרא ואגדתא",
         "reliability": "primary"
       },
       "display_ref_he": "שפתי כהן על התורה, בראשית ל״ז:י״ג:א׳",

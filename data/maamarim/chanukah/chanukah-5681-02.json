@@ -464,6 +464,16 @@
       "editorial": {
         "punct_edits": [
           {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 15,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 21,
             "replace_len": 0,
             "text": "”"
@@ -580,7 +590,7 @@
         "char_end": 104,
         "exact_text": "הב\"י הקשה למה עושין שמונה ימי חנוכה, הלא על יום אחד הי' בו להדליק מבלעדי הנס, נמצא שהי' הנס רק שבעה ימים"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "opening_catalyst",
       "display_ref_he": "בית יוסף, אורח חיים תר״ע:א׳:א׳",
@@ -598,12 +608,12 @@
         "audit_id": "aud-cit-chanukah-5681-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6231,
+          "composite_score": 0.6232,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3865,
-            "relevance": 0.7288,
+            "relevance": 0.7289,
             "topic_alignment": 0.7082,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -644,33 +654,30 @@
       "canonical_excerpt_he": "עִבְר֤וּ עִבְרוּ֙ בַּשְּׁעָרִ֔ים פַּנּ֖וּ דֶּ֣רֶךְ הָעָ֑ם סֹ֣לּוּ סֹ֤לּוּ הַֽמְסִלָּה֙ סַקְּל֣וּ מֵאֶ֔בֶן הָרִ֥ימוּ נֵ֖ס עַל־הָעַמִּֽים׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בשם משמואל נכתב \"שאו נס על העמים\", ואילו בפסוק בישעיהו ס\"ב:י' הנוסח \"הרימו נס על העמים\"."
+        "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5681-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6657,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "review",
+          "composite_score": 0.8232,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7275,
             "relevance": 0.8979,
             "topic_alignment": 0.8075,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.4,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LITURGY_VARIANT_CONFLICT"
-          ],
-          "recommended_action": "prefer_liturgical_witness"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -823,23 +830,21 @@
         "audit_id": "aud-cit-mem-chanukah-5681-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8354,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-NC",
@@ -968,9 +973,9 @@
       "category": "bavli",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "ראש השנה כ״ט:ה׳",
-      "sefaria_ref": "Rosh Hashanah 29:5",
-      "sefaria_url": "https://www.sefaria.org/Rosh_Hashanah_29.5",
+      "display_ref_he": "ראש השנה ט״ו ע״א",
+      "sefaria_ref": "Rosh Hashanah 15a:5",
+      "sefaria_url": "https://www.sefaria.org/Rosh_Hashanah_15a.5",
       "canonical_excerpt_he": "בְּעָא מִינֵּיהּ רַבִּי יוֹחָנָן מֵרַבִּי יַנַּאי: אֶתְרוֹג, רֹאשׁ הַשָּׁנָה שֶׁלּוֹ אֵימָתַי? אֲמַר לֵיהּ: שְׁבָט. שְׁבָט דָּחֳדָשִׁים, אוֹ שְׁבָט דִּתְקוּפָה? אֲמַר לֵיהּ: דָּחֳדָשִׁים.",
       "source_text_available": true,
       "source_provider": "sefaria",
@@ -1018,6 +1023,62 @@
       ]
     },
     {
+      "citation_id": "cit-mem-chanukah-5681-02-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 15,
+        "exact_text": "ולפי האמור יובן"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ראש דוד ל״א",
+      "sefaria_ref": "Rosh David, Tetzaveh 31",
+      "sefaria_url": "https://www.sefaria.org/Rosh_David%2C_Tetzaveh_31",
+      "canonical_excerpt_he": "ולפי האמור יובן מה שאמרו בתרגום שיר השירים והביאו הרב תורת חיים בחולין (דף צ\"א) דאתא עמלק על בכורתא וברכתא, ועל פי דרכנו ניחא דכיון שרפו ידיהם מן התורה אינם ראויים לברכות ליהנות מהעוה\"ז, וגם על העוה\"ב שהיא הבכורה יצאו עליהן עוררין מאחר שפשטו ידיהם בעוה\"ז, שמע מינה כי אינם רצונם בעוה\"ב ושלהם לא הגיעם. וזה טעם משז\"ל דבא עמלק על חילול שבת דאלמלא כשיצאו ממצרים שמרו השבת כמצותו והיו מסתכלין רמז הרומז בעונג השבת ובלימוד בשבת, דהיינו שהעוה\"ז היה לעשו רק שבתורה זכו בעוה\"ז ולהכי עונג שבת בתענוגים בעוה\"ז ביום שהוא מעין העוה\"ב וזה על ידי התורה, לא היו נרפים מהתורה...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-chanukah-5681-02-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8672,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.72
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rosh_David%2C_Tetzaveh_31",
+      "quote_spans": [
+        [
+          0,
+          15
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-chanukah-5681-02-s04-01",
       "seg_index": 4,
       "source_anchor": {
@@ -1025,7 +1086,7 @@
         "char_end": 176,
         "exact_text": "שבהנרות הללו אנו מדליקין על התשועות ועל הנסים ועל הנפלאות ומסיימים כדי להודות ולהלל את שמך הגדול על נפלאותיך ועל נסיך ועל ישועותיך [לפי הגירסא במס' סופרים]"
       },
-      "category": "bavli",
+      "category": "mishnah_tosefta",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "מסכת סופרים כ׳:ו׳",
@@ -1044,7 +1105,7 @@
         "audit_id": "aud-cit-chanukah-5681-02-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6416,
+          "composite_score": 0.6385,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1055,7 +1116,7 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.92
           },
           "action_flags": [],
           "recommended_action": "blind_review_lexical_fidelity"
@@ -1085,7 +1146,7 @@
         "char_end": 20,
         "exact_text": "קו' הב\"י"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "explicit_locus",
       "usage_role": "proof_text",
       "display_ref_he": "בית יוסף, אורח חיים תר״ע:א׳:א׳",

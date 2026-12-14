@@ -1,65 +1,16 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-11T20:49:25+00:00",
+  "generated_at": "2026-12-14T12:57:47+00:00",
   "shards_scanned": 258,
   "dicta_cache": {
     "total_shards": 258,
-    "cached_shards": 210,
-    "missing_count": 48,
-    "missing_maamarim": [
-      "vayigash-5671-01",
-      "vayigash-5671-02",
-      "vayigash-5671-03",
-      "vayigash-5671-04",
-      "vayigash-5672-01",
-      "vayigash-5672-02",
-      "vayigash-5672-03",
-      "vayigash-5672-04",
-      "vayigash-5672-05",
-      "vayigash-5672-06",
-      "vayigash-5673-01",
-      "vayigash-5673-02",
-      "vayigash-5673-03",
-      "vayigash-5673-04",
-      "vayigash-5673-05",
-      "vayigash-5674-01",
-      "vayigash-5674-02",
-      "vayigash-5674-03",
-      "vayigash-5674-04",
-      "vayigash-5674-05",
-      "vayigash-5674-06",
-      "vayigash-5675-01",
-      "vayigash-5675-02",
-      "vayigash-5675-03",
-      "vayigash-5675-04",
-      "vayigash-5675-05",
-      "vayigash-5675-06",
-      "vayigash-5676-01",
-      "vayigash-5676-02",
-      "vayigash-5676-03",
-      "vayigash-5677-01",
-      "vayigash-5677-02",
-      "vayigash-5677-03",
-      "vayigash-5677-04",
-      "vayigash-5678-01",
-      "vayigash-5678-02",
-      "vayigash-5678-03",
-      "vayigash-5679-01",
-      "vayigash-5679-02",
-      "vayigash-5679-03",
-      "vayigash-5679-04",
-      "vayigash-5680-01",
-      "vayigash-5680-02",
-      "vayigash-5680-03",
-      "vayigash-5681-01",
-      "vayigash-5681-02",
-      "vayigash-5681-03",
-      "vayigash-5681-04"
-    ],
-    "coverage_ratio": 0.814
+    "cached_shards": 258,
+    "missing_count": 0,
+    "missing_maamarim": [],
+    "coverage_ratio": 1.0
   },
   "citations": {
-    "cross_maamar_citation_drift_count": 320,
+    "cross_maamar_citation_drift_count": 308,
     "cross_maamar_citation_drift": [
       {
         "signature": "אבא נתנסה זקני",
@@ -81,10 +32,12 @@
         ]
       },
       {
-        "signature": "אבד בלי טרף",
+        "signature": "אבד בלי טרפ",
         "refs": {
-          "Aggadat Bereshit 56:1": 2,
-          "Midrash Tanchuma Buber, Vayishlach 8:2": 1
+          "Aggadat Bereshit 56:1": 1,
+          "Job 4:11": 2,
+          "Midrash Tanchuma Buber, Vayishlach 8:2": 1,
+          "Yalkut Shimoni on Torah 150:2": 2
         },
         "sample_citations": [
           {
@@ -93,14 +46,19 @@
             "exact_text": "ליש אובד מבלי טרף והי' רוצה"
           },
           {
+            "maamar_id": "vayigash-5673-01",
+            "citation_id": "cit-mem-vayigash-5673-01-s07-01",
+            "exact_text": "אובד מבלי טרף זה יהודה"
+          },
+          {
             "maamar_id": "vayigash-5677-02",
-            "citation_id": "cit-vayigash-5677-02-05",
-            "exact_text": "ליש אובד מבלי טרף זה יהודה"
+            "citation_id": "cit-iv-vayigash-5677-02-s01-01",
+            "exact_text": "אובד מבלי טרף"
           }
         ]
       },
       {
-        "signature": "אבדתי חכמם אדם",
+        "signature": "אבדתי חכממ אדמ",
         "refs": {
           "Obadiah 1": 1,
           "Obadiah 1:8": 1
@@ -119,7 +77,7 @@
         ]
       },
       {
-        "signature": "אבי אלה צאן",
+        "signature": "אבי אלה צאנ",
         "refs": {
           "I Chronicles 21:17": 1,
           "Irin Kadishin Tinyana, Vaera 2": 1
@@ -138,11 +96,10 @@
         ]
       },
       {
-        "signature": "אבכם זקן אמרתם",
+        "signature": "אבכמ זקנ אמרתמ",
         "refs": {
           "Akeidat Yitzchak 30:1:6": 1,
-          "Genesis 41:1-44:17": 2,
-          "Genesis 43:27": 1
+          "Genesis 43:27": 3
         },
         "sample_citations": [
           {
@@ -152,18 +109,13 @@
           },
           {
             "maamar_id": "vayigash-5679-03",
-            "citation_id": "cit-vayigash-5679-03-02",
-            "exact_text": "לאביכם הזקן אשר אמרתם העודנו חי"
-          },
-          {
-            "maamar_id": "vayigash-5679-03",
             "citation_id": "cit-vayigash-5679-03-03",
             "exact_text": "השלום לאביכם הזקן אשר אמרתם העודנו"
           }
         ]
       },
       {
-        "signature": "אגדתו ארץ יסדה",
+        "signature": "אגדתו ארצ יסדה",
         "refs": {
           "Amos 9:6": 1,
           "Midrash Lekach Tov, Deuteronomy 33:5:1": 1
@@ -184,8 +136,7 @@
       {
         "signature": "אדני אנחנו נמצא",
         "refs": {
-          "Genesis 44": 1,
-          "Genesis 44:16": 1,
+          "Genesis 44:16": 2,
           "Megalleh Amukkot on Torah, Vayigash 5": 1
         },
         "sample_citations": [
@@ -195,11 +146,6 @@
             "exact_text": "האלקים מצא את עון עבדיך הננו עבדים לאדני גם אנחנו גם אשר נמצא הגביע"
           },
           {
-            "maamar_id": "vayigash-5674-01",
-            "citation_id": "cit-vayigash-5674-01-02",
-            "exact_text": "לאדני גם אנחנו גם אשר נמצא הגביע בידו"
-          },
-          {
             "maamar_id": "vayigash-5681-01",
             "citation_id": "cit-vayigash-5681-01-06",
             "exact_text": "הננו עבדים לאדוני גם אנחנו גם אשר נמצא"
@@ -207,10 +153,49 @@
         ]
       },
       {
-        "signature": "אחד הו אחדם",
+        "signature": "אחד אחד הו",
+        "refs": {
+          "Be'er Mayim Chaim, Genesis 38:1:1": 1,
+          "Ezekiel 37:17": 1
+        },
+        "sample_citations": [
+          {
+            "maamar_id": "vayigash-5672-01",
+            "citation_id": "cit-vayigash-5672-01-14",
+            "exact_text": "אותם אחד אל אחד והיו לאחדים"
+          },
+          {
+            "maamar_id": "vayigash-5672-01",
+            "citation_id": "cit-iv-vayigash-5672-01-s06-01",
+            "exact_text": "וקרב אותם אחד אל אחד והיו לאחדים בידיך"
+          }
+        ]
+      },
+      {
+        "signature": "אחד אחד יגשו",
+        "refs": {
+          "Job 41:8": 1,
+          "Yalkut Shimoni on Torah 150:2": 1
+        },
+        "sample_citations": [
+          {
+            "maamar_id": "vayigash-5680-03",
+            "citation_id": "cit-iv-vayigash-5680-03-s01-03",
+            "exact_text": "אחד באחד יגשו"
+          },
+          {
+            "maamar_id": "vayigash-5680-03",
+            "citation_id": "cit-vayigash-5680-03-03",
+            "exact_text": "ויגש אליו יהודה אחד באחד יגשו זה יהודה ויוסף ורוח לא"
+          }
+        ]
+      },
+      {
+        "signature": "אחד הו אחדמ",
         "refs": {
           "Be'er Mayim Chaim, Genesis 38:1:1": 1,
           "Ezekiel 37:16-19": 1,
+          "Ezekiel 37:17": 1,
           "Midrash Sekhel Tov, Bereshit 29:20:2": 1
         },
         "sample_citations": [
@@ -221,18 +206,18 @@
           },
           {
             "maamar_id": "vayigash-5672-01",
-            "citation_id": "cit-vayigash-5672-01-15",
-            "exact_text": "אל אחד והיו לאחדים בידיך וגו'"
+            "citation_id": "cit-iv-vayigash-5672-01-s06-01",
+            "exact_text": "וקרב אותם אחד אל אחד והיו לאחדים בידיך"
           },
           {
-            "maamar_id": "vayigash-5675-01",
-            "citation_id": "cit-vayigash-5675-01-21",
-            "exact_text": "לעץ אחד והיו לאחדים בידי וגו'"
+            "maamar_id": "vayigash-5672-01",
+            "citation_id": "cit-vayigash-5672-01-15",
+            "exact_text": "אל אחד והיו לאחדים בידיך וגו'"
           }
         ]
       },
       {
-        "signature": "אחו מלך תמלך",
+        "signature": "אחו מלכ תמלכ",
         "refs": {
           "Genesis 37:8": 1,
           "Tur HaArokh, Genesis 37:5:1": 1
@@ -302,7 +287,7 @@
         ]
       },
       {
-        "signature": "אחכם כרתם אתי",
+        "signature": "אחכמ כרתמ אתי",
         "refs": {
           "Akeidat Yitzchak 30:1:12": 1,
           "Genesis 45:4-5": 1
@@ -317,25 +302,6 @@
             "maamar_id": "vayigash-5676-02",
             "citation_id": "cit-vayigash-5676-02-14",
             "exact_text": "אני יוסף אחיכם אשר מכרתם אותי"
-          }
-        ]
-      },
-      {
-        "signature": "אחנו ראנו צרת",
-        "refs": {
-          "Genesis 41:1-44:17": 1,
-          "Genesis 42:21": 1
-        },
-        "sample_citations": [
-          {
-            "maamar_id": "miketz-5676-04",
-            "citation_id": "cit-miketz-5676-04-02",
-            "exact_text": "אבל אשמים אנחנו על אחינו אשר ראינו צרת נפשו בהתחננו אלינו ולא שמענו"
-          },
-          {
-            "maamar_id": "vayigash-5676-01",
-            "citation_id": "cit-vayigash-5676-01-06",
-            "exact_text": "אבל אשמים אנחנו על אחינו אשר ראינו צרת נפשו בהתחננו אלינו, שחשבו"
           }
         ]
       },
@@ -361,8 +327,8 @@
       {
         "signature": "אחת שמו קדש",
         "refs": {
-          "Sotah 36b 10": 1,
-          "Sotah 36b 20": 2
+          "Sotah 36b 20": 2,
+          "Sotah 36b:10": 1
         },
         "sample_citations": [
           {
@@ -378,10 +344,10 @@
         ]
       },
       {
-        "signature": "אי לנו ים",
+        "signature": "אי לנו ימ",
         "refs": {
           "Bereshit Rabbah 93:10": 1,
-          "Midrash Tanchuma Buber, Shoftim 7:2": 4
+          "Midrash Tanchuma Buber, Shoftim 7:2": 5
         },
         "sample_citations": [
           {
@@ -392,12 +358,12 @@
           {
             "maamar_id": "vayigash-5671-03",
             "citation_id": "cit-vayigash-5671-03-03",
-            "exact_text": "מיום הדין אוי לנו מיום התוכחה, להבין"
+            "exact_text": "מיום הדין אוי לנו מיום התוכחה"
           }
         ]
       },
       {
-        "signature": "אלה אנכי צך",
+        "signature": "אלה אנכי צכ",
         "refs": {
           "Deuteronomy 6:6": 1,
           "Deuteronomy 6:6-7": 1
@@ -416,7 +382,7 @@
         ]
       },
       {
-        "signature": "אלה צאן עשו",
+        "signature": "אלה צאנ עשו",
         "refs": {
           "I Chronicles 21:17": 1,
           "II Samuel 24:17": 1,
@@ -479,10 +445,9 @@
         ]
       },
       {
-        "signature": "אלהם ועם אנשם",
+        "signature": "אלהמ ועמ אנשמ",
         "refs": {
-          "Genesis 32": 1,
-          "Genesis 32:29": 6,
+          "Genesis 32:29": 7,
           "Sforno on Genesis 46:5:1": 1
         },
         "sample_citations": [
@@ -495,35 +460,30 @@
             "maamar_id": "vayeshev-5674-04",
             "citation_id": "cit-vayeshev-5674-01-s14-05",
             "exact_text": "הספורנו בפרשת ויגש מ\"ו פסוק ה' וישאו בני ישראל, שהיו צריכין מכאן ואילך להיותם עם בני ישראל"
-          },
-          {
-            "maamar_id": "vayigash-5677-04",
-            "citation_id": "cit-vayigash-5677-04-03",
-            "exact_text": "עם אלקים ועם אנשים ותוכל, כי כאשר"
           }
         ]
       },
       {
-        "signature": "אלהם מצא ען",
+        "signature": "אלהמ יספ ימ",
         "refs": {
-          "Genesis 44": 1,
-          "Genesis 44:16": 2
+          "Genesis 42:17-18": 1,
+          "Midrash Tanchuma, Nasso 28:1": 1
         },
         "sample_citations": [
           {
-            "maamar_id": "vayigash-5673-01",
-            "citation_id": "cit-vayigash-5673-01-24",
-            "exact_text": "האלקים מצא את עון עבדיך הננו עבדים לאדני גם אנחנו גם אשר נמצא הגביע"
+            "maamar_id": "miketz-5674-05",
+            "citation_id": "cit-miketz-5674-05-05",
+            "exact_text": "ויאמר אליהם יוסף ביום השלישי זאת"
           },
           {
-            "maamar_id": "vayigash-5676-01",
-            "citation_id": "cit-vayigash-5676-01-04",
-            "exact_text": "האלקים מצא את עון עבדיך הנה הוא"
+            "maamar_id": "miketz-5674-05",
+            "citation_id": "cit-miketz-5674-05-06",
+            "exact_text": "ויאסוף אותם אל משמר שלשת ימים ויאמר אליהם יוסף ביום השלישי זאת עשו וחיו"
           }
         ]
       },
       {
-        "signature": "אלהם נצב עדת",
+        "signature": "אלהמ נצב עדת",
         "refs": {
           "Psalms 82:1": 2,
           "Rashi on Genesis 18:1:3": 1
@@ -542,10 +502,10 @@
         ]
       },
       {
-        "signature": "אלהם עמלי ואת",
+        "signature": "אלהמ עמלי ואת",
         "refs": {
           "Bnei Yissaschar, Kislev and Tevet 12:1:2": 1,
-          "Genesis 41:1-44:17": 1
+          "Genesis 41:51": 1
         },
         "sample_citations": [
           {
@@ -561,7 +521,7 @@
         ]
       },
       {
-        "signature": "אלהם שמע ישראל",
+        "signature": "אלהמ שמע ישראל",
         "refs": {
           "Deuteronomy 20:2-3": 1,
           "Deuteronomy 20:3": 1
@@ -599,7 +559,7 @@
         ]
       },
       {
-        "signature": "אלמם אלמם שדה",
+        "signature": "אלממ אלממ שדה",
         "refs": {
           "Genesis 37:7": 2,
           "Maor VaShemesh, Vayeshev 5": 1
@@ -618,10 +578,10 @@
         ]
       },
       {
-        "signature": "אמר לשר משקם",
+        "signature": "אמר לשר משקמ",
         "refs": {
           "Bereshit Rabbah 89:2": 3,
-          "Hegyonot El Ami, Volume II, Miketz 51:8": 1,
+          "Bereshit Rabbah 89:3": 1,
           "Shemot Rabbah 7:1": 1,
           "Siftei Chakhamim, Genesis 40:23:1": 1,
           "Yalkut Shimoni on Torah 147:4": 2
@@ -629,8 +589,8 @@
         "sample_citations": [
           {
             "maamar_id": "miketz-5671-01",
-            "citation_id": "cit-miketz-5671-01-17",
-            "exact_text": "רהבים ע\"י שאמר לשר המשקים זכרתני"
+            "citation_id": "cit-miketz-5671-01-16",
+            "exact_text": "אשרי הגבר אשר שם ה' מבטחו זה יוסף ולא פנה אל רהבים ע\"י שאמר לשר המשקים זכרתני והזכרתני נית"
           },
           {
             "maamar_id": "miketz-5672-01",
@@ -645,11 +605,10 @@
         ]
       },
       {
-        "signature": "אמרו חכמם לקן",
+        "signature": "אמרו חכממ לקמ",
         "refs": {
           "Midrash Lekach Tov, Numbers 8:2:3": 1,
-          "Shabbat 21b:1": 4,
-          "Torah Temimah on Torah, Exodus 27:20:6": 2
+          "Shabbat 21b:1": 4
         },
         "sample_citations": [
           {
@@ -661,16 +620,11 @@
             "maamar_id": "miketz-5673-01",
             "citation_id": "cit-miketz-5673-01-26",
             "exact_text": "ושמנים שאמרו חכמים אין מדליקין בהם"
-          },
-          {
-            "maamar_id": "miketz-5673-06",
-            "citation_id": "cit-miketz-5673-06-01",
-            "exact_text": "פו\"ש שאמרו חכמים אין מדליקין בהם"
           }
         ]
       },
       {
-        "signature": "אמרם שלח סמנא",
+        "signature": "אמרמ שלח סמנא",
         "refs": {
           "Rosh Hashanah 25a": 1,
           "Rosh Hashanah 25a:9": 1
@@ -689,9 +643,9 @@
         ]
       },
       {
-        "signature": "אמרתי אלכם אמר",
+        "signature": "אמרתי אלכמ אמר",
         "refs": {
-          "Genesis 41:1-44:17": 1,
+          "Genesis 42:22": 1,
           "Minchat Ani on Torah, Vayeshev 2": 1
         },
         "sample_citations": [
@@ -708,7 +662,7 @@
         ]
       },
       {
-        "signature": "אן דעת נבן",
+        "signature": "אנ דעת נבנ",
         "refs": {
           "Proverbs 14:6": 1,
           "Rabbeinu Bahya, Bereshit 41:8:3": 1
@@ -727,7 +681,7 @@
         ]
       },
       {
-        "signature": "אן חכמי פרעה",
+        "signature": "אנ חכמי פרעה",
         "refs": {
           "Bereshit Rabbah 89:6": 2,
           "Etz Yosef on Bereishit Rabbah 89:6:4": 2
@@ -746,7 +700,7 @@
         ]
       },
       {
-        "signature": "אן לכם חלק",
+        "signature": "אנ לכמ חלק",
         "refs": {
           "Bereshit Rabbah 2:4": 1,
           "Bnei Yissaschar, Nisan 4:3:3": 1,
@@ -771,7 +725,7 @@
         ]
       },
       {
-        "signature": "אן עלם תקם",
+        "signature": "אנ עלמ תקמ",
         "refs": {
           "Arvei Nachal, Bereshit 1:1": 1,
           "Rosh David, Bereshit 25": 1
@@ -809,7 +763,7 @@
         ]
       },
       {
-        "signature": "אני ים ילדתך",
+        "signature": "אני ימ ילדתכ",
         "refs": {
           "Beit Yaakov on Torah, Vayera 12:1": 1,
           "Psalms 2:7": 1
@@ -828,14 +782,20 @@
         ]
       },
       {
-        "signature": "אני יסף אחכם",
+        "signature": "אני יספ אחכמ",
         "refs": {
           "Bereshit Rabbah 93:8": 1,
           "Etz Yosef on Bereishit Rabbah 93:8:14": 1,
+          "Genesis 45:4": 1,
           "Genesis 45:4-5": 2,
           "Malbim on Genesis 45:4:1": 1
         },
         "sample_citations": [
+          {
+            "maamar_id": "vayigash-5671-03",
+            "citation_id": "cit-iv-vayigash-5671-03-s01-01",
+            "exact_text": "אני יוסף אחיכם"
+          },
           {
             "maamar_id": "vayigash-5671-03",
             "citation_id": "cit-vayigash-5671-03-04",
@@ -845,11 +805,6 @@
             "maamar_id": "vayigash-5676-02",
             "citation_id": "cit-vayigash-5676-02-05",
             "exact_text": "גשו נא אלי ויגשו אמר אני יוסף אחיכם אשר מכרתם"
-          },
-          {
-            "maamar_id": "vayigash-5676-02",
-            "citation_id": "cit-vayigash-5676-02-07",
-            "exact_text": "אמר במאמרו הראשון אני יוסף אחיכם"
           }
         ]
       },
@@ -898,7 +853,7 @@
         ]
       },
       {
-        "signature": "אנכי יהה אלהך",
+        "signature": "אנכי יהה אלהכ",
         "refs": {
           "Exodus 20:2": 3,
           "Shir HaShirim Rabbah 1:2:4": 1
@@ -944,7 +899,7 @@
       {
         "signature": "אננו אתי אראה",
         "refs": {
-          "Genesis 44": 1,
+          "Genesis 44:34": 1,
           "Tiferet Yehonatan on Torah, Genesis 44:34:1": 1
         },
         "sample_citations": [
@@ -961,9 +916,10 @@
         ]
       },
       {
-        "signature": "אסף אלהם חרפתי",
+        "signature": "אספ אלהמ חרפתי",
         "refs": {
-          "Genesis 30": 3,
+          "Genesis 30": 1,
+          "Genesis 30:23": 2,
           "Megalleh Amukkot on Torah, Vayeshev 59": 1,
           "Tzror HaMor on Torah, Genesis 30:22:29": 1
         },
@@ -986,7 +942,7 @@
         ]
       },
       {
-        "signature": "אסתר פני ים",
+        "signature": "אסתר פני ימ",
         "refs": {
           "Deuteronomy 31:18": 1,
           "HaKtav VeHaKabalah, Deuteronomy 31:18:1": 1
@@ -1005,7 +961,7 @@
         ]
       },
       {
-        "signature": "אעברה אראה ארץ",
+        "signature": "אעברה אראה ארצ",
         "refs": {
           "Deuteronomy 3:25": 1,
           "Megalleh Amukkot on Parashat VaEtchanan 243:1": 1
@@ -1024,10 +980,10 @@
         ]
       },
       {
-        "signature": "אפרם פרני אלהם",
+        "signature": "אפרמ פרני אלהמ",
         "refs": {
           "Beit Yaakov on Torah, Vayechi 49:1": 1,
-          "Genesis 41:1-44:17": 1
+          "Genesis 41:52": 1
         },
         "sample_citations": [
           {
@@ -1043,7 +999,7 @@
         ]
       },
       {
-        "signature": "אר נכן ים",
+        "signature": "אר נכנ ימ",
         "refs": {
           "Jerusalem Talmud Berakhot 1:1:21": 1,
           "Proverbs 4:18": 1
@@ -1064,7 +1020,7 @@
       {
         "signature": "ארד בני אלה",
         "refs": {
-          "Genesis 37:35": 1,
+          "Genesis 37:35": 2,
           "Megalleh Amukkot on Torah, Vayeshev 50": 1,
           "Zohar, Vayigash 11:116": 1
         },
@@ -1085,30 +1041,11 @@
             "exact_text": "יוסף כד אתפרש מאבוי בלא לוי' ובלא אכילה אשתדר והוה מה דהוה וכד אמר יעקב טרוף טורף יוסף אמר"
           }
         ]
-      },
-      {
-        "signature": "ארץ נת עלהם",
-        "refs": {
-          "Chanah Ariel, Additions to Devarim, Ki Tavo 3": 1,
-          "Midrash Tanchuma, Ki Teitzei 11:1": 1
-        },
-        "sample_citations": [
-          {
-            "maamar_id": "vayigash-5674-02",
-            "citation_id": "cit-vayigash-5674-02-08",
-            "exact_text": "ישראל בכניסתן לארץ למנות עליהם מלך"
-          },
-          {
-            "maamar_id": "vayigash-5674-02",
-            "citation_id": "cit-vayigash-5674-02-09",
-            "exact_text": "לארץ למנות עליהם מלך ולמחות זרעו של עמלק"
-          }
-        ]
       }
     ],
     "coarse_zohar_ref_count": 0,
     "coarse_zohar_refs": [],
-    "excerpt_high_idf_miss_count": 536,
+    "excerpt_high_idf_miss_count": 317,
     "excerpt_high_idf_misses": [
       {
         "maamar_id": "chanukah-5671-06",
@@ -1409,56 +1346,17 @@
     "minority_bigram_outlier_count": 56,
     "minority_bigram_outliers": [
       {
-        "maamar_id": "vayeshev-5674-04",
-        "seg_index": 1,
-        "tok_idx": 611,
-        "direction": "next",
-        "neighbor_cons": "אדומו\"ר",
-        "raw_tok": "אבי",
-        "minority_pointed": "אֲבִי",
-        "dominant_pointed": "אָבִי",
-        "dominant_share": 0.988,
-        "dominant_maamarim": 66,
-        "context_he": "שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה"
-      },
-      {
-        "maamar_id": "chanukah-5673-02",
+        "maamar_id": "chanukah-5683-01",
         "seg_index": 2,
-        "tok_idx": 53,
-        "direction": "prev",
-        "neighbor_cons": "את",
-        "raw_tok": "כל",
-        "minority_pointed": "כָּל",
-        "dominant_pointed": "כׇּל",
-        "dominant_share": 0.986,
-        "dominant_maamarim": 47,
-        "context_he": "להרוג את כל זכר בטף"
-      },
-      {
-        "maamar_id": "miketz-5676-01",
-        "seg_index": 4,
-        "tok_idx": 117,
+        "tok_idx": 28,
         "direction": "next",
-        "neighbor_cons": "הי",
-        "raw_tok": "שלא",
-        "minority_pointed": "שֶׁלֹא",
-        "dominant_pointed": "שֶׁלֹּא",
-        "dominant_share": 0.932,
-        "dominant_maamarim": 45,
-        "context_he": "יאמר פרעה שלא הי' יכולת"
-      },
-      {
-        "maamar_id": "vayeshev-5680-01",
-        "seg_index": 6,
-        "tok_idx": 174,
-        "direction": "next",
-        "neighbor_cons": "הי",
-        "raw_tok": "שלא",
-        "minority_pointed": "שֶׁלֹא",
-        "dominant_pointed": "שֶׁלֹּא",
-        "dominant_share": 0.932,
-        "dominant_maamarim": 45,
-        "context_he": "ריש שמות שלא הי' גדולים"
+        "neighbor_cons": "דהנה",
+        "raw_tok": "ונראה",
+        "minority_pointed": "וְנֵרָאֶה",
+        "dominant_pointed": "וְנִרְאֶה",
+        "dominant_share": 0.99,
+        "dominant_maamarim": 82,
+        "context_he": "שמונה ימים, ונראה דהנה כתיב"
       },
       {
         "maamar_id": "chanukah-5672-06",
@@ -1474,30 +1372,56 @@
         "context_he": "ענינים, ולא הי' ברכה פרטית"
       },
       {
-        "maamar_id": "vayigash-5680-02",
-        "seg_index": 1,
-        "tok_idx": 32,
-        "direction": "prev",
-        "neighbor_cons": "על",
-        "raw_tok": "ישראל",
-        "minority_pointed": "יִשְׂרָאֵל",
-        "dominant_pointed": "יִשְׂרָאֵל",
-        "dominant_share": 0.98,
-        "dominant_maamarim": 35,
-        "context_he": "רחמים על ישראל ומתחילה החזירום"
+        "maamar_id": "vayeshev-5673-04",
+        "seg_index": 2,
+        "tok_idx": 245,
+        "direction": "next",
+        "neighbor_cons": "המדרש",
+        "raw_tok": "דברי",
+        "minority_pointed": "דְבָרִי",
+        "dominant_pointed": "דִּבְרֵי",
+        "dominant_share": 0.981,
+        "dominant_maamarim": 36,
+        "context_he": "יובן כל דברי המדרש שם"
       },
       {
-        "maamar_id": "vayeshev-5671-01",
-        "seg_index": 3,
-        "tok_idx": 94,
-        "direction": "next",
-        "neighbor_cons": "הוא",
-        "raw_tok": "כן",
-        "minority_pointed": "כֵן",
-        "dominant_pointed": "כֵּן",
+        "maamar_id": "chanukah-5674-01",
+        "seg_index": 6,
+        "tok_idx": 83,
+        "direction": "prev",
+        "neighbor_cons": "כן",
+        "raw_tok": "הוא",
+        "minority_pointed": "הִוא",
+        "dominant_pointed": "הוּא",
         "dominant_share": 0.972,
         "dominant_maamarim": 31,
-        "context_he": "שכם, כמו כן הוא גורם"
+        "context_he": "ראשון כן הוא בכל יום"
+      },
+      {
+        "maamar_id": "vayigash-5673-01",
+        "seg_index": 4,
+        "tok_idx": 226,
+        "direction": "next",
+        "neighbor_cons": "ז\"ל",
+        "raw_tok": "אמרו",
+        "minority_pointed": "אֲמָרוֹ",
+        "dominant_pointed": "אָמְרוּ",
+        "dominant_share": 0.973,
+        "dominant_maamarim": 31,
+        "context_he": "חסדים, ומ\"מ אמרו ז\"ל ג'"
+      },
+      {
+        "maamar_id": "miketz-5673-03",
+        "seg_index": 4,
+        "tok_idx": 175,
+        "direction": "prev",
+        "neighbor_cons": "וכן",
+        "raw_tok": "הוא",
+        "minority_pointed": "הִוא",
+        "dominant_pointed": "הוּא",
+        "dominant_share": 0.971,
+        "dominant_maamarim": 30,
+        "context_he": "חכמה, וכן הוא בענין דעת"
       },
       {
         "maamar_id": "miketz-5674-02",
@@ -1511,6 +1435,45 @@
         "dominant_share": 0.974,
         "dominant_maamarim": 30,
         "context_he": "להתועלת, כן נמי אם הי'"
+      },
+      {
+        "maamar_id": "vayeshev-5671-01",
+        "seg_index": 3,
+        "tok_idx": 94,
+        "direction": "next",
+        "neighbor_cons": "הוא",
+        "raw_tok": "כן",
+        "minority_pointed": "כֵן",
+        "dominant_pointed": "כֵּן",
+        "dominant_share": 0.944,
+        "dominant_maamarim": 30,
+        "context_he": "שכם, כמו כן הוא גורם"
+      },
+      {
+        "maamar_id": "vayeshev-5675-02",
+        "seg_index": 3,
+        "tok_idx": 128,
+        "direction": "next",
+        "neighbor_cons": "הוא",
+        "raw_tok": "כן",
+        "minority_pointed": "כֶּן",
+        "dominant_pointed": "כֵּן",
+        "dominant_share": 0.944,
+        "dominant_maamarim": 30,
+        "context_he": "האדם בנפשו כן הוא רק"
+      },
+      {
+        "maamar_id": "miketz-5673-03",
+        "seg_index": 6,
+        "tok_idx": 59,
+        "direction": "prev",
+        "neighbor_cons": "שבת",
+        "raw_tok": "הוא",
+        "minority_pointed": "הִוא",
+        "dominant_pointed": "הוּא",
+        "dominant_share": 0.973,
+        "dominant_maamarim": 28,
+        "context_he": "דהנה שבת הוא דעת כדכתיב"
       },
       {
         "maamar_id": "chanukah-5674-04",
@@ -1539,56 +1502,17 @@
         "context_he": "עלייהו ע\"כ לא כתיב יו\"ט,"
       },
       {
-        "maamar_id": "miketz-5674-01",
-        "seg_index": 3,
-        "tok_idx": 11,
-        "direction": "prev",
-        "neighbor_cons": "כי",
-        "raw_tok": "כל",
-        "minority_pointed": "כׇל",
-        "dominant_pointed": "כׇּל",
-        "dominant_share": 0.903,
-        "dominant_maamarim": 27,
-        "context_he": "משלג כי כל בותה לבש"
-      },
-      {
-        "maamar_id": "miketz-5674-01",
-        "seg_index": 3,
-        "tok_idx": 174,
-        "direction": "prev",
-        "neighbor_cons": "כי",
-        "raw_tok": "כל",
-        "minority_pointed": "כׇל",
-        "dominant_pointed": "כׇּל",
-        "dominant_share": 0.903,
-        "dominant_maamarim": 27,
-        "context_he": "התלהבות כי כל ביתה לבש"
-      },
-      {
-        "maamar_id": "miketz-5681-03",
-        "seg_index": 1,
-        "tok_idx": 19,
-        "direction": "prev",
-        "neighbor_cons": "כי",
-        "raw_tok": "כל",
-        "minority_pointed": "כָל",
-        "dominant_pointed": "כׇּל",
-        "dominant_share": 0.903,
-        "dominant_maamarim": 27,
-        "context_he": "בפתרונם כי כל אחיו ישתחוו"
-      },
-      {
-        "maamar_id": "chanukah-5677-04",
-        "seg_index": 4,
-        "tok_idx": 98,
-        "direction": "prev",
-        "neighbor_cons": "אבל",
-        "raw_tok": "לא",
-        "minority_pointed": "לָא",
-        "dominant_pointed": "לֹא",
-        "dominant_share": 0.964,
-        "dominant_maamarim": 25,
-        "context_he": "בי', אבל לא כל העולם"
+        "maamar_id": "chanukah-5676-01",
+        "seg_index": 5,
+        "tok_idx": 29,
+        "direction": "next",
+        "neighbor_cons": "רק",
+        "raw_tok": "הוא",
+        "minority_pointed": "הִוא",
+        "dominant_pointed": "הוּא",
+        "dominant_share": 0.97,
+        "dominant_maamarim": 26,
+        "context_he": "ההורים בתולדות הוא רק במדות"
       },
       {
         "maamar_id": "vayeshev-5672-01",
@@ -1604,30 +1528,30 @@
         "context_he": "קימעה כל מה שהיא הולכת"
       },
       {
-        "maamar_id": "vayeshev-5672-06",
+        "maamar_id": "vayeshev-5673-03",
         "seg_index": 1,
-        "tok_idx": 145,
-        "direction": "prev",
-        "neighbor_cons": "כל",
-        "raw_tok": "ישראל",
-        "minority_pointed": "יִשְׂרָאֵל",
-        "dominant_pointed": "יִשְׂרָאֵל",
-        "dominant_share": 0.97,
-        "dominant_maamarim": 23,
-        "context_he": "כי כל ישראל נקראו בני"
+        "tok_idx": 64,
+        "direction": "next",
+        "neighbor_cons": "מה",
+        "raw_tok": "כל",
+        "minority_pointed": "כֹּל",
+        "dominant_pointed": "כׇּל",
+        "dominant_share": 0.968,
+        "dominant_maamarim": 24,
+        "context_he": "כדאיתא בזוה\"ק כל מה שתמצא"
       },
       {
-        "maamar_id": "chanukah-5674-04",
-        "seg_index": 2,
-        "tok_idx": 11,
+        "maamar_id": "vayeshev-5677-01",
+        "seg_index": 6,
+        "tok_idx": 163,
         "direction": "prev",
-        "neighbor_cons": "נר",
-        "raw_tok": "חנוכה",
-        "minority_pointed": "חֲנוּכָּה",
-        "dominant_pointed": "חֲנוּכָּה",
-        "dominant_share": 0.978,
-        "dominant_maamarim": 22,
-        "context_he": "נגד נר חנוכה כי אמריתה"
+        "neighbor_cons": "עפ\"י",
+        "raw_tok": "דברי",
+        "minority_pointed": "דַּבֵּרִי",
+        "dominant_pointed": "דִּבְרֵי",
+        "dominant_share": 0.963,
+        "dominant_maamarim": 24,
+        "context_he": "לומר עפ\"י דברי הרמב\"ן בפסוק"
       },
       {
         "maamar_id": "chanukah-5674-01",
@@ -1654,6 +1578,32 @@
         "dominant_share": 0.931,
         "dominant_maamarim": 21,
         "context_he": "לפרש מה שאנו אומרים והדליקו"
+      },
+      {
+        "maamar_id": "chanukah-5674-09",
+        "seg_index": 2,
+        "tok_idx": 133,
+        "direction": "next",
+        "neighbor_cons": "אין",
+        "raw_tok": "כי",
+        "minority_pointed": "כִי",
+        "dominant_pointed": "כִּי",
+        "dominant_share": 0.96,
+        "dominant_maamarim": 20,
+        "context_he": "הוראת שעה, כי אין הנביא"
+      },
+      {
+        "maamar_id": "chanukah-5674-09",
+        "seg_index": 2,
+        "tok_idx": 134,
+        "direction": "prev",
+        "neighbor_cons": "כי",
+        "raw_tok": "אין",
+        "minority_pointed": "אַיִן",
+        "dominant_pointed": "אֵין",
+        "dominant_share": 0.96,
+        "dominant_maamarim": 20,
+        "context_he": "שעה, כי אין הנביא רואה"
       },
       {
         "maamar_id": "vayeshev-5678-04",
@@ -1760,6 +1710,32 @@
         "context_he": "ויזכור יוסף את החלומות אשר"
       },
       {
+        "maamar_id": "vayigash-5676-02",
+        "seg_index": 1,
+        "tok_idx": 85,
+        "direction": "next",
+        "neighbor_cons": "איש",
+        "raw_tok": "כל",
+        "minority_pointed": "כׇל",
+        "dominant_pointed": "כׇּל",
+        "dominant_share": 0.913,
+        "dominant_maamarim": 17,
+        "context_he": "שהרי יצאו כל איש מלפניו,"
+      },
+      {
+        "maamar_id": "vayigash-5676-02",
+        "seg_index": 1,
+        "tok_idx": 112,
+        "direction": "next",
+        "neighbor_cons": "איש",
+        "raw_tok": "כל",
+        "minority_pointed": "כׇל",
+        "dominant_pointed": "כׇּל",
+        "dominant_share": 0.913,
+        "dominant_maamarim": 17,
+        "context_he": "הקריאה הוציאו כל איש מעלי,"
+      },
+      {
         "maamar_id": "chanukah-5684-03",
         "seg_index": 1,
         "tok_idx": 33,
@@ -1773,56 +1749,43 @@
         "context_he": "וכבר דברנו בזה אבל אין"
       },
       {
-        "maamar_id": "miketz-5674-03",
-        "seg_index": 3,
-        "tok_idx": 106,
-        "direction": "next",
-        "neighbor_cons": "ביתו",
-        "raw_tok": "פתח",
-        "minority_pointed": "פֶּתַח",
-        "dominant_pointed": "פֶּתַח",
-        "dominant_share": 0.952,
-        "dominant_maamarim": 16,
-        "context_he": "להניחה על פתח ביתו מבחוץ"
-      },
-      {
-        "maamar_id": "miketz-5674-03",
-        "seg_index": 3,
-        "tok_idx": 107,
-        "direction": "next",
-        "neighbor_cons": "מבחוץ",
-        "raw_tok": "ביתו",
-        "minority_pointed": "בֵּיתוֹ",
-        "dominant_pointed": "בֵּיתוֹ",
-        "dominant_share": 0.947,
-        "dominant_maamarim": 16,
-        "context_he": "על פתח ביתו מבחוץ להאיר"
-      },
-      {
-        "maamar_id": "miketz-5674-03",
-        "seg_index": 3,
-        "tok_idx": 108,
+        "maamar_id": "vayeshev-5677-02",
+        "seg_index": 4,
+        "tok_idx": 10,
         "direction": "prev",
-        "neighbor_cons": "ביתו",
-        "raw_tok": "מבחוץ",
-        "minority_pointed": "מִבַּחוּץ",
-        "dominant_pointed": "מִבַּחוּץ",
-        "dominant_share": 0.947,
+        "neighbor_cons": "הוא",
+        "raw_tok": "לשון",
+        "minority_pointed": "לָשׁוֹן",
+        "dominant_pointed": "לְשׁוֹן",
+        "dominant_share": 0.944,
         "dominant_maamarim": 16,
-        "context_he": "פתח ביתו מבחוץ להאיר את"
+        "context_he": "שיקרב הוא לשון עתיד ולמה"
       },
       {
-        "maamar_id": "chanukah-5674-09",
-        "seg_index": 2,
-        "tok_idx": 300,
+        "maamar_id": "miketz-5673-03",
+        "seg_index": 4,
+        "tok_idx": 81,
         "direction": "next",
-        "neighbor_cons": "על",
-        "raw_tok": "אלא",
-        "minority_pointed": "אֶלָּא",
-        "dominant_pointed": "אֶלָּא",
+        "neighbor_cons": "בחי",
+        "raw_tok": "הוא",
+        "minority_pointed": "הִוא",
+        "dominant_pointed": "הוּא",
+        "dominant_share": 0.952,
+        "dominant_maamarim": 15,
+        "context_he": "השי\"ת זה הוא בחי' דעת"
+      },
+      {
+        "maamar_id": "vayigash-5672-05",
+        "seg_index": 2,
+        "tok_idx": 39,
+        "direction": "next",
+        "neighbor_cons": "לא",
+        "raw_tok": "ולמה",
+        "minority_pointed": "וּלְמַה",
+        "dominant_pointed": "וְלָמָּה",
         "dominant_share": 0.941,
-        "dominant_maamarim": 14,
-        "context_he": "לא רמזו אלא על נרות"
+        "dominant_maamarim": 15,
+        "context_he": "הוא וידוי ולמה לא ירחם"
       },
       {
         "maamar_id": "vayeshev-5675-01",
@@ -1838,6 +1801,19 @@
         "context_he": "נזדמן לזה פגם ברית הלשון"
       },
       {
+        "maamar_id": "vayeshev-5677-01",
+        "seg_index": 14,
+        "tok_idx": 136,
+        "direction": "next",
+        "neighbor_cons": "ישראל",
+        "raw_tok": "בלב",
+        "minority_pointed": "בְּלֶב",
+        "dominant_pointed": "בְּלֵב",
+        "dominant_share": 0.941,
+        "dominant_maamarim": 14,
+        "context_he": "אלקית המתפלש בלב ישראל הגדול"
+      },
+      {
         "maamar_id": "vayeshev-5673-03",
         "seg_index": 1,
         "tok_idx": 126,
@@ -1851,43 +1827,30 @@
         "context_he": "או עד שלא יצא אמר"
       },
       {
-        "maamar_id": "vayeshev-5674-01",
-        "seg_index": 10,
-        "tok_idx": 321,
-        "direction": "next",
-        "neighbor_cons": "העולם",
-        "raw_tok": "כל",
-        "minority_pointed": "כׇּל",
-        "dominant_pointed": "כׇּל",
-        "dominant_share": 0.933,
-        "dominant_maamarim": 13,
-        "context_he": "שאפי' אם כל העולם כולו"
-      },
-      {
-        "maamar_id": "vayeshev-5675-10",
-        "seg_index": 1,
-        "tok_idx": 42,
+        "maamar_id": "chanukah-5673-12",
+        "seg_index": 2,
+        "tok_idx": 39,
         "direction": "prev",
-        "neighbor_cons": "מן",
-        "raw_tok": "השמים",
-        "minority_pointed": "הַשָּׁמָיִם",
-        "dominant_pointed": "הַשָּׁמַיִם",
-        "dominant_share": 0.941,
-        "dominant_maamarim": 12,
-        "context_he": "לחם מן השמים הרי במדבר"
-      },
-      {
-        "maamar_id": "chanukah-5678-04",
-        "seg_index": 4,
-        "tok_idx": 138,
-        "direction": "next",
-        "neighbor_cons": "יום",
-        "raw_tok": "בכל",
-        "minority_pointed": "בְּכָל",
-        "dominant_pointed": "בְּכׇל",
+        "neighbor_cons": "בכל",
+        "raw_tok": "יום",
+        "minority_pointed": "יָום",
+        "dominant_pointed": "יוֹם",
         "dominant_share": 0.947,
         "dominant_maamarim": 11,
-        "context_he": "אמרו ז\"ל בכל יום ב\"ק"
+        "context_he": "לאמור בכל יום מימי ניסן"
+      },
+      {
+        "maamar_id": "chanukah-5674-01",
+        "seg_index": 4,
+        "tok_idx": 58,
+        "direction": "next",
+        "neighbor_cons": "זמן",
+        "raw_tok": "הוא",
+        "minority_pointed": "הִוא",
+        "dominant_pointed": "הוּא",
+        "dominant_share": 0.917,
+        "dominant_maamarim": 11,
+        "context_he": "מובן שסוכות הוא זמן שמחתנו"
       },
       {
         "maamar_id": "vayeshev-5683-03",
@@ -1903,43 +1866,17 @@
         "context_he": "לשני סוגי מצות נ\"ח בראי'"
       },
       {
-        "maamar_id": "vayeshev-5678-02",
-        "seg_index": 2,
-        "tok_idx": 132,
+        "maamar_id": "miketz-5681-01",
+        "seg_index": 11,
+        "tok_idx": 113,
         "direction": "next",
-        "neighbor_cons": "מה",
-        "raw_tok": "וכל",
-        "minority_pointed": "וְכָל",
-        "dominant_pointed": "וְכׇל",
-        "dominant_share": 0.917,
+        "neighbor_cons": "ענין",
+        "raw_tok": "והוא",
+        "minority_pointed": "וְהִוא",
+        "dominant_pointed": "וְהוּא",
+        "dominant_share": 0.909,
         "dominant_maamarim": 10,
-        "context_he": "הי' יוסף, וכל מה שאירע"
-      },
-      {
-        "maamar_id": "vayigash-5675-06",
-        "seg_index": 1,
-        "tok_idx": 15,
-        "direction": "next",
-        "neighbor_cons": "כי",
-        "raw_tok": "ישראל",
-        "minority_pointed": "יִשְׂרָאֵל",
-        "dominant_pointed": "יִשְׂרָאֵל",
-        "dominant_share": 0.923,
-        "dominant_maamarim": 10,
-        "context_he": "באשמת בני ישראל כי הקב\"ה"
-      },
-      {
-        "maamar_id": "vayigash-5675-06",
-        "seg_index": 1,
-        "tok_idx": 16,
-        "direction": "prev",
-        "neighbor_cons": "ישראל",
-        "raw_tok": "כי",
-        "minority_pointed": "כִּי",
-        "dominant_pointed": "כִּי",
-        "dominant_share": 0.923,
-        "dominant_maamarim": 10,
-        "context_he": "בני ישראל כי הקב\"ה גזר"
+        "context_he": "שנתערב בהם, והוא ענין להבה"
       },
       {
         "maamar_id": "chanukah-5674-04",
@@ -1955,19 +1892,6 @@
         "context_he": "לפי מה שאמרנו שגם עצי"
       },
       {
-        "maamar_id": "chanukah-5681-03",
-        "seg_index": 2,
-        "tok_idx": 6,
-        "direction": "next",
-        "neighbor_cons": "תורתך",
-        "raw_tok": "להשכיחם",
-        "minority_pointed": "לְהַשְׁכִּיחָם",
-        "dominant_pointed": "לְהַשְׁכִּיחָם",
-        "dominant_share": 0.947,
-        "dominant_maamarim": 9,
-        "context_he": "יון הרשעה להשכיחם תורתך ולהעבירם"
-      },
-      {
         "maamar_id": "chanukah-5683-04",
         "seg_index": 2,
         "tok_idx": 333,
@@ -1981,30 +1905,30 @@
         "context_he": "חיצונית, והנה במדרש תוהו זו"
       },
       {
-        "maamar_id": "vayeshev-5671-08",
-        "seg_index": 1,
-        "tok_idx": 105,
-        "direction": "next",
-        "neighbor_cons": "הגדולים",
-        "raw_tok": "אחיו",
-        "minority_pointed": "אָחִיו",
-        "dominant_pointed": "אֶחָיו",
+        "maamar_id": "miketz-5673-01",
+        "seg_index": 2,
+        "tok_idx": 12,
+        "direction": "prev",
+        "neighbor_cons": "יון",
+        "raw_tok": "הרשעה,",
+        "minority_pointed": "הָרִשְׁעָה",
+        "dominant_pointed": "הָרְשָׁעָה",
         "dominant_share": 0.909,
         "dominant_maamarim": 9,
-        "context_he": "ולהוכיח את אחיו הגדולים סיפר"
+        "context_he": "מלכות יון הרשעה, ובב\"ח איתא"
       },
       {
-        "maamar_id": "vayeshev-5681-01",
-        "seg_index": 10,
-        "tok_idx": 24,
+        "maamar_id": "vayeshev-5678-02",
+        "seg_index": 3,
+        "tok_idx": 97,
         "direction": "prev",
-        "neighbor_cons": "יותר",
-        "raw_tok": "מכל",
-        "minority_pointed": "מִכָּל",
-        "dominant_pointed": "מִכׇּל",
-        "dominant_share": 0.909,
+        "neighbor_cons": "בית",
+        "raw_tok": "שני",
+        "minority_pointed": "שְׁנֵי",
+        "dominant_pointed": "שֵׁנִי",
+        "dominant_share": 0.933,
         "dominant_maamarim": 9,
-        "context_he": "ישראל יותר מכל אומה ולשון"
+        "context_he": "את בית שני שנחרב בשביל"
       },
       {
         "maamar_id": "chanukah-5681-04",
@@ -2020,6 +1944,19 @@
         "context_he": "הי' כל ימי' ע' שנה"
       },
       {
+        "maamar_id": "chanukah-5681-05",
+        "seg_index": 4,
+        "tok_idx": 105,
+        "direction": "prev",
+        "neighbor_cons": "נרות",
+        "raw_tok": "בחצרות",
+        "minority_pointed": "בַּחֲצֵרוֹת",
+        "dominant_pointed": "בְּחַצְרוֹת",
+        "dominant_share": 0.909,
+        "dominant_maamarim": 8,
+        "context_he": "הדליקו נרות בחצרות קדשך, אף"
+      },
+      {
         "maamar_id": "miketz-5673-01",
         "seg_index": 7,
         "tok_idx": 13,
@@ -2033,43 +1970,56 @@
         "context_he": "ביוסיפון תקנו פגם המוח כי"
       },
       {
-        "maamar_id": "vayigash-5672-01",
-        "seg_index": 4,
-        "tok_idx": 141,
-        "direction": "prev",
-        "neighbor_cons": "עם",
-        "raw_tok": "כל",
-        "minority_pointed": "כָּל",
-        "dominant_pointed": "כׇּל",
-        "dominant_share": 0.917,
-        "dominant_maamarim": 8,
-        "context_he": "איזיל עם כל בני היכלי"
-      },
-      {
-        "maamar_id": "vayeshev-5675-09",
+        "maamar_id": "vayigash-5675-02",
         "seg_index": 1,
-        "tok_idx": 62,
+        "tok_idx": 162,
         "direction": "prev",
-        "neighbor_cons": "ישראל",
-        "raw_tok": "את",
-        "minority_pointed": "אֹתֹ",
-        "dominant_pointed": "אֶת",
+        "neighbor_cons": "כמו",
+        "raw_tok": "שהוא,",
+        "minority_pointed": "שֶּׁהוּא",
+        "dominant_pointed": "שֶׁהוּא",
         "dominant_share": 0.909,
-        "dominant_maamarim": 7,
-        "context_he": "שאמרו ישראל את השירה על"
+        "dominant_maamarim": 8,
+        "context_he": "ואחד כמו שהוא, היינו כמו"
       },
       {
-        "maamar_id": "vayigash-5675-06",
-        "seg_index": 1,
-        "tok_idx": 40,
+        "maamar_id": "miketz-5678-01",
+        "seg_index": 5,
+        "tok_idx": 286,
+        "direction": "prev",
+        "neighbor_cons": "ממנו",
+        "raw_tok": "את",
+        "minority_pointed": "אֵת",
+        "dominant_pointed": "אֶת",
+        "dominant_share": 0.9,
+        "dominant_maamarim": 7,
+        "context_he": "שמשך ממנו את כל נשמות"
+      },
+      {
+        "maamar_id": "miketz-5680-01",
+        "seg_index": 11,
+        "tok_idx": 36,
         "direction": "next",
-        "neighbor_cons": "לא",
-        "raw_tok": "בארץ",
-        "minority_pointed": "בָּאָרֶץ",
-        "dominant_pointed": "בְּאֶרֶץ",
+        "neighbor_cons": "בו",
+        "raw_tok": "ואין",
+        "minority_pointed": "וָאָיִן",
+        "dominant_pointed": "וְאֵין",
+        "dominant_share": 0.9,
+        "dominant_maamarim": 7,
+        "context_he": "פסול מיקרי, ואין בו משום"
+      },
+      {
+        "maamar_id": "vayigash-5678-01",
+        "seg_index": 15,
+        "tok_idx": 30,
+        "direction": "prev",
+        "neighbor_cons": "עצה",
+        "raw_tok": "בלב",
+        "minority_pointed": "בְּלֶב",
+        "dominant_pointed": "בְלֶב",
         "dominant_share": 0.917,
         "dominant_maamarim": 7,
-        "context_he": "שבקשו אחוזה בארץ לא להם"
+        "context_he": "עמוקים עצה בלב איש זה"
       },
       {
         "maamar_id": "chanukah-5678-05",
@@ -2085,6 +2035,19 @@
         "context_he": "יומא אמר רב אסי למה"
       },
       {
+        "maamar_id": "chanukah-5680-07",
+        "seg_index": 5,
+        "tok_idx": 161,
+        "direction": "prev",
+        "neighbor_cons": "בו",
+        "raw_tok": "שני",
+        "minority_pointed": "שָׁנֵי",
+        "dominant_pointed": "שְׁנֵי",
+        "dominant_share": 0.9,
+        "dominant_maamarim": 6,
+        "context_he": "שנברא בו שני דברים ונכלל"
+      },
+      {
         "maamar_id": "vayigash-5675-03",
         "seg_index": 1,
         "tok_idx": 134,
@@ -2098,43 +2061,17 @@
         "context_he": "בו מקודם נמשך אחר ראות"
       },
       {
-        "maamar_id": "chanukah-5676-02",
-        "seg_index": 2,
-        "tok_idx": 3,
-        "direction": "prev",
-        "neighbor_cons": "ונר",
-        "raw_tok": "חנוכה",
-        "minority_pointed": "חֲנוּכָּה",
-        "dominant_pointed": "חֲנוּכָּה",
-        "dominant_share": 0.923,
-        "dominant_maamarim": 5,
-        "context_he": "בימין ונר חנוכה בשמאל, נראה"
-      },
-      {
-        "maamar_id": "miketz-5676-03",
-        "seg_index": 2,
-        "tok_idx": 180,
-        "direction": "prev",
-        "neighbor_cons": "את",
-        "raw_tok": "השבת:",
-        "minority_pointed": "הַשַּׁבָּת",
-        "dominant_pointed": "הַשַּׁבָּת",
-        "dominant_share": 0.944,
-        "dominant_maamarim": 5,
-        "context_he": "מישראל את השבת:"
-      },
-      {
-        "maamar_id": "vayeshev-5672-01",
-        "seg_index": 7,
+        "maamar_id": "vayigash-5676-03",
+        "seg_index": 1,
         "tok_idx": 153,
-        "direction": "next",
-        "neighbor_cons": "אביו",
-        "raw_tok": "מגורי",
-        "minority_pointed": "מְגוּרַי",
-        "dominant_pointed": "מְגוּרֵי",
-        "dominant_share": 0.917,
-        "dominant_maamarim": 5,
-        "context_he": "ובזוה\"ק מאי מגורי אביו כד\"א"
+        "direction": "prev",
+        "neighbor_cons": "של",
+        "raw_tok": "בטלה",
+        "minority_pointed": "בָּטְלָה",
+        "dominant_pointed": "בַּטָּלָה",
+        "dominant_share": 0.962,
+        "dominant_maamarim": 6,
+        "context_he": "דיבור של בטלה וברית המעור"
       }
     ],
     "routed_typo_queue_count": 0

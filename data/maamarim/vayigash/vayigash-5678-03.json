@@ -110,6 +110,28 @@
             "raw_end": 607,
             "step_he": "הבדל בין ראיית החכמה הרואה את הסוף לנבואה הרואה כל שבבינתיים"
           }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 9,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 31,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 39,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 88,
+            "replace_len": 0,
+            "text": "“"
+          }
         ]
       }
     },
@@ -134,9 +156,11 @@
       "seg_index": 3,
       "sefaria_segment_ref": "Shem MiShmuel, Vayigash 8:26",
       "discourse_role": "tirutz",
-      "resolves_kushya_ids": [],
+      "resolves_kushya_ids": [
+        "k1"
+      ],
       "source_raw": "ומעין זה הי' ביוסף שבהתוודעותו אליהם והשכיל שזהו פועל דמיוני על לעתיד הסתכל בעין הנבואה על מה שהתוודעות רומז, ובהכרח ראה את אשר נעשה בינתיים וראה את שני החרבנות, ונפל על צוארי בנימין אחיו ויבך מחמת רוב התפעלות ורגש הנפש, ובאמת גם זה הי' לפועל דמיוני כבמדרש, כשם שלא פייס יוסף את אחיו אלא בבכי' כך הקב\"ה אינו גואל את ישראל אלא מתוך בכי' שנאמר בבכי יבואו ובתחנונים אובילם, אכי\"ר ב\"ב:",
-      "source_nikud": "וּמֵעֵין זֶה הָיָ' בְּיוֹסֵף שֶׁבְּהִתְוַודְּעוּתוֹ אֲלֵיהֶם וְהִשְׂכִּיל שֶׁזֶּהוּ פּוֹעַל דִּמְיוֹנִי עַל לֶעָתִיד הִסְתַּכֵּל בְּעֵין הַנְּבוּאָה עַל מַה שֶׁהִתְוַודְּעוּת רוֹמֵז, וּבְהֶכְרֵחַ רָאָה אֶת אֲשֶׁר נַעֲשָׂה בֵּינְתַיִים וְרָאָה אֶת שְׁנֵי הַחֻרְבָּנוֹת, וְנָפַל עַל צַוְּארֵי בִנְיָמִין אָחִיו וַיֵּבְךְּ מֵחֲמַת רוֹב הִתְפַּעֲלוּת וּרְגַשׁ הַנֶּפֶשׁ, וּבֶאֱמֶת גַּם זֶה הָיָ' לַפּוֹעֵל דִּמְיוֹנִי כְּבַמִּדְרָשׁ, כְּשֵׁם שֶׁלֹּא פִּיֵּיס יוֹסֵף אֶת אֶחָיו אֶלָּא בִּבְכִיָּ' כָּךְ הקב\"ה אֵינוֹ גּוֹאֵל אֶת יִשְׂרָאֵל אֶלָּא מִתּוֹךְ בְּכִיָּ' שֶׁנֶּאֱמַר בִּבְכִי יָבוֹאוּ וּבְתַחֲנוּנִים אוֹבִילֵם, אכי\"ר ב\"ב:",
+      "source_nikud": "וּמֵעֵין זֶה הָיָ' בְּיוֹסֵף שֶׁבְּהִתְוַודְּעוּתוֹ אֲלֵיהֶם וְהִשְׂכִּיל שֶׁזֶּהוּ פּוֹעַל דִּמְיוֹנִי עַל לֶעָתִיד הִסְתַּכֵּל בְּעֵין הַנְּבוּאָה עַל מַה שֶׁהִתְוַודְּעוּת רוֹמֵז, וּבְהֶכְרֵחַ רָאָה אֶת אֲשֶׁר נַעֲשָׂה בֵּינְתַיִים וְרָאָה אֶת שְׁנֵי הַחֻרְבָּנוֹת, וְנָפַל עַל צַוְּארֵי בִנְיָמִין אָחִיו וַיֵּבְךְּ מֵחֲמַת רוֹב הִתְפַּעֲלוּת וּרְגַשׁ הַנֶּפֶשׁ, וּבֶאֱמֶת גַּם זֶה הָיָ' לַפּוֹעֵל דִּמְיוֹנִי כְּבַמִּדְרָשׁ, כְּשֵׁם שֶׁלֹּא פִּיֵּיס יוֹסֵף אֶת אֶחָיו אֶלָּא בִּבְכִי' כָּךְ הקב\"ה אֵינוֹ גּוֹאֵל אֶת יִשְׂרָאֵל אֶלָּא מִתּוֹךְ בְּכִיָּ' שֶׁנֶּאֱמַר בִּבְכִי יָבוֹאוּ וּבְתַחֲנוּנִים אוֹבִילֵם, אכי\"ר ב\"ב:",
       "rashei_tevos": [
         {
           "char_start": 297,
@@ -169,13 +193,13 @@
         "char_end": 8,
         "exact_text": "ויפול על"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "opening_catalyst",
       "display_ref_he": "אלשיך על התורה, בראשית מ״ו:כ״ח:א׳",
       "sefaria_ref": "Alshekh on Torah, Genesis 46:28:1",
       "sefaria_url": "https://www.sefaria.org/Alshekh_on_Torah,_Genesis_46.28.1",
-      "canonical_excerpt_he": "ואת יהודה כו'. יעקב שלח את יהודה אל יוסף על כבוד יוסף שיהיה שליח חשוב להורות לפניו של יעקב גשנה. שישלח יוסף עמו מי שיקביל אל אביו ויורדהו דרך גשן. כדי שילך שם אח\"כ יוסף גושנה להראות לאביו ומה עשה יוסף בא עם יהודה גשנה תחלה להכין מקום לאביו וזהו ויבאו ארצה גשן ואחר שהכין לו מיד ויאסור יוסף מרכבתו ע\"י עצמו לכבוד אביו כי ",
+      "canonical_excerpt_he": "...שליח חשוב להורות לפניו של יעקב גשנה. שישלח יוסף עמו מי שיקביל אל אביו ויורדהו דרך גשן. כדי שילך שם אח\"כ יוסף גושנה להראות לאביו ומה עשה יוסף בא עם יהודה גשנה תחלה להכין מקום לאביו וזהו ויבאו ארצה גשן ואחר שהכין לו מיד ויאסור יוסף מרכבתו ע\"י עצמו לכבוד אביו כי אהבה מקלקלת השורה. ויעל לקראת אביו להקביל פניו ולהורות לפניו גושנה. והניח את יהודה במקום אשר הכין לאביו וירא אליו ויפול על צואריו והנה יוסף נפל תחלה על צוארי בנימין אחיו ויבך אמר כי עתה בכה על צואריו של אביו עוד מאשר בכה על צוארי בנימין כי צר לו על מה שסבל צואר אביו עול צרת פרידתו. מאשר סבל בנימין...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -186,7 +210,27 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 1.0,
-        "audit_id": "aud-cit-vayigash-5678-03-02"
+        "audit_id": "aud-cit-vayigash-5678-03-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.784,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.53,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [
+            "DANGLING_PREFIX_TAIL"
+          ],
+          "recommended_action": "blind_review_span_boundary_integrity"
+        }
       },
       "cited_via": [
         {
@@ -227,7 +271,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayigash-5678-03-01"
+        "audit_id": "aud-cit-vayigash-5678-03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "chain_children": [
         {
@@ -264,7 +326,7 @@
       "display_ref_he": "זוהר חדש, פרשת ויצא נ״ז",
       "sefaria_ref": "Zohar Chadash, Vayetzei 57",
       "sefaria_url": "https://www.sefaria.org/Zohar_Chadash,_Vayetzei_57",
-      "canonical_excerpt_he": "רַבִּי בָּא בְּשֵׁם ר' יוֹחָנָן אֲמַר, עוֹד אִית לְאִסְתַּכָּלָא בְּהַאי קְרָא כִּדְבְקַדְמֵיתָא, (שיר השירים ד׳:ד׳) כְּמִגְדַּל דָּוִד צַוָּארֵךְ בָּנוּי לְתַלְפִּיּוֹת, דְּהָא תָּנִינָן, אָמַר רִבִּי שִׁמְעוֹן אָמַר רִבִּי זֵירָא, כָּל זְמַן שֶׁיִּשְׂרָאֵל הָיוּ עוֹסְקִים בַּתּוֹרָה, בֵּית הַמִּקְדָּשׁ הָיָה קַיָּים,",
+      "canonical_excerpt_he": "...כִּדְבְקַדְמֵיתָא, (שיר השירים ד׳:ד׳) כְּמִגְדַּל דָּוִד צַוָּארֵךְ בָּנוּי לְתַלְפִּיּוֹת, דְּהָא תָּנִינָן, אָמַר רִבִּי שִׁמְעוֹן אָמַר רִבִּי זֵירָא, כָּל זְמַן שֶׁיִּשְׂרָאֵל הָיוּ עוֹסְקִים בַּתּוֹרָה, בֵּית הַמִּקְדָּשׁ הָיָה קַיָּים, הֲדָא הוּא דִכְתִיב כְּמִגְדַּל דָּוִד צַוָּארֵךְ בָּנוּי. אִי מְגַדְּלִים תּוֹרָה, כְּהַאי מִגְדָּל, צַוָּארֵךְ בָּנוּי. מַהוּ צַוָּארֵךְ, זֶה בֵּית הַמִּקְדָּשׁ. הֲדָא הוּא דִכְתִיב, (בראשית מ״ה:י״ד) וַיִּפֹּל עַל צַוְּארֵי בִּנְיָמִין אָחִיו וַיֵּבְךְ, מְלַמֵּד שֶׁבָּכָה עַל מִקְדָּשׁ רִאשׁוֹן וְעַל מִקְדָּשׁ...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -275,7 +337,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5678-03-03"
+        "audit_id": "aud-cit-vayigash-5678-03-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "cited_via": [
         {
@@ -289,7 +369,13 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Zohar Chadash",
-      "source_version_url": "http://www.toratemetfreeware.com/online/d_root__106_kblh.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/d_root__106_kblh.html",
+      "quote_spans": [
+        [
+          461,
+          499
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5678-03-04",
@@ -316,7 +402,27 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5678-03-04"
+        "audit_id": "aud-cit-vayigash-5678-03-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8463,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
       },
       "quote_spans": [
         [
@@ -337,13 +443,13 @@
         "char_end": 41,
         "exact_text": "את הקץ"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "מלבי\"ם באור המילות על ישעיהו י״א:י״ב:א׳",
       "sefaria_ref": "Malbim Beur Hamilot on Isaiah 11:12:1",
       "sefaria_url": "https://www.sefaria.org/Malbim_Beur_Hamilot_on_Isaiah_11.12.1",
-      "canonical_excerpt_he": "ואסף נדחי ישראל ונפצות יהודה יקבץ. ההבדל בין אסף ובין קבץ, פעל אסף מצאנוהו ברוב על כניסת איזה דבר למקום מיוחד, לא על קיבוץ המפוזר שע\"ז בא פעל קבץ בכל מקום ויאסוף אותם אל משמר (בראשית מב טז), ואין איש מאסף אותם הביתה, (שופטים י\"ט ט\"ו) והוא משתתף בהוראתו עם פעל כנס, לבד שאסף מורה על ההכנסה מן החוץ אל הפנים, ופעל כנס מורה",
+      "canonical_excerpt_he": "...יקרה אתכם באחרית הימים הקבצו ושמעו בני יעקב (בראשית מט א' ב'), ודרשו חז\"ל שבקש לגלות את הקץ ונסתלקה הימנו שכינה וסבר שיש בלבם מחלוקת, וכן בב\"ר שאמר להם הקבצו על המחלוקת, והוציאו זה ממ\"ש תחלה האספו, שלא היו מפוזרים שיצטרכו קיבוץ רק שיתקרבו למקום אשר הוא שם, ואח\"ז שחשב שיש ביניהם פיזור פנימי ושנאת הלב אמר הקבצו. וידוע כי פעל נפץ ופעל נדח, אינם נרדפים, כי נפץ מורה על פיזור דבר המתאחד, משם הפיצם ה' על פני כל הארץ. ונדח הוא דבר יחידי הנודד ממקומו, ועיין לקמן (יג יד). לפ\"ז אסף הוא הפך של נדחי, הנדחים ממקומם יאספם למקומם, וקבץ הוא ההפך מן נפוצות, המפוזרים יקבץ...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -354,7 +460,29 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5678-03-06"
+        "audit_id": "aud-cit-vayigash-5678-03-06",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5428,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.3,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "TRUNCATED_QUOTE_EDGE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
       },
       "cited_via": [
         {
@@ -368,7 +496,13 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Malbim_Beur_Hamilot_on_Isaiah_11.12.1"
+      "source_version_url": "https://www.sefaria.org/Malbim_Beur_Hamilot_on_Isaiah_11.12.1",
+      "quote_spans": [
+        [
+          88,
+          94
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5678-03-05",
@@ -395,7 +529,29 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5678-03-05"
+        "audit_id": "aud-cit-vayigash-5678-03-05",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.561,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "TRUNCATED_QUOTE_EDGE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
       },
       "quote_spans": [
         [
@@ -429,8 +585,8 @@
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "יומא כ״ב ע״ב",
-      "sefaria_ref": "Yoma 22b 14",
-      "sefaria_url": "https://www.sefaria.org/Yoma_22b_14",
+      "sefaria_ref": "Yoma 22b:14",
+      "sefaria_url": "https://www.sefaria.org/Yoma_22b.14",
       "canonical_excerpt_he": "הָתָם נָמֵי לָא אִפְּרַעוּ מִגּוּפֵיהּ! לָאיֵי אִפְּרַעוּ מִגּוּפֵיהּ, דְּאָמַר רַב יְהוּדָה אָמַר רַב: שִׁשָּׁה חֳדָשִׁים נִצְטָרַע דָּוִד וּפָרְשׁוּ הֵימֶנּוּ סַנְהֶדְרִין, וְנִסְתַּלְּקָה הֵימֶנּוּ שְׁכִינָה, דִּכְתִיב: ״יָשׁוּבוּ לִי יְרֵאֶיךָ וְיוֹדְעֵי עֵדוֹתֶיךָ״. וּכְתִיב: ״הָשִׁיבָה לִּי שְׂשׂוֹן יִשְׁעֶךָ״.",
       "source_text_available": true,
       "source_provider": "sefaria",
@@ -442,7 +598,27 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5678-03-07"
+        "audit_id": "aud-cit-vayigash-5678-03-07",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.659,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.25,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
+        }
       },
       "quote_spans": [
         [
@@ -453,7 +629,20 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "extra_anchors": [
+        {
+          "char_start": 301,
+          "char_end": 319,
+          "exact_text": "נסתלקה הימנו שכינה",
+          "quote_spans": [
+            [
+              175,
+              210
+            ]
+          ]
+        }
+      ]
     },
     {
       "citation_id": "cit-vayigash-5678-03-08",
@@ -467,8 +656,8 @@
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "פסחים קי״ז ע״א",
-      "sefaria_ref": "Pesachim 117a 13",
-      "sefaria_url": "https://www.sefaria.org/Pesachim_117a_13",
+      "sefaria_ref": "Pesachim 117a:13",
+      "sefaria_url": "https://www.sefaria.org/Pesachim_117a.13",
       "canonical_excerpt_he": "לְלַמֶּדְךָ שֶׁאֵין הַשְּׁכִינָה שׁוֹרָה, לֹא מִתּוֹךְ עַצְלוּת וְלֹא מִתּוֹךְ עַצְבוּת וְלֹא מִתּוֹךְ שְׂחוֹק וְלֹא מִתּוֹךְ קַלּוּת רֹאשׁ וְלֹא מִתּוֹךְ דְּבָרִים בְּטֵלִים, אֶלָּא מִתּוֹךְ דְּבַר שִׂמְחָה שֶׁל מִצְוָה. שֶׁנֶּאֱמַר: ״וְעַתָּה קְחוּ לִי מְנַגֵּן וְהָיָה כְּנַגֵּן הַמְנַגֵּן וַתְּהִי עָלָיו יַד ה׳״.",
       "source_text_available": true,
       "source_provider": "sefaria",
@@ -480,7 +669,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayigash-5678-03-08"
+        "audit_id": "aud-cit-vayigash-5678-03-08",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "quote_spans": [
         [
@@ -507,7 +714,7 @@
       "display_ref_he": "בראשית רבה צ״ג:י״ב",
       "sefaria_ref": "Bereshit Rabbah 93:12",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
-      "canonical_excerpt_he": "וַיִּפֹּל עַל צַוְּארֵי בִנְיָמִן אָחִיו וַיֵּבְךְּ (בראשית מה, יד), וְכִי שְׁנֵי צַוָּארִים הָיוּ לוֹ לְבִנְיָמִין, אֶלָּא אָמַר רַבִּי אֶלְעָזָר בֶּן פְּדָת יוֹסֵף רָאָה בְּרוּחַ הַקֹּדֶשׁ שֶׁשְּׁנֵי בֵּית הַמִּקְדָּשׁוֹת עֲתִידִין לִבָּנוֹת בְּחֶלְקוֹ שֶׁל בִּנְיָמִין וַעֲתִידִין לֵחָרֵב, (בראשית מה, יד): וּבִנְיָמִ",
+      "canonical_excerpt_he": "...לוֹ לְבִנְיָמִין, אֶלָּא אָמַר רַבִּי אֶלְעָזָר בֶּן פְּדָת יוֹסֵף רָאָה בְּרוּחַ הַקֹּדֶשׁ שֶׁשְּׁנֵי בֵּית הַמִּקְדָּשׁוֹת עֲתִידִין לִבָּנוֹת בְּחֶלְקוֹ שֶׁל בִּנְיָמִין וַעֲתִידִין לֵחָרֵב, (בראשית מה, יד): וּבִנְיָמִן בָּכָה עַל צַוָּארָיו, רָאָה שֶׁמִּשְׁכַּן שִׁלֹה עָתִיד לְהֵעָשׂוֹת בְּחֶלְקוֹ שֶׁל יוֹסֵף וְעָתִיד לֵחָרֵב. (בראשית מה, ב): וַיִּתֵּן אֶת קֹלוֹ בִּבְכִי, כְּשֵׁם שֶׁלֹא פִּיֵּס יוֹסֵף אֶת אֶחָיו אֶלָּא בִּבְכִיָּה, כָּךְ הַקָּדוֹשׁ בָּרוּךְ הוּא אֵינוֹ גּוֹאֵל אֶת יִשְׂרָאֵל אֶלָּא מִתּוֹךְ בְּכִיָּה, שֶׁנֶּאֱמַר (ירמיה לא, ח):...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -518,12 +725,38 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5678-03-10"
+        "audit_id": "aud-cit-vayigash-5678-03-10",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6927,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.9125,
+            "relevance": 1.0,
+            "topic_alignment": 0.9955,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.3,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
       },
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          405,
+          519
+        ]
+      ]
     }
   ],
   "parallels": [

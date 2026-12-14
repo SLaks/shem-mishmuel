@@ -490,7 +490,7 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "ספר העיטור חלק ב#754",
+      "display_ref_he": "ספר העיטור חלק ב",
       "sefaria_ref": "Dicta:ספר העיטור חלק ב#754",
       "sefaria_url": "",
       "canonical_excerpt_he": "מזוזה בימין ונ\"ח בשמאל ובהלכות ובעה\"ב בטלית מצויצת ביניהם אר\"י אמר רב אסור להרצות מעות כנגד נ\"ח שלא יהא מצות בזויות עליו ודוקא תשמיש חול אבל תשמיש קדושה שרי אמר אביי כל מילי דמר עביד כרב לבר מהני תלת עביד כשמואל מחזרין מבגד לבגד ומדליקין מנר לנר והלכה כר\"ש בגרירה וכן הלכתא ואסיקנא הדלקה עו",
@@ -505,7 +505,7 @@
         "audit_id": "aud-cit-chanukah-5676-04-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8215,
+          "composite_score": 0.8234,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -516,7 +516,7 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
           "action_flags": [],
           "recommended_action": "none"
@@ -777,8 +777,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.6784,
-            "topic_alignment": 0.4888,
+            "relevance": 0.6783,
+            "topic_alignment": 0.4889,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -806,7 +806,7 @@
       "category": "rishonim",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "ספר העיטור חלק ב#754",
+      "display_ref_he": "ספר העיטור חלק ב",
       "sefaria_ref": "Dicta:ספר העיטור חלק ב#754",
       "sefaria_url": "",
       "canonical_excerpt_he": "מזוזה בימין ונ\"ח בשמאל ובהלכות ובעה\"ב בטלית מצויצת ביניהם אר\"י אמר רב אסור להרצות מעות כנגד נ\"ח שלא יהא מצות בזויות עליו ודוקא תשמיש חול אבל תשמיש קדושה שרי אמר אביי כל מילי דמר עביד כרב לבר מהני תלת עביד כשמואל מחזרין מבגד לבגד ומדליקין מנר לנר והלכה כר\"ש בגרירה וכן הלכתא ואסיקנא הדלקה עו",
@@ -821,9 +821,9 @@
         "audit_id": "aud-cit-chanukah-5676-04-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6338,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "escalate",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
@@ -832,12 +832,10 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "UNATTRIBUTED_LATE_CONCURRENCY"
-          ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_text_available": true,
@@ -900,7 +898,7 @@
       "dibur_hamatchil_he": "אמת ויציב שחרית ואמת ואמונה ערבית",
       "target_work": {
         "sefer_he": "דובר צדק",
-        "author_he": "ראשונים / קבלה",
+        "author_he": "רבי צדוק הכהן מלובלין",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד",
         "court_id": "lublin_kozhnitz",
@@ -928,7 +926,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Dover_Tzedek%2C_Kuntres_Ner_HaMitzvot_1.3",
-      "one_line_note_he": "ספר דובר צדק מפרש את דברי הגמרא בברכות (י״ב ע״א) שהצורך באמת ויציב ביום הוא הכרה שהמציאות מתקיימת בבירור מדברי ה׳ וחסדיו"
+      "one_line_note_he": "ספר דובר צדק מפרש את דברי הגמרא בברכות (י״ב ע״א) שהצורך באמת ויציב ביום הוא הכרה שהמציאות מתקיימת בבירור מדברי ה׳ וחסדיו שכבר התגלו, בעוד אמת ואמונה בלילה היא הציפייה אל העתיד הנסתר; השם משמואל מקשר שני מימדים אלה אל נר חנוכה והמזוזה ומראה כיצד חוטי הציצית ממזגים אותם בקביעות."
     },
     {
       "parallel_id": "par-chanukah-5676-04-04",
@@ -937,7 +935,7 @@
       "dibur_hamatchil_he": "ובעה\"ב בטלית מצויצת ביניהם",
       "target_work": {
         "sefer_he": "בן איש חי",
-        "author_he": "ראשונים / קבלה",
+        "author_he": "רבותינו הראשונים והאחרונים",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"
@@ -964,7 +962,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ben_Ish_Hai%2C_Halachot_1st_Year%2C_Chanukah_4.1",
-      "one_line_note_he": "הבן איש חי (ד׳:א׳) עוסק אף הוא בנוסח בעל העיטור של אדם הלבוש טלית מצויצת בין המזוזה בימין לנר חנוכה בשמאל, ודורש זאת לרא"
+      "one_line_note_he": "הבן איש חי (ד׳:א׳) עוסק אף הוא בנוסח בעל העיטור של אדם הלבוש טלית מצויצת בין המזוזה בימין לנר חנוכה בשמאל, ודורש זאת לראשי תיבות צמ״ח של גאולה ולסדר ההדלקה לימין הפתח; ואילו השם משמואל מסביר מדוע דווקא הציצית היא הממוצע הנפשי המחבר בין אמונת המזוזה לאור השכל שבחנוכה."
     },
     {
       "parallel_id": "par-chanukah-5676-04-05",

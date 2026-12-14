@@ -63,7 +63,9 @@
       "seg_index": 1,
       "sefaria_segment_ref": "Shem MiShmuel, Vayigash 3:12",
       "discourse_role": "tirutz",
-      "resolves_kushya_ids": [],
+      "resolves_kushya_ids": [
+        "k1"
+      ],
       "source_raw": "במדרש אמר רבי סימון בנימוסיות שלנו כתוב ואם אין לו ונמכר בגניבתו, וזה יש לו לשלם, ויש להבין מה טענה הוא זו וכי זקוק מושל מצרים לדון עפ\"י נימוסיות שלהם, ונראה דהנה במדרש כי כמוך כפרעה ואם שולף אני את חרבי ממך אני מתחיל ובפרעה רבך אני מסיים, והנה הכתוב אומר אל יתהלל חכם בחכמתו וגבור בגבורתו וגו', ובודאי יהודה לא התפאר בגבורתו ובזרוע בשר אלא תלה הגבורה בבעלי', כי יהודה נקרא כולו על שמו של הקב\"ה והש\"י אתו, והנה לפי דברי יוסף שעוד התחסד עמם ואמר להם ואתם עלו לשלום של אביכם והתפיסה בבנימין כדין וכשורה עשה, שוב לא הי' מקום עוד ליהודה לומר שבכח יגבר איש שהי' נראה ח\"ו כאלו בוטח בגבורתו ולא על הש\"י כי לא עביד רחמנא ניסא לשיקרא, ע\"כ הקדים לומר בנימוסיות שלנו כתוב וכו' ונימוסיות שלנו הם הדינין שנצטוו ב\"נ על הדינין, וא\"כ שוב ה' יהי' בעזרתו כמאמר הכתוב עשיתי משפט וצדק בל תניחני לעושקי:",
       "source_nikud": "בַּמִּדְרָשׁ אָמַר רַבִּי סִימוֹן בְּנִימוּסִיּוֹת שֶׁלָּנוּ כָּתוּב וְאִם אֵין לוֹ וְנִמְכַּר בִּגְנֵיבָתוֹ, וְזֶה יֵשׁ לוֹ לְשַׁלֵּם, וְיֵשׁ לְהָבִין מַה טַעֲנָה הוּא זוֹ וְכִי זָקוּק מוֹשֵׁל מִצְרַיִם לָדוּן עפ\"י נִימוּסִיּוֹת שֶׁלָּהֶם, וְנִרְאֶה דְּהִנֵּה בַּמִּדְרָשׁ כִּי כָּמוֹךָ כְּפַרְעֹה וְאִם שׁוֹלֵף אֲנִי אֶת חַרְבִּי מִמְּךָ אֲנִי מַתְחִיל וּבְפַרְעֹה רַבְּךָ אֲנִי מְסַיֵּים, וְהִנֵּה הַכָּתוּב אוֹמֵר אַל יִתְהַלֵּל חָכָם בְּחׇכְמָתוֹ וְגִבּוֹר בִּגְבוּרָתוֹ וגו', וּבְוַדַּאי יְהוּדָה לֹא הִתְפָּאֵר בִּגְבוּרָתוֹ וּבִזְרוֹעַ בָּשָׂר אֶלָּא תָּלָה הַגְּבוּרָה בִּבְעָלֶי', כִּי יְהוּדָה נִקְרָא כּוּלּוֹ עַל שְׁמוֹ שֶׁל הקב\"ה והש\"י אִתּוֹ, וְהִנֵּה לְפִי דִּבְרֵי יוֹסֵף שֶׁעוֹד הִתְחַסֵּד עִמָּם וְאָמַר לָהֶם וְאַתֶּם עֲלוּ לְשָׁלוֹם שֶׁל אֲבִיכֶם וְהִתְפִּיסָה בְּבִנְיָמִין כְּדִין וּכְשׁוּרָה עָשָׂה, שׁוּב לֹא הָיָ' מָקוֹם עוֹד לִיהוּדָה לוֹמַר שֶׁבְּכֹחַ יִגְבַּר אִישׁ שֶׁהָיָ' נִרְאֶה ח\"ו כְּאִלּוּ בּוֹטֵחַ בִּגְבוּרָתוֹ וְלֹא עַל הש\"י כִּי לָא עֲבִיד רַחֲמָנָא נִיסָּא לְשִׁיקְרָא, ע\"כ הִקְדִּים לוֹמַר בַּנִּימוּסִיּוּת שֶׁלָּנוּ כָּתוּב וכו' וְנִימוּסִיּוֹת שֶׁלָּנוּ הֵם הַדִּינִין שֶׁנִּצְטַוּוּ ב\"נ עַל הַדִּינִין, וא\"כ שׁוּב ה' יִהְיֶ' בְּעֶזְרָתוֹ כְּמַאֲמַר הַכָּתוּב עָשִׂיתִי מִשְׁפָּט וָצֶדֶק בַּל תַּנִּיחֵנִי לְעוֹשְׁקָי:",
       "rashei_tevos": [
@@ -163,43 +165,93 @@
             "raw_end": 782,
             "step_he": "יישוב פתיחת יהודה בדיני בני נח להצדיק עזרת השם"
           }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 51,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 64,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 66,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 80,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 192,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 232,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 251,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 281,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 363,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 388,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 445,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 472,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 596,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 624,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 749,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 781,
+            "replace_len": 0,
+            "text": "“"
+          }
         ]
       }
     }
   ],
   "citations": [
-    {
-      "citation_id": "cit-vayigash-5673-02-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 192,
-        "char_end": 232,
-        "exact_text": "אני את חרבי ממך אני מתחיל ובפרעה רבך אני"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "בראשית רבה צ״ג:ו׳",
-      "sefaria_ref": "Bereshit Rabbah 93:6",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.6",
-      "canonical_excerpt_he": "דָּבָר אַחֵר, וַיִּגַּשׁ אֵלָיו יְהוּדָה, רַבִּי יְהוּדָה רַבִּי נְחֶמְיָה וְרַבָּנָן, רַבִּי יְהוּדָה אוֹמֵר הֲגָשָׁה לְמִלְחָמָה, הֵיךְ מָה דְאַתְּ אָמַר (שמואל ב י, יג): וַיִּגַּשׁ יוֹאָב וְהָעָם אֲשֶׁר עִמּוֹ לַמִּלְחָמָה, רַבִּי נְחֶמְיָה אוֹמֵר הֲגָשָׁה לְפִיּוּס, הֵיךְ מָה דְאַתְּ אָמַר (יהושע יד, ו): וַיִּגְשׁוּ בְנֵי יְהוּדָה אֶל יְהוֹשֻׁעַ לְפַיְיס",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 1.0,
-        "audit_id": "aud-cit-vayigash-5673-02-01"
-      },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
-    },
     {
       "citation_id": "cit-vayigash-5673-02-02",
       "seg_index": 1,
@@ -225,12 +277,104 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayigash-5673-02-02"
+        "audit_id": "aud-cit-vayigash-5673-02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Midrash Aggadah, ed. Buber, Vienna, 1894.",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001323847"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001323847",
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayigash-5673-02-s01-01",
+          "sefaria_ref": "Exodus 22:2",
+          "display_he": "שמות כ״ב:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-iv-vayigash-5673-02-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 51,
+        "char_end": 64,
+        "exact_text": "ונמכר בגניבתו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות כ״ב:ב׳",
+      "sefaria_ref": "Exodus 22:2",
+      "sefaria_url": "https://www.sefaria.org/Exodus_22.2",
+      "canonical_excerpt_he": "אִם־זָרְחָ֥ה הַשֶּׁ֛מֶשׁ עָלָ֖יו דָּמִ֣ים ל֑וֹ שַׁלֵּ֣ם יְשַׁלֵּ֔ם אִם־אֵ֣ין ל֔וֹ וְנִמְכַּ֖ר בִּגְנֵבָתֽוֹ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-iv-vayigash-5673-02-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayigash-5673-02-02",
+          "sefaria_ref": "Midrash Aggadah, Exodus 21:2:1",
+          "display_he": "מדרש אגדה, שמות כ״א:ב׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          82,
+          107
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5673-02-03",
@@ -246,7 +390,7 @@
       "display_ref_he": "ילקוט שמעוני על התורה ק״נ:ב׳",
       "sefaria_ref": "Yalkut Shimoni on Torah 150:2",
       "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_150.2",
-      "canonical_excerpt_he": "פרשת ויגש (בראשית מד יח) אִם עָרַבְתָּ לְרֵעֶךָ אָמַר רַבִּי חֲנִינָא, בְּרַח מִן שָׁלֹשׁ וְהִדָּבֵק בְּשָׁלֹשׁ, בְּרַח מִן הַפִּקְדוֹנוֹת וּמִן הַמֵּאוּנִים וּמִלַּעֲשׂוֹת עֲרֵבוּת בֵּין אָדָם לַחֲבֵרוֹ וְהִדָּבֵק בַּחֲלִיצָה, וּבְהֶתֵּר נְדָרִים וּבַהֲבָאַת שָׁלוֹם בֵּין אָדָם לַחֲבֵרוֹ. אָמַר רַבִּי שִׁמְעוֹן בַּר א",
+      "canonical_excerpt_he": "...שֶׁלָּנוּ כְּתִיב (\"וְ)אִם אֵין לוֹ וְנִמְכַּר בִּגְנֵבָתוֹ\", וְזֶה יֵשׁ לוֹ לְשַׁלֵּם. יְדַבֶּר נָא עַבְדְּךָ דָבָר. יִכָּנְסוּ דְּבָרַי בְּאָזְנֶיךָ, זְקֵנָתוֹ שֶׁל זֶה עַל יְדֵי שֶׁמְּשָׁכָהּ פַּרְעֹה לַיְלָה אַחַת לָקָה הוּא וְכָל בֵּיתוֹ בִּנְגָעִים. הִזָּהֵר שֶׁלֹּא יִלְקֶה אוֹתוֹ הָאִישׁ בְּצָרַעַת. אִמּוֹ שֶׁל זֶה לֹא מֵתָה אֶלָּא מִקִּלְלָתוֹ שֶׁל אַבָּא, (בראשית לא, לב) \"עִם אֲשֶׁר תִּמְצָא אֶת אֱלֹהֶיךָ לֹא יִחְיֶה\", הִזָּהֵר שֶׁלֹּא תָּחוּל בְּךָ קְלָלָה אַחַת וְאוֹתוֹ הָאִישׁ מֵת. שְׁנַיִם מִמֶּנּוּ נִכְנְסוּ לִכְרָךְ גָּדוֹל וְהֶחֱרִיבוּהָ...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -257,12 +401,92 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5673-02-03"
+        "audit_id": "aud-cit-vayigash-5673-02-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.952,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Torat Emet",
-      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html"
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
+      "quote_spans": [
+        [
+          65,
+          89
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-vayigash-5673-02-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 192,
+        "char_end": 232,
+        "exact_text": "אני את חרבי ממך אני מתחיל ובפרעה רבך אני"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית רבה צ״ג:ו׳",
+      "sefaria_ref": "Bereshit Rabbah 93:6",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.6",
+      "canonical_excerpt_he": "...וְאֵינְךָ מְקַיֵּם. מַה פַּרְעֹה לָהוּט אַחַר הַזְּכָרִים אַף אַתָּה כֵּן, מַה פַּרְעֹה מֶלֶךְ וְאַתָּה שֵׁנִי לוֹ בְּאֶרֶץ מִצְרַיִם, כָּךְ אַבָּא מֶלֶךְ בְּאֶרֶץ כְּנַעַן וַאֲנִי שֵׁנִי לוֹ, וְאִם שׁוֹלֵף אֲנִי אֶת חַרְבִּי מִמְּךָ אֲנִי מַתְחִיל וּבְפַרְעֹה רַבְּךָ אֲנִי מְסַיֵּם. אִלּוּ אָמַר מִפַּרְעֹה אֲנִי מַתְחִיל הָיָה מַנִּיחוֹ, כֵּיוָן שֶׁאָמַר מִמְּךָ אֲנִי מַתְחִיל רָמַז לִמְנַשֶּׁה וּרְפַשׁ חַד רֶפֶשׁ וְזָעַת כָּל פָּלָטִין, אֲמַר דֵּין רֶפֶשׁ מִן בֵּית אַבָּא, כֵּיוָן דְּחָמֵי מִילֵיהּ כֵּן שָׁרֵי מִשְׁתָּעֵי מִילִין רַכִּיכִין, אֲדֹנִי...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayigash-5673-02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          210,
+          277
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5673-02-04",
@@ -278,7 +502,7 @@
       "display_ref_he": "פרי צדיק, נשא ז׳:א׳",
       "sefaria_ref": "Peri Tzadik, Nasso 7:1",
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Nasso_7.1",
-      "canonical_excerpt_he": "איתא בספר הזכות לחידושי הרי\"מ זצ\"ל הטעם שיש מדרש רבה בגודל הכמות וגם הזוה\"ק בגודל האיכות היינו האדרא רבה דייקא בפ' זו יותר משאר הפרשיות. משום שעל פי רוב קוראים תמיד פ' נשא אחר שבועות זמן מתן תורתינו לזה בא השפעה גדולה בד\"ת בשבת זה. וי\"ל הטעם ע\"ז עפ\"י פשוט מפני שבפ' זו נאמר המצוה של ברכת כהנים ועיקר השפעת הברכה של המברך",
+      "canonical_excerpt_he": "...העולם אימתי בזמן שהן מתנות שמים ובאות בכח התורה וכו' וכן ירמי' אומר אל יתהלל חכם בחכמתו וגבור בגבורתו ועשיר בעשרו וגו' השכל וידוע אותי. היינו כאשר ג' המתנות האלו בא על ידיהם להשכיל וידוע אותי וזה פי' כשבאים בכח התורה. ועל זה יש לרמז ג' הברכות של ב\"כ על ג' המתנות אלו שיהיה באים בכח התורה לבוא מהם להשכל וידוע אותי. והיינו יברכך וגו' נגד מתנות העושר וכמו דאיתא במדרש (במדרש רבה פ' י\"א) יברכך בממון ודייקא שיהיה בכח התורה ועל זה גמר אומר וישמרך כי נצרך שמירה להעושר שלא יבטלנו מד\"ת כש\"נ ורם לבבך ושכחת וגו' וכן ביקש שלמה המלך ע\"ה ועושר אל תתן לי פן אשבע וכחשתי...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -289,12 +513,40 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5673-02-04"
+        "audit_id": "aud-cit-vayigash-5673-02-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.561,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "TRUNCATED_QUOTE_EDGE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
       },
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pri Tzaddik, Lublin, 1901",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001986677"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001986677",
+      "quote_spans": [
+        [
+          66,
+          96
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5673-02-05",
@@ -304,13 +556,13 @@
         "char_end": 294,
         "exact_text": "יתהלל חכם בחכמתו וגבור בגבורתו וגו'"
       },
-      "category": "mishnah_tosefta",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "ארץ חמדה נ״ו:א׳",
       "sefaria_ref": "Eretz Chemdah, Bereshit 56:1",
       "sefaria_url": "https://www.sefaria.org/Eretz_Chemdah,_Bereshit_56.1",
-      "canonical_excerpt_he": "(מיכה ה') הגיד לך אדם מה טוב ומה ה' דורש ממך כ\"א עשות משפט ואהבת חסד והצנע לכת עם אלהיך. ודרשו במס' סוכה (דף מ\"ט) אר\"א עשות משפט זה גמילות חסדים. והצנע לכת זה הוצאת המת והכנסת כלה. והלא דברים ק\"ו ומה דברים שאין דרכן לעשותם בצנעה אמרה תורה והצנע לכת דברים שדרכן לעשותן בצנעה על אחת כמה וכמה. ונראה לפרש ע\"פ מה דאיתא במדרש",
+      "canonical_excerpt_he": "...לא לפני הבריות. ויאמר עוד ע\"פ האמור (בירמיה ח') כה אמר ה' אל יתהלל חכם בחכמתו וגבור בגבורתו ועשיר בעשרו כי אם בזאת יתהלל המתהלל השכל וידוע אותי כי אני ה' עושה חסד משפט וצדקה כי באלה חפצתי נאם ה'. ופי' מהרמ\"א דאמרינן במס' נדה (דף ל') דמביאין הטיפה לפני הקב\"ה והקב\"ה גוזר אם יהיה חכם או גבור או עשיר, ואלו צדיק ורשע לא קאמר דהכל בידי שמים חוץ מיראת שמים. וז\"ש אל יתהלל בחכמה וגבורה ועושר כי הלא באלה חפצתי נאם ה' שבאלה אתה מוכרח ומוטבע על פי מימרא דרחמנא שגזר עליך להיות קודם הבריאה. כ\"א בזאת יתהלל השכל וידוע אותי ביראת שמים שבזה אתה הוא הבעל בחירה. והוסיף...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -321,12 +573,39 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5673-02-05"
+        "audit_id": "aud-cit-vayigash-5673-02-05",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5552,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.8325,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Eretz_Chemdah,_Bereshit_56.1"
+      "source_version_url": "https://www.sefaria.org/Eretz_Chemdah,_Bereshit_56.1",
+      "quote_spans": [
+        [
+          64,
+          94
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5673-02-06",
@@ -342,7 +621,7 @@
       "display_ref_he": "פרי צדיק, ויחי י״ז:ג׳",
       "sefaria_ref": "Peri Tzadik, Vayechi 17:3",
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Vayechi_17.3",
-      "canonical_excerpt_he": "[א] אמרו (שבועות יח:) כל המבדיל על היין במוצאי שבתות הויין לו בנים זכרים כו' בנים ראויין להוראה דכ' להבדיל ולהורות. ויש להבין מהו החיוב להבדיל על היין בשלמא בקידוש שהוא בשמחת כניסת שבת החיוב ביין כמש\"נ ויין ישמח אבל הבדלת מוש\"ק לשמחה מה זו עושה. וגם למה בשכר זה יזכה לבנים בעלי הוראה. וי\"ל בזה דהנה (סנהדרין סה:) בשאלת ט",
+      "canonical_excerpt_he": "...הוא לאו בר הכי זוכה לבנים ראויין להוראה. ויש לרמז זה בפ' ואת יהודה שלח לפניו אל יוסף להורות וגו' ואמרו (מדר\"ת) ע\"ז להתקין לו בית תלמוד שיהא מורה שם הוראה. כי בחי' יוסף הוא הבדלה בין ישראל לעמים היינו שגוף ישראל בקדושה ונקרא בן ברית איך שהוא. וכמ\"ש (נדרים לא:) קונם שאני נהנה לערלים מותר בערלי ישראל וכו' ובחי' יהודה הוא הבנת הלב בין קודש לחול וכמ\"ש (סוטה לו:) יהודה נקרא כולו על שמו של הקב\"ה ולזה שלח את יהודה אל יוסף להורות כי ע\"י הבחנת ב' הבדלות בין ישראל לעמים בין יום השביעי לששת יה\"מ זוכין להורות הוראה להבדיל בין הטמא ובין הטהור. וי\"ל דלטעם זה מזכירין...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -353,12 +632,41 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5673-02-06"
+        "audit_id": "aud-cit-vayigash-5673-02-06",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5118,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.58,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF",
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "DANGLING_PREFIX_TAIL",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
       },
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pri Tzaddik, Lublin, 1901",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001986677"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001986677",
+      "quote_spans": [
+        [
+          363,
+          385
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5673-02-07",
@@ -374,7 +682,7 @@
       "display_ref_he": "נחלת יעקב מ״ד:י״ח:א׳",
       "sefaria_ref": "Nachalat Ya'akov, Genesis 44:18:1",
       "sefaria_url": "https://www.sefaria.org/Nachalat_Ya'akov,_Genesis_44.18.1",
-      "canonical_excerpt_he": "ויגש אליו יהודה וגו' פרש\"י שדבר אתו קשות לכאורה נראה שהוא תמוה שמתחלה פסקו את הדין בעצמם שיהי' כולם עבדים וכמו שאמרו והיינו עבדים לפרעה גם אנחנו גם אשר נמצא הגביע בידו וכו' וכי משום שהטיב עמם ושחרר כולם ולא לקחם לעבדים רק אותו שנמצא הגביע בידו דיבר אתו קשות. ועוד שמתחלה פסקו את הדין שאותו שנמצא הגביע בידו יומת ואחר כך ",
+      "canonical_excerpt_he": "...הלא המה שמעון ולוי חייבים מיתה שזממו להמיתו כמ\"ש לכו ונהרגהו וחשבו שמסתמא יסבב בעל הסיבות שימצא הגביע ביד מי שנתחייב מיתה ולכך פסקו עליו מיתה ועל כולם פסקו עבדות כי בהסכמות כולם נמכר לעבד ואח\"כ כשראו שנמצא הגביע באמתחת בנימין שהוא אינו חייב במכירת יוסף מאומה חזרו ודנו דין אתר וחשבו שהתחיל השעבוד מצרים ולכך פסקו על כולם שיהיו עבדים ואח\"כ כשראו שאמר להם ואתם עלו לשלום על אביכם, וראו שעדיין לא הגיע להם השיעבוד מצרים וגם במכירת יוסף לא חטא בנימין מאומה וכיון שלא הי' להם לתלות בשום דבר לקיחת בנימין לעבד דיבר אתו קשות ואמר שיהרוג אותו ואת עמו ויקח יו את...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -385,12 +693,38 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayigash-5673-02-07"
+        "audit_id": "aud-cit-vayigash-5673-02-07",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8245,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.72
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Nachalat_Ya'akov,_Genesis_44.18.1"
+      "source_version_url": "https://www.sefaria.org/Nachalat_Ya'akov,_Genesis_44.18.1",
+      "quote_spans": [
+        [
+          353,
+          380
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5673-02-08",
@@ -406,7 +740,7 @@
       "display_ref_he": "שפת אמת, בראשית, לחנוכה י״א:ה׳",
       "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 11:5",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_11.5",
-      "canonical_excerpt_he": "במאמר קבעום ועשאום י\"ט בהלל. דכתיב נתת ליראיך נס להתנוסס מפני קושט סלה. כי בנ\"י הם כלים מוכנים לקבל הנסים ונפלאות וזהו להתנוסס שנמשכים אחר הנס ומקבלים הארת הנס כראוי. כי תכלית הנסים שעשה עמנו הבורא ית' הוא כדי לרומם את נפשותינו ללמוד לגבור גם נגד הטבע. כמו שהוא מנהיג אותנו למעלה מהטבע. ובנ\"י אז נמשכו אחר הנס והרימו את ",
+      "canonical_excerpt_he": "...הבורא ית' הוא כדי לרומם את נפשותינו ללמוד לגבור גם נגד הטבע. כמו שהוא מנהיג אותנו למעלה מהטבע. ובנ\"י אז נמשכו אחר הנס והרימו את הזמן. וזהו פי' קבעום שהעלו אותן הימים וקבעום בשורש העליון ונעשו מהם ימים טובים כענין המחדש בטובו כו'. כיון שדביקים בשורש נק' יו\"ט כנ\"ל. וזהו שמשבחין אותם בני בינה ימי שמונה קבעו שיר היינו שקבעו להיות הימים ימי שיר ורננה גם בשמים. וזהו העדות שבנ\"י ראוין לקבל הנסים דאיתא לא עביד רחמנא ניסא לשיקרא. וכל נס צריך להיות קיים לעד. ולכן בנ\"י מיוחדין להנסים שנשאר אצלם הארת הנס לעולם. וזה אמת. כי דבר הפוסק הוא כזב ולא אמת. וזהו מפני קושט...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -417,12 +751,39 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayigash-5673-02-08"
+        "audit_id": "aud-cit-vayigash-5673-02-08",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5792,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
       },
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Sefat emet, Piotrków, 1905-1908",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "quote_spans": [
+        [
+          401,
+          426
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5673-02-09",
@@ -438,7 +799,7 @@
       "display_ref_he": "רש\"י על דברים כ׳:א׳",
       "sefaria_ref": "Rashi on Deuteronomy 20:1",
       "sefaria_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_20.1",
-      "canonical_excerpt_he": "כי תצא למלחמה. סָמַךְ הַכָּתוּב יְצִיאַת מִלְחָמָה לְכָאן, לוֹמַר לְךָ שֶׁאֵין מְחֻסַּר אֵבֶר יוֹצֵא לַמִּלְחָמָה (עי' ספרי); דָּבָר אַחֵר, לוֹמַר לְךָ אִם עָשִׂיתָ מִשְׁפַּט צֶדֶק, אַתָּה מֻבְטָח שֶׁאִם תֵּצֵא לַמִּלְחָמָה אַתָּה נוֹצֵחַ, וְכֵן דָוִד הוּא אוֹמֵר (תהילים קי\"ט) עָשִׂיתִי מִשְׁפָּט וָצֶדֶק בַּל תַּנִּיחֵ",
+      "canonical_excerpt_he": "...לַמִּלְחָמָה (עי' ספרי); דָּבָר אַחֵר, לוֹמַר לְךָ אִם עָשִׂיתָ מִשְׁפַּט צֶדֶק, אַתָּה מֻבְטָח שֶׁאִם תֵּצֵא לַמִּלְחָמָה אַתָּה נוֹצֵחַ, וְכֵן דָוִד הוּא אוֹמֵר (תהילים קי\"ט) עָשִׂיתִי מִשְׁפָּט וָצֶדֶק בַּל תַּנִּיחֵנִי לְעוֹשְׁקָי (תנחומא): על איבך. יִהְיוּ בְּעֵינֶיךָ כְּאוֹיְבִים, אַל תְּרַחֵם עֲלֵיהֶם כִּי לֹא יְרַחֲמוּ עָלֶיךָ: סוס ורכב. בְּעֵינַי כֻּלָּם כְּסוּס אֶחָד, וְכֵן הוּא אוֹמֵר (שופטים ו') וְהִכִּיתָ אֶת מִדְיָן כְּאִישׁ אֶחָד, וְכֵן הוּא אוֹמֵר (שמות ט\"ו) כִּי בָא סוּס פַּרְעֹה (עי' ספרי): עם רב ממך. בְּעֵינֶיךָ הוּא רַב, אֲבָל...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -449,18 +810,36 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5673-02-09"
+        "audit_id": "aud-cit-vayigash-5673-02-09",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
-      "quote_spans": [
-        [
-          278,
-          310
-        ]
-      ],
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "quote_spans": [
+        [
+          180,
+          237
+        ]
+      ]
     }
   ],
   "parallels": [
@@ -471,7 +850,7 @@
       "dibur_hamatchil_he": "במדרש אמר רבי סימון בנימוסיות שלנו כתוב ",
       "target_work": {
         "sefer_he": "ישמח משה",
-        "author_he": "ראשונים / קבלה",
+        "author_he": "רבותינו גדולי החסידות בגליציה ופולין",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד"
       },

@@ -502,7 +502,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5464,
-            "relevance": 0.6187,
+            "relevance": 0.6188,
             "topic_alignment": 0.6662,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -596,7 +596,7 @@
         "char_end": 143,
         "exact_text": "והרמ\"א מוסיף תיבת מתחילין"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "שולחן ערוך, אורח חיים תר״ע:א׳",
@@ -607,14 +607,13 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
         "diyuk_phrase_he": "תוספת תיבת מתחילין",
-        "girsa_variant_note_he": "בהגהת הרמ\"א נדפס \"(מתחילים)\" במ\"ם סופית, ובשם משמואל נכתב \"מתחילין\" בנו\"ן סופית.",
         "diyuk_span": [
           58,
           65
         ]
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5685-01-s02-04",
@@ -727,11 +726,10 @@
       "attribution_note_he": "בעבודת ישראל (דרושים לחנוכה א׳, על פי כוונות האריז\"ל בפרי עץ חיים ד׳:י\"ט–כ\"ג) מבואר שבלילה הראשון מכוונים בשם 'א\"ל' היא המידה הראשונה מי\"ג מידות הרחמים, ובה כלולים כל שמונת ימי החנוכה שבכ\"ה בכסלו.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "מופיע בחיבור מקביל (עבודת ישראל) ולא בכתבי האריז\"ל עצמם; כוונת הלילה הראשון מנוסחת שם כ\"שם א\"ל המאיר לתמניא תיקוני דיקנא\" במקום הציון המפורש למידה ראשונה שבכתר, וללא עניין הרשימו."
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.88,
         "audit_id": "aud-cit-vag-chanukah-5685-01-02-049",
@@ -743,7 +741,7 @@
           "dimensions": {
             "lexical_fidelity": 0.486,
             "relevance": 0.7438,
-            "topic_alignment": 0.9826,
+            "topic_alignment": 0.9827,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -751,7 +749,6 @@
             "chronological_plausibility": 0.72
           },
           "action_flags": [
-            "LITURGY_VARIANT_CONFLICT",
             "EXPLICIT_WORK_MISMATCH"
           ],
           "recommended_action": "re_retrieve_with_context_constraint"
@@ -781,7 +778,7 @@
         "char_end": 1224,
         "exact_text": "קושית הב\"י שביום הראשון הי' להם פך אחד ולא הי' בו נס"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "בית יוסף, אורח חיים תר״ע:א׳:א׳",

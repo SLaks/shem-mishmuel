@@ -33,10 +33,10 @@
   "mavo": {
     "summary_he": "המאמר מסביר את הרמז שבהלכת פתילות ושמנים הכשרים לחנוכה אף שאינם כשרים לשבת, ומבאר כי כוח מסירות הנפש של חנוכה מסיר את חציצת החומר הגס בפני האור.",
     "opening_anchor": {
-      "display_ref_he": "תורה תמימה על התורה, שמות כ״ז:כ׳:ו׳",
-      "sefaria_ref": "Torah Temimah on Torah, Exodus 27:20:6",
-      "sefaria_url": "https://www.sefaria.org/Torah_Temimah_on_Torah,_Exodus_27.20.6",
-      "focus_quote_he": "פו\"ש שאמרו חכמים אין מדליקין בהם"
+      "display_ref_he": "בית יוסף, אורח חיים תרע״ג:א׳:א׳",
+      "sefaria_ref": "Beit Yosef, Orach Chayim 673:1:1",
+      "sefaria_url": "https://www.sefaria.org/Beit_Yosef,_Orach_Chayim_673.1.1",
+      "focus_quote_he": "חכמים אין מדליקין בהם בשבת מדליקין בהם בחנוכה"
     },
     "kushyos": [
       {
@@ -63,7 +63,9 @@
       "seg_index": 1,
       "sefaria_segment_ref": "Shem MiShmuel, Miketz 4:26",
       "discourse_role": "tirutz",
-      "resolves_kushya_ids": [],
+      "resolves_kushya_ids": [
+        "k1"
+      ],
       "source_raw": "פו\"ש שאמרו חכמים אין מדליקין בהם בשבת מדליקין בהם בחנוכה ואיתא בספרים שרומז על אנשים שמגושמים ביותר ע\"ד שאין להם עלי' בשבת מ\"מ יש להם עלי' בחנוכה, ויש לומר הטעם דהנה מה שאין להם עלי' בשבת הוא מחמת גסות ועובי החומר שמפסיק וחוצץ בפני אור של שבת, אך חנוכה שזכו ישראל מחמת מסירת הנפש נשאר ג\"כ לדורות שהחומר לא יחוץ, ושוב יש עלי' להחומר ג\"כ:",
       "source_nikud": "פו\"ש שֶׁאָמְרוּ חֲכָמִים אֵין מַדְלִיקִין בָּהֶם בְּשַׁבָּת מַדְלִיקִין בָּהֶם בַּחֲנוּכָּה וְאִיתָא בַּסְּפָרִים שֶׁרוֹמֵז עַל אֲנָשִׁים שֶׁמְּגוּשָּׁמִים בְּיוֹתֵר ע\"ד שֶׁאֵין לָהֶם עֲלִיָּ' בְּשַׁבָּת מ\"מ יֵשׁ לָהֶם עָלֶי' בַּחֲנוּכָּה, וְיֵשׁ לוֹמַר הַטַּעַם דְּהִנֵּה מַה שֶׁאֵין לָהֶם עֲלִיָּ' בְּשַׁבָּת הוּא מֵחֲמַת גַּסּוּת וְעוֹבִי הַחוֹמֶר שֶׁמַּפְסִיק וְחוֹצֵץ בִּפְנֵי אוּר שֶׁל שַׁבָּת, אַךְ חֲנוּכָּה שֶׁזָּכוּ יִשְׂרָאֵל מֵחֲמַת מְסִירַת הַנֶּפֶשׁ נִשְׁאַר ג\"כ לְדוֹרוֹת שֶׁהַחוֹמֶר לֹא יָחוֹץ, וְשׁוּב יֵשׁ עֲלִיָּ' לְהַחוֹמֶר ג\"כ:",
       "rashei_tevos": [
@@ -103,65 +105,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-miketz-5673-06-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 0,
-        "char_end": 32,
-        "exact_text": "פו\"ש שאמרו חכמים אין מדליקין בהם"
-      },
-      "category": "mishnah_tosefta",
-      "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "תורה תמימה על התורה, שמות כ״ז:כ׳:ו׳",
-      "sefaria_ref": "Torah Temimah on Torah, Exodus 27:20:6",
-      "sefaria_url": "https://www.sefaria.org/Torah_Temimah_on_Torah,_Exodus_27.20.6",
-      "canonical_excerpt_he": "להעלות נר. תני רמי בר חמא, פתילות ושמנים שאמרו חכמים אין מדליקין בהם בשבת אין מדליקין בהם במקדש, כדי שתהיה שלהבת עולה מאליה ולא ע\"י דבר אחר. משום שנאמר להעלת נר כחכגון פתילות של צמר שהאור אינו נאחז בהן אלא נחרך סביביו, וכן שמנים שאין נמשכין אחר הפתילה כמו זפת ושעוה ואליה וחלב ושמן העשוי מצמר גפן ובשבת חיישינן שמא יבא ל",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5673-06-01",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5938,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.9405,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.05
-          },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE",
-            "POST_1926_ANACHRONISM"
-          ],
-          "recommended_action": "re_retrieve_classical_or_prune"
-        }
-      },
-      "quote_spans": [
-        [
-          27,
-          68
-        ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Torah_Temimah_on_Torah,_Exodus_27.20.6"
-    },
-    {
       "citation_id": "cit-miketz-5673-06-02",
       "seg_index": 1,
       "source_anchor": {
@@ -169,9 +112,9 @@
         "char_end": 56,
         "exact_text": "חכמים אין מדליקין בהם בשבת מדליקין בהם בחנוכה"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "בית יוסף, אורח חיים תרע״ג:א׳:א׳",
       "sefaria_ref": "Beit Yosef, Orach Chayim 673:1:1",
       "sefaria_url": "https://www.sefaria.org/Beit_Yosef,_Orach_Chayim_673.1.1",
@@ -280,7 +223,7 @@
       "parallel_id": "par-miketz-5673-06-01",
       "tier": "iyun",
       "seg_index": 1,
-      "dibur_hamatchil_he": "אין מדליקין בהם בשבת מדליקין בהם בחנוכה",
+      "dibur_hamatchil_he": "אין מדליקין בהם בשבת מדליקין בהם",
       "target_work": {
         "sefer_he": "חנוכה",
         "author_he": "רבי שמואל בורנשטיין מסוכטשוב",

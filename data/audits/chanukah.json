@@ -36031,7 +36031,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 53:2",
-        "candidate_sefaria_ref": "Shabbat 202:3",
+        "candidate_sefaria_ref": "Shabbat 101b:3",
         "input_payload_sha256": "70424712b7b5e9d42105c9d698435a7a19558a92f9da9361abfe3595b9b108cb"
       },
       "deterministic_checks": {
@@ -36459,7 +36459,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 64:3",
-        "candidate_sefaria_ref": "Rosh Hashanah 29:5",
+        "candidate_sefaria_ref": "Rosh Hashanah 15a:5",
         "input_payload_sha256": "c7d4d222d32df39d795331a6e8585061f36562983eba39a30079461e752530de"
       },
       "deterministic_checks": {
@@ -37628,6 +37628,50 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-chanukah-5672-04-s04-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5672-04-s04-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 5:4",
+        "candidate_sefaria_ref": "Shabbat 21b:11",
+        "input_payload_sha256": "09b2ae553ef645b581cac0a2f734266ab3b973e31ab424e77bc2054b00125c09"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5673-02-s04-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5673-02-s04-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 10:4",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "c8acb48d01c473f08647c34d9172dd5bc43cb520c7fcf5fb0fb5fe53c00bb241"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-chanukah-5673-10-s02-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-chanukah-5673-10-s02-01",
@@ -37641,6 +37685,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 16:1-2:2",
         "candidate_sefaria_ref": "Shabbat 21b:10",
         "input_payload_sha256": "0dcc72771f1d637bd612c40c2618f63cb731449171d547a749eb54dfc5299530"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5674-01-s07-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5674-01-s07-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 18:7",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "8d0e4ff51990d17823ec542d890756278279e9fa78459b320af17b617ebc3e54"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -37694,6 +37760,116 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-chanukah-5674-04-s09-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5674-04-s09-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 21:9",
+        "candidate_sefaria_ref": "Tiferet Yehonatan on Torah, Genesis 47:28:1",
+        "input_payload_sha256": "664de5a47b03dc2b3c37c71ac5fe16be854c373ea36d37fb9c58cf047b44a013"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5674-08-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5674-08-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 25:1-2:2",
+        "candidate_sefaria_ref": "Rashi on II Samuel 1:18:2",
+        "input_payload_sha256": "268624310527f8a0504ce7f6002591e1a434fdb8454c7c85b51b99cb53194755"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5674-09-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5674-09-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 25:3-7:2",
+        "candidate_sefaria_ref": "Sifrei Bamidbar 153:2",
+        "input_payload_sha256": "23665ca397c29d0b099fda4a48e73a3cdeee9b8ca16e4b8b798d820272e67dbf"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5674-09-s04-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5674-09-s04-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 25:3-7:4",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "d81b8f18f805079d2ac7cc64be9dbfedb2cdeedc410c04d4c52f14505dabf202"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5676-05-s04-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5676-05-s04-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 32:4",
+        "candidate_sefaria_ref": "Rashi on II Samuel 1:18:2",
+        "input_payload_sha256": "cfedf998e5c0242cc5f6889c43fb227e3fb469680f1b55d4fa1b94e1fa8ddcb1"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-chanukah-5676-07-s02-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-chanukah-5676-07-s02-01",
@@ -37716,6 +37892,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-chanukah-5677-04-s03-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5677-04-s03-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 38:1-4:3",
+        "candidate_sefaria_ref": "Bereshit Rabbah 93:10",
+        "input_payload_sha256": "7eaca241b548168bbef57b9798f8015170817561fcc9f1485e72c208ce16ef6c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-chanukah-5677-07-s02-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-chanukah-5677-07-s02-01",
@@ -37729,6 +37927,72 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 40:2",
         "candidate_sefaria_ref": "Shabbat 21b:10",
         "input_payload_sha256": "9340c8484ff16ecc7054cd9ee0707618d936feb56a570ce5e000813cb2658aba"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5677-08-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5677-08-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 41:2",
+        "candidate_sefaria_ref": "Rashi on Exodus 34:3:1",
+        "input_payload_sha256": "4b9526dd5cc235c9225ff4e1e745c76c49edc927a8da71f2464492f71e581244"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5678-04-s05-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5678-04-s05-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 46:5",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "78d52d0ee87eb1749a0b4cf1cbc4e91e64ebb43366166ba161f074b40f99e9c7"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5678-04-s06-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5678-04-s06-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 46:6",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "bc02b9db12258f0e00c699edc52453eb6daf61d3fc226d7da39ce22f469b67b3"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -37773,6 +38037,50 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 49:3",
         "candidate_sefaria_ref": "Shabbat 21b:4",
         "input_payload_sha256": "16a924b20f64bce8bec9e086b4b05cc9462b1d85ddbc340ccad2f44f8087c3ea"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5679-03-s07-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5679-03-s07-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 50:7",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "2a29baa64f6ab712dbcd8e1336df30a2051e98853b6400d3f26dae4722dcbf6a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5679-04-s06-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5679-04-s06-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 51:6",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "d993f155e84d88719dc51780db23f0bf455bcd05aae01436c79f1b851bec3be8"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -37848,6 +38156,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-chanukah-5680-01-s06-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5680-01-s06-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 56:6",
+        "candidate_sefaria_ref": "Shabbat 21b:5",
+        "input_payload_sha256": "0813964c365a724952d6a37007b0068a115acba08943cbb95772b8d8d29db0cf"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-chanukah-5680-02-s02-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-chanukah-5680-02-s02-01",
@@ -37870,6 +38200,50 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-chanukah-5680-02-s03-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5680-02-s03-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 57:1-3:3",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "b93cfdd6d3d90bf386db62a6dff1942ea857eaa121b913a0084498902f88cc2e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5680-03-s01-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5680-03-s01-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 57:4-5:1",
+        "candidate_sefaria_ref": "Rashi on II Samuel 1:18:2",
+        "input_payload_sha256": "0973701d8f1bf40948cd807d6ff7c4e60c0758d8b7ef51bd8a52939fd11b80e0"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-chanukah-5680-04-s05-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-chanukah-5680-04-s05-01",
@@ -37883,6 +38257,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 58:1-8:5",
         "candidate_sefaria_ref": "Bereshit Rabbah 2:4",
         "input_payload_sha256": "aa0ff2d4b38139ecbc4739e13322ac1ef8a9ad53e157e7405e5a6eb7c4900b1a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5680-07-s03-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5680-07-s03-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 60:3",
+        "candidate_sefaria_ref": "Rashi on II Samuel 1:18:2",
+        "input_payload_sha256": "c7c9a05f268178afbc283199bd599185b130e828ef646adccaef0fe14aa1736f"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -37936,6 +38332,50 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-chanukah-5680-08-s08-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5680-08-s08-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 61:1-9:8",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "a155226c41f372ed811f6008983f0582a6683e88314d023c379d49e579dc3579"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5680-10-s04-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5680-10-s04-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 62:4",
+        "candidate_sefaria_ref": "Rashi on Exodus 34:3:1",
+        "input_payload_sha256": "00c72acd1e28bc60c1844a3831fb17fbbe5f66e6aad059460fcabdd3a752a9bc"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-chanukah-5681-02-s03-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-chanukah-5681-02-s03-01",
@@ -37949,6 +38389,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 64:3",
         "candidate_sefaria_ref": "Shabbat 21b:10",
         "input_payload_sha256": "b79b1156c2e4bafa49e5421448db4c851b9f3388e1d148e75dadd7a7915c1d93"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5681-02-s04-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5681-02-s04-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 64:4",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "7724ef1e484247325b12402878f092cba79b00a7c1a337959ed850f88f854678"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -37980,6 +38442,94 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-chanukah-5681-03-s06-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5681-03-s06-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 65:6",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "b6c335b05e979b99522cc75dab82c853b4a0be79dbb2c15856337be0ea6ad622"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5681-04-s04-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5681-04-s04-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 66:4",
+        "candidate_sefaria_ref": "Nachal Kedumim on Torah, Leviticus 14:34:1",
+        "input_payload_sha256": "a90453fc763aee71efda434d1e634e1f0869dfa9beca6e572a92b9cdb5679f51"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5681-05-s05-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5681-05-s05-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 67:5",
+        "candidate_sefaria_ref": "Nachal Kedumim on Torah, Leviticus 14:34:1",
+        "input_payload_sha256": "7b0de094c306e216d9575bc089e51bfa166a6f7bdf27dfae443944cea523166e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5681-05-s06-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5681-05-s06-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 67:6",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "77237b80f0e42ef93cb7ddfc894c30fa18d95f894c99f5b01a07f639d1b8019e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-chanukah-5681-06-s03-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-chanukah-5681-06-s03-01",
@@ -38002,6 +38552,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-chanukah-5681-06-s04-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5681-06-s04-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 68:4",
+        "candidate_sefaria_ref": "Nachal Kedumim on Torah, Leviticus 14:34:1",
+        "input_payload_sha256": "ac83ab7b626382e90612a61c2906caf356b31a56a3210e70bf6b0ddea284ac52"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-chanukah-5681-09-s01-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-chanukah-5681-09-s01-01",
@@ -38015,6 +38587,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 70:4-6:1",
         "candidate_sefaria_ref": "Shabbat 21b:10",
         "input_payload_sha256": "76125bba99f366022f0e914e107d30555d2c8807729d5ef5b46507702bd8baaa"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-chanukah-5681-09-s03-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-chanukah-5681-09-s03-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 70:4-6:3",
+        "candidate_sefaria_ref": "Rosh David, Tetzaveh 31",
+        "input_payload_sha256": "1eb167c47b1459820c1665dbacbccc771401c39637dacc77d7a24d19e394341b"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -38296,62 +38890,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-vag-chanukah-5672-04-02-006-w1",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5672-04-02-006-w1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 5:2",
-        "candidate_sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 4:88:8",
-        "input_payload_sha256": "efda851daa825c162f6178af5041643a9597203dcceb9bf8c468848c9d1d89e5"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.583
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא קושיית הספרים על הגמרא מדוע המתינו לקבוע ימי חנוכה עד לשנה אחרת ולא תיכף",
-        "independent_target_claim_he": "המקור מקשה על דברי חזל לשנה אחרת קבעום מדוע המתינו ולא קבעו החג בשנה הראשונה",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-chanukah-5672-04-02-006-w2",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5672-04-02-006-w2",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 5:2",
-        "candidate_sefaria_ref": "Ben Yehoyada on Shabbat 21b:4",
-        "input_payload_sha256": "20f7d41caecfd802c4ed321f4c13f5d941ca413319f4d24af59909ac22ac1e11"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.333
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא קושיה מהספרים מדוע המתינו לקבוע חנוכה לשנה אחרת ולא קבעוה תיכף בנס",
-        "independent_target_claim_he": "המקור מסביר שלשנה אחרת ראו חכמים שאותה הארה שמימית חזרה והתגלתה ולכן קבעוהו יום טוב",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-vag-chanukah-5673-04-03-012",
       "connection_class": "citation",
       "target_object_id": "cit-vag-chanukah-5673-04-03-012",
@@ -38380,62 +38918,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-vag-chanukah-5673-04-03-012-w1",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5673-04-03-012-w1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 12:3",
-        "candidate_sefaria_ref": "Sha'ar HaKavanot Sermons on the Festival of Hanukkah 2",
-        "input_payload_sha256": "f12c1f906134e8e5275aa0d2bd5a5be1a1e53c2bf65b09c6ea52ddd9122333ca"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.8
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מתיקוני זוהר והמקובלים שחנוכה הוא בספירת הוד ושואל מדוע אינו בדרגה גלויה יותר",
-        "independent_target_claim_he": "המקור מביא בשם תיקוני זוהר שחנוכה ופורים הם בספירת הוד ומבאר מעלת יניקת המלכות בהם",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-chanukah-5673-04-03-012-w2",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5673-04-03-012-w2",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 12:3",
-        "candidate_sefaria_ref": "Dicta:מגלה עמוקות חלק ב#387",
-        "input_payload_sha256": "39cfc173cb80d2657c60e2418956b08c978de20e74020c019c81b25bd6c8ce43"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.8
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מתיקוני הזוהר והמקובלים שחנוכה שייך לספירת הוד ומבקש לבאר טעם הדבר",
-        "independent_target_claim_he": "המקור מבאר שבשמונת ימי חנוכה המלכות מקבלת הארה ישירות מספירת הוד בלי אמצעי כלל",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-vag-chanukah-5673-04-04-014",
       "connection_class": "citation",
       "target_object_id": "cit-vag-chanukah-5673-04-04-014",
@@ -38459,62 +38941,6 @@
         "verifier_model_tier": "blind-mashgiach",
         "independent_source_claim_he": "המאמר מביא קושיה מן הספרים מדוע המתינו בקביעת חנוכה לשנה אחרת ולא קבעוה תיכף",
         "independent_target_claim_he": "המקור מקשה על לשון הגמרא מדוע המתינו לשנה אחרת לתקן חנוכה ולא תיקנוהו מיד",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-chanukah-5673-04-04-014-w1",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5673-04-04-014-w1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 5:2",
-        "candidate_sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 4:88:8",
-        "input_payload_sha256": "efda851daa825c162f6178af5041643a9597203dcceb9bf8c468848c9d1d89e5"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.583
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא קושיית הספרים על הגמרא מדוע המתינו לקבוע ימי חנוכה עד לשנה אחרת ולא תיכף",
-        "independent_target_claim_he": "המקור מקשה על דברי חזל לשנה אחרת קבעום מדוע המתינו ולא קבעו החג בשנה הראשונה",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-chanukah-5673-04-04-014-w2",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5673-04-04-014-w2",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 5:2",
-        "candidate_sefaria_ref": "Ben Yehoyada on Shabbat 21b:4",
-        "input_payload_sha256": "20f7d41caecfd802c4ed321f4c13f5d941ca413319f4d24af59909ac22ac1e11"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.333
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא קושיה מהספרים מדוע המתינו לקבוע חנוכה לשנה אחרת ולא קבעוה תיכף בנס",
-        "independent_target_claim_he": "המקור מסביר שלשנה אחרת ראו חכמים שאותה הארה שמימית חזרה והתגלתה ולכן קבעוהו יום טוב",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -38574,62 +39000,6 @@
         "notes": "הייחוס הוא לכתבי האריז\"ל, והטקסט שהובא הוא מספר פרי צדיק (חיבור חסידי מקביל) המצטט זאת מהאריז\"ל בנוסח \"עיינין מלכא\" ובהקשר לחדשי המלך ותיקון הברית."
       },
       "verdict": "accepted_with_girsa_note"
-    },
-    {
-      "audit_id": "aud-cit-vag-chanukah-5674-02-02-016",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5674-02-02-016",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 19:2",
-        "candidate_sefaria_ref": "Penei Yehoshua on Shabbat 21b:6",
-        "input_payload_sha256": "518200a466a36adfd41b3090204a155266ad1ef267af28095437775b58120edb"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.267
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא קושיית המפרשים מדוע הוצרך נס פך השמן הלא טומאה הותרה בציבור",
-        "independent_target_claim_he": "המקור דן בקושיה מדוע הוצרך נס פך השמן אף שטומאה הותרה בציבור במנורה",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-chanukah-5674-02-02-016-w1",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5674-02-02-016-w1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 19:2",
-        "candidate_sefaria_ref": "Chokhmat Shlomo on Shulchan Arukh, Orach Chayim 670:1",
-        "input_payload_sha256": "5b05cf4051c4562d24fd9380e65234d6ccee70020eacb0c9decb83b7abfdc89b"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.467
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא קושיית המפרשים מדוע הוצרך נס פך השמן והלא טומאה דחויה היא בציבור",
-        "independent_target_claim_he": "המקור מביא קושיית המפרשים מדוע הוצרך נס טהרת שמן חנוכה והרי טומאה הותרה בציבור",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-vag-chanukah-5674-02-02-018",
@@ -38704,34 +39074,6 @@
       "verdict": "accepted_with_girsa_note"
     },
     {
-      "audit_id": "aud-cit-vag-chanukah-5674-07-02-018",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5674-07-02-018",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 24:2",
-        "candidate_sefaria_ref": "Megalleh Amukkot on Torah, Yitro 2",
-        "input_payload_sha256": "b52bb61d390e8b42e14b8417e9a28b8095078703c17bbc7d729a243025471cfa"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.375
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מחכמי האמת שמשנה של כלב וגדי שקפצו מראש הגג רומזת לקין והבל",
-        "independent_target_claim_he": "המקור דן בגלגול קין והבל במשה ויתרו ובטענות קין בעת מתן תורה בענין רציחה",
-        "notes": "Rejected by stateless context-free verifier."
-      },
-      "verdict": "rejected"
-    },
-    {
       "audit_id": "aud-cit-vag-chanukah-5675-01-02-024",
       "connection_class": "citation",
       "target_object_id": "cit-vag-chanukah-5675-01-02-024",
@@ -38782,62 +39124,6 @@
       "verdict": "marked_unconfirmed"
     },
     {
-      "audit_id": "aud-cit-vag-chanukah-5676-03-02-026",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5676-03-02-026",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 30:2",
-        "candidate_sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:16",
-        "input_payload_sha256": "68c3834b29ad01a7924118edd84394a6833c9601dff88bfc3aefdd254de863ad"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.5
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מהספרים ששם חנוכה נקרא על שם חנו בכף הה ליום כסליו",
-        "independent_target_claim_he": "המקור מבאר כונות יחודים בהדלקת נר חנוכה וסוד עשרים וחמש אותיות השמות שבמלת נר",
-        "notes": "Rejected by stateless context-free verifier."
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-cit-vag-chanukah-5676-03-02-026-w1",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5676-03-02-026-w1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 30:2",
-        "candidate_sefaria_ref": "Shenei Luchot HaBerit, Aseret HaDibrot, Tamid, Ner Mitzva 9",
-        "input_payload_sha256": "d43189c5461075f874914251aa0f83070da8fa24eaad7b9934bbd87e40837456"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.667
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מהספרים ששם חנוכה נקרא על שם חנו בכף הה ליום כסליו",
-        "independent_target_claim_he": "המקור דן בנוסח ברכת הנר אם לומר שלחנוכה במלה אחת ודוחה פירוש שגוי בדברי מהרשל",
-        "notes": "Rejected by stateless context-free verifier."
-      },
-      "verdict": "rejected"
-    },
-    {
       "audit_id": "aud-cit-vag-chanukah-5676-03-02-026-w2",
       "connection_class": "citation",
       "target_object_id": "cit-vag-chanukah-5676-03-02-026-w2",
@@ -38861,146 +39147,6 @@
         "verifier_model_tier": "blind-mashgiach",
         "independent_source_claim_he": "המאמר מביא מהספרים ששם חנוכה נקרא על שם חנו בכף הה ליום כסליו",
         "independent_target_claim_he": "המקור מבאר שהרן פירש חנוכה מלשון חנו ביום עשרים וחמשה לחדש ושקטו ממלחמת אויביהם",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-chanukah-5676-03-02-026-w3",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5676-03-02-026-w3",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 30:2",
-        "candidate_sefaria_ref": "Chidushei Chatam Sofer on Shabbat 21b:27",
-        "input_payload_sha256": "2d30ce50bcf8061f57e748fcc1cdd2149f4f2dc5aa219f6a1c135502acdbe6ed"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.667
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מהספרים ששם חנוכה הוא על שם שחנו בכף הית ומבאר זאת בעניין המלחמה",
-        "independent_target_claim_he": "המקור מביא בשם הרן והמהרשא ששם חנוכה הוא נוטריקון חנו בכף הית ודן במשמעותו",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-chanukah-5676-03-02-026-w4",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5676-03-02-026-w4",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 30:2",
-        "candidate_sefaria_ref": "Yesod VeShoresh HaAvodah, The Twelfth Gate 1:3",
-        "input_payload_sha256": "7e6303bc8a03f4fd754cf3b94e039f886403b0e92e95f5df20dbf8fb1387d847"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.5
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מהספרים ששם חנוכה הוא על שם שחנו בכף הית ומבאר עניין המלחמה",
-        "independent_target_claim_he": "המקור מביא בשם הטור שקראו שמו חנוכה על שם שחנו בכף הית לחודש כסליו",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-chanukah-5676-03-02-026-w5",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5676-03-02-026-w5",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 30:2",
-        "candidate_sefaria_ref": "Tiferet Shlomo, on Festivals, Zot Chanukah 9",
-        "input_payload_sha256": "018bfc751f33bffc6a8a13f351705f63f41f2f6e8b7a12724a2903d36c246912"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 1.0
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מן הספרים ששם חנוכה הוא על שם חנו כה ומבאר במלכות שמים",
-        "independent_target_claim_he": "המקור דורש אותיות חנו כה מן הפסוקים כה תאמרו ושני מחנות כרמז לחן ושכינה",
-        "notes": "Rejected by stateless context-free verifier."
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-cit-vag-chanukah-5677-01-02-021",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5677-01-02-021",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 19:2",
-        "candidate_sefaria_ref": "Penei Yehoshua on Shabbat 21b:6",
-        "input_payload_sha256": "518200a466a36adfd41b3090204a155266ad1ef267af28095437775b58120edb"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.267
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא קושיית המפרשים מדוע הוצרך נס פך השמן הלא טומאה הותרה בציבור",
-        "independent_target_claim_he": "המקור דן בקושיה מדוע הוצרך נס פך השמן אף שטומאה הותרה בציבור במנורה",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-chanukah-5677-01-02-021-w1",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5677-01-02-021-w1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 19:2",
-        "candidate_sefaria_ref": "Chokhmat Shlomo on Shulchan Arukh, Orach Chayim 670:1",
-        "input_payload_sha256": "5b05cf4051c4562d24fd9380e65234d6ccee70020eacb0c9decb83b7abfdc89b"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.467
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא קושיית המפרשים מדוע הוצרך נס פך השמן והלא טומאה דחויה היא בציבור",
-        "independent_target_claim_he": "המקור מביא קושיית המפרשים מדוע הוצרך נס טהרת שמן חנוכה והרי טומאה הותרה בציבור",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -39106,34 +39252,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-vag-chanukah-5677-04-04-023-w1",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5677-04-04-023-w1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 38:4",
-        "candidate_sefaria_ref": "Mikdash Melekh on Zohar 1:179b:7",
-        "input_payload_sha256": "45f05ceb0ff7889aa6ddb4112fa96d1b9d60c8af4674a0e9b292ee78c751a9bc"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מאמר הזוהר המדייק רבות רעות צדיק ולא לצדיק ומציין שהמפרשים דחקו לפרשו",
-        "independent_target_claim_he": "המקור מבאר דיוק הזוהר מדלא כתיב לצדיק אלא צדיק שהצדיק עצמו מזמן וקורא לנסיונות",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-vag-chanukah-5677-07-02-032",
       "connection_class": "citation",
       "target_object_id": "cit-vag-chanukah-5677-07-02-032",
@@ -39213,34 +39331,6 @@
         "verifier_model_tier": "blind-mashgiach",
         "independent_source_claim_he": "המאמר מביא קושיית המפרשים מדוע הוצרך נס פך השמן הלא טומאה הותרה בציבור",
         "independent_target_claim_he": "המקור דן בקושיה מדוע הוצרך נס פך השמן אף שטומאה הותרה בציבור במנורה",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-chanukah-5680-02-04-037-w1",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-chanukah-5680-02-04-037-w1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 19:2",
-        "candidate_sefaria_ref": "Chokhmat Shlomo on Shulchan Arukh, Orach Chayim 670:1",
-        "input_payload_sha256": "5b05cf4051c4562d24fd9380e65234d6ccee70020eacb0c9decb83b7abfdc89b"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.467
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא קושיית המפרשים מדוע הוצרך נס פך השמן והלא טומאה דחויה היא בציבור",
-        "independent_target_claim_he": "המקור מביא קושיית המפרשים מדוע הוצרך נס טהרת שמן חנוכה והרי טומאה הותרה בציבור",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"

@@ -158,6 +158,38 @@
             "raw_end": 785,
             "step_he": "חילוק בין אחדות ישראל בתורה לבין ענפים נפרדים באכילה"
           }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 32,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 746,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 756,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 768,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 778,
+            "replace_len": 0,
+            "text": "“"
+          }
         ]
       }
     },
@@ -224,7 +256,9 @@
       "seg_index": 3,
       "sefaria_segment_ref": "Shem MiShmuel, Vayigash 5:18",
       "discourse_role": "tirutz",
-      "resolves_kushya_ids": [],
+      "resolves_kushya_ids": [
+        "k1"
+      ],
       "source_raw": "והנה מובן דכשנתגלה כבוד ה' הכל בטלין לשורשם, ואז בודאי כל מעשה האדם לא נחשב לעצמו, כי כל התחלקות הפרטים הוא מפאת הסתרת כבוד ה', וע\"כ יעקב עם שבעים נפש שלו שהי' להם כבוד ה' בהתגלות והיו כאיש אחד וכמו שהתורה קוראת אותם נפש כברש\"י היפוך מעשו שלא הי' לו אלא ששה, והכתוב קורא אותם נפשות, ע\"כ אין ממנו ראי' שגם ב\"נ שהם ענפין מתפרדין הקריבו שלמים, אלא ממשה בסיני קודם מ\"ת שלא הי' ישראל אז במעלה ההוא מהם דייק הש\"ס שכמו שהם הקריבו שלמים כן נמי ב\"נ:",
       "source_nikud": "וְהִנֵּה מוּבָן דִּכְשֶׁנִּתְגַּלָּה כְּבוֹד ה' הַכֹּל בְּטֵלִין לְשׁוֹרְשָׁם, וְאָז בְּוַדַּאי כׇּל מַעֲשֵׂה הָאָדָם לֹא נֶחְשָׁב לְעַצְמוֹ, כִּי כׇּל הִתְחַלְּקוּת הַפְּרָטִים הוּא מִפְּאַת הַסְתָּרַת כְּבוֹד ה', וע\"כ יַעֲקֹב עִם שִׁבְעִים נֶפֶשׁ שֶׁלּוֹ שֶׁהָיָ' לָהֶם כְּבוֹד ה' בְּהִתְגַּלּוּת וְהָיוּ כְּאִישׁ אֶחָד וּכְמוֹ שֶׁהַתּוֹרָה קוֹרֵאת אוֹתָם נֶפֶשׁ כברש\"י הִיפּוּךְ מֵעֵשָׂו שֶׁלֹּא הָיָ' לוֹ אֶלָּא שִׁשָּׁה, וְהַכָּתוּב קוֹרֵא אוֹתָם נְפָשׁוֹת, ע\"כ אֵין מִמֶּנּוּ רְאָיָ' שֶׁגַּם ב\"נ שֶׁהֵם עֲנָפִין מִתְפָּרְדִין הִקְרִיבוּ שְׁלָמִים, אֶלָּא מִמֹּשֶׁה בְּסִינַי קוֹדֶם מ\"ת שֶׁלֹּא הָיָ' יִשְׂרָאֵל אָז בְּמַעֲלֶה הַהוּא מֵהֶם דִּיֵּיק הש\"ס שֶׁכְּמוֹ שֶׁהֵם הִקְרִיבוּ שְׁלָמִים כֵּן נָמֵי ב\"נ:",
       "rashei_tevos": [
@@ -336,7 +370,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayigash-5675-04-01"
+        "audit_id": "aud-cit-vayigash-5675-04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "quote_spans": [
         [
@@ -372,7 +424,7 @@
       "display_ref_he": "תורת העולה, חלק ג׳ ע״ג:ז׳",
       "sefaria_ref": "Torat HaOlah, Part Three 73:7",
       "sefaria_url": "https://www.sefaria.org/Torat_HaOlah,_Part_Three_73.7",
-      "canonical_excerpt_he": "אמנם, יעקב כאשר ראה רחל באה עם הצאן אשר לאביה הם ישראל הנקראים צאן אביהם שבשמים, ורחל רועה אותן כמושנא' רחל מבכה על בניה נאמר (בראשית כ״ט:י׳) ויגש יעקב ויגל את האבן מעל פי הבאר וישק את הצאן לבן וגו', אמר, כי ישראל הם צדיקים שהשגחה פרטית בהן, עד שאחד מהן מתפלל כמו שנאמר ויגש יעקב ואמרו רבותינו ז\"ל אין השגה אלא תפלה שנאמ",
+      "canonical_excerpt_he": "...רדתו למצרים, שנאמר (שם מ\"ו) ויסע ישראל וכל אשר לו ויבא באר שבע ויזבח זבחים לאלקי אביו יצחק, ויאמר אלקים וגו', במראות הלילה וגו', אנכי הא-ל אביך אל תירא מרדה מצרים וגו', ונראה כי שעור הכתוב וכבר אמר לו האלקים קודם שזבח הזבחים, כי גילה לו ענין יציאת מצרים, ועל ידי זה עמד על סוד הקרבנות, ובאברהם שנתגלה לו הפסד העולם וענין הקרבנות וענין יציאת מצרים כמו שנתבאר מענין המערכה, ולכן נתגלה לו גם כן כאן ענין ירידת מצרים וענין קרבנות ולזה זבח זבחים מה שלא עשו כל האבות קודם לכן, ולזה נאמר ויזבח זבחים לאלקי אביו יצחק ודרשו ז\"ל שנקט יצחק משום שחייב אדם בכבוד אביו יותר...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -384,7 +436,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayigash-5675-04-03"
+        "audit_id": "aud-cit-vayigash-5675-04-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7637,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5825,
+            "relevance": 1.0,
+            "topic_alignment": 0.8427,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "chain_children": [
         {
@@ -398,7 +468,13 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Torat_HaOlah,_Part_Three_73.7"
+      "source_version_url": "https://www.sefaria.org/Torat_HaOlah,_Part_Three_73.7",
+      "quote_spans": [
+        [
+          66,
+          93
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5675-04-05",
@@ -414,7 +490,7 @@
       "display_ref_he": "דובר צדק ד׳:י״א",
       "sefaria_ref": "Dover Tzedek, Miscellany 4:11",
       "sefaria_url": "https://www.sefaria.org/Dover_Tzedek,_Miscellany_4.11",
-      "canonical_excerpt_he": "וגם הוא התחיל בזה בהריגת בלעם שאז\"ל שהיה נביא אומות העולם דוגמת משה וממנו והלאה נפסקה נבואה מעכו\"ם [להבדיל בין הקודש לחול. דרגא דאליהו] כי באמת משה רבינו ע\"ה היה ממש הפכו שהוא בסוד הדעת שהוא היפך השטות של נחל השטים שגרם בלעם בזימה שהיא נקרא שטות. וכמו שאמרו חז\"ל על פסוק כי תשטה. ומשה רבינו ע\"ה פירש מן האשה לגמרי, [וכיד",
+      "canonical_excerpt_he": "...דעת עליון שזהו גם כן מדרגת הדעת ואמר זה בעת נבואתו וגם נכתב בתורה מסתמא הוא אמת רק אז\"ל בויקרא רבה פ\"א דנבואת בלעם ויקר לשון טומאה. ומשל למלך שבא אצל פילגשו כו'. ומה שאין כן דמשה ע\"ש. ופירוש כידוע דנבואת משה הוא רק שהשיג כל כחות הנפשיות דכל ישראל כידוע דששים רבוא אותיות לתורה כמספר בני ישראל היינו שכחות נפשותם הן הם אותיות התורה. וכפי מעשיהם כך היה בנבואת משה רבינו ע\"ה כמו שאמרו חז\"ל כל זמן שהיו נזופים לא נתייחד הדבור למשה. וזה פירוש משה מלגאו יעקב מלבר כי יעקב רצה לומר כלל נפשות דישראל שהוא אב בתולדה. וכל נפשות הבנים כלולים במוח האב שהרי ממנו יצאו....",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -425,7 +501,29 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5675-04-05"
+        "audit_id": "aud-cit-vayigash-5675-04-05",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5518,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.9797,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.3,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "TRUNCATED_QUOTE_EDGE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
       },
       "cited_via": [
         {
@@ -439,7 +537,13 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Dover_Tzedek,_Miscellany_4.11"
+      "source_version_url": "https://www.sefaria.org/Dover_Tzedek,_Miscellany_4.11",
+      "quote_spans": [
+        [
+          267,
+          279
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5675-04-04",
@@ -455,7 +559,7 @@
       "display_ref_he": "אהבת דוד י״ב:מ״ד",
       "sefaria_ref": "Ahavat David 12:44",
       "sefaria_url": "https://www.sefaria.org/Ahavat_David_12.44",
-      "canonical_excerpt_he": "ונבא להבין דרך דרש מאמר בועז לרות ישלם ה' פעלך ותהי משכורתך שלימה מעם ה' אלהי ישראל וכו' דאחר שאמר ישלם ה' פעלך סגי ומסגי והא תו למה לי ותהי משכורתך שלימה ועוד שלימה יתר נמי אטו משמיא מיהב יהבי ח\"ו במדה חסרה דאצטריך לומר שלימה. ואפשר לומר דרך דרש ונקדים לבאר פסוק ההפטרה והיה מספר בני ישראל כחול הים אשר לא ימד ולא יספר ",
+      "canonical_excerpt_he": "...גבלת עמים. וז\"ש מזמור ע\"ד שאגו צורריך בקרב מועדיך שמו אותותם אותות ר\"ל שבאו הצוררים בבה\"מ והחריבוהו ושלטו על ישראל שמו אותותם של גבלת עמים אותות גימט' בני ישראל ונתחזקו וז\"ש אותותנו לא ראינו בעבור שלא קיימנו האותות ח' עשה ושם הויה אדני ח' אותיות נתגברו אותיות גבלת עמים ושלטו. וז\"ש והיה מספר בני ישראל כשאינם עושים רצונו של מקום אז יהיה מספר בני ישראל לבד ולא עם האותיות שהם גימט' תורה. אך כשעושים רצונו של מקום אשר לא ימד כי אז בני ישראל עם האותיות גימט' תורה גם ישראל ר\"ת יש ששים רבוא אותיות לתורה ואז לא ימד כמו התורה ארוכה מארץ מדה זהו תורף אמרי קדוש עש\"ב:",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -466,14 +570,28 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayigash-5675-04-04"
+        "audit_id": "aud-cit-vayigash-5675-04-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8005,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.8325,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.72
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
       },
-      "quote_spans": [
-        [
-          276,
-          284
-        ]
-      ],
       "chain_children": [
         {
           "citation_id": "cit-vayigash-5675-04-05",
@@ -486,7 +604,13 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ahavat_David_12.44"
+      "source_version_url": "https://www.sefaria.org/Ahavat_David_12.44",
+      "quote_spans": [
+        [
+          480,
+          502
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5675-04-06",
@@ -502,7 +626,7 @@
       "display_ref_he": "אוצר מדרשים א׳:כ״ה",
       "sefaria_ref": "Otzar Midrashim, The Book of Tales 1:25",
       "sefaria_url": "https://www.sefaria.org/Otzar_Midrashim,_The_Book_of_Tales_1.25",
-      "canonical_excerpt_he": "שיעור מ׳ סאה במקוה, וכמה בצים במקוה ה׳ אלפים תש״ס, והסאה מאה וארבעים וארבעה בצים, ועומר ארבעים ושלשה ביעי וחומשי רביעתא, ומנין שצריך טבילה מ׳ סאה? דכתיב יען כי מאס העם הזה את מי השילוח ההולך לאט בגימטריא מ׳ סאה, הוי שיעור אמה על אמה ברום שלש אמות. והמפריש חלה צריך לפרוש אחד מארבעים ושלשה וחומש (בצים) מן התורה, מנין? או",
+      "canonical_excerpt_he": "...(בצים) מן התורה, מנין? אותיות חלה בגימטריא הכי הוי. כי תשא את ראש בני ישראל לפקודיהם, אמר משה לפני הקב״ה רבש״ע מי יוכל למנות את ישראל ואתה אמרת לא יספר מרוב, אמר לו הקב״ה למשה, משה! לא כשאת סבור, אין לך טורח בדבר הזה, מנינם כמנין ראש אותיות שלהם, ספור ראש אותיות של שבטים והן מנין אלפי ישראל: ראובן ר׳ אלף, שמעון ש׳ אלף, צא מהם לוי שלא היה שבטו במנין, יהודה י׳ אלף זבולון ז׳ אלף, בנימין ב׳ אלף, יוסף י׳ אלף, דן ד׳ אלף, גד ג׳ אלף, אשר א׳ אלף, יששכר י׳ אלף, נפתלי נ׳ אלף, והם באים בחשבונם שש מאות אלף כמספר בני ישראל, חסר שלשת אלפים שנהרגו במעשה העגל דכתיב...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -513,12 +637,38 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5675-04-06"
+        "audit_id": "aud-cit-vayigash-5675-04-06",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7799,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.58,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
       },
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Otzar Midrashim, New York, 1915",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001175329"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001175329",
+      "quote_spans": [
+        [
+          502,
+          517
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5675-04-02",
@@ -545,7 +695,27 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayigash-5675-04-02"
+        "audit_id": "aud-cit-vayigash-5675-04-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.4858,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.4725,
+            "relevance": 0.3506,
+            "topic_alignment": 0.2068,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
       },
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",

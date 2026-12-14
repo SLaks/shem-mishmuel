@@ -672,11 +672,10 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "משל הציפורן והמילה מופיע בקטע במלואו אך משל התאנה מופיע בפיסקה קודמת"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayeshev-5675-05-s02-117",
@@ -795,11 +794,10 @@
       "canonical_excerpt_he": "...לָבָן גַּרְתִּי, לָבָן, דְּהוּא רַבְּהוֹן דְּרַמָּאֵי יְהִיבְתֵּיהּ בַּחֶפְתִּי לְהַהוּא גַּבְרָא עַל אַחַת כַּמָּה וְכַמָּה, וְלָמָּה עִם לָבָן גַּרְתִּי וָאֵחַר עַד עָתָּה, שֶׁעֲדַיִן לֹא נוֹלַד שְׂטָנוֹ שֶׁל אוֹתוֹ הָאִישׁ, אֲבָל עַכְשָׁו נוֹלַד שְׂטָנוֹ שֶׁל אוֹתוֹ הָאִישׁ, דְּאָמַר רַבִּי פִּינְחָס בְּשֵׁם רַבִּי שְׁמוּאֵל בַּר נַחְמָן, מָסֹרֶת הוּא שֶׁאֵין עֵשָׂו נוֹפֵל אֶלָּא בְּיַד בָּנֶיהָ שֶׁל רָחֵל. הֲדָא הוּא דִכְתִיב (ירמיה מט, כ): אִם לֹא יִסְחָבוּם צְעִירֵי הַצֹּאן, וְלָמָּה קוֹרֵא אוֹתָן צְעִירֵי הַצֹּאן, שֶׁהֵם צְעִירֵיהֶם שֶׁל...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בבראשית רבה (עה, ה) הגרסה: 'שעדין לא נולד שטנו של אותו האיש', ולא 'עד שלא נולד'."
+        "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-02-s02-08",
@@ -1087,13 +1085,13 @@
       "dibur_hamatchil_he": "מ\"מ בפגם ברית נכלל גם פגם המוח",
       "target_work": {
         "sefer_he": "אגלי טל",
-        "author_he": "אגלי טל",
+        "author_he": "רבי אברהם בורנשטיין מסוכטשוב",
         "intellectual_stream": "sochatchov_avnei_nezer",
         "stream_label_he": "בית אבא – אבני נזר / סוכטשוב",
         "court_id": "sochatchov",
         "reliability": "primary"
       },
-      "display_ref_he": "אגלי טל#11",
+      "display_ref_he": "אגלי טל",
       "sefaria_ref": "Otzaria:אגלי טל#11",
       "sefaria_url": "",
       "source_provider": "otzaria",

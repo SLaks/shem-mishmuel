@@ -150,7 +150,9 @@
           }
         ]
       },
-      "resolves_kushya_ids": [],
+      "resolves_kushya_ids": [
+        "k1"
+      ],
       "step_he": "טעם היות סעודת חנוכה רשות להרחיק חיצונים ולהראות חביבות התורה",
       "glosses_he": [
         {
@@ -181,11 +183,10 @@
       "attribution_note_he": "בבני יששכר (מאמרי כסלו וטבת ג׳:י״ד:א׳) מובא בשם כתבי האריז\"ל שהטעם שאסור להשתמש לאור נר חנוכה הוא מפני שממשיכים האור העליון למטה סמוך ליניקת החיצונים וחוששים שלא יאחזו וייהנו מן האור.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "השם משמואל מציין לכתבי האריז\"ל, והקטע שהובא הוא מחיבור מקביל (בני יששכר) המצטט את יסוד הדברים מ\"כתבי מרן זלה\"ה\" בהרחבה על הנאת החיצונים."
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.88,
         "audit_id": "aud-cit-vag-chanukah-5671-01-06-004",

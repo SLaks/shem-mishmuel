@@ -63,7 +63,9 @@
       "seg_index": 1,
       "sefaria_segment_ref": "Shem MiShmuel, Vayigash 9:20",
       "discourse_role": "tirutz",
-      "resolves_kushya_ids": [],
+      "resolves_kushya_ids": [
+        "k1"
+      ],
       "source_raw": "העוד אבי חי, ויש להבין הלא כבר שאל להם השלום לאביכם הזקן אשר אמרתם העודנו חי, והשיבו לו שלום לעבדך לאבינו עודנו חי, וא\"כ למה שאל להם שנית, ונראה ששאלתו הי' אם רוה\"ק שורה עליו, כענין שכתוב אח\"כ ותחי רוח יעקב אביהם שפירשו ז\"ל שחזר עליו הרוה\"ק אחר שפירש ממנו, זה כ\"ב שנים, הרי דהשראת רוה\"ק נקרא חי, וזה הי' שאלת יוסף כי עדיין הי' מתיירא אם השי\"ת אינו מגלה לו איך אגלה לו, ועל שאלתו זה אם רוה\"ק שורה עליו לא השיבו לו מאומה גם אח\"כ כשנתיישב דעתם כי אין משיבין על הקלקלה, וממילא הבין שנסתלק ממנו רוה\"ק, ובזה נתיישב דעתי' דיוסף, דמעתה אין ראי' מדהשי\"ת אינו מגלה לו, שהרי רוה\"ק נסתלק ממנו, וע\"כ צוה אותם מהרו ועלו אל אבי וגו' כה אמר בנך יוסף שהם יגלו לו בשליחותו ושליח של אדם כמותו, כדי שיזכה הוא במצות כיבוד אב שלא קיים זה כ\"ב שנה:",
       "source_nikud": "הַעוֹד אָבִי חָי, וְיֵשׁ לְהָבִין הֲלֹא כְּבָר שָׁאַל לָהֶם הַשָּׁלוֹם לְאֲבִיכֶם הַזָּקֵן אֲשֶׁר אֲמַרְתֶּם הַעוֹדֶנּוּ חָי, וְהֵשִׁיבוּ לוֹ שָׁלוֹם לְעַבְדְּךָ לְאָבִינוּ עוֹדֶנּוּ חָי, וא\"כ לָמָּה שָׁאַל לָהֶם שֵׁנִית, וְנִרְאֶה שֶׁשְּׁאֵלָתוֹ הָיָ' אִם רוה\"ק שׁוֹרָה עָלָיו, כָּעִנְיָן שֶׁכָּתוּב אח\"כ וַתְּחִי רוּחַ יַעֲקֹב אֲבִיהֶם שֶׁפֵּירְשׁוּ ז\"ל שֶׁחָזַר עָלָיו הרוה\"ק אַחַר שֶׁפֵּירַשׁ מִמֶּנּוּ, זֶה כ\"ב שָׁנִים, הֲרֵי דְּהַשְׁרָאַת רוה\"ק נִקְרָא חַי, וְזֶה הָיָ' שְׁאֵלַת יוֹסֵף כִּי עֲדַיִין הָיָ' מִתְיָירֵא אִם השי\"ת אֵינוֹ מְגַלֶּה לוֹ אֵיךְ אֲגַלֶּה לוֹ, וְעַל שְׁאֵלָתוֹ זֶה אִם רוה\"ק שׁוֹרָה עָלָיו לֹא הֵשִׁיבוּ לוֹ מְאוּמָה גַּם אח\"כ כְּשֶׁנִּתְיַישֵּׁב דַּעְתָּם כִּי אֵין מְשִׁיבִין עַל הַקַּלְקָלָה, וּמִמֵּילָא הֵבִין שֶׁנִּסְתַּלֵּק מִמֶּנּוּ רוה\"ק, וּבָזֶה נִתְיַישֵּׁב דַּעְתֵּי' דְּיוֹסֵף, דְּמֵעַתָּה אֵין רְאָיָ' מדהשי\"ת אֵינוֹ מְגַלֶּה לוֹ, שֶׁהֲרֵי רוה\"ק נִסְתַּלֵּק מִמֶּנּוּ, וע\"כ צִוָּה אוֹתָם מַהֲרוּ וַעֲלוּ אֶל אָבִי וגו' כֹּה אָמַר בִּנְךָ יוֹסֵף שֶׁהֵם יְגַלּוּ לוֹ בִּשְׁלִיחוּתוֹ וּשְׁלִיחַ שֶׁל אָדָם כְּמוֹתוֹ, כְּדֵי שֶׁיִּזְכֶּה הוּא בְּמִצְוַת כִּיבּוּד אָב שֶׁלֹּא קִיֵּים זֶה כ\"ב שָׁנָה:",
       "rashei_tevos": [
@@ -193,7 +195,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 1.0,
-        "audit_id": "aud-cit-vayigash-5679-03-01"
+        "audit_id": "aud-cit-vayigash-5679-03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "quote_spans": [
         [
@@ -205,6 +225,64 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayigash-5679-03-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 39,
+        "char_end": 73,
+        "exact_text": "השלום לאביכם הזקן אשר אמרתם העודנו"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "עקידת יצחק ל׳:א׳:ו׳",
+      "sefaria_ref": "Akeidat Yitzchak 30:1:6",
+      "sefaria_url": "https://www.sefaria.org/Akeidat_Yitzchak_30.1.6",
+      "canonical_excerpt_he": "...הדבר מסופק מחיי אביו כמו שאמרנו. היה הדבר הראשון ששאל להם בביאם השלום לאביכם הזקן אשר אמרתם העודנו חי. כלו' מה שאמרתם הקטון את אבינו רציתם עמו בבית או אצל קבורתו ואז נענה מהם מה שבקש מאביו באומרו שלום לעבדך לאבינו עודנו חי. (יח) אמנם מפני שחשש שמא אל הלקח בנו הקטון מעמו יקראנו אסון. אמר בעת הודעו אל אחיו אני יוסף העוד אבי חי ועם זה יתכנו כל שאלותיו: ואם לא חי פרעה כי מרגלים אתם. קפץ להם בשבועה זאת כדי שלא יבקשו עוד להנצל מזה. ומכל מקום חלילה לו לישבע במלכו על שקר. אבל כשתדקדק בדבריו תמצאם הלא לאמונה. וזה כי הוא אמר ויאמנו דבריכם ואם לא חי פרעה כו' ירצה...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5679-03-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7056,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.3,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Akeidat Yitzchak, Pressburg 1849",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002034858",
+      "quote_spans": [
+        [
+          67,
+          101
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5679-03-02",
@@ -231,44 +309,32 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 1.0,
-        "audit_id": "aud-cit-vayigash-5679-03-02"
+        "audit_id": "aud-cit-vayigash-5679-03-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7746,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.9125,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.53,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-vayigash-5679-03-03",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 39,
-        "char_end": 73,
-        "exact_text": "השלום לאביכם הזקן אשר אמרתם העודנו"
-      },
-      "category": "rishonim",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "עקידת יצחק ל׳:א׳:ו׳",
-      "sefaria_ref": "Akeidat Yitzchak 30:1:6",
-      "sefaria_url": "https://www.sefaria.org/Akeidat_Yitzchak_30.1.6",
-      "canonical_excerpt_he": "ויוסף הוא השליט ירצה שעם שהוא השליט על הארץ והיה בידו להפקיד פקידים על המלאכה ראה להיות הוא המשביר לכל עם הארץ לדעת היוצא והבא כי את אחיו היה מבקש, ויבא אחי יוסף וישתחוו לו אפים ארצה. ובזה נתקיים החלום הראשון אשר תסובינה אלומותיכם ותשתחוין לאלומתי (בראשית ל״ז:ז׳) כי עקת רעבון הביאם לשם כמו שכתבנו שם. ויכירם (א) ויתנכר ",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5679-03-03"
-      },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Akeidat Yitzchak, Pressburg 1849",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002034858"
     },
     {
       "citation_id": "cit-vayigash-5679-03-04",
@@ -295,7 +361,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5679-03-04"
+        "audit_id": "aud-cit-vayigash-5679-03-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "quote_spans": [
         [
@@ -307,6 +391,71 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Toledot_Yitzchak_on_Torah,_Genesis_45.3.1"
+    },
+    {
+      "citation_id": "cit-iv-vayigash-5679-03-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 193,
+        "char_end": 212,
+        "exact_text": "ותחי רוח יעקב אביהם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ה:כ״ז",
+      "sefaria_ref": "Genesis 45:27",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.27",
+      "canonical_excerpt_he": "וַיְדַבְּר֣וּ אֵלָ֗יו אֵ֣ת כׇּל־דִּבְרֵ֤י יוֹסֵף֙ אֲשֶׁ֣ר דִּבֶּ֣ר אֲלֵהֶ֔ם וַיַּרְא֙ אֶת־הָ֣עֲגָל֔וֹת אֲשֶׁר־שָׁלַ֥ח יוֹסֵ֖ף לָשֵׂ֣את אֹת֑וֹ וַתְּחִ֕י ר֖וּחַ יַעֲקֹ֥ב אֲבִיהֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-iv-vayigash-5679-03-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayigash-5679-03-05",
+          "sefaria_ref": "Yismach Moshe, Vayigash 16:1",
+          "display_he": "ישמח משה, ויגש ט״ז:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          142,
+          177
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5679-03-05",
@@ -333,7 +482,28 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayigash-5679-03-05"
+        "audit_id": "aud-cit-vayigash-5679-03-05",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5572,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.815,
+            "relevance": 1.0,
+            "topic_alignment": 0.9299,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
       },
       "quote_spans": [
         [
@@ -344,7 +514,16 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_16.1"
+      "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_16.1",
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayigash-5679-03-s01-01",
+          "sefaria_ref": "Genesis 45:27",
+          "display_he": "בראשית מ״ה:כ״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayigash-5679-03-07",
@@ -354,13 +533,13 @@
         "char_end": 637,
         "exact_text": "וגו' כה אמר בנך יוסף שהם"
       },
-      "category": "mishnah_tosefta",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "צרור המור על התורה, בראשית מ״ה:ה׳:א׳",
       "sefaria_ref": "Tzror HaMor on Torah, Genesis 45:5:1",
       "sefaria_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Genesis_45.5.1",
-      "canonical_excerpt_he": "ועתה אל תעצבו. לפי שאתם רואים אותי במעלה וכבוד. ואל יחר בעיניכם כי מכרתם אותי אף על פי שהוא דבר מגונה מאד כי לא אתם שלחתם אותי הנה ולא עשיתם מאומה. כי האלהים אשר לו נתכנו עלילות. וזהו וישלחני אלהים לפניכם. ואמר ועתה אל תעצבו לרמוז להם. כי ענין המכירה היה דבר מגונה מאד והיו ראויים לעונש גדול. והיה ראוי לכם להתעצב ולידאג",
+      "canonical_excerpt_he": "...להורות להם מה שאמר להם וישלחני אלהים לפניכם ולא אתם. והטעם לפי שהם כשמכרוהו ושלחוהו שם היה לעבד עולם ולא לכבוד ולמעלה. ואמנם הוא עכשיו מולך ומושל על ארץ מצרים. אם כן השם הוא השולח. כי מאתו לא יצא כי אם טוב. וז\"ש ועתה לא אתם שלחתם אותי הנה. אעפ\"י שבאותו העת אתם השולחים הזמורה. בזה העת אין אתם השולחים כי האלהים. וישימני לאב לפרעה ולאדון לכל ביתו. ואחר שזה כן בזה תראו כי לא אתם שלחתם אותי הנה כי אם אלהים. מהרו ועלו אל אבי ותגידו לו את כל כבודי. וזהו ואמרתם אליו כה אמר בנך יוסף שמני אלהים וגומר. ואמר והנה עיניכם רואות ועיני אחי בנימן כי פי המדבר אליכם בלשון...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -371,12 +550,36 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayigash-5679-03-07"
+        "audit_id": "aud-cit-vayigash-5679-03-07",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8364,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7275,
+            "relevance": 1.0,
+            "topic_alignment": 0.8211,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Genesis_45.5.1"
+      "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Genesis_45.5.1",
+      "quote_spans": [
+        [
+          466,
+          481
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5679-03-08",
@@ -403,7 +606,28 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayigash-5679-03-08"
+        "audit_id": "aud-cit-vayigash-5679-03-08",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7419,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.8833,
+            "relevance": 0.58,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF",
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
       },
       "quote_spans": [
         [
@@ -433,13 +657,13 @@
         "char_end": 723,
         "exact_text": "קיים זה כ\"ב שנה"
       },
-      "category": "mishnah_tosefta",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "שפתי חכמים, בראשית ל״ז:ל״ג:ג׳",
       "sefaria_ref": "Siftei Chakhamim, Genesis 37:33:3",
       "sefaria_url": "https://www.sefaria.org/Siftei_Chakhamim,_Genesis_37.33.3",
-      "canonical_excerpt_he": "לפי שהחרימו וקללו את כל מי שיגלה ושתפו להקב\"ה עמהם כו'. בודאי לא היה מוכרח לכך אלא מעצמו היה מסכים עמהם מפני כמה דברים חדא כדי שיתקיים כי גר יהיה זרעך (לעיל טו יג) דאי היה יודע יעקב שהורד למצרים היה פודה את יוסף בכל ממון שבעולם. ועוד דאי היה יודע יעקב היה מקלל אותם למחות את שמם ואז יכלה זרעו של ישראל והקב\"ה רצה שיפרו ו",
+      "canonical_excerpt_he": "...של ועבדום וענו אותם. ועוד י\"ל כדפירש רש\"י בסמוך ימים רבים כ\"ב שנה וכו'. וקשה מאי נ\"מ אם כ\"ב שנה או יותר הוא אלא ודאי דקשה לרש\"י למה לא הגיד לו הקב\"ה ליעקב למה היה מצערו כ\"ב שנה אלא משום זה היה עושה כנגד כ\"ב שנים שלא קיים כיבוד אב ואם שאם הגיד לו הקב\"ה היה יעקב עושה תשובה והיה מבטל מה שנגזר עליו שיהיה בצער כ\"ב שנה והקב\"ה רצה לשלם לו על שביטל כיבוד אב ואם ולכן הסכים עמהם בחרם כדי שלא יהיו רשאין לגלות. דחרם הוא כמו שבועה וכשהקב\"ה נשבע אין התשובה מבטלת כדפירש\"י בפרשת חקת (במדבר כ יב) לכן לא תביאו בשבועה וכו' נשבע בקפיצה כדי שלא ירבה בתפלה על כך ה\"נ החרם היא...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -450,7 +674,27 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayigash-5679-03-09"
+        "audit_id": "aud-cit-vayigash-5679-03-09",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7219,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.65,
+            "relevance": 1.0,
+            "topic_alignment": 0.747,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.53,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
       },
       "cited_via": [
         {
@@ -472,7 +716,7 @@
       "parallel_id": "par-vayigash-5679-03-02",
       "tier": "iyun",
       "seg_index": 1,
-      "dibur_hamatchil_he": "העוד אבי חי, ויש להבין הלא כבר שאל להם ה",
+      "dibur_hamatchil_he": "העוד אבי חי, ויש להבין הלא כבר שאל להם השלום",
       "target_work": {
         "sefer_he": "פענח רזא",
         "author_he": "ראשונים / קבלה",
@@ -507,7 +751,7 @@
       "parallel_id": "par-vayigash-5679-03-03",
       "tier": "iyun",
       "seg_index": 1,
-      "dibur_hamatchil_he": "העוד אבי חי, ויש להבין הלא כבר שאל להם ה",
+      "dibur_hamatchil_he": "העוד אבי חי, ויש להבין הלא כבר שאל להם השלום",
       "target_work": {
         "sefer_he": "ריב\"א על התורה",
         "author_he": "ראשונים / קבלה",
@@ -542,7 +786,7 @@
       "parallel_id": "par-vayigash-5679-03-04",
       "tier": "ayen_od",
       "seg_index": 1,
-      "dibur_hamatchil_he": "העוד אבי חי, ויש להבין הלא כבר שאל להם ה",
+      "dibur_hamatchil_he": "העוד אבי חי, ויש להבין הלא כבר שאל להם השלום",
       "target_work": {
         "sefer_he": "פרשת ויגש",
         "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
@@ -578,12 +822,12 @@
       "parallel_id": "par-vayigash-5679-03-05",
       "tier": "ayen_od",
       "seg_index": 1,
-      "dibur_hamatchil_he": "העוד אבי חי, ויש להבין הלא כבר שאל להם ה",
+      "dibur_hamatchil_he": "העוד אבי חי, ויש להבין הלא כבר שאל להם השלום",
       "target_work": {
-        "sefer_he": "ש\"ך על שולחן ערוך",
-        "author_he": "רבי שבתי כהן (הש\"ך)",
-        "intellectual_stream": "lomdus_halacha",
-        "stream_label_he": "למדנות והלכה"
+        "sefer_he": "שפתי כהן על התורה",
+        "author_he": "רבי מרדכי הכהן מצפת",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות המקרא ואגדתא"
       },
       "display_ref_he": "שפתי כהן על התורה, בראשית מ״ג:כ״ז:א׳",
       "sefaria_ref": "Siftei Kohen on Torah, Genesis 43:27:1",
@@ -613,7 +857,7 @@
       "parallel_id": "par-vayigash-5679-03-06",
       "tier": "ayen_od",
       "seg_index": 1,
-      "dibur_hamatchil_he": "העוד אבי חי, ויש להבין הלא כבר שאל להם ה",
+      "dibur_hamatchil_he": "העוד אבי חי, ויש להבין הלא כבר שאל להם השלום",
       "target_work": {
         "sefer_he": "הטור הארוך",
         "author_he": "רבותינו המפרשים וחז\"ל",
@@ -690,7 +934,7 @@
       "dibur_hamatchil_he": "ולא יכלו אחיו לענות אותו",
       "target_work": {
         "sefer_he": "ישמח משה",
-        "author_he": "ראשונים / קבלה",
+        "author_he": "רבותינו גדולי החסידות בגליציה ופולין",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד",
         "court_id": "galicia_hungary",

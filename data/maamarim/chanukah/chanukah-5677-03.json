@@ -753,11 +753,10 @@
       "canonical_excerpt_he": "...לֹא יַחְשִׁיךְ מִמֶּךָּ וְלַיְלָה כַּיּוֹם יָאִיר כַּחֲשֵׁיכָה כָּאוֹרָה, בָּא לְלַמֶּדְךָ שֶׁאֵינוֹ צָרִיךְ לְנֵרוֹת שֶׁל בָּשָׂר וָדָם. תֵּדַע כְּשֶׁאָדָם בּוֹנֶה בַּיִת עוֹשֶׂה לוֹ חַלּוֹנוֹת צָרוֹת מִבַּחוּץ וּרְחָבוֹת מִבִּפְנִים, כְּדֵי שֶׁיְהֵא הָאוֹר נִכְנַס מִבַּחוּץ וּמֵאִיר מִבִּפְנִים, וּשְׁלֹמֹה שֶׁבָּנָה בֵּית הַמִּקְדָּשׁ לֹא עָשָׂה כָּךְ אֶלָּא עָשָׂה חַלּוֹנוֹת צָרוֹת מִבִּפְנִים וּרְחָבוֹת מִבַּחוּץ, כְּדֵי שֶׁיְהֵא הָאוֹר יוֹצֵא מִבֵּית הַמִּקְדָּשׁ וּמֵאִיר לַחוּץ, שֶׁנֶּאֱמַר (מלכים א ו, ד): וַיַּעַשׂ לַבָּיִת חַלּוֹנֵי שְׁקֻפִים...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בש״מ 'שלא לאורה הוא צריך' ובמדרש בספריא 'שאינו צריך לנרות של בשר ודם', וכן סיום המשפט 'מבחוץ כדי שיהא האור יוצא' קטוע בסוף הקטע המובא."
+        "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5677-03-s02-03",
@@ -932,7 +931,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.6762,
+            "relevance": 0.6761,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1000,7 +999,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.6256,
+            "relevance": 0.6255,
             "topic_alignment": 0.1975,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1081,7 +1080,7 @@
         "char_end": 68,
         "exact_text": "כתב הב\"ח שחטא שלהם הי' אז התרשלות בעבודה"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "ב\"ח, אורח חיים תר״ע",
@@ -1104,8 +1103,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3458,
-            "relevance": 0.6008,
-            "topic_alignment": 0.5885,
+            "relevance": 0.6007,
+            "topic_alignment": 0.5886,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1226,7 +1225,7 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-03-s03-03",
@@ -1389,11 +1388,10 @@
       "canonical_excerpt_he": "ר֛וּחַ אֲדֹנָ֥י יֱהֹוִ֖ה עָלָ֑י יַ֡עַן מָשַׁח֩ יְהֹוָ֨ה אֹתִ֜י לְבַשֵּׂ֣ר עֲנָוִ֗ים שְׁלָחַ֙נִי֙ לַחֲבֹ֣שׁ לְנִשְׁבְּרֵי־לֵ֔ב לִקְרֹ֤א לִשְׁבוּיִם֙ דְּר֔וֹר וְלַאֲסוּרִ֖ים פְּקַח־קֽוֹחַ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בש\"מ נכתב בקיצור \"רוח ה' עלי\" ובפסוק המלא \"רוח אדני ה' עלי\"."
+        "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5677-03-s03-09",
@@ -1509,12 +1507,12 @@
         "audit_id": "aud-cit-chanukah-5677-03-s03-12",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7341,
+          "composite_score": 0.7342,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.8958,
+            "relevance": 0.8961,
             "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
