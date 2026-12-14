@@ -28,7 +28,16 @@
         "Or Chadash%",
         "Netivot Olam%"
       ],
-      "status": "active"
+      "status": "active",
+      "zone_rule": {
+        "zone_id": "maharal",
+        "allowed_categories": [
+          "maharal"
+        ],
+        "allow_embedded_tanach": true,
+        "is_explicit": true,
+        "merge_window": 3
+      }
     },
     {
       "authority_id": "kuzari",
@@ -54,7 +63,16 @@
         "Tikkunei Zohar%",
         "Zohar%"
       ],
-      "status": "active"
+      "status": "active",
+      "zone_rule": {
+        "zone_id": "zohar",
+        "allowed_categories": [
+          "zohar_kabbalah"
+        ],
+        "allow_embedded_tanach": true,
+        "is_explicit": true,
+        "merge_window": 3
+      }
     },
     {
       "authority_id": "zohar",
@@ -69,7 +87,16 @@
         "Zohar Chadash%",
         "Tikkunei Zohar%"
       ],
-      "status": "active"
+      "status": "active",
+      "zone_rule": {
+        "zone_id": "zohar",
+        "allowed_categories": [
+          "zohar_kabbalah"
+        ],
+        "allow_embedded_tanach": true,
+        "is_explicit": true,
+        "merge_window": 3
+      }
     },
     {
       "authority_id": "ari",
@@ -91,7 +118,16 @@
         "Etz Chaim%",
         "Sefer HaLikkutim%"
       ],
-      "status": "active"
+      "status": "active",
+      "zone_rule": {
+        "zone_id": "zohar",
+        "allowed_categories": [
+          "zohar_kabbalah"
+        ],
+        "allow_embedded_tanach": true,
+        "is_explicit": true,
+        "merge_window": 3
+      }
     },
     {
       "authority_id": "midrash",
@@ -111,7 +147,11 @@
         "ילקוט",
         "ילק\"ש",
         "שוח\"ט",
-        "פרדר\"א"
+        "פרדר\"א",
+        "מכילתא",
+        "ספרי",
+        "ספרא",
+        "אבות דר\"נ"
       ],
       "sefaria_book_prefixes": [
         "Bereshit Rabbah%",
@@ -130,7 +170,17 @@
         "Kohelet Rabbah%",
         "Ruth Rabbah%"
       ],
-      "status": "active"
+      "status": "active",
+      "zone_rule": {
+        "zone_id": "midrash",
+        "allowed_categories": [
+          "midrash_aggadah",
+          "midrash_halacha"
+        ],
+        "allow_embedded_tanach": true,
+        "is_explicit": false,
+        "merge_window": 3
+      }
     },
     {
       "authority_id": "rashi",
@@ -143,7 +193,17 @@
       "sefaria_book_prefixes": [
         "Rashi on %"
       ],
-      "status": "active"
+      "status": "active",
+      "zone_rule": {
+        "zone_id": "rashi",
+        "allowed_sefaria_prefixes": [
+          "Rashi on "
+        ],
+        "allowed_categories": [],
+        "allow_embedded_tanach": true,
+        "is_explicit": true,
+        "merge_window": 3
+      }
     },
     {
       "authority_id": "ramban",
@@ -154,7 +214,17 @@
       "sefaria_book_prefixes": [
         "Ramban on %"
       ],
-      "status": "active"
+      "status": "active",
+      "zone_rule": {
+        "zone_id": "ramban",
+        "allowed_sefaria_prefixes": [
+          "Ramban on "
+        ],
+        "allowed_categories": [],
+        "allow_embedded_tanach": true,
+        "is_explicit": true,
+        "merge_window": 3
+      }
     },
     {
       "authority_id": "rambam",
@@ -166,7 +236,21 @@
         "Mishneh Torah,%",
         "Guide for the Perplexed%"
       ],
-      "status": "active"
+      "status": "active",
+      "zone_rule": {
+        "zone_id": "rambam",
+        "extra_cues": [
+          "הל'"
+        ],
+        "allowed_sefaria_prefixes": [
+          "Mishneh Torah, "
+        ],
+        "allowed_categories": [],
+        "allow_embedded_tanach": true,
+        "is_explicit": true,
+        "enforce_hilchot_specificity": true,
+        "merge_window": 4
+      }
     },
     {
       "authority_id": "bavli",
@@ -174,7 +258,10 @@
       "aliases_he": [
         "ש\"ס",
         "גמרא",
-        "גמ'"
+        "גמ'",
+        "ת\"ר",
+        "חגי\"ר",
+        "חז\"ל"
       ],
       "sefaria_book_prefixes": [
         "Berakhot %",
@@ -216,7 +303,25 @@
         "Tamid %",
         "Niddah %"
       ],
-      "status": "active"
+      "status": "active",
+      "zone_rule": {
+        "zone_id": "bavli",
+        "extra_cues": [
+          "תניא"
+        ],
+        "allowed_sefaria_prefixes": [
+          "Rashi on ",
+          "Tosafot on ",
+          "Ein Yaakov"
+        ],
+        "allowed_categories": [
+          "bavli",
+          "mishnah_tosefta"
+        ],
+        "allow_embedded_tanach": true,
+        "is_explicit": false,
+        "merge_window": 3
+      }
     },
     {
       "authority_id": "yerushalmi",
@@ -227,7 +332,16 @@
       "sefaria_book_prefixes": [
         "Jerusalem Talmud %"
       ],
-      "status": "active"
+      "status": "active",
+      "zone_rule": {
+        "zone_id": "yerushalmi",
+        "allowed_categories": [
+          "yerushalmi"
+        ],
+        "allow_embedded_tanach": true,
+        "is_explicit": true,
+        "merge_window": 3
+      }
     },
     {
       "authority_id": "alshich",
@@ -285,7 +399,17 @@
       "sefaria_book_prefixes": [
         "Tosafot on %"
       ],
-      "status": "active"
+      "status": "active",
+      "zone_rule": {
+        "zone_id": "tosafot",
+        "allowed_sefaria_prefixes": [
+          "Tosafot on "
+        ],
+        "allowed_categories": [],
+        "allow_embedded_tanach": true,
+        "is_explicit": true,
+        "merge_window": 3
+      }
     },
     {
       "authority_id": "maharsha",
@@ -2033,6 +2157,163 @@
         "Shem MiShmuel%"
       ],
       "status": "active"
+    },
+    {
+      "authority_id": "ritva",
+      "category": "rishonim",
+      "aliases_he": [
+        "ריטב\"א"
+      ],
+      "sefaria_book_prefixes": [
+        "Chiddushei HaRitva%",
+        "Ritva%"
+      ],
+      "status": "curated",
+      "zone_rule": {
+        "zone_id": "ritva",
+        "allowed_sefaria_prefixes": [],
+        "allowed_categories": [],
+        "allow_unrestricted": true,
+        "allow_embedded_tanach": true,
+        "is_explicit": false,
+        "merge_window": 3
+      }
+    },
+    {
+      "authority_id": "ran",
+      "category": "rishonim",
+      "aliases_he": [
+        "ר\"ן"
+      ],
+      "sefaria_book_prefixes": [
+        "Ran on %"
+      ],
+      "status": "curated",
+      "zone_rule": {
+        "zone_id": "ran",
+        "allowed_sefaria_prefixes": [],
+        "allowed_categories": [],
+        "allow_unrestricted": true,
+        "allow_embedded_tanach": true,
+        "is_explicit": false,
+        "merge_window": 3
+      }
+    },
+    {
+      "authority_id": "mishnah_tosefta",
+      "category": "mishnah_tosefta",
+      "aliases_he": [
+        "משנה",
+        "משניות",
+        "תנן",
+        "אבות",
+        "תוספתא"
+      ],
+      "sefaria_book_prefixes": [
+        "Mishnah %",
+        "Pirkei Avot%",
+        "Tosefta %"
+      ],
+      "status": "curated",
+      "zone_rule": {
+        "zone_id": "mishnah_tosefta",
+        "allowed_categories": [
+          "mishnah_tosefta",
+          "bavli"
+        ],
+        "allow_embedded_tanach": true,
+        "is_explicit": false,
+        "merge_window": 3
+      }
+    },
+    {
+      "authority_id": "posek",
+      "category": "acharonim_chassidus",
+      "aliases_he": [
+        "טור",
+        "שו\"ע",
+        "ט\"ז",
+        "מג\"א",
+        "סמ\"ג",
+        "ב\"י",
+        "אבודרהם"
+      ],
+      "sefaria_book_prefixes": [
+        "Tur,%",
+        "Shulchan Arukh%",
+        "Mishneh Torah%",
+        "Sefer Mitzvot%"
+      ],
+      "status": "curated",
+      "zone_rule": {
+        "zone_id": "posek",
+        "allowed_sefaria_prefixes": [
+          "Tur,",
+          "Shulchan Arukh",
+          "Mishneh Torah",
+          "Sefer Mitzvot"
+        ],
+        "allowed_categories": [
+          "rishonim",
+          "acharonim_chassidus"
+        ],
+        "allow_embedded_tanach": false,
+        "is_explicit": false,
+        "merge_window": 3
+      }
+    },
+    {
+      "authority_id": "tanach",
+      "category": "tanach",
+      "aliases_he": [
+        "כתיב",
+        "שנאמר",
+        "כתי'",
+        "כמ\"ש",
+        "פסוק"
+      ],
+      "sefaria_book_prefixes": [],
+      "status": "curated",
+      "zone_rule": {
+        "zone_id": "tanach",
+        "allowed_categories": [
+          "tanach"
+        ],
+        "allow_embedded_tanach": true,
+        "is_explicit": false,
+        "merge_window": 3
+      }
+    },
+    {
+      "authority_id": "midrash_or_bavli",
+      "category": "midrash_aggadah",
+      "aliases_he": [
+        "א\"ר",
+        "דא\"ר"
+      ],
+      "sefaria_book_prefixes": [],
+      "status": "curated",
+      "zone_rule": {
+        "zone_id": "midrash_or_bavli",
+        "extra_cues": [
+          "וא\"ר"
+        ],
+        "allowed_categories": [
+          "midrash_aggadah",
+          "midrash_halacha",
+          "bavli",
+          "yerushalmi",
+          "mishnah_tosefta"
+        ],
+        "allow_embedded_tanach": true,
+        "is_explicit": false,
+        "merge_window": 8,
+        "merge_into_zones": [
+          "midrash",
+          "bavli",
+          "yerushalmi"
+        ]
+      }
     }
   ],
   "candidate_cues": [
