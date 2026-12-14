@@ -689,6 +689,8 @@ def scan_uncovered_cues(
     learning_path: Path | None = None,
     use_learning: bool = True,
     all_shards: bool = False,
+    use_linker_ner: bool = False,
+    linker_ner: Any = None,
 ) -> int:
     reg = load_registry()
     if not reg.get("authorities"):
@@ -701,8 +703,16 @@ def scan_uncovered_cues(
     rejected_cue_refs = store.get_active_set("authority_cue", "rejected_cue_refs") if store else set()
 
     alias_lookup: dict[str, dict[str, Any]] = {}
+    non_source_aliases: set[str] = set()
     for auth in reg.get("authorities", []):
-        if auth.get("status") != "active":
+        st = auth.get("status")
+        if st == "non_source":
+            for al in auth.get("aliases_he", []):
+                na = _norm_cue(al)
+                if na:
+                    non_source_aliases.add(na)
+            continue
+        if st != "active":
             continue
         for al in auth.get("aliases_he", []):
             na = _norm_cue(al)
@@ -733,6 +743,12 @@ def scan_uncovered_cues(
         batches_dir.mkdir(parents=True, exist_ok=True)
         for f in batches_dir.glob("*.json"):
             f.unlink()
+
+        if use_linker_ner and linker_ner is None:
+            import sefaria_nlp
+
+            linker_ner = sefaria_nlp.SefariaLinkerNER()
+        ner_cache_by_seg: dict[str, list[dict[str, Any]]] = {}
 
         cue_items: list[dict[str, Any]] = []
         cue_seq = 0
@@ -792,6 +808,38 @@ def scan_uncovered_cues(
                     if auth is not None:
                         found_cues.append((rts, rte, raw[rts:rte], auth))
 
+                # Also enrich with Sefaria/berel-linker-ner Cit/Per spans when enabled
+                if linker_ner is not None and raw.strip():
+                    detected_spans = linker_ner.detect_spans(raw)
+                    ner_dicts = [sp.to_dict() for sp in detected_spans]
+                    if ner_dicts:
+                        ner_cache_by_seg[f"{mid}:{si}"] = ner_dicts
+                    for sp in detected_spans:
+                        if sp.label != "Cit" or sp.score < 0.70:
+                            continue
+                        surf_norm = _norm_cue(sp.surface_he)
+                        work_norm = _norm_cue(sp.work_he)
+                        if (
+                            surf_norm in non_source_aliases
+                            or work_norm in non_source_aliases
+                            or surf_norm in non_citational_cues
+                            or work_norm in non_citational_cues
+                            or strip_proclitic_prefix(surf_norm, non_citational_cues) is not None
+                        ):
+                            continue
+                        if any(max(sp.char_start, fcs) < min(sp.char_end, fce) for fcs, fce, _, _ in found_cues):
+                            continue
+                        auth = (match_authority_alias(sp.work_he, alias_lookup) if sp.work_he else None) or (
+                            match_authority_alias(sp.surface_he, alias_lookup)
+                        )
+                        if auth is None:
+                            auth = {
+                                "authority_id": f"ner_cit:{_norm_cue(sp.work_he or sp.surface_he)}",
+                                "category": "acharonim_chassidus",
+                                "sefaria_book_prefixes": [],
+                            }
+                        found_cues.append((sp.char_start, sp.char_end, sp.surface_he, auth))
+
                 all_cue_starts = [x[0] for x in found_cues]
                 seen_sub_clauses: set[tuple[int, int]] = set()
                 for cs, ce, rtok, auth in found_cues:
@@ -845,6 +893,12 @@ def scan_uncovered_cues(
                     )
 
     # Save inventory with full token spans, and pack slim worker batches <= 41.5 KB
+    if linker_ner is not None:
+        atomic_write_json(
+            run_dir / "linker_ner_spans.json",
+            {"generated_at": datetime.now(timezone.utc).isoformat(), "by_seg": ner_cache_by_seg},
+            indent=None,
+        )
     inv_path = run_dir / "cue_inventory.json"
     atomic_write_json(inv_path, {"generated_at": datetime.now(timezone.utc).isoformat(), "items": cue_items})
 
@@ -1493,12 +1547,22 @@ def main() -> int:
     ap.add_argument("--prepare-blind", action="store_true")
     ap.add_argument("--merge", action="store_true")
     ap.add_argument("--no-dense", action="store_true", help="Disable E5 dense candidate search during scan")
+    ap.add_argument("--use-linker-ner", action="store_true", help="Augment cue scan with Sefaria/berel-linker-ner")
+    ap.add_argument(
+        "--download-linker-ner", action="store_true", help="Download Sefaria/berel-linker-ner + he_subref_ner"
+    )
     ap.add_argument("--learning-path", default=None, help="Optional override path to pipeline_learning.json")
     ap.add_argument("--ignore-learning", action="store_true", help="Disable reading/writing adaptive learning store")
     ap.add_argument("--all-shards", action="store_true", help="Scan all corpus shards instead of scoping to --run-dir")
     ap.add_argument("--run-dir", default=None, help="Explicit working directory under local_db/runs/<run_id>")
     args = ap.parse_args()
 
+    if args.download_linker_ner:
+        import sefaria_nlp
+
+        sefaria_nlp.download_sefaria_hf_model(sefaria_nlp.LINKER_NER_MODEL_ID, kind="ner")
+        sefaria_nlp.download_sefaria_hf_model(sefaria_nlp.SUBREF_NER_MODEL_ID, kind="ner")
+        return 0
     if (args.scan_uncovered or args.prepare_blind or args.merge) and not args.run_dir:
         ap.error("--run-dir is required for --scan-uncovered, --prepare-blind, and --merge")
     run_dir = Path(args.run_dir) if args.run_dir else None
@@ -1517,6 +1581,7 @@ def main() -> int:
             learning_path=lp,
             use_learning=not args.ignore_learning,
             all_shards=args.all_shards,
+            use_linker_ner=bool(args.use_linker_ner),
         )
         did = True
     if args.prepare_blind and run_dir is not None:

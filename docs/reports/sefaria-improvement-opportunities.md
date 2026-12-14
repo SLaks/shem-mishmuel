@@ -1,0 +1,154 @@
+# Opportunities to Improve Sefaria's Code, Data, and NLP Processes
+
+**Prepared from:** Engineering, corpus-assembly, citation-grounding, vocalization, and retrieval work on *Shem MiShmuel* (`Parshas Vayeshev` and `Chanukah`: `96` Sefaria chapters expanded to `159` standalone discourses, `635` segments, `76,231` Hebrew words, `2,526+` verified citations, `434` Two-Tier cross-sefer parallels, and `715,953` clean local Sefaria segments).  
+**Target Sefaria Repositories & Hub Assets:** [`Sefaria/Sefaria-Project`](https://github.com/Sefaria/Sefaria-Project), [`Sefaria/Sefaria-Data`](https://github.com/Sefaria/Sefaria-Data), [`Sefaria/Sefaria-Export`](https://github.com/Sefaria/Sefaria-Export), [`Sefaria/Patot`](https://github.com/Sefaria/Patot), and [`huggingface.co/Sefaria`](https://huggingface.co/Sefaria) (`BeRTevot`, `BEREL_3.0-hebrew-error-detector`, `berel-linker-ner`, `BERURIA`, `Rabbinic-Embedding-Bench`).
+
+---
+
+## Executive Summary
+
+Building a scholarly digital edition and citation-verified knowledge graph on top of Sefaria's API, bulk exports, and HuggingFace models uncovered concrete, reproducible gaps across Sefaria's data model, REST APIs, Linker v3, NLP models, chunking/embedding benchmarks, and Unicode text handling. Every finding below pairs an observed failure mode from production corpus runs with a tested engineering solution already proven in our codebase:
+
+1. **Corpus Data & Schema (`Sefaria-Data` / `Sefaria-Export`)**: Multi-discourse chapter bundling, 1-indexed numeric Bavli *amud* refs (`Pesachim 111:7`), silent print/OCR mutations vs. non-destructive diplomatic layering, and `> 2,500`-word container mega-blobs that starve FTS5/BM25 ranking.
+2. **REST API Silent Fallback Bugs (`Sefaria-Project` `/api/texts/` & `/api/v3/texts/`)**: Silent cross-work fallbacks (e.g., `Zohar 2:85a` resolving to *Tikkunei Zohar* or *Zohar Chadash* instead of Vilna `Zohar, Yitro 22:2`), dropped commentator prefixes (`Chiddushei Agadot on Shabbat 23b` falling back to bare `Shabbat`), liturgy-to-tractate leaks, and `> 120 KB` whole-book dumps.
+3. **Linker v3 & Citation Graph (`Sefaria/links`, `berel-linker-ner`, `/api/find-refs`)**: Missing collective-attribution grounding (`בספרים`, `חכמי האמת`, `האריז"ל`, `הזוה"ק במק"א`), intermediate *cited-via* chains, adjacent-clause hijack inside commentator quotes, rare-word IDF witness blindness (`טפסר`), and lack of negative-canary verification gates.
+4. **HuggingFace NLP Models (`BeRTevot`, `BEREL_3.0-hebrew-error-detector`, `BERURIA`)**: Proclitic/construct-`ה` attachment traps (`האר"י != האמר רבי יוחנן`), missing Chassidic/Kabbalistic polysemy and *geresh* elision exemptions (`הי'`, `בחי'`), `BEREL` false-positive spikes on acronyms and *maqaf* compounds, and single-subtoken scoring gaps in masked-LM error scoring.
+5. **Embeddings & Semantic Chunking (`Rabbinic-Embedding-Bench` & `Patot`)**: Stream/register centroid bias ("anti-Chasidus lexical lock"), missing negative/decoy metrics (`HardNeg@12`), and Rabbinic rhetorical-boundary blindness in `Patot`.
+6. **Vocalization (`Nikud`) & Unicode Orthography**: The `[\u0591-\u05C7]` *maqaf* (`U+05BE`) deletion bug across `23,204` Tanach verses, and the lack of a consonant-locked *ktiv malei* + morphological homograph guardrail layer for Rabbinic Hebrew.
+
+---
+
+## 1. Corpus Data & Schema (`Sefaria-Data` & `Sefaria-Export`)
+
+### 1.1 Multi-Maamar Bundling in Chassidic & Drush Works
+- **Observed Gap**: In Sefaria's *Shem MiShmuel* schema, independent discourses delivered on the same Shabbat, Yom Tov, or year are frequently concatenated under a single numbered chapter node (`96` raw chapters across *Vayeshev* and *Chanukah* actually contain `159` standalone discourses, a `1.66x` expansion). Several chapters mix distinct years, occasions (*Shabbat Chanukah*, *Zot Chanukah*, *Brit Milah*, *Seuda Shlishit*), or unrelated opening verses.
+- **Impact on Sefaria**: Linker targets, topic tags, and RAG chunks attach at the coarse chapter level, mixing distinct conceptual arguments and diluting search relevance.
+- **Recommended Improvement**: Introduce an optional discourse-boundary annotation layer (or structural `maamar` sub-node) driven by Hebrew grammatical openers:
+  - **Fresh-topic openers**: `להבין`, `ענין`, `במדרש`, `כתיב`, `שנאמר`, `איתא ב...`, or bold year/occasion headers (`<b>שנת תרע"ב</b>`).
+  - **Continuation markers** (must stay attached to preceding segment): `ונראה`, `והנה`, `ובזה`, `עפ"י`, `אמנם`, `ולפ"ז`, `ומעתה`, `וע"כ`.
+  - See our deterministic + gated implementation in [`scripts/maamar_splitter.py`](../../scripts/maamar_splitter.py).
+
+### 1.2 1-Indexed Numeric Bavli *Amud* References in `Sefaria-Export` / `links`
+- **Observed Gap**: Downstream exports and certain link records emit 1-indexed numeric *amud* offsets for Babylonian Talmud (e.g., `Pesachim 111:7` instead of canonical `Pesachim 56a:7`, where `amud 111` corresponds to `daf = (111 + 1) // 2 = 56`, side `a` for odd and `b` for even).
+- **Impact**: Naive ref parsers fail with 404 or index mismatches when resolving `Pesachim 111:7` against `Pesachim 56a:7`.
+- **Recommended Improvement**: Normalize all Bavli link/export refs to standard `[daf][a|b]:[seg]` at export time, and add a canonical normalization helper in `Sefaria-Project` ref parsing so numeric *amud* refs resolve cleanly (`daf = (n + 1) // 2`, `a` if `n % 2 == 1` else `b`; implemented in [`scripts/hebrew_ref_resolver.py`](../../scripts/hebrew_ref_resolver.py)).
+
+### 1.3 Diplomatic Preservation vs. Unmarked OCR/Print Mutations
+- **Observed Gap**: Across *Vayeshev* and *Chanukah* alone, live Sefaria *Shem MiShmuel* text differs from the 1927–1934 Piotrków first printing in dozens of places—some fixing genuine printer errors, others silently altering valid Rabbinic forms or introducing new typos without provenance. Conversely, many OCR typos remain unmarked in Sefaria's live text.
+- **Recommended Improvement**: Adopt a non-destructive layered schema alongside raw diplomatic text (`source_raw`):
+  1. Keep `source_raw` immutable so scholarly citations and character offsets remain stable.
+  2. Represent verified print/OCR corrections as offset-indexed diplomatic annotations (`editorial.typos[]` with `corrected_he`, `confidence`, `evidence_channels`, and UI `[צ״ל ...]` toggle) rather than silent string replacement.
+  3. Represent modern punctuation/quote insertion as reversible offset edits (`editorial.punct_edits[]`) so readers can toggle between diplomatic and punctuated views without breaking citation anchors.
+
+### 1.4 Container Mega-Blobs (`> 2,500` Words) & Modern Commentary Pollution
+- **Observed Gap**: In `Sefaria-Export` (`715,953` segments ingested locally), certain structural nodes store entire essays or multi-chapter dumps (`> 2,500` to `> 20,000` characters) inside a single segment, and FTS/BM25 retrieval mixes pre-1926 classical works with modern annotated editions (e.g., Steinsaltz translations/explanations, contemporary summaries) when ranking short queries.
+- **Recommended Improvement**: Add `word_count` and `compDate` / `era_tier` metadata directly to `Sefaria-Export` segment rows and Elasticsearch index mappings so citation/parallel queries can exclude `word_count > 2500` container nodes and optionally filter by composition date (`<= 1926` or `chronology_tier`).
+
+---
+
+## 2. REST API Wrong-Work Fallbacks (`Sefaria-Project`)
+
+### 2.1 Silent Cross-Work Fallbacks on `/api/texts/` and `/api/v3/texts/`
+During large-scale programmatic citation verification, Sefaria's text endpoints returned HTTP `200` payloads from completely different works than requested without warning:
+- **Zohar Volume:Daf Fallbacks**: Requesting Vilna-pagination refs such as `Zohar 2:85a` or `Zohar 1:174a` silently resolved to `Tikkunei Zohar`, `Zohar Chadash`, `Zohar, Introduction` (*Hakdamah*), or dumped the umbrella book root `Zohar`. In reality, `Zohar 2:85a` maps deterministically via Vilna folio ranges (`ZOHAR_DAF_RANGES`) to `Zohar, Yitro 22:2`.
+- **Dropped Commentator Prefixes**: Requesting `Chiddushei Agadot on Shabbat 23b` or `Rashi on ...` when a section is missing silently returned the bare base tractate (`Shabbat 23b`) or another commentator, dropping the `X on ` prefix.
+- **Liturgy-to-Tractate Leaks**: Requests for liturgical sub-pieces (`Maoz Tzur`, `Al HaNissim`, `Modim`) silently resolved to Talmud tractates (`Shabbat`, `Berakhot`, `Pesachim`) instead of *Siddur*/*Machzor*.
+- **Comma-Subsection Topic Drift & Whole-Book Dumps**: Requests with missing subsections after a comma (e.g., `Midrash, Chanukah`) silently resolved to an unrelated section (`Tzitzit`), or returned `> 120 KB` whole-book payloads.
+
+### 2.2 Recommended API Improvements
+1. **Add `?strict_ref=1` query parameter** on `/api/texts/{tref}` and `/api/v3/texts/{tref}` that returns HTTP `404` (or `422`) whenever exact work, commentator, or section resolution fails, instead of falling back to an umbrella/sibling work.
+2. **Add `resolution_warning` / `fallback_from` fields** in the JSON response whenever fuzzy fallback occurs so API consumers never trust mismatched text silently.
+3. **Integrate Vilna `Vol:Daf[a|b]` -> Parsha mapping** directly into Sefaria's `Zohar` `Ref` parser (matching our deterministic `ZOHAR_DAF_RANGES` lookup in [`scripts/smlib/work_matcher.py`](../../scripts/smlib/work_matcher.py)).
+
+---
+
+## 3. Linker v3 & Citation Graph (`Sefaria/links`, `berel-linker-ner`, `/api/find-refs`)
+
+### 3.1 Collective & Unattributed Citations Missing from `Sefaria/links`
+- **Observed Gap**: Chassidic, Kabbalistic, and Drush works routinely introduce canonical sources via collective phrases rather than exact book+chapter strings—for example `כמ"ש בספרים` ("as written in the sefarim"), `כמו שאמרו חכמי האמת`, `בכתבי האר"י`, `בזוה"ק במק"א` ("in the Holy Zohar elsewhere"), or `כ"ק אאמו"ר` (oral family traditions). Linker v3 and `Sefaria/links` omit almost all of these.
+- **Our Proven Solution**: Our Step 6B pipeline clusters recurring unattributed phrases across years (`collective_motifs`), triangulates candidates via `external_cocitations` + local FTS5 + dense embeddings, folds multiple editions of the same classic onto `also_in_refs[]`, and distinguishes genuine unprinted oral traditions (`confirmed_oral_tradition`) from grounded print loci (documented in [Engineering Fix Note 07](../engineering-fixes/07-vague-attribution-grounding-pipeline.md) and [Note 38](../engineering-fixes/38-collective-motif-clustering-multi-witness-and-adaptive-cues.md)).
+
+### 3.2 Adjacent-Clause Hijacks & Multi-Hop `cited_via` Chains
+- **Observed Gap**: When an author quotes a secondary commentary (*Rashi*, *Maharal*, *Avnei Nezer*) that itself quotes an earlier verse or Midrash, naive linkers attach the inner verse directly or allow an earlier source (`Bereishit Rabbah`) to hijack the Rashi zone. Conversely, valid multi-hop citations lose their intermediary (`cited_via`).
+- **Recommended Improvement**:
+  - Partition paragraphs at explicit commentator cues (`ברש"י`, `וברמב"ם`, `ובמדרש`, `בש"ס`) and discourse boundaries (`ויש להבין`, `ונראה לפרש`) before candidate matching ([`scripts/citation_zone_matcher.py`](../../scripts/citation_zone_matcher.py)).
+  - Represent intermediate quotes with explicit `cited_via` / `chain_children` edges in `Sefaria/links`.
+
+### 3.3 Rare-Word IDF Witness Escalation & Multi-Dimensional Scoring
+- **Observed Gap**: Overlap thresholds like `overlap >= 0.35` frequently short-circuit to a false generic witness when a passage shares common Hebrew function words while missing a single rare, diagnostic content word (e.g., `טפסר` appearing in `Rashi on Shabbat 23a:2:1` vs. a false `Ketubot 3b:4` match across `18` corpus instances).
+- **Recommended Improvement**: Add an **IDF-weighted rare-word coverage check** and weakest-link **multi-dimensional scoring** (`lexical_fidelity`, `work_authority_match`, `span_boundary_integrity`, `chronological_plausibility`) like our [`scripts/smlib/citation_scorer.py`](../../scripts/smlib/citation_scorer.py) to Linker v3 post-ranking, preventing late/chronologically impossible or rare-word-dropping candidates from auto-linking.
+
+### 3.4 Reference Obligation Auditing & Negative-Canary Evaluation
+- **Observed Gap**: Precision/recall evaluations on `Sefaria/links` rarely distinguish *missed explicit authority cues* from *unmarked allusions*, and lack automated adversarial decoy checks in verification pipelines.
+- **Recommended Improvement**: Adopt a deterministic **Reference Obligation Ledger** ([`scripts/smlib/obligation_ledger.py`](../../scripts/smlib/obligation_ledger.py)) that flags every explicit authority cue (`המהר"ל`, `בגמ'`, `תקה"ז`) lacking a covering link within `[cs - 55, ce + 95]`, and pair automated/LLM link verification with `6%–12%` shuffled **Negative Canary Decoys** enforced by a strict `< 3%` false-accept gate.
+
+---
+
+## 4. HuggingFace NLP Models (`BeRTevot`, `BEREL_3.0`, `BERURIA`)
+
+### 4.1 `Sefaria/BeRTevot`: Morphology & Domain Gaps
+- **Proclitic & Definite-Article Attachment Traps**: Naive prefix stripping/reattachment over acronym expansions produces corrupt Hebrew such as `האר"י` -> `האמר רבי יוחנן`, `לעוה"ז` -> `לבעולם הזה`, `הרמב"ם` -> `הרבי משה בן מימון`, or double-article `ה` collisions (`בה` + `העולם`). Our `rashei_tevos_resolver.py` + `BeRTevotRanker.suggest_unknown_acronym()` eliminates this by enforcing a validated proclitic whitelist (`PROCLITIC_WORD_MAP`) and blocking `pf.endswith("ה") and exp.startswith("ה")`.
+- **Missing Exemptions**: Hebrew calendar years (`תר"ע–תרפ"ו`), parenthesized Talmud/Zohar folio refs `(כ"ג:)`, `(מ"ד.)`, verse numerals, and Eastern European Piotrków *geresh* elisions (`הי'`, `בחי'`, `שהי'`) must be exempted before running `BeRTevot` so they are never misclassified as acronyms.
+- **Chassidic & Kabbalistic Polysemy**: Standard training data under-represents Chassidic/Kabbalistic senses such as `זו"נ` (`זכר ונקבה` vs. `זעיר אנפין ונוקבא`), `ב"ד` (`בית דין` vs. `בית דוד` vs. `בן דוד`), `ר"ב` (`רבי שמחה בונם מפרשיסחא`), and `תקה"ז` (`תיקוני הזוהר`). Publishing a Chassidic/Kabbalistic split of `BeRTevot` training examples would raise accuracy across all 18th–20th century Drush literature.
+
+### 4.2 `Sefaria/BEREL_3.0-hebrew-error-detector`: Calibration & Benchmark Gaps
+- **False-Positive Spikes**: Running `BEREL_3.0-hebrew-error-detector` across `635` Piotrków Rabbinic segments revealed high false-positive probabilities (`0.85–0.93`) on valid Rabbinic acronyms with `"`/`'`, *maqaf*-joined words, and valid 2–3 letter Rabbinic proclitic stacks (`וכשנראה`, `דמהא`).
+- **Recommended Improvements**:
+  1. Split *maqaf* (`U+05BE`) compounds into sub-words before BEREL tokenization while tracking original token offsets (avoiding `UNK` / WordPiece boundary artifacts).
+  2. Calibrate per-register operating thresholds in the model card (e.g., `0.872` standalone vs. `0.35` when corroborated by edit-1/collocation/MLM evidence, vs. `0.94` for corpus-attested tokens).
+  3. Expand `Sefaria/he_berel_gold` with historical first-printing Ashkenazi/Chassidic texts containing *rashei tevos* and *geresh* elisions so detectors are benchmarked on real print OCR noise rather than synthetic perturbations alone.
+
+### 4.3 `Sefaria/BERURIA`: Subword-Aware Error Scoring
+- **Observed Gap**: Many Rabbinic inflectional typos (e.g., `בהשתלשלית` vs. `בהשתלשלות`) split into multiple BPE/WordPiece subtokens in ModernBERT (`BERURIA`), meaning single-`[MASK]` scoring skips them completely.
+- **Recommended Improvement**: Document and provide a reference helper for **equal-length `K`-mask pseudo-log-likelihood (`1 <= K <= 4`)** comparing `sum(log P(alt_k | ctx)) - sum(log P(orig_k | ctx))` across OCR-confusion neighbors (`detect_typos.score_mlm_logodds_for_segment()`).
+
+---
+
+## 5. Embeddings & Semantic Chunking (`Rabbinic-Embedding-Bench` & `Patot`)
+
+### 5.1 Stream Centroid Bias & Missing Negative Benchmarks in `Rabbinic-Embedding-Bench`
+- **Observed Gap**: Dense retrieval across classical Jewish texts exhibits severe **register/stream lexical lock**—querying a Chassidic or Kabbalistic discourse overwhelmingly retrieves works sharing surface Chassidic vocabulary (`עולמות`, `צמצום`, `התלבשות`) while missing foundational *Maharal*, *Rishonim*, or *Bavli* conceptual parallels. Conversely, generic queries retrieve Chassidic paraphrases ahead of primary sources.
+- **Our Proven Solution**:
+  1. **Per-Stream Centroid Debiasing**: Subtract `alpha * stream_centroid` (`alpha = 0.5`) from candidate embeddings when scoring cross-register parallels ([`scripts/semantic_embeddings.py`](../../scripts/semantic_embeddings.py)).
+  2. **Hard Negative Decoy Evaluation (`HardNeg@12`)**: Alongside `MRR` and `Recall@K`, `Sefaria/Rabbinic-Embedding-Bench` should include verified **hard negatives** (lexically similar passages rejected by scholars) and report `HardNeg@12`. Measuring `HardNeg@12` on our 4-split benchmark ([`scripts/eval_parallel_recall.py`](../../scripts/eval_parallel_recall.py)) was essential to cut false positives by `20%` when upgrading from `e5-small` to `ein-mishpat-ai-1.7b`.
+  3. **Multilingual / Cross-Era Evaluation**: Add `dicta-il/neodictabert-bilingual-embed` (`768d`, `4,096`-token context) and long-discourse Chassidic/Lomdus pairs to `Sefaria/Rabbinic-Embedding-Leaderboard`.
+
+### 5.2 Improving `Sefaria/Patot` for Rabbinic Discourse Chunking
+- **Observed Gap**: `Patot` Pass 1 relies on external embedding API calls (e.g., Gemini embeddings) to detect topic shifts between segments, and Pass 2 splits oversized segments at generic sentence punctuation.
+- **Recommended Improvements**:
+  1. **Zero-API Local CPU Mode**: Support local Rabbinic encoders (`ein-mishpat-ai`, `neodictabert-bilingual-embed`, or `BERURIA` CLS pooling) so `Patot` runs offline without cloud API costs or rate limits.
+  2. **Rabbinic Rhetorical Break Snapping**: In Pass 2, snap chunk boundaries to Hebrew discourse transition cues (`והנה`, `ויש להבין`, `ונראה לפרש`, `ובזה יובן`, `עוד יש לדקדק`, `אמנם`, `מעתה`, `נמצא`) and `<b>...</b>` header guards.
+  3. **Parenthesis & Quote Integrity**: Track parenthesis depth so Pass 2 never slices inside parenthetical folio locators like `(שבת כ"ג:)` or short inline quotes (implemented in our `split_sliding_word_chunks()`).
+
+---
+
+## 6. Vocalization (`Nikud`) & Unicode Orthography
+
+### 6.1 The Masoretic *Maqaf* (`U+05BE`) Deletion Bug
+- **Observed Gap**: Regexes of the form `[\u0591-\u05C7]` are widespread across Hebrew NLP scripts—and delete Masoretic *maqaf* (`U+05BE`), *paseq* (`U+05C0`), *sof pasuq* (`U+05C3`), and *nun hafukha* (`U+05C6`) alongside vowel points because those punctuation codepoints sit inside the `\u0591–\u05C7` Unicode block! Deleting `U+05BE` glues hyphenated Biblical words together (`יָשֶׁת־חֹשֶׁךְ` -> `ישתחשך`), corrupting `23,204` Tanach verses for word-level search, FTS5 indexing, and token alignment.
+- **Recommended Improvement**: Replace `[\u0591-\u05C7]` globally across `Sefaria-Project`, `Sefaria-Data`, and HuggingFace tokenizers/preprocessors with an explicit separator-first diacritic class (`\u0591-\u05BD\u05BF\u05C1-\u05C2\u05C4-\u05C5\u05C7`, converting `U+05BE`/`U+05C0`/`U+05C3` to spaces before stripping marks), as enforced in [`scripts/smlib/hebrew_text.py`](../../scripts/smlib/hebrew_text.py).
+
+### 6.2 Consonant-Locked Vocalization & Homograph Guardrails for Rabbinic Hebrew
+- **Observed Gap**: Unsupervised Nakdan vocalizers frequently corrupt Chassidic/Rabbinic homographs (`חַיּוֹת` "animals" instead of `חִיּוּת` "vitality"; `שַׁלְוָה` instead of `שֶׁלָּוָה`; `מְכַוֵּן` instead of `מָכוֹן`; `הִשְׁפַּעְתָּ` instead of `הַשְׁפָּעַת`) and mutate `ktiv chaser` / `ktiv malei` spellings of the original print edition.
+- **Recommended Improvement**: Pair neural vocalizers with:
+  1. **Consonant-invariant `difflib` vowel projection** (`source_raw` consonants locked byte-for-byte while importing modern `ktiv malei` hints).
+  2. **Sefaria Tanach/Chazal `skeleton_vav_yod` shingle overlay** transferring Masoretic/Dicta vocalization onto quoted verses without altering source consonants.
+  3. **Declarative consonant-locked collocation rules** (`local_db/rabbinic_nikud_rules.json`) + morphological clash sieves (`scripts/nikud_aligner.py`).
+
+---
+
+## 7. Summary Matrix of Upstreamable Components
+
+| Opportunity Area | Evidence / Scale in *Shem MiShmuel* | Concrete Upstream Target | Reference Implementation in This Repo |
+| --- | --- | --- | --- |
+| Masoretic *maqaf* (`U+05BE`) safe normalization | Fixed `23,204` Tanach verses (`Psalms 18:12` overlap `0.233 -> 0.95`) | `Sefaria-Project`, `Sefaria-Data`, HF preprocessing | [`scripts/smlib/hebrew_text.py`](../../scripts/smlib/hebrew_text.py) |
+| Wrong-work API fallback & Vilna Zohar daf resolver | Guarded `225,059` Sefaria rows; resolved `Zohar Vol:Daf` | `Sefaria-Project` (`/api/texts/`, `/api/v3/texts/`) | [`scripts/smlib/sefaria_client.py`](../../scripts/smlib/sefaria_client.py), [`scripts/smlib/work_matcher.py`](../../scripts/smlib/work_matcher.py) |
+| 1-indexed Bavli *amud* ref normalization | Normalized `Pesachim 111:7 -> 56a:7` cleanly | `Sefaria-Project`, `Sefaria-Export` | [`scripts/hebrew_ref_resolver.py`](../../scripts/hebrew_ref_resolver.py) |
+| Multi-maamar chapter splitting & occasion tagging | `96` chapters -> `159` standalone discourses (`0` consonant edits) | `Sefaria-Data` Chassidic/Drush schemas | [`scripts/maamar_splitter.py`](../../scripts/maamar_splitter.py) |
+| Proclitic-safe *rashei tevos* & Chassidic polysemy | `5,737` spans, `504` contextual overrides, `0` corrupt prefixes | `Sefaria/BeRTevot` & lexicon | [`scripts/rashei_tevos_resolver.py`](../../scripts/rashei_tevos_resolver.py), [`scripts/sefaria_nlp.py`](../../scripts/sefaria_nlp.py) |
+| Collective-attribution grounding & motif clustering | Grounded `בספרים` / `חכמי האמת` / `הזוה"ק במק"א` | `Sefaria/links`, Linker v3 | [`scripts/smlib/collective_motifs.py`](../../scripts/smlib/collective_motifs.py) |
+| Reference Obligation Ledger & 8D citation scorer | `0/141` (`0.00%`) decoy false-accepts; rare-word IDF escalation | `Sefaria-Project` Linker evaluation | [`scripts/smlib/obligation_ledger.py`](../../scripts/smlib/obligation_ledger.py), [`scripts/smlib/citation_scorer.py`](../../scripts/smlib/citation_scorer.py) |
+| `BEREL_3.0` *maqaf* calibration + `BERURIA` multi-subtoken PLL | `138` verified diplomatic `צ״ל` typos across `91` shards | `Sefaria/he_berel_gold`, `BEREL_3.0`, `BERURIA` | [`scripts/detect_typos.py`](../../scripts/detect_typos.py) |
+| Stream-debiased embeddings & `HardNeg@12` eval | `-20%` `HardNeg@12` across 10-stream 4-split benchmark | `Sefaria/Rabbinic-Embedding-Bench` | [`scripts/eval_parallel_recall.py`](../../scripts/eval_parallel_recall.py), [`scripts/semantic_embeddings.py`](../../scripts/semantic_embeddings.py) |
+| Rabbinic discourse-aware local `Patot` chunking | Parenthesis/quote-safe Pass-2 snapping at zero API cost | `Sefaria/Patot` | [`scripts/semantic_embeddings.py`](../../scripts/semantic_embeddings.py) |
+| Consonant-locked Rabbinic nikud & homograph rules | `100.00%` vocalizable coverage (`76,231/76,231` tokens) | Dicta/Sefaria vocalization pipelines | [`scripts/nikud_aligner.py`](../../scripts/nikud_aligner.py), [`scripts/repair_nikud_and_homographs.py`](../../scripts/repair_nikud_and_homographs.py) |

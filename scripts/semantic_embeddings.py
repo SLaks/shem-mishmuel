@@ -44,7 +44,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from smlib.blind import gate  # noqa: E402
 from smlib.citation_matcher import calibrated_dense_min_score  # noqa: E402
-from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, strip_diacritics  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, strip_diacritics, trim_word_boundary  # noqa: E402
 from smlib.io import (  # noqa: E402
     bump_sqlite_corpus_epoch,
     ensure_sefaria_indexes,
@@ -66,7 +66,7 @@ MODEL_PROFILES: dict[str, dict[str, Any]] = {
         "embed_dim": 2048,
         "max_seq_length": 320,
         "chunk_words": 320,
-        "chunk_stride": 320,
+        "chunk_stride": 240,
         "schema_version": "2",
         "use_e5_prefix": False,
         "citation_min_score": 0.28,
@@ -78,6 +78,20 @@ MODEL_PROFILES: dict[str, dict[str, Any]] = {
             "sources": "sources_of_ruling",
             "related": "related",
         },
+    },
+    "neodictabert-bilingual-embed": {
+        "model_name": "dicta-il/neodictabert-bilingual-embed",
+        "embed_dim": 768,
+        "max_seq_length": 1024,
+        "chunk_words": 280,
+        "chunk_stride": 90,
+        "schema_version": "2",
+        "use_e5_prefix": False,
+        "citation_min_score": 0.42,
+        "selfref_min_score": 0.52,
+        "topic_merge_min_score": 0.84,
+        "topic_related_min_score": 0.62,
+        "prompt_map": {},
     },
     "ein-mishpat-ai-0.6b": {
         "model_name": "ai-arie/ein-mishpat-ai-0.6b",
@@ -443,20 +457,101 @@ def clean_passage_text(
     return s[:max_chars]
 
 
-def split_sliding_word_chunks(text: str, window_words: int = 140, stride_words: int = 40) -> list[str]:
-    """Split normalized passage into overlapping 140-word windows (40-word stride)."""
+_DISCOURSE_TRANSITION_CUES: tuple[str, ...] = (
+    "והנה",
+    "ויש להבין",
+    "ואינו מובן",
+    "ונראה לפרש",
+    "ונראה לומר",
+    "ובזה יובן",
+    "עוד יש לדקדק",
+    "אמנם",
+    "מעתה",
+    "נמצא",
+)
+_BOLD_OPEN_RE = re.compile(r"^\s*<b>", re.I)
+
+
+def _compute_paren_depths(words: list[str]) -> list[int]:
+    """Track cumulative parenthesis depth *after* each word to avoid splitting inside locators."""
+    depths: list[int] = []
+    d = 0
+    for w in words:
+        d = max(0, d + w.count("(") - w.count(")"))
+        depths.append(d)
+    return depths
+
+
+def _starts_discourse_transition(words: list[str], idx: int) -> bool:
+    if idx < 0 or idx >= len(words):
+        return False
+    probe = " ".join(strip_diacritics(words[j]).strip(".,;:!?()[]\"״'׳") for j in range(idx, min(len(words), idx + 3)))
+    return any(probe == cue or probe.startswith(cue + " ") for cue in _DISCOURSE_TRANSITION_CUES)
+
+
+def split_sliding_word_chunks(
+    text: str,
+    window_words: int = 140,
+    stride_words: int = 40,
+    *,
+    respect_boundaries: bool = True,
+) -> list[str]:
+    """Split normalized passage into overlapping windows snapped to Rabbinic discourse/sentence boundaries (`Patot` Pass-2)."""
     words = text.split()
-    if len(words) <= window_words:
+    n = len(words)
+    if n <= window_words:
         return [text] if words else []
+
+    depths = _compute_paren_depths(words) if respect_boundaries else []
     chunks: list[str] = []
     step = max(1, stride_words)
-    for start in range(0, len(words), step):
-        win = words[start : start + window_words]
+    overlap = max(0, window_words - step)
+    start = 0
+    while start < n:
+        raw_end = min(n, start + window_words)
+        end_idx = raw_end
+        if respect_boundaries and raw_end < n:
+            min_end = min(raw_end, start + max(16, int(window_words * 0.60)))
+            tier1 = -1
+            tier2 = -1
+            for k in range(raw_end, min_end - 1, -1):
+                if depths[k - 1] > 0:
+                    continue
+                prev_w = words[k - 1]
+                if prev_w.endswith((".", ":", ";", "?", "!", "—")) or _starts_discourse_transition(words, k):
+                    tier1 = k
+                    break
+                if tier2 == -1 and prev_w.endswith(","):
+                    tier2 = k
+            if tier1 != -1:
+                end_idx = tier1
+            elif tier2 != -1:
+                end_idx = tier2
+
+        win = words[start:end_idx]
         if len(win) < 20 and chunks:
             break
         chunks.append(" ".join(win))
-        if start + window_words >= len(words):
+        if end_idx >= n:
             break
+
+        if step >= window_words:
+            next_start = end_idx
+        else:
+            next_start = max(start + 1, end_idx - overlap)
+            if respect_boundaries:
+                snap_hi = min(end_idx, next_start + 12)
+                for k in range(next_start, snap_hi):
+                    if (
+                        k > 0
+                        and depths[k - 1] == 0
+                        and (words[k - 1].endswith((".", ":", ";", "?", "!")) or _starts_discourse_transition(words, k))
+                    ):
+                        next_start = k
+                        break
+        if next_start <= start:
+            next_start = start + 1
+        start = next_start
     return chunks or [text]
 
 
@@ -516,14 +611,16 @@ def _group_section_bounded_passages(
     for nr in nxt_refs:
         if nr not in rows:
             break
-        nxt_c = clean_passage_text(rows[nr], max_chars=max_chars)
+        raw_nxt = str(rows[nr] or "")
+        if _BOLD_OPEN_RE.match(raw_nxt):
+            break
+        nxt_c = clean_passage_text(raw_nxt, max_chars=max_chars)
         if not nxt_c:
             continue
         if cur_len + 1 + len(nxt_c) > max_chars:
             rem = max_chars - cur_len - 1
             if rem >= 120:
-                sp = nxt_c.rfind(" ", 80, rem)
-                parts.append(nxt_c[: (sp if sp != -1 else rem)].strip())
+                parts.append(trim_word_boundary(nxt_c, rem))
             break
         parts.append(nxt_c)
         cur_len += 1 + len(nxt_c)
@@ -2001,8 +2098,8 @@ def citation_fast_chunks(clean_text: str) -> list[str]:
     if not words:
         return []
     if len(words) <= 1500:
-        return split_sliding_word_chunks(clean_text, window_words=150, stride_words=75)
-    return split_sliding_word_chunks(clean_text, window_words=180, stride_words=120)
+        return split_sliding_word_chunks(clean_text, window_words=150, stride_words=75, respect_boundaries=False)
+    return split_sliding_word_chunks(clean_text, window_words=180, stride_words=120, respect_boundaries=False)
 
 
 def slice_text_around_fast_chunk(raw_text: str, chunk_idx: int, *, max_chars: int = 1300) -> str:

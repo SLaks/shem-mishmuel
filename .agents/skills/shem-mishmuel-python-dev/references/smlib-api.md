@@ -47,11 +47,12 @@ Resilient HTTP client (`httpx.Client` connection pooling in production, auto-fal
 - Never write negative caches when `res.transient` is True (`res.ok` False and `not res.definitive_failure`).
 
 ## `smlib.sefaria_client`
-Cached Sefaria v1 text retrieval (`CACHE_SCHEMA_VERSION = 1`):
-- `TextPayload(he, he_ref, license, version_title, requested_ref, raw, ref="")` (`TextPayload.from_v1`, `.he_text`)
+Cached Sefaria v1/v3 text, name-canonicalizer, and Linker v3 retrieval (`CACHE_SCHEMA_VERSION = 1`):
+- `TextPayload(he, he_ref, license, version_title, requested_ref, raw, ref="")` (`TextPayload.from_v1`, `TextPayload.from_v3`, `.he_text`)
 - `TextResult(status, payload=None, error="", transient=False, from_cache=False, url="")`
+- `NameCompletion(title, he_title="", key="", type="", is_primary=False)` and `LinkedRefSpan(char_start, char_end, surface_he, refs, link_failed=False)`
 - `encode_sefaria_ref(ref)`, `sefaria_web_url(ref)`, `norm_book_family(text)`, `verify_title_match(requested_ref, returned_ref, returned_title="")`, `join_jagged_text(value)`, `default_cache_name(ref)`
-- `SefariaClient(cache_dir, *, base_url=SEFARIA_API, rate_limiter=None, http_get=None, offline=False, timeout=25.0, max_retries=3, negative_ttl_days=None, cache_name=default_cache_name, verify_titles=True, now=...)` with `.get_text_result(ref, *, use_cache=True)` and `.get_text(ref, *, use_cache=True)`.
+- `SefariaClient(cache_dir, *, base_url=SEFARIA_API, rate_limiter=None, http_get=None, http_post=None, api_version="v1", offline=False, timeout=25.0, max_retries=3, negative_ttl_days=None, cache_name=default_cache_name, verify_titles=True, now=...)` with `.get_text_result(ref, *, use_cache=True)`, `.get_text(ref, *, use_cache=True)`, `.resolve_name(name, *, limit=10, type_filter=None, use_cache=True)`, and `.find_refs(text, *, title="", lang="he", max_poll_s=15.0, poll_interval_s=0.5, sleep_fn=time.sleep, use_cache=True)`.
 
 ## `smlib.catalog`
 Single source of truth for corpus taxonomy and ordering:
@@ -189,7 +190,7 @@ Stop-the-Line red-flag clustering, thread-safe loop circuit breakers, and pause 
 ## `smlib.obligation_ledger`
 
 - `fold_construct_he(phrase)` / `strip_trailing_locator(phrase)`: normalize construct-chain definite articles (`תיקוני הזוהר` <-> `תיקוני זוהר`) and split trailing locators (`יערות דבש חלק ב` -> `יערות דבש`, `חלק ב`).
-- `extract_segment_obligations(seg, *, alias_lookup, non_source_aliases=None, store=None, sqlite_cur=None)` / `audit_maamar_obligations(doc, ...)`: harvests Two-Tier Reference Obligations across `rashei_tevos[].expanded_he`, raw aliases, syntactic markers, and `glosses_he`, with intra-maamar anaphora resolution and `AdaptiveLearningStore` thresholds.
+- `extract_segment_obligations(seg, *, alias_lookup, non_source_aliases=None, store=None, sqlite_cur=None, ner_spans=None)` / `audit_maamar_obligations(doc, ..., ner_spans_by_seg=None)`: harvests Two-Tier Reference Obligations across `rashei_tevos[].expanded_he`, raw aliases, syntactic markers, `glosses_he`, and Layer D `berel-linker-ner` spans, with intra-maamar anaphora resolution and `AdaptiveLearningStore` thresholds.
 - `resolve_locator_obligation(clause_raw, book_prefixes, sqlite_cur, *, locator_prefix_override="", low_overlap_locator_policy="blind_first", limit=3)`: scoped SQLite search inside explicit locators with D2 blind-first top-3 escalation.
 - `verify_obligations_discharged(docs, ...)` / `check_obligations_ratchet(summary, baseline_path)`: post-merge discharge verification and monotonically non-increasing corpus ratchet.
 

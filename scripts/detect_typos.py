@@ -665,7 +665,9 @@ class TypoDetectionConfig:
     neighbor_min_sm_count: int = 30
     neighbor_min_classical_count: int = 500
     min_word_len: int = 4
-    mlm_model_id: str = "dicta-il/dictabert"
+    mlm_model_id: str = "Sefaria/BERURIA"
+    mlm_max_length: int = 1024
+    mlm_max_subtokens: int = 4
     mlm_logodds_threshold: float = 3.5
     mlm_max_targets_per_seg: int = 40
     collocation_min_alt_bigram: int = 5
@@ -1985,6 +1987,29 @@ def _resolve_vocab_id(tokenizer: Any, token: str) -> int | None:
     return None
 
 
+def _encode_word_subtokens(
+    tokenizer: Any,
+    word: str,
+    *,
+    max_subtokens: int = 4,
+) -> list[int] | None:
+    """Resolve `word` into 1..max_subtokens vocab IDs, checking exact single-token lookup first."""
+    single_id = _resolve_vocab_id(tokenizer, word)
+    if single_id is not None:
+        return [single_id]
+    if hasattr(tokenizer, "encode"):
+        try:
+            ids = tokenizer.encode(word, add_special_tokens=False)
+        except TypeError:
+            ids = tokenizer.encode(word)
+        unk_id = getattr(tokenizer, "unk_token_id", None)
+        if isinstance(ids, list) and 1 <= len(ids) <= max_subtokens:
+            int_ids = [int(x) for x in ids if isinstance(x, int)]
+            if len(int_ids) == len(ids) and all(x >= 0 and (unk_id is None or x != unk_id) for x in int_ids):
+                return int_ids
+    return None
+
+
 def score_mlm_logodds_for_segment(
     tok_words: list[str],
     sm_counts: Counter[str] | dict[str, int],
@@ -1996,7 +2021,8 @@ def score_mlm_logodds_for_segment(
 ) -> list[dict[str, Any]]:
     """
     Strategy G: Compute Masked-LM log-odds (`log P(ocr_neighbor | ctx) - log P(orig | ctx)`)
-    for tokens with high-frequency 1-edit OCR-group substitutions. Lazy `import torch`.
+    for tokens with high-frequency 1-edit OCR-group substitutions (supporting both single-token
+    and equal-length multi-subtoken BPE/WordPiece words for `Sefaria/BERURIA`). Lazy `import torch`.
     """
     import torch
 
@@ -2007,6 +2033,8 @@ def score_mlm_logodds_for_segment(
     if mask_id is None:
         return []
 
+    max_sub = int(getattr(cfg, "mlm_max_subtokens", 4))
+    mlm_max_len = int(getattr(cfg, "mlm_max_length", cfg.max_length))
     hits: list[dict[str, Any]] = []
     evaluated = 0
     for idx, raw_tok in enumerate(tok_words):
@@ -2015,12 +2043,13 @@ def score_mlm_logodds_for_segment(
         _, core, _ = strip_outer_punct(raw_tok)
         if not PLAIN_HEB_RE.match(core) or len(core) < 3:
             continue
-        orig_id = _resolve_vocab_id(tokenizer, core)
-        if orig_id is None:
+        orig_sub_ids = _encode_word_subtokens(tokenizer, core, max_subtokens=max_sub)
+        if not orig_sub_ids:
             continue
+        sub_k = len(orig_sub_ids)
 
-        # Collect high-frequency 1-edit OCR-group substitution neighbors in model vocab
-        nbr_cands: list[tuple[str, int, int, int]] = []
+        # Collect high-frequency 1-edit OCR-group substitution neighbors with matching subtoken count
+        nbr_cands: list[tuple[str, list[int], int, int]] = []
         seen_n: set[str] = set()
         for pos, ch in enumerate(core):
             for alt_ch in OCR_CONFUSION_MAP.get(ch, ()):
@@ -2034,33 +2063,46 @@ def score_mlm_logodds_for_segment(
                 ncl = int(classical_counts.get(nw, 0))
                 if nsm < 10 and ncl < 200:
                     continue
-                nid = _resolve_vocab_id(tokenizer, nw)
-                if nid is not None:
-                    nbr_cands.append((nw, nid, nsm, ncl))
+                alt_sub_ids = _encode_word_subtokens(tokenizer, nw, max_subtokens=max_sub)
+                if alt_sub_ids is not None and len(alt_sub_ids) == sub_k:
+                    nbr_cands.append((nw, alt_sub_ids, nsm, ncl))
         if not nbr_cands:
             continue
 
         evaluated += 1
         win_lo = max(0, idx - 45)
         win_hi = min(len(tok_words), idx + 46)
-        ctx_words = [mask_tok if j == idx else strip_diacritics(tok_words[j]) for j in range(win_lo, win_hi)]
-        enc = tokenizer(" ".join(ctx_words), truncation=True, max_length=cfg.max_length, return_tensors="pt")
+        ctx_words: list[str] = []
+        for j in range(win_lo, win_hi):
+            if j == idx:
+                ctx_words.extend([mask_tok] * sub_k)
+            else:
+                cleaned_ctx = strip_diacritics(tok_words[j])
+                if cleaned_ctx != mask_tok:
+                    ctx_words.append(cleaned_ctx)
+        enc = tokenizer(" ".join(ctx_words), truncation=True, max_length=mlm_max_len, return_tensors="pt")
         in_ids = enc["input_ids"][0]
         seq_list = in_ids.tolist() if hasattr(in_ids, "tolist") else list(in_ids)
-        try:
-            mask_pos = seq_list.index(mask_id)
-        except ValueError:
+        mask_positions = [p for p, tid in enumerate(seq_list) if tid == mask_id]
+        if len(mask_positions) != sub_k:
             continue
 
         model_inputs = {k: v for k, v in enc.items() if k != "offset_mapping"}
         with torch.no_grad():
             logits = model(**model_inputs).logits
-            log_probs = torch.log_softmax(logits, dim=-1)[0, mask_pos].tolist()
+            log_probs_raw = torch.log_softmax(logits, dim=-1)
+            mask_log_probs: list[list[float]] = []
+            for mp in mask_positions:
+                try:
+                    lp = log_probs_raw[0, mp]
+                except TypeError:
+                    lp = log_probs_raw[0][mp]
+                mask_log_probs.append(lp.tolist() if hasattr(lp, "tolist") else list(lp))
 
-        orig_lp = float(log_probs[orig_id])
+        orig_lp = sum(float(mask_log_probs[k][orig_sub_ids[k]]) for k in range(sub_k))
         best_hit: dict[str, Any] | None = None
-        for nw, nid, nsm, ncl in nbr_cands:
-            alt_lp = float(log_probs[nid])
+        for nw, alt_sub_ids, nsm, ncl in nbr_cands:
+            alt_lp = sum(float(mask_log_probs[k][alt_sub_ids[k]]) for k in range(sub_k))
             log_odds = alt_lp - orig_lp
             if log_odds >= cfg.mlm_logodds_threshold:
                 if best_hit is None or log_odds > best_hit["log_odds"]:
@@ -2077,6 +2119,17 @@ def score_mlm_logodds_for_segment(
         if best_hit is not None:
             hits.append(best_hit)
     return hits
+
+
+def download_mlm_model(model_id: str = DEFAULT_CONFIG.mlm_model_id) -> int:
+    """Download `Sefaria/BERURIA` (or overridden Masked-LM) into the local HuggingFace cache."""
+    from transformers import AutoModelForMaskedLM, AutoTokenizer
+
+    print(f"Downloading Masked-LM {model_id}...", flush=True)
+    tok = AutoTokenizer.from_pretrained(model_id, use_fast=True)
+    AutoModelForMaskedLM.from_pretrained(model_id)
+    print(f"Cached Masked-LM {model_id} cleanly (fast={getattr(tok, 'is_fast', False)}).", flush=True)
+    return 0
 
 
 def _run_mlm_on_shards(
@@ -3887,8 +3940,9 @@ def main() -> int:
         "--use-mlm", action="store_true", help="Enable opt-in Masked-LM log-odds OCR swap detection during --scan"
     )
     ap.add_argument(
-        "--mlm-model", default=None, help="Override Masked-LM HuggingFace model ID (default: dicta-il/dictabert)"
+        "--mlm-model", default=None, help="Override Masked-LM HuggingFace model ID (default: Sefaria/BERURIA)"
     )
+    ap.add_argument("--download-mlm", action="store_true", help="Download Masked-LM weights (default: Sefaria/BERURIA)")
     ap.add_argument(
         "--ignore-learning",
         action="store_true",
@@ -3903,6 +3957,8 @@ def main() -> int:
 
     if args.download_model:
         return download_berel_model()
+    if args.download_mlm:
+        return download_mlm_model(args.mlm_model or DEFAULT_CONFIG.mlm_model_id)
 
     if args.fetch_sefaria_live or args.scan or args.prepare_blind or args.apply:
         if args.run_dir is None:

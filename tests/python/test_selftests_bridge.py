@@ -25,6 +25,7 @@ class TestStandaloneSelfTests(unittest.TestCase):
             ["scripts/collect_blind_verdicts.py", "--self-test"],
             ["scripts/citation_highlighter.py", "--self-test"],
             ["scripts/optimize_sqlite.py", "--self-test"],
+            ["scripts/sefaria_nlp.py", "--self-test"],
         ]
         for args in cases:
             with self.subTest(script=args[0]):

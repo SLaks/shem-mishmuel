@@ -203,7 +203,7 @@ def collect_run_inventory(run_dir: Path) -> dict[str, Any]:
     return _scan_units_into_inventory(units)
 
 
-def run_audit(run_dir: Path | None = None) -> int:
+def run_audit(run_dir: Path | None = None, *, use_bertevot: bool = False, ranker: Any = None) -> int:
     inv = collect_run_inventory(run_dir) if run_dir is not None else collect_corpus_inventory()
     poly_by_tok = Counter(it["norm_abbr"] for it in inv["poly_items"])
     unk_by_tok = Counter(u[0] for u in inv["unknown_g2"])
@@ -224,12 +224,31 @@ def run_audit(run_dir: Path | None = None) -> int:
             print(f"  {v:3d}  {k}")
 
     if inv["unknown_g2"]:
+        if use_bertevot and ranker is None:
+            import sefaria_nlp
+
+            ranker = sefaria_nlp.BeRTevotRanker()
         print("\nUNACCOUNTED G2 SAMPLES:")
         seen_u = set()
         for ntok, mid, sidx, _start, ctx in inv["unknown_g2"]:
             if ntok not in seen_u:
                 seen_u.add(ntok)
                 print(f"  {ntok} ({unk_by_tok[ntok]}x) [{mid}:{sidx}]: {ctx}")
+                if ranker is not None:
+                    try:
+                        l_br = ctx.find("[[")
+                        r_br = ctx.find("]]", l_br + 2) if l_br != -1 else -1
+                        if l_br != -1 and r_br != -1:
+                            clean_ctx = ctx[:l_br] + ctx[l_br + 2 : r_br] + ctx[r_br + 2 :]
+                            t_cs, t_ce = l_br, r_br - 2
+                        else:
+                            clean_ctx = ctx
+                            t_cs, t_ce = 0, len(clean_ctx)
+                        sugg = ranker.suggest_unknown_acronym(ntok, clean_ctx, t_cs, t_ce, top_k=3)
+                        if sugg:
+                            print("    BeRTevot suggestions:", ", ".join(f"{s} ({sc:.3f})" for s, sc in sugg))
+                    except Exception as exc:
+                        print(f"    BeRTevot lookup skipped: {exc}")
         return 1
 
     if inv["corrupt_hits"]:
@@ -254,7 +273,30 @@ def _load_existing_contextual_overrides() -> dict[str, str]:
         return {}
 
 
-def run_prepare_batches(*, rebuild_all: bool = False) -> int:
+def _enrich_item_with_bertevot(
+    lean_item: dict[str, Any],
+    raw_seg: str,
+    char_start: int,
+    char_end: int,
+    ranker: Any,
+) -> dict[str, Any]:
+    opts = list(lean_item.get("allowed_options") or [])
+    if len(opts) < 2 or ranker is None:
+        return lean_item
+    ranked = ranker.rank_options(raw_seg, char_start, char_end, opts)
+    if len(ranked) >= 2:
+        lean_item = dict(lean_item)
+        lean_item["bertevot_top"] = ranked[0][0]
+        lean_item["bertevot_margin"] = round(float(ranked[0][1]) - float(ranked[1][1]), 4)
+    return lean_item
+
+
+def run_prepare_batches(
+    *,
+    rebuild_all: bool = False,
+    use_bertevot: bool = False,
+    ranker: Any = None,
+) -> int:
     inv = collect_corpus_inventory()
     if inv["unknown_g2"] or inv["corrupt_hits"]:
         print("ERROR: Cannot prepare batches while unknown_g2 or corrupt_hits remain. Run --audit.")
@@ -287,6 +329,20 @@ def run_prepare_batches(*, rebuild_all: bool = False) -> int:
         print("Prepared 0 batches (all polysemous items already covered by contextual overrides).", flush=True)
         return 0
 
+    if use_bertevot and ranker is None:
+        import sefaria_nlp
+
+        ranker = sefaria_nlp.BeRTevotRanker()
+
+    raw_by_seg: dict[tuple[str, int], str] = {}
+    if ranker is not None:
+        needed_mids = {it["maamar_id"] for it in items}
+        for sp in sorted(SHARDS_DIR.rglob("*.json")):
+            doc = json.loads(sp.read_text(encoding="utf-8"))
+            if doc.get("maamar_id") in needed_mids:
+                for seg in doc.get("segments") or []:
+                    raw_by_seg[(doc["maamar_id"], int(seg["seg_index"]))] = str(seg.get("source_raw") or "")
+
     # Persist full item metadata locally; ship lean prompt items to subagents (<= 36 KB per batch)
     meta_by_id: dict[str, dict[str, Any]] = {}
     lean_items: list[dict[str, Any]] = []
@@ -299,15 +355,17 @@ def run_prepare_batches(*, rebuild_all: bool = False) -> int:
             "char_end": it["char_end"],
             "abbr": it["abbr"],
         }
-        lean_items.append(
-            {
-                "item_id": it["item_id"],
-                "abbr": it["abbr"],
-                "allowed_options": it["allowed_options"],
-                "raw_context": it["raw_context"],
-                "context_hint": it["context_hint"],
-            }
-        )
+        lean_it: dict[str, Any] = {
+            "item_id": it["item_id"],
+            "abbr": it["abbr"],
+            "allowed_options": it["allowed_options"],
+            "raw_context": it["raw_context"],
+            "context_hint": it["context_hint"],
+        }
+        if ranker is not None:
+            seg_raw = raw_by_seg.get((it["maamar_id"], int(it["seg_index"])), it["raw_context"])
+            lean_it = _enrich_item_with_bertevot(lean_it, seg_raw, it["char_start"], it["char_end"], ranker)
+        lean_items.append(lean_it)
 
     atomic_write_json(BATCHES_DIR / "rtbatch_meta.json", {"count": len(meta_by_id), "items": meta_by_id})
 
@@ -448,6 +506,56 @@ def run_apply() -> int:
     return 0
 
 
+def run_eval_bertevot(*, ranker: Any = None, shards_dir: Path = SHARDS_DIR) -> int:
+    """Benchmark `Sefaria/BeRTevot` top-1 accuracy against persisted contextual overrides."""
+    overrides = _load_existing_contextual_overrides()
+    if not overrides:
+        print("No contextual overrides found to benchmark against.")
+        return 1
+    if ranker is None:
+        import sefaria_nlp
+
+        ranker = sefaria_nlp.BeRTevotRanker()
+
+    docs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(shards_dir.rglob("*.json"))]
+    inv = _scan_units_into_inventory(docs)
+    raw_by_seg: dict[tuple[str, int], str] = {}
+    for doc in docs:
+        for seg in doc.get("segments") or []:
+            raw_by_seg[(doc["maamar_id"], int(seg["seg_index"]))] = str(seg.get("source_raw") or "")
+
+    total = 0
+    correct = 0
+    high_margin_total = 0
+    high_margin_correct = 0
+    for it in inv["poly_items"]:
+        ov_key = f"{it['maamar_id']}:{it['seg_index']}:{it['char_start']}:{it['abbr']}"
+        gold = overrides.get(ov_key)
+        if not gold or gold not in it["allowed_options"]:
+            continue
+        seg_raw = raw_by_seg.get((it["maamar_id"], int(it["seg_index"])), "")
+        if not seg_raw:
+            continue
+        ranked = ranker.rank_options(seg_raw, it["char_start"], it["char_end"], it["allowed_options"])
+        if not ranked:
+            continue
+        total += 1
+        pred = ranked[0][0]
+        margin = (ranked[0][1] - ranked[1][1]) if len(ranked) >= 2 else 1.0
+        if pred == gold:
+            correct += 1
+        if margin >= ranker.cfg.min_confidence_margin:
+            high_margin_total += 1
+            if pred == gold:
+                high_margin_correct += 1
+
+    acc = (correct / total * 100.0) if total else 0.0
+    hm_acc = (high_margin_correct / high_margin_total * 100.0) if high_margin_total else 0.0
+    print(f"BeRTevot gold benchmark: {correct}/{total} ({acc:.1f}%) top-1")
+    print(f"BeRTevot high-margin:    {high_margin_correct}/{high_margin_total} ({hm_acc:.1f}%)")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Corpus-wide Rashei Tevos audit, batch prep, and application.")
     ap.add_argument("--audit", action="store_true")
@@ -457,12 +565,28 @@ def main() -> int:
         "--rebuild-all", action="store_true", help="Ignore existing contextual overrides when preparing batches"
     )
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument(
+        "--use-bertevot", action="store_true", help="Use Sefaria/BeRTevot for unknown suggestions and batch priors"
+    )
+    ap.add_argument("--download-bertevot", action="store_true", help="Download Sefaria/BeRTevot into local HF cache")
+    ap.add_argument(
+        "--eval-bertevot", action="store_true", help="Evaluate Sefaria/BeRTevot against contextual overrides"
+    )
     args = ap.parse_args()
 
+    if args.download_bertevot:
+        import sefaria_nlp
+
+        return sefaria_nlp.download_sefaria_hf_model(sefaria_nlp.BERTEVOT_MODEL_ID, kind="bertevot")
+    if args.eval_bertevot:
+        return run_eval_bertevot()
     if args.audit:
-        return run_audit(run_dir=Path(args.run_dir) if args.run_dir else None)
+        return run_audit(
+            run_dir=Path(args.run_dir) if args.run_dir else None,
+            use_bertevot=bool(args.use_bertevot),
+        )
     if args.prepare_batches:
-        return run_prepare_batches(rebuild_all=bool(args.rebuild_all))
+        return run_prepare_batches(rebuild_all=bool(args.rebuild_all), use_bertevot=bool(args.use_bertevot))
     if args.apply:
         return run_apply()
     ap.print_help()

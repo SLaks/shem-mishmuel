@@ -205,7 +205,28 @@ def classify_cue_at(tokens: list[dict[str, Any]], idx: int) -> str | None:
     return None
 
 
-def partition_citation_zones(source_raw: str, tokens: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
+def _classify_ner_span_kind(span: dict[str, Any]) -> str | None:
+    """Map a high-confidence `berel-linker-ner` `Cit` span into a `ALL_CUE_SETS` zone kind."""
+    if str(span.get("label") or "") != "Cit" or float(span.get("score") or 0.0) < 0.75:
+        return None
+    probe = f"{span.get('work_he') or ''} {span.get('surface_he') or ''}".strip()
+    if not probe:
+        return None
+    for tok_raw in probe.split():
+        qtok = _norm_cue_with_quotes(tok_raw)
+        bare = qtok.strip("'\"")
+        for kind, cset in ALL_CUE_SETS:
+            if qtok in cset or bare in cset or hn.strip_proclitic_prefix(qtok, cset, allow_leading_he_drop=True):
+                return kind
+    return None
+
+
+def partition_citation_zones(
+    source_raw: str,
+    tokens: list[dict[str, Any]] | None = None,
+    *,
+    ner_spans: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
     """
     Partition a segment into non-overlapping citation zones bounded by explicit source
     introducers and discourse commentary transitions.
@@ -217,6 +238,19 @@ def partition_citation_zones(source_raw: str, tokens: list[dict[str, Any]] | Non
 
     n = len(tokens)
     boundaries: list[tuple[int, str, str]] = [(0, "opening", "")]
+
+    ner_by_tok: dict[int, str] = {}
+    if ner_spans:
+        for nsp in ner_spans:
+            n_kind = _classify_ner_span_kind(nsp)
+            if not n_kind:
+                continue
+            ncs = int(nsp.get("char_start") or 0)
+            nce = int(nsp.get("char_end") or 0)
+            for ti, tok in enumerate(tokens):
+                if not (tok["ce"] <= ncs or tok["cs"] >= nce):
+                    ner_by_tok.setdefault(ti, n_kind)
+                    break
 
     for i in range(n):
         prev_raw = tokens[i - 1]["raw"] if i > 0 else ""
@@ -230,7 +264,7 @@ def partition_citation_zones(source_raw: str, tokens: list[dict[str, Any]] | Non
                     boundaries.append((i, "discourse", win_str))
                 continue
 
-        ckind = classify_cue_at(tokens, i)
+        ckind = classify_cue_at(tokens, i) or ner_by_tok.get(i)
         if ckind is None:
             continue
 

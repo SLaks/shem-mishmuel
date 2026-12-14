@@ -65,8 +65,8 @@ _LOCATOR_TAIL_RE = re.compile(
     r"\s+(?:"
     r"חלק\s+[א-ת\"'׳]{1,4}|"
     r"ח[\"״][א-ת]|"
-    r"פרשת\s+[\u05D0-\u05EA\"'׳]{2,14}|"
-    r"פ[\"׳']\s*[\u05D0-\u05EA\"'׳]{2,14}|"
+    r"פרשת\s+[\u05D0-\u05EA\"״'׳]{2,14}|"
+    r"פ[\"״׳']\s*[\u05D0-\u05EA\"״'׳]{1,14}|"
     r"דרוש\s+[א-ת\"'׳]{1,4}|"
     r"סי(?:מן|\")?\s*[א-ת\"'׳]{1,6}|"
     r"דף\s+[א-ת\"'׳]{1,5}|"
@@ -205,6 +205,7 @@ def extract_segment_obligations(
     non_source_aliases: set[str] | None = None,
     store: AdaptiveLearningStore | None = None,
     sqlite_cur: sqlite3.Cursor | None = None,
+    ner_spans: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Harvest Tier 1 and Tier 2 reference obligations from one segment."""
     raw = str(seg.get("source_raw") or "")
@@ -392,6 +393,113 @@ def extract_segment_obligations(
             }
         )
 
+    # 4. Layer D: Sefaria/berel-linker-ner + he_subref_ner spans (`Cit` / `Per`)
+    eff_ner = ner_spans if ner_spans is not None else list(seg.get("_linker_ner_spans") or [])
+    existing_ranges = [(int(o["char_start"]), int(o["char_end"])) for o in obligations]
+    for nsp in eff_ner:
+        if not isinstance(nsp, dict):
+            continue
+        cs = int(nsp.get("char_start") or 0)
+        ce = int(nsp.get("char_end") or 0)
+        if ce <= cs or cs < 0 or ce > len(raw):
+            continue
+        lbl = str(nsp.get("label") or "").strip()
+        sc = float(nsp.get("score") or 0.0)
+        if lbl not in ("Cit", "Per"):
+            continue
+        surf = _norm_tok(str(nsp.get("surface_he") or raw[cs:ce]))
+        if not surf or surf in non_src or surf in non_citational:
+            continue
+        if re.match(r'^תר[עפ]["״]?[א-ת]?$', surf):
+            continue
+        if any(max(cs, ecs) < min(ce, ece) for ecs, ece in existing_ranges):
+            continue
+
+        work_he = _norm_tok(str(nsp.get("work_he") or ""))
+        loc_he = _norm_tok(str(nsp.get("locator_he") or ""))
+        auth_hit = (match_authority_with_folding(work_he, alias_lookup) if work_he else None) or (
+            match_authority_with_folding(surf, alias_lookup)
+        )
+        has_frame, post_loc = _has_bibliographic_frame(raw, cs, ce)
+        eff_loc = loc_he or post_loc
+
+        if auth_hit is not None:
+            ent, loc_from_match = auth_hit
+            eff_loc = eff_loc or loc_from_match
+            aid = str(ent["authority_id"])
+            key = (cs // 6, ce // 6, aid)
+            if key in seen_spans:
+                continue
+            seen_spans.add(key)
+            existing_ranges.append((cs, ce))
+            tier = "tier1" if (has_frame or eff_loc) else "tier2"
+            obligations.append(
+                {
+                    "seg_index": si,
+                    "char_start": cs,
+                    "char_end": ce,
+                    "surface_he": raw[cs:ce],
+                    "expanded_he": work_he or str(ent.get("authority_id") or ""),
+                    "channel": f"linker_ner_{lbl.lower()}",
+                    "tier": tier,
+                    "authority_id": aid,
+                    "category": str(ent.get("category") or ""),
+                    "sefaria_book_prefixes": list(ent.get("sefaria_book_prefixes") or []),
+                    "locator_he": eff_loc,
+                    "is_anaphoric": False,
+                }
+            )
+            continue
+
+        if lbl == "Cit" and sc >= 0.75:
+            stem_key = _norm_tok(work_he or surf)
+            aid = f"ner_cit:{stem_key}"
+            key = (cs // 6, ce // 6, aid)
+            if key in seen_spans:
+                continue
+            seen_spans.add(key)
+            existing_ranges.append((cs, ce))
+            tier = "tier1" if (eff_loc and sc >= 0.85) else "tier2"
+            obligations.append(
+                {
+                    "seg_index": si,
+                    "char_start": cs,
+                    "char_end": ce,
+                    "surface_he": raw[cs:ce],
+                    "expanded_he": work_he,
+                    "channel": "linker_ner_cit",
+                    "tier": tier,
+                    "authority_id": aid,
+                    "category": "",
+                    "sefaria_book_prefixes": [],
+                    "locator_he": eff_loc,
+                    "is_anaphoric": False,
+                }
+            )
+        elif lbl == "Per" and sc >= 0.80 and (has_frame or eff_loc):
+            aid = f"ner_per:{surf}"
+            key = (cs // 6, ce // 6, aid)
+            if key in seen_spans:
+                continue
+            seen_spans.add(key)
+            existing_ranges.append((cs, ce))
+            obligations.append(
+                {
+                    "seg_index": si,
+                    "char_start": cs,
+                    "char_end": ce,
+                    "surface_he": raw[cs:ce],
+                    "expanded_he": surf,
+                    "channel": "linker_ner_per",
+                    "tier": "tier2",
+                    "authority_id": aid,
+                    "category": "",
+                    "sefaria_book_prefixes": [],
+                    "locator_he": eff_loc,
+                    "is_anaphoric": False,
+                }
+            )
+
     obligations.sort(key=lambda o: (o["char_start"], o["char_end"]))
     return obligations
 
@@ -447,6 +555,7 @@ def audit_maamar_obligations(
     store: AdaptiveLearningStore | None = None,
     sqlite_cur: sqlite3.Cursor | None = None,
     unresolved_ids: set[str] | None = None,
+    ner_spans_by_seg: dict[int, list[dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
     """Extract and evaluate all segment obligations across a maamar with intra-maamar anaphora."""
     if alias_lookup is None:
@@ -478,6 +587,7 @@ def audit_maamar_obligations(
             non_source_aliases=non_source_aliases,
             store=store,
             sqlite_cur=sqlite_cur,
+            ner_spans=(ner_spans_by_seg.get(si) if ner_spans_by_seg is not None else None),
         )
         for ob in seg_obs:
             aid = str(ob.get("authority_id") or "")

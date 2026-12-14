@@ -26,7 +26,7 @@ import ast
 import json
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTEXTUAL_OVERRIDES_PATH = ROOT / "local_db" / "rashei_tevos_contextual_overrides.json"
@@ -1442,6 +1442,7 @@ def extract_rashei_tevos(
     maamar_id: str | None = None,
     seg_index: int | None = None,
     contextual_overrides: dict[str, str] | None = None,
+    poly_ranker: Callable[[str, str, int, int, list[str]], str | None] | None = None,
 ) -> list[dict[str, Any]]:
     """Extract sorted, non-overlapping Rashei Tevos + genuine Geresh expansions with exact character offsets."""
     if contextual_overrides is None:
@@ -1467,7 +1468,13 @@ def extract_rashei_tevos(
         if det_exp:
             candidates.append((start, end, token, det_exp))
         elif poly_opts:
-            candidates.append((start, end, token, _heuristic_fallback_polysemous(norm_tok, raw, start, end, poly_opts)))
+            ranked_choice = poly_ranker(norm_tok, raw, start, end, poly_opts) if poly_ranker is not None else None
+            chosen = (
+                ranked_choice
+                if ranked_choice in poly_opts
+                else _heuristic_fallback_polysemous(norm_tok, raw, start, end, poly_opts)
+            )
+            candidates.append((start, end, token, chosen))
 
     for m in GERESH_RE.finditer(raw):
         start, end = m.start(), m.end()
@@ -1483,7 +1490,13 @@ def extract_rashei_tevos(
         if det_exp:
             candidates.append((start, end, token, det_exp))
         elif poly_opts:
-            candidates.append((start, end, token, _heuristic_fallback_polysemous(norm_tok, raw, start, end, poly_opts)))
+            ranked_choice = poly_ranker(norm_tok, raw, start, end, poly_opts) if poly_ranker is not None else None
+            chosen = (
+                ranked_choice
+                if ranked_choice in poly_opts
+                else _heuristic_fallback_polysemous(norm_tok, raw, start, end, poly_opts)
+            )
+            candidates.append((start, end, token, chosen))
 
     candidates.sort(key=lambda x: (x[0], -(x[1] - x[0])))
     out: list[dict[str, Any]] = []

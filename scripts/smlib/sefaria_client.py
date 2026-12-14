@@ -25,6 +25,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import time
 import urllib.parse
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -32,14 +33,16 @@ from pathlib import Path
 from typing import Any, Callable
 
 from smlib.hebrew_text import clean_html
-from smlib.io import atomic_write_json
-from smlib.net import HostRateLimiter, HttpResult, http_get_json
+from smlib.io import atomic_write_json, hashed_slug
+from smlib.net import HostRateLimiter, HttpResult, http_get_json, http_post_json
 
 __all__ = [
     "SEFARIA_API",
     "CACHE_SCHEMA_VERSION",
     "TextPayload",
     "TextResult",
+    "NameCompletion",
+    "LinkedRefSpan",
     "encode_sefaria_ref",
     "sefaria_web_url",
     "norm_book_family",
@@ -82,6 +85,62 @@ class TextPayload:
             ref=str(data.get("ref") or ""),
             index_title=str(data.get("indexTitle") or data.get("book") or ""),
         )
+
+    @classmethod
+    def from_v3(cls, requested_ref: str, data: dict[str, Any]) -> TextPayload:
+        """Construct a `TextPayload` from a `/api/v3/texts/{ref}` response dict."""
+        raw_versions = data.get("versions")
+        versions: list[Any] = raw_versions if isinstance(raw_versions, list) else []
+        chosen: dict[str, Any] = {}
+        for ver in versions:
+            if not isinstance(ver, dict):
+                continue
+            lang = str(ver.get("language") or ver.get("actualLanguage") or "").lower()
+            direction = str(ver.get("direction") or "").lower()
+            if (lang == "he" or direction == "rtl") and join_jagged_text(ver.get("text")):
+                chosen = ver
+                break
+        if not chosen and versions and isinstance(versions[0], dict):
+            v0 = versions[0]
+            v0_lang = str(v0.get("language") or v0.get("actualLanguage") or "").lower()
+            v0_dir = str(v0.get("direction") or "").lower()
+            if v0_lang in ("", "he", "arc") and v0_dir != "ltr":
+                chosen = v0
+        he_val = chosen.get("text") if chosen else data.get("he")
+        return cls(
+            he=he_val,
+            he_ref=clean_html(data.get("heRef") or ""),
+            license=str(chosen.get("license") or data.get("license") or data.get("heLicense") or ""),
+            version_title=str(
+                chosen.get("versionTitle") or data.get("heVersionTitle") or data.get("versionTitle") or ""
+            ),
+            requested_ref=requested_ref,
+            raw=data,
+            ref=str(data.get("ref") or ""),
+            index_title=str(data.get("indexTitle") or data.get("book") or ""),
+        )
+
+
+@dataclass(frozen=True)
+class NameCompletion:
+    """One canonical entry returned by Sefaria `/api/name/{name}`."""
+
+    title: str
+    he_title: str = ""
+    key: str = ""
+    type: str = ""
+    is_primary: bool = False
+
+
+@dataclass(frozen=True)
+class LinkedRefSpan:
+    """One citation span returned by Sefaria Linker v3 `POST /api/find-refs`."""
+
+    char_start: int
+    char_end: int
+    surface_he: str
+    refs: tuple[str, ...]
+    link_failed: bool = False
 
 
 @dataclass
@@ -348,7 +407,11 @@ def _parse_ts(s: Any) -> datetime | None:
 
 
 class SefariaClient:
-    """Cached Sefaria v1 texts client. Thread-safe as long as the injected rate limiter is."""
+    """Cached Sefaria texts, name-canonicalizer, and Linker v3 client.
+
+    Defaults to `api_version="v1"` for byte-identical compatibility with existing
+    callers and local caches; opt in to `api_version="v3"` for `/api/v3/texts/`.
+    """
 
     def __init__(
         self,
@@ -357,6 +420,8 @@ class SefariaClient:
         base_url: str = SEFARIA_API,
         rate_limiter: HostRateLimiter | None = None,
         http_get: Callable[[str], HttpResult] | None = None,
+        http_post: Callable[..., HttpResult] | None = None,
+        api_version: str = "v1",
         offline: bool = False,
         timeout: float = 25.0,
         max_retries: int = 3,
@@ -365,10 +430,14 @@ class SefariaClient:
         verify_titles: bool = True,
         now: Callable[[], datetime] = _utc_now,
     ) -> None:
+        if api_version not in ("v1", "v3"):
+            raise ValueError(f"Unsupported Sefaria API version: {api_version!r}")
         self.cache_dir = Path(cache_dir) if cache_dir is not None else None
         self.base_url = base_url.rstrip("/")
         self.rate_limiter = rate_limiter if rate_limiter is not None else HostRateLimiter(rate_per_sec=3.0, burst=6)
         self._http_get = http_get
+        self._http_post = http_post
+        self.api_version = api_version
         self.offline = offline
         self.timeout = timeout
         self.max_retries = max_retries
@@ -379,12 +448,23 @@ class SefariaClient:
 
     # ---------------- URLs & cache paths ----------------
     def text_url(self, ref: str) -> str:
-        return f"{self.base_url}/texts/{encode_sefaria_ref(ref)}?commentary=0&context=0&pad=0"
+        enc = encode_sefaria_ref(ref)
+        if self.api_version == "v3":
+            return f"{self.base_url}/v3/texts/{enc}?version=hebrew&return_format=text_only"
+        return f"{self.base_url}/texts/{enc}?commentary=0&context=0&pad=0"
 
     def cache_path(self, ref: str) -> Path | None:
         if self.cache_dir is None:
             return None
-        return self.cache_dir / f"{self.cache_name(ref)}.json"
+        stem = self.cache_name(ref)
+        if self.api_version == "v3":
+            stem = f"v3_{stem}"
+        return self.cache_dir / f"{stem}.json"
+
+    def _aux_cache_path(self, prefix: str, key: str) -> Path | None:
+        if self.cache_dir is None:
+            return None
+        return self.cache_dir / f"{prefix}_{hashed_slug(key, max_len=70)}.json"
 
     # ---------------- envelope helpers ----------------
     def make_envelope(self, ref: str, status: int, data: Any, *, complete: bool, reason: str = "") -> dict[str, Any]:
@@ -455,15 +535,33 @@ class SefariaClient:
             return self._http_get(url)
         return http_get_json(url, timeout=self.timeout, max_retries=self.max_retries, rate_limiter=self.rate_limiter)
 
+    def _post(self, url: str, payload: dict[str, Any], *, allow_statuses: tuple[int, ...] = (202,)) -> HttpResult:
+        if self._http_post is not None:
+            return self._http_post(url, payload)
+        return http_post_json(
+            url,
+            payload,
+            timeout=self.timeout,
+            max_retries=self.max_retries,
+            allow_statuses=allow_statuses,
+            rate_limiter=self.rate_limiter,
+        )
+
+    def _build_payload(self, ref: str, data: dict[str, Any]) -> TextPayload:
+        if self.api_version == "v3" or isinstance(data.get("versions"), list):
+            return TextPayload.from_v3(ref, data)
+        return TextPayload.from_v1(ref, data)
+
     def _validate_payload(self, ref: str, data: dict[str, Any]) -> str:
         """Return "" if `data` is a usable, complete, matching payload; else a negative reason."""
         if data.get("error"):
             return f"sefaria_error: {str(data.get('error'))[:160]}"
-        if not join_jagged_text(data.get("he")):
+        payload = self._build_payload(ref, data)
+        if not payload.he_text:
             return "empty_he"
         if self.verify_titles:
-            returned_title = str(data.get("indexTitle") or data.get("book") or "")
-            returned_ref = str(data.get("ref") or "")
+            returned_title = payload.index_title
+            returned_ref = payload.ref
             if not verify_title_match(ref, returned_ref, returned_title):
                 return f"title_mismatch: got {returned_title or returned_ref!r}"
         return ""
@@ -478,7 +576,7 @@ class SefariaClient:
             if kind == "positive" and data is not None:
                 reason = self._validate_payload(ref, data)
                 if not reason:
-                    return TextResult(TextPayload.from_v1(ref, data), 200, True)
+                    return TextResult(self._build_payload(ref, data), 200, True)
                 # Legacy positive cache that fails today's guard: treat as negative, do not refetch.
                 return TextResult(None, 200, True, reason)
             if kind == "negative" and env is not None and not self._negative_expired(env):
@@ -506,8 +604,161 @@ class SefariaClient:
             self._write_cache(ref, self.make_envelope(ref, res.status, None, complete=False, reason=reason))
             return TextResult(None, res.status, False, reason)
         self._write_cache(ref, self.make_envelope(ref, res.status, res.data, complete=True))
-        return TextResult(TextPayload.from_v1(ref, res.data), res.status, False)
+        return TextResult(self._build_payload(ref, res.data), res.status, False)
 
     def get_text(self, ref: str, *, use_cache: bool = True) -> TextPayload | None:
         """Return a verified `TextPayload`, or None (not found / mismatch / transient / offline miss)."""
         return self.get_text_result(ref, use_cache=use_cache).payload
+
+    def resolve_name(
+        self,
+        name: str,
+        *,
+        limit: int = 10,
+        type_filter: str | None = None,
+        use_cache: bool = True,
+    ) -> list[NameCompletion]:
+        """Resolve a Hebrew or English work/ref alias via `/api/name/{name}`."""
+        q = (name or "").strip()
+        if not q:
+            return []
+        cache_key = f"{q}|{int(limit)}|{type_filter or ''}"
+        cpath = self._aux_cache_path("name", cache_key)
+        data: dict[str, Any] | None = None
+        if use_cache and cpath is not None and cpath.exists():
+            try:
+                env = json.loads(cpath.read_text(encoding="utf-8"))
+                if isinstance(env, dict) and env.get("complete") is True and isinstance(env.get("data"), dict):
+                    data = env["data"]
+            except (OSError, ValueError):
+                data = None
+
+        if data is None:
+            if self.offline:
+                return []
+            qs = f"limit={int(limit)}" + (f"&type={urllib.parse.quote(type_filter)}" if type_filter else "")
+            url = f"{self.base_url}/name/{urllib.parse.quote(q)}?{qs}"
+            res = self._fetch(url)
+            if res.transient or not res.ok or not isinstance(res.data, dict):
+                return []
+            data = res.data
+            if cpath is not None:
+                atomic_write_json(cpath, self.make_envelope(q, res.status, data, complete=True), indent=None)
+
+        out: list[NameCompletion] = []
+        comp_objs = data.get("completion_objects")
+        if isinstance(comp_objs, list) and comp_objs:
+            for item in comp_objs:
+                if not isinstance(item, dict):
+                    continue
+                title = str(item.get("title") or item.get("key") or "").strip()
+                if not title:
+                    continue
+                out.append(
+                    NameCompletion(
+                        title=title,
+                        he_title=str(item.get("heTitle") or item.get("title_he") or "").strip(),
+                        key=str(item.get("key") or title).strip(),
+                        type=str(item.get("type") or "").strip(),
+                        is_primary=bool(item.get("is_primary", False)),
+                    )
+                )
+            return out
+
+        for title_raw in data.get("completions") or []:
+            t = str(title_raw or "").strip()
+            if t:
+                out.append(NameCompletion(title=t, key=t))
+        return out
+
+    @staticmethod
+    def _parse_find_refs_body(data: dict[str, Any]) -> list[LinkedRefSpan]:
+        body = data.get("body") if isinstance(data.get("body"), dict) else data
+        results = body.get("results") if isinstance(body, dict) else []
+        if not isinstance(results, list):
+            return []
+        spans: list[LinkedRefSpan] = []
+        for it in results:
+            if not isinstance(it, dict):
+                continue
+            cs = int(it.get("startChar", it.get("char_start", 0)) or 0)
+            ce = int(it.get("endChar", it.get("char_end", 0)) or 0)
+            if ce <= cs:
+                continue
+            raw_refs = it.get("refs") or []
+            refs = tuple(str(r).strip() for r in raw_refs if str(r).strip())
+            spans.append(
+                LinkedRefSpan(
+                    char_start=cs,
+                    char_end=ce,
+                    surface_he=str(it.get("text") or it.get("surface_he") or ""),
+                    refs=refs,
+                    link_failed=bool(it.get("linkFailed", False)),
+                )
+            )
+        return spans
+
+    def find_refs(
+        self,
+        text: str,
+        *,
+        title: str = "",
+        lang: str = "he",
+        max_poll_s: float = 15.0,
+        poll_interval_s: float = 0.5,
+        sleep_fn: Callable[[float], None] = time.sleep,
+        use_cache: bool = True,
+    ) -> list[LinkedRefSpan] | None:
+        """Run Sefaria Linker v3 `POST /api/find-refs` (handling `202 Accepted` async polling)."""
+        body_txt = (text or "").strip()
+        if not body_txt:
+            return []
+        digest = hashlib.sha256(f"{lang}|{title}|{body_txt}".encode()).hexdigest()
+        cpath = self._aux_cache_path("findrefs", digest)
+        if use_cache and cpath is not None and cpath.exists():
+            try:
+                env = json.loads(cpath.read_text(encoding="utf-8"))
+                if isinstance(env, dict) and env.get("complete") is True and isinstance(env.get("data"), dict):
+                    return self._parse_find_refs_body(env["data"])
+            except (OSError, ValueError):
+                pass
+
+        if self.offline:
+            return None
+
+        post_url = f"{self.base_url}/find-refs?with_text=0"
+        payload = {"text": {"title": title, "body": body_txt}, "lang": lang}
+        res = self._post(post_url, payload, allow_statuses=(202,))
+        if res.transient or not res.ok or not isinstance(res.data, dict):
+            return None
+
+        result_data: dict[str, Any] | None = None
+        if isinstance(res.data.get("body"), dict) and "results" in res.data["body"]:
+            result_data = res.data
+        elif res.data.get("task_id"):
+            task_id = str(res.data["task_id"]).strip()
+            poll_url = f"{self.base_url}/async/{urllib.parse.quote(task_id)}"
+            step_s = max(0.01, float(poll_interval_s))
+            elapsed = 0.0
+            while elapsed <= max_poll_s:
+                poll_res = self._fetch(poll_url)
+                if not poll_res.transient and poll_res.ok and isinstance(poll_res.data, dict):
+                    pdata = poll_res.data
+                    state = str(pdata.get("state") or "").upper()
+                    ready = bool(pdata.get("ready", False))
+                    inner = pdata.get("result")
+                    if (ready or state == "SUCCESS") and isinstance(inner, dict):
+                        result_data = inner
+                        break
+                    if state in ("FAILURE", "REVOKED"):
+                        return None
+                if elapsed + step_s > max_poll_s:
+                    break
+                sleep_fn(poll_interval_s)
+                elapsed += step_s
+
+        if result_data is None:
+            return None
+        if cpath is not None:
+            atomic_write_json(cpath, self.make_envelope(digest, 200, result_data, complete=True), indent=None)
+        return self._parse_find_refs_body(result_data)
