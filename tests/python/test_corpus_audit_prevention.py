@@ -43,6 +43,36 @@ class TestCorpusAuditPrevention(unittest.TestCase):
         self.assertEqual(hrr.resolve_hebrew_ref("Shabbat 202:3"), "שבת ק״א ע״ב")
         self.assertEqual(hrr.daf_to_1indexed_amud_ref("Shabbat 101b:3"), "Shabbat 202:3")
         self.assertEqual(hrr.daf_to_1indexed_amud_ref("Pesachim 56a:7"), "Pesachim 111:7")
+        self.assertEqual(hrr.normalize_bavli_amud_ref("Pesachim 237:6"), "Pesachim 119a:6")
+        self.assertEqual(hrr.normalize_bavli_amud_ref("Niddah 40:22"), "Niddah 20b:22")
+
+        # Post-backfill citations inserted during ch0b-ch0d must also normalize to canonical <daf>[ab]
+        doc = {
+            "maamar_id": "m-test",
+            "segments": [{"seg_index": 1, "source_raw": "כל כסף וזהב שבעולם יוסף לקטו"}],
+            "citations": [],
+            "mavo": {},
+        }
+
+        def _inject(d: dict[str, Any], *_a: Any, **_kw: Any) -> bool:
+            d["citations"].append(
+                {
+                    "citation_id": "cit-mem-1",
+                    "seg_index": 1,
+                    "source_anchor": {"char_start": 0, "char_end": 10, "exact_text": "כל כסף וזהב"},
+                    "category": "bavli",
+                    "citation_mode": "direct_quote",
+                    "usage_role": "proof_text",
+                    "sefaria_ref": "Pesachim 237:6",
+                    "display_ref_he": "פסחים קי״ט ע״א",
+                    "verification": {"status": "verified_exact"},
+                }
+            )
+            return True
+
+        with mock.patch.object(ccb, "backfill_known_distinctive_citations", side_effect=_inject):
+            ccb.process_shard_chains_and_diyuk(doc)
+        self.assertEqual(doc["citations"][0]["sefaria_ref"], "Pesachim 119a:6")
 
     def test_category_taxonomy_and_siftei_kohen_split(self) -> None:
         self.assertEqual(hrr.citation_category_for_ref("Avot DeRabbi Natan 5:2", "bavli"), "mishnah_tosefta")

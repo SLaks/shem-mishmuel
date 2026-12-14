@@ -1940,6 +1940,7 @@ def process_shard_chains_and_diyuk(
     ch0b = repair_wrong_witness_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0c = backfill_known_distinctive_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0d = canonicalize_zohar_and_repeated_quotes(doc, sqlite_cur, audits_by_id, lic_resolver)
+    ch0d_amud = normalize_bavli_amud_citations(doc, audits_by_id)
     ch0e = trim_kushya_anchors_and_recenter(doc, sqlite_cur)
     ch1 = deduplicate_same_segment_citations(doc)
     ch2 = trim_tail_swallow_anchors(doc, sqlite_cur)
@@ -1951,7 +1952,7 @@ def process_shard_chains_and_diyuk(
     ch8 = run_semantic_diyuk_check(doc)
     ch8b = sanitize_paraphrase_girsa_status(doc)
     ch9 = close_shard_citation_spans(doc) if close_spans else False
-    if any((ch0_amud, ch0, ch0a, ch0b, ch0c, ch0d, ch0e, ch1, ch2, ch3, ch4, ch9)):
+    if any((ch0_amud, ch0, ch0a, ch0b, ch0c, ch0d, ch0d_amud, ch0e, ch1, ch2, ch3, ch4, ch9)):
         doc["citations"] = sorted(
             doc.get("citations") or [],
             key=lambda c: (
@@ -1961,4 +1962,6 @@ def process_shard_chains_and_diyuk(
                 c.get("sefaria_ref", ""),
             ),
         )
-    return any((ch0_amud, ch0, ch0a, ch0b, ch0c, ch0d, ch0e, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch8b, ch9))
+    return any(
+        (ch0_amud, ch0, ch0a, ch0b, ch0c, ch0d, ch0d_amud, ch0e, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch8b, ch9)
+    )
