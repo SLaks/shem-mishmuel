@@ -205,8 +205,10 @@ uv run python scripts/repair_rashei_tevos.py --apply
 ```
 
 ### Step 7: End-to-End Validation & Health Telemetry
-Run the deterministic schema, consonant, nikud (`>= 97%`), per-paragraph `step_he`, anti-RT-mirror `glosses_he` (`scripts/gloss_filter.py`), Two-Tier parallel, cross-index gates (plus non-fatal cross-corpus citation drift, Dicta cache coverage, and Global Nikud Consistency Sieve telemetry via `--report`), and docs check:
+Run the deterministic schema, consonant, nikud (`>= 97%`), per-paragraph `step_he`, anti-RT-mirror `glosses_he` (`scripts/gloss_filter.py`), Two-Tier parallel, cross-index gates, and docs check:
+- **Post-Merge Ordering & Hard Gates**: Ensure `citation_highlighter.annotate_shard_citations(doc)` runs **after** `citation_chain_builder.process_shard_chains_and_diyuk()` and `editorial_sync.sync_shard_editorial()` (so popped `quote_spans` are always recomputed), `score_maamar_citations()` scores every citation (`0` missing `accuracy_scores`), `POST_1926_ANACHRONISM` citations are replaced or pruned, 1-indexed Bavli amud refs are normalized to `<daf>[ab]`, `verified_girsa_variant` is restricted to `direct_quote`/`composite_quote`, `mavo.kushyos[].resolved_in_segs` stays synced with `segments[].resolves_kushya_ids`, `punct_edits` never split Hebrew words, and raw `#<id>` Otzaria chunk IDs are stripped from `display_ref_he` (`validate_data.py` enforces all of these as hard errors).
 ```powershell
+uv run python scripts/repair_editorial_punct.py
 uv run python scripts/validate_data.py --report
 uv run python scripts/verify_docs.py
 ```

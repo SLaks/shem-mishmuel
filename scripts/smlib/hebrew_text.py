@@ -35,6 +35,7 @@ __all__ = [
     "has_diacritics",
     "clean_html",
     "clean_he",
+    "trim_word_boundary",
 ]
 
 # Points + cantillation, excluding U+05BE, U+05C0, U+05C3, U+05C6 (punctuation, not marks).
@@ -92,3 +93,18 @@ def clean_html(s: str | None) -> str:
 def clean_he(s: str | None) -> str:
     """`clean_html` plus removal of zero-width / bidi control characters (ZWJ, ZWNJ, LRM, RLM, BOM)."""
     return _WS_RE.sub(" ", _ZERO_WIDTH_RE.sub("", clean_html(s))).strip()
+
+
+def trim_word_boundary(text: str | None, max_len: int) -> str:
+    """Trim `text` to at most `max_len` characters without splitting a Hebrew/ASCII word mid-token."""
+    s = _WS_RE.sub(" ", (text or "").strip())
+    if max_len <= 0 or len(s) <= max_len:
+        return s
+    cut = s[:max_len]
+    # If the character immediately following `cut` is whitespace or sentence punctuation, `cut` ends cleanly.
+    if s[max_len].isspace() or s[max_len] in ".,;:!?)]}״\"'":
+        return cut.rstrip(" ,;:")
+    last_space = cut.rfind(" ")
+    if last_space > 0:
+        return cut[:last_space].rstrip(" ,;:")
+    return cut

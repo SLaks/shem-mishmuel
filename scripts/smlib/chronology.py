@@ -63,7 +63,7 @@ DEFAULT_SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
 # Umbrella multi-era group entries in works_registry.json whose `author_death_year`
 # reflects the latest work in the group rather than individual classical Rishonim.
-_UMBRELLA_WORK_IDS = frozenset({"parshanut_aggadah_works", "lomdus_halacha_works"})
+_UMBRELLA_WORK_IDS = frozenset({"parshanut_aggadah_works", "lomdus_halacha_works", "mussar_machshavah"})
 
 # Exact ref prefixes whose Sefaria SQLite `category` mislabels post-1500 works under
 # `rishonim`, `mishnah_tosefta`, or `midrash_aggadah`, plus major Rishonim on Mishnah/Talmud

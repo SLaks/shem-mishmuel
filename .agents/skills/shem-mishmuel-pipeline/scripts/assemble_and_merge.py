@@ -76,7 +76,7 @@ from smlib.catalog import (  # noqa: E402
     VOLUME_META,
     classify_citation_usage,
 )
-from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics, trim_word_boundary  # noqa: E402
 from smlib.io import atomic_write_json, atomic_write_text, open_sqlite  # noqa: E402
 from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
 
@@ -159,7 +159,7 @@ def sync_opening_anchor(
                     "display_ref_he": c["display_ref_he"],
                     "sefaria_ref": c["sefaria_ref"],
                     "sefaria_url": c["sefaria_url"],
-                    "focus_quote_he": quote_req or c["source_anchor"]["exact_text"][:90],
+                    "focus_quote_he": quote_req or trim_word_boundary(c["source_anchor"]["exact_text"], 90),
                 }
 
     # If sref_req and disp_req are both provided AND agree on the book name, keep them together
@@ -179,17 +179,18 @@ def sync_opening_anchor(
                     "display_ref_he": c["display_ref_he"],
                     "sefaria_ref": c["sefaria_ref"],
                     "sefaria_url": c["sefaria_url"],
-                    "focus_quote_he": quote_req or c["source_anchor"]["exact_text"][:90],
+                    "focus_quote_he": quote_req or trim_word_boundary(c["source_anchor"]["exact_text"], 90),
                 }
 
-    # Otherwise use first confirmed citation's OWN display_ref_he + sefaria_ref + sefaria_url together!
+    # Otherwise use earliest-segment confirmed citation's OWN display_ref_he + sefaria_ref + sefaria_url together!
     if confirmed:
-        first_c = confirmed[0]
+        min_seg = min(int(c.get("seg_index") or 1) for c in confirmed)
+        first_c = next((c for c in confirmed if int(c.get("seg_index") or 1) == min_seg), confirmed[0])
         return {
             "display_ref_he": first_c["display_ref_he"],
             "sefaria_ref": first_c["sefaria_ref"],
             "sefaria_url": first_c["sefaria_url"],
-            "focus_quote_he": quote_req or first_c["source_anchor"]["exact_text"][:90],
+            "focus_quote_he": quote_req or trim_word_boundary(first_c["source_anchor"]["exact_text"], 90),
         }
 
     _section_defaults = {
@@ -853,7 +854,7 @@ def compile_run_shards(
                     "seg_index": s_idx,
                     "dibur_hamatchil_he": spar.get("dh")
                     or spar.get("dibur_hamatchil_he")
-                    or pkt["dibur_hamatchil_he"][:40],
+                    or trim_word_boundary(pkt["dibur_hamatchil_he"], 40),
                     "target_work": {
                         "sefer_he": cp["sefer_he"],
                         "author_he": cp["author_he"],
@@ -887,7 +888,9 @@ def compile_run_shards(
                     )
                 else:
                     par_entry["one_line_note_he"] = (
-                        spar.get("note") or spar.get("one_line_note_he") or final_fn.split(".")[0][:120]
+                        spar.get("note")
+                        or spar.get("one_line_note_he")
+                        or trim_word_boundary(final_fn.split(".")[0], 120)
                     )
                 built_parallels.append(par_entry)
 
@@ -1298,8 +1301,6 @@ def upgrade_and_rebuild_global_indexes(
                         s_obj["source_raw"], seg_subs, seg_cits_s, seg_srefs_s
                     )
 
-            ch.annotate_shard_citations(doc)
-
             # Canonical Hebrew display_ref_he on parallels
             for par in doc["parallels"]:
                 par["display_ref_he"] = hrr.resolve_hebrew_ref(par["sefaria_ref"], par.get("display_ref_he", ""))
@@ -1643,9 +1644,24 @@ def upgrade_and_rebuild_global_indexes(
                 ):
                     shards_needing_score.add(mid)
             is_run_shard = run_mids is not None and mid in run_mids
+            # Back-sync mavo.kushyos[].resolved_in_segs into segments[].resolves_kushya_ids
+            segs_by_i = {int(s["seg_index"]): s for s in (doc.get("segments") or []) if s.get("seg_index") is not None}
+            for k_obj in (doc.get("mavo") or {}).get("kushyos") or []:
+                kid = k_obj.get("kushya_id")
+                if not kid:
+                    continue
+                for r_seg_idx in k_obj.get("resolved_in_segs") or []:
+                    target_seg = segs_by_i.get(int(r_seg_idx))
+                    if target_seg is not None:
+                        cur_rks = list(target_seg.get("resolves_kushya_ids") or [])
+                        if kid not in cur_rks:
+                            cur_rks.append(kid)
+                            target_seg["resolves_kushya_ids"] = cur_rks
             ccb.process_shard_chains_and_diyuk(doc, close_spans=is_run_shard)
             if is_run_shard:
                 sync_shard_editorial(doc, create_if_missing=True)
+            # Run citation_highlighter AFTER chain/editorial refinements so popped quote_spans are recomputed.
+            ch.annotate_shard_citations(doc)
             if mid in shards_needing_score and (doc.get("citations") or []):
                 score_maamar_citations(doc, score_ctx, sqlite_conn=conn_score, write_into_doc=True)
             slr.enrich_shard_licenses(doc, lic_resolver)

@@ -12,6 +12,7 @@ Single source of truth for Hebrew diacritic/punctuation sanitization:
 - `has_diacritics(s: str | None) -> bool`
 - `clean_html(s: str | None) -> str`
 - `clean_he(s: str | None) -> str` (normalizes HTML, NBSP, zero-width controls while preserving *maqaf* and nikud)
+- `trim_word_boundary(text: str | None, max_len: int) -> str` (caps Hebrew/prose strings cleanly at word boundaries without mid-word slicing)
 
 ## `smlib.io`
 Crash-safe, fast-serialized JSON, SQLite lifecycle, and Windows lock-tolerant file I/O:
@@ -121,6 +122,7 @@ Non-`assert` verification gates (enforced even under `python -O`):
 - `norm_work_title(text, *, skeleton=False)`, `canonical_work_key(work_or_ref, *, provider="", repo_path="", stream="")`, `resolve_external_book_meta(raw_ref, fallback_category="")` (including Hebrew `X על Y` commentator scoping & quote-protected short acronyms).
 - `zohar_daf_to_parsha_refs(vol, daf_str)`, `ref_aliases(sref)`, `expand_anchor_refs(cited_refs)`, `hebrew_display_to_sefaria_refs(display_ref_he, requested_refs=None)`, `repair_malformed_sefaria_refs(...)`.
 - `is_work_consistent(display_ref_he, requested_refs, cand_ref, cand_work_he, cand_cat, cand_provider)`, `ref_matches_display_he(sref, disp_he)`.
+- `GENERIC_AUTHOR_PLACEHOLDERS`, `prefer_author_he(cur_author, resolved_author, sefer_he="")`: ensures curated `works_registry` author identities override generic SQLite/book-title placeholders.
 
 ---
 

@@ -63,7 +63,7 @@ from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import GateError, enforce_canary_gate  # noqa: E402
 from smlib.catalog import NODE_CATALOG, STREAM_LABELS_HE, VALID_RELS  # noqa: E402
 from smlib.citation_matcher import calibrated_dense_min_score  # noqa: E402
-from smlib.hebrew_text import strip_diacritics  # noqa: E402
+from smlib.hebrew_text import strip_diacritics, trim_word_boundary  # noqa: E402
 from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger, record_pipeline_issue  # noqa: E402
 from smlib.sefaria_client import join_jagged_text  # noqa: E402
@@ -444,7 +444,7 @@ def classify_candidate(
             lbl = STREAM_LABELS_HE[st]
             return (
                 clean_bk,
-                author_he or auth_resolved,
+                wm.prefer_author_he(author_he, auth_resolved, clean_bk),
                 st,
                 lbl,
                 BUCKET_FOR_STREAM[st],
@@ -499,7 +499,7 @@ def classify_candidate(
         clean_bk = re.sub(r"\s*חלק\s+[א-ת]\s*$", "", w).strip() or w
         return (
             clean_bk,
-            author_he or auth_resolved,
+            wm.prefer_author_he(author_he, auth_resolved, clean_bk),
             st,
             lbl,
             BUCKET_FOR_STREAM[st],
@@ -510,7 +510,14 @@ def classify_candidate(
     if st not in VALID_STREAMS:
         st = stream_hint if stream_hint in VALID_STREAMS else "kabbalah_rishonim"
         lbl = STREAM_LABELS_HE[st]
-    return bk_he, author_he or auth_res, st, lbl, BUCKET_FOR_STREAM[st], work_family_key_for(st, bk_he, ref_key)
+    return (
+        bk_he,
+        wm.prefer_author_he(author_he, auth_res, bk_he),
+        st,
+        lbl,
+        BUCKET_FOR_STREAM[st],
+        work_family_key_for(st, bk_he, ref_key),
+    )
 
 
 def load_assembled_shard_index() -> tuple[dict[str, list[dict[str, Any]]], dict[str, tuple[int, int]]]:
@@ -3297,7 +3304,7 @@ def cmd_merge(
         else:
             note = (prop.get("one_line_note_he") or "").strip()
             if not note:
-                note = prop["footnote_he"].split(".")[0].strip()[:120]
+                note = trim_word_boundary(prop["footnote_he"].split(".")[0], 120)
             par_obj["one_line_note_he"] = note
 
         doc["parallels"].append(par_obj)

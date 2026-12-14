@@ -836,6 +836,17 @@ def main(argv: list[str] | None = None) -> int:
                                             f"maamar({mid}).seg[{sidx}].editorial",
                                             f"Opening quote at {rp} swallows citation introducer in {post_slice!r}",
                                         )
+                                if (
+                                    rlen == 0
+                                    and ptxt in ("”", "“", "’", "‘")
+                                    and 0 < rp < len(raw)
+                                    and re.match(r"[\u05D0-\u05EA]", raw[rp - 1])
+                                    and re.match(r"[\u05D0-\u05EA]", raw[rp])
+                                ):
+                                    errs.add(
+                                        f"maamar({mid}).seg[{sidx}].editorial",
+                                        f"Mid-word quote {ptxt!r} inserted at raw_pos={rp}",
+                                    )
                                 for rs, re_pos in rt_span_set:
                                     if not (rp + rlen <= rs or rp >= re_pos):
                                         errs.add(
@@ -913,6 +924,28 @@ def main(argv: list[str] | None = None) -> int:
                             else:
                                 editorial_warnings.append(f"maamar({mid}).seg[{sidx}]: {p_msg}")
 
+                    kush_by_id = {k["kushya_id"]: k for k in maamar["mavo"]["kushyos"] if k.get("kushya_id")}
+                    for k_obj in maamar["mavo"]["kushyos"]:
+                        kid = k_obj["kushya_id"]
+                        for r_sidx in k_obj.get("resolved_in_segs") or []:
+                            r_seg = segs_by_idx.get(r_sidx)
+                            if r_seg is not None and kid not in (r_seg.get("resolves_kushya_ids") or []):
+                                errs.add(
+                                    f"maamar({mid}).seg[{r_sidx}]",
+                                    f"mavo.kushyos[{kid}] declares resolved_in_segs={k_obj.get('resolved_in_segs')}, "
+                                    f"but segment resolves_kushya_ids={r_seg.get('resolves_kushya_ids') or []}",
+                                )
+                    for seg_obj in maamar["segments"]:
+                        s_i = seg_obj["seg_index"]
+                        for kid in seg_obj.get("resolves_kushya_ids") or []:
+                            k_obj = kush_by_id.get(kid)
+                            if k_obj is not None and s_i not in (k_obj.get("resolved_in_segs") or []):
+                                errs.add(
+                                    f"maamar({mid}).mavo.kushyos[{kid}]",
+                                    f"seg[{s_i}] declares resolves_kushya_ids={seg_obj.get('resolves_kushya_ids')}, "
+                                    f"but kushya resolved_in_segs={k_obj.get('resolved_in_segs') or []}",
+                                )
+
                     seen_norm_seg_refs: set[tuple[int, str]] = set()
                     for cit in maamar["citations"]:
                         cid = cit["citation_id"]
@@ -936,6 +969,37 @@ def main(argv: list[str] | None = None) -> int:
                         if uss.is_forbidden_url(cit.get("sefaria_url")):
                             errs.add(
                                 f"maamar({mid}).cit({cid})", f"Forbidden generic Sefaria URL '{cit.get('sefaria_url')}'"
+                            )
+                        if re.search(r"#\d+$", cit.get("display_ref_he") or ""):
+                            errs.add(
+                                f"maamar({mid}).cit({cid})",
+                                f"Raw Otzaria chunk ID leaked into display_ref_he '{cit['display_ref_he']}'",
+                            )
+                        if (
+                            cit.get("category") == "bavli"
+                            and hrr.normalize_bavli_amud_ref(cit["sefaria_ref"]) != cit["sefaria_ref"].strip()
+                        ):
+                            errs.add(
+                                f"maamar({mid}).cit({cid})",
+                                f"1-indexed Bavli amud ref '{cit['sefaria_ref']}' must use canonical <daf>[ab] notation",
+                            )
+                        if (cit.get("verification") or {}).get("status") == "verified_girsa_variant" and cit.get(
+                            "citation_mode"
+                        ) in ("paraphrase", "implicit_allusion"):
+                            errs.add(
+                                f"maamar({mid}).cit({cid})",
+                                f"verified_girsa_variant disallowed on citation_mode={cit.get('citation_mode')!r}",
+                            )
+                        acc_scores = (cit.get("verification") or {}).get("accuracy_scores")
+                        if not isinstance(acc_scores, dict) or not acc_scores:
+                            errs.add(
+                                f"maamar({mid}).cit({cid})",
+                                "Citation missing verification.accuracy_scores",
+                            )
+                        elif "POST_1926_ANACHRONISM" in (acc_scores.get("action_flags") or []):
+                            errs.add(
+                                f"maamar({mid}).cit({cid})",
+                                f"Forbidden POST_1926_ANACHRONISM citation '{cit['sefaria_ref']}'",
                             )
 
                         is_unavail = (
@@ -1243,6 +1307,11 @@ def main(argv: list[str] | None = None) -> int:
                         par_err = hrr.validate_display_ref_completeness(par["sefaria_ref"], par["display_ref_he"])
                         if par_err:
                             errs.add(f"maamar({mid}).par({pid})", par_err)
+                        if re.search(r"#\d+$", par.get("display_ref_he") or ""):
+                            errs.add(
+                                f"maamar({mid}).par({pid})",
+                                f"Raw Otzaria chunk ID leaked into display_ref_he '{par['display_ref_he']}'",
+                            )
                         if "Volume II" in par["sefaria_ref"] and "חלק א׳" in par["display_ref_he"]:
                             errs.add(
                                 f"maamar({mid}).par({pid})",

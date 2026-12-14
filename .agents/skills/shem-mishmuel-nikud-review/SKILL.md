@@ -83,6 +83,9 @@ What to IGNORE (do NOT report):
 - Abbreviations (`ע"י`, `ומ"מ`, `בחי'`, `הי'`, `ז"ל`).
 - Minor stylistic variants (kamatz vs kamatz-katan `חָכְמָה`/`חׇכְמָה`, optional dagesh chazak on *ktiv malei* letters, cholem-malei vs cholem-chaser).
 
+Reviewer Span-Verification Discipline:
+- When auditing character offsets (`quote_spans`, `diyuk_span`, `source_anchor`) in pointed Hebrew, never estimate or count Unicode nikud codepoints mentally; always verify slices programmatically in Python before reporting an out-of-bounds or mid-word offset bug.
+
 Return a concise Markdown table with columns:
 `maamar_id | seg_index | current_nikud (with 2-4 word context) | suggested_nikud | error_class | brief_reason`
 followed by a 3-bullet summary of the most recurring error patterns you saw.
@@ -142,3 +145,15 @@ Findings verified across the initial 15-shard stratified audit (`69` errors acro
 | `רַבֵּינוּ בְּחַיֵּי` | `רַבֵּינוּ בַּחְיֵי` | Proper noun (Rabbeinu Bachya) | `2` | Proper noun collocation guardrail |
 | `בִּיוֵן` (`הָיָ' בִּיוֵן`) | `בְּיָוָן` | Mire vs. Greece | `1` | Layer 4 Rule 13 (intra-segment lemma consistency) + `MODERN_DOUBLED_PAIRS` |
 | `אַתֶּם` ("with them") | `אִתָּם` | 2pl pronoun vs. prep + 3pl suffix | Sampled (`2` in 1 seg) | Layer 4 Rule 14 (pronoun vs. prep+suffix against 3pl verbs) |
+| `וּכְעִנְיָן` (before complement) | `וּכְעִנְיַן` | Construct vs. absolute state | `72` | `colloc_keinyan_construct` in `rabbinic_nikud_rules.json` |
+| `לְגַלּוֹת` (noun "exile") | `לְגָלוּת` | Infinitive vs. prep + noun | `29` | Contextual homograph review / collocation |
+| `שְׁמָהּ` ("there", e.g., `הרמב"ן שמה`) | `שָׁמָּה` | Feminine suffix vs. locative adverb | `24` | `colloc_shammah_there` in `rabbinic_nikud_rules.json` (preserving valid `לִשְׁמָהּ`) |
+| `דֻּומְיָא` / `וּמֵאֻנִּין` / `יַמִּינָא` | `דּוּמְיָא` / `וּמָאנִין` / `יְמִינָא` | Aramaic vocalization & Zohar terms | `20` | `colloc_dumya_aramaic`, `colloc_manin_aramaic`, `colloc_yemina_aramaic` |
+| `עֲבֵרָה` (`נתמלא עברה`) | `עֶבְרָה` | Sin vs. wrath/anger | `15` | `colloc_evrah_wrath` in `rabbinic_nikud_rules.json` |
+| `פֵּירוֹת` (`שבע פרות`) | `פָּרוֹת` | Fruits vs. cows | `14` | `colloc_parot_cows` in `rabbinic_nikud_rules.json` |
+| `הִשְׁפַּעְתָּ` (`זמן השפעת...`) | `הַשְׁפָּעַת` | 2ms past verb vs. construct noun | `6` | `colloc_hashpaat_construct` in `rabbinic_nikud_rules.json` |
+| `שֶׁלְּיַמַּת` / `בְּשֶׁלְּיַמַּת` | `שְׁלֵימַת` / `בִּשְׁלֵימַת` | Garbled defective `שלימת` | `6` | `colloc_sheleimas` (`allow_proclitics: true`) |
+| `פְּרִי הֶחָג` | `פָּרֵי הֶחָג` | Fruit vs. bulls of Sukkot | `5` | `colloc_parei_hachag` in `rabbinic_nikud_rules.json` |
+| `שֶׁפֹּעַל` (`מה שפעל`) | `שֶׁפָּעַל` | Noun vs. 3ms past verb | `5` | `colloc_shepaal_verb` in `rabbinic_nikud_rules.json` |
+| `בְּרָגֶשׁ אַהֲבָה` | `בְּרֶגֶשׁ אַהֲבָה` | Construct noun state | `8` | `colloc_beregesh_construct` in `rabbinic_nikud_rules.json` |
+| `שָׂמַנִי` (`שְׁמֵנִי`), `וַיִּשְׁכְּרוּ` (`וְיִשְׂכְּרוּ`), `מִלִּבָּן` (`מִלָּבָן`) | `שָׂמַנִי`, `וַיִּשְׁכְּרוּ`, `מִלִּבָּן` | Biblical/Chazal homographs | `12` | `colloc_samani_placed`, `colloc_vayishkeru`, `colloc_millibban` |

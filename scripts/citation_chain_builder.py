@@ -1351,7 +1351,12 @@ def repair_wrong_witness_citations(
             log.debug("display_ref_he unresolved for %s: %s", new_ref, e)
         cit["canonical_excerpt_he"] = _center_excerpt_for_anchor(new_text, exact_text, max_len=560)
         cit.pop("quote_spans", None)
-        ver["status"] = "verified_exact" if cand_ov >= 0.85 else "verified_girsa_variant"
+        if cand_ov >= 0.85:
+            ver["status"] = "verified_exact"
+        elif cit.get("citation_mode") in ("paraphrase", "implicit_allusion"):
+            ver["status"] = "verified_paraphrase"
+        else:
+            ver["status"] = "verified_girsa_variant"
         if cand_ov >= 0.85 and "diyuk_check" in cit:
             dc = cit["diyuk_check"]
             if dc.get("girsa_variant_note_he"):
@@ -1871,6 +1876,55 @@ def close_shard_citation_spans(doc: dict[str, Any]) -> bool:
     return changed
 
 
+def normalize_bavli_amud_citations(
+    doc: dict[str, Any],
+    audits_by_id: dict[str, dict[str, Any]] | None = None,
+) -> bool:
+    """Convert 1-indexed Bavli amud refs (`Pesachim 111:7`) to canonical `<daf>[ab]` (`Pesachim 56a:7`)."""
+    changed = False
+    for cit in doc.get("citations") or []:
+        sref = str(cit.get("sefaria_ref") or "").strip()
+        if not sref:
+            continue
+        new_ref = hrr.normalize_bavli_amud_ref(sref)
+        if new_ref != sref:
+            cit["sefaria_ref"] = new_ref
+            if cit.get("source_provider", "sefaria") == "sefaria":
+                cit["sefaria_url"] = f"https://www.sefaria.org/{new_ref.replace(' ', '_').replace(':', '.')}"
+            try:
+                cit["display_ref_he"] = hrr.resolve_hebrew_ref(new_ref, "")
+            except (ValueError, sqlite3.Error) as exc:
+                log.debug("display_ref_he unresolved for %s: %s", new_ref, exc)
+            cit["category"] = hrr.citation_category_for_ref(new_ref, str(cit.get("category") or ""))
+            if audits_by_id is not None:
+                aid = (cit.get("verification") or {}).get("audit_id")
+                if aid and aid in audits_by_id:
+                    bi = audits_by_id[aid].get("blind_inputs")
+                    if isinstance(bi, dict):
+                        bi["candidate_sefaria_ref"] = new_ref
+            changed = True
+    return changed
+
+
+def sanitize_paraphrase_girsa_status(doc: dict[str, Any]) -> bool:
+    """Ensure `verified_girsa_variant` is never attached to `paraphrase` or `implicit_allusion` citations."""
+    changed = False
+    for cit in doc.get("citations") or []:
+        ver = cit.get("verification")
+        if not isinstance(ver, dict):
+            continue
+        if ver.get("status") == "verified_girsa_variant" and cit.get("citation_mode") in (
+            "paraphrase",
+            "implicit_allusion",
+        ):
+            ver["status"] = "verified_paraphrase"
+            dc = cit.get("diyuk_check")
+            if isinstance(dc, dict) and "girsa_variant_note_he" in dc:
+                dc.pop("girsa_variant_note_he", None)
+            changed = True
+    return changed
+
+
 def process_shard_chains_and_diyuk(
     doc: dict[str, Any],
     sqlite_cur: sqlite3.Cursor | None = None,
@@ -1880,6 +1934,7 @@ def process_shard_chains_and_diyuk(
     close_spans: bool = False,
 ) -> bool:
     """Apply all deterministic citation refinements to one Maamar shard in canonical order."""
+    ch0_amud = normalize_bavli_amud_citations(doc, audits_by_id)
     ch0 = normalize_spaced_sefaria_refs(doc, sqlite_cur, audits_by_id)
     ch0a = resolve_coarse_tanach_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0b = repair_wrong_witness_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
@@ -1894,8 +1949,9 @@ def process_shard_chains_and_diyuk(
     ch6 = resync_opening_catalyst(doc)
     ch7 = link_citation_chains(doc)
     ch8 = run_semantic_diyuk_check(doc)
+    ch8b = sanitize_paraphrase_girsa_status(doc)
     ch9 = close_shard_citation_spans(doc) if close_spans else False
-    if any((ch0, ch0a, ch0b, ch0c, ch0d, ch0e, ch1, ch2, ch3, ch4, ch9)):
+    if any((ch0_amud, ch0, ch0a, ch0b, ch0c, ch0d, ch0e, ch1, ch2, ch3, ch4, ch9)):
         doc["citations"] = sorted(
             doc.get("citations") or [],
             key=lambda c: (
@@ -1905,4 +1961,4 @@ def process_shard_chains_and_diyuk(
                 c.get("sefaria_ref", ""),
             ),
         )
-    return any((ch0, ch0a, ch0b, ch0c, ch0d, ch0e, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9))
+    return any((ch0_amud, ch0, ch0a, ch0b, ch0c, ch0d, ch0e, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch8b, ch9))

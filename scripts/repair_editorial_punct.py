@@ -20,7 +20,10 @@ Applies in canonical order:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import re
+import sqlite3
 import sys
 from pathlib import Path
 from typing import Any
@@ -31,12 +34,28 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import citation_chain_builder as ccb  # noqa: E402
+import citation_highlighter as ch  # noqa: E402
+import hebrew_ref_resolver as hrr  # noqa: E402
 import merge_extracted_citations as mec  # noqa: E402
+import rashei_tevos_resolver as rtr  # noqa: E402
 import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
+from smlib.catalog import STREAM_LABELS_HE  # noqa: E402
+from smlib.citation_actions import execute_citation_action  # noqa: E402
+from smlib.citation_scorer import (  # noqa: E402
+    SCORER_VERSION,
+    CitationCorpusContext,
+    score_maamar_citations,
+)
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
+from smlib.hebrew_text import trim_word_boundary  # noqa: E402
 from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.logging_utils import get_logger  # noqa: E402
+from smlib.work_matcher import prefer_author_he  # noqa: E402
+from smlib.works_registry import get_works_registry  # noqa: E402
+
+log = get_logger("repair_editorial_punct")
 
 
 DATA_DIR = ROOT / "data"
@@ -48,27 +67,262 @@ MANIFEST_PATH = DATA_DIR / "manifest.json"
 SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
 
+_OTZARIA_CHUNK_TAIL_RE = re.compile(r"\s*#\d+$")
+_HEB_CHAR_RE = re.compile(r"[\u05D0-\u05EA]")
+
+
+def _repair_kushya_links(doc: dict[str, Any]) -> bool:
+    """Bidirectionally sync `mavo.kushyos[].resolved_in_segs` and `segments[].resolves_kushya_ids`."""
+    segs = doc.get("segments") or []
+    segs_by_idx = {int(s["seg_index"]): s for s in segs if s.get("seg_index") is not None}
+    kushyos = (doc.get("mavo") or {}).get("kushyos") or []
+    kush_by_id = {k.get("kushya_id"): k for k in kushyos if k.get("kushya_id")}
+    changed = False
+    for kid, k_obj in kush_by_id.items():
+        for r_sidx in k_obj.get("resolved_in_segs") or []:
+            seg = segs_by_idx.get(int(r_sidx))
+            if seg is not None:
+                cur_rks = list(seg.get("resolves_kushya_ids") or [])
+                if kid not in cur_rks:
+                    cur_rks.append(kid)
+                    seg["resolves_kushya_ids"] = cur_rks
+                    changed = True
+    for seg in segs:
+        sidx = seg.get("seg_index")
+        if sidx is None:
+            continue
+        si = int(sidx)
+        for kid in seg.get("resolves_kushya_ids") or []:
+            k_obj = kush_by_id.get(kid)
+            if k_obj is not None:
+                cur_rs = [int(x) for x in (k_obj.get("resolved_in_segs") or [])]
+                if si not in cur_rs:
+                    k_obj["resolved_in_segs"] = sorted(cur_rs + [si])
+                    changed = True
+    return changed
+
+
+def _repair_citations_metadata_and_anachronisms(
+    doc: dict[str, Any],
+    cur: sqlite3.Cursor,
+    works_reg: Any,
+    score_ctx: CitationCorpusContext | None,
+) -> bool:
+    """Replace/prune POST_1926 citations and normalize category/display_ref_he."""
+    changed = False
+    cits = list(doc.get("citations") or [])
+    kept_cits: list[dict[str, Any]] = []
+    pruned_ids: set[str] = set()
+    pruned_refs: set[str] = set()
+
+    for cit in cits:
+        sref = str(cit.get("sefaria_ref") or "").strip()
+        flags = ((cit.get("verification") or {}).get("accuracy_scores") or {}).get("action_flags") or []
+        is_post1926 = "POST_1926_ANACHRONISM" in flags or (
+            sref and not sref.startswith("Shem MiShmuel") and works_reg.is_post_1926_or_copyrighted(sref)
+        )
+        if is_post1926:
+            res = execute_citation_action(
+                doc,
+                cit,
+                flag="POST_1926_ANACHRONISM",
+                ctx=score_ctx,
+                sqlite_cur=cur,
+            )
+            new_flags = ((cit.get("verification") or {}).get("accuracy_scores") or {}).get("action_flags") or []
+            new_sref = str(cit.get("sefaria_ref") or "").strip()
+            still_post1926 = "POST_1926_ANACHRONISM" in new_flags or works_reg.is_post_1926_or_copyrighted(new_sref)
+            if res.get("status") == "applied_dropped" or still_post1926:
+                pruned_ids.add(str(cit.get("citation_id") or ""))
+                pruned_refs.add(sref)
+                changed = True
+                continue
+            changed = True
+        kept_cits.append(cit)
+
+    if pruned_ids:
+        for cit in kept_cits:
+            for field in ("cited_via", "chain_children"):
+                nodes = cit.get(field)
+                if isinstance(nodes, list):
+                    filtered = [
+                        n for n in nodes if (n.get("citation_id") if isinstance(n, dict) else n) not in pruned_ids
+                    ]
+                    if len(filtered) != len(nodes):
+                        if filtered:
+                            cit[field] = filtered
+                        else:
+                            cit.pop(field, None)
+        doc["citations"] = kept_cits
+
+    for cit in doc.get("citations") or []:
+        sref = str(cit.get("sefaria_ref") or "").strip()
+        if not sref:
+            continue
+        new_cat = hrr.citation_category_for_ref(sref, str(cit.get("category") or ""))
+        if new_cat and new_cat != cit.get("category"):
+            cit["category"] = new_cat
+            changed = True
+        disp = str(cit.get("display_ref_he") or "")
+        if not hrr.is_curated_composite_ref_he(sref, disp):
+            try:
+                new_disp = hrr.resolve_hebrew_ref(sref, disp)
+                if new_disp != disp:
+                    cit["display_ref_he"] = new_disp
+                    changed = True
+            except (ValueError, sqlite3.Error) as exc:
+                log.debug("resolve_hebrew_ref skipped for %s: %s", sref, exc)
+
+    # Resync opening_anchor only if its target was pruned or its focus_quote_he cuts mid-word
+    oa = (doc.get("mavo") or {}).get("opening_anchor")
+    if isinstance(oa, dict):
+        oa_ref = str(oa.get("sefaria_ref") or "").strip()
+        confirmed = [
+            c
+            for c in (doc.get("citations") or [])
+            if (c.get("verification") or {}).get("status") != "unconfirmed_marked_circle"
+        ]
+        if oa_ref in pruned_refs and confirmed:
+            min_seg = min(int(c.get("seg_index") or 1) for c in confirmed)
+            first_c = next((c for c in confirmed if int(c.get("seg_index") or 1) == min_seg), confirmed[0])
+            oa["display_ref_he"] = first_c["display_ref_he"]
+            oa["sefaria_ref"] = first_c["sefaria_ref"]
+            oa["sefaria_url"] = first_c["sefaria_url"]
+            oa["focus_quote_he"] = trim_word_boundary(first_c["source_anchor"]["exact_text"], 90)
+            changed = True
+        elif (
+            oa.get("focus_quote_he")
+            and len(oa["focus_quote_he"]) >= 95
+            and _HEB_CHAR_RE.match(oa["focus_quote_he"][-1])
+        ):
+            s1_raw = str(((doc.get("segments") or [{}])[0]).get("source_raw") or "")
+            fq = oa["focus_quote_he"]
+            if fq in s1_raw:
+                idx = s1_raw.index(fq) + len(fq)
+                if idx < len(s1_raw) and _HEB_CHAR_RE.match(s1_raw[idx]):
+                    oa["focus_quote_he"] = trim_word_boundary(fq, len(fq) - 1)
+                    changed = True
+    return changed
+
+
+def _repair_parallels_metadata(doc: dict[str, Any], works_reg: Any) -> bool:
+    """Fix generic/colliding parallel authors, strip Otzaria chunk IDs, and undo mid-word cuts."""
+    changed = False
+    maamar_dh = str((doc.get("title") or {}).get("dibur_hamatchil_he") or "").strip()
+    for par in doc.get("parallels") or []:
+        p_sref = str(par.get("sefaria_ref") or "").strip()
+        p_prov = str(par.get("source_provider") or "sefaria")
+        p_src_tbl = (
+            "shem_mishmuel_corpus"
+            if p_sref.startswith("Shem MiShmuel")
+            else ("segments" if p_prov == "sefaria" else "external_segments")
+        )
+        tw = par.get("target_work")
+        if isinstance(tw, dict):
+            w_ent = works_reg.lookup_any(p_src_tbl, p_sref, work_he=str(tw.get("sefer_he") or ""))
+            if w_ent is not None:
+                if w_ent.work_id == "siftei_kohen_torah":
+                    if tw.get("sefer_he") != w_ent.sefer_he:
+                        tw["sefer_he"] = w_ent.sefer_he
+                        changed = True
+                    if tw.get("author_he") != w_ent.author_he:
+                        tw["author_he"] = w_ent.author_he
+                        changed = True
+                    if tw.get("intellectual_stream") != w_ent.intellectual_stream:
+                        tw["intellectual_stream"] = w_ent.intellectual_stream
+                        tw["stream_label_he"] = STREAM_LABELS_HE.get(
+                            w_ent.intellectual_stream, tw.get("stream_label_he", "")
+                        )
+                        changed = True
+                else:
+                    new_auth = prefer_author_he(
+                        str(tw.get("author_he") or ""),
+                        w_ent.author_he,
+                        str(tw.get("sefer_he") or ""),
+                    )
+                    if new_auth and new_auth != tw.get("author_he"):
+                        tw["author_he"] = new_auth
+                        changed = True
+        disp = str(par.get("display_ref_he") or "")
+        cleaned_disp = _OTZARIA_CHUNK_TAIL_RE.sub("", disp).strip()
+        if cleaned_disp != disp:
+            par["display_ref_he"] = cleaned_disp
+            changed = True
+        dh = str(par.get("dibur_hamatchil_he") or "")
+        if dh and len(dh) in (39, 40) and _HEB_CHAR_RE.match(dh[-1]):
+            if maamar_dh.startswith(dh) and len(maamar_dh) > len(dh):
+                restored = trim_word_boundary(maamar_dh, 64)
+                if len(restored) >= len(dh):
+                    par["dibur_hamatchil_he"] = restored
+                    changed = True
+            else:
+                trimmed = trim_word_boundary(dh, len(dh) - 1)
+                if trimmed and trimmed != dh:
+                    par["dibur_hamatchil_he"] = trimmed
+                    changed = True
+        oln = str(par.get("one_line_note_he") or "")
+        if (
+            oln
+            and 115 <= len(oln) <= 122
+            and not oln.endswith((".", "!", "?", "״", '"'))
+            and _HEB_CHAR_RE.match(oln[-1])
+        ):
+            fn = str(par.get("footnote_he") or "").strip()
+            first_sent = fn.split(".")[0].strip() if fn else ""
+            if first_sent.startswith(oln) and len(first_sent) > len(oln):
+                par["one_line_note_he"] = first_sent + "."
+                changed = True
+            else:
+                trimmed_oln = trim_word_boundary(oln, len(oln) - 1)
+                if trimmed_oln and trimmed_oln != oln:
+                    par["one_line_note_he"] = trimmed_oln
+                    changed = True
+    return changed
+
+
 def run_repair(rebuild_indexes: bool = True) -> int:
     lic_resolver = slr.SourceLicenseResolver()
     ctx_overrides = rnh.load_contextual_overrides()
+    rt_overrides = rtr.load_contextual_overrides()
+    works_reg = get_works_registry()
 
     audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
     audits_by_id: dict[str, dict[str, Any]] = {a["audit_id"]: a for a in audits_doc["audits"]}
 
     shard_docs: dict[str, dict[str, Any]] = {}
+    shard_paths: dict[str, Path] = {}
+    prior_hashes: dict[str, str] = {}
     changed_shard_writes: list[tuple[Path, dict[str, Any]]] = []
     changed_shards = 0
     punct_segs_repaired = 0
     iv_before = 0
     iv_after = 0
 
+    all_paths = sorted(SHARDS_DIR.rglob("*.json"))
+    all_needed_refs: set[str] = set()
+    for sp in all_paths:
+        raw_txt = sp.read_text(encoding="utf-8")
+        doc = json.loads(raw_txt)
+        mid = doc["maamar_id"]
+        shard_docs[mid] = doc
+        shard_paths[mid] = sp
+        prior_hashes[mid] = hashlib.sha1(raw_txt.encode("utf-8")).hexdigest()
+        for c in doc.get("citations") or []:
+            sr = str(c.get("sefaria_ref") or "").strip()
+            if sr and not sr.startswith("External:"):
+                all_needed_refs.add(sr)
+
+    score_ctx = (
+        CitationCorpusContext.from_sqlite(SQLITE_PATH, needed_refs=all_needed_refs)
+        if SQLITE_PATH.exists()
+        else CitationCorpusContext()
+    )
+
     with open_sqlite(SQLITE_PATH, readonly=True) as conn:
         cur = conn.cursor()
-        for sp in sorted(SHARDS_DIR.rglob("*.json")):
-            doc = json.loads(sp.read_text(encoding="utf-8"))
-            mid = doc["maamar_id"]
-            shard_docs[mid] = doc
-
+        shingle_index = rnh.build_tanach_shingle_index(cur)
+        for mid, doc in sorted(shard_docs.items()):
+            sp = shard_paths[mid]
             iv_before += sum(1 for c in doc.get("citations", []) if c["citation_id"].startswith("cit-iv-"))
             ch_cit = ccb.process_shard_chains_and_diyuk(
                 doc,
@@ -76,20 +330,63 @@ def run_repair(rebuild_indexes: bool = True) -> int:
                 audits_by_id=audits_by_id,
                 lic_resolver=lic_resolver,
             )
+            ch_meta = _repair_citations_metadata_and_anachronisms(doc, cur, works_reg, score_ctx)
             iv_after += sum(1 for c in doc.get("citations", []) if c["citation_id"].startswith("cit-iv-"))
+            ch_kush = _repair_kushya_links(doc)
+            ch_par = _repair_parallels_metadata(doc, works_reg)
 
+            ch_rt = False
             by_seg: dict[int, list[dict[str, Any]]] = {}
             for c in doc.get("citations") or []:
                 by_seg.setdefault(int(c["seg_index"]), []).append(c)
             ch_punct = False
             for seg in doc.get("segments", []):
-                if mec.repair_segment_editorial_punct(seg, by_seg.get(int(seg["seg_index"]), [])):
+                si = int(seg["seg_index"])
+                new_rts = rtr.extract_rashei_tevos(
+                    seg["source_raw"],
+                    maamar_id=mid,
+                    seg_index=si,
+                    contextual_overrides=rt_overrides,
+                )
+                if new_rts != seg.get("rashei_tevos"):
+                    seg["rashei_tevos"] = new_rts
+                    ch_rt = True
+                if mec.repair_segment_editorial_punct(seg, by_seg.get(si, [])):
                     ch_punct = True
                     punct_segs_repaired += 1
 
             ch_lic = slr.enrich_shard_licenses(doc, lic_resolver)
-            ch_nk = rnh.apply_post_merge_overlay_to_doc(doc, cur, ctx_overrides=ctx_overrides)
-            if ch_cit or ch_punct or ch_lic or ch_nk:
+            ch_nk = rnh.apply_post_merge_overlay_to_doc(
+                doc, cur, ctx_overrides=ctx_overrides, shingle_index=shingle_index
+            )
+            # Recompute quote_spans and diyuk_span LAST after chain/editorial refinements.
+            ch_hl = ch.annotate_shard_citations(doc)
+
+            needs_score = (
+                ch_cit
+                or ch_meta
+                or any(
+                    ((c.get("verification") or {}).get("accuracy_scores") or {}).get("scorer_version") != SCORER_VERSION
+                    for c in (doc.get("citations") or [])
+                )
+            )
+            if needs_score and (doc.get("citations") or []):
+                score_maamar_citations(doc, score_ctx, sqlite_conn=conn, write_into_doc=True)
+
+            cand_hash = hashlib.sha1(json.dumps(doc, ensure_ascii=False, indent=2).encode("utf-8")).hexdigest()
+            if (
+                ch_cit
+                or ch_meta
+                or ch_kush
+                or ch_par
+                or ch_rt
+                or ch_punct
+                or ch_lic
+                or ch_nk
+                or ch_hl
+                or needs_score
+                or cand_hash != prior_hashes[mid]
+            ):
                 changed_shards += 1
                 changed_shard_writes.append((sp, doc))
 

@@ -562,12 +562,65 @@ def _resolve_prefix_he(en_prefix: str) -> str | None:
     return None
 
 
+_MINOR_TRACTATE_PREFIXES = frozenset(
+    {
+        "Avot DeRabbi Natan",
+        "Tractate Soferim",
+        "Tractate Derekh Eretz Zuta",
+        "Tractate Kallah",
+        "Tractate Kallah Rabbati",
+    }
+)
+
+
+def normalize_bavli_amud_ref(sefaria_ref: str) -> str:
+    """Convert 1-indexed Sefaria Bavli amud refs (`Pesachim 111:7`) to canonical `<daf>[ab]` (`Pesachim 56a:7`)."""
+    sref = (sefaria_ref or "").strip()
+    if not sref:
+        return sref
+    for tr_en, _tr_he in SORTED_BAVLI_PREFIXES:
+        if tr_en in _MINOR_TRACTATE_PREFIXES:
+            continue
+        if not sref.startswith(tr_en + " "):
+            continue
+        rest = sref[len(tr_en) :].strip()
+        m_amud = re.match(r"^(\d+)((?::\d+(?:\s*[-–]\s*\d+)?)?)$", rest)
+        if not m_amud:
+            return sref
+        amud = int(m_amud.group(1))
+        # Bavli Tamid begins at 25b (amud 50); Tamid 1..7 without a/b is Mishnah Tamid.
+        if tr_en == "Tamid" and amud < 50:
+            return sref
+        if amud < 3:
+            return sref
+        daf = (amud + 1) // 2
+        side = "a" if amud % 2 == 1 else "b"
+        return f"{tr_en} {daf}{side}{m_amud.group(2)}"
+    return sref
+
+
+def daf_to_1indexed_amud_ref(sefaria_ref: str) -> str | None:
+    """Inverse of `normalize_bavli_amud_ref`: `Shabbat 101b:3` -> `Shabbat 202:3` for SQLite fallback."""
+    sref = (sefaria_ref or "").strip()
+    for tr_en, _tr_he in SORTED_BAVLI_PREFIXES:
+        if tr_en in _MINOR_TRACTATE_PREFIXES or not sref.startswith(tr_en + " "):
+            continue
+        rest = sref[len(tr_en) :].strip()
+        m_daf = re.match(r"^(\d+)([ab])((?::\d+(?:\s*[-–]\s*\d+)?)?)$", rest)
+        if m_daf:
+            daf = int(m_daf.group(1))
+            amud = daf * 2 - (1 if m_daf.group(2) == "a" else 0)
+            return f"{tr_en} {amud}{m_daf.group(3)}"
+    return None
+
+
 def _try_resolve_bavli(sefaria_ref: str) -> str | None:
     """Format any Bavli daf ref (or <Commentator> on <BavliTractate>) cleanly."""
+    norm_ref = normalize_bavli_amud_ref(sefaria_ref)
     for tr_en, tr_he in SORTED_BAVLI_PREFIXES:
-        if not sefaria_ref.startswith(tr_en):
+        if not norm_ref.startswith(tr_en):
             continue
-        rest = sefaria_ref[len(tr_en) :].strip()
+        rest = norm_ref[len(tr_en) :].strip()
         m_single = re.match(r"^(\d+)([ab])(?:[:\s]+\d+(?:\s*[-–]\s*\d+)?)?$", rest)
         if m_single:
             daf = int_to_hebrew_gematria(int(m_single.group(1)))
@@ -695,12 +748,13 @@ def resolve_hebrew_ref(sefaria_ref: str, fallback_he: str = "", allow_book_fallb
 
     ext_prov, ext_body = strip_external_ref_prefix(sref)
     if ext_prov is not None:
-        fb_clean = DOUBLE_SPACE_RE.sub(" ", (fallback_he or "").strip())
+        fb_clean = re.sub(r"\s*#\d+$", "", DOUBLE_SPACE_RE.sub(" ", (fallback_he or "").strip())).strip()
         if fb_clean and not ASCII_ALPHA_RE.search(fb_clean):
             return fb_clean
-        if not ext_body or ASCII_ALPHA_RE.search(ext_body):
+        body_clean = re.sub(r"\s*#\d+$", "", DOUBLE_SPACE_RE.sub(" ", ext_body)).strip()
+        if not body_clean or ASCII_ALPHA_RE.search(body_clean):
             raise ValueError(f"Invalid {ext_prov} ref '{sref}'")
-        return DOUBLE_SPACE_RE.sub(" ", ext_body)
+        return body_clean
 
     if sref in EXACT_REF_OVERRIDES:
         return EXACT_REF_OVERRIDES[sref]
@@ -862,6 +916,31 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
         corp = "midrash_halacha"
     elif "Zohar" in sref or "Etz Chaim" in sref or "Sha'ar Ha" in sref:
         corp = "zohar_kabbalah"
+    else:
+        try:
+            from smlib.chronology import _UMBRELLA_WORK_IDS  # noqa: PLC0415
+            from smlib.works_registry import get_works_registry  # noqa: PLC0415
+
+            reg_ent = get_works_registry().lookup_sefaria(sref, book_he=he_title)
+            if reg_ent is not None and reg_ent.work_id not in _UMBRELLA_WORK_IDS:
+                if reg_ent.intellectual_stream in (
+                    "classic_chassidus",
+                    "kotzk_gur_peshischa",
+                    "izhbitz_radzin_lublin",
+                    "sochatchov_avnei_nezer",
+                ):
+                    corp = "chassidus_acharonim"
+                elif reg_ent.intellectual_stream == "maharal":
+                    corp = "maharal"
+                elif reg_ent.author_death_year is not None and reg_ent.author_death_year > 1520:
+                    corp = "chassidus_acharonim"
+                elif reg_ent.intellectual_stream in ("parshanut_aggadah", "lomdus_halacha", "mussar_machshavah"):
+                    corp = "rishonim"
+        except Exception as exc:
+            LOG.debug("works_registry lookup skipped in resolve_book_meta for %s: %s", sref, exc)
+        # Never allow a `"<Commentator> on <Base>"` work to inherit `mishnah_tosefta` from stale LLM fallback
+        if corp == "mishnah_tosefta" and " on " in sref:
+            corp = "chassidus_acharonim"
     return corp, slugify_book(top_book_en), he_title, 500
 
 
@@ -870,8 +949,16 @@ def citation_category_for_ref(sefaria_ref: str, fallback_cat: str = "") -> str:
     sref = (sefaria_ref or "").strip()
     ext_prov, _ = strip_external_ref_prefix(sref)
     if ext_prov is not None:
+        ext_meta = resolve_external_book_meta(sref, fallback_category=fallback_cat)
+        if ext_meta is not None:
+            corp = ext_meta[0]
+            return "acharonim_chassidus" if corp == "chassidus_acharonim" else corp
         fb = (fallback_cat or "").strip()
         return "acharonim_chassidus" if fb == "chassidus_acharonim" else (fb or "acharonim_chassidus")
+    # Mishnah Tamid (chapters 1..7) has no [ab] and chapter < 25 (Bavli Tamid begins at 25b).
+    m_tamid = re.match(r"^Tamid\s+(\d+):\d+", sref)
+    if m_tamid and int(m_tamid.group(1)) < 25:
+        return "mishnah_tosefta"
     corp_id, _, _, _ = resolve_book_meta(sref, fallback_cat)
     if corp_id == "chassidus_acharonim":
         return "acharonim_chassidus"

@@ -457,6 +457,128 @@
       "target_pointed": "יָשְׁבוּ",
       "allow_proclitics": false,
       "require_prev_window": {"radius": 5, "tokens": ["כשהוצרכו", "שהוצרכו", "סנהדרין", "במקום"]}
+    },
+    {
+      "rule_id": "colloc_sheleimas",
+      "stem": "שלימת",
+      "target_pointed": "שְׁלֵימַת",
+      "allow_proclitics": true
+    },
+    {
+      "rule_id": "colloc_yemina_aramaic",
+      "stem": "ימינא",
+      "target_pointed": "יְמִינָא",
+      "allow_proclitics": true,
+      "require_window": {"radius": 5, "match_proclitics": true, "stems": ["שמאלא", "סטר", "דסטרא", "זוהק", "חסד"]}
+    },
+    {
+      "rule_id": "colloc_manin_aramaic",
+      "stem": "מאנין",
+      "target_pointed": "מָאנִין",
+      "allow_proclitics": true
+    },
+    {
+      "rule_id": "colloc_dumya_aramaic",
+      "stem": "דומיא",
+      "target_pointed": "דּוּמְיָא",
+      "allow_proclitics": true
+    },
+    {
+      "rule_id": "colloc_parei_hachag",
+      "stem": "פרי",
+      "target_pointed": "פָּרֵי",
+      "allowed_prefixes": ["", "כ", "ל", "ב", "ו", "ד"],
+      "require_next": ["החג"]
+    },
+    {
+      "rule_id": "colloc_evrah_wrath",
+      "stem": "עברה",
+      "target_pointed": "עֶבְרָה",
+      "allowed_prefixes": ["", "ב", "ו"],
+      "require_prev_window": {"radius": 4, "tokens": ["נתמלא", "התמלא", "מלא", "שנתמלא", "שהתמלא"]}
+    },
+    {
+      "rule_id": "colloc_parot_cows",
+      "stem": "פרות",
+      "target_pointed": "פָּרוֹת",
+      "allowed_prefixes": ["", "ה"],
+      "require_window": {"radius": 3, "match_proclitics": false, "stems": ["שבע", "הרעות", "הטובות", "בשר", "מראה", "חלום"]}
+    },
+    {
+      "rule_id": "colloc_hashpaat_construct",
+      "stem": "השפעת",
+      "target_pointed": "הַשְׁפָּעַת",
+      "allowed_prefixes": ["", "ש", "ו", "ב", "ל", "מ", "וש"],
+      "forbid_prev": ["אתה", "שאתה"],
+      "require_any_window": {
+        "prev_radius": 2,
+        "next_radius": 2,
+        "prev_tokens": ["זמן", "מקור", "ענין", "באמצעותו", "באמצעות", "למעלה", "מבחין"],
+        "next_tokens": ["אורות", "גשמי", "המזונות", "כל", "השפע", "חיות", "מוחין", "חסד", "ברכה", "העולם"]
+      }
+    },
+    {
+      "rule_id": "colloc_shepaal_verb",
+      "stem": "שפעל",
+      "target_pointed": "שֶׁפָּעַל",
+      "allow_proclitics": false,
+      "require_prev_window": {"radius": 2, "tokens": ["מה", "אשר", "המנורה", "המעשה", "האדם"]}
+    },
+    {
+      "rule_id": "colloc_beregesh_construct",
+      "stem": "ברגש",
+      "target_pointed": "בְּרֶגֶשׁ",
+      "allowed_prefixes": ["", "ו"],
+      "require_next_prefixes": ["אהבה", "לב", "שמחה", "הלב", "חיות"]
+    },
+    {
+      "rule_id": "colloc_keinyan_construct",
+      "stem": "כענין",
+      "target_pointed": "כְּעִנְיַן",
+      "allowed_prefixes": ["", "ו", "ב", "ל", "ש"],
+      "require_next": ["רש\"י", "שאחז\"ל", "שתוק", "אין", "דאיתא", "הידוע", "האמור", "פרש\"י", "דכתיב"]
+    },
+    {
+      "rule_id": "colloc_chitzoniyot_adj",
+      "stem": "חיצוניות",
+      "target_pointed": "חִיצוֹנִיּוֹת",
+      "allowed_prefixes": ["", "ו"],
+      "require_prev": ["חכמות", "לחכמות", "מחכמות", "בחכמות", "כחות", "כוחות"]
+    },
+    {
+      "rule_id": "colloc_sheleimut_hanefesh",
+      "stem": "שלימות",
+      "target_pointed": "שְׁלֵימוּת",
+      "allow_proclitics": true,
+      "require_next": ["הנפש", "הגוף", "האדם", "הלב", "הדעת"]
+    },
+    {
+      "rule_id": "colloc_shammah_there",
+      "stem": "שמה",
+      "target_pointed": "שָׁמָּה",
+      "allow_proclitics": false,
+      "require_prev_window": {"radius": 3, "tokens": ["הרמבן", "הרמב\"ן", "רמב\"ן", "רש\"י", "תוס'", "זוה\"ק", "מדרש", "נכנס", "הגיע", "בא"]}
+    },
+    {
+      "rule_id": "colloc_millibban",
+      "stem": "מלבן",
+      "target_pointed": "מִלִּבָּן",
+      "allowed_prefixes": ["", "ו"],
+      "require_prev_window": {"radius": 3, "tokens": ["והוציא", "בדא", "מדעתו", "הוציא"]}
+    },
+    {
+      "rule_id": "colloc_samani_placed",
+      "stem": "שמני",
+      "target_pointed": "שָׂמַנִי",
+      "allow_proclitics": false,
+      "require_window": {"radius": 4, "match_proclitics": true, "stems": ["אלקים", "אלהים", "לאדון", "כמו", "יוסף"]}
+    },
+    {
+      "rule_id": "colloc_vayishkeru",
+      "stem": "וישכרו",
+      "target_pointed": "וַיִּשְׁכְּרוּ",
+      "allow_proclitics": false,
+      "require_prev_window": {"radius": 3, "tokens": ["וישתו", "ששתו", "שתו"]}
     }
   ]
 }

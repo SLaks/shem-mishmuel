@@ -653,6 +653,11 @@ def sync_segment_editorial(
 
     all_edits = list(kept_non_quotes)
     for q_cs, q_ce, qkind in quote_spans:
+        # Snap any accidental mid-word position outward to whole-word Hebrew boundaries.
+        while 0 < q_cs < len(raw) and _HE_LETTER_RE.match(raw[q_cs - 1]) and _HE_LETTER_RE.match(raw[q_cs]):
+            q_cs -= 1
+        while 0 < q_ce < len(raw) and _HE_LETTER_RE.match(raw[q_ce - 1]) and _HE_LETTER_RE.match(raw[q_ce]):
+            q_ce += 1
         op_ch, cl_ch = ("”", "“") if qkind == "outer" else ("’", "‘")
         if any(a <= q_cs < b for a, b in used_replace_ranges) or any(a < q_ce < b for a, b in used_replace_ranges):
             continue
@@ -671,6 +676,23 @@ def sync_segment_editorial(
             prio = 2
         return (rp, prio, txt)
 
+    # Snap any surviving mid-word quote from kept_non_quotes/extra_nested to whole-word boundary BEFORE sorting
+    snapped_all_edits: list[dict[str, Any]] = []
+    for pe in all_edits:
+        rp = int(pe["raw_pos"])
+        rl = int(pe["replace_len"])
+        txt = str(pe["text"])
+        if rl == 0 and txt in ("”", "“", "’", "‘") and 0 < rp < len(raw):
+            if _HE_LETTER_RE.match(raw[rp - 1]) and _HE_LETTER_RE.match(raw[rp]):
+                if txt in ("”", "’"):
+                    while rp > 0 and _HE_LETTER_RE.match(raw[rp - 1]):
+                        rp -= 1
+                else:
+                    while rp < len(raw) and _HE_LETTER_RE.match(raw[rp]):
+                        rp += 1
+                pe = {**pe, "raw_pos": rp}
+        snapped_all_edits.append(pe)
+    all_edits = snapped_all_edits
     all_edits.sort(key=_ed_sort_key)
 
     clean_edits: list[dict[str, Any]] = []

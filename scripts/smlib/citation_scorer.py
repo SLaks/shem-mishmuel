@@ -530,14 +530,20 @@ class CitationCorpusContext:
             )
             if needed_refs:
                 clean_refs = sorted({r for r in needed_refs if r and not r.startswith("External:")})
-                for idx in range(0, len(clean_refs), 500):
-                    chunk = clean_refs[idx : idx + 500]
+                amud_to_canon: dict[str, str] = {}
+                for cr in list(clean_refs):
+                    am_ref = hrr.daf_to_1indexed_amud_ref(cr)
+                    if am_ref:
+                        amud_to_canon[am_ref] = cr
+                fetch_list = sorted(set(clean_refs) | set(amud_to_canon.keys()))
+                for idx in range(0, len(fetch_list), 500):
+                    chunk = fetch_list[idx : idx + 500]
                     placeholders = ",".join("?" for _ in chunk)
                     for row in conn.execute(
                         f"SELECT {sel_cols} FROM segments WHERE sefaria_ref IN ({placeholders})",
                         chunk,
                     ):
-                        segments_by_ref[row[0]] = {
+                        rec = {
                             "sefaria_ref": row[0],
                             "category": row[1] or "",
                             "he_text": row[2] or "",
@@ -546,6 +552,10 @@ class CitationCorpusContext:
                             "chronology_tier": row[5],
                             "era_year": row[6],
                         }
+                        segments_by_ref[row[0]] = rec
+                        canon_key = amud_to_canon.get(row[0])
+                        if canon_key and canon_key not in segments_by_ref:
+                            segments_by_ref[canon_key] = rec
 
             loaded_idf = False
             loaded_zohar = False
@@ -621,6 +631,13 @@ class CitationCorpusContext:
             "SELECT sefaria_ref, category, he_text, he_consonants, he_ref FROM segments WHERE sefaria_ref=?",
             (sefaria_ref,),
         ).fetchone()
+        if not row:
+            am_ref = hrr.daf_to_1indexed_amud_ref(sefaria_ref)
+            if am_ref:
+                row = conn.execute(
+                    "SELECT sefaria_ref, category, he_text, he_consonants, he_ref FROM segments WHERE sefaria_ref=?",
+                    (am_ref,),
+                ).fetchone()
         if not row:
             return None
         rec = {

@@ -1107,6 +1107,8 @@ def is_exempt_gershayim_token(raw: str, start: int, end: int, norm_tok: str) -> 
                 return True, "folio"
 
     # 2. Pure biblical / midrashic chapter-verse & parsha numerals
+    if norm_tok == 'ת"ח' and re.search(r"(?:זוה[\"״']ק|זוהר)", raw[max(0, start - 80) : start]):
+        return False, ""
     nval = hebrew_numeral_value(norm_tok)
     if nval is not None:
         if re.search(
@@ -1252,6 +1254,11 @@ def _det_polysemous_shortcut(norm_tok: str, raw: str, start: int, end: int) -> s
             return "ואלו ואלו" if norm_tok.startswith("ו") else "אלו ואלו"
         return None
 
+    if norm_tok in ('ר"ל', 'ור"ל'):
+        if re.search(r"(?:חטא|עבירה|פגם|מיתה|לאו|איסור|חס|ערלה|משז[\"״']ל)", left_ctx):
+            return "ורחמנא ליצלן" if norm_tok.startswith("ו") else "רחמנא ליצלן"
+        return None
+
     return None
 
 
@@ -1265,8 +1272,34 @@ def resolve_gershayim_token(raw: str, start: int, end: int, norm_tok: str) -> tu
         right_ctx = raw[end : min(len(raw), end + 24)].lstrip()
         if re.search(r"מלכות\s+$", left_ctx):
             return "בית דוד", None, "deterministic_context"
+        if re.search(r"(?:משיח|אין)\s+$", left_ctx) or (re.search(r"אין\s+$", left_ctx) and right_ctx.startswith("בא")):
+            if re.search(r"(?:מלך\s+ה)?משיח\s+$", left_ctx):
+                return "בן דוד", None, "deterministic_context"
         if re.search(r"אין\s+$", left_ctx) and right_ctx.startswith("בא"):
             return "בן דוד", None, "deterministic_context"
+
+    if norm_tok == 'ב"י':
+        left_ctx = raw[max(0, start - 24) : start]
+        if re.search(r"(?:מלך\s+ה)?משיח\s+$", left_ctx):
+            return "בן יוסף", None, "deterministic_context"
+
+    if norm_tok in ('וב"ש', 'ב"ש'):
+        left_ctx = raw[max(0, start - 16) : start]
+        if re.search(r"ב[\"״']ה\s+$", left_ctx):
+            return ("וברוך שמו" if norm_tok.startswith("ו") else "ברוך שמו"), None, "deterministic_context"
+
+    if norm_tok == 'ז"ל':
+        left_ctx = raw[max(0, start - 24) : start]
+        if re.search(
+            r"(?:האר[\"״']י|הרמב[\"״']ן|רש[\"״']י|האלשיך|המהר[\"״']ל|אדומו[\"״']ר|הרב|הבעש[\"״']ט|בעש[\"״']ט)\s+$",
+            left_ctx,
+        ):
+            return "זכרונו לברכה", None, "deterministic_context"
+
+    if norm_tok == 'ת"ח':
+        wide_left = raw[max(0, start - 80) : start]
+        if re.search(r"(?:זוה[\"״']ק|זוהר)", wide_left):
+            return "תא חזי", None, "deterministic_context"
 
     if norm_tok == 'זו"נ':
         left_ctx = raw[max(0, start - 20) : start]

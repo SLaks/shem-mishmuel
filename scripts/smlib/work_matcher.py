@@ -36,6 +36,8 @@ __all__ = [
     "is_work_consistent",
     "ref_matches_display_he",
     "derive_hilchot_keyword_map",
+    "GENERIC_AUTHOR_PLACEHOLDERS",
+    "prefer_author_he",
 ]
 
 _EXT_PREFIX_RE = re.compile(
@@ -1504,3 +1506,28 @@ def ref_matches_display_he(sefaria_ref: str, display_ref_he: str) -> bool:
             return ok_w
     ok_w, _ = is_work_consistent(disp, [sref], sref, "", "", "sefaria")
     return ok_w
+
+
+GENERIC_AUTHOR_PLACEHOLDERS: frozenset[str] = frozenset(
+    {
+        "ראשונים / קבלה",
+        'אדמו"רי החסידות',
+        "אדמו״רי החסידות",
+        "גדולי החסידות",
+        "קבלה וראשונים",
+        "מפרשי המקרא והאגדתא",
+        "רבותינו הראשונים והאחרונים",
+        "בעלי המוסר והמחשבה",
+    }
+)
+
+
+def prefer_author_he(cur_author: str, resolved_author: str, sefer_he: str = "") -> str:
+    """Prefer curated `works_registry` author over generic SQLite or book-title placeholders."""
+    cur = (cur_author or "").strip()
+    res = (resolved_author or "").strip()
+    if not res:
+        return cur
+    if not cur or cur in GENERIC_AUTHOR_PLACEHOLDERS or (sefer_he and cur == sefer_he.strip()):
+        return res
+    return cur
