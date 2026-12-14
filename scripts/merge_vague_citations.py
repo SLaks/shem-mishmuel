@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 from collections.abc import Mapping
-from contextlib import ExitStack, nullcontext
+from contextlib import ExitStack
 import hashlib
 import json
 import re
@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 import citation_chain_builder as ccb  # noqa: E402
+import citation_zone_matcher as czm  # noqa: E402
 import external_source_resolver as esr  # noqa: E402
 import citation_highlighter as ch  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
@@ -24,7 +25,12 @@ import select_and_prepare_vague_blind as spvb  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore, resolve_learning_path  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
-from smlib.blind import enforce_canary_gate, gate, load_verdicts_deterministic  # noqa: E402
+from smlib.blind import (  # noqa: E402
+    coerce_verdict,
+    enforce_canary_gate,
+    gate,
+    load_typed_verdicts_map,
+)
 from smlib.catalog import (  # noqa: E402
     CANONICAL_BOOK_ORDER,
     CORPUS_META,
@@ -41,7 +47,9 @@ from smlib.collective_motifs import (  # noqa: E402
     extract_provider_from_ref,
 )
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
-from smlib.io import open_sqlite  # noqa: E402
+from smlib.editorial_sync import sync_shard_editorial  # noqa: E402
+from smlib.io import open_readonly_or_empty_sqlite  # noqa: E402
+from smlib.schemas import BlindCitationVerdict, resolve_citation_mode_and_status  # noqa: E402
 
 from smlib.works_registry import get_works_registry  # noqa: E402
 
@@ -109,26 +117,15 @@ def clean_display_ref_he(raw_he_ref: str | None, sefaria_ref: str) -> str:
     return hrr.resolve_hebrew_ref(sefaria_ref, raw_he_ref or "")
 
 
-def load_blind_verdicts(verdicts_dir: Path = VERDICTS_DIR) -> dict[str, dict[str, Any]]:
-    verdicts: dict[str, dict[str, Any]] = {}
-    for row in load_verdicts_deterministic(verdicts_dir, pattern="verdicts_*.json"):
-        bid = row.get("blind_id") or row.get("bid")
-        if not bid:
-            continue
-        src_c = (row.get("independent_source_claim_he") or row.get("src_claim") or "").strip()
-        tgt_c = (row.get("independent_target_claim_he") or row.get("tgt_claim") or "").strip()
-        verd = row.get("verdict") or row.get("v") or ""
-        g_note = (row.get("girsa_note_he") or row.get("girsa") or "").strip()
-        diyuk_ok = bool(row.get("diyuk_phrase_in_sefaria", row.get("diyuk_ok", True)))
-        gate(len(src_c) >= 8 and len(tgt_c) >= 8, "merge_vague_citations", "blank_claim", f"Blank claims on {bid}")
-        verdicts[bid] = {
-            "blind_id": bid,
-            "independent_source_claim_he": src_c,
-            "independent_target_claim_he": tgt_c,
-            "verdict": verd,
-            "girsa_note_he": g_note,
-            "diyuk_phrase_in_sefaria": diyuk_ok,
-        }
+def load_blind_verdicts(verdicts_dir: Path = VERDICTS_DIR) -> dict[str, BlindCitationVerdict]:
+    verdicts = load_typed_verdicts_map(verdicts_dir, BlindCitationVerdict, pattern="verdicts_*.json")
+    for bid, v in verdicts.items():
+        gate(
+            len(v.src_claim_he) >= 8 and len(v.tgt_claim_he) >= 8,
+            "merge_vague_citations",
+            "blank_claim",
+            f"Blank claims on {bid}",
+        )
     return verdicts
 
 
@@ -350,7 +347,7 @@ def score_scoped_vague_shards(
         else CitationCorpusContext()
     )
     scored_docs = 0
-    with open_sqlite(sqlite_path, readonly=True) if sqlite_path.exists() else nullcontext(None) as score_con:
+    with open_readonly_or_empty_sqlite(sqlite_path) as score_con:
         for doc in target_docs:
             if doc.get("citations"):
                 score_maamar_citations(doc, scorer_ctx, sqlite_conn=score_con, write_into_doc=True)
@@ -365,25 +362,26 @@ def record_vague_run_feedback(
     authored_by_id: dict[str, dict[str, Any]],
     blind_meta: dict[str, dict[str, Any]],
     real_bid_by_vid: dict[str, str],
-    verdicts: dict[str, dict[str, Any]],
+    verdicts: Mapping[str, BlindCitationVerdict | Mapping[str, Any]],
 ) -> dict[str, Any]:
     """Record Canary-verified vague-attribution verdicts into `store` (skipping Canaries)."""
     if store.has_applied_run("vague", run_id):
         return {"skipped_already_applied": True, "run_id": run_id}
     processed = 0
     seen_bids: set[str] = set()
+    zone_outcomes = []
 
     def _record_one(vid: str, bid: str, inv_it: dict[str, Any]) -> None:
         nonlocal processed
         if not bid or bid in seen_bids or bid not in blind_meta or blind_meta[bid].get("is_canary"):
             return
-        v = verdicts.get(bid)
-        if not v:
+        v_raw = verdicts.get(bid)
+        if not v_raw:
             return
         seen_bids.add(bid)
         meta = blind_meta[bid]
-        verd = v.get("verdict") or v.get("v")
-        accepted = is_blind_verdict_accepted(verd)
+        v_obj = coerce_verdict(v_raw, BlindCitationVerdict, fallback_id=bid)
+        accepted = v_obj.is_accepted
         obs = "accept" if accepted else "reject"
         sref = str(meta.get("candidate_sefaria_ref") or "").strip()
         cue = spvb.strip_nikud(str(inv_it.get("cue") or "")).strip()
@@ -421,6 +419,15 @@ def record_vague_run_feedback(
             store.record_observation(
                 "vague", "suppressed_collective_cues", cue, outcome=obs, source_id=mid, run_id=run_id
             )
+            if sref:
+                zo = czm.make_zone_outcome(
+                    cue_or_text=cue,
+                    sefaria_ref=sref,
+                    accepted=accepted,
+                    maamar_id=mid,
+                )
+                if zo is not None:
+                    zone_outcomes.append(zo)
         processed += 1
 
     for vid, inv_it in sorted(inv_by_id.items()):
@@ -439,6 +446,8 @@ def record_vague_run_feedback(
         if inv_it:
             _record_one(vid, bid, inv_it)
 
+    if zone_outcomes:
+        store.record_zone_feedback(f"vague:{run_id}", zone_outcomes)
     store.mark_run_applied("vague", run_id)
     return {"skipped_already_applied": False, "run_id": run_id, "processed": processed}
 
@@ -493,7 +502,7 @@ def main() -> int:
             real_bid_by_vid[mvid] = bids[0]
     canary_bids = [bid for bid, m in sorted(blind_meta.items()) if m["is_canary"]]
 
-    canary_false_accepts = sum(1 for bid in canary_bids if verdicts[bid]["verdict"] != "rejected")
+    canary_false_accepts = sum(1 for bid in canary_bids if verdicts[bid].is_canary_false_accept)
     enforce_canary_gate(
         len(canary_bids),
         canary_false_accepts,
@@ -570,7 +579,7 @@ def main() -> int:
     extra_meta_by_cid: dict[str, dict[str, Any]] = {}
 
     with ExitStack() as stack:
-        conn = stack.enter_context(open_sqlite(SQLITE_PATH, readonly=True))
+        conn = stack.enter_context(open_readonly_or_empty_sqlite(SQLITE_PATH))
         cur = conn.cursor()
 
         seg_cols = {r[1] for r in cur.execute("PRAGMA table_info(segments)").fetchall()}
@@ -811,13 +820,13 @@ def main() -> int:
                 f"No blind verdict mapping for {vid}",
             )
 
-            accepted_witnesses: list[tuple[str, dict[str, Any], dict[str, Any]]] = []
+            accepted_witnesses: list[tuple[str, dict[str, Any], BlindCitationVerdict]] = []
             vid_audits: list[dict[str, Any]] = []
             for w_bid in bids_for_vid:
                 w_meta = blind_meta[w_bid]
                 w_v = verdicts[w_bid]
-                w_verd = w_v["verdict"]
-                w_note = (w_v.get("girsa_note_he") or "").strip()
+                w_verd = w_v.verdict
+                w_note = w_v.girsa_note_he
                 w_role = str(w_meta.get("witness_role") or "primary")
                 w_idx = int(w_meta.get("witness_index") or 0)
                 w_aid = aid if w_role == "primary" else f"{aid}-w{w_idx}"
@@ -845,19 +854,19 @@ def main() -> int:
                         },
                         "blind_agent_evaluation": {
                             "verifier_model_tier": "blind-mashgiach",
-                            "independent_source_claim_he": w_v["independent_source_claim_he"].strip(),
-                            "independent_target_claim_he": w_v["independent_target_claim_he"].strip(),
+                            "independent_source_claim_he": w_v.src_claim_he,
+                            "independent_target_claim_he": w_v.tgt_claim_he,
                             "notes": w_note
                             or (
                                 "Accepted by stateless context-free verifier."
-                                if is_blind_verdict_accepted(w_verd)
+                                if w_v.is_accepted
                                 else "Rejected by stateless context-free verifier."
                             ),
                         },
                         "verdict": w_verd,
                     }
                 )
-                if is_blind_verdict_accepted(w_verd):
+                if w_v.is_accepted:
                     accepted_witnesses.append((w_bid, w_meta, w_v))
 
             if not accepted_witnesses:
@@ -869,8 +878,8 @@ def main() -> int:
 
             # Primary witness is first accepted (usually authored primary; promotes first accepted additional witness if primary was rejected)
             p_bid, meta, v = accepted_witnesses[0]
-            verd = v["verdict"]
-            g_note = (v.get("girsa_note_he") or "").strip()
+            verd = v.verdict
+            g_note = v.girsa_note_he
             p_role = str(meta.get("witness_role") or "primary")
             p_idx = int(meta.get("witness_index") or 0)
             p_aid = aid if p_role == "primary" else f"{aid}-w{p_idx}"
@@ -884,17 +893,25 @@ def main() -> int:
                 len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"]
             )
 
+            girsa_res = resolve_citation_mode_and_status(
+                citation_mode=cmode,
+                overlap=float(meta.get("ngram_overlap") or 0.0),
+                verdict=verd,
+                girsa_note_he=g_note,
+                has_anchored_quote=bool(anc.get("exact_text")),
+            )
+            cmode = girsa_res.citation_mode
+            ver_status = girsa_res.verification_status
             diyuk_obj: dict[str, Any] = {
                 "has_verbal_diyuk": False,
-                "diyuk_phrase_in_sefaria": bool(v.get("diyuk_phrase_in_sefaria", True)),
+                "diyuk_phrase_in_sefaria": bool(v.diyuk_phrase_in_sefaria),
             }
-            if verd == "accepted_with_girsa_note" and g_note:
-                diyuk_obj["girsa_variant_note_he"] = g_note
-                ver_status = "verified_girsa_variant"
+            if girsa_res.girsa_variant_note_he:
+                diyuk_obj["girsa_variant_note_he"] = girsa_res.girsa_variant_note_he
+            if ver_status == "verified_girsa_variant":
                 conf = 0.88
                 counts["accepted_girsa"] += 1
             else:
-                ver_status = "verified_exact" if cmode == "direct_quote" else "verified_paraphrase"
                 conf = 0.92
                 counts["accepted_sefaria"] += 1
 
@@ -1010,8 +1027,8 @@ def main() -> int:
                 },
                 "blind_agent_evaluation": {
                     "verifier_model_tier": "blind-mashgiach",
-                    "independent_source_claim_he": v["independent_source_claim_he"].strip(),
-                    "independent_target_claim_he": v["independent_target_claim_he"].strip(),
+                    "independent_source_claim_he": v.src_claim_he,
+                    "independent_target_claim_he": v.tgt_claim_he,
                     "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier.",
                 },
                 "verdict": "rejected",
@@ -1025,7 +1042,6 @@ def main() -> int:
 
     for mid, doc in sorted(shard_docs.items()):
         lic_changed = slr.enrich_shard_licenses(doc, lic_resolver)
-        hl_changed = ch.annotate_shard_citations(doc) > 0
         if scoped_mids is None or mid in scoped_mids:
             doc["citations"].sort(
                 key=lambda c: (
@@ -1036,6 +1052,8 @@ def main() -> int:
                 )
             )
             _validate_no_duplicate_citations(mid, doc["citations"])
+            sync_shard_editorial(doc, create_if_missing=True)
+        hl_changed = ch.annotate_shard_citations(doc) > 0
         if scoped_mids is None or mid in scoped_mids or lic_changed or hl_changed:
             changed_shard_writes.append((shard_paths[mid], doc))
 
@@ -1048,6 +1066,7 @@ def main() -> int:
         shard_docs=shard_docs,
         changed_shard_writes=changed_shard_writes,
         audits_doc=audits_doc,
+        sqlite_path=SQLITE_PATH,
         extra_meta_by_cid=extra_meta_by_cid,
         stage="merge_vague_citations",
     )

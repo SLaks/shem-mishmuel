@@ -38,8 +38,18 @@ import citation_zone_matcher as czm  # noqa: E402
 from smlib.batching import derive_run_seed  # noqa: E402
 from smlib.citation_matcher import extract_content_words  # noqa: E402
 from smlib.citation_scorer import CitationCorpusContext, score_citation, should_auto_accept  # noqa: E402
-from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, clean_html, strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.hebrew_text import (  # noqa: E402
+    DIACRITICS_RE,
+    HTML_TAG_RE,
+    clean_html,
+    strip_diacritics,
+    trim_word_boundary,
+)
+from smlib.io import (  # noqa: E402
+    atomic_write_json,
+    fetch_segments_map_by_refs,
+    open_readonly_or_empty_sqlite,
+)
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 MAX_BLIND_BYTES = 42_000
@@ -79,12 +89,24 @@ def main() -> int:
                 if mid:
                     authored_by_id[mid] = it
 
-    needed_refs = {
+    needed_cit_refs = {
         str(cit.get("sefaria_ref") or "").strip()
         for pkt in pkts
         for cit in pkt.get("candidate_citations") or []
         if cit.get("sefaria_ref") and not cit.get("unconfirmed_external")
     }
+    needed_par_refs = {
+        str(spar.get("sref") or spar.get("sefaria_ref") or "").strip()
+        for pkt in pkts
+        for spar in (
+            authored_by_id.get(pkt["maamar_id"], {}).get("pars")
+            if "pars" in authored_by_id.get(pkt["maamar_id"], {})
+            else authored_by_id.get(pkt["maamar_id"], {}).get("selected_parallels", [])
+        )
+        or []
+        if spar.get("sref") or spar.get("sefaria_ref")
+    }
+    needed_refs = needed_cit_refs | needed_par_refs
     scorer_ctx = (
         CitationCorpusContext.from_sqlite(DB_PATH, needed_refs=needed_refs)
         if DB_PATH.exists()
@@ -99,23 +121,43 @@ def main() -> int:
     seq = 0
 
     with ExitStack() as stack:
-        conn = stack.enter_context(open_sqlite(DB_PATH, readonly=True)) if DB_PATH.exists() else None
-        if conn is not None:
-            db_texts = dict(conn.execute("SELECT sefaria_ref, he_text FROM segments").fetchall())
-            if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments'").fetchone():
-                db_texts.update(dict(conn.execute("SELECT ext_ref, he_text FROM external_segments").fetchall()))
-            if conn.execute(
+        conn = stack.enter_context(open_readonly_or_empty_sqlite(DB_PATH))
+        seg_map = fetch_segments_map_by_refs(conn, needed_refs)
+        db_texts: dict[str, str] = {k: row[3] for k, row in seg_map.items()}
+        missing_refs = sorted(needed_refs - set(db_texts.keys()))
+        if (
+            missing_refs
+            and conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments'").fetchone()
+        ):
+            for off in range(0, len(missing_refs), 400):
+                ch_refs = missing_refs[off : off + 400]
+                ph = ",".join("?" for _ in ch_refs)
+                for r_k, r_t in conn.execute(
+                    f"SELECT ext_ref, he_text FROM external_segments WHERE ext_ref IN ({ph})", tuple(ch_refs)
+                ):
+                    if r_k:
+                        db_texts[str(r_k)] = str(r_t or "")
+        still_missing = sorted(needed_refs - set(db_texts.keys()))
+        if (
+            still_missing
+            and conn.execute(
                 "SELECT 1 FROM sqlite_master WHERE type='table' AND name='shem_mishmuel_corpus'"
-            ).fetchone():
-                db_texts.update(dict(conn.execute("SELECT unit_ref, he_text FROM shem_mishmuel_corpus").fetchall()))
-            decoy_stream_rows = conn.execute(
-                """SELECT sefaria_ref, he_text FROM segments
-                   WHERE word_count BETWEEN 30 AND 140 AND category NOT IN ('tanach', 'bavli')
-                     AND intellectual_stream IN ('parshanut_aggadah', 'lomdus_halacha', 'maharal', 'kabbalah_rishonim', 'kotzk_gur_peshischa', 'izhbitz_radzin_lublin', 'classic_chassidus')"""
-            ).fetchall()
-        else:
-            db_texts = {}
-            decoy_stream_rows = []
+            ).fetchone()
+        ):
+            for off in range(0, len(still_missing), 400):
+                ch_refs = still_missing[off : off + 400]
+                ph = ",".join("?" for _ in ch_refs)
+                for r_k, r_t in conn.execute(
+                    f"SELECT unit_ref, he_text FROM shem_mishmuel_corpus WHERE unit_ref IN ({ph})", tuple(ch_refs)
+                ):
+                    if r_k:
+                        db_texts[str(r_k)] = str(r_t or "")
+        decoy_stream_rows = conn.execute(
+            """SELECT sefaria_ref, he_text FROM segments
+               WHERE word_count BETWEEN 30 AND 140 AND category NOT IN ('tanach', 'bavli')
+                 AND intellectual_stream IN ('parshanut_aggadah', 'lomdus_halacha', 'maharal', 'kabbalah_rishonim', 'kotzk_gur_peshischa', 'izhbitz_radzin_lublin', 'classic_chassidus')
+               LIMIT 800"""
+        ).fetchall()
 
         for pkt in pkts:
             mid = pkt["maamar_id"]
@@ -284,8 +326,8 @@ def main() -> int:
                     continue
                 par_si = int(spar.get("s") or spar.get("seg_index") or (2 if len(pkt["segments"]) > 1 else 1))
                 sm_seg = segs_by_idx.get(par_si) or pkt["segments"][-1]["source_raw"]
-                sm_trim = clean_for_blind_llm(sm_seg)[:650]
-                tgt_clean = clean_for_blind_llm(tgt_raw)[:520]
+                sm_trim = trim_word_boundary(clean_for_blind_llm(sm_seg), 650)
+                tgt_clean = trim_word_boundary(clean_for_blind_llm(tgt_raw), 520)
 
                 seq += 1
                 bid = f"bp-{seq:04d}"
@@ -302,7 +344,7 @@ def main() -> int:
 
     # 3. Inject >= 12% Multi-Stream Negative Canary Decoys (matching item class shape in batch)
     rng = random.Random(derive_run_seed(run_dir.name, "blind"))
-    all_par_targets = [(sref, clean_for_blind_llm(txt)[:480]) for sref, txt in decoy_stream_rows]
+    all_par_targets = [(sref, trim_word_boundary(clean_for_blind_llm(txt), 480)) for sref, txt in decoy_stream_rows]
     if not all_par_targets:
         all_par_targets = [
             (sref, clean_for_blind_llm(txt)[:480])
@@ -321,10 +363,17 @@ def main() -> int:
                 )
             )
         ] or [(sref, clean_for_blind_llm(txt)[:480]) for sref, txt in list(db_texts.items())[:25]]
-    has_pars = any(m.get("connection_class") == "parallel_footnote" for m in internal_mapping.values())
+    n_cits = sum(1 for m in internal_mapping.values() if m.get("connection_class") == "citation")
+    n_pars = sum(1 for m in internal_mapping.values() if m.get("connection_class") == "parallel_footnote")
     n_canaries = max(2, round(0.12 * seq)) if seq > 0 and all_par_targets else 0
+    if n_cits > 0 and cit_canary_pool and n_pars > 0:
+        n_cit_canaries = max(1, min(n_canaries - 1, round(n_canaries * (n_cits / max(1, seq)))))
+    elif n_cits > 0 and cit_canary_pool:
+        n_cit_canaries = n_canaries
+    else:
+        n_cit_canaries = 0
     for c_idx in range(1, n_canaries + 1):
-        if not has_pars and cit_canary_pool:
+        if c_idx <= n_cit_canaries:
             sm_seg_ref, sm_trim, anc_ex = rng.choice(cit_canary_pool)
             decoy_ref, decoy_txt = rng.choice(all_par_targets)
             for _try in range(40):

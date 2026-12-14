@@ -44,6 +44,7 @@ from smlib.io import (  # noqa: E402
     atomic_write_json,
     bump_sqlite_corpus_epoch,
     ensure_sefaria_indexes,
+    fetch_existing_refs,
     open_sqlite,
     safe_slug,
 )
@@ -73,15 +74,48 @@ SORTED_CATALOG_PREFIXES = sorted(
     reverse=True,
 )
 
+
+def _derive_external_print_cues() -> list[tuple[re.Pattern[str], str, str, str]]:
+    """Derive print-work cue matchers dynamically from `WorksRegistry` (`works_registry.json`)."""
+    reg = get_works_registry()
+    spec: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+        ("avnei_nezer", "(מסורת בית אבא)", (r'כ"ק\s+א(?:א)?מו"ר',)),
+        ("eglei_tal", "", ()),
+        ("panim_yafot", "", (r"בס['׳]\s+פנים\s+יפות",)),
+        ("ruth_rabbah", "", (r"מדרש\s+רות",)),
+        ("abudarham", "", ()),
+        ("sefer_mitzvot_gadol", "", ()),
+    )
+    out: list[tuple[re.Pattern[str], str, str, str]] = []
+    for wid, disp_suffix, extra_pats in spec:
+        w = reg.by_id.get(wid)
+        if w is None or w.is_post_1926_or_copyrighted():
+            continue
+        if disp_suffix:
+            disp_he = f"{w.sefer_he} {disp_suffix}".strip()
+        elif wid in ("eglei_tal", "panim_yafot") and w.author_he:
+            short_auth = w.author_he.split(" (")[0].strip()
+            disp_he = f"{w.sefer_he} ({short_auth})"
+        else:
+            disp_he = w.web_canonical_he or w.sefer_he
+        pats: list[str] = list(extra_pats)
+        raw_aliases = [w.sefer_he, *w.aliases_he, *w.external_work_he_aliases]
+        for alias in raw_aliases:
+            clean = str(alias or "").strip()
+            if not clean or "(" in clean or (len(clean) < 5 and '"' not in clean):
+                continue
+            esc = re.escape(clean).replace(r"\ ", r"\s+")
+            pats.append(rf"(?:^|(?<=[\s(\[\"']))[ובכלהמש]?{esc}")
+        if not pats:
+            continue
+        out.append(
+            (re.compile("|".join(dict.fromkeys(pats))), disp_he, reg.normalize_citation_category(w.category), "")
+        )
+    return out
+
+
 # Named external/print works frequently quoted in Shem MiShmuel that may be absent from Sefaria's link table
-EXTERNAL_PRINT_CUES: list[tuple[re.Pattern[str], str, str, str]] = [
-    (re.compile(r"כ\"ק\s+א(?:א)?מו\"ר|אבני\s+נזר"), "אבני נזר (מסורת בית אבא)", "acharonim_chassidus", ""),
-    (re.compile(r"אגלי\s+טל"), "אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)", "acharonim_chassidus", ""),
-    (re.compile(r"בס['׳]\s+פנים\s+יפות|בפנים\s+יפות"), "פנים יפות (רבי פנחס הלוי הורוויץ)", "acharonim_chassidus", ""),
-    (re.compile(r"במדרש\s+רות"), "רות רבה", "midrash_aggadah", ""),
-    (re.compile(r"באבודרהם"), "ספר אבודרהם", "rishonim", ""),
-    (re.compile(r"בסמ\"ג|הסמ\"ג"), 'ספר מצוות גדול (סמ"ג)', "rishonim", ""),
-]
+EXTERNAL_PRINT_CUES: list[tuple[re.Pattern[str], str, str, str]] = _derive_external_print_cues()
 
 STOPWORDS = set(STOPWORDS_HE) | {"בו", "בה", "לו", "לה", "לפי", "ענין", "דבר", "אמר", "כתוב", "כתיב", "הנה", "נראה"}
 
@@ -102,7 +136,7 @@ expand_search_query_acronyms = rtr.expand_unambiguous_acronyms_for_search
 
 
 def extract_rashei_tevos(raw: str) -> list[dict[str, Any]]:
-    return rtr.extract_rashei_tevos(raw)
+    return rtr.extract_rashei_tevos(raw, contextual_overrides=rtr.load_contextual_overrides())
 
 
 def parse_year_and_occasion(
@@ -207,53 +241,19 @@ def ensure_sqlite_updated() -> None:
         if "he_ref" not in seg_cols:
             conn.execute("ALTER TABLE segments ADD COLUMN he_ref TEXT NOT NULL DEFAULT ''")
 
-        existing_refs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments")}
-        existing_fts_refs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments_fts")}
-        new_segs: list[tuple[Any, ...]] = []
-        new_he_refs: list[tuple[str, str]] = []
+        staged_segs: dict[str, tuple[str, str, str, str, str]] = {}
         new_edges: list[tuple[str, str, str]] = []
 
         def _queue_seg(tref: str, he_txt: str, cat: str, idx_title: str, he_ref_hint: str = "") -> None:
             if (
                 not tref
                 or not he_txt
-                or tref in existing_refs
+                or tref in staged_segs
                 or tref.startswith("Shem MiShmuel")
                 or hrr.is_non_classical_ref(tref)
             ):
                 return
-            cons = norm_cons(he_txt)
-            if not cons:
-                return
-            try:
-                he_ref = hrr.resolve_hebrew_ref(tref, he_ref_hint, allow_book_fallback=True)
-            except (ValueError, KeyError, TypeError) as exc:
-                skips.add("resolve_he_ref", example=f"{tref}: {exc}")
-                return
-            existing_refs.add(tref)
-            cat_meta = match_catalog(tref)
-            if cat_meta:
-                sefer_he, author_he, stream, stream_he = cat_meta
-                w_ent = _REG.lookup_sefaria(tref)
-                if w_ent is not None:
-                    cat_norm = w_ent.corpus_id
-                elif stream == "maharal":
-                    cat_norm = "maharal"
-                elif stream == "kabbalah_rishonim":
-                    cat_norm = hrr.resolve_book_meta(tref, cat or idx_title)[0]
-                else:
-                    cat_norm = "chassidus_acharonim"
-            else:
-                corp_id, _slug, sefer_he, _ord = hrr.resolve_book_meta(tref, cat or idx_title)
-                author_he = 'חז"ל / מפרשים'
-                cat_norm = corp_id
-                stream = "kabbalah_rishonim"
-                stream_he = "מקורות"
-            url = f"https://www.sefaria.org/{tref.replace(' ', '_').replace(':', '.')}"
-            new_segs.append(
-                (tref, url, sefer_he, author_he, cat_norm, stream, stream_he, he_txt, cons, len(cons.split()), he_ref)
-            )
-            new_he_refs.append((tref, he_ref))
+            staged_segs[tref] = (tref, he_txt, cat, idx_title, he_ref_hint)
 
         for cf in sorted(COCITE_DIR.glob("cocite_*.json")):
             try:
@@ -328,6 +328,46 @@ def ensure_sqlite_updated() -> None:
                 cats = tdoc.get("categories") or []
                 cat = cats[0] if cats else (tdoc.get("type") or "")
                 _flatten_vague_doc(tdoc.get("he"), base_ref, base_he, cat, tdoc.get("indexTitle") or "")
+
+        existing_refs = fetch_existing_refs(conn, "segments", "sefaria_ref", set(staged_segs.keys()))
+        existing_fts_refs = fetch_existing_refs(conn, "segments_fts", "sefaria_ref", set(staged_segs.keys()))
+        new_segs: list[tuple[Any, ...]] = []
+        new_he_refs: list[tuple[str, str]] = []
+        for tref, he_txt, cat, idx_title, he_ref_hint in staged_segs.values():
+            if tref in existing_refs:
+                continue
+            cons = norm_cons(he_txt)
+            if not cons:
+                continue
+            try:
+                he_ref = hrr.resolve_hebrew_ref(tref, he_ref_hint, allow_book_fallback=True)
+            except (ValueError, KeyError, TypeError) as exc:
+                skips.add("resolve_he_ref", example=f"{tref}: {exc}")
+                continue
+            existing_refs.add(tref)
+            cat_meta = match_catalog(tref)
+            if cat_meta:
+                sefer_he, author_he, stream, stream_he = cat_meta
+                w_ent = _REG.lookup_sefaria(tref)
+                if w_ent is not None:
+                    cat_norm = w_ent.corpus_id
+                elif stream == "maharal":
+                    cat_norm = "maharal"
+                elif stream == "kabbalah_rishonim":
+                    cat_norm = hrr.resolve_book_meta(tref, cat or idx_title)[0]
+                else:
+                    cat_norm = "chassidus_acharonim"
+            else:
+                corp_id, _slug, sefer_he, _ord = hrr.resolve_book_meta(tref, cat or idx_title)
+                author_he = 'חז"ל / מפרשים'
+                cat_norm = corp_id
+                stream = "kabbalah_rishonim"
+                stream_he = "מקורות"
+            url = f"https://www.sefaria.org/{tref.replace(' ', '_').replace(':', '.')}"
+            new_segs.append(
+                (tref, url, sefer_he, author_he, cat_norm, stream, stream_he, he_txt, cons, len(cons.split()), he_ref)
+            )
+            new_he_refs.append((tref, he_ref))
 
         if new_segs:
             conn.executemany(
@@ -470,7 +510,7 @@ def main() -> int:
         for seg in pkt["segments"]:
             s_i = seg["seg_index"]
             toks_full = czm.tokenize_raw(seg["source_raw"])
-            segment_tokens_index[mid][str(s_i)] = toks_full
+            segment_tokens_index[mid][str(s_i)] = [t.model_dump() for t in toks_full]
             zones = czm.partition_citation_zones(seg["source_raw"], toks_full)
             seg["_split_hints"] = pcb.propose_paragraph_splits(seg["source_raw"], toks_full, zones, min_words=90)
             seg["_toks_compact"] = " ".join(f"{t['w']}:{t['raw']}" for t in toks_full)

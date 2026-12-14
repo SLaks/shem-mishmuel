@@ -138,8 +138,9 @@ def _create_full_schema_db(db_path: Path, *, with_redundant: bool = True) -> Non
                 source_table TEXT NOT NULL,
                 ref_key TEXT NOT NULL,
                 chunk_idx INTEGER NOT NULL,
+                text_sha256 TEXT NOT NULL DEFAULT '',
                 vec BLOB NOT NULL,
-                PRIMARY KEY (model_name, source_table, ref_key, chunk_idx)
+                PRIMARY KEY (model_name, source_table, ref_key, chunk_idx, text_sha256)
             );
             CREATE TABLE topic_refs (
                 topic_slug TEXT NOT NULL,

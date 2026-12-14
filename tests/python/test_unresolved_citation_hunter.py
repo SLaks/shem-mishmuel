@@ -406,6 +406,7 @@ class TestValidatorsCanaryAndOralSchema(unittest.TestCase):
                     }
                 },
                 out_path=unres_out,
+                confirmed_oral_uids=uss.load_confirmed_oral_uids(ovr_p),
                 overrides_path=ovr_p,
                 write=True,
             )

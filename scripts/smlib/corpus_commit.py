@@ -21,7 +21,7 @@ from typing import Any, cast
 from .audits_store import LEGACY_MONOLITHIC_FILENAME, build_sharded_audit_writes
 from .blind import GateError, gate
 from .catalog import CORPUS_META, ROLE_HE_MAP, SECTION_META_BY_ID, compute_sort_key
-from .io import atomic_write_json
+from .io import atomic_write_json, open_sqlite
 
 __all__ = [
     "PathLike",
@@ -411,8 +411,9 @@ def rebuild_and_commit_corpus_indexes(
     *,
     data_dir: PathLike,
     shard_docs: dict[str, dict[str, Any]],
+    audits_doc: dict[str, Any],
+    sqlite_path: PathLike,
     changed_shard_writes: WriteSpec = (),
-    audits_doc: dict[str, Any] | None = None,
     extra_meta_by_cid: dict[str, dict[str, Any]] | None = None,
     pre_checks: Iterable[Callable[[], Any]] = (),
     local_db_indexed_segments: int | None = None,
@@ -427,7 +428,6 @@ def rebuild_and_commit_corpus_indexes(
     extra_index_writes: WriteSpec = (),
     build_graph_fn: Callable[..., dict[str, Any]] | None = None,
     manifest_overrides: Mapping[str, Any] | None = None,
-    sqlite_path: PathLike | None = None,
 ) -> dict[str, Any]:
     """Compute toc, sources, unresolved_sources, audits, optional topics/themes/graph, and manifest, validate, and commit atomically."""
     d_dir = Path(data_dir)
@@ -439,7 +439,7 @@ def rebuild_and_commit_corpus_indexes(
     manifest_path = d_dir / "manifest.json"
     graph_path = d_dir / "indexes" / "graph.json"
     workspace_local_db = d_dir.parent / "local_db"
-    sqlite_p = Path(sqlite_path) if sqlite_path is not None else (workspace_local_db / "sefaria.sqlite")
+    sqlite_p = Path(sqlite_path)
 
     # Compute citation verification summary counts & per-maamar citation counts in memory
     det_total = 0
@@ -500,6 +500,12 @@ def rebuild_and_commit_corpus_indexes(
     if extra_meta_by_cid is not None:
         unres_kwargs["extra_meta_by_cid"] = extra_meta_by_cid
     sig_params = inspect.signature(unresolved_builder).parameters
+    if "confirmed_oral_uids" in sig_params:
+        import unresolved_sources_store as uss_mod
+
+        unres_kwargs["confirmed_oral_uids"] = uss_mod.load_confirmed_oral_uids(
+            workspace_local_db / "external_source_overrides.json"
+        )
     if "write" in sig_params:
         unres_kwargs["write"] = False
     unresolved_doc = unresolved_builder(shard_docs, **unres_kwargs)
@@ -564,10 +570,13 @@ def rebuild_and_commit_corpus_indexes(
     collective_motifs_path = d_dir / "indexes" / "collective_motifs.json"
     has_motif_cits = any(bool(c.get("motif_id")) for doc in shard_docs.values() for c in (doc.get("citations") or []))
     if has_motif_cits or collective_motifs_path.exists():
+        from .adaptive_learning import AdaptiveLearningStore
         from .collective_motifs import build_collective_motifs_index
 
+        lrn_store = AdaptiveLearningStore.load(workspace_local_db / "pipeline_learning.json")
         collective_motifs_doc = build_collective_motifs_index(
             shard_docs,
+            store=lrn_store,
             sqlite_path=sqlite_p if sqlite_p.exists() else None,
             registry_path=workspace_local_db / "collective_motif_registry.json",
             out_path=collective_motifs_path,
@@ -601,19 +610,6 @@ def rebuild_and_commit_corpus_indexes(
 
         checks.append(_check_audits_complete)
 
-    from .editorial_sync import sync_shard_editorial
-
-    if isinstance(changed_shard_writes, Mapping):
-        for doc in changed_shard_writes.values():
-            if isinstance(doc, dict):
-                sync_shard_editorial(doc, create_if_missing=True)
-    else:
-        changed_list = list(changed_shard_writes)
-        for _p, doc in changed_list:
-            if isinstance(doc, dict):
-                sync_shard_editorial(doc, create_if_missing=True)
-        changed_shard_writes = changed_list
-
     result = commit_corpus_files(
         shard_writes=changed_shard_writes,
         index_writes=index_writes,
@@ -622,20 +618,20 @@ def rebuild_and_commit_corpus_indexes(
         stage=stage,
         log_path=log_path,
     )
-    if audits_doc is not None:
-        legacy_monolith = d_dir / "audits" / LEGACY_MONOLITHIC_FILENAME
-        legacy_monolith.unlink(missing_ok=True)
+    legacy_monolith = d_dir / "audits" / LEGACY_MONOLITHIC_FILENAME
+    legacy_monolith.unlink(missing_ok=True)
     # Refresh auto-mined Corpus Quote Memory & Collective Motif Registry whenever committing
     if sqlite_p.exists():
         from .corpus_quote_memory import build_corpus_quote_memory
 
-        build_corpus_quote_memory(
-            shard_docs=dict(shard_docs),
-            sqlite_path=sqlite_p,
-            learning_path=workspace_local_db / "pipeline_learning.json",
-            out_path=workspace_local_db / "corpus_quote_memory.json",
-            write=True,
-        )
+        with open_sqlite(sqlite_p, readonly=True) as qm_con:
+            build_corpus_quote_memory(
+                shard_docs=dict(shard_docs),
+                sqlite_cur=qm_con.cursor(),
+                learning_path=workspace_local_db / "pipeline_learning.json",
+                out_path=workspace_local_db / "corpus_quote_memory.json",
+                write=True,
+            )
     if has_motif_cits:
         from .collective_motifs import build_collective_motif_registry
 

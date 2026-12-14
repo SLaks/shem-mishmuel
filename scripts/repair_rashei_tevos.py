@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import rashei_tevos_resolver as rtr  # noqa: E402
 from smlib.blind import gate  # noqa: E402
 from smlib.hebrew_text import clean_html  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json, safe_slug  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -161,22 +161,34 @@ def collect_corpus_inventory() -> dict[str, Any]:
 
 
 def collect_run_inventory(run_dir: Path) -> dict[str, Any]:
-    """Audit raw segments for a pre-merge run directory (`split_units.json` or `range_plan.json`)."""
+    """Audit raw segments for a pre-merge run directory (`split_units.json`, `raw_ingested.json`, or `range_plan.json`)."""
     split_units_path = run_dir / "split_units.json"
     if split_units_path.exists():
         split_doc = json.loads(split_units_path.read_text(encoding="utf-8"))
         return _scan_units_into_inventory(list(split_doc.get("units") or []))
 
+    raw_ingested_path = run_dir / "raw_ingested.json"
+    if raw_ingested_path.exists():
+        raw_doc = json.loads(raw_ingested_path.read_text(encoding="utf-8"))
+        units_raw = raw_doc.get("maamarim") if isinstance(raw_doc, dict) else None
+        if isinstance(units_raw, list):
+            return _scan_units_into_inventory(units_raw)
+
     plan_path = run_dir / "range_plan.json"
     if not plan_path.exists():
-        raise FileNotFoundError(f"Neither split_units.json nor range_plan.json exists in {run_dir}")
+        raise FileNotFoundError(f"Neither split_units.json, raw_ingested.json, nor range_plan.json exists in {run_dir}")
 
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     units: list[dict[str, Any]] = []
     for target in plan.get("targets") or []:
         sec_id = str(target.get("section_id") or "")
-        sec_slug = re.sub(r"[^a-z0-9_]+", "_", sec_id.lower()).strip("_")
+        sec_slug = safe_slug(sec_id)
         text_cache = SEFARIA_RAW_DIR / f"shem_mishmuel_{sec_slug}_text.json"
+        if not text_cache.exists():
+            alt_slug = re.sub(r"[^a-z0-9_]+", "_", sec_id.lower()).strip("_")
+            alt_cache = SEFARIA_RAW_DIR / f"shem_mishmuel_{alt_slug}_text.json"
+            if alt_cache.exists():
+                text_cache = alt_cache
         if not text_cache.exists():
             continue
         raw_doc = json.loads(text_cache.read_text(encoding="utf-8"))
@@ -270,12 +282,21 @@ def _load_existing_contextual_overrides() -> dict[str, str]:
     """Load persisted contextual Rashei Tevos overrides `{maamar_id:seg:pos:abbr: exp}`."""
     if not rtr.CONTEXTUAL_OVERRIDES_PATH.exists():
         return {}
-    try:
-        doc = json.loads(rtr.CONTEXTUAL_OVERRIDES_PATH.read_text(encoding="utf-8"))
-        raw_map = doc.get("overrides") or {}
-        return {str(k): str(v) for k, v in raw_map.items() if str(k).strip() and str(v).strip()}
-    except Exception:
-        return {}
+    doc = json.loads(rtr.CONTEXTUAL_OVERRIDES_PATH.read_text(encoding="utf-8"))
+    gate(
+        isinstance(doc, dict),
+        "rashei_tevos",
+        "corrupt_overrides",
+        f"Corrupt rashei_tevos_contextual_overrides JSON at {rtr.CONTEXTUAL_OVERRIDES_PATH}",
+    )
+    raw_map = doc.get("overrides") or {}
+    gate(
+        isinstance(raw_map, dict),
+        "rashei_tevos",
+        "corrupt_overrides",
+        f"Invalid 'overrides' field in {rtr.CONTEXTUAL_OVERRIDES_PATH}",
+    )
+    return {str(k): str(v) for k, v in raw_map.items() if str(k).strip() and str(v).strip()}
 
 
 def _enrich_item_with_bertevot(

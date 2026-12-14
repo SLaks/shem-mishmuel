@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 from contextlib import ExitStack
+import copy
 import hashlib
 import json
 import random
@@ -19,6 +20,7 @@ import re
 import sqlite3
 import sys
 from collections import defaultdict
+from collections.abc import Mapping
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -31,6 +33,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import citation_chain_builder as ccb  # noqa: E402
 import citation_zone_matcher as czm  # noqa: E402
 import external_source_resolver as esr  # noqa: E402
+import citation_highlighter as ch  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import merge_extracted_citations as mec  # noqa: E402
 import merge_vague_citations as mvc  # noqa: E402
@@ -44,16 +47,23 @@ from smlib.adaptive_learning import (  # noqa: E402
 )
 from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
-from smlib.blind import enforce_canary_gate, gate, load_verdicts_deterministic  # noqa: E402
+from smlib.blind import (  # noqa: E402
+    coerce_verdict,
+    enforce_canary_gate,
+    gate,
+    load_typed_verdicts_map,
+)
 from smlib.catalog import classify_citation_usage  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
+from smlib.editorial_sync import sync_shard_editorial  # noqa: E402
 from smlib.hebrew_norm import (  # noqa: E402
     deduplicate_proclitic_aliases,
     strip_proclitic_prefix,
 )
-from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.obligation_ledger import fold_construct_he, strip_trailing_locator  # noqa: E402
+from smlib.schemas import BlindCitationVerdict, resolve_citation_mode_and_status  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
 
 log = get_logger("authority_cue_scanner")
@@ -206,6 +216,11 @@ def bootstrap_registry() -> dict[str, Any]:
       - syntactic frame discovery across all 159 shards
     """
     reg = load_registry()
+    existing_zone_rules = {
+        str(item["authority_id"]): copy.deepcopy(item["zone_rule"])
+        for item in (reg.get("authorities") or [])
+        if isinstance(item, dict) and item.get("authority_id") and isinstance(item.get("zone_rule"), dict)
+    }
     seed_ids = {item["authority_id"] for item in _SEED_AUTHORITIES}
     preserved_curated = [
         item for item in (reg.get("authorities") or []) if item.get("status") in ("curated", "non_source")
@@ -213,8 +228,9 @@ def bootstrap_registry() -> dict[str, Any]:
     auth_by_id: dict[str, dict[str, Any]] = {}
     for item in _SEED_AUTHORITIES + preserved_curated:
         aid = item["authority_id"]
+        zr = item.get("zone_rule") if isinstance(item.get("zone_rule"), dict) else existing_zone_rules.get(aid)
         if aid not in auth_by_id:
-            auth_by_id[aid] = {
+            ent_doc: dict[str, Any] = {
                 "authority_id": aid,
                 "category": item.get("category", "acharonim_chassidus"),
                 "aliases_he": deduplicate_proclitic_aliases(
@@ -224,6 +240,9 @@ def bootstrap_registry() -> dict[str, Any]:
                 "sefaria_book_prefixes": list(dict.fromkeys(item.get("sefaria_book_prefixes", []))),
                 "status": item.get("status", "active"),
             }
+            if zr:
+                ent_doc["zone_rule"] = copy.deepcopy(zr)
+            auth_by_id[aid] = ent_doc
         else:
             cur = auth_by_id[aid]
             cur["aliases_he"] = deduplicate_proclitic_aliases(
@@ -233,6 +252,8 @@ def bootstrap_registry() -> dict[str, Any]:
             for p in item.get("sefaria_book_prefixes", []):
                 if p and p not in cur["sefaria_book_prefixes"]:
                     cur["sefaria_book_prefixes"].append(p)
+            if zr and "zone_rule" not in cur:
+                cur["zone_rule"] = copy.deepcopy(zr)
 
     alias_to_id: dict[str, str] = {}
     prefix_to_id: dict[str, str] = {}
@@ -1091,7 +1112,7 @@ def record_cue_rescan_feedback(
     inv_by_id: dict[str, dict[str, Any]],
     authored: dict[str, dict[str, Any]],
     blind_meta: dict[str, dict[str, Any]],
-    verdicts: dict[str, dict[str, Any]],
+    verdicts: Mapping[str, BlindCitationVerdict | Mapping[str, Any]],
 ) -> dict[str, Any]:
     """Record post-Canary authority-cue triage and blind verdicts into `store`."""
     if store.has_applied_run("authority_cue", run_id):
@@ -1129,14 +1150,15 @@ def record_cue_rescan_feedback(
             )
             recorded += 1
 
+    zone_outcomes = []
     for bid, meta in sorted(blind_meta.items()):
         if meta.get("is_canary"):
             continue
-        v = verdicts.get(bid)
-        if not v:
+        v_raw = verdicts.get(bid)
+        if not v_raw:
             continue
-        verd = str(v.get("verdict") or v.get("v") or "rejected")
-        is_acc = verd in ("accepted", "accepted_with_girsa_note")
+        v_obj = coerce_verdict(v_raw, BlindCitationVerdict, fallback_id=bid)
+        is_acc = v_obj.is_accepted
         ch_outcome = "accepted" if is_acc else "rejected"
         obs_outcome = "accept" if is_acc else "reject"
         sref = str(meta.get("candidate_sefaria_ref") or "").strip()
@@ -1154,7 +1176,18 @@ def record_cue_rescan_feedback(
                 example=str(inv_it.get("cue_token") or ""),
             )
             recorded += 1
+            zo = czm.make_zone_outcome(
+                cue_or_text=str(inv_it.get("cue_token") or ""),
+                sefaria_ref=sref,
+                accepted=is_acc,
+                maamar_id=str(meta.get("maamar_id") or meta.get("shem_mishmuel_ref") or ""),
+                zone_id_hint=str(inv_it.get("zone_kind") or ""),
+            )
+            if zo is not None:
+                zone_outcomes.append(zo)
 
+    if zone_outcomes:
+        store.record_zone_feedback(f"authcue:{run_id}", zone_outcomes)
     store.mark_run_applied("authority_cue", run_id)
     return {"skipped": False, "recorded": recorded}
 
@@ -1174,24 +1207,21 @@ def merge_cue_rescan(
 
     blind_key = json.loads((run_dir / "cue_blind_key.json").read_text(encoding="utf-8"))
     blind_meta = blind_key["blind_items_meta"]
-    verdicts: dict[str, dict[str, Any]] = {}
-    for r in load_verdicts_deterministic(run_dir / "cue_blind_verdicts", pattern="cbverdict_*.json"):
-        bid = r.get("blind_id") or r.get("bid")
-        if bid:
-            verdicts[bid] = r
+    verdicts = load_typed_verdicts_map(
+        run_dir / "cue_blind_verdicts",
+        BlindCitationVerdict,
+        pattern="cbverdict_*.json",
+    )
 
     canary_bids = [bid for bid, m in blind_meta.items() if m["is_canary"]]
     real_count = sum(1 for m in blind_meta.values() if not m["is_canary"])
-    false_acc = [
-        bid for bid in canary_bids if verdicts.get(bid, {}).get("verdict") in ("accepted", "accepted_with_girsa_note")
-    ]
+    false_acc = [bid for bid in canary_bids if bid in verdicts and verdicts[bid].is_canary_false_accept]
     enforce_canary_gate(
         len(canary_bids),
         len(false_acc),
         max_rate=0.03,
         min_decoys=(1 if real_count > 0 else 0),
         stage="cue_rescan_merge",
-        log_path=LOGS_DIR / "pipeline_issues.jsonl",
     )
 
     shards = _load_shard_docs()
@@ -1202,8 +1232,10 @@ def merge_cue_rescan(
     audits_by_id = {a["audit_id"]: a for a in audits_doc["audits"]}
 
     with ExitStack() as stack3:
-        con = stack3.enter_context(open_sqlite(SQLITE_PATH, readonly=True))
+        con = stack3.enter_context(open_readonly_or_empty_sqlite(SQLITE_PATH))
         cur = con.cursor()
+        rnh_ctx_overrides = rnh.load_contextual_overrides()
+        rnh_shingle_index = rnh.build_tanach_shingle_index(cur)
         ext_matcher = esr.LocalMultiProviderMatcher()
         stack3.callback(ext_matcher.close)
         lic_resolver = slr.SourceLicenseResolver()
@@ -1214,7 +1246,7 @@ def merge_cue_rescan(
         for bid, meta in sorted(blind_meta.items()):
             gate(bid in verdicts, "cue_rescan_merge", "missing_verdict", f"Missing blind verdict for {bid}")
             v = verdicts[bid]
-            verd = v.get("verdict") or v.get("v")
+            verd = v.verdict
             aid = f"aud-cit-{meta['cue_id']}"
             if meta["is_canary"]:
                 audits_by_id[aid] = {
@@ -1239,8 +1271,8 @@ def merge_cue_rescan(
                     },
                     "blind_agent_evaluation": {
                         "verifier_model_tier": "blind-mashgiach",
-                        "independent_source_claim_he": v.get("independent_source_claim_he", ""),
-                        "independent_target_claim_he": v.get("independent_target_claim_he", ""),
+                        "independent_source_claim_he": v.src_claim_he or "קטע מוסווה במבחן סמוי",
+                        "independent_target_claim_he": v.tgt_claim_he or "מקור אקראי",
                         "notes": "Negative Canary Decoy correctly rejected.",
                     },
                     "verdict": "rejected",
@@ -1270,13 +1302,13 @@ def merge_cue_rescan(
                 },
                 "blind_agent_evaluation": {
                     "verifier_model_tier": "blind-mashgiach",
-                    "independent_source_claim_he": v.get("independent_source_claim_he", ""),
-                    "independent_target_claim_he": v.get("independent_target_claim_he", ""),
-                    "notes": (v.get("girsa_note_he") or "Accepted by stateless context-free verifier."),
+                    "independent_source_claim_he": v.src_claim_he or "נסקר עיוורת",
+                    "independent_target_claim_he": v.tgt_claim_he or "נסקר עיוורת",
+                    "notes": v.girsa_note_he or "Accepted by stateless context-free verifier.",
                 },
                 "verdict": verd,
             }
-            if verd not in ("accepted", "accepted_with_girsa_note"):
+            if not v.is_accepted:
                 counts["rejected"] += 1
                 continue
 
@@ -1318,12 +1350,19 @@ def merge_cue_rescan(
                 len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"]
             )
             cmode = meta["citation_mode"]
+            girsa_res = resolve_citation_mode_and_status(
+                citation_mode=cmode,
+                overlap=float(meta.get("ngram_overlap") or 0.0),
+                verdict=verd,
+                girsa_note_he=v.girsa_note_he,
+                has_anchored_quote=bool(anc.get("exact_text")),
+            )
             new_cit = {
                 "citation_id": cid,
                 "seg_index": meta["seg_index"],
                 "source_anchor": anc,
                 "category": mvc.citation_category_for_ref(sref, sqlite_cat),
-                "citation_mode": cmode,
+                "citation_mode": girsa_res.citation_mode,
                 "usage_role": u_role,
                 "display_ref_he": disp_he,
                 "sefaria_ref": sref,
@@ -1334,16 +1373,14 @@ def merge_cue_rescan(
                 **({"source_url": s_url} if prov_name != "sefaria" and s_url else {}),
                 "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": prov_name == "sefaria"},
                 "verification": {
-                    "status": "verified_girsa_variant"
-                    if verd == "accepted_with_girsa_note"
-                    else ("verified_exact" if cmode == "direct_quote" else "verified_paraphrase"),
+                    "status": girsa_res.verification_status,
                     "method": "context_free_verifier_agent",
                     "confidence": 0.90,
                     "audit_id": aid,
                 },
             }
-            if verd == "accepted_with_girsa_note" and (v.get("girsa_note_he") or "").strip():
-                new_cit["diyuk_check"]["girsa_variant_note_he"] = v["girsa_note_he"].strip()
+            if girsa_res.girsa_variant_note_he:
+                new_cit["diyuk_check"]["girsa_variant_note_he"] = girsa_res.girsa_variant_note_he
             doc["citations"].append(new_cit)
             counts["accepted"] += 1
 
@@ -1499,7 +1536,9 @@ def merge_cue_rescan(
                 by_seg[int(c["seg_index"])].append(c)
             for seg in doc.get("segments", []):
                 mec.repair_segment_editorial_punct(seg, by_seg.get(int(seg["seg_index"]), []))
-            rnh.apply_post_merge_overlay_to_doc(doc, cur)
+            sync_shard_editorial(doc, create_if_missing=True)
+            ch.annotate_shard_citations(doc)
+            rnh.apply_post_merge_overlay_to_doc(doc, cur, rnh_ctx_overrides, shingle_index=rnh_shingle_index)
             slr.enrich_shard_licenses(doc, lic_resolver)
             for c in doc.get("citations") or []:
                 used_cit_aids.add(c["verification"]["audit_id"])
@@ -1515,10 +1554,10 @@ def merge_cue_rescan(
         shard_docs=shard_docs,
         changed_shard_writes=[(shard_paths[m], shard_docs[m]) for m in sorted(shard_docs)],
         audits_doc=audits_doc,
+        sqlite_path=SQLITE_PATH,
         extra_meta_by_cid=extra_meta_by_cid,
         sources_builder=mvc.rebuild_sources_index,
         stage="cue_rescan_merge",
-        log_path=LOGS_DIR / "pipeline_issues.jsonl",
     )
 
     bootstrap_registry()

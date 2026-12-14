@@ -29,7 +29,7 @@ import sqlite3
 import sys
 from typing import Any
 
-from .adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
+from .adaptive_learning import AdaptiveLearningStore
 from .catalog import SECTION_META_BY_ID
 from .chronology import classify_witness_chronology
 from .hebrew_norm import (
@@ -321,20 +321,13 @@ def _quote_tolerant_phrase_regex(phrase: str) -> str:
     return r"\s+".join(parts)
 
 
-def compile_vague_cue_pattern(
-    store: AdaptiveLearningStore | None = None,
-    *,
-    learning_path: Path | None = None,
-) -> re.Pattern[str]:
+def compile_vague_cue_pattern(store: AdaptiveLearningStore) -> re.Pattern[str]:
     """Compile the collective/vague attribution regex dynamically with adaptive learning hooks."""
-    active_store = store or AdaptiveLearningStore.load(learning_path or DEFAULT_LEARNING_PATH)
     suppressed = {
-        strip_diacritics(norm_quotes(x)).strip()
-        for x in active_store.get_active_set("vague", "suppressed_collective_cues")
+        strip_diacritics(norm_quotes(x)).strip() for x in store.get_active_set("vague", "suppressed_collective_cues")
     }
     learned = {
-        strip_diacritics(norm_quotes(x)).strip()
-        for x in active_store.get_active_set("vague", "learned_collective_cues")
+        strip_diacritics(norm_quotes(x)).strip() for x in store.get_active_set("vague", "learned_collective_cues")
     }
 
     verbs_alt = "|".join(_ATTRIBUTION_VERBS_PREFIX_FREE)
@@ -367,12 +360,13 @@ def compile_vague_cue_pattern(
 def discover_candidate_collective_cues(
     shard_docs: Iterable[Mapping[str, Any]],
     *,
+    store: AdaptiveLearningStore,
     min_count: int = 2,
 ) -> list[dict[str, Any]]:
     """Scan segments organically for recurring attribution-verb + collective/honorific phrases."""
     counts: Counter[str] = Counter()
     distinct_shards: dict[str, set[str]] = defaultdict(set)
-    base_rx = compile_vague_cue_pattern()
+    base_rx = compile_vague_cue_pattern(store)
 
     for doc in shard_docs:
         mid = str(doc.get("maamar_id") or "")
@@ -624,7 +618,7 @@ def match_item_to_registry(
 def cluster_vague_items_into_motifs(
     items: list[dict[str, Any]],
     *,
-    registry_doc: Mapping[str, Any] | None = None,
+    registry_doc: Mapping[str, Any],
 ) -> dict[str, list[str]]:
     """Assign `cue_multiplicity`, `motif_signature`, `motif_id`, and `registry_hit` in-place.
 
@@ -685,30 +679,11 @@ def cluster_vague_items_into_motifs(
 
 
 def extract_provider_from_ref(ref_str: str) -> str:
-    """Determine canonical source_provider enum from a ref prefix."""
+    """Determine canonical source_provider enum from a ref prefix (SSOT via `WorksRegistry`)."""
     s = (ref_str or "").strip()
-    low = s.lower()
-    if low.startswith("jewishbooks:"):
-        return "jewishbooks"
-    if low.startswith("otzaria:"):
-        return "otzaria"
-    if low.startswith("wikisource:"):
-        return "wikisource_he"
-    if low.startswith("dicta:"):
-        return "dicta_library"
-    if low.startswith("chabadlibrary:"):
-        return "chabadlibrary"
-    if low.startswith("daat:"):
-        return "daat"
-    if low.startswith("benyehuda:"):
-        return "benyehuda"
-    if low.startswith("opensiddur:"):
-        return "opensiddur"
-    if low.startswith("tashma:"):
-        return "tashma"
-    if low.startswith("external:"):
+    if s.lower().startswith("external:"):
         return "curated_print"
-    return "sefaria"
+    return get_works_registry().extract_provider_from_ref(s) or "sefaria"
 
 
 def canonicalize_source_url(ref_str: str, provider: str = "", existing_url: str = "") -> str:
@@ -1107,6 +1082,7 @@ def _center_witness_excerpt(raw_he: str, query_text: str, max_len: int = 440) ->
 def build_collective_motifs_index(
     shard_docs: Mapping[str, Mapping[str, Any]],
     *,
+    store: AdaptiveLearningStore,
     sqlite_path: Path | None = DEFAULT_SQLITE_PATH,
     registry_path: Path | None = DEFAULT_REGISTRY_PATH,
     out_path: Path | None = DEFAULT_MOTIFS_INDEX_PATH,
@@ -1115,6 +1091,7 @@ def build_collective_motifs_index(
     """Build Option C `data/indexes/collective_motifs.json` from all shards with `motif_id` citations."""
     reg_doc = load_motif_registry(registry_path)
     reg_motifs = reg_doc.get("motifs") or {}
+    cue_pattern = compile_vague_cue_pattern(store)
 
     # Lazy-import citation_highlighter to reuse precomputed quote spans cleanly.
     scripts_dir = str(ROOT / "scripts")
@@ -1165,7 +1142,7 @@ def build_collective_motifs_index(
                 motif_buckets[motif_id] = bucket
 
             # Extract concise cue phrase from the anchor
-            cue_m = compile_vague_cue_pattern().search(strip_diacritics(exact_text))
+            cue_m = cue_pattern.search(strip_diacritics(exact_text))
             cue_he = cue_m.group(0) if cue_m else strip_diacritics(exact_text)[:40]
 
             occs_list: list[dict[str, Any]] = bucket["occurrences"]

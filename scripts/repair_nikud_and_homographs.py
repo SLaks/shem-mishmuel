@@ -37,7 +37,7 @@ from smlib.hebrew_norm import (  # noqa: E402
     strip_proclitics,
 )
 from smlib.hebrew_text import strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite  # noqa: E402
+from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite, safe_slug  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 
 log = get_logger("repair_nikud_and_homographs")
@@ -790,10 +790,14 @@ def hydrate_maamar_nakdan_cache(
         return cpath
 
     sec_id = str(doc.get("section_id") or "")
-    sec_slug = re.sub(r"[^a-z0-9]+", "_", sec_id.lower()).strip("_")
+    sec_slug = safe_slug(sec_id) if sec_id else ""
+    alt_slug = re.sub(r"[^a-z0-9]+", "_", sec_id.lower()).strip("_") if sec_id else ""
     raw_by_cons: dict[str, list[str]] = {}
     if sec_slug and nakdan_raw_dir.exists():
-        for ch_file in sorted(nakdan_raw_dir.glob(f"nakdan_{sec_slug}_*.json")):
+        cand_files = list(sorted(nakdan_raw_dir.glob(f"nakdan_{sec_slug}_*.json")))
+        if alt_slug and alt_slug != sec_slug:
+            cand_files.extend(sorted(nakdan_raw_dir.glob(f"nakdan_{alt_slug}_*.json")))
+        for ch_file in dict.fromkeys(cand_files):
             try:
                 ch_doc = json.loads(ch_file.read_text(encoding="utf-8"))
                 for nk_seg in ch_doc.get("nikud") or []:
@@ -1941,11 +1945,23 @@ def _classify_morph_clash_inner(
 def load_contextual_overrides() -> dict[str, str]:
     if not CONTEXTUAL_OVERRIDES_PATH.exists():
         return {}
-    try:
-        data = json.loads(CONTEXTUAL_OVERRIDES_PATH.read_text(encoding="utf-8"))
-        return dict(data.get("overrides", {})) if isinstance(data, dict) else {}
-    except Exception:
+    data = json.loads(CONTEXTUAL_OVERRIDES_PATH.read_text(encoding="utf-8"))
+    gate(
+        isinstance(data, dict),
+        "nikud_repair",
+        "corrupt_overrides",
+        f"Corrupt nikud_contextual_overrides JSON at {CONTEXTUAL_OVERRIDES_PATH}",
+    )
+    ov = data.get("overrides")
+    if ov is None:
         return {}
+    gate(
+        isinstance(ov, dict),
+        "nikud_repair",
+        "corrupt_overrides",
+        f"Invalid 'overrides' field in {CONTEXTUAL_OVERRIDES_PATH}",
+    )
+    return {str(k): str(v) for k, v in ov.items()}
 
 
 def save_contextual_overrides(ov_map: dict[str, str]) -> None:
@@ -1962,13 +1978,15 @@ def save_contextual_overrides(ov_map: dict[str, str]) -> None:
 def _scoped_mids_from_run_dir(run_dir: Path | None) -> set[str] | None:
     if run_dir is None:
         return None
-    for fname in ("tokens_index.json", "raw_ingested.json"):
+    for fname in ("tokens_index.json", "raw_ingested.json", "split_units.json"):
         p = run_dir / fname
         if p.exists():
             data = json.loads(p.read_text(encoding="utf-8"))
-            if isinstance(data, dict) and isinstance(data.get("maamarim"), list):
-                return {str(m["maamar_id"]) for m in data["maamarim"] if m.get("maamar_id")}
             if isinstance(data, dict):
+                if isinstance(data.get("maamarim"), list):
+                    return {str(m["maamar_id"]) for m in data["maamarim"] if m.get("maamar_id")}
+                if isinstance(data.get("units"), list):
+                    return {str(u["maamar_id"]) for u in data["units"] if u.get("maamar_id")}
                 return {str(k) for k in data.keys()}
     return None
 
@@ -2328,19 +2346,15 @@ def reconstruct_segment_nikud(raw: str, tok_spans: list[tuple[int, int, str]], c
 
 def apply_post_merge_overlay_to_doc(
     doc: dict[str, Any],
-    sqlite_cur: sqlite3.Cursor | None,
-    ctx_overrides: dict[str, str] | None = None,
+    sqlite_cur: sqlite3.Cursor,
+    ctx_overrides: dict[str, str],
     *,
-    shingle_index: dict[tuple[str, ...], list[tuple[str, list[str]]]] | None = None,
+    shingle_index: dict[tuple[str, ...], list[tuple[str, list[str]]]],
     provenance_out: dict[str, Any] | None = None,
 ) -> bool:
     """Apply Sefaria citation overlay, shingle overlay, repeat propagation, collocation guardrails, and overrides."""
-    if ctx_overrides is None:
-        ctx_overrides = load_contextual_overrides()
     mid = doc.get("maamar_id", "")
     changed = False
-    if shingle_index is None and sqlite_cur is not None:
-        shingle_index = build_tanach_shingle_index(sqlite_cur)
 
     seg_records: list[dict[str, Any]] = []
     for seg in doc.get("segments", []):
@@ -2353,27 +2367,26 @@ def apply_post_merge_overlay_to_doc(
         choices = list(nk_spans)
         tags = ["skip" if na.should_skip_token_nikud(t[2]) else "existing" for t in tok_spans]
         all_opts: list[list[str]] = [[] for _ in tok_spans]
-        if sqlite_cur is not None:
-            overlay_sefaria_citations(
-                doc,
-                seg,
+        overlay_sefaria_citations(
+            doc,
+            seg,
+            tok_spans,
+            sqlite_cur,
+            choices,
+            tags,
+            all_opts=all_opts,
+            provenance_out=provenance_out,
+        )
+        if shingle_index:
+            overlay_uncited_shingles(
                 tok_spans,
-                sqlite_cur,
+                shingle_index,
                 choices,
                 tags,
                 all_opts=all_opts,
                 provenance_out=provenance_out,
+                prov_prefix=f"{mid}:{seg.get('seg_index')}",
             )
-            if shingle_index:
-                overlay_uncited_shingles(
-                    tok_spans,
-                    shingle_index,
-                    choices,
-                    tags,
-                    all_opts=all_opts,
-                    provenance_out=provenance_out,
-                    prov_prefix=f"{mid}:{seg.get('seg_index')}",
-                )
         seg_records.append(
             {
                 "seg": seg,

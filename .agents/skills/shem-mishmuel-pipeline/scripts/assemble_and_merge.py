@@ -23,6 +23,7 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Mapping
 import functools
 from pathlib import Path
 from typing import Any
@@ -55,7 +56,7 @@ from smlib.adaptive_learning import (  # noqa: E402
     resolve_learning_path,
 )
 from smlib.audits_store import load_audits_doc  # noqa: E402
-from smlib.blind import enforce_canary_gate  # noqa: E402
+from smlib.blind import enforce_canary_gate, load_typed_verdicts_map, parse_verdict  # noqa: E402
 from smlib.chronology import TIER_LATE_ACHARONIM, classify_witness_chronology  # noqa: E402
 from smlib.citation_matcher import extract_content_words, is_coarse_tanach_ref  # noqa: E402
 from smlib.citation_scorer import (  # noqa: E402
@@ -67,6 +68,7 @@ from smlib.citation_scorer import (  # noqa: E402
 )
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
 from smlib.editorial_sync import solve_sub_segment_boundaries, sync_shard_editorial  # noqa: E402
+from smlib.schemas import OptionCBlindVerdict, resolve_citation_mode_and_status  # noqa: E402
 from smlib.topic_matcher import cluster_topics  # noqa: E402
 from smlib.catalog import (  # noqa: E402
     HISTORICAL_NOTES_HE,
@@ -77,7 +79,7 @@ from smlib.catalog import (  # noqa: E402
     classify_citation_usage,
 )
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics, trim_word_boundary  # noqa: E402
-from smlib.io import atomic_write_json, atomic_write_text, open_sqlite  # noqa: E402
+from smlib.io import atomic_write_json, atomic_write_text, open_readonly_or_empty_sqlite, open_sqlite  # noqa: E402
 from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
 
 log = get_logger("assemble_and_merge")
@@ -291,13 +293,14 @@ def record_core_citation_feedback(
     run_id: str,
     *,
     internal_mapping: dict[str, dict[str, Any]],
-    verdicts_by_bid: dict[str, dict[str, Any]],
+    verdicts_by_bid: Mapping[str, OptionCBlindVerdict | Mapping[str, Any]],
     anchor_by_obj_id: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Delegate Option-C citation & parallel blind verdicts to `AdaptiveLearningStore` using distinct run tags."""
     optc_cit_run = f"optc:{run_id}"
     optc_par_run = f"optc-par:{run_id}"
     cit_outcomes: list[dict[str, Any]] = []
+    zone_outcomes = []
     cit_recorded = 0
     par_recorded = 0
     cit_already = store.has_applied_run("core_citation", optc_cit_run)
@@ -308,9 +311,16 @@ def record_core_citation_feedback(
     for bid, meta in sorted(internal_mapping.items()):
         if meta.get("is_canary"):
             continue
-        v = verdicts_by_bid.get(bid, {})
-        verdict_raw = str(v.get("v") or v.get("verdict") or "rejected")
         cclass = str(meta.get("connection_class") or "citation")
+        v_raw = verdicts_by_bid.get(bid)
+        if v_raw is None:
+            continue
+        if isinstance(v_raw, OptionCBlindVerdict):
+            v_obj = v_raw
+        else:
+            cls_tag = "cit" if cclass == "citation" else "par"
+            v_obj = parse_verdict({"bid": bid, "cls": cls_tag, **dict(v_raw)}, OptionCBlindVerdict)
+        verdict_raw = v_obj.verdict
         sref = str(meta.get("candidate_sefaria_ref") or "").strip()
         sm_ref = str(meta.get("shem_mishmuel_ref") or "").strip()
         obj_id = str(meta.get("object_id") or "")
@@ -328,20 +338,18 @@ def record_core_citation_feedback(
                         "verdict": "accepted" if is_acc else "rejected",
                     }
                 )
+                zo = czm.make_zone_outcome(
+                    cue_or_text=anchor_txt,
+                    sefaria_ref=sref,
+                    accepted=is_acc,
+                    maamar_id=sm_ref or obj_id,
+                    zone_id_hint=str(meta.get("zone_kind") or ""),
+                )
+                if zo is not None:
+                    zone_outcomes.append(zo)
                 cit_recorded += 1 if is_acc else 2
         elif cclass != "citation" and not par_already:
-            sc_raw = v.get("sc")
-            if isinstance(sc_raw, list) and len(sc_raw) == 3:
-                sa, cd, pv = int(sc_raw[0]), int(sc_raw[1]), int(sc_raw[2])
-            else:
-                sc_d = v.get("scores") or {}
-                sa, cd, pv = (
-                    int(sc_d.get("shared_anchor", 0)),
-                    int(sc_d.get("conceptual_depth", 0)),
-                    int(sc_d.get("pedagogical_value", 0)),
-                )
-            tot = max(0, min(2, sa)) + max(0, min(5, cd)) + max(0, min(3, pv))
-            ok = verdict_raw == "accepted" and cd >= 2 and pv >= 2 and tot >= 6
+            ok = v_obj.passes_parallel_merge()
             store.record_channel_metric("parallel", "option_c_parallel", outcome="accepted" if ok else "rejected")
             obs_outcome = "accept" if ok else "reject"
             if sref:
@@ -372,6 +380,8 @@ def record_core_citation_feedback(
 
     if cit_outcomes and not cit_already:
         store.record_core_citation_feedback(optc_cit_run, cit_outcomes)
+    if zone_outcomes and not cit_already:
+        store.record_zone_feedback(optc_cit_run, zone_outcomes)
     if par_recorded and not par_already:
         store.mark_run_applied("parallel", optc_par_run)
     return {"skipped": False, "recorded": cit_recorded + par_recorded}
@@ -408,18 +418,10 @@ def compile_run_shards(
             if mid:
                 authored_by_id[mid] = it
 
-    verdicts_by_bid: dict[str, dict[str, Any]] = {}
     v_dir = run_dir / "blind_verdicts"
-    if v_dir.exists():
-        v_files = [f for f in sorted(v_dir.glob("verdicts_*.json")) if "_retry_" not in f.name]
-        v_files.extend(sorted(v_dir.glob("verdicts_retry_*.json")))
-        for vf in v_files:
-            vdata = json.loads(vf.read_text(encoding="utf-8"))
-            vlist = vdata if isinstance(vdata, list) else vdata.get("verdicts", [])
-            for v in vlist:
-                bid = v.get("bid") or v.get("blind_id")
-                if bid:
-                    verdicts_by_bid[bid] = v
+    verdicts_by_bid: dict[str, OptionCBlindVerdict] = (
+        load_typed_verdicts_map(v_dir, OptionCBlindVerdict, pattern="verdicts_*.json") if v_dir.exists() else {}
+    )
 
     # Hard Gate: refuse to assemble if any maamar_id or blind_id is missing (caller must run verify_stage_outputs.py!)
     missing_mids = [p["maamar_id"] for p in pkts if p["maamar_id"] not in authored_by_id]
@@ -440,14 +442,14 @@ def compile_run_shards(
     accepted_objects: dict[str, dict[str, Any]] = {}
 
     for bid, meta in internal_mapping.items():
-        v = verdicts_by_bid.get(bid, {})
-        verdict_raw = v.get("v") or v.get("verdict") or "rejected"
-        src_claim = v.get("src_claim") or v.get("independent_source_claim_he") or "נסקר עיוורת"
-        tgt_claim = v.get("tgt_claim") or v.get("independent_target_claim_he") or "נסקר עיוורת"
+        v = verdicts_by_bid[bid]
+        verdict_raw = v.verdict
+        src_claim = v.src_claim_he or "נסקר עיוורת"
+        tgt_claim = v.tgt_claim_he or "נסקר עיוורת"
 
         if meta["is_canary"]:
             canary_total += 1
-            if verdict_raw != "rejected":
+            if v.is_canary_false_accept:
                 canary_accepted += 1
             new_audits.append(
                 {
@@ -490,8 +492,8 @@ def compile_run_shards(
                 if verdict_raw in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed")
                 else "rejected"
             )
-            g_note = v.get("girsa") or v.get("girsa_note_he") or ""
-            diyuk_ok = bool(v.get("diyuk_ok", v.get("diyuk_phrase_in_sefaria", True)))
+            g_note = v.girsa_note_he
+            diyuk_ok = v.diyuk_phrase_in_sefaria
             new_audits.append(
                 {
                     "audit_id": aid,
@@ -531,19 +533,14 @@ def compile_run_shards(
                     "diyuk_in_sefaria": diyuk_ok,
                 }
         else:
-            sc_raw = v.get("sc")
-            if isinstance(sc_raw, list) and len(sc_raw) == 3:
-                sa, cd, pv = int(sc_raw[0]), int(sc_raw[1]), int(sc_raw[2])
-            else:
-                sc_d = v.get("scores") or {}
-                sa, cd, pv = (
-                    int(sc_d.get("shared_anchor", 0)),
-                    int(sc_d.get("conceptual_depth", 0)),
-                    int(sc_d.get("pedagogical_value", 0)),
-                )
-            sa, cd, pv = max(0, min(2, sa)), max(0, min(5, cd)), max(0, min(3, pv))
-            tot = sa + cd + pv
-            ok = verdict_raw == "accepted" and cd >= 2 and pv >= 2 and tot >= 6
+            par_v = parse_verdict({**v.model_dump(by_alias=False), "cls": "par"}, OptionCBlindVerdict)
+            if par_v.scores is None:
+                raise RuntimeError(f"Missing parallel scores on Option-C parallel verdict {bid}")
+            sa = par_v.scores.shared_anchor
+            cd = par_v.scores.conceptual_depth
+            pv = par_v.scores.pedagogical_value
+            tot = par_v.scores.total
+            ok = par_v.passes_parallel_merge()
             final_v = "accepted" if ok else "rejected"
             new_audits.append(
                 {
@@ -570,8 +567,8 @@ def compile_run_shards(
                         "verifier_model_tier": "blind-mashgiach",
                         "independent_source_claim_he": src_claim,
                         "independent_target_claim_he": tgt_claim,
-                        "scores": {"shared_anchor": sa, "conceptual_depth": cd, "pedagogical_value": pv, "total": tot},
-                        "notes": v.get("note") or v.get("notes") or ("אומץ בבדיקה עיוורת" if ok else "נפסל"),
+                        "scores": par_v.scores.to_scores_dict(),
+                        "notes": par_v.notes or ("אומץ בבדיקה עיוורת" if ok else "נפסל"),
                     },
                     "verdict": final_v,
                 }
@@ -598,12 +595,16 @@ def compile_run_shards(
         )
 
     rt_overrides = rtr.load_contextual_overrides()
+    rnh_ctx_overrides = rnh.load_contextual_overrides()
     typo_overrides = dt.load_typo_overrides()
     nikud_ctx_overrides = dt.load_contextual_nikud_overrides()
     built_shards: list[dict[str, Any]] = []
     raw_topics_out: list[tuple[str, dict[str, Any]]] = []
 
-    def _compile_with_cur(cur_ov: Any) -> None:
+    def _compile_with_cur(
+        cur_ov: Any,
+        shingle_idx: dict[tuple[str, ...], list[tuple[str, list[str]]]],
+    ) -> None:
         nonlocal built_shards, raw_topics_out
         for pkt in pkts:
             mid = pkt["maamar_id"]
@@ -693,22 +694,24 @@ def compile_run_shards(
                 ov = cit.get("ngram_overlap", 0.0)
                 det_aud = det_cit_audits_by_id.get(f"aud-{cid}")
                 if cit.get("unconfirmed_external"):
-                    v_status, v_method, aid, g_note, diyuk_ok = (
+                    v_status, v_method, aid, g_note, diyuk_ok, eff_cmode = (
                         "unconfirmed_marked_circle",
                         "deterministic_ngram",
                         f"aud-{cid}",
                         "",
                         False,
+                        "explicit_locus",
                     )
                 elif (det_aud is not None and det_aud.get("verdict") == "accepted") or (
                     ov >= 0.85 and cid not in routed_cit_ids and det_aud is None
                 ):
-                    v_status, v_method, aid, g_note, diyuk_ok = (
+                    v_status, v_method, aid, g_note, diyuk_ok, eff_cmode = (
                         "verified_exact",
                         "deterministic_ngram",
                         f"aud-{cid}",
                         "",
                         True,
+                        "direct_quote",
                     )
                 else:
                     acc = accepted_objects.get(cid)
@@ -716,15 +719,17 @@ def compile_run_shards(
                         continue
                     aid = acc["audit_id"]
                     v_method = "context_free_verifier_agent"
-                    g_note = acc.get("girsa_note_he") or ""
                     diyuk_ok = acc.get("diyuk_in_sefaria", True)
-                    v_status = (
-                        "unconfirmed_marked_circle"
-                        if acc["verdict"] == "marked_unconfirmed"
-                        else "verified_girsa_variant"
-                        if (acc["verdict"] == "accepted_with_girsa_note" or g_note)
-                        else ("verified_exact" if ov >= 0.85 else "verified_paraphrase")
+                    girsa_res = resolve_citation_mode_and_status(
+                        citation_mode=("direct_quote" if ov >= 0.85 else "paraphrase"),
+                        overlap=ov,
+                        verdict=acc["verdict"],
+                        girsa_note_he=acc.get("girsa_note_he") or "",
+                        has_anchored_quote=bool((cit.get("source_anchor") or {}).get("exact_text")),
                     )
+                    eff_cmode = girsa_res.citation_mode
+                    v_status = girsa_res.verification_status
+                    g_note = girsa_res.girsa_variant_note_he or ""
                 u_role, diyuk_ph = classify_citation_usage(
                     c_i,
                     segs_map[cit["seg_index"]],
@@ -751,9 +756,7 @@ def compile_run_shards(
                     "seg_index": cit["seg_index"],
                     "source_anchor": cit["source_anchor"],
                     "category": cit_cat,
-                    "citation_mode": "explicit_locus"
-                    if cit.get("unconfirmed_external")
-                    else ("direct_quote" if ov >= 0.85 else "paraphrase"),
+                    "citation_mode": eff_cmode,
                     "usage_role": u_role,
                     "display_ref_he": disp_he,
                     "sefaria_ref": cit_sref,
@@ -955,7 +958,7 @@ def compile_run_shards(
                 "theme_memberships": [],
             }
 
-            rnh.apply_post_merge_overlay_to_doc(shard_doc, cur_ov)
+            rnh.apply_post_merge_overlay_to_doc(shard_doc, cur_ov, rnh_ctx_overrides, shingle_index=shingle_idx)
             dt.apply_persisted_nikud_overrides_to_shard(shard_doc, nikud_ctx_overrides)
             dt.apply_persisted_typo_overrides_to_shard(shard_doc, typo_overrides)
 
@@ -967,11 +970,9 @@ def compile_run_shards(
             tops_in = auth.get("tops") if "tops" in auth else auth.get("topics", [])
             raw_topics_out.extend((mid, t_raw) for t_raw in tops_in or [])
 
-    if DB_PATH.exists():
-        with open_sqlite(DB_PATH, readonly=True) as conn_ov:
-            _compile_with_cur(conn_ov.cursor())
-    else:
-        _compile_with_cur(None)
+    with open_readonly_or_empty_sqlite(DB_PATH) as conn_ov:
+        cur_ov = conn_ov.cursor()
+        _compile_with_cur(cur_ov, rnh.build_tanach_shingle_index(cur_ov))
 
     eff_lp = _effective_learning_path(run_dir, learning_path=learning_path)
     if eff_lp is not None:
@@ -996,7 +997,7 @@ def compile_run_shards(
 
 
 def upgrade_and_rebuild_global_indexes(
-    extra_audits: list[dict[str, Any]] | None = None,
+    extra_audits: list[dict[str, Any]],
     extra_topics: list[tuple[str, dict[str, Any]]] | None = None,
     *,
     run_mids: set[str] | None = None,
@@ -1008,7 +1009,6 @@ def upgrade_and_rebuild_global_indexes(
     existing themes + auto-clustering new sections), and writes `toc.json`, `topics.json`,
     `sources.json`, `themes.json`, `audits.json`, and `manifest.json`.
     """
-    extra_audits = extra_audits or []
     extra_topics = extra_topics or []
     # Load existing audits, topics, themes, and authored files if present
     existing_audits: dict[str, dict[str, Any]] = {}
@@ -1034,6 +1034,7 @@ def upgrade_and_rebuild_global_indexes(
                     legacy_authored[item["maamar_id"]] = item
 
     rt_overrides = rtr.load_contextual_overrides()
+    rnh_ctx_overrides = rnh.load_contextual_overrides()
     typo_overrides = dt.load_typo_overrides()
     nikud_ctx_overrides = dt.load_contextual_nikud_overrides()
     cue_pat = re.compile(
@@ -1045,7 +1046,9 @@ def upgrade_and_rebuild_global_indexes(
     all_shards: dict[str, tuple[Path, dict[str, Any]]] = {}
     fts_scorer_ctx: CitationCorpusContext | None = None
     with ExitStack() as fts_stack:
-        conn_fts = fts_stack.enter_context(open_sqlite(DB_PATH, readonly=True)) if DB_PATH.exists() else None
+        conn_fts = fts_stack.enter_context(open_readonly_or_empty_sqlite(DB_PATH))
+        cur_fts = conn_fts.cursor()
+        rnh_shingle_index = rnh.build_tanach_shingle_index(cur_fts)
         for sp in sorted((DATA_DIR / "maamarim").rglob("*.json")):
             doc = json.loads(sp.read_text(encoding="utf-8"))
             mid = doc["maamar_id"]
@@ -1319,7 +1322,7 @@ def upgrade_and_rebuild_global_indexes(
                     synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", "")
                 )
             doc["mavo"]["opening_anchor"] = synced_oa
-            rnh.apply_post_merge_overlay_to_doc(doc, conn_fts.cursor() if conn_fts is not None else None)
+            rnh.apply_post_merge_overlay_to_doc(doc, cur_fts, rnh_ctx_overrides, shingle_index=rnh_shingle_index)
             dt.apply_persisted_nikud_overrides_to_shard(doc, nikud_ctx_overrides)
             dt.apply_persisted_typo_overrides_to_shard(doc, typo_overrides)
             all_shards[mid] = (sp, doc)
@@ -1630,13 +1633,11 @@ def upgrade_and_rebuild_global_indexes(
     )
 
     with ExitStack() as score_stack:
-        conn_score = score_stack.enter_context(open_sqlite(DB_PATH, readonly=True)) if DB_PATH.exists() else None
-        cur_score = conn_score.cursor() if conn_score is not None else None
+        conn_score = score_stack.enter_context(open_readonly_or_empty_sqlite(DB_PATH))
+        cur_score = conn_score.cursor()
         for mid, (sp, doc) in sorted(all_shards.items()):
             doc["theme_memberships"] = maamar_theme_map.get(mid, [])
-            if cur_score is not None and any(
-                is_coarse_tanach_ref(str(c.get("sefaria_ref") or "")) for c in (doc.get("citations") or [])
-            ):
+            if any(is_coarse_tanach_ref(str(c.get("sefaria_ref") or "")) for c in (doc.get("citations") or [])):
                 if ccb.resolve_coarse_tanach_citations(
                     doc, cur_score, audits_by_id=existing_audits, lic_resolver=lic_resolver
                 ):
@@ -1655,8 +1656,15 @@ def upgrade_and_rebuild_global_indexes(
                         if kid not in cur_rks:
                             cur_rks.append(kid)
                             target_seg["resolves_kushya_ids"] = cur_rks
-            ccb.process_shard_chains_and_diyuk(doc, close_spans=is_run_shard)
-            if is_run_shard:
+            if ccb.process_shard_chains_and_diyuk(
+                doc,
+                sqlite_cur=cur_score,
+                audits_by_id=existing_audits,
+                lic_resolver=lic_resolver,
+                close_spans=is_run_shard,
+            ):
+                shards_needing_score.add(mid)
+            if is_run_shard or mid in shards_needing_score:
                 sync_shard_editorial(doc, create_if_missing=True)
             # Run citation_highlighter AFTER chain/editorial refinements so popped quote_spans are recomputed.
             ch.annotate_shard_citations(doc)

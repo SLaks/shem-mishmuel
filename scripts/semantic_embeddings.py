@@ -32,7 +32,7 @@ import sqlite3
 import sys
 import time
 from collections import OrderedDict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -52,6 +52,7 @@ from smlib.io import (  # noqa: E402
     open_sqlite,
 )
 from smlib.logging_utils import get_logger  # noqa: E402
+from smlib.schemas import RerankSliceKey  # noqa: E402
 from smlib.work_matcher import canonical_work_key  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
 
@@ -152,6 +153,7 @@ class EmbeddingSearchConfig:
     dual_thesis_weight: float = 0.40
     block_size: int = 20_000
     schema_version: str = "2"
+    prompt_map: dict[str, str] = field(default_factory=dict)
 
 
 def config_for_profile(profile_name: str = DEFAULT_PROFILE_NAME) -> EmbeddingSearchConfig:
@@ -173,6 +175,7 @@ def config_for_profile(profile_name: str = DEFAULT_PROFILE_NAME) -> EmbeddingSea
         topic_merge_min_score=float(prof.get("topic_merge_min_score", 0.82)),
         topic_related_min_score=float(prof.get("topic_related_min_score", 0.55)),
         schema_version=str(prof["schema_version"]),
+        prompt_map=dict(prof.get("prompt_map") or {}),
     )
 
 
@@ -906,15 +909,24 @@ def _load_model(
     return model
 
 
-def _resolve_prompt_name(model: Any, prompt_kind: str = "parallels") -> str | None:
+def _resolve_prompt_name(
+    model: Any,
+    prompt_kind: str = "parallels",
+    *,
+    config: EmbeddingSearchConfig | None = None,
+) -> str | None:
     prompts = getattr(model, "prompts", None)
     if not isinstance(prompts, dict) or not prompts:
         return None
+    if config is not None and config.prompt_map:
+        mapped = config.prompt_map.get(prompt_kind)
+        if mapped and mapped in prompts:
+            return mapped
     if prompt_kind in prompts:
         return prompt_kind
     if prompt_kind == "document":
         return "document" if "document" in prompts else None
-    for cand in ("parallels", "related", "sources_of_ruling", "query"):
+    for cand in ("sources_of_ruling", "parallels", "related", "query"):
         if cand in prompts:
             return cand
     return None
@@ -1085,7 +1097,7 @@ def cmd_build(
 
         # Write initial embedding_meta early so resumable partial builds stay self-consistent
         write_embedding_meta(con, config=config, detected_dim=config.embed_dim)
-        p_doc = _resolve_prompt_name(model, prompt_kind="document") if not config.use_e5_prefix else None
+        p_doc = _resolve_prompt_name(model, prompt_kind="document", config=config) if not config.use_e5_prefix else None
         t0 = time.time()
         chunk_commit = 256 if config.embed_dim >= 1024 else 1500
         done = 0
@@ -1271,7 +1283,11 @@ def encode_queries(
     if missing_items:
         _np, torch, _st = _import_ml()
         model = _get_cached_model(active_cfg)
-        p_name = _resolve_prompt_name(model, prompt_kind=prompt_kind) if not active_cfg.use_e5_prefix else None
+        p_name = (
+            _resolve_prompt_name(model, prompt_kind=prompt_kind, config=active_cfg)
+            if not active_cfg.use_e5_prefix
+            else None
+        )
         with torch.inference_mode():
             enc_vecs = _encode_text_batch(model, [p for _sh, p in missing_items], batch_size=32, prompt_name=p_name)
         enc_f32 = np.asarray(enc_vecs, dtype=np.float32)
@@ -1776,7 +1792,7 @@ def cmd_build_citation_works(
             flush=True,
         )
         model = _load_model(config=config, local_files_only=True)
-        p_doc = _resolve_prompt_name(model, prompt_kind="document") if not config.use_e5_prefix else None
+        p_doc = _resolve_prompt_name(model, prompt_kind="document", config=config) if not config.use_e5_prefix else None
 
         t0 = time.time()
         chunk_commit = 2000
@@ -1843,7 +1859,7 @@ def search_book_scoped_dense(
     """
     if not ref_prefixes:
         return []
-    fast_default_min = config_for_profile("e5-small").citation_min_score
+    fast_default_min = calibrated_dense_min_score(config_for_profile("e5-small"), task="citation")
 
     def _fast_fallback() -> list[tuple[float, str, str]]:
         if not (use_fast_index and has_citation_fast_embeddings(con)):
@@ -1862,14 +1878,28 @@ def search_book_scoped_dense(
     active_cfg = config or get_db_embedding_config(con)
     _validate_embedding_meta(con, config=active_cfg)
     dim = active_cfg.embed_dim
-    eff_min = active_cfg.citation_min_score if min_score is None else float(min_score)
+    eff_min = calibrated_dense_min_score(active_cfg, task="citation") if min_score is None else float(min_score)
     np = _import_numpy()
     qvec = encode_queries([query_he], config=active_cfg, prompt_kind="sources")[0]
 
     params = tuple(sorted(p if p.endswith("%") else f"{p}%" for p in ref_prefixes))
+    has_chunks_tbl = has_chunk_embeddings(con)
+    chunk_cnt = (
+        int(con.execute("SELECT COUNT(*) FROM passage_embeddings_chunks").fetchone()[0]) if has_chunks_tbl else 0
+    )
+    has_ext_meta = bool(
+        con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'").fetchone()
+    )
+    dup_ext_cnt = (
+        int(con.execute("SELECT COUNT(*) FROM external_segments_meta WHERE is_duplicate = 1").fetchone()[0])
+        if has_ext_meta
+        else 0
+    )
     cache_key = _sqlite_cache_identity(
         con,
         "SELECT COUNT(*) FROM passage_embeddings",
+        chunk_cnt,
+        dup_ext_cnt,
         dim,
         active_cfg.model_name,
         *params,
@@ -1878,15 +1908,22 @@ def search_book_scoped_dense(
     if cached is not None:
         _BOOK_EMBED_CACHE.move_to_end(cache_key)
     if cached is None:
+        dup_ext_refs = (
+            {r[0] for r in con.execute("SELECT ext_ref FROM external_segments_meta WHERE is_duplicate = 1")}
+            if dup_ext_cnt > 0
+            else set()
+        )
         like_clauses = " OR ".join("ref_key LIKE ?" for _ in params)
         rows_all: list[tuple[str, str, bytes]] = []
         seen_tables: set[tuple[str, str]] = set()
-        if has_chunk_embeddings(con):
+        if has_chunks_tbl:
             c_rows = con.execute(
                 f"SELECT source_table, ref_key, vec FROM passage_embeddings_chunks WHERE source_table IN ('segments', 'external_segments') AND ({like_clauses})",
                 params,
             ).fetchall()
             for stbl, rkey, v in c_rows:
+                if stbl == "external_segments" and rkey in dup_ext_refs:
+                    continue
                 rows_all.append((stbl, rkey, v))
                 seen_tables.add((stbl, rkey))
 
@@ -1895,6 +1932,8 @@ def search_book_scoped_dense(
             params,
         ).fetchall()
         for stbl, rkey, v in b_rows:
+            if stbl == "external_segments" and rkey in dup_ext_refs:
+                continue
             if (stbl, rkey) not in seen_tables:
                 rows_all.append((stbl, rkey, v))
 
@@ -2066,19 +2105,36 @@ def ensure_citation_fast_tables(con: sqlite3.Connection) -> None:
     ensure_sefaria_indexes(con)
 
 
-def ensure_citation_rerank_cache(con: sqlite3.Connection) -> None:
-    """Create isolated lazy reranker cache table for `ein-mishpat` passage embeddings."""
-    con.execute(
-        """CREATE TABLE IF NOT EXISTS citation_rerank_cache (
-            model_name TEXT NOT NULL,
-            source_table TEXT NOT NULL,
-            ref_key TEXT NOT NULL,
-            chunk_idx INTEGER NOT NULL,
-            vec BLOB NOT NULL,
-            PRIMARY KEY (model_name, source_table, ref_key, chunk_idx)
-        )"""
-    )
-    ensure_sefaria_indexes(con)
+def ensure_citation_rerank_cache(con: sqlite3.Connection) -> bool:
+    """Create or migrate content-addressed `citation_rerank_cache`; returns False if `con` is read-only."""
+    try:
+        qo_row = con.execute("PRAGMA query_only").fetchone()
+        if qo_row and int(qo_row[0] or 0) == 1:
+            return False
+        has_tbl = bool(
+            con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='citation_rerank_cache'").fetchone()
+        )
+        if has_tbl:
+            cols = {row[1] for row in con.execute("PRAGMA table_info(citation_rerank_cache)").fetchall()}
+            if "text_sha256" not in cols:
+                con.execute("DROP TABLE citation_rerank_cache")
+        con.execute(
+            """CREATE TABLE IF NOT EXISTS citation_rerank_cache (
+                model_name TEXT NOT NULL,
+                source_table TEXT NOT NULL,
+                ref_key TEXT NOT NULL,
+                chunk_idx INTEGER NOT NULL,
+                text_sha256 TEXT NOT NULL DEFAULT '',
+                vec BLOB NOT NULL,
+                PRIMARY KEY (model_name, source_table, ref_key, chunk_idx, text_sha256)
+            )"""
+        )
+        ensure_sefaria_indexes(con)
+        return True
+    except sqlite3.OperationalError as exc:
+        if "readonly" in str(exc).lower():
+            return False
+        raise
 
 
 def has_citation_fast_embeddings(con: sqlite3.Connection) -> bool:
@@ -2459,6 +2515,9 @@ def search_citation_fast_dense(
         return []
 
     has_scope = bool(ref_prefixes or book_names_he or ext_work_names)
+    dup_ext_refs: set[str] = set()
+    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'").fetchone():
+        dup_ext_refs = {r[0] for r in con.execute("SELECT ext_ref FROM external_segments_meta WHERE is_duplicate = 1")}
     best: dict[tuple[str, str], tuple[float, int]] = {}
 
     if has_scope:
@@ -2488,6 +2547,8 @@ def search_citation_fast_dense(
             if sc < min_score:
                 continue
             stbl, rkey, cidx = keys[int(sel_idxs[pos])]
+            if stbl == "external_segments" and rkey in dup_ext_refs:
+                continue
             pk = (stbl, rkey)
             if pk not in best or sc > best[pk][0]:
                 best[pk] = (sc, cidx)
@@ -2502,6 +2563,8 @@ def search_citation_fast_dense(
                 if sc < min_score:
                     continue
                 stbl, rkey, cidx = keys[start + off]
+                if stbl == "external_segments" and rkey in dup_ext_refs:
+                    continue
                 pk = (stbl, rkey)
                 if pk not in best or sc > best[pk][0]:
                     best[pk] = (sc, cidx)
@@ -2530,70 +2593,72 @@ def rerank_citation_candidates_ein_mishpat(
         return []
     cfg = config_for_profile(profile_name)
     np = _import_numpy()
-    ensure_citation_rerank_cache(con)
+    can_write_cache = ensure_citation_rerank_cache(con)
 
-    # Deduplicate candidate keys
-    cand_map: dict[tuple[str, str, int], str] = {}
+    # Deduplicate candidate slices using content-addressed RerankSliceKey (text_sha256)
+    cand_map: dict[RerankSliceKey, str] = {}
+    cand_order: list[RerankSliceKey] = []
     for stbl, rkey, cidx, txt in candidates:
-        cand_map[(stbl, rkey, int(cidx))] = txt
+        clean_t = clean_passage_text(txt, max_chars=1400, strip_boilerplate=False)
+        if not clean_t:
+            continue
+        t_sha = hashlib.sha256(clean_t.encode("utf-8")).hexdigest()[:32]
+        skey = RerankSliceKey(
+            model_name=cfg.model_name,
+            source_table=stbl,
+            ref_key=rkey,
+            chunk_idx=int(cidx),
+            text_sha256=t_sha,
+        )
+        if skey not in cand_map:
+            cand_map[skey] = clean_t
+            cand_order.append(skey)
+    if not cand_map:
+        return []
+
+    has_cache_sha = bool(
+        con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='citation_rerank_cache'").fetchone()
+    ) and ("text_sha256" in {row[1] for row in con.execute("PRAGMA table_info(citation_rerank_cache)").fetchall()})
 
     # Batch lookup in citation_rerank_cache & passage_embeddings using chunked IN queries
     expected_bytes = cfg.embed_dim * 2
-    vec_by_key: dict[tuple[str, str, int], Any] = {}
-    all_keys = list(cand_map.keys())
-    unique_refs = sorted({rk for _tbl, rk, _ci in all_keys})
-    for off in range(0, len(unique_refs), 200):
-        chunk_refs = unique_refs[off : off + 200]
-        ph = ",".join("?" for _ in chunk_refs)
-        for stbl, rkey, cidx, blob in con.execute(
-            f"SELECT source_table, ref_key, chunk_idx, vec FROM citation_rerank_cache "
-            f"WHERE model_name=? AND ref_key IN ({ph})",
-            (cfg.model_name, *chunk_refs),
-        ):
-            ckey = (stbl, rkey, int(cidx))
-            if ckey not in cand_map or not blob:
-                continue
-            if len(blob) != expected_bytes:
-                log.warning(
-                    "Ignoring corrupt/mismatched citation_rerank_cache BLOB (%d bytes != %d) for %s",
-                    len(blob),
-                    expected_bytes,
-                    ckey,
-                )
-                continue
-            vec_by_key[ckey] = np.frombuffer(blob, dtype=np.float16).astype(np.float32)
-
-    # Reuse `passage_embeddings` if same model & chunk_idx == 0
-    has_base_meta = bool(
-        con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='embedding_meta'").fetchone()
-    )
-    base_model = ""
-    if has_base_meta:
-        rm = con.execute("SELECT value FROM embedding_meta WHERE key='model_name'").fetchone()
-        base_model = rm[0] if rm else ""
-    if base_model == cfg.model_name and has_embeddings(con):
-        missing_chunk0_refs = sorted({rk for (tbl, rk, ci) in all_keys if ci == 0 and (tbl, rk, ci) not in vec_by_key})
-        for off in range(0, len(missing_chunk0_refs), 200):
-            chunk_refs = missing_chunk0_refs[off : off + 200]
+    vec_by_key: dict[RerankSliceKey, Any] = {}
+    unique_refs = sorted({sk.ref_key for sk in cand_order})
+    if has_cache_sha:
+        for off in range(0, len(unique_refs), 200):
+            chunk_refs = unique_refs[off : off + 200]
             ph = ",".join("?" for _ in chunk_refs)
-            for stbl, rkey, blob in con.execute(
-                f"SELECT source_table, ref_key, vec FROM passage_embeddings WHERE ref_key IN ({ph})",
-                tuple(chunk_refs),
+            for stbl, rkey, cidx, t_sha, blob in con.execute(
+                f"SELECT source_table, ref_key, chunk_idx, text_sha256, vec FROM citation_rerank_cache "
+                f"WHERE model_name=? AND ref_key IN ({ph})",
+                (cfg.model_name, *chunk_refs),
             ):
-                ckey = (stbl, rkey, 0)
-                if ckey in cand_map and ckey not in vec_by_key and blob and len(blob) == expected_bytes:
-                    vec_by_key[ckey] = np.frombuffer(blob, dtype=np.float16).astype(np.float32)
+                if not t_sha or len(str(t_sha)) < 8:
+                    continue
+                skey = RerankSliceKey(
+                    model_name=cfg.model_name,
+                    source_table=stbl,
+                    ref_key=rkey,
+                    chunk_idx=int(cidx),
+                    text_sha256=str(t_sha),
+                )
+                if skey not in cand_map or not blob:
+                    continue
+                if len(blob) != expected_bytes:
+                    log.warning(
+                        "Ignoring corrupt/mismatched citation_rerank_cache BLOB (%d bytes != %d) for %s",
+                        len(blob),
+                        expected_bytes,
+                        skey,
+                    )
+                    continue
+                vec_by_key[skey] = np.frombuffer(blob, dtype=np.float16).astype(np.float32)
 
-    uncached = [
-        (k, clean_passage_text(txt, max_chars=1400, strip_boilerplate=False))
-        for k, txt in cand_map.items()
-        if k not in vec_by_key
-    ]
-    uncached = [(k, t) for k, t in uncached if t]
+    uncached = [(sk, txt) for sk, txt in cand_map.items() if sk not in vec_by_key]
     if uncached:
         uncached.sort(key=lambda x: len(x[1]))
         model = _get_cached_model(cfg)
-        p_name = _resolve_prompt_name(model, prompt_kind="document") if not cfg.use_e5_prefix else None
+        p_name = _resolve_prompt_name(model, prompt_kind="document", config=cfg) if not cfg.use_e5_prefix else None
         t0 = time.time()
         print(f"Lazy reranker ({cfg.model_name}): encoding {len(uncached)} uncached candidate(s)...", flush=True)
         for i in range(0, len(uncached), batch_size):
@@ -2604,33 +2669,50 @@ def rerank_citation_candidates_ein_mishpat(
             vecs_f32 = np.asarray(vecs, dtype=np.float32)
             vecs_f16 = vecs_f32.astype(np.float16)
             ins_rows = []
-            for j, (ckey, _) in enumerate(batch):
-                vec_by_key[ckey] = vecs_f32[j]
-                ins_rows.append((cfg.model_name, ckey[0], ckey[1], ckey[2], vecs_f16[j].tobytes()))
-            con.executemany(
-                "INSERT OR REPLACE INTO citation_rerank_cache(model_name, source_table, ref_key, chunk_idx, vec) VALUES (?,?,?,?,?)",
-                ins_rows,
-            )
-            if ((i + len(batch)) % max(64, batch_size * 4) < batch_size) or (i + len(batch) == len(uncached)):
-                con.commit()
-                elapsed = time.time() - t0
-                rate = (i + len(batch)) / max(0.1, elapsed)
-                print(
-                    f"  [rerank-cache] {i + len(batch)}/{len(uncached)} | {rate:.2f} pass/s | elapsed {elapsed:.1f}s",
-                    flush=True,
+            for j, (skey, _) in enumerate(batch):
+                vec_by_key[skey] = vecs_f32[j]
+                ins_rows.append(
+                    (
+                        skey.model_name,
+                        skey.source_table,
+                        skey.ref_key,
+                        skey.chunk_idx,
+                        skey.text_sha256,
+                        vecs_f16[j].tobytes(),
+                    )
                 )
+            if can_write_cache and ins_rows:
+                try:
+                    con.executemany(
+                        "INSERT OR REPLACE INTO citation_rerank_cache"
+                        "(model_name, source_table, ref_key, chunk_idx, text_sha256, vec) VALUES (?,?,?,?,?,?)",
+                        ins_rows,
+                    )
+                    if ((i + len(batch)) % max(64, batch_size * 4) < batch_size) or (i + len(batch) == len(uncached)):
+                        con.commit()
+                        elapsed = time.time() - t0
+                        rate = (i + len(batch)) / max(0.1, elapsed)
+                        print(
+                            f"  [rerank-cache] {i + len(batch)}/{len(uncached)} | {rate:.2f} pass/s | elapsed {elapsed:.1f}s",
+                            flush=True,
+                        )
+                except sqlite3.OperationalError as exc:
+                    if "readonly" in str(exc).lower():
+                        can_write_cache = False
+                    else:
+                        raise
 
     qmat = encode_queries(clean_qs, config=cfg, prompt_kind="sources")
-    active_keys = [k for k in cand_map if k in vec_by_key]
+    active_keys = [sk for sk in cand_order if sk in vec_by_key]
     if not active_keys:
         return []
-    cmat = np.stack([vec_by_key[k] for k in active_keys])
+    cmat = np.stack([vec_by_key[sk] for sk in active_keys])
     sims = (cmat @ qmat.T).max(axis=1)
     best: dict[tuple[str, str], float] = {}
     for idx, sc_raw in enumerate(sims):
         sc = float(sc_raw)
-        stbl, rkey, _cidx = active_keys[idx]
-        pk = (stbl, rkey)
+        sk = active_keys[idx]
+        pk = (sk.source_table, sk.ref_key)
         if pk not in best or sc > best[pk]:
             best[pk] = sc
     return sorted(((sc, stbl, rkey) for (stbl, rkey), sc in best.items()), key=lambda x: -x[0])
@@ -2720,7 +2802,11 @@ def encode_topics_for_matching(
         np, torch, _st = _import_ml()
         model = _get_cached_model(active_cfg)
         prepared = [("query: " + t) if active_cfg.use_e5_prefix else t for t in clean]
-        p_name = _resolve_prompt_name(model, prompt_kind="related") if not active_cfg.use_e5_prefix else None
+        p_name = (
+            _resolve_prompt_name(model, prompt_kind="related", config=active_cfg)
+            if not active_cfg.use_e5_prefix
+            else None
+        )
         with torch.inference_mode():
             vecs = _encode_text_batch(model, prepared, batch_size=batch_size, prompt_name=p_name)
         arr = np.asarray(vecs, dtype=np.float32)

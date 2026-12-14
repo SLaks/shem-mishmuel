@@ -661,10 +661,10 @@ def _apply_license_fields(obj: dict[str, Any], lic_info: dict[str, str]) -> bool
 
 def enrich_shard_licenses(
     shard_doc: dict[str, Any],
-    resolver: SourceLicenseResolver | None = None,
+    resolver: SourceLicenseResolver,
 ) -> bool:
     """Populate/normalize license & version metadata across all citations and parallels in a maamar shard."""
-    res = resolver or SourceLicenseResolver()
+    res = resolver
     changed = False
 
     for cit in shard_doc.get("citations", []):

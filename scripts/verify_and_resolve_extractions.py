@@ -38,6 +38,7 @@ import rashei_tevos_resolver as rtr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402,F401  (kept: historical public import surface)
 from smlib import io as smio  # noqa: E402
 from smlib import work_matcher as wm  # noqa: E402
+from smlib.batching import pack_batches  # noqa: E402
 from smlib.adaptive_learning import (  # noqa: E402
     AdaptiveLearningStore,
     make_core_pair_key,
@@ -120,8 +121,8 @@ MAX_RETRY_BYTES = 39_000
 
 VALID_MODES = {"direct_quote", "paraphrase", "explicit_locus", "implicit_allusion", "composite_quote"}
 
-# Explicit cue tokens where an unlinked zone strongly implies a missed citation
-STRICT_EXPLICIT_KINDS = {"rashi", "ramban", "tosafot", "rambam", "yerushalmi", "zohar", "maharal"}
+# Explicit cue tokens where an unlinked zone strongly implies a missed citation (registry-driven)
+STRICT_EXPLICIT_KINDS: frozenset[str] = czm.get_zone_registry().explicit_zone_ids()
 
 
 def ref_aliases(sref: str) -> list[str]:
@@ -481,29 +482,21 @@ def run_check_extract(run_dir: str | Path | None = None) -> int:
                 examples=[f"{m}:{s}" for m, s in no_input[:10]],
             )
 
-        cur: list[dict[str, Any]] = []
-        r_num = 0
-        for item in by_mid_retry.values():
-            cand = ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in (cur + [item]))
-            if cur and len(f"[\n{cand}\n]\n".encode()) > MAX_RETRY_BYTES:
-                r_num += 1
-                _write_retry_batch(retry_dir / f"retry_cbatch_{r_num:02d}.json", cur)
-                cur = [item]
-            else:
-                cur.append(item)
-        if cur:
-            r_num += 1
-            _write_retry_batch(retry_dir / f"retry_cbatch_{r_num:02d}.json", cur)
+        retry_batches = pack_batches(
+            list(by_mid_retry.values()),
+            target_bytes=MAX_RETRY_BYTES,
+            max_bytes=44_000,
+            hard_cap_bytes=44_800,
+            min_tail_items=1,
+        )
+        r_num = len(retry_batches)
+        for r_idx, b_items in enumerate(retry_batches, 1):
+            _write_retry_batch(retry_dir / f"retry_cbatch_{r_idx:02d}.json", b_items)
 
         print(f"CHECK-EXTRACT FAILED: {len(failed_segs)} segment(s) failed -> {r_num} retry batch(es) in {retry_dir}")
         for mid, s_idx, reasons in failed_segs[:20]:
             print(f"  - {mid}:{s_idx}: {reasons}")
         return 2
-
-    # Compute missing_srefs.json against SQLite!
-    with _connect_existing_db(DB_PATH) as conn:
-        existing_segs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments").fetchall()}
-    existing_prefixes = _existing_ref_prefixes(existing_segs)
 
     all_srefs: set[str] = set()
     total_ext_cits = 0
@@ -515,7 +508,21 @@ def run_check_extract(run_dir: str | Path | None = None) -> int:
                 if not get_works_registry().is_external_ref(sr) and not hrr.is_non_classical_ref(sr):
                     all_srefs.add(sr)
 
+    all_alias_candidates = {a for sr in all_srefs for a in ref_aliases(sr) if a}
     missing_srefs: list[str] = []
+    with _connect_existing_db(DB_PATH) as conn:
+        existing_segs = smio.fetch_existing_refs(conn, "segments", "sefaria_ref", all_alias_candidates)
+        unmatched_aliases = sorted(all_alias_candidates - existing_segs)
+        existing_prefixes: set[str] = set()
+        for al in unmatched_aliases:
+            for sep in (":", " "):
+                lo, hi = smio.sql_prefix_range(f"{al}{sep}")
+                if conn.execute(
+                    "SELECT 1 FROM segments WHERE sefaria_ref >= ? AND sefaria_ref < ? LIMIT 1", (lo, hi)
+                ).fetchone():
+                    existing_prefixes.add(al)
+                    break
+
     for sr in sorted(all_srefs):
         als = ref_aliases(sr)
         if any(a in existing_segs or a in existing_prefixes for a in als):
@@ -580,24 +587,47 @@ def run_resolve_refs(
     skips = SkipCounter("resolve_refs", logger=log)
 
     hrr._load_local_cache(force=True)
+    candidate_refs: set[str] = set(upgrades_by_old.values()) | set(upgrades_by_old_anchor.values())
+    prefix_roots: set[str] = set()
+    for segs_dict in norm_data.values():
+        for sobj in segs_dict.values():
+            for cit in sobj.get("cits") or []:
+                sr = str(cit.get("sref") or "").strip()
+                if not sr:
+                    continue
+                for cr in ref_aliases(sr):
+                    candidate_refs.add(cr)
+                    prefix_roots.add(cr)
+                    m_rng = re.match(r"^(.+?\s+\d+):(\d+)-(\d+)$", cr)
+                    if m_rng:
+                        v1, v2 = int(m_rng.group(2)), int(m_rng.group(3))
+                        if 0 < (v2 - v1) <= 15:
+                            candidate_refs.update(f"{m_rng.group(1)}:{vi}" for vi in range(v1, v2 + 1))
+                m_info = map_res.get(sr)
+                if isinstance(m_info, dict) and m_info.get("canon_ref"):
+                    for cr in ref_aliases(str(m_info["canon_ref"])):
+                        candidate_refs.add(cr)
+                        prefix_roots.add(cr)
+
     with ExitStack() as stack:
         conn = stack.enter_context(_connect_existing_db(DB_PATH))
-        db_rows = conn.execute("SELECT sefaria_ref, sefaria_url, category, he_text, he_ref FROM segments").fetchall()
-        db_by_ref = {r[0]: r for r in db_rows}
+        db_by_ref: dict[str, tuple[Any, ...]] = dict(smio.fetch_segments_map_by_refs(conn, candidate_refs))
 
-        # Index prefix -> subsegments (e.g. "Rashi on Shabbat 130a" -> ["Rashi on Shabbat 130a:12:1", ...])
-        # Also index space-separated Talmud/Tosafot indexing from earlier builds (`Ketubot 3b 1`)
+        # Index prefix -> subsegments only for candidate prefix roots using B-tree range scans
         sub_by_prefix: dict[str, list[str]] = {}
-        for sref in db_by_ref:
-            if ":" in sref:
-                base = sref.rsplit(":", 1)[0]
-                sub_by_prefix.setdefault(base, []).append(sref)
-                if ":" in base:
-                    base2 = base.rsplit(":", 1)[0]
-                    sub_by_prefix.setdefault(base2, []).append(sref)
-            parts_sp = sref.rsplit(" ", 1)
-            if len(parts_sp) == 2 and parts_sp[1].split(":")[0].isdigit():
-                sub_by_prefix.setdefault(parts_sp[0], []).append(sref)
+        for pref_root in sorted(prefix_roots):
+            if not pref_root:
+                continue
+            for sep in (":", " "):
+                lo, hi = smio.sql_prefix_range(f"{pref_root}{sep}")
+                for row in conn.execute(
+                    "SELECT sefaria_ref, sefaria_url, category, he_text, he_ref "
+                    "FROM segments WHERE sefaria_ref >= ? AND sefaria_ref < ? LIMIT 80",
+                    (lo, hi),
+                ):
+                    sref_sub = str(row[0])
+                    db_by_ref.setdefault(sref_sub, tuple(row))
+                    sub_by_prefix.setdefault(pref_root, []).append(sref_sub)
 
         comparative_by_key: dict[tuple[str, str], dict[str, Any]] = {}
 
@@ -717,7 +747,7 @@ def run_resolve_refs(
                 try:
                     fts_rows = conn.execute(
                         """
-                        SELECT s.sefaria_ref
+                        SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, s.he_ref
                         FROM segments_fts f
                         JOIN segments s ON s.sefaria_ref = f.sefaria_ref
                         WHERE f.he_consonants MATCH ?
@@ -735,16 +765,17 @@ def run_resolve_refs(
                 fts_best = None
                 reg_v = get_works_registry()
                 norm_anchor = czm.norm_cons(exact_text) if hasattr(czm, "norm_cons") else ""
-                for (fsr,) in fts_rows:
+                for f_row in fts_rows:
+                    fsr = str(f_row[0])
                     if fsr in rejected_citation_refs:
                         continue
                     if make_core_pair_key(exact_text, fsr) in rejected_citation_pairs or (
                         norm_anchor and f"{norm_anchor}|{fsr}" in rejected_citation_pairs
                     ):
                         continue
-                    if fsr not in db_by_ref or hrr.is_non_classical_ref(fsr) or str(fsr).startswith("Shem MiShmuel"):
+                    if hrr.is_non_classical_ref(fsr) or fsr.startswith("Shem MiShmuel"):
                         continue
-                    row = db_by_ref[fsr]
+                    row = db_by_ref.setdefault(fsr, tuple(f_row))
                     if not row[3] or len(row[3]) > 20000:
                         continue
                     cand_cat = hrr.citation_category_for_ref(fsr, row[2])

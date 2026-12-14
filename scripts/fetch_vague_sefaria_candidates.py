@@ -55,6 +55,7 @@ from smlib.hebrew_text import (  # noqa: E402
 )
 from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, open_sqlite, sql_prefix_range  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
+from smlib.sefaria_client import verify_title_match  # noqa: E402
 from smlib.watchdog import ProgressWatchdog  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
 
@@ -636,6 +637,11 @@ def fetch_text_cached(ref: str, offline_only: bool = False) -> dict[str, Any] | 
             )
             return None
         if data.get("he") or data.get("text"):
+            ret_ref = str(data.get("ref") or data.get("sectionRef") or "")
+            ret_idx = str(data.get("indexTitle") or data.get("book") or "")
+            if not verify_title_match(ref, ret_ref, ret_idx):
+                log.warning("Rejecting mismatched Sefaria payload for %s (got ref=%r title=%r)", ref, ret_ref, ret_idx)
+                return None
             atomic_write_json(fpath, data, indent=None)
             return data
     log.warning("Empty/unexpected payload fetching %s (not caching)", ref)
@@ -1372,71 +1378,71 @@ def main() -> int:
                         except Exception as exc:
                             log.debug("external_segments_fts query %r skipped: %s", q_str, exc)
 
-                if base_locus:
-                    matched_locus_refs = refs_by_base_locus.get(base_locus, [])
-                    for off in range(0, len(matched_locus_refs), 200):
-                        chunk = matched_locus_refs[off : off + 200]
-                        placeholders = ",".join("?" for _ in chunk)
-                        for row in cur.execute(
-                            f"SELECT s.sefaria_ref, s.category, s.he_text, "
-                            f"COALESCE(NULLIF(s.he_ref, ''), h.he_ref, ''), s.book_he, {era_sel}, {stream_sel}, s.sefaria_url "
-                            "FROM segments s LEFT JOIN seg_he_refs h ON s.sefaria_ref = h.sefaria_ref "
-                            f"WHERE s.sefaria_ref IN ({placeholders}) AND s.word_count <= 2500",
-                            chunk,
-                        ).fetchall():
-                            locus_hits_by_vid[vid].add(row[0])
-                            _add_cand_row(
-                                row[0],
-                                row[1],
-                                row[2],
-                                row[3] or "",
-                                work_he=row[4] or "",
-                                era_year=row[5],
-                                stream=row[6] or "",
-                                source_provider="sefaria",
-                                source_url=row[7] or "",
-                            )
-                    if has_cocit:
-                        c_lo, c_hi = sql_prefix_range(base_locus)
-                        for c_row in cur.execute(
-                            f"SELECT s.sefaria_ref, s.category, s.he_text, "
-                            f"COALESCE(NULLIF(s.he_ref, ''), h.he_ref, ''), s.book_he, {era_sel}, {stream_sel}, s.sefaria_url "
-                            "FROM cocitations c JOIN segments s ON s.sefaria_ref = c.target_ref "
-                            "LEFT JOIN seg_he_refs h ON s.sefaria_ref = h.sefaria_ref "
-                            "WHERE c.anchor_ref >= ? AND c.anchor_ref < ? AND s.word_count <= 2500 "
-                            "AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' LIMIT 150",
-                            (c_lo, c_hi),
-                        ).fetchall():
-                            locus_hits_by_vid[vid].add(c_row[0])
-                            _add_cand_row(
-                                c_row[0],
-                                c_row[1],
-                                c_row[2],
-                                c_row[3] or "",
-                                work_he=c_row[4] or "",
-                                era_year=c_row[5],
-                                stream=c_row[6] or "",
-                                source_provider="sefaria",
-                                source_url=c_row[7] or "",
-                            )
-                    if has_ext_cocit:
-                        ec_lo, ec_hi = sql_prefix_range(base_locus)
-                        for ec_row in cur.execute(
-                            "SELECT e.ext_ref, e.category, e.he_text, e.he_ref, e.work_he, e.provider, e.source_url "
-                            "FROM external_cocitations c JOIN external_segments e ON e.ext_ref = c.ext_ref "
-                            "WHERE c.anchor_ref >= ? AND c.anchor_ref < ? AND e.word_count <= 2500 LIMIT 120",
-                            (ec_lo, ec_hi),
-                        ).fetchall():
-                            locus_hits_by_vid[vid].add(ec_row[0])
-                            _add_cand_row(
-                                ec_row[0],
-                                ec_row[1] or "acharonim_chassidus",
-                                ec_row[2],
-                                ec_row[3] or ec_row[4] or "",
-                                work_he=ec_row[4] or "",
-                                source_provider=ec_row[5] or extract_provider_from_ref(ec_row[0]),
-                                source_url=ec_row[6] or "",
-                            )
+            if base_locus:
+                matched_locus_refs = refs_by_base_locus.get(base_locus, [])
+                for off in range(0, len(matched_locus_refs), 200):
+                    chunk = matched_locus_refs[off : off + 200]
+                    placeholders = ",".join("?" for _ in chunk)
+                    for row in cur.execute(
+                        f"SELECT s.sefaria_ref, s.category, s.he_text, "
+                        f"COALESCE(NULLIF(s.he_ref, ''), h.he_ref, ''), s.book_he, {era_sel}, {stream_sel}, s.sefaria_url "
+                        "FROM segments s LEFT JOIN seg_he_refs h ON s.sefaria_ref = h.sefaria_ref "
+                        f"WHERE s.sefaria_ref IN ({placeholders}) AND s.word_count <= 2500",
+                        chunk,
+                    ).fetchall():
+                        locus_hits_by_vid[vid].add(row[0])
+                        _add_cand_row(
+                            row[0],
+                            row[1],
+                            row[2],
+                            row[3] or "",
+                            work_he=row[4] or "",
+                            era_year=row[5],
+                            stream=row[6] or "",
+                            source_provider="sefaria",
+                            source_url=row[7] or "",
+                        )
+                if has_cocit:
+                    c_lo, c_hi = sql_prefix_range(base_locus)
+                    for c_row in cur.execute(
+                        f"SELECT s.sefaria_ref, s.category, s.he_text, "
+                        f"COALESCE(NULLIF(s.he_ref, ''), h.he_ref, ''), s.book_he, {era_sel}, {stream_sel}, s.sefaria_url "
+                        "FROM cocitations c JOIN segments s ON s.sefaria_ref = c.target_ref "
+                        "LEFT JOIN seg_he_refs h ON s.sefaria_ref = h.sefaria_ref "
+                        "WHERE c.anchor_ref >= ? AND c.anchor_ref < ? AND s.word_count <= 2500 "
+                        "AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' LIMIT 150",
+                        (c_lo, c_hi),
+                    ).fetchall():
+                        locus_hits_by_vid[vid].add(c_row[0])
+                        _add_cand_row(
+                            c_row[0],
+                            c_row[1],
+                            c_row[2],
+                            c_row[3] or "",
+                            work_he=c_row[4] or "",
+                            era_year=c_row[5],
+                            stream=c_row[6] or "",
+                            source_provider="sefaria",
+                            source_url=c_row[7] or "",
+                        )
+                if has_ext_cocit:
+                    ec_lo, ec_hi = sql_prefix_range(base_locus)
+                    for ec_row in cur.execute(
+                        "SELECT e.ext_ref, e.category, e.he_text, e.he_ref, e.work_he, e.provider, e.source_url "
+                        "FROM external_cocitations c JOIN external_segments e ON e.ext_ref = c.ext_ref "
+                        "WHERE c.anchor_ref >= ? AND c.anchor_ref < ? AND e.word_count <= 2500 LIMIT 120",
+                        (ec_lo, ec_hi),
+                    ).fetchall():
+                        locus_hits_by_vid[vid].add(ec_row[0])
+                        _add_cand_row(
+                            ec_row[0],
+                            ec_row[1] or "acharonim_chassidus",
+                            ec_row[2],
+                            ec_row[3] or ec_row[4] or "",
+                            work_he=ec_row[4] or "",
+                            source_provider=ec_row[5] or extract_provider_from_ref(ec_row[0]),
+                            source_url=ec_row[6] or "",
+                        )
 
             for dref in direct_hits_by_vid.get(vid, set()):
                 if dref in cand_pool:
@@ -1514,6 +1520,7 @@ def main() -> int:
         k8 = "Sha'ar HaPesukim, Book of Ecclesiastes 8"
         k9 = "Sha'ar HaPesukim, Book of Ecclesiastes 9"
         k89 = "Sha'ar HaPesukim, Book of Ecclesiastes 8-9"
+        k89_inserted = False
         if k8 in cand_pool and k9 in cand_pool:
             combined_he = f"{cand_pool[k8][2]} {cand_pool[k9][2]}".strip()
             combined_toks = norm_search_tokens(combined_he)
@@ -1521,34 +1528,42 @@ def main() -> int:
             combined_href = "שער הפסוקים, ספר קהלת ח׳–ט׳"
             combined_url = "https://www.sefaria.org/Sha'ar_HaPesukim,_Book_of_Ecclesiastes.8"
             cand_pool[k89] = (combined_href, "zohar_kabbalah", combined_he, combined_toks, Counter(combined_toks))
+            meta8 = cand_meta.get(k8) or cand_meta.get(k9) or {}
+            cand_meta[k89] = {
+                **meta8,
+                "he_ref": combined_href,
+                "sefaria_url": combined_url,
+                "book_he": meta8.get("book_he") or "שער הפסוקים",
+                "author_he": meta8.get("author_he") or 'רבי חיים ויטאל (מהרח"ו משם האריז"ל)',
+                "category": "zohar_kabbalah",
+            }
             existing_he_refs[k89] = combined_href
             cur.execute("INSERT OR REPLACE INTO seg_he_refs VALUES (?, ?)", (k89, combined_href))
             ws89 = combined_cons.split()
             sh89 = " ".join("_".join(ws89[i : i + 4]) for i in range(max(0, len(ws89) - 3)))
-        k89_inserted = False
-        if k89 not in existing_refs:
-            existing_refs.add(k89)
-            k89_inserted = True
-            cur.execute(
-                "INSERT OR IGNORE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                (
-                    k89,
-                    combined_url,
-                    "שער הפסוקים",
-                    'רבי חיים ויטאל (מהרח"ו משם האריז"ל)',
-                    "zohar_kabbalah",
-                    "kabbalah_rishonim",
-                    "זוהר וקבלה",
-                    combined_he,
-                    combined_cons,
-                    len(ws89),
-                    combined_href,
-                ),
-            )
-        if k89 not in existing_fts_refs:
-            existing_fts_refs.add(k89)
-            k89_inserted = True
-            cur.execute("INSERT INTO segments_fts VALUES (?,?,?)", (k89, combined_cons, sh89))
+            if k89 not in existing_refs:
+                existing_refs.add(k89)
+                k89_inserted = True
+                cur.execute(
+                    "INSERT OR IGNORE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                    (
+                        k89,
+                        combined_url,
+                        "שער הפסוקים",
+                        'רבי חיים ויטאל (מהרח"ו משם האריז"ל)',
+                        "zohar_kabbalah",
+                        "kabbalah_rishonim",
+                        "זוהר וקבלה",
+                        combined_he,
+                        combined_cons,
+                        len(ws89),
+                        combined_href,
+                    ),
+                )
+            if k89 not in existing_fts_refs:
+                existing_fts_refs.add(k89)
+                k89_inserted = True
+                cur.execute("INSERT INTO segments_fts VALUES (?,?,?)", (k89, combined_cons, sh89))
 
         if new_segments:
             cur.executemany(

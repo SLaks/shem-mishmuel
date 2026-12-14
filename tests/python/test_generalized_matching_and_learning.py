@@ -231,13 +231,16 @@ class TestChronologyAndQuoteMemory(unittest.TestCase):
                     "citations": [],
                 },
             }
-            mem = build_corpus_quote_memory(
-                shard_docs=shards,
-                sqlite_path=db_p,
-                learning_path=None,
-                out_path=tmp_p / "mem.json",
-                write=True,
-            )
+            from smlib.io import open_sqlite
+
+            with open_sqlite(db_p, readonly=True) as _qm_con:
+                mem = build_corpus_quote_memory(
+                    shard_docs=shards,
+                    sqlite_cur=_qm_con.cursor(),
+                    learning_path=None,
+                    out_path=tmp_p / "mem.json",
+                    write=True,
+                )
             self.assertGreaterEqual(mem["entry_count"], 1)
             hits = find_memory_quote_matches(shards["chanukah-5672-01"]["segments"][0]["source_raw"], mem)
             self.assertTrue(any(h[2] == "Rashi on Shabbat 23a:2:1" for h in hits))
@@ -299,7 +302,9 @@ class TestAlignmentZoharAndAdaptiveNikud(unittest.TestCase):
                         }
                     ],
                 }
-                changed = ccb.canonicalize_zohar_and_repeated_quotes(doc, sqlite_cur=con.cursor())
+                changed = ccb.canonicalize_zohar_and_repeated_quotes(
+                    doc, sqlite_cur=con.cursor(), audits_by_id={}, lic_resolver=None
+                )
                 self.assertTrue(changed)
                 self.assertEqual(doc["citations"][0]["sefaria_ref"], "Zohar, Yitro 22:2")
             finally:

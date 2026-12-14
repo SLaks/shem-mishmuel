@@ -40,6 +40,7 @@ import merge_extracted_citations as mec  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
+from smlib.adaptive_learning import AdaptiveLearningStore  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.catalog import STREAM_LABELS_HE  # noqa: E402
 from smlib.citation_actions import execute_citation_action  # noqa: E402
@@ -49,8 +50,9 @@ from smlib.citation_scorer import (  # noqa: E402
     score_maamar_citations,
 )
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
+from smlib.editorial_sync import sync_shard_editorial  # noqa: E402
 from smlib.hebrew_text import trim_word_boundary  # noqa: E402
-from smlib.io import open_sqlite  # noqa: E402
+from smlib.io import open_readonly_or_empty_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.work_matcher import prefer_author_he  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
@@ -106,7 +108,8 @@ def _repair_citations_metadata_and_anachronisms(
     doc: dict[str, Any],
     cur: sqlite3.Cursor,
     works_reg: Any,
-    score_ctx: CitationCorpusContext | None,
+    score_ctx: CitationCorpusContext,
+    store: AdaptiveLearningStore,
 ) -> bool:
     """Replace/prune POST_1926 citations and normalize category/display_ref_he."""
     changed = False
@@ -128,6 +131,7 @@ def _repair_citations_metadata_and_anachronisms(
                 flag="POST_1926_ANACHRONISM",
                 ctx=score_ctx,
                 sqlite_cur=cur,
+                store=store,
             )
             new_flags = ((cit.get("verification") or {}).get("accuracy_scores") or {}).get("action_flags") or []
             new_sref = str(cit.get("sefaria_ref") or "").strip()
@@ -282,6 +286,7 @@ def _repair_parallels_metadata(doc: dict[str, Any], works_reg: Any) -> bool:
 
 def run_repair() -> int:
     lic_resolver = slr.SourceLicenseResolver()
+    lrn_store = AdaptiveLearningStore.load()
     ctx_overrides = rnh.load_contextual_overrides()
     rt_overrides = rtr.load_contextual_overrides()
     works_reg = get_works_registry()
@@ -318,7 +323,7 @@ def run_repair() -> int:
         else CitationCorpusContext()
     )
 
-    with open_sqlite(SQLITE_PATH, readonly=True) as conn:
+    with open_readonly_or_empty_sqlite(SQLITE_PATH) as conn:
         cur = conn.cursor()
         shingle_index = rnh.build_tanach_shingle_index(cur)
         for mid, doc in sorted(shard_docs.items()):
@@ -330,7 +335,7 @@ def run_repair() -> int:
                 audits_by_id=audits_by_id,
                 lic_resolver=lic_resolver,
             )
-            ch_meta = _repair_citations_metadata_and_anachronisms(doc, cur, works_reg, score_ctx)
+            ch_meta = _repair_citations_metadata_and_anachronisms(doc, cur, works_reg, score_ctx, lrn_store)
             iv_after += sum(1 for c in doc.get("citations", []) if c["citation_id"].startswith("cit-iv-"))
             ch_kush = _repair_kushya_links(doc)
             ch_par = _repair_parallels_metadata(doc, works_reg)
@@ -359,6 +364,8 @@ def run_repair() -> int:
             ch_nk = rnh.apply_post_merge_overlay_to_doc(
                 doc, cur, ctx_overrides=ctx_overrides, shingle_index=shingle_index
             )
+            if ch_punct or ch_cit:
+                sync_shard_editorial(doc, create_if_missing=True)
             # Recompute quote_spans and diyuk_span LAST after chain/editorial refinements.
             ch_hl = ch.annotate_shard_citations(doc)
 
@@ -402,6 +409,7 @@ def run_repair() -> int:
         shard_docs=shard_docs,
         changed_shard_writes=changed_shard_writes,
         audits_doc=audits_doc,
+        sqlite_path=SQLITE_PATH,
         stage="repair_editorial_punct",
     )
 

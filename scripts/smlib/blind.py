@@ -15,6 +15,8 @@ from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any, TypeVar
 
+from pydantic import BaseModel, ValidationError
+
 from .batching import derive_run_seed
 from .logging_utils import record_pipeline_issue
 
@@ -24,10 +26,15 @@ __all__ = [
     "enforce_canary_gate",
     "load_verdicts_deterministic",
     "load_verdicts_map",
+    "parse_verdict",
+    "try_parse_verdict",
+    "coerce_verdict",
+    "load_typed_verdicts_map",
     "inject_canary_decoys",
 ]
 
 T = TypeVar("T")
+M = TypeVar("M", bound=BaseModel)
 
 _ID_KEYS: tuple[str, ...] = ("blind_id", "bid", "id", "vague_id", "cue_id", "item_id", "tid")
 _WRAPPER_KEYS: tuple[str, ...] = ("verdicts", "items", "resolutions")
@@ -152,6 +159,7 @@ def load_verdicts_deterministic(
     *,
     pattern: str = "*.json",
     dedupe_by_id: bool = True,
+    exclude_prefixes: Sequence[str] = (),
 ) -> list[dict[str, Any]]:
     """Load verdict JSON files deterministically: sorted `non_retry` files first, then sorted `retry` files.
 
@@ -162,7 +170,9 @@ def load_verdicts_deterministic(
     if not vdir.exists():
         return []
 
-    matched = [p for p in vdir.glob(pattern) if p.is_file()]
+    matched = [
+        p for p in vdir.glob(pattern) if p.is_file() and not any(p.name.startswith(pref) for pref in exclude_prefixes)
+    ]
     non_retry = sorted((p for p in matched if "retry" not in p.stem.lower()), key=lambda p: p.name)
     retry = sorted((p for p in matched if "retry" in p.stem.lower()), key=lambda p: p.name)
 
@@ -199,13 +209,64 @@ def load_verdicts_map(
     verdict_dir: str | os.PathLike[str],
     *,
     pattern: str = "*.json",
+    exclude_prefixes: Sequence[str] = (),
 ) -> dict[str, dict[str, Any]]:
     """Load verdicts deterministically (`non_retry` -> `retry`) keyed by item ID."""
     out: dict[str, dict[str, Any]] = {}
-    for row in load_verdicts_deterministic(verdict_dir, pattern=pattern, dedupe_by_id=True):
+    for row in load_verdicts_deterministic(
+        verdict_dir, pattern=pattern, dedupe_by_id=True, exclude_prefixes=exclude_prefixes
+    ):
         vid = _extract_item_id(row)
         if vid is not None:
             out[vid] = row
+    return out
+
+
+def parse_verdict(row: Mapping[str, Any], model_cls: type[M]) -> M:
+    """Validate and normalize a raw verdict/decision dict into a frozen Pydantic schema model."""
+    return model_cls.model_validate(dict(row))
+
+
+def try_parse_verdict(row: Mapping[str, Any], model_cls: type[M]) -> tuple[M | None, str | None]:
+    """Validate a raw verdict/decision dict into `model_cls`, returning `(model, error_message)`."""
+    try:
+        return model_cls.model_validate(dict(row)), None
+    except ValidationError as exc:
+        return None, "; ".join(err["msg"] for err in exc.errors())
+
+
+def coerce_verdict(
+    row: BaseModel | Mapping[str, Any],
+    model_cls: type[M],
+    *,
+    fallback_id: str = "",
+    id_field: str = "blind_id",
+) -> M:
+    """Normalize a raw dict or already-typed model into `model_cls`, injecting `fallback_id` only if no ID key exists."""
+    if isinstance(row, model_cls):
+        return row
+    payload = dict(row) if isinstance(row, Mapping) else row.model_dump()
+    if fallback_id and not any(payload.get(k) for k in ("blind_id", "bid", "id", "tid")):
+        payload[id_field] = fallback_id
+    return parse_verdict(payload, model_cls)
+
+
+def load_typed_verdicts_map(
+    verdict_dir: str | os.PathLike[str],
+    model_cls: type[M],
+    *,
+    pattern: str = "*.json",
+    exclude_prefixes: Sequence[str] = (),
+    id_attr: str = "blind_id",
+) -> dict[str, M]:
+    """Deterministically load (`non_retry` -> `retry`) and Pydantic-validate verdict rows keyed by `id_attr`."""
+    out: dict[str, M] = {}
+    for row in load_verdicts_deterministic(
+        verdict_dir, pattern=pattern, dedupe_by_id=True, exclude_prefixes=exclude_prefixes
+    ):
+        model = parse_verdict(row, model_cls)
+        vid = str(getattr(model, id_attr))
+        out[vid] = model
     return out
 
 

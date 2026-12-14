@@ -218,12 +218,10 @@ def _fetch_full_source_text(
 
 def normalize_spaced_sefaria_refs(
     doc: dict[str, Any],
-    sqlite_cur: sqlite3.Cursor | None,
-    audits_by_id: dict[str, dict[str, Any]] | None = None,
+    sqlite_cur: sqlite3.Cursor,
+    audits_by_id: dict[str, dict[str, Any]],
 ) -> bool:
     """Fix malformed space-separated segment refs (e.g. `Shabbat 22a 4` -> `Shabbat 22a:4`)."""
-    if sqlite_cur is None:
-        return False
     changed = False
     for cit in doc.get("citations") or []:
         sref = (cit.get("sefaria_ref") or "").strip()
@@ -714,7 +712,7 @@ def _center_excerpt_for_anchor(target_he: str, query_text: str, max_len: int = 6
     return f"{prefix}{slice_t.strip()}{suffix}".strip()
 
 
-def trim_tail_swallow_anchors(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor | None = None) -> bool:
+def trim_tail_swallow_anchors(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -> bool:
     """
     Trim outer citation anchors when `outer` (s1 < s2, e1 == e2) accidentally swallowed a distinct
     trailing `inner` citation whose distinctive words do not appear in `outer`'s full source text.
@@ -797,13 +795,11 @@ def trim_tail_swallow_anchors(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor | 
     return changed
 
 
-def populate_extra_anchor_excerpts(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor | None = None) -> bool:
+def populate_extra_anchor_excerpts(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -> bool:
     """
     When a citation carries `extra_anchors[]`, ensure any extra anchor whose tokens have low
     coverage (<55%) in `canonical_excerpt_he` gets its own bigram-centered `excerpt_he`.
     """
-    if sqlite_cur is None:
-        return False
     changed = False
     for cit in doc.get("citations") or []:
         eas = cit.get("extra_anchors") or []
@@ -923,17 +919,15 @@ def _find_verse_subspan_in_anchor(
 
 def harvest_inner_tanach_citations(
     doc: dict[str, Any],
-    sqlite_cur: sqlite3.Cursor | None,
-    audits_by_id: dict[str, dict[str, Any]] | None = None,
-    lic_resolver: Any = None,
+    sqlite_cur: sqlite3.Cursor,
+    audits_by_id: dict[str, dict[str, Any]],
+    lic_resolver: Any,
 ) -> bool:
     """
     Zero-token harvester that extracts inner Tanach verses explicitly referenced inside non-Tanach
     citations' Sefaria source text (e.g. `(ישעיה סג, יז): ...`) or `cocitations` links,
     verifying contiguous token matches against `source_anchor` & `extra_anchors`.
     """
-    if sqlite_cur is None or audits_by_id is None:
-        return False
     cits = list(doc.get("citations") or [])
     if not cits:
         return False
@@ -1189,17 +1183,15 @@ def _is_primary_classical_witness(sref: str, raw_sql_cat: str, cand_cat: str) ->
 
 def repair_wrong_witness_citations(
     doc: dict[str, Any],
-    sqlite_cur: sqlite3.Cursor | None = None,
-    audits_by_id: dict[str, dict[str, Any]] | None = None,
-    lic_resolver: Any = None,
+    sqlite_cur: sqlite3.Cursor,
+    audits_by_id: dict[str, dict[str, Any]],
+    lic_resolver: Any,
 ) -> bool:
     """
     Upgrade `verified_girsa_variant` / `verified_paraphrase` citations when `exact_text`
     contains a rare lexical word (e.g. `טפסר`) missing from the current ref and an FTS5
     classical/Rishonim witness matches both that rare word and the rest of the quote.
     """
-    if sqlite_cur is None:
-        return False
     seg_raw_by_idx: dict[int, str] = {
         int(s["seg_index"]): str(s.get("source_raw") or "")
         for s in (doc.get("segments") or [])
@@ -1396,9 +1388,9 @@ def _cached_quote_memory() -> dict[str, Any]:
 
 def backfill_known_distinctive_citations(
     doc: dict[str, Any],
-    sqlite_cur: sqlite3.Cursor | None = None,
-    audits_by_id: dict[str, dict[str, Any]] | None = None,
-    lic_resolver: Any = None,
+    sqlite_cur: sqlite3.Cursor,
+    audits_by_id: dict[str, dict[str, Any]],
+    lic_resolver: Any,
     *,
     memory_doc: dict[str, Any] | None = None,
 ) -> bool:
@@ -1406,8 +1398,6 @@ def backfill_known_distinctive_citations(
     Backfill verified high-IDF corpus-memory citations (auto-mined into `corpus_quote_memory.json`
     plus promoted `AdaptiveLearningStore` witnesses) onto segments where they appear uncited.
     """
-    if sqlite_cur is None:
-        return False
     mem = memory_doc if memory_doc is not None else _cached_quote_memory()
     if not (mem.get("entries") or []):
         return False
@@ -1547,15 +1537,13 @@ def backfill_known_distinctive_citations(
 
 def resolve_coarse_tanach_citations(
     doc: dict[str, Any],
-    sqlite_cur: sqlite3.Cursor | None,
-    audits_by_id: dict[str, dict[str, Any]] | None = None,
-    lic_resolver: Any = None,
+    sqlite_cur: sqlite3.Cursor,
+    audits_by_id: dict[str, dict[str, Any]],
+    lic_resolver: Any,
 ) -> bool:
     """Upgrade coarse Tanach chapter/parsha container refs (`Genesis 44`, `Genesis 41:1-44:17`)
     down to the exact matching verse when SQLite is available.
     """
-    if sqlite_cur is None:
-        return False
     cits = doc.get("citations") or []
     if not cits:
         return False
@@ -1640,9 +1628,9 @@ def _resolve_singleton_zohar_daf(
 
 def canonicalize_zohar_and_repeated_quotes(
     doc: dict[str, Any],
-    sqlite_cur: sqlite3.Cursor | None = None,
-    audits_by_id: dict[str, dict[str, Any]] | None = None,
-    lic_resolver: Any = None,
+    sqlite_cur: sqlite3.Cursor,
+    audits_by_id: dict[str, dict[str, Any]],
+    lic_resolver: Any,
 ) -> bool:
     """
     Unify coarse daf-level Zohar refs (e.g. `Zohar 2:85a`) and divergent repeated-quote
@@ -1782,21 +1770,17 @@ def _token_idf_weight(sqlite_cur: sqlite3.Cursor, word: str, cache: dict[str, fl
 
 def trim_kushya_anchors_and_recenter(
     doc: dict[str, Any],
-    sqlite_cur: sqlite3.Cursor | None = None,
+    sqlite_cur: sqlite3.Cursor,
     *,
-    idf_cache: dict[str, float] | None = None,
+    idf_cache: dict[str, float],
 ) -> bool:
     """
     Trim trailing analytical *kushya* clauses (`ולמה...`, `ומדוע...`) from paraphrase anchors
     when absent from the target source, and re-center any `canonical_excerpt_he` that missed
     high-IDF source-matching content tokens (e.g. `Bereshit Rabbah 84:5` `נפח`/`זהבי`).
     """
-    if sqlite_cur is None:
-        return False
     segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", [])}
     changed = False
-    if idf_cache is None:
-        idf_cache = _SHARED_IDF_CACHE
 
     for cit in doc.get("citations") or []:
         if cit.get("source_provider", "sefaria") != "sefaria" or not cit.get("source_text_available", True):
@@ -1878,7 +1862,7 @@ def close_shard_citation_spans(doc: dict[str, Any]) -> bool:
 
 def normalize_bavli_amud_citations(
     doc: dict[str, Any],
-    audits_by_id: dict[str, dict[str, Any]] | None = None,
+    audits_by_id: dict[str, dict[str, Any]],
 ) -> bool:
     """Convert 1-indexed Bavli amud refs (`Pesachim 111:7`) to canonical `<daf>[ab]` (`Pesachim 56a:7`)."""
     changed = False
@@ -1927,9 +1911,9 @@ def sanitize_paraphrase_girsa_status(doc: dict[str, Any]) -> bool:
 
 def process_shard_chains_and_diyuk(
     doc: dict[str, Any],
-    sqlite_cur: sqlite3.Cursor | None = None,
-    audits_by_id: dict[str, dict[str, Any]] | None = None,
-    lic_resolver: Any = None,
+    sqlite_cur: sqlite3.Cursor,
+    audits_by_id: dict[str, dict[str, Any]],
+    lic_resolver: Any,
     *,
     close_spans: bool = False,
 ) -> bool:
@@ -1941,7 +1925,7 @@ def process_shard_chains_and_diyuk(
     ch0c = backfill_known_distinctive_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0d = canonicalize_zohar_and_repeated_quotes(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0d_amud = normalize_bavli_amud_citations(doc, audits_by_id)
-    ch0e = trim_kushya_anchors_and_recenter(doc, sqlite_cur)
+    ch0e = trim_kushya_anchors_and_recenter(doc, sqlite_cur, idf_cache=_SHARED_IDF_CACHE)
     ch1 = deduplicate_same_segment_citations(doc)
     ch2 = trim_tail_swallow_anchors(doc, sqlite_cur)
     ch3 = harvest_inner_tanach_citations(doc, sqlite_cur, audits_by_id, lic_resolver)

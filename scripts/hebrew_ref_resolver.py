@@ -698,36 +698,13 @@ def validate_display_ref_completeness(sefaria_ref: str, display_ref_he: str) -> 
         return f"English ASCII letters remain in display_ref_he '{disp}' for '{sref}'"
     if DOUBLE_SPACE_RE.search(disp):
         return f"Double spaces in display_ref_he '{disp}' for '{sref}'"
-    if strip_external_ref_prefix(sref)[0] is not None or sref.startswith(
-        ("Siddur Ashkenaz,", "Siddur Sefard,", "Machzor ", "Pesach Haggadah")
-    ):
+    if strip_external_ref_prefix(sref)[0] is not None or sref.startswith(_DISPLAY_EXEMPT_PREFIXES):
         return None
     if is_non_classical_ref(sref):
         return f"Blacklisted non-classical work in sefaria_ref '{sref}'"
-    if "Rabbah" in sref and "רבה" not in disp:
-        return f"Midrash Rabbah missing 'רבה' in display_ref_he '{disp}' for '{sref}'"
-    if sref.startswith("Mishneh Torah, "):
-        if "," not in disp or ("הלכות" not in disp and "הקדמה" not in disp and "סדר התפילות" not in disp):
-            return f"Mishneh Torah ref '{sref}' missing hilchot/chelek in '{disp}'"
-    if sref.startswith(
-        (
-            "Zohar, ",
-            "Midrash Tanchuma, ",
-            "Midrash Tanchuma Buber, ",
-            "Shulchan Arukh, ",
-            "Tur, ",
-            "Chiddushei HaRim on Torah, ",
-            "Gevurot Hashem, ",
-            "Sha'ar HaPesukim, ",
-            "Sha'ar HaKavanot, ",
-            "Pri Etz Chaim, ",
-        )
-    ):
-        if "," not in disp:
-            return f"Multi-part ref '{sref}' missing hierarchy comma in '{disp}'"
-    if sref.startswith("Sefat Emet, ") and sref.count(",") >= 2:
-        if disp.count(",") < 2:
-            return f"Sefat Emet 3-part ref '{sref}' missing volume/parsha comma hierarchy in '{disp}'"
+    failing = _first_failing_display_rule(sref, disp)
+    if failing is not None:
+        return failing.message.format(sref=sref, disp=disp)
     return None
 
 

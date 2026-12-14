@@ -33,11 +33,23 @@ import citation_zone_matcher as czm  # noqa: E402
 import merge_extracted_citations as mec  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import verify_and_resolve_extractions as vre  # noqa: E402
-from smlib.batching import derive_run_seed  # noqa: E402
+from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.citation_scorer import CitationCorpusContext, score_citation, should_auto_accept  # noqa: E402
 from smlib.hebrew_norm import matches_with_proclitics  # noqa: E402
-from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, clean_html, strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json, atomic_write_text, open_sqlite  # noqa: E402
+from smlib.hebrew_text import (  # noqa: E402
+    DIACRITICS_RE,
+    HTML_TAG_RE,
+    clean_html,
+    strip_diacritics,
+    trim_word_boundary,
+)
+from smlib.io import (  # noqa: E402
+    atomic_write_json,
+    atomic_write_text,
+    fetch_segments_map_by_refs,
+    open_readonly_or_empty_sqlite,
+    open_sqlite,
+)
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
@@ -94,17 +106,6 @@ def main() -> int:
     tok_index = json.loads(tokens_index_path.read_text(encoding="utf-8"))
     resolved_all = json.loads(resolved_path.read_text(encoding="utf-8"))
 
-    with open_sqlite(DB_PATH, readonly=True) as conn:
-        db_rows = conn.execute("SELECT sefaria_ref, he_text, category FROM segments").fetchall()
-    db_texts = {r[0]: r[1] for r in db_rows}
-
-    # Build negative decoy pool from real classical texts across categories
-    decoy_pool = [
-        (sref, txt)
-        for sref, txt, cat in db_rows
-        if cat in ("tanach", "bavli", "midrash_aggadah", "rishonim", "zohar_kabbalah") and len(txt) >= 35
-    ]
-
     all_needed_refs = {
         str(cit.get("sefaria_ref") or "")
         for segs_dict in resolved_all.values()
@@ -112,6 +113,15 @@ def main() -> int:
         for cit in sobj.get("cits", [])
         if cit.get("sefaria_ref")
     }
+    with open_sqlite(DB_PATH, readonly=True) as conn:
+        seg_map = fetch_segments_map_by_refs(conn, all_needed_refs)
+        decoy_pool = conn.execute(
+            """SELECT sefaria_ref, he_text FROM segments
+               WHERE category IN ('tanach', 'bavli', 'midrash_aggadah', 'rishonim', 'zohar_kabbalah')
+                 AND LENGTH(he_text) >= 35
+               LIMIT 800"""
+        ).fetchall()
+    db_texts = {k: row[3] for k, row in seg_map.items()}
     scorer_ctx = CitationCorpusContext.from_sqlite(DB_PATH, needed_refs=all_needed_refs)
 
     det_audits: list[dict[str, Any]] = []
@@ -203,7 +213,10 @@ def main() -> int:
                     },
                     "verification": {"method": "deterministic_ngram"},
                 }
-                score_obj = score_citation(probe_cit, s_raw, shard_doc, scorer_ctx, seg_cits=seg_probe_cits)
+                with open_readonly_or_empty_sqlite(DB_PATH) as score_conn:
+                    score_obj = score_citation(
+                        probe_cit, s_raw, shard_doc, scorer_ctx, seg_cits=seg_probe_cits, sqlite_conn=score_conn
+                    )
                 auto_ok, _auto_reason = should_auto_accept(probe_cit, score_obj)
 
                 if (
@@ -263,7 +276,7 @@ def main() -> int:
                 tgt_clean = clean_for_blind_llm(full_tgt, preserve_masora=keep_masora)
                 if len(tgt_clean) > 950:
                     centered = vre.center_excerpt(full_tgt, f"{ex} {cit.get('diyuk', '')}".strip(), max_len=920)
-                    tgt_clean = clean_for_blind_llm(centered, preserve_masora=keep_masora)[:950]
+                    tgt_clean = trim_word_boundary(clean_for_blind_llm(centered, preserve_masora=keep_masora), 950)
 
                 seq += 1
                 bid = f"cbc-{seq:04d}"
@@ -296,9 +309,9 @@ def main() -> int:
                     comp = cit["comparative_rival"]
                     item_payload["mode"] = comp.get("mode", "comparative_witness_ab")
                     item_payload["candidate_b_ref"] = comp.get("candidate_b_ref", "")
-                    item_payload["candidate_b_text"] = clean_for_blind_llm(
-                        comp.get("candidate_b_text", ""), preserve_masora=keep_masora
-                    )[:600]
+                    item_payload["candidate_b_text"] = trim_word_boundary(
+                        clean_for_blind_llm(comp.get("candidate_b_text", ""), preserve_masora=keep_masora), 600
+                    )
                     item_payload["missing_rare_tokens"] = list(comp.get("missing_rare_tokens") or [])
                 grouped_by_passage[sm_win].append(item_payload)
 
@@ -312,7 +325,7 @@ def main() -> int:
             dec_ref, dec_raw = rng.choice(decoy_pool)
             if czm.asymmetric_word_overlap(sm_win, dec_raw) < 0.08:
                 break
-        dec_clean = clean_for_blind_llm(dec_raw)[:480]
+        dec_clean = trim_word_boundary(clean_for_blind_llm(dec_raw), 480)
         seq += 1
         bid = f"cbc-{seq:04d}"
         cid_can = f"cit-canary-{c_i:02d}" if is_legacy_run else f"cit-canary-{run_slug}-{c_i:02d}"
@@ -350,34 +363,22 @@ def main() -> int:
     for old in blind_dir.glob("blind_*.json"):
         old.unlink()
 
-    def ser_envs(envs: list[dict[str, Any]]) -> str:
-        inner = ",\n".join(json.dumps(e, ensure_ascii=False, separators=(",", ":")) for e in envs)
-        return f"[\n{inner}\n]\n"
-
-    cur_envs: list[dict[str, Any]] = []
-    b_num = 0
+    packed_batches = pack_batches(
+        envelopes,
+        target_bytes=MAX_BLIND_BYTES,
+        max_bytes=44_000,
+        hard_cap_bytes=44_800,
+        min_tail_items=2,
+        max_items=MAX_BLIND_ITEMS,
+        item_counter=lambda env: len(env["items"]),
+    )
+    b_num = len(packed_batches)
     max_bytes = 0
-    for env in envelopes:
-        cand_list = cur_envs + [env]
-        cand = ser_envs(cand_list)
-        cand_items = sum(len(e["items"]) for e in cand_list)
-        if cur_envs and (
-            len(cand.encode("utf-8")) > MAX_BLIND_BYTES
-            or (cand.count("\n") + 1) > MAX_BLIND_LINES
-            or cand_items > MAX_BLIND_ITEMS
-        ):
-            b_num += 1
-            out_s = ser_envs(cur_envs)
-            max_bytes = max(max_bytes, len(out_s.encode("utf-8")))
-            atomic_write_text(blind_dir / f"blind_{b_num:02d}.json", out_s)
-            cur_envs = [env]
-        else:
-            cur_envs.append(env)
-    if cur_envs:
-        b_num += 1
-        out_s = ser_envs(cur_envs)
+    for b_idx, batch_envs in enumerate(packed_batches, 1):
+        inner = ",\n".join(json.dumps(e, ensure_ascii=False, separators=(",", ":")) for e in batch_envs)
+        out_s = f"[\n{inner}\n]\n"
         max_bytes = max(max_bytes, len(out_s.encode("utf-8")))
-        atomic_write_text(blind_dir / f"blind_{b_num:02d}.json", out_s)
+        atomic_write_text(blind_dir / f"blind_{b_idx:02d}.json", out_s)
 
     atomic_write_json(
         key_path,

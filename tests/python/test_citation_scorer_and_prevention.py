@@ -152,177 +152,184 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
                 "audit_id": "a1",
             },
         }
-        s1 = cs_mod.score_citation(cit1, raw1, doc, ctx, seg_cits=[cit1])
-        self.assertEqual(s1["triage_tier"], "escalate")
-        self.assertFalse(cs_mod.should_auto_accept(cit1, s1)[0])
+        from smlib.io import open_readonly_or_empty_sqlite
 
-        # 2. Parsha position mismatch (`סוף תצא` -> 4:4 out of 30)
-        raw2 = 'ועיין זוה"ק סוף תצא'
-        cit2 = {
-            "citation_id": "cit-2",
-            "seg_index": 2,
-            "source_anchor": {"char_start": 6, "char_end": len(raw2), "exact_text": 'זוה"ק סוף תצא'},
-            "category": "zohar_kabbalah",
-            "citation_mode": "explicit_locus",
-            "display_ref_he": "זוהר הקדוש, כי תצא ד:ד",
-            "sefaria_ref": "Zohar, Ki Teitzei 4:4",
-            "source_text_available": True,
-            "verification": {
-                "status": "verified_exact",
-                "method": "deterministic_ngram",
-                "confidence": 0.95,
-                "audit_id": "a2",
-            },
-        }
-        s2 = cs_mod.score_citation(cit2, raw2, doc, ctx, seg_cits=[cit2])
-        self.assertIn("PARSHA_POSITION_MISMATCH", s2["action_flags"])
-        self.assertEqual(s2["triage_tier"], "escalate")
+        with open_readonly_or_empty_sqlite(":memory:") as _sc_con:
+            s1 = cs_mod.score_citation(cit1, raw1, doc, ctx, seg_cits=[cit1], sqlite_conn=_sc_con)
+            self.assertEqual(s1["triage_tier"], "escalate")
+            self.assertFalse(cs_mod.should_auto_accept(cit1, s1)[0])
 
-        # 3. Supercommentary over base work (`Ohr HaChammah` when `כבזוה"ק` cued)
-        raw3 = "קודש דהוא מלה בגרמי' לבין קדוש שפירושו שנמשך עליו קדושה מקודש כבזוה\"ק"
-        cit3 = {
-            "citation_id": "cit-3",
-            "seg_index": 2,
-            "source_anchor": {"char_start": 0, "char_end": len(raw3), "exact_text": raw3},
-            "category": "zohar_kabbalah",
-            "citation_mode": "paraphrase",
-            "display_ref_he": "אור החמה על הזוהר א:קיג:טז",
-            "sefaria_ref": "Ohr HaChammah on Zohar 1:113:16",
-            "source_text_available": True,
-            "verification": {
-                "status": "verified_girsa_variant",
-                "method": "context_free_verifier_agent",
-                "confidence": 0.89,
-                "audit_id": "a3",
-            },
-        }
-        s3 = cs_mod.score_citation(cit3, raw3, doc, ctx, seg_cits=[cit3])
-        self.assertIn("SUPERCOMMENTARY_OVER_BASE", s3["action_flags"])
-        self.assertLess(s3["dimensions"]["work_authority_match"], 0.40)
+            # 2. Parsha position mismatch (`סוף תצא` -> 4:4 out of 30)
+            raw2 = 'ועיין זוה"ק סוף תצא'
+            cit2 = {
+                "citation_id": "cit-2",
+                "seg_index": 2,
+                "source_anchor": {"char_start": 6, "char_end": len(raw2), "exact_text": 'זוה"ק סוף תצא'},
+                "category": "zohar_kabbalah",
+                "citation_mode": "explicit_locus",
+                "display_ref_he": "זוהר הקדוש, כי תצא ד:ד",
+                "sefaria_ref": "Zohar, Ki Teitzei 4:4",
+                "source_text_available": True,
+                "verification": {
+                    "status": "verified_exact",
+                    "method": "deterministic_ngram",
+                    "confidence": 0.95,
+                    "audit_id": "a2",
+                },
+            }
+            s2 = cs_mod.score_citation(cit2, raw2, doc, ctx, seg_cits=[cit2], sqlite_conn=_sc_con)
+            self.assertIn("PARSHA_POSITION_MISMATCH", s2["action_flags"])
+            self.assertEqual(s2["triage_tier"], "escalate")
 
-        # 4. Context tractate conflict (`Rashi on Megillah 5b` immediately after `Shabbat 21b:10`)
-        raw4 = 'עשאום ימים טובים בהלל והודאה פירש"י לא שאסור בעשיית מלאכה'
-        c_bavli = {
-            "citation_id": "cit-b",
-            "seg_index": 2,
-            "source_anchor": {"char_start": 0, "char_end": 28, "exact_text": "עשאום ימים טובים בהלל והודאה"},
-            "category": "bavli",
-            "sefaria_ref": "Shabbat 21b:10",
-        }
-        cit4 = {
-            "citation_id": "cit-4",
-            "seg_index": 2,
-            "source_anchor": {"char_start": 29, "char_end": len(raw4), "exact_text": 'פירש"י לא שאסור בעשיית מלאכה'},
-            "category": "rishonim",
-            "citation_mode": "paraphrase",
-            "display_ref_he": 'רש"י על מגילה ה ע"ב',
-            "sefaria_ref": "Rashi on Megillah 5b:8:2",
-            "source_text_available": True,
-            "verification": {
-                "status": "verified_paraphrase",
-                "method": "context_free_verifier_agent",
-                "confidence": 0.9,
-                "audit_id": "a4",
-            },
-        }
-        s4 = cs_mod.score_citation(cit4, raw4, doc, ctx, seg_cits=[c_bavli, cit4])
-        self.assertIn("CONTEXT_TRACTATE_CONFLICT", s4["action_flags"])
-        self.assertLess(s4["dimensions"]["surrounding_context"], 0.35)
+            # 3. Supercommentary over base work (`Ohr HaChammah` when `כבזוה"ק` cued)
+            raw3 = "קודש דהוא מלה בגרמי' לבין קדוש שפירושו שנמשך עליו קדושה מקודש כבזוה\"ק"
+            cit3 = {
+                "citation_id": "cit-3",
+                "seg_index": 2,
+                "source_anchor": {"char_start": 0, "char_end": len(raw3), "exact_text": raw3},
+                "category": "zohar_kabbalah",
+                "citation_mode": "paraphrase",
+                "display_ref_he": "אור החמה על הזוהר א:קיג:טז",
+                "sefaria_ref": "Ohr HaChammah on Zohar 1:113:16",
+                "source_text_available": True,
+                "verification": {
+                    "status": "verified_girsa_variant",
+                    "method": "context_free_verifier_agent",
+                    "confidence": 0.89,
+                    "audit_id": "a3",
+                },
+            }
+            s3 = cs_mod.score_citation(cit3, raw3, doc, ctx, seg_cits=[cit3], sqlite_conn=_sc_con)
+            self.assertIn("SUPERCOMMENTARY_OVER_BASE", s3["action_flags"])
+            self.assertLess(s3["dimensions"]["work_authority_match"], 0.40)
 
-        # 5. Liturgical wording conflict (`Tractate Soferim 20:6` with prayer wording divergence)
-        raw5 = "וזה שאנו אומרים הנרות הללו קודש הם"
-        cit5 = {
-            "citation_id": "cit-5",
-            "seg_index": 2,
-            "source_anchor": {"char_start": 16, "char_end": len(raw5), "exact_text": "הנרות הללו קודש הם"},
-            "category": "bavli",
-            "citation_mode": "direct_quote",
-            "display_ref_he": "מסכת סופרים כ:ו",
-            "sefaria_ref": "Tractate Soferim 20:6",
-            "source_text_available": True,
-            "diyuk_check": {
-                "has_verbal_diyuk": True,
-                "diyuk_phrase_in_sefaria": True,
-                "girsa_variant_note_he": "בשונה מנוסח התפילה",
-            },
-            "verification": {
-                "status": "verified_girsa_variant",
-                "method": "context_free_verifier_agent",
-                "confidence": 0.89,
-                "audit_id": "a5",
-            },
-        }
-        s5 = cs_mod.score_citation(cit5, raw5, doc, ctx, seg_cits=[cit5])
-        self.assertIn("LITURGY_VARIANT_CONFLICT", s5["action_flags"])
+            # 4. Context tractate conflict (`Rashi on Megillah 5b` immediately after `Shabbat 21b:10`)
+            raw4 = 'עשאום ימים טובים בהלל והודאה פירש"י לא שאסור בעשיית מלאכה'
+            c_bavli = {
+                "citation_id": "cit-b",
+                "seg_index": 2,
+                "source_anchor": {"char_start": 0, "char_end": 28, "exact_text": "עשאום ימים טובים בהלל והודאה"},
+                "category": "bavli",
+                "sefaria_ref": "Shabbat 21b:10",
+            }
+            cit4 = {
+                "citation_id": "cit-4",
+                "seg_index": 2,
+                "source_anchor": {
+                    "char_start": 29,
+                    "char_end": len(raw4),
+                    "exact_text": 'פירש"י לא שאסור בעשיית מלאכה',
+                },
+                "category": "rishonim",
+                "citation_mode": "paraphrase",
+                "display_ref_he": 'רש"י על מגילה ה ע"ב',
+                "sefaria_ref": "Rashi on Megillah 5b:8:2",
+                "source_text_available": True,
+                "verification": {
+                    "status": "verified_paraphrase",
+                    "method": "context_free_verifier_agent",
+                    "confidence": 0.9,
+                    "audit_id": "a4",
+                },
+            }
+            s4 = cs_mod.score_citation(cit4, raw4, doc, ctx, seg_cits=[c_bavli, cit4], sqlite_conn=_sc_con)
+            self.assertIn("CONTEXT_TRACTATE_CONFLICT", s4["action_flags"])
+            self.assertLess(s4["dimensions"]["surrounding_context"], 0.35)
 
-        # 6. Unattributed late concurrency + clause-crossing span (`Peri Tzadik`)
-        raw6 = 'שהיא נעלמה בתוך הגוף, וע"כ אין בו מצות שמחה'
-        cit6 = {
-            "citation_id": "cit-6",
-            "seg_index": 3,
-            "source_anchor": {"char_start": 16, "char_end": len(raw6), "exact_text": 'הגוף, וע"כ אין בו מצות שמחה'},
-            "category": "acharonim_chassidus",
-            "citation_mode": "direct_quote",
-            "display_ref_he": "פרי צדיק, חנוכה ט:א",
-            "sefaria_ref": "Peri Tzadik, Chanukah 9:1",
-            "source_text_available": True,
-            "verification": {
-                "status": "verified_exact",
-                "method": "deterministic_ngram",
-                "confidence": 0.85,
-                "audit_id": "a6",
-            },
-        }
-        s6 = cs_mod.score_citation(cit6, raw6, doc, ctx, seg_cits=[cit6])
-        self.assertIn("UNATTRIBUTED_LATE_CONCURRENCY", s6["action_flags"])
-        self.assertIn("CLAUSE_CROSSING_SPAN", s6["action_flags"])
-        self.assertLess(s6["dimensions"]["chronological_plausibility"], 0.25)
+            # 5. Liturgical wording conflict (`Tractate Soferim 20:6` with prayer wording divergence)
+            raw5 = "וזה שאנו אומרים הנרות הללו קודש הם"
+            cit5 = {
+                "citation_id": "cit-5",
+                "seg_index": 2,
+                "source_anchor": {"char_start": 16, "char_end": len(raw5), "exact_text": "הנרות הללו קודש הם"},
+                "category": "bavli",
+                "citation_mode": "direct_quote",
+                "display_ref_he": "מסכת סופרים כ:ו",
+                "sefaria_ref": "Tractate Soferim 20:6",
+                "source_text_available": True,
+                "diyuk_check": {
+                    "has_verbal_diyuk": True,
+                    "diyuk_phrase_in_sefaria": True,
+                    "girsa_variant_note_he": "בשונה מנוסח התפילה",
+                },
+                "verification": {
+                    "status": "verified_girsa_variant",
+                    "method": "context_free_verifier_agent",
+                    "confidence": 0.89,
+                    "audit_id": "a5",
+                },
+            }
+            s5 = cs_mod.score_citation(cit5, raw5, doc, ctx, seg_cits=[cit5], sqlite_conn=_sc_con)
+            self.assertIn("LITURGY_VARIANT_CONFLICT", s5["action_flags"])
 
-        # 7. Truncated quote edge (`הקב"ה עצתן של שבטים עוד לא` missing `משהרס` and `נבנית`)
-        raw7 = 'במדרש הן יהרוס ולא יבנה משהרס הקב"ה עצתן של שבטים עוד לא נבנית'
-        cit7 = {
-            "citation_id": "cit-7",
-            "seg_index": 2,
-            "source_anchor": {"char_start": 30, "char_end": 56, "exact_text": 'הקב"ה עצתן של שבטים עוד לא'},
-            "category": "midrash_aggadah",
-            "citation_mode": "direct_quote",
-            "display_ref_he": "בראשית רבה צא:א",
-            "sefaria_ref": "Bereshit Rabbah 91:1",
-            "source_text_available": True,
-            "verification": {
-                "status": "verified_exact",
-                "method": "deterministic_ngram",
-                "confidence": 0.99,
-                "audit_id": "a7",
-            },
-        }
-        s7 = cs_mod.score_citation(cit7, raw7, doc, ctx, seg_cits=[cit7])
-        self.assertIn("TRUNCATED_QUOTE_EDGE", s7["action_flags"])
-        self.assertIn("DANGLING_PREFIX_TAIL", s7["action_flags"])
+            # 6. Unattributed late concurrency + clause-crossing span (`Peri Tzadik`)
+            raw6 = 'שהיא נעלמה בתוך הגוף, וע"כ אין בו מצות שמחה'
+            cit6 = {
+                "citation_id": "cit-6",
+                "seg_index": 3,
+                "source_anchor": {"char_start": 16, "char_end": len(raw6), "exact_text": 'הגוף, וע"כ אין בו מצות שמחה'},
+                "category": "acharonim_chassidus",
+                "citation_mode": "direct_quote",
+                "display_ref_he": "פרי צדיק, חנוכה ט:א",
+                "sefaria_ref": "Peri Tzadik, Chanukah 9:1",
+                "source_text_available": True,
+                "verification": {
+                    "status": "verified_exact",
+                    "method": "deterministic_ngram",
+                    "confidence": 0.85,
+                    "audit_id": "a6",
+                },
+            }
+            s6 = cs_mod.score_citation(cit6, raw6, doc, ctx, seg_cits=[cit6], sqlite_conn=_sc_con)
+            self.assertIn("UNATTRIBUTED_LATE_CONCURRENCY", s6["action_flags"])
+            self.assertIn("CLAUSE_CROSSING_SPAN", s6["action_flags"])
+            self.assertLess(s6["dimensions"]["chronological_plausibility"], 0.25)
 
-        # 8. Valid control citation (`Mishnah Rosh Hashanah 4:2`) clears auto-accept cleanly
-        raw8 = 'כבמשנה ריש פ"ד דר"ה ועוד זאת היתה ירושלים יתירה על יבנה'
-        q8 = "ועוד זאת היתה ירושלים יתירה על יבנה"
-        cit8 = {
-            "citation_id": "cit-8",
-            "seg_index": 2,
-            "source_anchor": {"char_start": raw8.find(q8), "char_end": len(raw8), "exact_text": q8},
-            "category": "mishnah_tosefta",
-            "citation_mode": "direct_quote",
-            "display_ref_he": "משנה ראש השנה ד:ב",
-            "sefaria_ref": "Mishnah Rosh Hashanah 4:2",
-            "source_text_available": True,
-            "quote_spans": [[0, 35]],
-            "verification": {
-                "status": "verified_exact",
-                "method": "context_free_verifier_agent",
-                "confidence": 0.96,
-                "audit_id": "a8",
-            },
-        }
-        s8 = cs_mod.score_citation(cit8, raw8, doc, ctx, seg_cits=[cit8])
-        self.assertEqual(s8["triage_tier"], "high")
-        self.assertTrue(cs_mod.should_auto_accept(cit8, s8)[0])
+            # 7. Truncated quote edge (`הקב"ה עצתן של שבטים עוד לא` missing `משהרס` and `נבנית`)
+            raw7 = 'במדרש הן יהרוס ולא יבנה משהרס הקב"ה עצתן של שבטים עוד לא נבנית'
+            cit7 = {
+                "citation_id": "cit-7",
+                "seg_index": 2,
+                "source_anchor": {"char_start": 30, "char_end": 56, "exact_text": 'הקב"ה עצתן של שבטים עוד לא'},
+                "category": "midrash_aggadah",
+                "citation_mode": "direct_quote",
+                "display_ref_he": "בראשית רבה צא:א",
+                "sefaria_ref": "Bereshit Rabbah 91:1",
+                "source_text_available": True,
+                "verification": {
+                    "status": "verified_exact",
+                    "method": "deterministic_ngram",
+                    "confidence": 0.99,
+                    "audit_id": "a7",
+                },
+            }
+            s7 = cs_mod.score_citation(cit7, raw7, doc, ctx, seg_cits=[cit7], sqlite_conn=_sc_con)
+            self.assertIn("TRUNCATED_QUOTE_EDGE", s7["action_flags"])
+            self.assertIn("DANGLING_PREFIX_TAIL", s7["action_flags"])
+
+            # 8. Valid control citation (`Mishnah Rosh Hashanah 4:2`) clears auto-accept cleanly
+            raw8 = 'כבמשנה ריש פ"ד דר"ה ועוד זאת היתה ירושלים יתירה על יבנה'
+            q8 = "ועוד זאת היתה ירושלים יתירה על יבנה"
+            cit8 = {
+                "citation_id": "cit-8",
+                "seg_index": 2,
+                "source_anchor": {"char_start": raw8.find(q8), "char_end": len(raw8), "exact_text": q8},
+                "category": "mishnah_tosefta",
+                "citation_mode": "direct_quote",
+                "display_ref_he": "משנה ראש השנה ד:ב",
+                "sefaria_ref": "Mishnah Rosh Hashanah 4:2",
+                "source_text_available": True,
+                "quote_spans": [[0, 35]],
+                "verification": {
+                    "status": "verified_exact",
+                    "method": "context_free_verifier_agent",
+                    "confidence": 0.96,
+                    "audit_id": "a8",
+                },
+            }
+            s8 = cs_mod.score_citation(cit8, raw8, doc, ctx, seg_cits=[cit8], sqlite_conn=_sc_con)
+            self.assertEqual(s8["triage_tier"], "high")
+            self.assertTrue(cs_mod.should_auto_accept(cit8, s8)[0])
 
     def test_chain_builder_blocks_bare_dalet_and_container_stealing(self) -> None:
         seg_raw = (
@@ -561,7 +568,7 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
                     "segments": [{"seg_index": 2, "source_raw": seg_raw_z}],
                     "citations": [c_zohar, c_ritva],
                 }
-                changed = ccb.repair_wrong_witness_citations(doc, conn.cursor())
+                changed = ccb.repair_wrong_witness_citations(doc, conn.cursor(), audits_by_id={}, lic_resolver=None)
                 self.assertFalse(changed)
                 self.assertEqual(c_zohar["sefaria_ref"], "Zohar, Emor 22:1")
                 self.assertEqual(c_ritva["sefaria_ref"], "Ritva on Rosh Hashanah 29b:2")
@@ -607,7 +614,9 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
                     "segments": [{"seg_index": 2, "source_raw": "וכן הוא מרכבה למדת צדיק יסוד עולם"}],
                     "citations": [],
                 }
-                mem_changed = ccb.backfill_known_distinctive_citations(doc_mem, conn.cursor(), memory_doc=mem_doc)
+                mem_changed = ccb.backfill_known_distinctive_citations(
+                    doc_mem, conn.cursor(), audits_by_id={}, lic_resolver=None, memory_doc=mem_doc
+                )
                 self.assertFalse(mem_changed)
                 self.assertEqual(doc_mem["citations"], [])
 

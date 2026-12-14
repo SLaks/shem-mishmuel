@@ -26,7 +26,8 @@ from smlib.adaptive_learning import (  # noqa: E402
     AdaptiveLearningStore,
     record_typo_run_feedback,
 )
-from smlib.blind import enforce_canary_gate, gate, load_verdicts_map  # noqa: E402
+from smlib.blind import enforce_canary_gate, gate, load_typed_verdicts_map  # noqa: E402
+from smlib.schemas import TypoBlindVerdict, TypoTriageVerdict  # noqa: E402
 
 
 def ingest_typo_run(
@@ -46,12 +47,12 @@ def ingest_typo_run(
     gate(key_path.is_file(), "typo_learning_ingest", "missing_blind_key", f"Missing {key_path}")
 
     candidates = json.loads(cand_path.read_text(encoding="utf-8")).get("candidates", [])
-    triage_verdicts = load_verdicts_map(triage_dir, pattern="tverdict_*.json")
+    triage_verdicts = load_typed_verdicts_map(triage_dir, TypoTriageVerdict, pattern="tverdict_*.json", id_attr="tid")
     key_items = json.loads(key_path.read_text(encoding="utf-8")).get("items", [])
 
     if key_items:
         gate(blind_dir.is_dir(), "typo_learning_ingest", "missing_blind_dir", f"Missing {blind_dir}")
-        blind_verdicts = load_verdicts_map(blind_dir, pattern="tbverdict_*.json")
+        blind_verdicts = load_typed_verdicts_map(blind_dir, TypoBlindVerdict, pattern="tbverdict_*.json")
         gate(
             all(it["bid"] in blind_verdicts for it in key_items),
             "typo_learning_ingest",
@@ -60,10 +61,7 @@ def ingest_typo_run(
         )
         total_decoys = sum(1 for it in key_items if it.get("is_canary"))
         false_accepts = sum(
-            1
-            for it in key_items
-            if it.get("is_canary")
-            and (blind_verdicts[it["bid"]].get("v") or blind_verdicts[it["bid"]].get("verdict")) == "accepted"
+            1 for it in key_items if it.get("is_canary") and blind_verdicts[it["bid"]].is_canary_false_accept
         )
         canary_rate = enforce_canary_gate(
             total_decoys,

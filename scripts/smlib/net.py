@@ -237,6 +237,8 @@ def http_request(
                 resp_hx = client.request(method, url, content=data, headers=hdrs, timeout=timeout)
                 status = int(resp_hx.status_code)
                 raw = resp_hx.content
+                if status == 204:
+                    return HttpResult(status, None if parse != "bytes" else b"", False, "", url)
                 if 200 <= status < 300 or status in allowed_set:
                     try:
                         return HttpResult(status, _decode_body(raw, parse), False, "", url)
@@ -248,7 +250,7 @@ def http_request(
                         body_hx = _decode_body(raw, parse) if raw else None
                     except Exception:  # noqa: BLE001 - error bodies are best-effort
                         body_hx = None
-                    if status in TRANSIENT_STATUSES:
+                    if status in TRANSIENT_STATUSES or 500 <= status < 600:
                         retry_after = parse_retry_after(resp_hx.headers.get("Retry-After"))
                         last = HttpResult(status, body_hx, True, f"HTTP {status}", url)
                     else:
@@ -258,6 +260,8 @@ def http_request(
                 with do_open(req, timeout=timeout) as resp:
                     status = int(getattr(resp, "status", None) or resp.getcode() or 200)
                     raw = resp.read()
+                if status == 204:
+                    return HttpResult(status, None if parse != "bytes" else b"", False, "", url)
                 try:
                     return HttpResult(status, _decode_body(raw, parse), False, "", url)
                 except (ValueError, UnicodeDecodeError) as e:
@@ -274,7 +278,7 @@ def http_request(
                     body = None
                 if code in allowed_set:
                     return HttpResult(code, body, False, "", url)
-                if code in TRANSIENT_STATUSES:
+                if code in TRANSIENT_STATUSES or 500 <= code < 600:
                     retry_after = parse_retry_after(he.headers.get("Retry-After") if he.headers else None)
                     last = HttpResult(code, body, True, f"HTTP {code}", url)
                 else:

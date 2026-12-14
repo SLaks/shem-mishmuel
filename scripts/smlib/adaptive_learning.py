@@ -25,15 +25,31 @@ if __package__ in (None, ""):
     _SCRIPTS_DIR = Path(__file__).resolve().parents[1]
     if str(_SCRIPTS_DIR) not in sys.path:
         sys.path.insert(0, str(_SCRIPTS_DIR))
+    from collections.abc import Mapping, Sequence
+    from smlib.blind import coerce_verdict
     from smlib.hebrew_norm import STOPWORDS_HE, norm_quotes
     from smlib.hebrew_text import strip_diacritics
     from smlib.io import atomic_write_json, file_lock
     from smlib.logging_utils import get_logger
+    from smlib.schemas import (
+        CoreCitationOutcome,
+        TypoBlindVerdict,
+        TypoTriageVerdict,
+        ZoneCompatibilityOutcome,
+    )
 else:
+    from collections.abc import Mapping, Sequence
+    from .blind import coerce_verdict
     from .hebrew_norm import STOPWORDS_HE, norm_quotes
     from .hebrew_text import strip_diacritics
     from .io import atomic_write_json, file_lock
     from .logging_utils import get_logger
+    from .schemas import (
+        CoreCitationOutcome,
+        TypoBlindVerdict,
+        TypoTriageVerdict,
+        ZoneCompatibilityOutcome,
+    )
 
 __all__ = [
     "DEFAULT_LEARNING_PATH",
@@ -154,6 +170,12 @@ PIPELINE_POLICIES: dict[str, dict[str, RulePolicy]] = {
     "detector_recall": {
         "class_recall": RulePolicy("accept", min_count=1, min_distinct_sources=1, min_rate=0.80),
     },
+    "citation_zone": {
+        "learned_zone_cues": RulePolicy("accept", min_count=3, min_distinct_sources=2, min_rate=0.90),
+        "learned_zone_ref_compat": RulePolicy("accept", min_count=3, min_distinct_sources=2, min_rate=0.90),
+        "rejected_zone_ref_pairs": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.90),
+        "learned_discourse_breaks": RulePolicy("accept", min_count=3, min_distinct_sources=2, min_rate=0.90),
+    },
 }
 
 
@@ -242,17 +264,18 @@ class AdaptiveLearningStore:
     def record_core_citation_feedback(
         self,
         run_id: str,
-        outcomes: list[dict[str, Any]],
+        outcomes: list[CoreCitationOutcome] | list[dict[str, Any]],
     ) -> dict[str, int]:
         """Record verified core-citation blind verdicts / scorer rejections into `core_citation` buckets."""
         if self.has_applied_run("core_citation", run_id):
             return {"skipped_already_applied": 1}
         counts = {"accepts": 0, "rejects": 0, "upgrades": 0}
-        for row in outcomes:
-            mid = str(row.get("maamar_id") or "")
-            sref = str(row.get("sefaria_ref") or "").strip()
-            anchor = _strip_edge_punct(str(row.get("anchor_text") or ""))
-            verdict = str(row.get("verdict") or "")
+        for raw_row in outcomes:
+            row = raw_row if isinstance(raw_row, CoreCitationOutcome) else CoreCitationOutcome.model_validate(raw_row)
+            mid = row.maamar_id
+            sref = row.sefaria_ref
+            anchor = _strip_edge_punct(row.anchor_text)
+            verdict = row.verdict
             if not sref or not anchor:
                 continue
             pair_key = make_core_pair_key(anchor, sref)
@@ -273,7 +296,7 @@ class AdaptiveLearningStore:
                     outcome="reject",
                     source_id=mid,
                     run_id=run_id,
-                    example=str(row.get("reason") or anchor[:120]),
+                    example=row.reason or anchor[:120],
                 )
                 counts["rejects"] += 1
             elif verdict in ("accepted", "accepted_with_girsa_note"):
@@ -299,12 +322,12 @@ class AdaptiveLearningStore:
                         payload={
                             "stems": stems,
                             "sefaria_ref": sref,
-                            "default_role": str(row.get("usage_role") or "proof_text"),
+                            "default_role": row.usage_role or "proof_text",
                         },
                     )
                 counts["accepts"] += 1
             elif verdict == "witness_upgrade":
-                old_ref = str(row.get("old_ref") or "").strip()
+                old_ref = row.old_ref
                 if old_ref:
                     self.record_observation(
                         "core_citation",
@@ -324,6 +347,17 @@ class AdaptiveLearningStore:
         self.doc["updated_at"] = _utc_now()
         with file_lock(self.path):
             return atomic_write_json(self.path, self.doc, indent=2)
+
+    @classmethod
+    def locked_update(cls, path: Path | str | None, updater: Any) -> Any:
+        """Hold the file lock across `load -> updater(store) -> atomic write` so concurrent writers never clobber updates."""
+        target = Path(path) if path is not None else DEFAULT_LEARNING_PATH
+        with file_lock(target):
+            store = cls.load(target)
+            result = updater(store)
+            store.doc["updated_at"] = _utc_now()
+            atomic_write_json(target, store.doc, indent=2)
+            return result
 
     def has_applied_run(self, pipeline: str, run_id: str) -> bool:
         if not run_id:
@@ -593,6 +627,100 @@ class AdaptiveLearningStore:
             example=example,
         )
 
+    def record_zone_feedback(
+        self,
+        run_id: str,
+        outcomes: Sequence[ZoneCompatibilityOutcome | Mapping[str, Any]],
+    ) -> dict[str, int]:
+        """Record Canary-verified citation-zone cue & category compatibility outcomes."""
+        if run_id and self.has_applied_run("citation_zone", run_id):
+            return {"recorded": 0, "skipped_already_applied": 1}
+
+        recorded = 0
+        for raw in outcomes:
+            out = raw if isinstance(raw, ZoneCompatibilityOutcome) else ZoneCompatibilityOutcome.model_validate(raw)
+            zone_id = str(out.zone_id).strip()
+            if not zone_id:
+                continue
+            outcome_str = "accept" if out.accepted else "reject"
+            cue_clean = norm_quotes(strip_diacritics(out.cue_tok)).strip(".,;:?!()[]")
+            if cue_clean and zone_id not in ("opening", "discourse"):
+                self.record_observation(
+                    "citation_zone",
+                    "learned_zone_cues",
+                    f"{zone_id}::{cue_clean}",
+                    outcome=outcome_str,
+                    source_id=out.maamar_id,
+                    run_id=run_id,
+                    payload={"zone_id": zone_id, "cue": cue_clean},
+                    example=out.sefaria_ref,
+                )
+            cat = str(out.category or "").strip()
+            if cat:
+                pair_key = f"{zone_id}=>{cat}"
+                self.record_observation(
+                    "citation_zone",
+                    "learned_zone_ref_compat",
+                    pair_key,
+                    outcome=outcome_str,
+                    source_id=out.maamar_id,
+                    run_id=run_id,
+                    payload={"zone_id": zone_id, "category": cat},
+                    example=out.sefaria_ref,
+                )
+                self.record_observation(
+                    "citation_zone",
+                    "rejected_zone_ref_pairs",
+                    pair_key,
+                    outcome=outcome_str,
+                    source_id=out.maamar_id,
+                    run_id=run_id,
+                    payload={"zone_id": zone_id, "category": cat},
+                    example=out.sefaria_ref,
+                )
+            recorded += 1
+        if run_id:
+            self.mark_run_applied("citation_zone", run_id)
+        return {"recorded": recorded, "skipped_already_applied": 0}
+
+    def get_learned_zone_cues(self) -> dict[str, set[str]]:
+        """Return `{zone_id: {promoted_or_pinned_cues...}}` from `citation_zone.learned_zone_cues`."""
+        out: dict[str, set[str]] = defaultdict(set)
+        payloads = self.get_active_payloads("citation_zone", "learned_zone_cues")
+        for key in self.get_active_set("citation_zone", "learned_zone_cues"):
+            pay = payloads.get(key) or {}
+            zid = str(pay.get("zone_id") or "").strip()
+            cue = str(pay.get("cue") or "").strip()
+            if (not zid or not cue) and "::" in key:
+                zid, cue = key.split("::", 1)
+            if zid and cue:
+                out[zid].add(cue)
+        return dict(out)
+
+    def get_learned_zone_compat(self) -> dict[str, set[str]]:
+        """Return `{zone_id: {promoted_categories...}}` from `citation_zone.learned_zone_ref_compat`."""
+        out: dict[str, set[str]] = defaultdict(set)
+        for key in self.get_active_set("citation_zone", "learned_zone_ref_compat"):
+            if "=>" in key:
+                zid, cat = key.split("=>", 1)
+                if zid and cat:
+                    out[zid].add(cat)
+        return dict(out)
+
+    def get_rejected_zone_pairs(self) -> set[tuple[str, str]]:
+        """Return `{(zone_id, category), ...}` from `citation_zone.rejected_zone_ref_pairs`."""
+        out: set[tuple[str, str]] = set()
+        for key in self.get_active_set("citation_zone", "rejected_zone_ref_pairs"):
+            if "=>" in key:
+                zid, cat = key.split("=>", 1)
+                if zid and cat:
+                    out.add((zid, cat))
+        return out
+
+    def get_learned_discourse_breaks(self) -> set[str]:
+        """Return active promoted/pinned discourse-break phrases."""
+        return self.get_active_set("citation_zone", "learned_discourse_breaks")
+
 
 def load_learning_store(path: Path | str | None = None) -> AdaptiveLearningStore:
     """Convenience loader for `AdaptiveLearningStore.load(path)`."""
@@ -604,9 +732,9 @@ def record_typo_run_feedback(
     run_id: str,
     *,
     candidates: list[dict[str, Any]],
-    triage_verdicts: dict[str, dict[str, Any]],
+    triage_verdicts: Mapping[str, TypoTriageVerdict | Mapping[str, Any]],
     blind_key_items: list[dict[str, Any]] | None = None,
-    blind_verdicts: dict[str, dict[str, Any]] | None = None,
+    blind_verdicts: Mapping[str, TypoBlindVerdict | Mapping[str, Any]] | None = None,
     protected_geresh: set[str] | frozenset[str] = frozenset(),
 ) -> dict[str, Any]:
     """
@@ -617,7 +745,7 @@ def record_typo_run_feedback(
     if store.has_applied_run("typo", run_id):
         return {"skipped_already_applied": True, "run_id": run_id}
 
-    real_blind_by_tid: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
+    real_blind_by_tid: dict[str, tuple[dict[str, Any], TypoBlindVerdict]] = {}
     b_verdicts = blind_verdicts or {}
     for kit in blind_key_items or []:
         if kit.get("is_canary"):
@@ -625,7 +753,8 @@ def record_typo_run_feedback(
         tid_k = str(kit.get("tid") or "")
         bid_k = str(kit.get("bid") or "")
         if tid_k and bid_k and bid_k in b_verdicts:
-            real_blind_by_tid[tid_k] = (kit, b_verdicts[bid_k])
+            bv = coerce_verdict(b_verdicts[bid_k], TypoBlindVerdict, fallback_id=bid_k)
+            real_blind_by_tid[tid_k] = (kit, bv)
 
     counts = {"processed": 0, "promoted": 0, "demoted": 0}
     active_ocr_pairs = store.get_active_set("typo", "learned_ocr_pairs")
@@ -660,8 +789,8 @@ def record_typo_run_feedback(
         tid = str(cand.get("tid") or "")
         if not tid or tid.startswith("canary") or tid not in triage_verdicts:
             continue
-        tv = triage_verdicts[tid]
-        decision = tv.get("decision")
+        tv = coerce_verdict(triage_verdicts[tid], TypoTriageVerdict, fallback_id=tid, id_field="tid")
+        decision = tv.decision
         orig = str(cand.get("original_he") or "").strip()
         if not orig:
             continue
@@ -674,13 +803,10 @@ def record_typo_run_feedback(
         if decision == "confirmed_typo":
             if tid in real_blind_by_tid:
                 kit, bv = real_blind_by_tid[tid]
-                b_val = bv.get("v") or bv.get("verdict")
-                if b_val == "accepted":
+                if bv.is_accepted:
                     final_outcome = "accepted"
-                    sugg_he = str(
-                        bv.get("suggested_he") or kit.get("proposed_he") or tv.get("suggested_he") or ""
-                    ).strip()
-                elif b_val == "rejected":
+                    sugg_he = (bv.suggested_he or str(kit.get("proposed_he") or "") or tv.suggested_he).strip()
+                else:
                     final_outcome = "rejected"
         elif decision == "nikud_only":
             final_outcome = "nikud_only"

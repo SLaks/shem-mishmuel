@@ -26,30 +26,38 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+from smlib.blind import try_parse_verdict  # noqa: E402
 from smlib.io import atomic_write_json  # noqa: E402
+from smlib.schemas import (  # noqa: E402
+    BlindCitationVerdict,
+    OptionCBlindVerdict,
+    ParallelBlindVerdict,
+    SelfRefBlindVerdict,
+    extract_raw_verdict_fields,
+)
 
 
 def _is_parallel_blind_obj(obj: Any) -> str | None:
     if not isinstance(obj, dict):
         return None
-    item_id = obj.get("id")
-    scores = obj.get("scores")
-    has_claim = any(
-        isinstance(obj.get(k), str) and obj.get(k, "").strip()
-        for k in ("src_claim_he", "src_claim", "tgt_claim_he", "tgt_claim", "thesis_he")
-    )
-    if isinstance(item_id, str) and item_id.strip() and isinstance(scores, dict) and "total" in scores and has_claim:
-        return item_id.strip()
+    pv, _ = try_parse_verdict(obj, ParallelBlindVerdict)
+    if pv is not None and (pv.src_claim_he or pv.tgt_claim_he):
+        return pv.id
     return None
 
 
 def _is_standard_blind_obj(obj: Any) -> str | None:
     if not isinstance(obj, dict):
         return None
-    bid = obj.get("blind_id") or obj.get("bid")
-    verd = obj.get("verdict") or obj.get("v")
-    if isinstance(bid, str) and bid.strip() and isinstance(verd, str) and verd.strip():
-        return bid.strip()
+    for cls in (BlindCitationVerdict, OptionCBlindVerdict, SelfRefBlindVerdict):
+        parsed, _ = try_parse_verdict(obj, cls)
+        if parsed is not None:
+            return parsed.blind_id
+    # Also extract malformed-verdict objects from transcripts so downstream validators flag them rather than dropping silently.
+    verd_val, _, _ = extract_raw_verdict_fields(obj)
+    raw_id = obj.get("blind_id") or obj.get("bid")
+    if isinstance(raw_id, str) and raw_id.strip() and verd_val.strip():
+        return raw_id.strip()
     return None
 
 
@@ -281,7 +289,9 @@ def run_self_test() -> int:
         batches_dir = td / "parallel_blind_batches"
         batches_dir.mkdir()
         out_dir = td / "parallel_blind_verdicts"
-        key_path = td / "blind_internal_key.json"
+        key_path = td / "parallel_blind_internal_key.json"
+        if not key_path.exists() and (td / "blind_internal_key.json").exists():
+            key_path = td / "blind_internal_key.json"
 
         # 1. Grouped & flat batch fixtures
         (batches_dir / "pbbatch_01.json").write_text(

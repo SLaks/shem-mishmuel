@@ -57,8 +57,9 @@ from smlib.blind import (  # noqa: E402
     enforce_canary_gate,
     gate,
     inject_canary_decoys,
-    load_verdicts_map,
+    load_typed_verdicts_map,
 )
+from smlib.schemas import TypoBlindVerdict, TypoTriageVerdict  # noqa: E402
 from smlib.catalog import NODE_CATALOG, SECTION_META_BY_ID  # noqa: E402
 from smlib.hebrew_norm import (  # noqa: E402
     int_to_hebrew_gematria,
@@ -76,6 +77,7 @@ from smlib.hebrew_text import (  # noqa: E402
 from smlib.io import (  # noqa: E402
     atomic_write_json,
     get_sqlite_corpus_epoch,
+    open_readonly_or_empty_sqlite,
     open_sqlite,
 )
 from smlib.logging_utils import get_logger, record_pipeline_issue  # noqa: E402
@@ -1648,7 +1650,7 @@ def find_citation_anchor_anomalies(
     sm_counts: Counter[str] | dict[str, int],
     classical_counts: Counter[str] | dict[str, int],
     *,
-    sqlite_cur: sqlite3.Cursor | None = None,
+    sqlite_cur: sqlite3.Cursor,
     cfg: TypoDetectionConfig = DEFAULT_CONFIG,
 ) -> list[dict[str, Any]]:
     """Channel D: Flag bibliographic name/gematria errors and 1-edit quote mismatches vs canonical excerpts."""
@@ -1667,7 +1669,7 @@ def find_citation_anchor_anomalies(
 
         # Pull full canonical SQLite segment text when available so long Rashi/Gemara continuations don't miss
         full_text = ""
-        if sqlite_cur is not None and sref:
+        if sref:
             if sref not in full_seg_cache:
                 try:
                     row = sqlite_cur.execute(
@@ -2688,10 +2690,10 @@ def scan_corpus_candidates(
                 )
 
     use_sqlite_db = (shards_override is None or sqlite_path != SQLITE_PATH) and sqlite_path.exists()
-    ctx_mgr = open_sqlite(sqlite_path, readonly=True) if use_sqlite_db else nullcontext(None)
+    ctx_mgr = open_sqlite(sqlite_path, readonly=True) if use_sqlite_db else open_readonly_or_empty_sqlite(sqlite_path)
 
     with ctx_mgr as sqlite_conn:
-        sqlite_cur = sqlite_conn.cursor() if sqlite_conn is not None else None
+        sqlite_cur = sqlite_conn.cursor()
         for _sp, doc in target_shards:
             mid = doc["maamar_id"]
             cits = doc.get("citations", [])
@@ -2845,7 +2847,10 @@ def scan_corpus_candidates(
                     cand["signals"]["nikud_audit_reason"] = str(r_it.get("reason") or "")
 
                 # Channels A (BEREL) & C (Hapax / Recurring-OCR Ratio / Proclitic-Filter / 2-Edit OCR / Medial-Final / Split)
+                covered_split_toks: set[int] = set()
                 for t_idx, (ws_s, ws_e, _rtok) in enumerate(tok_spans):
+                    if t_idx in covered_split_toks:
+                        continue
                     ts, te, orig = trim_token_span(raw, ws_s, ws_e)
                     if te <= ts or not HEBREW_LETTER_RE.search(orig):
                         continue
@@ -2933,6 +2938,7 @@ def scan_corpus_candidates(
                             if sm_counts.get(joined, 0) >= 30 or classical_counts.get(joined, 0) >= 500:
                                 c_hit = True
                                 span_end_eff = next_te
+                                covered_split_toks.add(t_idx + 1)
                                 c_neighbors = [{"word": joined, "edit_kind": "merge_split", "ocr_pair": False}]
 
                     # Learned recurring OCR pair recall trigger (tracked separately from corpus_hapax)
@@ -3129,7 +3135,11 @@ def prepare_blind_batches(
     cand_by_tid = {c["tid"]: c for c in cands}
 
     triage_dir = resolve_typo_triage_authored_dir(run_dir)
-    verdicts_map = load_verdicts_map(triage_dir, pattern="tverdict_*.json") if cands else {}
+    verdicts_map = (
+        load_typed_verdicts_map(triage_dir, TypoTriageVerdict, pattern="tverdict_*.json", id_attr="tid")
+        if cands
+        else {}
+    )
 
     gate(
         len(verdicts_map) == len(cands) and all(tid in verdicts_map for tid in cand_by_tid),
@@ -3154,7 +3164,7 @@ def prepare_blind_batches(
     for tid, c in cand_by_tid.items():
         flagged_keys.add((c["maamar_id"], c["seg_index"], c["char_start"], c["char_end"]))
         tv = verdicts_map[tid]
-        dec = tv.get("decision")
+        dec = tv.decision
         if dec == "confirmed_typo":
             doc = shard_by_mid[c["maamar_id"]]
             seg = next(s for s in doc["segments"] if s["seg_index"] == c["seg_index"])
@@ -3169,10 +3179,10 @@ def prepare_blind_batches(
                 "char_end": c["char_end"],
                 "tok_idx": c["tok_idx"],
                 "original_he": c["original_he"],
-                "proposed_he": tv["suggested_he"],
-                "proposed_kind": tv["kind"],
-                "proposed_note_he": tv["note_he"],
-                "proposed_nikud": tv.get("suggested_nikud"),
+                "proposed_he": tv.suggested_he,
+                "proposed_kind": tv.kind,
+                "proposed_note_he": tv.note_he,
+                "proposed_nikud": tv.suggested_nikud or None,
                 "channels": c.get("channels", []),
                 "context_raw": ctx_wide,
             }
@@ -3190,8 +3200,8 @@ def prepare_blind_batches(
                     "char_end": c["char_end"],
                     "tok_idx": c["tok_idx"],
                     "original_he": c["original_he"],
-                    "fixed_nikud": tv["fixed_nikud"],
-                    "note_he": tv.get("note_he", ""),
+                    "fixed_nikud": tv.fixed_nikud,
+                    "note_he": tv.note_he,
                 }
             )
 
@@ -3497,7 +3507,9 @@ def apply_verified_typos_and_nikud(
     key_items = key_doc.get("items", [])
 
     if key_items:
-        verdicts_map = load_verdicts_map(resolve_typo_blind_verdicts_dir(run_dir), pattern="tbverdict_*.json")
+        verdicts_map = load_typed_verdicts_map(
+            resolve_typo_blind_verdicts_dir(run_dir), TypoBlindVerdict, pattern="tbverdict_*.json"
+        )
         gate(
             len(verdicts_map) == len(key_items) and all(it["bid"] in verdicts_map for it in key_items),
             "typo_blind",
@@ -3507,10 +3519,7 @@ def apply_verified_typos_and_nikud(
         total_decoys = sum(1 for it in key_items if it.get("is_canary"))
         real_in_key = len(key_items) - total_decoys
         false_accepts = sum(
-            1
-            for it in key_items
-            if it.get("is_canary")
-            and (verdicts_map[it["bid"]].get("v") or verdicts_map[it["bid"]].get("verdict")) == "accepted"
+            1 for it in key_items if it.get("is_canary") and verdicts_map[it["bid"]].is_canary_false_accept
         )
         canary_rate = enforce_canary_gate(
             total_decoys,
@@ -3613,15 +3622,14 @@ def apply_verified_typos_and_nikud(
             if it.get("is_canary"):
                 continue
             v = verdicts_map[it["bid"]]
-            verdict_val = v.get("v") or v.get("verdict")
-            if verdict_val != "accepted":
+            if not v.is_accepted:
                 rejected_real += 1
                 continue
             mid = it["maamar_id"]
             s_idx = int(it["seg_index"])
-            sugg_he = str(v.get("suggested_he") or it["proposed_he"]).strip()
-            kind = str(v.get("kind") or it["proposed_kind"]).strip()
-            note_he = str(v.get("note_he") or it["proposed_note_he"]).strip()
+            sugg_he = (v.suggested_he or it["proposed_he"]).strip()
+            kind = (v.kind or it["proposed_kind"]).strip()
+            note_he = (v.note_he or it["proposed_note_he"]).strip()
             ts, te = int(it["char_start"]), int(it["char_end"])
             orig_he = it["original_he"]
 
@@ -3825,7 +3833,7 @@ def apply_verified_typos_and_nikud(
             else []
         )
         tverdicts_lrn = (
-            load_verdicts_map(triage_dir_lrn, pattern="tverdict_*.json")
+            load_typed_verdicts_map(triage_dir_lrn, TypoTriageVerdict, pattern="tverdict_*.json", id_attr="tid")
             if (cands_lrn and triage_dir_lrn.is_dir())
             else {}
         )

@@ -634,7 +634,7 @@ class SefariaClient:
             if self.offline:
                 return []
             qs = f"limit={int(limit)}" + (f"&type={urllib.parse.quote(type_filter)}" if type_filter else "")
-            url = f"{self.base_url}/name/{urllib.parse.quote(q)}?{qs}"
+            url = f"{self.base_url}/name/{urllib.parse.quote(q, safe='')}?{qs}"
             res = self._fetch(url)
             if res.transient or not res.ok or not isinstance(res.data, dict):
                 return []
@@ -734,10 +734,11 @@ class SefariaClient:
             result_data = res.data
         elif res.data.get("task_id"):
             task_id = str(res.data["task_id"]).strip()
-            poll_url = f"{self.base_url}/async/{urllib.parse.quote(task_id)}"
+            poll_url = f"{self.base_url}/async/{urllib.parse.quote(task_id, safe='')}"
             step_s = max(0.01, float(poll_interval_s))
             elapsed = 0.0
-            while elapsed <= max_poll_s:
+            start_mono = time.monotonic()
+            while elapsed <= max_poll_s and (time.monotonic() - start_mono) <= max_poll_s:
                 poll_res = self._fetch(poll_url)
                 if not poll_res.transient and poll_res.ok and isinstance(poll_res.data, dict):
                     pdata = poll_res.data
@@ -749,7 +750,7 @@ class SefariaClient:
                         break
                     if state in ("FAILURE", "REVOKED"):
                         return None
-                if elapsed + step_s > max_poll_s:
+                if elapsed + step_s > max_poll_s or (time.monotonic() - start_mono + step_s) > max_poll_s:
                     break
                 sleep_fn(poll_interval_s)
                 elapsed += step_s

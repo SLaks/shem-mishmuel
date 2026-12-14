@@ -67,7 +67,7 @@ from smlib import work_matcher as wm  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.blind import gate  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
-from smlib.hebrew_text import clean_he  # noqa: E402,F401  (re-exported as `esr.clean_he`)
+from smlib.hebrew_text import clean_he, trim_word_boundary  # noqa: E402,F401  (re-exported as `esr.clean_he`)
 from smlib.io import (  # noqa: E402
     atomic_write_json,
     atomic_write_text,
@@ -3110,7 +3110,7 @@ class LocalMultiProviderMatcher:
                         "ref": ref,
                         "url": url,
                         "overlap": round(ov, 3),
-                        "excerpt_preview_he": exc[:200],
+                        "excerpt_preview_he": trim_word_boundary(exc, 200),
                     }
                 )
             if leads_only:
@@ -3349,16 +3349,10 @@ def resolve_from_local_cache(
     exact_text: str,
     requested_refs: list[str],
     category: str,
-    matcher: LocalMultiProviderMatcher | None = None,
+    matcher: LocalMultiProviderMatcher,
 ) -> dict[str, Any]:
     """Convenience wrapper for pipeline scripts to resolve against local overrides + SQLite caches."""
-    own = matcher is None
-    m = matcher or LocalMultiProviderMatcher()
-    try:
-        return m.resolve(citation_id, display_ref_he, exact_text, requested_refs, category)
-    finally:
-        if own:
-            m.close()
+    return matcher.resolve(citation_id, display_ref_he, exact_text, requested_refs, category)
 
 
 def _rebuild_sources_and_manifest(
@@ -3382,6 +3376,7 @@ def _rebuild_sources_and_manifest(
         shard_docs=shard_docs,
         changed_shard_writes=changed_shard_writes or (),
         audits_doc=audits_doc,
+        sqlite_path=DB_PATH,
         extra_meta_by_cid=extra_meta_by_cid,
         local_db_indexed_segments=local_db_cnt,
         stage="external_source_resolver",

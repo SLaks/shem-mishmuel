@@ -182,7 +182,9 @@ class TestPostVayigashFixes(unittest.TestCase):
                 audits = {
                     "aud-1": {"audit_id": "aud-1", "blind_inputs": {"candidate_sefaria_ref": "Genesis 41:1-44:17"}}
                 }
-                self.assertTrue(ccb.resolve_coarse_tanach_citations(doc, con.cursor(), audits_by_id=audits))
+                self.assertTrue(
+                    ccb.resolve_coarse_tanach_citations(doc, con.cursor(), audits_by_id=audits, lic_resolver=None)
+                )
                 self.assertEqual(doc["citations"][0]["sefaria_ref"], "Genesis 43:27")
                 self.assertEqual(audits["aud-1"]["blind_inputs"]["candidate_sefaria_ref"], "Genesis 43:27")
 
@@ -199,12 +201,16 @@ class TestPostVayigashFixes(unittest.TestCase):
                 "source_text_available": True,
                 "verification": {"method": "deterministic_ngram"},
             }
-            sc = score_citation(
-                coarse_cit,
-                "אביכם הזקן אשר אמרתם העודנו חי",
-                {"maamar_id": "m1", "title": {}, "mavo": {}, "segments": []},
-                ctx,
-            )
+            from smlib.io import open_readonly_or_empty_sqlite
+
+            with open_readonly_or_empty_sqlite(":memory:") as _sc_con:
+                sc = score_citation(
+                    coarse_cit,
+                    "אביכם הזקן אשר אמרתם העודנו חי",
+                    {"maamar_id": "m1", "title": {}, "mavo": {}, "segments": []},
+                    ctx,
+                    sqlite_conn=_sc_con,
+                )
             self.assertIn("MULTI_CHAPTER_SPAN", sc["action_flags"])
             ok, _reason = should_auto_accept(coarse_cit, sc)
             self.assertFalse(ok)

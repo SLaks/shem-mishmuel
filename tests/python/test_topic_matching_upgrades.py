@@ -186,7 +186,10 @@ class TestTopicMatchingUpgrades(unittest.TestCase):
             "mavo": {"core_yesod": {"statement_he": "יסוד"}},
         }
         self.assertGreaterEqual(i_diyuk, 0)
-        ccb.process_shard_chains_and_diyuk(shard)
+        from smlib.io import open_readonly_or_empty_sqlite
+
+        with open_readonly_or_empty_sqlite(":memory:") as _con:
+            ccb.process_shard_chains_and_diyuk(shard, sqlite_cur=_con.cursor(), audits_by_id={}, lic_resolver=None)
         res_cits: list[dict[str, Any]] = shard["citations"]
         self.assertEqual(len(res_cits), 3)
         self.assertTrue(any(c.get("usage_role") == "opening_catalyst" for c in res_cits))

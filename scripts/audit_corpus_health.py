@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
-from contextlib import nullcontext
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -46,7 +45,7 @@ from smlib.citation_scorer import CitationCorpusContext, build_remediation_queue
 from smlib.corpus_quote_memory import _tokenize_with_spans  # noqa: E402
 from smlib.hebrew_norm import norm_quotes  # noqa: E402
 from smlib.hebrew_text import canonicalize_pointed_hebrew_key, strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json, open_sqlite, safe_slug  # noqa: E402
+from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite, safe_slug  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 
 log = get_logger("audit_corpus_health")
@@ -226,7 +225,7 @@ def audit_global_nikud_consistency(
 
 def audit_cross_corpus_citations(
     shard_docs: dict[str, dict[str, Any]],
-    sqlite_cur: sqlite3.Cursor | None = None,
+    sqlite_cur: sqlite3.Cursor,
     *,
     max_rare_witness_checks: int = 120,
 ) -> dict[str, Any]:
@@ -429,11 +428,8 @@ def run_corpus_health_audit(
     )
     nikud_outliers = audit_global_nikud_consistency(shard_docs)
 
-    use_db = sqlite_path.exists()
-    db_ctx = open_sqlite(sqlite_path, readonly=True) if use_db else nullcontext(None)
-    with db_ctx as conn:
-        cur = conn.cursor() if conn is not None else None
-        citation_report = audit_cross_corpus_citations(shard_docs, sqlite_cur=cur)
+    with open_readonly_or_empty_sqlite(sqlite_path) as conn:
+        citation_report = audit_cross_corpus_citations(shard_docs, sqlite_cur=conn.cursor())
 
     routed_typos_cnt = 0
     if DEFAULT_ROUTED_TYPOS_PATH.exists():
@@ -510,7 +506,7 @@ def run_citation_scoring_audit(
         else CitationCorpusContext()
     )
     docs = [d for _p, d in docs_with_paths]
-    with open_sqlite(sqlite_path, readonly=True) if sqlite_path.exists() else nullcontext(None) as conn:
+    with open_readonly_or_empty_sqlite(sqlite_path) as conn:
         queue_doc = build_remediation_queue(docs, ctx, sqlite_conn=conn, write_into_docs=write_scores_to_shards)
 
     if write_scores_to_shards:

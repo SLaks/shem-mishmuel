@@ -70,8 +70,13 @@ class TestCorpusAuditPrevention(unittest.TestCase):
             )
             return True
 
-        with mock.patch.object(ccb, "backfill_known_distinctive_citations", side_effect=_inject):
-            ccb.process_shard_chains_and_diyuk(doc)
+        from smlib.io import open_readonly_or_empty_sqlite
+
+        with (
+            mock.patch.object(ccb, "backfill_known_distinctive_citations", side_effect=_inject),
+            open_readonly_or_empty_sqlite(":memory:") as _con,
+        ):
+            ccb.process_shard_chains_and_diyuk(doc, sqlite_cur=_con.cursor(), audits_by_id={}, lic_resolver=None)
         self.assertEqual(doc["citations"][0]["sefaria_ref"], "Pesachim 119a:6")
 
     def test_category_taxonomy_and_siftei_kohen_split(self) -> None:

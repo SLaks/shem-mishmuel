@@ -18,6 +18,7 @@ import argparse
 import json
 from pathlib import Path
 import re
+import sqlite3
 import sys
 from typing import Any
 
@@ -27,16 +28,19 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from smlib.adaptive_learning import AdaptiveLearningStore, DEFAULT_LEARNING_PATH  # noqa: E402
+from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.citation_matcher import close_citation_spans  # noqa: E402
 from smlib.citation_scorer import check_status_lattice  # noqa: E402
 from smlib.editorial_sync import verify_segment_editorial_parity  # noqa: E402
 from smlib.hebrew_norm import expand_search_abbreviations, fold_final_letters, norm_search_text, skeleton_vav_yod  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite  # noqa: E402
 from smlib.logging_utils import record_pipeline_issue  # noqa: E402
 from smlib.obligation_ledger import audit_maamar_obligations, load_authority_index  # noqa: E402
 
 DEFAULT_SHARDS_DIR = ROOT / "data" / "maamarim"
 DEFAULT_CANARIES_PATH = ROOT / "local_db" / "never_forget_canaries.json"
+DEFAULT_AUDITS_DIR = ROOT / "data" / "audits"
+DEFAULT_SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
 _MD_ITEM_RE = re.compile(
     r"^\s*\d+\.\s+\*\*\[(?P<category>[^\]]+)\]\*\*\s+`(?P<maamar_id>[^`]+)`\s+·\s+Segment\s+(?P<seg>[^\s(]+)",
@@ -102,6 +106,9 @@ def check_item_detected(
     item: dict[str, Any],
     doc: dict[str, Any],
     *,
+    store: AdaptiveLearningStore,
+    sqlite_cur: sqlite3.Cursor,
+    audits_by_id: dict[str, dict[str, Any]],
     alias_lookup: dict[str, dict[str, Any]] | None = None,
     non_source: set[str] | None = None,
 ) -> tuple[bool, str]:
@@ -132,13 +139,15 @@ def check_item_detected(
         if close_citation_spans(raw, probe_cits, seg_index=si, seg_subs=subs):
             return True, "citation_matcher.close_citation_spans"
         for c in seg_cits:
-            if check_status_lattice(c):
+            if check_status_lattice(c, audits_by_id):
                 return True, "citation_scorer.check_status_lattice"
         return False, ""
 
     if sig in ("missing_authority_or_quote_citation", "missing_gloss_source"):
         res = audit_maamar_obligations(
             {"maamar_id": doc.get("maamar_id"), "segments": [seg], "citations": seg_cits, "self_refs": seg_srefs},
+            store=store,
+            sqlite_cur=sqlite_cur,
             alias_lookup=alias_lookup,
             non_source_aliases=non_source,
         )
@@ -169,50 +178,61 @@ def run_sibling_sweep(
     *,
     shards_dir: Path = DEFAULT_SHARDS_DIR,
     registry_path: Path | None = None,
+    learning_path: Path = DEFAULT_LEARNING_PATH,
+    sqlite_path: Path = DEFAULT_SQLITE_PATH,
 ) -> dict[str, int]:
     """Read-only sweep across `shards_dir` counting sibling occurrences for each defect signature."""
     alias_lookup, non_src = load_authority_index(registry_path)
+    store = AdaptiveLearningStore.load(learning_path)
     counts: dict[str, int] = {s: 0 for s in sorted(signatures)}
-    for sp in sorted(shards_dir.rglob("*.json")):
-        doc = json.loads(sp.read_text(encoding="utf-8"))
-        cits_by_seg: dict[int, list[dict[str, Any]]] = {}
-        for c in doc.get("citations") or []:
-            cits_by_seg.setdefault(int(c.get("seg_index") or 0), []).append(c)
-        srefs_by_seg: dict[int, list[dict[str, Any]]] = {}
-        for sr in doc.get("self_refs") or []:
-            srefs_by_seg.setdefault(int(sr.get("seg_index") or 0), []).append(sr)
+    with open_readonly_or_empty_sqlite(sqlite_path) as con:
+        cur = con.cursor()
+        for sp in sorted(shards_dir.rglob("*.json")):
+            doc = json.loads(sp.read_text(encoding="utf-8"))
+            cits_by_seg: dict[int, list[dict[str, Any]]] = {}
+            for c in doc.get("citations") or []:
+                cits_by_seg.setdefault(int(c.get("seg_index") or 0), []).append(c)
+            srefs_by_seg: dict[int, list[dict[str, Any]]] = {}
+            for sr in doc.get("self_refs") or []:
+                srefs_by_seg.setdefault(int(sr.get("seg_index") or 0), []).append(sr)
 
-        if "missing_authority_or_quote_citation" in counts or "missing_gloss_source" in counts:
-            ob_res = audit_maamar_obligations(doc, alias_lookup=alias_lookup, non_source_aliases=non_src)
-            for ob in ob_res["tier1_undischarged"] + ob_res["tier2_undischarged"]:
-                if ob["channel"] == "gloss_source_ref" and "missing_gloss_source" in counts:
-                    counts["missing_gloss_source"] += 1
-                elif "missing_authority_or_quote_citation" in counts:
-                    counts["missing_authority_or_quote_citation"] += 1
+            if "missing_authority_or_quote_citation" in counts or "missing_gloss_source" in counts:
+                ob_res = audit_maamar_obligations(
+                    doc,
+                    store=store,
+                    sqlite_cur=cur,
+                    alias_lookup=alias_lookup,
+                    non_source_aliases=non_src,
+                )
+                for ob in ob_res["tier1_undischarged"] + ob_res["tier2_undischarged"]:
+                    if ob["channel"] == "gloss_source_ref" and "missing_gloss_source" in counts:
+                        counts["missing_gloss_source"] += 1
+                    elif "missing_authority_or_quote_citation" in counts:
+                        counts["missing_authority_or_quote_citation"] += 1
 
-        for seg in doc.get("segments") or []:
-            si = int(seg.get("seg_index") or 0)
-            scits = cits_by_seg.get(si, [])
-            ssrefs = srefs_by_seg.get(si, [])
-            if any(k in counts for k in ("split_after_introducer", "stale_quote_overshoot", "orphan_quote_pair")):
-                p_issues = verify_segment_editorial_parity(seg, scits, ssrefs)
-                for msg in p_issues:
-                    if "introducer" in msg and "split_after_introducer" in counts:
-                        counts["split_after_introducer"] += 1
-                    elif "Orphaned or overshot" in msg:
-                        if "stale_quote_overshoot" in counts:
-                            counts["stale_quote_overshoot"] += 1
-                        if "orphan_quote_pair" in counts:
-                            counts["orphan_quote_pair"] += 1
-            if "span_hole" in counts:
-                subs = list((seg.get("editorial") or {}).get("sub_segments") or [])
-                probe_cits = [dict(c) for c in scits]
-                for pc in probe_cits:
-                    pc["source_anchor"] = dict(pc["source_anchor"])
-                    if "extra_anchors" in pc:
-                        pc["extra_anchors"] = [dict(ea) for ea in pc["extra_anchors"]]
-                if close_citation_spans(str(seg.get("source_raw") or ""), probe_cits, seg_index=si, seg_subs=subs):
-                    counts["span_hole"] += 1
+            for seg in doc.get("segments") or []:
+                si = int(seg.get("seg_index") or 0)
+                scits = cits_by_seg.get(si, [])
+                ssrefs = srefs_by_seg.get(si, [])
+                if any(k in counts for k in ("split_after_introducer", "stale_quote_overshoot", "orphan_quote_pair")):
+                    p_issues = verify_segment_editorial_parity(seg, scits, ssrefs)
+                    for msg in p_issues:
+                        if "introducer" in msg and "split_after_introducer" in counts:
+                            counts["split_after_introducer"] += 1
+                        elif "Orphaned or overshot" in msg:
+                            if "stale_quote_overshoot" in counts:
+                                counts["stale_quote_overshoot"] += 1
+                            if "orphan_quote_pair" in counts:
+                                counts["orphan_quote_pair"] += 1
+                if "span_hole" in counts:
+                    subs = list((seg.get("editorial") or {}).get("sub_segments") or [])
+                    probe_cits = [dict(c) for c in scits]
+                    for pc in probe_cits:
+                        pc["source_anchor"] = dict(pc["source_anchor"])
+                        if "extra_anchors" in pc:
+                            pc["extra_anchors"] = [dict(ea) for ea in pc["extra_anchors"]]
+                    if close_citation_spans(str(seg.get("source_raw") or ""), probe_cits, seg_index=si, seg_subs=subs):
+                        counts["span_hole"] += 1
     return counts
 
 
@@ -220,6 +240,8 @@ def verify_never_forget_canaries(
     *,
     canaries_path: Path = DEFAULT_CANARIES_PATH,
     registry_path: Path | None = None,
+    learning_path: Path = DEFAULT_LEARNING_PATH,
+    sqlite_path: Path = DEFAULT_SQLITE_PATH,
 ) -> dict[str, Any]:
     """Verify every seeded never-forget recall canary triggers its assigned detector."""
     if not canaries_path.exists():
@@ -227,18 +249,31 @@ def verify_never_forget_canaries(
     data = json.loads(canaries_path.read_text(encoding="utf-8"))
     canaries = list(data.get("canaries") or [])
     alias_lookup, non_src = load_authority_index(registry_path)
+    store = AdaptiveLearningStore.load(learning_path)
     failed: list[dict[str, Any]] = []
     passed = 0
-    for can in canaries:
-        fixture_doc = can.get("fixture_doc")
-        if not isinstance(fixture_doc, dict):
-            failed.append({"canary_id": can.get("canary_id"), "reason": "missing_fixture_doc"})
-            continue
-        ok, det = check_item_detected(can, fixture_doc, alias_lookup=alias_lookup, non_source=non_src)
-        if ok:
-            passed += 1
-        else:
-            failed.append({"canary_id": can.get("canary_id"), "signature": can.get("signature"), "reason": "missed"})
+    with open_readonly_or_empty_sqlite(sqlite_path) as con:
+        cur = con.cursor()
+        for can in canaries:
+            fixture_doc = can.get("fixture_doc")
+            if not isinstance(fixture_doc, dict):
+                failed.append({"canary_id": can.get("canary_id"), "reason": "missing_fixture_doc"})
+                continue
+            ok, det = check_item_detected(
+                can,
+                fixture_doc,
+                store=store,
+                sqlite_cur=cur,
+                audits_by_id={},
+                alias_lookup=alias_lookup,
+                non_source=non_src,
+            )
+            if ok:
+                passed += 1
+            else:
+                failed.append(
+                    {"canary_id": can.get("canary_id"), "signature": can.get("signature"), "reason": "missed"}
+                )
     return {"total": len(canaries), "passed": passed, "failed": failed}
 
 
@@ -249,42 +284,58 @@ def ingest_report(
     learning_path: Path | None = DEFAULT_LEARNING_PATH,
     canaries_path: Path | None = None,
     registry_path: Path | None = None,
+    sqlite_path: Path = DEFAULT_SQLITE_PATH,
 ) -> dict[str, Any]:
     """Ingest a user report, audit detector coverage, update `detector_recall`, and sweep siblings."""
     items = parse_user_report(report_path)
     alias_lookup, non_src = load_authority_index(registry_path)
-    store = AdaptiveLearningStore.load(learning_path) if learning_path is not None else None
+    store = AdaptiveLearningStore.load(learning_path)
+    audits_dir = shards_dir.parent / "audits"
+    audits_by_id = (
+        {a["audit_id"]: a for a in load_audits_doc(audits_dir, root=ROOT).get("audits", []) if a.get("audit_id")}
+        if audits_dir.exists()
+        else {}
+    )
 
     shard_cache: dict[str, dict[str, Any]] = {}
     results: list[dict[str, Any]] = []
     signatures: set[str] = set()
 
-    for item in items:
-        mid = str(item.get("maamar_id") or "")
-        sig = classify_item_signature(item)
-        signatures.add(sig)
-        doc = shard_cache.get(mid)
-        if doc is None:
-            cand_paths = list(shards_dir.rglob(f"{mid}.json"))
-            if cand_paths:
-                doc = json.loads(cand_paths[0].read_text(encoding="utf-8"))
-                shard_cache[mid] = doc
+    with open_readonly_or_empty_sqlite(sqlite_path) as con:
+        cur = con.cursor()
+        for item in items:
+            mid = str(item.get("maamar_id") or "")
+            sig = classify_item_signature(item)
+            signatures.add(sig)
+            doc = shard_cache.get(mid)
+            if doc is None:
+                cand_paths = list(shards_dir.rglob(f"{mid}.json"))
+                if cand_paths:
+                    doc = json.loads(cand_paths[0].read_text(encoding="utf-8"))
+                    shard_cache[mid] = doc
 
-        if doc is None:
-            detected, detector = False, "missing_shard"
-        else:
-            detected, detector = check_item_detected(item, doc, alias_lookup=alias_lookup, non_source=non_src)
+            if doc is None:
+                detected, detector = False, "missing_shard"
+            else:
+                detected, detector = check_item_detected(
+                    item,
+                    doc,
+                    store=store,
+                    sqlite_cur=cur,
+                    audits_by_id=audits_by_id,
+                    alias_lookup=alias_lookup,
+                    non_source=non_src,
+                )
 
-        if not detected:
-            record_pipeline_issue(
-                stage="ingest_user_report",
-                code="detector_gap",
-                message=f"Missed {sig}: {item.get('selected_text', '')[:80]}",
-                issue_type="detector_gap",
-                target_id=f"{mid}:seg{item.get('seg_index')}",
-                dedup_key=f"detector_gap:{mid}:{item.get('seg_index')}:{sig}",
-            )
-        if store is not None:
+            if not detected:
+                record_pipeline_issue(
+                    stage="ingest_user_report",
+                    code="detector_gap",
+                    message=f"Missed {sig}: {item.get('selected_text', '')[:80]}",
+                    issue_type="detector_gap",
+                    target_id=f"{mid}:seg{item.get('seg_index')}",
+                    dedup_key=f"detector_gap:{mid}:{item.get('seg_index')}:{sig}",
+                )
             store.record_detector_recall(
                 sig,
                 detected=detected,
@@ -292,19 +343,18 @@ def ingest_report(
                 run_id=report_path.stem,
                 example=str(item.get("selected_text") or "")[:120],
             )
-        results.append(
-            {
-                "item_num": item.get("item_num"),
-                "maamar_id": mid,
-                "seg_index": item.get("seg_index"),
-                "signature": sig,
-                "detected": detected,
-                "detector": detector,
-            }
-        )
+            results.append(
+                {
+                    "item_num": item.get("item_num"),
+                    "maamar_id": mid,
+                    "seg_index": item.get("seg_index"),
+                    "signature": sig,
+                    "detected": detected,
+                    "detector": detector,
+                }
+            )
 
-    if store is not None:
-        store.save()
+    store.save()
 
     if canaries_path is not None:
         existing: list[dict[str, Any]] = []

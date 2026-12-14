@@ -16,6 +16,7 @@ Features:
 from __future__ import annotations
 
 import argparse
+from collections.abc import Mapping, Sequence
 import json
 import re
 import sys
@@ -32,6 +33,7 @@ import citation_zone_matcher as czm  # noqa: E402
 from smlib.batching import pack_batches  # noqa: E402
 from smlib.blind import gate  # noqa: E402
 from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.schemas import CitationZone, ZoneToken  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
 
 SHARDS_DIR = ROOT / "data" / "maamarim"
@@ -92,17 +94,17 @@ RHETORIC_SPLIT_CUES = (
 
 
 def propose_paragraph_splits(
-    raw: str, tokens: list[dict[str, Any]], zones: list[dict[str, Any]], min_words: int = 135
+    raw: str,
+    tokens: Sequence[ZoneToken | Mapping[str, Any]],
+    zones: Sequence[CitationZone | Mapping[str, Any]],
+    min_words: int = 135,
 ) -> list[int]:
     """Deterministically propose clean source word split indices at Rabbinic transition cues outside citation zones."""
     w_cnt = len(tokens)
     if w_cnt < min_words:
         return []
-    zone_spans = [
-        (z["start_w"], z["end_w"])
-        for z in zones
-        if z.get("cue_kind") in ("rashi", "ramban", "rambam", "midrash", "bavli", "zohar", "tanach")
-    ]
+    reg = czm.get_zone_registry()
+    zone_spans = [(z["start_w"], z["end_w"]) for z in zones if reg.get_rule(str(z.get("cue_kind") or "")) is not None]
     cands: list[int] = []
     prev_w = 0
     for idx in range(24, w_cnt - 24):
@@ -122,7 +124,7 @@ def propose_paragraph_splits(
     return cands[:4]
 
 
-def char_span_to_word_range(tokens: list[dict[str, Any]], cs: int, ce: int) -> tuple[int, int]:
+def char_span_to_word_range(tokens: Sequence[ZoneToken | Mapping[str, Any]], cs: int, ce: int) -> tuple[int, int]:
     w_hits = [t["w"] for t in tokens if t["ce"] > cs and t["cs"] < ce]
     if not w_hits:
         return (0, 0)

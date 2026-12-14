@@ -40,8 +40,7 @@ if str(SCRIPT_DIR) not in sys.path:
 import nikud_aligner as na  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 from smlib import net as smnet  # noqa: E402
-from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json, safe_slug  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,14 +56,6 @@ HEADERS = {
     "Accept": "application/json",
 }
 RATE_LIMITER = smnet.HostRateLimiter(rate_per_sec=5.0, burst=10)
-
-NIKUD_RE = DIACRITICS_RE
-
-strip_nikud = strip_diacritics
-
-
-def safe_filename(name: str) -> str:
-    return re.sub(r"[^A-Za-z0-9_.-]+", "_", name).strip("_")[:120]
 
 
 http_get_json = functools.partial(
@@ -108,21 +99,6 @@ def summarize_schema_nodes(node: dict[str, Any], prefix: str = "") -> list[dict[
             }
         )
     return out
-
-
-def preserve_consonants(raw_token: str, pointed_token: str) -> str:
-    """
-    Transfer nikud from pointed_token onto raw_token ONLY if stripped consonants
-    match 100%; otherwise return raw_token untouched so consonants never mutate!
-    """
-    cleaned = pointed_token.replace("|", "")
-    # Strip cantillation / meteg outside standard vowel range if needed, keep U+05B0..U+05C7
-    cleaned = re.sub(r"[\u0591-\u05AF]", "", cleaned)
-    if strip_nikud(cleaned) == strip_nikud(raw_token):
-        # If raw_token had zero nikud, cleaned has identical consonants + nikud!
-        if strip_nikud(raw_token) == raw_token:
-            return cleaned
-    return raw_token
 
 
 def find_working_nakdan() -> str | None:
@@ -194,7 +170,7 @@ def clean_sefaria_html(s: str) -> str:
 
 
 def fetch_sefaria_text_ref(ref: str) -> dict[str, Any] | None:
-    fname = CORPUS_DIR / f"{safe_filename(ref)}.json"
+    fname = CORPUS_DIR / f"{safe_slug(ref, max_len=120)}.json"
     if fname.exists():
         try:
             return json.loads(fname.read_text(encoding="utf-8"))
@@ -293,7 +269,7 @@ def discover_chassidus_and_maharal_refs() -> list[str]:
             enc = urllib.parse.quote(book.replace(" ", "_"))
             idx = http_get_json(f"https://www.sefaria.org/api/v2/raw/index/{enc}", retries=1, timeout=15)
             if isinstance(idx, dict) and "schema" in idx:
-                atomic_write_json(RAW_DIR / f"index_{safe_filename(book)}.json", idx, indent=None)
+                atomic_write_json(RAW_DIR / f"index_{safe_slug(book, max_len=120)}.json", idx, indent=None)
                 leaves = summarize_schema_nodes(idx["schema"])
                 if len(leaves) == 1 and "ner mitzvah" in book.lower():
                     refs.append(leaves[0]["ref_prefix"])
@@ -345,7 +321,7 @@ def cmd_inspect_and_harvest() -> int:
 
     for lf in targets:
         ref = lf["ref_prefix"]
-        slug = safe_filename(ref.replace("Shem MiShmuel, ", "").lower())
+        slug = safe_slug(ref.replace("Shem MiShmuel, ", "").lower(), max_len=120)
         enc = urllib.parse.quote(ref)
         print(f"\n=== Step 2: Fetch Text & Links for {ref} ===")
         txt = http_get_json(f"https://www.sefaria.org/api/texts/{enc}?commentary=0&context=0&pad=0")
@@ -442,7 +418,7 @@ def cmd_inspect_and_harvest() -> int:
     kept_categories = {"Chasidut", "Kabbalah", "Jewish Thought", "Midrash", "Tanakh", "Talmud"}
 
     def fetch_cocitations(anchor: str) -> int:
-        cpath = COCITE_DIR / f"{safe_filename(anchor)}.json"
+        cpath = COCITE_DIR / f"{safe_slug(anchor, max_len=120)}.json"
         if cpath.exists():
             return 1
         try:

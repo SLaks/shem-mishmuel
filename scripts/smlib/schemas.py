@@ -1,0 +1,682 @@
+"""Type-safe Pydantic v2 schemas for blind verdicts, author outputs, zone rules, and domain contracts.
+
+Centralizes all inter-stage JSON field aliases (`"v"` / `"verdict"`, `"bid"` / `"blind_id"` / `"id"`,
+`"src_claim"` / `"independent_source_claim_he"`, `"sc"` / `"scores"`, etc.) so validators,
+Canary gates, mergers, and learning hooks operate on validated immutable attributes instead of
+divergent ad-hoc dict lookups.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, Literal
+
+from pydantic import (
+    AliasChoices,
+    BaseModel,
+    ConfigDict,
+    Field,
+    StrictInt,
+    field_validator,
+    model_validator,
+)
+
+from .hebrew_text import trim_word_boundary
+
+__all__ = [
+    "BlindCitationVerdict",
+    "ParallelScores",
+    "ParallelBlindVerdict",
+    "OptionCBlindVerdict",
+    "SelfRefBlindVerdict",
+    "TypoTriageVerdict",
+    "TypoBlindVerdict",
+    "VagueAuthorWitness",
+    "VagueAuthorDecision",
+    "CueAuthorDecision",
+    "SelfRefAuthorDecision",
+    "RTDisambiguationDecision",
+    "HydeExpansionDecision",
+    "InternalBlindKeyEntry",
+    "AuditRecordEvaluation",
+    "AuditRecord",
+    "ZoneToken",
+    "ZoneRule",
+    "CitationZone",
+    "ZoneCompatibilityOutcome",
+    "RerankSliceKey",
+    "CoreCitationOutcome",
+    "GirsaResolution",
+    "resolve_citation_mode_and_status",
+    "extract_raw_verdict_fields",
+]
+
+
+def _coerce_str(value: Any) -> str:
+    if value is None:
+        return ""
+    return str(value).strip()
+
+
+def _coerce_claim_text(value: Any, *, max_len: int = 400) -> str:
+    s = _coerce_str(value)
+    return trim_word_boundary(s, max_len) if len(s) > max_len else s
+
+
+def extract_raw_verdict_fields(raw: Mapping[str, Any]) -> tuple[str, str, str]:
+    """Extract raw `(verdict_or_v, src_claim, tgt_claim)` aliases for diagnostic error reporting."""
+    verd = _coerce_str(raw.get("verdict") if raw.get("verdict") is not None else raw.get("v"))
+    src_c = _coerce_str(raw.get("src_claim_he") or raw.get("src_claim") or raw.get("independent_source_claim_he"))
+    tgt_c = _coerce_str(
+        raw.get("tgt_claim_he")
+        or raw.get("tgt_claim")
+        or raw.get("thesis_he")
+        or raw.get("independent_target_claim_he")
+    )
+    return verd, src_c, tgt_c
+
+
+class _FrozenSchemaModel(BaseModel):
+    """Base frozen Pydantic v2 schema model supporting alias names and populated field names."""
+
+    model_config = ConfigDict(frozen=True, populate_by_name=True, extra="allow")
+
+
+class BlindCitationVerdict(_FrozenSchemaModel):
+    """Canonical verdict row for verdict-bearing citation blind stages (vague, cue, unresolved, standalone)."""
+
+    blind_id: str = Field(
+        min_length=1,
+        validation_alias=AliasChoices("blind_id", "bid", "id", "vague_id", "cue_id", "item_id"),
+    )
+    verdict: Literal["accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"] = Field(
+        validation_alias=AliasChoices("verdict", "v"),
+    )
+    src_claim_he: str = Field(
+        default="",
+        validation_alias=AliasChoices("independent_source_claim_he", "src_claim_he", "src_claim"),
+    )
+    tgt_claim_he: str = Field(
+        default="",
+        validation_alias=AliasChoices("independent_target_claim_he", "tgt_claim_he", "tgt_claim", "thesis_he"),
+    )
+    girsa_note_he: str = Field(
+        default="",
+        validation_alias=AliasChoices("girsa_note_he", "girsa_note", "girsa_variant_note_he", "girsa", "g"),
+    )
+    notes: str = Field(
+        default="",
+        validation_alias=AliasChoices("notes", "note", "reason_he"),
+    )
+    diyuk_phrase_in_sefaria: bool = Field(
+        default=True,
+        validation_alias=AliasChoices("diyuk_phrase_in_sefaria", "diyuk_in_sefaria", "diyuk_ok"),
+    )
+
+    @field_validator("src_claim_he", "tgt_claim_he", mode="before")
+    @classmethod
+    def _clean_claim(cls, value: Any) -> str:
+        return _coerce_claim_text(value, max_len=400)
+
+    @field_validator("blind_id", "girsa_note_he", "notes", mode="before")
+    @classmethod
+    def _clean_text(cls, value: Any) -> str:
+        return _coerce_str(value)
+
+    @field_validator("diyuk_phrase_in_sefaria", mode="before")
+    @classmethod
+    def _clean_diyuk_ok(cls, value: Any) -> bool:
+        return True if value is None else bool(value)
+
+    @property
+    def is_accepted(self) -> bool:
+        return self.verdict in ("accepted", "accepted_with_girsa_note")
+
+    @property
+    def is_strictly_accepted(self) -> bool:
+        return self.verdict == "accepted"
+
+    @property
+    def is_canary_false_accept(self) -> bool:
+        """Any non-rejected verdict (including marked_unconfirmed / accepted_with_girsa_note) trips Canary gates."""
+        return self.verdict != "rejected"
+
+    def to_audit_fields(self) -> dict[str, str]:
+        return {
+            "independent_source_claim_he": self.src_claim_he,
+            "independent_target_claim_he": self.tgt_claim_he,
+            "verdict": self.verdict,
+            "girsa_variant_note_he": self.girsa_note_he,
+            "notes": self.notes,
+        }
+
+
+class ParallelScores(_FrozenSchemaModel):
+    """Strictly validated 3-subscore parallel evaluation rubric (`sa 0..2`, `cd 0..5`, `pv 0..3`, `total 0..10`)."""
+
+    shared_anchor: StrictInt = Field(ge=0, le=2)
+    conceptual_depth: StrictInt = Field(ge=0, le=5)
+    pedagogical_value: StrictInt = Field(ge=0, le=3)
+    total: StrictInt = Field(ge=0, le=10)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _normalize_array_or_dict(cls, raw: Any) -> Any:
+        if isinstance(raw, (list, tuple)):
+            if len(raw) != 3:
+                raise ValueError(f"Compact parallel scores list must have length 3, got {len(raw)}")
+            sa, cd, pv = raw
+            if not all(isinstance(x, int) and not isinstance(x, bool) for x in (sa, cd, pv)):
+                raise ValueError(f"Compact parallel scores must be 3 ints, got {raw!r}")
+            return {
+                "shared_anchor": sa,
+                "conceptual_depth": cd,
+                "pedagogical_value": pv,
+                "total": sa + cd + pv,
+            }
+        if isinstance(raw, dict):
+            req = ("shared_anchor", "conceptual_depth", "pedagogical_value", "total")
+            missing = [k for k in req if k not in raw]
+            if missing:
+                raise ValueError(f"Parallel scores object missing required subscore field(s): {missing}")
+            return raw
+        raise ValueError(f"Parallel scores must be [sa, cd, pv] or scores dict, got {type(raw).__name__}")
+
+    @model_validator(mode="after")
+    def _check_sum(self) -> ParallelScores:
+        expected = self.shared_anchor + self.conceptual_depth + self.pedagogical_value
+        if self.total != expected:
+            raise ValueError(
+                f"scores.total ({self.total}) != shared_anchor+conceptual_depth+pedagogical_value ({expected})"
+            )
+        return self
+
+    def passes_merge_threshold(self) -> bool:
+        return self.conceptual_depth >= 2 and self.pedagogical_value >= 2 and self.total >= 6
+
+    def triggers_canary_hallucination(self) -> bool:
+        """Stricter Canary check: flags hallucinated conceptual depth even if pedagogical_value == 1."""
+        return self.conceptual_depth >= 2 and self.total >= 6
+
+    def to_scores_dict(self) -> dict[str, int]:
+        return {
+            "shared_anchor": int(self.shared_anchor),
+            "conceptual_depth": int(self.conceptual_depth),
+            "pedagogical_value": int(self.pedagogical_value),
+            "total": int(self.total),
+        }
+
+
+class ParallelBlindVerdict(_FrozenSchemaModel):
+    """Step 6A score-only parallel blind verdict (`pbverdict_*.json`; intentionally has no `verdict` field)."""
+
+    id: str = Field(min_length=1, validation_alias=AliasChoices("id", "bid", "blind_id"))
+    src_claim_he: str = Field(
+        default="",
+        validation_alias=AliasChoices("src_claim_he", "src_claim", "independent_source_claim_he"),
+    )
+    tgt_claim_he: str = Field(
+        default="",
+        validation_alias=AliasChoices("tgt_claim_he", "tgt_claim", "thesis_he", "independent_target_claim_he"),
+    )
+    scores: ParallelScores = Field(validation_alias=AliasChoices("scores", "sc"))
+    notes: str = Field(default="")
+    verifier_tier: str = Field(
+        default="blind-mashgiach", validation_alias=AliasChoices("_verifier_tier", "verifier_tier")
+    )
+
+    @field_validator("src_claim_he", "tgt_claim_he", mode="before")
+    @classmethod
+    def _clean_claim(cls, value: Any) -> str:
+        return _coerce_claim_text(value, max_len=400)
+
+    @field_validator("id", "notes", "verifier_tier", mode="before")
+    @classmethod
+    def _clean_text(cls, value: Any) -> str:
+        return _coerce_str(value)
+
+    @property
+    def passes_merge(self) -> bool:
+        return self.scores.passes_merge_threshold()
+
+    @property
+    def triggers_canary(self) -> bool:
+        return self.scores.triggers_canary_hallucination()
+
+
+class OptionCBlindVerdict(_FrozenSchemaModel):
+    """Step 5 Option-C blind verdict row supporting `cls='cit'`, `cls='par'`, and `cls='theme'`."""
+
+    blind_id: str = Field(min_length=1, validation_alias=AliasChoices("bid", "blind_id", "id"))
+    cls: Literal["cit", "par", "theme"] = "cit"
+    verdict: Literal["accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"] = Field(
+        validation_alias=AliasChoices("v", "verdict"),
+    )
+    src_claim_he: str = Field(
+        default="",
+        validation_alias=AliasChoices("src_claim", "src_claim_he", "independent_source_claim_he"),
+    )
+    tgt_claim_he: str = Field(
+        default="",
+        validation_alias=AliasChoices("tgt_claim", "tgt_claim_he", "independent_target_claim_he"),
+    )
+    girsa_note_he: str = Field(
+        default="",
+        validation_alias=AliasChoices("girsa_note_he", "girsa_note", "girsa", "g"),
+    )
+    notes: str = Field(default="", validation_alias=AliasChoices("notes", "note"))
+    diyuk_phrase_in_sefaria: bool = Field(
+        default=True,
+        validation_alias=AliasChoices("diyuk_ok", "diyuk_phrase_in_sefaria", "diyuk_in_sefaria"),
+    )
+    scores: ParallelScores | None = Field(default=None, validation_alias=AliasChoices("sc", "scores"))
+
+    @field_validator("src_claim_he", "tgt_claim_he", mode="before")
+    @classmethod
+    def _clean_claim(cls, value: Any) -> str:
+        return _coerce_claim_text(value, max_len=400)
+
+    @field_validator("blind_id", "girsa_note_he", "notes", mode="before")
+    @classmethod
+    def _clean_text(cls, value: Any) -> str:
+        return _coerce_str(value)
+
+    @field_validator("diyuk_phrase_in_sefaria", mode="before")
+    @classmethod
+    def _clean_diyuk_ok(cls, value: Any) -> bool:
+        return True if value is None else bool(value)
+
+    @model_validator(mode="after")
+    def _validate_class_fields(self) -> OptionCBlindVerdict:
+        if self.cls == "par":
+            if self.verdict not in ("accepted", "rejected"):
+                raise ValueError(f"Option-C parallel verdict must be accepted|rejected, got {self.verdict!r}")
+            if self.scores is None:
+                raise ValueError("Option-C parallel verdict requires complete ParallelScores ('sc' or 'scores')")
+        elif self.cls == "theme":
+            if self.verdict not in ("accepted", "rejected"):
+                raise ValueError(f"Option-C theme verdict must be accepted|rejected, got {self.verdict!r}")
+        return self
+
+    @property
+    def is_canary_false_accept(self) -> bool:
+        return self.verdict != "rejected"
+
+    def passes_parallel_merge(self) -> bool:
+        return self.verdict == "accepted" and self.scores is not None and self.scores.passes_merge_threshold()
+
+
+class SelfRefBlindVerdict(_FrozenSchemaModel):
+    """Step 6E inline self-reference blind verdict (`srbverdict_*.json`)."""
+
+    blind_id: str = Field(min_length=1, validation_alias=AliasChoices("blind_id", "bid", "id"))
+    verdict: Literal["accepted", "rejected"] = Field(validation_alias=AliasChoices("verdict", "v"))
+    src_claim_he: str = Field(
+        default="",
+        validation_alias=AliasChoices("src_claim_he", "src_claim", "independent_source_claim_he"),
+    )
+    tgt_claim_he: str = Field(
+        default="",
+        validation_alias=AliasChoices("tgt_claim_he", "tgt_claim", "independent_target_claim_he"),
+    )
+    notes: str = Field(default="", validation_alias=AliasChoices("notes", "note"))
+
+    @field_validator("blind_id", "src_claim_he", "tgt_claim_he", "notes", mode="before")
+    @classmethod
+    def _clean_text(cls, value: Any) -> str:
+        return _coerce_str(value)
+
+    @property
+    def is_accepted(self) -> bool:
+        return self.verdict == "accepted"
+
+    @property
+    def is_canary_false_accept(self) -> bool:
+        return self.verdict != "rejected"
+
+
+class TypoTriageVerdict(_FrozenSchemaModel):
+    """Step 6D Stage 1 typo triage decision (`tverdict_*.json`)."""
+
+    tid: str = Field(min_length=1, validation_alias=AliasChoices("tid", "id"))
+    decision: Literal["confirmed_typo", "nikud_only", "false_positive"]
+    suggested_he: str = Field(default="")
+    kind: str = Field(default="")
+    note_he: str = Field(default="")
+    suggested_nikud: str = Field(default="")
+    fixed_nikud: str = Field(default="")
+    reason_he: str = Field(default="")
+
+    @field_validator(
+        "tid",
+        "suggested_he",
+        "kind",
+        "note_he",
+        "suggested_nikud",
+        "fixed_nikud",
+        "reason_he",
+        mode="before",
+    )
+    @classmethod
+    def _clean_text(cls, value: Any) -> str:
+        return _coerce_str(value)
+
+
+class TypoBlindVerdict(_FrozenSchemaModel):
+    """Step 6D Stage 2 blind typo verification (`tbverdict_*.json`)."""
+
+    blind_id: str = Field(min_length=1, validation_alias=AliasChoices("bid", "blind_id", "id"))
+    verdict: Literal["accepted", "rejected"] = Field(validation_alias=AliasChoices("v", "verdict"))
+    context_reading_he: str = Field(default="")
+    suggested_he: str = Field(default="")
+    kind: str = Field(default="")
+    note_he: str = Field(default="")
+    notes: str = Field(default="")
+
+    @field_validator("blind_id", "context_reading_he", "suggested_he", "kind", "note_he", "notes", mode="before")
+    @classmethod
+    def _clean_text(cls, value: Any) -> str:
+        return _coerce_str(value)
+
+    @property
+    def is_accepted(self) -> bool:
+        return self.verdict == "accepted"
+
+    @property
+    def is_canary_false_accept(self) -> bool:
+        return self.verdict != "rejected"
+
+
+class VagueAuthorWitness(_FrozenSchemaModel):
+    """Additional witness selected by a Step 6B vague-author worker."""
+
+    sefaria_ref: str = Field(min_length=1)
+    relation_to_primary: Literal["originator", "independent", "echoes_earlier", "same_lineage"]
+    note_he: str = Field(min_length=1)
+
+    @field_validator("sefaria_ref", "note_he", mode="before")
+    @classmethod
+    def _clean_text(cls, value: Any) -> str:
+        return _coerce_str(value)
+
+
+class VagueAuthorDecision(_FrozenSchemaModel):
+    """Step 6B vague-attribution author decision (`vauthored_*.json`)."""
+
+    vague_id: str = Field(min_length=1)
+    resolution: Literal["sefaria_match", "external_print", "unresolved"]
+    selected_sefaria_ref: str = Field(default="")
+    external_title_he: str = Field(default="")
+    attribution_note_he: str = Field(default="")
+    citation_mode: Literal["direct_quote", "paraphrase", "explicit_locus", "implicit_allusion", "composite_quote"] = (
+        "paraphrase"
+    )
+    member_vague_ids: list[str] = Field(default_factory=list)
+    additional_witnesses: list[VagueAuthorWitness] = Field(default_factory=list)
+
+    @field_validator("vague_id", "selected_sefaria_ref", "external_title_he", "attribution_note_he", mode="before")
+    @classmethod
+    def _clean_text(cls, value: Any) -> str:
+        return _coerce_str(value)
+
+    @field_validator("citation_mode", mode="before")
+    @classmethod
+    def _clean_mode(cls, value: Any) -> str:
+        return _coerce_str(value) or "paraphrase"
+
+
+class CueAuthorDecision(_FrozenSchemaModel):
+    """Authority-cue author decision (`caauthored_*.json`)."""
+
+    cue_id: str = Field(min_length=1)
+    resolution: Literal["sefaria_match", "external_print", "non_citational"]
+    w_start: int | None = None
+    w_end: int | None = None
+    selected_sefaria_ref: str = Field(default="")
+    external_title_he: str = Field(default="")
+
+    @field_validator("cue_id", "selected_sefaria_ref", "external_title_he", mode="before")
+    @classmethod
+    def _clean_text(cls, value: Any) -> str:
+        return _coerce_str(value)
+
+
+class SelfRefAuthorDecision(_FrozenSchemaModel):
+    """Step 6E inline self-reference author decision (`srauthored_*.json`)."""
+
+    sref_id: str = Field(min_length=1)
+    pick: StrictInt = Field(ge=-1)
+    reason_he: str = Field(default="")
+
+    @field_validator("sref_id", "reason_he", mode="before")
+    @classmethod
+    def _clean_text(cls, value: Any) -> str:
+        return _coerce_str(value)
+
+
+class RTDisambiguationDecision(_FrozenSchemaModel):
+    """Step 6F rashei-tevos disambiguation decision (`rtauthored_*.json`)."""
+
+    item_id: str = Field(min_length=1, validation_alias=AliasChoices("item_id", "id"))
+    expanded_he: str = Field(min_length=1, validation_alias=AliasChoices("expanded_he", "exp"))
+
+    @field_validator("item_id", "expanded_he", mode="before")
+    @classmethod
+    def _clean_text(cls, value: Any) -> str:
+        return _coerce_str(value)
+
+
+class HydeExpansionDecision(_FrozenSchemaModel):
+    """HyDE unresolved-citation expansion output."""
+
+    uid: str = Field(min_length=1)
+    claim_he: str = Field(min_length=1)
+    hypotheses_he: list[str] = Field(min_length=1, max_length=4)
+    pasuk_hints: list[str] = Field(default_factory=list)
+    oral_vs_written_hint: Literal["likely_printed_work", "likely_oral_table_talk", "uncertain"] | None = None
+
+    @field_validator("uid", "claim_he", mode="before")
+    @classmethod
+    def _clean_text(cls, value: Any) -> str:
+        return _coerce_str(value)
+
+
+class InternalBlindKeyEntry(_FrozenSchemaModel):
+    """Metadata entry inside blind internal key maps (`internal_mapping`, `blind_items_meta`, `by_bid`)."""
+
+    object_id: str = Field(default="")
+    connection_class: str = Field(default="citation")
+    is_canary: bool = Field(default=False)
+    shem_mishmuel_ref: str = Field(default="")
+    candidate_sefaria_ref: str = Field(default="", validation_alias=AliasChoices("candidate_sefaria_ref", "tgt_ref"))
+    ngram_overlap: float = Field(default=0.0)
+    payload_hash: str = Field(default="")
+
+    @field_validator("is_canary", mode="before")
+    @classmethod
+    def _clean_canary(cls, value: Any) -> bool:
+        return bool(value)
+
+
+class AuditRecordEvaluation(_FrozenSchemaModel):
+    """Typed `blind_agent_evaluation` payload inside persisted `data/audits/` records."""
+
+    verifier_model_tier: str = Field(default="blind-mashgiach")
+    independent_source_claim_he: str = Field(default="")
+    independent_target_claim_he: str = Field(default="")
+    scores: dict[str, int] = Field(default_factory=dict)
+    notes: str = Field(default="")
+
+    @field_validator(
+        "verifier_model_tier", "independent_source_claim_he", "independent_target_claim_he", "notes", mode="before"
+    )
+    @classmethod
+    def _clean_text(cls, value: Any) -> str:
+        return _coerce_str(value)
+
+
+class AuditRecord(_FrozenSchemaModel):
+    """Typed persisted audit record stored in `data/audits/*.json`."""
+
+    audit_id: str = Field(min_length=1)
+    connection_class: str = Field(min_length=1)
+    target_object_id: str = Field(default="")
+    verdict: Literal["accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"]
+    blind_agent_evaluation: AuditRecordEvaluation | None = None
+
+
+class ZoneToken(_FrozenSchemaModel):
+    """Token inside a source segment used by `citation_zone_matcher`."""
+
+    w: int
+    raw: str
+    cs: int
+    ce: int
+    cons: str
+
+    def __getitem__(self, key: str) -> Any:
+        return getattr(self, key)
+
+    def get(self, key: str, default: Any = None) -> Any:
+        return getattr(self, key, default)
+
+
+class ZoneRule(_FrozenSchemaModel):
+    """Generic registry- and learning-backed compatibility rule for one citation zone."""
+
+    zone_id: str = Field(min_length=1)
+    cues: frozenset[str] = Field(default_factory=frozenset)
+    allowed_sefaria_prefixes: tuple[str, ...] = Field(default=())
+    allowed_categories: frozenset[str] = Field(default_factory=frozenset)
+    allow_embedded_tanach: bool = True
+    allow_unrestricted: bool = False
+    is_explicit: bool = True
+    enforce_hilchot_specificity: bool = False
+    merge_window: int = 3
+    merge_into_zones: tuple[str, ...] = Field(default=())
+    authority_id: str = ""
+
+
+class CitationZone(_FrozenSchemaModel):
+    """Partitioned citation zone inside a segment."""
+
+    z_idx: int
+    start_w: int
+    end_w: int
+    cs: int
+    ce: int
+    cue_kind: str
+    cue_tok: str
+    locus_text: str
+    authority_id: str = ""
+
+    def __getitem__(self, key: str) -> Any:
+        return getattr(self, key)
+
+    def get(self, key: str, default: Any = None) -> Any:
+        return getattr(self, key, default)
+
+
+class ZoneCompatibilityOutcome(_FrozenSchemaModel):
+    """Post-Canary outcome feeding adaptive citation-zone cue & compatibility learning."""
+
+    zone_id: str = Field(min_length=1)
+    cue_tok: str = Field(default="")
+    sefaria_ref: str = Field(min_length=1)
+    category: str = Field(default="")
+    accepted: bool
+    maamar_id: str = Field(default="")
+
+
+class RerankSliceKey(_FrozenSchemaModel):
+    """Content-addressed cache key for `citation_rerank_cache` preventing query-slice collisions."""
+
+    model_name: str = Field(min_length=1)
+    source_table: str = Field(min_length=1)
+    ref_key: str = Field(min_length=1)
+    chunk_idx: int = Field(ge=0)
+    text_sha256: str = Field(min_length=8)
+
+
+class CoreCitationOutcome(_FrozenSchemaModel):
+    """Typed feedback record passed into `AdaptiveLearningStore.record_core_citation_feedback`."""
+
+    maamar_id: str = Field(default="")
+    sefaria_ref: str = Field(default="")
+    anchor_text: str = Field(default="")
+    verdict: str = Field(default="")
+    usage_role: str = Field(default="proof_text")
+    old_ref: str = Field(default="")
+    reason: str = Field(default="")
+
+
+class GirsaResolution(_FrozenSchemaModel):
+    """Resolved `(citation_mode, verification_status, girsa_variant_note_he)` respecting Note 50 status lattice."""
+
+    citation_mode: Literal["direct_quote", "composite_quote", "paraphrase", "implicit_allusion", "explicit_locus"]
+    verification_status: Literal[
+        "verified_exact",
+        "verified_girsa_variant",
+        "verified_paraphrase",
+        "unconfirmed_marked_circle",
+    ]
+    girsa_variant_note_he: str | None = None
+
+
+def resolve_citation_mode_and_status(
+    *,
+    citation_mode: str,
+    overlap: float,
+    verdict: str,
+    girsa_note_he: str = "",
+    has_quote_cues: bool = False,
+    has_anchored_quote: bool = False,
+) -> GirsaResolution:
+    """Enforce consistent `(citation_mode, verification.status, girsa_variant_note_he)` across all mergers.
+
+    Rules:
+    - Preserve `explicit_locus` and `composite_quote` modes when given.
+    - Keep/promote to `direct_quote` when `overlap >= 0.85` OR (`overlap >= 0.72` with explicit quote
+      cues/introducers OR blind `accepted_with_girsa_note` + anchored quote span) when mode is not `implicit_allusion`.
+    - Emit `verified_girsa_variant` ONLY when `citation_mode in ("direct_quote", "composite_quote")` and
+      `girsa_note_he` is non-empty; otherwise strip `girsa_variant_note_he` on `paraphrase` / `implicit_allusion`
+      and map `accepted_with_girsa_note -> verified_paraphrase`.
+    """
+    clean_note = _coerce_str(girsa_note_he)
+    mode = _coerce_str(citation_mode) or "paraphrase"
+    if mode not in ("direct_quote", "composite_quote", "paraphrase", "implicit_allusion", "explicit_locus"):
+        mode = "paraphrase"
+
+    if mode == "paraphrase":
+        if overlap >= 0.85 or (
+            overlap >= 0.72 and (has_quote_cues or (verdict == "accepted_with_girsa_note" and has_anchored_quote))
+        ):
+            mode = "direct_quote"
+
+    if verdict == "marked_unconfirmed":
+        return GirsaResolution(
+            citation_mode=mode,  # type: ignore[arg-type]
+            verification_status="unconfirmed_marked_circle",
+            girsa_variant_note_he=clean_note or None,
+        )
+
+    is_quote_mode = mode in ("direct_quote", "composite_quote")
+    if is_quote_mode:
+        if verdict == "accepted_with_girsa_note" and clean_note:
+            return GirsaResolution(
+                citation_mode=mode,  # type: ignore[arg-type]
+                verification_status="verified_girsa_variant",
+                girsa_variant_note_he=clean_note,
+            )
+        return GirsaResolution(
+            citation_mode=mode,  # type: ignore[arg-type]
+            verification_status="verified_exact",
+            girsa_variant_note_he=clean_note or None,
+        )
+
+    # paraphrase / implicit_allusion / explicit_locus: never emit verified_girsa_variant or dangling girsa note
+    return GirsaResolution(
+        citation_mode=mode,  # type: ignore[arg-type]
+        verification_status="verified_paraphrase",
+        girsa_variant_note_he=None,
+    )

@@ -221,7 +221,7 @@ class TestCitationWitnessAndChainRefinements(unittest.TestCase):
                     "verdict": "accepted_with_girsa_note",
                 }
             }
-            changed = ccb.repair_wrong_witness_citations(doc1, cur, audits_by_id=audits)
+            changed = ccb.repair_wrong_witness_citations(doc1, cur, audits_by_id=audits, lic_resolver=None)
             self.assertTrue(changed)
             self.assertEqual(doc1["citations"][0]["sefaria_ref"], "Rashi on Shabbat 23a:2:1")
             self.assertEqual(doc1["citations"][0]["category"], "rishonim")
@@ -240,7 +240,7 @@ class TestCitationWitnessAndChainRefinements(unittest.TestCase):
                 "citations": [],
             }
             aud2: dict[str, dict[str, Any]] = {}
-            bf = ccb.backfill_known_distinctive_citations(doc2, cur, audits_by_id=aud2)
+            bf = ccb.backfill_known_distinctive_citations(doc2, cur, audits_by_id=aud2, lic_resolver=None)
             self.assertTrue(bf)
             self.assertEqual(len(doc2["citations"]), 1)
             self.assertEqual(doc2["citations"][0]["sefaria_ref"], "Rashi on Shabbat 23a:2:1")
@@ -303,7 +303,7 @@ class TestCitationWitnessAndChainRefinements(unittest.TestCase):
                     },
                 ],
             }
-            self.assertTrue(ccb.canonicalize_zohar_and_repeated_quotes(doc_z, cur))
+            self.assertTrue(ccb.canonicalize_zohar_and_repeated_quotes(doc_z, cur, audits_by_id={}, lic_resolver=None))
             self.assertEqual(doc_z["citations"][0]["sefaria_ref"], "Zohar, Yitro 22:2")
 
             raw_br = (
@@ -331,7 +331,7 @@ class TestCitationWitnessAndChainRefinements(unittest.TestCase):
                     }
                 ],
             }
-            self.assertTrue(ccb.trim_kushya_anchors_and_recenter(doc_br, cur))
+            self.assertTrue(ccb.trim_kushya_anchors_and_recenter(doc_br, cur, idf_cache={}))
             self.assertEqual(doc_br["citations"][0]["source_anchor"]["exact_text"], "נפח הוא חורש ברזל")
             self.assertIn("נַפָּח", doc_br["citations"][0]["canonical_excerpt_he"])
             self.assertIn("זֶהָבִי", doc_br["citations"][0]["canonical_excerpt_he"])

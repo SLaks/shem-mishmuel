@@ -42,7 +42,7 @@ from .adaptive_learning import (  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402  # type: ignore[import-not-found]
 from .chronology import classify_witness_chronology  # noqa: E402
 from .citation_matcher import close_citation_spans  # noqa: E402
-from .citation_scorer import SEVERE_ACTION_FLAGS, CitationCorpusContext, score_citation  # noqa: E402
+from .citation_scorer import CitationCorpusContext, score_citation  # noqa: E402
 from .hebrew_norm import (  # noqa: E402
     STOPWORDS_HE,
     expand_search_abbreviations,
@@ -50,7 +50,7 @@ from .hebrew_norm import (  # noqa: E402
     norm_search_text,
     skeleton_vav_yod,
 )
-from .io import file_lock  # noqa: E402
+from .io import file_lock, search_segments_by_prefix  # noqa: E402
 from .obligation_ledger import load_authority_index, match_authority_with_folding  # noqa: E402
 
 __all__ = [
@@ -207,30 +207,18 @@ def _find_earlier_work_candidates(
     *,
     limit: int = 3,
 ) -> list[dict[str, Any]]:
-    q_skels = {
-        fold_final_letters(skeleton_vav_yod(w))
+    q_terms = [
+        w
         for w in norm_search_text(expand_search_abbreviations(anchor_text, include_aramaic=True)).split()
         if len(w) >= 2 and w not in STOPWORDS_HE
-    }
+    ]
+    q_skels = {fold_final_letters(skeleton_vav_yod(w)) for w in q_terms}
     if not q_skels:
         return []
 
     hits: list[dict[str, Any]] = []
     for pref in prefixes:
-        like_pat = pref if "%" in pref else f"{pref}%"
-        try:
-            rows = sqlite_cur.execute(
-                """
-                SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text,
-                       COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref))
-                FROM segments s
-                WHERE s.sefaria_ref LIKE ? AND s.word_count <= 2500
-                LIMIT 250
-                """,
-                (like_pat,),
-            ).fetchall()
-        except sqlite3.Error:
-            rows = []
+        rows = search_segments_by_prefix(sqlite_cur, pref, q_terms)
         for sref, surl, cat_raw, he_txt, he_ref in rows:
             if not he_txt:
                 continue
@@ -264,9 +252,9 @@ def execute_citation_action(
     cit: dict[str, Any],
     *,
     flag: str,
-    ctx: CitationCorpusContext | None = None,
-    sqlite_cur: sqlite3.Cursor | None = None,
-    store: AdaptiveLearningStore | None = None,
+    ctx: CitationCorpusContext,
+    sqlite_cur: sqlite3.Cursor,
+    store: AdaptiveLearningStore,
     journal_path: Path | None = None,
     registry_path: Path | None = None,
     run_id: str = "action_exec",
@@ -278,7 +266,7 @@ def execute_citation_action(
 
     # Self-tuning auto-degradation: if handler precision dropped below prior, escalate directly to Tier B
     effective_tier = spec.tier
-    if store is not None and spec.tier in ("D", "R") and store.should_degrade_handler(spec.handler_name):
+    if spec.tier in ("D", "R") and store.should_degrade_handler(spec.handler_name):
         effective_tier = "B"
 
     mid = str(doc.get("maamar_id") or "")
@@ -290,7 +278,7 @@ def execute_citation_action(
 
     if effective_tier == "B":
         cands: list[dict[str, Any]] = []
-        if sqlite_cur is not None and raw:
+        if raw:
             alias_lookup, _ = load_authority_index(registry_path)
             anc = cit.get("source_anchor") or {}
             prefs = _extract_named_work_prefixes(
@@ -324,33 +312,28 @@ def execute_citation_action(
     elif spec.handler_name == "span_closure_trim_bridge":
         if raw and close_citation_spans(raw, [cit], seg_index=si, seg_subs=subs):
             # Postcondition gate: check that neither composite_score nor lexical_fidelity drops
-            if ctx is not None:
-                res = score_citation(cit, raw, doc, ctx, sqlite_conn=(sqlite_cur.connection if sqlite_cur else None))
-                new_comp = float(res["composite_score"])
-                new_lex = float(res["dimensions"]["lexical_fidelity"])
-                if (old_comp > 0.0 and new_comp + 1e-6 < old_comp) or (old_lex > 0.0 and new_lex + 1e-6 < old_lex):
-                    # Restore pre-action snapshot & escalate to Tier B
-                    cit.clear()
-                    cit.update(before_snap)
-                    if store is not None:
-                        store.record_handler_outcome(
-                            spec.handler_name, accepted=False, source_id=mid, run_id=run_id, example=cid
-                        )
-                    return {
-                        "status": "postcondition_failed_escalate_b",
-                        "flag": flag,
-                        "citation_id": cid,
-                        "blind_packet": build_blind_action_packet(doc, cit, []),
-                    }
-                cit.setdefault("verification", {})["accuracy_scores"] = res
-            applied_outcome = "applied_span_closure"
-            if store is not None:
+            res = score_citation(cit, raw, doc, ctx, sqlite_conn=sqlite_cur.connection)
+            new_comp = float(res["composite_score"])
+            new_lex = float(res["dimensions"]["lexical_fidelity"])
+            if (old_comp > 0.0 and new_comp + 1e-6 < old_comp) or (old_lex > 0.0 and new_lex + 1e-6 < old_lex):
+                # Restore pre-action snapshot & escalate to Tier B
+                cit.clear()
+                cit.update(before_snap)
                 store.record_handler_outcome(
-                    spec.handler_name, accepted=True, source_id=mid, run_id=run_id, example=cid
+                    spec.handler_name, accepted=False, source_id=mid, run_id=run_id, example=cid
                 )
+                return {
+                    "status": "postcondition_failed_escalate_b",
+                    "flag": flag,
+                    "citation_id": cid,
+                    "blind_packet": build_blind_action_packet(doc, cit, []),
+                }
+            cit.setdefault("verification", {})["accuracy_scores"] = res
+            applied_outcome = "applied_span_closure"
+            store.record_handler_outcome(spec.handler_name, accepted=True, source_id=mid, run_id=run_id, example=cid)
 
     elif spec.handler_name == "named_work_reretrieve":
-        if sqlite_cur is None or not raw:
+        if not raw:
             return {
                 "status": "escalated_tier_b",
                 "flag": flag,
@@ -379,8 +362,7 @@ def execute_citation_action(
         best = cands[0]
         new_ref = best["sefaria_ref"]
         cit["sefaria_ref"] = new_ref
-        if best["sefaria_url"]:
-            cit["sefaria_url"] = best["sefaria_url"]
+        cit["sefaria_url"] = str(best.get("sefaria_url") or "")
         new_cat = hrr.citation_category_for_ref(new_ref, str(best.get("category") or cit.get("category") or ""))
         if new_cat:
             cit["category"] = new_cat
@@ -390,45 +372,46 @@ def execute_citation_action(
         elif best.get("he_ref"):
             cit["display_ref_he"] = str(best["he_ref"])
         cit["canonical_excerpt_he"] = best["canonical_excerpt_he"]
+        cit["source_provider"] = "sefaria"
+        cit["source_text_available"] = True
+        cit.pop("source_url", None)
+        cit.pop("unresolved_source_id", None)
         cit.pop("quote_spans", None)
+        cit.pop("cited_via", None)
+        cit.pop("chain_children", None)
+        diyuk_old = cit.get("diyuk_check")
+        if isinstance(diyuk_old, dict):
+            diyuk_old.pop("girsa_variant_note_he", None)
 
         ver = cit.setdefault("verification", {})
-        if ctx is not None:
-            ver["accuracy_scores"] = score_citation(cit, raw, doc, ctx, sqlite_conn=sqlite_cur.connection)
-        else:
-            acc = ver.get("accuracy_scores") or {}
-            old_flags = [str(f) for f in (acc.get("action_flags") or []) if str(f) != flag]
-            if isinstance(acc, dict) and "action_flags" in acc:
-                acc["action_flags"] = old_flags
-            remaining_severe = set(old_flags) & SEVERE_ACTION_FLAGS
-            if ver.get("status") == "verified_exact" and (remaining_severe or not acc):
-                ver["status"] = "needs_blind_review"
+        if ver.get("status") == "unconfirmed_marked_circle":
+            ver["status"] = "verified_exact"
+        ver["accuracy_scores"] = score_citation(cit, raw, doc, ctx, sqlite_conn=sqlite_cur.connection)
 
         extra_meta = {"old_ref": old_ref, "new_ref": new_ref, "new_category": cit.get("category", "")}
         applied_outcome = "applied_witness_upgrade"
 
-        if store is not None:
-            anc_txt = str(anc.get("exact_text") or "")
-            store.record_observation(
-                "core_citation",
-                "learned_witness_upgrades",
-                make_witness_upgrade_key(old_ref, new_ref),
-                outcome="accept",
-                source_id=mid,
-                run_id=run_id,
-                example=anc_txt[:120],
-                payload={"old_ref": old_ref, "new_ref": new_ref, "anchor_text": anc_txt[:120]},
-            )
-            store.record_observation(
-                "core_citation",
-                "rejected_citation_pairs",
-                make_core_pair_key(anc_txt, old_ref),
-                outcome="reject",
-                source_id=mid,
-                run_id=run_id,
-                example=flag,
-            )
-            store.record_handler_outcome(spec.handler_name, accepted=True, source_id=mid, run_id=run_id, example=cid)
+        anc_txt = str(anc.get("exact_text") or "")
+        store.record_observation(
+            "core_citation",
+            "learned_witness_upgrades",
+            make_witness_upgrade_key(old_ref, new_ref),
+            outcome="accept",
+            source_id=mid,
+            run_id=run_id,
+            example=anc_txt[:120],
+            payload={"old_ref": old_ref, "new_ref": new_ref, "anchor_text": anc_txt[:120]},
+        )
+        store.record_observation(
+            "core_citation",
+            "rejected_citation_pairs",
+            make_core_pair_key(anc_txt, old_ref),
+            outcome="reject",
+            source_id=mid,
+            run_id=run_id,
+            example=flag,
+        )
+        store.record_handler_outcome(spec.handler_name, accepted=True, source_id=mid, run_id=run_id, example=cid)
 
     if applied_outcome != "noop" and journal_path is not None:
         _append_journal(

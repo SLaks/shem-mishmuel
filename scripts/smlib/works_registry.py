@@ -57,14 +57,17 @@ def _alias_in_title(alias_norm: str, title_norm: str) -> bool:
 _OROT_BOUNDARY_RE = re.compile(r"(?<![a-z])orot(?![a-z])")
 
 
-def _is_boundary_match(text: str, prefix: str) -> bool:
-    if not text.startswith(prefix):
+def is_boundary_prefix_match(text: str, prefix: str) -> bool:
+    if not text or not prefix or not text.startswith(prefix):
         return False
     if prefix[-1] in (" ", ",", ":"):
         return True
     if len(text) == len(prefix):
         return True
     return text[len(prefix)] in _BOUNDARY_CHARS
+
+
+_is_boundary_match = is_boundary_prefix_match
 
 
 @dataclass(frozen=True)

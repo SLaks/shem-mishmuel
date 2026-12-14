@@ -270,8 +270,11 @@ class TestCitationChainBuilder(unittest.TestCase):
                 },
             ],
         }
-        # Without sqlite_cur, returns False
-        self.assertFalse(ccb.normalize_spaced_sefaria_refs(doc, sqlite_cur=None, audits_by_id=None))
+        # With empty in-memory SQLite, returns False
+        from smlib.io import open_readonly_or_empty_sqlite
+
+        with open_readonly_or_empty_sqlite(":memory:") as empty_con:
+            self.assertFalse(ccb.normalize_spaced_sefaria_refs(doc, sqlite_cur=empty_con.cursor(), audits_by_id={}))
 
         # With in-memory SQLite segments + seg_he_refs, repairs both refs
         conn = sqlite3.connect(":memory:")
@@ -281,7 +284,7 @@ class TestCitationChainBuilder(unittest.TestCase):
         conn.execute(
             "INSERT INTO segments VALUES ('Genesis 1:3', 'https://www.sefaria.org/Genesis.1.3', 'בראשית א׳:ג׳')"
         )
-        changed = ccb.normalize_spaced_sefaria_refs(doc, sqlite_cur=conn.cursor(), audits_by_id=None)
+        changed = ccb.normalize_spaced_sefaria_refs(doc, sqlite_cur=conn.cursor(), audits_by_id={})
         conn.close()
         self.assertTrue(changed)
         self.assertEqual(doc["citations"][0]["sefaria_ref"], "Shabbat 22a:4")
@@ -370,11 +373,17 @@ class TestCitationChainBuilder(unittest.TestCase):
         self.assertIn("cit-outer", cited_via_ids)
 
         # Full pipeline pass must be idempotent on a second run
-        ccb.process_shard_chains_and_diyuk(doc, sqlite_cur=None, audits_by_id=None, lic_resolver=None)
-        snap = copy.deepcopy(doc)
-        changed_again = ccb.process_shard_chains_and_diyuk(doc, sqlite_cur=None, audits_by_id=None, lic_resolver=None)
-        self.assertFalse(changed_again)
-        self.assertEqual(doc, snap)
+        from smlib.io import open_readonly_or_empty_sqlite
+
+        with open_readonly_or_empty_sqlite(":memory:") as chain_con:
+            chain_cur = chain_con.cursor()
+            ccb.process_shard_chains_and_diyuk(doc, sqlite_cur=chain_cur, audits_by_id={}, lic_resolver=None)
+            snap = copy.deepcopy(doc)
+            changed_again = ccb.process_shard_chains_and_diyuk(
+                doc, sqlite_cur=chain_cur, audits_by_id={}, lic_resolver=None
+            )
+            self.assertFalse(changed_again)
+            self.assertEqual(doc, snap)
 
 
 if __name__ == "__main__":

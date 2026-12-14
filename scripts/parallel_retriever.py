@@ -24,7 +24,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-from contextlib import nullcontext
 import json
 import math
 import random
@@ -34,6 +33,7 @@ import sqlite3
 import sys
 import urllib.parse
 from collections import Counter, defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -60,12 +60,24 @@ import verify_and_resolve_extractions as vae  # noqa: E402
 from smlib.adaptive_learning import AdaptiveLearningStore, resolve_learning_path  # noqa: E402
 from smlib.audits_store import load_audits_doc, save_sharded_audits  # noqa: E402
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
-from smlib.blind import GateError, enforce_canary_gate  # noqa: E402
+from smlib.blind import (  # noqa: E402
+    GateError,
+    coerce_verdict,
+    enforce_canary_gate,
+    load_typed_verdicts_map,
+    parse_verdict,
+)
 from smlib.catalog import NODE_CATALOG, STREAM_LABELS_HE, VALID_RELS  # noqa: E402
 from smlib.citation_matcher import calibrated_dense_min_score  # noqa: E402
 from smlib.hebrew_text import strip_diacritics, trim_word_boundary  # noqa: E402
-from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.io import (  # noqa: E402
+    atomic_write_json,
+    bump_sqlite_corpus_epoch,
+    open_readonly_or_empty_sqlite,
+    open_sqlite,
+)
 from smlib.logging_utils import get_logger, record_pipeline_issue  # noqa: E402
+from smlib.schemas import ParallelBlindVerdict  # noqa: E402
 from smlib.sefaria_client import join_jagged_text  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
 
@@ -2346,6 +2358,8 @@ def cmd_ground_proposals(run_dir: Path, fetch_proposed: bool = False) -> int:
                     seen_fams.add(w_fam)
                     grounded_added += 1
 
+        if grounded_added:
+            bump_sqlite_corpus_epoch(con)
         con.commit()
     atomic_write_json(cand_path, cands_by_mid)
     print(f"Grounded {grounded_added} Channel-6 proposal(s) into {cand_path}")
@@ -2459,8 +2473,8 @@ def _inject_grouped_canaries(
     id_prefix: str,
     stage: int,
     rng: random.Random,
+    con: sqlite3.Connection,
     excluded_decoy_refs: set[str] | None = None,
-    con: sqlite3.Connection | None = None,
 ) -> int:
     if n_canary <= 0 or not groups:
         return 0
@@ -2468,42 +2482,40 @@ def _inject_grouped_canaries(
     excl_refs = set(excluded_decoy_refs or ())
     group_keys = list(groups.keys())
     c_made = 0
-    ctx_mgr = open_sqlite(DB_PATH, readonly=True) if (con is None and DB_PATH.exists()) else nullcontext(con)
-    with ctx_mgr as active_con:
-        for d_ref, d_stream, d_txt in decoy_pool:
-            if c_made >= n_canary:
-                break
-            if d_ref in excl_refs:
-                continue
-            gk = rng.choice(group_keys)
-            sm_ref, sm_txt = gk
-            sh, _seg_idx = group_shard_meta[gk]
-            if any(c.get("sefaria_ref") == d_ref for c in sh.get("citations", [])):
-                continue
-            if any(p.get("sefaria_ref") == d_ref for p in sh.get("parallels", [])):
-                continue
-            if any(it.get("tgt_ref") == d_ref for it in groups[gk]):
-                continue
-            if jaccard_tokens(he_stem_tokens(sm_txt), he_stem_tokens(d_txt)) > 0.09:
-                continue
-            c_made += 1
-            excl_refs.add(d_ref)
-            cid = f"{id_prefix}-{c_made:03d}"
-            d_head = _fetch_section_head(active_con, "segments", d_ref, max_chars=140)
-            groups[gk].append(
-                {
-                    "id": cid,
-                    "tgt_ref": d_ref,
-                    "tgt_txt": _format_framed_target(d_head, d_txt, max_locus_chars=680),
-                }
-            )
-            internal_key[cid] = {
-                "kind": "canary_decoy",
-                "stage": stage,
-                "maamar_id": sh["maamar_id"],
-                "stream": d_stream,
+    for d_ref, d_stream, d_txt in decoy_pool:
+        if c_made >= n_canary:
+            break
+        if d_ref in excl_refs:
+            continue
+        gk = rng.choice(group_keys)
+        sm_ref, sm_txt = gk
+        sh, _seg_idx = group_shard_meta[gk]
+        if any(c.get("sefaria_ref") == d_ref for c in sh.get("citations", [])):
+            continue
+        if any(p.get("sefaria_ref") == d_ref for p in sh.get("parallels", [])):
+            continue
+        if any(it.get("tgt_ref") == d_ref for it in groups[gk]):
+            continue
+        if jaccard_tokens(he_stem_tokens(sm_txt), he_stem_tokens(d_txt)) > 0.09:
+            continue
+        c_made += 1
+        excl_refs.add(d_ref)
+        cid = f"{id_prefix}-{c_made:03d}"
+        d_head = _fetch_section_head(con, "segments", d_ref, max_chars=140)
+        groups[gk].append(
+            {
+                "id": cid,
                 "tgt_ref": d_ref,
+                "tgt_txt": _format_framed_target(d_head, d_txt, max_locus_chars=680),
             }
+        )
+        internal_key[cid] = {
+            "kind": "canary_decoy",
+            "stage": stage,
+            "maamar_id": sh["maamar_id"],
+            "stream": d_stream,
+            "tgt_ref": d_ref,
+        }
     return c_made
 
 
@@ -2528,8 +2540,7 @@ def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
     dense_struct_dropped = 0
     cap_dropped = 0
 
-    ctx_mgr = open_sqlite(DB_PATH, readonly=True) if DB_PATH.exists() else nullcontext(None)
-    with ctx_mgr as con:
+    with open_readonly_or_empty_sqlite(DB_PATH) as con:
         authored_by_mid: dict[str, dict[str, Any]] = {}
         authored_pars_by_mid: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
         for af in auth_files:
@@ -2659,10 +2670,13 @@ def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
         item_counter=lambda e: len(e["items"]),
     )
     atomic_write_json(run_dir / "proposed_parallels.json", proposed_real)
-    atomic_write_json(run_dir / "blind_internal_key.json", internal_key)
-    s2_key_p = run_dir / "blind_internal_key_s2.json"
+    atomic_write_json(run_dir / "parallel_blind_internal_key.json", internal_key)
+    s2_key_p = run_dir / "parallel_blind_internal_key_s2.json"
     if s2_key_p.exists():
         s2_key_p.unlink()
+    autorej_p = run_dir / "parallel_blind_verdicts" / "pbverdict_s1_autoreject.json"
+    if autorej_p.exists():
+        autorej_p.unlink()
 
     tot_items = len(proposed_real) + c_made
     print(
@@ -2672,19 +2686,20 @@ def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
     return 0
 
 
-def _load_verdicts_from_files(files: list[Path], dest: dict[str, dict[str, Any]]) -> None:
+def _load_verdicts_from_files(files: list[Path], dest: dict[str, ParallelBlindVerdict]) -> None:
     for vf in files:
         if not vf.exists():
             continue
         raw = json.loads(vf.read_text(encoding="utf-8"))
         rows = raw if isinstance(raw, list) else raw.get("verdicts", [])
         for row in rows:
-            if isinstance(row, dict) and row.get("id"):
-                dest[row["id"]] = row
+            if isinstance(row, dict) and (row.get("id") or row.get("bid") or row.get("blind_id")):
+                pv = parse_verdict(row, ParallelBlindVerdict)
+                dest[pv.id] = pv
 
 
 def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_abort_threshold: float = 0.03) -> int:
-    key_path = run_dir / "blind_internal_key.json"
+    key_path = run_dir / "parallel_blind_internal_key.json"
     if not key_path.exists():
         print(f"Missing {key_path}; run --prepare-blind-batches first.")
         return 2
@@ -2698,14 +2713,11 @@ def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_a
             input_items[it["id"]] = (sm_ref, sm_txt, it)
 
     s1_dir = run_dir / "parallel_blind_verdicts_s1"
-    s1_files: list[Path] = []
-    if s1_dir.exists():
-        s1_files = [
-            f for f in sorted(s1_dir.glob("pbverdict_s1_*.json")) if not f.name.startswith("pbverdict_s1_retry_")
-        ]
-        s1_files.extend(sorted(s1_dir.glob("pbverdict_s1_retry_*.json")))
-    s1_verdicts: dict[str, dict[str, Any]] = {}
-    _load_verdicts_from_files(s1_files, s1_verdicts)
+    s1_verdicts: dict[str, ParallelBlindVerdict] = (
+        load_typed_verdicts_map(s1_dir, ParallelBlindVerdict, pattern="pbverdict_s1_*.json", id_attr="id")
+        if s1_dir.exists()
+        else {}
+    )
 
     missing_s1 = [bid for bid in internal_key if bid not in s1_verdicts]
     if missing_s1:
@@ -2722,12 +2734,7 @@ def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_a
         if meta.get("kind") != "canary_decoy":
             continue
         s1_cnry_tot += 1
-        sc = s1_verdicts[bid].get("scores") or {}
-        sa_v = int(sc.get("shared_anchor", 0))
-        cd_v = int(sc.get("conceptual_depth", 0))
-        pv_v = int(sc.get("pedagogical_value", 0))
-        tot_v = int(sc.get("total", sa_v + cd_v + pv_v))
-        if cd_v >= 2 and tot_v >= 6:
+        if s1_verdicts[bid].triggers_canary:
             s1_cnry_fa += 1
     s1_real_tot_key = sum(1 for m in internal_key.values() if m.get("kind") != "canary_decoy")
     s1_fa_rate = (s1_cnry_fa / s1_cnry_tot) if s1_cnry_tot > 0 else 0.0
@@ -2760,20 +2767,19 @@ def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_a
 
     for bid, meta in internal_key.items():
         vr = s1_verdicts[bid]
-        sc = vr.get("scores") or {}
-        cd = int(sc.get("conceptual_depth", 0))
-        tot = int(sc.get("total", 0))
+        cd = vr.scores.conceptual_depth
+        tot = vr.scores.total
         if meta.get("kind") == "canary_decoy":
             if meta.get("tgt_ref"):
                 s1_canary_refs.add(meta["tgt_ref"])
-            v_copy = dict(vr)
+            v_copy = vr.model_dump(by_alias=False)
             v_copy["_verifier_tier"] = "blind-mashgiach-s1-flash"
             s1_settled.append(v_copy)
             continue
 
         if cd <= 1 or tot <= 3:
             real_autoreject_cnt += 1
-            v_copy = dict(vr)
+            v_copy = vr.model_dump(by_alias=False)
             v_copy["_verifier_tier"] = "blind-mashgiach-s1-flash"
             s1_settled.append(v_copy)
             continue
@@ -2810,16 +2816,18 @@ def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_a
     rng = random.Random(derive_run_seed(run_dir.name, "parallel_blind_s2"))
     s2_real_cnt = len(s2_key_items)
     n_c2 = max(6, math.ceil(s2_real_cnt * canary_ratio)) if s2_real_cnt > 0 else 0
-    c2_made = _inject_grouped_canaries(
-        s2_groups,
-        s2_group_meta,
-        s2_key_items,
-        n_canary=n_c2,
-        id_prefix="pb-cnry2",
-        stage=2,
-        rng=rng,
-        excluded_decoy_refs=s1_canary_refs,
-    )
+    with open_readonly_or_empty_sqlite(DB_PATH) as s2_con:
+        c2_made = _inject_grouped_canaries(
+            s2_groups,
+            s2_group_meta,
+            s2_key_items,
+            n_canary=n_c2,
+            id_prefix="pb-cnry2",
+            stage=2,
+            rng=rng,
+            excluded_decoy_refs=s1_canary_refs,
+            con=s2_con,
+        )
 
     s2_envelopes: list[dict[str, Any]] = []
     for (sm_ref, sm_txt), g_items in s2_groups.items():
@@ -2851,7 +2859,7 @@ def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_a
         },
         "items": s2_key_items,
     }
-    atomic_write_json(run_dir / "blind_internal_key_s2.json", s2_key_doc)
+    atomic_write_json(run_dir / "parallel_blind_internal_key_s2.json", s2_key_doc)
 
     # Auto-tighten thresholds when Stage 1 survival rate drops below 35%
     s1_real_tot = real_autoreject_cnt + s2_real_cnt
@@ -2890,7 +2898,7 @@ def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_a
 
 def _evaluate_canary_gate(
     key_map: dict[str, dict[str, Any]],
-    verdicts: dict[str, dict[str, Any]],
+    verdicts: Mapping[str, ParallelBlindVerdict],
     *,
     label: str,
     stage_tag: str,
@@ -2917,13 +2925,7 @@ def _evaluate_canary_gate(
     for bid, key_meta in key_map.items():
         if key_meta.get("kind") != "canary_decoy":
             continue
-        vr = verdicts[bid]
-        sc = vr.get("scores") or {}
-        sa_v = int(sc.get("shared_anchor", 0))
-        cd_v = int(sc.get("conceptual_depth", 0))
-        pv_v = int(sc.get("pedagogical_value", 0))
-        tot_v = int(sc.get("total", sa_v + cd_v + pv_v))
-        if cd_v >= 2 and tot_v >= 6:
+        if verdicts[bid].triggers_canary:
             canary_fa += 1
     fa_rate = (canary_fa / canary_total) if canary_total > 0 else 0.0
     print(
@@ -2946,7 +2948,7 @@ def record_parallel_run_feedback(
     store: AdaptiveLearningStore,
     run_id: str,
     proposed_real: dict[str, dict[str, Any]],
-    verdicts: dict[str, dict[str, Any]],
+    verdicts: Mapping[str, ParallelBlindVerdict | Mapping[str, Any]],
     *,
     internal_key: dict[str, dict[str, Any]] | None = None,
     s2_key: dict[str, dict[str, Any]] | None = None,
@@ -2961,17 +2963,14 @@ def record_parallel_run_feedback(
     for bid, prop in proposed_real.items():
         if bid in canary_bids:
             continue
-        vr = verdicts.get(bid)
-        if not vr:
+        vr_raw = verdicts.get(bid)
+        if not vr_raw:
             continue
         cand = prop.get("cand") or {}
         if cand.get("kind") == "canary_decoy":
             continue
-        sc = vr.get("scores") or {}
-        cd_sc = int(sc.get("conceptual_depth", 0))
-        pv_sc = int(sc.get("pedagogical_value", 0))
-        tot_sc = int(sc.get("total", int(sc.get("shared_anchor", 0)) + cd_sc + pv_sc))
-        accepted = pv_sc >= 2 and cd_sc >= 2 and tot_sc >= 6
+        vr = coerce_verdict(vr_raw, ParallelBlindVerdict, fallback_id=bid, id_field="id")
+        accepted = vr.passes_merge
         obs = "accept" if accepted else "reject"
         ch_out = "accepted" if accepted else "rejected"
 
@@ -3009,15 +3008,15 @@ def cmd_merge(
         (run_dir / "proposed_parallels.json").read_text(encoding="utf-8")
     )
     internal_key: dict[str, dict[str, Any]] = json.loads(
-        (run_dir / "blind_internal_key.json").read_text(encoding="utf-8")
+        (run_dir / "parallel_blind_internal_key.json").read_text(encoding="utf-8")
     )
-    s2_key_path = run_dir / "blind_internal_key_s2.json"
+    s2_key_path = run_dir / "parallel_blind_internal_key_s2.json"
     s2_key: dict[str, dict[str, Any]] = (
         json.loads(s2_key_path.read_text(encoding="utf-8")).get("items", {}) if s2_key_path.exists() else {}
     )
 
     v_dir = run_dir / "parallel_blind_verdicts"
-    verdicts: dict[str, dict[str, Any]] = {}
+    verdicts: dict[str, ParallelBlindVerdict] = {}
     ordered_vfiles: list[Path] = []
     two_stage_active = bool(s2_key) or (v_dir / "pbverdict_s1_autoreject.json").exists()
     if (v_dir / "pbverdict_s1_autoreject.json").exists():
@@ -3073,23 +3072,10 @@ def cmd_merge(
         aid = f"aud-{bid.lower()}"
         if aid not in existing_audit_ids:
             existing_audit_ids.add(aid)
-            sc = vr.get("scores") or {}
-            sa_v = int(sc.get("shared_anchor", 0))
-            cd_v = int(sc.get("conceptual_depth", 0))
-            pv_v = int(sc.get("pedagogical_value", 0))
-            tot_v = int(sc.get("total", sa_v + cd_v + pv_v))
-            is_fa = cd_v >= 2 and tot_v >= 6
-            src_c = (
-                strip_nikud(vr.get("src_claim_he") or vr.get("src_claim") or "קטע מוסווה במבחן סמוי").strip()
-                or "קטע מוסווה"
-            )
-            tgt_c = (
-                strip_nikud(
-                    vr.get("tgt_claim_he") or vr.get("tgt_claim") or vr.get("thesis_he") or "מקור אקראי"
-                ).strip()
-                or "מקור אקראי"
-            )
-            tier_lbl = str(vr.get("_verifier_tier") or "blind-mashgiach")
+            is_fa = vr.triggers_canary
+            src_c = strip_nikud(vr.src_claim_he or "קטע מוסווה במבחן סמוי").strip() or "קטע מוסווה"
+            tgt_c = strip_nikud(vr.tgt_claim_he or "מקור אקראי").strip() or "מקור אקראי"
+            tier_lbl = vr.verifier_tier or "blind-mashgiach"
             audits_list.append(
                 {
                     "audit_id": aid,
@@ -3115,7 +3101,7 @@ def cmd_merge(
                         "verifier_model_tier": tier_lbl,
                         "independent_source_claim_he": src_c,
                         "independent_target_claim_he": tgt_c,
-                        "scores": {k: int(v) for k, v in sc.items() if isinstance(v, (int, float))},
+                        "scores": vr.scores.to_scores_dict(),
                         "notes": f"Canary decoy ({key_meta.get('stream', '')}) -> {'FALSE_ACCEPT' if is_fa else 'rejected'}",
                     },
                     "verdict": "accepted" if is_fa else "rejected",
@@ -3138,20 +3124,14 @@ def cmd_merge(
             continue
         _sp, doc = shards_by_mid[mid]
         cand = prop["cand"]
-        sc = vr.get("scores") or {}
-        sa_sc = max(0, min(2, int(sc.get("shared_anchor", 0))))
-        cd_sc = int(sc.get("conceptual_depth", 0))
-        pv_sc = int(sc.get("pedagogical_value", 0))
-        tot_sc = int(sc.get("total", sa_sc + cd_sc + pv_sc))
-        src_c = (
-            strip_nikud(vr.get("src_claim_he") or vr.get("src_claim") or prop["dibur_hamatchil_he"]).strip()
-            or prop["dibur_hamatchil_he"]
-        )
-        thesis_he = strip_nikud(vr.get("tgt_claim_he") or vr.get("tgt_claim") or vr.get("thesis_he") or "").strip()
+        cd_sc = vr.scores.conceptual_depth
+        tot_sc = vr.scores.total
+        src_c = strip_nikud(vr.src_claim_he or prop["dibur_hamatchil_he"]).strip() or prop["dibur_hamatchil_he"]
+        thesis_he = strip_nikud(vr.tgt_claim_he).strip()
 
         req_tier = prop["tier"]
         final_tier = None
-        if pv_sc >= 2 and cd_sc >= 2 and tot_sc >= 6:
+        if vr.passes_merge:
             if req_tier == "iyun":
                 if cd_sc >= 3 and tot_sc >= 7 and (prop.get("guiding_question_he") or "").strip():
                     final_tier = "iyun"
@@ -3165,12 +3145,7 @@ def cmd_merge(
             rejected_cnt += 1
             continue
 
-        clean_scores = {
-            "shared_anchor": sa_sc,
-            "conceptual_depth": min(5, cd_sc),
-            "pedagogical_value": min(3, pv_sc),
-            "total": min(10, tot_sc),
-        }
+        clean_scores = vr.scores.to_scores_dict()
 
         # Dedup against existing parallels in shard
         existing_refs = {p["sefaria_ref"] for p in doc.get("parallels", [])}
@@ -3305,11 +3280,11 @@ def cmd_merge(
                     "ngram_jaccard_overlap": 1.0,
                 },
                 "blind_agent_evaluation": {
-                    "verifier_model_tier": str(vr.get("_verifier_tier") or "blind-mashgiach"),
+                    "verifier_model_tier": vr.verifier_tier or "blind-mashgiach",
                     "independent_source_claim_he": src_c,
                     "independent_target_claim_he": thesis_he or cand["display_ref_he"],
                     "scores": clean_scores,
-                    "notes": strip_nikud(vr.get("notes") or f"Blind tier={final_tier} ({rel_type})"),
+                    "notes": strip_nikud(vr.notes or f"Blind tier={final_tier} ({rel_type})"),
                 },
                 "verdict": "accepted",
             }

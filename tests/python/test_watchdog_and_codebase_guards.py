@@ -205,7 +205,10 @@ class TestSiblingPipelineFixes(unittest.TestCase):
             ],
             "citations": [],
         }
-        changed = rnh.apply_post_merge_overlay_to_doc(doc, None)
+        from smlib.io import open_readonly_or_empty_sqlite
+
+        with open_readonly_or_empty_sqlite(":memory:") as _con:
+            changed = rnh.apply_post_merge_overlay_to_doc(doc, _con.cursor(), {}, shingle_index={})
         self.assertTrue(changed)
         self.assertIn("הַחוֹשֶׁךְ", doc["segments"][0]["source_nikud"])
         self.assertNotIn("חוֹשֵׂךְ", doc["segments"][0]["source_nikud"])
@@ -568,6 +571,7 @@ class TestStaticCodebaseGuards(unittest.TestCase):
                     prev_hi = hi
 
     def test_smlib_init_exports_match_api_reference(self) -> None:
+        import importlib
         import smlib
 
         api_md = (ROOT / ".agents" / "skills" / "shem-mishmuel-python-dev" / "references" / "smlib-api.md").read_text(
@@ -578,6 +582,51 @@ class TestStaticCodebaseGuards(unittest.TestCase):
         exported = set(smlib.__all__)
         self.assertEqual(exported, on_disk)
         self.assertEqual(exported, documented)
+
+        required_api_symbols = {
+            "smlib.io": (
+                "search_segments_by_prefix",
+                "fetch_existing_refs",
+                "fetch_segments_map_by_refs",
+                "open_readonly_or_empty_sqlite",
+            ),
+            "smlib.blind": (
+                "parse_verdict",
+                "try_parse_verdict",
+                "coerce_verdict",
+                "load_typed_verdicts_map",
+            ),
+            "smlib.adaptive_learning": ("AdaptiveLearningStore",),
+            "smlib.chronology": ("clear_chronology_cache",),
+            "smlib.works_registry": ("is_boundary_prefix_match",),
+            "smlib.collective_motifs": ("extract_provider_from_ref",),
+            "smlib.schemas": (
+                "BlindCitationVerdict",
+                "ParallelBlindVerdict",
+                "OptionCBlindVerdict",
+                "SelfRefBlindVerdict",
+                "TypoTriageVerdict",
+                "TypoBlindVerdict",
+                "ZoneToken",
+                "ZoneRule",
+                "CitationZone",
+                "ZoneCompatibilityOutcome",
+                "RerankSliceKey",
+                "GirsaResolution",
+            ),
+        }
+        for mod_name, symbols in required_api_symbols.items():
+            mod = importlib.import_module(mod_name)
+            for sym in symbols:
+                with self.subTest(module=mod_name, symbol=sym):
+                    self.assertTrue(hasattr(mod, sym), msg=f"{mod_name} missing {sym}")
+                    self.assertIn(sym, api_md, msg=f"smlib-api.md missing {sym}")
+        from smlib.adaptive_learning import AdaptiveLearningStore
+
+        for meth in ("record_zone_feedback", "locked_update"):
+            with self.subTest(cls="AdaptiveLearningStore", method=meth):
+                self.assertTrue(hasattr(AdaptiveLearningStore, meth), msg=f"AdaptiveLearningStore missing {meth}")
+                self.assertIn(meth, api_md, msg=f"smlib-api.md missing {meth}")
 
     def test_no_premature_exitstack_or_sqlite_close_before_use(self) -> None:
         watched_names = {"con", "conn", "cur", "stack", "stack2", "stack3", "ext_matcher", "fetch_seg"}
@@ -841,6 +890,180 @@ class TestStaticCodebaseGuards(unittest.TestCase):
                             if flag in forbidden_everywhere or (flag == "--no-dense" and rel != eval_rel):
                                 bad.append(f"{rel}:{node.lineno} defines forbidden optional CLI flag {flag!r}")
         self.assertEqual(bad, [], msg=f"Forbidden optional strictness/bypass CLI flags found: {bad}")
+
+    def test_no_raw_verdict_dict_lookups_in_verdict_consumers(self) -> None:
+        verdict_keys = {
+            "verdict",
+            "accepted",
+            "is_match",
+            "blind_id",
+            "confidence",
+            "notes",
+            "src_claim_he",
+            "tgt_claim_he",
+            "mode",
+            "status",
+            "verified_girsa_variant",
+            "girsa_variant_note_he",
+            "corrected_he",
+            "issue_type",
+        }
+        verdict_vars = {"v", "vrd", "verdict", "verdict_obj", "verdict_row", "v_obj", "vrow", "b_verdict"}
+        targets = (
+            SCRIPTS_DIR / "validate_batch.py",
+            SCRIPTS_DIR / "merge_extracted_citations.py",
+            SCRIPTS_DIR / "merge_vague_citations.py",
+            SCRIPTS_DIR / "authority_cue_scanner.py",
+            SCRIPTS_DIR / "parallel_retriever.py",
+            SCRIPTS_DIR / "temporal_selfref_resolver.py",
+            SCRIPTS_DIR / "detect_typos.py",
+            SCRIPTS_DIR / "resolve_unresolved_citations.py",
+            PIPELINE_SCRIPTS_DIR / "assemble_and_merge.py",
+            PIPELINE_SCRIPTS_DIR / "verify_stage_outputs.py",
+        )
+        bad: list[str] = []
+        for p in targets:
+            rel = p.relative_to(ROOT)
+            tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+            for node in ast.walk(tree):
+                if (
+                    isinstance(node, ast.Subscript)
+                    and isinstance(node.value, ast.Name)
+                    and node.value.id in verdict_vars
+                    and isinstance(node.slice, ast.Constant)
+                    and node.slice.value in verdict_keys
+                ):
+                    bad.append(f"{rel}:{node.lineno} {node.value.id}[{node.slice.value!r}]")
+                elif (
+                    isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Attribute)
+                    and node.func.attr == "get"
+                    and isinstance(node.func.value, ast.Name)
+                    and node.func.value.id in verdict_vars
+                    and node.args
+                    and isinstance(node.args[0], ast.Constant)
+                    and node.args[0].value in verdict_keys
+                ):
+                    bad.append(f"{rel}:{node.lineno} {node.func.value.id}.get({node.args[0].value!r})")
+        self.assertEqual(bad, [], msg=f"Use typed smlib.schemas models instead of raw verdict dicts: {bad}")
+
+    def test_no_optional_none_dependency_params(self) -> None:
+        required_dep_names = {
+            "sqlite_cur",
+            "sqlite_conn",
+            "con",
+            "audits_by_id",
+            "audits_doc",
+            "lic_resolver",
+            "resolver",
+            "confirmed_oral_uids",
+            "ctx",
+            "store",
+            "ctx_overrides",
+            "shingle_index",
+            "contextual_overrides",
+            "idf_cache",
+            "registry_doc",
+            "extra_audits",
+            "matcher",
+        }
+        bad: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT)
+            src = p.read_text(encoding="utf-8")
+            try:
+                tree = ast.parse(src, filename=str(p))
+            except SyntaxError:
+                tree = compile(src, str(p), "exec", flags=ast.PyCF_ONLY_AST | ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    args = node.args
+                    pos = list(args.posonlyargs) + list(args.args)
+                    defs = list(args.defaults)
+                    offset = len(pos) - len(defs)
+                    for i, default in enumerate(defs):
+                        arg = pos[offset + i]
+                        if (
+                            arg.arg in required_dep_names
+                            and isinstance(default, ast.Constant)
+                            and default.value is None
+                        ):
+                            bad.append(f"{rel}:{node.lineno} {node.name}({arg.arg}=None)")
+                    for arg, default in zip(args.kwonlyargs, args.kw_defaults, strict=True):
+                        if (
+                            arg.arg in required_dep_names
+                            and isinstance(default, ast.Constant)
+                            and default.value is None
+                        ):
+                            bad.append(f"{rel}:{node.lineno} {node.name}(*, {arg.arg}=None)")
+        self.assertEqual(bad, [], msg=f"Optional dependency=None defaults forbidden: {bad}")
+
+    def test_no_hardcoded_zone_cues_or_branch_chains_in_citation_zone_matcher(self) -> None:
+        czm_path = SCRIPTS_DIR / "citation_zone_matcher.py"
+        tree = ast.parse(czm_path.read_text(encoding="utf-8"), filename=str(czm_path))
+        bad_consts: list[str] = []
+        for stmt in tree.body:
+            if isinstance(stmt, ast.Assign):
+                for tgt in stmt.targets:
+                    if isinstance(tgt, ast.Name) and (tgt.id.endswith("_CUES") or tgt.id == "ALL_CUE_SETS"):
+                        bad_consts.append(f"{tgt.id} (line {stmt.lineno})")
+            elif isinstance(stmt, ast.AnnAssign) and isinstance(stmt.target, ast.Name):
+                if stmt.target.id.endswith("_CUES") or stmt.target.id == "ALL_CUE_SETS":
+                    bad_consts.append(f"{stmt.target.id} (line {stmt.lineno})")
+        self.assertEqual(bad_consts, [], msg=f"Hardcoded zone cue constants remain: {bad_consts}")
+
+        def _is_zone_kind_cmp(test_node: ast.expr) -> bool:
+            for sub in ast.walk(test_node):
+                if isinstance(sub, ast.Compare) and isinstance(sub.left, ast.Name):
+                    if sub.left.id in {"z_kind", "zone_kind", "zone_id"}:
+                        return True
+            return False
+
+        bad_chains: list[str] = []
+        for node in ast.walk(tree):
+            if isinstance(node, ast.If):
+                cur: ast.If | None = node
+                branch_count = 0
+                while cur is not None and _is_zone_kind_cmp(cur.test):
+                    branch_count += 1
+                    cur = cur.orelse[0] if len(cur.orelse) == 1 and isinstance(cur.orelse[0], ast.If) else None
+                if branch_count >= 4:
+                    bad_chains.append(f"line {node.lineno}: {branch_count}-branch z_kind dispatch")
+        self.assertEqual(bad_chains, [], msg=f"Hardcoded zone dispatch chains found: {bad_chains}")
+
+    def test_sqlite_corpus_commits_bump_corpus_epoch(self) -> None:
+        # Allowed .commit() helpers that do not mutate corpus content rows:
+        # - smlib/io.py: DDL index / ANALYZE / WAL optimization helpers
+        # - semantic_embeddings.py: derived embedding & rerank cache writers
+        allow_modules = {
+            Path("scripts") / "smlib" / "io.py",
+            Path("scripts") / "semantic_embeddings.py",
+        }
+        bad: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT)
+            if rel in allow_modules:
+                continue
+            src = p.read_text(encoding="utf-8")
+            try:
+                tree = ast.parse(src, filename=str(p))
+            except SyntaxError:
+                tree = compile(src, str(p), "exec", flags=ast.PyCF_ONLY_AST | ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    has_commit = False
+                    has_bump = False
+                    for sub in ast.walk(node):
+                        if isinstance(sub, ast.Call):
+                            if isinstance(sub.func, ast.Attribute) and sub.func.attr == "commit":
+                                has_commit = True
+                            if (isinstance(sub.func, ast.Name) and sub.func.id == "bump_sqlite_corpus_epoch") or (
+                                isinstance(sub.func, ast.Attribute) and sub.func.attr == "bump_sqlite_corpus_epoch"
+                            ):
+                                has_bump = True
+                    if has_commit and not has_bump:
+                        bad.append(f"{rel}:{node.lineno} {node.name}")
+        self.assertEqual(bad, [], msg=f"Corpus SQLite commit() without bump_sqlite_corpus_epoch(): {bad}")
 
 
 if __name__ == "__main__":

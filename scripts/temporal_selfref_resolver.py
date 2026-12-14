@@ -39,14 +39,20 @@ from smlib.adaptive_learning import (  # noqa: E402
     resolve_learning_path,
 )
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
-from smlib.blind import enforce_canary_gate, gate, load_verdicts_deterministic  # noqa: E402
+from smlib.blind import (  # noqa: E402
+    coerce_verdict,
+    enforce_canary_gate,
+    gate,
+    load_typed_verdicts_map,
+)
 from smlib.catalog import (  # noqa: E402
     NODE_CATALOG,
     is_chronologically_prior_sm,
 )
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json, ensure_sefaria_indexes, open_sqlite  # noqa: E402
+from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, ensure_sefaria_indexes, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
+from smlib.schemas import SelfRefBlindVerdict  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -1610,7 +1616,7 @@ def record_selfref_feedback(
     *,
     by_sid: dict[str, dict[str, Any]],
     blind_meta: dict[str, dict[str, Any]],
-    verdicts: dict[str, dict[str, Any]],
+    verdicts: Mapping[str, SelfRefBlindVerdict | Mapping[str, Any]],
 ) -> dict[str, Any]:
     """Record post-Canary self-reference blind verdicts into `store`."""
     if store.has_applied_run("selfref", run_id):
@@ -1620,13 +1626,14 @@ def record_selfref_feedback(
     for bid, meta in sorted(blind_meta.items()):
         if meta.get("is_canary"):
             continue
-        v = verdicts.get(bid)
-        if not v:
+        v_raw = verdicts.get(bid)
+        if not v_raw:
             continue
+        v = coerce_verdict(v_raw, SelfRefBlindVerdict, fallback_id=bid)
         it = by_sid.get(str(meta.get("sref_id") or ""))
         if not it:
             continue
-        is_acc = v.get("verdict") == "accepted"
+        is_acc = v.is_accepted
         ch_outcome = "accepted" if is_acc else "rejected"
         obs_outcome = "accept" if is_acc else "reject"
         cue_kind = str(it.get("cue_kind") or "selfref")
@@ -1956,24 +1963,21 @@ def merge_selfref_verdicts(
     blind_meta = key_doc["blind_items_meta"]
     chosen_by_sref = key_doc.get("chosen_by_sref") or {}
 
-    verdicts: dict[str, dict[str, Any]] = {}
-    for r in load_verdicts_deterministic(run_dir / "selfref_blind_verdicts", pattern="srbverdict_*.json"):
-        bid = r.get("blind_id") or r.get("bid")
-        if bid:
-            verdicts[bid] = r
+    verdicts = load_typed_verdicts_map(
+        run_dir / "selfref_blind_verdicts",
+        SelfRefBlindVerdict,
+        pattern="srbverdict_*.json",
+    )
 
     canary_bids = [bid for bid, m in blind_meta.items() if m["is_canary"]]
     real_count = sum(1 for m in blind_meta.values() if not m["is_canary"])
-    false_acc = [
-        bid for bid in canary_bids if verdicts.get(bid, {}).get("verdict") in ("accepted", "accepted_with_girsa_note")
-    ]
+    false_acc = [bid for bid in canary_bids if bid in verdicts and verdicts[bid].is_canary_false_accept]
     enforce_canary_gate(
         len(canary_bids),
         len(false_acc),
         max_rate=0.03,
         min_decoys=(1 if real_count > 0 else 0),
         stage="selfref_blind_merge",
-        log_path=LOGS_DIR / "pipeline_issues.jsonl",
     )
 
     shards, _ = _load_assembled_map(shards_dir)
@@ -1994,7 +1998,7 @@ def merge_selfref_verdicts(
         gate(bid in verdicts, "selfref_blind_merge", "missing_verdict", f"Missing blind verdict for {bid}")
         v = verdicts[bid]
         it = by_sid[meta["sref_id"]]
-        if v.get("verdict") not in ("accepted", "accepted_with_girsa_note"):
+        if not v.is_accepted:
             rejected += 1
             blind_rejected_audit.append(
                 {
@@ -2420,6 +2424,7 @@ def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[dict[str, Any]]:
                 """,
                 (m["unit_ref"], cl["cluster_id"], m["section_id"], m["span_he"], m["cue_he"]),
             )
+    bump_sqlite_corpus_epoch(con)
     con.commit()
     ensure_sefaria_indexes(con)
     return clusters

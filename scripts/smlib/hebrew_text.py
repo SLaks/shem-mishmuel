@@ -53,17 +53,24 @@ _BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 _TAG_RE = re.compile(r"<[^>]+>")
 HTML_TAG_RE = _TAG_RE
 _ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d\u200e\u200f\u2060\ufeff]")
+_HEB_PRES_FORM_RE = re.compile(r"[\uFB1D-\uFB4F]")
+
+
+def _normalize_presentation_forms(s: str) -> str:
+    """Decompose Hebrew Alphabetic Presentation Forms (`U+FB1D..U+FB4F`) via NFKC when present."""
+    return unicodedata.normalize("NFKC", s) if _HEB_PRES_FORM_RE.search(s) else s
 
 
 def strip_diacritics(s: str | None, *, strip_nun_hafukha: bool = False) -> str:
     """Remove nikud and cantillation; keep letters, maqaf, paseq, sof pasuq (and nun hafukha unless requested)."""
-    out = DIACRITICS_RE.sub("", s or "")
+    normed = _normalize_presentation_forms(s or "")
+    out = DIACRITICS_RE.sub("", normed)
     return out.replace("\u05c6", "") if strip_nun_hafukha else out
 
 
 def norm_search_consonants(s: str | None) -> str:
     """Search key: punctuation separators -> spaces, then strip diacritics, collapse whitespace."""
-    spaced = PUNCT_SEP_RE.sub(" ", s or "")
+    spaced = PUNCT_SEP_RE.sub(" ", _normalize_presentation_forms(s or ""))
     return _WS_RE.sub(" ", DIACRITICS_RE.sub("", spaced)).strip()
 
 
@@ -92,7 +99,8 @@ def clean_html(s: str | None) -> str:
 
 def clean_he(s: str | None) -> str:
     """`clean_html` plus removal of zero-width / bidi control characters (ZWJ, ZWNJ, LRM, RLM, BOM)."""
-    return _WS_RE.sub(" ", _ZERO_WIDTH_RE.sub("", clean_html(s))).strip()
+    cleaned = _WS_RE.sub(" ", _ZERO_WIDTH_RE.sub("", clean_html(s))).strip()
+    return _normalize_presentation_forms(cleaned)
 
 
 def trim_word_boundary(text: str | None, max_len: int) -> str:

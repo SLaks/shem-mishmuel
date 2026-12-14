@@ -11,7 +11,9 @@ hijacks (e.g. Bereishit Rabbah hijacking an identically worded phrase inside Ras
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 import functools
+import json
 import re
 import sqlite3
 import sys
@@ -29,7 +31,9 @@ from smlib import chronology as chron  # noqa: E402
 from smlib import citation_matcher as cm  # noqa: E402
 from smlib import hebrew_norm as hn  # noqa: E402
 from smlib import hebrew_text as ht  # noqa: E402
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
+from smlib.schemas import CitationZone, ZoneCompatibilityOutcome, ZoneRule, ZoneToken  # noqa: E402
 from smlib.watchdog import ProgressWatchdog  # noqa: E402
 from smlib.work_matcher import derive_hilchot_keyword_map  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
@@ -45,41 +49,11 @@ NIKUD_RE = re.compile(r"[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4-\u05C7]")
 NON_HEB_RE = re.compile(r"[^\u05D0-\u05EA\s]")
 TRAILING_PUNCT_RE = re.compile(r"[,.;:?!\-–—]+$")
 
+DEFAULT_REGISTRY_PATH = ROOT / "local_db" / "authority_cues_registry.json"
+
 CLASSICAL_CAT_PRIORITY: dict[str, int] = {
     c.citation_category: c.priority for c in sorted(_REG.corpora.values(), key=lambda x: x.priority)
 }
-
-# Prefix-free locus cue stems; proclitic prefixes (`ב`, `וב`, `כ`, `ד`, `ל`, `מ`, `ש`, `ה`)
-# are stripped dynamically via `hn.strip_proclitic_prefix()` inside `classify_cue_at()`.
-RASHI_CUES = {'רש"י', 'פרש"י', 'פירש"י'}
-RAMBAN_CUES = {'רמב"ן'}
-TOSAFOT_CUES = {"תוס'", "תוספות"}
-RAMBAM_CUES = {'רמב"ם', "הל'"}
-MIDRASH_CUES = {
-    "מדרש",
-    'מד"ר',
-    'מ"ר',
-    'מדר"ר',
-    "מכילתא",
-    "ספרי",
-    "ספרא",
-    "תנחומא",
-    "פסיקתא",
-    "ילקוט",
-    'ילק"ש',
-    'שוח"ט',
-    'פרדר"א',
-    'אבות דר"נ',
-}
-BAVLI_CUES = {'ש"ס', "גמרא", "גמ'", 'ת"ר', "תניא", 'חגי"ר', 'חז"ל'}
-YERUSHALMI_CUES = {"ירושלמי"}
-MISHNAH_CUES = {"משנה", "משניות", "תנן", "אבות", "תוספתא"}
-ZOHAR_CUES = {'זוה"ק', "זוהר", "תיקונים", 'ת"ז', 'זה"ק', 'אר"י', 'אריז"ל', 'כתבי האריז"ל'}
-MAHARAL_CUES = {'מהר"ל', "גור אריה", "נר מצוה"}
-POSEK_CUES = {"טור", 'שו"ע', 'ט"ז', 'מג"א', 'סמ"ג', 'ב"י', "אבודרהם"}
-RITVA_CUES = {'ריטב"א'}
-RAN_CUES = {'ר"ן'}
-TANACH_CUES = {"כתיב", "שנאמר", "כתי'", 'כמ"ש', "פסוק"}
 
 _HILCHOT_HE_WORDS: set[str] = set()
 for _h_title in hrd.MISHNEH_TORAH_HILCHOT_HE.values():
@@ -95,24 +69,7 @@ _RAMBAM_LOCUS_RE = re.compile(
     rf"(?:^|\s)(?:ה'|הל'|מהל'|בהל'|ובהל'|הלכות|מהלכות|בהלכות)\s+(?:{_RAMBAM_HILCHOT_NAMES_ALT})"
 )
 
-ALL_CUE_SETS: list[tuple[str, set[str]]] = [
-    ("rashi", RASHI_CUES),
-    ("ramban", RAMBAN_CUES),
-    ("tosafot", TOSAFOT_CUES),
-    ("ritva", RITVA_CUES),
-    ("ran", RAN_CUES),
-    ("rambam", RAMBAM_CUES),
-    ("yerushalmi", YERUSHALMI_CUES),
-    ("mishnah_tosefta", MISHNAH_CUES),
-    ("midrash", MIDRASH_CUES),
-    ("zohar", ZOHAR_CUES),
-    ("maharal", MAHARAL_CUES),
-    ("posek", POSEK_CUES),
-    ("bavli", BAVLI_CUES),
-    ("tanach", TANACH_CUES),
-]
-
-DISCOURSE_BREAK_PHRASES: tuple[str, ...] = (
+BASE_DISCOURSE_BREAK_PHRASES: tuple[str, ...] = (
     "ויש לתמוה",
     "ואינו מובן",
     "ויש להבין",
@@ -128,6 +85,212 @@ DISCOURSE_BREAK_PHRASES: tuple[str, ...] = (
 STOPWORDS_HE: set[str] = set(hn.STOPWORDS_HE)
 
 HILCHOT_ENGLISH_KEYWORDS: list[tuple[tuple[str, ...], tuple[str, ...]]] = derive_hilchot_keyword_map()
+
+
+class ZoneRegistry:
+    """Registry- and adaptive-learning-backed citation-zone rules (`local_db/authority_cues_registry.json`)."""
+
+    def __init__(
+        self,
+        *,
+        rules: dict[str, ZoneRule],
+        learned_compat: dict[str, frozenset[str]],
+        rejected_pairs: frozenset[tuple[str, str]],
+        discourse_breaks: tuple[str, ...],
+    ) -> None:
+        self.rules = rules
+        self.ordered_rules: tuple[ZoneRule, ...] = tuple(
+            sorted(
+                rules.values(),
+                key=lambda r: (
+                    1 if r.merge_into_zones else 0,
+                    -int(r.is_explicit),
+                    -max((len(c) for c in r.cues), default=0),
+                    r.zone_id,
+                ),
+            )
+        )
+        self.learned_compat = learned_compat
+        self.rejected_pairs = rejected_pairs
+        self._discourse_breaks = discourse_breaks
+        self._explicit_ids = frozenset(zid for zid, r in rules.items() if r.is_explicit)
+
+    @classmethod
+    def load(
+        cls,
+        registry_path: Path | None = None,
+        learning_path: Path | None = None,
+    ) -> ZoneRegistry:
+        reg_p = Path(registry_path) if registry_path is not None else DEFAULT_REGISTRY_PATH
+        grouped: dict[str, dict[str, Any]] = {}
+        doc_breaks: list[str] = list(BASE_DISCOURSE_BREAK_PHRASES)
+
+        if reg_p.is_file():
+            doc = json.loads(reg_p.read_text(encoding="utf-8"))
+            for dbp in doc.get("discourse_breaks") or []:
+                s = str(dbp).strip()
+                if s and s not in doc_breaks:
+                    doc_breaks.append(s)
+            for ent in doc.get("authorities") or []:
+                zr = ent.get("zone_rule")
+                if not isinstance(zr, dict):
+                    continue
+                zid = str(zr.get("zone_id") or "").strip()
+                if not zid:
+                    continue
+                bucket = grouped.setdefault(
+                    zid,
+                    {
+                        "zone_id": zid,
+                        "cues": set(),
+                        "allowed_sefaria_prefixes": [],
+                        "allowed_categories": set(),
+                        "allow_embedded_tanach": bool(zr.get("allow_embedded_tanach", True)),
+                        "allow_unrestricted": bool(zr.get("allow_unrestricted", False)),
+                        "is_explicit": bool(zr.get("is_explicit", False)),
+                        "enforce_hilchot_specificity": bool(zr.get("enforce_hilchot_specificity", False)),
+                        "merge_window": int(zr.get("merge_window", 3)),
+                        "merge_into_zones": [],
+                        "authority_id": str(ent.get("authority_id") or ""),
+                    },
+                )
+                for cue in list(ent.get("aliases_he") or []) + list(zr.get("extra_cues") or []):
+                    cs = str(cue).strip()
+                    if cs:
+                        bucket["cues"].add(cs)
+                for pref in zr.get("allowed_sefaria_prefixes") or []:
+                    ps = str(pref)
+                    if ps and ps not in bucket["allowed_sefaria_prefixes"]:
+                        bucket["allowed_sefaria_prefixes"].append(ps)
+                for cat in zr.get("allowed_categories") or []:
+                    cs = str(cat).strip()
+                    if cs:
+                        bucket["allowed_categories"].add(cs)
+                for mz in zr.get("merge_into_zones") or []:
+                    ms = str(mz).strip()
+                    if ms and ms not in bucket["merge_into_zones"]:
+                        bucket["merge_into_zones"].append(ms)
+                bucket["allow_embedded_tanach"] = bucket["allow_embedded_tanach"] and bool(
+                    zr.get("allow_embedded_tanach", True)
+                )
+                bucket["allow_unrestricted"] = bucket["allow_unrestricted"] or bool(zr.get("allow_unrestricted", False))
+                bucket["is_explicit"] = bucket["is_explicit"] or bool(zr.get("is_explicit", False))
+                bucket["enforce_hilchot_specificity"] = bucket["enforce_hilchot_specificity"] or bool(
+                    zr.get("enforce_hilchot_specificity", False)
+                )
+                bucket["merge_window"] = max(bucket["merge_window"], int(zr.get("merge_window", 3)))
+
+        eff_lp = Path(learning_path) if learning_path is not None else DEFAULT_LEARNING_PATH
+        learned_compat: dict[str, set[str]] = {}
+        rejected_pairs: set[tuple[str, str]] = set()
+        if eff_lp.is_file():
+            store = AdaptiveLearningStore.load(eff_lp)
+            for zid, cues in store.get_learned_zone_cues().items():
+                if zid in grouped:
+                    grouped[zid]["cues"].update(cues)
+            for zid, cats in store.get_learned_zone_compat().items():
+                learned_compat[zid] = set(cats)
+            rejected_pairs = store.get_rejected_zone_pairs()
+            for brk in sorted(store.get_learned_discourse_breaks()):
+                if brk and brk not in doc_breaks:
+                    doc_breaks.append(brk)
+
+        rules = {
+            zid: ZoneRule(
+                zone_id=b["zone_id"],
+                cues=frozenset(b["cues"]),
+                allowed_sefaria_prefixes=tuple(b["allowed_sefaria_prefixes"]),
+                allowed_categories=frozenset(b["allowed_categories"]),
+                allow_embedded_tanach=b["allow_embedded_tanach"],
+                allow_unrestricted=b["allow_unrestricted"],
+                is_explicit=b["is_explicit"],
+                enforce_hilchot_specificity=b["enforce_hilchot_specificity"],
+                merge_window=b["merge_window"],
+                merge_into_zones=tuple(b["merge_into_zones"]),
+                authority_id=b["authority_id"],
+            )
+            for zid, b in grouped.items()
+        }
+        return cls(
+            rules=rules,
+            learned_compat={k: frozenset(v) for k, v in learned_compat.items()},
+            rejected_pairs=frozenset(rejected_pairs),
+            discourse_breaks=tuple(doc_breaks),
+        )
+
+    def explicit_zone_ids(self) -> frozenset[str]:
+        return self._explicit_ids
+
+    def discourse_break_phrases(self) -> tuple[str, ...]:
+        return self._discourse_breaks
+
+    def get_rule(self, zone_id: str) -> ZoneRule | None:
+        return self.rules.get(zone_id)
+
+    def classify_token(self, qtok: str, bare: str) -> ZoneRule | None:
+        for rule in self.ordered_rules:
+            if not rule.cues:
+                continue
+            if qtok in rule.cues or bare in rule.cues:
+                return rule
+            # Merge-bridge cues (e.g. `א"ר`) match exact/learned stems rather than arbitrary proclitics
+            if not rule.merge_into_zones and hn.strip_proclitic_prefix(qtok, rule.cues, allow_leading_he_drop=True):
+                return rule
+        return None
+
+    def is_compatible(self, zone: CitationZone | Mapping[str, Any], sref: str, overlap: float = 0.0) -> bool:
+        z_kind = zone["cue_kind"] if isinstance(zone, Mapping) else zone.cue_kind
+        rule = self.get_rule(z_kind)
+        if rule is None:
+            return True
+        cat = hrr.citation_category_for_ref(sref)
+        prefix_ok = bool(rule.allowed_sefaria_prefixes) and sref.startswith(rule.allowed_sefaria_prefixes)
+
+        if (z_kind, cat) in self.rejected_pairs and not prefix_ok:
+            return False
+
+        if rule.allow_unrestricted:
+            return True
+
+        if rule.enforce_hilchot_specificity and prefix_ok:
+            raw_locus = (zone.get("locus_text") if isinstance(zone, Mapping) else zone.locus_text) or ""
+            locus = strip_nikud(raw_locus).replace("״", '"').replace("׳", "'")
+            for heb_kws, en_subs in HILCHOT_ENGLISH_KEYWORDS:
+                if any(k in locus for k in heb_kws):
+                    return any(es in sref for es in en_subs)
+            return True
+
+        cat_ok = cat in rule.allowed_categories or cat in self.learned_compat.get(z_kind, frozenset())
+        if prefix_ok or cat_ok:
+            return True
+
+        return bool(rule.allow_embedded_tanach and cat == "tanach" and overlap >= 0.85)
+
+
+_ZONE_REGISTRY_CACHE: dict[tuple[str, int, str, int], ZoneRegistry] = {}
+
+
+def clear_zone_registry_cache() -> None:
+    """Clear cached `ZoneRegistry` instances (e.g., after learning store or registry updates in tests)."""
+    _ZONE_REGISTRY_CACHE.clear()
+
+
+def get_zone_registry(
+    registry_path: Path | None = None,
+    learning_path: Path | None = None,
+) -> ZoneRegistry:
+    """Return cached `ZoneRegistry` backed by `authority_cues_registry.json` and `AdaptiveLearningStore`."""
+    rp = (Path(registry_path) if registry_path is not None else DEFAULT_REGISTRY_PATH).resolve()
+    lp = (Path(learning_path) if learning_path is not None else DEFAULT_LEARNING_PATH).resolve()
+    r_mtime = rp.stat().st_mtime_ns if rp.is_file() else -1
+    l_mtime = lp.stat().st_mtime_ns if lp.is_file() else -1
+    key = (str(rp), r_mtime, str(lp), l_mtime)
+    cached = _ZONE_REGISTRY_CACHE.get(key)
+    if cached is not None:
+        return cached
+    loaded = ZoneRegistry.load(registry_path=rp, learning_path=lp)
+    _ZONE_REGISTRY_CACHE[key] = loaded
+    return loaded
 
 
 strip_nikud = functools.partial(ht.strip_diacritics, strip_nun_hafukha=True)
@@ -156,18 +319,18 @@ def aramaic_skeleton(text: str) -> str:
     return hn.aramaic_skeleton(text)
 
 
-def tokenize_raw(source_raw: str) -> list[dict[str, Any]]:
-    toks: list[dict[str, Any]] = []
+def tokenize_raw(source_raw: str) -> list[ZoneToken]:
+    toks: list[ZoneToken] = []
     for idx, m in enumerate(re.finditer(r"\S+", source_raw)):
         w_raw = m.group(0)
         toks.append(
-            {
-                "w": idx,
-                "raw": w_raw,
-                "cs": m.start(),
-                "ce": m.end(),
-                "cons": norm_cons(w_raw),
-            }
+            ZoneToken(
+                w=idx,
+                raw=w_raw,
+                cs=m.start(),
+                ce=m.end(),
+                cons=norm_cons(w_raw),
+            )
         )
     return toks
 
@@ -182,51 +345,46 @@ def _norm_cue_with_quotes(raw_tok: str) -> str:
     return t.strip(".,;:?!()[]")
 
 
-def classify_cue_at(tokens: list[dict[str, Any]], idx: int) -> str | None:
+def classify_cue_at(tokens: Sequence[ZoneToken | Mapping[str, Any]], idx: int) -> str | None:
     raw_t = tokens[idx]["raw"]
     qtok = _norm_cue_with_quotes(raw_t)
     bare = qtok.strip("'\"")
+    reg = get_zone_registry()
     # Multi-word Rambam locus: "ה' מלכים" / "ה' מלאכים" / "הלכות תשובה" / "סוף ה' מלאכים"
     if qtok in {"ה'", "ובסוף", "בסוף", "הל'", "מהל'", "בהל'", "ובהל'", "הלכות", "בהלכות", "מהלכות"}:
         win = " ".join(_norm_cue_with_quotes(t["raw"]) for t in tokens[idx : min(len(tokens), idx + 3)])
-        if _RAMBAM_LOCUS_RE.search(win):
+        if _RAMBAM_LOCUS_RE.search(win) and reg.get_rule("rambam") is not None:
             return "rambam"
     if qtok == "ה'" and idx > 0 and _norm_cue_with_quotes(tokens[idx - 1]["raw"]) in {"ובסוף", "בסוף"}:
         # handled at "ובסוף"
         return None
-    for kind, cset in ALL_CUE_SETS:
-        if qtok in cset or bare in cset:
-            return kind
-        if hn.strip_proclitic_prefix(qtok, cset, allow_leading_he_drop=True) is not None:
-            return kind
-    # Check "א\"ר" + name (often introduces Midrash/Gemara quote)
-    if qtok in {'א"ר', 'וא"ר', 'דא"ר'}:
-        return "midrash_or_bavli"
-    return None
+    rule = reg.classify_token(qtok, bare)
+    return rule.zone_id if rule is not None else None
 
 
-def _classify_ner_span_kind(span: dict[str, Any]) -> str | None:
-    """Map a high-confidence `berel-linker-ner` `Cit` span into a `ALL_CUE_SETS` zone kind."""
+def _classify_ner_span_kind(span: Mapping[str, Any]) -> str | None:
+    """Map a high-confidence `berel-linker-ner` `Cit` span into a `ZoneRegistry` zone kind."""
     if str(span.get("label") or "") != "Cit" or float(span.get("score") or 0.0) < 0.75:
         return None
     probe = f"{span.get('work_he') or ''} {span.get('surface_he') or ''}".strip()
     if not probe:
         return None
+    reg = get_zone_registry()
     for tok_raw in probe.split():
         qtok = _norm_cue_with_quotes(tok_raw)
         bare = qtok.strip("'\"")
-        for kind, cset in ALL_CUE_SETS:
-            if qtok in cset or bare in cset or hn.strip_proclitic_prefix(qtok, cset, allow_leading_he_drop=True):
-                return kind
+        rule = reg.classify_token(qtok, bare)
+        if rule is not None:
+            return rule.zone_id
     return None
 
 
 def partition_citation_zones(
     source_raw: str,
-    tokens: list[dict[str, Any]] | None = None,
+    tokens: Sequence[ZoneToken | Mapping[str, Any]] | None = None,
     *,
     ner_spans: list[dict[str, Any]] | None = None,
-) -> list[dict[str, Any]]:
+) -> list[CitationZone]:
     """
     Partition a segment into non-overlapping citation zones bounded by explicit source
     introducers and discourse commentary transitions.
@@ -236,8 +394,10 @@ def partition_citation_zones(
     if not tokens:
         return []
 
+    reg = get_zone_registry()
+    discourse_breaks = reg.discourse_break_phrases()
     n = len(tokens)
-    boundaries: list[tuple[int, str, str]] = [(0, "opening", "")]
+    boundaries: list[tuple[int, str, str, str]] = [(0, "opening", "", "")]
 
     ner_by_tok: dict[int, str] = {}
     if ner_spans:
@@ -259,119 +419,100 @@ def partition_citation_zones(
         # Check discourse transitions first (end previous citation zone)
         if has_prev_punct and i > 0:
             win_str = " ".join(tokens[k]["cons"] for k in range(i, min(n, i + 3)))
-            if any(win_str.startswith(dp) for dp in DISCOURSE_BREAK_PHRASES):
+            if any(win_str.startswith(dp) for dp in discourse_breaks):
                 if boundaries[-1][0] != i:
-                    boundaries.append((i, "discourse", win_str))
+                    boundaries.append((i, "discourse", win_str, ""))
                 continue
 
         ckind = classify_cue_at(tokens, i) or ner_by_tok.get(i)
         if ckind is None:
             continue
 
-        # Merge "ובמדרש ... א\"ר אחא" if close to previous midrash/bavli cue without discourse break
-        last_w, last_kind, _ = boundaries[-1]
-        if ckind == "midrash_or_bavli" and last_kind in ("midrash", "bavli", "yerushalmi") and (i - last_w) <= 8:
+        crule = reg.get_rule(ckind)
+        auth_id = crule.authority_id if crule is not None else ""
+        w_lim = crule.merge_window if crule is not None else 3
+        last_w, last_kind, _, _ = boundaries[-1]
+        if (
+            crule is not None
+            and crule.merge_into_zones
+            and last_kind in crule.merge_into_zones
+            and (i - last_w) <= w_lim
+        ):
             continue
-        # Merge "מהל' תשובה" / "פ\"ט מהל'" into preceding "וברמב\"ם"
-        if ckind == "rambam" and last_kind == "rambam" and (i - last_w) <= 4 and not has_prev_punct:
-            continue
-        # Merge "ז\"ל" or adjacent duplicate same-kind cue within 3 words without punctuation
-        if ckind == last_kind and (i - last_w) <= 3 and not has_prev_punct:
+        if ckind == last_kind and (i - last_w) <= w_lim and not has_prev_punct:
             continue
 
-        boundaries.append((i, ckind, tokens[i]["raw"]))
+        boundaries.append((i, ckind, tokens[i]["raw"], auth_id))
 
-    zones: list[dict[str, Any]] = []
-    for idx, (sw, kind, cue_tok) in enumerate(boundaries):
+    zones: list[CitationZone] = []
+    for idx, (sw, kind, cue_tok, auth_id) in enumerate(boundaries):
         ew = (boundaries[idx + 1][0] - 1) if idx + 1 < len(boundaries) else (n - 1)
         if ew < sw:
             continue
         locus_slice = " ".join(t["raw"] for t in tokens[sw : min(n, sw + 7)])
         zones.append(
-            {
-                "z_idx": idx,
-                "start_w": sw,
-                "end_w": ew,
-                "cs": tokens[sw]["cs"],
-                "ce": tokens[ew]["ce"],
-                "cue_kind": kind,
-                "cue_tok": cue_tok,
-                "locus_text": locus_slice,
-            }
+            CitationZone(
+                z_idx=idx,
+                start_w=sw,
+                end_w=ew,
+                cs=tokens[sw]["cs"],
+                ce=tokens[ew]["ce"],
+                cue_kind=kind,
+                cue_tok=cue_tok,
+                locus_text=locus_slice,
+                authority_id=auth_id,
+            )
         )
     return zones
 
 
-def compatible_zone_for_ref(zone: dict[str, Any], sref: str, overlap: float = 0.0) -> bool:
+def compatible_zone_for_ref(zone: CitationZone | Mapping[str, Any], sref: str, overlap: float = 0.0) -> bool:
     """
     Check whether a candidate Sefaria reference is allowed to anchor inside a given cue zone.
     Prevents cross-wiring across clauses and hijacking inside another commentator's quote.
     """
-    z_kind = zone["cue_kind"]
-    locus = strip_nikud(zone.get("locus_text") or "").replace("״", '"').replace("׳", "'")
-    cat = hrr.citation_category_for_ref(sref)
-
-    if z_kind == "rashi":
-        if sref.startswith("Rashi on "):
-            return True
-        # An inner Tanach verse quoted verbatim inside Rashi is valid ONLY if overlap is very high
-        return cat == "tanach" and overlap >= 0.85
-
-    if z_kind == "ramban":
-        return sref.startswith("Ramban on ") or (cat == "tanach" and overlap >= 0.85)
-
-    if z_kind == "tosafot":
-        return sref.startswith("Tosafot on ") or (cat == "tanach" and overlap >= 0.85)
-
-    if z_kind == "rambam":
-        if not sref.startswith("Mishneh Torah, "):
-            return cat == "tanach" and overlap >= 0.85
-        # Enforce Hilchot specificity if the zone explicitly named a treatise!
-        for heb_kws, en_subs in HILCHOT_ENGLISH_KEYWORDS:
-            if any(k in locus for k in heb_kws):
-                return any(es in sref for es in en_subs)
-        return True
-
-    if z_kind == "yerushalmi":
-        return cat == "yerushalmi" or (cat == "tanach" and overlap >= 0.85)
-
-    if z_kind == "midrash":
-        return cat in ("midrash_aggadah", "midrash_halacha") or (cat == "tanach" and overlap >= 0.85)
-
-    if z_kind == "midrash_or_bavli":
-        return cat in ("midrash_aggadah", "midrash_halacha", "bavli", "yerushalmi", "mishnah_tosefta") or (
-            cat == "tanach" and overlap >= 0.85
-        )
-
-    if z_kind == "bavli":
-        return (
-            cat in ("bavli", "mishnah_tosefta")
-            or sref.startswith(("Rashi on ", "Tosafot on ", "Ein Yaakov"))
-            or (cat == "tanach" and overlap >= 0.85)
-        )
-
-    if z_kind == "mishnah_tosefta":
-        return cat in ("mishnah_tosefta", "bavli") or (cat == "tanach" and overlap >= 0.85)
-
-    if z_kind == "zohar":
-        return cat == "zohar_kabbalah" or (cat == "tanach" and overlap >= 0.85)
-
-    if z_kind == "maharal":
-        return cat == "maharal" or (cat == "tanach" and overlap >= 0.85)
-
-    if z_kind == "posek":
-        return cat in ("rishonim", "acharonim_chassidus") or sref.startswith(
-            ("Tur,", "Shulchan Arukh", "Mishneh Torah", "Sefer Mitzvot")
-        )
-
-    if z_kind == "tanach":
-        return cat == "tanach"
-
-    # opening / discourse: allow any category!
-    return True
+    return get_zone_registry().is_compatible(zone, sref, overlap=overlap)
 
 
-def _strip_edge_tokens(tokens: list[dict[str, Any]], w_start: int, w_end: int) -> tuple[int, int]:
+def classify_text_zone(text: str) -> tuple[str, str] | None:
+    """Return `(zone_id, cue_tok)` for the first recognized zone cue in `text`, or `None`."""
+    toks = tokenize_raw(text)
+    for i, tok in enumerate(toks):
+        zid = classify_cue_at(toks, i)
+        if zid:
+            return zid, tok.raw
+    return None
+
+
+def make_zone_outcome(
+    *,
+    cue_or_text: str,
+    sefaria_ref: str,
+    accepted: bool,
+    maamar_id: str = "",
+    zone_id_hint: str = "",
+) -> ZoneCompatibilityOutcome | None:
+    """Build a `ZoneCompatibilityOutcome` if `zone_id_hint` or `cue_or_text` resolves to a registered zone."""
+    sref = str(sefaria_ref or "").strip()
+    if not sref:
+        return None
+    det = classify_text_zone(cue_or_text)
+    zid = str(zone_id_hint or "").strip() or (det[0] if det else "")
+    if not zid:
+        return None
+    cue_words = str(cue_or_text or "").strip().split()
+    cue_tok = det[1] if det else (cue_words[0] if len(cue_words) == 1 else "")
+    return ZoneCompatibilityOutcome(
+        zone_id=zid,
+        cue_tok=cue_tok,
+        sefaria_ref=sref,
+        category=hrr.citation_category_for_ref(sref),
+        accepted=bool(accepted),
+        maamar_id=str(maamar_id or ""),
+    )
+
+
+def _strip_edge_tokens(tokens: Sequence[ZoneToken | Mapping[str, Any]], w_start: int, w_end: int) -> tuple[int, int]:
     """Ensure clean start/end token trimming without empty punctuation or whitespace."""
     while w_start < w_end and not tokens[w_start]["cons"] and tokens[w_start]["raw"] not in ('"', "'"):
         w_start += 1
@@ -409,8 +550,8 @@ def find_zone_constrained_anchor(
     source_raw: str,
     target_he: str,
     sref: str,
-    zones: list[dict[str, Any]] | None = None,
-    tokens: list[dict[str, Any]] | None = None,
+    zones: Sequence[CitationZone | Mapping[str, Any]] | None = None,
+    tokens: Sequence[ZoneToken | Mapping[str, Any]] | None = None,
 ) -> tuple[int, int, str, float] | None:
     """
     Find the best matching word span inside zones compatible with `sref`.
@@ -423,6 +564,7 @@ def find_zone_constrained_anchor(
     if zones is None:
         zones = partition_citation_zones(source_raw, tokens)
 
+    reg = get_zone_registry()
     target_words = set(w for w in norm_cons(target_he).split() if len(w) >= 2)
     t_cons_str = norm_cons(target_he)
     if not target_words:
@@ -437,6 +579,7 @@ def find_zone_constrained_anchor(
         prelim_ok = compatible_zone_for_ref(z, sref, overlap=0.90 if cat == "tanach" else 0.0)
         if not prelim_ok:
             continue
+        direct_zone_ok = compatible_zone_for_ref(z, sref, overlap=0.0)
 
         z_sw, z_ew = z["start_w"], z["end_w"]
         z_len = z_ew - z_sw + 1
@@ -459,22 +602,14 @@ def find_zone_constrained_anchor(
                 # Prefer longer matching quote when precision holds >= 0.72
                 len_bonus = min(0.18, 0.008 * inter) if prec >= 0.70 else 0.0
                 score = prec * 0.78 + exact_bonus + len_bonus
-                # Enforce actual overlap gate for embedded Tanach inside commentator zones
-                if not compatible_zone_for_ref(z, sref, overlap=score):
-                    continue
-                # Slightly prefer zones whose cue matches the category explicitly
-                if z["cue_kind"] in (
-                    "rashi",
-                    "ramban",
-                    "tosafot",
-                    "rambam",
-                    "midrash",
-                    "yerushalmi",
-                    "bavli",
-                    "zohar",
-                    "maharal",
-                    "tanach",
-                ):
+                # Enforce TRUE lexical overlap gate for embedded Tanach inside commentator zones (avoid inflated bonus bypass)
+                if not direct_zone_ok:
+                    sub_raw = source_raw[sub_toks[0]["cs"] : sub_toks[-1]["ce"]]
+                    lex_ov = asymmetric_word_overlap(sub_raw, target_he)
+                    if not compatible_zone_for_ref(z, sref, overlap=lex_ov):
+                        continue
+                # Slightly prefer zones whose cue matches an active registry rule explicitly
+                if reg.get_rule(z["cue_kind"]) is not None:
                     score += 0.04
                 if score > best_score:
                     best_score = score
@@ -492,27 +627,8 @@ def find_zone_constrained_anchor(
         for w in ws:
             if w in target_words:
                 return True
-            for p_len in (1, 2):
-                if len(w) >= p_len + 3 and w[:p_len] in (
-                    "ו",
-                    "ה",
-                    "ב",
-                    "כ",
-                    "ל",
-                    "מ",
-                    "ש",
-                    "וש",
-                    "וכ",
-                    "וב",
-                    "ול",
-                    "ומ",
-                    "מש",
-                    "כש",
-                    "לש",
-                    "בש",
-                ):
-                    if w[p_len:] in target_words:
-                        return True
+            if hn.strip_proclitic_prefix(w, target_words, allow_leading_he_drop=True) is not None:
+                return True
             if len(w) >= 4 and any(tw.startswith(w[:3]) for tw in target_words if len(tw) >= 4):
                 return True
         return False
@@ -596,8 +712,8 @@ def resolve_coarse_tanach_ref(
 def scan_fts_candidates_in_segment(
     conn: sqlite3.Connection,
     source_raw: str,
-    zones: list[dict[str, Any]],
-    tokens: list[dict[str, Any]],
+    zones: Sequence[CitationZone | Mapping[str, Any]],
+    tokens: Sequence[ZoneToken | Mapping[str, Any]],
     *,
     max_segment_seconds: float | None = 12.0,
     fts_cache: dict[str, list[tuple[str, str, str, str]]] | None = None,

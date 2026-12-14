@@ -537,8 +537,12 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
             elif rem == "\u05bb":
                 out_clusters[-1] = (prev_c, new_prev_m)
                 out_clusters.append(("ו", "\u05bc"))
-            elif "\u05b8" in prev_m or "\u05bc" in prev_m:
-                # Consonant with existing dagesh/vowel followed by quiescent ו: keep bare ו if valid
+            elif "\u05b8" in prev_m:
+                # Defective kamatz-katan (`כָּל`) paired with plene 'ו' -> promote to cholam male (`כּוֹל`)
+                out_clusters[-1] = (prev_c, prev_m.replace("\u05b8", ""))
+                out_clusters.append(("ו", "\u05b9"))
+            elif "\u05bc" in prev_m:
+                # Consonant with existing dagesh followed by quiescent ו: keep bare ו if valid
                 out_clusters.append(("ו", ""))
             else:
                 return None

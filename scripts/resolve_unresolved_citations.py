@@ -46,9 +46,16 @@ from smlib.adaptive_learning import (  # noqa: E402
     resolve_learning_path,
 )
 from smlib.batching import pack_batches  # noqa: E402
-from smlib.blind import enforce_canary_gate, gate, inject_canary_decoys, load_verdicts_map  # noqa: E402
+from smlib.blind import (  # noqa: E402
+    coerce_verdict,
+    enforce_canary_gate,
+    gate,
+    inject_canary_decoys,
+    load_typed_verdicts_map,
+)
 from smlib.io import atomic_write_json  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
+from smlib.schemas import BlindCitationVerdict  # noqa: E402
 from smlib.sefaria_client import sefaria_web_url  # noqa: E402
 
 log = get_logger("resolve_unresolved_citations")
@@ -1192,7 +1199,7 @@ def mode_prepare_blind_s2(run_dir: Path, cfg: HunterConfig) -> int:
     rr_doc = json.loads(rr_path.read_text(encoding="utf-8"))
     ent_by_uid = {e["unresolved_id"]: e for e in rr_doc.get("entries", [])}
 
-    verdicts = load_verdicts_map(vdir, pattern="*.json")
+    verdicts = load_typed_verdicts_map(vdir, BlindCitationVerdict, pattern="*.json")
     missing_bids = [b for b in by_bid if b not in verdicts]
     gate(
         not missing_bids,
@@ -1202,11 +1209,12 @@ def mode_prepare_blind_s2(run_dir: Path, cfg: HunterConfig) -> int:
     )
 
     decoy_bids = [b for b, meta in by_bid.items() if meta.get("is_canary")]
-    false_accepts = sum(1 for b in decoy_bids if verdicts[b].get("v") in ("accepted", "accepted_with_girsa_note"))
+    false_accepts = sum(1 for b in decoy_bids if verdicts[b].is_canary_false_accept)
     rate = enforce_canary_gate(
         len(decoy_bids),
         false_accepts,
         max_rate=cfg.canary_max_rate,
+        min_decoys=(1 if len(by_bid) > len(decoy_bids) else 0),
         stage="unresolved_blind_s1",
     )
 
@@ -1215,7 +1223,7 @@ def mode_prepare_blind_s2(run_dir: Path, cfg: HunterConfig) -> int:
         if meta.get("is_canary"):
             continue
         v_obj = verdicts[bid]
-        if v_obj.get("v") not in ("accepted", "accepted_with_girsa_note"):
+        if not v_obj.is_accepted:
             continue
         ent = ent_by_uid.get(meta["uid"], {})
         sm_he = (ent.get("surrounding_context_he") or ent.get("anchor_text") or "").strip()
@@ -1342,7 +1350,7 @@ def record_unresolved_hunter_feedback(
     store: AdaptiveLearningStore,
     run_id: str,
     *,
-    s2_records: list[tuple[dict[str, Any], dict[str, Any]]],
+    s2_records: list[tuple[dict[str, Any], BlindCitationVerdict | dict[str, Any]]],
 ) -> dict[str, Any]:
     """Record post-Canary Stage-2 blind verdicts from unresolved hunter into `store`."""
     if not s2_records:
@@ -1351,11 +1359,15 @@ def record_unresolved_hunter_feedback(
         return {"skipped": True, "reason": "already_applied"}
 
     recorded = 0
-    for meta, v_obj in s2_records:
+    for meta, v_raw in s2_records:
         if meta.get("is_canary"):
             continue
-        verd = str(v_obj.get("v") or v_obj.get("verdict") or "rejected")
-        is_acc = verd in ("accepted", "accepted_with_girsa_note")
+        v_obj = coerce_verdict(
+            v_raw,
+            BlindCitationVerdict,
+            fallback_id=str(meta.get("bid") or meta.get("blind_id") or meta.get("uid") or "unmapped"),
+        )
+        is_acc = v_obj.is_accepted
         ch_outcome = "accepted" if is_acc else "rejected"
         obs_outcome = "accept" if is_acc else "reject"
         provider = str(meta.get("provider") or "unknown")
@@ -1403,13 +1415,13 @@ def mode_commit_overrides(
     key_s2_path = run_dir / "blind_key_s2.json"
     vdir_s2 = run_dir / "blind_s2_verdicts"
     s2_accepted_by_uid: dict[str, list[tuple[int, int, float, dict[str, Any], str]]] = defaultdict(list)
-    s2_feedback_records: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    s2_feedback_records: list[tuple[dict[str, Any], BlindCitationVerdict | dict[str, Any]]] = []
 
     if key_s2_path.exists():
         key_doc = json.loads(key_s2_path.read_text(encoding="utf-8"))
         by_bid = key_doc.get("by_bid") or {}
         if by_bid:
-            verdicts = load_verdicts_map(vdir_s2, pattern="*.json")
+            verdicts = load_typed_verdicts_map(vdir_s2, BlindCitationVerdict, pattern="*.json")
             missing_bids = [b for b in by_bid if b not in verdicts]
             gate(
                 not missing_bids,
@@ -1418,11 +1430,12 @@ def mode_commit_overrides(
                 f"Missing {len(missing_bids)} S2 verdicts: {missing_bids[:5]}",
             )
             decoy_bids = [b for b, m in by_bid.items() if m.get("is_canary")]
-            false_acc = sum(1 for b in decoy_bids if verdicts[b].get("v") in ("accepted", "accepted_with_girsa_note"))
+            false_acc = sum(1 for b in decoy_bids if verdicts[b].is_canary_false_accept)
             enforce_canary_gate(
                 len(decoy_bids),
                 false_acc,
                 max_rate=cfg.canary_max_rate,
+                min_decoys=(1 if len(by_bid) > len(decoy_bids) else 0),
                 stage="unresolved_blind_s2",
             )
             for bid, meta in by_bid.items():
@@ -1430,11 +1443,10 @@ def mode_commit_overrides(
                     continue
                 v_obj = verdicts[bid]
                 s2_feedback_records.append((meta, v_obj))
-                verd = v_obj.get("v")
-                if verd in ("accepted", "accepted_with_girsa_note"):
+                if v_obj.is_accepted:
                     pref_rank = esr.PROVIDER_PREFERENCE.get(meta.get("provider", ""), 99)
-                    exact_rank = 0 if verd == "accepted" else 1
-                    gnote = str(v_obj.get("girsa_note") or "").strip()
+                    exact_rank = 0 if v_obj.is_strictly_accepted else 1
+                    gnote = v_obj.girsa_note_he
                     s2_accepted_by_uid[meta["uid"]].append(
                         (pref_rank, exact_rank, -float(meta.get("rrf_score", 0.0)), meta, gnote)
                     )

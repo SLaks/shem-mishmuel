@@ -27,7 +27,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import hebrew_ref_resolver as hrr  # noqa: E402
 from smlib.hebrew_norm import parse_hebrew_gematria  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
-from smlib.io import ensure_sefaria_indexes, open_sqlite  # noqa: E402
+from smlib.io import bump_sqlite_corpus_epoch, ensure_sefaria_indexes, open_sqlite  # noqa: E402
 from smlib.work_matcher import canonical_work_key as _smlib_canonical_work_key  # noqa: E402
 
 NER_MODEL_ID = "Sefaria/berel-linker-ner"
@@ -55,14 +55,14 @@ _ZOHAR_DAF_RE = re.compile(
     r'(?:דף\s+)?([\u05D0-\u05EA]{1,3}["״\'׳]?)\s*(?:ע["״]?([אב])|([.:]))'
 )
 _RAMBAM_CITE_RE = re.compile(
-    r'(?:רמב["״]ם|משנה\s+תורה)\s*(?:הלכות|הל["׳\'])\s+'
+    r'(?:רמב["״]ם|משנה\s+תורה)\s*(?:הלכות|הל[\'׳])\s+'
     r"([\u05D0-\u05EA\"״\'׳\s]{2,26}?)\s+"
-    r'(?:פרק\s+|פ["׳\']\s*)?([\u05D0-\u05EA]{1,2})(?:[\s,.:]+(?:הלכה\s+|ה["׳\']\s*)?([\u05D0-\u05EA]{1,2}))?'
+    r"(?:פרק\s+|פ[\'׳]\s*)?([\u05D0-\u05EA]{1,2})(?:[\s,.:]+(?:הלכה\s+|ה[\'׳]\s*)?([\u05D0-\u05EA]{1,2}))?"
 )
 _MISHNAH_CITE_RE = re.compile(
-    r'(?:משנה\s+|תנן\s+(?:ב|פ["׳\'])?)'
+    r"(?:משנה\s+|תנן\s+(?:ב|פ[\'׳])?)"
     r"([\u05D0-\u05EA\"״\'׳]{2,14})\s+"
-    r'(?:פרק\s+|פ["׳\']\s*)?([\u05D0-\u05EA]{1,2})[\s,.:]+(?:משנה\s+|מ["׳\']\s*)?([\u05D0-\u05EA]{1,2})'
+    r"(?:פרק\s+|פ[\'׳]\s*)?([\u05D0-\u05EA]{1,2})[\s,.:]+(?:משנה\s+|מ[\'׳]\s*)?([\u05D0-\u05EA]{1,2})"
 )
 _RASHI_CITE_RE = re.compile(r'(?:ברש["״]י|ורש["״]י|רש["״]י)\s+(?:על\s+|ד["״]ה\s+)?([^\.,;:\n()\[\]]{4,32})')
 
@@ -401,6 +401,7 @@ def build_all(con: sqlite3.Connection) -> dict[str, int]:
         "INSERT OR IGNORE INTO external_cocitations(anchor_ref, ext_ref, category) VALUES (?,?,?)",
         cocite_rows,
     )
+    bump_sqlite_corpus_epoch(con)
     con.commit()
     return {
         "meta_rows": len(meta_rows),
@@ -662,6 +663,8 @@ def run_ner_cocitation_mining(
             "INSERT OR REPLACE INTO ner_cocite_processed(source_table, ref_key, spans_found, spans_resolved) VALUES (?, ?, ?, ?)",
             ckpt_rows,
         )
+    if seg_edges or ext_edges or ckpt_rows:
+        bump_sqlite_corpus_epoch(con)
     con.commit()
     res_rate = (spans_resolved / spans_extracted) if spans_extracted else 0.0
     print(

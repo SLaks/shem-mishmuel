@@ -24,6 +24,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from smlib.blind import gate  # noqa: E402
 from smlib.io import (  # noqa: E402
+    bump_sqlite_corpus_epoch,
     drop_redundant_sefaria_indexes,
     ensure_sefaria_indexes,
     open_sqlite,
@@ -251,8 +252,9 @@ def run_self_test() -> int:
                     source_table TEXT NOT NULL,
                     ref_key TEXT NOT NULL,
                     chunk_idx INTEGER NOT NULL,
+                    text_sha256 TEXT NOT NULL DEFAULT '',
                     vec BLOB NOT NULL,
-                    PRIMARY KEY (model_name, source_table, ref_key, chunk_idx)
+                    PRIMARY KEY (model_name, source_table, ref_key, chunk_idx, text_sha256)
                 );
                 CREATE TABLE passage_embeddings (
                     source_table TEXT NOT NULL,
@@ -304,6 +306,7 @@ def run_self_test() -> int:
             )
             con.execute("INSERT INTO external_segments_meta VALUES ('Otzaria:AN#1', 'avnei_nezer', 'ויגש', 0)")
             con.execute("INSERT INTO external_segments_meta VALUES ('Otzaria:AN#2', 'avnei_nezer', '', 1)")
+            bump_sqlite_corpus_epoch(con)
             con.commit()
 
         pre = sqlite_health_report(db_path)

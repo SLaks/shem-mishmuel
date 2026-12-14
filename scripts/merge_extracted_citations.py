@@ -13,7 +13,6 @@ Preserves:
 from __future__ import annotations
 
 import argparse
-from contextlib import nullcontext
 import json
 import re
 import shutil
@@ -34,11 +33,11 @@ import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 from smlib.adaptive_learning import AdaptiveLearningStore, DEFAULT_LEARNING_PATH  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
-from smlib.blind import enforce_canary_gate, gate  # noqa: E402
+from smlib.blind import enforce_canary_gate, gate, load_typed_verdicts_map  # noqa: E402
 from smlib.catalog import classify_citation_usage  # noqa: E402
 from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
-from smlib.editorial_sync import CLAUSE_BREAK_STEMS  # noqa: E402
+from smlib.editorial_sync import CLAUSE_BREAK_STEMS, sync_shard_editorial  # noqa: E402
 from smlib.hebrew_norm import (  # noqa: E402
     canonical_prefix_free_stem,
     matches_with_proclitics,
@@ -46,7 +45,8 @@ from smlib.hebrew_norm import (  # noqa: E402
     strip_proclitic_prefix,
 )
 from smlib.hebrew_text import strip_diacritics  # noqa: E402
-from smlib.io import open_sqlite  # noqa: E402
+from smlib.io import open_readonly_or_empty_sqlite  # noqa: E402
+from smlib.schemas import BlindCitationVerdict, resolve_citation_mode_and_status  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -214,18 +214,8 @@ _QUOTE_CONT_RE = re.compile(r'^\s*(?:עפ"י|על\s+פי|ע"פ|ע"י|על\s+יד
 _INDIRECT_Q_FRAME_RE = re.compile(r"(?:ו?יש\s+(?:לפרש|לבאר)|להבין|לבאר)\s+(?:מה|מהו|למה|מאי|איך|מדוע)")
 
 
-def load_blind_verdicts(verdicts_dir: Path) -> dict[str, dict[str, Any]]:
-    verdicts: dict[str, dict[str, Any]] = {}
-    if not verdicts_dir.exists():
-        return verdicts
-    for vf in sorted(verdicts_dir.glob("verdicts_*.json")):
-        vdata = json.loads(vf.read_text(encoding="utf-8"))
-        rows = vdata if isinstance(vdata, list) else vdata.get("verdicts", [])
-        for r in rows:
-            bid = r.get("bid") or r.get("blind_id")
-            if bid:
-                verdicts[bid] = r
-    return verdicts
+def load_blind_verdicts(verdicts_dir: Path) -> dict[str, BlindCitationVerdict]:
+    return load_typed_verdicts_map(verdicts_dir, BlindCitationVerdict, pattern="verdicts_*.json")
 
 
 def _rt_overlaps(cs: int, ce: int, rt_spans: list[tuple[int, int]]) -> bool:
@@ -851,17 +841,15 @@ def main() -> int:
     )
 
     canary_bids = [bid for bid, m in sorted(internal_mapping.items()) if m["is_canary"]]
-    canary_false_accepts = [
-        bid
-        for bid in canary_bids
-        if (verdicts[bid].get("v") or verdicts[bid].get("verdict")) in ("accepted", "accepted_with_girsa_note")
-    ]
+    real_cnt = len(internal_mapping) - len(canary_bids)
+    canary_false_accepts = [bid for bid in canary_bids if verdicts[bid].is_canary_false_accept]
     canary_rate = len(canary_false_accepts) / max(1, len(canary_bids))
     print(f"Canary gate check: {len(canary_false_accepts)}/{len(canary_bids)} ({canary_rate:.2%}) false accepts.")
     enforce_canary_gate(
         len(canary_bids),
         len(canary_false_accepts),
         max_rate=0.03,
+        min_decoys=(1 if real_cnt > 0 else 0),
         stage="merge_extracted_citations",
     )
 
@@ -976,12 +964,13 @@ def main() -> int:
 
     # 3. Blind Mashgiach verdicts
     learning_outcomes: list[dict[str, Any]] = []
+    zone_outcomes = []
     for bid, meta in sorted(internal_mapping.items()):
         v = verdicts[bid]
-        verd = v.get("v") or v.get("verdict")
-        src_claim = (v.get("src_claim") or v.get("independent_source_claim_he") or "").strip()
-        tgt_claim = (v.get("tgt_claim") or v.get("independent_target_claim_he") or "").strip()
-        g_blind = (v.get("girsa_note_he") or "").strip()
+        verd = v.verdict
+        src_claim = v.src_claim_he
+        tgt_claim = v.tgt_claim_he
+        g_blind = v.girsa_note_he
 
         if meta["is_canary"]:
             new_audits.append(
@@ -1073,10 +1062,27 @@ def main() -> int:
                     "sefaria_ref": cit["sefaria_ref"],
                     "anchor_text": cit["exact_text"],
                     "verdict": "rejected",
-                    "reason": v.get("notes") or "blind_mashgiach_rejected",
+                    "reason": v.notes or "blind_mashgiach_rejected",
                 }
             )
+            zo = czm.make_zone_outcome(
+                cue_or_text=cit["exact_text"],
+                sefaria_ref=cit["sefaria_ref"],
+                accepted=False,
+                maamar_id=mid,
+            )
+            if zo is not None:
+                zone_outcomes.append(zo)
             continue
+
+        zo_acc = czm.make_zone_outcome(
+            cue_or_text=cit["exact_text"],
+            sefaria_ref=cit["sefaria_ref"],
+            accepted=True,
+            maamar_id=mid,
+        )
+        if zo_acc is not None:
+            zone_outcomes.append(zo_acc)
 
         doc = shard_docs[mid]
         seg_obj = next(s for s in doc["segments"] if s["seg_index"] == s_idx)
@@ -1087,7 +1093,7 @@ def main() -> int:
         diyuk_phrase = (cit.get("diyuk") or "").strip()
         diyuk_obj: dict[str, Any] = {
             "has_verbal_diyuk": bool(diyuk_phrase),
-            "diyuk_phrase_in_sefaria": bool(v.get("diyuk_phrase_in_sefaria", v.get("diyuk_in_sefaria", True))),
+            "diyuk_phrase_in_sefaria": bool(v.diyuk_phrase_in_sefaria),
         }
         if diyuk_phrase:
             diyuk_obj["diyuk_phrase_he"] = diyuk_phrase
@@ -1125,13 +1131,20 @@ def main() -> int:
             )
             continue
 
-        if eff_verd == "accepted_with_girsa_note" and girsa_note:
-            diyuk_obj["girsa_variant_note_he"] = girsa_note
-            ver_status = "verified_girsa_variant"
+        girsa_res = resolve_citation_mode_and_status(
+            citation_mode=cit["m"],
+            overlap=float(meta.get("ngram_overlap") or 0.0),
+            verdict=eff_verd,
+            girsa_note_he=girsa_note,
+            has_anchored_quote=bool(cit.get("exact_text")),
+        )
+        ver_status = girsa_res.verification_status
+        if girsa_res.girsa_variant_note_he:
+            diyuk_obj["girsa_variant_note_he"] = girsa_res.girsa_variant_note_he
+        if ver_status == "verified_girsa_variant":
             conf = 0.89
             stats["blind_girsa"] += 1
         else:
-            ver_status = "verified_exact" if cit["m"] == "direct_quote" else "verified_paraphrase"
             conf = 0.92
             stats["blind_acc"] += 1
 
@@ -1141,7 +1154,7 @@ def main() -> int:
             "seg_index": s_idx,
             "source_anchor": {"char_start": cit["cs"], "char_end": cit["ce"], "exact_text": cit["exact_text"]},
             "category": cit["category"],
-            "citation_mode": cit["m"],
+            "citation_mode": girsa_res.citation_mode,
             "usage_role": u_role,
             "display_ref_he": cit["display_ref_he"],
             "sefaria_ref": cit["sefaria_ref"],
@@ -1186,7 +1199,11 @@ def main() -> int:
         if sqlite_p.exists()
         else CitationCorpusContext()
     )
-    with open_sqlite(sqlite_p, readonly=True) if sqlite_p.exists() else nullcontext(None) as nk_con:
+    lic_resolver = slr.SourceLicenseResolver()
+    rnh_ctx_overrides = rnh.load_contextual_overrides()
+    with open_readonly_or_empty_sqlite(sqlite_p) as nk_con:
+        nk_cur = nk_con.cursor()
+        rnh_shingle_index = rnh.build_tanach_shingle_index(nk_cur)
         for mid, doc in sorted(shard_docs.items()):
             if mid in scoped_mids:
                 kept_vag = [c for c in doc.get("citations", []) if c["citation_id"].startswith("cit-vag-")]
@@ -1253,9 +1270,9 @@ def main() -> int:
                     )
                 )
                 doc["citations"] = final_maamar_cits
-                if nk_con is not None:
-                    rnh.apply_post_merge_overlay_to_doc(doc, nk_con.cursor())
-                slr.enrich_shard_licenses(doc)
+                rnh.apply_post_merge_overlay_to_doc(doc, nk_cur, rnh_ctx_overrides, shingle_index=rnh_shingle_index)
+                slr.enrich_shard_licenses(doc, lic_resolver)
+                sync_shard_editorial(doc, create_if_missing=True)
                 ch.annotate_shard_citations(doc)
                 score_maamar_citations(
                     doc,
@@ -1265,7 +1282,7 @@ def main() -> int:
                 )
                 changed_shard_writes.append((shard_paths[mid], doc))
             else:
-                lic_changed = slr.enrich_shard_licenses(doc)
+                lic_changed = slr.enrich_shard_licenses(doc, lic_resolver)
                 hl_changed = ch.annotate_shard_citations(doc) > 0
                 if lic_changed or hl_changed:
                     changed_shard_writes.append((shard_paths[mid], doc))
@@ -1302,6 +1319,7 @@ def main() -> int:
         shard_docs=shard_docs,
         changed_shard_writes=changed_shard_writes,
         audits_doc=audits_doc,
+        sqlite_path=sqlite_p,
         extra_meta_by_cid=extra_meta_by_cid,
         stage="merge_extracted_citations",
     )
@@ -1318,10 +1336,13 @@ def main() -> int:
     for vf in sorted(verdicts_dir.glob("verdicts_*.json")):
         shutil.copy2(vf, PERSIST_VERDICTS_DIR / f"{verdict_prefix}{vf.name}")
 
-    if learning_outcomes and run_dir.resolve().is_relative_to(ROOT.resolve()):
+    if (learning_outcomes or zone_outcomes) and run_dir.resolve().is_relative_to(ROOT.resolve()):
         try:
             l_store = AdaptiveLearningStore.load(DEFAULT_LEARNING_PATH)
-            l_store.record_core_citation_feedback(run_dir.name, learning_outcomes)
+            if learning_outcomes:
+                l_store.record_core_citation_feedback(run_dir.name, learning_outcomes)
+            if zone_outcomes:
+                l_store.record_zone_feedback(run_dir.name, zone_outcomes)
             l_store.save()
         except OSError:
             pass

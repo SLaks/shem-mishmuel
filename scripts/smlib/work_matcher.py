@@ -154,8 +154,14 @@ def _strip_quotes_lower(s: str | None) -> str:
 def _work_marker_hit(needle: str, haystack: str) -> bool:
     if not needle or not haystack:
         return False
-    if " " not in needle and len(needle) <= 4:
-        return bool(re.search(rf"(?<![\u05d0-\u05eaa-z0-9]){re.escape(needle)}(?![\u05d0-\u05eaa-z0-9])", haystack))
+    if " " not in needle and not needle.endswith((",", ":")):
+        if len(needle) <= 6:
+            return bool(
+                re.search(
+                    rf"(?<![\u05d0-\u05eaa-z0-9])(?:[ובכלהמש]|ha)?{re.escape(needle)}(?![\u05d0-\u05eaa-z0-9])",
+                    haystack,
+                )
+            )
     return needle in haystack
 
 

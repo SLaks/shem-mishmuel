@@ -223,13 +223,19 @@ class TestLinkerNERAndObligations(unittest.TestCase):
         self.assertEqual(spans2[0].label, "Cit")
         self.assertEqual(spans2[0].work_he, "פנים יפות")
 
-        seg = {"seg_index": 1, "source_raw": raw2, "rashei_tevos": [], "glosses_he": []}
-        obs = ol.extract_segment_obligations(
-            seg,
-            alias_lookup={},
-            non_source_aliases=set(),
-            ner_spans=[sp.to_dict() for sp in spans2],
-        )
+        from smlib.adaptive_learning import AdaptiveLearningStore
+        from smlib.io import open_readonly_or_empty_sqlite
+
+        with tempfile.TemporaryDirectory() as _td, open_readonly_or_empty_sqlite(":memory:") as _con:
+            seg = {"seg_index": 1, "source_raw": raw2, "rashei_tevos": [], "glosses_he": []}
+            obs = ol.extract_segment_obligations(
+                seg,
+                alias_lookup={},
+                store=AdaptiveLearningStore.load(Path(_td) / "lrn.json"),
+                sqlite_cur=_con.cursor(),
+                non_source_aliases=set(),
+                ner_spans=[sp.to_dict() for sp in spans2],
+            )
         ner_obs = [o for o in obs if o["channel"] == "linker_ner_cit"]
         self.assertEqual(len(ner_obs), 1)
         self.assertEqual(ner_obs[0]["tier"], "tier1")

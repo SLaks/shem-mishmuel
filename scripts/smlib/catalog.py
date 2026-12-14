@@ -14,7 +14,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .works_registry import get_works_registry
+from .works_registry import get_works_registry, is_boundary_prefix_match
 
 _REG = get_works_registry()
 
@@ -609,13 +609,11 @@ def _author_for_category(cat_l: str) -> str:
 
 def classify_stream(sefaria_ref: str, book_he: str = "", category: str = "") -> tuple[str, str, str, str, str]:
     """Classify a Sefaria reference into `(stream_id, stream_label_he, book_he, author_he, category)`."""
-    from .works_registry import get_works_registry
-
     reg = get_works_registry()
     reg_ent = reg.lookup_sefaria(sefaria_ref)
 
     for prefix, stream_id, bk_he, auth_he, cat in STREAM_PREFIX_RULES:
-        if sefaria_ref.startswith(prefix):
+        if is_boundary_prefix_match(sefaria_ref, prefix):
             final_stream = (
                 reg_ent.intellectual_stream
                 if (reg_ent and reg_ent.intellectual_stream in STREAM_LABELS_HE)

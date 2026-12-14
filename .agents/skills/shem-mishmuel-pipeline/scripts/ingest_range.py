@@ -193,12 +193,21 @@ def ingest_node(target: dict[str, Any], *, breaker: CircuitBreaker | None = None
     links_cache = RAW_DIR / f"shem_mishmuel_{sec_slug}_links.json"
     fetched_links = 0
     if not links_cache.exists():
-        l_data = http_get_json(f"{SEFARIA_API}/links/{enc_ref}?with_text=1")
+        l_res = smnet.http_get_json(
+            f"{SEFARIA_API}/links/{enc_ref}?with_text=1",
+            headers={"User-Agent": "ShemMiShmuelStudyEdition/1.0"},
+            timeout=30.0,
+            rate_limiter=RATE_LIMITER,
+        )
+        if not l_res.ok and l_res.transient:
+            raise RuntimeError(f"Transient Sefaria links error for {book_ref}: status={l_res.status} err={l_res.error}")
+        l_data = l_res.data
         if isinstance(l_data, dict) and l_data.get("error"):
             raise RuntimeError(f"Sefaria links error for {book_ref}: {l_data}")
         all_links = l_data if isinstance(l_data, list) else []
-        atomic_write_json(links_cache, all_links)
-        fetched_links = 1
+        if l_res.ok or l_res.status in (400, 404):
+            atomic_write_json(links_cache, all_links)
+            fetched_links = 1
     else:
         raw_l = json.loads(links_cache.read_text(encoding="utf-8"))
         all_links = raw_l if isinstance(raw_l, list) else [x for sub in raw_l.values() for x in sub]
@@ -288,7 +297,23 @@ def ingest_node(target: dict[str, Any], *, breaker: CircuitBreaker | None = None
             if breaker is not None and breaker.triggered:
                 return 0
             try:
-                all_lks = http_get_json(f"{SEFARIA_API}/links/{urllib.parse.quote(aref)}?with_text=1")
+                res = smnet.http_get_json(
+                    f"{SEFARIA_API}/links/{urllib.parse.quote(aref, safe='')}?with_text=1",
+                    headers={"User-Agent": "ShemMiShmuelStudyEdition/1.0"},
+                    timeout=30.0,
+                    rate_limiter=RATE_LIMITER,
+                )
+                if not res.ok:
+                    if res.transient:
+                        SKIPS.add("cocite_fetch_error", example=f"{aref}: transient status={res.status} {res.error}")
+                        if breaker is not None:
+                            breaker.record_error(
+                                "cocite_fetch_error", item_id=aref, detail=res.error or str(res.status)
+                            )
+                        return 0
+                    if res.status not in (400, 404):
+                        return 0
+                all_lks = res.data if res.ok else []
                 kept = []
                 for x in all_lks if isinstance(all_lks, list) else []:
                     if not isinstance(x, dict) or not x.get("he"):

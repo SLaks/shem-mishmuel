@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
+from smlib.adaptive_learning import AdaptiveLearningStore  # noqa: E402
 from smlib.collective_motifs import (  # noqa: E402
     classify_cue_family,
     classify_cue_multiplicity,
@@ -92,7 +93,8 @@ DANGLING_ENDS = {
     "וגו",
 }
 
-VAGUE_CUE_RE = compile_vague_cue_pattern()
+_LEARNING_STORE = AdaptiveLearningStore.load()
+VAGUE_CUE_RE = compile_vague_cue_pattern(_LEARNING_STORE)
 
 LEAD_BACKTRACK_RE = re.compile(
     r"(?:עפ[\"״]י|כמ[\"״]ש|עפי[\"״]מ|ובא\s+הפי[\"׳]|והדבר\s+ידוע|וכי?דוע|כמו\s+ש?כתב[וה]?|"
@@ -265,7 +267,8 @@ def main() -> int:
     ap.add_argument("--out", default=None, help="Explicit output JSON path override")
     args = ap.parse_args()
 
-    cue_rx = compile_vague_cue_pattern()
+    lrn_store = AdaptiveLearningStore.load()
+    cue_rx = compile_vague_cue_pattern(lrn_store)
     registry_doc = load_motif_registry()
 
     run_dir = Path(args.run_dir) if args.run_dir else None
@@ -395,7 +398,7 @@ def main() -> int:
                 items.append(item_obj)
 
     motif_groups = cluster_vague_items_into_motifs(items, registry_doc=registry_doc)
-    discovered_cues = discover_candidate_collective_cues(scanned_docs, min_count=2)
+    discovered_cues = discover_candidate_collective_cues(scanned_docs, store=lrn_store, min_count=2)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {

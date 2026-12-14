@@ -83,7 +83,7 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
                 },
             },
         ]
-        groups = cluster_vague_items_into_motifs(items)
+        groups = cluster_vague_items_into_motifs(items, registry_doc={})
         self.assertEqual(len(groups), 2)
         self.assertEqual(items[0]["motif_id"], items[1]["motif_id"])
         self.assertNotEqual(items[0]["motif_id"], items[2]["motif_id"])
@@ -139,7 +139,7 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
                 "source_anchor": {"exact_text": "ותמהו הספרים הא טומאה דחויה בציבור היא ולמה לא הדליקו בטומאה"},
             },
         ]
-        groups = cluster_vague_items_into_motifs(items)
+        groups = cluster_vague_items_into_motifs(items, registry_doc={})
         self.assertEqual(len(groups), 1)
         self.assertEqual(items[0]["motif_id"], items[1]["motif_id"])
         self.assertEqual(items[1]["motif_id"], items[2]["motif_id"])
@@ -386,9 +386,10 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             reg_p = Path(td) / "reg.json"
             idx_p = Path(td) / "collective_motifs.json"
+            lrn_store = AdaptiveLearningStore.load(Path(td) / "lrn.json")
             build_collective_motif_registry(sample_shards, existing_registry_path=reg_p, out_path=reg_p, write=True)
             cm_doc = build_collective_motifs_index(
-                sample_shards, sqlite_path=None, registry_path=reg_p, out_path=idx_p, write=True
+                sample_shards, store=lrn_store, sqlite_path=None, registry_path=reg_p, out_path=idx_p, write=True
             )
             verr = vd.ValidationErrorList()
             vd.validate_against_schema(cm_doc, schema_doc, schema_doc, "collective_motifs", verr)

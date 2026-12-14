@@ -8,7 +8,7 @@ A reader never observes a half-written file: either the old or the new content i
 
 from __future__ import annotations
 
-from collections.abc import Generator
+from collections.abc import Generator, Sequence
 from contextlib import contextmanager
 import hashlib
 import json
@@ -19,6 +19,7 @@ import time
 import re
 from pathlib import Path
 from typing import Any
+import uuid
 
 try:
     import orjson as _orjson
@@ -34,6 +35,10 @@ __all__ = [
     "safe_slug",
     "hashed_slug",
     "open_sqlite",
+    "open_readonly_or_empty_sqlite",
+    "fetch_existing_refs",
+    "fetch_segments_map_by_refs",
+    "search_segments_by_prefix",
     "sql_prefix_range",
     "ensure_sefaria_indexes",
     "drop_redundant_sefaria_indexes",
@@ -67,18 +72,20 @@ def hashed_slug(text: str, *, max_len: int = 80, empty_prefix: str = "") -> str:
 def file_lock(
     path: str | os.PathLike[str], *, timeout_s: float = 30.0, stale_after_s: float = 120.0
 ) -> Generator[None, None, None]:
-    """Cross-platform advisory lockfile using exclusive `O_CREAT | O_EXCL` creation."""
+    """Cross-platform advisory lockfile using exclusive `O_CREAT | O_EXCL` with unique ownership token."""
     target = Path(path)
     lock_p = target.parent / f".{target.name}.lock"
+    reap_p = target.parent / f".{target.name}.lock.reap"
     lock_p.parent.mkdir(parents=True, exist_ok=True)
     deadline = time.monotonic() + max(0.5, float(timeout_s))
+    owner_token = f"{os.getpid()}:{uuid.uuid4().hex}\n"
     acquired = False
     try:
         while True:
             try:
                 fd = os.open(str(lock_p), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
                 try:
-                    os.write(fd, f"{os.getpid()}\n".encode("ascii"))
+                    os.write(fd, owner_token.encode("ascii"))
                 finally:
                     os.close(fd)
                 acquired = True
@@ -87,8 +94,28 @@ def file_lock(
                 try:
                     age = time.time() - lock_p.stat().st_mtime
                     if age > stale_after_s:
-                        lock_p.unlink(missing_ok=True)
-                        continue
+                        # Serialize stale lock reaping so two waiters never unlink a freshly acquired lock
+                        reap_fd = -1
+                        reap_acquired = False
+                        try:
+                            reap_fd = os.open(str(reap_p), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                            os.close(reap_fd)
+                            reap_fd = -1
+                            reap_acquired = True
+                            if lock_p.exists() and (time.time() - lock_p.stat().st_mtime) > stale_after_s:
+                                lock_p.unlink(missing_ok=True)
+                            continue
+                        except FileExistsError:
+                            try:
+                                if (time.time() - reap_p.stat().st_mtime) > stale_after_s:
+                                    reap_p.unlink(missing_ok=True)
+                            except OSError:
+                                pass
+                        finally:
+                            if reap_fd >= 0:
+                                os.close(reap_fd)
+                            if reap_acquired:
+                                reap_p.unlink(missing_ok=True)
                 except OSError:
                     pass
                 if time.monotonic() >= deadline:
@@ -98,7 +125,8 @@ def file_lock(
     finally:
         if acquired:
             try:
-                lock_p.unlink(missing_ok=True)
+                if lock_p.is_file() and lock_p.read_text(encoding="ascii", errors="ignore") == owner_token:
+                    lock_p.unlink(missing_ok=True)
             except OSError:
                 pass
 
@@ -269,6 +297,72 @@ def open_sqlite(
             con.close()
 
 
+_EMPTY_SQLITE_DDL = """
+CREATE TABLE IF NOT EXISTS corpus_meta (key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS segments (
+    sefaria_ref TEXT PRIMARY KEY,
+    sefaria_url TEXT NOT NULL DEFAULT '',
+    book_he TEXT NOT NULL DEFAULT '',
+    author_he TEXT NOT NULL DEFAULT '',
+    category TEXT NOT NULL DEFAULT '',
+    intellectual_stream TEXT NOT NULL DEFAULT '',
+    stream_label_he TEXT NOT NULL DEFAULT '',
+    he_text TEXT NOT NULL DEFAULT '',
+    he_consonants TEXT NOT NULL DEFAULT '',
+    word_count INTEGER NOT NULL DEFAULT 0,
+    he_ref TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS seg_he_refs (
+    sefaria_ref TEXT PRIMARY KEY,
+    he_ref TEXT NOT NULL DEFAULT ''
+);
+CREATE VIRTUAL TABLE IF NOT EXISTS segments_fts USING fts5(
+    sefaria_ref UNINDEXED,
+    he_consonants,
+    shingles_4gram
+);
+CREATE TABLE IF NOT EXISTS cocitations (
+    anchor_ref TEXT NOT NULL,
+    target_ref TEXT NOT NULL,
+    category TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY (anchor_ref, target_ref)
+);
+CREATE TABLE IF NOT EXISTS external_cocitations (
+    anchor_ref TEXT NOT NULL,
+    ext_ref TEXT NOT NULL,
+    category TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY (anchor_ref, ext_ref)
+);
+CREATE TABLE IF NOT EXISTS external_segments (
+    ext_ref TEXT PRIMARY KEY,
+    provider TEXT NOT NULL DEFAULT '',
+    work_he TEXT NOT NULL DEFAULT '',
+    category TEXT NOT NULL DEFAULT '',
+    he_text TEXT NOT NULL DEFAULT '',
+    word_count INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS external_segments_meta (
+    ext_ref TEXT PRIMARY KEY,
+    canonical_work_key TEXT NOT NULL DEFAULT '',
+    siman_header_he TEXT NOT NULL DEFAULT '',
+    is_duplicate INTEGER NOT NULL DEFAULT 0
+);
+"""
+
+
+@contextmanager
+def open_readonly_or_empty_sqlite(path: str | os.PathLike[str]) -> Generator[sqlite3.Connection, None, None]:
+    """Open an existing SQLite DB read-only, or an in-memory empty-schema DB when `path` is absent."""
+    p = Path(path)
+    if p.is_file():
+        with open_sqlite(p, readonly=True) as con:
+            yield con
+        return
+    with open_sqlite(":memory:", readonly=False, wal=False, synchronous=None) as con:
+        con.executescript(_EMPTY_SQLITE_DDL)
+        yield con
+
+
 def sql_prefix_range(prefix: str) -> tuple[str, str]:
     """Return `(lo, hi)` bounds for binary-collation B-tree prefix range seeks (`col >= ? AND col < ?`)."""
     if not prefix:
@@ -279,6 +373,125 @@ def sql_prefix_range(prefix: str) -> tuple[str, str]:
         if code < 0x10FFFF:
             return prefix, "".join(chars[:i]) + chr(code + 1)
     raise ValueError(f"Cannot compute exclusive upper bound for prefix {prefix!r}")
+
+
+def search_segments_by_prefix(
+    sqlite_cur: sqlite3.Cursor,
+    prefix: str,
+    query_terms: Sequence[str] = (),
+    *,
+    limit: int = 2000,
+) -> list[tuple[str, str, str, str, str]]:
+    """Query `segments` under `prefix` preferring FTS5 keyword recall + B-tree range scan, falling back to full range."""
+    pref_clean = str(prefix or "").rstrip("%")
+    if not pref_clean:
+        return []
+    lo, hi = sql_prefix_range(pref_clean)
+    cols = {r[1] for r in sqlite_cur.execute("PRAGMA table_info(segments)").fetchall()}
+    has_seg_he_refs = bool(
+        sqlite_cur.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='seg_he_refs'").fetchone()
+    )
+    has_fts = bool(
+        sqlite_cur.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='segments_fts'").fetchone()
+    )
+    cat_expr = "s.category" if "category" in cols else "''"
+    url_expr = "s.sefaria_url" if "sefaria_url" in cols else "''"
+    wc_filter = "AND s.word_count <= 2500" if "word_count" in cols else ""
+    if has_seg_he_refs and "he_ref" in cols:
+        href_expr = (
+            "COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref = s.sefaria_ref), '')"
+        )
+    elif "he_ref" in cols:
+        href_expr = "COALESCE(s.he_ref, '')"
+    elif has_seg_he_refs:
+        href_expr = "COALESCE((SELECT he_ref FROM seg_he_refs WHERE sefaria_ref = s.sefaria_ref), '')"
+    else:
+        href_expr = "''"
+
+    clean_terms = [re.sub(r'["*()\'\u0591-\u05C7]', "", str(t or "")).strip() for t in query_terms]
+    fts_tokens = [t for t in dict.fromkeys(clean_terms) if len(t) >= 2][:6]
+
+    rows: list[tuple[str, str, str, str, str]] = []
+    if has_fts and fts_tokens:
+        fts_query = " OR ".join(f'"{t}"' for t in fts_tokens)
+        try:
+            rows = sqlite_cur.execute(
+                f"""
+                SELECT s.sefaria_ref, {url_expr}, {cat_expr}, s.he_text, {href_expr}
+                FROM segments_fts f
+                JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                WHERE f.he_consonants MATCH ?
+                  AND s.sefaria_ref >= ? AND s.sefaria_ref < ?
+                  {wc_filter}
+                LIMIT ?
+                """,
+                (fts_query, lo, hi, min(500, limit)),
+            ).fetchall()
+        except sqlite3.Error:
+            rows = []
+
+    if rows:
+        return rows
+
+    return sqlite_cur.execute(
+        f"""
+        SELECT s.sefaria_ref, {url_expr}, {cat_expr}, s.he_text, {href_expr}
+        FROM segments s
+        WHERE s.sefaria_ref >= ? AND s.sefaria_ref < ? {wc_filter}
+        LIMIT ?
+        """,
+        (lo, hi, limit),
+    ).fetchall()
+
+
+def fetch_existing_refs(
+    sqlite_cur: sqlite3.Connection | sqlite3.Cursor,
+    table: str,
+    key_col: str,
+    refs: Sequence[str] | set[str],
+    *,
+    chunk_size: int = 400,
+) -> set[str]:
+    """Return subset of `refs` that exist in `table(key_col)` using chunked `IN (...)` queries."""
+    uniq = sorted({str(r) for r in refs if r})
+    if not uniq:
+        return set()
+    found: set[str] = set()
+    for off in range(0, len(uniq), chunk_size):
+        batch = uniq[off : off + chunk_size]
+        ph = ",".join("?" for _ in batch)
+        for row in sqlite_cur.execute(f"SELECT {key_col} FROM {table} WHERE {key_col} IN ({ph})", tuple(batch)):
+            if row and row[0]:
+                found.add(str(row[0]))
+    return found
+
+
+def fetch_segments_map_by_refs(
+    sqlite_cur: sqlite3.Connection | sqlite3.Cursor,
+    refs: Sequence[str] | set[str],
+    *,
+    chunk_size: int = 400,
+) -> dict[str, tuple[str, str, str, str, str]]:
+    """Fetch `{sefaria_ref: (sefaria_ref, sefaria_url, category, he_text, he_ref)}` only for `refs`."""
+    uniq = sorted({str(r) for r in refs if r})
+    if not uniq:
+        return {}
+    out: dict[str, tuple[str, str, str, str, str]] = {}
+    for off in range(0, len(uniq), chunk_size):
+        batch = uniq[off : off + chunk_size]
+        ph = ",".join("?" for _ in batch)
+        for row in sqlite_cur.execute(
+            f"SELECT sefaria_ref, sefaria_url, category, he_text, he_ref FROM segments WHERE sefaria_ref IN ({ph})",
+            tuple(batch),
+        ):
+            out[str(row[0])] = (
+                str(row[0]),
+                str(row[1] or ""),
+                str(row[2] or ""),
+                str(row[3] or ""),
+                str(row[4] or ""),
+            )
+    return out
 
 
 _SEFARIA_INDEX_SPECS: tuple[tuple[str, str, tuple[str, ...], str], ...] = (

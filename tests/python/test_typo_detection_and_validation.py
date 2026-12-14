@@ -601,14 +601,18 @@ class TestDetectTyposPipeline(unittest.TestCase):
                 "source_anchor": {"char_start": 0, "char_end": 18},
             }
         ]
-        anomalies = dt.find_citation_anchor_anomalies(
-            seg,
-            citations,
-            tok_spans,
-            [0.0] * len(tok_spans),
-            {},
-            {},
-        )
+        from smlib.io import open_readonly_or_empty_sqlite
+
+        with open_readonly_or_empty_sqlite(":memory:") as _con:
+            anomalies = dt.find_citation_anchor_anomalies(
+                seg,
+                citations,
+                tok_spans,
+                [0.0] * len(tok_spans),
+                {},
+                {},
+                sqlite_cur=_con.cursor(),
+            )
         self.assertTrue(
             any(
                 a["original_he"] == "עירוכין" and a["neighbor"] == "עירובין" and a["reason"] == "biblio_ref_mismatch"

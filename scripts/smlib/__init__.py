@@ -1,4 +1,4 @@
-"""Shared, stdlib-only primitives for the Shem MiShmuel pipeline scripts.
+"""Shared, stdlib-first primitives (plus Pydantic v2 schemas) for Shem MiShmuel pipeline scripts.
 
 Modules:
 - `smlib.adaptive_learning` Post-Canary self-healing adaptive learning store (`pipeline_learning.json`).
@@ -19,6 +19,7 @@ Modules:
 - `smlib.net`               Resilient HTTP client (pooled `httpx` / `urllib`, backoff, jitter, Retry-After, per-host limiter).
 - `smlib.obligation_ledger` Two-tier Reference Obligation Ledger, locator resolution & ratchet checks.
 - `smlib.red_flags`         Stop-the-Line red-flag clustering, circuit breakers, and pause reporting.
+- `smlib.schemas`           Pydantic v2 typed contracts for blind verdicts, author decisions, zones, and girsa resolution.
 - `smlib.sefaria_client`    Sefaria v1 texts client with cache envelopes and title-mismatch guard.
 - `smlib.catalog`           Canonical 68-node catalog, stream/book metadata, sort keys, and enums.
 - `smlib.batching`          UTF-8 byte-capped batch packing, tail-merging, and run-seed derivation.
@@ -53,6 +54,7 @@ __all__ = [
     "net",
     "obligation_ledger",
     "red_flags",
+    "schemas",
     "sefaria_client",
     "topic_matcher",
     "watchdog",

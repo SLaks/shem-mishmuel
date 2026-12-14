@@ -62,12 +62,15 @@ class TestSpanClosureMemoryAndStatusLattice(unittest.TestCase):
                 }
             ],
         }
-        mem = build_corpus_quote_memory(
-            shard_docs={"vayeshev-5671-01": donor_doc, "vayeshev-5672-01": donor_doc},
-            sqlite_path=None,
-            learning_path=None,
-            write=False,
-        )
+        from smlib.io import open_readonly_or_empty_sqlite
+
+        with open_readonly_or_empty_sqlite(":memory:") as _qm_con:
+            mem = build_corpus_quote_memory(
+                shard_docs={"vayeshev-5671-01": donor_doc, "vayeshev-5672-01": donor_doc},
+                sqlite_cur=_qm_con.cursor(),
+                learning_path=None,
+                write=False,
+            )
         hits = find_memory_quote_matches("שהצדיקים יושבין ועטרותיהם בראשיהם ונהנים מזיו השכינה", mem)
         self.assertEqual(len(hits), 1)
         self.assertEqual(hits[0][2], "Berakhot 17a:12")
@@ -121,7 +124,7 @@ class TestSpanClosureMemoryAndStatusLattice(unittest.TestCase):
                 "accuracy_scores": {"action_flags": ["EXPLICIT_WORK_MISMATCH"]},
             },
         }
-        self.assertTrue(check_status_lattice(cit))
+        self.assertTrue(check_status_lattice(cit, {}))
         audits = {"aud-cit-x": {"verdict": "accepted", "blind_reverified_after_flags": True}}
         self.assertEqual(check_status_lattice(cit, audits), [])
 
@@ -190,25 +193,34 @@ class TestObligationLedgerAndActions(unittest.TestCase):
             "citations": [],
             "self_refs": [],
         }
-        res = audit_maamar_obligations(doc, alias_lookup=aliases, non_source_aliases=set())
-        auths = {o["authority_id"] for o in res["tier1_undischarged"]}
-        self.assertIn("tikkunei_zohar", auths)
-        self.assertIn("yaarot_devash", auths)
-        self.assertIn("chagigah", auths)
+        from smlib.io import open_readonly_or_empty_sqlite
 
-        # Once Chagigah 5b:11 discharges mention #1, mention #2 (tier2 repeat) discharges by anaphora
-        doc["citations"].append(
-            {
-                "citation_id": "cit-chag",
-                "seg_index": 3,
-                "category": "bavli",
-                "sefaria_ref": "Chagigah 5b:11",
-                "source_anchor": {"char_start": 0, "char_end": 18, "exact_text": "בתי גואי ובתי בראי"},
-            }
-        )
-        res2 = audit_maamar_obligations(doc, alias_lookup=aliases, non_source_aliases=set())
-        chag_obs = [o for o in res2["obligations"] if o["channel"] == "gloss_source_ref"]
-        self.assertEqual(chag_obs[0]["status"], "discharged_by_citation")
+        with tempfile.TemporaryDirectory() as _td, open_readonly_or_empty_sqlite(":memory:") as _ob_con:
+            _store = AdaptiveLearningStore.load(Path(_td) / "lrn.json")
+            _ob_cur = _ob_con.cursor()
+            res = audit_maamar_obligations(
+                doc, store=_store, sqlite_cur=_ob_cur, alias_lookup=aliases, non_source_aliases=set()
+            )
+            auths = {o["authority_id"] for o in res["tier1_undischarged"]}
+            self.assertIn("tikkunei_zohar", auths)
+            self.assertIn("yaarot_devash", auths)
+            self.assertIn("chagigah", auths)
+
+            # Once Chagigah 5b:11 discharges mention #1, mention #2 (tier2 repeat) discharges by anaphora
+            doc["citations"].append(
+                {
+                    "citation_id": "cit-chag",
+                    "seg_index": 3,
+                    "category": "bavli",
+                    "sefaria_ref": "Chagigah 5b:11",
+                    "source_anchor": {"char_start": 0, "char_end": 18, "exact_text": "בתי גואי ובתי בראי"},
+                }
+            )
+            res2 = audit_maamar_obligations(
+                doc, store=_store, sqlite_cur=_ob_cur, alias_lookup=aliases, non_source_aliases=set()
+            )
+            chag_obs = [o for o in res2["obligations"] if o["channel"] == "gloss_source_ref"]
+            self.assertEqual(chag_obs[0]["status"], "discharged_by_citation")
 
     def test_locator_resolution_d2_blind_first_and_ratchet(self) -> None:
         con = sqlite3.connect(":memory:")
@@ -290,20 +302,39 @@ class TestObligationLedgerAndActions(unittest.TestCase):
                 "segments": [{"seg_index": 3, "source_raw": raw}],
                 "citations": [cit],
             }
-            res = execute_citation_action(
-                doc, cit, flag="TRUNCATED_QUOTE_EDGE", store=store, journal_path=journal_p, run_id="r1"
-            )
-            self.assertEqual(res["status"], "applied_span_closure")
-            self.assertEqual(cit["source_anchor"]["exact_text"], raw)
-            self.assertTrue(rollback_citation_action(journal_p, res["action_id"], doc))
-            self.assertEqual(doc["citations"][0]["source_anchor"]["exact_text"], "שהצדיקים יושבין ועטרותיהם")
+            from smlib.io import open_readonly_or_empty_sqlite
 
-            # Handler precision auto-degradation -> Tier B when failures exceed threshold
-            for idx in range(5):
-                store.record_handler_outcome("span_closure_trim_bridge", accepted=False, source_id=f"m{idx}")
-            self.assertTrue(store.should_degrade_handler("span_closure_trim_bridge"))
-            res_deg = execute_citation_action(doc, doc["citations"][0], flag="TRUNCATED_QUOTE_EDGE", store=store)
-            self.assertEqual(res_deg["status"], "escalated_tier_b")
+            with open_readonly_or_empty_sqlite(":memory:") as _act_con:
+                _act_cur = _act_con.cursor()
+                _act_ctx = CitationCorpusContext()
+                res = execute_citation_action(
+                    doc,
+                    cit,
+                    flag="TRUNCATED_QUOTE_EDGE",
+                    ctx=_act_ctx,
+                    sqlite_cur=_act_cur,
+                    store=store,
+                    journal_path=journal_p,
+                    run_id="r1",
+                )
+                self.assertEqual(res["status"], "applied_span_closure")
+                self.assertEqual(cit["source_anchor"]["exact_text"], raw)
+                self.assertTrue(rollback_citation_action(journal_p, res["action_id"], doc))
+                self.assertEqual(doc["citations"][0]["source_anchor"]["exact_text"], "שהצדיקים יושבין ועטרותיהם")
+
+                # Handler precision auto-degradation -> Tier B when failures exceed threshold
+                for idx in range(5):
+                    store.record_handler_outcome("span_closure_trim_bridge", accepted=False, source_id=f"m{idx}")
+                self.assertTrue(store.should_degrade_handler("span_closure_trim_bridge"))
+                res_deg = execute_citation_action(
+                    doc,
+                    doc["citations"][0],
+                    flag="TRUNCATED_QUOTE_EDGE",
+                    ctx=_act_ctx,
+                    sqlite_cur=_act_cur,
+                    store=store,
+                )
+                self.assertEqual(res_deg["status"], "escalated_tier_b")
 
             # Blind packet hides flag and current ref
             pkt = build_blind_action_packet(
@@ -483,16 +514,17 @@ class TestObligationLedgerAndActions(unittest.TestCase):
     def test_citation_actions_tier_r_witness_upgrade_updates_category_display_and_status(self) -> None:
         con = sqlite3.connect(":memory:")
         con.execute(
-            "CREATE TABLE segments (sefaria_ref TEXT PRIMARY KEY, sefaria_url TEXT, category TEXT, word_count INTEGER, he_text TEXT, he_ref TEXT)"
+            "CREATE TABLE segments (sefaria_ref TEXT PRIMARY KEY, sefaria_url TEXT, category TEXT, word_count INTEGER, he_text TEXT, he_consonants TEXT NOT NULL DEFAULT '', he_ref TEXT)"
         )
         con.execute("CREATE TABLE seg_he_refs (sefaria_ref TEXT PRIMARY KEY, he_ref TEXT)")
         con.execute(
-            "INSERT INTO segments VALUES (?, ?, ?, ?, ?, ?)",
+            "INSERT INTO segments (sefaria_ref, sefaria_url, category, word_count, he_text, he_consonants, he_ref) VALUES (?, ?, ?, ?, ?, ?, ?)",
             (
                 "Zohar, Vayeishev 182b:1",
                 "https://www.sefaria.org/Zohar.1.182b.1",
                 "zohar_kabbalah",
                 20,
+                "רבי שמעון פתח ואמר אור תורה שבת",
                 "רבי שמעון פתח ואמר אור תורה שבת",
                 "זוהר וישב קפ״ב ע״ב",
             ),
@@ -520,15 +552,23 @@ class TestObligationLedgerAndActions(unittest.TestCase):
             "segments": [{"seg_index": 1, "source_raw": raw}],
             "citations": [cit],
         }
-        res = execute_citation_action(
-            doc, cit, flag="EXPLICIT_WORK_MISMATCH", sqlite_cur=con.cursor(), run_id="r_tier_r"
-        )
+        with tempfile.TemporaryDirectory() as _td:
+            _lrn = AdaptiveLearningStore.load(Path(_td) / "lrn.json")
+            res = execute_citation_action(
+                doc,
+                cit,
+                flag="EXPLICIT_WORK_MISMATCH",
+                ctx=CitationCorpusContext(),
+                sqlite_cur=con.cursor(),
+                store=_lrn,
+                run_id="r_tier_r",
+            )
         con.close()
         self.assertEqual(res["status"], "applied_witness_upgrade")
         self.assertEqual(cit["sefaria_ref"], "Zohar, Vayeishev 182b:1")
         self.assertEqual(cit["category"], "zohar_kabbalah")
         self.assertTrue(cit.get("display_ref_he"))
-        self.assertEqual(check_status_lattice(cit), [])
+        self.assertEqual(check_status_lattice(cit, {}), [])
 
     def test_directional_truncated_quote_edge_ignores_later_matching_parent_word(self) -> None:
         raw = 'ואני הראש תבואתה לראש יוסף ע"כ'
@@ -566,10 +606,13 @@ class TestObligationLedgerAndActions(unittest.TestCase):
             "segments": [{"seg_index": 3, "source_raw": raw}],
             "citations": [cit],
         }
-        sc = score_citation(cit, raw, doc, ctx)
+        from smlib.io import open_readonly_or_empty_sqlite
+
+        with open_readonly_or_empty_sqlite(":memory:") as _sc_con:
+            sc = score_citation(cit, raw, doc, ctx, sqlite_conn=_sc_con)
         ver["accuracy_scores"] = sc
         self.assertNotIn("TRUNCATED_QUOTE_EDGE", sc["action_flags"])
-        self.assertEqual(check_status_lattice(cit), [])
+        self.assertEqual(check_status_lattice(cit, {}), [])
 
     def test_berakhot_sheha_proclitic_opening_has_no_false_truncated_edge(self) -> None:
         raw = 'ומעין עוה"ב שהצדיקים יושבין ועטרותיהם בראשיהם ונהנים מזיו השכינה, וממה שאמרו'
@@ -610,10 +653,13 @@ class TestObligationLedgerAndActions(unittest.TestCase):
             "segments": [{"seg_index": 3, "source_raw": raw}],
             "citations": [cit],
         }
-        sc = score_citation(cit, raw, doc, ctx)
+        from smlib.io import open_readonly_or_empty_sqlite
+
+        with open_readonly_or_empty_sqlite(":memory:") as _sc_con:
+            sc = score_citation(cit, raw, doc, ctx, sqlite_conn=_sc_con)
         ver["accuracy_scores"] = sc
         self.assertNotIn("TRUNCATED_QUOTE_EDGE", sc["action_flags"])
-        self.assertEqual(check_status_lattice(cit), [])
+        self.assertEqual(check_status_lattice(cit, {}), [])
 
 
 if __name__ == "__main__":

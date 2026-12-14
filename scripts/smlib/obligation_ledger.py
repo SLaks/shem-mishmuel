@@ -23,6 +23,7 @@ if _SCRIPTS_ROOT not in sys.path:
     sys.path.insert(0, _SCRIPTS_ROOT)
 
 from .adaptive_learning import AdaptiveLearningStore  # noqa: E402
+from .io import search_segments_by_prefix  # noqa: E402
 from .hebrew_norm import (  # noqa: E402
     STOPWORDS_HE,
     expand_search_abbreviations,
@@ -202,9 +203,9 @@ def extract_segment_obligations(
     seg: dict[str, Any],
     *,
     alias_lookup: dict[str, dict[str, Any]],
+    store: AdaptiveLearningStore,
+    sqlite_cur: sqlite3.Cursor,
     non_source_aliases: set[str] | None = None,
-    store: AdaptiveLearningStore | None = None,
-    sqlite_cur: sqlite3.Cursor | None = None,
     ner_spans: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Harvest Tier 1 and Tier 2 reference obligations from one segment."""
@@ -213,8 +214,8 @@ def extract_segment_obligations(
         return []
     si = int(seg.get("seg_index") or 0)
     non_src = non_source_aliases or set()
-    non_citational = store.get_active_set("authority_cue", "non_citational_cues") if store else set()
-    idiom_df_cutoff = store.get_obligation_threshold("register_idiom_min_df", 15.0) if store else 15.0
+    non_citational = store.get_active_set("authority_cue", "non_citational_cues")
+    idiom_df_cutoff = store.get_obligation_threshold("register_idiom_min_df", 15.0)
 
     obligations: list[dict[str, Any]] = []
     seen_spans: set[tuple[int, int, str]] = set()
@@ -550,10 +551,10 @@ def _is_obligation_covered(
 def audit_maamar_obligations(
     doc: dict[str, Any],
     *,
+    store: AdaptiveLearningStore,
+    sqlite_cur: sqlite3.Cursor,
     alias_lookup: dict[str, dict[str, Any]] | None = None,
     non_source_aliases: set[str] | None = None,
-    store: AdaptiveLearningStore | None = None,
-    sqlite_cur: sqlite3.Cursor | None = None,
     unresolved_ids: set[str] | None = None,
     ner_spans_by_seg: dict[int, list[dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
@@ -570,7 +571,7 @@ def audit_maamar_obligations(
     for sr in doc.get("self_refs") or []:
         srefs_by_seg[int(sr.get("seg_index") or 0)].append(sr)
 
-    waived = store.get_active_set("obligation_ledger", "waived_obligations") if store else set()
+    waived = store.get_active_set("obligation_ledger", "waived_obligations")
     unres_cids = unresolved_ids or set()
 
     discharged_auths: set[str] = set()
@@ -655,21 +656,8 @@ def resolve_locator_obligation(
 
     candidates: list[dict[str, Any]] = []
     for pref in prefixes:
-        like_pat = pref if "%" in pref else f"{pref}%"
-        try:
-            rows = sqlite_cur.execute(
-                """
-                SELECT s.sefaria_ref, s.sefaria_url, s.he_text,
-                       COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref))
-                FROM segments s
-                WHERE s.sefaria_ref LIKE ? AND s.word_count <= 2500
-                LIMIT 250
-                """,
-                (like_pat,),
-            ).fetchall()
-        except sqlite3.Error:
-            rows = []
-        for sref, surl, he_txt, he_ref in rows:
+        rows = search_segments_by_prefix(sqlite_cur, pref, unique_terms)
+        for sref, surl, _cat, he_txt, he_ref in rows:
             if not he_txt:
                 continue
             t_skels = {
@@ -688,8 +676,10 @@ def resolve_locator_obligation(
                 }
             )
 
-    candidates.sort(key=lambda c: (-c["stem_overlap"], c["sefaria_ref"]))
-    top = candidates[:limit]
+    strong = [c for c in candidates if c["stem_overlap"] >= 0.35]
+    pool = strong if strong else (candidates if low_overlap_locator_policy in ("blind_first", "explicit_locus") else [])
+    pool.sort(key=lambda c: (-c["stem_overlap"], c["sefaria_ref"]))
+    top = pool[:limit]
     if not top:
         return {"resolution": "unresolved", "candidates": []}
     best = top[0]
@@ -703,9 +693,9 @@ def resolve_locator_obligation(
 def verify_obligations_discharged(
     docs: list[dict[str, Any]],
     *,
+    store: AdaptiveLearningStore,
+    sqlite_cur: sqlite3.Cursor,
     registry_path: Path | None = None,
-    store: AdaptiveLearningStore | None = None,
-    sqlite_cur: sqlite3.Cursor | None = None,
 ) -> dict[str, Any]:
     """Evaluate Tier 1 and Tier 2 obligation discharge across a list of maamar shards."""
     alias_lookup, non_src = load_authority_index(registry_path)

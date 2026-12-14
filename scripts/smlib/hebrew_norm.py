@@ -259,14 +259,14 @@ STOPWORDS_HE: frozenset[str] = _compiled_maps()["stopwords"]
 STOPWORDS_SKEL: frozenset[str] = frozenset(_INTERNAL_VAV_YOD_RE.sub("", w) if len(w) >= 3 else w for w in STOPWORDS_HE)
 
 
-_DIVINE_STANDALONE_RE = re.compile(r"(?<![\u05D0-\u05EA])ה['׳](?![\u05D0-\u05EA\"'])")
+_DIVINE_STANDALONE_RE = re.compile(r"(?<![\u05D0-\u05EA\"'])((?:ו[בכלמש]?|[בכלמש])?)ה['׳](?![\u05D0-\u05EA\"'])")
 
 
 def expand_divine_name(text: str | None, *, include_elokim: bool = True) -> str:
-    """Replace standalone Divine-Name abbreviations (`ה'`, `ה׳`) without corrupting geresh-elided words."""
+    """Replace standalone & proclitic Divine-Name abbreviations (`ה'`, `בה'`, `וה'`, ...) cleanly."""
     if not text:
         return ""
-    s = _DIVINE_STANDALONE_RE.sub("יהוה", text)
+    s = _DIVINE_STANDALONE_RE.sub(r"\1יהוה", text)
     if include_elokim:
         s = s.replace("אלקים", "אלהים").replace("אלוקים", "אלהים")
     return s
@@ -346,6 +346,7 @@ def norm_search_text(
         s = expand_search_abbreviations(s)
     s = norm_quotes(norm_search_consonants(s))
     if normalize_divine:
+        s = expand_divine_name(s, include_elokim=False)
         cm = _compiled_maps()
         d_re = cm["div_re"]
         d_mp = cm["div_map"]
@@ -438,15 +439,24 @@ def _norm_token_for_prefix(token: str) -> str:
     return norm_quotes(strip_diacritics(token or "")).strip()
 
 
-def canonical_prefix_free_stem(token: str, *, min_core_len: int = 2) -> str:
+def canonical_prefix_free_stem(
+    token: str,
+    *,
+    min_core_len: int = 2,
+    known_roots: Collection[str] = (),
+) -> str:
     """Strip the longest valid 1-3 letter proclitic prefix preserving internal quotes/geresh.
 
     If `token` is multi-word (e.g. `"גור אריה"`, `"בגור אריה"`), strips proclitics on the
-    first word while keeping the trailing words intact.
+    first word while keeping the trailing words intact. When `known_roots` is provided,
+    protects exact known root stems so root-initial letters are never stripped.
     """
     norm = _norm_token_for_prefix(token)
     if not norm:
         return ""
+    roots_norm = {_norm_token_for_prefix(r) for r in known_roots if r} if known_roots else set()
+    if roots_norm and norm in roots_norm:
+        return norm
     parts = norm.split()
     first = parts[0]
     best = first
@@ -458,6 +468,9 @@ def canonical_prefix_free_stem(token: str, *, min_core_len: int = 2) -> str:
         if not rest or rest[0] in ('"', "'"):
             continue
         if is_valid_proclitic_prefix(pref) and _hebrew_letter_count(rest) >= min_core_len:
+            cand = rest if len(parts) == 1 else " ".join([rest] + parts[1:])
+            if roots_norm and cand not in roots_norm and first in roots_norm:
+                continue
             best = rest
             break
     if len(parts) == 1:

@@ -1441,12 +1441,11 @@ def extract_rashei_tevos(
     raw: str,
     maamar_id: str | None = None,
     seg_index: int | None = None,
-    contextual_overrides: dict[str, str] | None = None,
+    *,
+    contextual_overrides: dict[str, str],
     poly_ranker: Callable[[str, str, int, int, list[str]], str | None] | None = None,
 ) -> list[dict[str, Any]]:
     """Extract sorted, non-overlapping Rashei Tevos + genuine Geresh expansions with exact character offsets."""
-    if contextual_overrides is None:
-        contextual_overrides = load_contextual_overrides()
 
     candidates: list[tuple[int, int, str, str]] = []
 

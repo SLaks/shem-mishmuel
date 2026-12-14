@@ -30,7 +30,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import hebrew_ref_resolver as hrr  # noqa: E402
 from smlib.io import bump_sqlite_corpus_epoch, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+from smlib.works_registry import get_works_registry, is_boundary_prefix_match  # noqa: E402
 
 __all__ = [
     "TIER_TANAKH",
@@ -41,6 +41,7 @@ __all__ = [
     "TIER_LATE_ACHARONIM",
     "TIER_MODERN_OR_SELF",
     "PRIMARY_CLASSICAL_MAX_TIER",
+    "clear_chronology_cache",
     "classify_witness_chronology",
     "is_primary_classical_witness",
     "is_chronologically_eligible_upgrade",
@@ -89,6 +90,13 @@ def _tier_for_year(year: int) -> int:
     return TIER_MODERN_OR_SELF
 
 
+def clear_chronology_cache() -> None:
+    """Clear LRU cache and refresh derived prefix overrides from `WorksRegistry`."""
+    global _PREFIX_TIER_OVERRIDES
+    classify_witness_chronology.cache_clear()
+    _PREFIX_TIER_OVERRIDES = tuple(get_works_registry().get_chronology_prefix_overrides())
+
+
 @lru_cache(maxsize=8192)
 def classify_witness_chronology(sefaria_ref: str, sql_category: str = "") -> tuple[int, int | None]:
     """Return `(chronology_tier, approx_era_year)` for a Sefaria ref and optional SQL category.
@@ -105,9 +113,9 @@ def classify_witness_chronology(sefaria_ref: str, sql_category: str = "") -> tup
     if sref.startswith("Shem MiShmuel") or low_sql == "shem_mishmuel":
         return TIER_MODERN_OR_SELF, 1926
 
-    # 1. Exact ref-prefix table (overrides mislabeled SQLite buckets and preserves exact death years)
+    # 1. Exact boundary-checked ref-prefix table (overrides mislabeled SQLite buckets and preserves exact death years)
     for pref, tier, yr in _PREFIX_TIER_OVERRIDES:
-        if sref.startswith(pref):
+        if is_boundary_prefix_match(sref, pref):
             return tier, yr
 
     if sref and hrr.is_non_classical_ref(sref):

@@ -219,7 +219,7 @@ class TestRasheiTevosResolver(unittest.TestCase):
 
     def test_miketz_acronyms_resolve_deterministically_and_polysemously(self) -> None:
         raw = 'ועי\' ביע"ד יש"מ לחהעוה"ב הול"ל ובג"כ מל"ל בחוה"מ הריב"ש וע"ש וא"א'
-        spans = rtr.extract_rashei_tevos(raw)
+        spans = rtr.extract_rashei_tevos(raw, contextual_overrides={})
         by_abbr = {s["abbr"]: s["expanded_he"] for s in spans}
         self.assertEqual(by_abbr['ביע"ד'], "ביערות דבש")
         self.assertEqual(by_abbr['יש"מ'], "ישמח משה")

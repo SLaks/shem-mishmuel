@@ -38,6 +38,7 @@ if __package__ in (None, ""):
     import hebrew_ref_data as hrd
     import hebrew_ref_resolver as hrr
     from smlib import chronology as chron
+    from smlib import citation_matcher as cm
     from smlib import hebrew_norm as hn
     from smlib.citation_matcher import is_coarse_tanach_ref
     from smlib.hebrew_text import strip_diacritics
@@ -48,6 +49,7 @@ else:
     import hebrew_ref_data as hrd  # type: ignore[import-not-found]
     import hebrew_ref_resolver as hrr  # type: ignore[import-not-found]
     from . import chronology as chron
+    from . import citation_matcher as cm
     from . import hebrew_norm as hn
     from .citation_matcher import is_coarse_tanach_ref
     from .hebrew_text import strip_diacritics
@@ -99,7 +101,7 @@ _DANGLING_TAIL_TOKENS: frozenset[str] = frozenset(
 )
 _QUOTE_DELIM_CROSSINGS: tuple[str, ...] = ('עכ"ד', 'עכ"ל', 'כ"ק אבי אדמו"ר', 'אבי אדמו"ר', 'אדמו"ר זצללה"ה')
 _HE_LETTER_RE = re.compile(r"[\u05D0-\u05EA]")
-_ZOHAR_REF_CH_RE = re.compile(r"^Zohar,\s*([^0-9:]+?)\s+(\d+)(?::(\d+))?(?:-(\d+)(?::(\d+))?)?$")
+_ZOHAR_REF_CH_RE = re.compile(r"^Zohar,\s*([^0-9:]+?)\s+(\d+)[ab]?(?::(\d+))?(?:-(\d+)[ab]?(?::(\d+))?)?$")
 _PAREN_DAF_RE = re.compile(r"(?:ש\"ס|גמ'|גמרא)\s+([א-ת\"׳']{2,16})\s*\(([^()]{1,12})\)")
 _SHAM_COMMENTARY_RE = re.compile(
     r"(?:ועיין|עיין|כמ\"ש|וכמ\"ש|פירש\"י|ופירש\"י|ברש\"י|ובתוס'|בתוס'|בריטב\"א|בר\"ן|ברמב\"ן)\s+"
@@ -428,7 +430,8 @@ def _zohar_parsha_and_chapter(sefaria_ref: str) -> tuple[str, int | None, int | 
         return "", None, None
     parsha = m.group(1).strip()
     ch1 = int(m.group(2))
-    ch2 = int(m.group(4)) if m.group(4) else ch1
+    # When `C:P1-P2` has `:para` on the left (`group(3)`) and no `:` on the right (`group(5)`), `-P2` is end-paragraph within `ch1`.
+    ch2 = int(m.group(4)) if (m.group(4) and (m.group(5) is not None or m.group(3) is None)) else ch1
     return parsha, ch1, ch2
 
 
@@ -702,9 +705,7 @@ def _score_lexical_fidelity(
     a_bi = {(a_stems[i], a_stems[i + 1]) for i in range(len(a_stems) - 1)}
     for t_stems in (t_stems_raw, t_stems_qere):
         win_ov, bounds = _best_window_stem_overlap(a_stems, t_stems)
-        raw_ov = (
-            hn.asymmetric_word_overlap(anchor_text, target_text) if hasattr(hn, "asymmetric_word_overlap") else win_ov
-        )
+        raw_ov = cm.asymmetric_word_overlap(anchor_text, target_text)
         t_bi = {(t_stems[i], t_stems[i + 1]) for i in range(len(t_stems) - 1)}
         bi_rec = (len(a_bi & t_bi) / max(1, len(a_bi))) if a_bi else win_ov
         sc = min(1.0, max(win_ov, raw_ov) * 0.65 + bi_rec * 0.35)
@@ -1036,7 +1037,7 @@ def _score_work_authority_match(
             for he_name, en_name in _TRACTATE_STEMS
             if en_name in named_tracts
         )
-        if in_anchor or (len(named_tracts) == 1 and (target_tract is not None or target_cat not in ("tanach",))):
+        if in_anchor or (len(named_tracts) == 1 and (bool(target_tract) or target_cat not in ("tanach",))):
             score = min(score, 0.20)
             flags.append("EXPLICIT_WORK_MISMATCH")
 
@@ -1392,8 +1393,8 @@ def score_citation(
     maamar_doc: dict[str, Any],
     ctx: CitationCorpusContext,
     *,
+    sqlite_conn: sqlite3.Connection,
     seg_cits: list[dict[str, Any]] | None = None,
-    sqlite_conn: sqlite3.Connection | None = None,
     weights: ScoringWeights = DEFAULT_WEIGHTS,
     thresholds: AccuracyThresholds = DEFAULT_THRESHOLDS,
 ) -> dict[str, Any]:
@@ -1497,7 +1498,7 @@ def score_maamar_citations(
     doc: dict[str, Any],
     ctx: CitationCorpusContext,
     *,
-    sqlite_conn: sqlite3.Connection | None = None,
+    sqlite_conn: sqlite3.Connection,
     write_into_doc: bool = True,
 ) -> list[dict[str, Any]]:
     """Score every citation in `doc` and optionally attach `verification.accuracy_scores`."""
@@ -1575,7 +1576,7 @@ SEVERE_ACTION_FLAGS: frozenset[str] = frozenset(
 
 def check_status_lattice(
     cit: dict[str, Any],
-    audits_by_id: dict[str, dict[str, Any]] | None = None,
+    audits_by_id: dict[str, dict[str, Any]],
 ) -> list[str]:
     """Verify status lattice invariant: `verified_exact` requires zero severe flags (or blind re-verification)."""
     ver = cit.get("verification") or {}
@@ -1720,7 +1721,7 @@ def build_remediation_queue(
     docs: list[dict[str, Any]],
     ctx: CitationCorpusContext,
     *,
-    sqlite_conn: sqlite3.Connection | None = None,
+    sqlite_conn: sqlite3.Connection,
     write_into_docs: bool = False,
 ) -> dict[str, Any]:
     """Score all citations across `docs` and emit a ranked, actionable remediation queue."""

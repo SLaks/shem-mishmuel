@@ -1,6 +1,6 @@
 # `smlib` API Reference
 
-All modules live under `scripts/smlib/` and use Python stdlib only. Add `scripts/` to `sys.path` before importing (`from smlib import hebrew_text`).
+All modules live under `scripts/smlib/` and stay stdlib-first (plus Pydantic v2 in `smlib.schemas` and optional `orjson`/`httpx` accelerators). Add `scripts/` to `sys.path` before importing (`from smlib import hebrew_text`).
 
 ## `smlib.hebrew_text`
 Single source of truth for Hebrew diacritic/punctuation sanitization:
@@ -21,10 +21,11 @@ Crash-safe, fast-serialized JSON, SQLite lifecycle, and Windows lock-tolerant fi
 - `atomic_write_json(path, obj, *, ensure_ascii=False, indent=2, sort_keys=False, trailing_newline=False, retries=8, pre_serialized=None) -> Path`: uses `orjson` fast compact dumps when `indent is None` and `ensure_ascii=False` (stdlib `json` fallback), serializing in memory before touching disk.
 - `fast_loads(raw: str | bytes) -> Any`: parses JSON via `orjson` when installed, falling back cleanly to stdlib `json.loads`.
 - `safe_slug(text: str, max_len: int = 80) -> str` and `hashed_slug(text: str, *, max_len: int = 80, empty_prefix: str = "") -> str`: canonical filename sluggers (preserving deterministic SHA-1 cache-key suffixes when `hashed_slug` is used).
-- `file_lock(path, *, timeout_s=30.0, stale_after_s=120.0)`: cross-platform advisory lockfile context manager for shared JSON stores.
+- `file_lock(path, *, timeout_s=30.0, stale_after_s=120.0)`: cross-platform advisory lockfile context manager with `(pid, uuid)` owner token, serialized stale-lock reaping, and owner-verified cleanup.
 - `get_sqlite_corpus_epoch(db_or_conn) -> int` and `bump_sqlite_corpus_epoch(conn) -> int`: monotonic SQLite `corpus_meta` epoch counter shared by SQLite mutators and downstream epoch-keyed caches.
-- `open_sqlite(path, *, timeout=30.0, busy_timeout_ms=5000, readonly=False, cache_kb=65536, mmap_mb=256, wal=True, synchronous="NORMAL", optimize_on_close=False) -> Generator[sqlite3.Connection, None, None]`: context manager that configures `PRAGMA busy_timeout`, `PRAGMA cache_size`, `PRAGMA temp_store = MEMORY`, `PRAGMA mmap_size`, `PRAGMA journal_mode = WAL` / `PRAGMA synchronous` (RW connections), optional `PRAGMA optimize` on close, supports read-only URI opens (`?mode=ro`), and always closes connections in `finally` (unlike `with sqlite3.connect(...)`, which only commits/rolls back).
+- `open_sqlite(path, ...)`, `open_readonly_or_empty_sqlite(path)`: context managers guaranteeing `.close()` on exit (`open_readonly_or_empty_sqlite` yields a schema-initialized in-memory fallback DB when the SQLite file is absent).
 - `sql_prefix_range(prefix: str) -> tuple[str, str]`: returns `(lo, hi)` bounds for binary-collation B-tree prefix range seeks (`col >= ? AND col < ?`) on `PRIMARY KEY` and standard indexes.
+- `search_segments_by_prefix(sqlite_cur, prefix, query_terms=(), *, limit=2000)`, `fetch_existing_refs(sqlite_cur, table, key_col, refs, *, chunk_size=400)`, and `fetch_segments_map_by_refs(sqlite_cur, refs, *, chunk_size=400)`: schema-adaptive bounded SQLite prefix/ref batch lookups replacing full-table `segments` slurps.
 - `ensure_sefaria_indexes(conn: sqlite3.Connection) -> list[str]`: idempotently creates 18 query/partial/covering indexes across `segments` (`idx_segments_category_wc`, `idx_segments_stream_wc`, `idx_segments_ref_nocase`, `idx_segments_book_wc`), `cocitations` (`idx_cocite_target`, `idx_cocite_anchor_cat`), `external_cocitations` (`idx_ext_cocite_ext_ref`), `external_segments` (`idx_ext_segments_wc`, `idx_ext_segments_cat_wc`, `idx_ext_segments_provider_work`), `external_segments_meta` (`idx_ext_meta_is_dup_ref`, `idx_ext_meta_siman_active`), `citation_rerank_cache` (`idx_cite_rerank_model_ref`), `passage_embeddings` (`idx_emb_ref_key`, `idx_emb_ref_key_nocase`), `passage_embeddings_chunks` (`idx_emb_chunks_tbl_ref_nocase`), and `shem_mishmuel_corpus` (`idx_sm_corpus_section_year`, `idx_sm_corpus_wc`), safely skipping absent tables/columns and returning newly created index names.
 - `drop_redundant_sefaria_indexes(conn: sqlite3.Connection) -> list[str]`: drops 6 redundant/superseded indexes (`idx_cocite_anchor`, `idx_ext_cocite_anchor`, `idx_ext_meta_dup`, `idx_cite_fast_ref`, `idx_emb_chunks_tbl_ref`, `idx_topic_refs_slug`) without touching primary-key autoindexes.
 - `optimize_sqlite(conn_or_path, *, analysis_limit=0, optimize_fts=False, fts_merge_pages=None, vacuum=False) -> dict[str, Any]`: unconditionally runs non-destructive index creation, redundant index cleanup, `ANALYZE` + `PRAGMA optimize`, WAL checkpoint (`TRUNCATE`), optional FTS5 `'optimize'` / `'merge'`, and opt-in `VACUUM` without bumping `corpus_epoch`.
@@ -70,6 +71,7 @@ Non-`assert` verification gates (enforced even under `python -O`):
 - `enforce_canary_gate(total_decoys, false_accepts, *, max_rate=0.03, min_decoys=0, stage="blind", log_path=None) -> float`: verifies false-accept rate `< max_rate` and (when `min_decoys > 0`) `total_decoys >= min_decoys` (`missing_canary_decoys` gate error if zero decoys bypass verification).
 - `load_verdicts_deterministic(verdict_dir, *, pattern="*.json", dedupe_by_id=True) -> list[dict]`: loads `non_retry` sorted first, then `retry` overrides.
 - `load_verdicts_map(verdict_dir, *, pattern="*.json") -> dict[str, dict]`
+- `parse_verdict(row, model_cls)`, `try_parse_verdict(row, model_cls)`, `coerce_verdict(row, model_cls, *, fallback_id="", id_field="blind_id")`, and `load_typed_verdicts_map(verdict_dir, model_cls, *, pattern="*.json", id_attr="blind_id")`: Pydantic v2 blind/decision normalization and deterministic typed map loading.
 - `inject_canary_decoys(real_items, sampler, *, run_id, stage="blind", ratio=0.06, min_decoys=4) -> tuple[list[T], int]` (always shuffles)
 
 ## `smlib.corpus_commit`
@@ -94,7 +96,7 @@ Non-`assert` verification gates (enforced even under `python -O`):
 - Loaded from shared lexicon `web/matching-lexicon.json`: `load_matching_lexicon()`, `STOPWORDS_HE`, `STOPWORDS_SKEL`, `ARAMAIC_STOPWORDS_SKEL`, `FINAL_LETTER_TRANS`.
 - `norm_quotes(text)`, `expand_divine_name(text, *, include_elokim=True)`, `fold_final_letters(text)`, `expand_piotrkow_contractions(text)`, `expand_search_abbreviations(text, *, include_aramaic=True)`.
 - `norm_search_text(text, *, expand_abbr=False, normalize_divine=True, fold_finals=False)`: maqaf-safe consonantal normalization unifying Divine-Name spellings and collapsing punctuation to spaces.
-- `skeleton_vav_yod(text)`, `strip_proclitics(word, *, max_strip=2, min_stem_len=3)`, `is_valid_proclitic_prefix(prefix)`, `canonical_prefix_free_stem(token, *, min_core_len=2)`, `strip_proclitic_prefix(token, known_stems, *, allow_leading_he_drop=True)`, `matches_with_proclitics(token, stems)`, `point_proclitic_prefix(prefix, pointed_stem)`, `deduplicate_proclitic_aliases(aliases, *, known_roots=(), min_core_len=2)`, `core_hebrew_stem(word, *, fold_finals=False)`, `aramaic_stem_norm(word)`, `aramaic_skeleton(text)`, `stem_hebrew_word(word, *, aramaic=False, skeleton=True, fold_finals=False)`, `tokenize_hebrew(...)`.
+- `skeleton_vav_yod(text)`, `strip_proclitics(word, *, max_strip=2, min_stem_len=3)`, `is_valid_proclitic_prefix(prefix)`, `canonical_prefix_free_stem(token, *, min_core_len=2, known_roots=())`, `strip_proclitic_prefix(token, known_stems, *, allow_leading_he_drop=True)`, `matches_with_proclitics(token, stems)`, `point_proclitic_prefix(prefix, pointed_stem)`, `deduplicate_proclitic_aliases(aliases, *, known_roots=(), min_core_len=2)`, `core_hebrew_stem(word, *, fold_finals=False)`, `aramaic_stem_norm(word)`, `aramaic_skeleton(text)`, `stem_hebrew_word(word, *, aramaic=False, skeleton=True, fold_finals=False)`, `tokenize_hebrew(...)`.
 - `parse_hebrew_gematria(tok, *, max_val=1000)`, `int_to_hebrew_gematria(n)`, `center_excerpt(raw_he, query_text, *, max_len=560, anchor_char_pos=None)`.
 
 ---
@@ -128,8 +130,8 @@ Non-`assert` verification gates (enforced even under `python -O`):
 
 ## `smlib/adaptive_learning.py` (Post-Canary Self-Healing Learning Store)
 
-- `DEFAULT_LEARNING_PATH` (`local_db/pipeline_learning.json`), `RulePolicy(mode, min_count, min_distinct_sources, min_rate)`, `PIPELINE_POLICIES` across all `8` pipelines (`typo`, `parallel`, `vague`, `authority_cue`, `selfref`, `unresolved_hunter`, `core_citation`, `nikud`).
-- `AdaptiveLearningStore.load(path=None)` / `.save()`: atomic JSON persistence with corruption recovery, per-run idempotency (`has_applied_run`, `mark_run_applied`), hysteresis promotion/auto-demotion (`record_observation`, `get_active_set`, `get_active_payloads`), immutable human overrides (`pin`, `revoke`), channel precision/drift tracking (`record_channel_metric`, `detect_channel_drift`, `summary_report`), and `record_core_citation_feedback(run_id, outcomes, ...)`.
+- `DEFAULT_LEARNING_PATH` (`local_db/pipeline_learning.json`), `RulePolicy(mode, min_count, min_distinct_sources, min_rate)`, `PIPELINE_POLICIES` across all `9` pipelines (`typo`, `parallel`, `vague`, `authority_cue`, `selfref`, `unresolved_hunter`, `core_citation`, `nikud`, `citation_zone`).
+- `AdaptiveLearningStore.load(path=None)` / `.save()` / `.locked_update(path, updater)`: atomic, file-locked JSON persistence with corruption recovery, per-run idempotency (`has_applied_run`, `mark_run_applied`), hysteresis promotion/auto-demotion (`record_observation`, `get_active_set`, `get_active_payloads`), immutable human overrides (`pin`, `revoke`), channel precision/drift tracking (`record_channel_metric`, `detect_channel_drift`, `summary_report`), `record_core_citation_feedback(run_id, outcomes, ...)`, and `record_zone_feedback(run_id, outcomes)` (`get_learned_zone_cues`, `get_learned_zone_compat`, `get_rejected_zone_pairs`, `get_learned_discourse_breaks`).
 - `record_typo_run_feedback(...)`: records Stage 1 + Stage 2 typo/nikud outcomes strictly post-Canary while skipping `is_canary` / `tid.startswith("canary")` decoys and respecting `protected_geresh`.
 - `sync_contextual_overrides_to_learning(overrides_path, shards_dir, store, ...)`: extracts surrounding contexts from `local_db/nikud_contextual_overrides.json`, cross-checks corpus-wide bigram agreement + consonant invariance, and auto-promotes recurring patterns into `nikud.learned_bigram_overrides`.
 - `make_core_pair_key(anchor_text, sefaria_ref)`, `make_witness_upgrade_key(old_ref, new_ref)`, `resolve_learning_path(run_dir, learning_path=None, *, repo_root=None)`: canonical key builders and shared run-dir isolation helper (temp directories outside `repo_root` return `None`).
@@ -139,7 +141,7 @@ Non-`assert` verification gates (enforced even under `python -O`):
 ## `smlib/chronology.py` (Chronological Witness Tiering & SQLite Migration)
 
 - Canonical tiers: `TIER_TANAKH` (`1`), `TIER_CHAZAL` (`2`), `TIER_GEONIM_ZOHAR` (`3`), `TIER_RISHONIM` (`4`), `TIER_EARLY_ACHARONIM` (`5`), `TIER_LATE_ACHARONIM` (`6`), `TIER_MODERN_OR_SELF` (`7`), `PRIMARY_CLASSICAL_MAX_TIER` (`4`).
-- `classify_witness_chronology(sefaria_ref, sql_category="") -> tuple[int, int | None]`, `is_primary_classical_witness(...)`, `is_chronologically_eligible_upgrade(...)`, and `migrate_sqlite_chronology(db_path=DEFAULT_SQLITE_PATH)`.
+- `classify_witness_chronology(sefaria_ref, sql_category="") -> tuple[int, int | None]`, `clear_chronology_cache()`, `is_primary_classical_witness(...)`, `is_chronologically_eligible_upgrade(...)`, and `migrate_sqlite_chronology(db_path=DEFAULT_SQLITE_PATH)`.
 
 ---
 
@@ -151,7 +153,7 @@ Non-`assert` verification gates (enforced even under `python -O`):
 
 ## `smlib/collective_motifs.py` (Collective Motif Clustering & Option C Builders)
 
-- `DEFAULT_REGISTRY_PATH` (`local_db/collective_motif_registry.json`), `DEFAULT_MOTIFS_INDEX_PATH` (`data/indexes/collective_motifs.json`), `PROVIDER_PRECEDENCE`, `VALID_RELATIONS`.
+- `DEFAULT_REGISTRY_PATH` (`local_db/collective_motif_registry.json`), `DEFAULT_MOTIFS_INDEX_PATH` (`data/indexes/collective_motifs.json`), `PROVIDER_PRECEDENCE`, `VALID_RELATIONS`, `extract_provider_from_ref(ref_str)`.
 - `compile_vague_cue_pattern(store=None, *, learning_path=None)` and `discover_candidate_collective_cues(shard_docs, *, min_count=2)`: dynamic prefix-free collective cue compilation with automatic proclitic handling and `AdaptiveLearningStore` integration.
 - `classify_cue_family(cue)`, `classify_cue_multiplicity(cue, cue_family=None)`, `target_candidate_count(multiplicity)`.
 - `extract_base_locus_ref(...)`, `motif_content_stems(...)`, `compute_motif_signature(...)`, `cluster_vague_items_into_motifs(...)`, `match_item_to_registry(...)`.
@@ -206,5 +208,12 @@ Stop-the-Line red-flag clustering, thread-safe loop circuit breakers, and pause 
 
 - Level-2 loader & projection API over v2.0.0 `local_db/works_registry.json` (`311` works, `151` authors, `14` providers, `11` corpora, `10` streams, `11` courts): `CorpusMeta`, `ProviderMeta`, `AuthorEntry`, `HomonymGuards`, `WorkEntry` (incl. `is_circular()`, `is_post_1926_or_copyrighted(cutoff_year=1926)`), `WorksRegistry`, `load_works_registry(path=None)`, `get_works_registry(path=None)`, `clear_works_registry_cache()`, `COURT_LABELS_HE`, `COURT_LABELS_EN`.
 - Normalized taxonomy projections: `normalize_corpus_id`, `normalize_citation_category`, `get_corpus_meta`, `get_stream_labels_he`, `get_stream_labels_en`, `get_bucket_for_stream`, `get_court_labels_he`, `get_court_labels_en`, `get_book_order_meta`, `get_canonical_book_order`, `get_external_he_book_meta`, `get_stream_prefix_rules`, `get_chassidic_maharal_catalog`, `get_book_meta`, `get_chronology_prefix_overrides`, `get_known_work_metadata`, `get_authority_cue_seeds`, `get_work_acronym_set`, `get_halachic_work_ids`, `get_multi_volume_work_keys`, `iter_otzaria_targets`, `get_court_id`, `get_register`, `get_reliability`, `is_circular`, `is_post_1926_or_copyrighted`, `is_active_classical_work`.
-- Provider, blacklist & homonym guards: `get_external_ref_prefixes`, `get_valid_providers`, `get_provider_precedence`, `get_provider_resolution_ranks`, `get_provider_prefix_map`, `is_external_ref`, `strip_external_ref_prefix`, `extract_provider_from_ref`, `normalize_provider_id`, `get_non_classical_blacklist`, `is_non_classical_text`, `get_generic_author_placeholders`, `check_external_homonym_guard`, `is_oral_family_work`.
+- Provider, blacklist & homonym guards: `get_external_ref_prefixes`, `get_valid_providers`, `get_provider_precedence`, `get_provider_resolution_ranks`, `get_provider_prefix_map`, `is_external_ref`, `strip_external_ref_prefix`, `extract_provider_from_ref`, `normalize_provider_id`, `is_boundary_prefix_match`, `get_non_classical_blacklist`, `is_non_classical_text`, `get_generic_author_placeholders`, `check_external_homonym_guard`, `is_oral_family_work`.
 - Reference lookups & web sync CLI: `lookup_sefaria` (preserving trailing spaces on prefixes like `"Rashi on "`, with separator-boundary guards and non-umbrella priority), `lookup_external(provider, ref_key, work_he="", repo_path="")`, `lookup_any`, `export_web_taxonomy`, `export_web_sefer_aliases`, `sync_web_lexicon` (`python -m smlib.works_registry --sync-web` / `--check-web`).
+
+---
+
+## `smlib/schemas.py` (Pydantic v2 Typed Verdict, Decision, Audit & Domain Schemas)
+
+- Frozen Pydantic v2 models enforcing canonical schemas across all blind/author stages and domain boundaries: `BlindCitationVerdict`, `ParallelScores`, `ParallelBlindVerdict`, `OptionCBlindVerdict`, `SelfRefBlindVerdict`, `TypoTriageVerdict`, `TypoBlindVerdict`, `VagueAuthorWitness`, `VagueAuthorDecision`, `CueAuthorDecision`, `SelfRefAuthorDecision`, `RTDisambiguationDecision`, `HydeExpansionDecision`, `InternalBlindKeyEntry`, `AuditRecordEvaluation`, `AuditRecord`, `ZoneToken`, `ZoneRule`, `CitationZone`, `ZoneCompatibilityOutcome`, `RerankSliceKey`, `CoreCitationOutcome`, `GirsaResolution`.
+- Shared status-lattice & field-extraction helpers: `resolve_citation_mode_and_status(...)`, `extract_raw_verdict_fields(...)`, and `trim_word_boundary`-backed claim normalization.

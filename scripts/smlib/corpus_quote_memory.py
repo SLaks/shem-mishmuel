@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
-from contextlib import nullcontext
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -36,7 +35,7 @@ if __package__ in (None, ""):
         skeleton_word_clean,
         strip_proclitics,
     )
-    from smlib.io import atomic_write_json, open_sqlite
+    from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite
     from smlib.logging_utils import get_logger
 else:
     from .adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
@@ -49,7 +48,7 @@ else:
         skeleton_word_clean,
         strip_proclitics,
     )
-    from .io import atomic_write_json, open_sqlite
+    from .io import atomic_write_json, open_readonly_or_empty_sqlite
     from .logging_utils import get_logger
 
 __all__ = [
@@ -142,10 +141,9 @@ def _sqlite_rare_df(sqlite_cur: sqlite3.Cursor | None, stem: str, cache: dict[st
 
 def build_corpus_quote_memory(
     *,
+    sqlite_cur: sqlite3.Cursor,
     shards_dir: Path = DEFAULT_SHARDS_DIR,
     shard_docs: dict[str, dict[str, Any]] | None = None,
-    sqlite_path: Path | None = DEFAULT_SQLITE_PATH,
-    sqlite_cur: sqlite3.Cursor | None = None,
     learning_path: Path | None = DEFAULT_LEARNING_PATH,
     out_path: Path | None = DEFAULT_MEMORY_PATH,
     write: bool = True,
@@ -207,39 +205,35 @@ def build_corpus_quote_memory(
     df_cache: dict[str, int] = {}
     entries: list[dict[str, Any]] = []
     seen_sigs: set[tuple[str, ...]] = set()
-    use_own_db = sqlite_cur is None and sqlite_path is not None and sqlite_path.exists()
-    db_ctx = open_sqlite(sqlite_path, readonly=True) if use_own_db and sqlite_path is not None else nullcontext(None)
-    with db_ctx as own_conn:
-        cur = sqlite_cur if sqlite_cur is not None else (own_conn.cursor() if own_conn is not None else None)
-        for sig, by_ref in sorted(sig_stats.items(), key=lambda kv: (-len(kv[0]), kv[0])):
-            if len(by_ref) != 1:
-                continue  # Conflicting refs across corpus -> skip
-            sref, info = next(iter(by_ref.items()))
-            mid_cnt = len(info["mids"])
-            min_df = min((_sqlite_rare_df(cur, st, df_cache) for st in sig), default=9999)
-            # Keep if repeated across >= 2 maamarim OR (rare lexical token df < 40 and >= 3 content words or 2 rare)
-            qualifies = False
-            if len(sig) >= 3 and (mid_cnt >= 2 or min_df < 40):
-                qualifies = True
-            elif len(sig) == 2 and min_df < 30 and mid_cnt >= 2:
-                qualifies = True
-            if not qualifies:
-                continue
-            # Prefer shortest 3-word signature over longer 4-word extensions if same ref already covered
-            if len(sig) == 4 and (sig[:3] in seen_sigs or sig[1:] in seen_sigs):
-                continue
-            seen_sigs.add(sig)
-            top_role = max(set(info["roles"]), key=info["roles"].count)
-            entries.append(
-                {
-                    "stems": list(sig),
-                    "sefaria_ref": sref,
-                    "default_role": top_role,
-                    "distinct_maamarim": mid_cnt,
-                    "min_sqlite_df": min_df if min_df < 9999 else None,
-                    "sample_he": info["sample"],
-                }
-            )
+    for sig, by_ref in sorted(sig_stats.items(), key=lambda kv: (-len(kv[0]), kv[0])):
+        if len(by_ref) != 1:
+            continue  # Conflicting refs across corpus -> skip
+        sref, info = next(iter(by_ref.items()))
+        mid_cnt = len(info["mids"])
+        min_df = min((_sqlite_rare_df(sqlite_cur, st, df_cache) for st in sig), default=9999)
+        # Keep if repeated across >= 2 maamarim OR (rare lexical token df < 40 and >= 3 content words or 2 rare)
+        qualifies = False
+        if len(sig) >= 3 and (mid_cnt >= 2 or min_df < 40):
+            qualifies = True
+        elif len(sig) == 2 and min_df < 30 and mid_cnt >= 2:
+            qualifies = True
+        if not qualifies:
+            continue
+        # Prefer shortest 3-word signature over longer 4-word extensions if same ref already covered
+        if len(sig) == 4 and (sig[:3] in seen_sigs or sig[1:] in seen_sigs):
+            continue
+        seen_sigs.add(sig)
+        top_role = max(set(info["roles"]), key=info["roles"].count)
+        entries.append(
+            {
+                "stems": list(sig),
+                "sefaria_ref": sref,
+                "default_role": top_role,
+                "distinct_maamarim": mid_cnt,
+                "min_sqlite_df": min_df if min_df < 9999 else None,
+                "sample_he": info["sample"],
+            }
+        )
 
     # Merge promoted entries from AdaptiveLearningStore (`core_citation.learned_quote_witnesses`)
     if learning_path is not None and learning_path.exists():
@@ -364,7 +358,8 @@ def main() -> int:
     ap.add_argument("--out", default=str(DEFAULT_MEMORY_PATH))
     args = ap.parse_args()
     if args.build:
-        res = build_corpus_quote_memory(out_path=Path(args.out))
+        with open_readonly_or_empty_sqlite(DEFAULT_SQLITE_PATH) as con:
+            res = build_corpus_quote_memory(sqlite_cur=con.cursor(), out_path=Path(args.out))
         print(f"Built corpus quote memory: {res['entry_count']} unambiguous entries -> {args.out}")
         return 0
     ap.print_help()

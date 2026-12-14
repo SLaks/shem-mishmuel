@@ -26,8 +26,24 @@ import citation_zone_matcher as czm  # noqa: E402
 import gloss_filter as gf  # noqa: E402
 import nikud_aligner as na  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
+from smlib.blind import try_parse_verdict  # noqa: E402
 from smlib.catalog import VALID_RELS, VALID_ROLES  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
+from smlib.schemas import (  # noqa: E402
+    BlindCitationVerdict,
+    CueAuthorDecision,
+    HydeExpansionDecision,
+    OptionCBlindVerdict,
+    ParallelBlindVerdict,
+    ParallelScores,
+    RTDisambiguationDecision,
+    SelfRefAuthorDecision,
+    SelfRefBlindVerdict,
+    TypoBlindVerdict,
+    TypoTriageVerdict,
+    VagueAuthorDecision,
+    extract_raw_verdict_fields,
+)
 
 NIKUD_RE = DIACRITICS_RE
 ASCII_ALPHA_RE = re.compile(r"[A-Za-z]")
@@ -554,11 +570,27 @@ def validate_parallel_blind(in_items: list[Any], out_items: list[Any]) -> tuple[
     out_by_id = _check_id_parity(exp_ids, out_items, lambda x: x.get("id"), "parallel_blind", errors)
 
     for bid in exp_ids:
-        v = out_by_id.get(bid)
-        if not v:
+        raw_v = out_by_id.get(bid)
+        if not raw_v:
             continue
-        src_c = (v.get("src_claim_he") or v.get("src_claim") or "").strip()
-        tgt_c = (v.get("tgt_claim_he") or v.get("tgt_claim") or v.get("thesis_he") or "").strip()
+        pv_model, pv_err = try_parse_verdict(raw_v, ParallelBlindVerdict)
+        if pv_model is not None:
+            src_c = pv_model.src_claim_he
+            tgt_c = pv_model.tgt_claim_he
+            cd, tot = pv_model.scores.conceptual_depth, pv_model.scores.total
+            score_ok = True
+        else:
+            _, src_c, tgt_c = extract_raw_verdict_fields(raw_v)
+            sc_obj = raw_v.get("scores") if "scores" in raw_v else raw_v.get("sc")
+            try:
+                sc_model = ParallelScores.model_validate(sc_obj)
+                cd, tot = sc_model.conceptual_depth, sc_model.total
+                score_ok = True
+            except Exception as exc:
+                cd = tot = 0
+                score_ok = False
+                errors.append(f"[{bid}] Invalid parallel scores: {exc}")
+
         if not _is_valid_unpointed_he(src_c, min_len=6, max_len=None):
             errors.append(f"[{bid}] Invalid/short/vocalized src_claim_he")
         elif _word_count(src_c) > 24:
@@ -569,30 +601,15 @@ def validate_parallel_blind(in_items: list[Any], out_items: list[Any]) -> tuple[
         elif _word_count(tgt_c) > 24:
             warnings.append(f"[{bid}] tgt_claim_he has {_word_count(tgt_c)} words (target 8-18)")
 
-        sc = v.get("scores")
-        if not isinstance(sc, dict):
-            errors.append(f"[{bid}] Missing 'scores' object")
-            continue
-        sa, cd, pv, tot = (
-            sc.get("shared_anchor"),
-            sc.get("conceptual_depth"),
-            sc.get("pedagogical_value"),
-            sc.get("total"),
-        )
-        if not all(_is_int(x) for x in (sa, cd, pv, tot)):
-            errors.append(f"[{bid}] All score fields must be integers: {sc!r}")
-            continue
-        if not (0 <= sa <= 2 and 0 <= cd <= 5 and 0 <= pv <= 3 and 0 <= tot <= 10):
-            errors.append(f"[{bid}] Score out of bounds (sa 0..2, cd 0..5, pv 0..3, total 0..10): {sc!r}")
-        elif tot != sa + cd + pv:
-            errors.append(f"[{bid}] scores.total ({tot}) != {sa}+{cd}+{pv} ({sa + cd + pv})")
-
-        notes = v.get("notes")
-        if notes is not None:
-            if not isinstance(notes, str) or ASCII_ALPHA_RE.search(notes):
+        raw_notes = raw_v.get("notes")
+        if raw_notes is not None:
+            if not isinstance(raw_notes, str) or ASCII_ALPHA_RE.search(raw_notes):
                 errors.append(f"[{bid}] notes must be a Hebrew string without ASCII letters")
-            elif (cd <= 1 or tot < 6) and _word_count(notes) > 14:
-                warnings.append(f"[{bid}] rejected item notes is {_word_count(notes)} words (target <= 10)")
+            elif score_ok and (cd <= 1 or tot < 6) and _word_count(raw_notes) > 14:
+                warnings.append(f"[{bid}] rejected item notes is {_word_count(raw_notes)} words (target <= 10)")
+
+        if score_ok and pv_err:
+            errors.append(f"[{bid}] Schema mismatch: {pv_err}")
 
     return len(exp_ids), errors, warnings
 
@@ -614,42 +631,36 @@ def validate_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list
     )
 
     for bid, cls in exp_cls.items():
-        v = out_by_id.get(bid)
-        if not v:
+        raw_v = out_by_id.get(bid)
+        if not raw_v:
             continue
-        _validate_claim_he(
-            v.get("src_claim") or v.get("independent_source_claim_he"), bid, "src_claim", errors, warnings
-        )
-        _validate_claim_he(
-            v.get("tgt_claim") or v.get("independent_target_claim_he"), bid, "tgt_claim", errors, warnings
-        )
-        verd = v.get("v") or v.get("verdict") or ""
-        if cls in ("cit", "citation"):
+        norm_cls = "cit" if cls in ("cit", "citation") else "par"
+        parsed_v, parse_err = try_parse_verdict({**raw_v, "cls": norm_cls}, OptionCBlindVerdict)
+        if parsed_v is not None:
+            src_c = parsed_v.src_claim_he
+            tgt_c = parsed_v.tgt_claim_he
+            verd = parsed_v.verdict
+        else:
+            verd, src_c, tgt_c = extract_raw_verdict_fields(raw_v)
+
+        _validate_claim_he(src_c, bid, "src_claim", errors, warnings)
+        _validate_claim_he(tgt_c, bid, "tgt_claim", errors, warnings)
+        if norm_cls == "cit":
             if verd not in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"):
                 errors.append(f"[{bid}] Invalid citation verdict {verd!r}")
         else:
             if verd not in ("accepted", "rejected"):
                 errors.append(f"[{bid}] Invalid parallel verdict {verd!r}")
-            sc_arr = v.get("sc")
-            sc_dict = v.get("scores")
-            has_arr = isinstance(sc_arr, list) and len(sc_arr) == 3 and all(_is_int(x) for x in sc_arr)
-            has_dict = isinstance(sc_dict, dict) and _is_int(sc_dict.get("total"))
-            if not (has_arr or has_dict):
-                errors.append(f"[{bid}] Missing parallel scores ('sc' [3 ints] or 'scores.total')")
-            elif has_arr:
-                sa, cd, pv = sc_arr
-                if not (0 <= sa <= 2 and 0 <= cd <= 5 and 0 <= pv <= 3):
-                    errors.append(f"[{bid}] Parallel sc out of bounds (sa 0..2, cd 0..5, pv 0..3): {sc_arr!r}")
-            elif isinstance(sc_dict, dict):
-                tot = sc_dict.get("total")
-                if not (0 <= tot <= 10):
-                    errors.append(f"[{bid}] scores.total out of bounds (0..10): {tot!r}")
-                elif all(k in sc_dict for k in ("shared_anchor", "conceptual_depth", "pedagogical_value")):
-                    sa, cd, pv = sc_dict["shared_anchor"], sc_dict["conceptual_depth"], sc_dict["pedagogical_value"]
-                    if not all(_is_int(x) for x in (sa, cd, pv)):
-                        errors.append(f"[{bid}] Score components must be ints: {sc_dict!r}")
-                    elif not (0 <= sa <= 2 and 0 <= cd <= 5 and 0 <= pv <= 3) or tot != sa + cd + pv:
-                        errors.append(f"[{bid}] Invalid score components or sum mismatch: {sc_dict!r}")
+            sc_raw = raw_v.get("sc") if "sc" in raw_v else raw_v.get("scores")
+            if sc_raw is None:
+                errors.append(f"[{bid}] Missing parallel scores ('sc' [3 ints] or complete 'scores' object)")
+            else:
+                try:
+                    ParallelScores.model_validate(sc_raw)
+                except Exception as exc:
+                    errors.append(f"[{bid}] Invalid parallel scores: {exc}")
+        if parse_err and not any(bid in e for e in errors):
+            errors.append(f"[{bid}] Schema mismatch: {parse_err}")
 
     return len(exp_cls), errors, warnings
 
@@ -673,57 +684,50 @@ def validate_vague_author(in_items: list[Any], out_items: list[Any]) -> tuple[in
     out_by_id = _check_id_parity(
         list(exp_by_id.keys()), expanded_out, lambda x: x.get("vague_id"), "vague_author", errors
     )
-    valid_rels = {"originator", "independent", "echoes_earlier", "same_lineage"}
 
     for vid, src in exp_by_id.items():
         dec = out_by_id.get(vid)
         if not dec:
             continue
+        parsed_dec, parse_err = try_parse_verdict(dec, VagueAuthorDecision)
         exp_members = [str(m) for m in (src.get("member_vague_ids") or []) if m]
         if len(exp_members) > 1:
             got_members = [str(m) for m in (dec.get("member_vague_ids") or []) if m]
             missing_members = [m for m in exp_members if m not in got_members]
             if missing_members:
                 errors.append(f"[{vid}] Dropped member_vague_ids: {', '.join(missing_members)}")
-        res = dec.get("resolution")
-        if res not in ("sefaria_match", "external_print", "unresolved"):
-            errors.append(f"[{vid}] Invalid resolution {res!r}")
+        if parsed_dec is None:
+            errors.append(f"[{vid}] Invalid vague author decision: {parse_err}")
             continue
+        res = parsed_dec.resolution
         if res == "sefaria_match":
-            sel = str(dec.get("selected_sefaria_ref") or "").strip()
+            sel = parsed_dec.selected_sefaria_ref
             allowed_refs = {str(c.get("sefaria_ref")) for c in src.get("candidates", []) if c.get("sefaria_ref")}
             if not sel:
                 errors.append(f"[{vid}] Missing selected_sefaria_ref")
             elif sel not in allowed_refs:
                 errors.append(f"[{vid}] selected_sefaria_ref {sel!r} not in input candidates")
-            note = str(dec.get("attribution_note_he") or "").strip()
+            note = parsed_dec.attribution_note_he
             if len(note) < 8 or ASCII_ALPHA_RE.search(note):
                 errors.append(f"[{vid}] Blank, short, or ASCII attribution_note_he")
-            add_w = dec.get("additional_witnesses")
-            if add_w is not None:
-                if not isinstance(add_w, list) or len(add_w) > 7:
-                    errors.append(f"[{vid}] additional_witnesses must be a list of <= 7 objects")
-                else:
-                    seen_w: set[str] = {sel} if sel else set()
-                    for wi, aw in enumerate(add_w, 1):
-                        if not isinstance(aw, dict):
-                            errors.append(f"[{vid}] additional_witnesses[{wi}] must be an object")
-                            continue
-                        wref = str(aw.get("sefaria_ref") or "").strip()
-                        rel = str(aw.get("relation_to_primary") or "").strip()
-                        wnote = str(aw.get("note_he") or "").strip()
-                        if not wref or wref not in allowed_refs:
-                            errors.append(f"[{vid}] additional_witnesses[{wi}] ref {wref!r} not in candidates")
-                        elif wref in seen_w:
-                            errors.append(f"[{vid}] duplicate additional_witnesses[{wi}] ref {wref!r}")
-                        seen_w.add(wref)
-                        if rel not in valid_rels:
-                            errors.append(f"[{vid}] additional_witnesses[{wi}] invalid relation_to_primary {rel!r}")
-                        if len(wnote) < 6 or ASCII_ALPHA_RE.search(wnote):
-                            errors.append(f"[{vid}] additional_witnesses[{wi}] blank/short/ASCII note_he")
+            add_w = parsed_dec.additional_witnesses
+            if len(add_w) > 7:
+                errors.append(f"[{vid}] additional_witnesses must be a list of <= 7 objects")
+            else:
+                seen_w: set[str] = {sel} if sel else set()
+                for wi, aw in enumerate(add_w, 1):
+                    wref = aw.sefaria_ref
+                    wnote = aw.note_he
+                    if not wref or wref not in allowed_refs:
+                        errors.append(f"[{vid}] additional_witnesses[{wi}] ref {wref!r} not in candidates")
+                    elif wref in seen_w:
+                        errors.append(f"[{vid}] duplicate additional_witnesses[{wi}] ref {wref!r}")
+                    seen_w.add(wref)
+                    if len(wnote) < 6 or ASCII_ALPHA_RE.search(wnote):
+                        errors.append(f"[{vid}] additional_witnesses[{wi}] blank/short/ASCII note_he")
         elif res == "external_print":
-            ext_t = str(dec.get("external_title_he") or "").strip()
-            note = str(dec.get("attribution_note_he") or "").strip()
+            ext_t = parsed_dec.external_title_he
+            note = parsed_dec.attribution_note_he
             if len(ext_t) < 3 or ASCII_ALPHA_RE.search(ext_t):
                 errors.append(f"[{vid}] Blank, short, or ASCII external_title_he")
             if len(note) < 8 or ASCII_ALPHA_RE.search(note):
@@ -739,26 +743,15 @@ def validate_vague_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int
     out_by_id = _check_id_parity(exp_ids, out_items, lambda x: x.get("blind_id") or x.get("bid"), "vague_blind", errors)
 
     for bid in exp_ids:
-        v = out_by_id.get(bid)
-        if not v:
+        raw_v = out_by_id.get(bid)
+        if not raw_v:
             continue
-        _validate_claim_he(
-            v.get("independent_source_claim_he") or v.get("src_claim"),
-            bid,
-            "independent_source_claim_he",
-            errors,
-            warnings,
-        )
-        _validate_claim_he(
-            v.get("independent_target_claim_he") or v.get("tgt_claim"),
-            bid,
-            "independent_target_claim_he",
-            errors,
-            warnings,
-        )
-        verd = v.get("verdict") or v.get("v") or ""
-        if verd not in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"):
-            errors.append(f"[{bid}] Invalid verdict {verd!r}")
+        parsed_v, parse_err = try_parse_verdict(raw_v, BlindCitationVerdict)
+        if parsed_v is not None:
+            _validate_claim_he(parsed_v.src_claim_he, bid, "independent_source_claim_he", errors, warnings)
+            _validate_claim_he(parsed_v.tgt_claim_he, bid, "independent_target_claim_he", errors, warnings)
+        else:
+            errors.append(f"[{bid}] Invalid vague blind verdict: {parse_err}")
 
     return len(exp_ids), errors, warnings
 
@@ -773,26 +766,27 @@ def validate_cue_author(in_items: list[Any], out_items: list[Any]) -> tuple[int,
         dec = out_by_id.get(cid)
         if not dec:
             continue
-        res = dec.get("resolution")
-        if res not in ("sefaria_match", "external_print", "non_citational"):
-            errors.append(f"[{cid}] Invalid resolution {res!r}")
+        parsed_dec, parse_err = try_parse_verdict(dec, CueAuthorDecision)
+        if parsed_dec is None:
+            errors.append(f"[{cid}] Invalid cue author decision: {parse_err}")
             continue
+        res = parsed_dec.resolution
         toks = src.get("tokens") or []
         max_w = max(0, len(toks) - 1)
         if res in ("sefaria_match", "external_print"):
-            w0 = dec.get("w_start")
-            w1 = dec.get("w_end")
+            w0 = parsed_dec.w_start
+            w1 = parsed_dec.w_end
             if not _is_int(w0) or not _is_int(w1) or w0 < 0 or w1 < w0 or w1 > max_w:
                 errors.append(f"[{cid}] Invalid token span w_start={w0!r}, w_end={w1!r} (max {max_w})")
         if res == "sefaria_match":
-            sel = str(dec.get("selected_sefaria_ref") or "").strip()
+            sel = parsed_dec.selected_sefaria_ref
             allowed_refs = {str(c.get("sefaria_ref")) for c in src.get("candidates", []) if c.get("sefaria_ref")}
             if not sel:
                 errors.append(f"[{cid}] Missing selected_sefaria_ref")
             elif sel not in allowed_refs:
                 errors.append(f"[{cid}] selected_sefaria_ref {sel!r} not in input candidates")
         elif res == "external_print":
-            ext_t = str(dec.get("external_title_he") or "").strip()
+            ext_t = parsed_dec.external_title_he
             if len(ext_t) < 2 or ASCII_ALPHA_RE.search(ext_t) or not HEB_CHAR_RE.search(ext_t):
                 errors.append(f"[{cid}] Blank, ASCII, or non-Hebrew external_title_he: {ext_t!r}")
 
@@ -806,26 +800,15 @@ def validate_cue_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, 
     out_by_id = _check_id_parity(exp_ids, out_items, lambda x: x.get("blind_id") or x.get("bid"), "cue_blind", errors)
 
     for bid in exp_ids:
-        v = out_by_id.get(bid)
-        if not v:
+        raw_v = out_by_id.get(bid)
+        if not raw_v:
             continue
-        _validate_claim_he(
-            v.get("independent_source_claim_he") or v.get("src_claim") or v.get("src_claim_he"),
-            bid,
-            "independent_source_claim_he",
-            errors,
-            warnings,
-        )
-        _validate_claim_he(
-            v.get("independent_target_claim_he") or v.get("tgt_claim") or v.get("tgt_claim_he"),
-            bid,
-            "independent_target_claim_he",
-            errors,
-            warnings,
-        )
-        verd = v.get("verdict") or v.get("v") or ""
-        if verd not in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"):
-            errors.append(f"[{bid}] Invalid verdict {verd!r}")
+        parsed_v, parse_err = try_parse_verdict(raw_v, BlindCitationVerdict)
+        if parsed_v is not None:
+            _validate_claim_he(parsed_v.src_claim_he, bid, "independent_source_claim_he", errors, warnings)
+            _validate_claim_he(parsed_v.tgt_claim_he, bid, "independent_target_claim_he", errors, warnings)
+        else:
+            errors.append(f"[{bid}] Invalid cue blind verdict: {parse_err}")
 
     return len(exp_ids), errors, warnings
 
@@ -842,11 +825,15 @@ def validate_selfref_author(in_items: list[Any], out_items: list[Any]) -> tuple[
         dec = out_by_id.get(sid)
         if not dec:
             continue
+        parsed_dec, parse_err = try_parse_verdict(dec, SelfRefAuthorDecision)
+        if parsed_dec is None:
+            errors.append(f"[{sid}] Invalid selfref author decision: {parse_err}")
+            continue
         cands = src.get("candidates") or []
-        pick = dec.get("pick")
-        if not _is_int(pick) or pick < -1 or pick >= len(cands):
+        pick = parsed_dec.pick
+        if pick < -1 or pick >= len(cands):
             errors.append(f"[{sid}] Invalid pick {pick!r} (expected -1 or 0..{max(0, len(cands) - 1)})")
-        reason = str(dec.get("reason_he") or "").strip()
+        reason = parsed_dec.reason_he
         if len(reason) < 6 or ASCII_ALPHA_RE.search(reason):
             errors.append(f"[{sid}] Blank, short, or ASCII reason_he")
 
@@ -862,26 +849,15 @@ def validate_selfref_blind(in_items: list[Any], out_items: list[Any]) -> tuple[i
     )
 
     for bid in exp_ids:
-        v = out_by_id.get(bid)
-        if not v:
+        raw_v = out_by_id.get(bid)
+        if not raw_v:
             continue
-        _validate_claim_he(
-            v.get("src_claim_he") or v.get("src_claim") or v.get("independent_source_claim_he"),
-            bid,
-            "src_claim_he",
-            errors,
-            warnings,
-        )
-        _validate_claim_he(
-            v.get("tgt_claim_he") or v.get("tgt_claim") or v.get("independent_target_claim_he"),
-            bid,
-            "tgt_claim_he",
-            errors,
-            warnings,
-        )
-        verd = v.get("verdict") or v.get("v") or ""
-        if verd not in ("accepted", "rejected"):
-            errors.append(f"[{bid}] Invalid verdict {verd!r} (must be accepted|rejected)")
+        parsed_v, parse_err = try_parse_verdict(raw_v, SelfRefBlindVerdict)
+        if parsed_v is not None:
+            _validate_claim_he(parsed_v.src_claim_he, bid, "src_claim_he", errors, warnings)
+            _validate_claim_he(parsed_v.tgt_claim_he, bid, "tgt_claim_he", errors, warnings)
+        else:
+            errors.append(f"[{bid}] Invalid selfref blind verdict: {parse_err}")
 
     return len(exp_ids), errors, warnings
 
@@ -1016,10 +992,11 @@ def validate_rtbatch(in_items: list[Any], out_items: list[Any]) -> tuple[int, li
         ans = out_by_id.get(iid)
         if not ans:
             continue
-        exp = str(ans.get("expanded_he") or ans.get("exp") or "").strip()
-        if not exp:
-            errors.append(f"[{iid}] Blank expanded_he")
+        parsed_ans, parse_err = try_parse_verdict(ans, RTDisambiguationDecision)
+        if parsed_ans is None:
+            errors.append(f"[{iid}] Invalid rtbatch decision: {parse_err}")
             continue
+        exp = parsed_ans.expanded_he
         if "/" in exp and "דפוס:" not in exp:
             errors.append(f"[{iid}] Ambiguous slash in expanded_he: {exp!r}")
         if any(bad in exp for bad in corrupt_substrings):
@@ -1043,27 +1020,19 @@ def validate_hyde_expand(in_items: list[Any], out_items: list[Any]) -> tuple[int
         ans = out_by_id.get(uid)
         if not ans:
             continue
-        claim_he = ans.get("claim_he")
+        parsed_ans, parse_err = try_parse_verdict(ans, HydeExpansionDecision)
+        if parsed_ans is None:
+            errors.append(f"[{uid}] Invalid hyde_expand output: {parse_err}")
+            continue
+        claim_he = parsed_ans.claim_he
         if not _is_valid_unpointed_he(claim_he, min_len=6, max_len=280):
             errors.append(f"[{uid}] Invalid or pointed/ASCII claim_he: {claim_he!r}")
-        hyps = ans.get("hypotheses_he")
-        if not isinstance(hyps, list) or not (1 <= len(hyps) <= 4):
-            errors.append(f"[{uid}] hypotheses_he must be a list of 1..4 Hebrew strings")
-        else:
-            for idx, h in enumerate(hyps):
-                if not _is_valid_unpointed_he(h, min_len=6, max_len=280):
-                    errors.append(f"[{uid}] Invalid/pointed/ASCII hypotheses_he[{idx}]: {h!r}")
-        phints = ans.get("pasuk_hints")
-        if phints is not None:
-            if not isinstance(phints, list):
-                errors.append(f"[{uid}] pasuk_hints must be a list if provided")
-            else:
-                for idx, p in enumerate(phints):
-                    if not _is_valid_unpointed_he(p, min_len=3, max_len=120):
-                        errors.append(f"[{uid}] Invalid/pointed/ASCII pasuk_hints[{idx}]: {p!r}")
-        oral_hint = ans.get("oral_vs_written_hint")
-        if oral_hint is not None and oral_hint not in ("likely_printed_work", "likely_oral_table_talk", "uncertain"):
-            errors.append(f"[{uid}] Invalid oral_vs_written_hint: {oral_hint!r}")
+        for idx, h in enumerate(parsed_ans.hypotheses_he):
+            if not _is_valid_unpointed_he(h, min_len=6, max_len=280):
+                errors.append(f"[{uid}] Invalid/pointed/ASCII hypotheses_he[{idx}]: {h!r}")
+        for idx, p in enumerate(parsed_ans.pasuk_hints):
+            if not _is_valid_unpointed_he(p, min_len=3, max_len=120):
+                errors.append(f"[{uid}] Invalid/pointed/ASCII pasuk_hints[{idx}]: {p!r}")
 
     return len(exp_by_id), errors, warnings
 
@@ -1089,12 +1058,16 @@ def validate_unresolved_blind(in_items: list[Any], out_items: list[Any]) -> tupl
     )
 
     for bid in exp_ids:
-        v = out_by_id.get(bid)
-        if not v:
+        raw_v = out_by_id.get(bid)
+        if not raw_v:
             continue
-        src_c = str(v.get("src_claim") or v.get("independent_source_claim_he") or "").strip()
-        tgt_c = str(v.get("tgt_claim") or v.get("independent_target_claim_he") or "").strip()
-        verd = v.get("v") or v.get("verdict") or ""
+        parsed_v, parse_err = try_parse_verdict(raw_v, BlindCitationVerdict)
+        if parsed_v is None:
+            errors.append(f"[{bid}] Invalid unresolved blind verdict: {parse_err}")
+            continue
+        src_c = parsed_v.src_claim_he
+        tgt_c = parsed_v.tgt_claim_he
+        verd = parsed_v.verdict
         if not _is_valid_unpointed_he(src_c, min_len=8, max_len=320):
             errors.append(f"[{bid}] Blank/short/pointed/ASCII src_claim")
         elif not (6 <= _word_count(src_c) <= 26):
@@ -1105,12 +1078,12 @@ def validate_unresolved_blind(in_items: list[Any], out_items: list[Any]) -> tupl
             warnings.append(f"[{bid}] tgt_claim is {_word_count(tgt_c)} words (target 8-22)")
         if verd not in ("accepted", "accepted_with_girsa_note", "rejected"):
             errors.append(f"[{bid}] Invalid verdict {verd!r} (must be accepted|accepted_with_girsa_note|rejected)")
-        gnote = v.get("girsa_note")
-        if gnote is not None and str(gnote).strip() and not _is_valid_unpointed_he(str(gnote), min_len=4, max_len=240):
+        gnote = parsed_v.girsa_note_he
+        if gnote and not _is_valid_unpointed_he(gnote, min_len=4, max_len=240):
             errors.append(f"[{bid}] Invalid/pointed/ASCII girsa_note")
-        notes = v.get("notes")
-        if notes is not None and str(notes).strip():
-            if not _is_valid_unpointed_he(str(notes), min_len=3, max_len=240):
+        notes = parsed_v.notes
+        if notes:
+            if not _is_valid_unpointed_he(notes, min_len=3, max_len=240):
                 errors.append(f"[{bid}] Invalid/pointed/ASCII notes")
             elif verd == "rejected" and _word_count(notes) > 14:
                 warnings.append(f"[{bid}] rejected notes is {_word_count(notes)} words (target <= 10)")
@@ -1145,28 +1118,28 @@ def validate_typo_triage(in_items: list[Any], out_items: list[Any]) -> tuple[int
         ans = out_by_id.get(tid)
         if not ans:
             continue
-        decision = ans.get("decision")
-        if decision not in ("confirmed_typo", "nikud_only", "false_positive"):
-            errors.append(f"[{tid}] Invalid decision {decision!r} (must be confirmed_typo|nikud_only|false_positive)")
+        parsed_ans, parse_err = try_parse_verdict(ans, TypoTriageVerdict)
+        if parsed_ans is None:
+            errors.append(f"[{tid}] Invalid typo triage decision: {parse_err}")
             continue
+        decision = parsed_ans.decision
         orig_he = str(src.get("original_he") or "").strip()
         if decision == "confirmed_typo":
-            sugg_he = str(ans.get("suggested_he") or "").strip()
+            sugg_he = parsed_ans.suggested_he
             if not _is_valid_unpointed_he(sugg_he, min_len=1, max_len=120):
                 errors.append(f"[{tid}] Invalid/pointed/ASCII suggested_he: {sugg_he!r}")
             elif strip_diacritics(sugg_he) == strip_diacritics(orig_he):
                 errors.append(
                     f"[{tid}] suggested_he {sugg_he!r} must differ consonantally from original_he {orig_he!r}"
                 )
-            kind = ans.get("kind")
+            kind = parsed_ans.kind
             if kind not in VALID_TYPO_KINDS:
                 errors.append(f"[{tid}] Invalid typo kind {kind!r}")
-            note_he = str(ans.get("note_he") or "").strip()
+            note_he = parsed_ans.note_he
             if not _is_valid_unpointed_he(note_he, min_len=4, max_len=160):
                 errors.append(f"[{tid}] Invalid/short/pointed/ASCII note_he: {note_he!r}")
-            sugg_nk = ans.get("suggested_nikud")
-            if sugg_nk is not None and str(sugg_nk).strip():
-                snk = str(sugg_nk).strip()
+            snk = parsed_ans.suggested_nikud
+            if snk:
                 if ASCII_ALPHA_RE.search(snk):
                     errors.append(f"[{tid}] ASCII leaked into suggested_nikud: {snk!r}")
                 elif sugg_he and strip_diacritics(snk) != strip_diacritics(sugg_he):
@@ -1176,7 +1149,7 @@ def validate_typo_triage(in_items: list[Any], out_items: list[Any]) -> tuple[int
                 elif (nk_err := _has_forbidden_nikud_marks(snk, sugg_he or orig_he)) is not None:
                     errors.append(f"[{tid}] suggested_nikud: {nk_err}: {snk!r}")
         elif decision == "nikud_only":
-            fixed_nk = str(ans.get("fixed_nikud") or "").strip()
+            fixed_nk = parsed_ans.fixed_nikud
             cur_nk = str(src.get("current_nikud") or "").strip()
             if not fixed_nk or not na.has_vowel(fixed_nk) or ASCII_ALPHA_RE.search(fixed_nk):
                 errors.append(f"[{tid}] fixed_nikud must contain pointed Hebrew without ASCII: {fixed_nk!r}")
@@ -1186,17 +1159,13 @@ def validate_typo_triage(in_items: list[Any], out_items: list[Any]) -> tuple[int
                 errors.append(f"[{tid}] fixed_nikud {fixed_nk!r} is identical to current_nikud")
             elif (nk_err := _has_forbidden_nikud_marks(fixed_nk, orig_he)) is not None:
                 errors.append(f"[{tid}] fixed_nikud: {nk_err}: {fixed_nk!r}")
-            note_he = ans.get("note_he")
-            if (
-                note_he is not None
-                and str(note_he).strip()
-                and not _is_valid_unpointed_he(str(note_he), min_len=4, max_len=160)
-            ):
+            note_he = parsed_ans.note_he
+            if note_he and not _is_valid_unpointed_he(note_he, min_len=4, max_len=160):
                 errors.append(f"[{tid}] Invalid/pointed/ASCII note_he in nikud_only: {note_he!r}")
         else:
-            reason_he = ans.get("reason_he")
-            if reason_he is not None and str(reason_he).strip():
-                if not _is_valid_unpointed_he(str(reason_he), min_len=3, max_len=140):
+            reason_he = parsed_ans.reason_he
+            if reason_he:
+                if not _is_valid_unpointed_he(reason_he, min_len=3, max_len=140):
                     errors.append(f"[{tid}] Invalid/pointed/ASCII reason_he: {reason_he!r}")
                 elif _word_count(reason_he) > 12:
                     warnings.append(
@@ -1229,33 +1198,34 @@ def validate_typo_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int,
     )
 
     for bid, src in exp_by_id.items():
-        v = out_by_id.get(bid)
-        if not v:
+        raw_v = out_by_id.get(bid)
+        if not raw_v:
             continue
-        ctx_r = str(v.get("context_reading_he") or "").strip()
+        parsed_v, parse_err = try_parse_verdict(raw_v, TypoBlindVerdict)
+        if parsed_v is None:
+            errors.append(f"[{bid}] Invalid typo blind verdict: {parse_err}")
+            continue
+        ctx_r = parsed_v.context_reading_he
         if not _is_valid_unpointed_he(ctx_r, min_len=8, max_len=280):
             errors.append(f"[{bid}] Blank/short/pointed/ASCII context_reading_he: {ctx_r!r}")
         elif not (6 <= _word_count(ctx_r) <= 22):
             warnings.append(f"[{bid}] context_reading_he is {_word_count(ctx_r)} words (target 6-22)")
-        verdict = v.get("v") or v.get("verdict") or ""
-        if verdict not in ("accepted", "rejected"):
-            errors.append(f"[{bid}] Invalid verdict {verdict!r} (must be accepted|rejected)")
-            continue
+        verdict = parsed_v.verdict
         orig_he = str(src.get("original_he") or "").strip()
         if verdict == "accepted":
-            sugg_he = str(v.get("suggested_he") or "").strip()
+            sugg_he = parsed_v.suggested_he
             if not _is_valid_unpointed_he(sugg_he, min_len=1, max_len=120):
                 errors.append(f"[{bid}] Invalid/pointed/ASCII suggested_he: {sugg_he!r}")
             elif strip_diacritics(sugg_he) == strip_diacritics(orig_he):
                 errors.append(f"[{bid}] accepted suggested_he {sugg_he!r} matches original_he {orig_he!r}")
-            kind = v.get("kind")
+            kind = parsed_v.kind
             if kind not in VALID_TYPO_KINDS:
                 errors.append(f"[{bid}] Invalid typo kind {kind!r}")
-            note_he = str(v.get("note_he") or "").strip()
+            note_he = parsed_v.note_he
             if not _is_valid_unpointed_he(note_he, min_len=4, max_len=160):
                 errors.append(f"[{bid}] Invalid/short/pointed/ASCII note_he: {note_he!r}")
         else:
-            notes = str(v.get("notes") or "").strip()
+            notes = parsed_v.notes
             if notes:
                 if not _is_valid_unpointed_he(notes, min_len=3, max_len=200):
                     errors.append(f"[{bid}] Invalid/pointed/ASCII rejected notes: {notes!r}")

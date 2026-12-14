@@ -42,14 +42,29 @@ import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
 import validate_batch as vb  # noqa: E402
+from smlib.adaptive_learning import AdaptiveLearningStore  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.batching import pack_batches  # noqa: E402
-from smlib.blind import GateError, enforce_canary_gate, gate, load_verdicts_map  # noqa: E402
+from smlib.blind import (  # noqa: E402
+    GateError,
+    enforce_canary_gate,
+    gate,
+    load_verdicts_map,
+    parse_verdict,
+    try_parse_verdict,
+)
 from smlib.catalog import STREAM_LABELS_HE, VALID_RELS, VALID_ROLES  # noqa: E402
 from smlib.citation_scorer import check_status_lattice  # noqa: E402
 from smlib.editorial_sync import verify_segment_editorial_parity  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
-from smlib.io import atomic_write_json, atomic_write_text, file_lock, open_sqlite, safe_slug  # noqa: E402
+from smlib.io import (
+    atomic_write_json,
+    atomic_write_text,
+    file_lock,
+    open_readonly_or_empty_sqlite,
+    open_sqlite,
+    safe_slug,
+)  # noqa: E402
 from smlib.obligation_ledger import verify_obligations_discharged  # noqa: E402
 from smlib.red_flags import (  # noqa: E402
     EXIT_RED_FLAG_PAUSE,
@@ -57,6 +72,15 @@ from smlib.red_flags import (  # noqa: E402
     evaluate_stage_red_flags,
     format_red_flag_banner,
     write_red_flag_pause_report,
+)
+from smlib.schemas import (  # noqa: E402
+    BlindCitationVerdict,
+    OptionCBlindVerdict,
+    ParallelBlindVerdict,
+    SelfRefBlindVerdict,
+    TypoBlindVerdict,
+    TypoTriageVerdict,
+    extract_raw_verdict_fields,
 )
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
@@ -74,7 +98,7 @@ HEB_WORD_RE = re.compile(r"[\u05D0-\u05EA]{2,}")
 EXPLICIT_CUE_RE = re.compile(r"\b(כתיב|שנאמר|דכתיב|במדרש|במ\"ר|בש\"ס|בגמרא|ברש\"י|ברמב\"ן|בזוה\"ק|בזוהר|במהר\"ל)\b")
 from smlib.collective_motifs import compile_vague_cue_pattern  # noqa: E402
 
-VAGUE_CUE_RE = compile_vague_cue_pattern()
+VAGUE_CUE_RE = compile_vague_cue_pattern(AdaptiveLearningStore.load())
 
 
 def _effective_issues_path() -> tuple[Path, bool]:
@@ -520,7 +544,7 @@ def check_author_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
                             elif any(not _is_valid_unpointed_he(ss, 4, 140) for ss in sub_steps):
                                 reasons.append(f"invalid_sub_step_text_seg_{s_i}")
 
-                rt_spans = rtr.extract_rashei_tevos(seg["source_raw"])
+                rt_spans = rtr.extract_rashei_tevos(seg["source_raw"], contextual_overrides={})
                 for g_i, g_it in enumerate(b_obj.get("gl") or []):
                     if isinstance(g_it, list) and len(g_it) >= 2:
                         ph, gl_txt = str(g_it[0]), str(g_it[1])
@@ -691,29 +715,30 @@ def check_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     for bid, meta in internal_mapping.items():
         v = verdicts_by_bid.get(bid)
         reasons: list[str] = []
+        parsed_v: OptionCBlindVerdict | None = None
         if not v:
             reasons.append("missing_blind_verdict")
         else:
-            sc_src = (v.get("src_claim") or v.get("independent_source_claim_he") or "").strip()
-            sc_tgt = (v.get("tgt_claim") or v.get("independent_target_claim_he") or "").strip()
-            verdict = v.get("v") or v.get("verdict") or ""
-            if len(sc_src) < 8 or len(sc_tgt) < 8:
-                reasons.append("blank_or_too_short_independent_claims")
-            if meta["connection_class"] == "citation":
-                if verdict not in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"):
-                    reasons.append(f"invalid_citation_verdict:{verdict}")
-            elif meta["connection_class"] == "parallel_footnote":
-                if verdict not in ("accepted", "rejected"):
-                    reasons.append(f"invalid_parallel_verdict:{verdict}")
-                sc_arr = v.get("sc")
-                sc_dict = v.get("scores")
-                if not (isinstance(sc_arr, list) and len(sc_arr) == 3) and not (
-                    isinstance(sc_dict, dict) and "total" in sc_dict
+            cclass = meta["connection_class"]
+            cls_tag = "cit" if cclass == "citation" else ("par" if cclass == "parallel_footnote" else "theme")
+            parsed_v, parse_err = try_parse_verdict({"bid": bid, "cls": cls_tag, **v}, OptionCBlindVerdict)
+            if parsed_v is None:
+                reasons.append(f"invalid_blind_schema:{parse_err}")
+                verd_diag, sc_src, sc_tgt = extract_raw_verdict_fields(v)
+                if len(sc_src) < 8 or len(sc_tgt) < 8:
+                    reasons.append("blank_or_too_short_independent_claims")
+                if cclass == "citation" and verd_diag not in (
+                    "accepted",
+                    "accepted_with_girsa_note",
+                    "marked_unconfirmed",
+                    "rejected",
                 ):
-                    reasons.append("missing_parallel_scores")
-            elif meta["connection_class"] == "theme_cluster":
-                if verdict not in ("accepted", "rejected"):
-                    reasons.append(f"invalid_theme_verdict:{verdict}")
+                    reasons.append(f"invalid_citation_verdict:{verd_diag}")
+                elif cclass == "parallel_footnote" and verd_diag not in ("accepted", "rejected"):
+                    reasons.append(f"invalid_parallel_verdict:{verd_diag}")
+            else:
+                if len(parsed_v.src_claim_he) < 8 or len(parsed_v.tgt_claim_he) < 8:
+                    reasons.append("blank_or_too_short_independent_claims")
 
         if reasons:
             issues.append(
@@ -730,9 +755,8 @@ def check_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
                 retry_envelopes.setdefault(sm_he, []).append(it_obj)
             else:
                 missing_unmapped += 1
-        elif not meta.get("is_canary") and v is not None:
-            verd_val = v.get("v") or v.get("verdict") or ""
-            if verd_val == "rejected":
+        elif not meta.get("is_canary") and parsed_v is not None:
+            if parsed_v.verdict == "rejected":
                 rejected_real_cnt += 1
             else:
                 accepted_real_cnt += 1
@@ -768,7 +792,18 @@ def check_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
         1
         for bid, meta in internal_mapping.items()
         if meta.get("is_canary")
-        and (verdicts_by_bid[bid].get("v") or verdicts_by_bid[bid].get("verdict")) != "rejected"
+        and parse_verdict(
+            {
+                "bid": bid,
+                "cls": (
+                    "cit"
+                    if meta["connection_class"] == "citation"
+                    else ("par" if meta["connection_class"] == "parallel_footnote" else "theme")
+                ),
+                **verdicts_by_bid[bid],
+            },
+            OptionCBlindVerdict,
+        ).is_canary_false_accept
     )
     try:
         enforce_canary_gate(
@@ -1020,21 +1055,8 @@ def check_vague_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
             if item.get("blind_id"):
                 orig_by_bid[item["blind_id"]] = item
 
-    verdicts_by_bid: dict[str, dict[str, Any]] = {}
     v_dir = run_dir / "vague_blind_verdicts"
-    if v_dir.exists():
-        non_retry = [f for f in sorted(v_dir.glob("verdicts_*.json")) if not f.name.startswith("verdicts_retry_")]
-        retry_v = sorted(v_dir.glob("verdicts_retry_*.json"))
-        for vf in non_retry + retry_v:
-            try:
-                vdata = json.loads(vf.read_text(encoding="utf-8"))
-                vlist = vdata if isinstance(vdata, list) else vdata.get("verdicts", [])
-                for v in vlist:
-                    bid = v.get("blind_id") or v.get("bid")
-                    if bid:
-                        verdicts_by_bid[bid] = v
-            except Exception as e:
-                print(f"Malformed JSON in {vf}: {e}")
+    verdicts_by_bid = load_verdicts_map(v_dir, pattern="verdicts_*.json")
 
     failed_items: list[dict[str, Any]] = []
     missing_unmapped = 0
@@ -1044,16 +1066,15 @@ def check_vague_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     for bid, meta in sorted(blind_meta.items()):
         v = verdicts_by_bid.get(bid)
         reasons: list[str] = []
+        parsed_v: BlindCitationVerdict | None = None
         if not v:
             reasons.append("missing_vague_blind_verdict")
         else:
-            src_c = (v.get("independent_source_claim_he") or v.get("src_claim") or "").strip()
-            tgt_c = (v.get("independent_target_claim_he") or v.get("tgt_claim") or "").strip()
-            verd = v.get("verdict") or v.get("v") or ""
-            if len(src_c) < 8 or len(tgt_c) < 8:
+            parsed_v, parse_err = try_parse_verdict({"blind_id": bid, **v}, BlindCitationVerdict)
+            if parsed_v is None:
+                reasons.append(f"invalid_verdict_schema:{parse_err}")
+            elif len(parsed_v.src_claim_he) < 8 or len(parsed_v.tgt_claim_he) < 8:
                 reasons.append("blank_or_short_independent_claims")
-            if verd not in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"):
-                reasons.append(f"invalid_verdict:{verd}")
 
         if reasons:
             issues.append(
@@ -1069,9 +1090,8 @@ def check_vague_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
                 failed_items.append(orig_by_bid[bid])
             else:
                 missing_unmapped += 1
-        elif not meta.get("is_canary") and v is not None:
-            verd = v.get("verdict") or v.get("v") or ""
-            if verd == "rejected":
+        elif not meta.get("is_canary") and parsed_v is not None:
+            if not parsed_v.is_canary_false_accept:
                 rejected_real_cnt += 1
             else:
                 accepted_real_cnt += 1
@@ -1101,7 +1121,7 @@ def check_vague_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
         1
         for bid, meta in blind_meta.items()
         if meta.get("is_canary")
-        and (verdicts_by_bid[bid].get("verdict") or verdicts_by_bid[bid].get("v")) != "rejected"
+        and parse_verdict({"blind_id": bid, **verdicts_by_bid[bid]}, BlindCitationVerdict).is_canary_false_accept
     )
     try:
         enforce_canary_gate(
@@ -1260,21 +1280,8 @@ def check_selfref_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int
             if isinstance(item, dict) and item.get("blind_id"):
                 orig_by_bid[str(item["blind_id"])] = item
 
-    verdicts_by_bid: dict[str, dict[str, Any]] = {}
     v_dir = run_dir / "selfref_blind_verdicts"
-    if v_dir.exists():
-        non_retry = [f for f in sorted(v_dir.glob("srbverdict_*.json")) if not f.name.startswith("srbverdict_retry_")]
-        retry_v = sorted(v_dir.glob("srbverdict_retry_*.json"))
-        for vf in non_retry + retry_v:
-            try:
-                vdata = json.loads(vf.read_text(encoding="utf-8"))
-                vlist = vdata if isinstance(vdata, list) else vdata.get("verdicts", [])
-                for v in vlist:
-                    bid = v.get("blind_id") or v.get("bid")
-                    if bid:
-                        verdicts_by_bid[str(bid)] = v
-            except Exception as exc:
-                print(f"Malformed JSON in {vf}: {exc}")
+    verdicts_by_bid = load_verdicts_map(v_dir, pattern="srbverdict_*.json")
 
     failed_items: list[dict[str, Any]] = []
     missing_unmapped = 0
@@ -1284,15 +1291,16 @@ def check_selfref_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int
     for bid, meta in sorted(blind_meta.items()):
         v = verdicts_by_bid.get(bid)
         reasons: list[str] = []
+        parsed_v: SelfRefBlindVerdict | None = None
         if not v:
             reasons.append("missing_selfref_blind_verdict")
-        elif bid in orig_by_bid:
-            _, v_errs, _ = vb.validate_selfref_blind([orig_by_bid[bid]], [v])
-            reasons.extend(v_errs)
         else:
-            verd = v.get("verdict") or v.get("v") or ""
-            if verd not in ("accepted", "rejected"):
-                reasons.append(f"invalid_verdict:{verd}")
+            parsed_v, parse_err = try_parse_verdict({"blind_id": bid, **v}, SelfRefBlindVerdict)
+            if parsed_v is None:
+                reasons.append(f"invalid_verdict_schema:{parse_err}")
+            elif bid in orig_by_bid:
+                _, v_errs, _ = vb.validate_selfref_blind([orig_by_bid[bid]], [v])
+                reasons.extend(v_errs)
 
         if reasons:
             issues.append(
@@ -1308,9 +1316,8 @@ def check_selfref_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int
                 failed_items.append(orig_by_bid[bid])
             else:
                 missing_unmapped += 1
-        elif not meta.get("is_canary") and v is not None:
-            verd = v.get("verdict") or v.get("v") or ""
-            if verd == "accepted":
+        elif not meta.get("is_canary") and parsed_v is not None:
+            if parsed_v.is_accepted:
                 accepted_real_cnt += 1
             else:
                 rejected_real_cnt += 1
@@ -1338,7 +1345,7 @@ def check_selfref_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int
         1
         for bid, meta in blind_meta.items()
         if meta.get("is_canary")
-        and (verdicts_by_bid[bid].get("verdict") or verdicts_by_bid[bid].get("v")) == "accepted"
+        and parse_verdict({"blind_id": bid, **verdicts_by_bid[bid]}, SelfRefBlindVerdict).is_canary_false_accept
     )
     try:
         enforce_canary_gate(
@@ -1459,14 +1466,24 @@ def scan_post_merge(
                 )
 
     run_docs: list[dict[str, Any]] = []
+    sec_by_mid: dict[str, str] = {}
+    scoped_cit_refs: set[str] = set()
     motif_sigs: dict[str, set[tuple[str, tuple[str, ...]]]] = {}
     for sp in sorted((DATA_DIR / "maamarim").rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))
         mid = doc["maamar_id"]
+        sec_by_mid[mid] = str(doc.get("section_id") or "")
         if (run_mids is not None and mid in run_mids) or (
             run_secs is not None and str(doc.get("section_id") or "").lower() in run_secs
         ):
             run_docs.append(doc)
+            oa_ref = str(((doc.get("mavo") or {}).get("opening_anchor") or {}).get("sefaria_ref") or "").strip()
+            if oa_ref:
+                scoped_cit_refs.add(oa_ref)
+            for sc_item in doc.get("citations") or []:
+                sr_item = str(sc_item.get("sefaria_ref") or "").strip()
+                if sr_item:
+                    scoped_cit_refs.add(sr_item)
         cit_segs = {c["seg_index"] for c in doc["citations"]}
 
         oa = doc["mavo"]["opening_anchor"]
@@ -1641,11 +1658,18 @@ def scan_post_merge(
                     )
 
     sources_file = DATA_DIR / "indexes" / "sources.json"
+    is_run_scoped = run_mids is not None or run_secs is not None
     if sources_file.exists():
         sources_doc = json.loads(sources_file.read_text(encoding="utf-8"))
         for corp in sources_doc.get("corpora", []):
             for bk in corp.get("books", []):
-                if hrr.ASCII_ALPHA_RE.search(bk["title_he"]) or hrr.DOUBLE_SPACE_RE.search(bk["title_he"]):
+                loci_list = bk.get("loci", [])
+                in_scope_book = (not is_run_scoped) or any(
+                    str(loc.get("sefaria_ref") or "").strip() in scoped_cit_refs for loc in loci_list
+                )
+                if in_scope_book and (
+                    hrr.ASCII_ALPHA_RE.search(bk["title_he"]) or hrr.DOUBLE_SPACE_RE.search(bk["title_he"])
+                ):
                     issues.append(
                         {
                             "stage": "post-merge",
@@ -1656,7 +1680,9 @@ def scan_post_merge(
                             "detail": f"Invalid book title_he '{bk['title_he']}'",
                         }
                     )
-                for loc in bk.get("loci", []):
+                for loc in loci_list:
+                    if is_run_scoped and str(loc.get("sefaria_ref") or "").strip() not in scoped_cit_refs:
+                        continue
                     l_err = hrr.validate_display_ref_completeness(loc["sefaria_ref"], loc["display_ref_he"])
                     if l_err:
                         issues.append(
@@ -1671,8 +1697,22 @@ def scan_post_merge(
                         )
 
     cache_dir = ROOT / "local_db" / "nakdan_ktivmale_cache"
+    nakdan_raw_dir = ROOT / "local_db" / "sefaria_raw" / "nakdan"
     all_mids = sorted(sp.stem for sp in (DATA_DIR / "maamarim").rglob("*.json"))
-    missing_cache_mids = [m for m in all_mids if not (cache_dir / f"{m}.json").exists()]
+
+    def _has_nakdan_cache(mid_val: str) -> bool:
+        if (cache_dir / f"{mid_val}.json").exists():
+            return True
+        sec_id = sec_by_mid.get(mid_val, "")
+        if sec_id and nakdan_raw_dir.exists():
+            s_slug = safe_slug(sec_id)
+            alt_slug = re.sub(r"[^a-z0-9]+", "_", sec_id.lower()).strip("_")
+            for pat_slug in dict.fromkeys((s_slug, alt_slug)):
+                if pat_slug and any(nakdan_raw_dir.glob(f"nakdan_{pat_slug}_*.json")):
+                    return True
+        return False
+
+    missing_cache_mids = [m for m in all_mids if not _has_nakdan_cache(m)]
     if missing_cache_mids and (run_mids is None or any(m in run_mids for m in missing_cache_mids)):
         scoped_missing = (
             [m for m in missing_cache_mids if m in run_mids] if run_mids is not None else missing_cache_mids
@@ -1798,7 +1838,12 @@ def scan_post_merge(
             )
             return 2
 
-        ob_summary = verify_obligations_discharged(run_docs)
+        with open_readonly_or_empty_sqlite(ROOT / "local_db" / "sefaria.sqlite") as ob_con:
+            ob_summary = verify_obligations_discharged(
+                run_docs,
+                store=AdaptiveLearningStore.load(),
+                sqlite_cur=ob_con.cursor(),
+            )
         if int(ob_summary.get("tier1_undischarged_count", 0)) > 0:
             sample = ob_summary["tier1_undischarged"][:5]
             print(
@@ -2040,24 +2085,24 @@ def _load_pb_verdict_files(files: list[Path]) -> dict[str, dict[str, Any]]:
     return verdicts
 
 
-def _validate_pb_verdict_row(v: dict[str, Any] | None) -> list[str]:
+def _validate_pb_verdict_row(v: dict[str, Any] | ParallelBlindVerdict | None) -> list[str]:
     if not v:
         return ["missing_verdict"]
-    reasons: list[str] = []
-    sc_src = (v.get("src_claim_he") or v.get("src_claim") or "").strip()
-    sc_tgt = (v.get("tgt_claim_he") or v.get("tgt_claim") or v.get("thesis_he") or "").strip()
-    sc = v.get("scores") or {}
-    if not _is_valid_unpointed_he(sc_src, 6, 300) or not _is_valid_unpointed_he(sc_tgt, 6, 300):
-        reasons.append("short_blank_or_invalid_independent_claims")
-    req_keys = ("shared_anchor", "conceptual_depth", "pedagogical_value", "total")
-    if not isinstance(sc, dict) or not all(
-        isinstance(sc.get(k), int) and not isinstance(sc.get(k), bool) for k in req_keys
-    ):
-        reasons.append("missing_integer_score_fields")
+    if isinstance(v, ParallelBlindVerdict):
+        pv_model: ParallelBlindVerdict | None = v
+        pv_err: str | None = None
     else:
-        sa, cd, pv, tot = sc["shared_anchor"], sc["conceptual_depth"], sc["pedagogical_value"], sc["total"]
-        if not (0 <= sa <= 2 and 0 <= cd <= 5 and 0 <= pv <= 3 and 0 <= tot <= 10 and tot == sa + cd + pv):
-            reasons.append(f"invalid_score_bounds_or_sum:{sa}+{cd}+{pv}!={tot}")
+        pv_model, pv_err = try_parse_verdict(v, ParallelBlindVerdict)
+    reasons: list[str] = []
+    if pv_model is None:
+        reasons.append(f"invalid_parallel_blind_schema:{pv_err}")
+        src_c = extract_raw_verdict_fields(v)[1] if isinstance(v, Mapping) else ""
+        tgt_c = extract_raw_verdict_fields(v)[2] if isinstance(v, Mapping) else ""
+    else:
+        src_c = pv_model.src_claim_he
+        tgt_c = pv_model.tgt_claim_he
+    if not _is_valid_unpointed_he(src_c, 6, 300) or not _is_valid_unpointed_he(tgt_c, 6, 300):
+        reasons.append("short_blank_or_invalid_independent_claims")
     return reasons
 
 
@@ -2105,17 +2150,24 @@ def _eval_pb_canary_stats(
         if meta.get("kind") != "canary_decoy":
             continue
         canary_tot += 1
-        sc = (verdicts.get(bid) or {}).get("scores") or {}
-        if int(sc.get("conceptual_depth", 0)) >= 2 and int(sc.get("total", 0)) >= 6:
+        raw_v = verdicts.get(bid)
+        if raw_v is None:
+            continue
+        pv_model, _ = try_parse_verdict(raw_v, ParallelBlindVerdict)
+        if pv_model is not None and pv_model.triggers_canary:
             canary_fa += 1
     fa_rate = (canary_fa / canary_tot) if canary_tot > 0 else 0.0
     return canary_fa, canary_tot, fa_rate
 
 
+def _resolve_pb_key_path(run_dir: Path, filename: str, legacy_filename: str) -> Path:
+    primary = run_dir / filename
+    return primary if primary.exists() else (run_dir / legacy_filename)
+
+
 def check_parallel_blind_s1_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
-    internal_key: dict[str, dict[str, Any]] = json.loads(
-        (run_dir / "blind_internal_key.json").read_text(encoding="utf-8")
-    )
+    key_path = _resolve_pb_key_path(run_dir, "parallel_blind_internal_key.json", "blind_internal_key.json")
+    internal_key: dict[str, dict[str, Any]] = json.loads(key_path.read_text(encoding="utf-8"))
     orig_items: dict[str, tuple[str, str, dict[str, Any]]] = {}
     for bf in sorted((run_dir / "parallel_blind_batches").glob("pbbatch_*.json")):
         for sm_ref, sm_txt, it in _iter_pbbatch_entries(json.loads(bf.read_text(encoding="utf-8"))):
@@ -2177,8 +2229,8 @@ def check_parallel_blind_s1_stage(run_dir: Path, ack_red_flags: bool = False) ->
     for bid, meta in internal_key.items():
         if meta.get("kind") == "canary_decoy":
             continue
-        sc = verdicts[bid]["scores"]
-        if int(sc["conceptual_depth"]) <= 1 or int(sc["total"]) <= 3:
+        pv_model = parse_verdict(verdicts[bid], ParallelBlindVerdict)
+        if pv_model.scores.conceptual_depth <= 1 or pv_model.scores.total <= 3:
             auto_rej_real += 1
         else:
             s2_surv_real += 1
@@ -2226,10 +2278,9 @@ def check_parallel_blind_s1_stage(run_dir: Path, ack_red_flags: bool = False) ->
 
 
 def check_parallel_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
-    internal_key: dict[str, dict[str, Any]] = json.loads(
-        (run_dir / "blind_internal_key.json").read_text(encoding="utf-8")
-    )
-    s2_key_path = run_dir / "blind_internal_key_s2.json"
+    s1_key_path = _resolve_pb_key_path(run_dir, "parallel_blind_internal_key.json", "blind_internal_key.json")
+    internal_key: dict[str, dict[str, Any]] = json.loads(s1_key_path.read_text(encoding="utf-8"))
+    s2_key_path = _resolve_pb_key_path(run_dir, "parallel_blind_internal_key_s2.json", "blind_internal_key_s2.json")
     v_dir = run_dir / "parallel_blind_verdicts"
 
     if s2_key_path.exists():
@@ -2311,8 +2362,7 @@ def check_parallel_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> in
             1
             for bid, meta in s2_key.items()
             if meta.get("kind") != "canary_decoy"
-            and int((s2_verdicts[bid].get("scores") or {}).get("conceptual_depth", 0)) >= 2
-            and int((s2_verdicts[bid].get("scores") or {}).get("total", 0)) >= 6
+            and parse_verdict(s2_verdicts[bid], ParallelBlindVerdict).triggers_canary
         )
         s2_rej = real_s2 - s2_acc
         try:
@@ -2371,7 +2421,11 @@ def check_parallel_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> in
 
     v_files: list[Path] = []
     if v_dir.exists():
-        v_files = [f for f in sorted(v_dir.glob("pbverdict_*.json")) if not f.name.startswith("pbverdict_retry_")]
+        v_files = [
+            f
+            for f in sorted(v_dir.glob("pbverdict_*.json"))
+            if f.name != "pbverdict_s1_autoreject.json" and not f.name.startswith(("pbverdict_retry_", "pbverdict_s2_"))
+        ]
         v_files.extend(sorted(v_dir.glob("pbverdict_retry_*.json")))
     verdicts = _load_pb_verdict_files(v_files)
 
@@ -2417,9 +2471,7 @@ def check_parallel_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> in
     real_acc = sum(
         1
         for bid, meta in internal_key.items()
-        if meta.get("kind") != "canary_decoy"
-        and int((verdicts[bid].get("scores") or {}).get("conceptual_depth", 0)) >= 2
-        and int((verdicts[bid].get("scores") or {}).get("total", 0)) >= 6
+        if meta.get("kind") != "canary_decoy" and parse_verdict(verdicts[bid], ParallelBlindVerdict).triggers_canary
     )
     real_rej = real_tot - real_acc
     try:
@@ -2509,7 +2561,8 @@ def check_typo_triage_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
             copy_c["retry_reasons"] = reasons
             failed_items.append(copy_c)
         else:
-            dec_counts[str(ans.get("decision"))] += 1
+            tv_model = parse_verdict(ans, TypoTriageVerdict)
+            dec_counts[tv_model.decision] += 1
 
     if issues:
         append_issues(issues)
@@ -2614,7 +2667,8 @@ def check_typo_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
             copy_p["retry_reasons"] = reasons
             failed_items.append(copy_p)
         else:
-            if (v.get("v") or v.get("verdict")) == "accepted":
+            tb_model = parse_verdict(v, TypoBlindVerdict)
+            if tb_model.is_accepted:
                 accepted_cnt += 1
                 if not meta.get("is_canary"):
                     accepted_real_cnt += 1
@@ -2646,8 +2700,7 @@ def check_typo_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     canary_fa = sum(
         1
         for meta in key_items
-        if meta.get("is_canary")
-        and (verdicts_map[meta["bid"]].get("v") or verdicts_map[meta["bid"]].get("verdict")) == "accepted"
+        if meta.get("is_canary") and parse_verdict(verdicts_map[meta["bid"]], TypoBlindVerdict).is_canary_false_accept
     )
     fa_rate = (canary_fa / canary_tot) if canary_tot > 0 else 0.0
     try:

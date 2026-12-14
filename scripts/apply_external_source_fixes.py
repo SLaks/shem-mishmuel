@@ -31,10 +31,13 @@ import unresolved_sources_store as uss  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.citation_scorer import CitationCorpusContext, score_citation  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
+from smlib.editorial_sync import sync_shard_editorial  # noqa: E402
+from smlib.io import open_readonly_or_empty_sqlite  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
 AUDITS_DIR = DATA_DIR / "audits"
+SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
 DEFAULT_OVERRIDE_PATH = ROOT / "local_db" / "external_source_overrides.json"
 VALID_PROVIDERS = {
     "sefaria",
@@ -123,89 +126,95 @@ def main() -> int:
     changed_mids: set[str] = set()
 
     overrides = ch.load_overrides()
-    for mid, doc in sorted(shard_docs.items()):
-        segs_by_idx = {s["seg_index"]: s for s in doc.get("segments", [])}
-        for cit in doc.get("citations", []):
-            cid = cit["citation_id"]
-            uid = cit.get("unresolved_source_id") or f"unres-{cid}"
-            skey = uss.normalize_source_key(cit["display_ref_he"])
-            ent = by_uid.get(uid) or by_skey.get(skey)
-            if not ent:
-                continue
+    with open_readonly_or_empty_sqlite(SQLITE_PATH) as score_conn:
+        for mid, doc in sorted(shard_docs.items()):
+            segs_by_idx = {s["seg_index"]: s for s in doc.get("segments", [])}
+            for cit in doc.get("citations", []):
+                cid = cit["citation_id"]
+                uid = cit.get("unresolved_source_id") or f"unres-{cid}"
+                skey = uss.normalize_source_key(cit["display_ref_he"])
+                ent = by_uid.get(uid) or by_skey.get(skey)
+                if not ent:
+                    continue
 
-            prov = (ent.get("source_provider") or "curated_print").strip()
-            disp_he = (ent.get("display_ref_he") or cit["display_ref_he"]).strip()
-            pref = esr.PROVIDER_PREFIX_MAP.get(prov, "Curated:")
-            sref = (ent.get("sefaria_ref") or f"{pref}{disp_he}").strip()
-            err = hrr.validate_display_ref_completeness(sref, disp_he)
-            if err:
-                raise ValueError(f"Invalid override ref/display_ref_he on {cid}: {err}")
+                prov = (ent.get("source_provider") or "curated_print").strip()
+                disp_he = (ent.get("display_ref_he") or cit["display_ref_he"]).strip()
+                pref = esr.PROVIDER_PREFIX_MAP.get(prov, "Curated:")
+                sref = (ent.get("sefaria_ref") or f"{pref}{disp_he}").strip()
+                err = hrr.validate_display_ref_completeness(sref, disp_he)
+                if err:
+                    raise ValueError(f"Invalid override ref/display_ref_he on {cid}: {err}")
 
-            s_url = (ent.get("source_url") or ent.get("sefaria_url") or "").strip()
-            excerpt = ent["canonical_excerpt_he"].strip()
-            cat = ent.get("category") or hrr.citation_category_for_ref(sref, cit["category"])
+                s_url = (ent.get("source_url") or ent.get("sefaria_url") or "").strip()
+                excerpt = ent["canonical_excerpt_he"].strip()
+                cat = ent.get("category") or hrr.citation_category_for_ref(sref, cit["category"])
 
-            matched.append(f"{cid} -> {prov}:{disp_he}")
-            if args.dry_run:
-                continue
+                matched.append(f"{cid} -> {prov}:{disp_he}")
+                if args.dry_run:
+                    continue
 
-            cit["display_ref_he"] = disp_he
-            cit["sefaria_ref"] = sref
-            cit["sefaria_url"] = s_url if prov == "sefaria" else ""
-            if s_url:
-                cit["source_url"] = s_url
-            else:
-                cit.pop("source_url", None)
-            cit["canonical_excerpt_he"] = excerpt
-            cit["category"] = cat
-            cit["source_text_available"] = True
-            cit["source_provider"] = prov
-            for lk in ("source_license", "source_license_url", "source_version_title", "source_version_url"):
-                if ent.get(lk):
-                    cit[lk] = str(ent[lk]).strip()
+                cit["display_ref_he"] = disp_he
+                cit["sefaria_ref"] = sref
+                cit["sefaria_url"] = s_url if prov == "sefaria" else ""
+                if s_url:
+                    cit["source_url"] = s_url
                 else:
-                    cit.pop(lk, None)
-            cit.pop("unresolved_source_id", None)
-            cit["diyuk_check"] = {
-                **(cit.get("diyuk_check") or {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False}),
-                "diyuk_phrase_in_sefaria": prov == "sefaria",
-            }
-            aid = cit["verification"]["audit_id"]
-            seg_obj = segs_by_idx.get(cit["seg_index"]) or {}
-            seg_raw = str(seg_obj.get("source_raw") or "")
-            seg_cits = [c for c in doc.get("citations", []) if int(c.get("seg_index") or 0) == int(cit["seg_index"])]
-            score_obj = score_citation(cit, seg_raw, doc, scorer_ctx, seg_cits=seg_cits)
-            real_lex = float(score_obj["dimensions"]["lexical_fidelity"])
-            real_work = float(score_obj["dimensions"]["work_authority_match"])
-            real_top = float(score_obj["dimensions"]["topic_alignment"])
-            scored_overrides += 1
-            if score_obj["triage_tier"] == "escalate":
-                escalated_overrides.append(f"{cid}->{sref}({score_obj['action_flags']})")
-            ver_status = (
-                "verified_exact"
-                if real_lex >= 0.65 and real_work >= 0.70 and real_top >= 0.55
-                else "verified_paraphrase"
-            )
-            cit["verification"] = {
-                "status": ver_status,
-                "method": "deterministic_ngram",
-                "confidence": round(max(0.75, min(0.95, score_obj["composite_score"])), 2),
-                "audit_id": aid,
-                "accuracy_scores": score_obj,
-            }
-            aud = audits_by_id.get(aid)
-            if aud:
-                aud.setdefault("context_isolation_guarantee", {})["target_text_fetched_from_local_db"] = True
-                aud["blind_inputs"]["candidate_sefaria_ref"] = sref
-                aud["deterministic_checks"] = {
-                    "ref_exists_in_local_sefaria_db": prov == "sefaria",
-                    "anchor_substring_exact": True,
-                    "ngram_jaccard_overlap": round(real_lex, 4),
-                    "accuracy_triage_tier": score_obj["triage_tier"],
+                    cit.pop("source_url", None)
+                cit["canonical_excerpt_he"] = excerpt
+                cit["category"] = cat
+                cit["source_text_available"] = True
+                cit["source_provider"] = prov
+                for lk in ("source_license", "source_license_url", "source_version_title", "source_version_url"):
+                    if ent.get(lk):
+                        cit[lk] = str(ent[lk]).strip()
+                    else:
+                        cit.pop(lk, None)
+                cit.pop("unresolved_source_id", None)
+                cit["diyuk_check"] = {
+                    **(cit.get("diyuk_check") or {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False}),
+                    "diyuk_phrase_in_sefaria": prov == "sefaria",
                 }
-                aud["verdict"] = "accepted"
-            ch.annotate_citation(cit, segs_by_idx.get(cit["seg_index"]), maamar_id=mid, overrides=overrides)
-            changed_mids.add(mid)
+                aid = cit["verification"]["audit_id"]
+                seg_obj = segs_by_idx.get(cit["seg_index"]) or {}
+                seg_raw = str(seg_obj.get("source_raw") or "")
+                seg_cits = [
+                    c for c in doc.get("citations", []) if int(c.get("seg_index") or 0) == int(cit["seg_index"])
+                ]
+                score_obj = score_citation(cit, seg_raw, doc, scorer_ctx, seg_cits=seg_cits, sqlite_conn=score_conn)
+                real_lex = float(score_obj["dimensions"]["lexical_fidelity"])
+                real_work = float(score_obj["dimensions"]["work_authority_match"])
+                real_top = float(score_obj["dimensions"]["topic_alignment"])
+                scored_overrides += 1
+                if score_obj["triage_tier"] == "escalate":
+                    escalated_overrides.append(f"{cid}->{sref}({score_obj['action_flags']})")
+                ver_status = (
+                    "verified_exact"
+                    if real_lex >= 0.65 and real_work >= 0.70 and real_top >= 0.55
+                    else "verified_paraphrase"
+                )
+                cit["verification"] = {
+                    "status": ver_status,
+                    "method": "deterministic_ngram",
+                    "confidence": round(max(0.75, min(0.95, score_obj["composite_score"])), 2),
+                    "audit_id": aid,
+                    "accuracy_scores": score_obj,
+                }
+                aud = audits_by_id.get(aid)
+                if aud:
+                    aud.setdefault("context_isolation_guarantee", {})["target_text_fetched_from_local_db"] = True
+                    aud["blind_inputs"]["candidate_sefaria_ref"] = sref
+                    aud["deterministic_checks"] = {
+                        "ref_exists_in_local_sefaria_db": prov == "sefaria",
+                        "anchor_substring_exact": True,
+                        "ngram_jaccard_overlap": round(real_lex, 4),
+                        "accuracy_triage_tier": score_obj["triage_tier"],
+                    }
+                    aud["verdict"] = "accepted"
+                ch.annotate_citation(cit, segs_by_idx.get(cit["seg_index"]), maamar_id=mid, overrides=overrides)
+                changed_mids.add(mid)
+            if mid in changed_mids:
+                sync_shard_editorial(doc, create_if_missing=True)
+                ch.annotate_shard_citations(doc)
     if escalated_overrides:
         print(
             f"WARNING: {len(escalated_overrides)} override(s) flagged escalate by citation_scorer: {escalated_overrides[:5]}"
@@ -271,6 +280,7 @@ def main() -> int:
         shard_docs=shard_docs,
         changed_shard_writes=changed_shard_writes,
         audits_doc=audits_doc,
+        sqlite_path=SQLITE_PATH,
         stage="apply_external_source_fixes",
         unresolved_builder=_build_unresolved,
     )
