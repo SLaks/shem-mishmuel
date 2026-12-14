@@ -93,11 +93,10 @@ def load_audits_doc(
     *,
     manifest: dict[str, Any] | None = None,
     root: Path | None = None,
-    strict: bool = False,
 ) -> dict[str, Any]:
     """
     Load unified `{"schema_version": ..., "audits": [...]}` from sharded `data/audits/index.json`
-    (falling back gracefully to legacy monolithic `data/audits/audits.json`).
+    (falling back cleanly to legacy monolithic `data/audits/audits.json`).
     """
     base_root = root or audits_dir.parent.parent
     idx_path = audits_dir / INDEX_FILENAME
@@ -109,10 +108,7 @@ def load_audits_doc(
         for rel in rel_files:
             fp = base_root / rel
             if not fp.exists():
-                if strict:
-                    raise FileNotFoundError(f"Missing audit shard listed in {idx_path}: {fp}")
-                log.warning("Audit shard listed in %s does not exist: %s", idx_path, fp)
-                continue
+                raise FileNotFoundError(f"Missing audit shard listed in {idx_path}: {fp}")
             sub_doc = json.loads(fp.read_text(encoding="utf-8"))
             all_audits.extend(sub_doc.get("audits") or [])
         return {"schema_version": schema_v, "audits": all_audits}
@@ -141,12 +137,10 @@ def build_sharded_audit_writes(
     audits_dir: Path = AUDITS_DIR,
     root: Path | None = None,
     known_sections: set[str] | None = None,
-    keep_monolithic: bool = False,
 ) -> dict[Path, dict[str, Any]]:
     """
     Return `{Path: payload_dict}` writes representing `data/audits/<section>.json`,
     `data/audits/global.json`, and `data/audits/index.json`.
-    When `keep_monolithic` is True, also includes `data/audits/audits.json` (used only in tests).
     """
     base_root = root or audits_dir.parent.parent
     partitioned = partition_audits_by_section(audits, known_sections=known_sections)
@@ -176,11 +170,6 @@ def build_sharded_audit_writes(
         "files": shard_rels,
     }
     writes[audits_dir / INDEX_FILENAME] = idx_payload
-    if keep_monolithic:
-        writes[audits_dir / LEGACY_MONOLITHIC_FILENAME] = {
-            "schema_version": schema_version,
-            "audits": list(audits),
-        }
     return writes
 
 
@@ -190,9 +179,8 @@ def save_sharded_audits(
     audits_dir: Path = AUDITS_DIR,
     root: Path | None = None,
     known_sections: set[str] | None = None,
-    remove_legacy_monolith: bool = True,
 ) -> dict[str, Any]:
-    """Write section-sharded audit files atomically and remove obsolete `audits.json` monolith if requested."""
+    """Write section-sharded audit files atomically and remove obsolete `audits.json` monolith."""
     audits = list(audits_doc.get("audits") or [])
     schema_v = str(audits_doc.get("schema_version") or "1.0.0")
     audits_dir.mkdir(parents=True, exist_ok=True)
@@ -202,11 +190,9 @@ def save_sharded_audits(
         audits_dir=audits_dir,
         root=root,
         known_sections=known_sections,
-        keep_monolithic=False,
     )
     for fp, payload in writes.items():
         atomic_write_json(fp, payload)
-    if remove_legacy_monolith:
-        legacy_p = audits_dir / LEGACY_MONOLITHIC_FILENAME
-        legacy_p.unlink(missing_ok=True)
+    legacy_p = audits_dir / LEGACY_MONOLITHIC_FILENAME
+    legacy_p.unlink(missing_ok=True)
     return writes[audits_dir / INDEX_FILENAME]

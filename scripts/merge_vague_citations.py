@@ -1049,7 +1049,6 @@ def main() -> int:
         changed_shard_writes=changed_shard_writes,
         audits_doc=audits_doc,
         extra_meta_by_cid=extra_meta_by_cid,
-        verify_citation_audits=True,
         stage="merge_vague_citations",
     )
     eff_lp = (

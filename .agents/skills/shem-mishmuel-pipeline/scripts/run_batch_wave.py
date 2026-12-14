@@ -23,8 +23,7 @@ Expected `Args` keys:
   workspace       Optional: "inherit" (default), "share", or "branch"
   worker_timeout_s Optional: per-worker wall-clock cap in seconds (default 420; <=0 disables)
   run_dir         Optional: run directory where `red_flag_pause.json` is written on mid-wave pause
-  fail_pause_threshold Optional: chunk failure count threshold to pause wave (default 2; <=0 disables)
-  verify_output_exists Optional: verify `ok` workers wrote valid non-empty JSON on disk (default False)
+  fail_pause_threshold Optional: chunk failure count threshold to pause wave (default 2; clamped >= 1)
 """
 
 from __future__ import annotations
@@ -202,8 +201,7 @@ async def _execute_wave() -> None:
     worker_timeout_s = 420.0 if raw_timeout in (None, "") else float(raw_timeout)
     run_dir = Path(str(cfg["run_dir"])) if cfg.get("run_dir") else None
     raw_fail_thresh = cfg.get("fail_pause_threshold")
-    fail_pause_threshold = 2 if raw_fail_thresh in (None, "") else int(raw_fail_thresh)
-    verify_output_exists = bool(cfg.get("verify_output_exists", False))
+    fail_pause_threshold = max(1, 2 if raw_fail_thresh in (None, "") else int(raw_fail_thresh))
 
     if not batches_dir.exists():
         raise FileNotFoundError(f"batches_dir not found: {batches_dir}")
@@ -289,20 +287,19 @@ async def _execute_wave() -> None:
     flat_results: list[dict[str, Any]] = []
     for chunk_idx, chunk in enumerate(chunks, 1):
         res_chunk = await parallel(chunk, _run_one)
-        if verify_output_exists:
-            for row in res_chunk:
-                if row.get("status") == "ok":
-                    out_p = Path(str(row.get("out_file") or ""))
-                    valid_file = False
-                    if out_p.exists() and out_p.stat().st_size > 2:
-                        try:
-                            json.loads(out_p.read_text(encoding="utf-8"))
-                            valid_file = True
-                        except (OSError, ValueError):
-                            valid_file = False
-                    if not valid_file:
-                        row["status"] = "missing_output"
-                        row["error"] = "Worker reported ok but output file is missing or invalid JSON"
+        for row in res_chunk:
+            if row.get("status") == "ok":
+                out_p = Path(str(row.get("out_file") or ""))
+                valid_file = False
+                if out_p.exists() and out_p.stat().st_size > 2:
+                    try:
+                        json.loads(out_p.read_text(encoding="utf-8"))
+                        valid_file = True
+                    except (OSError, ValueError):
+                        valid_file = False
+                if not valid_file:
+                    row["status"] = "missing_output"
+                    row["error"] = "Worker reported ok but output file is missing or invalid JSON"
 
         flat_results.extend(res_chunk)
         flags = _detect_wave_red_flags(res_chunk, flat_results, fail_pause_threshold)

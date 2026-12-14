@@ -81,7 +81,7 @@ uv run python scripts/semantic_embeddings.py --recompute-centroids     # Fast li
 uv run python scripts/semantic_embeddings.py --sync-meta               # Sync embedding_meta row (model, embed_dim) without recomputing vectors
 uv run python scripts/semantic_embeddings.py --build
 ```
-Generate `deterministic_packets.json`, `segment_tokens_index.json`, and compact `<= 38 KB` (tail-merged `<= 44 KB`) Option C authoring batches (`author_batches/batch_*.json`) using `split_units.json` (by default `build_compact_packets.py` omits `c_pars` so Step 4 focuses on `mavo`/`tops`/`step`/`gl` without duplicating Step 6A `parallel_retriever.py`; pass `--include-c-pars` only for legacy single-pass parallel experiments):
+Generate `deterministic_packets.json`, `segment_tokens_index.json`, and compact `<= 38 KB` (tail-merged `<= 44 KB`) Option C authoring batches (`author_batches/batch_*.json`) using `split_units.json` (`build_compact_packets.py` omits `c_pars` so Step 4 focuses on `mavo`/`tops`/`step`/`gl` without duplicating Step 6A `parallel_retriever.py`):
 ```powershell
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/build_compact_packets.py --plan local_db/runs/<run_id>/range_plan.json
 ```
@@ -110,7 +110,7 @@ uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs
 ```powershell
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/assemble_and_merge.py --run-dir local_db/runs/<run_id>
 ```
-*(Both `--run-dir` and `--rebuild-existing` preserve prior `topic_id`s alongside newly added topics via `cluster_topics(..., preserve_ids=True)`, content-gate shard writes into `changed_shard_writes`, resolve coarse Tanach container refs down to exact verses and compute 8-dimension `verification.accuracy_scores` across 100% of citations via `citation_scorer.score_maamar_citations`, automatically apply `repair_nikud_and_homographs.apply_post_merge_overlay_to_doc` for Sefaria citation nikud overlays and deterministic Rabbinic homograph guardrails such as shin-dotted `חוֹשֶׁךְ`, replay persistent `local_db/typo_overrides.json` diplomatic typo annotations and `local_db/nikud_contextual_overrides.json` contextual homograph fixes, align `sub_segments` cleanly outside citation and `self_refs` anchors, backfill `target_maamar_id` and `target_seg_index` across all assembled shards via `temporal_selfref_resolver.backfill_assembled_selfref_targets`, run `citation_chain_builder.py` for multi-hop citation chains, same-segment `extra_anchors`, `opening_anchor` resync, and verbal diyuk verification, and atomically commit changed shards + indexes + sharded audits + `data/indexes/graph.json` + `data/manifest.json` + `local_db/corpus_quote_memory.json` via `smlib.corpus_commit.rebuild_and_commit_corpus_indexes`.)*
+*(Both `--run-dir` and `--rebuild-existing` preserve prior `topic_id`s alongside newly added topics via `cluster_topics(...)`, content-gate shard writes into `changed_shard_writes`, resolve coarse Tanach container refs down to exact verses and compute 8-dimension `verification.accuracy_scores` across 100% of citations via `citation_scorer.score_maamar_citations`, automatically apply `repair_nikud_and_homographs.apply_post_merge_overlay_to_doc` for Sefaria citation nikud overlays and deterministic Rabbinic homograph guardrails such as shin-dotted `חוֹשֶׁךְ`, replay persistent `local_db/typo_overrides.json` diplomatic typo annotations and `local_db/nikud_contextual_overrides.json` contextual homograph fixes, align `sub_segments` cleanly outside citation and `self_refs` anchors, backfill `target_maamar_id` and `target_seg_index` across all assembled shards via `temporal_selfref_resolver.backfill_assembled_selfref_targets`, run `citation_chain_builder.py` for multi-hop citation chains, same-segment `extra_anchors`, `opening_anchor` resync, and verbal diyuk verification, and atomically commit changed shards + indexes + sharded audits + `data/indexes/graph.json` + `data/manifest.json` + `local_db/corpus_quote_memory.json` via `smlib.corpus_commit.rebuild_and_commit_corpus_indexes`.)*
 
 **Step 6A. Standalone Two-Stage Parallel Retrieval & Verification (`parallel_retriever.py`, run AFTER Step 6 merge):**
 `parallel_retriever.py --retrieve` auto-scopes to `<run_dir>/range_plan.json` whenever present (pass `--all-shards` only for full-corpus sweeps). Reuses `local_db/query_embedding_cache.sqlite` across reruns/stages, and `--backfill-zero-parallels` automatically archives prior `parallel_*` pass artifacts into `parallel_pass_archive/` while keeping Step 5 `blind_internal_key.json` untouched:
@@ -152,13 +152,12 @@ uv run python scripts/external_source_resolver.py --apply --run-dir local_db/run
 ```
 
 ### Step 6D: Diplomatic Print-Typo Detection & Homograph Repair (`detect_typos.py`)
-Run 10-channel typo & homograph scanning (Channels A–D: multi-subtoken BEREL 3.0 with Piotrkow geresh/acronym filtering, live Sefaria API jagged-text diff, 68-volume SM + 715K SQLite hapax/recurring-OCR/proclitic-stack/2-edit OCR sieve, and universal bibliographic-cue/gematria/full-excerpt diff; plus Strategies E–J: dittography & stray-character scan, optional second-witness `.txt`/`.json`/`.pdf` & raw ALTO/hOCR/Google Vision choice-lattice OCR alignment + `--crop-lines` PNG extraction via `scripts/ocr_scan_witness.py`, opt-in `--use-mlm` Masked-LM log-odds, 68-volume SM bigram collocation OCR sieve, dedicated Rabbinic nikud homograph rules, and `nikud_audit_route` items queued from `local_db/nikud_routed_typo_candidates.json`), Canary-audited blind verification, and persistent override replay automatically scoped to `--run-dir`:
+Run 10-channel typo & homograph scanning automatically (Channels A–D: multi-subtoken BEREL 3.0 with Piotrkow geresh/acronym filtering, live Sefaria API jagged-text diff, 68-volume SM + 715K SQLite hapax/recurring-OCR/proclitic-stack/2-edit OCR sieve, and universal bibliographic-cue/gematria/full-excerpt diff; plus Strategies E–J: dittography & stray-character scan, optional second-witness `.txt`/`.json`/`.pdf` & raw ALTO/hOCR/Google Vision choice-lattice OCR alignment + automatic line-crop PNG extraction via `scripts/ocr_scan_witness.py`, `Sefaria/BERURIA` Masked-LM log-odds, 68-volume SM bigram collocation OCR sieve, dedicated Rabbinic nikud homograph rules, and `nikud_audit_route` items queued from `local_db/nikud_routed_typo_candidates.json`), Canary-audited blind verification, automatic Dicta Nakdan vocalization fallback on `--apply`, and persistent override replay scoped to `--run-dir`:
 ```powershell
-uv run python scripts/detect_typos.py --download-model                             # BypassSandbox=true once
+uv run python scripts/detect_typos.py --download-model                             # BypassSandbox=true once (BEREL 3.0 + BERURIA)
 uv run python scripts/detect_typos.py --fetch-sefaria-live --run-dir local_db/runs/<run_id>  # BypassSandbox=true
 uv run python scripts/detect_typos.py --scan --run-dir local_db/runs/<run_id>
-# Optional enhancements on --scan (or auto-discovered under --run-dir/typo_witnesses, typo_ocr, typo_pages):
-#   --witness-dir <dir> --ocr-dir <dir> --page-images-dir <dir> --crop-lines --use-mlm --mlm-model dicta-il/dictabert
+# Auto-discovered under --run-dir/typo_witnesses, typo_ocr, typo_pages (or pass explicit --witness-dir / --ocr-dir / --page-images-dir)
 # Run typo-triage (Model: flash, --kind typo_triage) -> typo_triage_authored/tverdict_*.json
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage typo-triage --run-dir local_db/runs/<run_id>
 uv run python scripts/detect_typos.py --prepare-blind --run-dir local_db/runs/<run_id>
@@ -166,27 +165,27 @@ uv run python scripts/detect_typos.py --prepare-blind --run-dir local_db/runs/<r
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage typo-blind --run-dir local_db/runs/<run_id>
 uv run python scripts/detect_typos.py --apply --run-dir local_db/runs/<run_id>
 ```
-*(Add `--vocalize-suggestions` to `--apply` when any newly accepted lexical typo lacks a corpus/SQLite pointed attestation and requires Dicta Nakdan vocalization; persists to `local_db/typo_overrides.json` and `local_db/nikud_contextual_overrides.json` so `source_raw` stays immutable.)*
+*(`--apply` automatically invokes Dicta Nakdan vocalization whenever an accepted lexical typo lacks a corpus/SQLite pointed attestation, persisting results to `local_db/typo_overrides.json` and `local_db/nikud_contextual_overrides.json` so `source_raw` stays immutable.)*
 
 ### Step 6E: Inline Author Self-References (`מה שהגדנו במק"א`) & Target Backfill (`temporal_selfref_resolver.py`)
 Extract chronological & inline self-references (`מה שהגדנו במק"א`, `עפי"מ שאמרנו במק"א`, `כבר הגדנו`, `אשתקד`, `בש"ק`) across prior years and earlier pieces in the same year (with all-years fallback excluding self), select from top-5 candidates (`Model: "flash"`, `--kind selfref_author`), verify via Canary-audited `blind-mashgiach` (`Model: "inherit"`, `--kind selfref_blind`), replay `local_db/selfref_overrides.json`, backfill `target_maamar_id` + exact `target_seg_index`, and emit `unresolved_self_refs.json`:
 ```powershell
-uv run python scripts/temporal_selfref_resolver.py --prepare-candidates --scope-to-run --run-dir local_db/runs/<run_id>
+uv run python scripts/temporal_selfref_resolver.py --prepare-candidates --run-dir local_db/runs/<run_id>
 uv run python scripts/temporal_selfref_resolver.py --prepare-author-batches --run-dir local_db/runs/<run_id>
 # Run shem-author (Model: flash, --kind selfref_author) -> selfref_authored/srauthored_*.json
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage selfref-author --run-dir local_db/runs/<run_id>
 uv run python scripts/temporal_selfref_resolver.py --prepare-blind --run-dir local_db/runs/<run_id>
 # Run blind-mashgiach (Model: inherit, --kind selfref_blind) -> selfref_blind_verdicts/srbverdict_*.json
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage selfref-blind --run-dir local_db/runs/<run_id>
-uv run python scripts/temporal_selfref_resolver.py --merge --scope-to-run --run-dir local_db/runs/<run_id>
+uv run python scripts/temporal_selfref_resolver.py --merge --run-dir local_db/runs/<run_id>
 # Run RT-aware authority-cue rescan (Step 6C-bis) when uncovered Tier 1 obligations remain:
 #   uv run python scripts/authority_cue_scanner.py --scan-uncovered --run-dir local_db/runs/<run_id>
-uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage post-merge --run-dir local_db/runs/<run_id> --require-vague-pass --require-typo-pass --require-selfref-pass --require-obligations-discharged
+uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage post-merge --run-dir local_db/runs/<run_id>
 ```
-*(After importing any standalone new range without running Step 6E on older sections, run `uv run python scripts/temporal_selfref_resolver.py --backfill-targets` — also invoked automatically during Step 6 `assemble_and_merge.py` — so older `self_refs` and `intra_shem_mishmuel` parallels link automatically to newly assembled `target_maamar_id` and exact `target_seg_index`.)*
+*(Both `temporal_selfref_resolver.py --prepare-candidates`/`--merge` and `parallel_retriever.py --retrieve` auto-scope to `<run_dir>/range_plan.json` whenever present; after importing any standalone new range without running Step 6E on older sections, run `uv run python scripts/temporal_selfref_resolver.py --backfill-targets` — also invoked automatically during Step 6 `assemble_and_merge.py` — so older `self_refs` and `intra_shem_mishmuel` parallels link automatically to newly assembled `target_maamar_id` and exact `target_seg_index`.)*
 
 ### Self-Healing Adaptive Learning Across All 8 Verification Pipelines
-All `8` pipelines (`typo`, `parallel`, `vague`, `authority_cue`, `selfref`, `unresolved_hunter`, `core_citation`, and `nikud`) automatically read learned allowlists/denylists/priors/bigrams during candidate generation & overlay repair, refresh auto-mined `local_db/corpus_quote_memory.json` on every corpus commit (`smlib.corpus_commit` + `smlib.corpus_quote_memory`), use SQLite `chronology_tier` (`smlib.chronology`) + `comparative_witness_ab` blind escalation for competing classical witnesses, and update `local_db/pipeline_learning.json` via `smlib.adaptive_learning` **strictly after Canary decoy gates pass (`< 3%` false-accepts)** (pass `--ignore-learning` on CLI stages to bypass). Inspect learned state, channel drift alerts, sync recurring contextual nikud overrides into transferable bigram rules, or apply human overrides with:
+All `8` pipelines (`typo`, `parallel`, `vague`, `authority_cue`, `selfref`, `unresolved_hunter`, `core_citation`, and `nikud`) automatically read learned allowlists/denylists/priors/bigrams during candidate generation & overlay repair, refresh auto-mined `local_db/corpus_quote_memory.json` on every corpus commit (`smlib.corpus_commit` + `smlib.corpus_quote_memory`), use SQLite `chronology_tier` (`smlib.chronology`) + `comparative_witness_ab` blind escalation for competing classical witnesses, and update `local_db/pipeline_learning.json` via `smlib.adaptive_learning` **strictly after Canary decoy gates pass (`< 3%` false-accepts)** (outside-repo temp test directories are automatically isolated via `resolve_learning_path`). Inspect learned state, channel drift alerts, sync recurring contextual nikud overrides into transferable bigram rules, or apply human overrides with:
 ```powershell
 uv run python scripts/pipeline_learning_cli.py --report
 uv run python scripts/smlib/adaptive_learning.py --sync-nikud-overrides

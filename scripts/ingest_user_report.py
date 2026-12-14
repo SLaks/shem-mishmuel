@@ -249,9 +249,8 @@ def ingest_report(
     learning_path: Path | None = DEFAULT_LEARNING_PATH,
     canaries_path: Path | None = None,
     registry_path: Path | None = None,
-    sweep: bool = False,
 ) -> dict[str, Any]:
-    """Ingest a user report, audit detector coverage, update `detector_recall`, and optionally sweep siblings."""
+    """Ingest a user report, audit detector coverage, update `detector_recall`, and sweep siblings."""
     items = parse_user_report(report_path)
     alias_lookup, non_src = load_authority_index(registry_path)
     store = AdaptiveLearningStore.load(learning_path) if learning_path is not None else None
@@ -341,7 +340,7 @@ def ingest_report(
                     seen_ids.add(cid)
         atomic_write_json(canaries_path, {"schema_version": "1.0.0", "canaries": existing}, indent=2)
 
-    sibling_counts = run_sibling_sweep(signatures, shards_dir=shards_dir, registry_path=registry_path) if sweep else {}
+    sibling_counts = run_sibling_sweep(signatures, shards_dir=shards_dir, registry_path=registry_path)
     return {
         "total_items": len(results),
         "detected_count": sum(1 for r in results if r["detected"]),
@@ -353,7 +352,6 @@ def ingest_report(
 def main() -> int:
     ap = argparse.ArgumentParser(description="Ingest user mistake reports and verify never-forget recall canaries")
     ap.add_argument("--report", default="", help="Path to user mistake report (.json or .md)")
-    ap.add_argument("--sweep", action="store_true", help="Run read-only sibling sweep across corpus shards")
     ap.add_argument("--verify-canaries", action="store_true", help="Verify permanent never-forget recall canaries")
     ap.add_argument("--canaries-path", default=str(DEFAULT_CANARIES_PATH))
     ap.add_argument("--learning-path", default="")
@@ -369,7 +367,7 @@ def main() -> int:
 
     if args.report:
         lp = Path(args.learning_path) if args.learning_path else None
-        out = ingest_report(Path(args.report), learning_path=lp, sweep=args.sweep)
+        out = ingest_report(Path(args.report), learning_path=lp)
         print(json.dumps(out, ensure_ascii=False, indent=2))
         return 0
 

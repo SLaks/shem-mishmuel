@@ -431,9 +431,7 @@ class TestObligationLedgerAndActions(unittest.TestCase):
             )
             can_p = tdir / "canaries.json"
             learn_p = tdir / "learning.json"
-            out = iur.ingest_report(
-                rep_p, shards_dir=tdir / "maamarim", learning_path=learn_p, canaries_path=can_p, sweep=True
-            )
+            out = iur.ingest_report(rep_p, shards_dir=tdir / "maamarim", learning_path=learn_p, canaries_path=can_p)
             self.assertEqual(out["total_items"], 8)
             self.assertEqual(out["detected_count"], 8)
             can_res = iur.verify_never_forget_canaries(canaries_path=can_p)

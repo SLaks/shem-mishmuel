@@ -515,7 +515,6 @@ def _search_candidates_for_clause(
     prefixes: list[str],
     ext_matcher: esr.LocalMultiProviderMatcher,
     memory_shingles: dict[str, list[dict[str, Any]]],
-    allow_dense: bool = True,
     auth_alias: str = "",
     auth_category: str = "acharonim_chassidus",
 ) -> list[dict[str, Any]]:
@@ -595,31 +594,32 @@ def _search_candidates_for_clause(
             _add_cand(sref, htxt, sc_fts, "scoped_fts")
 
     # 3. Scoped Dense E5 (reusing passage_embeddings + neighbor stitching!)
-    if allow_dense and prefixes:
+    if prefixes:
         try:
             import semantic_embeddings as se  # lazy import so stdlib-only callers never fail
 
-            dense_hits = se.search_book_scoped_dense(
-                con, expanded_clause, prefixes, top_k=10, min_score=None, use_fast_index=True
-            )
-            for sc, stbl, rkey in dense_hits:
-                if stbl == "segments":
-                    row = cur.execute(
-                        "SELECT rowid, he_text, word_count FROM segments WHERE sefaria_ref=?", (rkey,)
-                    ).fetchone()
-                    if row and int(row[2] or 0) <= 2500:
-                        rid, htxt, _wc = row
-                        # Check neighbor segments (rid-1..rid+1) for multi-paragraph paraphrases like Kuzari 2:60-62
-                        nbrs = cur.execute(
-                            "SELECT sefaria_ref, he_text FROM segments WHERE rowid BETWEEN ? AND ? ORDER BY rowid",
-                            (rid - 1, rid + 1),
-                        ).fetchall()
-                        combined = htxt
-                        base_pref = _book_prefix_from_ref(rkey).rstrip("%")
-                        if nbrs and all(n[0].startswith(base_pref[:8]) for n in nbrs if base_pref):
-                            combined = " ... ".join(n[1] for n in nbrs)
-                        cal_sc = max(0.55, min(0.92, 0.55 + (sc - 0.78) * 2.0))
-                        _add_cand(rkey, combined, cal_sc, "scoped_e5")
+            if se.has_embeddings(con):
+                dense_hits = se.search_book_scoped_dense(
+                    con, expanded_clause, prefixes, top_k=10, min_score=None, use_fast_index=True
+                )
+                for sc, stbl, rkey in dense_hits:
+                    if stbl == "segments":
+                        row = cur.execute(
+                            "SELECT rowid, he_text, word_count FROM segments WHERE sefaria_ref=?", (rkey,)
+                        ).fetchone()
+                        if row and int(row[2] or 0) <= 2500:
+                            rid, htxt, _wc = row
+                            # Check neighbor segments (rid-1..rid+1) for multi-paragraph paraphrases like Kuzari 2:60-62
+                            nbrs = cur.execute(
+                                "SELECT sefaria_ref, he_text FROM segments WHERE rowid BETWEEN ? AND ? ORDER BY rowid",
+                                (rid - 1, rid + 1),
+                            ).fetchall()
+                            combined = htxt
+                            base_pref = _book_prefix_from_ref(rkey).rstrip("%")
+                            if nbrs and all(n[0].startswith(base_pref[:8]) for n in nbrs if base_pref):
+                                combined = " ... ".join(n[1] for n in nbrs)
+                            cal_sc = max(0.55, min(0.92, 0.55 + (sc - 0.78) * 2.0))
+                            _add_cand(rkey, combined, cal_sc, "scoped_e5")
         except Exception as exc:
             log.debug("Scoped Dense E5 search failed for %s: %s", auth_alias or clause_raw[:30], exc)
 
@@ -684,12 +684,9 @@ def _load_run_scoped_mids(run_dir: Path) -> set[str] | None:
 
 def scan_uncovered_cues(
     run_dir: Path,
-    use_dense: bool = True,
     *,
     learning_path: Path | None = None,
-    use_learning: bool = True,
     all_shards: bool = False,
-    use_linker_ner: bool = False,
     linker_ner: Any = None,
 ) -> int:
     reg = load_registry()
@@ -697,7 +694,7 @@ def scan_uncovered_cues(
         reg = bootstrap_registry()
     mem = json.loads(MEMORY_PATH.read_text(encoding="utf-8")) if MEMORY_PATH.exists() else {"shingles": {}}
     memory_shingles = mem.get("shingles", {})
-    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path, use_learning=use_learning)
+    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path)
     store = AdaptiveLearningStore.load(eff_lp) if eff_lp and eff_lp.exists() else None
     non_citational_cues = store.get_active_set("authority_cue", "non_citational_cues") if store else set()
     rejected_cue_refs = store.get_active_set("authority_cue", "rejected_cue_refs") if store else set()
@@ -744,10 +741,15 @@ def scan_uncovered_cues(
         for f in batches_dir.glob("*.json"):
             f.unlink()
 
-        if use_linker_ner and linker_ner is None:
+        if linker_ner is None:
             import sefaria_nlp
 
-            linker_ner = sefaria_nlp.SefariaLinkerNER()
+            if sefaria_nlp.is_model_cached(sefaria_nlp.LINKER_NER_MODEL_ID):
+                linker_ner = sefaria_nlp.SefariaLinkerNER()
+            else:
+                log.warning(
+                    "Sefaria/berel-linker-ner not cached locally; run `authority_cue_scanner.py --download-linker-ner` for Layer D NER cues."
+                )
         ner_cache_by_seg: dict[str, list[dict[str, Any]]] = {}
 
         cue_items: list[dict[str, Any]] = []
@@ -868,7 +870,6 @@ def scan_uncovered_cues(
                         auth.get("sefaria_book_prefixes", []),
                         ext_matcher,
                         memory_shingles,
-                        allow_dense=use_dense,
                         auth_alias=rtok,
                         auth_category=auth["category"],
                     )
@@ -1091,10 +1092,9 @@ def record_cue_rescan_feedback(
     authored: dict[str, dict[str, Any]],
     blind_meta: dict[str, dict[str, Any]],
     verdicts: dict[str, dict[str, Any]],
-    force_replay: bool = False,
 ) -> dict[str, Any]:
     """Record post-Canary authority-cue triage and blind verdicts into `store`."""
-    if store.has_applied_run("authority_cue", run_id) and not force_replay:
+    if store.has_applied_run("authority_cue", run_id):
         return {"skipped": True, "reason": "already_applied"}
 
     recorded = 0
@@ -1163,7 +1163,6 @@ def merge_cue_rescan(
     run_dir: Path,
     *,
     learning_path: Path | None = None,
-    use_learning: bool = True,
 ) -> int:
     inv = json.loads((run_dir / "cue_inventory.json").read_text(encoding="utf-8"))
     inv_by_id = {it["cue_id"]: it for it in inv.get("items", [])}
@@ -1523,7 +1522,7 @@ def merge_cue_rescan(
     )
 
     bootstrap_registry()
-    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path, use_learning=use_learning)
+    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path)
     if eff_lp is not None:
         store = AdaptiveLearningStore.load(eff_lp)
         record_cue_rescan_feedback(
@@ -1546,13 +1545,10 @@ def main() -> int:
     ap.add_argument("--scan-uncovered", action="store_true")
     ap.add_argument("--prepare-blind", action="store_true")
     ap.add_argument("--merge", action="store_true")
-    ap.add_argument("--no-dense", action="store_true", help="Disable E5 dense candidate search during scan")
-    ap.add_argument("--use-linker-ner", action="store_true", help="Augment cue scan with Sefaria/berel-linker-ner")
     ap.add_argument(
         "--download-linker-ner", action="store_true", help="Download Sefaria/berel-linker-ner + he_subref_ner"
     )
     ap.add_argument("--learning-path", default=None, help="Optional override path to pipeline_learning.json")
-    ap.add_argument("--ignore-learning", action="store_true", help="Disable reading/writing adaptive learning store")
     ap.add_argument("--all-shards", action="store_true", help="Scan all corpus shards instead of scoping to --run-dir")
     ap.add_argument("--run-dir", default=None, help="Explicit working directory under local_db/runs/<run_id>")
     args = ap.parse_args()
@@ -1577,18 +1573,15 @@ def main() -> int:
     if args.scan_uncovered and run_dir is not None:
         scan_uncovered_cues(
             run_dir,
-            use_dense=not args.no_dense,
             learning_path=lp,
-            use_learning=not args.ignore_learning,
             all_shards=args.all_shards,
-            use_linker_ner=bool(args.use_linker_ner),
         )
         did = True
     if args.prepare_blind and run_dir is not None:
         prepare_cue_blind(run_dir)
         did = True
     if args.merge and run_dir is not None:
-        merge_cue_rescan(run_dir, learning_path=lp, use_learning=not args.ignore_learning)
+        merge_cue_rescan(run_dir, learning_path=lp)
         did = True
     if not did:
         ap.print_help()

@@ -46,6 +46,7 @@ from smlib.catalog import (  # noqa: E402
 )
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
 from smlib.io import atomic_write_json, ensure_sefaria_indexes, open_sqlite  # noqa: E402
+from smlib.logging_utils import get_logger  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -54,6 +55,8 @@ LOGS_DIR = LOCAL_DB / "logs"
 SQLITE_PATH = LOCAL_DB / "sefaria.sqlite"
 DEFAULT_OVERRIDES_PATH = LOCAL_DB / "selfref_overrides.json"
 MAX_BATCH_BYTES = 41_500
+
+log = get_logger("temporal_selfref_resolver")
 
 
 @dataclass(frozen=True)
@@ -760,7 +763,7 @@ def _load_assembled_map(
 def _resolve_run_scope(
     run_dir: Path | None,
     sections: set[str] | list[str] | str | None,
-    scope_to_run: bool,
+    all_shards: bool = False,
 ) -> tuple[set[str] | None, set[str] | None]:
     """Return `(target_mids, target_secs)` for run-scoped self-reference extraction/merging."""
     if sections:
@@ -770,7 +773,7 @@ def _resolve_run_scope(
             sec_set = {str(s).strip().lower() for s in sections if str(s).strip()}
         if sec_set:
             return None, sec_set
-    if not scope_to_run or run_dir is None:
+    if all_shards or run_dir is None:
         return None, None
     det_p = run_dir / "deterministic_packets.json"
     if det_p.exists():
@@ -823,11 +826,9 @@ def _norm_selfref_phrase(text: str) -> str:
 
 def prepare_inline_selfref_candidates(
     run_dir: Path,
-    use_dense: bool = True,
     *,
     learning_path: Path | None = None,
-    use_learning: bool = True,
-    scope_to_run: bool = False,
+    all_shards: bool = False,
     sections: set[str] | list[str] | str | None = None,
     shards_dir: Path | None = None,
     db_path: Path | None = None,
@@ -840,12 +841,12 @@ def prepare_inline_selfref_candidates(
     a top-K slate (`selfref_candidates.json`) plus `missed_cues`.
     """
     run_dir.mkdir(parents=True, exist_ok=True)
-    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path, use_learning=use_learning)
+    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path)
     store = AdaptiveLearningStore.load(eff_lp) if eff_lp and eff_lp.exists() else None
     non_selfref_phrases = store.get_active_set("selfref", "non_selfref_phrases") if store else set()
     rejected_selfref_pairs = store.get_active_set("selfref", "rejected_selfref_pairs") if store else set()
     shards, ref_to_shard = _load_assembled_map(shards_dir)
-    target_mids, target_secs = _resolve_run_scope(run_dir, sections, scope_to_run)
+    target_mids, target_secs = _resolve_run_scope(run_dir, sections, all_shards=all_shards)
     eff_db = Path(db_path) if db_path is not None else SQLITE_PATH
     with open_sqlite(eff_db, readonly=True) as con:
         all_units = con.execute(
@@ -856,7 +857,6 @@ def prepare_inline_selfref_candidates(
         return _prepare_candidates_with_con(
             con,
             run_dir=run_dir,
-            use_dense=use_dense,
             non_selfref_phrases=non_selfref_phrases,
             rejected_selfref_pairs=rejected_selfref_pairs,
             shards=shards,
@@ -905,7 +905,6 @@ def _score_candidate_pool_for_cue(
     con: sqlite3.Connection,
     ref_pool: set[str],
     is_prior_pool: bool,
-    use_dense: bool,
     has_fts: bool,
     thesis_query: str,
     fallback_query: str,
@@ -929,10 +928,10 @@ def _score_candidate_pool_for_cue(
     if not ref_pool:
         return []
     dense_scores: dict[str, float] = {}
-    if use_dense:
-        try:
-            import semantic_embeddings as se
+    try:
+        import semantic_embeddings as se
 
+        if se.has_embeddings(con):
             dense_scores = {
                 rk: dsc
                 for dsc, rk in se.search_shem_mishmuel_dense(
@@ -943,8 +942,8 @@ def _score_candidate_pool_for_cue(
                     min_score=None,
                 )
             }
-        except Exception:
-            pass
+    except (ImportError, sqlite3.Error, RuntimeError, ValueError) as exc:
+        log.debug("Dense selfref search skipped for %s seg %s: %s", mid, si, exc)
     fts_scores = _fts_search_sm(con, thesis_query, allowed_refs=ref_pool, limit=30) if has_fts else {}
     cand_pool = set(dense_scores.keys()) | set(fts_scores.keys()) | (local_bae_refs & ref_pool)
     scored: list[tuple[float, str, str]] = []
@@ -1002,7 +1001,6 @@ def _prepare_candidates_with_con(
     con: sqlite3.Connection,
     *,
     run_dir: Path,
-    use_dense: bool,
     non_selfref_phrases: set[str],
     rejected_selfref_pairs: set[str],
     shards: dict[str, tuple[Path, dict[str, Any]]],
@@ -1226,7 +1224,6 @@ def _prepare_candidates_with_con(
                     con=con,
                     ref_pool=prior_refs,
                     is_prior_pool=True,
-                    use_dense=use_dense,
                     has_fts=has_fts,
                     thesis_query=thesis_query,
                     fallback_query=fallback_q,
@@ -1256,7 +1253,6 @@ def _prepare_candidates_with_con(
                         con=con,
                         ref_pool=fallback_refs,
                         is_prior_pool=False,
-                        use_dense=use_dense,
                         has_fts=has_fts,
                         thesis_query=thesis_query,
                         fallback_query=fallback_q,
@@ -1615,10 +1611,9 @@ def record_selfref_feedback(
     by_sid: dict[str, dict[str, Any]],
     blind_meta: dict[str, dict[str, Any]],
     verdicts: dict[str, dict[str, Any]],
-    force_replay: bool = False,
 ) -> dict[str, Any]:
     """Record post-Canary self-reference blind verdicts into `store`."""
-    if store.has_applied_run("selfref", run_id) and not force_replay:
+    if store.has_applied_run("selfref", run_id):
         return {"skipped": True, "reason": "already_applied"}
 
     recorded = 0
@@ -1950,8 +1945,7 @@ def merge_selfref_verdicts(
     run_dir: Path,
     *,
     learning_path: Path | None = None,
-    use_learning: bool = True,
-    scope_to_run: bool = False,
+    all_shards: bool = False,
     sections: set[str] | list[str] | str | None = None,
     shards_dir: Path | None = None,
     overrides_path: Path | None = None,
@@ -1983,7 +1977,7 @@ def merge_selfref_verdicts(
     )
 
     shards, _ = _load_assembled_map(shards_dir)
-    target_mids, target_secs = _resolve_run_scope(run_dir, sections, scope_to_run)
+    target_mids, target_secs = _resolve_run_scope(run_dir, sections, all_shards=all_shards)
     if target_mids is None and target_secs is None and cand_doc.get("scoped_maamar_ids"):
         scoped_from_cand = set(cand_doc["scoped_maamar_ids"])
         if scoped_from_cand and len(scoped_from_cand) < len(shards):
@@ -2142,7 +2136,7 @@ def merge_selfref_verdicts(
         },
     )
 
-    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path, use_learning=use_learning)
+    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path)
     if eff_lp is not None:
         store = AdaptiveLearningStore.load(eff_lp)
         record_selfref_feedback(
@@ -2445,12 +2439,6 @@ def main() -> int:
     ap.add_argument("--merge", action="store_true")
     ap.add_argument("--backfill-targets", action="store_true")
     ap.add_argument("--build-beit-abba-echoes", action="store_true")
-    ap.add_argument("--no-dense", action="store_true")
-    ap.add_argument(
-        "--scope-to-run",
-        action="store_true",
-        help="Restrict extraction/merging to shards in --run-dir (default when range_plan.json exists)",
-    )
     ap.add_argument(
         "--all-shards",
         action="store_true",
@@ -2458,7 +2446,6 @@ def main() -> int:
     )
     ap.add_argument("--sections", default=None, help="Optional comma-separated section_id filter")
     ap.add_argument("--learning-path", default=None, help="Optional override path to pipeline_learning.json")
-    ap.add_argument("--ignore-learning", action="store_true", help="Disable reading/writing adaptive learning store")
     ap.add_argument("--run-dir", help="Explicit working directory under local_db/runs/<run_id>")
     args = ap.parse_args()
 
@@ -2470,15 +2457,17 @@ def main() -> int:
         )
 
     run_path = Path(args.run_dir) if args.run_dir else None
-    eff_scope = False
-    if run_path is not None and not args.all_shards and not args.sections:
-        has_run_manifest = (run_path / "range_plan.json").exists() or (run_path / "deterministic_packets.json").exists()
-        eff_scope = bool(args.scope_to_run or has_run_manifest)
-        if eff_scope and not args.scope_to_run and (args.prepare_candidates or args.merge):
-            print(
-                f"[scope] Scoped to --run-dir {run_path.name} sections (pass --all-shards to scan full corpus)",
-                flush=True,
-            )
+    if (
+        run_path is not None
+        and not args.all_shards
+        and not args.sections
+        and (args.prepare_candidates or args.merge)
+        and ((run_path / "range_plan.json").exists() or (run_path / "deterministic_packets.json").exists())
+    ):
+        print(
+            f"[scope] Scoped to --run-dir {run_path.name} sections (pass --all-shards to scan full corpus)",
+            flush=True,
+        )
 
     lp = Path(args.learning_path) if args.learning_path else None
     did = False
@@ -2490,10 +2479,8 @@ def main() -> int:
         assert_run = Path(args.run_dir)
         prepare_inline_selfref_candidates(
             assert_run,
-            use_dense=not args.no_dense,
             learning_path=lp,
-            use_learning=not args.ignore_learning,
-            scope_to_run=eff_scope,
+            all_shards=args.all_shards,
             sections=args.sections,
         )
         did = True
@@ -2507,8 +2494,7 @@ def main() -> int:
         merge_selfref_verdicts(
             Path(args.run_dir),
             learning_path=lp,
-            use_learning=not args.ignore_learning,
-            scope_to_run=eff_scope,
+            all_shards=args.all_shards,
             sections=args.sections,
         )
         did = True

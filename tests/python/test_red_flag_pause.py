@@ -253,6 +253,7 @@ class TestRunBatchWavePause(unittest.TestCase):
             called += 1
             if "batch_01.json" in prompt:
                 return {"out_file": "authored_01.json", "items": 0, "status": "red_flag", "error": "Broken schema"}
+            (odir / "authored_02.json").write_text('[{"ok": 1}]', encoding="utf-8")
             return {"out_file": "authored_02.json", "items": 1, "status": "ok"}
 
         async def _fake_parallel(items: list[Any], fn: Any) -> list[Any]:
@@ -264,6 +265,7 @@ class TestRunBatchWavePause(unittest.TestCase):
             bdir = run_dir / "batches"
             odir = run_dir / "out"
             bdir.mkdir(parents=True)
+            odir.mkdir(parents=True)
             for i in range(1, 5):
                 (bdir / f"batch_{i:02d}.json").write_text("[]", encoding="utf-8")
 
@@ -405,7 +407,7 @@ class TestIngestAndStageGateRedFlags(unittest.TestCase):
                 mock.patch.dict(os.environ, {"SM_ISSUES_LOG_PATH": str(issues_p)}),
                 redirect_stdout(io.StringIO()),
             ):
-                rc_one = vso.check_author_stage(run_dir, log_issues=False)
+                rc_one = vso.check_author_stage(run_dir)
             self.assertEqual(rc_one, 2)
             self.assertFalse((run_dir / "red_flag_pause.json").exists())
 
@@ -417,7 +419,7 @@ class TestIngestAndStageGateRedFlags(unittest.TestCase):
                 mock.patch.dict(os.environ, {"SM_ISSUES_LOG_PATH": str(issues_p)}),
                 redirect_stdout(io.StringIO()),
             ):
-                rc_three = vso.check_author_stage(run_dir, log_issues=True)
+                rc_three = vso.check_author_stage(run_dir)
             self.assertEqual(rc_three, EXIT_RED_FLAG_PAUSE)
             self.assertTrue((run_dir / "red_flag_pause.json").exists())
 
@@ -459,14 +461,14 @@ class TestIngestAndStageGateRedFlags(unittest.TestCase):
                 mock.patch.dict(os.environ, {"SM_ISSUES_LOG_PATH": str(issues_p)}),
                 redirect_stdout(io.StringIO()),
             ):
-                rc_blind = vso.check_blind_stage(run_dir, log_issues=True)
+                rc_blind = vso.check_blind_stage(run_dir)
             self.assertEqual(rc_blind, EXIT_RED_FLAG_PAUSE)
 
             with (
                 mock.patch.dict(os.environ, {"SM_ISSUES_LOG_PATH": str(issues_p)}),
                 redirect_stdout(io.StringIO()),
             ):
-                rc_ack = vso.check_blind_stage(run_dir, log_issues=False, ack_red_flags=True)
+                rc_ack = vso.check_blind_stage(run_dir, ack_red_flags=True)
             self.assertEqual(rc_ack, 0)
 
     def test_verify_stage_outputs_parses_ack_flag_without_assert(self) -> None:

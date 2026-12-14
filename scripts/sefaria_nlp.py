@@ -45,6 +45,18 @@ LINKER_NER_MODEL_ID = "Sefaria/berel-linker-ner"
 SUBREF_NER_MODEL_ID = "Sefaria/he_subref_ner"
 BERURIA_MODEL_ID = "Sefaria/BERURIA"
 
+
+def is_model_cached(model_id: str) -> bool:
+    """Return True if `model_id` is already present in the local HuggingFace cache."""
+    try:
+        from huggingface_hub import snapshot_download
+
+        snapshot_download(model_id, local_files_only=True)
+        return True
+    except (ImportError, OSError, ValueError):
+        return False
+
+
 _MAQAF_OR_SPACE_SPLIT_RE = re.compile(r"[^\s\u05be]+")
 _OUTER_PUNCT_LEAD = '.,;:!?"״”’“‘-–—'
 _OUTER_PUNCT_TRAIL = '.,;!?"״”’“‘-–—'
@@ -594,7 +606,7 @@ class SefariaLinkerNER:
         work, loc = strip_trailing_locator(cleaned)
         return work, loc, tuple(parts)
 
-    def detect_spans(self, raw_text: str, *, parse_subrefs: bool = True) -> list[DetectedLinkerSpan]:
+    def detect_spans(self, raw_text: str) -> list[DetectedLinkerSpan]:
         """Run sliding-window BIO NER over `raw_text`, returning sorted non-overlapping spans."""
         if not (raw_text or "").strip():
             return []
@@ -702,7 +714,7 @@ class SefariaLinkerNER:
             ts, te, surf = _trim_span_balanced(raw_text, cs, ce)
             if te <= ts or not HEBREW_LETTER_RE.search(surf):
                 continue
-            work_he, loc_he, parts = self.parse_subref(surf) if (parse_subrefs and ent == "Cit") else ("", "", ())
+            work_he, loc_he, parts = self.parse_subref(surf) if ent == "Cit" else ("", "", ())
             trimmed.append(
                 DetectedLinkerSpan(
                     char_start=ts,

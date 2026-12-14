@@ -318,6 +318,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--report", action="store_true", help="Run non-fatal corpus health telemetry report after validation"
     )
+    # Retained strictly for legacy data/ backlog compatibility in CI (deploy-pages.yml);
+    # per-run strictness is enforced unconditionally in verify_stage_outputs.py --stage post-merge.
     ap.add_argument(
         "--strict-editorial",
         action="store_true",
@@ -328,13 +330,7 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Fail when verified_exact citations carry severe action_flags without blind re-verification",
     )
-    ap.add_argument(
-        "--strict-maamar-ids",
-        default="",
-        help="Comma-separated maamar_ids where editorial parity and status lattice checks are always hard errors",
-    )
     args = ap.parse_args(argv)
-    strict_mids = {m.strip() for m in str(args.strict_maamar_ids or "").split(",") if m.strip()}
     editorial_warnings: list[str] = []
     lattice_warnings: list[str] = []
     errs = ValidationErrorList()
@@ -919,7 +915,7 @@ def main(argv: list[str] | None = None) -> int:
                             shard_srefs_by_seg.get(sidx, []),
                         )
                         for p_msg in parity_issues:
-                            if args.strict_editorial or mid in strict_mids:
+                            if args.strict_editorial:
                                 errs.add(f"maamar({mid}).seg[{sidx}].editorial_parity", p_msg)
                             else:
                                 editorial_warnings.append(f"maamar({mid}).seg[{sidx}]: {p_msg}")
@@ -1212,7 +1208,7 @@ def main(argv: list[str] | None = None) -> int:
                                 )
                         lattice_issues = check_status_lattice(cit, audits_by_id)
                         for l_msg in lattice_issues:
-                            if args.strict_status_lattice or mid in strict_mids:
+                            if args.strict_status_lattice:
                                 errs.add(f"maamar({mid}).cit({cid}).status_lattice", l_msg)
                             else:
                                 lattice_warnings.append(f"maamar({mid}).cit({cid}): {l_msg}")

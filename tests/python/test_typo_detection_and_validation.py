@@ -452,6 +452,7 @@ class TestDetectTyposPipeline(unittest.TestCase):
                 shards_override=[(shard_p, doc)],
                 sm_counts_override=sm_counts,
                 classical_counts_override=classical_counts,
+                mlm_hits_override={},
             )
             self.assertGreaterEqual(scan_res["total_candidates"], 3)
             self.assertEqual(
@@ -691,6 +692,7 @@ class TestDetectTyposPipeline(unittest.TestCase):
                 shards_override=[(p_chan, doc_chan), (p_mik, doc_mik)],
                 sm_counts_override=sm_counts,
                 classical_counts_override=classical_counts,
+                mlm_hits_override={},
             )
             self.assertEqual(scan_res["scoped_maamar_ids"], ["miketz-5672-01"])
             cands = json.loads((run_dir / "typo_candidates.json").read_text(encoding="utf-8"))["candidates"]
@@ -812,6 +814,9 @@ class TestDetectTyposPipeline(unittest.TestCase):
             tdir = Path(tmp)
             run_dir = tdir / "run_gate"
             run_dir.mkdir(parents=True, exist_ok=True)
+            env_patch = mock.patch.dict(os.environ, {"SM_ISSUES_LOG_PATH": str(run_dir / "issues.jsonl")})
+            env_patch.start()
+            self.addCleanup(env_patch.stop)
             (run_dir / "deterministic_packets.json").write_text(
                 json.dumps([{"maamar_id": "chanukah-5675-02"}], ensure_ascii=False), encoding="utf-8"
             )
@@ -839,7 +844,7 @@ class TestDetectTyposPipeline(unittest.TestCase):
                 encoding="utf-8",
             )
             # Missing triage verdicts -> exit 2 + retry batch emitted
-            self.assertEqual(vso.check_typo_triage_stage(run_dir, log_issues=False), 2)
+            self.assertEqual(vso.check_typo_triage_stage(run_dir), 2)
             self.assertTrue((run_dir / "retry_typo_triage_batches" / "retry_tbatch_01.json").exists())
 
             (run_dir / "typo_triage_authored").mkdir(parents=True, exist_ok=True)
@@ -860,7 +865,7 @@ class TestDetectTyposPipeline(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
-            self.assertEqual(vso.check_typo_triage_stage(run_dir, log_issues=False), 0)
+            self.assertEqual(vso.check_typo_triage_stage(run_dir), 0)
 
             (run_dir / "typo_blind_batches").mkdir(parents=True, exist_ok=True)
             pub_items = [
@@ -897,7 +902,7 @@ class TestDetectTyposPipeline(unittest.TestCase):
                 encoding="utf-8",
             )
             # Missing blind verdicts -> exit 2 + retry batch
-            self.assertEqual(vso.check_typo_blind_stage(run_dir, log_issues=False), 2)
+            self.assertEqual(vso.check_typo_blind_stage(run_dir), 2)
             self.assertTrue((run_dir / "retry_typo_blind_batches" / "retry_tbbatch_01.json").exists())
 
             (run_dir / "typo_blind_verdicts").mkdir(parents=True, exist_ok=True)
@@ -929,7 +934,7 @@ class TestDetectTyposPipeline(unittest.TestCase):
                 encoding="utf-8",
             )
             with mock.patch.dict(os.environ, {"SM_ISSUES_LOG_PATH": str(run_dir / "issues.jsonl")}):
-                self.assertEqual(vso.check_typo_blind_stage(run_dir, log_issues=False), 3)
+                self.assertEqual(vso.check_typo_blind_stage(run_dir), 3)
 
             # Retry overrides tb-0002 cleanly -> exit 0
             (run_dir / "typo_blind_verdicts" / "tbverdict_retry_01.json").write_text(
@@ -948,13 +953,15 @@ class TestDetectTyposPipeline(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
-            self.assertEqual(vso.check_typo_blind_stage(run_dir, log_issues=False), 0)
+            self.assertEqual(vso.check_typo_blind_stage(run_dir), 0)
 
             fake_data = tdir / "data"
             (fake_data / "audits").mkdir(parents=True, exist_ok=True)
             (fake_data / "maamarim").mkdir(parents=True, exist_ok=True)
+            (run_dir / "selfref_candidates.json").write_text(json.dumps({"items": []}), encoding="utf-8")
+            (run_dir / "unresolved_self_refs.json").write_text(json.dumps({"items": []}), encoding="utf-8")
             with mock.patch.object(vso, "DATA_DIR", fake_data):
-                self.assertEqual(vso.scan_post_merge(run_dir, require_typo_pass=True, log_issues=False), 2)
+                self.assertEqual(vso.scan_post_merge(run_dir), 2)
                 (run_dir / "typo_apply_summary.json").write_text(
                     json.dumps(
                         {
@@ -965,7 +972,44 @@ class TestDetectTyposPipeline(unittest.TestCase):
                     ),
                     encoding="utf-8",
                 )
-                self.assertEqual(vso.scan_post_merge(run_dir, require_typo_pass=True, log_issues=False), 0)
+                self.assertEqual(vso.scan_post_merge(run_dir), 0)
+
+                # Unconditional post-merge check also rejects editorial parity violations on run shards
+                bad_shard_dir = fake_data / "maamarim" / "chanukah"
+                bad_shard_dir.mkdir(parents=True, exist_ok=True)
+                (bad_shard_dir / "chanukah-5675-02.json").write_text(
+                    json.dumps(
+                        {
+                            "maamar_id": "chanukah-5675-02",
+                            "section_id": "chanukah",
+                            "mavo": {
+                                "opening_anchor": {
+                                    "sefaria_ref": "Genesis 1:1",
+                                    "display_ref_he": "בראשית א׳:א׳",
+                                },
+                                "kushyos": [],
+                                "summary_he": "",
+                            },
+                            "segments": [
+                                {
+                                    "seg_index": 1,
+                                    "source_raw": "קטע לבדיקה",
+                                    "source_nikud": "קֶטַע לִבְדִיקָה",
+                                    "editorial": {
+                                        "punct_edits": [{"raw_pos": 0, "replace_len": 0, "text": "”"}],
+                                        "sub_segments": [],
+                                    },
+                                }
+                            ],
+                            "citations": [],
+                            "self_refs": [],
+                            "parallels": [],
+                        },
+                        ensure_ascii=False,
+                    ),
+                    encoding="utf-8",
+                )
+                self.assertEqual(vso.scan_post_merge(run_dir), 2)
 
 
 class TestUpgradedChannelsAndNewStrategies(unittest.TestCase):
@@ -1120,6 +1164,7 @@ class TestUpgradedChannelsAndNewStrategies(unittest.TestCase):
                 maamar_ids=["chanukah-5675-02"],
                 sm_counts_override=sm_counts,
                 classical_counts_override=Counter(),
+                mlm_hits_override={},
             )
             cands = json.loads((run_dir / "typo_candidates.json").read_text(encoding="utf-8"))["candidates"]
             flagged = {c["original_he"]: c for c in cands}
@@ -1168,6 +1213,7 @@ class TestUpgradedChannelsAndNewStrategies(unittest.TestCase):
                 shards_override=[(sp, doc)],
                 sm_counts_override=sm_counts,
                 classical_counts_override=classical_counts,
+                mlm_hits_override={},
             )
             cands = json.loads((run_dir / "typo_candidates.json").read_text(encoding="utf-8"))["candidates"]
             by_w = {c["original_he"]: [n["word"] for n in c["signals"]["suggested_neighbors"]] for c in cands}

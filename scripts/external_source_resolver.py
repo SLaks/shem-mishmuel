@@ -3384,7 +3384,6 @@ def _rebuild_sources_and_manifest(
         audits_doc=audits_doc,
         extra_meta_by_cid=extra_meta_by_cid,
         local_db_indexed_segments=local_db_cnt,
-        verify_citation_audits=True,
         stage="external_source_resolver",
     )
 
@@ -3393,11 +3392,8 @@ def run_apply(
     shard_docs: dict[str, dict[str, Any]],
     items: list[dict[str, Any]],
     run_dir: Path | None = None,
-    *,
-    skip_index: bool = False,
 ) -> int:
-    if not skip_index:
-        index_external_caches_into_sqlite()
+    index_external_caches_into_sqlite()
 
     scoped_mids: set[str] | None = None
     if run_dir:
@@ -3623,7 +3619,6 @@ def main() -> int:
         action="store_true",
         help="Index cached external sources into local_db/sefaria.sqlite without modifying data/ shards",
     )
-    ap.add_argument("--skip-index", action="store_true", help="Skip cache re-indexing during --apply")
     args = ap.parse_args()
 
     if args.fetch_jewishbooks or args.jewishbooks_work:
@@ -3654,7 +3649,7 @@ def main() -> int:
 
     if args.fetch_only:
         return run_fetch_only(items)
-    return run_apply(shard_docs, items, run_dir=run_dir, skip_index=bool(args.skip_index))
+    return run_apply(shard_docs, items, run_dir=run_dir)
 
 
 if __name__ == "__main__":

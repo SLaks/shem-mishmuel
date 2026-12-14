@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DIR = ROOT / "scripts"
@@ -369,9 +371,6 @@ class TestSelfRefPipelineAndBackfill(unittest.TestCase):
 
             rc = tsr.prepare_inline_selfref_candidates(
                 run_dir,
-                use_dense=False,
-                use_learning=False,
-                scope_to_run=True,
                 shards_dir=shards_dir,
                 db_path=dbp,
             )
@@ -396,7 +395,8 @@ class TestSelfRefPipelineAndBackfill(unittest.TestCase):
             (run_dir / "selfref_authored" / "srauthored_01.json").write_text(
                 json.dumps({"selections": selections}, ensure_ascii=False), encoding="utf-8"
             )
-            self.assertEqual(vso.check_selfref_author_stage(run_dir, log_issues=False), 0)
+            with mock.patch.dict(os.environ, {"SM_ISSUES_LOG_PATH": str(run_dir / "issues.jsonl")}):
+                self.assertEqual(vso.check_selfref_author_stage(run_dir), 0)
 
             # Blind preparation + validation + merge
             self.assertEqual(tsr.prepare_selfref_blind(run_dir, canary_seed=42, shards_dir=shards_dir, db_path=dbp), 0)
@@ -418,15 +418,14 @@ class TestSelfRefPipelineAndBackfill(unittest.TestCase):
             (run_dir / "selfref_blind_verdicts" / "srbverdict_01.json").write_text(
                 json.dumps({"verdicts": verdicts}, ensure_ascii=False), encoding="utf-8"
             )
-            self.assertEqual(vso.check_selfref_blind_stage(run_dir, log_issues=False), 0)
+            with mock.patch.dict(os.environ, {"SM_ISSUES_LOG_PATH": str(run_dir / "issues.jsonl")}):
+                self.assertEqual(vso.check_selfref_blind_stage(run_dir), 0)
 
             overrides_p = tmp / "selfref_overrides.json"
             overrides_p.write_text(json.dumps({"overrides": []}), encoding="utf-8")
             self.assertEqual(
                 tsr.merge_selfref_verdicts(
                     run_dir,
-                    use_learning=False,
-                    scope_to_run=True,
                     shards_dir=shards_dir,
                     overrides_path=overrides_p,
                 ),

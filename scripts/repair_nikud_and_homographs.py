@@ -162,12 +162,12 @@ def build_segment_hint(raw_text: str, context_hint_he: str) -> tuple[str, list[d
     return "".join(pieces), records
 
 
-def post_dicta(endpoint: str, text: str, retries: int = 3, addmorph: bool = True) -> list[dict[str, Any]]:
+def post_dicta(endpoint: str, text: str, retries: int = 3) -> list[dict[str, Any]]:
     body = {
         "task": "nakdan",
         "genre": "rabbinic",
         "data": text,
-        "addmorph": addmorph,
+        "addmorph": True,
         "keepqq": True,
         "keepktivmale": True,
         "keepmetagim": False,
@@ -506,7 +506,7 @@ def cmd_fetch_dicta(limit: int = 0, refresh_morph: bool = False) -> int:
             batch_text = sep.join(x[1] for x in ch)
             batch_mapped_ok = False
             try:
-                d_res = post_dicta(endpoint, batch_text, addmorph=True)
+                d_res = post_dicta(endpoint, batch_text)
                 flat_recs: list[dict[str, Any]] = []
                 seg_slices: list[tuple[int, int, int, list[dict[str, Any]]]] = []
                 for s_idx, _htxt, recs in ch:
@@ -531,7 +531,7 @@ def cmd_fetch_dicta(limit: int = 0, refresh_morph: bool = False) -> int:
 
             if not batch_mapped_ok:
                 for s_idx, htxt_seg, recs in ch:
-                    d_res = post_dicta(endpoint, htxt_seg, addmorph=True)
+                    d_res = post_dicta(endpoint, htxt_seg)
                     opts, morph = map_dicta_to_records_with_morph(htxt_seg, recs, d_res)
                     seg_results[str(s_idx)] = {
                         "raw_toks": [r["raw_tok"] for r in recs],
@@ -1978,13 +1978,12 @@ def run_layers_1_to_3(
     *,
     scope_mids: set[str] | None = None,
     provenance_out: dict[str, Any] | None = None,
-    use_shingle_overlay: bool = True,
 ) -> tuple[dict[str, dict[int, dict[str, Any]]], dict[str, int]]:
     """Run Layers 1-3 + existing/contextual overrides across all shards and return rich state per segment."""
     overrides = na.load_overrides(OVERRIDES_PATH)
     ctx_overrides = load_contextual_overrides()
     cur = sqlite_conn.cursor()
-    shingle_index = build_tanach_shingle_index(cur) if use_shingle_overlay else {}
+    shingle_index = build_tanach_shingle_index(cur)
     stats = {
         "total_tokens": 0,
         "skipped": 0,

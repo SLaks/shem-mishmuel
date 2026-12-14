@@ -1610,7 +1610,7 @@ def search_citation_rescue_dense(
     return [pair for _sc, pair in ranked]
 
 
-def _load_priority_citation_prefixes(include_zohar: bool = True) -> list[str]:
+def _load_priority_citation_prefixes() -> list[str]:
     prefixes: list[str] = list(PRIORITY_CITATION_CORE_PREFIXES)
     if REGISTRY_PATH.exists():
         try:
@@ -1620,14 +1620,13 @@ def _load_priority_citation_prefixes(include_zohar: bool = True) -> list[str]:
                     continue
                 for pref in ent.get("sefaria_book_prefixes", []):
                     p = str(pref or "").strip()
-                    if p and p not in prefixes and (include_zohar or not p.startswith("Zohar")):
+                    if p and p not in prefixes:
                         prefixes.append(p)
         except (OSError, ValueError) as exc:
             log.warning("Could not read priority citation registry %s: %s", REGISTRY_PATH, exc)
-    if include_zohar:
-        for zp in PRIORITY_CITATION_ZOHAR_PREFIXES:
-            if zp not in prefixes:
-                prefixes.append(zp)
+    for zp in PRIORITY_CITATION_ZOHAR_PREFIXES:
+        if zp not in prefixes:
+            prefixes.append(zp)
     return prefixes
 
 
@@ -1657,8 +1656,6 @@ def ensure_clean_fts_maqaf(con: sqlite3.Connection) -> int:
 
 def _select_citation_work_tasks(
     con: sqlite3.Connection,
-    *,
-    include_zohar: bool = True,
 ) -> list[tuple[str, str, str, str, str, bool]]:
     """
     Select unembedded priority citation works (100% coverage, bypassing stream/work caps)
@@ -1695,7 +1692,7 @@ def _select_citation_work_tasks(
                 seen_task.add(k)
 
     # 2. Priority citation works in segments (core works first, Zohar last)
-    prefixes = _load_priority_citation_prefixes(include_zohar=include_zohar)
+    prefixes = _load_priority_citation_prefixes()
     core_set = set(PRIORITY_CITATION_CORE_PREFIXES)
     for pref in prefixes:
         is_zohar = pref.startswith("Zohar")
@@ -1731,7 +1728,6 @@ def _select_citation_work_tasks(
 
 def cmd_build_citation_works(
     batch_size: int = 96,
-    include_zohar: bool = True,
     config: EmbeddingSearchConfig = DEFAULT_CONFIG,
 ) -> int:
     """Embed 100% of priority cited works and chunked long passages for citation & self-ref rescue."""
@@ -1756,7 +1752,7 @@ def cmd_build_citation_works(
                 flush=True,
             )
 
-        tasks = _select_citation_work_tasks(con, include_zohar=include_zohar)
+        tasks = _select_citation_work_tasks(con)
         if not tasks:
             print("All priority citation works & chunks already embedded.", flush=True)
             compute_stream_centroids(con, config=config)
@@ -2773,7 +2769,6 @@ def main() -> int:
     ap.add_argument(
         "--include-citation-works", action="store_true", help="With --build, also encode priority citation works"
     )
-    ap.add_argument("--no-zohar", action="store_true", help="Exclude main Zohar when running --build-citation-works")
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--max-ext-per-work", type=int, default=1200)
     ap.add_argument("--budget-tier", default="full", choices=("full", "core"), help="Passage stream budget tier")
@@ -2796,9 +2791,7 @@ def main() -> int:
     if args.stats_citation_fast:
         return cmd_stats_citation_fast()
     if args.build_citation_works:
-        return cmd_build_citation_works(
-            batch_size=max(64, args.batch_size), include_zohar=not args.no_zohar, config=cfg
-        )
+        return cmd_build_citation_works(batch_size=max(64, args.batch_size), config=cfg)
     if args.build or args.rebuild:
         rc = cmd_build(
             batch_size=args.batch_size,
@@ -2809,9 +2802,7 @@ def main() -> int:
             max_minutes=args.max_minutes,
         )
         if rc == 0 and args.include_citation_works:
-            rc = cmd_build_citation_works(
-                batch_size=max(64, args.batch_size), include_zohar=not args.no_zohar, config=cfg
-            )
+            rc = cmd_build_citation_works(batch_size=max(64, args.batch_size), config=cfg)
         return rc
     if args.recompute_centroids:
         return cmd_recompute_centroids(config=cfg)

@@ -217,7 +217,6 @@ def inject_canary_decoys(
     stage: str = "blind",
     ratio: float = 0.06,
     min_decoys: int = 4,
-    shuffle: bool = True,
 ) -> tuple[list[T], int]:
     """Inject negative Canary Decoys via a domain-specific `sampler(rng, count)` and `run_id` seed.
 
@@ -237,6 +236,5 @@ def inject_canary_decoys(
     target_count = max(min_decoys, math.ceil(ratio * len(real_items))) if (ratio > 0.0 or min_decoys > 0) else 0
     decoys = list(sampler(rng, target_count)) if target_count > 0 else []
     combined = list(real_items) + decoys
-    if shuffle:
-        rng.shuffle(combined)
+    rng.shuffle(combined)
     return combined, seed

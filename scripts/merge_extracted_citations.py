@@ -281,8 +281,6 @@ def _strip_intro_for_quote(
     ce: int,
     source_text_he: str = "",
     raw_full: str = "",
-    *,
-    suppress_proclitic_opening_quotes: bool = False,
 ) -> tuple[int, int] | None:
     """
     Find token boundaries `[q_cs, q_ce]` of genuine direct quotation inside `[cs, ce]`:
@@ -403,16 +401,6 @@ def _strip_intro_for_quote(
             if hits / len(content_toks) < 0.50:
                 return None
 
-        # D1: by default place opening quote before whole proclitic token (never mid-word);
-        # optional suppression remains configurable via `suppress_proclitic_opening_quotes`.
-        if suppress_proclitic_opening_quotes and not has_explicit_marker:
-            first_c = czm.norm_cons(_clean_tok_for_quote(tokens[w0]["raw"]))
-            if len(first_c) >= 4 and first_c[0] in ("ש", "ד"):
-                sk_full = czm.skeleton_vav_yod(first_c)
-                sk_root = czm.skeleton_vav_yod(first_c[1:])
-                if sk_full not in src_stems and sk_root in src_stems:
-                    return None
-
     # Snap strictly to whole whitespace-token bounds (zero mid-word slicing),
     # then trim trailing sentence punctuation and leading whitespace from raw_full.
     q_cs = int(tokens[w0]["cs"])
@@ -448,8 +436,6 @@ def _finalize_quote_punct_edits(
     base_punct_edits: list[dict[str, Any]],
     final_seg_cits: list[dict[str, Any]],
     extra_nested_quotes: list[list[int]] | None = None,
-    *,
-    suppress_proclitic_opening_quotes: bool = False,
 ) -> list[dict[str, Any]]:
     """
     Combine terminal punctuation edits with constrained hybrid quotation marks,
@@ -487,7 +473,6 @@ def _finalize_quote_punct_edits(
                 int(anc["char_end"]),
                 source_text_he=anc_txt,
                 raw_full=raw,
-                suppress_proclitic_opening_quotes=suppress_proclitic_opening_quotes,
             )
             if not stripped:
                 continue
@@ -580,7 +565,6 @@ def repair_segment_editorial_punct(
     seg_cits: list[dict[str, Any]],
     *,
     create_if_missing: bool = False,
-    suppress_proclitic_opening_quotes: bool = False,
 ) -> bool:
     """
     Idempotently repair existing segment `editorial.punct_edits` (fixing indirect '?',
@@ -646,7 +630,6 @@ def repair_segment_editorial_punct(
         kept_non_quotes,
         seg_cits,
         extra_nested_quotes=extra_nested,
-        suppress_proclitic_opening_quotes=suppress_proclitic_opening_quotes,
     )
     if new_edits == old_edits:
         return False
@@ -1320,7 +1303,6 @@ def main() -> int:
         changed_shard_writes=changed_shard_writes,
         audits_doc=audits_doc,
         extra_meta_by_cid=extra_meta_by_cid,
-        verify_citation_audits=True,
         stage="merge_extracted_citations",
     )
     vs = commit_summary["manifest_doc"]["verification_summary"]

@@ -416,7 +416,6 @@ def rebuild_and_commit_corpus_indexes(
     extra_meta_by_cid: dict[str, dict[str, Any]] | None = None,
     pre_checks: Iterable[Callable[[], Any]] = (),
     local_db_indexed_segments: int | None = None,
-    verify_citation_audits: bool = True,
     stage: str = "corpus_index_commit",
     log_path: PathLike | None = None,
     sources_builder: Callable[[Mapping[str, Mapping[str, Any]]], dict[str, Any]] | None = None,
@@ -429,7 +428,6 @@ def rebuild_and_commit_corpus_indexes(
     build_graph_fn: Callable[..., dict[str, Any]] | None = None,
     manifest_overrides: Mapping[str, Any] | None = None,
     sqlite_path: PathLike | None = None,
-    sync_editorial: bool = False,
 ) -> dict[str, Any]:
     """Compute toc, sources, unresolved_sources, audits, optional topics/themes/graph, and manifest, validate, and commit atomically."""
     d_dir = Path(data_dir)
@@ -515,7 +513,6 @@ def rebuild_and_commit_corpus_indexes(
             audits_dir=d_dir / "audits",
             root=d_dir.parent,
             known_sections=set(SECTION_META_BY_ID.keys()),
-            keep_monolithic=False,
         )
         index_writes.extend(audit_writes.items())
 
@@ -588,7 +585,7 @@ def rebuild_and_commit_corpus_indexes(
         vs["local_db_indexed_segments"] = int(local_db_indexed_segments)
 
     checks: list[Callable[[], Any]] = list(pre_checks)
-    if verify_citation_audits and audits_doc is not None:
+    if audits_doc is not None:
         by_aid = {a["audit_id"] for a in audits_doc.get("audits", []) if "audit_id" in a}
 
         def _check_audits_complete() -> None:
@@ -604,19 +601,18 @@ def rebuild_and_commit_corpus_indexes(
 
         checks.append(_check_audits_complete)
 
-    if sync_editorial:
-        from .editorial_sync import sync_shard_editorial
+    from .editorial_sync import sync_shard_editorial
 
-        if isinstance(changed_shard_writes, Mapping):
-            for doc in changed_shard_writes.values():
-                if isinstance(doc, dict):
-                    sync_shard_editorial(doc, create_if_missing=True)
-        else:
-            changed_list = list(changed_shard_writes)
-            for _p, doc in changed_list:
-                if isinstance(doc, dict):
-                    sync_shard_editorial(doc, create_if_missing=True)
-            changed_shard_writes = changed_list
+    if isinstance(changed_shard_writes, Mapping):
+        for doc in changed_shard_writes.values():
+            if isinstance(doc, dict):
+                sync_shard_editorial(doc, create_if_missing=True)
+    else:
+        changed_list = list(changed_shard_writes)
+        for _p, doc in changed_list:
+            if isinstance(doc, dict):
+                sync_shard_editorial(doc, create_if_missing=True)
+        changed_shard_writes = changed_list
 
     result = commit_corpus_files(
         shard_writes=changed_shard_writes,

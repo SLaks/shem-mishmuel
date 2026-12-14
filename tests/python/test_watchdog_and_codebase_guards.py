@@ -353,7 +353,7 @@ class TestSiblingPipelineFixes(unittest.TestCase):
                 mock.patch.object(pr, "_apply_prefilter_and_enrich", side_effect=_fake_enrich),
                 redirect_stdout(buf),
             ):
-                res_map, _ = pr.retrieve_candidates_for_units([unit], use_dense=False, strict_prefilter=True)
+                res_map, _ = pr.retrieve_candidates_for_units([unit], strict_prefilter=True)
             self.assertEqual(len(res_map["miketz-5671-01"]), 1)
             self.assertIn("[prefilter-fallback] miketz-5671-01", buf.getvalue())
 
@@ -383,10 +383,15 @@ class TestSiblingPipelineFixes(unittest.TestCase):
                 return
 
         seen_prompts: list[str] = []
+        write_out = True
 
         async def _fake_agent(prompt: str = "", **_kwargs):
             seen_prompts.append(prompt)
-            return {"out_file": str(Path("/tmp/out/authored_01.json")), "items": 1, "status": "ok"}
+            out_path = odir / "authored_01.json"
+            if write_out:
+                odir.mkdir(parents=True, exist_ok=True)
+                out_path.write_text('[{"ok": 1}]', encoding="utf-8")
+            return {"out_file": str(out_path), "items": 1, "status": "ok"}
 
         async def _fake_parallel(items, fn):
             return [await fn(x) for x in items]
@@ -446,6 +451,18 @@ class TestSiblingPipelineFixes(unittest.TestCase):
             res_ok = json.loads(buf_ok.getvalue().strip())
             self.assertEqual(res_ok["results"][0]["status"], "ok")
             self.assertTrue(any("ANTI-HANG RULE" in p and "git --no-pager" in p for p in seen_prompts))
+
+            # Returning status="ok" without creating the target JSON triggers missing_output
+            write_out = False
+            (odir / "authored_01.json").unlink()
+            buf_miss = io.StringIO()
+            with (
+                mock.patch.object(ns["asyncio"], "wait_for", side_effect=AssertionError("should bypass wait_for")),
+                redirect_stdout(buf_miss),
+            ):
+                _drive_coro(ns["_execute_wave"]())
+            res_miss = json.loads(buf_miss.getvalue().strip())
+            self.assertEqual(res_miss["results"][0]["status"], "missing_output")
 
 
 class TestStaticCodebaseGuards(unittest.TestCase):
@@ -763,6 +780,67 @@ class TestStaticCodebaseGuards(unittest.TestCase):
                     if mod == "smlib" and alias.name == "catalog":
                         bad.append(f"line {node.lineno}: from smlib import catalog")
         self.assertEqual(bad, [], msg=f"Upward/circular imports in works_registry.py: {bad}")
+
+    def test_no_forbidden_optional_strictness_or_bypass_cli_flags(self) -> None:
+        forbidden_everywhere = {
+            "--require-vague-pass",
+            "--require-typo-pass",
+            "--require-selfref-pass",
+            "--require-obligations-discharged",
+            "--no-log",
+            "--ignore-learning",
+            "--no-learning",
+            "--no-strict-prefilter",
+            "--skip-index",
+            "--skip-links",
+            "--skip-oral",
+            "--skip-resolved-overrides",
+            "--no-indexes",
+            "--no-drop-redundant",
+            "--no-analyze",
+            "--no-checkpoint",
+            "--include-c-pars",
+            "--use-mlm",
+            "--mlm-model",
+            "--download-mlm",
+            "--use-bertevot",
+            "--use-linker-ner",
+            "--crop-lines",
+            "--vocalize-suggestions",
+            "--use-embeddings",
+            "--no-zohar",
+            "--scope-to-run",
+            "--force-replay",
+            "--strict-targets",
+            "--strict-maamar-ids",
+            "--require-embeddings",
+            "--recheck-curated",
+            "--all-hyde",
+            "--include-existing-collective",
+            "--collective-only",
+            "--sweep",
+        }
+        eval_rel = Path("scripts") / "eval_parallel_recall.py"
+        bad: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT)
+            src = p.read_text(encoding="utf-8")
+            try:
+                tree = ast.parse(src, filename=str(p))
+            except SyntaxError:
+                tree = compile(src, str(p), "exec", flags=ast.PyCF_ONLY_AST | ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+            for node in ast.walk(tree):
+                if (
+                    isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Attribute)
+                    and node.func.attr == "add_argument"
+                ):
+                    for arg in node.args:
+                        if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
+                            flag = arg.value.strip()
+                            if flag in forbidden_everywhere or (flag == "--no-dense" and rel != eval_rel):
+                                bad.append(f"{rel}:{node.lineno} defines forbidden optional CLI flag {flag!r}")
+        self.assertEqual(bad, [], msg=f"Forbidden optional strictness/bypass CLI flags found: {bad}")
 
 
 if __name__ == "__main__":

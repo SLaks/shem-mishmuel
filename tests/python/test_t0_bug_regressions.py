@@ -435,16 +435,8 @@ class TestCollectBlindAndSplitterAndMisc(unittest.TestCase):
             with (
                 mock.patch.object(ccg, "SHARDS_DIR", shards),
                 mock.patch.object(rtr, "load_contextual_overrides", return_value={}),
-                mock.patch.object(ccg, "TRIMS", []),
-                mock.patch.object(ccg, "CURATED_OBVIOUS_DROPS", set()),
             ):
-                self.assertEqual(ccg.run_cleanup(apply=False, strict_targets=False), 0)
-
-            with (
-                mock.patch.object(ccg, "SHARDS_DIR", shards),
-                mock.patch.object(rtr, "load_contextual_overrides", return_value={}),
-            ):
-                self.assertEqual(ccg.run_cleanup(apply=False, strict_targets=True), 1)
+                self.assertEqual(ccg.run_cleanup(apply=False), 1)
 
     def test_legacy_assemble_force_and_atomic_sqlite_swap(self) -> None:
         import importlib

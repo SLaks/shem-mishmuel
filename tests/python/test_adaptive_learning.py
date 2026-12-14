@@ -256,7 +256,7 @@ class TestTypoSelfHealingIntegration(unittest.TestCase):
             self.assertIn("mar_eh_vision_vs_mirror:מראה", store.get_active_set("typo", "suppressed_homograph_rules"))
             self.assertEqual(store.get_active_payloads("typo", "learned_ocr_pairs")["בםנה"]["suggested_he"], "בסנה")
 
-            # Verify scan_corpus_candidates honors learning_path and ignores it when use_learning=False
+            # Verify scan_corpus_candidates honors learning_path and isolates outside-repo temp dirs when None
             shard_p = tdir / "bereshis-5671-03.json"
             shard_doc = {
                 "maamar_id": "bereshis-5671-03",
@@ -293,11 +293,10 @@ class TestTypoSelfHealingIntegration(unittest.TestCase):
                 sm_counts_override=sm_counts_ov,
                 classical_counts_override=cls_counts_ov,
                 berel_scores_override=berel_ov,
+                mlm_hits_override={},
                 sqlite_path=empty_sqlite,
                 typo_overrides_path=empty_curated,
                 learning_path=lp,
-                use_learning=True,
-                use_mlm=False,
             )
             cands_lrn = json.loads((run_with_lrn / "typo_candidates.json").read_text(encoding="utf-8"))["candidates"]
             origs_lrn = {c["original_he"]: c for c in cands_lrn}
@@ -315,11 +314,10 @@ class TestTypoSelfHealingIntegration(unittest.TestCase):
                 sm_counts_override=sm_counts_ov,
                 classical_counts_override=cls_counts_ov,
                 berel_scores_override=berel_ov,
+                mlm_hits_override={},
                 sqlite_path=empty_sqlite,
                 typo_overrides_path=empty_curated,
-                learning_path=lp,
-                use_learning=False,
-                use_mlm=False,
+                learning_path=None,
             )
             cands_raw = json.loads((run_no_lrn / "typo_candidates.json").read_text(encoding="utf-8"))["candidates"]
             origs_raw = {c["original_he"] for c in cands_raw}

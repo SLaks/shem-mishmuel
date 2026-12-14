@@ -328,7 +328,7 @@ class TestWitnessDiffAndScanIntegration(unittest.TestCase):
                         }
                     ),
                     classical_counts_override=Counter({"חיצונים": 400}),
-                    crop_lines=True,
+                    mlm_hits_override={},
                 )
 
             self.assertEqual(summary["crops_written"], 1)

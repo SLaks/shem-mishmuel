@@ -68,13 +68,10 @@ SCHEMA_VERSION = "1.0.0"
 def resolve_learning_path(
     run_dir: Path | None,
     learning_path: Path | None = None,
-    use_learning: bool = True,
     *,
     repo_root: Path | None = None,
 ) -> Path | None:
     """Resolve effective learning JSON path while isolating temp/test `run_dir` outside the repo."""
-    if not use_learning:
-        return None
     if learning_path is not None:
         return Path(learning_path)
     root = repo_root if repo_root is not None else ROOT
@@ -246,11 +243,9 @@ class AdaptiveLearningStore:
         self,
         run_id: str,
         outcomes: list[dict[str, Any]],
-        *,
-        force_replay: bool = False,
     ) -> dict[str, int]:
         """Record verified core-citation blind verdicts / scorer rejections into `core_citation` buckets."""
-        if not force_replay and self.has_applied_run("core_citation", run_id):
+        if self.has_applied_run("core_citation", run_id):
             return {"skipped_already_applied": 1}
         counts = {"accepts": 0, "rejects": 0, "upgrades": 0}
         for row in outcomes:
@@ -613,14 +608,13 @@ def record_typo_run_feedback(
     blind_key_items: list[dict[str, Any]] | None = None,
     blind_verdicts: dict[str, dict[str, Any]] | None = None,
     protected_geresh: set[str] | frozenset[str] = frozenset(),
-    force_replay: bool = False,
 ) -> dict[str, Any]:
     """
     Record Canary-verified Stage 1 + Stage 2 typo run outcomes into `store`.
 
     Skips Canary decoys unconditionally and is idempotent per `run_id`.
     """
-    if not force_replay and store.has_applied_run("typo", run_id):
+    if store.has_applied_run("typo", run_id):
         return {"skipped_already_applied": True, "run_id": run_id}
 
     real_blind_by_tid: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
@@ -753,7 +747,6 @@ def sync_contextual_overrides_to_learning(
     store: AdaptiveLearningStore,
     *,
     run_id: str = "contextual_override_sync",
-    force_replay: bool = False,
 ) -> dict[str, Any]:
     """Promote recurring consonant-locked contextual nikud overrides into transferable bigram rules.
 
@@ -765,7 +758,7 @@ def sync_contextual_overrides_to_learning(
     """
     if not overrides_path.exists() or not shards_dir.exists():
         return {"processed": 0, "promoted": 0, "skipped_mismatch": 0}
-    if not force_replay and store.has_applied_run("nikud", run_id):
+    if store.has_applied_run("nikud", run_id):
         return {"skipped_already_applied": True, "run_id": run_id}
 
     raw_doc = json.loads(overrides_path.read_text(encoding="utf-8"))

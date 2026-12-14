@@ -203,7 +203,7 @@ def collect_run_inventory(run_dir: Path) -> dict[str, Any]:
     return _scan_units_into_inventory(units)
 
 
-def run_audit(run_dir: Path | None = None, *, use_bertevot: bool = False, ranker: Any = None) -> int:
+def run_audit(run_dir: Path | None = None, *, ranker: Any = None) -> int:
     inv = collect_run_inventory(run_dir) if run_dir is not None else collect_corpus_inventory()
     poly_by_tok = Counter(it["norm_abbr"] for it in inv["poly_items"])
     unk_by_tok = Counter(u[0] for u in inv["unknown_g2"])
@@ -224,10 +224,15 @@ def run_audit(run_dir: Path | None = None, *, use_bertevot: bool = False, ranker
             print(f"  {v:3d}  {k}")
 
     if inv["unknown_g2"]:
-        if use_bertevot and ranker is None:
+        if ranker is None:
             import sefaria_nlp
 
-            ranker = sefaria_nlp.BeRTevotRanker()
+            if sefaria_nlp.is_model_cached(sefaria_nlp.BERTEVOT_MODEL_ID):
+                ranker = sefaria_nlp.BeRTevotRanker()
+            else:
+                print(
+                    "Note: Sefaria/BeRTevot not cached locally; run `repair_rashei_tevos.py --download-bertevot` for neural suggestions."
+                )
         print("\nUNACCOUNTED G2 SAMPLES:")
         seen_u = set()
         for ntok, mid, sidx, _start, ctx in inv["unknown_g2"]:
@@ -294,7 +299,6 @@ def _enrich_item_with_bertevot(
 def run_prepare_batches(
     *,
     rebuild_all: bool = False,
-    use_bertevot: bool = False,
     ranker: Any = None,
 ) -> int:
     inv = collect_corpus_inventory()
@@ -329,10 +333,15 @@ def run_prepare_batches(
         print("Prepared 0 batches (all polysemous items already covered by contextual overrides).", flush=True)
         return 0
 
-    if use_bertevot and ranker is None:
+    if ranker is None:
         import sefaria_nlp
 
-        ranker = sefaria_nlp.BeRTevotRanker()
+        if sefaria_nlp.is_model_cached(sefaria_nlp.BERTEVOT_MODEL_ID):
+            ranker = sefaria_nlp.BeRTevotRanker()
+        else:
+            print(
+                "Note: Sefaria/BeRTevot not cached locally; run `repair_rashei_tevos.py --download-bertevot` for neural priors."
+            )
 
     raw_by_seg: dict[tuple[str, int], str] = {}
     if ranker is not None:
@@ -565,9 +574,6 @@ def main() -> int:
         "--rebuild-all", action="store_true", help="Ignore existing contextual overrides when preparing batches"
     )
     ap.add_argument("--apply", action="store_true")
-    ap.add_argument(
-        "--use-bertevot", action="store_true", help="Use Sefaria/BeRTevot for unknown suggestions and batch priors"
-    )
     ap.add_argument("--download-bertevot", action="store_true", help="Download Sefaria/BeRTevot into local HF cache")
     ap.add_argument(
         "--eval-bertevot", action="store_true", help="Evaluate Sefaria/BeRTevot against contextual overrides"
@@ -581,12 +587,9 @@ def main() -> int:
     if args.eval_bertevot:
         return run_eval_bertevot()
     if args.audit:
-        return run_audit(
-            run_dir=Path(args.run_dir) if args.run_dir else None,
-            use_bertevot=bool(args.use_bertevot),
-        )
+        return run_audit(run_dir=Path(args.run_dir) if args.run_dir else None)
     if args.prepare_batches:
-        return run_prepare_batches(rebuild_all=bool(args.rebuild_all), use_bertevot=bool(args.use_bertevot))
+        return run_prepare_batches(rebuild_all=bool(args.rebuild_all))
     if args.apply:
         return run_apply()
     ap.print_help()

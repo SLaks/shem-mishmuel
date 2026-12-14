@@ -325,21 +325,17 @@ def compile_vague_cue_pattern(
     store: AdaptiveLearningStore | None = None,
     *,
     learning_path: Path | None = None,
-    use_learning: bool = True,
 ) -> re.Pattern[str]:
     """Compile the collective/vague attribution regex dynamically with adaptive learning hooks."""
-    suppressed: set[str] = set()
-    learned: set[str] = set()
-    if use_learning:
-        active_store = store or AdaptiveLearningStore.load(learning_path or DEFAULT_LEARNING_PATH)
-        suppressed = {
-            strip_diacritics(norm_quotes(x)).strip()
-            for x in active_store.get_active_set("vague", "suppressed_collective_cues")
-        }
-        learned = {
-            strip_diacritics(norm_quotes(x)).strip()
-            for x in active_store.get_active_set("vague", "learned_collective_cues")
-        }
+    active_store = store or AdaptiveLearningStore.load(learning_path or DEFAULT_LEARNING_PATH)
+    suppressed = {
+        strip_diacritics(norm_quotes(x)).strip()
+        for x in active_store.get_active_set("vague", "suppressed_collective_cues")
+    }
+    learned = {
+        strip_diacritics(norm_quotes(x)).strip()
+        for x in active_store.get_active_set("vague", "learned_collective_cues")
+    }
 
     verbs_alt = "|".join(_ATTRIBUTION_VERBS_PREFIX_FREE)
     nouns_alt = "|".join(_COLLECTIVE_NOUNS_PREFIX_FREE)
@@ -376,7 +372,7 @@ def discover_candidate_collective_cues(
     """Scan segments organically for recurring attribution-verb + collective/honorific phrases."""
     counts: Counter[str] = Counter()
     distinct_shards: dict[str, set[str]] = defaultdict(set)
-    base_rx = compile_vague_cue_pattern(use_learning=False)
+    base_rx = compile_vague_cue_pattern()
 
     for doc in shard_docs:
         mid = str(doc.get("maamar_id") or "")
@@ -1169,7 +1165,7 @@ def build_collective_motifs_index(
                 motif_buckets[motif_id] = bucket
 
             # Extract concise cue phrase from the anchor
-            cue_m = compile_vague_cue_pattern(use_learning=False).search(strip_diacritics(exact_text))
+            cue_m = compile_vague_cue_pattern().search(strip_diacritics(exact_text))
             cue_he = cue_m.group(0) if cue_m else strip_diacritics(exact_text)[:40]
 
             occs_list: list[dict[str, Any]] = bucket["occurrences"]

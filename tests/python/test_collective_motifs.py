@@ -42,7 +42,7 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
             store.pin("vague", "learned_collective_cues", "חכמי הדור")
             store.pin("vague", "suppressed_collective_cues", "מקובלים")
 
-            rx = compile_vague_cue_pattern(store=store, use_learning=True)
+            rx = compile_vague_cue_pattern(store=store)
             # Dynamic proclitic + verb+noun expansions (never hardcoded surface strings)
             for phrase in (
                 "והקשו בספרים",

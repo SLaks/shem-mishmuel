@@ -285,7 +285,6 @@ def cluster_topics(
     *,
     embed_fn: Callable[[list[str]], list[list[float]] | None] | None = None,
     config: TopicMatchConfig = DEFAULT_TOPIC_CONFIG,
-    preserve_ids: bool = True,
 ) -> list[dict[str, Any]]:
     """Cluster synonymous/variant topics with order-independent medoid-guarded components.
 
@@ -419,9 +418,7 @@ def cluster_topics(
         final_groups.extend([out_i] for out_i in sorted(rejected_outliers))
 
     # Assemble clustered topic objects (preserving prior valid IDs even when mixed with brand-new topics)
-    reserved_ids: set[str] = (
-        {r["topic_id"] for r in records if re.match(r"^[a-z0-9-]+$", r["topic_id"])} if preserve_ids else set()
-    )
+    reserved_ids: set[str] = {r["topic_id"] for r in records if re.match(r"^[a-z0-9-]+$", r["topic_id"])}
     clusters: list[dict[str, Any]] = []
     cluster_sigs: list[TopicSignature] = []
     cluster_vecs: list[list[float] | None] = []
@@ -436,15 +433,14 @@ def cluster_topics(
         )
         rep = records[rep_idx]
         tid = ""
-        if preserve_ids:
-            if re.match(r"^[a-z0-9-]+$", rep["topic_id"]) and rep["topic_id"] not in used_ids:
-                tid = rep["topic_id"]
-            else:
-                for cand_i in sorted(grp, key=lambda i: (-len(records[i]["occurrences"]), records[i]["topic_id"])):
-                    cand_tid = records[cand_i]["topic_id"]
-                    if re.match(r"^[a-z0-9-]+$", cand_tid) and cand_tid not in used_ids:
-                        tid = cand_tid
-                        break
+        if re.match(r"^[a-z0-9-]+$", rep["topic_id"]) and rep["topic_id"] not in used_ids:
+            tid = rep["topic_id"]
+        else:
+            for cand_i in sorted(grp, key=lambda i: (-len(records[i]["occurrences"]), records[i]["topic_id"])):
+                cand_tid = records[cand_i]["topic_id"]
+                if re.match(r"^[a-z0-9-]+$", cand_tid) and cand_tid not in used_ids:
+                    tid = cand_tid
+                    break
         if not tid:
             while f"top-{next_seq:04d}" in used_ids or f"top-{next_seq:04d}" in reserved_ids:
                 next_seq += 1

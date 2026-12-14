@@ -271,7 +271,6 @@ def main() -> int:
         shard_docs=shard_docs,
         changed_shard_writes=changed_shard_writes,
         audits_doc=audits_doc,
-        verify_citation_audits=True,
         stage="apply_external_source_fixes",
         unresolved_builder=_build_unresolved,
     )

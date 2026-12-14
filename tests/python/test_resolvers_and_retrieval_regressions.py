@@ -679,8 +679,9 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
                         "unresolved_doc": {"summary": {"total_unresolved_citations": 2, "unique_sources": 1}}
                     },
                 ),
+                mock.patch.object(esr, "index_external_caches_into_sqlite", return_value=0),
             ):
-                esr.run_apply(shard_docs, [], run_dir=run_dir, skip_index=True)
+                esr.run_apply(shard_docs, [], run_dir=run_dir)
 
             self.assertEqual(resolved_cids, ["cit-miketz-5671-01-01"])
 

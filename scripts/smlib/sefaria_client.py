@@ -427,7 +427,6 @@ class SefariaClient:
         max_retries: int = 3,
         negative_ttl_days: float | None = None,
         cache_name: Callable[[str], str] = default_cache_name,
-        verify_titles: bool = True,
         now: Callable[[], datetime] = _utc_now,
     ) -> None:
         if api_version not in ("v1", "v3"):
@@ -443,7 +442,6 @@ class SefariaClient:
         self.max_retries = max_retries
         self.negative_ttl_days = negative_ttl_days
         self.cache_name = cache_name
-        self.verify_titles = verify_titles
         self._now = now
 
     # ---------------- URLs & cache paths ----------------
@@ -559,11 +557,10 @@ class SefariaClient:
         payload = self._build_payload(ref, data)
         if not payload.he_text:
             return "empty_he"
-        if self.verify_titles:
-            returned_title = payload.index_title
-            returned_ref = payload.ref
-            if not verify_title_match(ref, returned_ref, returned_title):
-                return f"title_mismatch: got {returned_title or returned_ref!r}"
+        returned_title = payload.index_title
+        returned_ref = payload.ref
+        if not verify_title_match(ref, returned_ref, returned_title):
+            return f"title_mismatch: got {returned_title or returned_ref!r}"
         return ""
 
     def get_text_result(self, ref: str, *, use_cache: bool = True) -> TextResult:

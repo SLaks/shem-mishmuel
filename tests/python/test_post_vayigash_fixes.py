@@ -408,7 +408,7 @@ class TestPostVayigashFixes(unittest.TestCase):
             (verdicts_dir / "verdicts_01.json").write_text(json.dumps(verdicts, ensure_ascii=False), encoding="utf-8")
 
             with mock.patch.object(aam, "DATA_DIR", tdir / "data"), mock.patch.object(aam, "DB_PATH", db_p):
-                shards_out, _auds, _tops = aam.compile_run_shards(run_dir, use_learning=False)
+                shards_out, _auds, _tops = aam.compile_run_shards(run_dir)
             self.assertEqual(len(shards_out), 1)
             self.assertEqual(shards_out[0]["citations"], [])
 
@@ -502,8 +502,8 @@ class TestPostVayigashFixes(unittest.TestCase):
             )
             calls: list[bool] = []
 
-            def _fake_prep(_run_dir, *, scope_to_run=False, **_kwargs):
-                calls.append(scope_to_run)
+            def _fake_prep(_run_dir, *, all_shards=False, **_kwargs):
+                calls.append(not all_shards)
                 return []
 
             with mock.patch.object(tsr, "prepare_inline_selfref_candidates", side_effect=_fake_prep):

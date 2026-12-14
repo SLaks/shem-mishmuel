@@ -293,7 +293,6 @@ def record_core_citation_feedback(
     internal_mapping: dict[str, dict[str, Any]],
     verdicts_by_bid: dict[str, dict[str, Any]],
     anchor_by_obj_id: dict[str, str] | None = None,
-    force_replay: bool = False,
 ) -> dict[str, Any]:
     """Delegate Option-C citation & parallel blind verdicts to `AdaptiveLearningStore` using distinct run tags."""
     optc_cit_run = f"optc:{run_id}"
@@ -301,8 +300,8 @@ def record_core_citation_feedback(
     cit_outcomes: list[dict[str, Any]] = []
     cit_recorded = 0
     par_recorded = 0
-    cit_already = store.has_applied_run("core_citation", optc_cit_run) and not force_replay
-    par_already = store.has_applied_run("parallel", optc_par_run) and not force_replay
+    cit_already = store.has_applied_run("core_citation", optc_cit_run)
+    par_already = store.has_applied_run("parallel", optc_par_run)
     if cit_already and par_already:
         return {"skipped": True, "reason": "already_applied"}
 
@@ -372,7 +371,7 @@ def record_core_citation_feedback(
                 par_recorded += 1
 
     if cit_outcomes and not cit_already:
-        store.record_core_citation_feedback(optc_cit_run, cit_outcomes, force_replay=force_replay)
+        store.record_core_citation_feedback(optc_cit_run, cit_outcomes)
     if par_recorded and not par_already:
         store.mark_run_applied("parallel", optc_par_run)
     return {"skipped": False, "recorded": cit_recorded + par_recorded}
@@ -382,7 +381,6 @@ def compile_run_shards(
     run_dir: Path,
     *,
     learning_path: Path | None = None,
-    use_learning: bool = True,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[tuple[str, dict[str, Any]]]]:
     """
     Compiles newly authored & blind-verified Option-C packets in `run_dir` into validated shard dicts,
@@ -975,7 +973,7 @@ def compile_run_shards(
     else:
         _compile_with_cur(None)
 
-    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path, use_learning=use_learning)
+    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path)
     if eff_lp is not None:
         anchor_by_obj: dict[str, str] = {}
         for pkt in pkts:
@@ -1448,7 +1446,7 @@ def upgrade_and_rebuild_global_indexes(
                 ],
             }
         )
-    canonical_clusters: list[dict[str, Any]] = cluster_topics(raw_topic_dicts, preserve_ids=True)
+    canonical_clusters: list[dict[str, Any]] = cluster_topics(raw_topic_dicts)
     maamar_to_topics: dict[str, list[str]] = defaultdict(list)
     for cl in canonical_clusters:
         for occ in cl["occurrences"]:
@@ -1964,7 +1962,6 @@ def upgrade_and_rebuild_global_indexes(
         changed_shard_writes=changed_shard_writes,
         audits_doc={"schema_version": "1.0.0", "audits": all_final_audits},
         local_db_indexed_segments=local_db_cnt,
-        verify_citation_audits=True,
         stage="assemble_and_merge",
         prebuilt_toc_doc=prebuilt_toc_doc,
         topics_doc=topics_doc,
@@ -2249,7 +2246,6 @@ def main() -> int:
         "--merge-option-c", action="store_true", help="Merge split/Option-C existing corpus migration from --run-dir"
     )
     ap.add_argument("--learning-path", default=None, help="Optional override path to pipeline_learning.json")
-    ap.add_argument("--ignore-learning", action="store_true", help="Disable writing adaptive learning store")
     args = ap.parse_args()
 
     if not args.run_dir and not args.rebuild_existing:
@@ -2267,7 +2263,6 @@ def main() -> int:
         built_shards, extra_audits, extra_topics = compile_run_shards(
             Path(args.run_dir),
             learning_path=lp,
-            use_learning=not args.ignore_learning,
         )
         run_mids = {str(d["maamar_id"]) for d in built_shards if d.get("maamar_id")}
 

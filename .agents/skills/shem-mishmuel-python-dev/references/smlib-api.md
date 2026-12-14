@@ -27,7 +27,7 @@ Crash-safe, fast-serialized JSON, SQLite lifecycle, and Windows lock-tolerant fi
 - `sql_prefix_range(prefix: str) -> tuple[str, str]`: returns `(lo, hi)` bounds for binary-collation B-tree prefix range seeks (`col >= ? AND col < ?`) on `PRIMARY KEY` and standard indexes.
 - `ensure_sefaria_indexes(conn: sqlite3.Connection) -> list[str]`: idempotently creates 18 query/partial/covering indexes across `segments` (`idx_segments_category_wc`, `idx_segments_stream_wc`, `idx_segments_ref_nocase`, `idx_segments_book_wc`), `cocitations` (`idx_cocite_target`, `idx_cocite_anchor_cat`), `external_cocitations` (`idx_ext_cocite_ext_ref`), `external_segments` (`idx_ext_segments_wc`, `idx_ext_segments_cat_wc`, `idx_ext_segments_provider_work`), `external_segments_meta` (`idx_ext_meta_is_dup_ref`, `idx_ext_meta_siman_active`), `citation_rerank_cache` (`idx_cite_rerank_model_ref`), `passage_embeddings` (`idx_emb_ref_key`, `idx_emb_ref_key_nocase`), `passage_embeddings_chunks` (`idx_emb_chunks_tbl_ref_nocase`), and `shem_mishmuel_corpus` (`idx_sm_corpus_section_year`, `idx_sm_corpus_wc`), safely skipping absent tables/columns and returning newly created index names.
 - `drop_redundant_sefaria_indexes(conn: sqlite3.Connection) -> list[str]`: drops 6 redundant/superseded indexes (`idx_cocite_anchor`, `idx_ext_cocite_anchor`, `idx_ext_meta_dup`, `idx_cite_fast_ref`, `idx_emb_chunks_tbl_ref`, `idx_topic_refs_slug`) without touching primary-key autoindexes.
-- `optimize_sqlite(conn_or_path, *, drop_redundant=True, run_analyze=True, analysis_limit=0, optimize_fts=False, fts_merge_pages=None, checkpoint_wal=True, vacuum=False) -> dict[str, Any]`: runs non-destructive index creation, redundant index cleanup, `ANALYZE` + `PRAGMA optimize`, optional FTS5 `'optimize'` / `'merge'`, WAL checkpoint (`TRUNCATE`), and opt-in `VACUUM` without bumping `corpus_epoch`.
+- `optimize_sqlite(conn_or_path, *, analysis_limit=0, optimize_fts=False, fts_merge_pages=None, vacuum=False) -> dict[str, Any]`: unconditionally runs non-destructive index creation, redundant index cleanup, `ANALYZE` + `PRAGMA optimize`, WAL checkpoint (`TRUNCATE`), optional FTS5 `'optimize'` / `'merge'`, and opt-in `VACUUM` without bumping `corpus_epoch`.
 - `sqlite_health_report(conn_or_path) -> dict[str, Any]`: returns read-only diagnostics covering file/WAL size, page/freelist stats, PRAGMAs, `corpus_epoch`, `sqlite_stat1` coverage, missing/redundant indexes, FTS5 segment fragmentation, and actionable recommendations.
 
 ## `smlib.logging_utils`
@@ -52,7 +52,7 @@ Cached Sefaria v1/v3 text, name-canonicalizer, and Linker v3 retrieval (`CACHE_S
 - `TextResult(status, payload=None, error="", transient=False, from_cache=False, url="")`
 - `NameCompletion(title, he_title="", key="", type="", is_primary=False)` and `LinkedRefSpan(char_start, char_end, surface_he, refs, link_failed=False)`
 - `encode_sefaria_ref(ref)`, `sefaria_web_url(ref)`, `norm_book_family(text)`, `verify_title_match(requested_ref, returned_ref, returned_title="")`, `join_jagged_text(value)`, `default_cache_name(ref)`
-- `SefariaClient(cache_dir, *, base_url=SEFARIA_API, rate_limiter=None, http_get=None, http_post=None, api_version="v1", offline=False, timeout=25.0, max_retries=3, negative_ttl_days=None, cache_name=default_cache_name, verify_titles=True, now=...)` with `.get_text_result(ref, *, use_cache=True)`, `.get_text(ref, *, use_cache=True)`, `.resolve_name(name, *, limit=10, type_filter=None, use_cache=True)`, and `.find_refs(text, *, title="", lang="he", max_poll_s=15.0, poll_interval_s=0.5, sleep_fn=time.sleep, use_cache=True)`.
+- `SefariaClient(cache_dir, *, base_url=SEFARIA_API, rate_limiter=None, http_get=None, http_post=None, api_version="v1", offline=False, timeout=25.0, max_retries=3, negative_ttl_days=None, cache_name=default_cache_name, now=...)` (always enforces `verify_title_match`) with `.get_text_result(ref, *, use_cache=True)`, `.get_text(ref, *, use_cache=True)`, `.resolve_name(name, *, limit=10, type_filter=None, use_cache=True)`, and `.find_refs(text, *, title="", lang="he", max_poll_s=15.0, poll_interval_s=0.5, sleep_fn=time.sleep, use_cache=True)`.
 
 ## `smlib.catalog`
 Single source of truth for corpus taxonomy and ordering:
@@ -70,12 +70,12 @@ Non-`assert` verification gates (enforced even under `python -O`):
 - `enforce_canary_gate(total_decoys, false_accepts, *, max_rate=0.03, min_decoys=0, stage="blind", log_path=None) -> float`: verifies false-accept rate `< max_rate` and (when `min_decoys > 0`) `total_decoys >= min_decoys` (`missing_canary_decoys` gate error if zero decoys bypass verification).
 - `load_verdicts_deterministic(verdict_dir, *, pattern="*.json", dedupe_by_id=True) -> list[dict]`: loads `non_retry` sorted first, then `retry` overrides.
 - `load_verdicts_map(verdict_dir, *, pattern="*.json") -> dict[str, dict]`
-- `inject_canary_decoys(real_items, sampler, *, run_id, stage="blind", ratio=0.06, min_decoys=4, shuffle=True) -> tuple[list[T], int]`
+- `inject_canary_decoys(real_items, sampler, *, run_id, stage="blind", ratio=0.06, min_decoys=4) -> tuple[list[T], int]` (always shuffles)
 
 ## `smlib.corpus_commit`
 - `commit_corpus_files(shard_writes, index_writes, manifest_write, *, pre_checks=(), ensure_ascii=False, indent=2, sort_keys=False, trailing_newline=False, stage="corpus_commit", log_path=None) -> dict`
 - `rebuild_sources_index(shard_docs, *, match_book_fn=None, resolve_he_ref_fn=None, is_curated_composite_fn=None) -> dict`
-- `rebuild_and_commit_corpus_indexes(*, data_dir, shard_docs, changed_shard_writes=(), audits_doc=None, extra_meta_by_cid=None, pre_checks=(), local_db_indexed_segments=None, verify_citation_audits=True, stage="corpus_index_commit", log_path=None, prebuilt_toc_doc=None, topics_doc=None, themes_doc=None, extra_index_writes=(), build_graph_fn=None, manifest_overrides=None, sqlite_path=None) -> dict` (supports both delta commits and full-range assembly commits, refreshing `corpus_quote_memory.json` and `collective_motif_registry.json` cleanly).
+- `rebuild_and_commit_corpus_indexes(*, data_dir, shard_docs, changed_shard_writes=(), audits_doc=None, extra_meta_by_cid=None, pre_checks=(), local_db_indexed_segments=None, stage="corpus_index_commit", log_path=None, prebuilt_toc_doc=None, topics_doc=None, themes_doc=None, extra_index_writes=(), build_graph_fn=None, manifest_overrides=None, sqlite_path=None) -> dict` (unconditionally syncs editorial on changed shards, verifies citation audits whenever `audits_doc` is passed, and supports both delta commits and full-range assembly commits, refreshing `corpus_quote_memory.json` and `collective_motif_registry.json` cleanly).
 
 ---
 
@@ -84,8 +84,8 @@ Non-`assert` verification gates (enforced even under `python -O`):
 - `audit_section_for_record(audit, known_sections=None) -> str`: maps maamar audits (`aud-cit-*`, `aud-cit-cue-*`, `aud-cit-iv-*`, `aud-cit-vag-*`, `aud-par-*`, `aud-sref-*`) to owning `section_id`, and routes `theme_cluster`, `topic_locus`, and canary records to `"global"`.
 - `partition_audits_by_section(audits, *, known_sections=None) -> dict[str, list[dict]]`
 - `load_audits_doc(audits_dir=AUDITS_DIR, *, manifest=None, root=None) -> dict`: reads `data/audits/index.json` + all shards when present, falling back cleanly to legacy monolithic `data/audits/audits.json`.
-- `build_sharded_audit_writes(audits, *, schema_version="1.0.0", audits_dir=AUDITS_DIR, root=None, known_sections=None, keep_monolithic=False) -> dict[Path, dict]`
-- `save_sharded_audits(audits_doc, *, audits_dir=AUDITS_DIR, root=None, known_sections=None, remove_legacy_monolith=True) -> dict`: writes section shards, `global.json`, and `index.json` atomically via `atomic_write_json` and removes obsolete `audits.json` when present.
+- `build_sharded_audit_writes(audits, *, schema_version="1.0.0", audits_dir=AUDITS_DIR, root=None, known_sections=None) -> dict[Path, dict]`
+- `save_sharded_audits(audits_doc, *, audits_dir=AUDITS_DIR, root=None, known_sections=None) -> dict`: writes section shards, `global.json`, and `index.json` atomically via `atomic_write_json` and removes obsolete `audits.json` when present.
 
 ---
 
@@ -113,7 +113,7 @@ Non-`assert` verification gates (enforced even under `python -O`):
 
 - `TopicMatchConfig` (`merge_jaccard_min=0.60`, `merge_synonym_jaccard_min=0.55`, `merge_embed_cos_min=0.85`), `DEFAULT_TOPIC_CONFIG`, `TopicSignature`.
 - `extract_topic_signature(term_he, glossary_he="")`, `topic_similarity(sig_a, sig_b, *, embed_cos=None, config=...)`.
-- `cluster_topics(topics_list, *, embed_fn=None, config=..., preserve_ids=True)`: order-independent medoid-guarded topic clustering writing `aliases_he`, deduplicating occurrences, and recomputing surviving `related_topic_ids`.
+- `cluster_topics(topics_list, *, embed_fn=None, config=...)`: order-independent medoid-guarded topic clustering preserving existing `topic_id`s, writing `aliases_he`, deduplicating occurrences, and recomputing surviving `related_topic_ids`.
 - `match_mashal_motifs(text_he)`, `expand_sefaria_topics_for_refs(con, seed_refs, *, exclude_refs=None, limit=35)`.
 
 ---
@@ -132,7 +132,7 @@ Non-`assert` verification gates (enforced even under `python -O`):
 - `AdaptiveLearningStore.load(path=None)` / `.save()`: atomic JSON persistence with corruption recovery, per-run idempotency (`has_applied_run`, `mark_run_applied`), hysteresis promotion/auto-demotion (`record_observation`, `get_active_set`, `get_active_payloads`), immutable human overrides (`pin`, `revoke`), channel precision/drift tracking (`record_channel_metric`, `detect_channel_drift`, `summary_report`), and `record_core_citation_feedback(run_id, outcomes, ...)`.
 - `record_typo_run_feedback(...)`: records Stage 1 + Stage 2 typo/nikud outcomes strictly post-Canary while skipping `is_canary` / `tid.startswith("canary")` decoys and respecting `protected_geresh`.
 - `sync_contextual_overrides_to_learning(overrides_path, shards_dir, store, ...)`: extracts surrounding contexts from `local_db/nikud_contextual_overrides.json`, cross-checks corpus-wide bigram agreement + consonant invariance, and auto-promotes recurring patterns into `nikud.learned_bigram_overrides`.
-- `make_core_pair_key(anchor_text, sefaria_ref)`, `make_witness_upgrade_key(old_ref, new_ref)`, `resolve_learning_path(run_dir, learning_path=None, use_learning=True, *, repo_root=None)`: canonical key builders and shared run-dir isolation helper (temp directories outside `repo_root` return `None`).
+- `make_core_pair_key(anchor_text, sefaria_ref)`, `make_witness_upgrade_key(old_ref, new_ref)`, `resolve_learning_path(run_dir, learning_path=None, *, repo_root=None)`: canonical key builders and shared run-dir isolation helper (temp directories outside `repo_root` return `None`).
 
 ---
 
@@ -152,7 +152,7 @@ Non-`assert` verification gates (enforced even under `python -O`):
 ## `smlib/collective_motifs.py` (Collective Motif Clustering & Option C Builders)
 
 - `DEFAULT_REGISTRY_PATH` (`local_db/collective_motif_registry.json`), `DEFAULT_MOTIFS_INDEX_PATH` (`data/indexes/collective_motifs.json`), `PROVIDER_PRECEDENCE`, `VALID_RELATIONS`.
-- `compile_vague_cue_pattern(store=None, *, learning_path=None, use_learning=True)` and `discover_candidate_collective_cues(shard_docs, *, min_count=2)`: dynamic prefix-free collective cue compilation with automatic proclitic handling and `AdaptiveLearningStore` integration.
+- `compile_vague_cue_pattern(store=None, *, learning_path=None)` and `discover_candidate_collective_cues(shard_docs, *, min_count=2)`: dynamic prefix-free collective cue compilation with automatic proclitic handling and `AdaptiveLearningStore` integration.
 - `classify_cue_family(cue)`, `classify_cue_multiplicity(cue, cue_family=None)`, `target_candidate_count(multiplicity)`.
 - `extract_base_locus_ref(...)`, `motif_content_stems(...)`, `compute_motif_signature(...)`, `cluster_vague_items_into_motifs(...)`, `match_item_to_registry(...)`.
 - `deduplicate_and_fold_candidates(candidates, *, max_candidates=10)`, `detect_lineage_hints(candidates)`, `is_interrogative_cue(...)`, `question_window_boost(...)`.
@@ -182,9 +182,9 @@ Stop-the-Line red-flag clustering, thread-safe loop circuit breakers, and pause 
 
 ## `smlib.editorial_sync`
 
-- `compute_quote_core(raw_full, cs, ce, canonical_excerpt_he="", *, tokens=None, suppress_proclitic_opening_quotes=False)`: computes whole-token `[q_cs, q_ce]` quote boundaries via Smith-Waterman alignment with conjunction/meta-tail trimming and zero mid-word slicing (D1: places `”` before proclitic `ש-` by default).
+- `compute_quote_core(raw_full, cs, ce, canonical_excerpt_he="", *, tokens=None)`: computes whole-token `[q_cs, q_ce]` quote boundaries via Smith-Waterman alignment with conjunction/meta-tail trimming and zero mid-word slicing (D1: places `”` before proclitic `ש-`).
 - `solve_sub_segment_boundaries(raw, subs, seg_cits, seg_self_refs=None, *, seg=None)`: bidirectional split-constraint solver honoring span/introducer vetoes, minimum displacement, rhetoric cues, and `step_he` lexical affinity.
-- `sync_segment_editorial(seg, seg_cits, seg_self_refs=None, *, create_if_missing=True, suppress_proclitic_opening_quotes=False)` / `sync_shard_editorial(doc, ...)`: reconciles `sub_segments`, terminal punctuation, and `punct_edits` quote pairs (including unsplit segments).
+- `sync_segment_editorial(seg, seg_cits, seg_self_refs=None, *, create_if_missing=True)` / `sync_shard_editorial(doc, *, create_if_missing=True)`: reconciles `sub_segments`, terminal punctuation, and `punct_edits` quote pairs (including unsplit segments).
 - `verify_segment_editorial_parity(seg, seg_cits, seg_self_refs=None)`: in-memory cross-layer editorial parity check returning issue strings (zero schema changes).
 
 ## `smlib.obligation_ledger`

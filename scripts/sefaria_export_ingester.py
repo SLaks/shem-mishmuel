@@ -192,7 +192,7 @@ def discover_export_targets(*, use_cache: bool = True) -> dict[str, Any]:
     return manifest
 
 
-def fetch_export_phase(*, dry_run: bool = False, skip_links: bool = False, max_workers: int = 6) -> dict[str, int]:
+def fetch_export_phase(*, dry_run: bool = False, max_workers: int = 6) -> dict[str, int]:
     """Download uncached `Sefaria-Export` works, links CSVs, and topic graphs into `local_db/sefaria_raw/export/`."""
     manifest = discover_export_targets(use_cache=False)
     WORKS_DIR.mkdir(parents=True, exist_ok=True)
@@ -202,9 +202,7 @@ def fetch_export_phase(*, dry_run: bool = False, skip_links: bool = False, max_w
     works_to_dl = [
         w for w in manifest.get("works", []) if not (WORKS_DIR / f"{_slug_for_gcs(w['gcs_name'])}.json").exists()
     ]
-    links_to_dl = (
-        [] if skip_links else [lf for lf in manifest.get("link_files", []) if not (LINKS_DIR / Path(lf).name).exists()]
-    )
+    links_to_dl = [lf for lf in manifest.get("link_files", []) if not (LINKS_DIR / Path(lf).name).exists()]
     misc_to_dl = [mf for mf in manifest.get("misc_files", []) if not (MISC_DIR / Path(mf).name).exists()]
 
     log.info(
@@ -393,7 +391,7 @@ def compute_corpus_coverage(con: sqlite3.Connection) -> dict[str, Any]:
     }
 
 
-def index_export_phase(*, skip_links: bool = False) -> dict[str, Any]:
+def index_export_phase() -> dict[str, Any]:
     """Index downloaded `Sefaria-Export` works, links CSVs, and topic files into `local_db/sefaria.sqlite`."""
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Missing SQLite database at {DB_PATH}")
@@ -511,7 +509,7 @@ def index_export_phase(*, skip_links: bool = False) -> dict[str, Any]:
 
         # Links CSV -> cocitations touching indexed classical segments
         links_added = 0
-        if not skip_links and LINKS_DIR.exists():
+        if LINKS_DIR.exists():
             reg = get_works_registry()
             link_batch: list[tuple[str, str, str]] = []
             for lcsv in sorted(LINKS_DIR.glob("links*.csv")):
@@ -583,16 +581,15 @@ def main() -> int:
     )
     ap.add_argument("--coverage-report", action="store_true", help="Compute and write local_db/corpus_coverage.json")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--skip-links", action="store_true")
     args = ap.parse_args()
 
     if not args.fetch_export and not args.index_export and not args.coverage_report:
         ap.error("Specify --fetch-export, --index-export, and/or --coverage-report")
 
     if args.fetch_export:
-        fetch_export_phase(dry_run=args.dry_run, skip_links=args.skip_links)
+        fetch_export_phase(dry_run=args.dry_run)
     if args.index_export and not args.dry_run:
-        index_export_phase(skip_links=args.skip_links)
+        index_export_phase()
     if args.coverage_report and not args.index_export and not args.dry_run:
         write_coverage_report()
     return 0

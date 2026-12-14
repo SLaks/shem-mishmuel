@@ -255,14 +255,12 @@ def compute_quote_core(
     canonical_excerpt_he: str = "",
     *,
     tokens: list[dict[str, Any]] | None = None,
-    suppress_proclitic_opening_quotes: bool = False,
 ) -> tuple[int, int] | None:
     """Compute whole-token `[q_cs, q_ce]` quote boundaries inside `[cs, ce]`.
 
     Never slices mid-word (always snaps to whitespace-token boundaries), trims
     leading introducers/locators and trailing meta tokens or unaligned conjunctions
-    (`, אך`, `, אבל`, `, וע"כ`), and honors D1 (opening `”` before proclitic `ש-`
-    unless `suppress_proclitic_opening_quotes=True`).
+    (`, אך`, `, אבל`, `, וע"כ`), and honors D1 (opening `”` before proclitic `ש-`).
     """
     toks = tokens if tokens is not None else _tokenize_raw(raw_full)
     tok_idxs = [int(t["w"]) for t in toks if int(t["ce"]) > cs and int(t["cs"]) < ce]
@@ -343,14 +341,6 @@ def compute_quote_core(
             hits = sum(1 for t in content_toks if _token_matches_source(t, src_stems))
             if hits / len(content_toks) < 0.50:
                 return None
-
-        if suppress_proclitic_opening_quotes and not has_explicit_marker:
-            first_c = norm_search_text(_clean_tok(toks[w0]["raw"]))
-            if len(first_c) >= 4 and first_c[0] in ("ש", "ד"):
-                sk_full = fold_final_letters(skeleton_vav_yod(first_c))
-                sk_root = fold_final_letters(skeleton_vav_yod(first_c[1:]))
-                if sk_full not in src_stems and sk_root in src_stems:
-                    return None
 
     q_cs = int(toks[w0]["cs"])
     q_ce = int(toks[w1]["ce"])
@@ -512,7 +502,6 @@ def sync_segment_editorial(
     seg_self_refs: list[dict[str, Any]] | None = None,
     *,
     create_if_missing: bool = True,
-    suppress_proclitic_opening_quotes: bool = False,
 ) -> bool:
     """Synchronize `sub_segments` boundaries, terminal marks, and `punct_edits` quotes with active citations."""
     raw = str(seg.get("source_raw") or "")
@@ -611,7 +600,6 @@ def sync_segment_editorial(
                 int(anc["char_end"]),
                 anc_txt,
                 tokens=toks,
-                suppress_proclitic_opening_quotes=suppress_proclitic_opening_quotes,
             )
             if not q_bounds:
                 continue
@@ -733,7 +721,6 @@ def sync_shard_editorial(
     doc: dict[str, Any],
     *,
     create_if_missing: bool = True,
-    suppress_proclitic_opening_quotes: bool = False,
 ) -> bool:
     """Run `sync_segment_editorial` across every segment in a maamar shard."""
     cits_by_seg: dict[int, list[dict[str, Any]]] = {}
@@ -751,7 +738,6 @@ def sync_shard_editorial(
             cits_by_seg.get(si, []),
             srefs_by_seg.get(si, []),
             create_if_missing=create_if_missing,
-            suppress_proclitic_opening_quotes=suppress_proclitic_opening_quotes,
         ):
             changed = True
     return changed

@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import re
 import sqlite3
 import sys
@@ -448,11 +447,6 @@ def main() -> int:
     ap.add_argument(
         "--repack-only", action="store_true", help="Repack author_batches from existing deterministic_packets.json"
     )
-    ap.add_argument(
-        "--include-c-pars",
-        action="store_true",
-        help="Legacy opt-in: also retrieve candidate_parallels (c_pars) for Step 4 instead of Step 6A parallel_retriever",
-    )
     args = ap.parse_args()
 
     plan_path = Path(args.plan)
@@ -466,7 +460,7 @@ def main() -> int:
         full_packets = json.loads(det_out.read_text(encoding="utf-8"))
         print(f"Loaded {len(full_packets)} existing packet(s) from {det_out} (--repack-only).", flush=True)
     else:
-        full_packets = _build_packets_from_sqlite(plan, run_dir, include_c_pars=bool(args.include_c_pars))
+        full_packets = _build_packets_from_sqlite(plan, run_dir)
 
     # Build word-token index & split hints for Option C unified single-pass authoring
     segment_tokens_index: dict[str, dict[str, list[dict[str, Any]]]] = {}
@@ -525,74 +519,17 @@ def main() -> int:
 def _build_packets_from_sqlite(
     plan: dict[str, Any],
     run_dir: Path,
-    *,
-    include_c_pars: bool = False,
 ) -> list[dict[str, Any]]:
     ensure_sqlite_updated()
     with open_sqlite(DB_PATH) as conn:
-        full_packets = _build_packets_with_conn(conn, plan, run_dir, include_c_pars=include_c_pars)
-    if not include_c_pars:
-        return full_packets
-    # Try enriching candidate_parallels with the 6-channel Dense+Hybrid retriever across all 9 streams
-    try:
-        import parallel_retriever as pr  # noqa: E402
-
-        rich_cands, _ = pr.retrieve_candidates_for_units(full_packets, run_dir=run_dir, require_embeddings=False)
-        for pkt in full_packets:
-            rich = rich_cands.get(pkt["maamar_id"])
-            if rich:
-                pkt["candidate_parallels"] = rich
-    except Exception as e:
-        LOGGER.warning("Using built-in TF-IDF parallel candidates: %s", e)
-        print(f"[build_compact_packets] Note: using built-in TF-IDF parallel candidates ({e})")
-    return full_packets
+        return _build_packets_with_conn(conn, plan, run_dir)
 
 
 def _build_packets_with_conn(
     conn: sqlite3.Connection,
     plan: dict[str, Any],
     run_dir: Path,
-    *,
-    include_c_pars: bool = False,
 ) -> list[dict[str, Any]]:
-    classical_docs: dict[str, tuple[str, tuple[str, str, str, str], Counter[str]]] = {}
-    df_terms: Counter[str] = Counter()
-    doc_norms: dict[str, float] = {}
-    postings: dict[str, list[tuple[str, float]]] = defaultdict(list)
-    cocite_targets_by_anchor: dict[str, list[str]] = defaultdict(list)
-    n_docs = 1
-    idf: dict[str, float] = {}
-
-    if include_c_pars:
-        # Preload whitelisted classical Chassidic/Maharal TF-IDF vectors + IAF co-citation weights
-        for sref, he_raw, he_cons in conn.execute("SELECT sefaria_ref, he_text, he_consonants FROM segments"):
-            cat_meta = match_catalog(sref)
-            if not cat_meta or "Shem MiShmuel" in sref:
-                continue
-            toks = [w for w in he_cons.split() if len(w) >= 3 and w not in STOPWORDS]
-            if len(toks) < 8:
-                continue
-            tf = Counter(toks)
-            classical_docs[sref] = (he_raw, cat_meta, tf)
-            for w in tf:
-                df_terms[w] += 1
-
-        n_docs = max(1, len(classical_docs))
-        idf = {w: math.log((n_docs + 1) / (df + 1)) + 1.0 for w, df in df_terms.items()}
-
-        # Pre-compute document norms and inverted postings index for sub-second cosine scoring
-        for tref, (_he_raw, _cat_meta, t_tf) in classical_docs.items():
-            sq = 0.0
-            for w, c in t_tf.items():
-                wt = (1.0 + math.log(c)) * idf.get(w, 1.0)
-                sq += wt * wt
-                postings[w].append((tref, wt))
-            doc_norms[tref] = math.sqrt(sq) or 1.0
-
-        for aref, tref in conn.execute("SELECT anchor_ref, target_ref FROM cocitations"):
-            if tref in classical_docs:
-                cocite_targets_by_anchor[aref].append(tref)
-
     full_packets: list[dict[str, Any]] = []
     fts_scan_cache: dict[str, list[tuple[str, str, str, str]]] = {}
     split_units_path = run_dir / "split_units.json"
@@ -767,79 +704,6 @@ def _build_packets_with_conn(
                     )
         return cand_cits, cited_anchors_for_iaf
 
-    def _fallback_tfidf_parallels(
-        raw_segs: list[str], cited_anchors_for_iaf: list[str], built_segs: list[dict[str, Any]]
-    ) -> list[dict[str, Any]]:
-        if not include_c_pars:
-            return []
-        maamar_cons = norm_cons(" ".join(raw_segs))
-        m_toks = [w for w in maamar_cons.split() if len(w) >= 3 and w not in STOPWORDS]
-        m_tf = Counter(m_toks)
-        m_vec = {w: (1.0 + math.log(c)) * idf.get(w, 1.0) for w, c in m_tf.items()}
-        m_norm = math.sqrt(sum(v * v for v in m_vec.values())) or 1.0
-        cocite_scores: dict[str, float] = defaultdict(float)
-        for aref in cited_anchors_for_iaf:
-            targets_for_a = cocite_targets_by_anchor.get(aref, [])
-            if targets_for_a:
-                iaf = math.log(1.0 + (n_docs / (len(targets_for_a) + 1.0)))
-                for tref in targets_for_a:
-                    cocite_scores[tref] += iaf
-        dot_accum: dict[str, float] = defaultdict(float)
-        for w, m_wt in m_vec.items():
-            for tref, t_wt in postings.get(w, ()):
-                dot_accum[tref] += m_wt * t_wt
-        scored_pars: list[tuple[float, str]] = []
-        for tref in set(dot_accum.keys()) | set(cocite_scores.keys()):
-            if tref not in classical_docs:
-                continue
-            cos = dot_accum.get(tref, 0.0) / (m_norm * doc_norms[tref])
-            hybrid = cos + 0.045 * cocite_scores.get(tref, 0.0)
-            if cos >= 0.085 or (cocite_scores.get(tref, 0.0) >= 3.0 and cos >= 0.055):
-                scored_pars.append((hybrid, tref))
-        scored_pars.sort(reverse=True)
-        cand_pars, seen_books, seen_streams, selected_trefs = [], set(), set(), set()
-
-        def _try_add(sc_val: float, tref: str, require_new_stream: bool) -> bool:
-            he_raw_t, (sefer_he, author_he, stream, stream_he), _ = classical_docs[tref]
-            if tref in selected_trefs or sefer_he in seen_books:
-                return False
-            if require_new_stream and stream in seen_streams:
-                return False
-            try:
-                disp_he = format_he_ref(tref, sefer_he)
-            except ValueError:
-                return False
-            selected_trefs.add(tref)
-            seen_books.add(sefer_he)
-            seen_streams.add(stream)
-            cand_pars.append(
-                {
-                    "cand_id": f"tf-{len(cand_pars) + 1:02d}",
-                    "sefaria_ref": tref,
-                    "sefaria_url": f"https://www.sefaria.org/{tref.replace(' ', '_').replace(':', '.')}",
-                    "sefer_he": sefer_he,
-                    "author_he": author_he,
-                    "intellectual_stream": stream,
-                    "stream_label_he": stream_he,
-                    "display_ref_he": disp_he,
-                    "seg_index": 2 if len(built_segs) > 1 else 1,
-                    "target_excerpt_he": he_raw_t[:420],
-                    "hybrid_score": round(sc_val, 4),
-                }
-            )
-            return True
-
-        for sc_val, tref in scored_pars:
-            _try_add(sc_val, tref, True)
-            if len(cand_pars) >= 6:
-                break
-        if len(cand_pars) < 6:
-            for sc_val, tref in scored_pars:
-                _try_add(sc_val, tref, False)
-                if len(cand_pars) >= 6:
-                    break
-        return cand_pars
-
     if split_units:
         sec_links_cache: dict[str, dict[str, list[dict[str, Any]]]] = {}
         wd_pkts = ProgressWatchdog("build_packets", total=len(split_units), heartbeat_s=10.0, warn_item_s=15.0)
@@ -891,7 +755,7 @@ def _build_packets_with_conn(
                     "word_count": len(maamar_cons.split()),
                     "segments": built_segs,
                     "candidate_citations": cand_cits,
-                    "candidate_parallels": _fallback_tfidf_parallels(raw_list, cited_iaf, built_segs),
+                    "candidate_parallels": [],
                 }
             )
             wd_pkts.end_item(mid_u, extra=f"cits={len(cand_cits)}")
@@ -984,11 +848,11 @@ def _build_packets_with_conn(
                         }
                     )
 
-                cand_cits, cited_anchors_for_iaf = _extract_unit_citations(
+                cand_cits, _cited_anchors_for_iaf = _extract_unit_citations(
                     built_segs, links_by_ch.get(str(ch_num), []), orig_seg_to_new=None
                 )
                 maamar_cons = norm_cons(" ".join(raw_segs))
-                cand_pars = _fallback_tfidf_parallels(raw_segs, cited_anchors_for_iaf, built_segs)
+                cand_pars: list[dict[str, Any]] = []
 
                 full_packets.append(
                     {

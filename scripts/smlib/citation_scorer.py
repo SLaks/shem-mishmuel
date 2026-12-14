@@ -357,16 +357,14 @@ def _clean_tokens(text: str) -> list[str]:
     return [w for w in cons.split() if len(w) >= 2]
 
 
-def _content_stems(text: str, *, filter_meta: bool = True) -> list[str]:
+def _content_stems(text: str) -> list[str]:
     out: list[str] = []
     for tok in _clean_tokens(text):
-        if tok in hn.STOPWORDS_HE:
-            continue
-        if filter_meta and tok in _EDITORIAL_META_TOKENS:
+        if tok in hn.STOPWORDS_HE or tok in _EDITORIAL_META_TOKENS:
             continue
         sk = hn.skeleton_word_clean(tok)
         if sk and sk not in hn.ARAMAIC_STOPWORDS_SKEL and len(sk) >= 2:
-            if filter_meta and sk in _EDITORIAL_META_TOKENS:
+            if sk in _EDITORIAL_META_TOKENS:
                 continue
             out.append(sk)
     return out

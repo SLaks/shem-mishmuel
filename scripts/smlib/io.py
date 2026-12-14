@@ -453,12 +453,9 @@ def drop_redundant_sefaria_indexes(conn: sqlite3.Connection) -> list[str]:
 def optimize_sqlite(
     conn_or_path: sqlite3.Connection | str | os.PathLike[str],
     *,
-    drop_redundant: bool = True,
-    run_analyze: bool = True,
     analysis_limit: int = 0,
     optimize_fts: bool = False,
     fts_merge_pages: int | None = None,
-    checkpoint_wal: bool = True,
     vacuum: bool = False,
 ) -> dict[str, Any]:
     """Run non-destructive SQLite index, ANALYZE, FTS5 compaction, and WAL maintenance.
@@ -469,19 +466,17 @@ def optimize_sqlite(
 
     def _run(conn: sqlite3.Connection) -> dict[str, Any]:
         indexes_created = ensure_sefaria_indexes(conn)
-        indexes_dropped = drop_redundant_sefaria_indexes(conn) if drop_redundant else []
+        indexes_dropped = drop_redundant_sefaria_indexes(conn)
 
-        analyzed = False
-        if run_analyze:
-            lim = max(0, int(analysis_limit))
-            try:
-                conn.execute(f"PRAGMA analysis_limit = {lim}")
-            except sqlite3.OperationalError:
-                pass
-            conn.execute("ANALYZE")
-            conn.execute("PRAGMA optimize")
-            conn.commit()
-            analyzed = True
+        lim = max(0, int(analysis_limit))
+        try:
+            conn.execute(f"PRAGMA analysis_limit = {lim}")
+        except sqlite3.OperationalError:
+            pass
+        conn.execute("ANALYZE")
+        conn.execute("PRAGMA optimize")
+        conn.commit()
+        analyzed = True
 
         tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
         fts_optimized: list[str] = []
@@ -498,26 +493,24 @@ def optimize_sqlite(
                 fts_optimized.append(f"{tbl}:merge({int(fts_merge_pages)})")
 
         wal_checkpoint: list[int] | None = None
-        if checkpoint_wal:
-            try:
-                row = conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
-                if row is not None:
-                    wal_checkpoint = [int(row[0]), int(row[1]), int(row[2])]
-            except sqlite3.Error:
-                wal_checkpoint = None
+        try:
+            row = conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
+            if row is not None:
+                wal_checkpoint = [int(row[0]), int(row[1]), int(row[2])]
+        except sqlite3.Error:
+            wal_checkpoint = None
 
         vacuumed = False
         if vacuum:
             conn.commit()
             conn.execute("VACUUM")
             vacuumed = True
-            if checkpoint_wal:
-                try:
-                    row = conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
-                    if row is not None:
-                        wal_checkpoint = [int(row[0]), int(row[1]), int(row[2])]
-                except sqlite3.Error:
-                    pass
+            try:
+                row = conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
+                if row is not None:
+                    wal_checkpoint = [int(row[0]), int(row[1]), int(row[2])]
+            except sqlite3.Error:
+                pass
 
         return {
             "indexes_created": indexes_created,

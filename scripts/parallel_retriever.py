@@ -57,7 +57,7 @@ from smlib import hebrew_norm as hn  # noqa: E402
 from smlib import topic_matcher as tm  # noqa: E402
 from smlib import work_matcher as wm  # noqa: E402
 import verify_and_resolve_extractions as vae  # noqa: E402
-from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
+from smlib.adaptive_learning import AdaptiveLearningStore, resolve_learning_path  # noqa: E402
 from smlib.audits_store import load_audits_doc, save_sharded_audits  # noqa: E402
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import GateError, enforce_canary_gate  # noqa: E402
@@ -1727,10 +1727,8 @@ def retrieve_candidates_for_units(
     target_k: int = 8,
     strict_prefilter: bool = True,
     cfg: RetrievalConfig = DEFAULT_RETRIEVAL_CONFIG,
-    use_dense: bool = True,
     out_pools: dict[str, list[dict[str, Any]]] | None = None,
     learning_path: Path | None = None,
-    use_learning: bool = True,
 ) -> tuple[dict[str, list[dict[str, Any]]], list[dict[str, Any]]]:
     """
     Run all 6 retrieval channels + empirically calibrated pre-filter + MMR stream-quota
@@ -1743,14 +1741,12 @@ def retrieve_candidates_for_units(
             con,
             units,
             run_dir=run_dir,
-            use_dense=use_dense,
             require_embeddings=require_embeddings,
             target_k=target_k,
             cfg=cfg,
             strict_prefilter=strict_prefilter,
             out_pools=out_pools,
             learning_path=learning_path,
-            use_learning=use_learning,
         )
 
 
@@ -1759,14 +1755,12 @@ def _retrieve_candidates_with_con(
     units: list[dict[str, Any]],
     *,
     run_dir: Path | None = None,
-    use_dense: bool = True,
     require_embeddings: bool = False,
     target_k: int = 8,
     cfg: RetrievalConfig = DEFAULT_RETRIEVAL_CONFIG,
     strict_prefilter: bool = True,
     out_pools: dict[str, list[dict[str, Any]]] | None = None,
     learning_path: Path | None = None,
-    use_learning: bool = True,
 ) -> tuple[dict[str, list[dict[str, Any]]], list[dict[str, Any]]]:
     con.row_factory = None
     has_sm_table = bool(
@@ -1794,7 +1788,7 @@ def _retrieve_candidates_with_con(
 
     import semantic_embeddings as se  # noqa: E402
 
-    emb_ready = se.has_embeddings(con) if use_dense else False
+    emb_ready = se.has_embeddings(con)
     centroids_active = bool(
         con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='stream_centroids'").fetchone()
         and con.execute("SELECT COUNT(*) FROM stream_centroids").fetchone()[0] > 0
@@ -1807,7 +1801,7 @@ def _retrieve_candidates_with_con(
     )
     if require_embeddings and not emb_ready:
         raise RuntimeError(
-            "--require-embeddings set, but `passage_embeddings` is empty. Run `python scripts/semantic_embeddings.py --build` first."
+            "`passage_embeddings` is empty. Run `uv run python scripts/semantic_embeddings.py --build` first."
         )
 
     calibrated_hybrid_min: float | None = None
@@ -1822,15 +1816,11 @@ def _retrieve_candidates_with_con(
 
     embedded_keys: set[tuple[str, str]] = set()
     eff_lrn_path = (
-        Path(learning_path)
-        if learning_path is not None
-        else (
-            DEFAULT_LEARNING_PATH
-            if Path(DB_PATH).resolve() == (ROOT / "local_db" / "sefaria.sqlite").resolve()
-            else None
-        )
+        resolve_learning_path(run_dir, learning_path=learning_path, repo_root=ROOT)
+        if (learning_path is not None or Path(DB_PATH).resolve() == (ROOT / "local_db" / "sefaria.sqlite").resolve())
+        else None
     )
-    if use_learning and eff_lrn_path is not None and eff_lrn_path.exists():
+    if eff_lrn_path is not None and eff_lrn_path.exists():
         _p_lrn = AdaptiveLearningStore.load(eff_lrn_path)
         rejected_pairs = _p_lrn.get_active_set("parallel", "rejected_pairs")
         noisy_refs = _p_lrn.get_active_set("parallel", "noisy_target_refs")
@@ -2141,19 +2131,13 @@ def _archive_prior_parallel_pass(run_dir: Path) -> Path | None:
 
 def cmd_retrieve(
     run_dir: Path,
-    require_embeddings: bool = False,
+    require_embeddings: bool = True,
     strict_prefilter: bool = True,
     backfill_zero_parallels: bool = False,
-    scope_to_run: bool | None = None,
     all_shards: bool = False,
 ) -> int:
     run_dir.mkdir(parents=True, exist_ok=True)
-    if all_shards:
-        eff_scope = False
-    elif scope_to_run is not None:
-        eff_scope = bool(scope_to_run)
-    else:
-        eff_scope = (run_dir / "range_plan.json").exists()
+    eff_scope = False if all_shards else (run_dir / "range_plan.json").exists()
 
     if backfill_zero_parallels:
         _archive_prior_parallel_pass(run_dir)
@@ -3018,7 +3002,6 @@ def cmd_merge(
     canary_abort_threshold: float = 0.03,
     *,
     learning_path: Path | None = None,
-    use_learning: bool = True,
 ) -> int:
     import assemble_and_merge as aam  # noqa: E402
 
@@ -3357,15 +3340,11 @@ def cmd_merge(
 
     # Record verified parallel feedback strictly after both Stage 1 & Stage 2 Canary gates passed
     eff_lrn_path = (
-        Path(learning_path)
-        if learning_path is not None
-        else (
-            DEFAULT_LEARNING_PATH
-            if Path(DB_PATH).resolve() == (ROOT / "local_db" / "sefaria.sqlite").resolve()
-            else None
-        )
+        resolve_learning_path(run_dir, learning_path=learning_path, repo_root=ROOT)
+        if (learning_path is not None or Path(DB_PATH).resolve() == (ROOT / "local_db" / "sefaria.sqlite").resolve())
+        else None
     )
-    if use_learning and eff_lrn_path is not None:
+    if eff_lrn_path is not None:
         pstore = AdaptiveLearningStore.load(eff_lrn_path)
         record_parallel_run_feedback(
             pstore,
@@ -3389,7 +3368,7 @@ def cmd_merge(
         print(
             f"NOTE: {len(zero_mids)} shard(s) still have 0 accepted parallels ({', '.join(zero_mids[:8])}). "
             f"Backfill with: uv run python scripts/parallel_retriever.py --run-dir {run_dir} "
-            f"--retrieve --backfill-zero-parallels --scope-to-run",
+            f"--retrieve --backfill-zero-parallels",
             flush=True,
         )
     return 0
@@ -3406,17 +3385,8 @@ def main() -> int:
     grp.add_argument("--prepare-blind-batches", action="store_true")
     grp.add_argument("--prepare-blind-stage2", action="store_true")
     grp.add_argument("--merge", action="store_true")
-    ap.add_argument("--require-embeddings", action="store_true")
-    ap.add_argument(
-        "--no-strict-prefilter", action="store_true", help="Disable deterministic candidate pre-filtering before MMR"
-    )
     ap.add_argument(
         "--backfill-zero-parallels", action="store_true", help="Restrict --retrieve to maamarim with 0 parallels"
-    )
-    ap.add_argument(
-        "--scope-to-run",
-        action="store_true",
-        help="Restrict --retrieve to sections in <run_dir>/range_plan.json (default when range_plan.json exists)",
     )
     ap.add_argument(
         "--all-shards",
@@ -3439,10 +3409,9 @@ def main() -> int:
                 print(f"Loaded auto-tightened stream thresholds from {at_p}", flush=True)
         return cmd_retrieve(
             run_dir,
-            require_embeddings=args.require_embeddings,
-            strict_prefilter=not args.no_strict_prefilter,
+            require_embeddings=True,
+            strict_prefilter=True,
             backfill_zero_parallels=args.backfill_zero_parallels,
-            scope_to_run=(True if args.scope_to_run else None),
             all_shards=args.all_shards,
         )
     if args.ground_proposals:

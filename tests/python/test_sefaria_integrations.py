@@ -218,7 +218,7 @@ class TestLinkerNERAndObligations(unittest.TestCase):
         ner_en = snlp.SefariaLinkerNER(ner_tokenizer=ner_tok, ner_model=en_mdl)
         raw2 = 'כמו שכתב בספר פנים יפות פ"ב ודוק, וכתוב בתקה"ז דף כ.'
         with mock.patch.dict(sys.modules, {"torch": _FakeTorchMod}):
-            spans2 = ner_en.detect_spans(raw2, parse_subrefs=True)
+            spans2 = ner_en.detect_spans(raw2)
         self.assertEqual(len(spans2), 1)
         self.assertEqual(spans2[0].label, "Cit")
         self.assertEqual(spans2[0].work_he, "פנים יפות")

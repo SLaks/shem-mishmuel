@@ -46,6 +46,8 @@ from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.batching import pack_batches  # noqa: E402
 from smlib.blind import GateError, enforce_canary_gate, gate, load_verdicts_map  # noqa: E402
 from smlib.catalog import STREAM_LABELS_HE, VALID_RELS, VALID_ROLES  # noqa: E402
+from smlib.citation_scorer import check_status_lattice  # noqa: E402
+from smlib.editorial_sync import verify_segment_editorial_parity  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
 from smlib.io import atomic_write_json, atomic_write_text, file_lock, open_sqlite, safe_slug  # noqa: E402
 from smlib.obligation_ledger import verify_obligations_discharged  # noqa: E402
@@ -72,7 +74,7 @@ HEB_WORD_RE = re.compile(r"[\u05D0-\u05EA]{2,}")
 EXPLICIT_CUE_RE = re.compile(r"\b(כתיב|שנאמר|דכתיב|במדרש|במ\"ר|בש\"ס|בגמרא|ברש\"י|ברמב\"ן|בזוה\"ק|בזוהר|במהר\"ל)\b")
 from smlib.collective_motifs import compile_vague_cue_pattern  # noqa: E402
 
-VAGUE_CUE_RE = compile_vague_cue_pattern(use_learning=False)
+VAGUE_CUE_RE = compile_vague_cue_pattern()
 
 
 def _effective_issues_path() -> tuple[Path, bool]:
@@ -213,7 +215,6 @@ def _finalize_stage_red_flags(
     canary_false_accepts: int = 0,
     canary_total: int = 0,
     extra_flags: Sequence[Mapping[str, Any]] = (),
-    log_issues: bool = True,
     ack_red_flags: bool = False,
     base_rc: int = 0,
 ) -> int:
@@ -229,9 +230,8 @@ def _finalize_stage_red_flags(
         extra_flags=extra_flags,
     )
     if report.triggered and not ack_red_flags:
-        report_path = write_red_flag_pause_report(report, run_dir=run_dir, log_issue=log_issues)
-        if log_issues:
-            write_summary_markdown()
+        report_path = write_red_flag_pause_report(report, run_dir=run_dir, log_issue=True)
+        write_summary_markdown()
         print(format_red_flag_banner(report, report_path=report_path), flush=True)
         return 3 if base_rc == 3 else EXIT_RED_FLAG_PAUSE
     if not report.triggered and base_rc == 0:
@@ -239,7 +239,7 @@ def _finalize_stage_red_flags(
     return base_rc
 
 
-def check_ingest_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
+def check_ingest_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     plan = json.loads((run_dir / "range_plan.json").read_text(encoding="utf-8"))
     retry_items: list[dict[str, Any]] = []
     issues: list[dict[str, Any]] = []
@@ -342,7 +342,7 @@ def check_ingest_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bo
                         }
                     )
 
-    if log_issues and issues:
+    if issues:
         append_issues(issues)
         write_summary_markdown()
     if retry_items:
@@ -354,7 +354,6 @@ def check_ingest_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bo
             run_dir,
             issues=issues,
             total_items=total_checked,
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=2,
         )
@@ -365,7 +364,6 @@ def check_ingest_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bo
         run_dir,
         issues=issues,
         total_items=total_checked,
-        log_issues=log_issues,
         ack_red_flags=ack_red_flags,
         base_rc=0,
     )
@@ -400,7 +398,7 @@ def _load_authored_map(directory: Path, primary_glob: str, retry_glob: str) -> d
     return out
 
 
-def check_author_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
+def check_author_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     pkts = json.loads((run_dir / "deterministic_packets.json").read_text(encoding="utf-8"))
     authored_by_id = _load_authored_map(run_dir / "authored", "authored_*.json", "authored_retry_*.json")
 
@@ -621,7 +619,7 @@ def check_author_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bo
             base_it["retry_reasons"] = reasons
             failed_lean_items.append(base_it)
 
-    if log_issues and issues:
+    if issues:
         append_issues(issues)
         write_summary_markdown()
 
@@ -654,7 +652,6 @@ def check_author_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bo
             run_dir,
             issues=issues,
             total_items=len(pkts),
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=2,
         )
@@ -665,13 +662,12 @@ def check_author_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bo
         run_dir,
         issues=issues,
         total_items=len(pkts),
-        log_issues=log_issues,
         ack_red_flags=ack_red_flags,
         base_rc=0,
     )
 
 
-def check_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
+def check_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     key_doc = json.loads((run_dir / "blind_internal_key.json").read_text(encoding="utf-8"))
     internal_mapping: dict[str, dict[str, Any]] = key_doc["internal_mapping"]
 
@@ -741,7 +737,7 @@ def check_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: boo
             else:
                 accepted_real_cnt += 1
 
-    if log_issues and issues:
+    if issues:
         append_issues(issues)
         write_summary_markdown()
 
@@ -762,7 +758,6 @@ def check_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: boo
             run_dir,
             issues=issues,
             total_items=len(internal_mapping),
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=2,
         )
@@ -794,7 +789,6 @@ def check_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: boo
             rejected_count=rejected_real_cnt,
             canary_false_accepts=canary_fa,
             canary_total=canary_tot,
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=3,
         )
@@ -811,13 +805,12 @@ def check_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: boo
         rejected_count=rejected_real_cnt,
         canary_false_accepts=canary_fa,
         canary_total=canary_tot,
-        log_issues=log_issues,
         ack_red_flags=ack_red_flags,
         base_rc=0,
     )
 
 
-def check_vague_author_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
+def check_vague_author_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     shortlist_path = run_dir / "vague_candidates_shortlist.json"
     if not shortlist_path.exists():
         print(
@@ -964,7 +957,7 @@ def check_vague_author_stage(run_dir: Path, log_issues: bool = True, ack_red_fla
                     }
                 )
 
-    if log_issues and issues:
+    if issues:
         append_issues(issues)
         write_summary_markdown()
 
@@ -988,7 +981,6 @@ def check_vague_author_stage(run_dir: Path, log_issues: bool = True, ack_red_fla
             run_dir,
             issues=issues,
             total_items=len(items),
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=2,
         )
@@ -999,13 +991,12 @@ def check_vague_author_stage(run_dir: Path, log_issues: bool = True, ack_red_fla
         run_dir,
         issues=issues,
         total_items=len(items),
-        log_issues=log_issues,
         ack_red_flags=ack_red_flags,
         base_rc=0,
     )
 
 
-def check_vague_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
+def check_vague_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     key_path = run_dir / "vague_blind_key.json"
     if not key_path.exists():
         print(
@@ -1085,7 +1076,7 @@ def check_vague_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flag
             else:
                 accepted_real_cnt += 1
 
-    if log_issues and issues:
+    if issues:
         append_issues(issues)
         write_summary_markdown()
 
@@ -1100,7 +1091,6 @@ def check_vague_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flag
             run_dir,
             issues=issues,
             total_items=len(blind_meta),
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=2,
         )
@@ -1132,7 +1122,6 @@ def check_vague_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flag
             rejected_count=rejected_real_cnt,
             canary_false_accepts=canary_fa,
             canary_total=canary_tot,
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=3,
         )
@@ -1149,13 +1138,12 @@ def check_vague_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flag
         rejected_count=rejected_real_cnt,
         canary_false_accepts=canary_fa,
         canary_total=canary_tot,
-        log_issues=log_issues,
         ack_red_flags=ack_red_flags,
         base_rc=0,
     )
 
 
-def check_selfref_author_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
+def check_selfref_author_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     """Validate all Step 6E self-ref author selections (`selfref_authored/srauthored_*.json`)."""
     in_dir = run_dir / "selfref_author_batches"
     if not in_dir.is_dir():
@@ -1219,7 +1207,7 @@ def check_selfref_author_stage(run_dir: Path, log_issues: bool = True, ack_red_f
             copy_it["retry_reasons"] = reasons
             failed_items.append(copy_it)
 
-    if log_issues and issues:
+    if issues:
         append_issues(issues)
         write_summary_markdown()
 
@@ -1231,7 +1219,6 @@ def check_selfref_author_stage(run_dir: Path, log_issues: bool = True, ack_red_f
             run_dir,
             issues=issues,
             total_items=len(in_items),
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=2,
         )
@@ -1242,13 +1229,12 @@ def check_selfref_author_stage(run_dir: Path, log_issues: bool = True, ack_red_f
         run_dir,
         issues=issues,
         total_items=len(in_items),
-        log_issues=log_issues,
         ack_red_flags=ack_red_flags,
         base_rc=0,
     )
 
 
-def check_selfref_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
+def check_selfref_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     """Validate Step 6E blind self-ref verdicts (`selfref_blind_verdicts/srbverdict_*.json`) and Canary < 3%."""
     key_path = run_dir / "selfref_blind_key.json"
     if not key_path.exists():
@@ -1329,7 +1315,7 @@ def check_selfref_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_fl
             else:
                 rejected_real_cnt += 1
 
-    if log_issues and issues:
+    if issues:
         append_issues(issues)
         write_summary_markdown()
 
@@ -1342,7 +1328,6 @@ def check_selfref_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_fl
             run_dir,
             issues=issues,
             total_items=len(blind_meta),
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=2,
         )
@@ -1374,7 +1359,6 @@ def check_selfref_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_fl
             rejected_count=rejected_real_cnt,
             canary_false_accepts=canary_fa,
             canary_total=canary_tot,
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=3,
         )
@@ -1392,7 +1376,6 @@ def check_selfref_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_fl
         rejected_count=rejected_real_cnt,
         canary_false_accepts=canary_fa,
         canary_total=canary_tot,
-        log_issues=log_issues,
         ack_red_flags=ack_red_flags,
         base_rc=0,
     )
@@ -1400,11 +1383,6 @@ def check_selfref_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_fl
 
 def scan_post_merge(
     run_dir: Path | None = None,
-    require_vague_pass: bool = False,
-    require_typo_pass: bool = False,
-    require_selfref_pass: bool = False,
-    require_obligations_discharged: bool = False,
-    log_issues: bool = True,
     ack_red_flags: bool = False,
 ) -> int:
     """
@@ -1446,6 +1424,9 @@ def scan_post_merge(
     uncovered_vague_in_run: list[str] = []
 
     audits = load_audits_doc(DATA_DIR / "audits", root=ROOT).get("audits", [])
+    audits_by_id: dict[str, dict[str, Any]] = {
+        str(a.get("audit_id") or ""): a for a in audits if isinstance(a, dict) and a.get("audit_id")
+    }
     if audits:
         for a in audits:
             aid = a["audit_id"]
@@ -1711,12 +1692,9 @@ def scan_post_merge(
                 }
             )
 
-    if log_issues:
-        added = append_issues(issues)
-        write_summary_markdown()
-        print(f"POST-MERGE SCAN COMPLETE: {added} new investigation item(s) logged -> {ISSUES_JSONL} & {SUMMARY_MD}")
-    else:
-        print(f"POST-MERGE SCAN COMPLETE (--no-log): {len(issues)} issue(s) inspected.")
+    added = append_issues(issues)
+    write_summary_markdown()
+    print(f"POST-MERGE SCAN COMPLETE: {added} new investigation item(s) logged -> {ISSUES_JSONL} & {SUMMARY_MD}")
 
     for cmid, sigs in sorted(motif_sigs.items()):
         if len(sigs) > 1:
@@ -1739,13 +1717,7 @@ def scan_post_merge(
             print(f"  - {ue}")
         return 2
 
-    if (require_vague_pass or require_typo_pass or require_selfref_pass) and not run_dir:
-        print(
-            "POST-MERGE GATE FAILED: --run-dir is required when --require-vague-pass, --require-typo-pass, or --require-selfref-pass is set."
-        )
-        return 2
-
-    if require_vague_pass and run_dir:
+    if run_dir:
         inv_p = run_dir / "vague_refs_inventory.json"
         if not inv_p.exists() and uncovered_vague_in_run:
             print(
@@ -1769,7 +1741,6 @@ def scan_post_merge(
                 )
                 return 2
 
-    if require_typo_pass and run_dir:
         cand_p = dt.resolve_typo_candidates_path(run_dir)
         apply_p = run_dir / "typo_apply_summary.json"
         if not cand_p.exists() or not apply_p.exists():
@@ -1806,7 +1777,6 @@ def scan_post_merge(
                 )
                 return 2
 
-    if require_selfref_pass and run_dir:
         sr_cand_p = run_dir / "selfref_candidates.json"
         sr_unres_p = run_dir / "unresolved_self_refs.json"
         if not sr_cand_p.exists() or not sr_unres_p.exists():
@@ -1814,10 +1784,10 @@ def scan_post_merge(
                 f"POST-MERGE GATE FAILED: Missing Step 6E self-reference artifacts in {run_dir} "
                 f"(candidates={sr_cand_p.exists()}, unresolved={sr_unres_p.exists()})!\n"
                 f"Run:\n"
-                f"  python scripts/temporal_selfref_resolver.py --prepare-candidates --scope-to-run --run-dir {run_dir}\n"
+                f"  python scripts/temporal_selfref_resolver.py --prepare-candidates --run-dir {run_dir}\n"
                 f"  python scripts/temporal_selfref_resolver.py --prepare-author-batches --run-dir {run_dir}\n"
                 f"  python scripts/temporal_selfref_resolver.py --prepare-blind --run-dir {run_dir}\n"
-                f"  python scripts/temporal_selfref_resolver.py --merge --scope-to-run --run-dir {run_dir}"
+                f"  python scripts/temporal_selfref_resolver.py --merge --run-dir {run_dir}"
             )
             return 2
         sr_cand_doc = json.loads(sr_cand_p.read_text(encoding="utf-8"))
@@ -1828,7 +1798,6 @@ def scan_post_merge(
             )
             return 2
 
-    if require_obligations_discharged and run_dir:
         ob_summary = verify_obligations_discharged(run_docs)
         if int(ob_summary.get("tier1_undischarged_count", 0)) > 0:
             sample = ob_summary["tier1_undischarged"][:5]
@@ -1847,7 +1816,48 @@ def scan_post_merge(
                     }
                     for ob in ob_summary["tier1_undischarged"]
                 ],
-                log_issues=log_issues,
+                ack_red_flags=ack_red_flags,
+                base_rc=2,
+            )
+
+        run_strict_errors: list[dict[str, Any]] = []
+        for rdoc in run_docs:
+            rmid = str(rdoc.get("maamar_id") or "")
+            cits_by_seg: dict[int, list[dict[str, Any]]] = {}
+            for rc_item in rdoc.get("citations") or []:
+                cits_by_seg.setdefault(int(rc_item.get("seg_index") or 0), []).append(rc_item)
+                run_strict_errors.extend(
+                    {
+                        "issue_type": "status_lattice_violation",
+                        "target_id": f"{rmid}:{rc_item.get('citation_id')}",
+                        "detail": l_msg,
+                    }
+                    for l_msg in check_status_lattice(rc_item, audits_by_id)
+                )
+            srefs_by_seg: dict[int, list[dict[str, Any]]] = {}
+            for rsr in rdoc.get("self_refs") or []:
+                srefs_by_seg.setdefault(int(rsr.get("seg_index") or 0), []).append(rsr)
+            for rseg in rdoc.get("segments") or []:
+                rsi = int(rseg.get("seg_index") or 0)
+                run_strict_errors.extend(
+                    {
+                        "issue_type": "editorial_parity_violation",
+                        "target_id": f"{rmid}:seg{rsi}",
+                        "detail": p_msg,
+                    }
+                    for p_msg in verify_segment_editorial_parity(
+                        rseg, cits_by_seg.get(rsi, []), srefs_by_seg.get(rsi, [])
+                    )
+                )
+        if run_strict_errors:
+            print(
+                f"POST-MERGE GATE FAILED: {len(run_strict_errors)} editorial parity / status lattice error(s) "
+                f"in {run_dir}: {[e['detail'] for e in run_strict_errors[:5]]}"
+            )
+            return _finalize_stage_red_flags(
+                "post-merge",
+                run_dir,
+                errors=run_strict_errors,
                 ack_red_flags=ack_red_flags,
                 base_rc=2,
             )
@@ -1876,7 +1886,6 @@ def scan_post_merge(
         "post-merge",
         run_dir,
         issues=scoped_red_flag_issues,
-        log_issues=log_issues,
         ack_red_flags=ack_red_flags,
         base_rc=0,
     )
@@ -1917,7 +1926,7 @@ def _pack_retry_batches(
     return len(batches)
 
 
-def check_parallel_author_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
+def check_parallel_author_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     in_items: dict[str, dict[str, Any]] = {}
     in_dir = run_dir / "parallel_author_batches"
     if not in_dir.is_dir():
@@ -1972,7 +1981,7 @@ def check_parallel_author_stage(run_dir: Path, log_issues: bool = True, ack_red_
             copy_it = dict(src_it)
             copy_it["retry_reasons"] = reasons
             failed.append(copy_it)
-    if log_issues and issues:
+    if issues:
         append_issues(issues)
         write_summary_markdown()
     n_rb = _pack_retry_batches(
@@ -1985,7 +1994,6 @@ def check_parallel_author_stage(run_dir: Path, log_issues: bool = True, ack_red_
             run_dir,
             issues=issues,
             total_items=len(in_items),
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=2,
         )
@@ -1995,7 +2003,6 @@ def check_parallel_author_stage(run_dir: Path, log_issues: bool = True, ack_red_
         run_dir,
         issues=issues,
         total_items=len(in_items),
-        log_issues=log_issues,
         ack_red_flags=ack_red_flags,
         base_rc=0,
     )
@@ -2105,7 +2112,7 @@ def _eval_pb_canary_stats(
     return canary_fa, canary_tot, fa_rate
 
 
-def check_parallel_blind_s1_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
+def check_parallel_blind_s1_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     internal_key: dict[str, dict[str, Any]] = json.loads(
         (run_dir / "blind_internal_key.json").read_text(encoding="utf-8")
     )
@@ -2143,7 +2150,7 @@ def check_parallel_blind_s1_stage(run_dir: Path, log_issues: bool = True, ack_re
             else:
                 missing_unmapped += 1
 
-    if log_issues and issues:
+    if issues:
         append_issues(issues)
         write_summary_markdown()
 
@@ -2159,7 +2166,6 @@ def check_parallel_blind_s1_stage(run_dir: Path, log_issues: bool = True, ack_re
             run_dir,
             issues=issues,
             total_items=len(internal_key),
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=2,
         )
@@ -2196,7 +2202,6 @@ def check_parallel_blind_s1_stage(run_dir: Path, log_issues: bool = True, ack_re
             rejected_count=auto_rej_real,
             canary_false_accepts=cnry_fa,
             canary_total=cnry_tot,
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=3,
         )
@@ -2215,13 +2220,12 @@ def check_parallel_blind_s1_stage(run_dir: Path, log_issues: bool = True, ack_re
         rejected_count=auto_rej_real,
         canary_false_accepts=cnry_fa,
         canary_total=cnry_tot,
-        log_issues=log_issues,
         ack_red_flags=ack_red_flags,
         base_rc=0,
     )
 
 
-def check_parallel_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
+def check_parallel_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     internal_key: dict[str, dict[str, Any]] = json.loads(
         (run_dir / "blind_internal_key.json").read_text(encoding="utf-8")
     )
@@ -2281,7 +2285,7 @@ def check_parallel_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_f
                 else:
                     missing_s2_unmapped += 1
 
-        if log_issues and issues_s2:
+        if issues_s2:
             append_issues(issues_s2)
             write_summary_markdown()
 
@@ -2295,7 +2299,6 @@ def check_parallel_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_f
                 run_dir,
                 issues=issues_s2,
                 total_items=len(s2_key),
-                log_issues=log_issues,
                 ack_red_flags=ack_red_flags,
                 base_rc=2,
             )
@@ -2338,7 +2341,6 @@ def check_parallel_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_f
                 rejected_count=s2_rej,
                 canary_false_accepts=s1_fa + s2_fa,
                 canary_total=s1_tot + s2_tot,
-                log_issues=log_issues,
                 ack_red_flags=ack_red_flags,
                 base_rc=3,
             )
@@ -2357,7 +2359,6 @@ def check_parallel_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_f
             rejected_count=s2_rej,
             canary_false_accepts=s1_fa + s2_fa,
             canary_total=s1_tot + s2_tot,
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=0,
         )
@@ -2394,7 +2395,7 @@ def check_parallel_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_f
             else:
                 missing_unmapped += 1
 
-    if log_issues and issues_classic:
+    if issues_classic:
         append_issues(issues_classic)
         write_summary_markdown()
 
@@ -2408,7 +2409,6 @@ def check_parallel_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_f
             run_dir,
             issues=issues_classic,
             total_items=len(internal_key),
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=2,
         )
@@ -2441,7 +2441,6 @@ def check_parallel_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_f
             rejected_count=real_rej,
             canary_false_accepts=canary_fa,
             canary_total=canary_tot,
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=3,
         )
@@ -2457,13 +2456,12 @@ def check_parallel_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_f
         rejected_count=real_rej,
         canary_false_accepts=canary_fa,
         canary_total=canary_tot,
-        log_issues=log_issues,
         ack_red_flags=ack_red_flags,
         base_rc=0,
     )
 
 
-def check_typo_triage_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
+def check_typo_triage_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     """Validate all Step 6D typo triage verdicts (`typo_triage_authored/tverdict_*.json`)."""
     cand_p = dt.resolve_typo_candidates_path(run_dir)
     if not cand_p.exists():
@@ -2513,7 +2511,7 @@ def check_typo_triage_stage(run_dir: Path, log_issues: bool = True, ack_red_flag
         else:
             dec_counts[str(ans.get("decision"))] += 1
 
-    if log_issues and issues:
+    if issues:
         append_issues(issues)
         write_summary_markdown()
 
@@ -2527,7 +2525,6 @@ def check_typo_triage_stage(run_dir: Path, log_issues: bool = True, ack_red_flag
             run_dir,
             issues=issues,
             total_items=len(candidates),
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=2,
         )
@@ -2543,13 +2540,12 @@ def check_typo_triage_stage(run_dir: Path, log_issues: bool = True, ack_red_flag
         run_dir,
         issues=issues,
         total_items=len(candidates),
-        log_issues=log_issues,
         ack_red_flags=ack_red_flags,
         base_rc=0,
     )
 
 
-def check_typo_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags: bool = False) -> int:
+def check_typo_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     """Validate Step 6D blind verdicts (`typo_blind_verdicts/tbverdict_*.json`) and Canary FA < 3%."""
     key_p = run_dir / "typo_blind_key.json"
     if not key_p.exists():
@@ -2627,7 +2623,7 @@ def check_typo_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags
                 if not meta.get("is_canary"):
                     rejected_real_cnt += 1
 
-    if log_issues and issues:
+    if issues:
         append_issues(issues)
         write_summary_markdown()
 
@@ -2641,7 +2637,6 @@ def check_typo_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags
             run_dir,
             issues=issues,
             total_items=len(key_items),
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=2,
         )
@@ -2674,7 +2669,6 @@ def check_typo_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags
             rejected_count=rejected_real_cnt,
             canary_false_accepts=canary_fa,
             canary_total=canary_tot,
-            log_issues=log_issues,
             ack_red_flags=ack_red_flags,
             base_rc=3,
         )
@@ -2693,13 +2687,12 @@ def check_typo_blind_stage(run_dir: Path, log_issues: bool = True, ack_red_flags
         rejected_count=rejected_real_cnt,
         canary_false_accepts=canary_fa,
         canary_total=canary_tot,
-        log_issues=log_issues,
         ack_red_flags=ack_red_flags,
         base_rc=0,
     )
 
 
-def check_corpus_coverage_stage(log_issues: bool = True) -> int:
+def check_corpus_coverage_stage() -> int:
     """Validate SQLite retrieval corpus completeness: 0 Steinsaltz, 0 FTS dups, all 10 streams populated."""
     cov_path = ROOT / "local_db" / "corpus_coverage.json"
     db_path = ROOT / "local_db" / "sefaria.sqlite"
@@ -2730,19 +2723,18 @@ def check_corpus_coverage_stage(log_issues: bool = True) -> int:
 
     empty_streams = [sid for sid in STREAM_LABELS_HE if streams.get(sid, {}).get("total", 0) <= 0]
     if empty_streams:
-        if log_issues:
-            append_issues(
-                [
-                    {
-                        "stage": "corpus-coverage",
-                        "issue_type": "empty_intellectual_stream",
-                        "target_id": st,
-                        "detail": f"Stream {st} has 0 indexed segments across segments + external_segments",
-                        "dedup_key": f"corpus-coverage:empty_stream:{st}",
-                    }
-                    for st in empty_streams
-                ]
-            )
+        append_issues(
+            [
+                {
+                    "stage": "corpus-coverage",
+                    "issue_type": "empty_intellectual_stream",
+                    "target_id": st,
+                    "detail": f"Stream {st} has 0 indexed segments across segments + external_segments",
+                    "dedup_key": f"corpus-coverage:empty_stream:{st}",
+                }
+                for st in empty_streams
+            ]
+        )
         print(f"CORPUS-COVERAGE CHECK FAILED: Empty streams {empty_streams}")
         return 2
 
@@ -2780,31 +2772,6 @@ def main() -> int:
     )
     ap.add_argument("--run-dir", default=None, help="Path to local_db/runs/<run_id>")
     ap.add_argument(
-        "--require-vague-pass",
-        action="store_true",
-        help="In post-merge, fail (exit 2) if run has uncovered vague cues without Step 6B artifacts",
-    )
-    ap.add_argument(
-        "--require-typo-pass",
-        action="store_true",
-        help="In post-merge, fail (exit 2) if run is missing Step 6D typo scan/blind/apply artifacts",
-    )
-    ap.add_argument(
-        "--require-selfref-pass",
-        action="store_true",
-        help="In post-merge, fail (exit 2) if run is missing Step 6E selfref candidates/blind/unresolved artifacts",
-    )
-    ap.add_argument(
-        "--require-obligations-discharged",
-        action="store_true",
-        help="In post-merge, fail (exit 2) if run shards have undischarged Tier 1 reference obligations",
-    )
-    ap.add_argument(
-        "--no-log",
-        action="store_true",
-        help="Skip appending to local_db/logs/pipeline_issues.jsonl (useful for dry smoke tests)",
-    )
-    ap.add_argument(
         "--ack-red-flags",
         action="store_true",
         help="Allow proceeding past a red-flag pause ONLY after investigating and fixing the root cause",
@@ -2832,70 +2799,39 @@ def main() -> int:
     ):
         ap.error(f"--run-dir is required for --stage {args.stage}")
 
-    if (
-        args.stage == "post-merge"
-        and (
-            args.require_vague_pass
-            or args.require_typo_pass
-            or args.require_selfref_pass
-            or args.require_obligations_discharged
-        )
-        and not args.run_dir
-    ):
-        ap.error(
-            "--run-dir is required when --require-vague-pass, --require-typo-pass, --require-selfref-pass, or --require-obligations-discharged is set"
-        )
-
     if args.stage == "corpus-coverage":
-        return check_corpus_coverage_stage(log_issues=not args.no_log)
+        return check_corpus_coverage_stage()
 
     if args.stage == "ingest":
-        return check_ingest_stage(Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags)
+        return check_ingest_stage(Path(args.run_dir), ack_red_flags=args.ack_red_flags)
     if args.stage == "split":
         import maamar_splitter as ms  # noqa: E402
 
         return ms.verify_split_outputs(Path(args.run_dir))
     if args.stage == "author":
-        return check_author_stage(Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags)
+        return check_author_stage(Path(args.run_dir), ack_red_flags=args.ack_red_flags)
     if args.stage == "blind":
-        return check_blind_stage(Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags)
+        return check_blind_stage(Path(args.run_dir), ack_red_flags=args.ack_red_flags)
     if args.stage == "parallel-author":
-        return check_parallel_author_stage(
-            Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags
-        )
+        return check_parallel_author_stage(Path(args.run_dir), ack_red_flags=args.ack_red_flags)
     if args.stage == "parallel-blind-s1":
-        return check_parallel_blind_s1_stage(
-            Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags
-        )
+        return check_parallel_blind_s1_stage(Path(args.run_dir), ack_red_flags=args.ack_red_flags)
     if args.stage == "parallel-blind":
-        return check_parallel_blind_stage(
-            Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags
-        )
+        return check_parallel_blind_stage(Path(args.run_dir), ack_red_flags=args.ack_red_flags)
     if args.stage == "vague-author":
-        return check_vague_author_stage(
-            Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags
-        )
+        return check_vague_author_stage(Path(args.run_dir), ack_red_flags=args.ack_red_flags)
     if args.stage == "vague-blind":
-        return check_vague_blind_stage(Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags)
+        return check_vague_blind_stage(Path(args.run_dir), ack_red_flags=args.ack_red_flags)
     if args.stage == "selfref-author":
-        return check_selfref_author_stage(
-            Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags
-        )
+        return check_selfref_author_stage(Path(args.run_dir), ack_red_flags=args.ack_red_flags)
     if args.stage == "selfref-blind":
-        return check_selfref_blind_stage(
-            Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags
-        )
+        return check_selfref_blind_stage(Path(args.run_dir), ack_red_flags=args.ack_red_flags)
     if args.stage == "typo-triage":
-        return check_typo_triage_stage(Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags)
+        return check_typo_triage_stage(Path(args.run_dir), ack_red_flags=args.ack_red_flags)
     if args.stage == "typo-blind":
-        return check_typo_blind_stage(Path(args.run_dir), log_issues=not args.no_log, ack_red_flags=args.ack_red_flags)
+        return check_typo_blind_stage(Path(args.run_dir), ack_red_flags=args.ack_red_flags)
     return scan_post_merge(
         Path(args.run_dir) if args.run_dir else None,
-        require_vague_pass=args.require_vague_pass,
-        require_typo_pass=args.require_typo_pass,
-        require_selfref_pass=args.require_selfref_pass,
-        require_obligations_discharged=args.require_obligations_discharged,
-        log_issues=not args.no_log,
         ack_red_flags=args.ack_red_flags,
     )
 

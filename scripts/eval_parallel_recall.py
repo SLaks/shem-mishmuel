@@ -293,18 +293,21 @@ def evaluate_recall(
     parallel_cases = _build_parallel_cases(shards)
     masked_cases, masked_units = _build_stratified_citation_cases(shards, max_total=max_masked_cits)
 
+    import semantic_embeddings as se  # noqa: E402
+    from contextlib import nullcontext
+    from unittest import mock
+
     all_units = base_units + masked_units
     raw_pools: dict[str, list[dict[str, Any]]] = {}
-    cands_by_qid, _sparse = pr.retrieve_candidates_for_units(
-        all_units,
-        require_embeddings=False,
-        target_k=12,
-        strict_prefilter=True,
-        use_dense=use_dense,
-        out_pools=raw_pools,
-    )
-
-    import semantic_embeddings as se  # noqa: E402
+    dense_ctx = mock.patch.object(se, "has_embeddings", return_value=False) if not use_dense else nullcontext()
+    with dense_ctx:
+        cands_by_qid, _sparse = pr.retrieve_candidates_for_units(
+            all_units,
+            require_embeddings=False,
+            target_k=12,
+            strict_prefilter=True,
+            out_pools=raw_pools,
+        )
 
     emb_info = {"model_name": "none", "embed_dim": 0}
     if DB_PATH.exists():

@@ -48,9 +48,9 @@ import nikud_aligner as na  # noqa: E402
 import ocr_scan_witness as osw  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 from smlib.adaptive_learning import (  # noqa: E402
-    DEFAULT_LEARNING_PATH,
     AdaptiveLearningStore,
     record_typo_run_feedback,
+    resolve_learning_path,
 )
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import (  # noqa: E402
@@ -2143,8 +2143,13 @@ def _run_mlm_on_shards(
     from transformers import AutoModelForMaskedLM, AutoTokenizer
 
     torch.set_num_threads(max(1, min(12, torch.get_num_threads())))
-    tok = AutoTokenizer.from_pretrained(cfg.mlm_model_id, local_files_only=True, use_fast=True)
-    mdl = AutoModelForMaskedLM.from_pretrained(cfg.mlm_model_id, local_files_only=True).eval()
+    try:
+        tok = AutoTokenizer.from_pretrained(cfg.mlm_model_id, local_files_only=True, use_fast=True)
+        mdl = AutoModelForMaskedLM.from_pretrained(cfg.mlm_model_id, local_files_only=True).eval()
+    except OSError as exc:
+        raise RuntimeError(
+            f"Masked-LM {cfg.mlm_model_id} not cached locally; run `uv run python scripts/detect_typos.py --download-model` first."
+        ) from exc
     print(f"[MLM] Loaded {cfg.mlm_model_id} for log-odds OCR swap detection", flush=True)
 
     hits_by_seg: dict[tuple[str, int], list[dict[str, Any]]] = {}
@@ -2493,16 +2498,12 @@ def scan_corpus_candidates(
     sections: list[str] | None = None,
     maamar_ids: list[str] | None = None,
     all_shards: bool = False,
-    skip_curated: bool = True,
     typo_overrides_path: Path = TYPO_OVERRIDES_PATH,
     sqlite_path: Path = SQLITE_PATH,
     witness_dir: Path | None = None,
     ocr_dir: Path | None = None,
     page_images_dir: Path | None = None,
-    crop_lines: bool = False,
-    use_mlm: bool = False,
     learning_path: Path | None = None,
-    use_learning: bool = True,
 ) -> dict[str, Any]:
     """Run all offline/witness/ML typo & homograph channels on scoped shards and pack triage batches."""
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -2511,12 +2512,8 @@ def scan_corpus_candidates(
     for old_b in triage_dir.glob("tbatch_*.json"):
         old_b.unlink()
 
-    eff_learning_path = (
-        learning_path
-        if learning_path is not None
-        else (DEFAULT_LEARNING_PATH if (use_learning and shards_override is None) else None)
-    )
-    if use_learning and eff_learning_path is not None:
+    eff_learning_path = resolve_learning_path(run_dir, learning_path=learning_path, repo_root=ROOT)
+    if eff_learning_path is not None and eff_learning_path.exists():
         _lstore = AdaptiveLearningStore.load(eff_learning_path)
         learned_known_good = _lstore.get_active_set("typo", "known_good_words")
         learned_geresh = _lstore.get_active_set("typo", "known_good_geresh")
@@ -2593,24 +2590,21 @@ def scan_corpus_candidates(
 
     if mlm_hits_override is not None:
         mlm_hits_by_seg = mlm_hits_override
-    elif use_mlm:
-        mlm_hits_by_seg = _run_mlm_on_shards(target_shards, sm_counts, classical_counts, cfg)
     else:
-        mlm_hits_by_seg = {}
+        mlm_hits_by_seg = _run_mlm_on_shards(target_shards, sm_counts, classical_counts, cfg)
 
     curated_spans: set[tuple[str, int, int, int, str]] = set()
-    if skip_curated:
-        for (cmid, cs_idx), tp_list in load_typo_overrides(typo_overrides_path).items():
-            for tp in tp_list:
-                curated_spans.add(
-                    (
-                        cmid,
-                        cs_idx,
-                        int(tp.get("char_start", -1)),
-                        int(tp.get("char_end", -1)),
-                        str(tp.get("original_he") or ""),
-                    )
+    for (cmid, cs_idx), tp_list in load_typo_overrides(typo_overrides_path).items():
+        for tp in tp_list:
+            curated_spans.add(
+                (
+                    cmid,
+                    cs_idx,
+                    int(tp.get("char_start", -1)),
+                    int(tp.get("char_end", -1)),
+                    str(tp.get("original_he") or ""),
                 )
+            )
 
     routed_by_seg: dict[tuple[str, int], list[dict[str, Any]]] = defaultdict(list)
     if ROUTED_NIKUD_TYPOS_PATH.exists():
@@ -3055,10 +3049,7 @@ def scan_corpus_candidates(
     )
     ordered: list[dict[str, Any]] = []
     for c in ordered_raw:
-        if (
-            skip_curated
-            and (c["maamar_id"], c["seg_index"], c["char_start"], c["char_end"], c["original_he"]) in curated_spans
-        ):
+        if (c["maamar_id"], c["seg_index"], c["char_start"], c["char_end"], c["original_he"]) in curated_spans:
             skipped_curated += 1
             continue
         ordered.append(c)
@@ -3068,7 +3059,7 @@ def scan_corpus_candidates(
     for idx, c in enumerate(ordered, 1):
         c["tid"] = f"typo-{idx:04d}"
         ck = (c["maamar_id"], c["seg_index"], c["char_start"], c["char_end"])
-        if crop_lines and eff_pages_dir is not None and ck in ocr_idx_by_key and ocr_words:
+        if eff_pages_dir is not None and ck in ocr_idx_by_key and ocr_words:
             crop_out = crops_dir / f"{c['tid']}.png"
             written_p = osw.extract_cropped_line_image(ocr_words, ocr_idx_by_key[ck], eff_pages_dir, crop_out)
             if written_p is not None:
@@ -3327,7 +3318,6 @@ def prepare_blind_batches(
         stage="typo_blind",
         ratio=cfg.canary_ratio,
         min_decoys=cfg.min_canaries,
-        shuffle=True,
     )
 
     key_entries: list[dict[str, Any]] = []
@@ -3490,7 +3480,6 @@ def apply_verified_typos_and_nikud(
     run_dir: Path,
     *,
     cfg: TypoDetectionConfig = DEFAULT_CONFIG,
-    vocalize_suggestions: bool = False,
     shards_override: list[tuple[Path, dict[str, Any]]] | None = None,
     sqlite_path: Path = SQLITE_PATH,
     typo_overrides_path: Path = TYPO_OVERRIDES_PATH,
@@ -3599,9 +3588,7 @@ def apply_verified_typos_and_nikud(
                 resolved_parts.append(p_cand)
             if resolved_parts:
                 return " ".join(resolved_parts)
-            if vocalize_suggestions:
-                return _vocalize_phrase_via_dicta(sugg_he)
-            return None
+            return _vocalize_phrase_via_dicta(sugg_he)
 
         def _detection_source(channels: list[str]) -> str:
             schema_single = {
@@ -3828,9 +3815,7 @@ def apply_verified_typos_and_nikud(
 
     # Record verified triage + blind outcomes strictly AFTER Canary gate passed
     learning_updates: dict[str, Any] = {}
-    eff_lrn_path = (
-        learning_path if learning_path is not None else (DEFAULT_LEARNING_PATH if shards_override is None else None)
-    )
+    eff_lrn_path = resolve_learning_path(run_dir, learning_path=learning_path, repo_root=ROOT)
     if eff_lrn_path is not None:
         cand_path_lrn = resolve_typo_candidates_path(run_dir)
         triage_dir_lrn = resolve_typo_triage_authored_dir(run_dir)
@@ -3885,24 +3870,23 @@ def main() -> int:
         description="Multi-channel Rabbinic print typo detector & diplomatic annotation pipeline"
     )
     ap.add_argument(
-        "--download-model", action="store_true", help="Download Sefaria/BEREL_3.0-hebrew-error-detector into HF cache"
+        "--download-model",
+        action="store_true",
+        help="Download Sefaria/BEREL_3.0-hebrew-error-detector and Sefaria/BERURIA into HF cache",
     )
     ap.add_argument(
         "--fetch-sefaria-live", action="store_true", help="Fetch live Sefaria section text(s) into --run-dir"
     )
     ap.add_argument(
-        "--scan", action="store_true", help="Run all 4 offline typo channels on scoped shards and emit triage batches"
+        "--scan",
+        action="store_true",
+        help="Run all 10 offline/ML typo channels on scoped shards and emit triage batches",
     )
     ap.add_argument(
         "--prepare-blind", action="store_true", help="Strip rationale, inject Canary Decoys, emit blind batches"
     )
     ap.add_argument(
         "--apply", action="store_true", help="Verify Canary gate and apply blind-accepted typos + nikud fixes"
-    )
-    ap.add_argument(
-        "--vocalize-suggestions",
-        action="store_true",
-        help="Allow Dicta Nakdan fallback for missing suggested_nikud during --apply",
     )
     ap.add_argument(
         "--section", action="append", default=None, help="Repeatable target section filter (e.g. miketz, chanukah)"
@@ -3912,11 +3896,6 @@ def main() -> int:
         "--all-shards",
         action="store_true",
         help="Override run-dir auto-scoping and scan/apply across all shards in data/",
-    )
-    ap.add_argument(
-        "--recheck-curated",
-        action="store_true",
-        help="Re-emit candidates even if already verified in local_db/typo_overrides.json",
     )
     ap.add_argument(
         "--witness-dir",
@@ -3931,22 +3910,7 @@ def main() -> int:
         help="Directory of raw ALTO/hOCR/Vision/Tesseract-choice OCR files for --scan",
     )
     ap.add_argument(
-        "--page-images-dir", type=Path, default=None, help="Directory of scanned page images for --crop-lines"
-    )
-    ap.add_argument(
-        "--crop-lines", action="store_true", help="Extract cropped line strip PNGs for aligned OCR candidates"
-    )
-    ap.add_argument(
-        "--use-mlm", action="store_true", help="Enable opt-in Masked-LM log-odds OCR swap detection during --scan"
-    )
-    ap.add_argument(
-        "--mlm-model", default=None, help="Override Masked-LM HuggingFace model ID (default: Sefaria/BERURIA)"
-    )
-    ap.add_argument("--download-mlm", action="store_true", help="Download Masked-LM weights (default: Sefaria/BERURIA)")
-    ap.add_argument(
-        "--ignore-learning",
-        action="store_true",
-        help="Disable self-healing adaptive known-good/OCR-pair rules on --scan",
+        "--page-images-dir", type=Path, default=None, help="Directory of scanned page images for OCR line cropping"
     )
     ap.add_argument(
         "--run-dir",
@@ -3956,9 +3920,9 @@ def main() -> int:
     args = ap.parse_args()
 
     if args.download_model:
-        return download_berel_model()
-    if args.download_mlm:
-        return download_mlm_model(args.mlm_model or DEFAULT_CONFIG.mlm_model_id)
+        rc_b = download_berel_model()
+        rc_m = download_mlm_model()
+        return 0 if (rc_b == 0 and rc_m == 0) else 1
 
     if args.fetch_sefaria_live or args.scan or args.prepare_blind or args.apply:
         if args.run_dir is None:
@@ -3975,20 +3939,14 @@ def main() -> int:
             all_shards=args.all_shards,
         )
     if args.scan:
-        scan_cfg = TypoDetectionConfig(mlm_model_id=args.mlm_model) if args.mlm_model else DEFAULT_CONFIG
         scan_corpus_candidates(
             args.run_dir,
-            cfg=scan_cfg,
             sections=secs_list,
             maamar_ids=mids_list,
             all_shards=args.all_shards,
-            skip_curated=not args.recheck_curated,
             witness_dir=args.witness_dir,
             ocr_dir=args.ocr_dir,
             page_images_dir=args.page_images_dir,
-            crop_lines=args.crop_lines,
-            use_mlm=args.use_mlm,
-            use_learning=not args.ignore_learning,
         )
         return 0
     if args.prepare_blind:
@@ -4002,7 +3960,6 @@ def main() -> int:
     if args.apply:
         apply_verified_typos_and_nikud(
             args.run_dir,
-            vocalize_suggestions=args.vocalize_suggestions,
             sections=secs_list,
             maamar_ids=mids_list,
             all_shards=args.all_shards,

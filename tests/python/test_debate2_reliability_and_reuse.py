@@ -163,7 +163,6 @@ class TestAdaptiveLearningAndTopicReuse(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as td:
             td_p = Path(td)
-            self.assertIsNone(resolve_learning_path(td_p / "run", use_learning=False))
             self.assertIsNone(resolve_learning_path(td_p / "outside_run", repo_root=ROOT))
             self.assertEqual(
                 resolve_learning_path(ROOT / "local_db" / "runs" / "demo", repo_root=ROOT), DEFAULT_LEARNING_PATH
@@ -184,8 +183,6 @@ class TestAdaptiveLearningAndTopicReuse(unittest.TestCase):
             self.assertEqual(res1["rejects"], 1)
             res2 = store.record_core_citation_feedback("run_x", outcomes)
             self.assertEqual(res2, {"skipped_already_applied": 1})
-            res3 = store.record_core_citation_feedback("run_x", outcomes, force_replay=True)
-            self.assertEqual(res3["rejects"], 1)
 
     def test_cluster_topics_preserves_existing_ids_alongside_new_and_prebuckets_relations(self) -> None:
         topics_in = [
@@ -245,7 +242,7 @@ class TestAdaptiveLearningAndTopicReuse(unittest.TestCase):
                 ],
             },
         ]
-        clustered = cluster_topics(topics_in, preserve_ids=True)
+        clustered = cluster_topics(topics_in)
         by_term = {c["term_he"]: c for c in clustered}
         self.assertEqual(by_term["אחדות השבטים ואהבת ישראל"]["topic_id"], "top-0001")
         self.assertEqual(by_term["אור שבת וחנוכה במנורה"]["topic_id"], "top-0005")

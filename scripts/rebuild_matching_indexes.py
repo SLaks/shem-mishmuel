@@ -6,7 +6,6 @@ deterministically after updating `web/matching-lexicon.json` or `scripts/smlib/`
 
 Usage:
   python scripts/rebuild_matching_indexes.py --dry-run
-  python scripts/rebuild_matching_indexes.py --use-embeddings
   python scripts/rebuild_matching_indexes.py --only topics,graph
 """
 
@@ -64,7 +63,6 @@ def _count_ext_books(sources_doc: dict[str, Any]) -> tuple[int, int]:
 def rebuild_indexes(
     *,
     only: set[str] | None = None,
-    use_embeddings: bool = False,
     dry_run: bool = False,
 ) -> dict[str, Any]:
     targets = only or {"sources", "topics", "graph"}
@@ -89,16 +87,15 @@ def rebuild_indexes(
         old_top = json.loads(TOPICS_PATH.read_text(encoding="utf-8"))
         old_topics = list(old_top.get("topics") or [])
         embed_fn = None
-        if use_embeddings:
-            try:
-                import semantic_embeddings as se  # optional CPU dense encoder
+        try:
+            import semantic_embeddings as se  # optional CPU dense encoder
 
-                embed_fn = se.encode_topics_for_matching
-            except Exception as exc:
-                log.warning(
-                    "Could not load semantic_embeddings for topic clustering (%s); using lexical/synonym only.", exc
-                )
-        new_topics = cluster_topics(old_topics, embed_fn=embed_fn, preserve_ids=True)
+            embed_fn = se.encode_topics_for_matching
+        except Exception as exc:
+            log.warning(
+                "Could not load semantic_embeddings for topic clustering (%s); using lexical/synonym only.", exc
+            )
+        new_topics = cluster_topics(old_topics, embed_fn=embed_fn)
         merged_groups = [(t["term_he"], t.get("aliases_he", [])) for t in new_topics if t.get("aliases_he")]
         if not dry_run:
             updated_top = {
@@ -133,13 +130,12 @@ def rebuild_indexes(
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Rebuild derived data/indexes/{sources,topics,graph}.json via smlib")
-    ap.add_argument("--use-embeddings", action="store_true", help="Also score topics via offline semantic embeddings")
     ap.add_argument("--dry-run", action="store_true", help="Compute and print report without writing files")
     ap.add_argument("--only", default="", help="Comma-separated subset of {sources,topics,graph}")
     args = ap.parse_args()
 
     only_set = {x.strip().lower() for x in args.only.split(",") if x.strip()} if args.only else None
-    rep = rebuild_indexes(only=only_set, use_embeddings=args.use_embeddings, dry_run=args.dry_run)
+    rep = rebuild_indexes(only=only_set, dry_run=args.dry_run)
     print(json.dumps(rep, ensure_ascii=False, indent=2))
     return 0
 

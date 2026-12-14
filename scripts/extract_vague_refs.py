@@ -92,7 +92,7 @@ DANGLING_ENDS = {
     "וגו",
 }
 
-VAGUE_CUE_RE = compile_vague_cue_pattern(use_learning=False)
+VAGUE_CUE_RE = compile_vague_cue_pattern()
 
 LEAD_BACKTRACK_RE = re.compile(
     r"(?:עפ[\"״]י|כמ[\"״]ש|עפי[\"״]מ|ובא\s+הפי[\"׳]|והדבר\s+ידוע|וכי?דוע|כמו\s+ש?כתב[וה]?|"
@@ -263,24 +263,9 @@ def main() -> int:
         "--sections", default=None, help="Optional comma-separated section_id filter (e.g. vayeshev,chanukah)"
     )
     ap.add_argument("--out", default=None, help="Explicit output JSON path override")
-    ap.add_argument(
-        "--include-existing-collective",
-        action="store_true",
-        help="Also include already-resolved collective_plural cues lacking motif_id/multi-witnesses for backfill.",
-    )
-    ap.add_argument(
-        "--collective-only",
-        action="store_true",
-        help="Emit only collective_plural items (skipping singular Arizal / external_work_bmak cues).",
-    )
-    ap.add_argument(
-        "--no-learning",
-        action="store_true",
-        help="Disable AdaptiveLearningStore cue overrides (useful for deterministic baseline scans).",
-    )
     args = ap.parse_args()
 
-    cue_rx = compile_vague_cue_pattern(use_learning=not args.no_learning)
+    cue_rx = compile_vague_cue_pattern()
     registry_doc = load_motif_registry()
 
     run_dir = Path(args.run_dir) if args.run_dir else None
@@ -364,14 +349,8 @@ def main() -> int:
                     already_resolved.append(
                         {"maamar_id": mid, "seg_index": s_idx, "cue": cue_txt, "existing": matched_existing}
                     )
-                    if not (
-                        args.include_existing_collective
-                        and mult == "collective_plural"
-                        and not matched_cit.get("motif_id")
-                    ):
+                    if not (mult == "collective_plural" and not matched_cit.get("motif_id")):
                         continue
-                if args.collective_only and mult != "collective_plural":
-                    continue
 
                 vid = allocate_unique_vague_id(
                     mid,

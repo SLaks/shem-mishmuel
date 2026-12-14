@@ -50,7 +50,7 @@ from smlib.citation_scorer import (  # noqa: E402
 )
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
 from smlib.hebrew_text import trim_word_boundary  # noqa: E402
-from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.io import open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.work_matcher import prefer_author_he  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
@@ -280,7 +280,7 @@ def _repair_parallels_metadata(doc: dict[str, Any], works_reg: Any) -> bool:
     return changed
 
 
-def run_repair(rebuild_indexes: bool = True) -> int:
+def run_repair() -> int:
     lic_resolver = slr.SourceLicenseResolver()
     ctx_overrides = rnh.load_contextual_overrides()
     rt_overrides = rtr.load_contextual_overrides()
@@ -390,25 +390,20 @@ def run_repair(rebuild_indexes: bool = True) -> int:
                 changed_shards += 1
                 changed_shard_writes.append((sp, doc))
 
-    if rebuild_indexes:
-        used_cit_aids = {c["verification"]["audit_id"] for d in shard_docs.values() for c in d.get("citations") or []}
-        kept_audits = [
-            a
-            for aid, a in sorted(audits_by_id.items())
-            if a.get("connection_class") != "citation" or "canary" in aid or aid in used_cit_aids
-        ]
-        audits_doc["audits"] = kept_audits
-        rebuild_and_commit_corpus_indexes(
-            data_dir=DATA_DIR,
-            shard_docs=shard_docs,
-            changed_shard_writes=changed_shard_writes,
-            audits_doc=audits_doc,
-            verify_citation_audits=True,
-            stage="repair_editorial_punct",
-        )
-    else:
-        for sp, doc in changed_shard_writes:
-            atomic_write_json(sp, doc)
+    used_cit_aids = {c["verification"]["audit_id"] for d in shard_docs.values() for c in d.get("citations") or []}
+    kept_audits = [
+        a
+        for aid, a in sorted(audits_by_id.items())
+        if a.get("connection_class") != "citation" or "canary" in aid or aid in used_cit_aids
+    ]
+    audits_doc["audits"] = kept_audits
+    rebuild_and_commit_corpus_indexes(
+        data_dir=DATA_DIR,
+        shard_docs=shard_docs,
+        changed_shard_writes=changed_shard_writes,
+        audits_doc=audits_doc,
+        stage="repair_editorial_punct",
+    )
 
     print(
         f"Deterministic repair complete: {changed_shards}/{len(shard_docs)} shards updated, "
@@ -419,9 +414,8 @@ def run_repair(rebuild_indexes: bool = True) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Repair citations, inner verses, diyuk, and editorial punctuation.")
-    ap.add_argument("--no-indexes", action="store_true", help="Skip rebuilding toc/sources/audits/manifest")
-    args = ap.parse_args()
-    return run_repair(rebuild_indexes=not args.no_indexes)
+    ap.parse_args()
+    return run_repair()
 
 
 if __name__ == "__main__":

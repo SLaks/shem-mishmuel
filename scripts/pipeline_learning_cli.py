@@ -33,7 +33,6 @@ def ingest_typo_run(
     run_dir: Path,
     *,
     learning_path: Path = DEFAULT_LEARNING_PATH,
-    force_replay: bool = False,
     max_canary_rate: float = 0.03,
 ) -> dict[str, Any]:
     """Verify Canary decoy gate for `run_dir` and record Stage 1+2 typo feedback."""
@@ -87,7 +86,6 @@ def ingest_typo_run(
         blind_key_items=key_items,
         blind_verdicts=blind_verdicts,
         protected_geresh=dt._GERESH_TYPO_WATCHLIST,
-        force_replay=force_replay,
     )
     store.save()
     return {
@@ -157,7 +155,6 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--report", action="store_true", help="Print adaptive learning status report")
     ap.add_argument("--json", action="store_true", help="Emit JSON output for --report / actions")
     ap.add_argument("--ingest-typo-run", default=None, help="Path to historical Canary-verified typo run dir")
-    ap.add_argument("--force-replay", action="store_true", help="Replay run feedback even if already recorded")
     ap.add_argument("--pin", nargs=3, metavar=("PIPELINE", "LIST", "KEY"), help="Pin a key active permanently")
     ap.add_argument("--revoke", nargs=3, metavar=("PIPELINE", "LIST", "KEY"), help="Revoke a key permanently")
     ap.add_argument("--payload-json", default=None, help="Optional JSON object payload for --pin")
@@ -173,7 +170,6 @@ def main(argv: list[str] | None = None) -> int:
         out_payload["ingest_typo_run"] = ingest_typo_run(
             Path(args.ingest_typo_run),
             learning_path=lp,
-            force_replay=args.force_replay,
         )
 
     if args.pin:

@@ -275,12 +275,12 @@ def _resolve_existing_lead_ref(
     return None
 
 
-def mode_harvest(run_dir: Path, cfg: HunterConfig, *, skip_resolved_overrides: bool = False) -> int:
+def mode_harvest(run_dir: Path, cfg: HunterConfig) -> int:
     run_dir.mkdir(parents=True, exist_ok=True)
     unresolved_doc = json.loads(UNRESOLVED_PATH.read_text(encoding="utf-8"))
     entries: list[dict[str, Any]] = unresolved_doc.get("entries", [])
     existing_ovr_uids: set[str] = set()
-    if skip_resolved_overrides and OVERRIDES_PATH.exists():
+    if OVERRIDES_PATH.exists():
         ovr_data = json.loads(OVERRIDES_PATH.read_text(encoding="utf-8"))
         existing_ovr_uids = set((ovr_data.get("by_unresolved_id") or {}).keys())
     shard_docs = _load_shard_docs()
@@ -576,7 +576,7 @@ def mode_harvest(run_dir: Path, cfg: HunterConfig, *, skip_resolved_overrides: b
     return 0
 
 
-def mode_prepare_hyde(run_dir: Path, *, include_all: bool = False) -> int:
+def mode_prepare_hyde(run_dir: Path) -> int:
     h_path = run_dir / "harvest_candidates.json"
     gate(h_path.exists(), "prepare_hyde", "missing_harvest", f"Missing {h_path}")
     h_doc = json.loads(h_path.read_text(encoding="utf-8"))
@@ -596,9 +596,7 @@ def mode_prepare_hyde(run_dir: Path, *, include_all: bool = False) -> int:
             continue
         if ent["unresolved_id"] in existing_hyde_uids:
             continue
-        if not ent.get("has_local_work"):
-            continue
-        if not include_all and not ent.get("needs_hyde"):
+        if not ent.get("has_local_work") or not ent.get("needs_hyde"):
             continue
         items.append(
             {
@@ -820,12 +818,11 @@ def mode_rerank(
     *,
     profile_name: str = se.DEFAULT_PROFILE_NAME,
     learning_path: Path | None = None,
-    use_learning: bool = True,
 ) -> int:
     h_path = run_dir / "harvest_candidates.json"
     gate(h_path.exists(), "rerank", "missing_harvest", f"Missing {h_path}")
     h_doc = json.loads(h_path.read_text(encoding="utf-8"))
-    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path, use_learning=use_learning)
+    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path)
     store = AdaptiveLearningStore.load(eff_lp) if eff_lp and eff_lp.exists() else None
     rejected_pairs = store.get_active_set("unresolved_hunter", "rejected_unresolved_pairs") if store else set()
     noisy_refs = store.get_active_set("unresolved_hunter", "noisy_hunter_refs") if store else set()
@@ -1151,7 +1148,6 @@ def mode_prepare_blind_s1(run_dir: Path, cfg: HunterConfig) -> int:
             stage="unresolved_blind_s1",
             ratio=cfg.canary_ratio,
             min_decoys=cfg.canary_min_decoys,
-            shuffle=True,
         )
     finally:
         matcher.close()
@@ -1253,7 +1249,6 @@ def mode_prepare_blind_s2(run_dir: Path, cfg: HunterConfig) -> int:
             stage="unresolved_blind_s2",
             ratio=cfg.canary_ratio,
             min_decoys=cfg.canary_min_decoys,
-            shuffle=True,
         )
     finally:
         matcher.close()
@@ -1348,12 +1343,11 @@ def record_unresolved_hunter_feedback(
     run_id: str,
     *,
     s2_records: list[tuple[dict[str, Any], dict[str, Any]]],
-    force_replay: bool = False,
 ) -> dict[str, Any]:
     """Record post-Canary Stage-2 blind verdicts from unresolved hunter into `store`."""
     if not s2_records:
         return {"skipped": True, "reason": "no_s2_records"}
-    if store.has_applied_run("unresolved_hunter", run_id) and not force_replay:
+    if store.has_applied_run("unresolved_hunter", run_id):
         return {"skipped": True, "reason": "already_applied"}
 
     recorded = 0
@@ -1399,9 +1393,7 @@ def mode_commit_overrides(
     run_dir: Path,
     cfg: HunterConfig,
     *,
-    skip_oral: bool = False,
     learning_path: Path | None = None,
-    use_learning: bool = True,
 ) -> int:
     rr_path = run_dir / "reranked_candidates.json"
     gate(rr_path.exists(), "commit_overrides", "missing_reranked", f"Missing {rr_path}")
@@ -1501,7 +1493,7 @@ def mode_commit_overrides(
                     added_blind += 1
                     continue
 
-            if not skip_oral and ent.get("is_oral_candidate"):
+            if ent.get("is_oral_candidate"):
                 anchor_ctx = f"{ent.get('anchor_text', '')} {ent.get('surrounding_context_he', '')}"
                 is_oral_explicit = (
                     bool(_ORAL_CUE_RE.search(anchor_ctx)) or ent.get("oral_vs_written_hint") == "likely_oral_table_talk"
@@ -1517,7 +1509,7 @@ def mode_commit_overrides(
         matcher.close()
 
     atomic_write_json(OVERRIDES_PATH, ovr_doc)
-    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path, use_learning=use_learning)
+    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path)
     if eff_lp is not None and s2_feedback_records:
         store = AdaptiveLearningStore.load(eff_lp)
         record_unresolved_hunter_feedback(store, run_dir.name, s2_records=s2_feedback_records)
@@ -1548,40 +1540,27 @@ def main() -> int:
         ),
     )
     ap.add_argument("--rerank-profile", default=se.DEFAULT_PROFILE_NAME, choices=sorted(se.MODEL_PROFILES.keys()))
-    ap.add_argument(
-        "--all-hyde", action="store_true", help="Include all non-auto-promoted local entries in prepare-hyde"
-    )
-    ap.add_argument(
-        "--skip-resolved-overrides",
-        action="store_true",
-        help="Skip UIDs already present in external_source_overrides.json during harvest",
-    )
-    ap.add_argument(
-        "--skip-oral", action="store_true", help="Skip writing confirmed_oral_by_unresolved_id during commit-overrides"
-    )
     ap.add_argument("--learning-path", default=None, help="Optional override path to pipeline_learning.json")
-    ap.add_argument("--ignore-learning", action="store_true", help="Disable reading/writing adaptive learning store")
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)
     lp = Path(args.learning_path) if args.learning_path else None
-    use_lp = not args.ignore_learning
     cfg = DEFAULT_HUNTER_CONFIG
 
     if args.mode == "harvest":
-        return mode_harvest(run_dir, cfg, skip_resolved_overrides=args.skip_resolved_overrides)
+        return mode_harvest(run_dir, cfg)
     if args.mode == "prepare-hyde":
-        return mode_prepare_hyde(run_dir, include_all=args.all_hyde)
+        return mode_prepare_hyde(run_dir)
     if args.mode == "reharvest-hyde":
         return mode_reharvest_hyde(run_dir, cfg)
     if args.mode == "rerank":
-        return mode_rerank(run_dir, cfg, profile_name=args.rerank_profile, learning_path=lp, use_learning=use_lp)
+        return mode_rerank(run_dir, cfg, profile_name=args.rerank_profile, learning_path=lp)
     if args.mode == "prepare-blind-s1":
         return mode_prepare_blind_s1(run_dir, cfg)
     if args.mode == "prepare-blind-s2":
         return mode_prepare_blind_s2(run_dir, cfg)
     if args.mode == "commit-overrides":
-        return mode_commit_overrides(run_dir, cfg, skip_oral=args.skip_oral, learning_path=lp, use_learning=use_lp)
+        return mode_commit_overrides(run_dir, cfg, learning_path=lp)
     return 1
 
 

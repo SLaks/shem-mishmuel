@@ -1057,7 +1057,6 @@ def resolve_substrings_to_spans(
     substrings: list[str],
     *,
     config: HighlightConfig = DEFAULT_CONFIG,
-    enforce_long_gate: bool = True,
 ) -> tuple[list[list[int]], list[str]]:
     """Convert verbatim substrings into validated sorted non-overlapping `[start, end]` spans.
 
@@ -1070,7 +1069,7 @@ def resolve_substrings_to_spans(
         return ([], [])
 
     non_paren_words = _count_non_paren_words(excerpt)
-    if enforce_long_gate and non_paren_words < config.min_excerpt_words:
+    if non_paren_words < config.min_excerpt_words:
         return ([], [f"excerpt_too_short:{non_paren_words}w"])
 
     raw_spans: list[list[int]] = []
@@ -1102,13 +1101,12 @@ def resolve_substrings_to_spans(
     if not deduped:
         return ([], errors)
 
-    if enforce_long_gate:
-        covered_words = sum(_count_non_paren_words_in_span(excerpt, s, e) for s, e in deduped)
-        ratio = covered_words / max(1, non_paren_words)
-        unhl = non_paren_words - covered_words
-        if ratio > config.max_override_coverage or unhl < config.min_override_unhighlighted:
-            errors.append(f"whole_excerpt_coverage:{covered_words}/{non_paren_words}")
-            return ([], errors)
+    covered_words = sum(_count_non_paren_words_in_span(excerpt, s, e) for s, e in deduped)
+    ratio = covered_words / max(1, non_paren_words)
+    unhl = non_paren_words - covered_words
+    if ratio > config.max_override_coverage or unhl < config.min_override_unhighlighted:
+        errors.append(f"whole_excerpt_coverage:{covered_words}/{non_paren_words}")
+        return ([], errors)
 
     return (deduped, errors)
 
@@ -1196,7 +1194,7 @@ def annotate_citation(
     if not q_spans and isinstance(ov0, dict) and ov0.get("excerpt_sha256") == fp0:
         ov_subs = ov0.get("quote_substrings") or []
         if ov_subs:
-            resolved, _ = resolve_substrings_to_spans(raw_excerpt, ov_subs, config=config, enforce_long_gate=True)
+            resolved, _ = resolve_substrings_to_spans(raw_excerpt, ov_subs, config=config)
             q_spans = resolved
 
     if q_spans:
@@ -1246,7 +1244,7 @@ def annotate_citation(
         if not ea_spans and isinstance(ov_e, dict) and ov_e.get("excerpt_sha256") == fp_e:
             ov_subs = ov_e.get("quote_substrings") or []
             if ov_subs:
-                ea_spans, _ = resolve_substrings_to_spans(ea_excerpt, ov_subs, config=config, enforce_long_gate=True)
+                ea_spans, _ = resolve_substrings_to_spans(ea_excerpt, ov_subs, config=config)
         if ea_spans:
             if ea.get("quote_spans") != ea_spans:
                 ea["quote_spans"] = ea_spans
@@ -1586,9 +1584,7 @@ def merge_llm_batches(
                     entry["quote_substrings"] = []
                     empty_quotes += 1
                 else:
-                    spans, q_errs = resolve_substrings_to_spans(
-                        excerpt, raw_subs, config=config, enforce_long_gate=True
-                    )
+                    spans, q_errs = resolve_substrings_to_spans(excerpt, raw_subs, config=config)
                     if spans:
                         entry["quote_substrings"] = [excerpt[s:e] for s, e in spans]
                         accepted_quotes += 1

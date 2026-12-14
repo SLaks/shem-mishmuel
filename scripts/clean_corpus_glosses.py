@@ -201,7 +201,7 @@ CURATED_OBVIOUS_DROPS: set[tuple[str, int, str]] = {
 }
 
 
-def run_cleanup(*, apply: bool, strict_targets: bool = False) -> int:
+def run_cleanup(*, apply: bool) -> int:
     overrides = rtr.load_contextual_overrides()
     shard_paths = sorted(SHARDS_DIR.rglob("*.json"))
 
@@ -330,11 +330,9 @@ def run_cleanup(*, apply: bool, strict_targets: bool = False) -> int:
     missing_trims = set(TRIMS) - seen_trims
     missing_curated = CURATED_OBVIOUS_DROPS - seen_curated
     if missing_trims or missing_curated:
-        msg = f"Expected cleanup targets already absent/cleaned: trims={sorted(missing_trims)}, curated={sorted(missing_curated)[:10]}"
-        if strict_targets:
-            print(f"ERROR: {msg}")
-            return 1
-        print(f"INFO (idempotent): {msg}")
+        msg = f"Expected cleanup targets missing/unmatched: trims={sorted(missing_trims)}, curated={sorted(missing_curated)[:10]}"
+        print(f"ERROR: {msg}")
+        return 1
 
     if apply and MANIFEST_PATH.exists():
         from smlib.io import atomic_write_json
@@ -365,11 +363,8 @@ def main() -> int:
     grp = ap.add_mutually_exclusive_group(required=True)
     grp.add_argument("--dry-run", action="store_true", help="Report exact changes without writing files")
     grp.add_argument("--apply", action="store_true", help="Write cleaned shards and refresh manifest timestamp")
-    ap.add_argument(
-        "--strict-targets", action="store_true", help="Fail if hardcoded cleanup targets were already cleaned"
-    )
     args = ap.parse_args()
-    return run_cleanup(apply=bool(args.apply), strict_targets=bool(args.strict_targets))
+    return run_cleanup(apply=bool(args.apply))
 
 
 if __name__ == "__main__":

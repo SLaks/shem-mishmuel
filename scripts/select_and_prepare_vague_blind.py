@@ -26,7 +26,7 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
+from smlib.adaptive_learning import AdaptiveLearningStore, resolve_learning_path  # noqa: E402
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import gate  # noqa: E402
 from smlib.collective_motifs import (  # noqa: E402
@@ -243,7 +243,6 @@ def cmd_prepare_author_batches(
     run_dir: Path | None = None,
     *,
     learning_path: Path | None = None,
-    use_learning: bool = True,
     force_reauthor: bool = False,
 ) -> int:
     base_dir = run_dir if run_dir else (ROOT / "local_db")
@@ -254,8 +253,9 @@ def cmd_prepare_author_batches(
     shortlist_doc = json.loads(shortlist_path.read_text(encoding="utf-8"))
     items = shortlist_doc.get("items", [])
 
-    if use_learning:
-        _vstore = AdaptiveLearningStore.load(learning_path if learning_path is not None else DEFAULT_LEARNING_PATH)
+    eff_lp = resolve_learning_path(run_dir, learning_path=learning_path, repo_root=ROOT)
+    if eff_lp is not None and eff_lp.exists():
+        _vstore = AdaptiveLearningStore.load(eff_lp)
         rej_vrefs = _vstore.get_active_set("vague", "rejected_vague_refs")
         rej_cues = _vstore.get_active_set("vague", "rejected_cue_targets")
         rej_motifs = _vstore.get_active_set("vague", "rejected_motif_targets")

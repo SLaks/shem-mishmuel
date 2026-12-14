@@ -388,8 +388,6 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="Path to SQLite database.")
     parser.add_argument("--report", action="store_true", help="Print read-only SQLite health report.")
     parser.add_argument("--apply", action="store_true", help="Apply missing indexes, drop redundant ones, and ANALYZE.")
-    parser.add_argument("--no-drop-redundant", action="store_true", help="Skip dropping redundant indexes.")
-    parser.add_argument("--no-analyze", action="store_true", help="Skip bounded ANALYZE / PRAGMA optimize.")
     parser.add_argument(
         "--analysis-limit",
         type=int,
@@ -398,7 +396,6 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--optimize-fts", action="store_true", help="Run full FTS5 'optimize' on FTS5 tables.")
     parser.add_argument("--fts-merge-pages", type=int, default=None, help="Bounded FTS5 incremental merge page budget.")
-    parser.add_argument("--no-checkpoint", action="store_true", help="Skip PRAGMA wal_checkpoint(TRUNCATE).")
     parser.add_argument("--vacuum", action="store_true", help="Run VACUUM after maintenance (explicit opt-in).")
     parser.add_argument(
         "--check-plans", action="store_true", help="Verify EXPLAIN QUERY PLAN on canonical hot queries."
@@ -421,12 +418,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.apply:
         out["apply"] = optimize_sqlite(
             db_path,
-            drop_redundant=not args.no_drop_redundant,
-            run_analyze=not args.no_analyze,
             analysis_limit=args.analysis_limit,
             optimize_fts=args.optimize_fts,
             fts_merge_pages=args.fts_merge_pages,
-            checkpoint_wal=not args.no_checkpoint,
             vacuum=args.vacuum,
         )
 

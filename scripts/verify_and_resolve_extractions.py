@@ -540,7 +540,6 @@ def run_resolve_refs(
     run_dir: str | Path | None = None,
     *,
     learning_path: Path | None = None,
-    use_learning: bool = True,
 ) -> int:
     paths = _resolve_paths(run_dir)
     if not paths.normalized_path.is_file():
@@ -556,7 +555,7 @@ def run_resolve_refs(
         json.loads(paths.ref_map_path.read_text(encoding="utf-8")) if paths.ref_map_path.exists() else {"resolved": {}}
     )
     map_res = ref_map.get("resolved", {})
-    eff_lp = _effective_learning_path(paths.run_dir, learning_path=learning_path, use_learning=use_learning)
+    eff_lp = _effective_learning_path(paths.run_dir, learning_path=learning_path)
     store = AdaptiveLearningStore.load(eff_lp) if eff_lp and eff_lp.exists() else None
     rejected_citation_refs = store.get_active_set("core_citation", "rejected_citation_refs") if store else set()
     rejected_citation_pairs = store.get_active_set("core_citation", "rejected_citation_pairs") if store else set()
@@ -1033,14 +1032,13 @@ def main(argv: list[str] | None = None) -> int:
         help="Run directory containing extract_batches/ and extracted/ (required; no default run)",
     )
     ap.add_argument("--learning-path", default=None, help="Optional override path to pipeline_learning.json")
-    ap.add_argument("--ignore-learning", action="store_true", help="Disable reading adaptive learning store")
     args = ap.parse_args(argv)
     run_dir = Path(args.run_dir)
     configure_run_dir(run_dir)
     if args.stage == "check-extract":
         return run_check_extract(run_dir)
     lp = Path(args.learning_path) if args.learning_path else None
-    return run_resolve_refs(run_dir, learning_path=lp, use_learning=not args.ignore_learning)
+    return run_resolve_refs(run_dir, learning_path=lp)
 
 
 if __name__ == "__main__":
