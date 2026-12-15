@@ -521,6 +521,124 @@
       ]
     },
     {
+      "citation_id": "cit-cue-miketz-5676-04-s01-169",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 155,
+        "char_end": 261,
+        "exact_text": "הרמב\"ן והספורנו שחשבו להם האכזריות לחטא יותר מן המכירה שחשבוהו לרודף, ומ\"מ הי' לנו לרחם עליו בהתחננו עיי\"ש"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "עקידת יצחק י׳:א׳:ה׳",
+      "sefaria_ref": "Akeidat Yitzchak 10:1:5",
+      "sefaria_url": "https://www.sefaria.org/Akeidat_Yitzchak_10.1.5",
+      "canonical_excerpt_he": "...מצד מה שמשיגים את עצמם אמנם שהבחינה אשר היא בין טוב לרע אין להם שום מבא בה לפי שהיא נופלת בדברים האפשריים המשתנים והוא טבע הנאה והמגונה אשר התחלות הבחינה באלו הענינים ומופתיה יוקחו מהפרסום ומנהגי האנשים אהר אין להם התחלה קיימת וטבע עומד רק הכר משתנה ומתמוטט בהשתנות והתמוגג ההרגל עד שכבר נתחלף הנאה לקצתם במגונה לקצתם וההפך. ולזה אמר שהוא חסרון גדול לשכלים הנבדלים ליחס להם השגת דברים אשר כאלו. ומזה הטעם עותו לנו את כל הכתובים בכל מה שיבא העדות בהפך סברה זו ולא ידעתי איך ירחיקו מיחס למלאכים מצד חסרון דבר שחוייב לנו להודות שיש לאל ית' הקפה עליו בלי שום ספק...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5676-04-s01-169",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6841,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.4807,
+            "relevance": 0.6897,
+            "topic_alignment": 0.8832,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Akeidat Yitzchak, Pressburg 1849",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002034858",
+      "chain_children": [
+        {
+          "citation_id": "cit-cue-miketz-5676-04-s01-170",
+          "sefaria_ref": "External:ספורנו על בראשית",
+          "display_he": "ספורנו על בראשית",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-cue-miketz-5676-04-s01-170"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-miketz-5676-04-s01-170",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 162,
+        "char_end": 261,
+        "exact_text": "והספורנו שחשבו להם האכזריות לחטא יותר מן המכירה שחשבוהו לרודף, ומ\"מ הי' לנו לרחם עליו בהתחננו עיי\"ש"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ספורנו על בראשית",
+      "sefaria_ref": "External:ספורנו על בראשית",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-miketz-5676-04-s01-170",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-miketz-5676-04-s01-170",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5676-04-s01-169",
+          "sefaria_ref": "Akeidat Yitzchak 10:1:5",
+          "display_he": "עקידת יצחק י׳:א׳:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
       "citation_id": "cit-miketz-5676-04-08",
       "seg_index": 2,
       "source_anchor": {

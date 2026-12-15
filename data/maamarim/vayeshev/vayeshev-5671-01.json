@@ -875,6 +875,15 @@
           11,
           129
         ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayeshev-5671-01-s03-292",
+          "sefaria_ref": "Midrash Tanchuma, Vayeshev 2:3",
+          "display_he": "מדרש תנחומא, וישב ב׳:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
     },
     {
@@ -1221,6 +1230,71 @@
           "source_provider": "sefaria"
         }
       ]
+    },
+    {
+      "citation_id": "cit-cue-vayeshev-5671-01-s03-292",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 10,
+        "char_end": 105,
+        "exact_text": "המ\"ר והובא ברש\"י דשכם מקום מוכן לפרעניות שם ענו את דינה שם קלקלו השבטים ושם נחלקה מלכות בית דוד"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "מדרש תנחומא, וישב ב׳:ג׳",
+      "sefaria_ref": "Midrash Tanchuma, Vayeshev 2:3",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayeshev_2.3",
+      "canonical_excerpt_he": "...לֶךְ נָא רְאֵה אֶת שְׁלוֹם אַחֶיךָ וְגוֹ' וַיָּבֹא שְׁכֶמָה, מָקוֹם מְזֻמָּן לַפֻּרְעָנוּת. בִּשְׁכֶם עִנּוּ אֶת דִּינָה, בִּשְׁכֶם מָכְרוּ אֶת יוֹסֵף, בִּשְׁכֶם נֶחְלְקָה מַלְכוּת בֵּית דָּוִד, וַיִּבֶן יָרָבְעָם אֶת שְׁכֶם בְּהַר אֶפְרַיִם (מלכים א יב, כה). וַיִּמְצָאֵהוּ אִישׁ, אֵין אִישׁ הָאָמוּר כָּאן אֶלָּא גַּבְרִיאֵל, שֶׁנֶּאֱמַר: וְהָאִישׁ גַּבְרִיאֵל (דניאל ט, כא). וַיִּרְאוּ אֹתוֹ מֵרָחֹק וְגוֹ', וַיִּקָּחֻהוּ וַיַּשְׁלִכוּ אֹתוֹ הַבֹּרָה וְגוֹ', מַיִם אֵין בּוֹ, נְחָשִׁים וְעַקְרַבִּים הָיוּ בוֹ. מֶה עָשָׂה רְאוּבֵן, הָלַךְ וְיָשַׁב בְּאֶחָד מִן הֶהָרִים לֵירֵד...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayeshev-5671-01-s03-292",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7622,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.621,
+            "relevance": 0.8901,
+            "topic_alignment": 0.7244,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5671-01-s03-01",
+          "sefaria_ref": "Rashi on Genesis 37:14:2",
+          "display_he": "רש\"י על בראשית ל״ז:י״ד:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          64,
+          196
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Tanchuma -- Torat Emet",
+      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html"
     }
   ],
   "parallels": [

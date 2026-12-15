@@ -193,7 +193,41 @@
           "phrase_he": "מכילין דרחמי",
           "gloss_he": "מידות הרחמים העליונות בלשון הזוהר והקבלה"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 285,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 312,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 741,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 759,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1032,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1057,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -411,7 +445,81 @@
           304,
           317
         ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5672-06-s01-073",
+          "sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:19",
+          "display_he": "פרי עץ חיים, שער ר\"ח חנוכה ופורים ד׳:י״ט",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
+    },
+    {
+      "citation_id": "cit-cue-miketz-5672-06-s01-073",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 991,
+        "char_end": 1102,
+        "exact_text": "האר\"י ז\"ל שכל ימי חנוכה מאיר בכל יום מדה אחת מי\"ג מדות של רחמים עד יום השמיני שמאיר בו כל המדות מן נוצר עד ונקה"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "פרי עץ חיים, שער ר\"ח חנוכה ופורים ד׳:י״ט",
+      "sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:19",
+      "sefaria_url": "https://www.sefaria.org/Pri_Etz_Chaim,_Gate_of_The_New_Month,_Chanukah,_and_Purim_4.19",
+      "canonical_excerpt_he": "מהחברים - בברכה יש י\"ג תיבין, נגד י\"ג מכילין דרחמי, דאמא מקשטי לברתא לתקנא הוד דידה. וקשטה בח' מכילין דידה קדמאין מן א\"ל וכו', עד תמינאה נוצר חסד. ויכוין למכילתא חדא, שכל א' כלול מי\"ג, וביום הח' שהוא נוצר חסד, מעוררת ביומה כל שאר המדות, ע\"י בטישה דנוצר עם ונקה, שהם ב' מזלות עלאי ותתאי, כדי להשפיע למלכות, ואלה הח' מדות דאמא, אינון תמנין. אהי\"ה כל אחד ברבוע אותיותיו, אהי\"ה פעם אהי\"ה, עולה אמת, שכנגדם ח' אמת דאמת ויציב:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5672-06-s01-073",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.577,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.3628,
+            "relevance": 0.6004,
+            "topic_alignment": 0.495,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-miketz-5672-06-03",
+          "sefaria_ref": "Pardes Rimmonim 8:4:8",
+          "display_he": "פרדס רמונים ח׳:ד׳:ח׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          230,
+          260
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Etz Chaim",
+      "source_version_url": "http://www.hebrew.grimoar.cz/vital/pri_ec_chajim.htm"
     }
   ],
   "parallels": [

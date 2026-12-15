@@ -333,6 +333,16 @@
             "text": "“"
           },
           {
+            "raw_pos": 710,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 720,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 793,
             "replace_len": 1,
             "text": "."
@@ -1533,6 +1543,62 @@
           141
         ]
       ]
+    },
+    {
+      "citation_id": "cit-cue-chanukah-5679-02-s02-031",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 702,
+        "char_end": 720,
+        "exact_text": "דפירש\"י רגלי יצה\"ר"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רש\"י על עבודה זרה ה׳ ע״ב:ג׳:א׳",
+      "sefaria_ref": "Rashi on Avodah Zarah 5b:3:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Avodah_Zarah_5b.3.1",
+      "canonical_excerpt_he": "משלחי רגל - משלחים ומשליכין רגלי יצר הרע הבא על האדם מעליהם. יצר הרע קרוי אורח כדכתיב ויבא הלך לאיש העשיר (שמואל ב י״ב:ד׳):",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-chanukah-5679-02-s02-031",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8093,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7208,
+            "relevance": 0.8113,
+            "topic_alignment": 0.8022,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          28,
+          40
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
+      "source_version_url": "https://he.wikisource.org/wiki/תלמוד_בבלי"
     }
   ],
   "parallels": [

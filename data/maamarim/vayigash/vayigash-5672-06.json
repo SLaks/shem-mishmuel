@@ -188,7 +188,51 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "מְתִיחַת"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 6,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 75,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 119,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 352,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 469,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 485,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 516,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 531,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 2,
@@ -279,7 +323,21 @@
           "phrase_he": "רעוא דרעוין",
           "gloss_he": "רצון הרצונות בזוהר שעת התגלות החסד העליון בשבת מנחה"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 195,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 210,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -456,6 +514,136 @@
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH003874699/NLI"
     },
     {
+      "citation_id": "cit-cue-vayigash-5672-06-s01-374",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 486,
+        "char_end": 531,
+        "exact_text": "כמ\"ש הרמב\"ן בפסוק ויזבח זבחים לאלקי אביו יצחק"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב\"ן על בראשית מ״ו:א׳",
+      "sefaria_ref": "Ramban on Genesis 46:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_46.1",
+      "canonical_excerpt_he": "וַיִּזְבַּח זְבָחִים לֵאלֹהֵי אָבִיו יִצְחָק חַיָּב אָדָם בִּכְבוֹד אָבִיו יוֹתֵר מִכְּבוֹד זְקֵנוֹ, לְפִיכָךְ תָּלָה בְּיִצְחָק וְלֹא בְּאַבְרָהָם, לְשׁוֹן רַשִׁ\"י (רש\"י על בראשית מ\"ו:א'). וְאֵינֶנּוּ מַסְפִּיק, שֶׁהָרָאוּי לוֹמַר לֵאלֹהֵי אֲבוֹתָיו בְּלִי שֶׁיְּיַחֵד אָדָם, כְּמוֹ שֶׁאָמַר \"הָאֱלֹהִים אֲשֶׁר הִתְהַלְּכוּ אֲבֹתַי לְפָנָיו אַבְרָהָם וְיִצְחָק\" (בראשית מ\"ח:ט\"ו), וּבִתְפִלָּתוֹ אָמַר \"אֱלֹהֵי אָבִי אַבְרָהָם וֵאלֹהֵי אָבִי יִצְחָק\" (בראשית ל\"ב:י'), אוֹ יֹאמַר וַיִּזְבַּח זְבָחִים לַה', כְּמוֹ שֶׁאוֹמֵר בְּאַבְרָהָם (בראשית י\"ב:ז') \"וַיִּבֶן מִזְבֵּחַ לַה'\",...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5672-06-s01-374",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8979,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8573,
+            "relevance": 0.9,
+            "topic_alignment": 0.9223,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayigash-5672-06-s01-01",
+          "sefaria_ref": "Genesis 31:53",
+          "display_he": "בראשית ל״א:נ״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          0,
+          44
+        ]
+      ],
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
+    },
+    {
+      "citation_id": "cit-iv-vayigash-5672-06-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 516,
+        "char_end": 531,
+        "exact_text": "לאלקי אביו יצחק"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״א:נ״ג",
+      "sefaria_ref": "Genesis 31:53",
+      "sefaria_url": "https://www.sefaria.org/Genesis_31.53",
+      "canonical_excerpt_he": "אֱלֹהֵ֨י אַבְרָהָ֜ם וֵֽאלֹהֵ֤י נָחוֹר֙ יִשְׁפְּט֣וּ בֵינֵ֔ינוּ אֱלֹהֵ֖י אֲבִיהֶ֑ם וַיִּשָּׁבַ֣ע יַעֲקֹ֔ב בְּפַ֖חַד אָבִ֥יו יִצְחָֽק׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-vayigash-5672-06-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8898,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5672-06-s01-374",
+          "sefaria_ref": "Ramban on Genesis 46:1",
+          "display_he": "רמב\"ן על בראשית מ״ו:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          115,
+          131
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-vayigash-5672-06-04",
       "seg_index": 2,
       "source_anchor": {
@@ -510,6 +698,55 @@
           80
         ]
       ]
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5672-06-s02-375",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 211,
+        "char_end": 264,
+        "exact_text": "כמ\"ש הזוה\"ק, ואחר ראשית ימי המעשה נגרר הכל כענין הנ\"ל"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש",
+      "sefaria_ref": "External:זוהר הקדוש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayigash-5672-06-s02-375",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayigash-5672-06-s02-375",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     }
   ],
   "parallels": [

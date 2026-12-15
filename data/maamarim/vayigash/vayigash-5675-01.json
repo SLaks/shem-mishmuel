@@ -111,7 +111,31 @@
           "expanded_he": "עד כאן לשונו"
         }
       ],
-      "step_he": "מדרש תנחומא על תמיהת המלאכים בהתנצחות יהודה ויוסף כשור וארי"
+      "step_he": "מדרש תנחומא על תמיהת המלאכים בהתנצחות יהודה ויוסף כשור וארי",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 28,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 43,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 268,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 283,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -142,7 +166,41 @@
           "phrase_he": "בעלי קניגין",
           "gloss_he": "אנשים המתענגים בצפיית קרב של חיות ציד"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 144,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 159,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 202,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 216,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 313,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 328,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 4,
@@ -203,6 +261,11 @@
             "raw_pos": 141,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 141,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 157,
@@ -300,7 +363,41 @@
           "expanded_he": "הקדוש ברוך הוא"
         }
       ],
-      "step_he": "הקבלת יוסף ושור לסור מרע ויהודה וארי לעשה טוב"
+      "step_he": "הקבלת יוסף ושור לסור מרע ויהודה וארי לעשה טוב",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 160,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 186,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 268,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 325,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 506,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 563,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 6,
@@ -353,7 +450,21 @@
           "expanded_he": "בית הלל"
         }
       ],
-      "step_he": "עליונות הארי והחסד על השור והדין במלוכה ובהלכה"
+      "step_he": "עליונות הארי והחסד על השור והדין במלוכה ובהלכה",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 270,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 286,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 7,
@@ -478,7 +589,81 @@
           "expanded_he": "ועל כן"
         }
       ],
-      "step_he": "התאחדות המידות בישראל לעתיד וטעם מלכות בית דוד"
+      "step_he": "התאחדות המידות בישראל לעתיד וטעם מלכות בית דוד",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 216,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 281,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 598,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 622,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 640,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 653,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 740,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 775,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 852,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 879,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 924,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 936,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1496,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1514,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 8,
@@ -573,6 +758,11 @@
             "raw_pos": 80,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 295,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 449,
@@ -680,7 +870,31 @@
           "expanded_he": "ודוק היטב"
         }
       ],
-      "step_he": "ביעור הרע בידי משיח בן יוסף והכללתו במשיח בן דוד"
+      "step_he": "ביעור הרע בידי משיח בן יוסף והכללתו במשיח בן דוד",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 141,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 169,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 285,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 318,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 10,
@@ -688,7 +902,7 @@
       "discourse_role": "development",
       "resolves_kushya_ids": [],
       "source_raw": "והנה כל ענין יהודה ויוסף הי' דוגמא על לעתיד כמבואר במדרש ובזוה\"ק, ומשמע דהויכוח שביניהם עד התודע יוסף אל אחיו הי' דוגמת זמן הגלות שעדיין יש פירוד לבבות בישראל ואחר התודעו הי' דוגמת לעתיד שיהי' כולם לאחדים וגוי אחד בארץ, ובמדרש פ' ויחי נעשיתם אגודה אחת התקינו עצמיכם לגאולה, ובכן יש לומר דכל מה שהתאפק יוסף ולא התוודע להם לא ממנו הי' אלא כמו שלא יתכן לדחוק את הקץ למהר את הגאולה קודם הזמן, כן לא הי' יכול להתודע טרם הגיע העת, ומ\"מ אף שאנו מושבעים שלא נדחק את הקץ שפירש\"י שלא ירבו בתחנונים יותר מדי, עדיין נשאר לנו עצה למהר הגאולה היינו לעשות אגודה אחת וכבמדרש פ' ויחי הנ\"ל, אך כמעט אין הדבר בידינו כי תוקף הגלות עושה פירוד ואינו מניח להתאחד:",
-      "source_nikud": "וְהִנֵּה כׇּל עִנְיַן יְהוּדָה וְיוֹסֵף הָיָ' דּוּגְמָא עַל לֶעָתִיד כַּמְבוֹאָר בַּמִּדְרָשׁ ובזוה\"ק, וּמַשְׁמַע דְּהַוִּיכּוּחַ שֶׁבֵּינֵיהֶם עַד הִתְוַדַּע יוֹסֵף אֶל אֶחָיו הָיָ' דּוּגְמַת זְמַן הַגָּלוּת שֶׁעֲדַיִין יֵשׁ פֵּירוּד לְבָבוֹת בְּיִשְׂרָאֵל וְאַחַר הִתְוַדְּעוּ הָיָ' דּוּגְמַת לֶעָתִיד שֶׁיִּהְיֶ' כּוּלָּם לַאֲחָדִים וְגוֹי אֶחָד בָּאָרֶץ, וּבַמִּדְרָשׁ פ' וַיְחִי נַעֲשֵׂיתֶם אֲגוּדָּה אַחַת הִתְקִינוּ עׇצְמֵיכֶם לִגְאוּלָּה, וּבְכֵן יֵשׁ לוֹמַר דְּכׇל מַה שֶׁהִתְאַפֵּק יוֹסֵף וְלֹא הִתְוַודַּע לָהֶם לֹא מִמֶּנּוּ הָיָ' אֶלָּא כְּמוֹ שֶׁלֹּא יִתָּכֵן לִדְחוֹק אֶת הַקֵּץ לְמַהֵר אֶת הַגְּאוּלָּה קוֹדֶם הַזְּמַן, כֵּן לֹא הָיָ' יָכוֹל לְהִתְוַדֵּעַ טֶרֶם הִגִּיעַ הָעֵת, ומ\"מ אַף שֶׁאָנוּ מוּשְׁבָּעִים שֶׁלֹּא נִדְחַק אֶת הַקֵּץ שפירש\"י שֶׁלֹּא יַרְבּוּ בְּתַחֲנוּנִים יוֹתֵר מִדַּי, עֲדַיִין נִשְׁאַר לָנוּ עֵצָה לְמַהֵר הַגְּאוּלָּה הַיְינוּ לַעֲשׂוֹת אֲגוּדָּה אַחַת וּכְבַמִּדְרָשׁ פ' וַיְחִי הנ\"ל, אַךְ כִּמְעַט אֵין הַדָּבָר בְּיָדֵינוּ כִּי תּוֹקֶף הַגָּלוּת עוֹשֶׂה פֵּירוּד וְאֵינוֹ מַנִּיחַ לְהִתְאַחֵד:",
+      "source_nikud": "וְהִנֵּה כׇּל עִנְיַן יְהוּדָה וְיוֹסֵף הָיָ' דּוּגְמָא עַל לֶעָתִיד כַּמְבוֹאָר בַּמִּדְרָשׁ ובזוה\"ק, וּמַשְׁמַע דְּהַוִּיכּוּחַ שֶׁבֵּינֵיהֶם עַד הִתְוַדַּע יוֹסֵף אֶל אֶחָיו הָיָ' דּוּגְמַת זְמַן הַגָּלוּת שֶׁעֲדַיִין יֵשׁ פֵּירוּד לְבָבוֹת בְּיִשְׂרָאֵל וְאַחַר הִתְוַדְּעוּ הָיָ' דּוּגְמַת לֶעָתִיד שֶׁיִּהְיֶ' כּוּלָּם לַאֲחָדִים וְגוֹי אֶחָד בָּאָרֶץ, וּבַמִּדְרָשׁ פ' וַיְחִי נַעֲשֵׂיתֶם אֲגוּדָּה אַחַת הַתְקִינוּ עׇצְמֵיכֶם לַגְאוּלָּה, וּבְכֵן יֵשׁ לוֹמַר דְּכׇל מַה שֶׁהִתְאַפֵּק יוֹסֵף וְלֹא הִתְוַודַּע לָהֶם לֹא מִמֶּנּוּ הָיָ' אֶלָּא כְּמוֹ שֶׁלֹּא יִתָּכֵן לִדְחוֹק אֶת הַקֵּץ לְמַהֵר אֶת הַגְּאוּלָּה קוֹדֶם הַזְּמַן, כֵּן לֹא הָיָ' יָכוֹל לְהִתְוַדֵּעַ טֶרֶם הִגִּיעַ הָעֵת, ומ\"מ אַף שֶׁאָנוּ מוּשְׁבָּעִים שֶׁלֹּא נִדְחַק אֶת הַקֵּץ שפירש\"י שֶׁלֹּא יַרְבּוּ בְּתַחֲנוּנִים יוֹתֵר מִדַּי, עֲדַיִין נִשְׁאַר לָנוּ עֵצָה לְמַהֵר הַגְּאוּלָּה הַיְינוּ לַעֲשׂוֹת אֲגוּדָּה אַחַת וּכְבַמִּדְרָשׁ פ' וַיְחִי הנ\"ל, אַךְ כִּמְעַט אֵין הַדָּבָר בְּיָדֵינוּ כִּי תּוֹקֶף הַגָּלוּת עוֹשֶׂה פֵּירוּד וְאֵינוֹ מַנִּיחַ לְהִתְאַחֵד:",
       "rashei_tevos": [
         {
           "char_start": 57,
@@ -727,7 +941,41 @@
           "expanded_he": "הנזכר לעיל"
         }
       ],
-      "step_he": "הגלות כפירוד יהודה ויוסף והתאחדות הלבבות כעצה לגאולה"
+      "step_he": "הגלות כפירוד יהודה ויוסף והתאחדות הלבבות כעצה לגאולה",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 91,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 109,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 205,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 218,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 230,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 272,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 11,
@@ -825,6 +1073,11 @@
         ],
         "punct_edits": [
           {
+            "raw_pos": 154,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 156,
             "replace_len": 0,
             "text": "”"
@@ -835,12 +1088,27 @@
             "text": "“"
           },
           {
+            "raw_pos": 335,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 631,
             "replace_len": 0,
             "text": "”"
           },
           {
             "raw_pos": 648,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 880,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 896,
             "replace_len": 0,
             "text": "“"
           },
@@ -944,7 +1212,51 @@
           "phrase_he": "מתעטרין בנשמתין חדתין",
           "gloss_he": "מתלבשים בהארת נשמות חדשות בקדושת השבת"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 39,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 68,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 367,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 395,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 691,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 711,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 717,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 752,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -1015,6 +1327,75 @@
           0,
           29
         ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5675-01-s02-429",
+          "sefaria_ref": "External:מדרש תנחומא",
+          "display_he": "מדרש תנחומא",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-cue-vayigash-5675-01-s02-429"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5675-01-s02-429",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 256,
+        "exact_text": "במדר\"ת ויגש אליו יהודה זש\"ה וסרה קנאת אפרים וגו' אמר רבי יהונתן בשעה שהי' יהודה ויוסף מתוכחין זה עם זה אמרו מלאכי השרת זה לזה בואו נרד למטה ונראה שור וארי מתנגחין זה עם זה בנוהג שבעולם שור מתירא מפני ארי ועכשיו שור וארי מתנגחין ועומדין והקנאה ביניהם עד שבא"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "מדרש תנחומא",
+      "sefaria_ref": "External:מדרש תנחומא",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayigash-5675-01-s02-429",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayigash-5675-01-s02-429",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6072,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.3,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT",
+            "MID_WORD_SLICE"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-vayigash-5675-01-02",
+          "sefaria_ref": "Isaiah 11:13",
+          "display_he": "ישעיהו י״א:י״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
     },
     {
@@ -1847,15 +2228,15 @@
       ]
     },
     {
-      "citation_id": "cit-vayigash-5675-01-18",
+      "citation_id": "cit-cue-vayigash-5675-01-s05-430",
       "seg_index": 5,
       "source_anchor": {
-        "char_start": 794,
-        "char_end": 840,
-        "exact_text": "בפרהסיא לפיכך נקרא כולו על שמו של הקב\"ה, היינו"
+        "char_start": 763,
+        "char_end": 833,
+        "exact_text": "ובש\"ס סוטה שיהודה קידש שם שמים בפרהסיא לפיכך נקרא כולו על שמו של הקב\"ה"
       },
       "category": "bavli",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "סוטה ל״ו ע״ב",
       "sefaria_ref": "Sotah 36b:10",
@@ -1868,34 +2249,32 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5675-01-18",
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5675-01-s05-430",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8014,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.8252,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8488,
-            "relevance": 0.8942,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.7418,
+            "relevance": 0.8464,
+            "topic_alignment": 0.8186,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "quote_spans": [
         [
-          215,
+          179,
           289
         ]
       ],
@@ -2073,7 +2452,137 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayigash-5675-01-s07-01",
+          "sefaria_ref": "Genesis 49:28",
+          "display_he": "בראשית מ״ט:כ״ח",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-iv-vayigash-5675-01-s07-01",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 321,
+        "char_end": 329,
+        "exact_text": "ברך אותם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ט:כ״ח",
+      "sefaria_ref": "Genesis 49:28",
+      "sefaria_url": "https://www.sefaria.org/Genesis_49.28",
+      "canonical_excerpt_he": "כׇּל־אֵ֛לֶּה שִׁבְטֵ֥י יִשְׂרָאֵ֖ל שְׁנֵ֣ים עָשָׂ֑ר וְ֠זֹ֠את אֲשֶׁר־דִּבֶּ֨ר לָהֶ֤ם אֲבִיהֶם֙ וַיְבָ֣רֶךְ אוֹתָ֔ם אִ֛ישׁ אֲשֶׁ֥ר כְּבִרְכָת֖וֹ בֵּרַ֥ךְ אֹתָֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-iv-vayigash-5675-01-s07-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayigash-5675-01-20",
+          "sefaria_ref": "Rashi on Genesis 49:28:3",
+          "display_he": "רש\"י על בראשית מ״ט:כ״ח:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          143,
+          158
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5675-01-s07-432",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 331,
+        "char_end": 379,
+        "exact_text": "ובמדרש פ' נשא מבואר יותר שעשה אותם יונקים זה מזה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "במדבר רבה י״ג:ח׳",
+      "sefaria_ref": "Bamidbar Rabbah 13:8",
+      "sefaria_url": "https://www.sefaria.org/Bamidbar_Rabbah_13.8",
+      "canonical_excerpt_he": "...מט, כח): כָּל אֵלֶּה שִׁבְטֵי יִשְׂרָאֵל שְׁנֵים עָשָׂר וגו', עָשָׂה אוֹתָם יוֹנְקִים זֶה מִזֶּה. מַהוּ (בראשית מט, כח): וַיְבָרֶךְ אוֹתָם אִישׁ אֲשֶׁר כְּבִרְכָתוֹ וגו', מִשֶּׁבֵּרְכָן חָזַר וּבֵרְכָן, אֶלָּא מְלַמֵּד כְּשֶׁבֵּרַךְ יַעֲקֹב אָבִינוּ אֶת בָּנָיו וְהָיָה מוֹשְׁלָן בְּחַיּוֹת, מָשַׁל יְהוּדָה בְּאַרְיֵה (בראשית מט, ט): גּוּר אַרְיֵה יְהוּדָה. מָשַׁל דָּן בְּנָחָשׁ, (בראשית מט, יז): יְהִי דָן נָחָשׁ וגו'. נַפְתָּלִי בְּאַיָּלָה (בראשית מט, כא): נַפְתָּלִי אַיָּלָה שְׁלֻחָה וגו'. בִּנְיָמִן בִּזְאֵב, (בראשית מט, כז): בִּנְיָמִין זְאֵב יִטְרָף, אַף עַל פִּי כֵן...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5675-01-s07-432",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8779,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8033,
+            "relevance": 1.0,
+            "topic_alignment": 0.8666,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          65,
+          99
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01636.html"
     },
     {
       "citation_id": "cit-vayigash-5675-01-21",
@@ -3083,6 +3592,119 @@
       ]
     },
     {
+      "citation_id": "cit-cue-vayigash-5675-01-s10-437",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 220,
+        "char_end": 272,
+        "exact_text": "ובמדרש פ' ויחי נעשיתם אגודה אחת התקינו עצמיכם לגאולה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה צ״ח:ב׳",
+      "sefaria_ref": "Bereshit Rabbah 98:2",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
+      "canonical_excerpt_he": "...אוֹתָן עַל הַמַּחְלֹקֶת, אֲמַר לְהוֹן תִּהְיוּ כֻּלְכוֹן אֲסִיפָה אֶחָת, הֲדָא הוּא דִכְתִיב (יחזקאל לז, טז): וְאַתָּה בֶן אָדָם קַח לְךָ עֵץ אֶחָד וּכְתֹב עָלָיו וגו' לִבְנֵי יִשְׂרָאֵל וגו', חֲבֵרוֹ כְּתִיב, נַעֲשׂוּ בְּנֵי יִשְׂרָאֵל אֲגֻדָּה אַחַת, הַתְקִינוּ עַצְמְכֶם לַגְאֻלָּה, מַה כְּתִיב אַחֲרָיו, (יחזקאל לז, כב): וְעָשִׂיתִי אֶתְכֶם לְגוֹי אֶחָד וגו'. (בראשית מט, א): אֵת אֲשֶׁר יִקְרָא אֶתְכֶם בְּאַחֲרִית הַיָּמִים, רַבִּי סִימוֹן אָמַר מַפֶּלֶת גּוֹג הֶרְאָה לָהֶם, הֵיךְ מָה דְאַתְּ אָמַר (יחזקאל לח, טז): בְּאַחֲרִית הַיָּמִים תִּהְיֶה, רַבִּי יְהוּדָה אָמַר...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5675-01-s10-437",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7658,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6976,
+            "relevance": 0.6611,
+            "topic_alignment": 0.7841,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "quote_spans": [
+        [
+          240,
+          287
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5675-01-s10-438",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 462,
+        "char_end": 496,
+        "exact_text": "שפירש\"י שלא ירבו בתחנונים יותר מדי"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "תלמוד בבלי כתובות רשי (קטע תתנ״ה)",
+      "sefaria_ref": "Otzaria:תלמוד בבלי כתובות רשי (קטע תתנ״ה)",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "...שלא יעלו בחומה. יחד ביד חזקה: אם תעירו ואם תעוררו. שתי שבועות בכל אחת: שלא יגלו את הקץ. נביאים שביניהם: ושלא ירחקו את הקץ. בעונם ל''א שלא ידחקו גרסינן לשון דוחק שלא ירבו בתחנונים על כך יותר מדאי: ושלא יגלו את הסוד. אמרי לה סוד העבור ואמרי לה סוד טעמי התורה: מתיר את בשרכם. לשון הפקר: ובל יאמר שכן חליתי. כלומר אל יתרעם לומר צר לי כי כולם נשואי עון: אתה על אדמה טמאה תמות. מקרא הוא בנבואת עמוס: ארונו בא. לקוברו בא''י: כך אסור לצאת מבבל. לפי שיש שם ישיבות המרביצות תורה תמיד: דנפק מפומבדיתא לבי כובי. לגור שם: א''י קולטתן. כדמפרש: אילימא ליוחסין. שנושאין נשים...",
+      "source_text_available": true,
+      "source_provider": "otzaria",
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D%20%D7%A9%D7%A1/%D7%A8%D7%A9%D7%99/%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%91%D7%91%D7%9C%D7%99%20-%20%D7%9B%D7%AA%D7%95%D7%91%D7%95%D7%AA%20-%20%D7%A8%D7%A9%D7%99.txt",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.86,
+        "audit_id": "aud-cit-cue-vayigash-5675-01-s10-438",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8392,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.759,
+            "relevance": 0.9,
+            "topic_alignment": 0.832,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          164,
+          192
+        ]
+      ],
+      "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
+      "source_license_url": "https://github.com/Otzaria/otzaria-library",
+      "source_version_title": "Otzaria Open Jewish Library",
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D%20%D7%A9%D7%A1/%D7%A8%D7%A9%D7%99/%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%91%D7%91%D7%9C%D7%99%20-%20%D7%9B%D7%AA%D7%95%D7%91%D7%95%D7%AA%20-%20%D7%A8%D7%A9%D7%99.txt"
+    },
+    {
       "citation_id": "cit-vayigash-5675-01-34",
       "seg_index": 11,
       "source_anchor": {
@@ -3141,6 +3763,62 @@
       ]
     },
     {
+      "citation_id": "cit-cue-vayigash-5675-01-s11-441",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 355,
+        "char_end": 458,
+        "exact_text": "המדר\"ת בשעה שהי' יהידה ויוסף מתוכחין זה עם זה אמרו מלה\"ש בואו ונרד למטה ונראה שור וארי מתנגחין זה עם זה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "מדרש תנחומא (בובר), ויגש ג׳:א׳",
+      "sefaria_ref": "Midrash Tanchuma Buber, Vayigash 3:1",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber%2C_Vayigash_3.1",
+      "canonical_excerpt_he": "ד\"א ויגש אליו יהודה. זש\"ה אחד באחד יגשו ורוח לא יבא ביניהם (איוב מא ח), זה יהודה ויוסף, שכל מה שנתגאה יוסף בא יהודה ונצח אותו, שנאמר ולא יכול יוסף להתאפק (בראשית מה א), למה היו דומין, לשור שהיה יוצא והיו כל החיות בורחות מפניו, והיה בועט לזה ומנגח לזה, ובא האריה ולא עמד לפניו, אלא נראה הארי ובקשו לשור ולא נמצא, כך יוסף נמשל בשור, שנאמר בכור שורו הדר לו (דברים לג יז), והשבטים נמשלו לחיות, והיה יוסף מתגאה עליהם ומבעט אותם, ויתנכר אליהם, ומנגח לזה, ויקח מאתם את שמעון, לא עשה, אלא כיון שיצא הארי, גור איה יהודה (בראשית מט ט), בקשו לשור ולא נמצא, אלא ולא יכול יוסף להתאפק, למה,...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5675-01-s11-441",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5636,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.3463,
+            "relevance": 0.5087,
+            "topic_alignment": 0.5201,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "quote_spans": [
+        [
+          75,
+          86
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Tanchuma -- Torat Emet",
+      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html"
+    },
+    {
       "citation_id": "cit-mem-vayigash-5675-01-s11-01",
       "seg_index": 11,
       "source_anchor": {
@@ -3195,6 +3873,64 @@
         [
           61,
           76
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-mem-vayigash-5675-01-s11-02",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 880,
+        "char_end": 896,
+        "exact_text": "ועשיתם אגודה אחת"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה צ״ח:ב׳",
+      "sefaria_ref": "Bereshit Rabbah 98:2",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
+      "canonical_excerpt_he": "...אוֹתָן עַל הַמַּחְלֹקֶת, אֲמַר לְהוֹן תִּהְיוּ כֻּלְכוֹן אֲסִיפָה אֶחָת, הֲדָא הוּא דִכְתִיב (יחזקאל לז, טז): וְאַתָּה בֶן אָדָם קַח לְךָ עֵץ אֶחָד וּכְתֹב עָלָיו וגו' לִבְנֵי יִשְׂרָאֵל וגו', חֲבֵרוֹ כְּתִיב, נַעֲשׂוּ בְּנֵי יִשְׂרָאֵל אֲגֻדָּה אַחַת, הַתְקִינוּ עַצְמְכֶם לַגְאֻלָּה, מַה כְּתִיב אַחֲרָיו, (יחזקאל לז, כב): וְעָשִׂיתִי אֶתְכֶם לְגוֹי אֶחָד וגו'. (בראשית מט, א): אֵת אֲשֶׁר יִקְרָא אֶתְכֶם בְּאַחֲרִית הַיָּמִים, רַבִּי סִימוֹן אָמַר מַפֶּלֶת גּוֹג הֶרְאָה לָהֶם, הֵיךְ מָה דְאַתְּ אָמַר (יחזקאל לח, טז): בְּאַחֲרִית הַיָּמִים תִּהְיֶה,...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayigash-5675-01-s11-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5988,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.3443,
+            "topic_alignment": 0.7145,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          240,
+          254
         ]
       ]
     },

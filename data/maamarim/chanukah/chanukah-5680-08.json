@@ -2376,6 +2376,55 @@
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
     },
     {
+      "citation_id": "cit-cue-chanukah-5680-08-s04-037",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 407,
+        "char_end": 456,
+        "exact_text": "הזוה\"ק, ואין לך דבר המקלקל את הקיבוץ כמו פגם ברית"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש",
+      "sefaria_ref": "External:זוהר הקדוש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-chanukah-5680-08-s04-037",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-chanukah-5680-08-s04-037",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
       "citation_id": "cit-chanukah-5680-06-s04-06",
       "seg_index": 4,
       "source_anchor": {
@@ -2844,6 +2893,55 @@
           32
         ]
       ]
+    },
+    {
+      "citation_id": "cit-cue-chanukah-5680-08-s05-038",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 260,
+        "char_end": 306,
+        "exact_text": "כבזוה\"ק שהלב הוא ג\"ע שבאדם והעינים הם שערי ג\"ע"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש",
+      "sefaria_ref": "External:זוהר הקדוש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-chanukah-5680-08-s05-038",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-chanukah-5680-08-s05-038",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     },
     {
       "citation_id": "cit-mem-chanukah-5680-08-s06-01",
@@ -3515,15 +3613,6 @@
           "recommended_action": "none"
         }
       },
-      "chain_children": [
-        {
-          "citation_id": "cit-chanukah-5680-06-s08-07",
-          "sefaria_ref": "Job 29:3",
-          "display_he": "איוב כ״ט:ג׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
@@ -3534,6 +3623,71 @@
           573
         ]
       ]
+    },
+    {
+      "citation_id": "cit-cue-chanukah-5680-08-s08-039",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 299,
+        "char_end": 353,
+        "exact_text": "וכברש\"י שבת שלשון אוהל הוא הארה כמ\"ש בהלו נרו עלי ראשי"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על שבת פ״ח ע״א:ז׳:ה׳",
+      "sefaria_ref": "Rashi on Shabbat 88a:7:5",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Shabbat_88a.7.5",
+      "canonical_excerpt_he": "ומשה יקח - אותו עדי לשון אחר את האהל לשון בהלו נרו (איוב כ״ט:ג׳) והוא היה קירון עור פניו:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-chanukah-5680-08-s08-039",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6094,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.449,
+            "relevance": 0.7536,
+            "topic_alignment": 0.3877,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_topic_alignment"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5680-06-s08-07",
+          "sefaria_ref": "Job 29:3",
+          "display_he": "איוב כ״ט:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          42,
+          50
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s08-07",
@@ -3585,13 +3739,62 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
-          "citation_id": "cit-cue-chanukah-5680-08-s08-071",
-          "sefaria_ref": "Rashi on Genesis 25:27",
-          "display_he": "רש\"י על בראשית כ״ה:כ״ז",
+          "citation_id": "cit-cue-chanukah-5680-08-s08-039",
+          "sefaria_ref": "Rashi on Shabbat 88a:7:5",
+          "display_he": "רש\"י על שבת פ״ח ע״א:ז׳:ה׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
       ]
+    },
+    {
+      "citation_id": "cit-cue-chanukah-5680-08-s08-040",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 433,
+        "char_end": 440,
+        "exact_text": "כבזוה\"ק"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש",
+      "sefaria_ref": "External:זוהר הקדוש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-chanukah-5680-08-s08-040",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-chanukah-5680-08-s08-040",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     },
     {
       "citation_id": "cit-chanukah-5680-06-s08-10",

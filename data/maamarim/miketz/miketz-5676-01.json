@@ -85,7 +85,7 @@
       "discourse_role": "kushya",
       "resolves_kushya_ids": [],
       "source_raw": "ויהי מקץ שנתים ימים, וברש\"י סוף וישב מפני שתלה יוסף בשר המשקין לזכרו לפני פרעה הוצרך להיות אסור שתי שנים, ויש לדקדק במספר שתי שנים מה עבידתייהו, ובמדרש בשביל שאמר זכרתני והזכרתני, ואינו מובן דאטו לישנא קא גרמא, ובזוה\"ק עד דתב דרגא לדרגי', ובפשיטות הכוונה בלתי מבוארת:",
-      "source_nikud": "וַיְהִי מִקֵּץ שְׁנָתַיִם יָמִים, וברש\"י סוֹף וַיֵּשֶׁב מִפְּנֵי שֶׁתָּלָה יוֹסֵף בְּשַׂר הַמַּשְׁקִין לְזׇכְרוֹ לִפְנֵי פַּרְעֹה הוּצְרַךְ לִהְיוֹת אָסוּר שְׁתֵּי שָׁנִים, וְיֵשׁ לְדַקְדֵּק בְּמִסְפַּר שְׁתֵּי שָׁנִים מָה עֲבִידְתַּיְיהוּ, וּבַמִּדְרָשׁ בִּשְׁבִיל שֶׁאָמַר זְכַרְתַּנִי וְהִזְכַּרְתַּנִי, וְאֵינוֹ מוּבָן דְּאַטּוּ לִישָּׁנָא קָא גְּרָמָא, ובזוה\"ק עַד דְּתָב דַּרְגָּא לְדַרְגֵּי', וּבִפְשִׁיטוּת הַכַּוָּונָה בִּלְתִּי מְבוֹאֶרֶת:",
+      "source_nikud": "וַיְהִי מִקֵּץ שְׁנָתַיִם יָמִים, וברש\"י סוֹף וַיֵּשֶׁב מִפְּנֵי שֶׁתָּלָה יוֹסֵף בְּשַׂר הַמַּשְׁקִין לְזָכְרוֹ לִפְנֵי פַּרְעֹה הוּצְרַךְ לִהְיוֹת אָסוּר שְׁתֵּי שָׁנִים, וְיֵשׁ לְדַקְדֵּק בְּמִסְפַּר שְׁתֵּי שָׁנִים מָה עֲבִידְתַּיְיהוּ, וּבַמִּדְרָשׁ בִּשְׁבִיל שֶׁאָמַר זְכַרְתַּנִּי וְהִזְכַּרְתַּנִּי, וְאֵינוֹ מוּבָן דְּאַטּוּ לִישָּׁנָא קָא גְּרָמָא, ובזוה\"ק עַד דְּתָב דַּרְגָּא לְדַרְגֵּי', וּבִפְשִׁיטוּת הַכַּוָּונָה בִּלְתִּי מְבוֹאֶרֶת:",
       "rashei_tevos": [
         {
           "char_start": 21,
@@ -114,7 +114,21 @@
           "phrase_he": "עד דתב דרגא לדרגי'",
           "gloss_he": "ארמית בזוהר עד שתשוב המדרגה אל מעלתה הראויה"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 19,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -287,6 +301,11 @@
             "text": "“"
           },
           {
+            "raw_pos": 177,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 207,
             "replace_len": 0,
             "text": "”"
@@ -307,12 +326,17 @@
             "text": "“"
           },
           {
+            "raw_pos": 388,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 670,
             "replace_len": 0,
             "text": "”"
           },
           {
-            "raw_pos": 706,
+            "raw_pos": 702,
             "replace_len": 0,
             "text": "“"
           }
@@ -325,7 +349,7 @@
       "discourse_role": "development",
       "resolves_kushya_ids": [],
       "source_raw": "ויש לומר דהתגברות היוונים עליהם בענין זה עפ\"י מ\"ש הב\"ח שחטאם אז הי' התקררות בעבודה בלי חיות ע\"כ באה עליהם צרה הזאת וכענין ברפידים שרפו ידיהם מן התורה בא עליהם עמלק אשר קרך בדרך כמ\"ש המפרשים שהקר אותך מעבודת ה', כן נמי הי' ענין היוונים, ויש לומר עוד שהתגברות היוונים עליהם בענין זה לא לבד לעונש הי' אלא לתועלתם, כי בשביל שהתגברו עליהם וחשבו להשכיחם היינו להכניס בהם מדת השכחה עשה השי\"ת להיפוך והכניס בהם מדת הזכירה שהיא ענין המביא לידי עבודה בחיות והתלהבות והתחדשות, וכענין שכתוב ונראה מה יהיו חלומותיו שפירש\"י רוה\"ק אמר נראה דבר מי יקום שלי או שלהם, וכבמדרש ריש פ' בא כובד אבן ונטל החול וכעס אויל כבד משניהם בשביל שלא יאמר פרעה שלא הי' יכולת בידו להצילם וכו', כן נמי הי' בימי יוונים שבשביל שהם רצו להשכיחם ניתן להם מדת הזכירה, וזה הביאם לידי מסירת הנפש עד שזכו למה שזכו, ולפי האמור אין הפירוש שזכו לזכירה היינו ימי החנוכה אלא בעוד היוונים שולטים זכו למדת הזכירה, ובשביל זה זכו נמי לחנוכה לדורות התעוררות הזכירה כמו מאז, ואפי' בגלות זמן התגברות ההסתר והצמצום יהי' הימים עצמם מעוררים לזכירה, וא\"כ התגברות היוונים אז בענין הזה הי' רק לטובת ותועלת ישראל שהי' בבחי' שכחה ובשביל היוונים זכו שניתן בהם מדת הזכירה, וזש\"ה אודך כי עניתני ותהי לי לישועה:",
-      "source_nikud": "וְיֵשׁ לוֹמַר דְּהִתְגַּבְּרוּת הַיְּוָונִים עֲלֵיהֶם בְּעִנְיָן זֶה עפ\"י מ\"ש הב\"ח שֶׁחֶטְאָם אָז הָיָ' הִתְקָרְרוּת בַּעֲבוֹדָה בְּלִי חִיּוּת ע\"כ בָּאָה עֲלֵיהֶם צָרָה הַזֹּאת וּכְעִנְיָן בִּרְפִידִים שָׂרְפוּ יְדֵיהֶם מִן הַתּוֹרָה בָּא עֲלֵיהֶם עֲמָלֵק אֲשֶׁר קָרְךָ בַּדֶּרֶךְ כמ\"ש הַמְפָרְשִׁים שֶׁהֵקֵר אוֹתְךָ מֵעֲבוֹדַת ה', כֵּן נָמֵי הָיָ' עִנְיַן הַיְּוָונִים, וְיֵשׁ לוֹמַר עוֹד שֶׁהִתְגַּבְּרוּת הַיְּוָונִים עֲלֵיהֶם בְּעִנְיָן זֶה לֹא לְבַד לְעוֹנֶשׁ הָיָ' אֶלָּא לְתוֹעַלְתָּם, כִּי בִּשְׁבִיל שֶׁהִתְגַּבְּרוּ עֲלֵיהֶם וְחָשְׁבוּ לְהַשְׁכִּיחָם הַיְינוּ לְהַכְנִיס בָּהֶם מִדַּת הַשִּׁכְחָה עָשָׂה השי\"ת לְהִיפּוּךְ וְהִכְנִיס בָּהֶם מִדַּת הַזְּכִירָה שֶׁהִיא עִנְיָן הַמֵּבִיא לִידֵי עֲבוֹדָה בְּחִיּוּת וְהִתְלַהֲבוּת וְהִתְחַדְּשׁוּת, וּכְעִנְיָן שֶׁכָּתוּב וְנִרְאֶה מַה יִּהְיוּ חֲלוֹמוֹתָיו שפירש\"י רוה\"ק אָמַר נִרְאֶה דְּבַר מִי יָקוּם שֶׁלִּי אוֹ שֶׁלָּהֶם, וּכְבַמִּדְרָשׁ רֵישׁ פ' בָּא כּוֹבֶד אֶבֶן וְנֵטֶל הַחוֹל וְכַעַס אֱוִיל כָּבֵד מִשְּׁנֵיהֶם בִּשְׁבִיל שֶׁלֹּא יֹאמַר פַּרְעֹה שֶׁלֹּא הָיָ' יְכוֹלֶת בְּיָדוֹ לְהַצִּילָם וכו', כֵּן נָמֵי הָיָ' בִּימֵי יְוָונִים שֶׁבִּשְׁבִיל שֶּׁהֵם רָצוּ לְהַשְׁכִּיחָם נִיתַּן לָהֶם מִדַּת הַזְּכִירָה, וְזֶה הֱבִיאָם לִידֵי מְסִירַת הַנֶּפֶשׁ עַד שֶׁזָּכוּ לְמַה שֶׁזָּכוּ, וּלְפִי הָאָמוּר אֵין הַפֵּירוּשׁ שֶׁזָּכוּ לִזְכִירָה הַיְינוּ יְמֵי הַחֲנוּכָּה אֶלָּא בְּעוֹד הַיְּוָונִים שׁוֹלְטִים זָכוּ לְמִדַּת הַזְּכִירָה, וּבִשְׁבִיל זֶה זָכוּ נָמֵי לַחֲנוּכָּה לְדוֹרוֹת הִתְעוֹרְרוּת הַזְּכִירָה כְּמוֹ מֵאָז, וַאֲפִי' בַּגָּלוּת זְמַן הִתְגַּבְּרוּת הַהֶסְתֵּר וְהַצִּמְצוּם יִהְיֶ' הַיָּמִים עַצְמָם מְעוֹרְרִים לִזְכִירָה, וא\"כ הִתְגַּבְּרוּת הַיְּוָונִים אָז בְּעִנְיָן הַזֶּה הָיָ' רַק לְטוֹבַת וְתוֹעֶלֶת יִשְׂרָאֵל שֶׁהָיָ' בִּבְחִי' שִׁכְחָה וּבִשְׁבִיל הַיְּוָונִים זָכוּ שֶׁנִּיתַּן בָּהֶם מִדַּת הַזְּכִירָה, וזש\"ה אוֹדְךָ כִּי עֲנִיתָנִי וַתְּהִי לִי לִישׁוּעָה:",
+      "source_nikud": "וְיֵשׁ לוֹמַר דְּהִתְגַּבְּרוּת הַיְּוָונִים עֲלֵיהֶם בְּעִנְיָן זֶה עפ\"י מ\"ש הב\"ח שֶׁחֶטְאָם אָז הָיָ' הִתְקָרְרוּת בַּעֲבוֹדָה בְּלִי חִיּוּת ע\"כ בָּאָה עֲלֵיהֶם צָרָה הַזֹּאת וּכְעִנְיָן בִּרְפִידִים שָׂרְפוּ יְדֵיהֶם מִן הַתּוֹרָה בָּא עֲלֵיהֶם עֲמָלֵק אֲשֶׁר קָרְךָ בַּדֶּרֶךְ כמ\"ש הַמְפָרְשִׁים שֶׁהֵקֵר אוֹתְךָ מֵעֲבוֹדַת ה', כֵּן נָמֵי הָיָ' עִנְיַן הַיְּוָונִים, וְיֵשׁ לוֹמַר עוֹד שֶׁהִתְגַּבְּרוּת הַיְּוָונִים עֲלֵיהֶם בְּעִנְיָן זֶה לֹא לְבַד לְעוֹנֶשׁ הָיָ' אֶלָּא לְתוֹעַלְתָּם, כִּי בִּשְׁבִיל שֶׁהִתְגַּבְּרוּ עֲלֵיהֶם וְחָשְׁבוּ לְהַשְׁכִּיחָם הַיְינוּ לְהַכְנִיס בָּהֶם מִדַּת הַשִּׁכְחָה עָשָׂה השי\"ת לְהִיפּוּךְ וְהִכְנִיס בָּהֶם מִדַּת הַזְּכִירָה שֶׁהִיא עִנְיָן הַמֵּבִיא לִידֵי עֲבוֹדָה בְּחִיּוּת וְהִתְלַהֲבוּת וְהִתְחַדְּשׁוּת, וּכְעִנְיָן שֶׁכָּתוּב וְנִרְאֶה מַה יִּהְיוּ חֲלוֹמוֹתָיו שפירש\"י רוה\"ק אָמַר נִרְאֶה דְּבַר מִי יָקוּם שֶׁלִּי אוֹ שֶׁלָּהֶם, וּכְבַמִּדְרָשׁ רֵישׁ פ' בֹּא כּוֹבֶד אֶבֶן וְנֵטֶל הַחוֹל וְכַעַס אֱוִיל כָּבֵד מִשְּׁנֵיהֶם בִּשְׁבִיל שֶׁלֹּא יֹאמַר פַּרְעֹה שֶׁלֹּא הָיָ' יְכוֹלֶת בְּיָדוֹ לְהַצִּילָם וכו', כֵּן נָמֵי הָיָ' בִּימֵי יְוָונִים שֶׁבִּשְׁבִיל שֶּׁהֵם רָצוּ לְהַשְׁכִּיחָם נִיתַּן לָהֶם מִדַּת הַזְּכִירָה, וְזֶה הֱבִיאָם לִידֵי מְסִירַת הַנֶּפֶשׁ עַד שֶׁזָּכוּ לְמַה שֶׁזָּכוּ, וּלְפִי הָאָמוּר אֵין הַפֵּירוּשׁ שֶׁזָּכוּ לִזְכִירָה הַיְינוּ יְמֵי הַחֲנוּכָּה אֶלָּא בְּעוֹד הַיְּוָונִים שׁוֹלְטִים זָכוּ לְמִדַּת הַזְּכִירָה, וּבִשְׁבִיל זֶה זָכוּ נָמֵי לַחֲנוּכָּה לְדוֹרוֹת הִתְעוֹרְרוּת הַזְּכִירָה כְּמוֹ מֵאָז, וַאֲפִי' בַּגָּלוּת זְמַן הִתְגַּבְּרוּת הַהֶסְתֵּר וְהַצִּמְצוּם יִהְיֶ' הַיָּמִים עַצְמָם מְעוֹרְרִים לִזְכִירָה, וא\"כ הִתְגַּבְּרוּת הַיְּוָונִים אָז בְּעִנְיָן הַזֶּה הָיָ' רַק לְטוֹבַת וְתוֹעֶלֶת יִשְׂרָאֵל שֶׁהָיָ' בִּבְחִי' שִׁכְחָה וּבִשְׁבִיל הַיְּוָונִים זָכוּ שֶׁנִּיתַּן בָּהֶם מִדַּת הַזְּכִירָה, וזש\"ה אוֹדְךָ כִּי עֲנִיתָנִי וַתְּהִי לִי לִישׁוּעָה:",
       "rashei_tevos": [
         {
           "char_start": 41,
@@ -412,7 +436,41 @@
           "expanded_he": "וזהו שאמר הכתוב"
         }
       ],
-      "step_he": "התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות"
+      "step_he": "התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 130,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 167,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 573,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 607,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1113,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1142,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 5,
@@ -479,7 +537,21 @@
           "expanded_he": "אם כן"
         }
       ],
-      "step_he": "יישוב לשון כשעמדה מלכות יון משום שהייתה לתועלת ישראל"
+      "step_he": "יישוב לשון כשעמדה מלכות יון משום שהייתה לתועלת ישראל",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 98,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 119,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 6,
@@ -624,6 +696,11 @@
             "text": "“"
           },
           {
+            "raw_pos": 584,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 737,
             "replace_len": 0,
             "text": "”"
@@ -707,7 +784,21 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "דְּעִנְיַן"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 141,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 157,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 8,
@@ -822,7 +913,31 @@
           "phrase_he": "נהירא דאנפין",
           "gloss_he": "ארמית בזוהר הארת פנים ושמחה פנימית הנובעת מטהרה"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 321,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 337,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 620,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 633,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 9,
@@ -973,7 +1088,81 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "מִפְּנֵי"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 27,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 55,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 61,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 78,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 95,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 112,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 190,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 208,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 217,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 242,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 626,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 699,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1000,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1021,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 10,
@@ -1046,7 +1235,21 @@
           "phrase_he": "דרגא דאית בי' שכחה",
           "gloss_he": "ארמית בזוהר מדרגה רוחנית נמוכה השולטת בה השכחה"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 390,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 406,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 11,
@@ -1056,7 +1259,7 @@
         "k1"
       ],
       "source_raw": "ולפי האמור יתבאר הא דמספר שתי שנים שנתוספו לו בשביל שאמר זכרתני והזכרתני, היינו בשביל כשפגם במדת הזכירה הי' נמי פגם במדת השכחה שעמה, שהיא ג\"כ צורך הזכירה כנ\"ל ונקראת ג\"כ בשם זכירה, וע\"כ נגד שניהם כתיב ולא זכר שר המשקים את יוסף נגד פגם מדת הזכירה, וישכחהו נגד פגם מדת השכחה, וכן יש לפרש דברי הזוה\"ק דתב דרגא לדרגי' בפשיטות ששב מדת השכחה לשמש למדת הזכירה ושע\"כ עמד על פתרון החלום, כנ\"ל:",
-      "source_nikud": "וּלְפִי הָאָמוּר יִתְבָּאֵר הָא דִּמְסַפֵּר שְׁתֵּי שָׁנִים שֶׁנִּתּוֹסְפוּ לוֹ בִּשְׁבִיל שֶׁאָמַר זְכַרְתַּנִי וְהִזְכַּרְתַּנִי, הַיְינוּ בִּשְׁבִיל כְּשֶׁפָּגַם בְּמִדַּת הַזְּכִירָה הָיָ' נָמֵי פָּגַם בְּמִדַּת הַשִּׁכְחָה שֶׁעִמָּהּ, שֶׁהִיא ג\"כ צוֹרֶךְ הַזְּכִירָה כנ\"ל וְנִקְרֵאת ג\"כ בְּשֵׁם זְכִירָה, וע\"כ נֶגֶד שְׁנֵיהֶם כְּתִיב וְלֹא זָכַר שַׂר הַמַּשְׁקִים אֶת יוֹסֵף נֶגֶד פְּגַם מִדַּת הַזְּכִירָה, וְיִשְׁכָּחֵהוּ נֶגֶד פְּגָם מִדַּת הַשִּׁכְחָה, וְכֵן יֵשׁ לְפָרֵשׁ דִּבְרֵי הזוה\"ק דְּתָב דַּרְגָּא לְדַרְגֵּי' בִּפְשִׁיטוּת שֶׁשָּׁב מִדַּת הַשִּׁכְחָה לְשַׁמֵּשׁ לְמִדַּת הַזְּכִירָה ושע\"כ עָמַד עַל פִּתְרוֹן הַחֲלוֹם, כנ\"ל:",
+      "source_nikud": "וּלְפִי הָאָמוּר יִתְבָּאֵר הָא דִּמְסַפֵּר שְׁתֵּי שָׁנִים שֶׁנִּתּוֹסְפוּ לוֹ בִּשְׁבִיל שֶׁאָמַר זְכַרְתַּנִּי וְהִזְכַּרְתַּנִּי, הַיְינוּ בִּשְׁבִיל כְּשֶׁפָּגַם בְּמִדַּת הַזְּכִירָה הָיָ' נָמֵי פָּגַם בְּמִדַּת הַשִּׁכְחָה שֶׁעִמָּהּ, שֶׁהִיא ג\"כ צוֹרֶךְ הַזְּכִירָה כנ\"ל וְנִקְרֵאת ג\"כ בְּשֵׁם זְכִירָה, וע\"כ נֶגֶד שְׁנֵיהֶם כְּתִיב וְלֹא זָכַר שַׂר הַמַּשְׁקִים אֶת יוֹסֵף נֶגֶד פְּגַם מִדַּת הַזְּכִירָה, וְיִשְׁכָּחֵהוּ נֶגֶד פְּגָם מִדַּת הַשִּׁכְחָה, וְכֵן יֵשׁ לְפָרֵשׁ דִּבְרֵי הזוה\"ק דְּתָב דַּרְגָּא לְדַרְגֵּי' בִּפְשִׁיטוּת שֶׁשָּׁב מִדַּת הַשִּׁכְחָה לְשַׁמֵּשׁ לְמִדַּת הַזְּכִירָה ושע\"כ עָמַד עַל פִּתְרוֹן הַחֲלוֹם, כנ\"ל:",
       "rashei_tevos": [
         {
           "char_start": 138,
@@ -1101,7 +1304,21 @@
           "expanded_he": "כמו שנתבאר לעיל"
         }
       ],
-      "step_he": "פתרון קושיית שתי השנים ודברי הזוהר בחזרת השכחה לשמש לזכירה"
+      "step_he": "פתרון קושיית שתי השנים ודברי הזוהר בחזרת השכחה לשמש לזכירה",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 298,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 313,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -1857,7 +2074,16 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5676-01-s04-153",
+          "sefaria_ref": "Shemot Rabbah 13:1",
+          "display_he": "שמות רבה י״ג:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-miketz-5676-01-18",
@@ -2350,6 +2576,16 @@
           105,
           132
         ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5676-01-s07-154",
+          "sefaria_ref": "External:נר מצוה",
+          "display_he": "נר מצוה",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-cue-miketz-5676-01-s07-154"
+        }
       ]
     },
     {
@@ -2903,6 +3139,573 @@
           41,
           68
         ]
+      ]
+    },
+    {
+      "citation_id": "cit-cue-miketz-5676-01-s02-146",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 21,
+        "char_end": 104,
+        "exact_text": "וברש\"י סוף וישב מפני שתלה יוסף בשר המשקין לזכרו לפני פרעה הוצרך להיות אסור שתי שנים"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "רש\"י על בראשית מ׳:כ״ג:ב׳",
+      "sefaria_ref": "Rashi on Genesis 40:23:2",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_40.23.2",
+      "canonical_excerpt_he": "וישכחהו. לְאַחַר מִכָּאן. מִפְּנֵי שֶׁתָּלָה בוֹ יוֹסֵף לְזָכְרוֹ, הֻזְקַק לִהְיוֹת אָסוּר שְׁתֵּי שָׁנִים, שֶׁנֶּאֱמַר אַשְׁרֵי הַגֶּבֶר אֲשֶׁר שָׂם ה' מִבְטַחוֹ וְלֹא פָנָה אֶל רְהָבִים (תהילים מ') – וְלֹא בָטַח עַל מִצְרִים, הַקְּרוּיִים רַהַב:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5676-01-s02-146",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6927,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5288,
+            "relevance": 0.7405,
+            "topic_alignment": 0.6525,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "quote_spans": [
+        [
+          26,
+          106
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+    },
+    {
+      "citation_id": "cit-cue-miketz-5676-01-s02-147",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 145,
+        "char_end": 178,
+        "exact_text": "ובמדרש בשביל שאמר זכרתני והזכרתני"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "בראשית רבה פ״ט:ב׳",
+      "sefaria_ref": "Bereshit Rabbah 89:2",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_89.2",
+      "canonical_excerpt_he": "...בְּצִיפּוֹרִין וְאִית דְּאָמְרֵי רַבִּי שִׁמְעוֹן בַּר אַבָּא הֲוָה וּבְשָׁעָה שֶׁהָיָה רוֹאֶה עֲצָמוֹת שְׁחוֹרוֹת הָיָה אוֹמֵר אֵלּוּ שֶׁל שׁוֹתֵי מַיִם. אֲדֻמּוֹת, אוֹמֵר אֵלּוּ שֶׁל שׁוֹתֵי יַיִן. לְבָנוֹת, אֵלּוּ שֶׁל שׁוֹתֵי מַיִם חַמִּין. דָּבָר אַחֵר, בְּכָל עֶצֶב יִהְיֶה מוֹתָר, כָּל דָּבָר שֶׁנִּצְטַעֵר יוֹסֵף עִם אֲדוֹנָתוֹ הָיָה לוֹ יִתְרוֹן מִמֶּנָּה, לָמָּה שֶׁנָּטַל אֶת בִּתָּה. וּדְבַר שְׂפָתַיִם אַךְ לְמַחְסוֹר, עַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים (בראשית מ, יד): זְכַרְתַּנִּי וְהִזְכַּרְתַּנִּי, נִתּוֹסַף לוֹ שְׁתֵּי שָׁנִים, שֶׁנֶּאֱמַר: וַיְהִי מִקֵּץ...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5676-01-s02-147",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8214,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7238,
+            "relevance": 0.9,
+            "topic_alignment": 0.8046,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          445,
+          522
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-cue-miketz-5676-01-s02-148",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 211,
+        "char_end": 237,
+        "exact_text": "ובזוה\"ק עד דתב דרגא לדרגי'"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "זוהר הקדוש, מקץ א׳:ח׳",
+      "sefaria_ref": "Zohar, Miketz 1:8",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Miketz_1.8",
+      "canonical_excerpt_he": "וְעַל דָּא אֲתַר דְּהֲוָה בֵּיהּ נַשְׁיוּ קָם קַמֵּיהּ, מַה כְּתִיב וְלֹא זָכַר שַׂר הַמַּשְׁקִים אֶת יוֹסֵף וַיִּשְׁכָּחֵהוּ. כֵּיוָן דְּאָמַר וְלֹא זָכַר שַׂר הַמַּשְׁקִים, מַהוּ וַיִּשְׁכָּחֵהוּ. אֶלָּא וַיִּשְׁכָּחֵהוּ אֲתַר דְּאִית בֵּיהּ שִׁכְחָה, וְדָא הוּא קֵץ דְּסִטְרָא דְּחשֶׁךְ. שְׁנָתַיִם יָמִים, מַאי שְׁנָתַיִם. דְּתָב דַּרְגָּא, לְדַרְגָּא דְּאִית בֵּיהּ זְכִירָה.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5676-01-s02-148",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6829,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5208,
+            "relevance": 0.6956,
+            "topic_alignment": 0.6462,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "quote_spans": [
+        [
+          327,
+          343
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+    },
+    {
+      "citation_id": "cit-cue-miketz-5676-01-s04-152",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 502,
+        "char_end": 548,
+        "exact_text": "שפירש\"י רוה\"ק אמר נראה דבר מי יקום שלי או שלהם"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על בראשית ל״ז:כ׳:א׳",
+      "sefaria_ref": "Rashi on Genesis 37:20:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_37.20.1",
+      "canonical_excerpt_he": "ונראה מה יהיו חלמתיו. אָמַר רַבִּי יִצְחָק מִקְרָא זֶה אוֹמֵר דָּרְשֵׁנִי, רוּחַ הַקֹּדֶשׁ אוֹמֶרֶת כֵּן, הֵם אוֹמְרִים נַהַרְגֵהוּ וְהַכָּתוּב מְסַיֵּם וְנִרְאֶה מַה יִּהְיוּ חֲלֹמֹתָיו – נִרְאֶה דְּבַר מִי יָקוּם אִם שֶׁלָּכֶם אוֹ שֶׁלִּי. וְאִ\"אֶ שֶׁיֹּאמְרוּ הֵם וְנִרְאֶה מַה יִּהְיוּ חֲלֹמֹתָיו, שֶׁמִּכֵּיוָן שֶׁיַּהַרְגוּהוּ בָּטְלוּ חֲלוֹמוֹתָיו:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5676-01-s04-152",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5669,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.625,
+            "relevance": 0.9,
+            "topic_alignment": 0.7275,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.22,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
+        }
+      },
+      "quote_spans": [
+        [
+          75,
+          90
+        ],
+        [
+          189,
+          214
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+    },
+    {
+      "citation_id": "cit-cue-miketz-5676-01-s04-153",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 550,
+        "char_end": 658,
+        "exact_text": "וכבמדרש ריש פ' בא כובד אבן ונטל החול וכעס אויל כבד משניהם בשביל שלא יאמר פרעה שלא הי' יכולת בידו להצילם וכו'"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות רבה י״ג:א׳",
+      "sefaria_ref": "Shemot Rabbah 13:1",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_13.1",
+      "canonical_excerpt_he": "וַיֹּאמֶר ה' אֶל משֶׁה בֹּא אֶל פַּרְעֹה, הֲדָא הוּא דִכְתִיב (משלי כז, ג): כֹּבֶד אֶבֶן וְנֵטֶל הַחוֹל וְכַעַס אֱוִיל כָּבֵד מִשְּׁנֵיהֶם, שָׁאַל אַבְנִימוֹס הַגַּרְדִי אֶת רַבּוֹתֵינוּ זִכְרוֹנָם לִבְרָכָה אָמַר לָהֶם הָאָרֶץ הֵיאַךְ נִבְרֵאת תְּחִלָּה. אָמְרוּ לוֹ אֵין אָדָם בָּקִי בִּדְבָרִים אֵלּוּ, אֶלָּא לֵךְ אֵצֶל אַבָּא יוֹסֵף הַבַּנָּאי, הָלַךְ וּמְצָאוֹ שֶׁהוּא עוֹמֵד עַל הַקְּרוּיָא, אָמַר לוֹ שְׁאֵלָה יֵשׁ לִי לִשְׁאֹל אוֹתְךָ, אָמַר לוֹ אֵינִי יָכוֹל לֵירֵד מִפְּנֵי שֶׁאֲנִי שְׂכִיר יוֹם אֶלָּא שְׁאַל מַה תְּבַקֵּשׁ, אָמַר לֵיהּ הֵיאַךְ נִבְרֵאת הָאָרֶץ...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5676-01-s04-153",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7981,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.6826,
+            "relevance": 0.9,
+            "topic_alignment": 0.7724,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-miketz-5676-01-17",
+          "sefaria_ref": "Proverbs 27:3",
+          "display_he": "משלי כ״ז:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          76,
+          138
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
+    },
+    {
+      "citation_id": "cit-cue-miketz-5676-01-s10-158",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 111,
+        "char_end": 161,
+        "exact_text": "כבזוה\"ק, וע\"כ בהרעות כתיב ונשכח דרגא דאית בי' שכחה"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, מקץ א׳:ח׳",
+      "sefaria_ref": "Zohar, Miketz 1:8",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Miketz_1.8",
+      "canonical_excerpt_he": "וְעַל דָּא אֲתַר דְּהֲוָה בֵּיהּ נַשְׁיוּ קָם קַמֵּיהּ, מַה כְּתִיב וְלֹא זָכַר שַׂר הַמַּשְׁקִים אֶת יוֹסֵף וַיִּשְׁכָּחֵהוּ. כֵּיוָן דְּאָמַר וְלֹא זָכַר שַׂר הַמַּשְׁקִים, מַהוּ וַיִּשְׁכָּחֵהוּ. אֶלָּא וַיִּשְׁכָּחֵהוּ אֲתַר דְּאִית בֵּיהּ שִׁכְחָה, וְדָא הוּא קֵץ דְּסִטְרָא דְּחשֶׁךְ. שְׁנָתַיִם יָמִים, מַאי שְׁנָתַיִם. דְּתָב דַּרְגָּא, לְדַרְגָּא דְּאִית בֵּיהּ זְכִירָה.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5676-01-s10-158",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5435,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.3471,
+            "relevance": 0.5617,
+            "topic_alignment": 0.513,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.5,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "CLAUSE_CROSSING_SPAN"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "quote_spans": [
+        [
+          345,
+          363
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+    },
+    {
+      "citation_id": "cit-cue-miketz-5676-01-s11-159",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 291,
+        "char_end": 313,
+        "exact_text": "הזוה\"ק דתב דרגא לדרגי'"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, מקץ א׳:ח׳",
+      "sefaria_ref": "Zohar, Miketz 1:8",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Miketz_1.8",
+      "canonical_excerpt_he": "וְעַל דָּא אֲתַר דְּהֲוָה בֵּיהּ נַשְׁיוּ קָם קַמֵּיהּ, מַה כְּתִיב וְלֹא זָכַר שַׂר הַמַּשְׁקִים אֶת יוֹסֵף וַיִּשְׁכָּחֵהוּ. כֵּיוָן דְּאָמַר וְלֹא זָכַר שַׂר הַמַּשְׁקִים, מַהוּ וַיִּשְׁכָּחֵהוּ. אֶלָּא וַיִּשְׁכָּחֵהוּ אֲתַר דְּאִית בֵּיהּ שִׁכְחָה, וְדָא הוּא קֵץ דְּסִטְרָא דְּחשֶׁךְ. שְׁנָתַיִם יָמִים, מַאי שְׁנָתַיִם. דְּתָב דַּרְגָּא, לְדַרְגָּא דְּאִית בֵּיהּ זְכִירָה.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5676-01-s11-159",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5758,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.3475,
+            "relevance": 0.4092,
+            "topic_alignment": 0.776,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "quote_spans": [
+        [
+          327,
+          343
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+    },
+    {
+      "citation_id": "cit-cue-miketz-5676-01-s03-149",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 713,
+        "char_end": 752,
+        "exact_text": "הרמב\"ן דאחריתו הוא אחרית האדם שהוא המות"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב״ן על התורה",
+      "sefaria_ref": "External:רמב״ן על התורה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-miketz-5676-01-s03-149",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-miketz-5676-01-s03-149",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
+      "citation_id": "cit-cue-miketz-5676-01-s03-150",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 792,
+        "char_end": 929,
+        "exact_text": "האריז\"ל שזה פירוש המשנה הוי מסתכל בשלשה דברים ואין אתה בא לידי עבירה דע מאין באת וכו' דקאי על הנשמה והדר מפרש על הגוף מאין באת מטפה סרוחה"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "כתבי האריז״ל",
+      "sefaria_ref": "External:כתבי האריז״ל",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-miketz-5676-01-s03-150",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-miketz-5676-01-s03-150",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
+      "citation_id": "cit-cue-miketz-5676-01-s07-154",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 95,
+        "char_end": 184,
+        "exact_text": "מהר\"ל ששלש מלכיות בבל מדי יון בטומאה הם לעומת אברהם יצחק ויעקב בקדושה ויון הוא לעומת יעקב"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "נר מצוה",
+      "sefaria_ref": "External:נר מצוה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-miketz-5676-01-s07-154",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-miketz-5676-01-s07-154",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-mem-miketz-5676-01-s07-01",
+          "sefaria_ref": "Rashi on II Samuel 1:18:2",
+          "display_he": "רש\"י על שמואל ב א׳:י״ח:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
     }
   ],

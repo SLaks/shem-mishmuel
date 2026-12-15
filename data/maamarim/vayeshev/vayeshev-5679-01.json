@@ -641,22 +641,12 @@
             "text": "."
           },
           {
-            "raw_pos": 183,
+            "raw_pos": 186,
             "replace_len": 0,
             "text": "”"
           },
           {
-            "raw_pos": 186,
-            "replace_len": 0,
-            "text": "’"
-          },
-          {
             "raw_pos": 235,
-            "replace_len": 0,
-            "text": "‘"
-          },
-          {
-            "raw_pos": 243,
             "replace_len": 0,
             "text": "“"
           },
@@ -1477,16 +1467,42 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 176,
+            "step_he": "רמז התיקון בחנוכה לנשמות שלא זכו לתיקון באור השבת"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 177,
+            "raw_end": 521,
+            "step_he": "עניין השבת כהתכללות הקווים וכנחלת יעקב בצירוף שיר אל"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 522,
+            "raw_end": 766,
+            "step_he": "התגלות האור העליון של חנוכה למעלה מכל הקווים כלי ראש"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 767,
+            "raw_end": 959,
+            "step_he": "עליית הנשמות המגושמות בשבת חנוכה מכוח התעוררות אור החנוכה"
+          }
+        ],
         "punct_edits": [
+          {
+            "raw_pos": 50,
+            "replace_len": 0,
+            "text": "”"
+          },
           {
             "raw_pos": 60,
             "replace_len": 0,
             "text": ":"
-          },
-          {
-            "raw_pos": 61,
-            "replace_len": 0,
-            "text": "”"
           },
           {
             "raw_pos": 115,
@@ -1496,6 +1512,11 @@
           {
             "raw_pos": 170,
             "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 176,
+            "replace_len": 0,
             "text": "."
           },
           {
@@ -1562,32 +1583,6 @@
             "raw_pos": 958,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 171,
-            "step_he": "רמז התיקון בחנוכה לנשמות שלא זכו לתיקון באור השבת"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 172,
-            "raw_end": 521,
-            "step_he": "עניין השבת כהתכללות הקווים וכנחלת יעקב בצירוף שיר אל"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 522,
-            "raw_end": 766,
-            "step_he": "התגלות האור העליון של חנוכה למעלה מכל הקווים כלי ראש"
-          },
-          {
-            "sub_index": 4,
-            "raw_start": 767,
-            "raw_end": 959,
-            "step_he": "עליית הנשמות המגושמות בשבת חנוכה מכוח התעוררות אור החנוכה"
           }
         ]
       },
@@ -2805,38 +2800,40 @@
       ]
     },
     {
-      "citation_id": "cit-vayeshev-5679-01-s05-03",
+      "citation_id": "cit-cue-vayeshev-5679-01-s05-316",
       "seg_index": 5,
       "source_anchor": {
-        "char_start": 183,
+        "char_start": 136,
         "char_end": 243,
-        "exact_text": "לא שלותי מבבל ולא שקטתי ממדי ולא נחתי מיון ויבא רוגז זה אדום"
+        "exact_text": "דהמדרש לשיטתו דדורש מקרא זה נמי על ארבע מלכיות לא שלותי מבבל ולא שקטתי ממדי ולא נחתי מיון ויבא רוגז זה אדום"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "שמות רבה כ״ו:א׳",
       "sefaria_ref": "Shemot Rabbah 26:1",
       "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_26.1",
-      "canonical_excerpt_he": "...הוּא דִכְתִיב (איוב ג, כו): לֹא שָׁלַוְתִּי וְלֹא שָׁקַטְתִּי וְלֹא נַחְתִּי וַיָּבֹא רֹגֶז. לֹא שָׁלַוְתִּי, מִבָּבֶל. וְלֹא שָׁקַטְתִּי, מִמָּדַי. וְלֹא נַחְתִּי, מִיָּוָן. וַיָּבֹא רֹגֶז, בֶּאֱדוֹם. דָּבָר אַחֵר, לֹא שָׁלַוְתִּי, מִגְּזֵרָה הָרִאשׁוֹנָה שֶׁגָּזַר פַּרְעֹה עָלַי, שֶׁנֶּאֱמַר (שמות א, יד): וַיְמָרֲרוּ אֶת חַיֵּיהֶם, וְהֶעֱמִיד לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא גּוֹאֵל, זוֹ מִרְיָם, עַל שֵׁם הַמֵּרוּר. וְלֹא שָׁקַטְתִּי, מִגְּזֵרָה שְׁנִיָּה (שמות א, טז): אִם בֵּן הוּא וַהֲמִתֶּן אֹתוֹ, וְהֶעֱמִיד הַקָּדוֹשׁ בָּרוּךְ הוּא גּוֹאֵל, זֶה...",
+      "canonical_excerpt_he": "וַיָּבֹא עֲמָלֵק, הֲדָא הוּא דִכְתִיב (איוב ג, כו): לֹא שָׁלַוְתִּי וְלֹא שָׁקַטְתִּי וְלֹא נַחְתִּי וַיָּבֹא רֹגֶז. לֹא שָׁלַוְתִּי, מִבָּבֶל. וְלֹא שָׁקַטְתִּי, מִמָּדַי. וְלֹא נַחְתִּי, מִיָּוָן. וַיָּבֹא רֹגֶז, בֶּאֱדוֹם. דָּבָר אַחֵר, לֹא שָׁלַוְתִּי, מִגְּזֵרָה הָרִאשׁוֹנָה שֶׁגָּזַר פַּרְעֹה עָלַי, שֶׁנֶּאֱמַר (שמות א, יד): וַיְמָרֲרוּ אֶת חַיֵּיהֶם, וְהֶעֱמִיד לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא גּוֹאֵל, זוֹ מִרְיָם, עַל שֵׁם הַמֵּרוּר. וְלֹא שָׁקַטְתִּי, מִגְּזֵרָה שְׁנִיָּה (שמות א, טז): אִם בֵּן הוּא וַהֲמִתֶּן אֹתוֹ, וְהֶעֱמִיד הַקָּדוֹשׁ בָּרוּךְ הוּא גּוֹאֵל, זֶה...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5679-01-s05-03",
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayeshev-5679-01-s05-316",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9285,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.8074,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9611,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.699,
+            "relevance": 0.9,
+            "topic_alignment": 0.7852,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2847,17 +2844,16 @@
           "recommended_action": "none"
         }
       },
-      "source_provider": "sefaria",
+      "quote_spans": [
+        [
+          117,
+          224
+        ]
+      ],
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
-      "quote_spans": [
-        [
-          96,
-          203
-        ]
-      ]
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s05-05",
@@ -3618,6 +3614,55 @@
           488
         ]
       ]
+    },
+    {
+      "citation_id": "cit-cue-vayeshev-5679-01-s06-317",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 443,
+        "char_end": 510,
+        "exact_text": "הזוה\"ק נקיט כסדרן של דברים שתחילה הי' המירוק בצרת לבן ואח\"כ צרת עשו"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש",
+      "sefaria_ref": "External:זוהר הקדוש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayeshev-5679-01-s06-317",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayeshev-5679-01-s06-317",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s07-01",

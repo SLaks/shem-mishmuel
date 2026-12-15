@@ -704,6 +704,55 @@
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI"
     },
     {
+      "citation_id": "cit-cue-vayigash-5675-05-s01-450",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 294,
+        "char_end": 355,
+        "exact_text": "ובמהר\"ל בספר נר מצוה דארבע מלכיות בעצם הם מתנגדים למלכות שמים"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "נר מצוה",
+      "sefaria_ref": "External:נר מצוה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayigash-5675-05-s01-450",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayigash-5675-05-s01-450",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
       "citation_id": "cit-vayigash-5675-05-01",
       "seg_index": 1,
       "source_anchor": {
@@ -758,6 +807,113 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org"
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5675-05-s01-452",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 474,
+        "char_end": 504,
+        "exact_text": "ובש\"ס נקרא קבלת עול מלכות שמים"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ברכות ס״א ע״ב",
+      "sefaria_ref": "Berakhot 61b:9",
+      "sefaria_url": "https://www.sefaria.org/Berakhot_61b.9",
+      "canonical_excerpt_he": "...רַבִּי עֲקִיבָא לַהֲרִיגָה זְמַן קְרִיאַת שְׁמַע הָיָה, וְהָיוּ סוֹרְקִים אֶת בְּשָׂרוֹ בְּמַסְרְקוֹת שֶׁל בַּרְזֶל, וְהָיָה מְקַבֵּל עָלָיו עוֹל מַלְכוּת שָׁמַיִם. אָמְרוּ לוֹ תַּלְמִידָיו: רַבֵּינוּ, עַד כָּאן?! אָמַר לָהֶם: כׇּל יָמַי הָיִיתִי מִצְטַעֵר עַל פָּסוּק זֶה ״בְּכָל נַפְשְׁךָ״ אֲפִילּוּ נוֹטֵל אֶת נִשְׁמָתְךָ. אָמַרְתִּי: מָתַי יָבֹא לְיָדִי וַאֲקַיְּימֶנּוּ, וְעַכְשָׁיו שֶׁבָּא לְיָדִי, לֹא אֲקַיְּימֶנּוּ? הָיָה מַאֲרִיךְ בְּ״אֶחָד״, עַד שֶׁיָּצְתָה נִשְׁמָתוֹ בְּ״אֶחָד״. יָצְתָה בַּת קוֹל וְאָמְרָה: ״אַשְׁרֶיךָ רַבִּי עֲקִיבָא שֶׁיָּצְאָה נִשְׁמָתְךָ...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5675-05-s01-452",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.616,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.4477,
+            "relevance": 0.5528,
+            "topic_alignment": 0.4905,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "quote_spans": [
+        [
+          144,
+          166
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org"
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5675-05-s02-453",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 5,
+        "char_end": 38,
+        "exact_text": "במדרש שכל הגליות נקראים ע\"ש מצרים"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "מדרש תלפיות חלק א (קטע תתתש״נ)",
+      "sefaria_ref": "Otzaria:מדרש תלפיות חלק א (קטע תתתש״נ)",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "...מן הנקבה ואמר הנחש אחר שהעטר\"ה נאצל מן הצפון והאשה הזאת מן העטרה וגם הנחש העליון נאצל מן הצפון ואני נאחז ויונק מאותו הנחש אסיתנה ואפתנה מהרה ולכך (הלכה) [הלך] אל האשה וכו׳ וכיון שפיתה איתה ואכלה בא כנגדה סמאל והטיל זוהמא וכו׳ ומשם נמשך הגליות וגזירות למרק אותה זוהמא: שפתי כהן למה דוקא גלו במצרים לפי שמצרים מלכו על כל העולם ממילא הן בכל העולם והשחיתו דרכם בזנות כמו דור המבול כדכתיב בעריות כמעשה ארץ מצרים והקב״ה נשבע שלא להביא את המבול לכן הביא לישראל בגלות למצרים שישתעבדו בהם וילקו בשבילם עשר מכות דוגמת עונש דור המבול ע״כ: אמ״ה במה שהטביען בים היינו מבול:",
+      "source_text_available": true,
+      "source_provider": "otzaria",
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/pninimToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A1%D7%A4%D7%A8%D7%95%D7%AA%20%D7%A2%D7%96%D7%A8/%D7%90%D7%A0%D7%A6%D7%99%D7%A7%D7%9C%D7%95%D7%A4%D7%93%D7%99%D7%95%D7%AA/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%AA%D7%9C%D7%A4%D7%99%D7%95%D7%AA%20%D7%97%D7%9C%D7%A7%20%D7%90.txt",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.86,
+        "audit_id": "aud-cit-cue-vayigash-5675-05-s02-453",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6373,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.4725,
+            "relevance": 0.801,
+            "topic_alignment": 0.4353,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_topic_alignment"
+        }
+      },
+      "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
+      "source_license_url": "https://github.com/Otzaria/otzaria-library",
+      "source_version_title": "Otzaria Open Jewish Library",
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/pninimToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A1%D7%A4%D7%A8%D7%95%D7%AA%20%D7%A2%D7%96%D7%A8/%D7%90%D7%A0%D7%A6%D7%99%D7%A7%D7%9C%D7%95%D7%A4%D7%93%D7%99%D7%95%D7%AA/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%AA%D7%9C%D7%A4%D7%99%D7%95%D7%AA%20%D7%97%D7%9C%D7%A7%20%D7%90.txt"
     },
     {
       "citation_id": "cit-vayigash-5675-05-08",

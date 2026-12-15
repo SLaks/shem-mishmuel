@@ -4706,6 +4706,34 @@
       "verdict": "rejected"
     },
     {
+      "audit_id": "aud-cit-canary-cue-chanukah-5671-05-s01-001",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-chanukah-5671-05-s01-001",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 1:8:1",
+        "candidate_sefaria_ref": "Gittin 132:4",
+        "input_payload_sha256": "baa1a7839c56db2a513a224273270f3d7bd0d4b64bb5d29279910480561a6244"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא בשם הזוהר הקדוש שהכהן שייך לבחינת החסד העליון",
+        "independent_target_claim_he": "הגמרא דנה בדיני כתיבת וחתימת גט כאשר הבעל אומר לעשרה אנשים לכתוב",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
       "audit_id": "aud-cit-canary-cue-chanukah-5674-01-s03-022",
       "connection_class": "citation",
       "target_object_id": "canary-cue-chanukah-5674-01-s03-022",
@@ -4729,6 +4757,34 @@
         "verifier_model_tier": "blind-mashgiach",
         "independent_source_claim_he": "רשי מלמד דרך ארץ לארח אכסנאי ביום הראשון במאכלי פטומות ולאחר מכן להפחית",
         "independent_target_claim_he": "בראשית רבה עוסק בבריחת יוסף מיד אשת פוטיפר ובקריעת הים בזכות עצמות יוסף",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-chanukah-5677-04-s03-027",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-chanukah-5677-04-s03-027",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 38:1-4:3",
+        "candidate_sefaria_ref": "Eruvin 172:9",
+        "input_payload_sha256": "47ad9a2863a56972c11c26b742877954d981c2443be5f7336b1c2ea46e3e0d02"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא משמות רבה מה אדם הראשון שהיה יחידי עשיתי יבשה בשבילו",
+        "independent_target_claim_he": "הגמרא בעירובין דנה במחלוקת רבי יוסי ורבי יהודה בסוכה לעומת איסור סקילה בשבת",
         "notes": "Negative Canary Decoy correctly rejected."
       },
       "verdict": "rejected"
@@ -4790,6 +4846,370 @@
       "verdict": "rejected"
     },
     {
+      "audit_id": "aud-cit-canary-cue-miketz-5672-01-s02-052",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-miketz-5672-01-s02-052",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:1-6:2",
+        "candidate_sefaria_ref": "Bava Kamma 75:3",
+        "input_payload_sha256": "ac201a154b2ff1f84385831a071c387e240da690aae4a27ff60a225a1f65c9b4"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מדברי המהרל בספר נר מצווה על שלש המלכויות הראשונות והמלכות הרביעית כנגד כח הדיבור",
+        "independent_target_claim_he": "הגמרא בבבא קמא מביאה דברי רבי אבהו על שבע מצוות בני נח והתרת ממונם לישראל",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-miketz-5672-01-s06-065",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-miketz-5672-01-s06-065",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:1-6:6",
+        "candidate_sefaria_ref": "Niddah 53:2",
+        "input_payload_sha256": "5732ee131b2f33faa332397707b436cad110f2c4474cdf37632d1a3b8651db0d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מדברי התוספות בדין שימוש לאור הנר בשבת כשאינו יכול להדליק",
+        "independent_target_claim_he": "הגמרא במסכת נדה עוסקת בדיני שליה התלויה בוולד עד עשרה ימים לאחר הלידה",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-miketz-5673-01-s02-081",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-miketz-5673-01-s02-081",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 4:1-7:2",
+        "candidate_sefaria_ref": "Eruvin 167:5",
+        "input_payload_sha256": "ea2a29548f15587bd3d7b83027e36844787f2f877b66a0a75f0fd614b6799312"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא ממדרש חזית דברי רבי ינאי על תאומתי כביכול שאין האחת גדולה מהשניה",
+        "independent_target_claim_he": "הגמרא בעירובין דנה בדיני עירוב חצרות בסמוכה ומופלגת ובגודל המחיצות שביניהן",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-miketz-5673-03-s07-097",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-miketz-5673-03-s07-097",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 4:9-16:7",
+        "candidate_sefaria_ref": "Bava Kamma 17b 19",
+        "input_payload_sha256": "daedcfe7486de8358bbe673fec4f9259ac1b31c71f806f17a74a27e7697a8aa9"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהמדרש שנתן לאומות מצוות גלומות ולא הפריש בהן בין טומאה לטהרה",
+        "independent_target_claim_he": "הגמרא בבבא קמא דנה בדין מי שזרק כלי מראש הגג ובא אחר ושברו במקל",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-miketz-5674-01-s03-111",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-miketz-5674-01-s03-111",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 5:1-11:3",
+        "candidate_sefaria_ref": "Rosh Hashanah 18a 4",
+        "input_payload_sha256": "d2aab8350ea28cd6439688a682e6a04213f60be1d9de2624d94654748ac25c82"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מתיקוני הזוהר עניין נתינת כוח לאדונים לכבוש עבד ושפחה תחת ידם",
+        "independent_target_claim_he": "הגמרא בראש השנה דנה ביפה צעקה לאדם בין קודם גזר דין בין לאחריו",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-miketz-5675-01-s06-143",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-miketz-5675-01-s06-143",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 6:1-6:6",
+        "candidate_sefaria_ref": "Bava Kamma 198:23",
+        "input_payload_sha256": "4b078ac3f6da1b4501fb1edfc59274a9650296f471b1b5269921b20fe31ac4fe"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא את דברי המדרש על ישראל שחטאו בכפלים ולקו בכפלים כדרשת הנחמה",
+        "independent_target_claim_he": "הגמרא בבבא קמא דנה בדין אומן שטעה בשחיטה ופטור מתשלומים כגון דנכו ואיסור",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-miketz-5676-02-s01-160",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-miketz-5676-02-s01-160",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 7:12-14:1",
+        "candidate_sefaria_ref": "Arakhin 10a 4",
+        "input_payload_sha256": "f33de46d2e2a2fa9571e09b48dedbd3d01d2b4967698ddb7ed48e4cb5d317105"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מדרש שלמאן דאמר בתשרי נברא העולם היה קרבן קין והבל בחנוכה",
+        "independent_target_claim_he": "הגמרא דנה בייחוסן של משפחות מסוימות לכהונה או ללויה ואינה עוסקת בקרבן קין והבל",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-miketz-5677-01-s08-183",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-miketz-5677-01-s08-183",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 8:1-12:8",
+        "candidate_sefaria_ref": "Niddah 48:14",
+        "input_payload_sha256": "e31f3cf93f51ff21cd364764c5997822188b12299fc412649167280e13942553"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המדרש בסוף ויחי מביא שיוסף ניחם את אחיו ואמר להם אתם הגוף ואני הראש",
+        "independent_target_claim_he": "המשנה במסכת נדה עוסקת בדיני טומאת לידה של אשה המפלת שפיר מלא מים או דם",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-miketz-5677-05-s01-202",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-miketz-5677-05-s01-202",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 8:16:1",
+        "candidate_sefaria_ref": "Niddah 46:4",
+        "input_payload_sha256": "2ab7764af4102b07af222921bce635b5dfc0ed0e662e2b3052dd3704c46c4592"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מדברי הרמב\"ן שהכוונה בפרשה היא על נרות חנוכה וברכת כהנים",
+        "independent_target_claim_he": "הגמרא במסכת נידה דנה בשאלה הלכתית על עובר אדם במעי בהמה ואינה קשורה לחנוכה",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-miketz-5678-01-s17-217",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-miketz-5678-01-s17-217",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 9:1-19:17",
+        "candidate_sefaria_ref": "Niddah 114:14",
+        "input_payload_sha256": "686c82be33d958ac0880129e686f24d0ba0ba573fb27d0a9a4032228b499e323"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא בקצרה את פירוש רש״י על המילה נער שמשמעותה שוטה",
+        "independent_target_claim_he": "הגמרא במסכת נדה עוסקת בדיני כתמים ובחיוב קרבן כאשר נמצא דם לאחר תשמיש",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-miketz-5679-01-s08-236",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-miketz-5679-01-s08-236",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 10:8",
+        "candidate_sefaria_ref": "Sanhedrin 92a 12",
+        "input_payload_sha256": "05e975b6b32ac4339b0cb4ab80ee78635d535c5b923c3946fe32a341c53a4a15"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא ממסכת סוטה שיוסף קידש שם שמים בסתר ויהודה בפרהסיא ונקראו על שם ה'",
+        "independent_target_claim_he": "הגמרא בסנהדרין מביאה בשם רבי אלעזר שכל אדם שאין בו דעה אסור לרחם עליו",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-miketz-5680-01-s05-252",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-miketz-5680-01-s05-252",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 11:1-13:5",
+        "candidate_sefaria_ref": "Gittin 53:6",
+        "input_payload_sha256": "dfdb8c946b0f949fb497dffec4de381dad4465b192d909bb1fc131918983a195"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהמדרש בפרשת תולדות על עשו שיצא מפוזר ומפורד כאדרת שער",
+        "independent_target_claim_he": "הגמרא בגיטין עוסקת בדין החזרת מעשה בית דין שנמצא ואינה קשורה לעשו",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-miketz-5681-01-s04-275",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-miketz-5681-01-s04-275",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 12:1-12:4",
+        "candidate_sefaria_ref": "Eruvin 102:9",
+        "input_payload_sha256": "f67f477adf68483684561aa175802a18f3868ba46d2d4f55d1ed0d5d08cf830b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המדרש בתחילת פרשת וישב מבאר שכינוס יעקב ובניו הציל אותם מיד עשו הרשע",
+        "independent_target_claim_he": "הגמרא בעירובין דנה בדין מי שיצא לילך לעיר שמערבים לה והחזירו חברו",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
       "audit_id": "aud-cit-canary-cue-vayeshev-5672-06-s01-101",
       "connection_class": "citation",
       "target_object_id": "canary-cue-vayeshev-5672-06-s01-101",
@@ -4813,6 +5233,34 @@
         "verifier_model_tier": "blind-mashgiach",
         "independent_source_claim_he": "המקור מצטט את התרגום המתאר דמות שנדמתה לו בפרשה בדומה לראיית מלאך",
         "independent_target_claim_he": "מדרש תנחומא דורש על תפילת דניאל וחבריו ועל ריבוי הנבואה בישראל לעתיד לבוא",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-vayeshev-5675-05-s02-301",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-vayeshev-5675-05-s02-301",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 6:1-2:2",
+        "candidate_sefaria_ref": "Eruvin 168:3",
+        "input_payload_sha256": "e97e44b9302112f94f3039e3b266566e2c73b12cb4c10ee1587b80ca3c3a9527"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהמדרש על הפסוק ואחר עד עתה שהוא עד שלא נולד שטנו של אותו האיש",
+        "independent_target_claim_he": "הגמרא בעירובין דנה בדין מחיצה ודיורין בתוך עשרה טפחים זה מזה שאוסרים זה על זה",
         "notes": "Negative Canary Decoy correctly rejected."
       },
       "verdict": "rejected"
@@ -4869,6 +5317,314 @@
         "verifier_model_tier": "blind-mashgiach",
         "independent_source_claim_he": "רשי מעתיק תמיהת משה על שיעבוד ישראל מכל אומה ושעכשיו התברר לו שהם ראויים",
         "independent_target_claim_he": "גור אריה מפרש שפסוק אלה תולדות יעקב יוסף בא לספר גלגולי יישוב תולדות יעקב",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-vayeshev-5683-02-s03-333",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-vayeshev-5683-02-s03-333",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 15:8-11:3",
+        "candidate_sefaria_ref": "Bava Kamma 178:4",
+        "input_payload_sha256": "25581e95ca4c8d6e329c3188fc6f0e62ad2943764b091e1f579b32376f93f2e6"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המדרש מספר שגזר פרעה והרג את השר מפני שראה את צערו הגדול של פרעה",
+        "independent_target_claim_he": "הגמרא בבבא קמא דנה בטעם חיוב כתובה ובגביית נזק מחבלת אשתו לאחר גירושין",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-vayigash-5672-01-s02-355",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-vayigash-5672-01-s02-355",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 2:1-6:2",
+        "candidate_sefaria_ref": "Bava Kamma 96:16",
+        "input_payload_sha256": "d3a0dcad527b31206ec6eb1c3aed61e2e88bc059d9b08026a60d2670ab7be9d5"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מדברי הגמרא על ההבדל בין קידוש השם בסתר לקידוש השם בפרהסיא",
+        "independent_target_claim_he": "הגמרא בבבא קמא דנה בחיוב בעל השור ובעל החצר כשהנכנס קיבל עליו שמירה או לא",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-vayigash-5673-01-s04-382",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-vayigash-5673-01-s04-382",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 3:1-11:4",
+        "candidate_sefaria_ref": "Bava Kamma 226:8",
+        "input_payload_sha256": "21f8e7a61215ade35ee5b8089ccaea2231cf4deee5788a78084b70ee14ead8d3"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא ממדרש בשלח שישראל נשמעים לגזירות הקדוש ברוך הוא כיונה תמימה",
+        "independent_target_claim_he": "הגמרא בבבא קמא דנה בדין אבידת הגוי שלמדו מהפסוק לכל אבידת אחיך",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-vayigash-5673-05-s01-403",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-vayigash-5673-05-s01-403",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 3:21:1",
+        "candidate_sefaria_ref": "Bava Kamma 76:5",
+        "input_payload_sha256": "8a4f47c5dc590579011d4a2681d7de47e54b315b49c0a6be6007738ac73fd9a7"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא גמרא בפסחים שבעתיד לבוא יהיה שמו של הקדוש ברוך הוא נכתב ונקרא בהוויה",
+        "independent_target_claim_he": "הגמרא בבבא קמא דנה באיסור המלחמה עם מואב לעומת היתר לעשות בהם אנגריא",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-vayigash-5674-03-s01-423",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-vayigash-5674-03-s01-423",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:10-12:1",
+        "candidate_sefaria_ref": "Berakhot 60a:27",
+        "input_payload_sha256": "577f1141b85d871fdc0b82141e345f36fe4fcedb0714806aba6454ea9da6add2"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהזוהר הקדוש פירוש על פסוק ישעיהו ביום הניח השם לך ביחס לשבת",
+        "independent_target_claim_he": "הגמרא בברכות מספרת על הנס שאירע לרבי אבהו בבית המרחץ כשהציל מאה ואחד אנשים",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-vayigash-5675-04-s03-448",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-vayigash-5675-04-s03-448",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:16-19:3",
+        "candidate_sefaria_ref": "Bava Kamma 178:8",
+        "input_payload_sha256": "306a26ba17aaefdd429b3d5de14c6969a65b621de371d4be449ae4b3a071229b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מרשי בהיפוך מעשו שהיו לו רק ששה ואף על פי כן הכתוב קורא אותם נפשות",
+        "independent_target_claim_he": "הגמרא בבבא קמא דנה בדין מכירת כתובת אישה ובהפסד העלול להיגרם כאשר כתובתה גדולה מן התורה",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-vayigash-5677-01-s10-469",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-vayigash-5677-01-s10-469",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:1-18:10",
+        "candidate_sefaria_ref": "Bava Kamma 92b 4",
+        "input_payload_sha256": "4e54ecc98ae18ee80864785324fae0b5a4b575725b4aa518857004bbefa62f87"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא בשם רש״י שיוסף היה מסלסל בשערו כדי שיהיה נראה יפה",
+        "independent_target_claim_he": "הגמרא בבבא קמא דורשת את המילה מחלה בגימטריה שמונים ושלושה חוליים שפת במלח מבטלת",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-vayigash-5678-01-s05-489",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-vayigash-5678-01-s05-489",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:1-17:5",
+        "candidate_sefaria_ref": "Sanhedrin 105a 14",
+        "input_payload_sha256": "cf5f555480f85aeb5bdc025f830b3fd56108806d453b1ad718408ebbdefba9ec"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהזוהר הקדוש את עניין אשת פוטיפר ותפיסת בגדו של יוסף",
+        "independent_target_claim_he": "הגמרא בסנהדרין עוסקת בפרשת בלק ושרי מדין שפירשו מבלעם ולא בעניין יוסף",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-vayigash-5679-01-s07-513",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-vayigash-5679-01-s07-513",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 9:1-13:7",
+        "candidate_sefaria_ref": "Gittin 45:2",
+        "input_payload_sha256": "f7fd6a69a923b93b6edc0c2e2c33612a8261536aa428a7552ff483020cf39bd4"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהזוהר שעל כל גלויות ישראל נקבע זמן וקץ שבו כנסת ישראל שבה אל מקומה",
+        "independent_target_claim_he": "הגמרא בגיטין דנה בשאלה האם גוי שכתב גט כשישראל עומד על גביו כשר או פסול",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-vayigash-5680-01-s04-537",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-vayigash-5680-01-s04-537",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:1-4:4",
+        "candidate_sefaria_ref": "Bava Kamma 68:15",
+        "input_payload_sha256": "196469ce58c40cd417126b1a4a490a425177fe4e3e1cfa8ae08097e47310b254"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "הקדמת תיקוני זוהר אומרת שיש שלשה עולמות ששניים יורשים בכיבוד הורים ואחד בתורה",
+        "independent_target_claim_he": "הגמרא בבבא קמא דנה בחיוב בושת בשור שבייש לעומת אדם שבייש או סימא עין עבדו",
+        "notes": "Negative Canary Decoy correctly rejected."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-canary-cue-vayigash-5681-04-s01-559",
+      "connection_class": "citation",
+      "target_object_id": "canary-cue-vayigash-5681-04-s01-559",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 11:16-21:1",
+        "candidate_sefaria_ref": "Bava Kamma 202:4",
+        "input_payload_sha256": "daf2b2a43b0d3d2373689b11e2a1b292acbba8a0f6a2e8bf96923b949f80fd66"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "הזוהר מקשה על צוואת יעקב להיקבר במערת המכפלה איך עזב את בניו במצרים ומתרץ",
+        "independent_target_claim_he": "הגמרא בבבא קמא דנה בדיני קדושת שביעית וביעור בספיחי צבעים ובשימוש בעצים",
         "notes": "Negative Canary Decoy correctly rejected."
       },
       "verdict": "rejected"

@@ -1298,6 +1298,62 @@
       "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_version_title": "The Metsudah siddur, 1981",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002211687"
+    },
+    {
+      "citation_id": "cit-cue-chanukah-5672-03-s02-006",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 72,
+        "char_end": 162,
+        "exact_text": "הב\"י למה עושין חנוכה שמונה ימים הלא על יום אחד הי' בו להדליק וא\"כ לא הי' הנס רק על ז' ימים"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בית יוסף, אורח חיים תר״ע:א׳:א׳",
+      "sefaria_ref": "Beit Yosef, Orach Chayim 670:1:1",
+      "sefaria_url": "https://www.sefaria.org/Beit_Yosef,_Orach_Chayim_670.1.1",
+      "canonical_excerpt_he": "...ואפשר שגם לזה כיון רש\"י במ\"ש והכירו שלא נגעו בו: והטעם שהוצרכו להדליק ח' ימים מאותו פך מפני שכל ישראל היו בחזקת טמאי מתים וא\"א לתקן שמן טהור עד שיעברו עליהם ז' ימים מיום טומאתם ויום א' לכתישת הזיתים ותקונם להוציא מהם שמן טהור והר\"ן כתב שהיה להם שמן טהור רחוק ד' ימים והוצרכו ח' ימים בין הליכה וחזרה ואיכא למידק למה קבעו ח' ימים דכיון דשמן שבפך היה בו כדי להדליק לילה א' נמצא שלא נעשה הנס אלא בז' הלילות וי\"ל שחילקו שמן שבפך לח' חלקי' ובכל לילה היו נותני' במנורה חלק א' והיה דולק עד הבקר ונמצא שבכל הלילות נעשה נס ועוד י\"ל שלאחר שנתנו שמן בנרות המנורה כשיעור נשאר הפך מלא כבתחלה...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-chanukah-5672-03-s02-006",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6431,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.406,
+            "relevance": 0.8257,
+            "topic_alignment": 0.6972,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "quote_spans": [
+        [
+          160,
+          167
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Tur Orach Chaim, Vilna, 1923",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001935970"
     }
   ],
   "parallels": [

@@ -221,7 +221,51 @@
           "phrase_he": "חוצפא מלכותא בלי תגא",
           "gloss_he": "ביטוי תלמודי שמשמעו שהעזות היא כמלכות ללא כתר, כוח מנותק מקדושה"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 104,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 126,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 156,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 170,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1115,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1135,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1383,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1405,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 2,
@@ -276,7 +320,31 @@
           "expanded_he": "לבחינת"
         }
       ],
-      "step_he": "הבריחה מחכמות חיצוניות זיכתה את ישראל בחכמה אלוקית המבטלת את הטומאה"
+      "step_he": "הבריחה מחכמות חיצוניות זיכתה את ישראל בחכמה אלוקית המבטלת את הטומאה",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 280,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 295,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 382,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 397,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -411,7 +479,61 @@
           "phrase_he": "כנישו דכל נהורין",
           "gloss_he": "התכנסות ואיסוף כל האורות הרוחניים, כינוי בספר הזהר למידת יסוד ויוסף הצדיק"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 15,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 64,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 79,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 757,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 785,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 853,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 899,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 967,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 996,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -1012,6 +1134,154 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org"
+    },
+    {
+      "citation_id": "cit-cue-miketz-5678-03-s03-226",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 841,
+        "char_end": 899,
+        "exact_text": "ברש\"י בפסוק ותרא אותו כי טוב הוא כשנולד נתמלא כל הבית אורה"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על שמות ב׳:ב׳:א׳",
+      "sefaria_ref": "Rashi on Exodus 2:2:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Exodus_2.2.1",
+      "canonical_excerpt_he": "כי טוב הוא. כְּשֶׁנּוֹלַד נִתְמַלֵּא הַבַּיִת כֻּלּוֹ אוֹרָה (סוטה י\"ב):",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5678-03-s03-226",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6517,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.4924,
+            "relevance": 0.599,
+            "topic_alignment": 0.65,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+    },
+    {
+      "citation_id": "cit-cue-miketz-5678-03-s01-224",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1040,
+        "char_end": 1084,
+        "exact_text": "כמ\"ש האריז\"ל ע\"כ סילוק החיבור מכונה בשם שפ\"ד"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "כתבי האריזל",
+      "sefaria_ref": "External:כתבי האריזל",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-miketz-5678-03-s01-224",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-miketz-5678-03-s01-224",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
+      "citation_id": "cit-cue-miketz-5678-03-s02-225",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 66,
+        "char_end": 117,
+        "exact_text": "הזוה\"ק שלעומת שאדם בורח מן צד הרע בא כנגדו לצד הטוב"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש",
+      "sefaria_ref": "External:זוהר הקדוש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-miketz-5678-03-s02-225",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-miketz-5678-03-s02-225",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     }
   ],
   "parallels": [

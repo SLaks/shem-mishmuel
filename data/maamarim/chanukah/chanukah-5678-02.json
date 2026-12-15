@@ -108,7 +108,7 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 13,
+            "raw_pos": 6,
             "replace_len": 0,
             "text": "”"
           },
@@ -306,7 +306,7 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 30,
+            "raw_pos": 17,
             "replace_len": 0,
             "text": "”"
           },
@@ -461,6 +461,38 @@
         "k2"
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 149,
+            "step_he": "מירוק האדם וישועתו מתוך הכרת מומיו והתפרצות הלל ואהבה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 150,
+            "raw_end": 400,
+            "step_he": "שורש זכות יפת בכסוי ערות נח לעומת פגם חם"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 401,
+            "raw_end": 716,
+            "step_he": "נטילת מעלות הראייה והדיבור מן היוונים למצוות הנרות וההלל"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 717,
+            "raw_end": 876,
+            "step_he": "שחרור עבד בשן ועין ככפרה על פגם ראייה והגדה"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 877,
+            "raw_end": 1108,
+            "step_he": "יציאת ישראל לחירות ומירוק עוונות בשלימות הראייה וההגדה בחנוכה"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 148,
@@ -508,7 +540,7 @@
             "text": "."
           },
           {
-            "raw_pos": 733,
+            "raw_pos": 727,
             "replace_len": 0,
             "text": "”"
           },
@@ -536,38 +568,6 @@
             "raw_pos": 1107,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 149,
-            "step_he": "מירוק האדם וישועתו מתוך הכרת מומיו והתפרצות הלל ואהבה"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 150,
-            "raw_end": 400,
-            "step_he": "שורש זכות יפת בכסוי ערות נח לעומת פגם חם"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 401,
-            "raw_end": 716,
-            "step_he": "נטילת מעלות הראייה והדיבור מן היוונים למצוות הנרות וההלל"
-          },
-          {
-            "sub_index": 4,
-            "raw_start": 717,
-            "raw_end": 876,
-            "step_he": "שחרור עבד בשן ועין ככפרה על פגם ראייה והגדה"
-          },
-          {
-            "sub_index": 5,
-            "raw_start": 877,
-            "raw_end": 1108,
-            "step_he": "יציאת ישראל לחירות ומירוק עוונות בשלימות הראייה וההגדה בחנוכה"
           }
         ]
       },

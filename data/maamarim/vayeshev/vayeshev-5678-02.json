@@ -229,16 +229,30 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 282,
+            "step_he": "בגד מצויר כסמל למהות יוסף המאחדת את כל האורות"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 283,
+            "raw_end": 833,
+            "step_he": "הצורך של מדת יוסף הכוללת במירוק ארבע צרות ובניסיון הברית"
+          }
+        ],
         "punct_edits": [
+          {
+            "raw_pos": 16,
+            "replace_len": 0,
+            "text": "”"
+          },
           {
             "raw_pos": 30,
             "replace_len": 0,
             "text": ":"
-          },
-          {
-            "raw_pos": 31,
-            "replace_len": 0,
-            "text": "”"
           },
           {
             "raw_pos": 52,
@@ -314,20 +328,6 @@
             "raw_pos": 832,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 282,
-            "step_he": "בגד מצויר כסמל למהות יוסף המאחדת את כל האורות"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 283,
-            "raw_end": 833,
-            "step_he": "הצורך של מדת יוסף הכוללת במירוק ארבע צרות ובניסיון הברית"
           }
         ]
       },
@@ -581,7 +581,7 @@
       "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 10:24",
       "discourse_role": "chasima",
       "source_raw": "והנה ידוע ששבת הוא מדת יוסף כללא דאורייתא כמו ברית מקורא דכל שייפי גופא, אך בשבת א\"צ למירוק ולנסיון כמ\"ש ברכת ה' היא תעשיר ולא יוסיף עצב עמה ובמדרש ברכת ה' הוא שבת דכתיב ויברך אלקים את יום השביעי, וזהו צרורא דלעילא דבי' חיי כולא וכו', ובזה יש לפרש מה שאיתא בדברי האריז\"ל ללבוש שבת ד' בגדי לבן, שהענין הוא כמו יוסף כתונת הפסים, אך ביוסף הי' פרגוד מצוייר בגוונים שונים והי' צריך מירוק, אבל שבת הוא לבן מורה על רחמים פשוטים והם במספר ד' לעומת ארבע אותיות של פסים:",
-      "source_nikud": "וְהִנֵּה יָדוּעַ שֶׁשַּׁבָּת הוּא מִדַּת יוֹסֵף כְּלָלָא דְּאוֹרָיְיתָא כְּמוֹ בְּרִית מִקּוֹרֵא דְּכׇל שַׁיְיפֵי גוּפָא, אַךְ בְּשַׁבָּת א\"צ לְמֵירוּק וּלְנִסָּיוֹן כמ\"ש בִּרְכַּת ה' הִיא תַעֲשִׁיר וְלֹא יוֹסִיף עֶצֶב עִמָּהּ וּבַמִּדְרָשׁ בִּרְכַּת ה' הוּא שַׁבָּת דִּכְתִיב וַיְבָרֶךְ אֱלֹקִים אֶת יוֹם הַשְּׁבִיעִי, וְזֶהוּ צְרוֹרָא דִּלְעֵילָּא דְּבֵי' חַיֵּי כּוֹלָּא וכו', וּבָזֶה יֵשׁ לְפָרֵשׁ מַה שֶׁאֵיתָא בְּדִבְרֵי האריז\"ל לִלְבּוֹשׁ שַׁבָּת ד' בִּגְדֵי לָבָן, שֶׁהָעִנְיָן הוּא כְּמוֹ יוֹסֵף כְּתוֹנֶת הַפַּסִּים, אַךְ בְּיוֹסֵף הָיָ' פַּרְגוֹד מְצוּיָיר בִּגְוָונִים שׁוֹנִים וְהָיָ' צָרִיךְ מֵירוּק, אֲבָל שַׁבָּת הוּא לָבָן מוֹרֶה עַל רַחֲמִים פְּשׁוּטִים וְהֵם בְּמִסְפַּר ד' לְעוּמַּת אַרְבַּע אוֹתִיּוֹת שֶׁל פַּסִּים:",
+      "source_nikud": "וְהִנֵּה יָדוּעַ שֶׁשַּׁבָּת הוּא מִדַּת יוֹסֵף כְּלָלָא דְּאוֹרָיְיתָא כְּמוֹ בְּרִית מִקּוֹרֵא דְּכׇל שַׁיְיפֵי גוּפָא, אַךְ בְּשַׁבָּת א\"צ לְמֵירוּק וּלְנִסָּיוֹן כמ\"ש בִּרְכַּת ה' הִיא תַעֲשִׁיר וְלֹא יוֹסִיף עֶצֶב עִמָּהּ וּבַמִּדְרָשׁ בִּרְכַּת ה' הוּא שַׁבָּת דִּכְתִיב וַיְבָרֶךְ אֱלֹקִים אֶת יוֹם הַשְּׁבִיעִי, וְזֶהוּ צְרוֹרָא דִּלְעֵילָּא דְּבֵי' חַיֵּי כּוֹלָּא וכו', וּבָזֶה יֵשׁ לְפָרֵשׁ מַה שֶׁאֵיתָא בְּדִבְרֵי האריז\"ל לִלְבּוֹשׁ שַׁבָּת ד' בִּגְדֵי לָבָן, שֶׁהָעִנְיָן הוּא כְּמוֹ יוֹסֵף כְּתוֹנֶת הַפַּסִּים, אַךְ בְּיוֹסֵף הָיָ' פַּרְגוֹד מְצוּיָיר בִּגְוָונִים שׁוֹנִים וְהָיָ' צָרִיךְ מֵירוּק, אֲבָל שַׁבָּת הוּא לָבָן מוֹרֶה עַל רַחֲמִים פְּשׁוּטִים וְהֵם בְּמִסְפַּר ד' לְעוּמַּת אַרְבַּע אוֹתִיּוֹת שֶׁל פַּסִּים:",
       "rashei_tevos": [
         {
           "char_start": 81,
@@ -1930,6 +1930,15 @@
           369,
           388
         ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayeshev-5678-02-s05-315",
+          "sefaria_ref": "Bereshit Rabbah 11:1",
+          "display_he": "בראשית רבה י״א:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
     },
     {
@@ -2036,6 +2045,71 @@
           179
         ]
       ]
+    },
+    {
+      "citation_id": "cit-cue-vayeshev-5678-02-s05-315",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 141,
+        "char_end": 195,
+        "exact_text": "ובמדרש ברכת ה' הוא שבת דכתיב ויברך אלקים את יום השביעי"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה י״א:א׳",
+      "sefaria_ref": "Bereshit Rabbah 11:1",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_11.1",
+      "canonical_excerpt_he": "וַיְבָרֶךְ אֱלֹהִים אֶת יוֹם הַשְּׁבִיעִי וַיְקַדֵּשׁ אֹתוֹ, כְּתִיב (משלי י, כב): בִּרְכַּת ה' הִיא תַעֲשִׁיר וְלֹא יוֹסִיף עֶצֶב עִמָּהּ. בִּרְכַּת ה' הִיא תַעֲשִׁיר, זוֹ הַשַּׁבָּת, שֶׁנֶּאֱמַר: וַיְבָרֶךְ אֱלֹהִים אֶת יוֹם הַשְּׁבִיעִי. וְלֹא יוֹסִיף עֶצֶב עִמָּהּ, זֶה הָאֵבֶל, הֵיךְ מָה דְאַתְּ אָמַר (שמואל ב יט, ג): נֶעֱצַב הַמֶּלֶךְ עַל בְּנוֹ.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayeshev-5678-02-s05-315",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9305,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.975,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-mem-vayeshev-5678-02-s05-01",
+          "sefaria_ref": "Ezra ben Solomon on Song of Songs 6:5:41",
+          "display_he": "עזרא ו׳:ה׳:מ״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          140,
+          239
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
     }
   ],
   "parallels": [

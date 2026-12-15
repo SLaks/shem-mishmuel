@@ -123,9 +123,29 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 441,
+            "step_he": "הפסוק מלמד שיוסף הורד ממדרגתו כדי לאפשר לו ניסיון"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 442,
+            "raw_end": 820,
+            "step_he": "אבי אדומו״ר מבאר שהניסיון הוא הפסקת חיבור הדביקות"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 821,
+            "raw_end": 939,
+            "step_he": "השוואת ירידת יהודה מגדולתו לירידת יוסף ממדרגתו במדרש"
+          }
+        ],
         "punct_edits": [
           {
-            "raw_pos": 5,
+            "raw_pos": 0,
             "replace_len": 0,
             "text": "”"
           },
@@ -223,26 +243,6 @@
             "raw_pos": 938,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 441,
-            "step_he": "הפסוק מלמד שיוסף הורד ממדרגתו כדי לאפשר לו ניסיון"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 442,
-            "raw_end": 820,
-            "step_he": "אבי אדומו״ר מבאר שהניסיון הוא הפסקת חיבור הדביקות"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 821,
-            "raw_end": 939,
-            "step_he": "השוואת ירידת יהודה מגדולתו לירידת יוסף ממדרגתו במדרש"
           }
         ]
       },

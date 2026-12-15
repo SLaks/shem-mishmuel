@@ -323,6 +323,38 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 243,
+            "step_he": "תמיהת המדרש המורה שכוונת יעקב היתה לקיים עצה עמוקה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 244,
+            "raw_end": 628,
+            "step_he": "צורך שם ישראל לגובה לב וחוזק עמידה כנגד המתקוממים"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 629,
+            "raw_end": 1518,
+            "step_he": "הימנעות יוסף מלהוכיח את אחיו ושליחתו לשכם לחיזוק האומץ"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 1519,
+            "raw_end": 2963,
+            "step_he": "סגולת שכם המעוררת גבהות לב לטוב או לרע"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 2964,
+            "raw_end": 3884,
+            "step_he": "ביאור נסעו מזה כהתחזקות יוסף במדרגה שלמעלה מהזמן"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 5,
@@ -355,9 +387,19 @@
             "text": "."
           },
           {
-            "raw_pos": 292,
+            "raw_pos": 261,
             "replace_len": 0,
             "text": "”"
+          },
+          {
+            "raw_pos": 292,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 307,
+            "replace_len": 0,
+            "text": "‘"
           },
           {
             "raw_pos": 409,
@@ -575,7 +617,7 @@
             "text": "."
           },
           {
-            "raw_pos": 2854,
+            "raw_pos": 2849,
             "replace_len": 0,
             "text": "”"
           },
@@ -653,38 +695,6 @@
             "raw_pos": 3883,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 243,
-            "step_he": "תמיהת המדרש המורה שכוונת יעקב היתה לקיים עצה עמוקה"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 244,
-            "raw_end": 628,
-            "step_he": "צורך שם ישראל לגובה לב וחוזק עמידה כנגד המתקוממים"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 629,
-            "raw_end": 1518,
-            "step_he": "הימנעות יוסף מלהוכיח את אחיו ושליחתו לשכם לחיזוק האומץ"
-          },
-          {
-            "sub_index": 4,
-            "raw_start": 1519,
-            "raw_end": 2963,
-            "step_he": "סגולת שכם המעוררת גבהות לב לטוב או לרע"
-          },
-          {
-            "sub_index": 5,
-            "raw_start": 2964,
-            "raw_end": 3884,
-            "step_he": "ביאור נסעו מזה כהתחזקות יוסף במדרגה שלמעלה מהזמן"
           }
         ]
       },

@@ -3189,6 +3189,55 @@
       ]
     },
     {
+      "citation_id": "cit-cue-vayeshev-5680-01-s04-321",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 402,
+        "char_end": 444,
+        "exact_text": "כברש\"י שם, ובאמצעות חטא זה שלט עליהם הגלות"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש״י על התורה",
+      "sefaria_ref": "External:רש״י על התורה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayeshev-5680-01-s04-321",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayeshev-5680-01-s04-321",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
       "citation_id": "cit-vayeshev-5680-01-s05-01",
       "seg_index": 5,
       "source_anchor": {
@@ -3403,6 +3452,55 @@
       ]
     },
     {
+      "citation_id": "cit-cue-vayeshev-5680-01-s05-322",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 430,
+        "char_end": 446,
+        "exact_text": "רש\"י שמביא שלשתם"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש״י על התורה",
+      "sefaria_ref": "External:רש״י על התורה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayeshev-5680-01-s05-322",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayeshev-5680-01-s05-322",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
       "citation_id": "cit-vayeshev-5680-01-s05-05",
       "seg_index": 5,
       "source_anchor": {
@@ -3449,7 +3547,85 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayeshev-5680-01-s05-323",
+          "sefaria_ref": "Mizrachi, Genesis 37:2:14",
+          "display_he": "מזרחי, בראשית ל״ז:ב׳:י״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vayeshev-5680-01-s05-323",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 511,
+        "char_end": 733,
+        "exact_text": "מזרחי וגו\"א, ובאמת שגוף הלשון משמע כן שלא אמר אכלו אבמה\"ח אלא חשודין על אבמה\"ח, וכן לשון תולין הם עיניהם בבנות הארץ, אין במשמע חטא ח\"ו כי אולי לישא אותם או עושין אתן מסחר וקנין, וכן הא דמזלזלין בבני השפחות וקורין להם עבדים"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "מזרחי, בראשית ל״ז:ב׳:י״ד",
+      "sefaria_ref": "Mizrachi, Genesis 37:2:14",
+      "sefaria_url": "https://www.sefaria.org/Mizrachi%2C_Genesis_37.2.14",
+      "canonical_excerpt_he": "...לי ה\"ל למכתב ויקחו את כתנת יוסף ויטבלו את הכתנת בדם אלא עכ\"ל שלא נכתב זה אלא להעיד עליהם שאפי' בשעת הקלקלה אינן אוכלין כי אם בשחיטה אבל מלשון הב\"ר שאמרו אתה אמרת חשודין הם בניך על אבר מן החי חייך שאפי' בשעת הקלקלה אינן אוכלין אלא בשחיטה וישחטו שעיר עזים אתה אמרת מזלזלין בבני השפחות לקרותן עבדים לעבד נמכר יוסף אתה אמרת תולין עיניהם בבנות הארץ חייך שאני מגרה בך את הדובית ותשא אשת אדוניו נראה שגם לשון אתה אמרת חשודין הם בניך על אבר מן החי חייך שאפי' בשעת הקלקלה אינן אוכלין אלא בשחיטה כו' הוא דומיא דאתה אמרת מזלזלין כו' ואתה אמרת תולין עיניהם כו' שהם מעניין הלקוי לא מעניין...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayeshev-5680-01-s05-323",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6385,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.4453,
+            "relevance": 0.6784,
+            "topic_alignment": 0.6232,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5680-01-s05-05",
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:2:5",
+          "display_he": "גור אריה על בראשית ל״ז:ב׳:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          165,
+          193
+        ],
+        [
+          323,
+          346
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Four commentaries on Rashi. Warsaw, 1862",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001276251"
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s05-09",
@@ -3794,6 +3970,55 @@
           173
         ]
       ]
+    },
+    {
+      "citation_id": "cit-cue-vayeshev-5680-01-s06-324",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 327,
+        "char_end": 333,
+        "exact_text": "המזרחי"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "מזרחי על התורה",
+      "sefaria_ref": "External:מזרחי על התורה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayeshev-5680-01-s06-324",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayeshev-5680-01-s06-324",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s06-04",
@@ -5752,6 +5977,65 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
+      "citation_id": "cit-cue-vayeshev-5680-01-s12-325",
+      "seg_index": 12,
+      "source_anchor": {
+        "char_start": 280,
+        "char_end": 347,
+        "exact_text": "כברש\"י שם, ולעומת שחשדן שפוגמים בכבוד בני השפחות ונוהגים בהם כעבדים"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "טור, אורח חיים ר״מ:א׳",
+      "sefaria_ref": "Tur, Orach Chayim 240:1",
+      "sefaria_url": "https://www.sefaria.org/Tur%2C_Orach_Chayim_240.1",
+      "canonical_excerpt_he": "...כמו זנות כיון שאינו מתוך אהבה. בני שכרות שהוא או היא שכורים. בני גרושת הלב שבלבו לגרשה אפילו אין בלבו שנאה כגון מאותן שכופין להוציא וגמר בלבו לגרשה ואח\"כ בא עליה. בני ערבוביא שמשמש עם אשתו ונתן דעתו על אחרת אפילו שתיהן נשיו. בני חצופה שתובעת בפה והרי היא כזונה ואסור לקיימה אבל מי שאשתו מרצה אותו בדברי ריצוי ומקשטת עצמה לפניו כדי שיתן דעתו עליה על זו אמרו רבותינו שיוצאין ממנה חכמים ונבונים כלאה שיצא ממנה יששכר. וכל אלו ט' מדות אפילו צריכין לפ\"ו כגון שאינה מעוברת אפילו הכי בכל אלו המדות פוגם הולד ונקרא פושע: ויש עוד דברים שפוגמים המעשה ומקלקלין אותו והם...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayeshev-5680-01-s12-325",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6434,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.4286,
+            "relevance": 0.7133,
+            "topic_alignment": 0.6883,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Orach Chaim, Vilna, 1923",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001935970",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5680-01-s12-06",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:7:4",
+          "display_he": "מתנות כהונה על בראשית רבה פ״ד:ז׳:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
       "citation_id": "cit-vayeshev-5680-01-s12-06",
       "seg_index": 12,
       "source_anchor": {
@@ -5798,7 +6082,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Midrash Rabbah, Vilna, 1878",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001987091/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001987091/NLI",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayeshev-5680-01-s12-325",
+          "sefaria_ref": "Tur, Orach Chayim 240:1",
+          "display_he": "טור, אורח חיים ר״מ:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s12-07",

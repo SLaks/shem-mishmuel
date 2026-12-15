@@ -484,6 +484,16 @@
             "raw_pos": 280,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 797,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 814,
+            "replace_len": 0,
+            "text": "“"
           }
         ]
       }
@@ -547,6 +557,55 @@
       ]
     },
     {
+      "citation_id": "cit-cue-miketz-5676-03-s01-164",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 435,
+        "char_end": 451,
+        "exact_text": "כבזוה\"ק ח\"ב (ס\"ה"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "זוהר הקדוש",
+      "sefaria_ref": "External:זוהר הקדוש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-miketz-5676-03-s01-164",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-miketz-5676-03-s01-164",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
       "citation_id": "cit-miketz-5676-03-04",
       "seg_index": 1,
       "source_anchor": {
@@ -606,6 +665,244 @@
       ]
     },
     {
+      "citation_id": "cit-cue-miketz-5676-03-s01-165",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1237,
+        "char_end": 1315,
+        "exact_text": "המהר\"ל בספר נר מצוה שיון גמטריא ס\"ו והיכל ס\"ה והיו רוצים להתגבר על ההיכל עיי\"ש"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "נר מצוה למהר\"ל",
+      "sefaria_ref": "External:נר מצוה למהר\"ל",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-miketz-5676-03-s01-165",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-miketz-5676-03-s01-165",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-cue-miketz-5676-03-s01-166",
+          "sefaria_ref": "Ner Mitzvah, Volume II 10",
+          "display_he": "נר מצוה, חלק ב׳ י׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-miketz-5676-03-s01-166",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1249,
+        "char_end": 1315,
+        "exact_text": "נר מצוה שיון גמטריא ס\"ו והיכל ס\"ה והיו רוצים להתגבר על ההיכל עיי\"ש"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "נר מצוה, חלק ב׳ י׳",
+      "sefaria_ref": "Ner Mitzvah, Volume II 10",
+      "sefaria_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_10",
+      "canonical_excerpt_he": "כי היונים היו מטמאים את ההיכל שכך כח יון מיוחד להתגבר על ההיכל יותר מכל האומות. וסימן לדבר 'היכל' עולה למספרו ס\"ה, ו'יון' מספרו ס\"ו, להורות כי יש למלכות יון כח גובר על ההיכל, ובזה מטמאים את ההיכל. כי מצד ההיכל בלבד גובר עליו כח יון. ולכך כשגברו על ההיכל, טמאו את כל השמנים שבהיכל. ודוקא שמנים, כי השמן הוא מיוחד לקדושה. וראיה לזה, שבשמן מקדשין ומושחין הכל (שמות ל, כו-לג), והוא עיקר הקדושה, ואף בזה שלטו יון, וטמאו את כל השמנים.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5676-03-s01-166",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5674,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.4144,
+            "relevance": 0.6541,
+            "topic_alignment": 0.3372,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_topic_alignment"
+        }
+      },
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5676-03-s01-165",
+          "sefaria_ref": "External:נר מצוה למהר\"ל",
+          "display_he": "נר מצוה למהר\"ל",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-cue-miketz-5676-03-s01-165"
+        }
+      ],
+      "quote_spans": [
+        [
+          47,
+          62
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Ner Mitzvah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2012",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002302983/NLI"
+    },
+    {
+      "citation_id": "cit-cue-miketz-5676-03-s02-167",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 300,
+        "char_end": 397,
+        "exact_text": "כמ\"ש מהרש\"א סנהדרין שרמזו ז\"ל במאמרם ולא הניחם הארמי הלז, ובר\"ה פ\"ב עולה הייתי במעלה אדומים עיי\"ש"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "חידושי אגדות על ראש השנה כ״ב ע״ב:א׳",
+      "sefaria_ref": "Chidushei Agadot on Rosh Hashanah 22b:1",
+      "sefaria_url": "https://www.sefaria.org/Chidushei_Agadot_on_Rosh_Hashanah_22b.1",
+      "canonical_excerpt_he": "א\"ל עולה הייתי במעלה אדומים כו'. אינו נראה שיהיו כל דבריו של עד זה דרך היתול בלי כוונת מה וכבר כתב בעל העקידה בזה שער ס\"ז ואענה חלקי גם אני והוא מהידוע בכמה דוכתין דמלכות ב\"ד בעוה\"ז נדמה ללבנה בכמה ענינים והצדיקים בעוה\"ז נקראים ע\"ש מאור הקטן יעקב הקטן ואמרו כן על כלל ישראל שהם מונין ללבנה ואוה\"ע מונין לחמה ע\"פ כוונה זו ולפי הנראה שהיה זה המעשה בבית שני בזמן שהתחיל מלכות ארם למשול שהוא מלכות אדום כמ\"ש בכמה דוכתין וע\"י גזירתן בביטול המצות והתורה הושפלו הצדיקים וביחוד בסוד קידוש הלבנה וסוד העיבור כמפורש באורך בפ\"ק דסנהדרין בעובדא דזוג בא מרקת כו' ולא הניחו הארמי הלז כו' ע\"ש...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5676-03-s02-167",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7395,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5966,
+            "relevance": 0.8404,
+            "topic_alignment": 0.7053,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "quote_spans": [
+        [
+          4,
+          27
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Chidushei_Agadot_on_Rosh_Hashanah_22b.1"
+    },
+    {
+      "citation_id": "cit-cue-miketz-5676-03-s02-168",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 844,
+        "char_end": 872,
+        "exact_text": "ובפסיקתא שעמלק הוא היפוך שבת"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "פסיקתא",
+      "sefaria_ref": "External:פסיקתא",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-miketz-5676-03-s02-168",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-miketz-5676-03-s02-168",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-miketz-5676-03-01",
+          "sefaria_ref": "Pirkei DeRabbi Eliezer 44:10",
+          "display_he": "פרקי דרבי אליעזר מ״ד:י׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
       "citation_id": "cit-miketz-5676-03-01",
       "seg_index": 2,
       "source_anchor": {
@@ -653,7 +950,17 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pirke DeRabbi Eliezer, Sefaria Vocalized Edition",
-      "source_version_url": "http://sefaria.org.il"
+      "source_version_url": "http://sefaria.org.il",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5676-03-s02-168",
+          "sefaria_ref": "External:פסיקתא",
+          "display_he": "פסיקתא",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-cue-miketz-5676-03-s02-168"
+        }
+      ]
     },
     {
       "citation_id": "cit-miketz-5676-03-09",
@@ -710,6 +1017,56 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Rashi_473.2"
+    },
+    {
+      "citation_id": "cit-mem-miketz-5676-03-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 797,
+        "char_end": 814,
+        "exact_text": "שנטלתי יותר מחלקי"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על בראשית כ״ט:ל״ה:א׳",
+      "sefaria_ref": "Rashi on Genesis 29:35:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_29.35.1",
+      "canonical_excerpt_he": "הפעם אודה. שֶׁנָּטַלְתִּי יוֹתֵר מֵחֶלְקִי, מֵעַתָּה יֵשׁ לִי לְהוֹדוֹת:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-miketz-5676-03-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
     }
   ],
   "parallels": [

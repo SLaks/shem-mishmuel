@@ -8888,28 +8888,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-chanukah-5674-04-s08-04",
-      "connection_class": "citation",
-      "target_object_id": "cit-chanukah-5674-04-s08-04",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 21:8",
-        "candidate_sefaria_ref": "Tosafot on Shabbat 22a:4:3",
-        "input_payload_sha256": "ee65c8578e27beef0bff1282d746170f6b07ce214867acc4a008f192b4fb41f1"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.8
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-chanukah-5674-04-s08-06",
       "connection_class": "citation",
       "target_object_id": "cit-chanukah-5674-04-s08-06",
@@ -34862,6 +34840,34 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-cue-chanukah-5671-05-s01-001",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5671-05-s01-001",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 1:8:1",
+        "candidate_sefaria_ref": "Zohar, Idra Rabba 16:3",
+        "input_payload_sha256": "e5c01caaae080389de82ca30ca75ccec36e2177d0c9c9e9f034799ef315fe9ca"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.333
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מדברי הזוהר הקדוש שבחינת הכהן שייכת למידת החסד העליונה ויוצאת ממנה",
+        "independent_target_claim_he": "הזוהר מבאר שאסור לחבל פאת הזקן משום החסד דעתיקא והכהן שלמטה בא מן הצד הזה",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-cue-chanukah-5671-06-s02-002",
       "connection_class": "citation",
       "target_object_id": "cit-cue-chanukah-5671-06-s02-002",
@@ -34873,21 +34879,43 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 1:9-10:2",
-        "candidate_sefaria_ref": "Jerusalem Talmud Yoma 1:5:6",
-        "input_payload_sha256": "2caac92b62ba5e03f6744aaf6788bd785a855cd4cf47e4f8a8b56d53b56ba85c"
+        "candidate_sefaria_ref": "External:תלמוד ירושלמי",
+        "input_payload_sha256": "fff1e1adfb81a639b2e17c0eb2e497d507bde645153a1fb6b8f72677bbed0086"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.211
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5671-06-s02-003",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5671-06-s02-003",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 1:9-10:2",
+        "candidate_sefaria_ref": "Zohar, Beha'alotcha 2:11",
+        "input_payload_sha256": "fcdaebb6b9bda069fde5cf34995f999842bd50c8ecdc715138b81d89db5bdca7"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.25
       },
       "blind_agent_evaluation": {
         "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "מהירושלמי עולה שהכהן הגדול נעתק בעת כניסתו לקודש הקודשים ממדרגת אדם למדרגת מלאך",
-        "independent_target_claim_he": "בירושלמי יומא נדרש שכל אדם לא יהיה באוהל מועד ונענה בשעה שהוא נכנס כדרכו",
-        "notes": "בירושלמי שלפנינו נדון עניין המלאכים ונאמר בשעה שהוא נכנס כדרכו ללא הלשון נעתק למלאך"
+        "independent_source_claim_he": "המאמר מציין לדברי הזוהר הקדוש בעניין הדלקת הנרות והקטרת הקטורת במקדש",
+        "independent_target_claim_he": "הזוהר מבאר שבשעת הדלקת הנרות והקטרת הקטורת מאירים המאורות העליונים ונמצאת שמחה בכל העולמות",
+        "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted_with_girsa_note"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-chanukah-5672-01-s02-003",
@@ -34913,6 +34941,62 @@
         "verifier_model_tier": "blind-mashgiach",
         "independent_source_claim_he": "המהרל בספר התפארת פרק כה מסביר ששלושה חודשים הם זמן מחולק לכניסה לרשות שכינה",
         "independent_target_claim_he": "בתפארת ישראל מבואר שזמן שלושה חודשים מחולק לעצמו כדי שישראל ייכנסו לרשות שכינה",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5672-01-s02-004",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5672-01-s02-004",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 2:2",
+        "candidate_sefaria_ref": "Midrash Tanchuma Buber, Yitro 11:1",
+        "input_payload_sha256": "8056cf0154fdf32c6da528f893f6e640ff1c2ad071ac69bd678402567a5fc4b5"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.56
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מדרש על בחודש השלישי שגיורת שפחה ומשוחררת לא ינשאו עד שלושה חודשים",
+        "independent_target_claim_he": "מדרש תנחומא דורש למה ניתנה תורה בחודש השלישי שגיורת שבויה ומשוחררת ממתינות שלושה חודשים",
+        "notes": "במאמר כתוב שפחה ובמדרש תנחומא שלפנינו כתוב שבויה"
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5672-03-s02-006",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5672-03-s02-006",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 4:2",
+        "candidate_sefaria_ref": "Beit Yosef, Orach Chayim 670:1:1",
+        "input_payload_sha256": "1a150a7f7863a402826ccbf092da2abce60a4ebcfd4c95d12665cb71dc0fc10d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.6
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא קושיית הבית יוסף מדוע חוגגים חנוכה שמונה ימים ולא שבעה לפי שהפך הספיק ללילה אחד",
+        "independent_target_claim_he": "הבית יוסף מקשה למה קבעו שמונה ימי חנוכה כשהשמן שבפך הספיק ללילה הראשון ומביא תירוצים",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -35416,6 +35500,78 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-cue-chanukah-5674-04-s03-011",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5674-04-s03-011",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 21:3",
+        "candidate_sefaria_ref": "Shabbat 22a 3",
+        "input_payload_sha256": "2809ce7f37caba2f9886eb2c366115b421b8cc7630ca458af5b5edf07a607e7b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5674-04-s04-013",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5674-04-s04-013",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 21:4",
+        "candidate_sefaria_ref": "External:נר מצוה",
+        "input_payload_sha256": "a1a0598be882f247316f52ac7a9be3befe60c132287f8b29f1674c01412d42d2"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5674-04-s04-014",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5674-04-s04-014",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 21:4",
+        "candidate_sefaria_ref": "Shir HaShirim Rabbah 5:2:2",
+        "input_payload_sha256": "9db787bc8235bf55369e31c14ff69380a0c62bc408b94a87a9074d0b875fa221"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.6
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהמדרש על הפסוק אחת היא יונתי תמתי מלשון תאומתי שלא זה גדול מזו ולא זו גדולה מזה",
+        "independent_target_claim_he": "שיר השירים רבה מפרש בשם רבי ינאי תמתי תאומתי כביכול לא אני גדולה ממנה ולא היא גדולה ממני",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-cue-chanukah-5674-04-s07-029",
       "connection_class": "citation",
       "target_object_id": "cit-cue-chanukah-5674-04-s07-029",
@@ -35436,6 +35592,56 @@
         "ngram_jaccard_overlap": 1.0
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5674-04-s08-017",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5674-04-s08-017",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 21:8",
+        "candidate_sefaria_ref": "Tosafot on Shabbat 22a:4:3",
+        "input_payload_sha256": "c2cf28d132ae8b595d5b737e9b3e72e3efbddd0a260280393b5fcc1038c483f0"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.2
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מקושיית התוספות שלפי הסברא שמנורה אסורה מהיקש צריך להיות איסור בעצי סוכה מהיקש",
+        "independent_target_claim_he": "התוספות בשבת מקשים מדוע לא למדו איסור הנאה מעצי סוכה ומשיבים שבעצי סוכה יש ביטול מצווה",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5674-05-s02-018",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5674-05-s02-018",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 22:2",
+        "candidate_sefaria_ref": "External:אור החיים",
+        "input_payload_sha256": "fd7e4c271e80e836e049e101b561a728162620a877e91265d7a0a40789e8c0c8"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-chanukah-5674-05-s02-030",
@@ -35517,6 +35723,34 @@
         "verifier_model_tier": "blind-mashgiach",
         "independent_source_claim_he": "הקטע מביא מרשי בפרשת בחקותי שכשהאומות פושטות על ישראל אינן מבקשות אלא מה שבגלוי",
         "independent_target_claim_he": "ברשי על פרשת בחקותי מפורש שכשאומות העולם עומדות על ישראל אינן מבקשות אלא מה שבגלוי",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5675-02-s02-020",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5675-02-s02-020",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 27:1-4:2",
+        "candidate_sefaria_ref": "Rosh Hashanah 18b:13-14",
+        "input_payload_sha256": "26cc3e2b72e788f21aeb233edd91e52a69a2a8fd0a685c0f7721874a53f3fe46"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.217
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהגמרא בראש השנה שחנוכה ופורים לא בטלו אף שבטלה מגילת תענית משום פרסומי ניסא",
+        "independent_target_claim_he": "הגמרא בראש השנה מבארת שחנוכה לא בטלה עם מגילת תענית אף שיש בה מצוה משום דמיפרסם ניסא",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -35682,6 +35916,106 @@
       "verdict": "marked_unconfirmed"
     },
     {
+      "audit_id": "aud-cit-cue-chanukah-5677-03-s02-023",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5677-03-s02-023",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 37:2",
+        "candidate_sefaria_ref": "Shemot Rabbah 30:17",
+        "input_payload_sha256": "b32a32f759ca26216ad9e919a1b63801a76de974a0b05f6c4720564448241919"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.3
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המדרש אומר שאילו בטל יצר הרע מן העולם היו הכל באים תחת כנפי השכינה",
+        "independent_target_claim_he": "שמות רבה מבאר שאם היה הקדוש ברוך הוא בולע ליצר הרע היו הכל באים תחת כנפיו",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5677-03-s02-024",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5677-03-s02-024",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 37:2",
+        "candidate_sefaria_ref": "Rashi on Hosea 1:2:2",
+        "input_payload_sha256": "c89b0e34047bf1b2c43bececf9cdbd3dc80e51e07e8192a6fd65169635859e76"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5677-03-s02-025",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5677-03-s02-025",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 37:2",
+        "candidate_sefaria_ref": "External:פסיקתא רבתי",
+        "input_payload_sha256": "40ff22a9e0cb904a141df414166bcd061809ecb44a7534414427e10d6ae42be9"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5677-04-s03-027",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5677-04-s03-027",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 38:1-4:3",
+        "candidate_sefaria_ref": "Shemot Rabbah 21:8",
+        "input_payload_sha256": "44fc09d2031436b2bda2c0a6c231a1cfca15d5733636526df2490fa471f57799"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.538
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא משמות רבה פרשה כ״א שאם לאדם הראשון שהיה יחיד נעשתה יבשה בשבילו",
+        "independent_target_claim_he": "שמות רבה מבאר שאם בשביל אדם הראשון שהיה יחידי עשה הקדוש ברוך הוא יבשה וכו׳",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-cue-chanukah-5677-05-s01-041",
       "connection_class": "citation",
       "target_object_id": "cit-cue-chanukah-5677-05-s01-041",
@@ -35752,6 +36086,28 @@
         "ngram_jaccard_overlap": 1.0
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5677-08-s02-028",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5677-08-s02-028",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 41:2",
+        "candidate_sefaria_ref": "External:מדרש חז״ל",
+        "input_payload_sha256": "738b279280c0aedc6ccee94fa07642d1b0ee749a844de921b626508eff7e11aa"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-chanukah-5677-09-s02-044",
@@ -35926,6 +36282,62 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-cue-chanukah-5678-04-s05-029",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5678-04-s05-029",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 46:5",
+        "candidate_sefaria_ref": "Esther Rabbah, Petichta 5",
+        "input_payload_sha256": "7aa3428924c33a8c07049a352013869ce7e2f3928bf265da3df807a46357fbb4"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.739
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מדרש שארי זה נבוכדנצר הדוב אחשורוש ובא הבית זה יון שאז היה הבית קיים",
+        "independent_target_claim_he": "אסתר רבה דורש ארי זה נבוכדנצר הדוב זה בלשצר הנחש זה המן ובסמוך מזכיר שבימי יון ההיכל קיים",
+        "notes": "בנוסח אסתר רבה הדוב הוא בלשצר והנחש המן ולא אחשורוש ויון"
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5679-01-s04-030",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5679-01-s04-030",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 48:4",
+        "candidate_sefaria_ref": "Pesachim 84b:4",
+        "input_payload_sha256": "33f9b48518cf466e3a169dc7a9127e91ed9492809121be177fca8ab73da63e16"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.211
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מפסחים שפסח הבא בטומאה נחשב פסול לעניין איסור שבירת עצם שנאמר בכשר ולא בפסול",
+        "independent_target_claim_he": "הגמרא בפסחים מביאה שאביי אומר שפסח הבא בטומאה אין בו משום שבירת העצם כי פסול הוא",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-cue-chanukah-5679-01-s04-051",
       "connection_class": "citation",
       "target_object_id": "cit-cue-chanukah-5679-01-s04-051",
@@ -35954,6 +36366,34 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-cue-chanukah-5679-02-s02-031",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5679-02-s02-031",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 49:2",
+        "candidate_sefaria_ref": "Rashi on Avodah Zarah 5b:3:1",
+        "input_payload_sha256": "52f0014b63443c1ea68d29f032dcc78af2516bd57c332944970d46b348596b67"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.4
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא בקיצור את לשון רש\"י רגלי יצר הרע",
+        "independent_target_claim_he": "רש\"י בעבודה זרה מפרש משלחי רגל כמשליכים מעליהם רגלי יצר הרע הבא על האדם",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-cue-chanukah-5679-03-s02-052",
       "connection_class": "citation",
       "target_object_id": "cit-cue-chanukah-5679-03-s02-052",
@@ -35974,6 +36414,56 @@
         "ngram_jaccard_overlap": 1.0
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5679-03-s08-032",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5679-03-s08-032",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 50:8",
+        "candidate_sefaria_ref": "Eruvin 75b:12",
+        "input_payload_sha256": "bf1a5fb2d907a8d97376f0c6846c8a8a043a7f88a4c3352e624c739dc52db2bf"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.571
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מצטט מן התלמוד את המאמר סתם גוי מיפעא פעי לעניין צעקת הגוי בעת צרה או סכנה",
+        "independent_target_claim_he": "הגמרא בעירובין אומרת שסתם גוי אם קורה שמושכר לו הבית הוא צועק ומרים את קולו",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5679-03-s09-034",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5679-03-s09-034",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 50:9",
+        "candidate_sefaria_ref": "External:זוהר הקדוש",
+        "input_payload_sha256": "2333de6285ac5bd82700482f768ba95a5e327c866edb0c57f6da0feb11fa2e70"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-chanukah-5679-05-s03-054",
@@ -36192,6 +36682,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-cue-chanukah-5680-04-s08-035",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5680-04-s08-035",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 58:1-8:8",
+        "candidate_sefaria_ref": "External:זוהר הקדוש",
+        "input_payload_sha256": "6c422f05587df60826708f49f30bb12cbf9b09c2112eee449c5f9d40c99f41f2"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
+    },
+    {
       "audit_id": "aud-cit-cue-chanukah-5680-04-s08-063",
       "connection_class": "citation",
       "target_object_id": "cit-cue-chanukah-5680-04-s08-063",
@@ -36218,6 +36730,28 @@
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5680-05-s01-036",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5680-05-s01-036",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 58:9-10:1",
+        "candidate_sefaria_ref": "External:תוספות על מגילה",
+        "input_payload_sha256": "45b32501437a450cdc7a0eede979d29ce05d39213c7fba1bb62610d12268cebf"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-chanukah-5680-05-s01-064",
@@ -36396,6 +36930,100 @@
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5680-08-s04-037",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5680-08-s04-037",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 61:1-9:4",
+        "candidate_sefaria_ref": "External:זוהר הקדוש",
+        "input_payload_sha256": "8a155ce4823a8dbc78343a259b18fa8b6d469b403ed0c4142a57a8898b4a4a0d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5680-08-s05-038",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5680-08-s05-038",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 61:1-9:5",
+        "candidate_sefaria_ref": "External:זוהר הקדוש",
+        "input_payload_sha256": "bb4e489cacdc40059abfcebeaabd22b22e6270c418b15f1c656b43e24dc43614"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5680-08-s08-039",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5680-08-s08-039",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 61:1-9:8",
+        "candidate_sefaria_ref": "Rashi on Shabbat 88a:7:5",
+        "input_payload_sha256": "c4de8c406c6bbad3153f8ec9c46421101ece3ec0b73ea116c46279cde1dbfb09"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.154
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מרש\"י בשבת שלשון אוהל מורה על הארה כמו בפסוק בהלו נרו עלי ראשי",
+        "independent_target_claim_he": "רש\"י בשבת מבאר את המילה האהל מלשון בהלו נרו והוא עניין קירון עור פני משה",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5680-08-s08-040",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5680-08-s08-040",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 61:1-9:8",
+        "candidate_sefaria_ref": "External:זוהר הקדוש",
+        "input_payload_sha256": "8e440d123c40446dc04ab86614f651744e19ecd8e2389132c443d281d24fce3f"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-chanukah-5680-08-s08-071",
@@ -36636,6 +37264,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-cue-chanukah-5681-09-s03-044",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5681-09-s03-044",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 70:4-6:3",
+        "candidate_sefaria_ref": "External:תלמוד בבלי פסחים",
+        "input_payload_sha256": "ccbd2ea98349aede9ce9896897e3129c18e068aa0b36e2e2006fc6327a9895bf"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
+    },
+    {
       "audit_id": "aud-cit-cue-chanukah-5681-11-s04-081",
       "connection_class": "citation",
       "target_object_id": "cit-cue-chanukah-5681-11-s04-081",
@@ -36684,6 +37334,28 @@
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-cue-chanukah-5681-13-s01-046",
+      "connection_class": "citation",
+      "target_object_id": "cit-cue-chanukah-5681-13-s01-046",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 72:6:1",
+        "candidate_sefaria_ref": "External:מדרש תנחומא פרשת נצבים",
+        "input_payload_sha256": "c257e40b8bf5599c6e104cca97d121f8cd89ae0f9ff47e26817203393e2fafdd"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-chanukah-5683-03-s02-083",
@@ -37267,6 +37939,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 46:3",
         "candidate_sefaria_ref": "Nehemiah 13:15",
         "input_payload_sha256": "ae9e87370423332d5c6fa51f205834a589c2bda5e1a946cf7cc7ff29ad97cafa"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.97
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-iv-chanukah-5678-04-s05-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-iv-chanukah-5678-04-s05-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 46:5",
+        "candidate_sefaria_ref": "Amos 5:19",
+        "input_payload_sha256": "f3b3c9d284de4a313511e92e37bf414fc8199f07aae07035bc868e6d00c3a6f3"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,

@@ -259,14 +259,14 @@
       "editorial": {
         "punct_edits": [
           {
+            "raw_pos": 14,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
             "raw_pos": 24,
             "replace_len": 0,
             "text": ":"
-          },
-          {
-            "raw_pos": 25,
-            "replace_len": 0,
-            "text": "”"
           },
           {
             "raw_pos": 68,
@@ -279,7 +279,7 @@
             "text": "?"
           },
           {
-            "raw_pos": 89,
+            "raw_pos": 85,
             "replace_len": 0,
             "text": "”"
           },
@@ -876,6 +876,32 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 289,
+            "step_he": "טעם הסתתרות יעקב בבית עבר ללמוד דרך עבודת סור מרע"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 290,
+            "raw_end": 572,
+            "step_he": "פירוש דברי הגמרא בברכות ונזיקין כדרכי עשה טוב וסור מרע"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 573,
+            "raw_end": 760,
+            "step_he": "עליית לימוד דיני ממונות מכוח העדיפות של דרך סור מרע"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 761,
+            "raw_end": 1020,
+            "step_he": "התעלות יעקב ושלימותו בשם ישראל הכולל את שתי הבחינות"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 116,
@@ -888,7 +914,7 @@
             "text": "."
           },
           {
-            "raw_pos": 324,
+            "raw_pos": 306,
             "replace_len": 0,
             "text": "”"
           },
@@ -961,32 +987,6 @@
             "raw_pos": 1019,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 289,
-            "step_he": "טעם הסתתרות יעקב בבית עבר ללמוד דרך עבודת סור מרע"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 290,
-            "raw_end": 572,
-            "step_he": "פירוש דברי הגמרא בברכות ונזיקין כדרכי עשה טוב וסור מרע"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 573,
-            "raw_end": 760,
-            "step_he": "עליית לימוד דיני ממונות מכוח העדיפות של דרך סור מרע"
-          },
-          {
-            "sub_index": 4,
-            "raw_start": 761,
-            "raw_end": 1020,
-            "step_he": "התעלות יעקב ושלימותו בשם ישראל הכולל את שתי הבחינות"
           }
         ]
       },
@@ -1836,7 +1836,7 @@
             "text": "."
           },
           {
-            "raw_pos": 165,
+            "raw_pos": 153,
             "replace_len": 0,
             "text": "”"
           },
@@ -1948,6 +1948,26 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 186,
+            "step_he": "תמיהה על פירש״י מדוע לא מסר יעקב תורתו לשאר בניו"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 187,
+            "raw_end": 506,
+            "step_he": "הערה על תירוץ הרמב״ן שגם שאר השבטים היו גדולים וצדיקים"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 507,
+            "raw_end": 888,
+            "step_he": "חילוק בין התורה הקדומה ללימוד סור מרע שנמסר ליוסף לבדו"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 19,
@@ -1955,7 +1975,7 @@
             "text": ":"
           },
           {
-            "raw_pos": 23,
+            "raw_pos": 20,
             "replace_len": 0,
             "text": "”"
           },
@@ -2065,39 +2085,9 @@
             "text": "“"
           },
           {
-            "raw_pos": 796,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 814,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 887,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 186,
-            "step_he": "תמיהה על פירש״י מדוע לא מסר יעקב תורתו לשאר בניו"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 187,
-            "raw_end": 506,
-            "step_he": "הערה על תירוץ הרמב״ן שגם שאר השבטים היו גדולים וצדיקים"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 507,
-            "raw_end": 888,
-            "step_he": "חילוק בין התורה הקדומה ללימוד סור מרע שנמסר ליוסף לבדו"
           }
         ]
       },
@@ -2934,6 +2924,20 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 548,
+            "step_he": "שעבוד ועינוי מצרים אינם עונש עצמי אלא תשלומין בעד עשו"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 549,
+            "raw_end": 1204,
+            "step_he": "מיקוד המדרש בגזירות התשלומין בלבד שהצריכו ירידת יעקב והמאורעות"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 102,
@@ -2986,14 +2990,14 @@
             "text": "“"
           },
           {
-            "raw_pos": 380,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
             "raw_pos": 385,
             "replace_len": 0,
             "text": ":"
+          },
+          {
+            "raw_pos": 386,
+            "replace_len": 0,
+            "text": "”"
           },
           {
             "raw_pos": 473,
@@ -3049,20 +3053,6 @@
             "raw_pos": 1203,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 548,
-            "step_he": "שעבוד ועינוי מצרים אינם עונש עצמי אלא תשלומין בעד עשו"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 549,
-            "raw_end": 1204,
-            "step_he": "מיקוד המדרש בגזירות התשלומין בלבד שהצריכו ירידת יעקב והמאורעות"
           }
         ]
       },
@@ -7122,12 +7112,12 @@
       ]
     },
     {
-      "citation_id": "cit-vayeshev-5678-01-s19-01",
+      "citation_id": "cit-cue-vayeshev-5678-01-s19-314",
       "seg_index": 19,
       "source_anchor": {
-        "char_start": 96,
+        "char_start": 23,
         "char_end": 125,
-        "exact_text": "וגלגול סבתם עד שבאו לכלל ישוב"
+        "exact_text": "רש\"י הנצב פתח דברינו, שהרי ישיבת עשו ותולדותיו הכל הי' סיבה לכל המאורעות וגלגול סבתם עד שבאו לכלל ישוב"
       },
       "category": "rishonim",
       "citation_mode": "paraphrase",
@@ -7135,25 +7125,27 @@
       "display_ref_he": "רש\"י על בראשית ל״ז:ב׳:א׳",
       "sefaria_ref": "Rashi on Genesis 37:2:1",
       "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_37.2.1",
-      "canonical_excerpt_he": "...שֶׁל תּוֹלְדוֹת יַעֲקֹב, אֵלּוּ יִשּׁוּבֵיהֶם וְגִלְגּוּלֵיהֶם עַד שֶׁבָּאוּ לִכְלַל יִשּׁוּב, סִבָּה רִאשׁוֹנָה יוֹסֵף בֶּן י\"ז וְגוֹמֵר, עַל יְדֵי זֶה נִתְגַּלְגְּלוּ וְיָרְדוּ לְמִצְרַיִם, זֶהוּ אַחַר יִשּׁוּב פְּשׁוּטוֹ שֶׁל מִקְרָא לִהְיוֹת דָּבָר דָּבוּר עַל אָפְנָיו. וּמִ\"אַ דּוֹרֵשׁ תָּלָה הַכָּתוּב תּוֹלְדוֹת יַעֲקֹב בְּיוֹסֵף מִפְּנֵי כַמָּה דְבָרִים, אַחַת, שֶׁכָּל עַצְמוֹ שֶׁל יַעֲקֹב לֹא עָבַד אֵצֶל לָבָן אֶלָּא בְרָחֵל, וְשֶׁהָיָה זִיו אִיקוֹנִין שֶׁל יוֹסֵף דּוֹמֶה לוֹ, וְכָל מַה שֶּׁאֵרַע לְיַעֲקֹב אֵרַע לְיוֹסֵף: זֶה נִשְׂטַם וְזֶה...",
+      "canonical_excerpt_he": "...שֶׁל תּוֹלְדוֹת יַעֲקֹב, אֵלּוּ יִשּׁוּבֵיהֶם וְגִלְגּוּלֵיהֶם עַד שֶׁבָּאוּ לִכְלַל יִשּׁוּב, סִבָּה רִאשׁוֹנָה יוֹסֵף בֶּן י\"ז וְגוֹמֵר, עַל יְדֵי זֶה נִתְגַּלְגְּלוּ וְיָרְדוּ לְמִצְרַיִם, זֶהוּ אַחַר יִשּׁוּב פְּשׁוּטוֹ שֶׁל מִקְרָא לִהְיוֹת דָּבָר דָּבוּר עַל אָפְנָיו. וּמִ\"אַ דּוֹרֵשׁ תָּלָה הַכָּתוּב תּוֹלְדוֹת יַעֲקֹב בְּיוֹסֵף מִפְּנֵי כַמָּה דְבָרִים, אַחַת, שֶׁכָּל עַצְמוֹ שֶׁל יַעֲקֹב לֹא עָבַד אֵצֶל לָבָן אֶלָּא בְרָחֵל, וְשֶׁהָיָה זִיו אִיקוֹנִין שֶׁל יוֹסֵף דּוֹמֶה לוֹ, וְכָל מַה שֶּׁאֵרַע לְיַעֲקֹב אֵרַע לְיוֹסֵף: זֶה נִשְׂטַם וְזֶה נִשְׂטַם, זֶה אָחִיו...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5678-01-s19-01",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayeshev-5678-01-s19-314",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7832,
+          "composite_score": 0.5588,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6885,
-            "relevance": 0.7441,
-            "topic_alignment": 0.777,
+            "lexical_fidelity": 0.357,
+            "relevance": 0.4866,
+            "topic_alignment": 0.4382,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -7161,20 +7153,19 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "quote_spans": [
         [
           66,
           96
         ]
-      ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s19-02",

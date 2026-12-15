@@ -146,39 +146,24 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 20,
+            "raw_pos": 6,
             "replace_len": 0,
             "text": "”"
+          },
+          {
+            "raw_pos": 20,
+            "replace_len": 0,
+            "text": "’"
           },
           {
             "raw_pos": 51,
             "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 72,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 115,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 116,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 139,
-            "replace_len": 0,
-            "text": "“"
+            "text": "‘"
           },
           {
             "raw_pos": 167,
             "replace_len": 0,
-            "text": "”"
+            "text": "’"
           },
           {
             "raw_pos": 183,
@@ -192,6 +177,11 @@
           },
           {
             "raw_pos": 219,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 253,
             "replace_len": 0,
             "text": "“"
           },
@@ -259,6 +249,16 @@
             "raw_pos": 185,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 313,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 331,
+            "replace_len": 0,
+            "text": "“"
           }
         ]
       }
@@ -313,134 +313,15 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-vayigash-5680-03-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 31,
-        "char_end": 66,
-        "exact_text": "יחדיו, כי הנה המלכים זה יהודה ויוסף"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "בראשית רבה צ״ג:ב׳",
-      "sefaria_ref": "Bereshit Rabbah 93:2",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.2",
-      "canonical_excerpt_he": "כִּי הִנֵּה הַמְּלָכִים נוֹעֲדוּ עָבְרוּ יַחְדָּו (תהלים מח, ה), כִּי הִנֵּה הַמְּלָכִים, זֶה יְהוּדָה וְיוֹסֵף. עָבְרוּ יַחְדָּו, זֶה נִתְמַלֵּא עֶבְרָה עַל זֶה וְזֶה נִתְמַלֵּא עֶבְרָה עַל זֶה. (תהלים מח, ו): הֵמָּה רָאוּ כֵּן תָּמָהוּ, (בראשית מג, לג): וַיִּתְמְהוּ הָאֲנָשִׁים אִישׁ אֶל רֵעֵהוּ, (תהלים מח, ו): נִבְהֲלוּ נֶחְפָּזוּ, (בראשית מה, ג): וְלֹא י",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 1.0,
-        "audit_id": "aud-cit-vayigash-5680-03-01",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8383,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.9125,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
-        }
-      },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "extra_anchors": [
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
         {
-          "char_start": 72,
-          "char_end": 115,
-          "exact_text": "רעדה אחזתם שם אלו השבטים אמרו מלכים מדיינין",
-          "excerpt_he": "...יַחְדָּו, זֶה נִתְמַלֵּא עֶבְרָה עַל זֶה וְזֶה נִתְמַלֵּא עֶבְרָה עַל זֶה. (תהלים מח, ו): הֵמָּה רָאוּ כֵּן תָּמָהוּ, (בראשית מג, לג): וַיִּתְמְהוּ הָאֲנָשִׁים אִישׁ אֶל רֵעֵהוּ, (תהלים מח, ו): נִבְהֲלוּ נֶחְפָּזוּ, (בראשית מה, ג): וְלֹא יָכְלוּ אֶחָיו וגו', (תהלים שם, ז): רְעָדָה אֲחָזָתַם שָׁם, אֵלּוּ הַשְּׁבָטִים, אָמְרוּ מְלָכִים מִדַּיְינִים אֵלּוּ עִם אֵלּוּ אָנוּ מָה אִכְפַּת לָנוּ, יָאֵי לְמֶלֶךְ מִדַּיֵּן עִם מֶלֶךְ. וַיִּגַשׁ אֵלָיו יְהוּדָה (איוב מא, ח): אֶחָד בְּאֶחָד יִגַּשׁוּ, זֶה יְהוּדָה וְיוֹסֵף, (איוב מא, ח): וְרוּחַ לֹא יָבֹא בֵינֵיהֶם, אֵלּוּ הַשְּׁבָטִים, אָמְרוּ מְלָכִים מִדַּיְנִים אֵלּוּ עִם אֵלּוּ אָנוּ מָה אִכְפַּת...",
-          "quote_spans": [
-            [
-              277,
-              351
-            ]
-          ]
+          "citation_id": "cit-cue-vayigash-5680-03-s01-539",
+          "sefaria_ref": "Bereshit Rabbah 93:2",
+          "display_he": "בראשית רבה צ״ג:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
         }
-      ],
-      "quote_spans": [
-        [
-          41,
-          111
-        ]
-      ]
-    },
-    {
-      "citation_id": "cit-vayigash-5680-03-02",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 116,
-        "char_end": 139,
-        "exact_text": "אלו עם אלו אנו מה איכפת"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "בראשית רבה צ״ג:ה׳",
-      "sefaria_ref": "Bereshit Rabbah 93:5",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.5",
-      "canonical_excerpt_he": "...הִנֵּה יָמִים בָּאִים נְאֻם ה' וְנִגַּשׁ חוֹרֵשׁ וגו', חוֹרֵשׁ, זֶה יְהוּדָה. בַּקּוֹצֵר, זֶה יוֹסֵף, שֶׁנֶּאֱמַר (בראשית לז, ז): וְהִנֵּה אֲנַחְנוּ מְאַלְּמִים אֲלֻמִּים. (עמוס ט, יג): וְדֹרֵךְ עֲנָבִים, זֶה יְהוּדָה, (זכריה ט, יג): כִּי דָרַכְתִּי לִי יְהוּדָה קֶשֶׁת. (עמוס ט, יג): בְּמשֵׁךְ הַזָּרַע, זֶה יוֹסֵף, שֶׁמָּשַׁךְ זַרְעוֹ שֶׁל אָבִיו וְהוֹרִידוֹ לְמִצְרַיִם, כְּדִכְתִיב (הושע יא, ד): בְּחַבְלֵי אָדָם אֶמְשְׁכֵם. (יואל ד, יח): יִטְפוּ הֶהָרִים עָסִיס, אֵלּוּ הַשְּׁבָטִים, אָמְרוּ מְלָכִים מִדַּיְנִים אֵלּוּ עִם אֵלּוּ אָנוּ מָה אִכְפַּת...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-vayigash-5680-03-02",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "quote_spans": [
-        [
-          521,
-          557
-        ]
       ]
     },
     {
@@ -497,6 +378,13 @@
           "citation_id": "cit-vayigash-5680-03-03",
           "sefaria_ref": "Yalkut Shimoni on Torah 150:2",
           "display_he": "ילקוט שמעוני על התורה ק״נ:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-cue-vayigash-5680-03-s01-539",
+          "sefaria_ref": "Bereshit Rabbah 93:2",
+          "display_he": "בראשית רבה צ״ג:ב׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -562,6 +450,13 @@
           "citation_id": "cit-vayigash-5680-03-03",
           "sefaria_ref": "Yalkut Shimoni on Torah 150:2",
           "display_he": "ילקוט שמעוני על התורה ק״נ:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-cue-vayigash-5680-03-s01-539",
+          "sefaria_ref": "Bereshit Rabbah 93:2",
+          "display_he": "בראשית רבה צ״ג:ב׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -645,7 +540,155 @@
           148,
           247
         ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5680-03-s01-539",
+          "sefaria_ref": "Bereshit Rabbah 93:2",
+          "display_he": "בראשית רבה צ״ג:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5680-03-s01-539",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 258,
+        "exact_text": "במדרש כי הנה המלכים נועדו עברו יחדיו, כי הנה המלכים זה יהודה ויוסף וכו' רעדה אחזתם שם אלו השבטים אמרו מלכים מדיינין אלו עם אלו אנו מה איכפת לנו יאי למלך מדיין עם מלך, ויגש אליו יהודה אחד באחד יגשו זה יהודה ויוסף ורוח לא יבוא ביניהם אלו השבטים אמרו מלכים וכו'"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית רבה צ״ג:ב׳",
+      "sefaria_ref": "Bereshit Rabbah 93:2",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.2",
+      "canonical_excerpt_he": "...ה), כִּי הִנֵּה הַמְּלָכִים, זֶה יְהוּדָה וְיוֹסֵף. עָבְרוּ יַחְדָּו, זֶה נִתְמַלֵּא עֶבְרָה עַל זֶה וְזֶה נִתְמַלֵּא עֶבְרָה עַל זֶה. (תהלים מח, ו): הֵמָּה רָאוּ כֵּן תָּמָהוּ, (בראשית מג, לג): וַיִּתְמְהוּ הָאֲנָשִׁים אִישׁ אֶל רֵעֵהוּ, (תהלים מח, ו): נִבְהֲלוּ נֶחְפָּזוּ, (בראשית מה, ג): וְלֹא יָכְלוּ אֶחָיו וגו', (תהלים שם, ז): רְעָדָה אֲחָזָתַם שָׁם, אֵלּוּ הַשְּׁבָטִים, אָמְרוּ מְלָכִים מִדַּיְינִים אֵלּוּ עִם אֵלּוּ אָנוּ מָה אִכְפַּת לָנוּ, יָאֵי לְמֶלֶךְ מִדַּיֵּן עִם מֶלֶךְ. וַיִּגַשׁ אֵלָיו יְהוּדָה (איוב מא, ח): אֶחָד בְּאֶחָד יִגַּשׁוּ, זֶה...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5680-03-s01-539",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8936,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8417,
+            "relevance": 0.9372,
+            "topic_alignment": 0.9125,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayigash-5680-03-s01-01",
+          "sefaria_ref": "Psalms 48:5",
+          "display_he": "תהלים מ״ח:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-vayigash-5680-03-s01-02",
+          "sefaria_ref": "Genesis 44:18",
+          "display_he": "בראשית מ״ד:י״ח",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-vayigash-5680-03-s01-03",
+          "sefaria_ref": "Job 41:8",
+          "display_he": "איוב מ״א:ח׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-vayigash-5680-03-03",
+          "sefaria_ref": "Yalkut Shimoni on Torah 150:2",
+          "display_he": "ילקוט שמעוני על התורה ק״נ:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          12,
+          53
+        ],
+        [
+          337,
+          562
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5680-03-s01-540",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 265,
+        "char_end": 366,
+        "exact_text": "דהמדרש דקדק הלא זה הי' רמז על התאחדות כל ישראל לעתיד הי' צריך להיות בהתעוררות כל השבטים ולא יהודה לבד"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "מדרש רבה",
+      "sefaria_ref": "External:מדרש רבה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayigash-5680-03-s01-540",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayigash-5680-03-s01-540",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     },
     {
       "citation_id": "cit-mem-vayigash-5680-03-s01-01",
@@ -695,7 +738,81 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5680-03-s01-541",
+          "sefaria_ref": "Zohar, Pekudei 40:23",
+          "display_he": "זוהר הקדוש, פקודי מ׳:כ״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5680-03-s01-541",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 522,
+        "char_end": 608,
+        "exact_text": "בזוה\"ק בפסוק נפלה ולא תוסף קום בתולת ישראל היינו שלא תקום מעצמה אלא קב\"ה הוא דיוקים לה"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "זוהר הקדוש, פקודי מ׳:כ״ג",
+      "sefaria_ref": "Zohar, Pekudei 40:23",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Pekudei_40.23",
+      "canonical_excerpt_he": "כְּתִיב, (עמוס ה׳:ב׳) נָפְלָה לֹא תוֹסִיף קוּם בְּתוּלַת יִשְׂרָאֵל, מַאי לא תּוֹסִיף קוּם. (משמע דחד זמנא אחרא קמת) אֶלָּא בְּזִמְנָא אַחֲרָא קָמַת. הִיא קָמַת מִגַּרְמָהּ, וְלָא אוֹקִים לָהּ קוּדְשָׁא בְּרִיךְ הוּא. דְּהָא בְּגָלוּתָא דְּמִצְרַיִם, קוּדְשָׁא בְּרִיךְ הוּא אוֹקִים לָהּ, וְעֲבַד כַּמָה נִסִּין, בְּגִין לְאַקָּמָא לָהּ, וּבְגָלוּתָא דְּבָבֶל הוּא לָא אוֹקִים לָהּ, בְּגִין דְּלָא עֲבַד לוֹן נִסִּים, דְּגָרִים חוֹבָה, אֶלָּא הִיא קָמַת. וּסְלִיקוּ בְּנֵי גּוֹלָה, כְּאִינּוּן דְּלָא הֲוָה לוֹן פָּרוֹקָא, וְלָא הֲוָה תִּיאוּבְתָּא דְקוּדְשָׁא בְּרִיךְ הוּא...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5680-03-s01-541",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7148,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.555,
+            "relevance": 0.8032,
+            "topic_alignment": 0.6729,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-mem-vayigash-5680-03-s01-01",
+          "sefaria_ref": "Amos 5:2",
+          "display_he": "עמוס ה׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          22,
+          67
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-vayigash-5680-03-04",
@@ -805,6 +922,183 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Agra DeKala, Brooklyn, N.Y., 1993",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001250814/NLI"
+    },
+    {
+      "citation_id": "cit-iv-vayigash-5680-03-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 313,
+        "char_end": 331,
+        "exact_text": "עמוקים עצה בלב איש"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "משלי כ׳:ה׳",
+      "sefaria_ref": "Proverbs 20:5",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_20.5",
+      "canonical_excerpt_he": "מַ֣יִם עֲ֭מֻקִּים עֵצָ֣ה בְלֶב־אִ֑ישׁ וְאִ֖ישׁ תְּבוּנָ֣ה יִדְלֶֽנָּה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-iv-vayigash-5680-03-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7871,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.53,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5680-03-s02-542",
+          "sefaria_ref": "Bereshit Rabbah 93:4",
+          "display_he": "בראשית רבה צ״ג:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5680-03-s02-542",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 297,
+        "char_end": 366,
+        "exact_text": "כבמדרש לקמן מים עמוקים עצה בלב איש זה יוסף ואיש תבונות ידלנה זה יהודה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה צ״ג:ד׳",
+      "sefaria_ref": "Bereshit Rabbah 93:4",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.4",
+      "canonical_excerpt_he": "דָּבָר אַחֵר, וַיִּגַּשׁ אֵלָיו יְהוּדָה וגו', כְּתִיב (משלי כ, ה): מַיִם עֲמֻקִּים עֵצָה בְלֶב אִישׁ וגו', לִבְאֵר עֲמֻקָּה מְלֵאָה צוֹנֵן וְהָיוּ מֵימֶיהָ צוֹנְנִין וְיָפִין וְלֹא הָיְתָה בְּרִיָּה יְכוֹלָה לִשְׁתּוֹת הֵימֶנָּה, בָּא אֶחָד וְקָשַׁר חֶבֶל בְּחֶבֶל וְנִימָה בְּנִימָה מְשִׁיחָה בִּמְשִׁיחָה וְדָלָה הֵימֶנָּה וְשָׁתָה, הִתְחִילוּ הַכֹּל דּוֹלִין הֵימֶנָּה וְשׁוֹתִין, כָּךְ לֹא זָז יְהוּדָה מֵשִׁיב לְיוֹסֵף דָּבָר עַל דָּבָר עַד שֶׁעָמַד עַל לִבּוֹ.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5680-03-s02-542",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5632,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.6251,
+            "relevance": 0.758,
+            "topic_alignment": 0.7276,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.25,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayigash-5680-03-s02-01",
+          "sefaria_ref": "Proverbs 20:5",
+          "display_he": "משלי כ׳:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          68,
+          101
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5680-03-s02-543",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 368,
+        "char_end": 382,
+        "exact_text": "ובזוה\"ק להיפוך"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש",
+      "sefaria_ref": "External:זוהר הקדוש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayigash-5680-03-s02-543",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayigash-5680-03-s02-543",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     }
   ],
   "parallels": [

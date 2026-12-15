@@ -211,7 +211,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 172,
+            "raw_pos": 255,
             "replace_len": 0,
             "text": "“"
           },
@@ -480,6 +480,15 @@
           0,
           73
         ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-chanukah-5672-01-s02-004",
+          "sefaria_ref": "Midrash Tanchuma Buber, Yitro 11:1",
+          "display_he": "מדרש תנחומא (בובר), יתרו י״א:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
     },
     {
@@ -595,6 +604,76 @@
           301
         ]
       ]
+    },
+    {
+      "citation_id": "cit-cue-chanukah-5672-01-s02-004",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 128,
+        "char_end": 255,
+        "exact_text": "במדרש בחודש השלישי לצאת בני ישראל מארץ מצרים א\"ר הושעי' שנה לי ר' חיי' הגדול גיורת שפחה משוחררת לא ינשאו ולא יתארסו עד ג' חדשים"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מדרש תנחומא (בובר), יתרו י״א:א׳",
+      "sefaria_ref": "Midrash Tanchuma Buber, Yitro 11:1",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber%2C_Yitro_11.1",
+      "canonical_excerpt_he": "...ובא לראות בשמחת התורה עם בניי, לכך וישלח משה את חתנו, ואחר כך בחדש השלישי, למה כך, דרש משה קל וחומר, ומה אם מצוה אחת כשבא הקב\"ה ליתן מצות פסח אמרה תורה כל בן נכר לא יאכל בו (שמות יב מג), שש מאות ושלש עשרה מצות שרוצה ליתן לישראל, יהא יתרו כאן ויראה אותם, לפיכך וישלח משה ואחר כך בחדש השלישי, למה בחדש השלישי, ולא בחדש השני, ולא בחדש השביעי, ולא בחדש אחר, אמרו רבותינו אמר ר' אושעיא שנה לי ר' חייא הגדול גיורת שבויה ומשוחררת לא ינשאו ולא יארסו עד שלשה חדשים, כך ישראל נקראו גרים, שנאמר כי גרים הייתם בארץ מצרים (ויקרא יט לד), שבוים שנאמר והיו שובים לשוביהם (ישעיה יד ב), משוחררים...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "במאמר כתוב שפחה ובמדרש תנחומא שלפנינו כתוב שבויה"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-chanukah-5672-01-s02-004",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6554,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.4821,
+            "relevance": 0.6284,
+            "topic_alignment": 0.6399,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5672-01-s02-04",
+          "sefaria_ref": "Exodus 19:1",
+          "display_he": "שמות י״ט:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          65,
+          76
+        ],
+        [
+          384,
+          458
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Tanchuma -- Torat Emet",
+      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html"
     }
   ],
   "parallels": [

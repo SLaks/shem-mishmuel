@@ -206,7 +206,32 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 103,
+            "step_he": "דרשת המדרש על שלושת המלאכים שפגש יוסף בדרכו לשכם"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 104,
+            "raw_end": 865,
+            "step_he": "מידת היסוד הכלולה ביוסף והשמירה העליונה שניתנה לו לניסיונו"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 866,
+            "raw_end": 1617,
+            "step_he": "הקבלה בין שלושת המלאכים לשלושת הקווים המתאחדים במידת היסוד"
+          }
+        ],
         "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
           {
             "raw_pos": 8,
             "replace_len": 0,
@@ -215,7 +240,12 @@
           {
             "raw_pos": 9,
             "replace_len": 0,
-            "text": "”"
+            "text": "’"
+          },
+          {
+            "raw_pos": 35,
+            "replace_len": 0,
+            "text": "‘"
           },
           {
             "raw_pos": 102,
@@ -238,7 +268,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 211,
+            "raw_pos": 203,
             "replace_len": 0,
             "text": "”"
           },
@@ -336,26 +366,6 @@
             "raw_pos": 1616,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 103,
-            "step_he": "דרשת המדרש על שלושת המלאכים שפגש יוסף בדרכו לשכם"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 104,
-            "raw_end": 865,
-            "step_he": "מידת היסוד הכלולה ביוסף והשמירה העליונה שניתנה לו לניסיונו"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 866,
-            "raw_end": 1617,
-            "step_he": "הקבלה בין שלושת המלאכים לשלושת הקווים המתאחדים במידת היסוד"
           }
         ]
       },

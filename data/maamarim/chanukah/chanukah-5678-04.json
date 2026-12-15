@@ -678,6 +678,26 @@
             "text": "."
           },
           {
+            "raw_pos": 159,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 164,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 233,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 309,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 309,
             "replace_len": 1,
             "text": "."
@@ -1782,6 +1802,135 @@
           23
         ]
       ]
+    },
+    {
+      "citation_id": "cit-iv-chanukah-5678-04-s05-01",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 164,
+        "char_end": 233,
+        "exact_text": "ינוס איש מפני ארי ופגעו הדוב ובא הבית וסמך ידו על הקיר ונשכו נחש, ארי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "עמוס ה׳:י״ט",
+      "sefaria_ref": "Amos 5:19",
+      "sefaria_url": "https://www.sefaria.org/Amos_5.19",
+      "canonical_excerpt_he": "כַּאֲשֶׁ֨ר יָנ֥וּס אִישׁ֙ מִפְּנֵ֣י הָאֲרִ֔י וּפְגָע֖וֹ הַדֹּ֑ב וּבָ֣א הַבַּ֔יִת וְסָמַ֤ךְ יָדוֹ֙ עַל־הַקִּ֔יר וּנְשָׁכ֖וֹ הַנָּחָֽשׁ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-iv-chanukah-5678-04-s05-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7705,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.8833,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.53,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-chanukah-5678-04-s05-029",
+          "sefaria_ref": "Esther Rabbah, Petichta 5",
+          "display_he": "אסתר רבה, פתיחתא ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-chanukah-5678-04-s05-029",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 151,
+        "char_end": 309,
+        "exact_text": "וכבמדרש כאשר ינוס איש מפני ארי ופגעו הדוב ובא הבית וסמך ידו על הקיר ונשכו נחש, ארי זה נבוכדנצר הדוב אחשורוש ובא הבית וסמך ידו על הקיר זה יון שאז הי' הבית קיים"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "אסתר רבה, פתיחתא ה׳",
+      "sefaria_ref": "Esther Rabbah, Petichta 5",
+      "sefaria_url": "https://www.sefaria.org/Esther_Rabbah%2C_Petichta_5",
+      "canonical_excerpt_he": "...וְאֶל אֱלֹהַי אֲשַׁוֵּעַ בְּמָדַי, יִשְׁמַע מֵהֵיכָלוֹ קוֹלִי בְּיָוָן. דְּאָמַר רַבִּי הוּנָא לְגַרְמֵיהּ, יוֹנָתִי בְּמַלְכוּת יָוָן, שֶׁכָּל יְמֵי יָוָן הָיָה הַהֵיכָל קַיָּם וְהָיוּ יִשְׂרָאֵל מַקְרִיבִין תּוֹרִים וּבְנֵי יוֹנָה עַל גַּבֵּי הַמִּזְבֵּחַ. הֱוֵי: יִשְׁמַע מֵהֵיכָלוֹ קוֹלִי וְשַׁוְעָתִי לְפָנָיו תָּבוֹא בְאָזְנָיו בְּמַלְכוּת אֱדוֹם. דָּבָר אַחֵר, כַּאֲשֶׁר יָנוּס אִישׁ מִפְּנֵי הָאֲרִי זֶה נְבוּכַדְנֶצַּר, וּפְגָעוֹ הַדֹּב זֶה בֵּלְשַׁצַר, וּבָא הַבַּיִת וְסָמַךְ יָדוֹ עַל הַקִּיר וּנְשָׁכוֹ הַנָּחָשׁ זֶה הָמָן, שֶׁהָיָה נוֹשֵׁף עַמָּא כְּנָחָשׁ, הֲדָא...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בנוסח אסתר רבה הדוב הוא בלשצר והנחש המן ולא אחשורוש ויון"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-chanukah-5678-04-s05-029",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6677,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6718,
+            "relevance": 0.9688,
+            "topic_alignment": 0.8257,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.4,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-chanukah-5678-04-s05-01",
+          "sefaria_ref": "Amos 5:19",
+          "display_he": "עמוס ה׳:י״ט",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          371,
+          528
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01642.html"
     },
     {
       "citation_id": "cit-chanukah-5678-04-s05-03",

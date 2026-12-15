@@ -480,6 +480,16 @@
             "raw_pos": 71,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 254,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 271,
+            "replace_len": 0,
+            "text": "“"
           }
         ]
       }
@@ -867,6 +877,16 @@
           },
           {
             "raw_pos": 150,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 159,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 198,
             "replace_len": 0,
             "text": "“"
           },
@@ -2339,6 +2359,439 @@
           135
         ]
       ]
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5681-01-s04-545",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 140,
+        "char_end": 177,
+        "exact_text": "וברש\"י כאן מצא בע\"ח לגבות את שטר חובו"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על בראשית מ״ד:ט״ז:א׳",
+      "sefaria_ref": "Rashi on Genesis 44:16:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_44.16.1",
+      "canonical_excerpt_he": "האלהים מצא. יוֹדְעִים אָנוּ שֶׁלֹּא סָרַחְנוּ, אֲבָל מֵאֵת הַמָּקוֹם נִהְיְתָה לְהָבִיא לָנוּ זֹאת, מָצָא בַּעַל חוֹב מָקוֹם לִגְבּוֹת שְׁטַר חוֹבוֹ:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5681-01-s04-545",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7341,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5691,
+            "relevance": 0.9,
+            "topic_alignment": 0.6839,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "quote_spans": [
+        [
+          100,
+          148
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5681-01-s05-549",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 247,
+        "char_end": 271,
+        "exact_text": "וברש\"י שהרי אמו בדרך מתה"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רש\"י על בראשית מ״ד:כ״ב:א׳",
+      "sefaria_ref": "Rashi on Genesis 44:22:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_44.22.1",
+      "canonical_excerpt_he": "ועזב את אביו ומת. אִם יַעֲזֹב אֶת אָבִיו, דּוֹאֲגִים אָנוּ שֶׁמָּא יָמוּת בַּדֶּרֶךְ, שֶׁהֲרֵי אִמּוֹ בַּדֶּרֶךְ מֵתָה:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5681-01-s05-549",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8337,
+          "weakest_dimension": "relevance",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.906,
+            "relevance": 0.7238,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          86,
+          118
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5681-01-s10-551",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 152,
+        "char_end": 198,
+        "exact_text": "ובמדרש כי הנה המלכים נועדו וגו' זה יהודה ויוסף"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ילקוט שמעוני על התורה ק״נ:ב׳",
+      "sefaria_ref": "Yalkut Shimoni on Torah 150:2",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_150.2",
+      "canonical_excerpt_he": "...דֵּין. דָבָר אַחֵר, (שם) \"בְּנִי אִם עָרַבְתָּ לְרֵעֶךָ\", זֶה יְהוּדָה, שֶׁנֶּאֱמַר \"אָנֹכִי אֶעֶרְבֶנּוּ\". \"נוֹקַשְׁתָּ בְאִמְרֵי פִיךָ\" \"אִם לֹא הֲבִאֹתִיו אֵלֶיךָ וְהִצַּגְתִּיו לְפָנֶיךָ וְחָטָאתִי לְךָ כָּל הַיָּמִים\". (משלי שם) \"עֲשֵׂה זֹאת אֵפוֹא בְּנִי וְהִנָּצֵל [לֵךְ] הִתְרַפֵּס\", בַּעֲפַר רַגְלָיו\" (שם) \"וּרְהַב רֵעֶךָ\", וְהַמְלִיכֵהוּ עָלֶיךָ וַיִּגַּשׁ אֵלָיו יְהוּדָה. כִּי הִנֵּה הַמְּלָכִים נוֹעֲדוּ, זֶה יְהוּדָה וְיוֹסֵף שֶׁנִּתְוַעֲדוּ יַחְדָּו. (שם) \"עָבְרוּ יַחְדָּו\", זֶה נִתְמַלֵּא עֶבְרָה עַל זֶה וְזֶה נִתְמַלֵּא עֶבְרָה עַל זֶה. \"הֵמָּה רָאוּ כֵּן...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5681-01-s10-551",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8462,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7275,
+            "relevance": 1.0,
+            "topic_alignment": 0.9289,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          393,
+          443
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Torat Emet",
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html"
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5681-01-s02-544",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 124,
+        "char_end": 182,
+        "exact_text": "ובמת\"כ וזהו מבלי טרף שהבטיחו שלא יבוא לכלל טרף מארי' וגנבא"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "מתנות כהונה",
+      "sefaria_ref": "External:מתנות כהונה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayigash-5681-01-s02-544",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayigash-5681-01-s02-544",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5681-01-s04-546",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 394,
+        "char_end": 547,
+        "exact_text": "במדרש ובפסיקתא פרשת החודש אמרו ישראל כך אמרת לנו להשתעבד בשבעים אומות אמר להם הקב\"ה אחד מכם גולה לגליא ואחד לאספמיא ומעלה אני עליכם כאלו שעבדו בכל אומתכם"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "מדרש רבה",
+      "sefaria_ref": "External:מדרש רבה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayigash-5681-01-s04-546",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayigash-5681-01-s04-546",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-cue-vayigash-5681-01-s04-547",
+          "sefaria_ref": "External:פסיקתא דרב כהנא",
+          "display_he": "פסיקתא דרב כהנא",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-cue-vayigash-5681-01-s04-547"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5681-01-s04-547",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 400,
+        "char_end": 547,
+        "exact_text": "ובפסיקתא פרשת החודש אמרו ישראל כך אמרת לנו להשתעבד בשבעים אומות אמר להם הקב\"ה אחד מכם גולה לגליא ואחד לאספמיא ומעלה אני עליכם כאלו שעבדו בכל אומתכם"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "פסיקתא דרב כהנא",
+      "sefaria_ref": "External:פסיקתא דרב כהנא",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayigash-5681-01-s04-547",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayigash-5681-01-s04-547",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5681-01-s04-546",
+          "sefaria_ref": "External:מדרש רבה",
+          "display_he": "מדרש רבה",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-cue-vayigash-5681-01-s04-546"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5681-01-s04-548",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 874,
+        "char_end": 952,
+        "exact_text": "כבזוה\"ק, חשבו שהא דנתפס בנימין הוא לצאת ידי גלות של ברית בין הבתרים בשביל כולם"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש",
+      "sefaria_ref": "External:זוהר הקדוש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayigash-5681-01-s04-548",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayigash-5681-01-s04-548",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5681-01-s06-550",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 101,
+        "char_end": 139,
+        "exact_text": "מהר\"ל שבשביל סיבה קלה תצא הגזירה לפועל"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "מהר\"ל",
+      "sefaria_ref": "External:מהר\"ל",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayigash-5681-01-s06-550",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayigash-5681-01-s06-550",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     }
   ],
   "parallels": [

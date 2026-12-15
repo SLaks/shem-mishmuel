@@ -96,7 +96,21 @@
           "phrase_he": "מלאכה לא קבילו עלייהו",
           "gloss_he": "ביטוי תלמודי שאין איסור עשיית מלאכה נוהג בימי הפורים"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 201,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 219,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [

@@ -89,19 +89,19 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 9,
+            "raw_pos": 6,
             "replace_len": 0,
             "text": "”"
+          },
+          {
+            "raw_pos": 9,
+            "replace_len": 0,
+            "text": "’"
           },
           {
             "raw_pos": 23,
             "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 36,
-            "replace_len": 0,
-            "text": "”"
+            "text": "‘"
           },
           {
             "raw_pos": 61,
@@ -214,46 +214,6 @@
           },
           {
             "raw_pos": 15,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 65,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 89,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 113,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 136,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 141,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 167,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 391,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 418,
             "replace_len": 0,
             "text": "“"
           }
@@ -912,16 +872,6 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 56,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 81,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 318,
             "replace_len": 0,
             "text": "”"
@@ -999,15 +949,24 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5673-04-s01-099",
+          "sefaria_ref": "Bereshit Rabbah 91:1",
+          "display_he": "בראשית רבה צ״א:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
-      "citation_id": "cit-miketz-5673-04-03",
+      "citation_id": "cit-cue-miketz-5673-04-s01-099",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 30,
+        "char_start": 0,
         "char_end": 61,
-        "exact_text": "הקב\"ה עצתן של שבטים עוד לא נבנה"
+        "exact_text": "במדרש הן יהרוס ולא יבנה משהרס הקב\"ה עצתן של שבטים עוד לא נבנה"
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
@@ -1015,48 +974,50 @@
       "display_ref_he": "בראשית רבה צ״א:א׳",
       "sefaria_ref": "Bereshit Rabbah 91:1",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
-      "canonical_excerpt_he": "וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם (בראשית מב, א), (תהלים קמו, ה): אַשְׁרֵי שֶׁאֵל יַעֲקֹב בְּעֶזְרוֹ שִׂבְרוֹ עַל ה' אֱלֹהָיו. וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם, (איוב יב, יד): הֵן יַהֲרוֹס וְלֹא יִבָּנֶה, הָרַס הַקָּדוֹשׁ בָּרוּךְ הוּא עֲצָתָן שֶׁל שְׁבָטִים עוֹד לֹא נִבְנָה, (איוב יב,יד): יִ",
+      "canonical_excerpt_he": "...וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם, (איוב יב, יד): הֵן יַהֲרוֹס וְלֹא יִבָּנֶה, הָרַס הַקָּדוֹשׁ בָּרוּךְ הוּא עֲצָתָן שֶׁל שְׁבָטִים עוֹד לֹא נִבְנָה, (איוב יב,יד): יִסְגֹּר עַל אִישׁ וְלֹא יִפָּתֵחַ, אֵלּוּ עֲשֶׂרֶת הַשְּׁבָטִים שֶׁהָיוּ נִכְנָסִין וְיוֹצְאִין לְמִצְרַיִם וְלֹא הָיוּ יוֹדְעִים שֶׁיּוֹסֵף קַיָּם, וּלְיַעֲקֹב נִתְגַּלֶּה שֶׁיּוֹסֵף קַיָּם, שֶׁנֶּאֱמַר: וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם, כִּי יֶשׁ שֶׁבֶר, זֶה הָרָעָב. כִּי יֵשׁ סֵבֶר, זֶה הַשָּׂבָע. כִּי יֶשׁ שֶׁבֶר, (בראשית לט, א): וְיוֹסֵף הוּרַד מִצְרָיְמָה, כִּי יֵשׁ סֵבֶר,...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "עֲצָתָן שֶׁל שְׁבָטִים עוֹד",
-        "diyuk_span": [
-          263,
-          290
-        ]
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5673-04-03",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5673-04-s01-099",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8366,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.9273,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
+            "lexical_fidelity": 0.9125,
             "relevance": 1.0,
             "topic_alignment": 0.8929,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-miketz-5673-04-s01-01",
+          "sefaria_ref": "Job 12:14",
+          "display_he": "איוב י״ב:י״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
       "quote_spans": [
         [
-          238,
-          302
+          66,
+          165
         ]
       ],
       "source_license": "CC-BY-NC",
@@ -1179,9 +1140,9 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ein_Yaakov,_Sotah_7.21",
-      "chain_children": [
+      "cited_via": [
         {
-          "citation_id": "cit-mem-miketz-5673-04-s02-01",
+          "citation_id": "cit-cue-miketz-5673-04-s02-100",
           "sefaria_ref": "Sotah 36b:10",
           "display_he": "סוטה ל״ו ע״ב",
           "source_text_available": true,
@@ -1190,71 +1151,15 @@
       ]
     },
     {
-      "citation_id": "cit-miketz-5673-04-07",
+      "citation_id": "cit-cue-miketz-5673-04-s02-100",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 65,
-        "char_end": 89,
-        "exact_text": "לו אות אחת משמו של הקב\"ה"
+        "char_start": 16,
+        "char_end": 167,
+        "exact_text": "בש\"ס סוטה (יוד:) יוסף שקידש ש\"ש בסתר זכה והוסיפו לו אות אחת משמו של הקב\"ה דכתיב עדות ביהוסף שמו, יהודה שקידש ש\"ש בפרהסיא זכה ונקרא כולו על שמו של הקב\"ה"
       },
       "category": "bavli",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "סוטה ל״ו ע״ב",
-      "sefaria_ref": "Sotah 36b 20",
-      "sefaria_url": "https://www.sefaria.org/Sotah_36b_20",
-      "canonical_excerpt_he": "אָמְרוּ לוֹ: אִם כֵּן, יְהֵא יוֹדֵעַ בְּשִׁבְעִים לָשׁוֹן! בָּא גַּבְרִיאֵל וְלִימְּדוֹ שִׁבְעִים לָשׁוֹן. לָא הֲוָה קָגָמַר. הוֹסִיף לוֹ אוֹת אַחַת מִשְּׁמוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא וְלָמַד, שֶׁנֶּאֱמַר: ״עֵדוּת בִּיהוֹסֵף שָׂמוֹ בְּצֵאתוֹ עַל אֶרֶץ מִצְרָיִם שְׂפַת לֹא יָדַעְתִּי אֶשְׁמָע״. וּלְמָחָר, כֹּל לִיש",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5673-04-07",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "quote_spans": [
-        [
-          134,
-          188
-        ]
-      ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
-    },
-    {
-      "citation_id": "cit-mem-miketz-5673-04-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 113,
-        "char_end": 136,
-        "exact_text": "יהודה שקידש ש\"ש בפרהסיא"
-      },
-      "category": "bavli",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "סוטה ל״ו ע״ב",
       "sefaria_ref": "Sotah 36b:10",
@@ -1267,19 +1172,19 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-miketz-5673-04-s02-01",
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5673-04-s02-100",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.8087,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.7013,
+            "relevance": 0.9,
+            "topic_alignment": 0.787,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1290,22 +1195,26 @@
           "recommended_action": "none"
         }
       },
+      "chain_children": [
+        {
+          "citation_id": "cit-miketz-5673-04-06",
+          "sefaria_ref": "Ein Yaakov, Sotah 7:21",
+          "display_he": "עין יעקב, סוטה ל״ו ב ז׳:כ״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          64,
+          289
+        ]
+      ],
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "extra_anchors": [
-        {
-          "char_start": 141,
-          "char_end": 167,
-          "exact_text": "ונקרא כולו על שמו של הקב\"ה",
-          "quote_spans": [
-            [
-              232,
-              289
-            ]
-          ]
-        },
         {
           "char_start": 391,
           "char_end": 418,
@@ -1317,21 +1226,6 @@
             ]
           ]
         }
-      ],
-      "cited_via": [
-        {
-          "citation_id": "cit-miketz-5673-04-06",
-          "sefaria_ref": "Ein Yaakov, Sotah 7:21",
-          "display_he": "עין יעקב, סוטה ל״ו ב ז׳:כ״א",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          179,
-          229
-        ]
       ]
     },
     {
@@ -2367,6 +2261,59 @@
       "source_version_url": "https://www.sefaria.org/Likutei_Halakhot,_Choshen_Mishpat,_Laws_of_Monetary_Damages_3.2.1"
     },
     {
+      "citation_id": "cit-cue-miketz-5673-04-s06-101",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 884,
+        "char_end": 902,
+        "exact_text": "שאיתא בזוה\"ק (קפ\"ד"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "יהל אור על ספר הזהר ב׳:תק״ט:ו׳",
+      "sefaria_ref": "Yahel Ohr on Zohar 2:509:6",
+      "sefaria_url": "https://www.sefaria.org/Yahel_Ohr_on_Zohar_2.509.6",
+      "canonical_excerpt_he": "...בימי רעה בחורבן בהמ\"ק שאז שלט האדם באדם לרע כו' וכמו שיש עת בשנה דשלטא קדושה ועת להיפך כן יש בעולם כמ\"ש בזוהר על הפסוק ואל יבא בכל עת אל הקדש בפרשת אחרי מות דף נ\"ח (ח\"ג נח, א) עי\"ש. ואמר בפרשת וישב דף ק\"פ ע\"ב (ח\"א קפ, ב) וקפ\"א ע\"א \"אשכחנא בספרי קדמאי כו' אית זמנין דסיהרא איהי בפגימו ושריא בדינא ושמשא לא אשתכח גבה ובכל זמנא ובכל שעתא אית לה לאפקא נשמתין בב\"נ כמה דלקטא בקדמיתא ואפיקת לון השתא בזמנא דאיהי קיימא בדינא האי מאן דנקיט לה בההוא זמנא ליהוי תדיר בגריעותא כו' ת\"ח בההוא שעתא כו' וכד סיהרא אתפגים בההוא סטרא דחויא בישא כדין כל אינון נשמתין דנפקין...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Yahel_Ohr_on_Zohar_2.509.6",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.86,
+        "audit_id": "aud-cit-cue-miketz-5673-04-s06-101",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5247,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.5529,
+            "relevance": 0.6541,
+            "topic_alignment": 0.6713,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.25,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.72
+          },
+          "action_flags": [
+            "SUPERCOMMENTARY_OVER_BASE"
+          ],
+          "recommended_action": "prefer_base_work"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yahel_Ohr_on_Zohar_2.509.6"
+    },
+    {
       "citation_id": "cit-miketz-5673-04-32",
       "seg_index": 6,
       "source_anchor": {
@@ -2486,20 +2433,20 @@
       ]
     },
     {
-      "citation_id": "cit-miketz-5673-04-37",
+      "citation_id": "cit-cue-miketz-5673-04-s08-103",
       "seg_index": 8,
       "source_anchor": {
-        "char_start": 56,
+        "char_start": 22,
         "char_end": 81,
-        "exact_text": "עצתן של שבטים עוד לא נבנה"
+        "exact_text": "המדרש הנצב פתח דברינו משהרס הקב\"ה עצתן של שבטים עוד לא נבנה"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "בראשית רבה צ״א:א׳",
       "sefaria_ref": "Bereshit Rabbah 91:1",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
-      "canonical_excerpt_he": "וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם (בראשית מב, א), (תהלים קמו, ה): אַשְׁרֵי שֶׁאֵל יַעֲקֹב בְּעֶזְרוֹ שִׂבְרוֹ עַל ה' אֱלֹהָיו. וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם, (איוב יב, יד): הֵן יַהֲרוֹס וְלֹא יִבָּנֶה, הָרַס הַקָּדוֹשׁ בָּרוּךְ הוּא עֲצָתָן שֶׁל שְׁבָטִים עוֹד לֹא נִבְנָה, (איוב יב,יד): יִ",
+      "canonical_excerpt_he": "...בְּמִצְרָיִם, (איוב יב, יד): הֵן יַהֲרוֹס וְלֹא יִבָּנֶה, הָרַס הַקָּדוֹשׁ בָּרוּךְ הוּא עֲצָתָן שֶׁל שְׁבָטִים עוֹד לֹא נִבְנָה, (איוב יב,יד): יִסְגֹּר עַל אִישׁ וְלֹא יִפָּתֵחַ, אֵלּוּ עֲשֶׂרֶת הַשְּׁבָטִים שֶׁהָיוּ נִכְנָסִין וְיוֹצְאִין לְמִצְרַיִם וְלֹא הָיוּ יוֹדְעִים שֶׁיּוֹסֵף קַיָּם, וּלְיַעֲקֹב נִתְגַּלֶּה שֶׁיּוֹסֵף קַיָּם, שֶׁנֶּאֱמַר: וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם, כִּי יֶשׁ שֶׁבֶר, זֶה הָרָעָב. כִּי יֵשׁ סֵבֶר, זֶה הַשָּׂבָע. כִּי יֶשׁ שֶׁבֶר, (בראשית לט, א): וְיוֹסֵף הוּרַד מִצְרָיְמָה, כִּי יֵשׁ סֵבֶר, (בראשית מב, ו): וְיוֹסֵף הוּא...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -2507,35 +2454,33 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5673-04-37",
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5673-04-s08-103",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8354,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.8277,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.7275,
+            "relevance": 0.9,
+            "topic_alignment": 0.8547,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "quote_spans": [
         [
-          263,
-          302
+          61,
+          131
         ]
       ],
       "source_license": "CC-BY-NC",

@@ -514,6 +514,59 @@
           78
         ]
       ]
+    },
+    {
+      "citation_id": "cit-cue-miketz-5675-02-s02-144",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 360,
+        "char_end": 396,
+        "exact_text": "כמ\"ש הזוה\"ק, מה גם כבוד שחלק לו יוסף"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "מקדש מלך על ספר הזהר ב׳:ז׳:י׳",
+      "sefaria_ref": "Mikdash Melekh on Zohar 2:7:10",
+      "sefaria_url": "https://www.sefaria.org/Mikdash_Melekh_on_Zohar_2.7.10",
+      "canonical_excerpt_he": "...בכללו אבל ב\"ה נחלק לשני חלוקות א' שאינו משמש אלא אחד בשנה כיו\"הכ והוא קודש הקדשים והב' לשאר ימות השנה וזאת החלוקה נקראת בפרטות מקדש שהוא פעול מן הקדש דהיינו אימא מקננא תמן והחלק הראשון הנק' קדש הקדשים ובפסוק נק' בית המלך והעזרות וכו' נק' בית המקדש. וידוע שבכל עולם יש ה' מיני פרצופים וכנגדם ה' בחינת היכלות דאריך וא\"וא וז\"ון. עוד נודע דמאי דאמרי' דאימא מקננא בבריאה היינו בתנ\"הי שלה שהם בכח\"בד דבריאה ומשם מתפשט אורם בכל הבריאה. ודע שיש חילוק בין ת\"ת דאימא לנה\"י שלה כי ת\"ת שלה הוא כתר דזעיר מצד אימא כמ\"ש בעוטר ישראל בתפארה אבל נה\"י דידה נכנסים בתוך זעיר...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Mikdash_Melekh_on_Zohar_2.7.10",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.86,
+        "audit_id": "aud-cit-cue-miketz-5675-02-s02-144",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5917,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.6773,
+            "relevance": 1.0,
+            "topic_alignment": 0.7683,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.25,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.72
+          },
+          "action_flags": [
+            "SUPERCOMMENTARY_OVER_BASE"
+          ],
+          "recommended_action": "prefer_base_work"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Zholkva, 1864",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990018376830205171/NLI"
     }
   ],
   "parallels": [

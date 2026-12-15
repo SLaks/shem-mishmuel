@@ -220,6 +220,11 @@
             "raw_pos": 261,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 537,
+            "replace_len": 1,
+            "text": "."
           }
         ]
       }
@@ -339,6 +344,55 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org"
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5671-04-s01-352",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 666,
+        "char_end": 716,
+        "exact_text": "ופירש\"י דמ\"ע בין הנאכלין לכהנים בין הנאכלין לישראל"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש״י",
+      "sefaria_ref": "External:רש״י",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayigash-5671-04-s01-352",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayigash-5671-04-s01-352",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     }
   ],
   "parallels": [

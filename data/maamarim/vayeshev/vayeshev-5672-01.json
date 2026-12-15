@@ -221,6 +221,26 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 425,
+            "step_he": "תמיהה על דברי רש\"י מדוע נחשב ליעקב עוול שביקש שלווה לעבודה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 426,
+            "raw_end": 766,
+            "step_he": "ראיה מהרמב\"ם שכל משאלת ישראל לימות המשיח היא שלווה ופניות לתורה"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 767,
+            "raw_end": 1229,
+            "step_he": "דיוק בלשון המדרש בין יושבים שלווה לבין מבקשים לישב בשלווה"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 0,
@@ -243,7 +263,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 181,
+            "raw_pos": 188,
             "replace_len": 0,
             "text": "“"
           },
@@ -283,14 +303,14 @@
             "text": "."
           },
           {
+            "raw_pos": 560,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
             "raw_pos": 575,
             "replace_len": 0,
             "text": ":"
-          },
-          {
-            "raw_pos": 576,
-            "replace_len": 0,
-            "text": "”"
           },
           {
             "raw_pos": 708,
@@ -331,26 +351,6 @@
             "raw_pos": 1228,
             "replace_len": 1,
             "text": "?"
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 425,
-            "step_he": "תמיהה על דברי רש\"י מדוע נחשב ליעקב עוול שביקש שלווה לעבודה"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 426,
-            "raw_end": 766,
-            "step_he": "ראיה מהרמב\"ם שכל משאלת ישראל לימות המשיח היא שלווה ופניות לתורה"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 767,
-            "raw_end": 1229,
-            "step_he": "דיוק בלשון המדרש בין יושבים שלווה לבין מבקשים לישב בשלווה"
           }
         ]
       },
@@ -463,14 +463,14 @@
             "text": "."
           },
           {
+            "raw_pos": 507,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
             "raw_pos": 512,
             "replace_len": 0,
             "text": ":"
-          },
-          {
-            "raw_pos": 513,
-            "replace_len": 0,
-            "text": "”"
           },
           {
             "raw_pos": 579,
@@ -1212,6 +1212,38 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 588,
+            "step_he": "יעקב החל בירור הכלל ורצה להשיג שלוות עולם הבא בלא שפלות"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 589,
+            "raw_end": 1090,
+            "step_he": "אסור לבקש שלווה קבועה של עולם הבא במקום עבודת שפלות הגלות"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 1091,
+            "raw_end": 1793,
+            "step_he": "מפני שדילג על הבירור קפץ עליו רוגזו של יוסף שלא כסדר"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 1794,
+            "raw_end": 2314,
+            "step_he": "המדרש מבדיל בין שלווה של פניות לבין ישיבה בתענוג בלא בירור"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 2315,
+            "raw_end": 3056,
+            "step_he": "דחיית הטרדות והמחשבות הזרות היא גוף הבירור המביא את האור"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 94,
@@ -1319,14 +1351,19 @@
             "text": "."
           },
           {
+            "raw_pos": 1089,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1114,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
             "raw_pos": 1135,
             "replace_len": 0,
             "text": ":"
-          },
-          {
-            "raw_pos": 1136,
-            "replace_len": 0,
-            "text": "”"
           },
           {
             "raw_pos": 1165,
@@ -1454,6 +1491,16 @@
             "text": ":"
           },
           {
+            "raw_pos": 2839,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 2871,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 2922,
             "replace_len": 1,
             "text": "."
@@ -1462,38 +1509,6 @@
             "raw_pos": 3055,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 588,
-            "step_he": "יעקב החל בירור הכלל ורצה להשיג שלוות עולם הבא בלא שפלות"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 589,
-            "raw_end": 1090,
-            "step_he": "אסור לבקש שלווה קבועה של עולם הבא במקום עבודת שפלות הגלות"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 1091,
-            "raw_end": 1793,
-            "step_he": "מפני שדילג על הבירור קפץ עליו רוגזו של יוסף שלא כסדר"
-          },
-          {
-            "sub_index": 4,
-            "raw_start": 1794,
-            "raw_end": 2314,
-            "step_he": "המדרש מבדיל בין שלווה של פניות לבין ישיבה בתענוג בלא בירור"
-          },
-          {
-            "sub_index": 5,
-            "raw_start": 2315,
-            "raw_end": 3056,
-            "step_he": "דחיית הטרדות והמחשבות הזרות היא גוף הבירור המביא את האור"
           }
         ]
       },
@@ -1602,6 +1617,26 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 260,
+            "step_he": "פתילות הפסולות לשבת כשרות בחנוכה כרמז לנשמות העולות דווקא בחנוכה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 261,
+            "raw_end": 859,
+            "step_he": "מסירות הנפש מול חשכת יון זיכתה באור הבוקע כל מסך עוונות"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 860,
+            "raw_end": 1188,
+            "step_he": "נר חנוכה נותר לדורות בחוץ כי חשכת הגלות אינה מאפילה עליו"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 126,
@@ -1624,6 +1659,11 @@
             "text": "."
           },
           {
+            "raw_pos": 260,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
             "raw_pos": 278,
             "replace_len": 0,
             "text": ":"
@@ -1639,14 +1679,14 @@
             "text": "“"
           },
           {
+            "raw_pos": 353,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
             "raw_pos": 355,
             "replace_len": 0,
             "text": ":"
-          },
-          {
-            "raw_pos": 356,
-            "replace_len": 0,
-            "text": "”"
           },
           {
             "raw_pos": 368,
@@ -1707,26 +1747,6 @@
             "raw_pos": 1187,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 257,
-            "step_he": "פתילות הפסולות לשבת כשרות בחנוכה כרמז לנשמות העולות דווקא בחנוכה"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 258,
-            "raw_end": 859,
-            "step_he": "מסירות הנפש מול חשכת יון זיכתה באור הבוקע כל מסך עוונות"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 860,
-            "raw_end": 1188,
-            "step_he": "נר חנוכה נותר לדורות בחוץ כי חשכת הגלות אינה מאפילה עליו"
           }
         ]
       },
@@ -4788,6 +4808,56 @@
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
       "source_version_url": "https://www.sefaria.org/"
+    },
+    {
+      "citation_id": "cit-cue-vayeshev-5672-01-s04-294",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 242,
+        "exact_text": "והאר\"י ז\"ל הקשה דא\"כ אם לא חטאו ישראל ולא הי' כלל גלות איך הי' עלי' לחלקי קדושה אלה, ותירץ שאם לא חטאו הי' כחם יפה למשוך אליהם את חלקי הקדושה מרחוק, והי' הכל נמשך אחריהם לא\"י, אך ע\"י החטא הורע כחם וצריכים לחזור אחריהם לחו\"ל מקום שהם טבועים שם"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "כתבי האר״י",
+      "sefaria_ref": "External:כתבי האר״י",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayeshev-5672-01-s04-294",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayeshev-5672-01-s04-294",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.6,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT",
+            "CLAUSE_CROSSING_SPAN"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     }
   ],
   "parallels": [

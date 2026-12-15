@@ -384,7 +384,7 @@
             "text": ":"
           },
           {
-            "raw_pos": 96,
+            "raw_pos": 92,
             "replace_len": 0,
             "text": "”"
           },
@@ -982,15 +982,24 @@
           54,
           77
         ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayeshev-5672-05-s01-295",
+          "sefaria_ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayeshev, Miketz, Vayigash, Torah Ohr 10",
+          "display_he": "שני לוחות הברית, תורה שבכתב, וישב, מקץ, ויגש, תורה אור י׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
     },
     {
-      "citation_id": "cit-vayeshev-5672-01-s12-07",
+      "citation_id": "cit-cue-vayeshev-5672-05-s01-295",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 619,
+        "char_start": 600,
         "char_end": 651,
-        "exact_text": "רמז שקש הוא ראשי תיבות קנאה שנאה"
+        "exact_text": "השל\"ה ובית עשו לקש רמז שקש הוא ראשי תיבות קנאה שנאה"
       },
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
@@ -998,25 +1007,27 @@
       "display_ref_he": "שני לוחות הברית, תורה שבכתב, וישב, מקץ, ויגש, תורה אור י׳",
       "sefaria_ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayeshev, Miketz, Vayigash, Torah Ohr 10",
       "sefaria_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayeshev,_Miketz,_Vayigash,_Torah_Ohr_10",
-      "canonical_excerpt_he": "ועשו הוא להיפך *קנאה *שנאה, כי הקנאה הוא היפך האמת, כי מדת אמת מורה על האמת ואינו מקנא על מה שאינו באמיתיות שלו, זהו (שם) בית עשו לקש. ק\"ש ראשי תיבות *קנאה *שנאה. ועתה שחטאו השבטים בזה כמו שכתוב (בראשית לז, יא) ויקנאו בו אחיו, וישנאו אותו כו' (שם ד), גרמו שנפלו בעו\"ה בידי עשו, והם עשרה הרוגי מלכות שהם גלגול עשרה שבטים כדאיתא בספר היכלות (טו) אמר ר' ישמעאל אותו היום חמשי בשבת היה כשבאה שמועה מכרך גדול של רומי לומר יתפשו ארבעה אנשים מאבירי ישראל, רבן שמעון בן גמליאל, ור' ישמעאל בן אלישע כהן גדול, ור' יהודה בן בבא, ור\"א בן דמא, וה' אלפים ת\"ח מירושלים פדיון...",
+      "canonical_excerpt_he": "ועשו הוא להיפך *קנאה *שנאה, כי הקנאה הוא היפך האמת, כי מדת אמת מורה על האמת ואינו מקנא על מה שאינו באמיתיות שלו, זהו (שם) בית עשו לקש. ק\"ש ראשי תיבות *קנאה *שנאה. ועתה שחטאו השבטים בזה כמו שכתוב (בראשית לז, יא) ויקנאו בו אחיו, וישנאו אותו כו' (שם ד), גרמו שנפלו בעו\"ה בידי עשו, והם עשרה הרוגי מלכות שהם גלגול עשרה שבטים כדאיתא בספר היכלות (טו) אמר ר' ישמעאל אותו היום חמשי בשבת היה כשבאה שמועה מכרך גדול של רומי לומר יתפשו ארבעה אנשים מאבירי ישראל, רבן שמעון בן גמליאל, ור' ישמעאל בן אלישע כהן גדול, ור' יהודה בן בבא, ור\"א בן דמא, וה' אלפים ת\"ח מירושלים פדיון שלהם. וכיון שראה ר'...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5672-01-s12-07",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayeshev-5672-05-s01-295",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8366,
+          "composite_score": 0.7885,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.759,
-            "relevance": 0.8876,
-            "topic_alignment": 0.832,
+            "lexical_fidelity": 0.671,
+            "relevance": 0.9,
+            "topic_alignment": 0.7634,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1024,20 +1035,28 @@
             "chronological_plausibility": 0.92
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_provider": "sefaria",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5672-01-s12-06",
+          "sefaria_ref": "Obadiah 1:18",
+          "display_he": "עובדיה א׳:י״ח",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          126,
+          161
+        ]
+      ],
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Shenei Luchot HaBrit, based on Amsterdam, 1698 ed. Part III",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001881900",
-      "quote_spans": [
-        [
-          139,
-          161
-        ]
-      ]
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001881900"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s12-08",
@@ -1299,6 +1318,72 @@
       "source_version_url": "https://www.sefaria.org"
     },
     {
+      "citation_id": "cit-cue-vayeshev-5672-05-s02-296",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 343,
+        "char_end": 370,
+        "exact_text": "שכתב המהר\"ל פ\"ט בס' הגבורות"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "גבורות ה' (קטע א׳)",
+      "sefaria_ref": "Wikisource:גבורות ה' (קטע א׳)",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "גבורות ה' הוא ספר שכתב המהר\"ל מפראג, שהודפס לראשונה בחייו בשנת ה'שמ\"ב (1582), העוסק בשעבוד מצרים וביציאת מצרים. תוכן הספר • הקדמה ראשונה • הקדמה שניה • הקדמה שלישית • פרק א • פרק ב • פרק ג • פרק ד • פרק ה • פרק ו • פרק ז • פרק ח • פרק ט • פרק י • פרק יא • פרק יב • פרק יג • פרק יד • פרק טו • פרק טז • פרק יז • פרק יח • פרק יט • פרק כ • פרק כא • פרק כב • פרק כג • פרק כד • פרק כה • פרק כו • פרק כז • פרק כח • פרק כט • פרק ל • פרק לא • פרק לב • פרק לג • פרק לד • פרק לה • פרק לו • פרק לז • פרק לח • פרק לט • פרק מ • פרק מא • פרק מב • פרק מג • פרק מד • פרק מה •...",
+      "source_text_available": true,
+      "source_provider": "wikisource_he",
+      "source_url": "https://he.wikisource.org/wiki/%D7%92%D7%91%D7%95%D7%A8%D7%95%D7%AA_%D7%94%27",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.86,
+        "audit_id": "aud-cit-cue-vayeshev-5672-05-s02-296",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8543,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.765,
+            "relevance": 1.0,
+            "topic_alignment": 0.8367,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5672-01-s13-06",
+          "sefaria_ref": "Genesis 37:11",
+          "display_he": "בראשית ל״ז:י״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          18,
+          35
+        ]
+      ],
+      "source_license": "CC BY-SA 4.0 / Public Domain",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Hebrew Wikisource (ויקיטקסט העברי)",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%92%D7%91%D7%95%D7%A8%D7%95%D7%AA_%D7%94%27"
+    },
+    {
       "citation_id": "cit-vayeshev-5672-01-s13-06",
       "seg_index": 2,
       "source_anchor": {
@@ -1345,7 +1430,16 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayeshev-5672-05-s02-296",
+          "sefaria_ref": "Wikisource:גבורות ה' (קטע א׳)",
+          "display_he": "גבורות ה' (קטע א׳)",
+          "source_text_available": true,
+          "source_provider": "wikisource_he"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s13-07",

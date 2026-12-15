@@ -1590,6 +1590,164 @@
           180
         ]
       ]
+    },
+    {
+      "citation_id": "cit-cue-chanukah-5677-03-s02-023",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 481,
+        "char_end": 526,
+        "exact_text": "וכבמדרש בטל יצה\"ר מן העולם הכל באים תחת כנפיו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות רבה ל׳:י״ז",
+      "sefaria_ref": "Shemot Rabbah 30:17",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_30.17",
+      "canonical_excerpt_he": "...שְׁטוּפִים בְּיֵצֶר הָרָע, שֶׁנֶּאֱמַר (בראשית ח, כא): כִּי יֵצֶר לֵב הָאָדָם רַע מִנְּעֻרָיו, אִם בְּלָעוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא לַיֵּצֶר הָרָע, הֲרֵי הַכֹּל בָּאִין לְתַחַת כְּנָפָיו, וְהַקָּדוֹשׁ בָּרוּךְ הוּא הֱמִיתָהוּ. אַתָּה מוֹצֵא יֵצֶר הָרָע הוּא מַרְגִּיל אֶת הָאָדָם לַחֲטוֹא, וְהוּא הוֹרְגוֹ, שֶׁנֶּאֱמַר (חבקוק א, ז): מִמֶּנּוּ מִשְׁפָּטוֹ וּשְׂאֵתוֹ יֵצֵא, לְכָךְ הִזְהִיר הַקָּדוֹשׁ בָּרוּךְ הוּא עַל הַמִּשְׁפָּטִים שֶׁבַּתּוֹרָה, שֶׁנֶּאֱמַר: וְאֵלֶּה הַמִּשְׁפָּטִים, אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא שִׁמְרוּ מִשְׁפָּט בָּעוֹלָם הַזֶּה וַאֲנִי מַצִּיל אֶתְכֶם...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-chanukah-5677-03-s02-023",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7446,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5877,
+            "relevance": 0.9,
+            "topic_alignment": 0.6984,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "quote_spans": [
+        [
+          136,
+          190
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
+    },
+    {
+      "citation_id": "cit-cue-chanukah-5677-03-s02-024",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 590,
+        "char_end": 608,
+        "exact_text": "וכפירש\"י ריש פסחים"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על הושע א׳:ב׳:ב׳",
+      "sefaria_ref": "Rashi on Hosea 1:2:2",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Hosea_1.2.2",
+      "canonical_excerpt_he": "קַח לְךָ אֵשֶׁת זְנוּנִים. רַבּוֹתֵינוּ אָמְרוּ כְּמַשְׁמָעוֹ, לְפִי שֶׁאָמַר עַל יִשְׂרָאֵל הַחֲלִיפֵם בְּאֻמָּה אַחֶרֶת, כְּמוֹ שֶׁמְּפֹרָשׁ בִּפְסָחִים רֵישׁ פֶּרֶק הָאִשָּׁה (פסחים פז,א):",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Rashi_on_Hosea_1.2.2",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.86,
+        "audit_id": "aud-cit-cue-chanukah-5677-03-s02-024",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.765,
+            "relevance": 1.0,
+            "topic_alignment": 0.8367,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.2,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
+        }
+      },
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
+    },
+    {
+      "citation_id": "cit-cue-chanukah-5677-03-s02-025",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1253,
+        "char_end": 1318,
+        "exact_text": "שהפסיקתא משוה להדדי נרות של בהמ\"ק וצרות שעתיד לחפש בהם את ירושלים"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "פסיקתא רבתי",
+      "sefaria_ref": "External:פסיקתא רבתי",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-chanukah-5677-03-s02-025",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-chanukah-5677-03-s02-025",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     }
   ],
   "parallels": [

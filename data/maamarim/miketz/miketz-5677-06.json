@@ -240,6 +240,11 @@
         ],
         "punct_edits": [
           {
+            "raw_pos": 162,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 301,
             "replace_len": 0,
             "text": "”"
@@ -248,6 +253,11 @@
             "raw_pos": 312,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 312,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 326,
@@ -260,6 +270,11 @@
             "text": "“"
           },
           {
+            "raw_pos": 593,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 711,
             "replace_len": 0,
             "text": "”"
@@ -268,6 +283,11 @@
             "raw_pos": 738,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 1143,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 1386,
@@ -539,6 +559,111 @@
           75
         ]
       ]
+    },
+    {
+      "citation_id": "cit-cue-miketz-5677-06-s01-204",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 34,
+        "char_end": 104,
+        "exact_text": "התוס' מנ\"ל דסבר ר\"ה מל\"ל דילמא משום דכבתה זקוק לה ואי אפשר להדליק בשבת"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "resolved_contradiction",
+      "display_ref_he": "תוספות על שבת כ״א ע״א:י״ב:א׳",
+      "sefaria_ref": "Tosafot on Shabbat 21a:12:1",
+      "sefaria_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21a.12.1",
+      "canonical_excerpt_he": "ומותר להשתמש לאורה - וא\"ת מנא ליה לרבא דסבר רב הונא דמותר להשתמש לאורה דילמא הא דאמר אין מדליקין בשבת משום דסבר כבתה זקוק לה ואין יכול להדליק בשבת וי\"ל דא\"כ לא הוה צריך ליה למימר בין בחול בין בשבת כיון דחד טעמא הוא אלא ה\"ל למימר אין מדליקין סתם מדקאמר בין בחול בין בשבת ש\"מ שעוד יש טעם אחר בשבת שלא להדליק לבד מטעם חול והיינו שמא יטה וא\"כ סבר דמותר להשתמש לאורה ומיהו רב דקאמר מדליקין בין בחול בין בשבת לא היה מצי למימר מדליק סתם דה\"א דוקא בחול אבל בשבת אין מדליקין שמא יטה דבסתמא לא הייתי אומר ששום אדם יחמיר לאסור להשתמש לאורה וכן הלכתא דנר חנוכה אסור להשתמש לאורה כרב וכר'...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5677-06-s01-204",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7299,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5499,
+            "relevance": 0.9,
+            "topic_alignment": 0.7413,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "quote_spans": [
+        [
+          39,
+          146
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
+    },
+    {
+      "citation_id": "cit-cue-miketz-5677-06-s01-203",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 5,
+        "char_end": 33,
+        "exact_text": "עבודת ישראל כתב ליישב קושיית"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "resolved_contradiction",
+      "display_ref_he": "עבודת ישראל",
+      "sefaria_ref": "External:עבודת ישראל",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-miketz-5677-06-s01-203",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-miketz-5677-06-s01-203",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     }
   ],
   "parallels": [

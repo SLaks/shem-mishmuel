@@ -149,11 +149,48 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 268,
+            "step_he": "קושית כבתה אין זקוק לה ותורת האבני נזר בפירוש עתיקא"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 269,
+            "raw_end": 365,
+            "step_he": "תמיהה כיצד מעוררת הדלקתנו אור עליון ונעלה מעבודת האדם"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 366,
+            "raw_end": 486,
+            "step_he": "האור העליון שופע תמיד מן המנורה ורק מסכים מסתירים אותו"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 487,
+            "raw_end": 602,
+            "step_he": "תפקיד ההדלקה לגולל המסכים ולהתיר השפעת האור מאליו"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 603,
+            "raw_end": 881,
+            "step_he": "זכיית הדורות להסרת החיצוניות בזכות מסירת גופם של החשמונאים"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 52,
             "replace_len": 1,
             "text": "."
+          },
+          {
+            "raw_pos": 75,
+            "replace_len": 0,
+            "text": "”"
           },
           {
             "raw_pos": 79,
@@ -163,7 +200,12 @@
           {
             "raw_pos": 80,
             "replace_len": 0,
-            "text": "”"
+            "text": "’"
+          },
+          {
+            "raw_pos": 92,
+            "replace_len": 0,
+            "text": "‘"
           },
           {
             "raw_pos": 125,
@@ -199,38 +241,6 @@
             "raw_pos": 880,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 268,
-            "step_he": "קושית כבתה אין זקוק לה ותורת האבני נזר בפירוש עתיקא"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 269,
-            "raw_end": 365,
-            "step_he": "תמיהה כיצד מעוררת הדלקתנו אור עליון ונעלה מעבודת האדם"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 366,
-            "raw_end": 486,
-            "step_he": "האור העליון שופע תמיד מן המנורה ורק מסכים מסתירים אותו"
-          },
-          {
-            "sub_index": 4,
-            "raw_start": 487,
-            "raw_end": 602,
-            "step_he": "תפקיד ההדלקה לגולל המסכים ולהתיר השפעת האור מאליו"
-          },
-          {
-            "sub_index": 5,
-            "raw_start": 603,
-            "raw_end": 881,
-            "step_he": "זכיית הדורות להסרת החיצוניות בזכות מסירת גופם של החשמונאים"
           }
         ]
       },
@@ -1163,6 +1173,13 @@
           "display_he": "ויקרא ט״ז:י״ז",
           "source_text_available": true,
           "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-chanukah-5671-01-s10-10",
+          "sefaria_ref": "Proverbs 27:9",
+          "display_he": "משלי כ״ז:ט׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
         }
       ],
       "source_license": "CC-BY",
@@ -1223,7 +1240,67 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-chanukah-5671-06-s02-002",
+          "sefaria_ref": "External:תלמוד ירושלמי",
+          "display_he": "תלמוד ירושלמי",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-cue-chanukah-5671-06-s02-002"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-chanukah-5671-06-s02-003",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 961,
+        "char_end": 981,
+        "exact_text": "הזוהר על נרות וקטורת"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, בהעלותך ב׳:י״א",
+      "sefaria_ref": "Zohar, Beha'alotcha 2:11",
+      "sefaria_url": "https://www.sefaria.org/Zohar%2C_Beha%27alotcha_2.11",
+      "canonical_excerpt_he": "תָּא חֲזֵי, בְּשַׁעֲתָא דְּכַהֲנָא (רבא) אִתְכְּוָון לְאַדְלְקָא בּוּצִינִין לְתַתָּא, וַהֲוָה קָרִיב קְטוֹרֶת בּוּסְמִין, בְּהַהוּא שַׁעֲתָא כְּדֵין בּוּצִינִין עִלָּאִין נַהֲרִין, וְאִתְקְטַר כֹּלָּא כַּחֲדָא, וְחִדוּ וְחֶדְוָותָא אִשְׁתְּכַח בְּכֻלְּהוּ עָלְמִין, הֲדָא הוּא דִכְתִיב, (משלי כ״ז:ט׳) שֶׁמֶן וּקְטוֹרֶת יְשַׂמַּח לֵב, וְעַל דָּא בְּהַעֲלוֹתְךָ אֶת הַנֵּרוֹת.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-chanukah-5671-06-s02-003",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7346,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.57,
+            "relevance": 0.9,
+            "topic_alignment": 0.6846,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     }
   ],
   "parallels": [

@@ -216,7 +216,101 @@
           "phrase_he": "למדרשה בפירקא",
           "gloss_he": "לדרוש את העניין בדרשה ברבים"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 40,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 53,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 122,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 372,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 428,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 451,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 540,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 565,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 582,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 668,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 717,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 779,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 800,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 806,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 826,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1227,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1262,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -391,56 +485,53 @@
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
     },
     {
-      "citation_id": "cit-vayigash-5673-05-06",
+      "citation_id": "cit-cue-vayigash-5673-05-s01-402",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 396,
-        "char_end": 423,
-        "exact_text": "אחד ושמו אחד אטו האידנא לאו"
+        "char_start": 139,
+        "char_end": 192,
+        "exact_text": "למהר\"ל נתן טעם לשבח למה אז דוקא קרא את שמע ושפתים ישק"
       },
-      "category": "bavli",
-      "citation_mode": "direct_quote",
+      "category": "maharal",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "פסחים נ׳ ע״א",
-      "sefaria_ref": "Pesachim 50a:18",
-      "sefaria_url": "https://www.sefaria.org/Pesachim_50a.18",
-      "canonical_excerpt_he": "״וּשְׁמוֹ אֶחָד״. מַאי ״אֶחָד״? אַטּוּ הָאִידָּנָא לָאו שְׁמוֹ אֶחָד הוּא?",
-      "source_text_available": true,
-      "source_provider": "sefaria",
+      "display_ref_he": "גור אריה",
+      "sefaria_ref": "External:גור אריה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayigash-5673-05-s01-402",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5673-05-06",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayigash-5673-05-s01-402",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7771,
-          "weakest_dimension": "span_boundary_integrity",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.93,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.53,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "recommended_action": "resolve_external_source_text"
         }
-      },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org"
+      }
     },
     {
       "citation_id": "cit-vayigash-5673-05-07",
@@ -498,7 +589,16 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5673-05-s01-403",
+          "sefaria_ref": "Pesachim 50a:19",
+          "display_he": "פסחים נ׳ ע״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayigash-5673-05-08",
@@ -556,63 +656,16 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
-    },
-    {
-      "citation_id": "cit-vayigash-5673-05-09",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 501,
-        "char_end": 533,
-        "exact_text": "לעוה\"ב כולו אחד נכתב בהוי' ונקרא"
-      },
-      "category": "bavli",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "פסחים נ׳ ע״א",
-      "sefaria_ref": "Pesachim 50a:19",
-      "sefaria_url": "https://www.sefaria.org/Pesachim_50a.19",
-      "canonical_excerpt_he": "אָמַר רַב נַחְמָן בַּר יִצְחָק: לֹא כָּעוֹלָם הַזֶּה הָעוֹלָם הַבָּא. הָעוֹלָם הַזֶּה, נִכְתַּב בְּיוֹד הֵי וְנִקְרָא בְּאָלֶף דָּלֶת. אֲבָל לָעוֹלָם הַבָּא כּוּלּוֹ אֶחָד, נִקְרָא בְּיוֹד הֵי וְנִכְתַּב בְּיוֹד הֵי.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-vayigash-5673-05-09",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.885,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.8389,
-            "relevance": 0.9,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5673-05-s01-403",
+          "sefaria_ref": "Pesachim 50a:19",
+          "display_he": "פסחים נ׳ ע״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
         }
-      },
-      "quote_spans": [
-        [
-          141,
-          171
-        ]
-      ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5673-05-10",
@@ -662,7 +715,147 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5673-05-s01-403",
+          "sefaria_ref": "Pesachim 50a:19",
+          "display_he": "פסחים נ׳ ע״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5673-05-s01-403",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 367,
+        "char_end": 587,
+        "exact_text": "בש\"ס פסחים ביום ההוא יהי' ה' אחד ושמו אחד אטו האידנא לאו שמו אחד אמר רב נחמן בר יצחק לא כעוה\"ז עוה\"ב העוה\"ז נכתב בהוי' ונקרא באד' אבל לעוה\"ב כולו אחד נכתב בהוי' ונקרא בהוי' סבר רבא למדרשה בפירקא אמר לי' האי סבא לעלם כתיב"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פסחים נ׳ ע״א",
+      "sefaria_ref": "Pesachim 50a:19",
+      "sefaria_url": "https://www.sefaria.org/Pesachim_50a.19",
+      "canonical_excerpt_he": "אָמַר רַב נַחְמָן בַּר יִצְחָק: לֹא כָּעוֹלָם הַזֶּה הָעוֹלָם הַבָּא. הָעוֹלָם הַזֶּה, נִכְתַּב בְּיוֹד הֵי וְנִקְרָא בְּאָלֶף דָּלֶת. אֲבָל לָעוֹלָם הַבָּא כּוּלּוֹ אֶחָד, נִקְרָא בְּיוֹד הֵי וְנִכְתַּב בְּיוֹד הֵי.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5673-05-s01-403",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5614,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.3311,
+            "relevance": 0.3853,
+            "topic_alignment": 0.7375,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-vayigash-5673-05-07",
+          "sefaria_ref": "Arakhin 16b:11",
+          "display_he": "ערכין ט״ז ע״ב",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-vayigash-5673-05-08",
+          "sefaria_ref": "Sotah 36b 9",
+          "display_he": "סוטה ל״ו ע״ב",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-vayigash-5673-05-10",
+          "sefaria_ref": "Pesachim 50a:20",
+          "display_he": "פסחים נ׳ ע״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          0,
+          171
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org"
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5673-05-s01-404",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 588,
+        "char_end": 626,
+        "exact_text": "פירש\"י זה שמי לעלם חסר וא\"ו לשון העלמה"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על שמות ג׳:ט״ו:א׳",
+      "sefaria_ref": "Rashi on Exodus 3:15:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Exodus_3.15.1",
+      "canonical_excerpt_he": "זה שמי לעלם. חָסֵר וָי\"ו, לוֹמַר, הַעֲלִימֵהוּ – שֶׁלֹּא יִקָּרֵא כִּכְתָבוֹ (פסחים נ'):",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5673-05-s01-404",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6917,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5357,
+            "relevance": 0.6985,
+            "topic_alignment": 0.6578,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
     },
     {
       "citation_id": "cit-vayigash-5673-05-11",

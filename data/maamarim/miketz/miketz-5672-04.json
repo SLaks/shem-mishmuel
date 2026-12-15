@@ -117,7 +117,71 @@
           "expanded_he": "כמו שכתוב"
         }
       ],
-      "step_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון"
+      "step_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 31,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 56,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 82,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 111,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 131,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 156,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 292,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 314,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 396,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 410,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 425,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 440,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 2,
@@ -326,6 +390,11 @@
             "text": "“"
           },
           {
+            "raw_pos": 350,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 624,
             "replace_len": 0,
             "text": "”"
@@ -334,6 +403,11 @@
             "raw_pos": 638,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 641,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 665,
@@ -346,14 +420,24 @@
             "text": "“"
           },
           {
+            "raw_pos": 957,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 1081,
             "replace_len": 0,
             "text": "”"
           },
           {
-            "raw_pos": 1101,
+            "raw_pos": 1107,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 1374,
+            "replace_len": 1,
+            "text": "."
           }
         ]
       }
@@ -1288,6 +1372,55 @@
           44
         ]
       ]
+    },
+    {
+      "citation_id": "cit-cue-miketz-5672-04-s02-071",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1276,
+        "char_end": 1311,
+        "exact_text": "שהרמב\"ן כתב שיוצאין בהלל בשמחת יו\"ט"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "פירוש הרמב״ן",
+      "sefaria_ref": "External:פירוש הרמב״ן",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-miketz-5672-04-s02-071",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-miketz-5672-04-s02-071",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     }
   ],
   "parallels": [

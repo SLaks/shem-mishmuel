@@ -196,6 +196,20 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 441,
+            "step_he": "מדרשי ישיבת אברהם והשכינה ושירת הים בעמידה וישיבה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 442,
+            "raw_end": 796,
+            "step_he": "עמידה מבטאת טורח והכנה וישיבה מבטאת השגת התכלית והמנוחה"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 5,
@@ -218,14 +232,14 @@
             "text": "."
           },
           {
+            "raw_pos": 280,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
             "raw_pos": 298,
             "replace_len": 0,
             "text": ":"
-          },
-          {
-            "raw_pos": 299,
-            "replace_len": 0,
-            "text": "”"
           },
           {
             "raw_pos": 348,
@@ -276,20 +290,6 @@
             "raw_pos": 795,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 441,
-            "step_he": "מדרשי ישיבת אברהם והשכינה ושירת הים בעמידה וישיבה"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 442,
-            "raw_end": 796,
-            "step_he": "עמידה מבטאת טורח והכנה וישיבה מבטאת השגת התכלית והמנוחה"
           }
         ]
       },

@@ -100,7 +100,21 @@
           "expanded_he": "מהסטרא אחרא"
         }
       ],
-      "step_he": "ביאור אחדות שנות השבע כאיסוף הניצוצות מול פירוד הרעב"
+      "step_he": "ביאור אחדות שנות השבע כאיסוף הניצוצות מול פירוד הרעב",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 368,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 391,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -161,6 +175,59 @@
           95
         ]
       ]
+    },
+    {
+      "citation_id": "cit-cue-miketz-5672-05-s01-072",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 124,
+        "char_end": 162,
+        "exact_text": "במדרש שמ\"ב שנה הי' צריך להיות שנות רעב"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "ספר הישר י״ב",
+      "sefaria_ref": "Sefer HaYashar (midrash), Book of Genesis, Vayigash 12",
+      "sefaria_url": "https://www.sefaria.org/Sefer_HaYashar_%28midrash%29%2C_Book_of_Genesis%2C_Vayigash_12",
+      "canonical_excerpt_he": "...ויברך יעקב את פרעה ויצא. בעת ההוא ישבו יעקב וכל בניו וכל ביתו, בארץ גושן. בשנה השנית היא, שנת שלושים ומאת שנה לחיי יעקב. ויכלכל יוסף את אביו ואת אחיו ואת כל בית אביו לפי הטף, כל ימי הרעב לא חסרו דבר. ויתן להם יוסף את מיטב כל הארץ, ויאכלו בני יעקב את טוב מצרים כל ימי יוסף. גם בגד ושמלה יתן להם יוסף לכל בית אביו שנה שנה, וישבו בני יעקב במצרים לבטח כל ימי יוסף אחיהם. ויעקב יאכל תמיד עם יוסף בשולחנו, לא סרו יעקב ובניו משולחן יוסף לילה ויום, מלבד אשר יאכלו בני יעקב בבתיהם. וכל מצרים אוכלים ושותים לחם כל ימי הרעב מבית יוסף, כי מכרו כל מצרים את כל אשר להם מפני...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Sefer_HaYashar_%28midrash%29%2C_Book_of_Genesis%2C_Vayigash_12",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.86,
+        "audit_id": "aud-cit-cue-miketz-5672-05-s01-072",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5331,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.4783,
+            "relevance": 0.9,
+            "topic_alignment": 0.5862,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.22,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 357",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
     }
   ],
   "parallels": [

@@ -155,7 +155,51 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "לְהַחֲזִירָם"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 27,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 71,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 103,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 143,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 176,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 381,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 407,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 2,
@@ -218,7 +262,71 @@
           "phrase_he": "צדיק חי עלמין",
           "gloss_he": "כינוי קבלי לצדיק המקשר וממשיך חיות ושפע לעולמות העליונים והתחתונים"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 13,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 50,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 64,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 80,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 141,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 162,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 224,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 242,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 627,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 655,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 754,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 773,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -630,6 +738,16 @@
           17,
           51
         ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5680-02-s02-538",
+          "sefaria_ref": "External:ספורנו על התורה",
+          "display_he": "ספורנו על התורה",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-cue-vayigash-5680-02-s02-538"
+        }
       ]
     },
     {
@@ -699,6 +817,64 @@
           26,
           60
         ]
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5680-02-s02-538",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 204,
+        "char_end": 273,
+        "exact_text": "ובספורנו דמש\"ה ביקש אראה את הארץ הטובה היינו שיתן עיניו בה לטובה עכ\"ד"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ספורנו על התורה",
+      "sefaria_ref": "External:ספורנו על התורה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayigash-5680-02-s02-538",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayigash-5680-02-s02-538",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-mem-vayigash-5680-02-s02-02",
+          "sefaria_ref": "Deuteronomy 3:25",
+          "display_he": "דברים ג׳:כ״ה",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
     }
   ],

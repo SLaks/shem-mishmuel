@@ -183,9 +183,29 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 106,
+            "step_he": "ציטוט ספר יצירה על המלכת אות עין ברוגז ובגדי טבת וכבד"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 107,
+            "raw_end": 481,
+            "step_he": "זיהוי טבת כעין ימין דזעיר אנפין לצד הרוגז והדין משבט דן"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 482,
+            "raw_end": 925,
+            "step_he": "סילוק הדינים והפיכת רוגז הטבת לקדושה על ידי שאדם דן יצרו"
+          }
+        ],
         "punct_edits": [
           {
-            "raw_pos": 19,
+            "raw_pos": 11,
             "replace_len": 0,
             "text": "”"
           },
@@ -220,7 +240,7 @@
             "text": "."
           },
           {
-            "raw_pos": 412,
+            "raw_pos": 406,
             "replace_len": 0,
             "text": "”"
           },
@@ -250,14 +270,14 @@
             "text": "."
           },
           {
+            "raw_pos": 490,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
             "raw_pos": 502,
             "replace_len": 0,
             "text": ":"
-          },
-          {
-            "raw_pos": 503,
-            "replace_len": 0,
-            "text": "”"
           },
           {
             "raw_pos": 528,
@@ -288,26 +308,6 @@
             "raw_pos": 924,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 106,
-            "step_he": "ציטוט ספר יצירה על המלכת אות עין ברוגז ובגדי טבת וכבד"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 107,
-            "raw_end": 481,
-            "step_he": "זיהוי טבת כעין ימין דזעיר אנפין לצד הרוגז והדין משבט דן"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 482,
-            "raw_end": 925,
-            "step_he": "סילוק הדינים והפיכת רוגז הטבת לקדושה על ידי שאדם דן יצרו"
           }
         ]
       },
@@ -420,14 +420,14 @@
             "text": "."
           },
           {
+            "raw_pos": 397,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
             "raw_pos": 402,
             "replace_len": 0,
             "text": ":"
-          },
-          {
-            "raw_pos": 403,
-            "replace_len": 0,
-            "text": "”"
           },
           {
             "raw_pos": 431,
@@ -751,9 +751,29 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 265,
+            "step_he": "פירוש לשון המליך על עין טובה המיטיבה לזולת בלי תמורה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 266,
+            "raw_end": 753,
+            "step_he": "חיבור המלכת אות עין עם הפיכת הרוגז, טבת, גדי וכבד לקדושה"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 754,
+            "raw_end": 1160,
+            "step_he": "ביאור שלושת מישורי ההיפוך בגדי בעולם, טבת בשנה וכבד בנפש"
+          }
+        ],
         "punct_edits": [
           {
-            "raw_pos": 22,
+            "raw_pos": 28,
             "replace_len": 0,
             "text": "”"
           },
@@ -851,26 +871,6 @@
             "raw_pos": 1159,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 265,
-            "step_he": "פירוש לשון המליך על עין טובה המיטיבה לזולת בלי תמורה"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 266,
-            "raw_end": 753,
-            "step_he": "חיבור המלכת אות עין עם הפיכת הרוגז, טבת, גדי וכבד לקדושה"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 754,
-            "raw_end": 1160,
-            "step_he": "ביאור שלושת מישורי ההיפוך בגדי בעולם, טבת בשנה וכבד בנפש"
           }
         ]
       },

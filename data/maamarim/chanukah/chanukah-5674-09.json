@@ -119,14 +119,14 @@
       "editorial": {
         "punct_edits": [
           {
+            "raw_pos": 13,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
             "raw_pos": 15,
             "replace_len": 0,
             "text": ":"
-          },
-          {
-            "raw_pos": 16,
-            "replace_len": 0,
-            "text": "”"
           },
           {
             "raw_pos": 21,
@@ -343,6 +343,38 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 146,
+            "step_he": "קושיא כפולה בקשר שבין איסור מותר השמן לחובת מצות זקנים"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 147,
+            "raw_end": 355,
+            "step_he": "שאלת טעם קריאת היום השמיני של חנוכה בשם זאת חנוכה"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 356,
+            "raw_end": 632,
+            "step_he": "הקדמת הגור אריה בהבדל שבין נבואת כה לשעה לנבואת זה הנצחית"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 633,
+            "raw_end": 875,
+            "step_he": "הסבר איסור חידוש לנביא זולת שעה מחמת מדרגת נבואת משה הנצחית"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 876,
+            "raw_end": 1658,
+            "step_he": "קושיית תוקף חנוכה לדורות שאין לה עיקר מהתורה לעומת שאר דרבנן"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 72,
@@ -383,6 +415,11 @@
             "raw_pos": 351,
             "replace_len": 1,
             "text": "?"
+          },
+          {
+            "raw_pos": 355,
+            "replace_len": 0,
+            "text": "."
           },
           {
             "raw_pos": 375,
@@ -505,7 +542,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 1477,
+            "raw_pos": 1471,
             "replace_len": 0,
             "text": "”"
           },
@@ -533,38 +570,6 @@
             "raw_pos": 1657,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 146,
-            "step_he": "קושיא כפולה בקשר שבין איסור מותר השמן לחובת מצות זקנים"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 147,
-            "raw_end": 352,
-            "step_he": "שאלת טעם קריאת היום השמיני של חנוכה בשם זאת חנוכה"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 353,
-            "raw_end": 632,
-            "step_he": "הקדמת הגור אריה בהבדל שבין נבואת כה לשעה לנבואת זה הנצחית"
-          },
-          {
-            "sub_index": 4,
-            "raw_start": 633,
-            "raw_end": 875,
-            "step_he": "הסבר איסור חידוש לנביא זולת שעה מחמת מדרגת נבואת משה הנצחית"
-          },
-          {
-            "sub_index": 5,
-            "raw_start": 876,
-            "raw_end": 1658,
-            "step_he": "קושיית תוקף חנוכה לדורות שאין לה עיקר מהתורה לעומת שאר דרבנן"
           }
         ]
       },

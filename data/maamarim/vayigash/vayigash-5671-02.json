@@ -336,7 +336,7 @@
         ],
         "punct_edits": [
           {
-            "raw_pos": 5,
+            "raw_pos": 19,
             "replace_len": 0,
             "text": "”"
           },
@@ -396,7 +396,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vayigash-5671-02-01",
+      "citation_id": "cit-cue-vayigash-5671-02-s01-347",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 5,
@@ -404,12 +404,12 @@
         "exact_text": "כי הנה המלכים נועדו עברו יחדיו"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית רבה צ״ג:ב׳",
       "sefaria_ref": "Bereshit Rabbah 93:2",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.2",
-      "canonical_excerpt_he": "כִּי הִנֵּה הַמְּלָכִים נוֹעֲדוּ עָבְרוּ יַחְדָּו (תהלים מח, ה), כִּי הִנֵּה הַמְּלָכִים, זֶה יְהוּדָה וְיוֹסֵף. עָבְרוּ יַחְדָּו, זֶה נִתְמַלֵּא עֶבְרָה עַל זֶה וְזֶה נִתְמַלֵּא עֶבְרָה עַל זֶה. (תהלים מח, ו): הֵמָּה רָאוּ כֵּן תָּמָהוּ, (בראשית מג, לג): וַיִּתְמְהוּ הָאֲנָשִׁים אִישׁ אֶל רֵעֵהוּ, (תהלים מח, ו): נִבְהֲלוּ נֶחְפָּזוּ, (בראשית מה, ג): וְלֹא י",
+      "canonical_excerpt_he": "כִּי הִנֵּה הַמְּלָכִים נוֹעֲדוּ עָבְרוּ יַחְדָּו (תהלים מח, ה), כִּי הִנֵּה הַמְּלָכִים, זֶה יְהוּדָה וְיוֹסֵף. עָבְרוּ יַחְדָּו, זֶה נִתְמַלֵּא עֶבְרָה עַל זֶה וְזֶה נִתְמַלֵּא עֶבְרָה עַל זֶה. (תהלים מח, ו): הֵמָּה רָאוּ כֵּן תָּמָהוּ, (בראשית מג, לג): וַיִּתְמְהוּ הָאֲנָשִׁים אִישׁ אֶל רֵעֵהוּ, (תהלים מח, ו): נִבְהֲלוּ נֶחְפָּזוּ, (בראשית מה, ג): וְלֹא יָכְלוּ אֶחָיו וגו', (תהלים שם, ז): רְעָדָה אֲחָזָתַם שָׁם, אֵלּוּ הַשְּׁבָטִים, אָמְרוּ מְלָכִים מִדַּיְינִים אֵלּוּ עִם אֵלּוּ אָנוּ מָה אִכְפַּת לָנוּ, יָאֵי לְמֶלֶךְ מִדַּיֵּן עִם מֶלֶךְ....",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -417,10 +417,10 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 1.0,
-        "audit_id": "aud-cit-vayigash-5671-02-01",
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5671-02-s01-347",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
           "composite_score": 0.9455,
@@ -440,16 +440,19 @@
           "recommended_action": "none"
         }
       },
-      "quote_spans": [
-        [
-          0,
-          49
-        ]
+      "extra_anchors": [
+        {
+          "char_start": 2269,
+          "char_end": 2299,
+          "exact_text": "המ\"ר שיוסף נתמלא עברה על יהודה",
+          "quote_spans": [
+            [
+              135,
+              153
+            ]
+          ]
+        }
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "chain_children": [
         {
           "citation_id": "cit-iv-vayigash-5671-02-s01-01",
@@ -458,6 +461,16 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          0,
+          49
+        ]
       ]
     },
     {
@@ -511,7 +524,7 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
-          "citation_id": "cit-vayigash-5671-02-01",
+          "citation_id": "cit-cue-vayigash-5671-02-s01-347",
           "sefaria_ref": "Bereshit Rabbah 93:2",
           "display_he": "בראשית רבה צ״ג:ב׳",
           "source_text_available": true,
@@ -633,6 +646,15 @@
           7,
           35
         ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5671-02-s01-338",
+          "sefaria_ref": "Yalkut Shimoni on Torah 151:1",
+          "display_he": "ילקוט שמעוני על התורה קנ״א:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
     },
     {
@@ -691,7 +713,88 @@
           138,
           189
         ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5671-02-s01-338",
+          "sefaria_ref": "Yalkut Shimoni on Torah 151:1",
+          "display_he": "ילקוט שמעוני על התורה קנ״א:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5671-02-s01-338",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 196,
+        "char_end": 276,
+        "exact_text": "במ\"ר שכל הדברים שדיבר יהודה ליוסף עד ולא הי' יכול יוסף להתאפק הי' פיוס ליוסף כו'"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ילקוט שמעוני על התורה קנ״א:א׳",
+      "sefaria_ref": "Yalkut Shimoni on Torah 151:1",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_151.1",
+      "canonical_excerpt_he": "...מְבַקֵּשׁ. (בראשית מד כ) וַנֹּאמֶר אֶל אֲדֹנִי וְגוֹ'. אֶפְשָׁר אָדָם כִּיהוּדָה מְדַבֵּר דָּבָר שֶׁאֵינוֹ בָּרוּר לוֹ וְאָחִיו מֵת אֶלָּא כָּךְ אָמַר יְהוּדָה, אִם אֲנִי אוֹמֵר לוֹ שֶׁהוּא חַי הוּא אוֹמֵר לִי הֲבִיאֵהוּ אֵלַי כְּדֶרֶךְ שֶׁאָמַר עַל בִּנְיָמִין, לְפִיכָךְ אָמַר וְאָחִיו מֵת. אָמַר רַבִּי חִיָּא בַּר אַבָּא, כָּל הַדְּבָרִים שֶׁאַתָּה קוֹרֵא מְדַבֵּר יְהוּדָה לְיוֹסֵף עַד (בראשית מה, א) \"וְלֹא יָכֹל לְהִתְאַפֵּק\". הָיָה בָּהֶן פִּיּוּס לְיוֹסֵף, פִּיּוּס לְבִנְיָמִין, פִּיּוּס לְאֶחָיו. פִּיּוּס לְיוֹסֵף, רְאוּ הֵיאַךְ נָתַן נַפְשׁוֹ עַל בָּנֶיהָ שֶׁל...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5671-02-s01-338",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8234,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7275,
+            "relevance": 0.9,
+            "topic_alignment": 0.8075,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayigash-5671-02-s01-02",
+          "sefaria_ref": "Genesis 45:1",
+          "display_he": "בראשית מ״ה:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-mem-vayigash-5671-02-s01-01",
+          "sefaria_ref": "Bereshit Rabbah 93:9",
+          "display_he": "בראשית רבה צ״ג:ט׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          334,
+          467
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Torat Emet",
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html"
     },
     {
       "citation_id": "cit-vayigash-5671-02-03",
@@ -750,6 +853,169 @@
       ]
     },
     {
+      "citation_id": "cit-cue-vayigash-5671-02-s01-340",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 863,
+        "char_end": 934,
+        "exact_text": "במהר\"ל בגבורות הקשה על היש אומרים דמחמת מכירת יוסף נגזר גלות מצרים יע\"ש"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "גבורות ה' ט׳:ג׳",
+      "sefaria_ref": "Gevurot Hashem 9:3",
+      "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem_9.3",
+      "canonical_excerpt_he": "ויש אחרים מן האחרונים שהוציאו מלבם עוד דבר אחר, שאמרו שחטא הגלות היה בחטא השבטים במכירת יוסף (בראשית לז, כח). ואף יוסף חטא מפני שעל ידו היתה המכירה, שיוסף גרם זה, שאם לא הביא דבה אל אביו (שם פסוק ב), לא אירע זה. ומפני שעל ידי צאן היתה המכירה, כדכתיב (שם פסוק יב) \"וילכו לרעות צאן אביהם בשכם\", ולפיכך על ידי צאן ירדו למצרים, \"כי אין מרעה לצאן אשר לעבדיך וגו'\" (בראשית מז, ד), אלו דברים אשר אמרו קצת מן אחרונים.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5671-02-s01-340",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.4364,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.3458,
+            "relevance": 0.5541,
+            "topic_alignment": 0.218,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.22,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
+        }
+      },
+      "quote_spans": [
+        [
+          81,
+          92
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH003874699/NLI"
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5671-02-s01-342",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 939,
+        "char_end": 959,
+        "exact_text": "בזוהר חדש מבואר כי\"א"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר חדש",
+      "sefaria_ref": "External:זוהר חדש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayigash-5671-02-s01-342",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayigash-5671-02-s01-342",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "extra_anchors": [
+        {
+          "char_start": 1006,
+          "char_end": 1131,
+          "exact_text": "הזוהר חדש הוא דאם לא הי' מכירת יוסף הי' די במה שיוסף לבד יסבול עבדות ועינוי עבור כל ישראל וכמו משיח צדקינו שהוא מחולל מפשעינו"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5671-02-s01-343",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1140,
+        "char_end": 1202,
+        "exact_text": "במדרש שאחד גולה לאספמיא ואחד לגליא בזה יכול להתקיים גלות ישראל"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "מדרש",
+      "sefaria_ref": "External:מדרש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayigash-5671-02-s01-343",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayigash-5671-02-s01-343",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
       "citation_id": "cit-mem-vayigash-5671-02-s01-02",
       "seg_index": 1,
       "source_anchor": {
@@ -798,6 +1064,111 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5671-02-s01-344",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1504,
+        "char_end": 1542,
+        "exact_text": "המ\"ר שסבור יעקב אבינו שתח\"מ מגעת בימיו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה פ״ד:י״א",
+      "sefaria_ref": "Bereshit Rabbah 84:11",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.11",
+      "canonical_excerpt_he": "...גוֹעֲרִים בִּנְבִיאֵיכֶם, שֶׁנֶּאֱמַר (ירמיה כט, כז): וְעַתָּה לָמָּה לֹא גָעַרְתָּ בְּיִרְמְיָהוּ הָעַנְּתֹתִי. (בראשית לז, י): וַיֹּאמֶר לוֹ מָה הַחֲלוֹם הַזֶּה אֲשֶׁר חָלָמְתָּ, רַבִּי לֵוִי בְּשֵׁם רַבִּי חָמָא בַּר חֲנִינָא כָּךְ הָיָה אָבִינוּ יַעֲקֹב סָבוּר שֶׁתְּחִיַּת הַמֵּתִים מַגַּעַת בְּיָמָיו, שֶׁנֶּאֱמַר: הֲבוֹא נָבוֹא, הֲבוֹא נָבוֹא אֲנִי וְאַחֶיךָ, נִיחָא, שֶׁמָּא אֲנִי וְאִמְּךָ, וַהֲלוֹא אִמְּךָ כְּבָר מֵתָה וְאַתְּ אוֹמֵר: אֲנִי וְאִמְּךָ וְאַחֶיךָ, וְלֹא הָיָה יַעֲקֹב אָבִינוּ יוֹדֵעַ שֶׁהַדְּבָרִים מַגִּיעִים לְבִלְהָה שִׁפְחַת רָחֵל שֶׁגִּדְּלַתּוּ...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5671-02-s01-344",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8155,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7112,
+            "relevance": 0.9109,
+            "topic_alignment": 0.7947,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          253,
+          309
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5671-02-s01-346",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 2084,
+        "char_end": 2207,
+        "exact_text": "מהאר\"י ז\"ל דס\"ה יש רפ\"ח נצוצין קדושין ויוסף הצדיק תיקן ר\"ב וזהו ויצבור יוסף \"בר\" ופ\"ו נצוצין הולכים ומתתקנים עד היום בגליות"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "כתבי הארי",
+      "sefaria_ref": "External:כתבי הארי",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayigash-5671-02-s01-346",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayigash-5671-02-s01-346",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     }
   ],
   "parallels": [

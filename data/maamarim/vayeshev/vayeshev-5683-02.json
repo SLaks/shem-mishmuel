@@ -274,6 +274,16 @@
             "text": "."
           },
           {
+            "raw_pos": 676,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 693,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 742,
             "replace_len": 0,
             "text": ":"
@@ -919,6 +929,62 @@
       ]
     },
     {
+      "citation_id": "cit-mem-vayeshev-5683-02-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 676,
+        "char_end": 693,
+        "exact_text": "המשקים ושר האופים"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שער הפסוקים, פרשת וישב ל״ט",
+      "sefaria_ref": "Sha'ar HaPesukim, Parashat Vayeshev 39",
+      "sefaria_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayeshev_39",
+      "canonical_excerpt_he": "ונתחיל בענין ירידת יוסף למצרים, כי הנה ענין מכירתו וגניבתו, נתבאר במצות המילה, בפרשת לך לך וע\"ש. אמנם ענין ירידתו למצרים לא נתבאר שם. וצריכים אנו בתחלה להודיע ענין מצרים, ופרעה מלך שלה, וג' שרים שלו, שר הטבחים, ושר המשקים, ושר האופים. ואח\"כ נבאר ענין ירידת יוסף שם:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayeshev-5683-02-s02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.931,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Shaar HaPesukim",
+      "source_version_url": "http://www.hebrew.grimoar.cz/vital/saar_ha-pasukim.htm",
+      "quote_spans": [
+        [
+          215,
+          233
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-vayeshev-5683-01-s09-03",
       "seg_index": 2,
       "source_anchor": {
@@ -1248,6 +1314,55 @@
           109
         ]
       ]
+    },
+    {
+      "citation_id": "cit-cue-vayeshev-5683-02-s03-332",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 269,
+        "char_end": 289,
+        "exact_text": "בזוה\"ק, ועל יוסף קאי"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש",
+      "sefaria_ref": "External:זוהר הקדוש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayeshev-5683-02-s03-332",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayeshev-5683-02-s03-332",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s10-06",
