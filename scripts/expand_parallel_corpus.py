@@ -40,32 +40,32 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import build_external_cocitations as bec  # noqa: E402
-import fetch_tanach_and_refs as ftr  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import maamar_splitter as ms  # noqa: E402
-from smlib import net as smnet  # noqa: E402
-from smlib.catalog import (  # noqa: E402
+import build_external_cocitations as bec
+import fetch_tanach_and_refs as ftr
+import hebrew_ref_resolver as hrr
+import maamar_splitter as ms
+from smlib import net as smnet
+from smlib.catalog import (
     NODE_CATALOG,
     STREAM_PREFIX_RULES,
     classify_stream as _catalog_classify_stream,
 )
-from smlib.hebrew_text import (  # noqa: E402
+from smlib.hebrew_text import (
     DIACRITICS_RE,
     HTML_TAG_RE,
     clean_he as _sm_clean_he,
     norm_search_consonants,
 )
-from smlib.io import (  # noqa: E402
+from smlib.io import (
     atomic_write_json,
     atomic_write_text,
     bump_sqlite_corpus_epoch,
     ensure_sefaria_indexes,
     open_sqlite,
 )
-from smlib.logging_utils import get_logger  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
-from smlib.sefaria_client import verify_title_match  # noqa: E402
+from smlib.logging_utils import get_logger
+from smlib.works_registry import get_works_registry
+from smlib.sefaria_client import verify_title_match
 
 log = get_logger("expand_parallel_corpus")
 

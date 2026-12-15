@@ -33,9 +33,9 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import gloss_filter as gf  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
-from smlib.blind import gate  # noqa: E402
+import gloss_filter as gf
+import rashei_tevos_resolver as rtr
+from smlib.blind import gate
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"

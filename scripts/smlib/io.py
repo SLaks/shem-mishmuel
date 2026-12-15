@@ -15,11 +15,14 @@ import json
 import os
 import sqlite3
 import tempfile
+import threading
 import time
 import re
 from pathlib import Path
 from typing import Any
 import uuid
+
+from .hebrew_text import norm_search_consonants
 
 try:
     import orjson as _orjson
@@ -38,6 +41,7 @@ __all__ = [
     "open_readonly_or_empty_sqlite",
     "fetch_existing_refs",
     "fetch_segments_map_by_refs",
+    "get_segments_schema_meta",
     "search_segments_by_prefix",
     "sql_prefix_range",
     "ensure_sefaria_indexes",
@@ -294,6 +298,7 @@ def open_sqlite(
                 except sqlite3.Error:
                     pass
         finally:
+            _evict_schema_meta_cache(con)
             con.close()
 
 
@@ -375,6 +380,59 @@ def sql_prefix_range(prefix: str) -> tuple[str, str]:
     raise ValueError(f"Cannot compute exclusive upper bound for prefix {prefix!r}")
 
 
+_SCHEMA_META_LOCK = threading.Lock()
+_SCHEMA_META_CACHE: dict[tuple[int, str, int, int, int, int], tuple[set[str], bool, bool]] = {}
+
+
+def _evict_schema_meta_cache(conn: sqlite3.Connection) -> None:
+    conn_id = id(conn)
+    with _SCHEMA_META_LOCK:
+        stale_keys = [k for k in _SCHEMA_META_CACHE if k[0] == conn_id]
+        for k in stale_keys:
+            _SCHEMA_META_CACHE.pop(k, None)
+
+
+def get_segments_schema_meta(sqlite_cur: sqlite3.Cursor | sqlite3.Connection) -> tuple[set[str], bool, bool]:
+    """Return `(segments_cols, has_seg_he_refs, has_segments_fts)`.
+
+    Caches file-backed connections by `(id(conn), norm_path, st_ino, st_mtime_ns, st_size, schema_version)`
+    and skips caching for `:memory:` databases so raw `sqlite3.connect(':memory:')` reuse never collides.
+    """
+    conn = sqlite_cur if isinstance(sqlite_cur, sqlite3.Connection) else sqlite_cur.connection
+    db_row = conn.execute("PRAGMA database_list").fetchone()
+    db_file = str(db_row[2] or "") if db_row and len(db_row) >= 3 else ""
+    conn_id = id(conn)
+    cache_key: tuple[int, str, int, int, int, int] | None = None
+    if db_file:
+        sv_row = conn.execute("PRAGMA schema_version").fetchone()
+        schema_ver = int(sv_row[0]) if sv_row and sv_row[0] is not None else 0
+        try:
+            st = os.stat(db_file)
+            stat_sig = (int(st.st_ino), int(st.st_mtime_ns), int(st.st_size))
+        except OSError:
+            stat_sig = (0, 0, 0)
+        norm_path = os.path.normcase(os.path.abspath(db_file))
+        cache_key = (conn_id, norm_path, stat_sig[0], stat_sig[1], stat_sig[2], schema_ver)
+        with _SCHEMA_META_LOCK:
+            cached = _SCHEMA_META_CACHE.get(cache_key)
+        if cached is not None:
+            return cached
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
+    has_seg_he_refs = bool(
+        conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='seg_he_refs'").fetchone()
+    )
+    has_fts = bool(conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='segments_fts'").fetchone())
+    meta = (cols, has_seg_he_refs, has_fts)
+    if cache_key is not None:
+        with _SCHEMA_META_LOCK:
+            if len(_SCHEMA_META_CACHE) > 256:
+                _SCHEMA_META_CACHE.clear()
+            for k in [k for k in _SCHEMA_META_CACHE if k[0] == conn_id]:
+                _SCHEMA_META_CACHE.pop(k, None)
+            _SCHEMA_META_CACHE[cache_key] = meta
+    return meta
+
+
 def search_segments_by_prefix(
     sqlite_cur: sqlite3.Cursor,
     prefix: str,
@@ -387,13 +445,7 @@ def search_segments_by_prefix(
     if not pref_clean:
         return []
     lo, hi = sql_prefix_range(pref_clean)
-    cols = {r[1] for r in sqlite_cur.execute("PRAGMA table_info(segments)").fetchall()}
-    has_seg_he_refs = bool(
-        sqlite_cur.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='seg_he_refs'").fetchone()
-    )
-    has_fts = bool(
-        sqlite_cur.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='segments_fts'").fetchone()
-    )
+    cols, has_seg_he_refs, has_fts = get_segments_schema_meta(sqlite_cur)
     cat_expr = "s.category" if "category" in cols else "''"
     url_expr = "s.sefaria_url" if "sefaria_url" in cols else "''"
     wc_filter = "AND s.word_count <= 2500" if "word_count" in cols else ""
@@ -408,8 +460,12 @@ def search_segments_by_prefix(
     else:
         href_expr = "''"
 
-    clean_terms = [re.sub(r'["*()\'\u0591-\u05C7]', "", str(t or "")).strip() for t in query_terms]
-    fts_tokens = [t for t in dict.fromkeys(clean_terms) if len(t) >= 2][:6]
+    clean_tokens: list[str] = []
+    for t in query_terms:
+        cleaned = norm_search_consonants(str(t or ""))
+        cleaned = re.sub(r'["*()\']', " ", cleaned)
+        clean_tokens.extend(tok for tok in cleaned.split() if len(tok) >= 2)
+    fts_tokens = list(dict.fromkeys(clean_tokens))[:6]
 
     rows: list[tuple[str, str, str, str, str]] = []
     if has_fts and fts_tokens:
@@ -867,8 +923,11 @@ def get_sqlite_corpus_epoch(conn_or_path: sqlite3.Connection | str | os.PathLike
     p = Path(conn_or_path)
     if not p.exists():
         return 0
-    with open_sqlite(p, readonly=True) as con:
-        return _read(con)
+    try:
+        with open_sqlite(p, readonly=True) as con:
+            return _read(con)
+    except sqlite3.Error:
+        return 0
 
 
 def bump_sqlite_corpus_epoch(conn: sqlite3.Connection) -> int:

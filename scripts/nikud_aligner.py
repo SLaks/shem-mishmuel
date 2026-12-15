@@ -506,9 +506,7 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
 
     out_clusters: list[tuple[str, str]] = []
     for r_idx, op, payload in steps:
-        if op == "exact":
-            out_clusters.append((r_chars[r_idx], payload))
-        elif op == "keep_raw_punct":
+        if op == "exact" or op == "keep_raw_punct":
             out_clusters.append((r_chars[r_idx], payload))
         elif op in ("drop_p_punct", "drop_extra_yod"):
             continue
@@ -555,9 +553,12 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
                 if "\u05bc" in prev_m and VOWEL_ONLY_RE.search(prev_m):
                     # Move consonant vowel from first י to second י? Keep דַּיָּן pattern: יָּ + י or י + יָּ
                     out_clusters.append(("י", ""))
-                elif CHIRIK_TZERE_SEGOL_RE.search(prev_m):
-                    out_clusters.append(("י", ""))
-                elif "\u05b0" in prev_m or "\u05b7" in prev_m or "\u05b8" in prev_m:
+                elif (
+                    CHIRIK_TZERE_SEGOL_RE.search(prev_m)
+                    or "\u05b0" in prev_m
+                    or "\u05b7" in prev_m
+                    or "\u05b8" in prev_m
+                ):
                     out_clusters.append(("י", ""))
                 else:
                     return None
@@ -566,9 +567,7 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
                 new_prev_m, _ = _strip_chirik_from_patach(prev_m)
                 out_clusters[-1] = (prev_c, new_prev_m)
                 out_clusters.append(("י", "\u05b4"))
-            elif CHIRIK_TZERE_SEGOL_RE.search(prev_m):
-                out_clusters.append(("י", ""))
-            elif "\u05b8" in prev_m:
+            elif CHIRIK_TZERE_SEGOL_RE.search(prev_m) or "\u05b8" in prev_m:
                 out_clusters.append(("י", ""))
             elif prev_m == "" and len(out_clusters) >= 2:
                 return None

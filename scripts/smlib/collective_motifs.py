@@ -40,7 +40,7 @@ from .hebrew_norm import (
     skeleton_word_clean,
     strip_proclitics,
 )
-from .hebrew_text import strip_diacritics
+from .hebrew_text import strip_diacritics, trim_word_boundary
 from .io import atomic_write_json, open_sqlite
 from .logging_utils import get_logger
 from .work_matcher import canonical_work_key
@@ -537,7 +537,7 @@ def compute_motif_signature(
     base = normalize_base_locus(base_locus_ref)
     sig_seed = f"{base.lower()}|{'_'.join(top_stems)}" if base else "|".join(top_stems)
     if not sig_seed.strip("|"):
-        sig_seed = strip_diacritics(norm_quotes(exact_text or cue)).strip()[:80]
+        sig_seed = trim_word_boundary(strip_diacritics(norm_quotes(exact_text or cue)).strip(), 80)
     digest = hashlib.sha1(sig_seed.encode("utf-8")).hexdigest()[:6]
     base_slug = _to_ascii_slug(base, 18) if base else _to_ascii_slug(" ".join(stems[:2]), 18)
     stem_slug = _to_ascii_slug(" ".join(stems[:2]), 16) if base else _to_ascii_slug(" ".join(stems[2:4]), 14)
@@ -942,12 +942,14 @@ def question_window_boost(
 def build_collective_motif_registry(
     shard_docs: Mapping[str, Mapping[str, Any]],
     *,
-    existing_registry_path: Path | None = DEFAULT_REGISTRY_PATH,
-    out_path: Path | None = DEFAULT_REGISTRY_PATH,
+    existing_registry_path: Path | None = None,
+    out_path: Path | None = None,
     write: bool = False,
 ) -> dict[str, Any]:
     """Refresh `local_db/collective_motif_registry.json` from verified shards for 0-token reuse."""
-    existing = load_motif_registry(existing_registry_path)
+    eff_existing = DEFAULT_REGISTRY_PATH if existing_registry_path is None else existing_registry_path
+    eff_out = DEFAULT_REGISTRY_PATH if out_path is None else out_path
+    existing = load_motif_registry(eff_existing)
     motifs: dict[str, dict[str, Any]] = dict(existing.get("motifs") or {})
 
     for mid, doc in sorted(shard_docs.items()):
@@ -1009,7 +1011,7 @@ def build_collective_motif_registry(
                 "base_locus_he": base_he or existing_ent.get("base_locus_he") or "",
                 "motif_stems": sorted(set(existing_ent.get("motif_stems") or []) | set(stems)),
                 "title_he": existing_ent.get("title_he")
-                or strip_diacritics(exact_text)[:110]
+                or trim_word_boundary(strip_diacritics(exact_text), 110)
                 or str(seg.get("step_he") or ""),
                 "primary_sefaria_ref": str(cit.get("sefaria_ref") or ""),
                 "primary_display_ref_he": str(cit.get("display_ref_he") or ""),
@@ -1023,8 +1025,8 @@ def build_collective_motif_registry(
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "motifs": dict(sorted(motifs.items())),
     }
-    if write and out_path is not None:
-        atomic_write_json(out_path, payload, indent=2)
+    if write and eff_out is not None:
+        atomic_write_json(eff_out, payload, indent=2)
     return payload
 
 
@@ -1083,13 +1085,16 @@ def build_collective_motifs_index(
     shard_docs: Mapping[str, Mapping[str, Any]],
     *,
     store: AdaptiveLearningStore,
-    sqlite_path: Path | None = DEFAULT_SQLITE_PATH,
-    registry_path: Path | None = DEFAULT_REGISTRY_PATH,
-    out_path: Path | None = DEFAULT_MOTIFS_INDEX_PATH,
+    sqlite_path: Path | None = None,
+    registry_path: Path | None = None,
+    out_path: Path | None = None,
     write: bool = False,
 ) -> dict[str, Any]:
     """Build Option C `data/indexes/collective_motifs.json` from all shards with `motif_id` citations."""
-    reg_doc = load_motif_registry(registry_path)
+    eff_sqlite = DEFAULT_SQLITE_PATH if sqlite_path is None else sqlite_path
+    eff_registry = DEFAULT_REGISTRY_PATH if registry_path is None else registry_path
+    eff_out = DEFAULT_MOTIFS_INDEX_PATH if out_path is None else out_path
+    reg_doc = load_motif_registry(eff_registry)
     reg_motifs = reg_doc.get("motifs") or {}
     cue_pattern = compile_vague_cue_pattern(store)
 
@@ -1097,7 +1102,7 @@ def build_collective_motifs_index(
     scripts_dir = str(ROOT / "scripts")
     if scripts_dir not in sys.path:
         sys.path.insert(0, scripts_dir)
-    import citation_highlighter as ch  # noqa: E402
+    import citation_highlighter as ch
 
     motif_buckets: dict[str, dict[str, Any]] = {}
     for mid, doc in sorted(shard_docs.items()):
@@ -1128,7 +1133,7 @@ def build_collective_motifs_index(
                     "motif_id": motif_id,
                     "title_he": str(
                         reg_ent.get("title_he")
-                        or strip_diacritics(exact_text)[:110]
+                        or trim_word_boundary(strip_diacritics(exact_text), 110)
                         or (segs_by_idx.get(s_idx) or {}).get("step_he")
                         or motif_id
                     ),
@@ -1143,7 +1148,7 @@ def build_collective_motifs_index(
 
             # Extract concise cue phrase from the anchor
             cue_m = cue_pattern.search(strip_diacritics(exact_text))
-            cue_he = cue_m.group(0) if cue_m else strip_diacritics(exact_text)[:40]
+            cue_he = cue_m.group(0) if cue_m else trim_word_boundary(strip_diacritics(exact_text), 40)
 
             occs_list: list[dict[str, Any]] = bucket["occurrences"]
             occs_list.append(
@@ -1161,7 +1166,7 @@ def build_collective_motifs_index(
                 }
             )
 
-    sql_ctx = open_sqlite(sqlite_path, readonly=True) if (sqlite_path and sqlite_path.exists()) else nullcontext(None)
+    sql_ctx = open_sqlite(eff_sqlite, readonly=True) if (eff_sqlite and eff_sqlite.exists()) else nullcontext(None)
     motifs_out: list[dict[str, Any]] = []
     total_witnesses = 0
     total_occurrences = 0
@@ -1296,6 +1301,6 @@ def build_collective_motifs_index(
         },
         "motifs": motifs_out,
     }
-    if write and out_path is not None:
-        atomic_write_json(out_path, index_doc, indent=2)
+    if write and eff_out is not None:
+        atomic_write_json(eff_out, index_doc, indent=2)
     return index_doc

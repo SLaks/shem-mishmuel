@@ -20,11 +20,11 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import nikud_aligner as na  # noqa: E402
-from smlib import net as smnet  # noqa: E402
-from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
-from smlib.blind import gate  # noqa: E402
-from smlib.hebrew_norm import (  # noqa: E402
+import nikud_aligner as na
+from smlib import net as smnet
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
+from smlib.blind import gate
+from smlib.hebrew_norm import (
     expand_search_abbreviations,
     fold_final_letters,
     is_valid_proclitic_prefix,
@@ -36,9 +36,9 @@ from smlib.hebrew_norm import (  # noqa: E402
     strip_proclitic_prefix,
     strip_proclitics,
 )
-from smlib.hebrew_text import strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite, safe_slug  # noqa: E402
-from smlib.logging_utils import get_logger  # noqa: E402
+from smlib.hebrew_text import strip_diacritics
+from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite, safe_slug
+from smlib.logging_utils import get_logger
 
 log = get_logger("repair_nikud_and_homographs")
 
@@ -349,10 +349,7 @@ def map_dicta_to_records_with_morph(
     else:
         sm = difflib.SequenceMatcher(None, r_strs, g_strs, autojunk=False)
         for tag, i1, i2, j1, j2 in sm.get_opcodes():
-            if tag == "equal":
-                for k in range(i2 - i1):
-                    aligned_groups[i1 + k] = groups[j1 + k]
-            elif tag == "replace" and (i2 - i1) == (j2 - j1):
+            if tag == "equal" or (tag == "replace" and (i2 - i1) == (j2 - j1)):
                 for k in range(i2 - i1):
                     aligned_groups[i1 + k] = groups[j1 + k]
 
@@ -564,9 +561,7 @@ def norm_match_key(tok: str) -> str:
 
 
 def _strip_single_proclitic_key(tok: str) -> str:
-    s = na.strip_nikud(tok).strip(na.PUNCT_TRIM)
-    if len(s) >= 4 and s[0] in "שולבכמהד":
-        s = s[1:]
+    s = strip_proclitics(na.strip_nikud(tok).strip(na.PUNCT_TRIM), max_strip=1, min_stem_len=3)
     if len(s) >= 3:
         s = s[0] + s[1:].replace("ו", "").replace("י", "")
     return s
@@ -781,11 +776,13 @@ def hydrate_maamar_nakdan_cache(
     maamar_id: str,
     doc: dict[str, Any],
     *,
-    cache_dir: Path = CACHE_DIR,
-    nakdan_raw_dir: Path = NAKDAN_RAW_DIR,
+    cache_dir: Path | None = None,
+    nakdan_raw_dir: Path | None = None,
 ) -> Path | None:
     """Hydrate missing per-maamar `nakdan_ktivmale_cache/<mid>.json` offline from raw chapter Nakdan caches or `source_nikud`."""
-    cpath = cache_dir / f"{maamar_id}.json"
+    eff_cache_dir = CACHE_DIR if cache_dir is None else cache_dir
+    eff_nakdan_raw_dir = NAKDAN_RAW_DIR if nakdan_raw_dir is None else nakdan_raw_dir
+    cpath = eff_cache_dir / f"{maamar_id}.json"
     if cpath.exists():
         return cpath
 
@@ -793,10 +790,10 @@ def hydrate_maamar_nakdan_cache(
     sec_slug = safe_slug(sec_id) if sec_id else ""
     alt_slug = re.sub(r"[^a-z0-9]+", "_", sec_id.lower()).strip("_") if sec_id else ""
     raw_by_cons: dict[str, list[str]] = {}
-    if sec_slug and nakdan_raw_dir.exists():
-        cand_files = list(sorted(nakdan_raw_dir.glob(f"nakdan_{sec_slug}_*.json")))
+    if sec_slug and eff_nakdan_raw_dir.exists():
+        cand_files = list(sorted(eff_nakdan_raw_dir.glob(f"nakdan_{sec_slug}_*.json")))
         if alt_slug and alt_slug != sec_slug:
-            cand_files.extend(sorted(nakdan_raw_dir.glob(f"nakdan_{alt_slug}_*.json")))
+            cand_files.extend(sorted(eff_nakdan_raw_dir.glob(f"nakdan_{alt_slug}_*.json")))
         for ch_file in dict.fromkeys(cand_files):
             try:
                 ch_doc = json.loads(ch_file.read_text(encoding="utf-8"))
@@ -836,7 +833,7 @@ def hydrate_maamar_nakdan_cache(
 
     if not segs_out:
         return None
-    cache_dir.mkdir(parents=True, exist_ok=True)
+    eff_cache_dir.mkdir(parents=True, exist_ok=True)
     atomic_write_json(
         cpath,
         {"maamar_id": maamar_id, "schema_version": "1.0.0", "segments": segs_out},
@@ -1298,7 +1295,7 @@ def apply_collocation_guardrails(
     for i in range(n):
         w = stripped[i]
         rtok = raw_words[i]
-        lead, core, trail = strip_outer_punct(rtok)
+        lead, _core, trail = strip_outer_punct(rtok)
         opts = all_opts[i]
         if layer_tags[i] == "skip":
             continue
@@ -1883,8 +1880,12 @@ def _classify_morph_clash_inner(
         if has_chirik_alt and (
             re.search(r"ה\u05b6[\u05D0-\u05EA][\u05B0-\u05C7]*\u05b5\u05d9", c_norm)
             or "\u05de\u05b0\u05e7\u05b7\u05d1\u05bc\u05b5\u05d9\u05dc" in c_norm
-            or _morph_has(m0, "NOUN")
-            and any(_morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB") for k in range(1, len(cand_opts)))
+            or (
+                _morph_has(m0, "NOUN")
+                and any(
+                    _morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB") for k in range(1, len(cand_opts))
+                )
+            )
         ):
             return "r10_tsere_yod_vs_chirik_yod", cand_opts
 
@@ -1901,7 +1902,7 @@ def _classify_morph_clash_inner(
             return "r12_tense_parallel_clash", cand_opts
 
     # Rule 13: Intra-segment stem/lemma consistency (`בִּיוֵן`/`דְּמֵחֲכָמָה`/`שֶׁעָשׂוּ`)
-    bare_core = core[1:] if len(core) >= 4 and core[0] in "ושדהלכמב" else core
+    bare_core = strip_proclitics(core, max_strip=1, min_stem_len=3)
     if len(bare_core) >= 3 and sum(1 for sw in stripped if bare_core in sw) >= 2:
         lex0 = m0.get("lex") or ""
         if lex0 and any(
@@ -2459,7 +2460,7 @@ def cmd_overlay_only() -> int:
 def cmd_apply(run_dir: Path | None = None) -> int:
     scope_mids = _scoped_mids_from_run_dir(run_dir)
     with open_sqlite(SQLITE_PATH) as conn:
-        shard_state, stats = run_layers_1_to_3(conn, scope_mids=scope_mids)
+        shard_state, _stats = run_layers_1_to_3(conn, scope_mids=scope_mids)
 
     batch_dir = (run_dir / "nikud_batches") if run_dir is not None else BATCH_DIR
     authored_dir = (run_dir / "nikud_authored") if run_dir is not None else AUTHORED_DIR

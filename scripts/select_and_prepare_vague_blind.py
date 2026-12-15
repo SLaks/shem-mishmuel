@@ -26,10 +26,10 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from smlib.adaptive_learning import AdaptiveLearningStore, resolve_learning_path  # noqa: E402
-from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
-from smlib.blind import gate  # noqa: E402
-from smlib.collective_motifs import (  # noqa: E402
+from smlib.adaptive_learning import AdaptiveLearningStore, resolve_learning_path
+from smlib.batching import derive_run_seed, pack_batches
+from smlib.blind import gate
+from smlib.collective_motifs import (
     classify_cue_multiplicity,
     load_motif_registry,
     target_candidate_count,
@@ -40,8 +40,8 @@ from smlib.hebrew_text import (
     clean_he as _sm_clean_he,
     norm_search_consonants,
     strip_diacritics,
-)  # noqa: E402
-from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+)
+from smlib.io import atomic_write_json, open_sqlite
 
 SHORTLIST_PATH = ROOT / "local_db" / "vague_candidates_shortlist.json"
 INVENTORY_PATH = ROOT / "local_db" / "vague_refs_inventory.json"

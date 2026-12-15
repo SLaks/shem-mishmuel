@@ -14,6 +14,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from .hebrew_text import trim_word_boundary
 from .works_registry import get_works_registry, is_boundary_prefix_match
 
 _REG = get_works_registry()
@@ -703,7 +704,7 @@ def classify_citation_usage(
     raw = seg_obj["source_raw"]
     ctx = raw[max(0, anc_start - 55) : min(len(raw), anc_start + len(anc_text) + 75)]
     if any(k in ctx for k in ("דקדק", "מדוקדק", "דייק", "ולא כתיב", "מדכתיב", "נקוד על", "שלשלת")):
-        return ("diyuk_wording", anc_text[:45].strip())
+        return ("diyuk_wording", trim_word_boundary(anc_text, 45))
     if any(k in ctx for k in ("ליישב", "סתירת", "ורמינהו", "והא כתיב")):
         return ("resolved_contradiction", None)
     if seg_obj.get("discourse_role") == "kushya" or any(k in ctx for k in ("יפלא", "להבין", "הקשה", "קשה")):

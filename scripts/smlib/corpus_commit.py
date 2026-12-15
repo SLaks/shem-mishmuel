@@ -21,7 +21,8 @@ from typing import Any, cast
 from .audits_store import LEGACY_MONOLITHIC_FILENAME, build_sharded_audit_writes
 from .blind import GateError, gate
 from .catalog import CORPUS_META, ROLE_HE_MAP, SECTION_META_BY_ID, compute_sort_key
-from .io import atomic_write_json, open_sqlite
+from .hebrew_text import trim_word_boundary
+from .io import atomic_write_json, fast_loads, open_sqlite
 
 __all__ = [
     "PathLike",
@@ -278,7 +279,7 @@ def rebuild_sources_index(
                 "sefaria_url": s_url,
                 "display_ref_he": disp_he,
                 "sort_key": compute_sort_key(s_ref),
-                "canonical_snippet_he": snippet_he[:180],
+                "canonical_snippet_he": trim_word_boundary(snippet_he, 180),
                 "appearances": [],
             }
             if source_provider and source_provider != "unavailable":
@@ -428,9 +429,12 @@ def rebuild_and_commit_corpus_indexes(
     extra_index_writes: WriteSpec = (),
     build_graph_fn: Callable[..., dict[str, Any]] | None = None,
     manifest_overrides: Mapping[str, Any] | None = None,
+    local_db_dir: PathLike | None = None,
 ) -> dict[str, Any]:
     """Compute toc, sources, unresolved_sources, audits, optional topics/themes/graph, and manifest, validate, and commit atomically."""
     d_dir = Path(data_dir)
+    repo_root = Path(__file__).resolve().parents[2]
+    d_resolved = d_dir.resolve()
     toc_path = d_dir / "toc.json"
     sources_path = d_dir / "indexes" / "sources.json"
     topics_path = d_dir / "indexes" / "topics.json"
@@ -438,7 +442,13 @@ def rebuild_and_commit_corpus_indexes(
     unresolved_path = d_dir / "unresolved_sources.json"
     manifest_path = d_dir / "manifest.json"
     graph_path = d_dir / "indexes" / "graph.json"
-    workspace_local_db = d_dir.parent / "local_db"
+    workspace_local_db = Path(local_db_dir) if local_db_dir is not None else (d_dir.parent / "local_db")
+    allow_local_db_writes = (
+        local_db_dir is not None
+        or d_resolved == (repo_root / "data").resolve()
+        or not d_resolved.is_relative_to(repo_root)
+        or d_resolved.parent != repo_root
+    )
     sqlite_p = Path(sqlite_path)
 
     # Compute citation verification summary counts & per-maamar citation counts in memory
@@ -467,7 +477,7 @@ def rebuild_and_commit_corpus_indexes(
     if prebuilt_toc_doc is not None:
         index_writes.append((toc_path, prebuilt_toc_doc))
     elif toc_path.exists():
-        toc_doc = json.loads(toc_path.read_text(encoding="utf-8"))
+        toc_doc = fast_loads(toc_path.read_bytes())
         for vol in toc_doc.get("volumes", []):
             for sec in vol.get("sections", []):
                 for yr in sec.get("years", []):
@@ -530,9 +540,7 @@ def rebuild_and_commit_corpus_indexes(
     else:
         licenses_fn = manifest_licenses_builder
 
-    manifest_doc: dict[str, Any] = (
-        json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
-    )
+    manifest_doc: dict[str, Any] = fast_loads(manifest_path.read_bytes()) if manifest_path.exists() else {}
     if manifest_overrides:
         for mk, mv in manifest_overrides.items():
             if mk in ("provenance", "verification_summary", "entrypoints") and isinstance(mv, Mapping):
@@ -621,7 +629,7 @@ def rebuild_and_commit_corpus_indexes(
     legacy_monolith = d_dir / "audits" / LEGACY_MONOLITHIC_FILENAME
     legacy_monolith.unlink(missing_ok=True)
     # Refresh auto-mined Corpus Quote Memory & Collective Motif Registry whenever committing
-    if sqlite_p.exists():
+    if allow_local_db_writes and sqlite_p.exists():
         from .corpus_quote_memory import build_corpus_quote_memory
 
         with open_sqlite(sqlite_p, readonly=True) as qm_con:
@@ -632,7 +640,7 @@ def rebuild_and_commit_corpus_indexes(
                 out_path=workspace_local_db / "corpus_quote_memory.json",
                 write=True,
             )
-    if has_motif_cits:
+    if allow_local_db_writes and has_motif_cits:
         from .collective_motifs import build_collective_motif_registry
 
         build_collective_motif_registry(

@@ -31,14 +31,14 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import build_external_cocitations as bec  # noqa: E402
-import external_source_resolver as esr  # noqa: E402
-import fetch_tanach_and_refs as ftr  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-from smlib import net as smnet  # noqa: E402
-from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, ensure_sefaria_indexes, open_sqlite  # noqa: E402
-from smlib.logging_utils import get_logger  # noqa: E402
-from smlib.works_registry import WorkEntry, get_works_registry  # noqa: E402
+import build_external_cocitations as bec
+import external_source_resolver as esr
+import fetch_tanach_and_refs as ftr
+import hebrew_ref_resolver as hrr
+from smlib import net as smnet
+from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, ensure_sefaria_indexes, open_sqlite
+from smlib.logging_utils import get_logger
+from smlib.works_registry import WorkEntry, get_works_registry
 
 log = get_logger("ingest_otzaria_parallels")
 

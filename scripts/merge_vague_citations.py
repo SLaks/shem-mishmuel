@@ -16,22 +16,22 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
-import citation_chain_builder as ccb  # noqa: E402
-import citation_zone_matcher as czm  # noqa: E402
-import external_source_resolver as esr  # noqa: E402
-import citation_highlighter as ch  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import select_and_prepare_vague_blind as spvb  # noqa: E402
-import source_license_resolver as slr  # noqa: E402
-from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore, resolve_learning_path  # noqa: E402
-from smlib.audits_store import load_audits_doc  # noqa: E402
-from smlib.blind import (  # noqa: E402
+import citation_chain_builder as ccb
+import citation_zone_matcher as czm
+import external_source_resolver as esr
+import citation_highlighter as ch
+import hebrew_ref_resolver as hrr
+import select_and_prepare_vague_blind as spvb
+import source_license_resolver as slr
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore, resolve_learning_path
+from smlib.audits_store import load_audits_doc
+from smlib.blind import (
     coerce_verdict,
     enforce_canary_gate,
     gate,
     load_typed_verdicts_map,
 )
-from smlib.catalog import (  # noqa: E402
+from smlib.catalog import (
     CANONICAL_BOOK_ORDER,
     CORPUS_META,
     ROLE_HE_MAP,
@@ -39,19 +39,20 @@ from smlib.catalog import (  # noqa: E402
     classify_citation_usage,
     compute_sort_key,
 )
-from smlib.chronology import classify_witness_chronology  # noqa: E402
-from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations  # noqa: E402
-from smlib.collective_motifs import (  # noqa: E402
+from smlib.chronology import classify_witness_chronology
+from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations
+from smlib.collective_motifs import (
     canonicalize_source_url,
     classify_cue_multiplicity,
     extract_provider_from_ref,
 )
-from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
-from smlib.editorial_sync import sync_shard_editorial  # noqa: E402
-from smlib.io import open_readonly_or_empty_sqlite  # noqa: E402
-from smlib.schemas import BlindCitationVerdict, resolve_citation_mode_and_status  # noqa: E402
+from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
+from smlib.editorial_sync import sync_shard_editorial
+from smlib.hebrew_text import trim_word_boundary
+from smlib.io import open_readonly_or_empty_sqlite
+from smlib.schemas import BlindCitationVerdict, resolve_citation_mode_and_status
 
-from smlib.works_registry import get_works_registry  # noqa: E402
+from smlib.works_registry import get_works_registry
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -117,8 +118,9 @@ def clean_display_ref_he(raw_he_ref: str | None, sefaria_ref: str) -> str:
     return hrr.resolve_hebrew_ref(sefaria_ref, raw_he_ref or "")
 
 
-def load_blind_verdicts(verdicts_dir: Path = VERDICTS_DIR) -> dict[str, BlindCitationVerdict]:
-    verdicts = load_typed_verdicts_map(verdicts_dir, BlindCitationVerdict, pattern="verdicts_*.json")
+def load_blind_verdicts(verdicts_dir: Path | None = None) -> dict[str, BlindCitationVerdict]:
+    eff_verdicts_dir = VERDICTS_DIR if verdicts_dir is None else verdicts_dir
+    verdicts = load_typed_verdicts_map(eff_verdicts_dir, BlindCitationVerdict, pattern="verdicts_*.json")
     for bid, v in verdicts.items():
         gate(
             len(v.src_claim_he) >= 8 and len(v.tgt_claim_he) >= 8,
@@ -153,7 +155,7 @@ def rebuild_sources_index(shard_docs: Mapping[str, Mapping[str, Any]]) -> dict[s
                 "sefaria_url": s_url,
                 "display_ref_he": disp_he,
                 "sort_key": compute_sort_key(s_ref),
-                "canonical_snippet_he": snippet_he[:180],
+                "canonical_snippet_he": trim_word_boundary(snippet_he, 180),
                 "appearances": [],
             }
             if source_provider and source_provider != "unavailable":
@@ -329,9 +331,10 @@ def score_scoped_vague_shards(
     shard_docs: Mapping[str, dict[str, Any]],
     scoped_mids: set[str] | None,
     *,
-    sqlite_path: Path = SQLITE_PATH,
+    sqlite_path: Path | None = None,
 ) -> int:
     """Attach 8-dimension `verification.accuracy_scores` onto all scoped shards after Step 6B merging."""
+    eff_sqlite_path = SQLITE_PATH if sqlite_path is None else sqlite_path
     target_docs = [doc for mid, doc in sorted(shard_docs.items()) if scoped_mids is None or mid in scoped_mids]
     if not target_docs:
         return 0
@@ -342,12 +345,12 @@ def score_scoped_vague_shards(
         if c.get("sefaria_ref")
     }
     scorer_ctx = (
-        CitationCorpusContext.from_sqlite(sqlite_path, needed_refs=needed_refs)
-        if sqlite_path.exists()
+        CitationCorpusContext.from_sqlite(eff_sqlite_path, needed_refs=needed_refs)
+        if eff_sqlite_path.exists()
         else CitationCorpusContext()
     )
     scored_docs = 0
-    with open_readonly_or_empty_sqlite(sqlite_path) as score_con:
+    with open_readonly_or_empty_sqlite(eff_sqlite_path) as score_con:
         for doc in target_docs:
             if doc.get("citations"):
                 score_maamar_citations(doc, scorer_ctx, sqlite_conn=score_con, write_into_doc=True)
@@ -877,7 +880,7 @@ def main() -> int:
             new_audits.extend(vid_audits)
 
             # Primary witness is first accepted (usually authored primary; promotes first accepted additional witness if primary was rejected)
-            p_bid, meta, v = accepted_witnesses[0]
+            _p_bid, meta, v = accepted_witnesses[0]
             verd = v.verdict
             g_note = v.girsa_note_he
             p_role = str(meta.get("witness_role") or "primary")

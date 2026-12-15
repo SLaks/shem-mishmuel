@@ -22,14 +22,14 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_zone_matcher as czm  # noqa: E402
-import gloss_filter as gf  # noqa: E402
-import nikud_aligner as na  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
-from smlib.blind import try_parse_verdict  # noqa: E402
-from smlib.catalog import VALID_RELS, VALID_ROLES  # noqa: E402
-from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
-from smlib.schemas import (  # noqa: E402
+import citation_zone_matcher as czm
+import gloss_filter as gf
+import nikud_aligner as na
+import rashei_tevos_resolver as rtr
+from smlib.blind import try_parse_verdict
+from smlib.catalog import VALID_RELS, VALID_ROLES
+from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
+from smlib.schemas import (
     BlindCitationVerdict,
     CueAuthorDecision,
     HydeExpansionDecision,

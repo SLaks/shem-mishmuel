@@ -29,21 +29,19 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_zone_matcher as czm  # noqa: E402
-import merge_extracted_citations as mec  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
-import verify_and_resolve_extractions as vre  # noqa: E402
-from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
-from smlib.citation_scorer import CitationCorpusContext, score_citation, should_auto_accept  # noqa: E402
-from smlib.hebrew_norm import matches_with_proclitics  # noqa: E402
-from smlib.hebrew_text import (  # noqa: E402
+import citation_zone_matcher as czm
+import verify_and_resolve_extractions as vre
+from smlib.batching import derive_run_seed, pack_batches
+from smlib.citation_matcher import extract_content_words
+from smlib.citation_scorer import CitationCorpusContext, score_citation, should_auto_accept
+from smlib.hebrew_text import (
     DIACRITICS_RE,
     HTML_TAG_RE,
     clean_html,
     strip_diacritics,
     trim_word_boundary,
 )
-from smlib.io import (  # noqa: E402
+from smlib.io import (
     atomic_write_json,
     atomic_write_text,
     fetch_segments_map_by_refs,
@@ -60,30 +58,12 @@ MAX_BLIND_ITEMS = 60
 NIKUD_TAAMIM_RE = DIACRITICS_RE
 HTML_RE = HTML_TAG_RE
 
-INTRO_WORDS: frozenset[str] = frozenset(
-    {czm.norm_cons(s) for s in mec.CANONICAL_INTRO_STEMS if czm.norm_cons(s)} | {"בזה", "עוד"}
-)
-
-
-def sha256_str(s: str) -> str:
-    return hashlib.sha256(s.encode("utf-8")).hexdigest()
-
 
 def clean_for_blind_llm(text: str, preserve_masora: bool = False) -> str:
     t = clean_html(text or "")
     if not preserve_masora:
         t = strip_diacritics(t)
     return re.sub(r"\s+", " ", t).strip()
-
-
-def content_word_count(exact_text: str) -> int:
-    expanded = czm.norm_cons(rtr.expand_unambiguous_acronyms_for_search(exact_text))
-    words = [
-        w
-        for w in expanded.split()
-        if len(w) >= 2 and w not in czm.STOPWORDS_HE and not matches_with_proclitics(w, INTRO_WORDS)
-    ]
-    return len(words)
 
 
 def main() -> int:
@@ -133,56 +113,19 @@ def main() -> int:
     all_passages: list[tuple[str, str, str]] = []  # (sm_ref, sm_win, exact_text)
     seq = 0
 
-    for mid, segs_dict in sorted(resolved_all.items()):
-        shard_doc = json.loads((ROOT / tok_index[mid]["shard_path"]).read_text(encoding="utf-8"))
-        sm_base_ref = shard_doc["provenance"]["sefaria_ref"]
-        raw_by_s = {s["seg_index"]: s["source_raw"] for s in shard_doc["segments"]}
+    def sha256_str(s: str) -> str:
+        return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
-        for s_key, sobj in sorted(segs_dict.items(), key=lambda kv: int(kv[0])):
-            s_idx = int(s_key)
-            s_raw = raw_by_s[s_idx]
-            sm_seg_ref = f"{sm_base_ref}:{s_idx}"
+    with open_readonly_or_empty_sqlite(DB_PATH) as score_conn:
+        for mid, segs_dict in sorted(resolved_all.items()):
+            shard_doc = json.loads((ROOT / tok_index[mid]["shard_path"]).read_text(encoding="utf-8"))
+            sm_base_ref = shard_doc["provenance"]["sefaria_ref"]
+            raw_by_s = {s["seg_index"]: s["source_raw"] for s in shard_doc["segments"]}
 
-            for c_idx, cit in enumerate(sobj["cits"], 1):
-                obj_id = f"cit-{mid}-s{s_idx:02d}-{c_idx:02d}"
-                sref = cit["sefaria_ref"]
-                ex = cit["exact_text"]
-                ov = float(cit.get("overlap", 0.0))
-
-                is_unavailable = bool(cit.get("is_external")) or (cit.get("source_text_available") is False)
-                if is_unavailable:
-                    aid = f"aud-{obj_id}"
-                    det_audits.append(
-                        {
-                            "audit_id": aid,
-                            "connection_class": "citation",
-                            "target_object_id": obj_id,
-                            "context_isolation_guarantee": {
-                                "fresh_stateless_session": True,
-                                "generator_cot_excluded": True,
-                                "generator_rationale_excluded_in_stage1": True,
-                                "target_text_fetched_from_local_db": False,
-                            },
-                            "blind_inputs": {
-                                "shem_mishmuel_ref": sm_seg_ref,
-                                "candidate_sefaria_ref": sref,
-                                "input_payload_sha256": sha256_str(f"{obj_id}:{sref}"),
-                            },
-                            "deterministic_checks": {
-                                "ref_exists_in_local_sefaria_db": False,
-                                "anchor_substring_exact": True,
-                                "ngram_jaccard_overlap": 0.0,
-                            },
-                            "verdict": "marked_unconfirmed",
-                        }
-                    )
-                    ext_records.append(
-                        {"object_id": obj_id, "mid": mid, "seg_index": s_idx, "cit_idx": c_idx, "audit_id": aid}
-                    )
-                    continue
-
-                # Hard multi-dimensional gate: only auto-accept when overlap, IDF specificity, chronology,
-                # surrounding context, work authority, and span boundaries all clear strict floors.
+            for s_key, sobj in sorted(segs_dict.items(), key=lambda kv: int(kv[0])):
+                s_idx = int(s_key)
+                s_raw = raw_by_s[s_idx]
+                sm_seg_ref = f"{sm_base_ref}:{s_idx}"
                 seg_probe_cits = [
                     {
                         "citation_id": f"cit-{mid}-s{s_idx:02d}-{ci:02d}",
@@ -197,123 +140,163 @@ def main() -> int:
                     }
                     for ci, c_item in enumerate(sobj["cits"], 1)
                 ]
-                probe_cit = {
-                    "citation_id": obj_id,
-                    "seg_index": s_idx,
-                    "source_anchor": {"char_start": cit["cs"], "char_end": cit["ce"], "exact_text": ex},
-                    "category": cit.get("category") or "",
-                    "citation_mode": cit.get("m") or "",
-                    "display_ref_he": cit.get("display_ref_he") or "",
-                    "sefaria_ref": sref,
-                    "canonical_excerpt_he": cit.get("canonical_excerpt_he", ""),
-                    "source_text_available": True,
-                    "diyuk_check": {
-                        "has_verbal_diyuk": bool((cit.get("diyuk") or "").strip()),
-                        "diyuk_phrase_in_sefaria": True,
-                    },
-                    "verification": {"method": "deterministic_ngram"},
-                }
-                with open_readonly_or_empty_sqlite(DB_PATH) as score_conn:
+
+                for c_idx, cit in enumerate(sobj["cits"], 1):
+                    obj_id = f"cit-{mid}-s{s_idx:02d}-{c_idx:02d}"
+                    sref = cit["sefaria_ref"]
+                    ex = cit["exact_text"]
+                    ov = float(cit.get("overlap", 0.0))
+
+                    is_unavailable = bool(cit.get("is_external")) or (cit.get("source_text_available") is False)
+                    if is_unavailable:
+                        aid = f"aud-{obj_id}"
+                        det_audits.append(
+                            {
+                                "audit_id": aid,
+                                "connection_class": "citation",
+                                "target_object_id": obj_id,
+                                "context_isolation_guarantee": {
+                                    "fresh_stateless_session": True,
+                                    "generator_cot_excluded": True,
+                                    "generator_rationale_excluded_in_stage1": True,
+                                    "target_text_fetched_from_local_db": False,
+                                },
+                                "blind_inputs": {
+                                    "shem_mishmuel_ref": sm_seg_ref,
+                                    "candidate_sefaria_ref": sref,
+                                    "input_payload_sha256": sha256_str(f"{obj_id}:{sref}"),
+                                },
+                                "deterministic_checks": {
+                                    "ref_exists_in_local_sefaria_db": False,
+                                    "anchor_substring_exact": True,
+                                    "ngram_jaccard_overlap": 0.0,
+                                },
+                                "verdict": "marked_unconfirmed",
+                            }
+                        )
+                        ext_records.append(
+                            {"object_id": obj_id, "mid": mid, "seg_index": s_idx, "cit_idx": c_idx, "audit_id": aid}
+                        )
+                        continue
+
+                    # Hard multi-dimensional gate: only auto-accept when overlap, IDF specificity, chronology,
+                    # surrounding context, work authority, and span boundaries all clear strict floors.
+                    probe_cit = {
+                        "citation_id": obj_id,
+                        "seg_index": s_idx,
+                        "source_anchor": {"char_start": cit["cs"], "char_end": cit["ce"], "exact_text": ex},
+                        "category": cit.get("category") or "",
+                        "citation_mode": cit.get("m") or "",
+                        "display_ref_he": cit.get("display_ref_he") or "",
+                        "sefaria_ref": sref,
+                        "canonical_excerpt_he": cit.get("canonical_excerpt_he", ""),
+                        "source_text_available": True,
+                        "diyuk_check": {
+                            "has_verbal_diyuk": bool((cit.get("diyuk") or "").strip()),
+                            "diyuk_phrase_in_sefaria": True,
+                        },
+                        "verification": {"method": "deterministic_ngram"},
+                    }
                     score_obj = score_citation(
                         probe_cit, s_raw, shard_doc, scorer_ctx, seg_cits=seg_probe_cits, sqlite_conn=score_conn
                     )
-                auto_ok, _auto_reason = should_auto_accept(probe_cit, score_obj)
+                    auto_ok, _auto_reason = should_auto_accept(probe_cit, score_obj)
 
-                if (
-                    cit.get("m") == "direct_quote"
-                    and ov >= 0.80
-                    and content_word_count(ex) >= 3
-                    and not (cit.get("g") or "").strip()
-                    and not (cit.get("diyuk") or "").strip()
-                    and auto_ok
-                ):
-                    aid = f"aud-{obj_id}"
-                    provider = str(cit.get("source_provider") or "sefaria")
-                    det_audits.append(
-                        {
-                            "audit_id": aid,
-                            "connection_class": "citation",
-                            "target_object_id": obj_id,
-                            "context_isolation_guarantee": {
-                                "fresh_stateless_session": True,
-                                "generator_cot_excluded": True,
-                                "generator_rationale_excluded_in_stage1": True,
-                                "target_text_fetched_from_local_db": True,
-                            },
-                            "blind_inputs": {
-                                "shem_mishmuel_ref": sm_seg_ref,
-                                "candidate_sefaria_ref": sref,
-                                "input_payload_sha256": sha256_str(f"{ex}||{cit.get('canonical_excerpt_he', '')}"),
-                            },
-                            "deterministic_checks": {
-                                "ref_exists_in_local_sefaria_db": provider == "sefaria",
-                                "anchor_substring_exact": True,
-                                "ngram_jaccard_overlap": ov,
-                            },
-                            "verdict": "accepted",
-                        }
-                    )
-                    det_records.append(
-                        {"object_id": obj_id, "mid": mid, "seg_index": s_idx, "cit_idx": c_idx, "audit_id": aid}
-                    )
-                    continue
+                    if (
+                        cit.get("m") == "direct_quote"
+                        and ov >= 0.85
+                        and len(extract_content_words(ex)) >= 3
+                        and not (cit.get("g") or "").strip()
+                        and not (cit.get("diyuk") or "").strip()
+                        and auto_ok
+                    ):
+                        aid = f"aud-{obj_id}"
+                        provider = str(cit.get("source_provider") or "sefaria")
+                        det_audits.append(
+                            {
+                                "audit_id": aid,
+                                "connection_class": "citation",
+                                "target_object_id": obj_id,
+                                "context_isolation_guarantee": {
+                                    "fresh_stateless_session": True,
+                                    "generator_cot_excluded": True,
+                                    "generator_rationale_excluded_in_stage1": True,
+                                    "target_text_fetched_from_local_db": True,
+                                },
+                                "blind_inputs": {
+                                    "shem_mishmuel_ref": sm_seg_ref,
+                                    "candidate_sefaria_ref": sref,
+                                    "input_payload_sha256": sha256_str(f"{ex}||{cit.get('canonical_excerpt_he', '')}"),
+                                },
+                                "deterministic_checks": {
+                                    "ref_exists_in_local_sefaria_db": provider == "sefaria",
+                                    "anchor_substring_exact": True,
+                                    "ngram_jaccard_overlap": ov,
+                                },
+                                "verdict": "accepted",
+                            }
+                        )
+                        det_records.append(
+                            {"object_id": obj_id, "mid": mid, "seg_index": s_idx, "cit_idx": c_idx, "audit_id": aid}
+                        )
+                        continue
 
-                # Route to stateless Blind Mashgiach (with girsa hint `g` stripped!)
-                w_start = max(0, cit["cs"] - 200)
-                w_end = min(len(s_raw), cit["ce"] + 220)
-                # Expand slightly to whitespace boundaries so words aren't sliced in half
-                if w_start > 0:
-                    sp = s_raw.rfind(" ", 0, w_start)
-                    if sp >= 0 and w_start - sp < 30:
-                        w_start = sp + 1
-                if w_end < len(s_raw):
-                    sp = s_raw.find(" ", w_end)
-                    if sp >= 0 and sp - w_end < 30:
-                        w_end = sp
-                sm_win = s_raw[w_start:w_end].strip()
-                keep_masora = any(k in sm_win for k in ("נקוד", "ניקוד", "שלשלת", "טעם", "פסיק"))
-                full_tgt = db_texts.get(sref, cit["canonical_excerpt_he"])
-                tgt_clean = clean_for_blind_llm(full_tgt, preserve_masora=keep_masora)
-                if len(tgt_clean) > 950:
-                    centered = vre.center_excerpt(full_tgt, f"{ex} {cit.get('diyuk', '')}".strip(), max_len=920)
-                    tgt_clean = trim_word_boundary(clean_for_blind_llm(centered, preserve_masora=keep_masora), 950)
+                    # Route to stateless Blind Mashgiach (with girsa hint `g` stripped!)
+                    w_start = max(0, cit["cs"] - 200)
+                    w_end = min(len(s_raw), cit["ce"] + 220)
+                    # Expand slightly to whitespace boundaries so words aren't sliced in half
+                    if w_start > 0:
+                        sp = s_raw.rfind(" ", 0, w_start)
+                        if sp >= 0 and w_start - sp < 30:
+                            w_start = sp + 1
+                    if w_end < len(s_raw):
+                        sp = s_raw.find(" ", w_end)
+                        if sp >= 0 and sp - w_end < 30:
+                            w_end = sp
+                    sm_win = s_raw[w_start:w_end].strip()
+                    keep_masora = any(k in sm_win for k in ("נקוד", "ניקוד", "שלשלת", "טעם", "פסיק"))
+                    full_tgt = db_texts.get(sref, cit["canonical_excerpt_he"])
+                    tgt_clean = clean_for_blind_llm(full_tgt, preserve_masora=keep_masora)
+                    if len(tgt_clean) > 950:
+                        centered = vre.center_excerpt(full_tgt, f"{ex} {cit.get('diyuk', '')}".strip(), max_len=920)
+                        tgt_clean = trim_word_boundary(clean_for_blind_llm(centered, preserve_masora=keep_masora), 950)
 
-                seq += 1
-                bid = f"cbc-{seq:04d}"
-                p_hash = sha256_str(f"{sm_win}||{ex}||{sref}||{tgt_clean}")
-                all_passages.append((sm_seg_ref, sm_win, ex))
+                    seq += 1
+                    bid = f"cbc-{seq:04d}"
+                    p_hash = sha256_str(f"{sm_win}||{ex}||{sref}||{tgt_clean}")
+                    all_passages.append((sm_seg_ref, sm_win, ex))
 
-                internal_mapping[bid] = {
-                    "object_id": obj_id,
-                    "mid": mid,
-                    "seg_index": s_idx,
-                    "cit_idx": c_idx,
-                    "connection_class": "citation",
-                    "is_canary": False,
-                    "shem_mishmuel_ref": sm_seg_ref,
-                    "candidate_sefaria_ref": sref,
-                    "ngram_overlap": ov,
-                    "payload_hash": p_hash,
-                    "audit_id": f"aud-{obj_id}",
-                }
-                item_payload: dict[str, Any] = {
-                    "bid": bid,
-                    "cls": "cit",
-                    "anchor": ex,
-                    "sref": sref,
-                    "tgt_he": tgt_clean,
-                }
-                if (cit.get("diyuk") or "").strip():
-                    item_payload["diyuk"] = cit["diyuk"].strip()
-                if isinstance(cit.get("comparative_rival"), dict):
-                    comp = cit["comparative_rival"]
-                    item_payload["mode"] = comp.get("mode", "comparative_witness_ab")
-                    item_payload["candidate_b_ref"] = comp.get("candidate_b_ref", "")
-                    item_payload["candidate_b_text"] = trim_word_boundary(
-                        clean_for_blind_llm(comp.get("candidate_b_text", ""), preserve_masora=keep_masora), 600
-                    )
-                    item_payload["missing_rare_tokens"] = list(comp.get("missing_rare_tokens") or [])
-                grouped_by_passage[sm_win].append(item_payload)
+                    internal_mapping[bid] = {
+                        "object_id": obj_id,
+                        "mid": mid,
+                        "seg_index": s_idx,
+                        "cit_idx": c_idx,
+                        "connection_class": "citation",
+                        "is_canary": False,
+                        "shem_mishmuel_ref": sm_seg_ref,
+                        "candidate_sefaria_ref": sref,
+                        "ngram_overlap": ov,
+                        "payload_hash": p_hash,
+                        "audit_id": f"aud-{obj_id}",
+                    }
+                    item_payload: dict[str, Any] = {
+                        "bid": bid,
+                        "cls": "cit",
+                        "anchor": ex,
+                        "sref": sref,
+                        "tgt_he": tgt_clean,
+                    }
+                    if (cit.get("diyuk") or "").strip():
+                        item_payload["diyuk"] = cit["diyuk"].strip()
+                    if isinstance(cit.get("comparative_rival"), dict):
+                        comp = cit["comparative_rival"]
+                        item_payload["mode"] = comp.get("mode", "comparative_witness_ab")
+                        item_payload["candidate_b_ref"] = comp.get("candidate_b_ref", "")
+                        item_payload["candidate_b_text"] = trim_word_boundary(
+                            clean_for_blind_llm(comp.get("candidate_b_text", ""), preserve_masora=keep_masora), 600
+                        )
+                        item_payload["missing_rare_tokens"] = list(comp.get("missing_rare_tokens") or [])
+                    grouped_by_passage[sm_win].append(item_payload)
 
     # Inject >= 6% shuffled negative Canary Decoys (mismatched real Sefaria citations on real passages)
     rng = random.Random(derive_run_seed(run_dir.name, "citation_blind"))

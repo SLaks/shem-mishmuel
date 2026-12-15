@@ -15,11 +15,9 @@ Supports split network/local execution for strict sandboxing:
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sqlite3
 import sys
-import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import functools
 from pathlib import Path
@@ -30,26 +28,29 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import hebrew_ref_resolver as hrr  # noqa: E402
-from smlib import hebrew_norm as hn  # noqa: E402
-from smlib import hebrew_text as ht  # noqa: E402
-from smlib import net as smnet  # noqa: E402
-from smlib.blind import gate  # noqa: E402
-from smlib.catalog import classify_stream  # noqa: E402
-from smlib.io import (  # noqa: E402
+import hebrew_ref_resolver as hrr
+from smlib import hebrew_norm as hn
+from smlib import hebrew_text as ht
+from smlib import net as smnet
+from smlib.blind import gate
+from smlib.catalog import classify_stream
+from smlib.io import (
     atomic_write_json,
     bump_sqlite_corpus_epoch,
     ensure_sefaria_indexes,
+    fast_loads,
     hashed_slug,
     open_sqlite,
 )
-from smlib.logging_utils import record_pipeline_issue  # noqa: E402
-from smlib.sefaria_client import norm_book_family, verify_title_match  # noqa: E402
-from smlib.work_matcher import (  # noqa: E402
+from smlib.logging_utils import get_logger, record_pipeline_issue
+from smlib.sefaria_client import encode_sefaria_ref, norm_book_family, verify_title_match
+
+LOG = get_logger("fetch_tanach_and_refs")
+from smlib.work_matcher import (
     ref_aliases as _smlib_ref_aliases,
     zohar_daf_to_parsha_refs as _smlib_zohar_daf_to_parsha_refs,
 )
-from smlib.works_registry import get_works_registry  # noqa: E402
+from smlib.works_registry import get_works_registry
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 TANACH_DIR = RAW_DIR / "tanach"
@@ -168,7 +169,7 @@ def fetch_single_tanach_book(book: str) -> tuple[str, int, str]:
     cpath = tanach_cache_path(book)
     if cpath.exists():
         try:
-            cached = json.loads(cpath.read_text(encoding="utf-8"))
+            cached = fast_loads(cpath.read_bytes())
             n_cached = int(cached.get("n_chapters") or 0)
             chapters_cached = cached.get("chapters")
             if (
@@ -180,10 +181,10 @@ def fetch_single_tanach_book(book: str) -> tuple[str, int, str]:
             ):
                 v_cnt = sum(len(v) for v in chapters_cached.values())
                 return book, v_cnt, "cached"
-        except Exception:
-            pass
+        except (OSError, ValueError) as exc:
+            LOG.warning("Ignoring corrupt Tanach cache %s: %s", cpath, exc)
 
-    enc_book = urllib.parse.quote(book)
+    enc_book = encode_sefaria_ref(book)
     st, ch1_data = http_get_json(f"{SEFARIA_API}/texts/{enc_book}.1?commentary=0&context=0&pad=0")
     if st != 200 or not isinstance(ch1_data, dict):
         raise RuntimeError(f"Failed fetching Tanach book metadata for {book}: status={st}")
@@ -204,7 +205,7 @@ def fetch_single_tanach_book(book: str) -> tuple[str, int, str]:
         for c_start in range(1, n_chapters + 1, chunk_size):
             c_end = min(n_chapters, c_start + chunk_size - 1)
             span_ref = f"{book}.{c_start}-{c_end}" if c_start < c_end else f"{book}.{c_start}"
-            enc_span = urllib.parse.quote(span_ref)
+            enc_span = encode_sefaria_ref(span_ref)
             st_s, s_data = http_get_json(f"{SEFARIA_API}/texts/{enc_span}?commentary=0&context=0&pad=0", timeout=45)
             ok_span = False
             if st_s == 200 and isinstance(s_data, dict):
@@ -226,7 +227,7 @@ def fetch_single_tanach_book(book: str) -> tuple[str, int, str]:
                 # Fallback to per-chapter fetch
                 for ch_num in range(c_start, c_end + 1):
                     st_c, c_data = http_get_json(
-                        f"{SEFARIA_API}/texts/{urllib.parse.quote(f'{book}.{ch_num}')}?commentary=0&context=0&pad=0"
+                        f"{SEFARIA_API}/texts/{encode_sefaria_ref(f'{book}.{ch_num}')}?commentary=0&context=0&pad=0"
                     )
                     if st_c == 200 and isinstance(c_data, dict):
                         hv = c_data.get("he") or []
@@ -360,7 +361,7 @@ def index_cached_tanach() -> int:
         to_insert: list[tuple[str, str, str, str, str, str]] = []
         books_count = 0
         for fpath in sorted(TANACH_DIR.glob("*.json")):
-            doc = json.loads(fpath.read_text(encoding="utf-8"))
+            doc = fast_loads(fpath.read_bytes())
             book = doc.get("book") or ""
             if not book:
                 continue
@@ -507,7 +508,7 @@ def purge_polluted_sefaria_rows(conn: sqlite3.Connection) -> int:
     and remove invalid JSON files from `CITED_REFS_DIR`.
     """
     polluted_refs: list[str] = []
-    for row in conn.execute("SELECT sefaria_ref, book_he, he_text, he_consonants FROM segments").fetchall():
+    for row in conn.execute("SELECT sefaria_ref, book_he, he_text, he_consonants FROM segments"):
         sref, book_he, he_txt, he_cons = row
         if _is_polluted_segment_row(sref, book_he, he_txt, he_cons):
             polluted_refs.append(sref)
@@ -515,13 +516,14 @@ def purge_polluted_sefaria_rows(conn: sqlite3.Connection) -> int:
     if CITED_REFS_DIR.exists():
         for cfile in CITED_REFS_DIR.glob("*.json"):
             try:
-                obj = json.loads(cfile.read_text(encoding="utf-8"))
+                obj = fast_loads(cfile.read_bytes())
                 req = str(obj.get("requested_ref") or "")
                 if obj.get("http_status") == 200 and not verify_fetched_ref_matches_requested(req, obj.get("data")):
                     if req:
                         polluted_refs.append(req)
                     cfile.unlink(missing_ok=True)
-            except Exception:
+            except (OSError, ValueError) as exc:
+                LOG.warning("Skipping unreadable cached ref %s during purge: %s", cfile, exc)
                 continue
 
     polluted_refs = list(dict.fromkeys(r for r in polluted_refs if r))
@@ -595,7 +597,7 @@ def resolve_sefaria_ref_with_rescue(sref: str) -> tuple[str, int, Any, list[tupl
     aliases = ref_aliases(sref)
 
     for cand in aliases:
-        enc = urllib.parse.quote(cand)
+        enc = encode_sefaria_ref(cand)
         st, data = http_get_json(f"{SEFARIA_API}/texts/{enc}?commentary=0&context=0&pad=0")
         last_st, last_data = st, data
         if st == 200 and verify_fetched_ref_matches_requested(cand, data):
@@ -611,7 +613,7 @@ def resolve_sefaria_ref_with_rescue(sref: str) -> tuple[str, int, Any, list[tupl
                     parent_cands.append(val)
             for p_ref in dict.fromkeys(parent_cands):
                 p_st, p_data = http_get_json(
-                    f"{SEFARIA_API}/texts/{urllib.parse.quote(p_ref)}?commentary=0&context=0&pad=0"
+                    f"{SEFARIA_API}/texts/{encode_sefaria_ref(p_ref)}?commentary=0&context=0&pad=0"
                 )
                 if p_st == 200 and verify_fetched_ref_matches_requested(sref, p_data):
                     extras.append((p_ref, p_data))
@@ -619,7 +621,7 @@ def resolve_sefaria_ref_with_rescue(sref: str) -> tuple[str, int, Any, list[tupl
 
     # Fallback: query /api/name/ for canonical Sefaria title normalization
     try:
-        st_n, n_data = http_get_json(f"{SEFARIA_API}/name/{urllib.parse.quote(sref)}?limit=5&type=ref")
+        st_n, n_data = http_get_json(f"{SEFARIA_API}/name/{encode_sefaria_ref(sref)}?limit=5&type=ref")
         if st_n == 200 and isinstance(n_data, dict):
             name_cands: list[str] = [comp for comp in (n_data.get("completions") or []) if isinstance(comp, str)]
             name_cands.extend(
@@ -631,23 +633,23 @@ def resolve_sefaria_ref_with_rescue(sref: str) -> tuple[str, int, Any, list[tupl
                 if nc == sref or hrr.is_non_classical_ref(nc):
                     continue
                 st_c, c_data = http_get_json(
-                    f"{SEFARIA_API}/texts/{urllib.parse.quote(nc)}?commentary=0&context=0&pad=0"
+                    f"{SEFARIA_API}/texts/{encode_sefaria_ref(nc)}?commentary=0&context=0&pad=0"
                 )
                 if st_c == 200 and verify_fetched_ref_matches_requested(sref, c_data):
                     extras.append((nc, c_data))
                     return nc, 200, c_data, extras
-    except Exception:
-        pass
+    except (OSError, ValueError, RuntimeError) as exc:
+        LOG.warning("Sefaria /api/name rescue failed for %r: %s", sref, exc)
 
     return sref, last_st, last_data, extras
 
 
 def fetch_refs_list(refs_file: Path) -> int:
-    req_refs = json.loads(refs_file.read_text(encoding="utf-8"))
+    req_refs = fast_loads(refs_file.read_bytes())
     with open_sqlite(DB_PATH) as conn:
         ensure_db_schema(conn)
         purge_polluted_sefaria_rows(conn)
-        existing_segs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments").fetchall()}
+        existing_segs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments")}
 
     CITED_REFS_DIR.mkdir(parents=True, exist_ok=True)
     existing_parent_prefixes: set[str] = set()
@@ -671,14 +673,14 @@ def fetch_refs_list(refs_file: Path) -> int:
         cfile = CITED_REFS_DIR / f"{safe_slug(sref)}.json"
         if cfile.exists():
             try:
-                cached_obj = json.loads(cfile.read_text(encoding="utf-8"))
+                cached_obj = fast_loads(cfile.read_bytes())
                 if cached_obj.get("http_status") == 200 and verify_fetched_ref_matches_requested(
                     sref, cached_obj.get("data")
                 ):
                     cached_hits += 1
                     continue
-            except Exception:
-                pass
+            except (OSError, ValueError) as exc:
+                LOG.warning("Ignoring unreadable cached ref %s: %s", cfile, exc)
         to_fetch.append(sref)
 
     to_fetch = list(dict.fromkeys(to_fetch))
@@ -738,7 +740,7 @@ def index_cached_cited_refs(refs_file: Path | None = None, out_map_path: Path | 
 
         if CITED_REFS_DIR.exists():
             for cf in sorted(CITED_REFS_DIR.glob("*.json")):
-                obj = json.loads(cf.read_text(encoding="utf-8"))
+                obj = fast_loads(cf.read_bytes())
                 orig_ref = obj.get("requested_ref") or ""
                 if obj.get("http_status") != 200:
                     if orig_ref:
@@ -755,7 +757,7 @@ def index_cached_cited_refs(refs_file: Path | None = None, out_map_path: Path | 
                 if not canon_ref or hrr.is_non_classical_ref(canon_ref):
                     continue
 
-                corp_id, _slug, bk_he, _ord = hrr.resolve_book_meta(canon_ref, s_cat)
+                _corp_id, _slug, bk_he, _ord = hrr.resolve_book_meta(canon_ref, s_cat)
                 cat_code = hrr.citation_category_for_ref(canon_ref, s_cat)
                 auth_he = bk_he
 
@@ -843,7 +845,7 @@ def index_cached_cited_refs(refs_file: Path | None = None, out_map_path: Path | 
                     while ":" in cur_p:
                         cur_p = cur_p.rsplit(":", 1)[0]
                         db_by_parent_prefix.setdefault(cur_p, k)
-                for r in json.loads(refs_file.read_text(encoding="utf-8")):
+                for r in fast_loads(refs_file.read_bytes()):
                     rs = str(r or "").strip()
                     if rs not in req_to_canon:
                         matched = next((a for a in ref_aliases(rs) if a in db_existing), None)

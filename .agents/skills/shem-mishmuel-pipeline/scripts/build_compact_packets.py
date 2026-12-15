@@ -30,17 +30,18 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[4]
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
-import rashei_tevos_resolver as rtr  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import citation_zone_matcher as czm  # noqa: E402
-import fetch_tanach_and_refs as ftr  # noqa: E402
-import prepare_citation_batches as pcb  # noqa: E402
-from smlib.batching import pack_batches  # noqa: E402
-from smlib.catalog import CHASSIDIC_MAHARAL_CATALOG, YEAR_MAP, era_for_year  # noqa: E402
-from smlib.citation_matcher import is_coarse_tanach_ref  # noqa: E402
-from smlib.hebrew_norm import STOPWORDS_HE, expand_divine_name, int_to_hebrew_gematria  # noqa: E402
-from smlib.hebrew_text import clean_html, norm_search_consonants  # noqa: E402
-from smlib.io import (  # noqa: E402
+import rashei_tevos_resolver as rtr
+import hebrew_ref_resolver as hrr
+import citation_zone_matcher as czm
+import fetch_tanach_and_refs as ftr
+import maamar_splitter as ms
+import prepare_citation_batches as pcb
+from smlib.batching import pack_batches
+from smlib.catalog import CHASSIDIC_MAHARAL_CATALOG, era_for_year
+from smlib.citation_matcher import is_coarse_tanach_ref
+from smlib.hebrew_norm import STOPWORDS_HE, expand_divine_name, int_to_hebrew_gematria
+from smlib.hebrew_text import clean_html, norm_search_consonants, trim_word_boundary
+from smlib.io import (
     atomic_write_json,
     bump_sqlite_corpus_epoch,
     ensure_sefaria_indexes,
@@ -48,9 +49,10 @@ from smlib.io import (  # noqa: E402
     open_sqlite,
     safe_slug,
 )
-from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
-from smlib.watchdog import ProgressWatchdog  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+from smlib.logging_utils import SkipCounter, get_logger
+from smlib.sefaria_client import join_jagged_text
+from smlib.watchdog import ProgressWatchdog
+from smlib.works_registry import get_works_registry
 
 LOGGER = get_logger("build_compact_packets")
 _REG = get_works_registry()
@@ -105,7 +107,7 @@ def _derive_external_print_cues() -> list[tuple[re.Pattern[str], str, str, str]]
             if not clean or "(" in clean or (len(clean) < 5 and '"' not in clean):
                 continue
             esc = re.escape(clean).replace(r"\ ", r"\s+")
-            pats.append(rf"(?:^|(?<=[\s(\[\"']))[ובכלהמש]?{esc}")
+            pats.append(rf"(?:^|(?<=[\s(\[\"']))(?:[ושדכבלמה]{{1,2}})?{esc}")
         if not pats:
             continue
         out.append(
@@ -133,71 +135,6 @@ def format_he_ref(sref: str, fallback_he: str = "") -> str:
 
 
 expand_search_query_acronyms = rtr.expand_unambiguous_acronyms_for_search
-
-
-def extract_rashei_tevos(raw: str) -> list[dict[str, Any]]:
-    return rtr.extract_rashei_tevos(raw, contextual_overrides=rtr.load_contextual_overrides())
-
-
-def parse_year_and_occasion(
-    seg1: str, active_year: tuple[str, int], section_id: str, section_type: str
-) -> tuple[tuple[str, int], dict[str, Any]]:
-    yr_he, yr_num = active_year
-    for k_he, k_num in YEAR_MAP.items():
-        if k_he in seg1 or k_he.replace('"', "״") in seg1:
-            yr_he, yr_num = k_he, k_num
-            break
-
-    tags = [
-        f"parshas_{section_id.replace('-', '_')}"
-        if section_type == "parsha"
-        else f"moed_{section_id.replace('-', '_')}"
-    ]
-    if "שבת חנוכה" in seg1 or (section_id == "vayeshev" and "חנוכה" in seg1):
-        tags.append("shabbos_chanukah")
-    if 'ר"ח טבת' in seg1 or "ראש חודש טבת" in seg1:
-        tags.append("rosh_chodesh_tevet")
-    if "זאת חנוכה" in seg1:
-        tags.append("zot_chanukah")
-    if 'מוצש"ק' in seg1 or 'למוצש"ק' in seg1:
-        tags.append("motzaei_shabbos")
-    if 'עש"ק' in seg1 or "ערב שבת" in seg1:
-        tags.append("erev_shabbos")
-    if "מילה" in seg1:
-        tags.append("brit_milah")
-    for d_idx, d_let in enumerate(["א", "ב", "ג", "ד", "ה", "ו", "ז", "ח"], 1):
-        if re.search(rf"ליל\s+{d_let}['׳]", seg1):
-            tags.append(f"ner_{d_idx}_chanukah")
-    for ap_he, ap_tag in [
-        ("שקלים", "parshas_shekalim"),
-        ("זכור", "parshas_zachor"),
-        ("פרה", "parshas_parah"),
-        ("החודש", "parshas_hachodesh"),
-    ]:
-        if re.search(rf"(?:פרשת|שבת|פ')\s*{ap_he}", seg1):
-            tags.append("arba_parshiyos")
-            tags.append(ap_tag)
-
-    if len(tags) == 1 and section_type == "parsha":
-        tags.append("shabbos_kodesh")
-
-    lbl = seg1.strip().rstrip(":.") if len(seg1.strip()) <= 52 else f"שנת {yr_he}"
-    return (yr_he, yr_num), {"tags": sorted(set(tags)), "label_he": lbl}
-
-
-def flatten_he(val: Any) -> str:
-    if isinstance(val, str):
-        return clean_html(val)
-    if isinstance(val, list):
-        return " ".join(flatten_he(x) for x in val if x).strip()
-    return ""
-
-
-def make_4grams(cons: str) -> str:
-    words = [w for w in cons.split() if len(w) >= 2]
-    if len(words) < 4:
-        return "_".join(words) if words else ""
-    return " ".join("_".join(words[i : i + 4]) for i in range(len(words) - 3))
 
 
 def ensure_sqlite_updated() -> None:
@@ -268,7 +205,7 @@ def ensure_sqlite_updated() -> None:
                     continue
                 tref = it.get("ref") or ""
                 aref = it.get("anchor_ref") or aref_top
-                he_txt = flatten_he(it.get("he"))
+                he_txt = clean_html(join_jagged_text(it.get("he")))
                 cat = it.get("category") or "Chasidut"
                 if tref and aref and not hrr.is_non_classical_ref(tref):
                     new_edges.append((aref, tref, cat))
@@ -287,7 +224,7 @@ def ensure_sqlite_updated() -> None:
                 if isinstance(lk, dict):
                     _queue_seg(
                         lk.get("ref") or "",
-                        flatten_he(lk.get("he")),
+                        clean_html(join_jagged_text(lk.get("he"))),
                         lk.get("category") or "",
                         lk.get("index_title") or "",
                         lk.get("sourceHeRef") or lk.get("heRef") or "",
@@ -375,7 +312,7 @@ def ensure_sqlite_updated() -> None:
                 new_segs,
             )
             conn.executemany("INSERT OR IGNORE INTO seg_he_refs VALUES (?,?)", new_he_refs)
-            new_fts_rows = [(r[0], r[8], make_4grams(r[8])) for r in new_segs if r[0] not in existing_fts_refs]
+            new_fts_rows = [(r[0], r[8], ftr.make_4grams(r[8])) for r in new_segs if r[0] not in existing_fts_refs]
             if new_fts_rows:
                 conn.executemany(
                     "INSERT INTO segments_fts(sefaria_ref, he_consonants, shingles_4gram) VALUES (?,?,?)",
@@ -430,7 +367,12 @@ def _build_lean_author_item(pkt: dict[str, Any], max_item_bytes: int = 43_500) -
             segs_payload.append({"s": s["seg_index"], "txt": s["source_raw"]})
 
     c_cits = [
-        [c["seg_index"], c["display_ref_he"], c["sefaria_ref"], c["source_anchor"]["exact_text"][:50]]
+        [
+            c["seg_index"],
+            c["display_ref_he"],
+            c["sefaria_ref"],
+            trim_word_boundary(c["source_anchor"]["exact_text"], 50),
+        ]
         for c in pkt.get("candidate_citations", [])
         if not c.get("unconfirmed_external")
     ]
@@ -442,7 +384,7 @@ def _build_lean_author_item(pkt: dict[str, Any], max_item_bytes: int = 43_500) -
             "sefer": p["sefer_he"],
             "stream": p["intellectual_stream"],
             "ref_he": p["display_ref_he"],
-            "txt": p["target_excerpt_he"][:240],
+            "txt": trim_word_boundary(p["target_excerpt_he"], 240),
         }
         for p in pkt.get("candidate_parallels", [])
     ]
@@ -462,16 +404,16 @@ def _build_lean_author_item(pkt: dict[str, Any], max_item_bytes: int = 43_500) -
         return item
 
     # Progressive trim 1: tighten excerpt previews
-    item["c_cits"] = [[c[0], c[1], c[2], c[3][:24]] for c in c_cits]
+    item["c_cits"] = [[c[0], c[1], c[2], trim_word_boundary(c[3], 24)] for c in c_cits]
     if c_pars:
-        item["c_pars"] = [{**p, "txt": p["txt"][:140]} for p in c_pars]
+        item["c_pars"] = [{**p, "txt": trim_word_boundary(p["txt"], 140)} for p in c_pars]
     if _compact_json_bytes(item) <= max_item_bytes:
         return item
 
     # Progressive trim 2: drop exact_text snippet in c_cits & cap c_pars to top 4
     item["c_cits"] = [[c[0], c[1], c[2]] for c in c_cits]
     if c_pars:
-        item["c_pars"] = [{**p, "txt": p["txt"][:120]} for p in c_pars[:4]]
+        item["c_pars"] = [{**p, "txt": trim_word_boundary(p["txt"], 120)} for p in c_pars[:4]]
     if _compact_json_bytes(item) <= max_item_bytes:
         return item
 
@@ -598,9 +540,8 @@ def _build_packets_with_conn(
         built_segs: list[dict[str, Any]],
         links_list: list[dict[str, Any]],
         orig_seg_to_new: dict[int, int] | None = None,
-    ) -> tuple[list[dict[str, Any]], list[str]]:
+    ) -> list[dict[str, Any]]:
         cand_cits: list[dict[str, Any]] = []
-        cited_anchors_for_iaf: list[str] = []
         seen_cit_refs: set[tuple[int, str]] = set()
         seg_analysis_cache: dict[int, tuple[list[Any], list[Any]]] = {}
 
@@ -636,7 +577,7 @@ def _build_packets_with_conn(
             if (s_idx, sref) in seen_cit_refs:
                 continue
             seen_cit_refs.add((s_idx, sref))
-            he_exc = flatten_he(lk.get("he"))
+            he_exc = clean_html(join_jagged_text(lk.get("he")))
             if not he_exc:
                 continue
             seg_raw = built_segs[s_idx - 1]["source_raw"]
@@ -652,7 +593,7 @@ def _build_packets_with_conn(
                 "Commentary": "rishonim",
             }
             cit_cat = hrr.citation_category_for_ref(sref, cat_map.get(cat_raw, "rishonim"))
-            src_he_ref = flatten_he(lk.get("sourceHeRef") or lk.get("heRef") or "")
+            src_he_ref = clean_html(join_jagged_text(lk.get("sourceHeRef") or lk.get("heRef") or ""))
             if cit_cat == "tanach" and is_coarse_tanach_ref(sref):
                 resolved_v = czm.resolve_coarse_tanach_ref(conn, sref, z_res[2])
                 if resolved_v is not None:
@@ -668,7 +609,6 @@ def _build_packets_with_conn(
                         z_res = z_res_v
                     elif v_ov > z_res[3]:
                         z_res = (z_res[0], z_res[1], z_res[2], round(min(1.0, v_ov), 3))
-            cited_anchors_for_iaf.append(sref)
             disp_he = hrr.resolve_hebrew_ref(sref, src_he_ref)
             cand_cits.append(
                 {
@@ -697,7 +637,6 @@ def _build_packets_with_conn(
                 if (s_idx, r_sref) in seen_cit_refs or fh["overlap"] < 0.72:
                     continue
                 seen_cit_refs.add((s_idx, r_sref))
-                cited_anchors_for_iaf.append(r_sref)
                 row_he_ref = conn.execute("SELECT he_ref FROM segments WHERE sefaria_ref=?", (r_sref,)).fetchone()
                 r_he_ref = row_he_ref[0] if row_he_ref else ""
                 cand_cits.append(
@@ -742,8 +681,9 @@ def _build_packets_with_conn(
                             "source_provider": "unavailable",
                         }
                     )
-        return cand_cits, cited_anchors_for_iaf
+        return cand_cits
 
+    rt_overrides = rtr.load_contextual_overrides()
     if split_units:
         sec_links_cache: dict[str, dict[str, list[dict[str, Any]]]] = {}
         wd_pkts = ProgressWatchdog("build_packets", total=len(split_units), heartbeat_s=10.0, warn_item_s=15.0)
@@ -762,15 +702,17 @@ def _build_packets_with_conn(
                     "source_raw": s["raw"],
                     "source_nikud": s["nikud"],
                     "is_year_header": bool(s.get("is_year_header")),
-                    "rashei_tevos": extract_rashei_tevos(s["raw"]),
+                    "rashei_tevos": rtr.extract_rashei_tevos(
+                        s["raw"], maamar_id=mid_u, seg_index=int(s["seg_index"]), contextual_overrides=rt_overrides
+                    ),
                 }
                 for s in u["segments"]
             ]
-            cand_cits, cited_iaf = _extract_unit_citations(
+            cand_cits = _extract_unit_citations(
                 built_segs, sec_links_cache[sec_id].get(str(ch_num), []), orig_seg_to_new=orig_map
             )
             first_body = next((s for s in u["segments"] if not s.get("is_year_header")), u["segments"][0])
-            dh_he = " ".join(first_body["raw"].split()[:10])[:68]
+            dh_he = trim_word_boundary(" ".join(first_body["raw"].split()[:10]), 68)
             raw_list = [s["raw"] for s in u["segments"]]
             maamar_cons = norm_cons(" ".join(raw_list))
             full_packets.append(
@@ -826,8 +768,8 @@ def _build_packets_with_conn(
                         {
                             "chapter": c_idx,
                             "sefaria_ref": f"{tgt['sefaria_book_ref']} {c_idx}",
-                            "raw": [flatten_he(s) for s in raw_list],
-                            "nikud": [flatten_he(s) for s in nk_list],
+                            "raw": [clean_html(join_jagged_text(s)) for s in raw_list],
+                            "nikud": [clean_html(join_jagged_text(s)) for s in nk_list],
                         }
                     )
 
@@ -847,12 +789,13 @@ def _build_packets_with_conn(
                 if not raw_segs:
                     continue
 
-                active_year, occ = parse_year_and_occasion(raw_segs[0], active_year, sec_id, tgt["section_type"])
+                active_year, occ = ms.parse_year_and_occasion(raw_segs[0], active_year, sec_id, tgt["section_type"])
                 yr_he, yr_num = active_year
 
                 # Apply virtual occasion filter (e.g. Arba Parshiyos) AFTER updating active_year!
                 if hdr_filter and not (
-                    hdr_filter.search(raw_segs[0]) or (len(raw_segs) > 1 and hdr_filter.search(raw_segs[1][:120]))
+                    hdr_filter.search(raw_segs[0])
+                    or (len(raw_segs) > 1 and hdr_filter.search(trim_word_boundary(raw_segs[1], 120)))
                 ):
                     continue
                 if tgt.get("virtual_occasion_tag") and tgt["virtual_occasion_tag"] not in occ["tags"]:
@@ -869,7 +812,7 @@ def _build_packets_with_conn(
                 era_code, era_he = era_for_year(yr_num)
 
                 dh_seg = raw_segs[1] if len(raw_segs) > 1 and len(raw_segs[0]) < 45 else raw_segs[0]
-                dh_he = " ".join(dh_seg.split()[:10])[:68]
+                dh_he = trim_word_boundary(" ".join(dh_seg.split()[:10]), 68)
 
                 built_segs = []
                 padded_nikud = [
@@ -884,13 +827,13 @@ def _build_packets_with_conn(
                             "source_raw": r_txt,
                             "source_nikud": n_txt,
                             "is_year_header": (s_i == 1 and len(r_txt.strip()) < 45 and len(raw_segs) >= 2),
-                            "rashei_tevos": extract_rashei_tevos(r_txt),
+                            "rashei_tevos": rtr.extract_rashei_tevos(
+                                r_txt, maamar_id=mid, seg_index=s_i, contextual_overrides=rt_overrides
+                            ),
                         }
                     )
 
-                cand_cits, _cited_anchors_for_iaf = _extract_unit_citations(
-                    built_segs, links_by_ch.get(str(ch_num), []), orig_seg_to_new=None
-                )
+                cand_cits = _extract_unit_citations(built_segs, links_by_ch.get(str(ch_num), []), orig_seg_to_new=None)
                 maamar_cons = norm_cons(" ".join(raw_segs))
                 cand_pars: list[dict[str, Any]] = []
 

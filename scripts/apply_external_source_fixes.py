@@ -23,16 +23,16 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_highlighter as ch  # noqa: E402
-import external_source_resolver as esr  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import source_license_resolver as slr  # noqa: E402
-import unresolved_sources_store as uss  # noqa: E402
-from smlib.audits_store import load_audits_doc  # noqa: E402
-from smlib.citation_scorer import CitationCorpusContext, score_citation  # noqa: E402
-from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
-from smlib.editorial_sync import sync_shard_editorial  # noqa: E402
-from smlib.io import open_readonly_or_empty_sqlite  # noqa: E402
+import citation_highlighter as ch
+import external_source_resolver as esr
+import hebrew_ref_resolver as hrr
+import source_license_resolver as slr
+import unresolved_sources_store as uss
+from smlib.audits_store import load_audits_doc
+from smlib.citation_scorer import CitationCorpusContext, score_citation
+from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
+from smlib.editorial_sync import sync_shard_editorial
+from smlib.io import open_readonly_or_empty_sqlite
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"

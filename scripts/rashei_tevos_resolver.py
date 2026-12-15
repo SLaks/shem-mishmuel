@@ -23,11 +23,19 @@ Design guarantees:
 from __future__ import annotations
 
 import ast
-import json
 import re
 from pathlib import Path
 from typing import Any, Callable
 
+from smlib.hebrew_norm import (
+    expand_search_abbreviations,
+    parse_canonical_hebrew_gematria,
+    strip_proclitic_prefix,
+)
+from smlib.io import fast_loads
+from smlib.logging_utils import get_logger
+
+_LOG = get_logger("rashei_tevos_resolver")
 ROOT = Path(__file__).resolve().parents[1]
 CONTEXTUAL_OVERRIDES_PATH = ROOT / "local_db" / "rashei_tevos_contextual_overrides.json"
 
@@ -54,10 +62,6 @@ YEAR_SET: set[str] = {
     'תרפ"ה',
     'תרפ"ו',
 }
-
-_GEMATRIA_HUNDREDS = {"ק": 100, "ר": 200, "ש": 300, "ת": 400}
-_GEMATRIA_TENS = {"י": 10, "כ": 20, "ל": 30, "מ": 40, "נ": 50, "ס": 60, "ע": 70, "פ": 80, "צ": 90}
-_GEMATRIA_UNITS = {"א": 1, "ב": 2, "ג": 3, "ד": 4, "ה": 5, "ו": 6, "ז": 7, "ח": 8, "ט": 9}
 
 PROCLITIC_WORD_MAP: dict[str, str] = {
     "": "",
@@ -1037,45 +1041,28 @@ def normalize_tok(token: str) -> str:
     return token.replace("״", '"').replace("''", '"').replace("׳", "'")
 
 
-def load_contextual_overrides(path: Path = CONTEXTUAL_OVERRIDES_PATH) -> dict[str, str]:
-    if not path.exists():
+def load_contextual_overrides(path: Path | None = None) -> dict[str, str]:
+    """Load per-occurrence contextual rashei-tevos overrides, returning `{}` when missing/unreadable."""
+    eff_path = CONTEXTUAL_OVERRIDES_PATH if path is None else path
+    if not eff_path.exists():
         return {}
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = fast_loads(eff_path.read_bytes())
         if isinstance(data, dict) and "overrides" in data and isinstance(data["overrides"], dict):
             return dict(data["overrides"])
         if isinstance(data, dict):
             return {k: v for k, v in data.items() if isinstance(v, str)}
-    except Exception:
-        pass
+    except (OSError, ValueError) as exc:
+        _LOG.warning("Failed to load contextual RT overrides from %s: %s", eff_path, exc)
     return {}
 
 
 def hebrew_numeral_value(norm_tok: str) -> int | None:
+    """Return numeric value of a gershayim-marked canonical Hebrew numeral, else `None`."""
     clean = norm_tok.replace('"', "").replace("'", "")
     if len(clean) < 2 or '"' not in norm_tok:
         return None
-    if clean == "טו":
-        return 15
-    if clean == "טז":
-        return 16
-    pos = 0
-    total = 0
-    if pos < len(clean) and clean[pos] in _GEMATRIA_HUNDREDS:
-        total += _GEMATRIA_HUNDREDS[clean[pos]]
-        pos += 1
-    if pos < len(clean) and clean[pos:] in ("טו", "טז"):
-        total += 15 if clean[pos:] == "טו" else 16
-        return total
-    if pos < len(clean) and clean[pos] in _GEMATRIA_TENS:
-        total += _GEMATRIA_TENS[clean[pos]]
-        pos += 1
-    if pos < len(clean) and clean[pos] in _GEMATRIA_UNITS:
-        total += _GEMATRIA_UNITS[clean[pos]]
-        pos += 1
-    if pos != len(clean) or total == 0:
-        return None
-    return total
+    return parse_canonical_hebrew_gematria(clean)
 
 
 def is_exempt_gershayim_token(raw: str, start: int, end: int, norm_tok: str) -> tuple[bool, str]:
@@ -1515,18 +1502,11 @@ def extract_rashei_tevos(
     return out
 
 
+# Prefix-free canonical stems for unambiguous search expansion; proclitics attach dynamically.
 _SAFE_SEARCH_EXPANSIONS: dict[str, str] = {
     'הקב"ה': "הקדוש ברוך הוא",
-    'שהקב"ה': "שהקדוש ברוך הוא",
-    'להקב"ה': "להקדוש ברוך הוא",
-    'והקב"ה': "והקדוש ברוך הוא",
-    'בהקב"ה': "בהקדוש ברוך הוא",
     'עוה"ב': "עולם הבא",
-    'לעוה"ב': "לעולם הבא",
-    'בעוה"ב': "בעולם הבא",
     'עוה"ז': "עולם הזה",
-    'בעוה"ז': "בעולם הזה",
-    'לעוה"ז': "לעולם הזה",
     'יו"ט': "יום טוב",
     'א"ר': "אמר רבי",
     'אדה"ר': "אדם הראשון",
@@ -1544,11 +1524,18 @@ _SAFE_SEARCH_EXPANSIONS: dict[str, str] = {
 
 def expand_unambiguous_acronyms_for_search(text: str) -> str:
     """Expand high-frequency unambiguous acronyms inside FTS/search text without altering punctuation flow."""
-    from smlib.hebrew_norm import expand_search_abbreviations
 
     def _repl(m: re.Match[str]) -> str:
         nt = normalize_tok(m.group(0))
-        return _SAFE_SEARCH_EXPANSIONS.get(nt, m.group(0))
+        direct = _SAFE_SEARCH_EXPANSIONS.get(nt)
+        if direct is not None:
+            return direct
+        matched = strip_proclitic_prefix(nt, _SAFE_SEARCH_EXPANSIONS, allow_leading_he_drop=False)
+        if matched is not None:
+            pref, stem = matched
+            if sum(1 for ch in stem if "\u05d0" <= ch <= "\u05ea") >= 3:
+                return f"{pref}{_SAFE_SEARCH_EXPANSIONS[stem]}"
+        return m.group(0)
 
     pre = GERSHAYIM_RE.sub(_repl, text)
     return expand_search_abbreviations(pre, include_aramaic=False)

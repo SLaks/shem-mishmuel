@@ -25,28 +25,31 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_highlighter as ch  # noqa: E402
-import citation_zone_matcher as czm  # noqa: E402
-import hebrew_ref_data as hrd  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import repair_nikud_and_homographs as rnh  # noqa: E402
-import source_license_resolver as slr  # noqa: E402
-from smlib.adaptive_learning import AdaptiveLearningStore, DEFAULT_LEARNING_PATH  # noqa: E402
-from smlib.audits_store import load_audits_doc  # noqa: E402
-from smlib.blind import enforce_canary_gate, gate, load_typed_verdicts_map  # noqa: E402
-from smlib.catalog import classify_citation_usage  # noqa: E402
-from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations  # noqa: E402
-from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
-from smlib.editorial_sync import CLAUSE_BREAK_STEMS, sync_shard_editorial  # noqa: E402
-from smlib.hebrew_norm import (  # noqa: E402
+import citation_highlighter as ch
+import citation_zone_matcher as czm
+import hebrew_ref_data as hrd
+import hebrew_ref_resolver as hrr
+import repair_nikud_and_homographs as rnh
+import source_license_resolver as slr
+from smlib.adaptive_learning import AdaptiveLearningStore, DEFAULT_LEARNING_PATH
+from smlib.audits_store import load_audits_doc
+from smlib.blind import enforce_canary_gate, gate, load_typed_verdicts_map
+from smlib.catalog import classify_citation_usage
+from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations
+from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
+from smlib.editorial_sync import CLAUSE_BREAK_STEMS, sync_shard_editorial
+from smlib.hebrew_norm import (
     canonical_prefix_free_stem,
     matches_with_proclitics,
     norm_quotes,
     strip_proclitic_prefix,
 )
-from smlib.hebrew_text import strip_diacritics  # noqa: E402
-from smlib.io import open_readonly_or_empty_sqlite  # noqa: E402
-from smlib.schemas import BlindCitationVerdict, resolve_citation_mode_and_status  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
+from smlib.io import fast_loads, open_readonly_or_empty_sqlite
+from smlib.logging_utils import get_logger
+from smlib.schemas import BlindCitationVerdict, resolve_citation_mode_and_status
+
+LOG = get_logger("merge_extracted_citations")
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -170,17 +173,17 @@ def _build_book_locator_stems() -> frozenset[str]:
     reg_path = ROOT / "local_db" / "authority_cues_registry.json"
     if reg_path.exists():
         try:
-            reg = json.loads(reg_path.read_text(encoding="utf-8"))
+            reg = fast_loads(reg_path.read_bytes())
             for ent in reg.get("authorities") or []:
                 if ent.get("status") != "non_source":
                     raw_terms.extend(str(a) for a in (ent.get("aliases_he") or []))
-        except Exception:
-            pass
+        except (OSError, ValueError) as exc:
+            LOG.warning("Failed to load authority cues registry %s: %s", reg_path, exc)
     stems: set[str] = set(_EXTRA_LOCATOR_WORDS)
     for term in raw_terms:
         cleaned = norm_quotes(strip_diacritics(term)).replace("(", " ").replace(")", " ")
-        for tok in cleaned.split():
-            tok = tok.strip(".,;:?!\"'׳״")
+        for raw_tok in cleaned.split():
+            tok = raw_tok.strip(".,;:?!\"'׳״")
             if len(tok) >= 2 and not tok.isdigit():
                 stems.add(canonical_prefix_free_stem(tok, min_core_len=2))
                 stems.add(tok)
@@ -534,7 +537,7 @@ def _finalize_quote_punct_edits(
     for pe in punct_edits:
         rp = pe["raw_pos"]
         rl = pe["replace_len"]
-        if re.search(r"[\u05D0-\u05EA\u0591-\u05C7\"']", pe["text"]):
+        if DIACRITICS_RE.search(pe["text"]) or re.search(r'[\u05D0-\u05EA"\'\u05F3\u05F4]', pe["text"]):
             continue
         if _rt_overlaps(rp, rp + max(1, rl), rt_spans) if rl > 0 else False:
             continue

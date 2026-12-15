@@ -30,9 +30,9 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import parallel_retriever as pr  # noqa: E402
-from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+import parallel_retriever as pr
+from smlib.io import atomic_write_json, open_sqlite
+from smlib.works_registry import get_works_registry
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -88,7 +88,7 @@ def ref_matches_gold(cand_ref: str, gold_ref: str) -> bool:
     if c.startswith((g + ":", g + "#")) or g.startswith((c + ":", c + "#")):
         return True
     # Range tolerance (e.g. "Zohar 1:174a-174b" vs "Zohar 1:174a" or "Zohar, Yitro 22:1-3" vs "Zohar, Yitro 22:2")
-    if _base_ref_prefix(c) == _base_ref_prefix(g) and (":" in c and ":" in g or "#" in c and "#" in g):
+    if _base_ref_prefix(c) == _base_ref_prefix(g) and ((":" in c and ":" in g) or ("#" in c and "#" in g)):
         return True
     return False
 
@@ -293,7 +293,7 @@ def evaluate_recall(
     parallel_cases = _build_parallel_cases(shards)
     masked_cases, masked_units = _build_stratified_citation_cases(shards, max_total=max_masked_cits)
 
-    import semantic_embeddings as se  # noqa: E402
+    import semantic_embeddings as se
     from contextlib import nullcontext
     from unittest import mock
 

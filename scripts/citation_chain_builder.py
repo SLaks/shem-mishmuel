@@ -30,7 +30,7 @@ from smlib.corpus_quote_memory import (
     find_memory_quote_matches,
     load_corpus_quote_memory,
 )
-from smlib.hebrew_norm import parse_hebrew_gematria
+from smlib.hebrew_norm import parse_hebrew_gematria, strip_proclitics
 from smlib.logging_utils import get_logger
 from smlib.work_matcher import zohar_daf_to_parsha_refs
 
@@ -1231,12 +1231,14 @@ def repair_wrong_witness_citations(
                     "SELECT 1 FROM segments_fts WHERE he_consonants MATCH ? LIMIT 60",
                     (f'"{probe}"',),
                 ).fetchall()
-                if not cnt_rows and len(qw) >= 4 and qw[0] in "ושדהלכ":
-                    probe = qw[1:]
-                    cnt_rows = sqlite_cur.execute(
-                        "SELECT 1 FROM segments_fts WHERE he_consonants MATCH ? LIMIT 60",
-                        (f'"{probe}"',),
-                    ).fetchall()
+                if not cnt_rows:
+                    stripped = strip_proclitics(qw, max_strip=1, min_stem_len=3)
+                    if stripped != qw:
+                        probe = stripped
+                        cnt_rows = sqlite_cur.execute(
+                            "SELECT 1 FROM segments_fts WHERE he_consonants MATCH ? LIMIT 60",
+                            (f'"{probe}"',),
+                        ).fetchall()
             except sqlite3.Error:
                 continue
             if 0 < len(cnt_rows) < 60:

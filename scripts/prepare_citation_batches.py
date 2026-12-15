@@ -29,12 +29,12 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_zone_matcher as czm  # noqa: E402
-from smlib.batching import pack_batches  # noqa: E402
-from smlib.blind import gate  # noqa: E402
-from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
-from smlib.schemas import CitationZone, ZoneToken  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+import citation_zone_matcher as czm
+from smlib.batching import pack_batches
+from smlib.blind import gate
+from smlib.io import atomic_write_json, open_sqlite
+from smlib.schemas import CitationZone, ZoneToken
+from smlib.works_registry import get_works_registry
 
 SHARDS_DIR = ROOT / "data" / "maamarim"
 TOC_PATH = ROOT / "data" / "toc.json"

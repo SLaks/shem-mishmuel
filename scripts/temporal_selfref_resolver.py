@@ -32,27 +32,27 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_zone_matcher as czm  # noqa: E402
+import citation_zone_matcher as czm
 import functools
-from smlib.adaptive_learning import (  # noqa: E402
+from smlib.adaptive_learning import (
     AdaptiveLearningStore,
     resolve_learning_path,
 )
-from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
-from smlib.blind import (  # noqa: E402
+from smlib.batching import derive_run_seed, pack_batches
+from smlib.blind import (
     coerce_verdict,
     enforce_canary_gate,
     gate,
     load_typed_verdicts_map,
 )
-from smlib.catalog import (  # noqa: E402
+from smlib.catalog import (
     NODE_CATALOG,
     is_chronologically_prior_sm,
 )
-from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, ensure_sefaria_indexes, open_sqlite  # noqa: E402
-from smlib.logging_utils import get_logger  # noqa: E402
-from smlib.schemas import SelfRefBlindVerdict  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
+from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, ensure_sefaria_indexes, open_sqlite
+from smlib.logging_utils import get_logger
+from smlib.schemas import SelfRefBlindVerdict
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -522,14 +522,17 @@ def _beit_abba_echo_boost_refs(
                 if len(q_set & c_stems) >= 2:
                     hit_cids.append(cid)
             if hit_cids:
-                ph = ",".join("?" for _ in hit_cids)
-                m_rows = con.execute(
-                    f"SELECT DISTINCT unit_ref FROM beit_abba_echo_members WHERE cluster_id IN ({ph})",
-                    tuple(hit_cids),
-                ).fetchall()
-                for (u_ref,) in m_rows:
-                    if u_ref != src_unit_ref and (allowed_refs is None or u_ref in allowed_refs):
-                        matched.add(u_ref)
+                chunk_sz = 400
+                for off in range(0, len(hit_cids), chunk_sz):
+                    batch = tuple(hit_cids[off : off + chunk_sz])
+                    ph = ",".join("?" for _ in batch)
+                    m_rows = con.execute(
+                        f"SELECT DISTINCT unit_ref FROM beit_abba_echo_members WHERE cluster_id IN ({ph})",
+                        batch,
+                    ).fetchall()
+                    for (u_ref,) in m_rows:
+                        if u_ref != src_unit_ref and (allowed_refs is None or u_ref in allowed_refs):
+                            matched.add(u_ref)
     return matched
 
 
@@ -883,13 +886,19 @@ def _cocited_sm_units(
     if not shared_cits or not _sqlite_table_exists(con, "cocitations"):
         return set()
     out: set[str] = set()
-    ph = ",".join("?" for _ in shared_cits)
+    rows: list[tuple[str]] = []
+    chunk_sz = 400
     try:
-        rows = con.execute(
-            f"""SELECT DISTINCT target_ref FROM cocitations
-                WHERE anchor_ref IN ({ph}) AND target_ref LIKE 'Shem MiShmuel%'""",
-            tuple(shared_cits),
-        ).fetchall()
+        for off in range(0, len(shared_cits), chunk_sz):
+            batch = tuple(shared_cits[off : off + chunk_sz])
+            ph = ",".join("?" for _ in batch)
+            rows.extend(
+                con.execute(
+                    f"""SELECT DISTINCT target_ref FROM cocitations
+                        WHERE anchor_ref IN ({ph}) AND target_ref LIKE 'Shem MiShmuel%'""",
+                    batch,
+                ).fetchall()
+            )
     except sqlite3.Error:
         return set()
     for (t_ref,) in rows:
@@ -1185,9 +1194,7 @@ def _prepare_candidates_with_con(
                         else:
                             fallback_refs.add(u_ref)
                     elif cue.kind == "prior_maamar":
-                        if t_sec == sec_id and is_same_year and t_ch_i < cur_ch:
-                            prior_refs.add(u_ref)
-                        elif is_prior_chron:
+                        if (t_sec == sec_id and is_same_year and t_ch_i < cur_ch) or is_prior_chron:
                             prior_refs.add(u_ref)
                         else:
                             fallback_refs.add(u_ref)
@@ -2430,9 +2437,10 @@ def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[dict[str, Any]]:
     return clusters
 
 
-def build_beit_abba_echo_clusters(db_path: Path = SQLITE_PATH) -> list[dict[str, Any]]:
+def build_beit_abba_echo_clusters(db_path: Path | None = None) -> list[dict[str, Any]]:
     """Connect to `db_path`, rebuild `beit_abba_echo_clusters`, and close cleanly."""
-    with open_sqlite(db_path) as con:
+    eff_db_path = SQLITE_PATH if db_path is None else db_path
+    with open_sqlite(eff_db_path) as con:
         return cluster_beit_abba_echoes(con)
 
 

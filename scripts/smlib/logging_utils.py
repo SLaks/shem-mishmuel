@@ -67,9 +67,8 @@ def record_pipeline_issue(
     for k, v in extra.items():
         if k in ("issue_type", "severity"):
             continue
-        if k in record:
-            k = f"extra_{k}"
-        record[k] = v
+        out_k = f"extra_{k}" if k in record else k
+        record[out_k] = v
     env_override = os.environ.get("SM_ISSUES_LOG_PATH", "").strip()
     path = Path(log_path) if log_path is not None else (Path(env_override) if env_override else DEFAULT_ISSUES_PATH)
     line = json.dumps(record, ensure_ascii=False, default=str)

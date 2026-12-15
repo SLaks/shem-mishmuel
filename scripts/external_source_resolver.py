@@ -54,21 +54,21 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_highlighter as ch  # noqa: E402
-import citation_zone_matcher as czm  # noqa: E402
-import fetch_tanach_and_refs as ftr  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import source_license_resolver as slr  # noqa: E402
-import unresolved_sources_store as uss  # noqa: E402
-from smlib import citation_matcher as cm  # noqa: E402
-from smlib import hebrew_norm as hn  # noqa: E402
-from smlib import net  # noqa: E402
-from smlib import work_matcher as wm  # noqa: E402
-from smlib.audits_store import load_audits_doc  # noqa: E402
-from smlib.blind import gate  # noqa: E402
-from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
-from smlib.hebrew_text import clean_he, trim_word_boundary  # noqa: E402,F401  (re-exported as `esr.clean_he`)
-from smlib.io import (  # noqa: E402
+import citation_highlighter as ch
+import citation_zone_matcher as czm
+import fetch_tanach_and_refs as ftr
+import hebrew_ref_resolver as hrr
+import source_license_resolver as slr
+import unresolved_sources_store as uss
+from smlib import citation_matcher as cm
+from smlib import hebrew_norm as hn
+from smlib import net
+from smlib import work_matcher as wm
+from smlib.audits_store import load_audits_doc
+from smlib.blind import gate
+from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
+from smlib.hebrew_text import clean_he, trim_word_boundary
+from smlib.io import (
     atomic_write_json,
     atomic_write_text,
     bump_sqlite_corpus_epoch,
@@ -77,9 +77,9 @@ from smlib.io import (  # noqa: E402
     open_sqlite,
     sql_prefix_range,
 )
-from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
-from smlib.watchdog import ProgressWatchdog  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+from smlib.logging_utils import SkipCounter, get_logger
+from smlib.watchdog import ProgressWatchdog
+from smlib.works_registry import get_works_registry
 
 log = get_logger("external_source_resolver")
 SKIPS = SkipCounter("external_source_resolver", logger=log)
@@ -2439,15 +2439,22 @@ def find_cocitation_candidates(
         return []
 
     support: dict[tuple[str, str], int] = {}
-    placeholders = ",".join("?" for _ in anchors)
+    anchor_list = list(anchors)
+    chunk_sz = 400
 
     if has_coc:
-        rows = conn.execute(
-            f"SELECT anchor_ref, target_ref, category FROM cocitations WHERE anchor_ref IN ({placeholders})",
-            tuple(anchors),
-        ).fetchall()
+        rows: list[tuple[str, str, str]] = []
+        for off in range(0, len(anchor_list), chunk_sz):
+            batch = tuple(anchor_list[off : off + chunk_sz])
+            placeholders = ",".join("?" for _ in batch)
+            rows.extend(
+                conn.execute(
+                    f"SELECT anchor_ref, target_ref, category FROM cocitations WHERE anchor_ref IN ({placeholders})",
+                    batch,
+                ).fetchall()
+            )
         # Also match Talmud daf prefix (`Megillah 7a` -> `Megillah 7a:%`) via B-tree range seek (`:` to `;`)
-        for a in anchors[:6]:
+        for a in anchor_list[:6]:
             if re.search(r"\s\d+[ab]$", a):
                 lo, hi = sql_prefix_range(f"{a}:")
                 rows.extend(
@@ -2466,15 +2473,21 @@ def find_cocitation_candidates(
                 support[key] = support.get(key, 0) + 1
 
     if has_ecoc:
-        erows = conn.execute(
-            f"""
-            SELECT ec.anchor_ref, ec.ext_ref, es.work_he, es.provider, es.category
-            FROM external_cocitations ec
-            JOIN external_segments es ON es.ext_ref = ec.ext_ref
-            WHERE ec.anchor_ref IN ({placeholders})
-            """,
-            tuple(anchors),
-        ).fetchall()
+        erows: list[tuple[str, str, str, str, str]] = []
+        for off in range(0, len(anchor_list), chunk_sz):
+            batch = tuple(anchor_list[off : off + chunk_sz])
+            placeholders = ",".join("?" for _ in batch)
+            erows.extend(
+                conn.execute(
+                    f"""
+                    SELECT ec.anchor_ref, ec.ext_ref, es.work_he, es.provider, es.category
+                    FROM external_cocitations ec
+                    JOIN external_segments es ON es.ext_ref = ec.ext_ref
+                    WHERE ec.anchor_ref IN ({placeholders})
+                    """,
+                    batch,
+                ).fetchall()
+            )
         for _anc, er, whe, prov, ecat in erows:
             if not er:
                 continue
@@ -3180,12 +3193,14 @@ class LocalMultiProviderMatcher:
                 "ext_step4b", total=1, heartbeat_s=30.0, warn_item_s=10.0, max_item_s=max_resolve_seconds, logger=log
             )
             wd_res.start_item(citation_id)
-            sef_bks_m, ext_wks_m, is_specific_work = self.matching_work_buckets(display_ref_he, eff_req_refs, category)
+            _sef_bks_m, _ext_wks_m, is_specific_work = self.matching_work_buckets(
+                display_ref_he, eff_req_refs, category
+            )
             vy_strip = str.maketrans("", "", "וי")
             q_prefilter_stems = [
                 st
                 for st in dict.fromkeys(
-                    (w[1:] if len(w) >= 4 and w[0] in "בהוכלמשד" else w).translate(vy_strip)
+                    hn.strip_proclitics(w, max_strip=1, min_stem_len=3).translate(vy_strip)
                     for w in q_words
                     if len(w) >= 3
                 )

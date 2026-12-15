@@ -25,7 +25,7 @@ from .hebrew_norm import (
     skeleton_vav_yod,
     tokenize_hebrew,
 )
-from .hebrew_text import strip_diacritics
+from .hebrew_text import strip_diacritics, trim_word_boundary
 from .logging_utils import get_logger
 from .work_matcher import expand_anchor_refs
 
@@ -235,22 +235,21 @@ def topic_similarity(
 
     # High-precision merge decision (anti-overmerge guards prevent distinct sub-angles collapsing)
     should_merge = False
-    if st_a and st_a == st_b:
-        should_merge = True
-    elif title_jac >= config.merge_jaccard_min and n_shared >= 2:
-        should_merge = True
-    elif (
-        syn_shared
-        and syn_jac >= 0.50
-        and title_jac >= config.merge_synonym_jaccard_min
-        and (n_shared >= 3 or (n_shared >= 2 and abs(len(st_a) - len(st_b)) <= 1))
-    ):
-        should_merge = True
-    elif (
-        embed_cos is not None
-        and embed_cos >= config.merge_embed_cos_min
-        and title_jac >= config.merge_embed_jaccard_min
-        and n_shared >= 2
+    if (
+        (st_a and st_a == st_b)
+        or (title_jac >= config.merge_jaccard_min and n_shared >= 2)
+        or (
+            syn_shared
+            and syn_jac >= 0.50
+            and title_jac >= config.merge_synonym_jaccard_min
+            and (n_shared >= 3 or (n_shared >= 2 and abs(len(st_a) - len(st_b)) <= 1))
+        )
+        or (
+            embed_cos is not None
+            and embed_cos >= config.merge_embed_cos_min
+            and title_jac >= config.merge_embed_jaccard_min
+            and n_shared >= 2
+        )
     ):
         should_merge = True
 
@@ -330,7 +329,9 @@ def cluster_topics(
     embeddings: list[list[float]] | None = None
     if embed_fn is not None:
         try:
-            texts = [f"{r['term_he']} — {r['glossary_definition_he'][:160]}".strip(" —") for r in records]
+            texts = [
+                f"{r['term_he']} — {trim_word_boundary(r['glossary_definition_he'], 160)}".strip(" —") for r in records
+            ]
             vecs = embed_fn(texts)
             if vecs is not None and len(vecs) == n:
                 embeddings = vecs

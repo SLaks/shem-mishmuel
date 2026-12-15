@@ -89,7 +89,7 @@ def partition_audits_by_section(
 
 
 def load_audits_doc(
-    audits_dir: Path = AUDITS_DIR,
+    audits_dir: Path | None = None,
     *,
     manifest: dict[str, Any] | None = None,
     root: Path | None = None,
@@ -98,8 +98,9 @@ def load_audits_doc(
     Load unified `{"schema_version": ..., "audits": [...]}` from sharded `data/audits/index.json`
     (falling back cleanly to legacy monolithic `data/audits/audits.json`).
     """
-    base_root = root or audits_dir.parent.parent
-    idx_path = audits_dir / INDEX_FILENAME
+    eff_audits_dir = AUDITS_DIR if audits_dir is None else audits_dir
+    base_root = root or eff_audits_dir.parent.parent
+    idx_path = eff_audits_dir / INDEX_FILENAME
     if idx_path.exists():
         idx_doc = json.loads(idx_path.read_text(encoding="utf-8"))
         schema_v = str(idx_doc.get("schema_version") or "1.0.0")
@@ -121,7 +122,7 @@ def load_audits_doc(
             p = base_root / rel_a
             if p.name != INDEX_FILENAME:
                 legacy_candidates.append(p)
-    legacy_candidates.append(audits_dir / LEGACY_MONOLITHIC_FILENAME)
+    legacy_candidates.append(eff_audits_dir / LEGACY_MONOLITHIC_FILENAME)
     for lp in legacy_candidates:
         if lp.exists():
             doc = json.loads(lp.read_text(encoding="utf-8"))
@@ -134,7 +135,7 @@ def build_sharded_audit_writes(
     audits: list[dict[str, Any]],
     *,
     schema_version: str = "1.0.0",
-    audits_dir: Path = AUDITS_DIR,
+    audits_dir: Path | None = None,
     root: Path | None = None,
     known_sections: set[str] | None = None,
 ) -> dict[Path, dict[str, Any]]:
@@ -142,7 +143,8 @@ def build_sharded_audit_writes(
     Return `{Path: payload_dict}` writes representing `data/audits/<section>.json`,
     `data/audits/global.json`, and `data/audits/index.json`.
     """
-    base_root = root or audits_dir.parent.parent
+    eff_audits_dir = AUDITS_DIR if audits_dir is None else audits_dir
+    base_root = root or eff_audits_dir.parent.parent
     partitioned = partition_audits_by_section(audits, known_sections=known_sections)
     if "global" not in partitioned:
         partitioned["global"] = []
@@ -153,7 +155,7 @@ def build_sharded_audit_writes(
 
     for sec in sorted(partitioned.keys()):
         fname = f"{sec}.json"
-        fp = audits_dir / fname
+        fp = eff_audits_dir / fname
         rel = fp.relative_to(base_root).as_posix()
         sec_audits = partitioned[sec]
         writes[fp] = {
@@ -169,30 +171,31 @@ def build_sharded_audit_writes(
         "shards": counts_by_shard,
         "files": shard_rels,
     }
-    writes[audits_dir / INDEX_FILENAME] = idx_payload
+    writes[eff_audits_dir / INDEX_FILENAME] = idx_payload
     return writes
 
 
 def save_sharded_audits(
     audits_doc: dict[str, Any],
     *,
-    audits_dir: Path = AUDITS_DIR,
+    audits_dir: Path | None = None,
     root: Path | None = None,
     known_sections: set[str] | None = None,
 ) -> dict[str, Any]:
     """Write section-sharded audit files atomically and remove obsolete `audits.json` monolith."""
+    eff_audits_dir = AUDITS_DIR if audits_dir is None else audits_dir
     audits = list(audits_doc.get("audits") or [])
     schema_v = str(audits_doc.get("schema_version") or "1.0.0")
-    audits_dir.mkdir(parents=True, exist_ok=True)
+    eff_audits_dir.mkdir(parents=True, exist_ok=True)
     writes = build_sharded_audit_writes(
         audits,
         schema_version=schema_v,
-        audits_dir=audits_dir,
+        audits_dir=eff_audits_dir,
         root=root,
         known_sections=known_sections,
     )
     for fp, payload in writes.items():
         atomic_write_json(fp, payload)
-    legacy_p = audits_dir / LEGACY_MONOLITHIC_FILENAME
+    legacy_p = eff_audits_dir / LEGACY_MONOLITHIC_FILENAME
     legacy_p.unlink(missing_ok=True)
-    return writes[audits_dir / INDEX_FILENAME]
+    return writes[eff_audits_dir / INDEX_FILENAME]

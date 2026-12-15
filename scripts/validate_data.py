@@ -17,7 +17,6 @@ Enforces:
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sys
 from pathlib import Path
@@ -30,17 +29,18 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import gloss_filter as gf  # noqa: E402
-import merge_extracted_citations as mec  # noqa: E402
-import nikud_aligner as na  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import unresolved_sources_store as uss  # noqa: E402
-from smlib.audits_store import INDEX_FILENAME as AUDITS_INDEX_FILENAME, load_audits_doc  # noqa: E402
-from smlib.citation_scorer import check_status_lattice  # noqa: E402
-from smlib.editorial_sync import verify_segment_editorial_parity  # noqa: E402
-from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+import gloss_filter as gf
+import merge_extracted_citations as mec
+import nikud_aligner as na
+import rashei_tevos_resolver as rtr
+import hebrew_ref_resolver as hrr
+import unresolved_sources_store as uss
+from smlib.audits_store import INDEX_FILENAME as AUDITS_INDEX_FILENAME, load_audits_doc
+from smlib.citation_scorer import check_status_lattice
+from smlib.editorial_sync import verify_segment_editorial_parity
+from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
+from smlib.io import fast_loads
+from smlib.works_registry import get_works_registry
 
 SCHEMA_DIR = ROOT / "schema"
 DATA_DIR = ROOT / "data"
@@ -63,6 +63,36 @@ HOMOGRAPH_TRAP_PATTERNS = [
     ("הַוֶּרֶד", "Wrong homograph הַוֶּרֶד ('the rose') instead of הוּרַד"),
     ("מָה עוֹל מָצְאוּ", "Wrong homograph מָה עוֹל מָצְאוּ instead of מֶה עָוֶל מָצְאוּ"),
 ]
+
+
+def _load_declarative_homograph_traps(rules_path: Path | None = None) -> tuple[tuple[str, str], ...]:
+    """Merge hardcoded baseline traps with declarative `homograph_traps` / `forbidden_pointed` entries."""
+    traps: list[tuple[str, str]] = list(HOMOGRAPH_TRAP_PATTERNS)
+    seen = {pat for pat, _ in traps}
+    eff_path = ROOT / "local_db" / "rabbinic_nikud_rules.json" if rules_path is None else rules_path
+    if not eff_path.exists():
+        return tuple(traps)
+    doc = fast_loads(eff_path.read_bytes())
+    if not isinstance(doc, dict):
+        return tuple(traps)
+    for item in doc.get("homograph_traps") or []:
+        if isinstance(item, dict):
+            pat = str(item.get("pattern") or item.get("pointed") or "").strip()
+            msg = str(item.get("message") or f"Wrong homograph {pat}").strip()
+            if pat and pat not in seen:
+                seen.add(pat)
+                traps.append((pat, msg))
+    for rule in doc.get("rules") or []:
+        if not isinstance(rule, dict):
+            continue
+        rid = str(rule.get("rule_id") or "nikud_rule")
+        for fp in rule.get("forbidden_pointed") or []:
+            pat = str(fp).strip()
+            if pat and pat not in seen:
+                seen.add(pat)
+                traps.append((pat, f"Forbidden pointed form ({rid}): {pat}"))
+    return tuple(traps)
+
 
 SUPPORTED_SCHEMA_KEYWORDS = frozenset(
     {
@@ -238,7 +268,7 @@ def validate_against_schema(
 
 
 def load_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return fast_loads(path.read_bytes())
 
 
 def validate_graph_integrity(
@@ -468,6 +498,7 @@ def main(argv: list[str] | None = None) -> int:
     expected_shard_paths: set[Path] = set()
     total_sections_count = 0
     total_segments_count = 0
+    declarative_traps = _load_declarative_homograph_traps()
     for vol in toc.get("volumes", []):
         for sec in vol.get("sections", []):
             total_sections_count += 1
@@ -632,7 +663,7 @@ def main(argv: list[str] | None = None) -> int:
                                     if na.strip_nikud(rtok).strip(na.PUNCT_TRIM) == "רוגזו" and not na.has_vowel(ntok):
                                         errs.add(f"maamar({mid}).seg[{sidx}]", f"Unpointed רוגזו detected: '{ntok}'")
 
-                        for trap_pat, trap_msg in HOMOGRAPH_TRAP_PATTERNS:
+                        for trap_pat, trap_msg in declarative_traps:
                             if trap_pat in seg["source_nikud"]:
                                 errs.add(f"maamar({mid}).seg[{sidx}]", trap_msg)
                         if "חוֹשֵׂךְ" in seg["source_nikud"] and (

@@ -19,24 +19,25 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import detect_typos as dt  # noqa: E402
-from smlib.adaptive_learning import (  # noqa: E402
+import detect_typos as dt
+from smlib.adaptive_learning import (
     DEFAULT_LEARNING_PATH,
     PIPELINE_POLICIES,
     AdaptiveLearningStore,
     record_typo_run_feedback,
 )
-from smlib.blind import enforce_canary_gate, gate, load_typed_verdicts_map  # noqa: E402
-from smlib.schemas import TypoBlindVerdict, TypoTriageVerdict  # noqa: E402
+from smlib.blind import enforce_canary_gate, gate, load_typed_verdicts_map
+from smlib.schemas import TypoBlindVerdict, TypoTriageVerdict
 
 
 def ingest_typo_run(
     run_dir: Path,
     *,
-    learning_path: Path = DEFAULT_LEARNING_PATH,
+    learning_path: Path | None = None,
     max_canary_rate: float = 0.03,
 ) -> dict[str, Any]:
     """Verify Canary decoy gate for `run_dir` and record Stage 1+2 typo feedback."""
+    eff_learning_path = DEFAULT_LEARNING_PATH if learning_path is None else learning_path
     cand_path = dt.resolve_typo_candidates_path(run_dir)
     key_path = run_dir / "typo_blind_key.json"
     triage_dir = dt.resolve_typo_triage_authored_dir(run_dir)
@@ -75,7 +76,7 @@ def ingest_typo_run(
         false_accepts = 0
         canary_rate = 0.0
 
-    store = AdaptiveLearningStore.load(learning_path)
+    store = AdaptiveLearningStore.load(eff_learning_path)
     stats = record_typo_run_feedback(
         store,
         run_dir.name,
@@ -88,7 +89,7 @@ def ingest_typo_run(
     store.save()
     return {
         "run_id": run_dir.name,
-        "learning_path": str(learning_path),
+        "learning_path": str(eff_learning_path),
         "canary_total": total_decoys,
         "canary_false_accepts": false_accepts,
         "canary_false_accept_rate": round(canary_rate, 6),

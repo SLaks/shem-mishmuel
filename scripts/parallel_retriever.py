@@ -46,40 +46,40 @@ if str(SCRIPTS_DIR) not in sys.path:
 if str(PIPELINE_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(PIPELINE_SCRIPTS_DIR))
 
-import citation_zone_matcher as czm  # noqa: E402
-import expand_parallel_corpus as epc  # noqa: E402
-import external_source_resolver as esr  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
-import source_license_resolver as slr  # noqa: E402
-import temporal_selfref_resolver as tsr  # noqa: E402
-from smlib import hebrew_norm as hn  # noqa: E402
-from smlib import topic_matcher as tm  # noqa: E402
-from smlib import work_matcher as wm  # noqa: E402
-import verify_and_resolve_extractions as vae  # noqa: E402
-from smlib.adaptive_learning import AdaptiveLearningStore, resolve_learning_path  # noqa: E402
-from smlib.audits_store import load_audits_doc, save_sharded_audits  # noqa: E402
-from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
-from smlib.blind import (  # noqa: E402
+import citation_zone_matcher as czm
+import expand_parallel_corpus as epc
+import external_source_resolver as esr
+import hebrew_ref_resolver as hrr
+import rashei_tevos_resolver as rtr
+import source_license_resolver as slr
+import temporal_selfref_resolver as tsr
+from smlib import hebrew_norm as hn
+from smlib import topic_matcher as tm
+from smlib import work_matcher as wm
+import verify_and_resolve_extractions as vae
+from smlib.adaptive_learning import AdaptiveLearningStore, resolve_learning_path
+from smlib.audits_store import load_audits_doc, save_sharded_audits
+from smlib.batching import derive_run_seed, pack_batches
+from smlib.blind import (
     GateError,
     coerce_verdict,
     enforce_canary_gate,
     load_typed_verdicts_map,
     parse_verdict,
 )
-from smlib.catalog import NODE_CATALOG, STREAM_LABELS_HE, VALID_RELS  # noqa: E402
-from smlib.citation_matcher import calibrated_dense_min_score  # noqa: E402
-from smlib.hebrew_text import strip_diacritics, trim_word_boundary  # noqa: E402
-from smlib.io import (  # noqa: E402
+from smlib.catalog import NODE_CATALOG, STREAM_LABELS_HE, VALID_RELS
+from smlib.citation_matcher import calibrated_dense_min_score
+from smlib.hebrew_text import strip_diacritics, trim_word_boundary
+from smlib.io import (
     atomic_write_json,
     bump_sqlite_corpus_epoch,
     open_readonly_or_empty_sqlite,
     open_sqlite,
 )
-from smlib.logging_utils import get_logger, record_pipeline_issue  # noqa: E402
-from smlib.schemas import ParallelBlindVerdict  # noqa: E402
-from smlib.sefaria_client import join_jagged_text  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+from smlib.logging_utils import get_logger, record_pipeline_issue
+from smlib.schemas import ParallelBlindVerdict
+from smlib.sefaria_client import join_jagged_text
+from smlib.works_registry import get_works_registry
 
 log = get_logger("parallel_retriever")
 
@@ -791,29 +791,32 @@ def _score_cocitation_channel(
     if not expanded_cites:
         return
     target_hits: dict[tuple[str, str], list[str]] = defaultdict(list)
-    placeholders = ",".join("?" for _ in expanded_cites)
-    exp_tuple = tuple(expanded_cites)
-    for a_ref, t_ref in con.execute(
-        f"SELECT anchor_ref, target_ref FROM cocitations WHERE anchor_ref IN ({placeholders})",
-        exp_tuple,
-    ):
-        if t_ref in excluded_refs or hrr.is_non_classical_ref(t_ref):
-            continue
-        target_hits[("segments", t_ref)].append(a_ref)
-
-    if has_ext_cocite:
-        join_meta = (
-            "LEFT JOIN external_segments_meta m ON m.ext_ref = ec.ext_ref WHERE COALESCE(m.is_duplicate, 0) = 0 AND "
-            if has_ext_meta
-            else "WHERE "
-        )
-        for a_ref, e_ref in con.execute(
-            f"SELECT ec.anchor_ref, ec.ext_ref FROM external_cocitations ec {join_meta}ec.anchor_ref IN ({placeholders})",
-            exp_tuple,
+    exp_list = sorted(expanded_cites)
+    join_meta = (
+        "LEFT JOIN external_segments_meta m ON m.ext_ref = ec.ext_ref WHERE COALESCE(m.is_duplicate, 0) = 0 AND "
+        if has_ext_meta
+        else "WHERE "
+    )
+    chunk_sz = 400
+    for off in range(0, len(exp_list), chunk_sz):
+        batch = tuple(exp_list[off : off + chunk_sz])
+        placeholders = ",".join("?" for _ in batch)
+        for a_ref, t_ref in con.execute(
+            f"SELECT anchor_ref, target_ref FROM cocitations WHERE anchor_ref IN ({placeholders})",
+            batch,
         ):
-            if e_ref in excluded_refs:
+            if t_ref in excluded_refs or hrr.is_non_classical_ref(t_ref):
                 continue
-            target_hits[("external_segments", e_ref)].append(a_ref)
+            target_hits[("segments", t_ref)].append(a_ref)
+
+        if has_ext_cocite:
+            for a_ref, e_ref in con.execute(
+                f"SELECT ec.anchor_ref, ec.ext_ref FROM external_cocitations ec {join_meta}ec.anchor_ref IN ({placeholders})",
+                batch,
+            ):
+                if e_ref in excluded_refs:
+                    continue
+                target_hits[("external_segments", e_ref)].append(a_ref)
 
     for (stbl, t_ref), anchors in target_hits.items():
         uniq_a = sorted(set(anchors))
@@ -1798,7 +1801,7 @@ def _retrieve_candidates_with_con(
         p["median_anchor_iaf"] = median_anchor_iaf
     unit_by_mid = {u["maamar_id"]: u for u in units}
 
-    import semantic_embeddings as se  # noqa: E402
+    import semantic_embeddings as se
 
     emb_ready = se.has_embeddings(con)
     centroids_active = bool(
@@ -2488,7 +2491,7 @@ def _inject_grouped_canaries(
         if d_ref in excl_refs:
             continue
         gk = rng.choice(group_keys)
-        sm_ref, sm_txt = gk
+        _sm_ref, sm_txt = gk
         sh, _seg_idx = group_shard_meta[gk]
         if any(c.get("sefaria_ref") == d_ref for c in sh.get("citations", [])):
             continue
@@ -3002,7 +3005,7 @@ def cmd_merge(
     *,
     learning_path: Path | None = None,
 ) -> int:
-    import assemble_and_merge as aam  # noqa: E402
+    import assemble_and_merge as aam
 
     proposed_real: dict[str, dict[str, Any]] = json.loads(
         (run_dir / "proposed_parallels.json").read_text(encoding="utf-8")

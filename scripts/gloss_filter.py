@@ -18,7 +18,8 @@ _SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
-from smlib import hebrew_text as ht  # noqa: E402
+from smlib import hebrew_text as ht
+from smlib.hebrew_norm import strip_proclitics
 
 # Nikud/cantillation marks only (maqaf, paseq, sof pasuq, nun hafukha are preserved and then
 # turned into word separators by NON_HEB_RE, instead of gluing maqaf-joined words together).
@@ -72,9 +73,7 @@ def _norm_words(text: str) -> list[str]:
 
 
 def _strip_proclitic(word: str) -> str:
-    if len(word) >= 4 and word[0] in "ובהלמשכד":
-        return word[1:]
-    return word
+    return strip_proclitics(word, max_strip=1, min_stem_len=3)
 
 
 def _all_heb_words(text: str) -> list[str]:
@@ -109,8 +108,8 @@ def normalize_gloss_phrase_key(phrase_he: str) -> str:
     """Canonicalize a gloss phrase for intra-maamar duplicate detection."""
     clean = NON_HEB_RE.sub(" ", strip_nikud(phrase_he))
     toks = [t for t in clean.split() if t]
-    if toks and len(toks[0]) >= 4 and toks[0][0] in "ובהלמשכד":
-        toks[0] = toks[0][1:]
+    if toks:
+        toks[0] = strip_proclitics(toks[0], max_strip=1, min_stem_len=3)
     return " ".join(toks)
 
 

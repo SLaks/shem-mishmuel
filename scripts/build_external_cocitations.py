@@ -24,11 +24,11 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import hebrew_ref_resolver as hrr  # noqa: E402
-from smlib.hebrew_norm import parse_hebrew_gematria  # noqa: E402
-from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
-from smlib.io import bump_sqlite_corpus_epoch, ensure_sefaria_indexes, open_sqlite  # noqa: E402
-from smlib.work_matcher import canonical_work_key as _smlib_canonical_work_key  # noqa: E402
+import hebrew_ref_resolver as hrr
+from smlib.hebrew_norm import parse_hebrew_gematria
+from smlib.hebrew_text import DIACRITICS_RE
+from smlib.io import bump_sqlite_corpus_epoch, ensure_sefaria_indexes, open_sqlite
+from smlib.work_matcher import canonical_work_key as _smlib_canonical_work_key
 
 NER_MODEL_ID = "Sefaria/berel-linker-ner"
 
@@ -377,7 +377,7 @@ def build_all(con: sqlite3.Connection) -> dict[str, int]:
                     seen_pairs.add(k)
                     cocite_rows.append((anchor, ext_ref, "zohar_kabbalah"))
 
-        import external_source_resolver as esr  # noqa: E402
+        import external_source_resolver as esr
 
         for pat, cat_lbl in (
             (_RAMBAM_CITE_RE, "halacha"),
@@ -467,7 +467,7 @@ def run_ner_cocitation_mining(
     """
     import torch
     from transformers import AutoModelForTokenClassification, AutoTokenizer
-    import external_source_resolver as esr  # noqa: E402
+    import external_source_resolver as esr
 
     ensure_external_cocitation_tables(con)
     ensure_ner_checkpoint_table(con)

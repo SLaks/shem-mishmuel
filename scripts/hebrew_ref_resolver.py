@@ -19,7 +19,6 @@ validation mode) if any reference cannot be resolved completely into Hebrew.
 from __future__ import annotations
 
 import hashlib
-import json
 import re
 import sqlite3
 import sys
@@ -34,33 +33,39 @@ DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 ASCII_ALPHA_RE = re.compile(r"[A-Za-z]")
 DOUBLE_SPACE_RE = re.compile(r"\s{2,}")
 HEB_CHAR_RE = re.compile(r"[\u05D0-\u05EA]")
-HTML_RE = re.compile(r"<[^>]+>")
 
 # Make sibling modules (`hebrew_ref_data`, `smlib`) importable even when this file is loaded by path.
 _SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.append(str(_SCRIPTS_DIR))
 
-from hebrew_ref_data import *  # noqa: E402,F401,F403  (re-export every static table)
-from hebrew_ref_data import (  # noqa: E402
-    EXTERNAL_REF_PREFIXES,
+from smlib.hebrew_ref_data import (
+    BAVLI_TRACTATES_HE,
+    BOOK_ORDER_META as BOOK_ORDER_META,
+    CANONICAL_PREFIX_HE,
+    COMMENTATOR_PREFIXES_HE,
     CORPUS_META,
     EXACT_REF_OVERRIDES,
-    BAVLI_TRACTATES_HE,
-    TANACH_BOOKS_HE as TANACH_BOOKS_HE,
-    SHARED_TITLES_HE,
-    COMMENTATOR_PREFIXES_HE,
-    CANONICAL_PREFIX_HE,
     EXTERNAL_HE_BOOK_META as EXTERNAL_HE_BOOK_META,
-    SORTED_BOOK_META_PREFIXES,
+    EXTERNAL_REF_PREFIXES as EXTERNAL_REF_PREFIXES,
+    MISHNEH_TORAH_HILCHOT_HE as MISHNEH_TORAH_HILCHOT_HE,
+    NON_CLASSICAL_BLACKLIST as NON_CLASSICAL_BLACKLIST,
+    SHARED_TITLES_HE,
+    SHEM_MISHMUEL_NODES_HE as SHEM_MISHMUEL_NODES_HE,
     SORTED_BAVLI_PREFIXES,
+    SORTED_BOOK_META_PREFIXES,
+    SORTED_CANONICAL_PREFIX_KEYS,
+    SORTED_CANONICAL_PREFIXES as SORTED_CANONICAL_PREFIXES,
+    SORTED_EXTERNAL_HE_BOOK_META as SORTED_EXTERNAL_HE_BOOK_META,
     SORTED_TANACH_BOOKS,
+    TANACH_BOOKS_HE as TANACH_BOOKS_HE,
 )
-from smlib.hebrew_norm import int_to_hebrew_gematria as _smlib_int_to_hebrew_gematria  # noqa: E402
-from smlib.io import open_sqlite  # noqa: E402
-from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue  # noqa: E402
-from smlib.work_matcher import norm_work_title, resolve_external_book_meta  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+from smlib.hebrew_norm import int_to_hebrew_gematria as _smlib_int_to_hebrew_gematria
+from smlib.hebrew_text import clean_html
+from smlib.io import fast_loads, get_sqlite_corpus_epoch, open_sqlite
+from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue
+from smlib.work_matcher import norm_work_title, resolve_external_book_meta
+from smlib.works_registry import get_works_registry
 
 LOG = get_logger("hebrew_ref_resolver")
 ISSUE_STAGE = "hebrew_ref_resolver"
@@ -71,14 +76,15 @@ ISSUES_LOG_PATH: Path | None = None
 
 def strip_external_ref_prefix(sefaria_ref: str) -> tuple[str | None, str]:
     """Return `(provider_prefix, inner_hebrew_ref)` if `sefaria_ref` uses an external provider tag."""
-    s = (sefaria_ref or "").strip()
-    for pref in EXTERNAL_REF_PREFIXES:
-        if s.startswith(pref):
-            return pref[:-1], s[len(pref) :].strip()
-    return None, s
+    reg = get_works_registry()
+    prov = reg.extract_provider_from_ref(sefaria_ref)
+    if prov is None:
+        return None, (sefaria_ref or "").strip()
+    return prov, reg.strip_external_ref_prefix(sefaria_ref)
 
 
 _CACHE_LOADED = False
+_CACHE_KEY: tuple[Path, Path, int] | None = None
 _EXACT_HE_REFS: dict[str, str] = {}
 _PREFIX_HE_MAP: dict[str, str] = {}
 _SORTED_PREFIX_HE_KEYS: tuple[str, ...] = ()
@@ -254,10 +260,6 @@ def _walk_schema_node(node: dict[str, Any], en_prefix: str = "", he_prefix: str 
         _walk_schema_node(child, full_en, full_he)
 
 
-def _strip_html(s: str) -> str:
-    return DOUBLE_SPACE_RE.sub(" ", HTML_RE.sub("", s)).strip()
-
-
 def _unwrap_cache_envelope(obj: Any) -> Any:
     """Return the payload of a `smlib.sefaria_client` cache envelope, or `obj` unchanged."""
     if isinstance(obj, dict) and "schema_version" in obj and "data" in obj:
@@ -268,7 +270,7 @@ def _unwrap_cache_envelope(obj: Any) -> Any:
 def _read_cache_json(path: Path, skips: SkipCounter) -> tuple[bool, Any]:
     """Parse one cached JSON file (envelope-unwrapped). Returns `(ok, payload)`; failures are counted."""
     try:
-        obj = json.loads(path.read_text(encoding="utf-8"))
+        obj = fast_loads(path.read_bytes())
     except (OSError, ValueError) as exc:  # JSONDecodeError / UnicodeDecodeError are ValueErrors
         skips.add(f"unreadable_json:{type(exc).__name__}", example=str(path))
         return False, None
@@ -345,17 +347,23 @@ def _load_local_cache(force: bool = False) -> None:
     `_CACHE_LOADED` is set only after the load completes (recoverable per-source errors are logged
     and recorded in `pipeline_issues.jsonl`; an unexpected exception leaves it False so the next
     call retries instead of serving a half-built cache). Globs are sorted so `setdefault` winners
-    are deterministic across filesystems. `force=True` clears prior cached maps and reloads atomically.
+    are deterministic across filesystems. Reloads automatically when `DB_PATH`, `RAW_DIR`, or the
+    SQLite `corpus_epoch` changes, or when `force=True`.
     """
-    global _CACHE_LOADED, _SORTED_PREFIX_HE_KEYS
+    global _CACHE_LOADED, _CACHE_KEY, _SORTED_PREFIX_HE_KEYS
     with _CACHE_LOCK:
-        if _CACHE_LOADED and not force:
+        cur_key = (
+            DB_PATH.resolve(),
+            RAW_DIR.resolve(),
+            get_sqlite_corpus_epoch(DB_PATH) if DB_PATH.exists() else -1,
+        )
+        if _CACHE_LOADED and not force and _CACHE_KEY == cur_key:
             return
-        if force:
-            _EXACT_HE_REFS.clear()
-            _PREFIX_HE_MAP.clear()
-            _SORTED_PREFIX_HE_KEYS = ()
-            _CACHE_LOADED = False
+        _EXACT_HE_REFS.clear()
+        _PREFIX_HE_MAP.clear()
+        _SORTED_PREFIX_HE_KEYS = ()
+        _CACHE_LOADED = False
+        _CACHE_KEY = None
 
         skips = SkipCounter("hebrew_ref_resolver_cache", logger=LOG)
         stats: dict[str, Any] = {"sqlite_rows": 0, "index_files": 0, "text_files": 0, "link_files": 0}
@@ -390,7 +398,7 @@ def _load_local_cache(force: bool = False) -> None:
                     continue
                 for ek, hk in (("ref", "heRef"), ("sectionRef", "heSectionRef"), ("indexTitle", "heTitle")):
                     ev = (data.get(ek) or "").strip()
-                    hv = _strip_html(data.get(hk) or "")
+                    hv = clean_html(data.get(hk) or "")
                     if ev and hv and not ASCII_ALPHA_RE.search(hv):
                         if ek == "indexTitle":
                             _PREFIX_HE_MAP.setdefault(ev, hv)
@@ -417,12 +425,12 @@ def _load_local_cache(force: bool = False) -> None:
                     if not isinstance(lk, dict):
                         continue
                     ev = (lk.get("sourceRef") or lk.get("ref") or "").strip()
-                    hv = _strip_html(lk.get("sourceHeRef") or lk.get("heRef") or "")
+                    hv = clean_html(lk.get("sourceHeRef") or lk.get("heRef") or "")
                     if ev and hv and not ASCII_ALPHA_RE.search(hv):
                         _EXACT_HE_REFS.setdefault(ev, hv)
                     ct = lk.get("collectiveTitle")
                     if isinstance(ct, dict) and ct.get("en") and ct.get("he") and not ASCII_ALPHA_RE.search(ct["he"]):
-                        _PREFIX_HE_MAP.setdefault(ct["en"].strip(), _strip_html(ct["he"]))
+                        _PREFIX_HE_MAP.setdefault(ct["en"].strip(), clean_html(ct["he"]))
 
         stats["skipped"] = skips.total
         stats["skipped_by_reason"] = dict(skips.counts)
@@ -432,12 +440,13 @@ def _load_local_cache(force: bool = False) -> None:
             skips.log_summary()
             skips.flush(stage=ISSUE_STAGE, code="cache_files_skipped", log_path=ISSUES_LOG_PATH)
         _SORTED_PREFIX_HE_KEYS = tuple(sorted(_PREFIX_HE_MAP.keys(), key=len, reverse=True))
+        _CACHE_KEY = cur_key
         _CACHE_LOADED = True
 
 
 def _normalize_hebrew_ref(raw_he: str, sefaria_ref: str = "") -> str:
     """Apply canonical Hebrew ref punctuation and prefix rules."""
-    s = HTML_RE.sub("", raw_he).strip()
+    s = clean_html(raw_he)
     for pat, repl in _HE_PREFIX_REWRITES:
         s = pat.sub(repl, s)
     for en_pref, he_title in _HE_TITLE_COMMA_RULES:
@@ -884,7 +893,7 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
         corp = "zohar_kabbalah"
     else:
         try:
-            from smlib.chronology import _UMBRELLA_WORK_IDS  # noqa: PLC0415
+            from smlib.chronology import _UMBRELLA_WORK_IDS
 
             reg_ent = get_works_registry().lookup_sefaria(sref, book_he=he_title)
             if reg_ent is not None and reg_ent.work_id not in _UMBRELLA_WORK_IDS:

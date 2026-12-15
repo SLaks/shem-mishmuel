@@ -36,20 +36,20 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import expand_parallel_corpus as epc  # noqa: E402
-import fetch_tanach_and_refs as ftr  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-from smlib import net as smnet  # noqa: E402
-from smlib.catalog import STREAM_LABELS_HE, classify_stream  # noqa: E402
-from smlib.io import (  # noqa: E402
+import expand_parallel_corpus as epc
+import fetch_tanach_and_refs as ftr
+import hebrew_ref_resolver as hrr
+from smlib import net as smnet
+from smlib.catalog import STREAM_LABELS_HE, classify_stream
+from smlib.io import (
     atomic_write_json,
     atomic_write_text,
     bump_sqlite_corpus_epoch,
     ensure_sefaria_indexes,
     open_sqlite,
 )
-from smlib.logging_utils import get_logger  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+from smlib.logging_utils import get_logger
+from smlib.works_registry import get_works_registry
 
 log = get_logger("sefaria_export_ingester")
 
@@ -437,7 +437,8 @@ def index_export_phase() -> dict[str, Any]:
                         # Only keep refs whose Hebrew display ref can be resolved cleanly
                         if not resolved_href or resolved_href == he_title:
                             resolved_href = hrr.resolve_hebrew_ref(sref, href or he_title, allow_book_fallback=True)
-                    except Exception:
+                    except ValueError as exc:
+                        log.debug("Skipping unresolvable export ref %s: %s", sref, exc)
                         continue
                     segs_added += epc.upsert_segment_row(
                         con,

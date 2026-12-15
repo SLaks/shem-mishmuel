@@ -34,29 +34,29 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import external_source_resolver as esr  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import semantic_embeddings as se  # noqa: E402
-import source_license_resolver as slr  # noqa: E402
-import unresolved_sources_store as uss  # noqa: E402
-from smlib import hebrew_text as ht  # noqa: E402
+import external_source_resolver as esr
+import hebrew_ref_resolver as hrr
+import semantic_embeddings as se
+import source_license_resolver as slr
+import unresolved_sources_store as uss
+from smlib import hebrew_text as ht
 import functools
-from smlib.adaptive_learning import (  # noqa: E402
+from smlib.adaptive_learning import (
     AdaptiveLearningStore,
     resolve_learning_path,
 )
-from smlib.batching import pack_batches  # noqa: E402
-from smlib.blind import (  # noqa: E402
+from smlib.batching import pack_batches
+from smlib.blind import (
     coerce_verdict,
     enforce_canary_gate,
     gate,
     inject_canary_decoys,
     load_typed_verdicts_map,
 )
-from smlib.io import atomic_write_json  # noqa: E402
-from smlib.logging_utils import get_logger  # noqa: E402
-from smlib.schemas import BlindCitationVerdict  # noqa: E402
-from smlib.sefaria_client import sefaria_web_url  # noqa: E402
+from smlib.io import atomic_write_json
+from smlib.logging_utils import get_logger
+from smlib.schemas import BlindCitationVerdict
+from smlib.sefaria_client import sefaria_web_url
 
 log = get_logger("resolve_unresolved_citations")
 
@@ -96,11 +96,12 @@ _ORAL_CUE_RE = re.compile(
 )
 
 
-def _load_shard_docs(shards_dir: Path = SHARDS_DIR) -> dict[str, dict[str, Any]]:
+def _load_shard_docs(shards_dir: Path | None = None) -> dict[str, dict[str, Any]]:
+    eff_shards_dir = SHARDS_DIR if shards_dir is None else shards_dir
     docs: dict[str, dict[str, Any]] = {}
-    if not shards_dir.exists():
+    if not eff_shards_dir.exists():
         return docs
-    for sp in sorted(shards_dir.rglob("*.json")):
+    for sp in sorted(eff_shards_dir.rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))
         mid = doc.get("maamar_id")
         if mid:
@@ -647,8 +648,8 @@ def _resolve_pasuk_hints_to_srefs(conn: sqlite3.Connection, hints: list[str]) ->
                 ):
                     if sr not in out:
                         out.append(sr)
-            except Exception:
-                pass
+            except sqlite3.Error as exc:
+                log.debug("Tanach FTS lookup skipped (%s): %s", fq, exc)
     return out[:6]
 
 

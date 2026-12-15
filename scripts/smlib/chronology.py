@@ -27,10 +27,10 @@ SCRIPTS_DIR = Path(__file__).resolve().parents[1]
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import hebrew_ref_resolver as hrr  # noqa: E402
-from smlib.io import bump_sqlite_corpus_epoch, open_sqlite  # noqa: E402
-from smlib.logging_utils import get_logger  # noqa: E402
-from smlib.works_registry import get_works_registry, is_boundary_prefix_match  # noqa: E402
+import hebrew_ref_resolver as hrr
+from smlib.io import bump_sqlite_corpus_epoch, open_sqlite
+from smlib.logging_utils import get_logger
+from smlib.works_registry import get_works_registry, is_boundary_prefix_match
 
 __all__ = [
     "TIER_TANAKH",
@@ -193,9 +193,10 @@ def is_chronologically_eligible_upgrade(
     return cand_tier <= max(cur_tier, PRIMARY_CLASSICAL_MAX_TIER)
 
 
-def migrate_sqlite_chronology(db_path: Path = DEFAULT_SQLITE_PATH, *, batch_size: int = 10000) -> dict[str, Any]:
+def migrate_sqlite_chronology(db_path: Path | None = None, *, batch_size: int = 10000) -> dict[str, Any]:
     """Idempotently add and backfill `chronology_tier` and `era_year` columns on `segments`."""
-    with open_sqlite(db_path) as conn:
+    eff_db = DEFAULT_SQLITE_PATH if db_path is None else db_path
+    with open_sqlite(eff_db) as conn:
         cols = {row[1] for row in conn.execute("PRAGMA table_info(segments)").fetchall()}
         if "chronology_tier" not in cols:
             conn.execute("ALTER TABLE segments ADD COLUMN chronology_tier INTEGER")

@@ -33,29 +33,29 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_chain_builder as ccb  # noqa: E402
-import citation_highlighter as ch  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import merge_extracted_citations as mec  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
-import repair_nikud_and_homographs as rnh  # noqa: E402
-import source_license_resolver as slr  # noqa: E402
-from smlib.adaptive_learning import AdaptiveLearningStore  # noqa: E402
-from smlib.audits_store import load_audits_doc  # noqa: E402
-from smlib.catalog import STREAM_LABELS_HE  # noqa: E402
-from smlib.citation_actions import execute_citation_action  # noqa: E402
-from smlib.citation_scorer import (  # noqa: E402
+import citation_chain_builder as ccb
+import citation_highlighter as ch
+import hebrew_ref_resolver as hrr
+import merge_extracted_citations as mec
+import rashei_tevos_resolver as rtr
+import repair_nikud_and_homographs as rnh
+import source_license_resolver as slr
+from smlib.adaptive_learning import AdaptiveLearningStore
+from smlib.audits_store import load_audits_doc
+from smlib.catalog import STREAM_LABELS_HE
+from smlib.citation_actions import execute_citation_action
+from smlib.citation_scorer import (
     SCORER_VERSION,
     CitationCorpusContext,
     score_maamar_citations,
 )
-from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
-from smlib.editorial_sync import sync_shard_editorial  # noqa: E402
-from smlib.hebrew_text import trim_word_boundary  # noqa: E402
-from smlib.io import open_readonly_or_empty_sqlite  # noqa: E402
-from smlib.logging_utils import get_logger  # noqa: E402
-from smlib.work_matcher import prefer_author_he  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
+from smlib.editorial_sync import sync_shard_editorial
+from smlib.hebrew_text import trim_word_boundary
+from smlib.io import open_readonly_or_empty_sqlite
+from smlib.logging_utils import get_logger
+from smlib.work_matcher import prefer_author_he
+from smlib.works_registry import get_works_registry
 
 log = get_logger("repair_editorial_punct")
 

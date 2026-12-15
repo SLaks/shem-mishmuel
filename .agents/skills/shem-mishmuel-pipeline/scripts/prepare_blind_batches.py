@@ -34,18 +34,19 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_zone_matcher as czm  # noqa: E402
-from smlib.batching import derive_run_seed  # noqa: E402
-from smlib.citation_matcher import extract_content_words  # noqa: E402
-from smlib.citation_scorer import CitationCorpusContext, score_citation, should_auto_accept  # noqa: E402
-from smlib.hebrew_text import (  # noqa: E402
+import citation_zone_matcher as czm
+from smlib.batching import derive_run_seed, pack_batches
+from smlib.citation_matcher import extract_content_words
+from smlib.citation_scorer import CitationCorpusContext, score_citation, should_auto_accept
+from smlib.hebrew_norm import center_excerpt
+from smlib.hebrew_text import (
     DIACRITICS_RE,
     HTML_TAG_RE,
     clean_html,
     strip_diacritics,
     trim_word_boundary,
 )
-from smlib.io import (  # noqa: E402
+from smlib.io import (
     atomic_write_json,
     fetch_segments_map_by_refs,
     open_readonly_or_empty_sqlite,
@@ -163,6 +164,24 @@ def main() -> int:
             mid = pkt["maamar_id"]
             segs_by_idx = {s["seg_index"]: s["source_raw"] for s in pkt["segments"]}
             auth = authored_by_id.get(mid, {})
+            body_seen = False
+            probe_segs: list[dict[str, Any]] = []
+            for s in pkt["segments"]:
+                is_hdr = bool(s.get("is_year_header"))
+                if is_hdr:
+                    d_role = "year_header"
+                elif not body_seen:
+                    d_role = "opening_quote"
+                    body_seen = True
+                else:
+                    d_role = "development"
+                probe_segs.append(
+                    {
+                        "seg_index": int(s["seg_index"]),
+                        "source_raw": str(s.get("source_raw") or ""),
+                        "discourse_role": d_role,
+                    }
+                )
             shard_doc = {
                 "maamar_id": mid,
                 "section_id": pkt.get("section_id", ""),
@@ -171,14 +190,7 @@ def main() -> int:
                     "dibur_hamatchil_he": (pkt.get("dibur_hamatchil_he") or ""),
                 },
                 "mavo": {"summary_he": (pkt.get("dibur_hamatchil_he") or "")},
-                "segments": [
-                    {
-                        "seg_index": int(s["seg_index"]),
-                        "source_raw": str(s.get("source_raw") or ""),
-                        "discourse_role": "year_header" if s.get("is_year_header") else "opening_quote",
-                    }
-                    for s in pkt["segments"]
-                ],
+                "segments": probe_segs,
                 "citations": pkt.get("candidate_citations") or [],
             }
             seg_cits_by_idx: dict[int, list[dict[str, Any]]] = defaultdict(list)
@@ -235,6 +247,7 @@ def main() -> int:
                     )
                     continue
 
+                has_diyuk = bool(cit.get("has_verbal_diyuk") or (cit.get("diyuk") or "").strip())
                 probe_cit = {
                     "citation_id": cid,
                     "seg_index": s_idx,
@@ -249,7 +262,7 @@ def main() -> int:
                     "sefaria_ref": cit["sefaria_ref"],
                     "canonical_excerpt_he": cit.get("canonical_excerpt_he", ""),
                     "source_text_available": True,
-                    "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
+                    "diyuk_check": {"has_verbal_diyuk": has_diyuk, "diyuk_phrase_in_sefaria": True},
                     "verification": {"method": "deterministic_ngram"},
                 }
                 score_obj = score_citation(
@@ -277,7 +290,9 @@ def main() -> int:
                             "blind_inputs": {
                                 "shem_mishmuel_ref": f"{pkt['sefaria_ref']}:{s_idx}",
                                 "candidate_sefaria_ref": cit["sefaria_ref"],
-                                "input_payload_sha256": sha256_str(f"{s_raw[:200]}||{cit['canonical_excerpt_he']}"),
+                                "input_payload_sha256": sha256_str(
+                                    f"{trim_word_boundary(s_raw, 200)}||{cit['canonical_excerpt_he']}"
+                                ),
                             },
                             "deterministic_checks": {
                                 "ref_exists_in_local_sefaria_db": True,
@@ -289,14 +304,24 @@ def main() -> int:
                     )
                     continue
 
-                # Route to Blind Mashgiach (windowed +/-200 chars around anchor)
-                w_start = max(0, int(anc["char_start"]) - 180)
-                w_end = min(len(s_raw), int(anc["char_end"]) + 200)
-                sm_win = s_raw[w_start:w_end]
-                keep_masora = any(k in sm_win for k in ("נקוד", "שלשלת", "טעם", "פסיק"))
-                tgt_clean = clean_for_blind_llm(
-                    db_texts.get(cit["sefaria_ref"], cit.get("canonical_excerpt_he", "")), keep_masora
-                )[:420]
+                # Route to Blind Mashgiach (windowed +/-200 chars around anchor, snapped to word boundaries)
+                w_start = max(0, int(anc["char_start"]) - 200)
+                w_end = min(len(s_raw), int(anc["char_end"]) + 220)
+                if w_start > 0:
+                    sp = s_raw.rfind(" ", 0, w_start)
+                    if sp >= 0 and w_start - sp < 30:
+                        w_start = sp + 1
+                if w_end < len(s_raw):
+                    sp = s_raw.find(" ", w_end)
+                    if sp >= 0 and sp - w_end < 30:
+                        w_end = sp
+                sm_win = s_raw[w_start:w_end].strip()
+                keep_masora = any(k in sm_win for k in ("נקוד", "ניקוד", "שלשלת", "טעם", "פסיק"))
+                full_tgt = db_texts.get(cit["sefaria_ref"], cit.get("canonical_excerpt_he", ""))
+                tgt_clean = clean_for_blind_llm(full_tgt, keep_masora)
+                if len(tgt_clean) > 950:
+                    centered = center_excerpt(full_tgt, f"{ex} {cit.get('diyuk', '')}".strip(), max_len=920)
+                    tgt_clean = trim_word_boundary(clean_for_blind_llm(centered, keep_masora), 950)
 
                 seq += 1
                 bid = f"bp-{seq:04d}"
@@ -347,7 +372,7 @@ def main() -> int:
     all_par_targets = [(sref, trim_word_boundary(clean_for_blind_llm(txt), 480)) for sref, txt in decoy_stream_rows]
     if not all_par_targets:
         all_par_targets = [
-            (sref, clean_for_blind_llm(txt)[:480])
+            (sref, trim_word_boundary(clean_for_blind_llm(txt), 480))
             for sref, txt in db_texts.items()
             if any(
                 sref.startswith(p)
@@ -362,7 +387,7 @@ def main() -> int:
                     "Derashot HaRan",
                 )
             )
-        ] or [(sref, clean_for_blind_llm(txt)[:480]) for sref, txt in list(db_texts.items())[:25]]
+        ] or [(sref, trim_word_boundary(clean_for_blind_llm(txt), 480)) for sref, txt in list(db_texts.items())[:25]]
     n_cits = sum(1 for m in internal_mapping.values() if m.get("connection_class") == "citation")
     n_pars = sum(1 for m in internal_mapping.values() if m.get("connection_class") == "parallel_footnote")
     n_canaries = max(2, round(0.12 * seq)) if seq > 0 and all_par_targets else 0
@@ -397,7 +422,7 @@ def main() -> int:
             )
         else:
             pkt = rng.choice(pkts)
-            sm_trim = clean_for_blind_llm(pkt["segments"][-1]["source_raw"])[:550]
+            sm_trim = trim_word_boundary(clean_for_blind_llm(pkt["segments"][-1]["source_raw"]), 550)
             decoy_ref, decoy_txt = rng.choice(all_par_targets)
             seq += 1
             bid = f"bp-{seq:04d}"
@@ -412,8 +437,11 @@ def main() -> int:
             }
             grouped_by_passage[sm_trim].append({"bid": bid, "cls": "par", "sref": decoy_ref, "tgt_he": decoy_txt})
 
-    # Shuffle passage groups so decoys are indistinguishable
-    envelopes = [{"sm_he": k, "items": v} for k, v in grouped_by_passage.items()]
+    # Shuffle items inside every envelope AND shuffle passage envelopes so decoys have no positional bias
+    envelopes: list[dict[str, Any]] = []
+    for k, v in grouped_by_passage.items():
+        rng.shuffle(v)
+        envelopes.append({"sm_he": k, "items": v})
     rng.shuffle(envelopes)
 
     blind_dir = run_dir / "blind_batches"
@@ -421,52 +449,15 @@ def main() -> int:
     for old_f in blind_dir.glob("blind_*.json"):
         old_f.unlink()
 
-    def _env_ser(envs: list[dict[str, Any]]) -> str:
-        return json.dumps(envs, ensure_ascii=False, separators=(",", ":"))
-
-    chunks: list[list[dict[str, Any]]] = []
-    cur_chunk: list[dict[str, Any]] = []
-    cur_items = 0
-    for env in envelopes:
-        env_n = len(env["items"])
-        cand_list = cur_chunk + [env]
-        cand_bytes = len(_env_ser(cand_list).encode("utf-8"))
-        if cur_chunk and (cand_bytes > MAX_BLIND_BYTES or cur_items + env_n > MAX_BLIND_ITEMS):
-            chunks.append(cur_chunk)
-            cur_chunk = [env]
-            cur_items = env_n
-        else:
-            cur_chunk = cand_list
-            cur_items += env_n
-    if cur_chunk:
-        chunks.append(cur_chunk)
-
-    while len(chunks) >= 2 and sum(len(e["items"]) for e in chunks[-1]) <= MIN_TAIL_ITEMS:
-        merged = chunks[-2] + chunks[-1]
-        merged_n = sum(len(e["items"]) for e in merged)
-        if (
-            len(_env_ser(merged).encode("utf-8")) <= MAX_BLIND_TAIL_MERGE_BYTES
-            and merged_n <= MAX_BLIND_ITEMS + MIN_TAIL_ITEMS
-        ):
-            chunks[-2] = merged
-            chunks.pop()
-            continue
-        best_cut: int | None = None
-        best_diff = 10**9
-        for cut in range(1, len(merged)):
-            left, right = merged[:cut], merged[cut:]
-            if (
-                len(_env_ser(left).encode("utf-8")) <= MAX_BLIND_TAIL_MERGE_BYTES
-                and len(_env_ser(right).encode("utf-8")) <= MAX_BLIND_TAIL_MERGE_BYTES
-            ):
-                diff = abs(sum(len(e["items"]) for e in left) - sum(len(e["items"]) for e in right))
-                if diff < best_diff:
-                    best_diff = diff
-                    best_cut = cut
-        if best_cut is not None:
-            chunks[-2] = merged[:best_cut]
-            chunks[-1] = merged[best_cut:]
-        break
+    chunks = pack_batches(
+        envelopes,
+        target_bytes=MAX_BLIND_BYTES,
+        max_bytes=MAX_BLIND_TAIL_MERGE_BYTES,
+        hard_cap_bytes=46_080,
+        min_tail_items=MIN_TAIL_ITEMS,
+        max_items=MAX_BLIND_ITEMS,
+        item_counter=lambda e: len(e["items"]),
+    )
 
     chunk_idx = len(chunks)
     for idx_c, chunk in enumerate(chunks, 1):

@@ -7,7 +7,6 @@ raising `GateError`.
 
 from __future__ import annotations
 
-import json
 import math
 import os
 import random
@@ -18,6 +17,7 @@ from typing import Any, TypeVar
 from pydantic import BaseModel, ValidationError
 
 from .batching import derive_run_seed
+from .io import fast_loads
 from .logging_utils import record_pipeline_issue
 
 __all__ = [
@@ -144,14 +144,21 @@ def _extract_item_id(row: Mapping[str, Any]) -> str | None:
 
 
 def _unwrap_verdict_rows(payload: Any, path: Path) -> list[dict[str, Any]]:
+    rows: list[Any] | None = None
     if isinstance(payload, list):
-        return [r for r in payload if isinstance(r, dict)]
-    if isinstance(payload, dict):
+        rows = payload
+    elif isinstance(payload, dict):
         for wk in _WRAPPER_KEYS:
             sub = payload.get(wk)
             if isinstance(sub, list):
-                return [r for r in sub if isinstance(r, dict)]
-    raise ValueError(f"Expected JSON array or wrapper object in verdict file {path}, got {type(payload).__name__}")
+                rows = sub
+                break
+    if rows is None:
+        raise ValueError(f"Expected JSON array or wrapper object in verdict file {path}, got {type(payload).__name__}")
+    bad_idx = next((idx for idx, r in enumerate(rows) if not isinstance(r, dict)), None)
+    if bad_idx is not None:
+        raise ValueError(f"Expected verdict objects in {path}, got {type(rows[bad_idx]).__name__} at index {bad_idx}")
+    return rows
 
 
 def load_verdicts_deterministic(
@@ -181,7 +188,7 @@ def load_verdicts_deterministic(
     ordered_raw: list[dict[str, Any]] = []
 
     for vf in non_retry + retry:
-        data = json.loads(vf.read_text(encoding="utf-8"))
+        data = fast_loads(vf.read_bytes())
         rows = _unwrap_verdict_rows(data, vf)
         if not dedupe_by_id:
             ordered_raw.extend(rows)
@@ -246,7 +253,7 @@ def coerce_verdict(
     if isinstance(row, model_cls):
         return row
     payload = dict(row) if isinstance(row, Mapping) else row.model_dump()
-    if fallback_id and not any(payload.get(k) for k in ("blind_id", "bid", "id", "tid")):
+    if fallback_id and not any(payload.get(k) for k in _ID_KEYS):
         payload[id_field] = fallback_id
     return parse_verdict(payload, model_cls)
 

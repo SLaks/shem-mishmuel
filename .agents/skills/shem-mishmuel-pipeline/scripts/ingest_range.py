@@ -30,13 +30,13 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import nikud_aligner as na  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import expand_parallel_corpus as epc  # noqa: E402
-from smlib import hebrew_text as ht, net as smnet  # noqa: E402
-from smlib.io import atomic_write_json, safe_slug  # noqa: E402
-from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
-from smlib.red_flags import (  # noqa: E402
+import nikud_aligner as na
+import hebrew_ref_resolver as hrr
+import expand_parallel_corpus as epc
+from smlib import hebrew_text as ht, net as smnet
+from smlib.io import atomic_write_json, safe_slug
+from smlib.logging_utils import SkipCounter, get_logger
+from smlib.red_flags import (
     EXIT_RED_FLAG_PAUSE,
     CircuitBreaker,
     clear_red_flag_pause_report,

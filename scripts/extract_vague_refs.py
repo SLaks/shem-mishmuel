@@ -20,8 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
-from smlib.adaptive_learning import AdaptiveLearningStore  # noqa: E402
-from smlib.collective_motifs import (  # noqa: E402
+from smlib.adaptive_learning import AdaptiveLearningStore
+from smlib.collective_motifs import (
     classify_cue_family,
     classify_cue_multiplicity,
     cluster_vague_items_into_motifs,
@@ -30,7 +30,7 @@ from smlib.collective_motifs import (  # noqa: E402
     extract_base_locus_ref,
     load_motif_registry,
 )
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json
 
 DATA_DIR = ROOT / "data" / "maamarim"
 OUT_PATH = ROOT / "local_db" / "vague_refs_inventory.json"

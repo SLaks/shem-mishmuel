@@ -30,41 +30,41 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_chain_builder as ccb  # noqa: E402
-import citation_zone_matcher as czm  # noqa: E402
-import external_source_resolver as esr  # noqa: E402
-import citation_highlighter as ch  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import merge_extracted_citations as mec  # noqa: E402
-import merge_vague_citations as mvc  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
-import repair_nikud_and_homographs as rnh  # noqa: E402
-import source_license_resolver as slr  # noqa: E402
+import citation_chain_builder as ccb
+import citation_zone_matcher as czm
+import external_source_resolver as esr
+import citation_highlighter as ch
+import hebrew_ref_resolver as hrr
+import merge_extracted_citations as mec
+import merge_vague_citations as mvc
+import rashei_tevos_resolver as rtr
+import repair_nikud_and_homographs as rnh
+import source_license_resolver as slr
 import functools
-from smlib.adaptive_learning import (  # noqa: E402
+from smlib.adaptive_learning import (
     AdaptiveLearningStore,
     resolve_learning_path,
 )
-from smlib.audits_store import load_audits_doc  # noqa: E402
-from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
-from smlib.blind import (  # noqa: E402
+from smlib.audits_store import load_audits_doc
+from smlib.batching import derive_run_seed, pack_batches
+from smlib.blind import (
     coerce_verdict,
     enforce_canary_gate,
     gate,
     load_typed_verdicts_map,
 )
-from smlib.catalog import classify_citation_usage  # noqa: E402
-from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
-from smlib.editorial_sync import sync_shard_editorial  # noqa: E402
-from smlib.hebrew_norm import (  # noqa: E402
+from smlib.catalog import classify_citation_usage
+from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
+from smlib.editorial_sync import sync_shard_editorial
+from smlib.hebrew_norm import (
     deduplicate_proclitic_aliases,
     strip_proclitic_prefix,
 )
-from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite, open_sqlite  # noqa: E402
-from smlib.logging_utils import get_logger  # noqa: E402
-from smlib.obligation_ledger import fold_construct_he, strip_trailing_locator  # noqa: E402
-from smlib.schemas import BlindCitationVerdict, resolve_citation_mode_and_status  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite, open_sqlite
+from smlib.logging_utils import get_logger
+from smlib.obligation_ledger import fold_construct_he, strip_trailing_locator
+from smlib.schemas import BlindCitationVerdict, resolve_citation_mode_and_status
+from smlib.works_registry import get_works_registry
 
 log = get_logger("authority_cue_scanner")
 

@@ -34,24 +34,24 @@ _SCRIPTS_ROOT = str(Path(__file__).resolve().parents[1])
 if _SCRIPTS_ROOT not in sys.path:
     sys.path.insert(0, _SCRIPTS_ROOT)
 
-from .adaptive_learning import (  # noqa: E402
+from .adaptive_learning import (
     AdaptiveLearningStore,
     make_core_pair_key,
     make_witness_upgrade_key,
 )
-import hebrew_ref_resolver as hrr  # noqa: E402  # type: ignore[import-not-found]
-from .chronology import classify_witness_chronology  # noqa: E402
-from .citation_matcher import close_citation_spans  # noqa: E402
-from .citation_scorer import CitationCorpusContext, score_citation  # noqa: E402
-from .hebrew_norm import (  # noqa: E402
+import hebrew_ref_resolver as hrr  # type: ignore[import-not-found]
+from .chronology import classify_witness_chronology
+from .citation_matcher import close_citation_spans
+from .citation_scorer import CitationCorpusContext, score_citation
+from .hebrew_norm import (
     STOPWORDS_HE,
     expand_search_abbreviations,
     fold_final_letters,
     norm_search_text,
     skeleton_vav_yod,
 )
-from .io import file_lock, search_segments_by_prefix  # noqa: E402
-from .obligation_ledger import load_authority_index, match_authority_with_folding  # noqa: E402
+from .io import file_lock, search_segments_by_prefix
+from .obligation_ledger import load_authority_index, match_authority_with_folding
 
 __all__ = [
     "DEFAULT_JOURNAL_PATH",

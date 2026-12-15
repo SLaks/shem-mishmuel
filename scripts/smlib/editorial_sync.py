@@ -25,7 +25,7 @@ _SCRIPTS_ROOT = str(Path(__file__).resolve().parents[1])
 if _SCRIPTS_ROOT not in sys.path:
     sys.path.insert(0, _SCRIPTS_ROOT)
 
-from .hebrew_norm import (  # noqa: E402
+from .hebrew_norm import (
     STOPWORDS_HE,
     expand_search_abbreviations,
     fold_final_letters,
@@ -35,7 +35,7 @@ from .hebrew_norm import (  # noqa: E402
     skeleton_vav_yod,
     strip_proclitic_prefix,
 )
-from .hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
+from .hebrew_text import DIACRITICS_RE, strip_diacritics
 
 __all__ = [
     "TRAILING_META_TOKENS",
@@ -640,7 +640,8 @@ def sync_segment_editorial(
         quote_spans.append((q_cs, q_ce, "nested"))
 
     all_edits = list(kept_non_quotes)
-    for q_cs, q_ce, qkind in quote_spans:
+    for raw_q_cs, raw_q_ce, qkind in quote_spans:
+        q_cs, q_ce = raw_q_cs, raw_q_ce
         # Snap any accidental mid-word position outward to whole-word Hebrew boundaries.
         while 0 < q_cs < len(raw) and _HE_LETTER_RE.match(raw[q_cs - 1]) and _HE_LETTER_RE.match(raw[q_cs]):
             q_cs -= 1
@@ -678,7 +679,9 @@ def sync_segment_editorial(
                 else:
                     while rp < len(raw) and _HE_LETTER_RE.match(raw[rp]):
                         rp += 1
-                pe = {**pe, "raw_pos": rp}
+                pe_snapped = {**pe, "raw_pos": rp}
+                snapped_all_edits.append(pe_snapped)
+                continue
         snapped_all_edits.append(pe)
     all_edits = snapped_all_edits
     all_edits.sort(key=_ed_sort_key)

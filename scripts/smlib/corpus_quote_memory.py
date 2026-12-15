@@ -35,6 +35,7 @@ if __package__ in (None, ""):
         skeleton_word_clean,
         strip_proclitics,
     )
+    from smlib.hebrew_text import trim_word_boundary
     from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite
     from smlib.logging_utils import get_logger
 else:
@@ -48,6 +49,7 @@ else:
         skeleton_word_clean,
         strip_proclitics,
     )
+    from .hebrew_text import trim_word_boundary
     from .io import atomic_write_json, open_readonly_or_empty_sqlite
     from .logging_utils import get_logger
 
@@ -142,18 +144,21 @@ def _sqlite_rare_df(sqlite_cur: sqlite3.Cursor | None, stem: str, cache: dict[st
 def build_corpus_quote_memory(
     *,
     sqlite_cur: sqlite3.Cursor,
-    shards_dir: Path = DEFAULT_SHARDS_DIR,
+    shards_dir: Path | None = None,
     shard_docs: dict[str, dict[str, Any]] | None = None,
-    learning_path: Path | None = DEFAULT_LEARNING_PATH,
-    out_path: Path | None = DEFAULT_MEMORY_PATH,
+    learning_path: Path | None = None,
+    out_path: Path | None = None,
     write: bool = True,
 ) -> dict[str, Any]:
     """Mine unambiguous verified direct-quote phrases across all shards into a compact JSON index."""
+    eff_shards_dir = DEFAULT_SHARDS_DIR if shards_dir is None else shards_dir
+    eff_learning = DEFAULT_LEARNING_PATH if learning_path is None else learning_path
+    eff_out = DEFAULT_MEMORY_PATH if out_path is None else out_path
     docs: dict[str, dict[str, Any]] = {}
     if shard_docs is not None:
         docs = {str(k): dict(v) for k, v in shard_docs.items()}
-    elif shards_dir.exists():
-        for sp in sorted(shards_dir.rglob("*.json")):
+    elif eff_shards_dir.exists():
+        for sp in sorted(eff_shards_dir.rglob("*.json")):
             try:
                 doc = json.loads(sp.read_text(encoding="utf-8"))
                 mid = str(doc.get("maamar_id") or sp.stem)
@@ -193,12 +198,16 @@ def build_corpus_quote_memory(
                         sig = tuple(toks[i : i + n])
                         if len(set(sig)) < 2:
                             continue
-                        rec = sig_stats[sig].setdefault(sref, {"mids": set(), "roles": [], "sample": ex[:160]})
+                        rec = sig_stats[sig].setdefault(
+                            sref, {"mids": set(), "roles": [], "sample": trim_word_boundary(ex, 160)}
+                        )
                         rec["mids"].add(mid)
                         rec["roles"].append(role)
                 if len(toks) == 2 and len(set(toks)) == 2:
                     sig2 = tuple(toks)
-                    rec2 = sig_stats[sig2].setdefault(sref, {"mids": set(), "roles": [], "sample": ex[:160]})
+                    rec2 = sig_stats[sig2].setdefault(
+                        sref, {"mids": set(), "roles": [], "sample": trim_word_boundary(ex, 160)}
+                    )
                     rec2["mids"].add(mid)
                     rec2["roles"].append(role)
 
@@ -213,9 +222,7 @@ def build_corpus_quote_memory(
         min_df = min((_sqlite_rare_df(sqlite_cur, st, df_cache) for st in sig), default=9999)
         # Keep if repeated across >= 2 maamarim OR (rare lexical token df < 40 and >= 3 content words or 2 rare)
         qualifies = False
-        if len(sig) >= 3 and (mid_cnt >= 2 or min_df < 40):
-            qualifies = True
-        elif len(sig) == 2 and min_df < 30 and mid_cnt >= 2:
+        if (len(sig) >= 3 and (mid_cnt >= 2 or min_df < 40)) or (len(sig) == 2 and min_df < 30 and mid_cnt >= 2):
             qualifies = True
         if not qualifies:
             continue
@@ -236,9 +243,9 @@ def build_corpus_quote_memory(
         )
 
     # Merge promoted entries from AdaptiveLearningStore (`core_citation.learned_quote_witnesses`)
-    if learning_path is not None and learning_path.exists():
+    if eff_learning is not None and eff_learning.exists():
         try:
-            store = AdaptiveLearningStore.load(learning_path)
+            store = AdaptiveLearningStore.load(eff_learning)
             learned_map = store.get_active_payloads("core_citation", "learned_quote_witnesses")
             for _k, payload in sorted(learned_map.items()):
                 if not isinstance(payload, dict):
@@ -256,7 +263,7 @@ def build_corpus_quote_memory(
                             "default_role": str(payload.get("default_role") or "proof_text"),
                             "distinct_maamarim": int(payload.get("distinct_maamarim") or 2),
                             "min_sqlite_df": payload.get("min_sqlite_df"),
-                            "sample_he": str(payload.get("sample_he") or "")[:160],
+                            "sample_he": trim_word_boundary(str(payload.get("sample_he") or ""), 160),
                         }
                     )
         except Exception as exc:
@@ -269,21 +276,22 @@ def build_corpus_quote_memory(
         "entry_count": len(entries),
         "entries": entries,
     }
-    if write and out_path is not None:
-        atomic_write_json(out_path, mem_doc, indent=2)
+    if write and eff_out is not None:
+        atomic_write_json(eff_out, mem_doc, indent=2)
     return mem_doc
 
 
-def load_corpus_quote_memory(memory_path: Path | None = DEFAULT_MEMORY_PATH) -> dict[str, Any]:
+def load_corpus_quote_memory(memory_path: Path | None = None) -> dict[str, Any]:
     """Load `corpus_quote_memory.json` cleanly, returning an empty structure if missing."""
-    if memory_path is None or not Path(memory_path).exists():
+    eff_mem = DEFAULT_MEMORY_PATH if memory_path is None else memory_path
+    if not Path(eff_mem).exists():
         return {"schema_version": SCHEMA_VERSION, "entry_count": 0, "entries": []}
     try:
-        doc = json.loads(Path(memory_path).read_text(encoding="utf-8"))
+        doc = json.loads(Path(eff_mem).read_text(encoding="utf-8"))
         if isinstance(doc, dict) and isinstance(doc.get("entries"), list):
             return doc
     except Exception as exc:
-        log.warning("Failed reading corpus quote memory %s: %s", memory_path, exc)
+        log.warning("Failed reading corpus quote memory %s: %s", eff_mem, exc)
     return {"schema_version": SCHEMA_VERSION, "entry_count": 0, "entries": []}
 
 

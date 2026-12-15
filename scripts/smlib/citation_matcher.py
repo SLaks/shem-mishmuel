@@ -19,7 +19,7 @@ _SCRIPTS_ROOT = str(Path(__file__).resolve().parents[1])
 if _SCRIPTS_ROOT not in sys.path:
     sys.path.insert(0, _SCRIPTS_ROOT)
 
-import hebrew_ref_data as _hrd  # noqa: E402  # type: ignore[import-not-found]
+from . import hebrew_ref_data as _hrd
 
 from .hebrew_norm import (
     ARAMAIC_STOPWORDS_SKEL,

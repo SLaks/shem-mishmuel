@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 from collections.abc import Collection
+import atexit
 import email.utils
 import json
 import random
@@ -30,6 +31,8 @@ try:
     import httpx as _httpx
 except ImportError:  # pragma: no cover - stdlib fallback
     _httpx = None  # type: ignore[assignment]
+
+from .io import fast_loads
 
 __all__ = [
     "DEFAULT_HEADERS",
@@ -168,6 +171,20 @@ _HTTPX_CLIENT_LOCK = threading.Lock()
 _HTTPX_CLIENT: Any = None
 
 
+def _close_httpx_client() -> None:
+    global _HTTPX_CLIENT
+    with _HTTPX_CLIENT_LOCK:
+        if _HTTPX_CLIENT is not None:
+            try:
+                _HTTPX_CLIENT.close()
+            except (OSError, RuntimeError):
+                pass
+            _HTTPX_CLIENT = None
+
+
+atexit.register(_close_httpx_client)
+
+
 def _get_httpx_client() -> Any:
     global _HTTPX_CLIENT
     if _httpx is None:
@@ -185,10 +202,15 @@ _ORIG_URLOPEN = urllib.request.urlopen
 def _decode_body(raw: bytes, parse: str) -> Any:
     if parse == "bytes":
         return raw
+    if parse == "json" and not raw.startswith(b"\xef\xbb\xbf"):
+        try:
+            return fast_loads(raw)
+        except UnicodeDecodeError:
+            pass
     text = raw.decode("utf-8-sig", errors="replace")
     if parse == "text":
         return text
-    return json.loads(text)
+    return fast_loads(text)
 
 
 def http_request(
@@ -248,7 +270,7 @@ def http_request(
                     body_hx: Any = None
                     try:
                         body_hx = _decode_body(raw, parse) if raw else None
-                    except Exception:  # noqa: BLE001 - error bodies are best-effort
+                    except Exception:
                         body_hx = None
                     if status in TRANSIENT_STATUSES or 500 <= status < 600:
                         retry_after = parse_retry_after(resp_hx.headers.get("Retry-After"))
@@ -260,13 +282,26 @@ def http_request(
                 with do_open(req, timeout=timeout) as resp:
                     status = int(getattr(resp, "status", None) or resp.getcode() or 200)
                     raw = resp.read()
+                    resp_headers = getattr(resp, "headers", None)
                 if status == 204:
                     return HttpResult(status, None if parse != "bytes" else b"", False, "", url)
-                try:
-                    return HttpResult(status, _decode_body(raw, parse), False, "", url)
-                except (ValueError, UnicodeDecodeError) as e:
-                    # Truncated / HTML error page instead of JSON: retry, never cache.
-                    last = HttpResult(status, None, True, f"invalid_json: {e}", url)
+                if 200 <= status < 300 or status in allowed_set:
+                    try:
+                        return HttpResult(status, _decode_body(raw, parse), False, "", url)
+                    except (ValueError, UnicodeDecodeError) as e:
+                        # Truncated / HTML error page instead of JSON: retry, never cache.
+                        last = HttpResult(status, None, True, f"invalid_json: {e}", url)
+                else:
+                    body_ur: Any = None
+                    try:
+                        body_ur = _decode_body(raw, parse) if raw else None
+                    except Exception:
+                        body_ur = None
+                    if status in TRANSIENT_STATUSES or 500 <= status < 600:
+                        retry_after = parse_retry_after(resp_headers.get("Retry-After") if resp_headers else None)
+                        last = HttpResult(status, body_ur, True, f"HTTP {status}", url)
+                    else:
+                        return HttpResult(status, body_ur, False, f"HTTP {status}", url)
         except urllib.error.HTTPError as he:
             try:
                 code = int(he.code)
@@ -274,7 +309,7 @@ def http_request(
                 try:
                     raw_err = he.read()
                     body = _decode_body(raw_err, parse) if raw_err else None
-                except Exception:  # noqa: BLE001 - error bodies are best-effort
+                except Exception:
                     body = None
                 if code in allowed_set:
                     return HttpResult(code, body, False, "", url)
@@ -286,7 +321,7 @@ def http_request(
             finally:
                 try:
                     he.close()
-                except Exception:  # noqa: BLE001
+                except OSError:
                     pass
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
             reason = getattr(e, "reason", e)
@@ -427,7 +462,7 @@ def http_get_status_json(
         if not not_found_statuses or res.status in not_found_statuses:
             err_body = res.data if isinstance(res.data, dict) else {"error": res.error or f"HTTP {res.status}"}
             return res.status, err_body
-        raise RuntimeError(f"HTTP GET failed after {retries} attempts for {url}: {res.error}")
+        raise RuntimeError(f"HTTP GET failed after {max(0, retries) + 1} attempt(s) for {url}: {res.error}")
     data = res.data
     if sefaria_error_as_404 and isinstance(data, dict) and data.get("error"):
         return 404, data

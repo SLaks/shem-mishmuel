@@ -25,8 +25,8 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from smlib.catalog import NODE_CATALOG, VIRTUAL_SLICES, VOLUME_META  # noqa: E402,F401
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.catalog import NODE_CATALOG, VIRTUAL_SLICES, VOLUME_META
+from smlib.io import atomic_write_json, safe_slug
 
 INDEX_CACHE = ROOT / "local_db" / "sefaria_raw" / "shem_mishmuel_index.json"
 
@@ -67,9 +67,8 @@ def resolve_spec(range_spec: str, year_bounds: tuple[int, int] | None) -> list[d
             vol_target = raw_part.split(":", 1)[1].strip().lower()
             matched = [k for k, v in NODE_CATALOG.items() if v[1] == vol_target]
             if not matched:
-                raise ValueError(
-                    f"Unknown volume '{vol_target}'. Valid: bereishis, shemos, vayikra, bamidbar, devarim, moadim"
-                )
+                valid_vols = ", ".join(sorted(VOLUME_META.keys()))
+                raise ValueError(f"Unknown volume '{vol_target}'. Valid: {valid_vols}")
             for k in matched:
                 sec_id, vol_id, stype, ord_v, title_he, _ = NODE_CATALOG[k]
                 sig = (k, None, None, None)
@@ -140,6 +139,10 @@ def resolve_spec(range_spec: str, year_bounds: tuple[int, int] | None) -> list[d
                 raise ValueError(f"Invalid chapter range '{ch_part}' in '{raw_part}'")
             ch_start = int(m_ch.group(1))
             ch_end = int(m_ch.group(2) or ch_start)
+            if ch_start < 1 or ch_end < 1:
+                raise ValueError(f"Chapter range must be >= 1, got '{ch_part}' in '{raw_part}'")
+            if ch_start > ch_end:
+                raise ValueError(f"Chapter start ({ch_start}) > chapter end ({ch_end}) in '{raw_part}'")
 
         sef_key = match_sefaria_node(node_part)
         if not sef_key:
@@ -174,13 +177,18 @@ def main() -> int:
     ap.add_argument("--range", required=True, help="Section name(s), volume:<id>, virtual slice, or Node:start-end")
     ap.add_argument("--years", default=None, help="Optional numeric Hebrew year filter, e.g. 5671-5678")
     ap.add_argument("--run-id", default=None, help="Run directory slug under local_db/runs/<run_id>")
+    ap.add_argument("--runs-dir", default=None, help="Optional override base runs directory (default local_db/runs)")
     args = ap.parse_args()
 
     year_bounds = parse_years(args.years)
     targets = resolve_spec(args.range, year_bounds)
 
-    slug = args.run_id or re.sub(r"[^a-z0-9]+", "-", args.range.lower()).strip("-") or "custom-range"
-    run_dir = ROOT / "local_db" / "runs" / slug
+    raw_slug = args.run_id or args.range
+    slug = safe_slug(raw_slug, max_len=80).replace("_", "-")
+    if not slug or slug == "item":
+        slug = "custom-range"
+    base_runs_dir = Path(args.runs_dir) if args.runs_dir else (ROOT / "local_db" / "runs")
+    run_dir = base_runs_dir / slug
     run_dir.mkdir(parents=True, exist_ok=True)
 
     plan = {

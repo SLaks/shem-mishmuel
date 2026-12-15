@@ -22,11 +22,11 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import build_beit_midrash_graph as bbmg  # noqa: E402
-from smlib.corpus_commit import rebuild_sources_index  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
-from smlib.logging_utils import get_logger  # noqa: E402
-from smlib.topic_matcher import cluster_topics  # noqa: E402
+import build_beit_midrash_graph as bbmg
+from smlib.corpus_commit import rebuild_sources_index
+from smlib.io import atomic_write_json
+from smlib.logging_utils import get_logger
+from smlib.topic_matcher import cluster_topics
 
 log = get_logger("rebuild_matching_indexes")
 

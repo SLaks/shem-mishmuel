@@ -31,11 +31,11 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
-from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
-from smlib.topic_matcher import match_mashal_motifs  # noqa: E402
-from smlib.work_matcher import canonical_work_key, ref_aliases  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE
+from smlib.io import atomic_write_json, open_sqlite
+from smlib.topic_matcher import match_mashal_motifs
+from smlib.work_matcher import canonical_work_key, ref_aliases
+from smlib.works_registry import get_works_registry
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -698,15 +698,16 @@ def _build_beit_abba_echoes(
 
 def build_graph(
     shard_docs: dict[str, dict[str, Any]],
-    db_path: Path = DB_PATH,
-    out_path: Path | None = GRAPH_PATH,
+    db_path: Path | None = None,
+    out_path: Path | None = None,
 ) -> dict[str, Any]:
+    eff_db_path = DB_PATH if db_path is None else db_path
     kushya_matrix = _build_kushya_matrix(shard_docs)
     mashal_index = _build_mashal_index(shard_docs)
     lineage_triads = _build_lineage_triads(shard_docs)
-    rare_pair_bridges = _build_rare_pair_bridges(shard_docs, db_path)
+    rare_pair_bridges = _build_rare_pair_bridges(shard_docs, eff_db_path)
     halacha_bridge_graph = _build_halacha_bridge_graph(shard_docs)
-    beit_abba_echoes = _build_beit_abba_echoes(shard_docs, db_path)
+    beit_abba_echoes = _build_beit_abba_echoes(shard_docs, eff_db_path)
 
     doc: dict[str, Any] = {
         "schema_version": "1.0.0",
@@ -748,7 +749,7 @@ def main() -> int:
         return 0
 
     shards = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(SHARDS_DIR.rglob("*.json"))}
-    graph_doc = build_graph(shards)
+    graph_doc = build_graph(shards, out_path=GRAPH_PATH)
     print(f"Built {GRAPH_PATH}: {json.dumps(graph_doc['stats'])}")
     return 0
 

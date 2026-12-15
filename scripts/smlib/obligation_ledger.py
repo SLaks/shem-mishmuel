@@ -22,9 +22,9 @@ _SCRIPTS_ROOT = str(Path(__file__).resolve().parents[1])
 if _SCRIPTS_ROOT not in sys.path:
     sys.path.insert(0, _SCRIPTS_ROOT)
 
-from .adaptive_learning import AdaptiveLearningStore  # noqa: E402
-from .io import search_segments_by_prefix  # noqa: E402
-from .hebrew_norm import (  # noqa: E402
+from .adaptive_learning import AdaptiveLearningStore
+from .io import search_segments_by_prefix
+from .hebrew_norm import (
     STOPWORDS_HE,
     expand_search_abbreviations,
     fold_final_letters,
@@ -34,7 +34,7 @@ from .hebrew_norm import (  # noqa: E402
     skeleton_vav_yod,
     strip_proclitic_prefix,
 )
-import hebrew_ref_data as hrd  # noqa: E402
+from . import hebrew_ref_data as hrd
 
 __all__ = [
     "DEFAULT_REGISTRY_PATH",

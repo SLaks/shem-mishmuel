@@ -37,11 +37,11 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-import nikud_aligner as na  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-from smlib import net as smnet  # noqa: E402
-from smlib.io import atomic_write_json, safe_slug  # noqa: E402
-from smlib.logging_utils import get_logger  # noqa: E402
+import nikud_aligner as na
+import hebrew_ref_resolver as hrr
+from smlib import net as smnet
+from smlib.io import atomic_write_json, safe_slug
+from smlib.logging_utils import get_logger
 
 ROOT = Path(__file__).resolve().parent.parent
 LOCAL_DB_DIR = ROOT / "local_db"

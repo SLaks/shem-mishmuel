@@ -43,45 +43,46 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import hebrew_ref_data as hrd  # noqa: E402
-import nikud_aligner as na  # noqa: E402
-import ocr_scan_witness as osw  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
-from smlib.adaptive_learning import (  # noqa: E402
+import hebrew_ref_data as hrd
+import nikud_aligner as na
+import ocr_scan_witness as osw
+import rashei_tevos_resolver as rtr
+from smlib.adaptive_learning import (
     AdaptiveLearningStore,
     record_typo_run_feedback,
     resolve_learning_path,
 )
-from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
-from smlib.blind import (  # noqa: E402
+from smlib.batching import derive_run_seed, pack_batches
+from smlib.blind import (
     enforce_canary_gate,
     gate,
     inject_canary_decoys,
     load_typed_verdicts_map,
 )
-from smlib.schemas import TypoBlindVerdict, TypoTriageVerdict  # noqa: E402
-from smlib.catalog import NODE_CATALOG, SECTION_META_BY_ID  # noqa: E402
-from smlib.hebrew_norm import (  # noqa: E402
+from smlib.schemas import TypoBlindVerdict, TypoTriageVerdict
+from smlib.catalog import NODE_CATALOG, SECTION_META_BY_ID
+from smlib.hebrew_norm import (
     int_to_hebrew_gematria,
     norm_quotes,
     parse_hebrew_gematria,
     skeleton_vav_yod,
+    strip_proclitics,
 )
-from smlib.hebrew_text import (  # noqa: E402
+from smlib.hebrew_text import (
     DIACRITICS_RE,
     HEBREW_LETTER_RE,
     clean_html,
     norm_search_consonants,
     strip_diacritics,
 )
-from smlib.io import (  # noqa: E402
+from smlib.io import (
     atomic_write_json,
     get_sqlite_corpus_epoch,
     open_readonly_or_empty_sqlite,
     open_sqlite,
 )
-from smlib.logging_utils import get_logger, record_pipeline_issue  # noqa: E402
-from smlib.net import HostRateLimiter, http_get_json, http_post_json  # noqa: E402
+from smlib.logging_utils import get_logger, record_pipeline_issue
+from smlib.net import HostRateLimiter, http_get_json, http_post_json
 
 log = get_logger("detect_typos")
 
@@ -1152,22 +1153,23 @@ def _load_scoped_shards(
     return _filter_shards_by_scope(all_list, t_mids, t_secs), all_list
 
 
-def load_typo_overrides(path: Path = TYPO_OVERRIDES_PATH) -> dict[tuple[str, int], list[dict[str, Any]]]:
+def load_typo_overrides(path: Path | None = None) -> dict[tuple[str, int], list[dict[str, Any]]]:
     """Load persisted verified typo entries grouped cleanly by `(maamar_id, seg_index)`."""
+    eff_path = TYPO_OVERRIDES_PATH if path is None else path
     by_seg: dict[tuple[str, int], list[dict[str, Any]]] = defaultdict(list)
-    if not path.exists():
+    if not eff_path.exists():
         return by_seg
     try:
-        doc = json.loads(path.read_text(encoding="utf-8"))
+        doc = json.loads(eff_path.read_text(encoding="utf-8"))
         raw_ov = doc.get("overrides", {})
     except (OSError, ValueError) as exc:
-        gate(False, "detect_typos", "corrupt_typo_overrides", f"Corrupt typo overrides JSON in {path}: {exc}")
+        gate(False, "detect_typos", "corrupt_typo_overrides", f"Corrupt typo overrides JSON in {eff_path}: {exc}")
         raise
     gate(
         isinstance(raw_ov, dict),
         "detect_typos",
         "invalid_typo_overrides_schema",
-        f"Expected dict 'overrides' in {path}, got {type(raw_ov).__name__}",
+        f"Expected dict 'overrides' in {eff_path}, got {type(raw_ov).__name__}",
     )
     for k, tp in raw_ov.items():
         if not isinstance(tp, dict):
@@ -1186,26 +1188,27 @@ def load_typo_overrides(path: Path = TYPO_OVERRIDES_PATH) -> dict[tuple[str, int
     return by_seg
 
 
-def load_contextual_nikud_overrides(path: Path = CONTEXTUAL_OVERRIDES_PATH) -> dict[str, str]:
+def load_contextual_nikud_overrides(path: Path | None = None) -> dict[str, str]:
     """Load persisted Layer 4 contextual nikud resolutions keyed by `maamar:seg:tok:cons`."""
-    if not path.exists():
+    eff_path = CONTEXTUAL_OVERRIDES_PATH if path is None else path
+    if not eff_path.exists():
         return {}
     try:
-        doc = json.loads(path.read_text(encoding="utf-8"))
+        doc = json.loads(eff_path.read_text(encoding="utf-8"))
         raw_ov = doc.get("overrides", {})
     except (OSError, ValueError) as exc:
         gate(
             False,
             "detect_typos",
             "corrupt_nikud_overrides",
-            f"Corrupt contextual nikud overrides JSON in {path}: {exc}",
+            f"Corrupt contextual nikud overrides JSON in {eff_path}: {exc}",
         )
         raise
     gate(
         isinstance(raw_ov, dict),
         "detect_typos",
         "invalid_nikud_overrides_schema",
-        f"Expected dict 'overrides' in {path}, got {type(raw_ov).__name__}",
+        f"Expected dict 'overrides' in {eff_path}, got {type(raw_ov).__name__}",
     )
     return dict(raw_ov)
 
@@ -1393,14 +1396,15 @@ def _build_or_load_vocab_stats(
     run_dir: Path,
     shards: list[tuple[Path, dict[str, Any]]],
     *,
-    sqlite_path: Path = SQLITE_PATH,
+    sqlite_path: Path | None = None,
 ) -> tuple[Counter[str], Counter[str], Counter[str]]:
     """Build or load cached word-frequency + 68-volume bigram tables from SQLite."""
-    use_global_classical = sqlite_path.resolve() == _DEFAULT_SQLITE_PATH.resolve()
-    cur_epoch = get_sqlite_corpus_epoch(sqlite_path) if sqlite_path.exists() else 0
+    eff_sqlite_path = SQLITE_PATH if sqlite_path is None else sqlite_path
+    use_global_classical = eff_sqlite_path.resolve() == _DEFAULT_SQLITE_PATH.resolve()
+    cur_epoch = get_sqlite_corpus_epoch(eff_sqlite_path) if eff_sqlite_path.exists() else 0
     cur_seg_cnt = 0
-    if sqlite_path.exists():
-        with open_sqlite(sqlite_path, readonly=True) as con_meta:
+    if eff_sqlite_path.exists():
+        with open_sqlite(eff_sqlite_path, readonly=True) as con_meta:
             row_m = con_meta.execute("SELECT COUNT(*) FROM segments").fetchone()
             cur_seg_cnt = int(row_m[0]) if row_m else 0
 
@@ -1420,8 +1424,8 @@ def _build_or_load_vocab_stats(
                     Counter(sm_bg_raw),
                 )
             sm_bg: Counter[str] = Counter()
-            if sqlite_path.exists():
-                with open_sqlite(sqlite_path, readonly=True) as con:
+            if eff_sqlite_path.exists():
+                with open_sqlite(eff_sqlite_path, readonly=True) as con:
                     sm_bg = Counter({k: c for k, c in _extract_sm_bigrams_from_sqlite(con).items() if c >= 3})
             return Counter(data.get("sm_counts", {})), Counter(data.get("classical_counts", {})), sm_bg
 
@@ -1443,7 +1447,7 @@ def _build_or_load_vocab_stats(
         except (OSError, json.JSONDecodeError, ValueError):
             compact_classical = {}
 
-    with open_sqlite(sqlite_path, readonly=True) as con:
+    with open_sqlite(eff_sqlite_path, readonly=True) as con:
         cur = con.cursor()
         for (txt,) in cur.execute("SELECT he_consonants FROM shem_mishmuel_corpus"):
             words = re.findall(r"[\u05D0-\u05EA]+", txt or "")
@@ -1684,8 +1688,9 @@ def find_citation_anchor_anomalies(
         ex_words = {w for w in re.findall(r"[\u05D0-\u05EA]+", norm_search_consonants(combined_excerpt)) if len(w) >= 2}
         ex_stems = set(ex_words)
         for w in ex_words:
-            if len(w) >= 4 and w[0] in "והבכלמש":
-                ex_stems.add(w[1:])
+            st_w = strip_proclitics(w, max_strip=1, min_stem_len=3)
+            if st_w != w:
+                ex_stems.add(st_w)
 
         display_ref_he = str(cit.get("display_ref_he") or "")
         exp_work_words = _expected_work_words(sref, display_ref_he)
@@ -1728,8 +1733,9 @@ def find_citation_anchor_anomalies(
                     and orig not in CITATION_CUE_STOPWORDS
                 ):
                     orig_variants = [orig]
-                    if len(orig) >= 5 and orig[0] in "ובהכלמשד":
-                        orig_variants.append(orig[1:])
+                    st_orig4 = strip_proclitics(orig, max_strip=1, min_stem_len=4)
+                    if st_orig4 != orig:
+                        orig_variants.append(st_orig4)
                     is_exact_work = any(ov in exp_work_words for ov in orig_variants)
                     if not is_exact_work and orig not in ex_stems:
                         matched_work = None
@@ -1824,7 +1830,8 @@ def find_citation_anchor_anomalies(
                     continue
                 if len(orig) < 4 or orig in CITATION_CUE_STOPWORDS:
                     continue
-                if orig in ex_stems or (orig[0] in "והבכלמש" and orig[1:] in ex_stems):
+                st_orig3 = strip_proclitics(orig, max_strip=1, min_stem_len=3)
+                if orig in ex_stems or (st_orig3 != orig and st_orig3 in ex_stems):
                     continue
 
                 best_ex_nbr = None
@@ -2288,9 +2295,7 @@ _CONSTRUCT_PREPS: frozenset[str] = frozenset({"ב", "ל", "מ", "על", 'ע"י',
 
 
 def _bare_he_stem(w: str) -> str:
-    if len(w) >= 4 and w[0] in "ובהכלמשד":
-        return w[1:]
-    return w
+    return strip_proclitics(w, max_strip=1, min_stem_len=3)
 
 
 def find_nikud_homograph_anomalies(
@@ -2500,14 +2505,16 @@ def scan_corpus_candidates(
     sections: list[str] | None = None,
     maamar_ids: list[str] | None = None,
     all_shards: bool = False,
-    typo_overrides_path: Path = TYPO_OVERRIDES_PATH,
-    sqlite_path: Path = SQLITE_PATH,
+    typo_overrides_path: Path | None = None,
+    sqlite_path: Path | None = None,
     witness_dir: Path | None = None,
     ocr_dir: Path | None = None,
     page_images_dir: Path | None = None,
     learning_path: Path | None = None,
 ) -> dict[str, Any]:
     """Run all offline/witness/ML typo & homograph channels on scoped shards and pack triage batches."""
+    eff_typo_overrides_path = TYPO_OVERRIDES_PATH if typo_overrides_path is None else typo_overrides_path
+    eff_sqlite_path = SQLITE_PATH if sqlite_path is None else sqlite_path
     run_dir.mkdir(parents=True, exist_ok=True)
     triage_dir = run_dir / "typo_triage_batches"
     triage_dir.mkdir(parents=True, exist_ok=True)
@@ -2541,7 +2548,7 @@ def scan_corpus_candidates(
         sm_bigrams = Counter(sm_bigrams_override) if sm_bigrams_override is not None else Counter()
     else:
         sm_counts, classical_counts, sm_bigrams = _build_or_load_vocab_stats(
-            run_dir, all_shards_list, sqlite_path=sqlite_path
+            run_dir, all_shards_list, sqlite_path=eff_sqlite_path
         )
         if sm_bigrams_override is not None:
             sm_bigrams = Counter(sm_bigrams_override)
@@ -2596,7 +2603,7 @@ def scan_corpus_candidates(
         mlm_hits_by_seg = _run_mlm_on_shards(target_shards, sm_counts, classical_counts, cfg)
 
     curated_spans: set[tuple[str, int, int, int, str]] = set()
-    for (cmid, cs_idx), tp_list in load_typo_overrides(typo_overrides_path).items():
+    for (cmid, cs_idx), tp_list in load_typo_overrides(eff_typo_overrides_path).items():
         for tp in tp_list:
             curated_spans.add(
                 (
@@ -2689,8 +2696,10 @@ def scan_corpus_candidates(
                     {"word": word, "edit_kind": edit_kind, "ocr_pair": ocr_pair}
                 )
 
-    use_sqlite_db = (shards_override is None or sqlite_path != SQLITE_PATH) and sqlite_path.exists()
-    ctx_mgr = open_sqlite(sqlite_path, readonly=True) if use_sqlite_db else open_readonly_or_empty_sqlite(sqlite_path)
+    use_sqlite_db = (shards_override is None or eff_sqlite_path != SQLITE_PATH) and eff_sqlite_path.exists()
+    ctx_mgr = (
+        open_sqlite(eff_sqlite_path, readonly=True) if use_sqlite_db else open_readonly_or_empty_sqlite(eff_sqlite_path)
+    )
 
     with ctx_mgr as sqlite_conn:
         sqlite_cur = sqlite_conn.cursor()
@@ -2832,7 +2841,7 @@ def scan_corpus_candidates(
                     r_ti = int(r_it.get("tok_idx", -1))
                     if not (0 <= r_ti < len(tok_spans)):
                         continue
-                    ts_r, te_r, orig_r = trim_token_span(raw, tok_spans[r_ti][0], tok_spans[r_ti][1])
+                    ts_r, te_r, _orig_r = trim_token_span(raw, tok_spans[r_ti][0], tok_spans[r_ti][1])
                     if te_r <= ts_r:
                         continue
                     bp = b_scores[r_ti] if r_ti < len(b_scores) else 0.0
@@ -3491,11 +3500,11 @@ def apply_verified_typos_and_nikud(
     *,
     cfg: TypoDetectionConfig = DEFAULT_CONFIG,
     shards_override: list[tuple[Path, dict[str, Any]]] | None = None,
-    sqlite_path: Path = SQLITE_PATH,
-    typo_overrides_path: Path = TYPO_OVERRIDES_PATH,
-    contextual_overrides_path: Path = CONTEXTUAL_OVERRIDES_PATH,
-    manifest_path: Path = MANIFEST_PATH,
-    audit_log_path: Path = TYPO_AUDIT_LOG_PATH,
+    sqlite_path: Path | None = None,
+    typo_overrides_path: Path | None = None,
+    contextual_overrides_path: Path | None = None,
+    manifest_path: Path | None = None,
+    audit_log_path: Path | None = None,
     extra_nikud_fixes: list[dict[str, Any]] | None = None,
     sections: list[str] | None = None,
     maamar_ids: list[str] | None = None,
@@ -3503,6 +3512,13 @@ def apply_verified_typos_and_nikud(
     learning_path: Path | None = None,
 ) -> dict[str, Any]:
     """Enforce Canary gate, write persistent overrides, and update scoped shards with verified typos & nikud fixes."""
+    eff_sqlite_path = SQLITE_PATH if sqlite_path is None else sqlite_path
+    eff_typo_overrides_path = TYPO_OVERRIDES_PATH if typo_overrides_path is None else typo_overrides_path
+    eff_contextual_overrides_path = (
+        CONTEXTUAL_OVERRIDES_PATH if contextual_overrides_path is None else contextual_overrides_path
+    )
+    eff_manifest_path = MANIFEST_PATH if manifest_path is None else manifest_path
+    eff_audit_log_path = TYPO_AUDIT_LOG_PATH if audit_log_path is None else audit_log_path
     key_doc = json.loads((run_dir / "typo_blind_key.json").read_text(encoding="utf-8"))
     key_items = key_doc.get("items", [])
 
@@ -3571,8 +3587,8 @@ def apply_verified_typos_and_nikud(
     shard_map = {doc["maamar_id"]: (sp, doc) for sp, doc in all_shards_list if doc["maamar_id"] in scoped_mids}
     pointed_lookup = _build_corpus_pointed_lookup(all_shards_list)
 
-    use_sqlite_db = (shards_override is None or sqlite_path != SQLITE_PATH) and sqlite_path.exists()
-    ctx_apply_sql = open_sqlite(sqlite_path, readonly=True) if use_sqlite_db else nullcontext(None)
+    use_sqlite_db = (shards_override is None or eff_sqlite_path != SQLITE_PATH) and eff_sqlite_path.exists()
+    ctx_apply_sql = open_sqlite(eff_sqlite_path, readonly=True) if use_sqlite_db else nullcontext(None)
     accepted_by_seg: dict[tuple[str, int], list[dict[str, Any]]] = defaultdict(list)
     kind_counts: Counter[str] = Counter()
     rejected_real = 0
@@ -3649,10 +3665,10 @@ def apply_verified_typos_and_nikud(
             kind_counts[kind] += 1
 
     # Load existing persistent typo overrides if present (failing loudly if corrupt), then upsert newly verified ones
-    curated_by_seg = load_typo_overrides(typo_overrides_path)
+    curated_by_seg = load_typo_overrides(eff_typo_overrides_path)
     persisted_typos: dict[str, dict[str, Any]] = {}
-    if typo_overrides_path.exists():
-        old_t = json.loads(typo_overrides_path.read_text(encoding="utf-8"))
+    if eff_typo_overrides_path.exists():
+        old_t = json.loads(eff_typo_overrides_path.read_text(encoding="utf-8"))
         persisted_typos = dict(old_t.get("overrides", {}))
 
     applied_typos = 0
@@ -3730,7 +3746,7 @@ def apply_verified_typos_and_nikud(
         if after_typos != before_typos:
             dirty_mids.add(mid)
 
-    ctx_ov_data = load_contextual_nikud_overrides(contextual_overrides_path)
+    ctx_ov_data = load_contextual_nikud_overrides(eff_contextual_overrides_path)
 
     applied_nikud_fixes = 0
     for nf in nikud_items:
@@ -3800,7 +3816,7 @@ def apply_verified_typos_and_nikud(
         modified_shards += 1
 
     atomic_write_json(
-        typo_overrides_path,
+        eff_typo_overrides_path,
         {
             "schema_version": "1.0.0",
             "description": 'Curated diplomatic print/OCR typo annotations (צ"ל) verified across Shem MiShmuel.',
@@ -3808,7 +3824,7 @@ def apply_verified_typos_and_nikud(
         },
     )
     atomic_write_json(
-        contextual_overrides_path,
+        eff_contextual_overrides_path,
         {
             "schema_version": "1.0.0",
             "description": "Context-specific Layer 4 homograph resolutions keyed by maamar:seg:tok:cons (0 LLM tokens on future passes).",
@@ -3816,10 +3832,10 @@ def apply_verified_typos_and_nikud(
         },
     )
 
-    if manifest_path.exists():
-        m_doc = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if eff_manifest_path.exists():
+        m_doc = json.loads(eff_manifest_path.read_text(encoding="utf-8"))
         m_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
-        atomic_write_json(manifest_path, m_doc)
+        atomic_write_json(eff_manifest_path, m_doc)
 
     # Record verified triage + blind outcomes strictly AFTER Canary gate passed
     learning_updates: dict[str, Any] = {}
@@ -3865,7 +3881,7 @@ def apply_verified_typos_and_nikud(
         **({"learning_updates": learning_updates} if learning_updates else {}),
     }
     atomic_write_json(run_dir / "typo_apply_summary.json", summary, indent=2)
-    atomic_write_json(audit_log_path, summary, indent=2)
+    atomic_write_json(eff_audit_log_path, summary, indent=2)
     print(
         f"[Apply] Applied {applied_typos} verified typos ({dict(kind_counts)}) + {applied_nikud_fixes} nikud fixes; "
         f"Canary {false_accepts}/{total_decoys} ({canary_rate:.2%}); rejected {rejected_real} non-typos."

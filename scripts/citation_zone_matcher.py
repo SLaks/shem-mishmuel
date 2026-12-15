@@ -25,19 +25,20 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import hebrew_ref_resolver as hrr  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
-from smlib import chronology as chron  # noqa: E402
-from smlib import citation_matcher as cm  # noqa: E402
-from smlib import hebrew_norm as hn  # noqa: E402
-from smlib import hebrew_text as ht  # noqa: E402
-from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
-from smlib.logging_utils import get_logger  # noqa: E402
-from smlib.schemas import CitationZone, ZoneCompatibilityOutcome, ZoneRule, ZoneToken  # noqa: E402
-from smlib.watchdog import ProgressWatchdog  # noqa: E402
-from smlib.work_matcher import derive_hilchot_keyword_map  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
-import hebrew_ref_data as hrd  # noqa: E402
+import hebrew_ref_resolver as hrr
+import rashei_tevos_resolver as rtr
+from smlib import chronology as chron
+from smlib import citation_matcher as cm
+from smlib import hebrew_norm as hn
+from smlib import hebrew_text as ht
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
+from smlib.io import get_segments_schema_meta
+from smlib.logging_utils import get_logger
+from smlib.schemas import CitationZone, ZoneCompatibilityOutcome, ZoneRule, ZoneToken
+from smlib.watchdog import ProgressWatchdog
+from smlib.work_matcher import derive_hilchot_keyword_map
+from smlib.works_registry import get_works_registry
+import hebrew_ref_data as hrd
 
 log = get_logger("citation_zone_matcher")
 _REG = get_works_registry()
@@ -351,7 +352,7 @@ def classify_cue_at(tokens: Sequence[ZoneToken | Mapping[str, Any]], idx: int) -
     bare = qtok.strip("'\"")
     reg = get_zone_registry()
     # Multi-word Rambam locus: "ה' מלכים" / "ה' מלאכים" / "הלכות תשובה" / "סוף ה' מלאכים"
-    if qtok in {"ה'", "ובסוף", "בסוף", "הל'", "מהל'", "בהל'", "ובהל'", "הלכות", "בהלכות", "מהלכות"}:
+    if hn.matches_with_proclitics(qtok, {"ה'", "סוף", "הל'", "הלכות"}):
         win = " ".join(_norm_cue_with_quotes(t["raw"]) for t in tokens[idx : min(len(tokens), idx + 3)])
         if _RAMBAM_LOCUS_RE.search(win) and reg.get_rule("rambam") is not None:
             return "rambam"
@@ -737,7 +738,8 @@ def scan_fts_candidates_in_segment(
     )
     wd.start_item(f"segment_{len(tokens)}toks")
     candidates_by_zone_ref: dict[tuple[int, str], dict[str, Any]] = {}
-    has_word_count = any(row[1] == "word_count" for row in conn.execute("PRAGMA table_info(segments)").fetchall())
+    cols, _has_seg_he_refs, _has_fts = get_segments_schema_meta(conn)
+    has_word_count = "word_count" in cols
     fts_sql = (
         """
         SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
@@ -822,14 +824,15 @@ def scan_fts_candidates_in_segment(
                     continue
                 if not compatible_zone_for_ref(z, r_sref, overlap=0.90 if canon_cat == "tanach" else 0.0):
                     continue
-                if canon_cat == "tanach" and cm.is_coarse_tanach_ref(r_sref):
-                    resolved = resolve_coarse_tanach_ref(conn, r_sref, phrase_raw)
+                eff_sref, eff_he_ref, eff_he = r_sref, r_he_ref, r_he
+                if canon_cat == "tanach" and cm.is_coarse_tanach_ref(eff_sref):
+                    resolved = resolve_coarse_tanach_ref(conn, eff_sref, phrase_raw)
                     if resolved is not None:
-                        r_sref, r_he_ref, r_he, _ov_r = resolved
-                    elif len(r_he.split()) > 120:
+                        eff_sref, eff_he_ref, eff_he, _ov_r = resolved
+                    elif len(eff_he.split()) > 120:
                         continue
-                ov = asymmetric_word_overlap(phrase_raw, r_he)
-                if not compatible_zone_for_ref(z, r_sref, overlap=ov):
+                ov = asymmetric_word_overlap(phrase_raw, eff_he)
+                if not compatible_zone_for_ref(z, eff_sref, overlap=ov):
                     continue
                 # Strict threshold: >= 0.72 for Tanach/Bavli/Rashi/Midrash, or >= 0.80 in discourse zone
                 min_thr = 0.72 if z["cue_kind"] not in ("opening", "discourse") else 0.78
@@ -839,20 +842,20 @@ def scan_fts_candidates_in_segment(
                 skey = (ov, -CLASSICAL_CAT_PRIORITY.get(norm_cat, 50))
                 if skey > best_key:
                     best_key = skey
-                    best_hit = (r_sref, r_he_ref, canon_cat, r_he, ov)
+                    best_hit = (eff_sref, eff_he_ref, canon_cat, eff_he, ov)
 
             if best_hit:
-                r_sref, r_he_ref, canon_cat, r_he, ov = best_hit
-                k = (z["z_idx"], r_sref)
+                eff_sref, eff_he_ref, canon_cat, eff_he, ov = best_hit
+                k = (z["z_idx"], eff_sref)
                 if k not in candidates_by_zone_ref:
                     candidates_by_zone_ref[k] = {
                         "z_idx": z["z_idx"],
                         "w_start": i,
                         "w_end": win_end,
-                        "sefaria_ref": r_sref,
+                        "sefaria_ref": eff_sref,
                         "category": canon_cat,
                         "overlap": ov,
-                        "he_text": r_he[:320],
+                        "he_text": ht.trim_word_boundary(eff_he, 320),
                     }
                 else:
                     cur = candidates_by_zone_ref[k]

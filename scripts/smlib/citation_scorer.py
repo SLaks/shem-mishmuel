@@ -35,22 +35,22 @@ if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
 if __package__ in (None, ""):
-    import hebrew_ref_data as hrd
     import hebrew_ref_resolver as hrr
     from smlib import chronology as chron
     from smlib import citation_matcher as cm
     from smlib import hebrew_norm as hn
+    from smlib import hebrew_ref_data as hrd
     from smlib.citation_matcher import is_coarse_tanach_ref
     from smlib.hebrew_text import strip_diacritics
     from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite
     from smlib.logging_utils import get_logger
     from smlib.works_registry import get_works_registry
 else:
-    import hebrew_ref_data as hrd  # type: ignore[import-not-found]
     import hebrew_ref_resolver as hrr  # type: ignore[import-not-found]
     from . import chronology as chron
     from . import citation_matcher as cm
     from . import hebrew_norm as hn
+    from . import hebrew_ref_data as hrd
     from .citation_matcher import is_coarse_tanach_ref
     from .hebrew_text import strip_diacritics
     from .io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite
@@ -118,8 +118,8 @@ _ORAL_LITURGICAL_RE = re.compile(
 _LITURGICAL_GIRSA_NOTE_RE = re.compile(r"(?:תפלה|תפילה|סידור|נוסח)")
 _KETIV_PARENS_RE = re.compile(r"\([^()]{1,30}\)")
 
-# Editorial/citation meta-tokens ignored during lexical stem overlap & boundary edge checks
-_EDITORIAL_META_TOKENS: frozenset[str] = frozenset(
+# Canonical prefix-free editorial/citation meta-stems ignored during lexical stem overlap & boundary checks
+_EDITORIAL_META_STEMS: frozenset[str] = frozenset(
     {
         "וגו",
         "וכו",
@@ -130,9 +130,6 @@ _EDITORIAL_META_TOKENS: frozenset[str] = frozenset(
         "עיש",
         "שם",
         "כמש",
-        "וכמש",
-        "דכתיב",
-        "וכתיב",
         "כתיב",
         "שנאמר",
         "שנא",
@@ -141,28 +138,27 @@ _EDITORIAL_META_TOKENS: frozenset[str] = frozenset(
         "תנן",
         "תניא",
         "זל",
-        "במדרש",
         "מדרש",
-        "בשס",
+        "שס",
         "גמ",
-        "בגמ",
         "גמרא",
-        "בגמרא",
-        "בירושלמי",
-        "בזוהק",
+        "ירושלמי",
         "זוהק",
         "רשי",
-        "ברשי",
-        "כברשי",
         "פירשי",
         "תוס",
-        "בתוס",
-        "במשנה",
-        "כבמשנה",
+        "משנה",
         "ריטבא",
-        "בריטבא",
     }
 )
+
+
+def _is_editorial_meta_token(tok: str) -> bool:
+    clean = hn.norm_search_text(tok or "").strip()
+    if not clean:
+        return False
+    return clean in _EDITORIAL_META_STEMS or hn.matches_with_proclitics(clean, _EDITORIAL_META_STEMS)
+
 
 # Derived directly from `hebrew_ref_data.BAVLI_TRACTATES_HE` (+ canonical tractate abbreviations)
 _TRACTATE_ABBR_EXTRAS: tuple[tuple[str, str], ...] = (
@@ -362,11 +358,11 @@ def _clean_tokens(text: str) -> list[str]:
 def _content_stems(text: str) -> list[str]:
     out: list[str] = []
     for tok in _clean_tokens(text):
-        if tok in hn.STOPWORDS_HE or tok in _EDITORIAL_META_TOKENS:
+        if tok in hn.STOPWORDS_HE or _is_editorial_meta_token(tok):
             continue
         sk = hn.skeleton_word_clean(tok)
         if sk and sk not in hn.ARAMAIC_STOPWORDS_SKEL and len(sk) >= 2:
-            if sk in _EDITORIAL_META_TOKENS:
+            if _is_editorial_meta_token(sk):
                 continue
             out.append(sk)
     return out
@@ -492,20 +488,23 @@ class CitationCorpusContext:
     @classmethod
     def from_sqlite(
         cls,
-        sqlite_path: Path = DEFAULT_SQLITE_PATH,
+        sqlite_path: Path | None = None,
         *,
         needed_refs: set[str] | None = None,
-        idf_cache_path: Path | None = DEFAULT_IDF_CACHE_PATH,
+        idf_cache_path: Path | None = None,
     ) -> CitationCorpusContext:
         """Build a `CitationCorpusContext` from `local_db/sefaria.sqlite` cleanly without raw sqlite3.connect."""
-        if not Path(sqlite_path).exists():
+        eff_sqlite = DEFAULT_SQLITE_PATH if sqlite_path is None else Path(sqlite_path)
+        if not eff_sqlite.exists():
             return cls()
 
         # Never read or overwrite the global production IDF cache when operating on a
         # non-default/temporary SQLite database unless the caller explicitly opted in.
         effective_idf_cache_path: Path | None
-        if idf_cache_path is DEFAULT_IDF_CACHE_PATH and Path(sqlite_path).resolve() != DEFAULT_SQLITE_PATH.resolve():
-            effective_idf_cache_path = None
+        if idf_cache_path is None:
+            effective_idf_cache_path = (
+                DEFAULT_IDF_CACHE_PATH if eff_sqlite.resolve() == DEFAULT_SQLITE_PATH.resolve() else None
+            )
         else:
             effective_idf_cache_path = idf_cache_path
 
@@ -514,7 +513,7 @@ class CitationCorpusContext:
         token_df: dict[str, int] = {}
         total_docs = 100_000
 
-        with open_sqlite(sqlite_path, readonly=True) as conn:
+        with open_sqlite(eff_sqlite, readonly=True) as conn:
             row_cnt_row = conn.execute("SELECT COUNT(*) FROM segments").fetchone()
             total_docs = max(1, int(row_cnt_row[0]) if row_cnt_row else 1)
             corpus_epoch = get_sqlite_corpus_epoch(conn)
@@ -1201,7 +1200,8 @@ def _score_span_boundary_integrity(
         right_variants = {v for ts in right_t for v in _stem_with_proclitic_variants(ts)}
 
         exact_head = exact.lstrip().split()[0] if exact.strip() else ""
-        head_is_cue = _clean_tokens(exact_head)[:1] and _clean_tokens(exact_head)[0] in _EDITORIAL_META_TOKENS
+        head_toks = _clean_tokens(exact_head)
+        head_is_cue = bool(head_toks and _is_editorial_meta_token(head_toks[0]))
         if not head_is_cue:
             # Left edge: abort if preceded by sentence/clause punctuation
             if left_variants:
@@ -1209,7 +1209,7 @@ def _score_span_boundary_integrity(
                 pre_m = re.search(r"(\S+)\s+$", pre_gap)
                 if pre_m and not re.search(r"[.,;:?!()\[\]—]\s*$", pre_gap):
                     l_tok = pre_m.group(1)
-                    if l_tok.strip(".,;:?!()[]\"'׳״") not in _EDITORIAL_META_TOKENS:
+                    if not _is_editorial_meta_token(l_tok.strip(".,;:?!()[]\"'׳״")):
                         l_stems = _content_stems(l_tok)
                         if l_stems and all(_stem_matches_target(s, left_variants) for s in l_stems):
                             score -= 0.35
@@ -1221,7 +1221,7 @@ def _score_span_boundary_integrity(
                 post_m = re.match(r"^\s+(\S+)", post_gap)
                 if post_m and not re.match(r"^[.,;:?!]", post_gap):
                     tok_clean = post_m.group(1).strip(".,;:?!()[]\"'׳״")
-                    if tok_clean not in _EDITORIAL_META_TOKENS and not tok_clean.startswith(('ע"כ', 'עכ"')):
+                    if not _is_editorial_meta_token(tok_clean) and not tok_clean.startswith(('ע"כ', 'עכ"')):
                         r_stems = _content_stems(tok_clean)
                         if r_stems and all(_stem_matches_target(s, right_variants) for s in r_stems):
                             score -= 0.35

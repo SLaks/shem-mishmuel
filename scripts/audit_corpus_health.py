@@ -37,16 +37,16 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_chain_builder as ccb  # noqa: E402
-import citation_zone_matcher as czm  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-from smlib.chronology import is_chronologically_eligible_upgrade  # noqa: E402
-from smlib.citation_scorer import CitationCorpusContext, build_remediation_queue  # noqa: E402
-from smlib.corpus_quote_memory import _tokenize_with_spans  # noqa: E402
-from smlib.hebrew_norm import norm_quotes  # noqa: E402
-from smlib.hebrew_text import canonicalize_pointed_hebrew_key, strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite, safe_slug  # noqa: E402
-from smlib.logging_utils import get_logger  # noqa: E402
+import citation_chain_builder as ccb
+import citation_zone_matcher as czm
+import hebrew_ref_resolver as hrr
+from smlib.chronology import is_chronologically_eligible_upgrade
+from smlib.citation_scorer import CitationCorpusContext, build_remediation_queue
+from smlib.corpus_quote_memory import _tokenize_with_spans
+from smlib.hebrew_norm import norm_quotes
+from smlib.hebrew_text import canonicalize_pointed_hebrew_key, strip_diacritics
+from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite, safe_slug
+from smlib.logging_utils import get_logger
 
 log = get_logger("audit_corpus_health")
 
@@ -89,7 +89,7 @@ def _is_one_edit_vav_yod_or_swap(a: str, b: str) -> bool:
 def route_nikud_consonant_mismatches_to_typo_queue(
     findings: list[dict[str, Any]],
     *,
-    out_path: Path = DEFAULT_ROUTED_TYPOS_PATH,
+    out_path: Path | None = None,
     write: bool = True,
 ) -> list[dict[str, Any]]:
     """Route consonant-locked nikud rejections (1-edit `ו`/`י` or swap print variants) to Step 6D queue.
@@ -97,15 +97,16 @@ def route_nikud_consonant_mismatches_to_typo_queue(
     Each input finding expects `maamar_id`, `seg_index`, `tok_idx`, `raw_tok`,
     `proposed_pointed`, and optional `reason`. Returns the merged queued items list.
     """
+    eff_out_path = DEFAULT_ROUTED_TYPOS_PATH if out_path is None else out_path
     existing_by_key: dict[str, dict[str, Any]] = {}
-    if out_path.exists():
+    if eff_out_path.exists():
         try:
-            prev_doc = json.loads(out_path.read_text(encoding="utf-8"))
+            prev_doc = json.loads(eff_out_path.read_text(encoding="utf-8"))
             for it in prev_doc.get("items") or []:
                 k = f"{it['maamar_id']}:{it['seg_index']}:{it['tok_idx']}:{it['original_he']}"
                 existing_by_key[k] = it
         except Exception as exc:
-            log.debug("Could not read prior routed typo queue %s: %s", out_path, exc)
+            log.debug("Could not read prior routed typo queue %s: %s", eff_out_path, exc)
 
     for f in findings:
         mid = str(f.get("maamar_id") or "").strip()
@@ -136,7 +137,7 @@ def route_nikud_consonant_mismatches_to_typo_queue(
     items = sorted(existing_by_key.values(), key=lambda x: (x["maamar_id"], x["seg_index"], x["tok_idx"]))
     if write:
         atomic_write_json(
-            out_path,
+            eff_out_path,
             {
                 "schema_version": "1.0.0",
                 "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -400,17 +401,22 @@ def _has_dicta_cache_for_shard(
 
 def run_corpus_health_audit(
     *,
-    shards_dir: Path = SHARDS_DIR,
-    sqlite_path: Path = SQLITE_PATH,
-    cache_dir: Path = CACHE_DIR,
-    nakdan_dir: Path = NAKDAN_RAW_DIR,
-    report_path: Path | None = DEFAULT_REPORT_PATH,
+    shards_dir: Path | None = None,
+    sqlite_path: Path | None = None,
+    cache_dir: Path | None = None,
+    nakdan_dir: Path | None = None,
+    report_path: Path | None = None,
     write: bool = True,
 ) -> dict[str, Any]:
     """Execute full citation + nikud + Dicta cache health telemetry across assembled shards."""
+    eff_shards_dir = SHARDS_DIR if shards_dir is None else shards_dir
+    eff_sqlite_path = SQLITE_PATH if sqlite_path is None else sqlite_path
+    eff_cache_dir = CACHE_DIR if cache_dir is None else cache_dir
+    eff_nakdan_dir = NAKDAN_RAW_DIR if nakdan_dir is None else nakdan_dir
+    eff_report_path = DEFAULT_REPORT_PATH if report_path is None else report_path
     shard_docs: dict[str, dict[str, Any]] = {}
-    if shards_dir.exists():
-        for sp in sorted(shards_dir.rglob("*.json")):
+    if eff_shards_dir.exists():
+        for sp in sorted(eff_shards_dir.rglob("*.json")):
             try:
                 doc = json.loads(sp.read_text(encoding="utf-8"))
                 mid = str(doc.get("maamar_id") or sp.stem)
@@ -423,19 +429,20 @@ def run_corpus_health_audit(
         mid
         for mid, doc in shard_docs.items()
         if not _has_dicta_cache_for_shard(
-            mid, doc, cache_dir=cache_dir, nakdan_dir=nakdan_dir, sec_nikud_cache=sec_nikud_cache
+            mid, doc, cache_dir=eff_cache_dir, nakdan_dir=eff_nakdan_dir, sec_nikud_cache=sec_nikud_cache
         )
     )
     nikud_outliers = audit_global_nikud_consistency(shard_docs)
 
-    with open_readonly_or_empty_sqlite(sqlite_path) as conn:
+    with open_readonly_or_empty_sqlite(eff_sqlite_path) as conn:
         citation_report = audit_cross_corpus_citations(shard_docs, sqlite_cur=conn.cursor())
 
     routed_typos_cnt = 0
     if DEFAULT_ROUTED_TYPOS_PATH.exists():
         try:
             routed_typos_cnt = len(json.loads(DEFAULT_ROUTED_TYPOS_PATH.read_text(encoding="utf-8")).get("items") or [])
-        except Exception:
+        except (OSError, ValueError) as exc:
+            log.warning("Could not read prior routed typo queue %s: %s", DEFAULT_ROUTED_TYPOS_PATH, exc)
             routed_typos_cnt = 0
 
     report: dict[str, Any] = {
@@ -456,8 +463,8 @@ def run_corpus_health_audit(
             "routed_typo_queue_count": routed_typos_cnt,
         },
     }
-    if write and report_path is not None:
-        atomic_write_json(report_path, report, indent=2)
+    if write and eff_report_path is not None:
+        atomic_write_json(eff_report_path, report, indent=2)
     return report
 
 
@@ -479,14 +486,17 @@ def print_health_summary(report: dict[str, Any]) -> None:
 
 def run_citation_scoring_audit(
     *,
-    shards_dir: Path = SHARDS_DIR,
-    sqlite_path: Path = SQLITE_PATH,
-    queue_path: Path = DEFAULT_QUEUE_PATH,
+    shards_dir: Path | None = None,
+    sqlite_path: Path | None = None,
+    queue_path: Path | None = None,
     write_queue: bool = True,
     write_scores_to_shards: bool = False,
 ) -> dict[str, Any]:
     """Score every citation across all assembled shards and emit a ranked remediation queue."""
-    shard_paths: list[Path] = sorted(shards_dir.rglob("*.json")) if shards_dir.exists() else []
+    eff_shards_dir = SHARDS_DIR if shards_dir is None else shards_dir
+    eff_sqlite_path = SQLITE_PATH if sqlite_path is None else sqlite_path
+    eff_queue_path = DEFAULT_QUEUE_PATH if queue_path is None else queue_path
+    shard_paths: list[Path] = sorted(eff_shards_dir.rglob("*.json")) if eff_shards_dir.exists() else []
     docs_with_paths: list[tuple[Path, dict[str, Any]]] = []
     needed_refs: set[str] = set()
     for sp in shard_paths:
@@ -501,12 +511,12 @@ def run_citation_scoring_audit(
             log.debug("Skipping unreadable shard %s: %s", sp, exc)
 
     ctx = (
-        CitationCorpusContext.from_sqlite(sqlite_path, needed_refs=needed_refs)
-        if sqlite_path.exists()
+        CitationCorpusContext.from_sqlite(eff_sqlite_path, needed_refs=needed_refs)
+        if eff_sqlite_path.exists()
         else CitationCorpusContext()
     )
     docs = [d for _p, d in docs_with_paths]
-    with open_readonly_or_empty_sqlite(sqlite_path) as conn:
+    with open_readonly_or_empty_sqlite(eff_sqlite_path) as conn:
         queue_doc = build_remediation_queue(docs, ctx, sqlite_conn=conn, write_into_docs=write_scores_to_shards)
 
     if write_scores_to_shards:
@@ -514,7 +524,7 @@ def run_citation_scoring_audit(
             atomic_write_json(sp, doc)
 
     if write_queue:
-        atomic_write_json(queue_path, queue_doc, indent=2)
+        atomic_write_json(eff_queue_path, queue_doc, indent=2)
     return queue_doc
 
 

@@ -619,11 +619,7 @@ def align_ocr_words_to_segment(
 
     mapping: dict[int, tuple[int, OcrWordBox]] = {}
     for tag, i1, i2, j1, j2 in opcodes:
-        if tag == "equal":
-            for off in range(i2 - i1):
-                g_idx = ws + j1 + off
-                mapping[i1 + off] = (g_idx, ocr_index.ocr_words[g_idx])
-        elif tag == "replace" and (i2 - i1) == (j2 - j1):
+        if tag == "equal" or (tag == "replace" and (i2 - i1) == (j2 - j1)):
             for off in range(i2 - i1):
                 g_idx = ws + j1 + off
                 mapping[i1 + off] = (g_idx, ocr_index.ocr_words[g_idx])

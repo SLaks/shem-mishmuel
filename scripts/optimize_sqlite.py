@@ -22,8 +22,8 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from smlib.blind import gate  # noqa: E402
-from smlib.io import (  # noqa: E402
+from smlib.blind import gate
+from smlib.io import (
     bump_sqlite_corpus_epoch,
     drop_redundant_sefaria_indexes,
     ensure_sefaria_indexes,

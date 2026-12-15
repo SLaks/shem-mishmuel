@@ -26,9 +26,9 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from smlib.blind import try_parse_verdict  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
-from smlib.schemas import (  # noqa: E402
+from smlib.blind import try_parse_verdict
+from smlib.io import atomic_write_json
+from smlib.schemas import (
     BlindCitationVerdict,
     OptionCBlindVerdict,
     ParallelBlindVerdict,
@@ -143,8 +143,8 @@ def _load_full_step_lookup(full_path: Path) -> dict[int, dict[str, Any]]:
     if not full_path.exists():
         return lookup
     with full_path.open("r", encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
+        for raw_line in fh:
+            line = raw_line.strip()
             if not line:
                 continue
             try:
@@ -209,8 +209,8 @@ def collect_verdicts(
     steps_scanned = 0
 
     with transcript_path.open("r", encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
+        for raw_line in fh:
+            line = raw_line.strip()
             if not line:
                 continue
             try:

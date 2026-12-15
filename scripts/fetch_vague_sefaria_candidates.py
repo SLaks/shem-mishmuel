@@ -32,10 +32,10 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
-import hebrew_ref_resolver as hrr  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
-from smlib import net as smnet  # noqa: E402
-from smlib.collective_motifs import (  # noqa: E402
+import hebrew_ref_resolver as hrr
+import rashei_tevos_resolver as rtr
+from smlib import net as smnet
+from smlib.collective_motifs import (
     canonicalize_source_url,
     classify_cue_multiplicity,
     deduplicate_and_fold_candidates,
@@ -46,18 +46,19 @@ from smlib.collective_motifs import (  # noqa: E402
     question_window_boost,
     target_candidate_count,
 )
-from smlib.hebrew_text import (  # noqa: E402
+from smlib.hebrew_norm import strip_proclitic_prefix, strip_proclitics
+from smlib.hebrew_text import (
     DIACRITICS_RE,
     HTML_TAG_RE,
     clean_he as _sm_clean_he,
     norm_search_consonants,
     strip_diacritics,
 )
-from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, open_sqlite, sql_prefix_range  # noqa: E402
-from smlib.logging_utils import get_logger  # noqa: E402
-from smlib.sefaria_client import verify_title_match  # noqa: E402
-from smlib.watchdog import ProgressWatchdog  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, open_sqlite, sql_prefix_range
+from smlib.logging_utils import get_logger
+from smlib.sefaria_client import verify_title_match
+from smlib.watchdog import ProgressWatchdog
+from smlib.works_registry import get_works_registry
 
 log = get_logger("fetch_vague_sefaria_candidates")
 
@@ -483,20 +484,16 @@ def clean_he(text: str) -> str:
 strip_nikud = strip_diacritics
 
 
+# Prefix-free canonical abbreviation map; proclitics attach dynamically in `norm_search_tokens`.
 ABBR_NORM = {
     'הקב"ה': "הקדוש ברוך הוא",
-    'שהקב"ה': "שהקדוש ברוך הוא",
     'עוה"ב': "עולם הבא",
-    'לעוה"ב': "לעולם הבא",
     'עוה"ז': "עולם הזה",
-    'בעוה"ז': "בעולם הזה",
     'נ"ח': "נר חנוכה",
     'מ"מ': "מכל מקום",
     'י"ל': "יש לומר",
     'ע"י': "על ידי",
-    'וע"י': "ועל ידי",
     'ע"כ': "על כן",
-    'וע"כ': "ועל כן",
     'ק"ש': "קריאת שמע",
     'ר"ת': "רבינו תם",
     'שפ"ד': "שפיכות דמים",
@@ -523,9 +520,21 @@ ABBR_NORM = {
 def norm_search_tokens(text: str) -> list[str]:
     s = clean_he(text)
     s = s.replace("״", '"').replace("׳", "'").replace("־", " ")
-    for k, v in ABBR_NORM.items():
-        if k in s:
-            s = s.replace(k, v)
+
+    def _expand_tok(m: re.Match[str]) -> str:
+        tok = m.group(0)
+        direct = ABBR_NORM.get(tok)
+        if direct is not None:
+            return direct
+        matched = strip_proclitic_prefix(tok, ABBR_NORM, allow_leading_he_drop=False)
+        if matched is not None:
+            pref, stem = matched
+            stem_letters = sum(1 for ch in stem if "\u05d0" <= ch <= "\u05ea")
+            if len(pref) <= 1 or stem_letters >= 3:
+                return f"{pref}{ABBR_NORM[stem]}"
+        return tok
+
+    s = rtr.GERSHAYIM_RE.sub(_expand_tok, s)
     s = strip_nikud(s)
     s = NON_HEB_RE.sub(" ", s)
     out = []
@@ -575,8 +584,8 @@ def fetch_index_cached(book: str, offline_only: bool = False) -> dict[str, Any] 
     if fpath.exists():
         try:
             return json.loads(fpath.read_text(encoding="utf-8"))
-        except Exception:
-            pass
+        except (OSError, ValueError) as exc:
+            log.warning("Ignoring corrupt cached index %s: %s", fpath, exc)
     if offline_only:
         return None
     try:
@@ -654,8 +663,8 @@ def search_sefaria_cached(key: str, query: str, offline_only: bool = False) -> l
     if fpath.exists():
         try:
             return json.loads(fpath.read_text(encoding="utf-8"))
-        except Exception:
-            pass
+        except (OSError, ValueError) as exc:
+            log.warning("Ignoring corrupt search cache %s: %s", fpath, exc)
     if offline_only or not query.strip():
         return []
 
@@ -960,7 +969,8 @@ def derive_dynamic_leaf_keywords(items: list[dict[str, Any]]) -> set[str]:
             continue
         try:
             doc = json.loads(sp.read_text(encoding="utf-8"))
-        except Exception:
+        except (OSError, ValueError) as exc:
+            log.warning("Skipping unreadable shard %s while collecting dynamic keywords: %s", sp, exc)
             continue
         _reg_kws = get_works_registry()
         for c in doc.get("citations", []):
@@ -1591,7 +1601,7 @@ def main() -> int:
     doc_trigrams: dict[str, set[tuple[str, str, str]]] = {}
 
     def _proclitic_stem(w: str) -> str:
-        return w[1:] if len(w) >= 4 and w[0] in "בהוכלמשד" else w
+        return strip_proclitics(w, max_strip=1, min_stem_len=3)
 
     for sref, (_href, _cat, _htxt, toks, cnt) in cand_pool.items():
         doc_lens[sref] = max(1, len(toks))

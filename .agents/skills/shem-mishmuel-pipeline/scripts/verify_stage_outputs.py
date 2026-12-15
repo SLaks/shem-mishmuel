@@ -35,17 +35,17 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import detect_typos as dt  # noqa: E402
-import gloss_filter as gf  # noqa: E402
-import nikud_aligner as na  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import unresolved_sources_store as uss  # noqa: E402
-import validate_batch as vb  # noqa: E402
-from smlib.adaptive_learning import AdaptiveLearningStore  # noqa: E402
-from smlib.audits_store import load_audits_doc  # noqa: E402
-from smlib.batching import pack_batches  # noqa: E402
-from smlib.blind import (  # noqa: E402
+import detect_typos as dt
+import gloss_filter as gf
+import nikud_aligner as na
+import rashei_tevos_resolver as rtr
+import hebrew_ref_resolver as hrr
+import unresolved_sources_store as uss
+import validate_batch as vb
+from smlib.adaptive_learning import AdaptiveLearningStore, resolve_learning_path
+from smlib.audits_store import load_audits_doc
+from smlib.batching import pack_batches
+from smlib.blind import (
     GateError,
     enforce_canary_gate,
     gate,
@@ -53,27 +53,30 @@ from smlib.blind import (  # noqa: E402
     parse_verdict,
     try_parse_verdict,
 )
-from smlib.catalog import STREAM_LABELS_HE, VALID_RELS, VALID_ROLES  # noqa: E402
-from smlib.citation_scorer import check_status_lattice  # noqa: E402
-from smlib.editorial_sync import verify_segment_editorial_parity  # noqa: E402
-from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
+from smlib.catalog import STREAM_LABELS_HE, VALID_RELS, VALID_ROLES
+from smlib.citation_scorer import check_status_lattice
+from smlib.collective_motifs import compile_vague_cue_pattern
+from smlib.editorial_sync import verify_segment_editorial_parity
+from smlib.hebrew_text import DIACRITICS_RE
 from smlib.io import (
     atomic_write_json,
     atomic_write_text,
+    fast_loads,
     file_lock,
     open_readonly_or_empty_sqlite,
     open_sqlite,
     safe_slug,
-)  # noqa: E402
-from smlib.obligation_ledger import verify_obligations_discharged  # noqa: E402
-from smlib.red_flags import (  # noqa: E402
+)
+from smlib.logging_utils import get_logger
+from smlib.obligation_ledger import verify_obligations_discharged
+from smlib.red_flags import (
     EXIT_RED_FLAG_PAUSE,
     clear_red_flag_pause_report,
     evaluate_stage_red_flags,
     format_red_flag_banner,
     write_red_flag_pause_report,
 )
-from smlib.schemas import (  # noqa: E402
+from smlib.schemas import (
     BlindCitationVerdict,
     OptionCBlindVerdict,
     ParallelBlindVerdict,
@@ -93,12 +96,25 @@ SUMMARY_MD = LOGS_DIR / "INVESTIGATION_SUMMARY.md"
 MAX_AUTHOR_RETRY_BYTES = 38_000
 MAX_BLIND_RETRY_BYTES = 42_000
 
+log = get_logger("verify_stage_outputs")
+
 NIKUD_ALL_RE = DIACRITICS_RE
 HEB_WORD_RE = re.compile(r"[\u05D0-\u05EA]{2,}")
-EXPLICIT_CUE_RE = re.compile(r"\b(כתיב|שנאמר|דכתיב|במדרש|במ\"ר|בש\"ס|בגמרא|ברש\"י|ברמב\"ן|בזוה\"ק|בזוהר|במהר\"ל)\b")
-from smlib.collective_motifs import compile_vague_cue_pattern  # noqa: E402
+EXPLICIT_CUE_RE = re.compile(
+    r"(?:^|(?<=[\s(\[\"']))(?:[ושדכבלמה]{1,2})?"
+    r"(?:כתיב|שנאמר|מדרש|מ\"ר|ש\"ס|גמרא|רש\"י|רמב\"ן|זוה\"ק|זוהר|מהר\"ל)"
+    r"(?=$|[\s.,;:?!()\[\]\"'״׳])"
+)
 
-VAGUE_CUE_RE = compile_vague_cue_pattern(AdaptiveLearningStore.load())
+
+def _get_vague_cue_re(run_dir: Path | None = None) -> re.Pattern[str]:
+    lrn_p = resolve_learning_path(run_dir)
+    store = (
+        AdaptiveLearningStore.load(lrn_p)
+        if lrn_p is not None
+        else AdaptiveLearningStore(ROOT / "local_db" / "pipeline_learning.json", {})
+    )
+    return compile_vague_cue_pattern(store)
 
 
 def _effective_issues_path() -> tuple[Path, bool]:
@@ -114,15 +130,15 @@ def load_existing_issue_keys() -> set[str]:
         return set()
     keys: set[str] = set()
     with issues_p.open("r", encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
+        for raw_line in f:
+            line = raw_line.strip()
             if not line:
                 continue
             try:
                 obj = json.loads(line)
                 keys.add(obj.get("dedup_key", ""))
-            except Exception:
-                pass
+            except (json.JSONDecodeError, ValueError) as exc:
+                log.debug("Skipping malformed line in %s: %s", issues_p, exc)
     return keys
 
 
@@ -1469,8 +1485,9 @@ def scan_post_merge(
     sec_by_mid: dict[str, str] = {}
     scoped_cit_refs: set[str] = set()
     motif_sigs: dict[str, set[tuple[str, tuple[str, ...]]]] = {}
+    vague_cue_re = _get_vague_cue_re(run_dir)
     for sp in sorted((DATA_DIR / "maamarim").rglob("*.json")):
-        doc = json.loads(sp.read_text(encoding="utf-8"))
+        doc = fast_loads(sp.read_bytes())
         mid = doc["maamar_id"]
         sec_by_mid[mid] = str(doc.get("section_id") or "")
         if (run_mids is not None and mid in run_mids) or (
@@ -1604,7 +1621,7 @@ def scan_post_merge(
                 )
 
             seg_resolved_vague = [c for c in doc["citations"] if c["seg_index"] == s_i and c.get("attribution_note_he")]
-            for mv in VAGUE_CUE_RE.finditer(raw):
+            for mv in vague_cue_re.finditer(raw):
                 vs, ve = mv.start(), mv.end()
                 covered = any(
                     c["source_anchor"]["char_start"] <= vs and ve <= c["source_anchor"]["char_end"]
@@ -2858,7 +2875,7 @@ def main() -> int:
     if args.stage == "ingest":
         return check_ingest_stage(Path(args.run_dir), ack_red_flags=args.ack_red_flags)
     if args.stage == "split":
-        import maamar_splitter as ms  # noqa: E402
+        import maamar_splitter as ms
 
         return ms.verify_split_outputs(Path(args.run_dir))
     if args.stage == "author":

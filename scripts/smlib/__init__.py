@@ -4,8 +4,9 @@ Modules:
 - `smlib.adaptive_learning` Post-Canary self-healing adaptive learning store (`pipeline_learning.json`).
 - `smlib.audits_store`      Section-sharded verification audit reader & writer (`data/audits/`).
 - `smlib.citation_actions`  Self-tuning Tier D/R/B citation flag action executor & rollback journal.
-- `smlib.hebrew_text`       Hebrew diacritic / punctuation normalization (base primitive).
 - `smlib.hebrew_norm`       Unified Rabbinic/Aramaic normalization, stemming, abbreviations, gematria, excerpt centering.
+- `smlib.hebrew_ref_data`   Canonical static Sefaria/Hebrew reference tables projected from `works_registry`.
+- `smlib.hebrew_text`       Hebrew diacritic / punctuation normalization (base primitive).
 - `smlib.works_registry`    Canonical 10-stream / 11-court work metadata registry (`local_db/works_registry.json`).
 - `smlib.work_matcher`      Unified Sefer/work identity, external resolution, 83 Hilchot & 54 Parsha mapping, ref aliasing.
 - `smlib.topic_matcher`     Order-independent topic clustering, synonym expansion, hybrid relatedness & mashal/topic graph.
@@ -48,6 +49,7 @@ __all__ = [
     "corpus_quote_memory",
     "editorial_sync",
     "hebrew_norm",
+    "hebrew_ref_data",
     "hebrew_text",
     "io",
     "logging_utils",

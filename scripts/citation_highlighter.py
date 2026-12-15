@@ -33,11 +33,11 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from smlib.batching import pack_batches  # noqa: E402
-from smlib.blind import gate  # noqa: E402
-from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
-from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue  # noqa: E402
+from smlib.batching import pack_batches
+from smlib.blind import gate
+from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
+from smlib.io import atomic_write_json
+from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue
 
 LOGGER = get_logger("citation_highlighter")
 
@@ -802,9 +802,7 @@ def find_quoted_spans(
                 hit["strong_matches"] >= 2
                 and hit["score"] >= config.primary_min_score
                 and hit["density"] >= config.primary_min_density
-            ):
-                ok = True
-            elif (
+            ) or (
                 hit["strong_matches"] == 1
                 and hit["matched_words"] >= 2
                 and hit["span_words"] == hit["matched_words"]
@@ -1274,19 +1272,22 @@ def annotate_shard_citations(
     return modified
 
 
-def _iter_shard_paths(maamarim_dir: Path = MAAMARIM_DIR) -> list[Path]:
-    return sorted(maamarim_dir.rglob("*.json"))
+def _iter_shard_paths(maamarim_dir: Path | None = None) -> list[Path]:
+    eff_dir = MAAMARIM_DIR if maamarim_dir is None else maamarim_dir
+    return sorted(eff_dir.rglob("*.json"))
 
 
 def apply_corpus(
     *,
-    maamarim_dir: Path = MAAMARIM_DIR,
-    overrides_path: Path = DEFAULT_OVERRIDES_PATH,
+    maamarim_dir: Path | None = None,
+    overrides_path: Path | None = None,
     config: HighlightConfig = DEFAULT_CONFIG,
     dry_run: bool = False,
 ) -> dict[str, Any]:
     """Annotate all shards under `data/maamarim/` and print/return coverage statistics."""
-    overrides = load_overrides(overrides_path)
+    eff_maamarim_dir = MAAMARIM_DIR if maamarim_dir is None else maamarim_dir
+    eff_overrides_path = DEFAULT_OVERRIDES_PATH if overrides_path is None else overrides_path
+    overrides = load_overrides(eff_overrides_path)
     ov_entries = overrides.get("entries") or {}
     shards_written = 0
     cits_modified = 0
@@ -1300,7 +1301,7 @@ def apply_corpus(
     diyuk_from_ov = 0
     by_mode: dict[str, Counter] = {}
 
-    for sp in _iter_shard_paths(maamarim_dir):
+    for sp in _iter_shard_paths(eff_maamarim_dir):
         doc = json.loads(sp.read_text(encoding="utf-8"))
         mid = str(doc.get("maamar_id") or "")
         segs_by_idx = {s["seg_index"]: s for s in doc.get("segments") or []}
@@ -1378,20 +1379,22 @@ def apply_corpus(
 def prepare_llm_batches(
     *,
     run_dir: Path,
-    maamarim_dir: Path = MAAMARIM_DIR,
-    overrides_path: Path = DEFAULT_OVERRIDES_PATH,
+    maamarim_dir: Path | None = None,
+    overrides_path: Path | None = None,
     config: HighlightConfig = DEFAULT_CONFIG,
 ) -> dict[str, Any]:
     """Pack unmatched longer citations and unmatched diyuk phrases into <= 44.8 KB batches."""
+    eff_maamarim_dir = MAAMARIM_DIR if maamarim_dir is None else maamarim_dir
+    eff_overrides_path = DEFAULT_OVERRIDES_PATH if overrides_path is None else overrides_path
     run_dir.mkdir(parents=True, exist_ok=True)
     for old_b in run_dir.glob("hlbatch_*.json"):
         old_b.unlink()
 
-    overrides = load_overrides(overrides_path)
+    overrides = load_overrides(eff_overrides_path)
     ov_entries = overrides.get("entries") or {}
     items: list[dict[str, Any]] = []
 
-    for sp in _iter_shard_paths(maamarim_dir):
+    for sp in _iter_shard_paths(eff_maamarim_dir):
         doc = json.loads(sp.read_text(encoding="utf-8"))
         mid = str(doc.get("maamar_id") or "")
         segs_by_idx = {s["seg_index"]: s for s in doc.get("segments") or []}
@@ -1523,14 +1526,17 @@ def prepare_llm_batches(
 def merge_llm_batches(
     *,
     run_dir: Path,
-    maamarim_dir: Path = MAAMARIM_DIR,
-    overrides_path: Path = DEFAULT_OVERRIDES_PATH,
-    issues_path: Path = DEFAULT_ISSUES_PATH,
+    maamarim_dir: Path | None = None,
+    overrides_path: Path | None = None,
+    issues_path: Path | None = None,
     config: HighlightConfig = DEFAULT_CONFIG,
 ) -> dict[str, Any]:
     """Validate `hlout_*.json` worker outputs and merge into `citation_highlight_overrides.json`."""
+    eff_maamarim_dir = MAAMARIM_DIR if maamarim_dir is None else maamarim_dir
+    eff_overrides_path = DEFAULT_OVERRIDES_PATH if overrides_path is None else overrides_path
+    eff_issues_path = DEFAULT_ISSUES_PATH if issues_path is None else issues_path
     excerpts_by_key: dict[str, str] = {}
-    for sp in _iter_shard_paths(maamarim_dir):
+    for sp in _iter_shard_paths(eff_maamarim_dir):
         doc = json.loads(sp.read_text(encoding="utf-8"))
         mid = str(doc.get("maamar_id") or "")
         for cit in doc.get("citations") or []:
@@ -1543,7 +1549,7 @@ def merge_llm_batches(
                 if ea_ex:
                     excerpts_by_key[_override_key(mid, cid, idx)] = ea_ex
 
-    overrides = load_overrides(overrides_path)
+    overrides = load_overrides(eff_overrides_path)
     entries = overrides.setdefault("entries", {})
     skips = SkipCounter("citation_highlighter_merge", logger=LOGGER)
     out_files = sorted(run_dir.glob("hlout_*.json"))
@@ -1595,7 +1601,7 @@ def merge_llm_batches(
                             "citation_highlighter",
                             "rejected_llm_quote",
                             f"Rejected quote substrings for {key}: {q_errs}",
-                            log_path=issues_path,
+                            log_path=eff_issues_path,
                             key=key,
                             errors=q_errs,
                         )
@@ -1617,7 +1623,7 @@ def merge_llm_batches(
                             "citation_highlighter",
                             "rejected_llm_diyuk",
                             f"Rejected diyuk substring for {key}: {d_err}",
-                            log_path=issues_path,
+                            log_path=eff_issues_path,
                             key=key,
                             error=d_err,
                         )
@@ -1626,8 +1632,8 @@ def merge_llm_batches(
             entries[key] = entry
 
     skips.log_summary()
-    skips.flush(stage="citation_highlighter", code="merge_skips", log_path=issues_path)
-    atomic_write_json(overrides_path, overrides, sort_keys=True, trailing_newline=False)
+    skips.flush(stage="citation_highlighter", code="merge_skips", log_path=eff_issues_path)
+    atomic_write_json(eff_overrides_path, overrides, sort_keys=True, trailing_newline=False)
 
     return {
         "out_files": len(out_files),

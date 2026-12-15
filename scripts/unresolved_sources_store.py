@@ -27,10 +27,10 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import hebrew_ref_data as hrd  # noqa: E402
-from smlib.blind import gate  # noqa: E402
-from smlib.hebrew_norm import STOPWORDS_HE  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+import hebrew_ref_data as hrd
+from smlib.blind import gate
+from smlib.hebrew_norm import STOPWORDS_HE
+from smlib.works_registry import get_works_registry
 
 DATA_DIR = ROOT / "data"
 DEFAULT_UNRESOLVED_PATH = DATA_DIR / "unresolved_sources.json"
@@ -469,37 +469,39 @@ def build_search_links(
     return links
 
 
-def load_confirmed_oral_uids(overrides_path: Path = DEFAULT_OVERRIDES_PATH) -> set[str]:
+def load_confirmed_oral_uids(overrides_path: Path | None = None) -> set[str]:
     """Load confirmed oral-tradition unresolved IDs from curated overrides when present."""
-    if not overrides_path.exists():
+    eff_path = DEFAULT_OVERRIDES_PATH if overrides_path is None else overrides_path
+    if not eff_path.exists():
         return set()
-    doc = json.loads(overrides_path.read_text(encoding="utf-8"))
+    doc = json.loads(eff_path.read_text(encoding="utf-8"))
     gate(
         isinstance(doc, dict),
         "unresolved_sources",
         "corrupt_overrides",
-        f"Corrupt external_source_overrides JSON at {overrides_path}",
+        f"Corrupt external_source_overrides JSON at {eff_path}",
     )
     confirmed = doc.get("confirmed_oral_by_unresolved_id") or {}
     gate(
         isinstance(confirmed, dict),
         "unresolved_sources",
         "corrupt_overrides",
-        f"Invalid confirmed_oral_by_unresolved_id in {overrides_path}",
+        f"Invalid confirmed_oral_by_unresolved_id in {eff_path}",
     )
     return {str(k).strip() for k in confirmed.keys() if str(k).strip()}
 
 
-def load_existing_unresolved_meta(path: Path = DEFAULT_UNRESOLVED_PATH) -> dict[str, dict[str, Any]]:
+def load_existing_unresolved_meta(path: Path | None = None) -> dict[str, dict[str, Any]]:
     """Load prior per-citation unresolved metadata so repeated rebuilds preserve provider/lead history."""
-    if not path.exists():
+    eff_path = DEFAULT_UNRESOLVED_PATH if path is None else path
+    if not eff_path.exists():
         return {}
-    doc = json.loads(path.read_text(encoding="utf-8"))
+    doc = json.loads(eff_path.read_text(encoding="utf-8"))
     gate(
         isinstance(doc, dict),
         "unresolved_sources",
         "corrupt_unresolved_meta",
-        f"Corrupt unresolved_sources JSON at {path}",
+        f"Corrupt unresolved_sources JSON at {eff_path}",
     )
     return {e["citation_id"]: e for e in doc.get("entries", []) if isinstance(e, dict) and e.get("citation_id")}
 
@@ -520,10 +522,10 @@ def rebuild_unresolved_sources_from_shards(
     shard_docs: dict[str, dict[str, Any]],
     toc_meta_by_mid: dict[str, dict[str, Any]] | None = None,
     extra_meta_by_cid: dict[str, dict[str, Any]] | None = None,
-    out_path: Path = DEFAULT_UNRESOLVED_PATH,
+    out_path: Path | None = None,
     *,
     confirmed_oral_uids: set[str],
-    overrides_path: Path = DEFAULT_OVERRIDES_PATH,
+    overrides_path: Path | None = None,
     write: bool = True,
 ) -> dict[str, Any]:
     """
@@ -531,9 +533,12 @@ def rebuild_unresolved_sources_from_shards(
     citations with unavailable source text (`source_text_available == False` or
     `verification.status == 'unconfirmed_marked_circle'`).
     """
-    prior_by_cid = load_existing_unresolved_meta(out_path)
+    eff_out_path = DEFAULT_UNRESOLVED_PATH if out_path is None else out_path
+    prior_by_cid = load_existing_unresolved_meta(eff_out_path)
     extra_by_cid = extra_meta_by_cid or {}
     confirmed_oral_set = set(confirmed_oral_uids)
+    if overrides_path is not None:
+        confirmed_oral_set |= load_confirmed_oral_uids(overrides_path)
     toc_meta = toc_meta_by_mid or {}
 
     if not toc_meta and (DATA_DIR / "toc.json").exists():
@@ -701,5 +706,5 @@ def rebuild_unresolved_sources_from_shards(
     if write:
         from smlib.io import atomic_write_json
 
-        atomic_write_json(out_path, payload)
+        atomic_write_json(eff_out_path, payload)
     return payload

@@ -23,7 +23,6 @@ Rules:
 from __future__ import annotations
 
 import hashlib
-import json
 import re
 import time
 import urllib.parse
@@ -33,7 +32,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from smlib.hebrew_text import clean_html
-from smlib.io import atomic_write_json, hashed_slug
+from smlib.io import atomic_write_json, fast_loads, hashed_slug
 from smlib.net import HostRateLimiter, HttpResult, http_get_json, http_post_json
 
 __all__ = [
@@ -517,7 +516,7 @@ class SefariaClient:
         if path is None or not path.exists():
             return "miss", None, None
         try:
-            obj = json.loads(path.read_text(encoding="utf-8"))
+            obj = fast_loads(path.read_bytes())
         except (OSError, ValueError):
             return "miss", None, None
         return self.unwrap_cached(obj)
@@ -624,7 +623,7 @@ class SefariaClient:
         data: dict[str, Any] | None = None
         if use_cache and cpath is not None and cpath.exists():
             try:
-                env = json.loads(cpath.read_text(encoding="utf-8"))
+                env = fast_loads(cpath.read_bytes())
                 if isinstance(env, dict) and env.get("complete") is True and isinstance(env.get("data"), dict):
                     data = env["data"]
             except (OSError, ValueError):
@@ -714,7 +713,7 @@ class SefariaClient:
         cpath = self._aux_cache_path("findrefs", digest)
         if use_cache and cpath is not None and cpath.exists():
             try:
-                env = json.loads(cpath.read_text(encoding="utf-8"))
+                env = fast_loads(cpath.read_bytes())
                 if isinstance(env, dict) and env.get("complete") is True and isinstance(env.get("data"), dict):
                     return self._parse_find_refs_body(env["data"])
             except (OSError, ValueError):

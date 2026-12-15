@@ -27,15 +27,15 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from smlib.adaptive_learning import AdaptiveLearningStore, DEFAULT_LEARNING_PATH  # noqa: E402
-from smlib.audits_store import load_audits_doc  # noqa: E402
-from smlib.citation_matcher import close_citation_spans  # noqa: E402
-from smlib.citation_scorer import check_status_lattice  # noqa: E402
-from smlib.editorial_sync import verify_segment_editorial_parity  # noqa: E402
-from smlib.hebrew_norm import expand_search_abbreviations, fold_final_letters, norm_search_text, skeleton_vav_yod  # noqa: E402
-from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite  # noqa: E402
-from smlib.logging_utils import record_pipeline_issue  # noqa: E402
-from smlib.obligation_ledger import audit_maamar_obligations, load_authority_index  # noqa: E402
+from smlib.adaptive_learning import AdaptiveLearningStore, DEFAULT_LEARNING_PATH
+from smlib.audits_store import load_audits_doc
+from smlib.citation_matcher import close_citation_spans
+from smlib.citation_scorer import check_status_lattice
+from smlib.editorial_sync import verify_segment_editorial_parity
+from smlib.hebrew_norm import expand_search_abbreviations, fold_final_letters, norm_search_text, skeleton_vav_yod
+from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite
+from smlib.logging_utils import record_pipeline_issue
+from smlib.obligation_ledger import audit_maamar_obligations, load_authority_index
 
 DEFAULT_SHARDS_DIR = ROOT / "data" / "maamarim"
 DEFAULT_CANARIES_PATH = ROOT / "local_db" / "never_forget_canaries.json"
@@ -176,18 +176,21 @@ def check_item_detected(
 def run_sibling_sweep(
     signatures: set[str],
     *,
-    shards_dir: Path = DEFAULT_SHARDS_DIR,
+    shards_dir: Path | None = None,
     registry_path: Path | None = None,
-    learning_path: Path = DEFAULT_LEARNING_PATH,
-    sqlite_path: Path = DEFAULT_SQLITE_PATH,
+    learning_path: Path | None = None,
+    sqlite_path: Path | None = None,
 ) -> dict[str, int]:
     """Read-only sweep across `shards_dir` counting sibling occurrences for each defect signature."""
+    eff_shards_dir = DEFAULT_SHARDS_DIR if shards_dir is None else shards_dir
+    eff_learning_path = DEFAULT_LEARNING_PATH if learning_path is None else learning_path
+    eff_sqlite_path = DEFAULT_SQLITE_PATH if sqlite_path is None else sqlite_path
     alias_lookup, non_src = load_authority_index(registry_path)
-    store = AdaptiveLearningStore.load(learning_path)
+    store = AdaptiveLearningStore.load(eff_learning_path)
     counts: dict[str, int] = {s: 0 for s in sorted(signatures)}
-    with open_readonly_or_empty_sqlite(sqlite_path) as con:
+    with open_readonly_or_empty_sqlite(eff_sqlite_path) as con:
         cur = con.cursor()
-        for sp in sorted(shards_dir.rglob("*.json")):
+        for sp in sorted(eff_shards_dir.rglob("*.json")):
             doc = json.loads(sp.read_text(encoding="utf-8"))
             cits_by_seg: dict[int, list[dict[str, Any]]] = {}
             for c in doc.get("citations") or []:
@@ -238,28 +241,31 @@ def run_sibling_sweep(
 
 def verify_never_forget_canaries(
     *,
-    canaries_path: Path = DEFAULT_CANARIES_PATH,
+    canaries_path: Path | None = None,
     registry_path: Path | None = None,
-    learning_path: Path = DEFAULT_LEARNING_PATH,
-    sqlite_path: Path = DEFAULT_SQLITE_PATH,
+    learning_path: Path | None = None,
+    sqlite_path: Path | None = None,
 ) -> dict[str, Any]:
     """Verify every seeded never-forget recall canary triggers its assigned detector."""
-    if not canaries_path.exists():
+    eff_canaries_path = DEFAULT_CANARIES_PATH if canaries_path is None else canaries_path
+    eff_learning_path = DEFAULT_LEARNING_PATH if learning_path is None else learning_path
+    eff_sqlite_path = DEFAULT_SQLITE_PATH if sqlite_path is None else sqlite_path
+    if not eff_canaries_path.exists():
         return {"total": 0, "passed": 0, "failed": []}
-    data = json.loads(canaries_path.read_text(encoding="utf-8"))
+    data = json.loads(eff_canaries_path.read_text(encoding="utf-8"))
     canaries = list(data.get("canaries") or [])
     alias_lookup, non_src = load_authority_index(registry_path)
-    store = AdaptiveLearningStore.load(learning_path)
+    store = AdaptiveLearningStore.load(eff_learning_path)
     failed: list[dict[str, Any]] = []
     passed = 0
-    with open_readonly_or_empty_sqlite(sqlite_path) as con:
+    with open_readonly_or_empty_sqlite(eff_sqlite_path) as con:
         cur = con.cursor()
         for can in canaries:
             fixture_doc = can.get("fixture_doc")
             if not isinstance(fixture_doc, dict):
                 failed.append({"canary_id": can.get("canary_id"), "reason": "missing_fixture_doc"})
                 continue
-            ok, det = check_item_detected(
+            ok, _det = check_item_detected(
                 can,
                 fixture_doc,
                 store=store,
@@ -280,17 +286,20 @@ def verify_never_forget_canaries(
 def ingest_report(
     report_path: Path,
     *,
-    shards_dir: Path = DEFAULT_SHARDS_DIR,
-    learning_path: Path | None = DEFAULT_LEARNING_PATH,
+    shards_dir: Path | None = None,
+    learning_path: Path | None = None,
     canaries_path: Path | None = None,
     registry_path: Path | None = None,
-    sqlite_path: Path = DEFAULT_SQLITE_PATH,
+    sqlite_path: Path | None = None,
 ) -> dict[str, Any]:
     """Ingest a user report, audit detector coverage, update `detector_recall`, and sweep siblings."""
+    eff_shards_dir = DEFAULT_SHARDS_DIR if shards_dir is None else shards_dir
+    eff_learning_path = DEFAULT_LEARNING_PATH if learning_path is None else learning_path
+    eff_sqlite_path = DEFAULT_SQLITE_PATH if sqlite_path is None else sqlite_path
     items = parse_user_report(report_path)
     alias_lookup, non_src = load_authority_index(registry_path)
-    store = AdaptiveLearningStore.load(learning_path)
-    audits_dir = shards_dir.parent / "audits"
+    store = AdaptiveLearningStore.load(eff_learning_path)
+    audits_dir = eff_shards_dir.parent / "audits"
     audits_by_id = (
         {a["audit_id"]: a for a in load_audits_doc(audits_dir, root=ROOT).get("audits", []) if a.get("audit_id")}
         if audits_dir.exists()
@@ -301,7 +310,7 @@ def ingest_report(
     results: list[dict[str, Any]] = []
     signatures: set[str] = set()
 
-    with open_readonly_or_empty_sqlite(sqlite_path) as con:
+    with open_readonly_or_empty_sqlite(eff_sqlite_path) as con:
         cur = con.cursor()
         for item in items:
             mid = str(item.get("maamar_id") or "")
@@ -309,7 +318,7 @@ def ingest_report(
             signatures.add(sig)
             doc = shard_cache.get(mid)
             if doc is None:
-                cand_paths = list(shards_dir.rglob(f"{mid}.json"))
+                cand_paths = list(eff_shards_dir.rglob(f"{mid}.json"))
                 if cand_paths:
                     doc = json.loads(cand_paths[0].read_text(encoding="utf-8"))
                     shard_cache[mid] = doc

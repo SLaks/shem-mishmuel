@@ -23,10 +23,10 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import rashei_tevos_resolver as rtr  # noqa: E402
-from smlib.blind import gate  # noqa: E402
-from smlib.hebrew_text import clean_html  # noqa: E402
-from smlib.io import atomic_write_json, safe_slug  # noqa: E402
+import rashei_tevos_resolver as rtr
+from smlib.blind import gate
+from smlib.hebrew_text import clean_html
+from smlib.io import atomic_write_json, safe_slug
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -536,8 +536,9 @@ def run_apply() -> int:
     return 0
 
 
-def run_eval_bertevot(*, ranker: Any = None, shards_dir: Path = SHARDS_DIR) -> int:
+def run_eval_bertevot(*, ranker: Any = None, shards_dir: Path | None = None) -> int:
     """Benchmark `Sefaria/BeRTevot` top-1 accuracy against persisted contextual overrides."""
+    eff_shards_dir = SHARDS_DIR if shards_dir is None else shards_dir
     overrides = _load_existing_contextual_overrides()
     if not overrides:
         print("No contextual overrides found to benchmark against.")
@@ -547,7 +548,7 @@ def run_eval_bertevot(*, ranker: Any = None, shards_dir: Path = SHARDS_DIR) -> i
 
         ranker = sefaria_nlp.BeRTevotRanker()
 
-    docs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(shards_dir.rglob("*.json"))]
+    docs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(eff_shards_dir.rglob("*.json"))]
     inv = _scan_units_into_inventory(docs)
     raw_by_seg: dict[tuple[str, int], str] = {}
     for doc in docs:

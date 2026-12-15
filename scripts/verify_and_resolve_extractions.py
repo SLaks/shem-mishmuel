@@ -29,24 +29,25 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_chain_builder as ccb  # noqa: E402
-import citation_zone_matcher as czm  # noqa: E402
-import external_source_resolver as esr  # noqa: E402
-import fetch_tanach_and_refs as ftr  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
-import unresolved_sources_store as uss  # noqa: E402,F401  (kept: historical public import surface)
-from smlib import io as smio  # noqa: E402
-from smlib import work_matcher as wm  # noqa: E402
-from smlib.batching import pack_batches  # noqa: E402
-from smlib.adaptive_learning import (  # noqa: E402
+import citation_chain_builder as ccb
+import citation_zone_matcher as czm
+import external_source_resolver as esr
+import fetch_tanach_and_refs as ftr
+import hebrew_ref_resolver as hrr
+import rashei_tevos_resolver as rtr
+import unresolved_sources_store as uss  # noqa: F401  (kept: historical public import surface)
+from smlib import io as smio
+from smlib import work_matcher as wm
+from smlib.batching import pack_batches
+from smlib.adaptive_learning import (
     AdaptiveLearningStore,
     make_core_pair_key,
     resolve_learning_path,
 )
-from smlib.chronology import classify_witness_chronology, is_primary_classical_witness  # noqa: E402
-from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+from smlib.chronology import classify_witness_chronology, is_primary_classical_witness
+from smlib.hebrew_norm import strip_proclitics as hn_strip_proclitics
+from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue
+from smlib.works_registry import get_works_registry
 
 log = get_logger("verify_and_resolve_extractions")
 STAGE = "verify_and_resolve_extractions"
@@ -713,15 +714,17 @@ def run_resolve_refs(
                 for bw in czm.norm_cons(czm.expand_aramaic_abbrs(best_txt)).split():
                     if bw:
                         best_stems.add(czm.skeleton_vav_yod(bw))
-                        if len(bw) >= 4 and bw[0] in "מבלכהושד":
-                            best_stems.add(czm.skeleton_vav_yod(bw[1:]))
+                        bw_np = hn_strip_proclitics(bw, max_strip=1, min_stem_len=3)
+                        if bw_np != bw:
+                            best_stems.add(czm.skeleton_vav_yod(bw_np))
                 rare_hits: list[str] = []
                 for cw in cand_words:
                     sk = czm.skeleton_vav_yod(cw)
-                    sk_np = czm.skeleton_vav_yod(cw[1:]) if len(cw) >= 4 and cw[0] in "מבלכהושד" else ""
+                    cw_np = hn_strip_proclitics(cw, max_strip=1, min_stem_len=3)
+                    sk_np = czm.skeleton_vav_yod(cw_np) if cw_np != cw else ""
                     if sk in best_stems or (sk_np and sk_np in best_stems):
                         continue
-                    probe_w = cw[1:] if (len(cw) >= 4 and cw[0] in "מבלכהושד") else cw
+                    probe_w = cw_np
                     try:
                         cnt_rows = conn.execute(
                             "SELECT 1 FROM segments_fts WHERE he_consonants MATCH ? LIMIT 80",

@@ -42,19 +42,19 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from smlib.blind import gate  # noqa: E402
-from smlib.citation_matcher import calibrated_dense_min_score  # noqa: E402
-from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, strip_diacritics, trim_word_boundary  # noqa: E402
-from smlib.io import (  # noqa: E402
+from smlib.blind import gate
+from smlib.citation_matcher import calibrated_dense_min_score
+from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, strip_diacritics, trim_word_boundary
+from smlib.io import (
     bump_sqlite_corpus_epoch,
     ensure_sefaria_indexes,
     get_sqlite_corpus_epoch,
     open_sqlite,
 )
-from smlib.logging_utils import get_logger  # noqa: E402
-from smlib.schemas import RerankSliceKey  # noqa: E402
-from smlib.work_matcher import canonical_work_key  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+from smlib.logging_utils import get_logger
+from smlib.schemas import RerankSliceKey
+from smlib.work_matcher import canonical_work_key
+from smlib.works_registry import get_works_registry
 
 log = get_logger("semantic_embeddings")
 
@@ -2542,11 +2542,10 @@ def search_citation_fast_dense(
             return []
         sel_idxs = np.unique(np.concatenate(idx_chunks))
         sims = (mat_f16[sel_idxs].astype(np.float32) @ qmat.T).max(axis=1)
-        for pos, sc_raw in enumerate(sims):
-            sc = float(sc_raw)
-            if sc < min_score:
-                continue
-            stbl, rkey, cidx = keys[int(sel_idxs[pos])]
+        for pos in np.flatnonzero(sims >= min_score):
+            pos_i = int(pos)
+            sc = float(sims[pos_i])
+            stbl, rkey, cidx = keys[int(sel_idxs[pos_i])]
             if stbl == "external_segments" and rkey in dup_ext_refs:
                 continue
             pk = (stbl, rkey)
@@ -2558,11 +2557,10 @@ def search_citation_fast_dense(
         for start in range(0, n_rows, block):
             end = min(n_rows, start + block)
             sims = (mat_f16[start:end].astype(np.float32) @ qmat.T).max(axis=1)
-            for off, sc_raw in enumerate(sims):
-                sc = float(sc_raw)
-                if sc < min_score:
-                    continue
-                stbl, rkey, cidx = keys[start + off]
+            for off in np.flatnonzero(sims >= min_score):
+                off_i = int(off)
+                sc = float(sims[off_i])
+                stbl, rkey, cidx = keys[start + off_i]
                 if stbl == "external_segments" and rkey in dup_ext_refs:
                     continue
                 pk = (stbl, rkey)

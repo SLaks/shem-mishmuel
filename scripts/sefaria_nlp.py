@@ -32,11 +32,11 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from smlib.blind import gate  # noqa: E402
-from smlib.hebrew_norm import is_valid_proclitic_prefix, norm_quotes  # noqa: E402
-from smlib.hebrew_text import HEBREW_LETTER_RE, clean_html, strip_diacritics  # noqa: E402
-from smlib.logging_utils import get_logger  # noqa: E402
-from smlib.obligation_ledger import strip_trailing_locator  # noqa: E402
+from smlib.blind import gate
+from smlib.hebrew_norm import is_valid_proclitic_prefix, norm_quotes
+from smlib.hebrew_text import HEBREW_LETTER_RE, clean_html, strip_diacritics
+from smlib.logging_utils import get_logger
+from smlib.obligation_ledger import strip_trailing_locator
 
 log = get_logger("sefaria_nlp")
 

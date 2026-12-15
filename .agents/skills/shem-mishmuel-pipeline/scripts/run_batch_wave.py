@@ -25,7 +25,7 @@ _THIS_DIR = (
 if str(_THIS_DIR) not in sys.path:
     sys.path.insert(0, str(_THIS_DIR))
 
-from wave_runner_core import (  # noqa: E402
+from wave_runner_core import (
     RESULT_SCHEMA,
     build_wave_summary,
     chunk_list,

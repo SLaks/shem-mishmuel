@@ -3,13 +3,19 @@
 from __future__ import annotations
 
 import json
-import os
 import re
 from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+import sys
 from typing import Any
+
+_SCRIPTS_DIR = Path(__file__).resolve().parents[4] / "scripts"
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+
+from smlib.io import atomic_write_json
 
 RESULT_SCHEMA: dict[str, Any] = {
     "type": "object",
@@ -235,7 +241,6 @@ def write_wave_pause_report(
     """Atomically write `red_flag_pause.json` inside `run_dir` when a wave pauses."""
     run_dir.mkdir(parents=True, exist_ok=True)
     report_path = run_dir / "red_flag_pause.json"
-    tmp_path = run_dir / f".red_flag_pause.{os.getpid()}.tmp"
     payload = {
         "stage": stage,
         "triggered": True,
@@ -251,8 +256,7 @@ def write_wave_pause_report(
             "4. RERUN: Re-run the stage after fixing the root cause.",
         ],
     }
-    tmp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    os.replace(tmp_path, report_path)
+    atomic_write_json(report_path, payload, indent=2)
     return report_path
 
 

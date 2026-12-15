@@ -116,7 +116,7 @@ _VOL_CHUMASH_TO_RABBAH: dict[str, tuple[str, str, str, int]] = {
 
 
 def _hrd() -> Any:
-    import hebrew_ref_data as hrd  # type: ignore[import-not-found]
+    from . import hebrew_ref_data as hrd
 
     return hrd
 

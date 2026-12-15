@@ -38,13 +38,13 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
-from smlib.batching import pack_batches  # noqa: E402
-from smlib.blind import gate, load_verdicts_deterministic  # noqa: E402
-from smlib.catalog import CANONICAL_YEAR_HE, YEAR_MAP, era_for_year, section_title_he  # noqa: E402
-from smlib.hebrew_norm import norm_quotes as _sm_norm_quotes  # noqa: E402
-from smlib.hebrew_text import clean_html  # noqa: E402
-from smlib.io import atomic_write_json, safe_slug  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
+from smlib.batching import pack_batches
+from smlib.blind import gate, load_verdicts_deterministic
+from smlib.catalog import CANONICAL_YEAR_HE, YEAR_MAP, era_for_year, section_title_he
+from smlib.hebrew_norm import norm_quotes as _sm_norm_quotes
+from smlib.hebrew_text import clean_html, trim_word_boundary
+from smlib.io import atomic_write_json, safe_slug
+import rashei_tevos_resolver as rtr
 
 _YEAR_MAP_SORTED: list[tuple[str, int]] = sorted(YEAR_MAP.items(), key=lambda kv: len(kv[0]), reverse=True)
 
@@ -936,7 +936,7 @@ def cmd_apply_existing(run_dir: Path) -> int:
                 ),
                 new_segments[0],
             )
-            dh_he = " ".join(first_body["source_raw"].split()[:10])[:68]
+            dh_he = trim_word_boundary(" ".join(first_body["source_raw"].split()[:10]), 68)
 
             # Build staged migrated shard
             new_doc: dict[str, Any] = {
@@ -1006,7 +1006,12 @@ def cmd_apply_existing(run_dir: Path) -> int:
 
             if author_mode == "full":
                 cits_hint = [
-                    [c["seg_index"], c["display_ref_he"], c["sefaria_ref"], c["source_anchor"]["exact_text"][:60]]
+                    [
+                        c["seg_index"],
+                        c["display_ref_he"],
+                        c["sefaria_ref"],
+                        trim_word_boundary(c["source_anchor"]["exact_text"], 60),
+                    ]
                     for c in new_citations[:8]
                     if not c["sefaria_ref"].startswith("External:")
                 ]

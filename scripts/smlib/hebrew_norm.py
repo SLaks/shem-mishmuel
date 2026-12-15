@@ -45,6 +45,7 @@ __all__ = [
     "stem_hebrew_word",
     "tokenize_hebrew",
     "parse_hebrew_gematria",
+    "parse_canonical_hebrew_gematria",
     "int_to_hebrew_gematria",
     "center_excerpt",
 ]
@@ -818,9 +819,7 @@ def stem_hebrew_word(
             st = st[: -len(suf)]
             break
     # Handle feminine/construct `-ה` (`סעודה`->`סעוד`) or `-ת` (`סעודת`->`סעוד`, `עבודת`->`עבוד`)
-    if len(st) >= 4 and st.endswith("ה"):
-        st = st[:-1]
-    elif len(st) >= 5 and st.endswith("ת"):
+    if (len(st) >= 4 and st.endswith("ה")) or (len(st) >= 5 and st.endswith("ת")):
         st = st[:-1]
     if skeleton and len(st) >= 3:
         st = _INTERNAL_VAV_YOD_RE.sub("", st)
@@ -875,6 +874,33 @@ def parse_hebrew_gematria(tok: str | None, *, max_val: int = 1500) -> int | None
         return None
     val = sum(_GEM_VALUES.get(ch, 0) for ch in s)
     return val if 0 < val <= max_val else None
+
+
+def parse_canonical_hebrew_gematria(tok: str | None, *, max_val: int = 1500) -> int | None:
+    """Parse canonical hundreds->tens->units Hebrew numeral (`טו`/`טז`, `רס״ה`), rejecting non-numeral letter orders."""
+    s = re.sub(r"[^\u05D0-\u05EA]", "", (tok or "").strip())
+    if not s or len(s) > 4:
+        return None
+    if s in ("טו", "טז"):
+        val = 15 if s == "טו" else 16
+        return val if val <= max_val else None
+    pos = 0
+    total = 0
+    if pos < len(s) and 100 <= _GEM_VALUES.get(s[pos], 0) <= 400:
+        total += _GEM_VALUES[s[pos]]
+        pos += 1
+    if pos < len(s) and s[pos:] in ("טו", "טז"):
+        total += 15 if s[pos:] == "טו" else 16
+        return total if total <= max_val else None
+    if pos < len(s) and 10 <= _GEM_VALUES.get(s[pos], 0) <= 90:
+        total += _GEM_VALUES[s[pos]]
+        pos += 1
+    if pos < len(s) and 1 <= _GEM_VALUES.get(s[pos], 0) <= 9:
+        total += _GEM_VALUES[s[pos]]
+        pos += 1
+    if pos != len(s) or total == 0 or total > max_val:
+        return None
+    return total
 
 
 def int_to_hebrew_gematria(n: int, *, punctuate: bool = True) -> str:

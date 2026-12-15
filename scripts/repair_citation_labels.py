@@ -33,13 +33,13 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import hebrew_ref_resolver as hrr  # noqa: E402
-from smlib.audits_store import LEGACY_MONOLITHIC_FILENAME, build_sharded_audit_writes, load_audits_doc  # noqa: E402
-from smlib.blind import gate  # noqa: E402
-from smlib.catalog import SECTION_META_BY_ID  # noqa: E402
-from smlib.corpus_commit import commit_corpus_files, rebuild_sources_index  # noqa: E402
-from smlib.hebrew_text import norm_search_consonants  # noqa: E402
-from smlib.io import bump_sqlite_corpus_epoch, open_sqlite  # noqa: E402
+import hebrew_ref_resolver as hrr
+from smlib.audits_store import LEGACY_MONOLITHIC_FILENAME, build_sharded_audit_writes, load_audits_doc
+from smlib.blind import gate
+from smlib.catalog import SECTION_META_BY_ID
+from smlib.corpus_commit import commit_corpus_files, rebuild_sources_index
+from smlib.hebrew_text import norm_search_consonants
+from smlib.io import bump_sqlite_corpus_epoch, open_sqlite
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
