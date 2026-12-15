@@ -37,7 +37,8 @@ DEFAULT_WEB_LEXICON_PATH = ROOT / "web" / "matching-lexicon.json"
 
 _PUNCT_NORM_RE = re.compile(r"[\"'״׳()\[\],.:;\-/\\#]+")
 _BOUNDARY_CHARS = frozenset((" ", ",", ":", ".", "-", "(", ")", ";", "/"))
-_SHORT_CHRONOLOGY_ONLY_PREFIXES = frozenset(("Sha'ar ", "Shaar "))
+SHORT_CHRONOLOGY_ONLY_PREFIXES = frozenset(("Sha'ar ", "Shaar "))
+_SHORT_CHRONOLOGY_ONLY_PREFIXES = SHORT_CHRONOLOGY_ONLY_PREFIXES
 
 
 def _norm_title_key(text: str) -> str:

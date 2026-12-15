@@ -59,12 +59,17 @@ from smlib.editorial_sync import sync_shard_editorial
 from smlib.hebrew_norm import (
     deduplicate_proclitic_aliases,
     strip_proclitic_prefix,
+    strip_proclitics,
 )
 from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite, open_sqlite
 from smlib.logging_utils import get_logger
 from smlib.obligation_ledger import fold_construct_he, strip_trailing_locator
 from smlib.schemas import BlindCitationVerdict, resolve_citation_mode_and_status
-from smlib.works_registry import get_works_registry
+from smlib.works_registry import (
+    SHORT_CHRONOLOGY_ONLY_PREFIXES,
+    get_works_registry,
+    is_boundary_prefix_match,
+)
 
 log = get_logger("authority_cue_scanner")
 
@@ -113,10 +118,16 @@ def _build_seed_authorities() -> list[dict[str, Any]]:
     return out
 
 
+def _norm_cue(tok: str) -> str:
+    return (tok or "").replace("״", '"').replace("׳", "'").strip(".,;:?!()[] \t\n")
+
+
 _SEED_AUTHORITIES: list[dict[str, Any]] = _build_seed_authorities()
 
 _CANONICAL_KNOWN_ROOTS: frozenset[str] = frozenset(
-    al for item in _SEED_AUTHORITIES for al in item.get("aliases_he", [])
+    al
+    for item in _SEED_AUTHORITIES
+    for al in deduplicate_proclitic_aliases([_norm_cue(a) for a in item.get("aliases_he", []) if _norm_cue(a)])
 )
 
 
@@ -161,10 +172,6 @@ _SYNTACTIC_DISCOVERY_RE = re.compile(
 )
 
 
-def _norm_cue(tok: str) -> str:
-    return (tok or "").replace("״", '"').replace("׳", "'").strip(".,;:?!()[] \t\n")
-
-
 def _strip_proclitic(w: str) -> str:
     return w[1:] if len(w) >= 4 and w[0] in _PROCLITICS else w
 
@@ -179,8 +186,22 @@ def _load_shard_docs() -> dict[str, tuple[Path, dict[str, Any]]]:
 
 def _book_prefix_from_ref(sref: str) -> str:
     s = (sref or "").strip()
-    if not s or get_works_registry().is_external_ref(s):
+    reg_wr = get_works_registry()
+    if not s or reg_wr.is_external_ref(s):
         return ""
+    w_match = reg_wr.lookup_sefaria(s)
+    if w_match is not None:
+        s_low = s.lower()
+        matched_prefs = [
+            p
+            for p in w_match.sefaria_prefixes
+            if p
+            and p not in SHORT_CHRONOLOGY_ONLY_PREFIXES
+            and not re.search(r"\d", p)
+            and is_boundary_prefix_match(s_low, p.lower())
+        ]
+        if matched_prefs:
+            return f"{max(matched_prefs, key=len)}%"
     # e.g. "Rashi on Genesis 37:14:1" -> "Rashi on %"; "Bereshit Rabbah 44:21" -> "Bereshit Rabbah%"
     if " on " in s:
         return s.split(" on ", 1)[0].strip() + " on %"
@@ -301,18 +322,20 @@ def bootstrap_registry() -> dict[str, Any]:
                             prefix_to_id[pref] = aid
 
     # Build content-word lexicon per authority to prevent promoting unrelated discourse acronyms
+    generic_title_words = frozenset({"קדוש", "ספר", "חלק", "דברי", "פירוש", "חדושי", "חידושי", "תורה", "רבי", "רב"})
     auth_title_words: dict[str, set[str]] = {}
     for aid, ent in auth_by_id.items():
         words: set[str] = set()
         for al in ent["aliases_he"]:
             for w in al.replace('"', "").replace("'", "").split():
-                if len(w) >= 3:
+                if len(w) >= 3 and strip_proclitic_prefix(w, generic_title_words) is None:
                     words.add(w)
-                    if w[0] in _PROCLITICS and len(w) >= 4:
-                        words.add(w[1:])
+                    stripped_w = strip_proclitics(w, max_strip=1, min_stem_len=3)
+                    if stripped_w != w:
+                        words.add(stripped_w)
             exp = _expand_rt_for_alias_check(al)
             for w in exp.split():
-                if len(w) >= 3:
+                if len(w) >= 3 and strip_proclitic_prefix(w, generic_title_words) is None:
                     words.add(w)
         auth_title_words[aid] = words
 
@@ -379,6 +402,8 @@ def bootstrap_registry() -> dict[str, Any]:
                         auth_by_id[target_aid]["sefaria_book_prefixes"].append(pref)
                 elif pref in prefix_to_id:
                     target_aid = prefix_to_id[pref]
+                    if strip_proclitic_prefix(tk, _BLACKLIST_DISCOURSE_RT) is not None:
+                        continue
                     # Only promote genuinely distinct acronyms matching target authority words (never proclitic copies)
                     rt_exp = _expand_rt_for_alias_check(tk)
                     rt_words = {w for w in rt_exp.split() if len(w) >= 3} if rt_exp else set()
@@ -392,14 +417,13 @@ def bootstrap_registry() -> dict[str, Any]:
             sr = seg.get("source_raw", "")
             for m in _SYNTACTIC_DISCOVERY_RE.finditer(sr):
                 cand = _norm_cue(m.group(1).split()[0])
-                bare_c = cand.lstrip("ובלהכמדש")
                 if (
                     len(cand) >= 4
                     and '"' in cand
                     and strip_proclitic_prefix(cand, alias_to_id.keys() | non_source_set) is None
+                    and strip_proclitic_prefix(cand, _BLACKLIST_DISCOURSE_RT) is None
                 ):
-                    if bare_c not in _BLACKLIST_DISCOURSE_RT and cand not in _BLACKLIST_DISCOURSE_RT:
-                        discovered_candidates[cand] += 1
+                    discovered_candidates[cand] += 1
 
     known_root_pool = set(_CANONICAL_KNOWN_ROOTS)
     for ent in auth_by_id.values():

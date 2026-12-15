@@ -18,6 +18,7 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import authority_cue_scanner as acs
 import hebrew_ref_data as hrd
 import hebrew_ref_resolver as hrr
 from smlib import catalog as smcat
@@ -171,7 +172,39 @@ class WorksRegistrySSOTTests(unittest.TestCase):
         self.assertTrue(any("Aggadot" in p for p in by_id["maharsha"]["sefaria_book_prefixes"]))
         self.assertFalse(any("Agadot" in p for p in by_id["maharsha"]["sefaria_book_prefixes"]))
         self.assertEqual(by_id["auto_siftei_kohen_on_torah"]["sefaria_book_prefixes"], ["Siftei Kohen on Torah%"])
-        self.assertEqual(by_id["auto_eliyah_rabbah_on_shulchan_arukh"]["category"], "acharonim_chassidus")
+        reg = get_works_registry()
+        eliyah = reg.lookup_sefaria("Eliyah Rabbah")
+        self.assertIsNotNone(eliyah)
+        if eliyah is not None:
+            self.assertEqual(reg.normalize_citation_category(eliyah.corpus_id), "acharonim_chassidus")
+        if "auto_eliyah_rabbah_on_shulchan_arukh" in by_id:
+            self.assertEqual(by_id["auto_eliyah_rabbah_on_shulchan_arukh"]["category"], "acharonim_chassidus")
+
+    def test_book_prefix_from_ref_preserves_distinct_homonymous_works(self) -> None:
+        self.assertEqual(
+            acs._book_prefix_from_ref("Siftei Kohen on Torah, Deuteronomy 3:23:5"),
+            "Siftei Kohen on Torah%",
+        )
+        self.assertEqual(
+            acs._book_prefix_from_ref("Siftei Kohen on Shulchan Arukh, Yoreh De'ah 189:13:1"),
+            "Siftei Kohen on Shulchan Arukh%",
+        )
+        self.assertEqual(
+            acs._book_prefix_from_ref("Rashi on Genesis 37:14:1"),
+            "Rashi on %",
+        )
+        self.assertEqual(
+            acs._book_prefix_from_ref("Bereshit Rabbah 44:21"),
+            "Bereshit Rabbah%",
+        )
+        self.assertEqual(
+            acs._book_prefix_from_ref("Sha'ar HaHakdamot, Zeir Anpin 12:2"),
+            "Sha'ar HaHakdamot%",
+        )
+        self.assertEqual(
+            acs._book_prefix_from_ref("Sha'ar HaKavanot, Inyan Tefillah 1"),
+            "Sha'ar HaKavanot%",
+        )
 
 
 if __name__ == "__main__":

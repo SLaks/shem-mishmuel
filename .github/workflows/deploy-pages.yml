@@ -26,9 +26,15 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.11"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+      - run: uv sync --locked
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: python3 scripts/validate_data.py
+      - run: uv run python scripts/validate_data.py
       - run: npm test
       - run: npm run build
       - uses: actions/configure-pages@v5

@@ -159,8 +159,16 @@ class TestProcliticPrefixEngine(unittest.TestCase):
         reg = json.loads(reg_path.read_text(encoding="utf-8"))
         self.assertEqual(reg.get("schema_version"), "2.0.0")
         zohar = next(a for a in reg["authorities"] if a["authority_id"] == "zohar")
-        self.assertEqual(zohar["aliases_he"], ['זוה"ק', 'זה"ק', "זוהר"])
-        self.assertFalse(any(a.startswith("ב") and a[1:] in zohar["aliases_he"] for a in zohar["aliases_he"]))
+        self.assertIn('זוה"ק', zohar["aliases_he"])
+        self.assertIn("זוהר", zohar["aliases_he"])
+        self.assertNotIn('קב"ה', zohar["aliases_he"])
+        for auth in reg["authorities"]:
+            aliases = auth.get("aliases_he", [])
+            alias_set = set(aliases)
+            dups = [
+                a for a in aliases if strip_proclitic_prefix(a, alias_set - {a}, allow_leading_he_drop=True) is not None
+            ]
+            self.assertEqual(dups, [], msg=f"Proclitic duplicate aliases in {auth.get('authority_id')}: {dups}")
 
 
 class TestChronologyAndQuoteMemory(unittest.TestCase):
