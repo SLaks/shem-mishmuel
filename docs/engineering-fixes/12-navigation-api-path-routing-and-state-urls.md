@@ -2,7 +2,7 @@
 
 ## Summary
 
-Replaces fragment-only (`#maamar_id`) URLs with a full path-and-query client-side router ([router.js](../../web/router.js)) built on the native browser **Navigation API** (`window.navigation`) and **`URLPattern`** (with a History API + RegExp fallback for older browsers). Every view, discourse, paragraph (`seg_index`), sub-paragraph (`sub_index`), open footnote or blind-audit drawer, provenance modal, highlighted *kushya*, study mode (`elucidated` / `pure` / `kinyan`), revealed *Kinyan* cards/segments, Table of Contents axis, search filter, Topics subtab, Sources corpus filter, and focused Thematic Pathway is encoded directly in the URL so refreshing the browser or navigating Back/Forward restores the full application state. Deep links work seamlessly across local Vite serving ([vite.config.js](../../vite.config.js), originally `scripts/serve.py`) and GitHub Pages ([deploy-pages.yml](../../.github/workflows/deploy-pages.yml)) via root-absolute asset URLs and an identical `404.html` SPA entrypoint.
+Replaces fragment-only (`#maamar_id`) URLs with a full path-and-query client-side router ([router.js](../../web/router.js)) built on the native browser **Navigation API** (`window.navigation`) and **`URLPattern`** (with a History API + RegExp fallback for older browsers). Every view, discourse, paragraph (`seg_index`), sub-paragraph (`sub_index`), open footnote or blind-audit drawer, provenance modal, highlighted *kushya*, study mode (`elucidated` / `pure` / `kinyan`), revealed *Kinyan* cards/segments, Table of Contents axis, search filter, Topics subtab, Sources corpus filter, and focused Thematic Pathway is encoded directly in the URL so refreshing the browser or navigating Back/Forward restores the full application state. Deep links work seamlessly across local Vite serving ([vite.config.js](../../vite.config.js), originally `scripts/serve.py`) and GitHub Pages ([ci.yml](../../.github/workflows/ci.yml)) via root-absolute asset URLs and an identical `404.html` SPA entrypoint.
 
 ---
 
@@ -30,11 +30,11 @@ Replaces fragment-only (`#maamar_id`) URLs with a full path-and-query client-sid
   - Rapid superseded navigations attach `.catch(() => {})` on `.committed` and `.finished` promises and check `AbortSignal.aborted` after async shard or `audits.json` fetches (`await state.auditsReady` before restoring `?footnote=` or `?audit=` drawers on cold refresh).
 - **Debounced Paragraph Scroll-Spy**: Scrolling through a discourse updates `/maamar/:maamarId/:seg/:sub` via `{ replace: true, info: { source: "scroll-sync" } }` after a `180ms` debounce, suppressed for `900ms` during programmatic jumps so smooth-scrolling animations never overwrite the target segment.
 
-### 3. Root-Absolute Assets & Static SPA Fallback ([index.html](../../index.html), [site.webmanifest](../../public/site.webmanifest), [vite.config.js](../../vite.config.js), [deploy-pages.yml](../../.github/workflows/deploy-pages.yml))
+### 3. Root-Absolute Assets & Static SPA Fallback ([index.html](../../index.html), [site.webmanifest](../../public/site.webmanifest), [vite.config.js](../../vite.config.js), [ci.yml](../../.github/workflows/ci.yml))
 
 - Updated stylesheet, script, icon, and manifest references in [index.html](../../index.html) and [site.webmanifest](../../public/site.webmanifest) from relative `./` to root-absolute `/...`, and resolved `dataUrl(...)` against `new URL("./", import.meta.url)` so nested URLs such as `/maamar/vayeshev-5671-01/4/2` never resolve assets relative to `/maamar/...`.
 - Updated `SeferRequestHandler.translate_path()` in `scripts/serve.py` (later removed in favor of Vite's native `appType: "spa"` fallback; see [Note 20](./20-reading-experience-ergonomics-study-tools-and-bottom-sheets.md)) with path-containment validation and extension-based static asset detection (`STATIC_ASSET_EXTS`) so any non-asset deep link falls back to `index.html` while missing `.js`/`.css`/`.json`/icon files still return HTTP `404`.
-- Updated [deploy-pages.yml](../../.github/workflows/deploy-pages.yml) to mirror `dist/index.html` as `dist/404.html` (via `vite.config.js`) and deploy `dist/` to GitHub Pages.
+- Updated `deploy-pages.yml` (now [ci.yml](../../.github/workflows/ci.yml)) to mirror `dist/index.html` as `dist/404.html` (via `vite.config.js`) and deploy `dist/` to GitHub Pages.
 
 ### 4. Semantic Hyperlink Conversion ([index.html](../../index.html), `app.js`, [styles.css](../../web/styles.css))
 

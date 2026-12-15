@@ -52,7 +52,7 @@ All pipeline and maintenance scripts under `scripts/` and `.agents/skills/shem-m
    - Validate test shard/graph fixtures against real schemas in `schema/*.schema.json` using `validate_data.validate_against_schema` and preserve permanent AST/schema guards in `tests/python/test_watchdog_and_codebase_guards.py` and `hypothesis` invariants in `tests/python/test_property_invariants.py`.
    - Keep inline script `--self-test` entrypoints `-O`-safe and runnable via `tests/python/test_selftests_bridge.py`.
    - **Post-Change Fresh-Subagent Review**: After all non-trivial Python edits, launch a fresh read-only `research` subagent following [shem-mishmuel-python-review](../shem-mishmuel-python-review/SKILL.md) paired with a `180s` conditional `schedule(DurationSeconds=180, TimerCondition=<id>, Prompt=...)` watchdog (killing and respawning immediately if stuck in `waiting_for_dependents`) to check diffs before committing.
-   - Before every Python/docs commit, run the full Astral + test verification suite inside `uv` with `NotificationTimeoutSeconds` set (`60–120s` lint/typecheck/docs, `300s` pytest/unittest) and confirm zero errors or failures (formatting included, matching `.github/workflows/python-tests.yml`):
+   - Before every Python/docs commit, run the full Astral + test verification suite inside `uv` with `NotificationTimeoutSeconds` set (`60–120s` lint/typecheck/docs, `300s` pytest/unittest) and confirm zero errors or failures (formatting included, matching `.github/workflows/ci.yml`):
      ```powershell
      uv sync --locked
      uv run ruff format --check

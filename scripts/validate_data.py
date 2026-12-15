@@ -349,7 +349,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--report", action="store_true", help="Run non-fatal corpus health telemetry report after validation"
     )
-    # Retained strictly for legacy data/ backlog compatibility in CI (deploy-pages.yml);
+    # Retained strictly for legacy data/ backlog compatibility in CI (ci.yml);
     # per-run strictness is enforced unconditionally in verify_stage_outputs.py --stage post-merge.
     ap.add_argument(
         "--strict-editorial",

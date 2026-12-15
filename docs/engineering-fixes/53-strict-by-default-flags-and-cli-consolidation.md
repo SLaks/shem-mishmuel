@@ -16,7 +16,7 @@ Retained dual-behavior controls are strictly limited to:
 - **Offline vs. network boundary separation** (`--fetch*`, `--download-model`, `--offline`).
 - **Run-dir auto-scoping vs. full-corpus sweeps** (`--run-dir` auto-scoping from `range_plan.json` unless `--all-shards`).
 - **Expensive DB compaction & ablation benchmarks** (`--vacuum`, `--optimize-fts`, `--fts-merge-pages`, `--analysis-limit`, `eval_parallel_recall.py --no-dense`).
-- **Legacy `data/` CI compatibility on `validate_data.py`**: `--strict-editorial` and `--strict-status-lattice` stay opt-in only on global `validate_data.py` so `.github/workflows/deploy-pages.yml` passes while existing historical shards are backfilled; `verify_stage_outputs.py --stage post-merge` now enforces both unconditionally on every run's shards.
+- **Legacy `data/` CI compatibility on `validate_data.py`**: `--strict-editorial` and `--strict-status-lattice` stay opt-in only on global `validate_data.py` so `.github/workflows/ci.yml` passes while existing historical shards are backfilled; `verify_stage_outputs.py --stage post-merge` now enforces both unconditionally on every run's shards.
 
 ### Unconditional Guarantees by Subsystem
 
