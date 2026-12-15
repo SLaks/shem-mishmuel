@@ -140,7 +140,51 @@
           "phrase_he": "בדיוטא התחתונה",
           "gloss_he": "במדרגה הנמוכה והשפלה ביותר בתחתית"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 31,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 381,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 404,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 461,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 479,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 698,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 717,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 2,
@@ -221,7 +265,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 261,
+            "raw_end": 260,
             "step_he": "הכנעת יוסף הפנימית ושאלת הטבת פתרונו בעיני פרעה"
           },
           {
@@ -229,6 +273,13 @@
             "raw_start": 261,
             "raw_end": 561,
             "step_he": "כבוד המלכות שבקדושה כהמשכת פרעה ועבדיו אל האמת"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 259,
+            "replace_len": 1,
+            "text": "."
           }
         ]
       }

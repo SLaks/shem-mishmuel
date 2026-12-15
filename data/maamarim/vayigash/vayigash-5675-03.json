@@ -190,7 +190,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 516,
+            "raw_end": 515,
             "step_he": "קישור חי לצדיק חי עלמין והשפעת ראיית משה בארץ"
           },
           {
@@ -339,7 +339,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 165,
+            "raw_end": 164,
             "step_he": "שמירת הברית ככלי מוכשר לקבלת כל השפע האלוקי"
           },
           {
@@ -480,13 +480,13 @@
         "audit_id": "aud-cit-vayigash-5675-03-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8387,
+          "composite_score": 0.86,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7825,
+            "lexical_fidelity": 0.9125,
             "relevance": 0.7783,
-            "topic_alignment": 0.8503,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -518,7 +518,7 @@
       },
       "category": "zohar_kabbalah",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "proof_text",
       "display_ref_he": "ראשית חכמה ח׳:כ״ה",
       "sefaria_ref": "Reshit Chokhmah, Gate of Love 8:25",
       "sefaria_url": "https://www.sefaria.org/Reshit_Chokhmah%2C_Gate_of_Love_8.25",
@@ -705,7 +705,7 @@
         "audit_id": "aud-cit-vag-vayigash-5675-03-01-016",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6005,
+          "composite_score": 0.5861,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -716,12 +716,13 @@
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.72
+            "chronological_plausibility": 0.35
           },
           "action_flags": [
-            "EXPLICIT_WORK_MISMATCH"
+            "EXPLICIT_WORK_MISMATCH",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
           ],
-          "recommended_action": "re_retrieve_with_context_constraint"
+          "recommended_action": "re_retrieve_classical_or_prune"
         }
       },
       "source_url": "https://www.sefaria.org/Eretz_Chemdah%2C_Lech_Lecha_2.1",
@@ -753,7 +754,7 @@
         "char_end": 763,
         "exact_text": "עיניו בו ונעשה גל של עצמות"
       },
-      "category": "zohar_kabbalah",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "שער האמונה ויסוד החסידות, הקדמה כ״ח:ז׳",
@@ -773,23 +774,24 @@
         "audit_id": "aud-cit-vayigash-5675-03-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8323,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.617,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.22,
             "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
+            "EXPLICIT_WORK_MISMATCH",
             "TRUNCATED_QUOTE_EDGE"
           ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
       "source_license": "See Sefaria Source Edition",

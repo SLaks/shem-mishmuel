@@ -166,7 +166,61 @@
           "expanded_he": "עשרים ושנים"
         }
       ],
-      "step_he": "שאלת העוד אבי חי כוונה לרוח הקודש ושליחות האחים לכיבוד אב"
+      "step_he": "שאלת העוד אבי חי כוונה לרוח הקודש ושליחות האחים לכיבוד אב",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 39,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 73,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 85,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 114,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 193,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 219,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 618,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 637,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 701,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 723,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -485,13 +539,13 @@
         "audit_id": "aud-cit-vayigash-5679-03-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5572,
+          "composite_score": 0.5567,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.815,
             "relevance": 1.0,
-            "topic_alignment": 0.9299,
+            "topic_alignment": 0.9236,
             "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -533,7 +587,7 @@
         "char_end": 637,
         "exact_text": "וגו' כה אמר בנך יוסף שהם"
       },
-      "category": "acharonim_chassidus",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "צרור המור על התורה, בראשית מ״ה:ה׳:א׳",
@@ -589,7 +643,7 @@
         "char_end": 723,
         "exact_text": "אב שלא קיים זה כ\"ב שנה"
       },
-      "category": "acharonim_chassidus",
+      "category": "zohar_kabbalah",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "שני לוחות הברית, תורה שבכתב, וישב, מקץ, ויגש, תורה אור ע״ט",
@@ -895,7 +949,7 @@
       "dibur_hamatchil_he": "העוד אבי חי",
       "target_work": {
         "sefer_he": "תורת משה - אלשיך",
-        "author_he": "ראשונים / קבלה",
+        "author_he": "רבי משה אלשיך",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"
@@ -974,7 +1028,7 @@
       "dibur_hamatchil_he": "כבר שאל להם השלום אביכם",
       "target_work": {
         "sefer_he": "בית הלוי על התורה",
-        "author_he": "ראשונים / קבלה",
+        "author_he": "רבי יוסף דב סולובייצ'יק",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"

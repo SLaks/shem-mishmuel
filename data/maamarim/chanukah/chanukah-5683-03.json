@@ -129,6 +129,38 @@
       ],
       "kinyan_prompt_he": "התבונן: מתי כוח ה\"הרגל\" הוא אויב לעבודת ה' המייבש את החיות, ומתי דווקא הפיכת ההרגל ל\"טבע שני\" בכיסופי הגוף היא פסגת השלמות של \"כמה לך בשרי\"?",
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 309,
+            "step_he": "דיוק המהרש\"א בין רגיל לזהיר והנר כסמל הימשכות הבשר לנשמה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 310,
+            "raw_end": 496,
+            "step_he": "הפיכת תשוקת הבשר למעלה לטבע שני מתוך התמדה והרגל"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 497,
+            "raw_end": 642,
+            "step_he": "שבח ההרגל בהטיית טבע הנפש לרצון השם לעומת עבודה מלומדה"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 643,
+            "raw_end": 876,
+            "step_he": "ראיית הרגלי דוד המלך המוליכות אותו מאליהן לבתי מדרשות"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 877,
+            "raw_end": 1054,
+            "step_he": "יישוב הלשון שרגילות תדירה שייכת בנר וזהירות מחודשת נדרשת במזוזה"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 81,
@@ -151,9 +183,19 @@
             "text": "“"
           },
           {
-            "raw_pos": 265,
+            "raw_pos": 261,
             "replace_len": 0,
             "text": "”"
+          },
+          {
+            "raw_pos": 265,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 278,
+            "replace_len": 0,
+            "text": "‘"
           },
           {
             "raw_pos": 308,
@@ -166,7 +208,7 @@
             "text": "."
           },
           {
-            "raw_pos": 347,
+            "raw_pos": 353,
             "replace_len": 0,
             "text": "”"
           },
@@ -209,38 +251,6 @@
             "raw_pos": 1053,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 309,
-            "step_he": "דיוק המהרש\"א בין רגיל לזהיר והנר כסמל הימשכות הבשר לנשמה"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 310,
-            "raw_end": 496,
-            "step_he": "הפיכת תשוקת הבשר למעלה לטבע שני מתוך התמדה והרגל"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 497,
-            "raw_end": 642,
-            "step_he": "שבח ההרגל בהטיית טבע הנפש לרצון השם לעומת עבודה מלומדה"
-          },
-          {
-            "sub_index": 4,
-            "raw_start": 643,
-            "raw_end": 876,
-            "step_he": "ראיית הרגלי דוד המלך המוליכות אותו מאליהן לבתי מדרשות"
-          },
-          {
-            "sub_index": 5,
-            "raw_start": 877,
-            "raw_end": 1054,
-            "step_he": "יישוב הלשון שרגילות תדירה שייכת בנר וזהירות מחודשת נדרשת במזוזה"
           }
         ]
       },
@@ -540,12 +550,12 @@
         "audit_id": "aud-cit-cue-chanukah-5683-03-s02-083",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.909,
+          "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9,
-            "relevance": 0.9075,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -643,13 +653,13 @@
         "audit_id": "aud-cit-chanukah-5683-03-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7851,
+          "composite_score": 0.8206,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6595,
-            "relevance": 0.9,
-            "topic_alignment": 0.7544,
+            "lexical_fidelity": 0.7138,
+            "relevance": 0.9422,
+            "topic_alignment": 0.7968,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -657,7 +667,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",

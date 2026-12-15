@@ -117,7 +117,31 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "בְּאִילֵּין"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 29,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 294,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 327,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 2,
@@ -319,7 +343,41 @@
           "phrase_he": "עד לא אתברר",
           "gloss_he": "בזוהר ובקבלה מצב שעדיין לא נתברר ונתקן מתוך התערובת"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 29,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 55,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 138,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 164,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 170,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 195,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 4,
@@ -474,19 +532,19 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 270,
+            "raw_end": 269,
             "step_he": "ביאור הכינוי בכור בן השנואה בביקורת העצמית של ישראל"
           },
           {
             "sub_index": 2,
             "raw_start": 270,
-            "raw_end": 484,
+            "raw_end": 483,
             "step_he": "הכרת ערך האדם מול גדלות השם היא בחינת הדעת"
           },
           {
             "sub_index": 3,
             "raw_start": 484,
-            "raw_end": 756,
+            "raw_end": 755,
             "step_he": "תנאי הקריאה למשה לפני הכניסה לפנים כמקור הדעת"
           },
           {
@@ -497,6 +555,11 @@
           }
         ],
         "punct_edits": [
+          {
+            "raw_pos": 268,
+            "replace_len": 1,
+            "text": "."
+          },
           {
             "raw_pos": 366,
             "replace_len": 0,
@@ -518,6 +581,11 @@
             "text": "“"
           },
           {
+            "raw_pos": 482,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 557,
             "replace_len": 0,
             "text": "”"
@@ -526,6 +594,11 @@
             "raw_pos": 654,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 754,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 789,
@@ -603,7 +676,41 @@
           "expanded_he": "על כן"
         }
       ],
-      "step_he": "יישוב המדרש בכישלון החרטומים מחוסר דעת לעומת הצלחת יוסף בהבחנת הקדושה"
+      "step_he": "יישוב המדרש בכישלון החרטומים מחוסר דעת לעומת הצלחת יוסף בהבחנת הקדושה",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 15,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 27,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 43,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 125,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 142,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 6,
@@ -762,7 +869,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 264,
+            "raw_end": 263,
             "step_he": "שאלת משמעות האות בשבת למאמין ולמי שאינו מאמין"
           },
           {
@@ -774,7 +881,7 @@
           {
             "sub_index": 3,
             "raw_start": 870,
-            "raw_end": 1050,
+            "raw_end": 1049,
             "step_he": "זיהוי הדעת עם פנימיות הכתר שהופכת לכרת באומות"
           },
           {
@@ -796,7 +903,12 @@
             "text": "“"
           },
           {
-            "raw_pos": 643,
+            "raw_pos": 262,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 638,
             "replace_len": 0,
             "text": "”"
           },
@@ -826,6 +938,11 @@
             "text": "“"
           },
           {
+            "raw_pos": 869,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
             "raw_pos": 885,
             "replace_len": 0,
             "text": "”"
@@ -834,6 +951,11 @@
             "raw_pos": 895,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 1048,
+            "replace_len": 1,
+            "text": "."
           }
         ]
       },
@@ -913,7 +1035,31 @@
           "expanded_he": "בחינת"
         }
       ],
-      "step_he": "טומאת השמנים במזיד על ידי היוונים כמאבק בבחינת הדעת שבטהרות"
+      "step_he": "טומאת השמנים במזיד על ידי היוונים כמאבק בבחינת הדעת שבטהרות",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 279,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 296,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 424,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 445,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 8,
@@ -954,7 +1100,21 @@
           "expanded_he": "על כן"
         }
       ],
-      "step_he": "חתימת הקשר בין גזירות שבת חודש ומילה לשורש הדעת וההתחדשות"
+      "step_he": "חתימת הקשר בין גזירות שבת חודש ומילה לשורש הדעת וההתחדשות",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 211,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 239,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -1050,13 +1210,13 @@
         "audit_id": "aud-cit-miketz-5673-03-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8441,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.8746,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7825,
+            "lexical_fidelity": 0.906,
             "relevance": 0.8114,
-            "topic_alignment": 0.8503,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1173,11 +1333,11 @@
         "audit_id": "aud-cit-miketz-5673-03-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7755,
+          "composite_score": 0.7871,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.9187,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -1366,21 +1526,20 @@
         "audit_id": "aud-cit-miketz-5673-03-14",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5064,
+          "composite_score": 0.561,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.3,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.25,
             "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.12
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
             "SUPERCOMMENTARY_OVER_BASE",
             "TRUNCATED_QUOTE_EDGE",
             "UNATTRIBUTED_LATE_CONCURRENCY"
@@ -1428,13 +1587,13 @@
         "audit_id": "aud-cit-miketz-5673-03-15",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6075,
+          "composite_score": 0.6078,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4192,
             "relevance": 0.58,
-            "topic_alignment": 0.5161,
+            "topic_alignment": 0.5196,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1573,7 +1732,7 @@
         "char_end": 482,
         "exact_text": "להבדיל בין דבר לדבר"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "ט\"ז על שולחן ערוך, אורח חיים ק״ח:י״ב",
@@ -1656,13 +1815,13 @@
         "audit_id": "aud-cit-miketz-5673-03-20",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.793,
+          "composite_score": 0.7939,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7805,
+            "lexical_fidelity": 0.7844,
             "relevance": 0.9305,
-            "topic_alignment": 0.8488,
+            "topic_alignment": 0.8518,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
@@ -1816,9 +1975,9 @@
         "char_end": 15,
         "exact_text": "ולפי האמור יובן"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "proof_text",
       "display_ref_he": "ראש דוד ל״א",
       "sefaria_ref": "Rosh David, Tetzaveh 31",
       "sefaria_url": "https://www.sefaria.org/Rosh_David%2C_Tetzaveh_31",
@@ -1836,21 +1995,23 @@
         "audit_id": "aud-cit-mem-miketz-5673-03-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8672,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "high",
+          "composite_score": 0.6656,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.72
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1942,13 +2103,13 @@
         "audit_id": "aud-cit-miketz-5673-03-24",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6947,
+          "composite_score": 0.6948,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "topic_alignment": 0.8812,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.3,
@@ -2000,21 +2161,20 @@
         "audit_id": "aud-cit-miketz-5673-03-25",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5064,
+          "composite_score": 0.561,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.3,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.25,
             "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.12
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
             "SUPERCOMMENTARY_OVER_BASE",
             "TRUNCATED_QUOTE_EDGE",
             "UNATTRIBUTED_LATE_CONCURRENCY"
@@ -2303,13 +2463,13 @@
         "audit_id": "aud-cit-vag-miketz-5673-03-06-015",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4781,
+          "composite_score": 0.4797,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2636,
             "relevance": 0.4632,
-            "topic_alignment": 0.2344,
+            "topic_alignment": 0.2379,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2385,20 +2545,20 @@
       ]
     },
     {
-      "citation_id": "cit-miketz-5673-03-32",
+      "citation_id": "cit-mem-miketz-5673-03-s07-02",
       "seg_index": 7,
       "source_anchor": {
-        "char_start": 418,
+        "char_start": 424,
         "char_end": 445,
-        "exact_text": "הנביא שאל נא את הכהנים תורה"
+        "exact_text": "שאל נא את הכהנים תורה"
       },
-      "category": "rishonim",
+      "category": "tanach",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "מאמר צפית לישועה ג׳:ח׳",
-      "sefaria_ref": "Ma'amar Tzipita LeYeshuah 3:8",
-      "sefaria_url": "https://www.sefaria.org/Ma'amar_Tzipita_LeYeshuah_3.8",
-      "canonical_excerpt_he": "הלא בם בחר ה' לשרתו ובכל יום יש ספק שמא יבוא משיח צדקנו, וכדאיתא בעירובין (דף מ\"ג) שהאומר הריני נזיר ביום שבן דוד בא אסור בכל יום לשתות יין שמא יבוא היום, ונפסק כן להלכה (רמב\"ם פ\"ד מהלכות נזירות הלכה י\"א), וידוע מה שהיה בעת הגאולה השניה שאמר הקב\"ה לחגי הנביא שאל נא את הכהנים תורה וגו' וכן יהיה בודאי בגאולה האחרונה וכמה",
+      "display_ref_he": "חגי ב׳:י״א",
+      "sefaria_ref": "Haggai 2:11",
+      "sefaria_url": "https://www.sefaria.org/Haggai_2.11",
+      "canonical_excerpt_he": "כֹּ֥ה אָמַ֖ר יְהֹוָ֣ה צְבָא֑וֹת שְׁאַל־נָ֧א אֶת־הַכֹּהֲנִ֛ים תּוֹרָ֖ה לֵאמֹֽר׃",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -2408,39 +2568,31 @@
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5673-03-32",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-miketz-5673-03-s07-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8245,
+          "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.72
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "quote_spans": [
-        [
-          253,
-          280
-        ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ma'amar_Tzipita_LeYeshuah_3.8"
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-miketz-5673-03-34",

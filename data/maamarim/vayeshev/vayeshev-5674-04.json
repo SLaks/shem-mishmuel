@@ -911,13 +911,13 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9359,
+          "composite_score": 0.9377,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9096,
             "relevance": 1.0,
-            "topic_alignment": 0.9648,
+            "topic_alignment": 0.9848,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1291,13 +1291,13 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-09",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.3924,
+          "composite_score": 0.3948,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.2167,
+            "lexical_fidelity": 0.2275,
             "relevance": 0.2099,
-            "topic_alignment": 0.1153,
+            "topic_alignment": 0.1173,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1350,13 +1350,13 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.717,
+          "composite_score": 0.6677,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.581,
-            "relevance": 0.6965,
-            "topic_alignment": 0.6932,
+            "lexical_fidelity": 0.5033,
+            "relevance": 0.6497,
+            "topic_alignment": 0.6326,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1405,13 +1405,13 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-11",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5849,
+          "composite_score": 0.5845,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
             "relevance": 0.5647,
-            "topic_alignment": 0.5268,
+            "topic_alignment": 0.5231,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1516,13 +1516,13 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-13",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8015,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.8392,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7208,
+            "lexical_fidelity": 0.8768,
             "relevance": 0.7447,
-            "topic_alignment": 0.8022,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1893,13 +1893,13 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-21",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7211,
+          "composite_score": 0.735,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5513,
+            "lexical_fidelity": 0.5758,
             "relevance": 0.875,
-            "topic_alignment": 0.67,
+            "topic_alignment": 0.6891,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2591,12 +2591,12 @@
         "audit_id": "aud-cit-cue-vayeshev-5674-04-s01-110",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4027,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.7735,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.18,
-            "relevance": 0.0,
+            "lexical_fidelity": 0.65,
+            "relevance": 0.65,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2604,10 +2604,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_url": "https://www.sefaria.org/Midrash_Lekach_Tov,_Genesis_37.14.2",

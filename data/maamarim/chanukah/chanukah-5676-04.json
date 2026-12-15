@@ -505,7 +505,7 @@
         "audit_id": "aud-cit-chanukah-5676-04-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8234,
+          "composite_score": 0.8215,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -516,7 +516,7 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
           "action_flags": [],
           "recommended_action": "none"
@@ -703,46 +703,54 @@
         "char_end": 77,
         "exact_text": "ובשערי אורה שהשם זה הוא שם המדה הנקראת אמונה"
       },
-      "category": "rishonim",
+      "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "שערי אורה, שער א׳",
-      "sefaria_ref": "External:שערי אורה, שער א׳",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "שערי אורה שט״ז",
+      "sefaria_ref": "Sha'arei Orah, Fifth Gate, Sixth Sefirah 316",
+      "sefaria_url": "https://www.sefaria.org/Sha%27arei_Orah%2C_Fifth_Gate%2C_Sixth_Sefirah_316",
+      "canonical_excerpt_he": "ודע כי המידה הנקראת קו האמצעי, שהיא סוד שם יהו\"ה יתברך, נקראת בתורה בלשון אתה. והנני פותח לך בעזרת השם שערי אורה. דע כי ג' שמות הם מלמטה למעלה; התחתון, אדנ\"י וכינויו בתורה 'אנ\"י', כגון אנ\"י יהו\"ה אלהיכם (במדבר טו, מא), אנ\"י אמית ואחיה מחצתי ואנ\"י ארפא (דברים לב, לט) ויראת מאלהיך אנ\"י יהו\"ה (ויקרא יט, לב), וכן כיוצא בזה.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.86,
         "audit_id": "aud-cit-chanukah-5676-04-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "composite_score": 0.7834,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 0.6566,
+            "relevance": 0.9,
+            "topic_alignment": 0.7521,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5676-04-s03-01"
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Sha%27arei_Orah%2C_Fifth_Gate%2C_Sixth_Sefirah_316",
+      "quote_spans": [
+        [
+          7,
+          19
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Shaarei Orah, grimoar",
+      "source_version_url": "http://www.hebrew.grimoar.cz/gikatalia/saare_ora.htm"
     },
     {
       "citation_id": "cit-cue-chanukah-5676-04-s03-035",
@@ -772,13 +780,13 @@
         "audit_id": "aud-cit-cue-chanukah-5676-04-s03-035",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5947,
+          "composite_score": 0.5914,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
             "relevance": 0.6783,
-            "topic_alignment": 0.4889,
+            "topic_alignment": 0.4527,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -821,7 +829,7 @@
         "audit_id": "aud-cit-chanukah-5676-04-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
+          "composite_score": 0.9321,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -832,7 +840,7 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
           "action_flags": [],
           "recommended_action": "none"
@@ -935,7 +943,7 @@
       "dibur_hamatchil_he": "ובעה\"ב בטלית מצויצת ביניהם",
       "target_work": {
         "sefer_he": "בן איש חי",
-        "author_he": "רבותינו הראשונים והאחרונים",
+        "author_he": "רבי יוסף חיים מבגדאד (בן איש חי)",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"

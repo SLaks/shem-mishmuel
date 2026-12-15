@@ -150,6 +150,16 @@
             "text": "."
           },
           {
+            "raw_pos": 506,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 533,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 533,
             "replace_len": 1,
             "text": "."
@@ -199,13 +209,13 @@
         "audit_id": "aud-cit-cue-chanukah-5671-02-s01-001",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7137,
+          "composite_score": 0.7147,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5328,
             "relevance": 0.8591,
-            "topic_alignment": 0.7091,
+            "topic_alignment": 0.7194,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -382,13 +392,13 @@
         "audit_id": "aud-cit-chanukah-5671-01-s05-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8605,
+          "composite_score": 0.8409,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7988,
+            "lexical_fidelity": 0.764,
             "relevance": 0.9,
-            "topic_alignment": 0.8631,
+            "topic_alignment": 0.8359,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -422,45 +432,50 @@
       "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "תפילת תחנון",
-      "sefaria_ref": "External:תפילת תחנון",
+      "display_ref_he": "סידור אשכנז (קטע ד׳)",
+      "sefaria_ref": "Otzaria:סידור אשכנז (קטע ד׳)",
       "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "canonical_excerpt_he": "בָּרוּךְ אַתָּה יְהֹוָה אֱלֹהֵֽינוּ מֶֽלֶךְ הָעוֹלָם אֲשֶׁר בָּֽחַר בָּֽנוּ מִכָּל הָעַמִּים וְנָֽתַן לָֽנוּ אֶת־תּוֹרָתוֹ: בָּרוּךְ אַתָּה יְהֹוָה נוֹתֵן הַתּוֹרָה: לימוד תורה יְבָרֶכְ֒ךָ יְהֹוָה וְיִשְׁמְרֶֽךָ: יָאֵר יְהֹוָה פָּנָיו אֵלֶֽיךָ וִיחֻנֶּֽךָּ: יִשָּׂא יְהֹוָה פָּנָיו אֵלֶֽיךָ וְיָשֵׂם לְךָ שָׁלוֹם: וְשָׂמוּ אֶת שְׁמִי עַל בְּנֵי יִשְׂרָאֵל וַאֲנִי אַבָרְכֵם: אֵֽלּוּ דְבָרִים שֶׁאֵין לָהֶם שִׁעוּר הַפֵּאָה וְהַבִּכּוּרִים וְהָרְ֒אָיוֹן וּגְמִילוּת חֲסָדִים וְתַלְמוּד תּוֹרָה:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
         "girsa_variant_note_he": "בתפילה: אֵין שִׁיּוּר רַק הַתּוֹרָה הַזֹּאת"
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.85,
         "audit_id": "aud-cit-chanukah-5671-01-s05-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6357,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "review",
+          "composite_score": 0.4579,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 0.3315,
+            "relevance": 0.31,
+            "topic_alignment": 0.3391,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT",
+            "LEXICAL_COLLAPSE",
+            "MISSING_RARE_IDF",
             "LITURGY_VARIANT_CONFLICT"
           ],
-          "recommended_action": "resolve_external_source_text"
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5671-01-s05-06"
+      "source_text_available": true,
+      "source_provider": "otzaria",
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/MoreBooks/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A1%D7%93%D7%A8%20%D7%94%D7%AA%D7%A4%D7%99%D7%9C%D7%94/%D7%A1%D7%99%D7%93%D7%95%D7%A8/%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%90%D7%A9%D7%9B%D7%A0%D7%96.txt",
+      "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
+      "source_license_url": "https://github.com/Otzaria/otzaria-library",
+      "source_version_title": "Otzaria Open Jewish Library",
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/MoreBooks/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A1%D7%93%D7%A8%20%D7%94%D7%AA%D7%A4%D7%99%D7%9C%D7%94/%D7%A1%D7%99%D7%93%D7%95%D7%A8/%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%90%D7%A9%D7%9B%D7%A0%D7%96.txt"
     }
   ],
   "parallels": [

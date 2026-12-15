@@ -142,7 +142,71 @@
           "phrase_he": "הוא דיוקים לה",
           "gloss_he": "הוא שיקימנה מנפילתה בכוחו העליון ולא תקום מעצמה"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 20,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 51,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 72,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 115,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 116,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 139,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 167,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 183,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 196,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 219,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 544,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 564,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 2,
@@ -173,7 +237,31 @@
           "expanded_he": "אחר כך"
         }
       ],
-      "step_he": "התגלות הנקודה הפנימית שבלב כל ישראל באמצעות כח המלכות שביהודה ויוסף"
+      "step_he": "התגלות הנקודה הפנימית שבלב כל ישראל באמצעות כח המלכות שביהודה ויוסף",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 119,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 145,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 171,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 185,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -187,7 +275,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "תהלים מ״ח:ה׳",
       "sefaria_ref": "Psalms 48:5",
       "sefaria_url": "https://www.sefaria.org/Psalms_48.5",
@@ -237,7 +325,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "kushya_target",
       "display_ref_he": "בראשית רבה צ״ג:ב׳",
       "sefaria_ref": "Bereshit Rabbah 93:2",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.2",
@@ -365,7 +453,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "בראשית מ״ד:י״ח",
       "sefaria_ref": "Genesis 44:18",
       "sefaria_url": "https://www.sefaria.org/Genesis_44.18",
@@ -430,7 +518,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "איוב מ״א:ח׳",
       "sefaria_ref": "Job 41:8",
       "sefaria_url": "https://www.sefaria.org/Job_41.8",
@@ -499,7 +587,11 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "אליו יהודה אחד"
+        "diyuk_phrase_he": "\"אֶחָד בְּאֶחָד יִגַּשׁוּ\", זֶה",
+        "diyuk_span": [
+          190,
+          220
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -565,7 +657,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "עמוס ה׳:ב׳",
       "sefaria_ref": "Amos 5:2",
       "sefaria_url": "https://www.sefaria.org/Amos_5.2",

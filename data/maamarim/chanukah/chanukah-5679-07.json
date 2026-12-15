@@ -1052,13 +1052,13 @@
         "audit_id": "aud-cit-chanukah-5679-07-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.621,
+          "composite_score": 0.6214,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4641,
             "relevance": 0.8451,
-            "topic_alignment": 0.3849,
+            "topic_alignment": 0.3859,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1107,12 +1107,12 @@
         "audit_id": "aud-cit-chanukah-5679-07-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7962,
+          "composite_score": 0.8063,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.7532,
+            "relevance": 0.8396,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1156,13 +1156,13 @@
         "audit_id": "aud-cit-chanukah-5679-07-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4973,
+          "composite_score": 0.5786,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4715,
-            "relevance": 0.2519,
-            "topic_alignment": 0.2879,
+            "lexical_fidelity": 0.5894,
+            "relevance": 0.3097,
+            "topic_alignment": 0.6997,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1381,11 +1381,11 @@
         "audit_id": "aud-cit-chanukah-5679-07-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5245,
+          "composite_score": 0.5341,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.2775,
+            "lexical_fidelity": 0.297,
             "relevance": 0.4196,
             "topic_alignment": 0.5781,
             "surrounding_context": 0.9,
@@ -1430,13 +1430,13 @@
         "audit_id": "aud-cit-chanukah-5679-07-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8184,
+          "composite_score": 0.8912,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7243,
-            "relevance": 0.7937,
-            "topic_alignment": 0.9059,
+            "lexical_fidelity": 0.8187,
+            "relevance": 1.0,
+            "topic_alignment": 0.929,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1592,18 +1592,18 @@
         "audit_id": "aud-cit-cue-chanukah-5679-07-s04-058",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5572,
+          "composite_score": 0.5594,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4286,
             "relevance": 0.7206,
-            "topic_alignment": 0.2918,
+            "topic_alignment": 0.2943,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 0.95
           },
           "action_flags": [],
           "recommended_action": "blind_review_topic_alignment"
@@ -1640,13 +1640,13 @@
         "audit_id": "aud-cit-chanukah-5679-07-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8527,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9072,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7825,
+            "lexical_fidelity": 0.906,
             "relevance": 0.8853,
-            "topic_alignment": 0.8503,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2217,7 +2217,7 @@
       "dibur_hamatchil_he": "שאין לה שום עיקר בתורה",
       "target_work": {
         "sefer_he": "ספר העיטור",
-        "author_he": "רבותינו הראשונים והאחרונים",
+        "author_he": "רבי יצחק בן אבא מרי (בעל העיטור)",
         "intellectual_stream": "lomdus_halacha",
         "stream_label_he": "למדנות והלכה",
         "reliability": "primary"

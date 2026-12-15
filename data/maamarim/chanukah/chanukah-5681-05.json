@@ -774,11 +774,11 @@
         "audit_id": "aud-cit-cue-chanukah-5681-05-s02-090",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5562,
+          "composite_score": 0.5577,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.387,
+            "lexical_fidelity": 0.3975,
             "relevance": 0.5943,
             "topic_alignment": 0.3295,
             "surrounding_context": 0.9,
@@ -828,13 +828,13 @@
         "audit_id": "aud-cit-chanukah-5681-05-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5424,
+          "composite_score": 0.5385,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3054,
             "relevance": 0.4573,
-            "topic_alignment": 0.5756,
+            "topic_alignment": 0.5319,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1010,13 +1010,13 @@
         "audit_id": "aud-cit-chanukah-5681-05-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7453,
+          "composite_score": 0.8333,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6042,
+            "lexical_fidelity": 0.7602,
             "relevance": 0.8266,
-            "topic_alignment": 0.7113,
+            "topic_alignment": 0.833,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1024,7 +1024,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1188,23 +1188,21 @@
         "audit_id": "aud-cit-chanukah-5681-05-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6222,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.715,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5352,
             "relevance": 0.9,
-            "topic_alignment": 0.35,
+            "topic_alignment": 0.6575,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MULTI_CHAPTER_SPAN"
-          ],
-          "recommended_action": "re_retrieve_with_topic_and_position_constraint"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
@@ -1499,9 +1497,9 @@
         "char_end": 15,
         "exact_text": "ולפי האמור יובן"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "proof_text",
       "display_ref_he": "ראש דוד ל״א",
       "sefaria_ref": "Rosh David, Tetzaveh 31",
       "sefaria_url": "https://www.sefaria.org/Rosh_David%2C_Tetzaveh_31",
@@ -1519,21 +1517,23 @@
         "audit_id": "aud-cit-mem-chanukah-5681-05-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8672,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "high",
+          "composite_score": 0.6656,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.72
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1738,7 +1738,7 @@
       "dibur_hamatchil_he": "שלא נקבעו אלא לקרות הלל",
       "target_work": {
         "sefer_he": "ערוך השולחן",
-        "author_he": "רבותינו הראשונים והאחרונים",
+        "author_he": "רבי יחיאל מיכל אפשטיין",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"

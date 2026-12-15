@@ -517,6 +517,38 @@
         "k2"
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 350,
+            "step_he": "תמיהה מאין באה התרשלות בעבודה מיד אחר דור שמעון הצדיק"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 351,
+            "raw_end": 1082,
+            "step_he": "פגם הנשים הנכריות גרם קטרוג הערלה שרישל את העבודה והביא פירוד"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 1083,
+            "raw_end": 1936,
+            "step_he": "מחמת פירוד ישראל נטלו היוונים את כוח הקיבוץ ופרצו בחומת האחדות"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 1937,
+            "raw_end": 2244,
+            "step_he": "הכהנים ממשיכי שלום אהרן ביטלו את הערלה והשיבו לישראל כוח האחדות"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 2245,
+            "raw_end": 2788,
+            "step_he": "נימוק נטילת המלוכה בידי החשמונאים ופגם המשכתה בדורות הבאים"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 89,
@@ -534,14 +566,14 @@
             "text": "."
           },
           {
+            "raw_pos": 367,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
             "raw_pos": 390,
             "replace_len": 0,
             "text": ":"
-          },
-          {
-            "raw_pos": 391,
-            "replace_len": 0,
-            "text": "”"
           },
           {
             "raw_pos": 488,
@@ -599,7 +631,7 @@
             "text": "."
           },
           {
-            "raw_pos": 1270,
+            "raw_pos": 1258,
             "replace_len": 0,
             "text": "”"
           },
@@ -747,38 +779,6 @@
             "raw_pos": 2787,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 350,
-            "step_he": "תמיהה מאין באה התרשלות בעבודה מיד אחר דור שמעון הצדיק"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 351,
-            "raw_end": 1082,
-            "step_he": "פגם הנשים הנכריות גרם קטרוג הערלה שרישל את העבודה והביא פירוד"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 1083,
-            "raw_end": 1936,
-            "step_he": "מחמת פירוד ישראל נטלו היוונים את כוח הקיבוץ ופרצו בחומת האחדות"
-          },
-          {
-            "sub_index": 4,
-            "raw_start": 1937,
-            "raw_end": 2244,
-            "step_he": "הכהנים ממשיכי שלום אהרן ביטלו את הערלה והשיבו לישראל כוח האחדות"
-          },
-          {
-            "sub_index": 5,
-            "raw_start": 2245,
-            "raw_end": 2788,
-            "step_he": "נימוק נטילת המלוכה בידי החשמונאים ופגם המשכתה בדורות הבאים"
           }
         ]
       },
@@ -1267,13 +1267,13 @@
         "audit_id": "aud-cit-cue-chanukah-5679-05-s03-055",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8048,
+          "composite_score": 0.8379,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6945,
+            "lexical_fidelity": 0.7531,
             "relevance": 0.9,
-            "topic_alignment": 0.7817,
+            "topic_alignment": 0.8274,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1438,13 +1438,13 @@
         "audit_id": "aud-cit-chanukah-5679-05-s03-11",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8131,
+          "composite_score": 0.83,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7232,
-            "relevance": 0.8324,
-            "topic_alignment": 0.8041,
+            "lexical_fidelity": 0.7479,
+            "relevance": 0.8576,
+            "topic_alignment": 0.8234,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1795,13 +1795,13 @@
         "audit_id": "aud-cit-chanukah-5679-05-s03-19",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7496,
+          "composite_score": 0.8535,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6083,
+            "lexical_fidelity": 0.7925,
             "relevance": 0.8439,
-            "topic_alignment": 0.7145,
+            "topic_alignment": 0.8581,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1809,7 +1809,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",

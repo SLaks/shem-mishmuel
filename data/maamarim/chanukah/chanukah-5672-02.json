@@ -611,13 +611,13 @@
         "audit_id": "aud-cit-chanukah-5672-02-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5522,
+          "composite_score": 0.553,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3157,
             "relevance": 0.4348,
-            "topic_alignment": 0.6561,
+            "topic_alignment": 0.6644,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -724,12 +724,12 @@
         "audit_id": "aud-cit-chanukah-5672-02-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8681,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8217,
-            "relevance": 0.8817,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -822,13 +822,13 @@
         "audit_id": "aud-cit-chanukah-5672-02-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8473,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.8836,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7825,
+            "lexical_fidelity": 0.88,
             "relevance": 0.8388,
-            "topic_alignment": 0.8503,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -893,13 +893,13 @@
         "audit_id": "aud-cit-vag-chanukah-5672-02-02-005",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6708,
+          "composite_score": 0.6668,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4774,
             "relevance": 0.7623,
-            "topic_alignment": 0.696,
+            "topic_alignment": 0.6526,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -999,7 +999,7 @@
         "audit_id": "aud-cit-chanukah-5672-02-s02-11",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.3469,
+          "composite_score": 0.4054,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1007,17 +1007,16 @@
             "relevance": 0.2378,
             "topic_alignment": 0.1023,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.2,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
             "LEXICAL_COLLAPSE",
-            "MISSING_RARE_IDF",
-            "EXPLICIT_WORK_MISMATCH"
+            "MISSING_RARE_IDF"
           ],
-          "recommended_action": "re_retrieve_with_context_constraint"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_provider": "sefaria",
@@ -1067,13 +1066,13 @@
         "audit_id": "aud-cit-chanukah-5672-02-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7003,
+          "composite_score": 0.705,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5091,
+            "lexical_fidelity": 0.5175,
             "relevance": 0.9,
-            "topic_alignment": 0.6371,
+            "topic_alignment": 0.6437,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

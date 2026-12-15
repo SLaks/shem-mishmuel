@@ -622,13 +622,13 @@
         "audit_id": "aud-cit-chanukah-5671-01-s09-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4561,
+          "composite_score": 0.457,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4028,
             "relevance": 0.5074,
-            "topic_alignment": 0.2177,
+            "topic_alignment": 0.2198,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
@@ -849,8 +849,8 @@
         "audit_id": "aud-cit-chanukah-5671-01-s09-07",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4938,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.5822,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.68,
@@ -860,12 +860,10 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.95
           },
-          "action_flags": [
-            "UNATTRIBUTED_LATE_CONCURRENCY"
-          ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "action_flags": [],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_text_available": true,
@@ -902,11 +900,11 @@
         "audit_id": "aud-cit-chanukah-5671-01-s10-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6132,
+          "composite_score": 0.6138,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7751,
+            "lexical_fidelity": 0.7794,
             "relevance": 0.9,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,

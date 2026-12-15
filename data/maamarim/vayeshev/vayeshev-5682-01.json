@@ -583,13 +583,13 @@
         "audit_id": "aud-cit-vayeshev-5682-01-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5366,
+          "composite_score": 0.5594,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4417,
+            "lexical_fidelity": 0.5502,
             "relevance": 0.3,
-            "topic_alignment": 0.5888,
+            "topic_alignment": 0.6692,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -597,7 +597,6 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "LEXICAL_COLLAPSE",
             "MISSING_RARE_IDF"
           ],
           "recommended_action": "blind_review_relevance"

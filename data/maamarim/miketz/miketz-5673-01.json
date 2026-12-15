@@ -309,13 +309,13 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 277,
+            "raw_end": 276,
             "step_he": "קושיא מדוע עמדה מלכות יוון והתרשלו ישראל בעבודה"
           },
           {
             "sub_index": 2,
             "raw_start": 277,
-            "raw_end": 1114,
+            "raw_end": 1113,
             "step_he": "זוהר על קטרוג הערלה בבית שני וחיבורו לחטא הנשים הנכריות"
           },
           {
@@ -738,7 +738,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 184,
+            "raw_end": 183,
             "step_he": "מסירות הנפש של החשמונאים שתיקנה פגם המוח והביאה נס השמן"
           },
           {
@@ -844,21 +844,20 @@
         "audit_id": "aud-cit-miketz-5673-01-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5461,
+          "composite_score": 0.6007,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7858,
             "relevance": 1.0,
             "topic_alignment": 0.8529,
-            "surrounding_context": 0.3,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.12
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
             "UNATTRIBUTED_LATE_CONCURRENCY"
           ],
           "recommended_action": "re_retrieve_classical_or_prune"
@@ -903,23 +902,21 @@
         "audit_id": "aud-cit-miketz-5673-01-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6434,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.8348,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.73,
             "relevance": 0.843,
-            "topic_alignment": 0.35,
+            "topic_alignment": 0.9919,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MULTI_CHAPTER_SPAN"
-          ],
-          "recommended_action": "re_retrieve_with_topic_and_position_constraint"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "extra_anchors": [
@@ -1015,13 +1012,13 @@
         "audit_id": "aud-cit-miketz-5673-01-08",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6078,
+          "composite_score": 0.6087,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
             "relevance": 1.0,
-            "topic_alignment": 0.7957,
+            "topic_alignment": 0.805,
             "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1118,7 +1115,7 @@
         "char_end": 1336,
         "exact_text": "בימי עזרא כבימי יהושע"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "kushya_target",
       "display_ref_he": "מנחת עני על התורה ג׳",
@@ -1138,8 +1135,8 @@
         "audit_id": "aud-cit-miketz-5673-01-09",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8672,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.931,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -1149,7 +1146,7 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.72
+            "chronological_plausibility": 0.92
           },
           "action_flags": [],
           "recommended_action": "none"
@@ -1737,21 +1734,20 @@
         "audit_id": "aud-cit-mem-miketz-5673-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5336,
+          "composite_score": 0.5882,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7275,
             "relevance": 1.0,
             "topic_alignment": 0.8075,
-            "surrounding_context": 0.3,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.12
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
             "UNATTRIBUTED_LATE_CONCURRENCY"
           ],
           "recommended_action": "re_retrieve_classical_or_prune"
@@ -1778,7 +1774,7 @@
       },
       "category": "zohar_kabbalah",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "proof_text",
       "display_ref_he": "ראשית חכמה ח׳:כ״ה",
       "sefaria_ref": "Reshit Chokhmah, Gate of Love 8:25",
       "sefaria_url": "https://www.sefaria.org/Reshit_Chokhmah%2C_Gate_of_Love_8.25",
@@ -1852,24 +1848,23 @@
         "audit_id": "aud-cit-mem-miketz-5673-01-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5181,
+          "composite_score": 0.6212,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.531,
-            "relevance": 0.2458,
-            "topic_alignment": 0.6542,
+            "lexical_fidelity": 0.7275,
+            "relevance": 0.3377,
+            "topic_alignment": 0.8075,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "MISSING_RARE_IDF",
-            "TRUNCATED_QUOTE_EDGE"
+            "MISSING_RARE_IDF"
           ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
@@ -2192,23 +2187,21 @@
         "audit_id": "aud-cit-miketz-5673-01-27",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8323,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.931,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.92
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "quote_spans": [
@@ -2249,13 +2242,13 @@
         "audit_id": "aud-cit-vag-miketz-5673-01-07-012",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6379,
+          "composite_score": 0.6383,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5352,
             "relevance": 0.9,
-            "topic_alignment": 0.8009,
+            "topic_alignment": 0.8059,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

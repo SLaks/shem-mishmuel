@@ -1055,13 +1055,13 @@
         "audit_id": "aud-cit-chanukah-5674-01-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6581,
+          "composite_score": 0.6822,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.471,
-            "relevance": 0.7079,
-            "topic_alignment": 0.6267,
+            "lexical_fidelity": 0.5074,
+            "relevance": 0.7541,
+            "topic_alignment": 0.6358,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1804,11 +1804,11 @@
         "audit_id": "aud-cit-chanukah-5674-01-s04-07",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4781,
+          "composite_score": 0.4845,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3438,
+            "lexical_fidelity": 0.3886,
             "relevance": 0.4986,
             "topic_alignment": 0.1919,
             "surrounding_context": 0.9,
@@ -1920,12 +1920,12 @@
         "audit_id": "aud-cit-chanukah-5674-01-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8731,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8217,
-            "relevance": 0.8712,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2061,9 +2061,9 @@
         "char_end": 15,
         "exact_text": "ולפי האמור יובן"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "proof_text",
       "display_ref_he": "ראש דוד ל״א",
       "sefaria_ref": "Rosh David, Tetzaveh 31",
       "sefaria_url": "https://www.sefaria.org/Rosh_David%2C_Tetzaveh_31",
@@ -2081,21 +2081,23 @@
         "audit_id": "aud-cit-mem-chanukah-5674-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8672,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "high",
+          "composite_score": 0.6656,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.72
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2371,7 +2373,7 @@
       "dibur_hamatchil_he": "וטעמא דב\"ש כנגד פרי החג וטעמא דב\"ה",
       "target_work": {
         "sefer_he": "דברי ירמיהו על משנה תורה, הלכות תפילה וברכת כהנים",
-        "author_he": "רבותינו הראשונים והאחרונים",
+        "author_he": "אחרונים מפרשי הרמב\"ם",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"

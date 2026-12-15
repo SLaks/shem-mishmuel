@@ -698,12 +698,12 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s28-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8395,
+          "composite_score": 0.8434,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7411,
-            "relevance": 0.8305,
+            "lexical_fidelity": 0.7439,
+            "relevance": 0.8521,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -842,13 +842,13 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s29-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5121,
+          "composite_score": 0.5234,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5464,
+            "lexical_fidelity": 0.5995,
             "relevance": 0.6479,
-            "topic_alignment": 0.6662,
+            "topic_alignment": 0.7076,
             "surrounding_context": 0.9,
             "work_authority_match": 0.2,
             "span_boundary_integrity": 1.0,
@@ -949,13 +949,13 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s29-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7647,
+          "composite_score": 0.7767,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6542,
-            "relevance": 0.7515,
-            "topic_alignment": 0.7503,
+            "lexical_fidelity": 0.6784,
+            "relevance": 0.7374,
+            "topic_alignment": 0.7692,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1004,13 +1004,13 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s30-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7497,
+          "composite_score": 0.8535,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6083,
-            "relevance": 0.844,
-            "topic_alignment": 0.7145,
+            "lexical_fidelity": 0.7925,
+            "relevance": 0.8439,
+            "topic_alignment": 0.8581,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1018,7 +1018,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1108,12 +1108,12 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s30-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7277,
+          "composite_score": 0.7278,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6062,
-            "relevance": 0.6669,
+            "relevance": 0.667,
             "topic_alignment": 0.7128,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1163,13 +1163,13 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s30-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6278,
+          "composite_score": 0.6561,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4667,
-            "relevance": 0.4897,
-            "topic_alignment": 0.5985,
+            "lexical_fidelity": 0.5091,
+            "relevance": 0.5222,
+            "topic_alignment": 0.6371,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

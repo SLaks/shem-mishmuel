@@ -144,7 +144,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 326,
+            "raw_end": 325,
             "step_he": "הבחנה בין קרבנות ההווה לתיקון האדם וקרבנות העתיד לתיקון החי"
           },
           {
@@ -155,6 +155,11 @@
           }
         ],
         "punct_edits": [
+          {
+            "raw_pos": 324,
+            "replace_len": 1,
+            "text": "."
+          },
           {
             "raw_pos": 326,
             "replace_len": 0,
@@ -329,7 +334,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 314,
+            "raw_end": 313,
             "step_he": "הכרעת האדמו״ר מסוכטשוב בין שיטות קוצק וגור בטהרת המחשבה בקדשים"
           },
           {
@@ -340,6 +345,21 @@
           }
         ],
         "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 26,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 312,
+            "replace_len": 1,
+            "text": "."
+          },
           {
             "raw_pos": 711,
             "replace_len": 0,
@@ -383,23 +403,21 @@
         "audit_id": "aud-cit-miketz-5672-08-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8463,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.952,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-NC",
@@ -421,7 +439,7 @@
         "char_end": 358,
         "exact_text": "והנה העוסק בתורת עולה כאלו הקריב"
       },
-      "category": "rishonim",
+      "category": "zohar_kabbalah",
       "citation_mode": "direct_quote",
       "usage_role": "kushya_target",
       "display_ref_he": "עבודת הקודש (גבאי) ג׳:ג׳:ו׳",
@@ -499,8 +517,8 @@
         "audit_id": "aud-cit-miketz-5672-08-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.561,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.6474,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -510,14 +528,13 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
             "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
-            "TRUNCATED_QUOTE_EDGE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "TRUNCATED_QUOTE_EDGE"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "quote_spans": [

@@ -161,7 +161,71 @@
           "expanded_he": "חס ושלום"
         }
       ],
-      "step_he": "חקירת הוכחת יעקב בצדקת יוסף ויסוד ההכרה שגם ההסתר הוא אלקות"
+      "step_he": "חקירת הוכחת יעקב בצדקת יוסף ויסוד ההכרה שגם ההסתר הוא אלקות",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 30,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 41,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 81,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 121,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 135,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 373,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 397,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 616,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 638,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 855,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 870,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 2,
@@ -229,7 +293,61 @@
           "expanded_he": "וגומר"
         }
       ],
-      "step_he": "ביטול תחושת הנטישה כמקור להסתר פנים והראיה מיוסף"
+      "step_he": "ביטול תחושת הנטישה כמקור להסתר פנים והראיה מיוסף",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 28,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 29,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 38,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 61,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 82,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 513,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 535,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 542,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 563,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -351,7 +469,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "ישעיהו מ׳:כ״ז",
       "sefaria_ref": "Isaiah 40:27",
       "sefaria_url": "https://www.sefaria.org/Isaiah_40.27",
@@ -663,21 +781,20 @@
         "audit_id": "aud-cit-vayigash-5672-05-08",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5792,
+          "composite_score": 0.6338,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.3,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.12
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
             "UNATTRIBUTED_LATE_CONCURRENCY"
           ],
           "recommended_action": "re_retrieve_classical_or_prune"
@@ -782,20 +899,21 @@
         "audit_id": "aud-cit-vayigash-5672-05-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6338,
+          "composite_score": 0.5792,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.12
           },
           "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
             "UNATTRIBUTED_LATE_CONCURRENCY"
           ],
           "recommended_action": "re_retrieve_classical_or_prune"
@@ -907,20 +1025,21 @@
         "audit_id": "aud-cit-vayigash-5672-05-11",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6156,
+          "composite_score": 0.561,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.12
           },
           "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
             "TRUNCATED_QUOTE_EDGE",
             "UNATTRIBUTED_LATE_CONCURRENCY"
           ],
@@ -955,7 +1074,7 @@
         "char_end": 92,
         "exact_text": "ואנכי הסתר אסתיר פני ביום ההוא"
       },
-      "category": "mishnah_tosefta",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "הכתב והקבלה, דברים ל״א:י״ח:א׳",
@@ -975,20 +1094,21 @@
         "audit_id": "aud-cit-vayigash-5672-05-12",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6198,
+          "composite_score": 0.5792,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.9025,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.12
           },
           "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
             "UNATTRIBUTED_LATE_CONCURRENCY"
           ],
           "recommended_action": "re_retrieve_classical_or_prune"
@@ -1490,7 +1610,7 @@
       "dibur_hamatchil_he": "וחכיתי לה׳ המסתיר פניו מבית יעקב",
       "target_work": {
         "sefer_he": "מקור מים חיים על בעל שם טוב",
-        "author_he": "ראשונים / קבלה",
+        "author_he": "הבעל שם טוב והמגיד ממזריטש",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד",
         "reliability": "primary"

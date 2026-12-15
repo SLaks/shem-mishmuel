@@ -154,7 +154,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 490,
+            "raw_end": 489,
             "step_he": "הצגת דברי האבני נזר שהמקדש ממוצע כצואר ושלושת כליו לפי הארי"
           },
           {
@@ -356,7 +356,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית מ״ה:י״ד",
       "sefaria_ref": "Genesis 45:14",
       "sefaria_url": "https://www.sefaria.org/Genesis_45.14",
@@ -406,7 +406,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "display_ref_he": "בראשית רבה צ״ג:י״ב",
       "sefaria_ref": "Bereshit Rabbah 93:12",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
@@ -464,7 +464,7 @@
       },
       "category": "rishonim",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "proof_text",
       "display_ref_he": "רש\"י על בראשית מ״ה:י״ד:א׳",
       "sefaria_ref": "Rashi on Genesis 45:14:1",
       "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_45.14.1",
@@ -518,7 +518,7 @@
         "char_end": 191,
         "exact_text": "ואיתא במפרשים שבהמ\"ק נקרא צואר כמ\"ש כמגדל דוד צוארך"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "מהרש\"א חידושי אגדות/מגילה/טז/ב (קטע ד׳)",
@@ -539,7 +539,7 @@
         "audit_id": "aud-cit-vag-vayigash-5673-03-01-007",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7666,
+          "composite_score": 0.7677,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -550,7 +550,7 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 0.95
           },
           "action_flags": [],
           "recommended_action": "blind_review_lexical_fidelity"
@@ -643,13 +643,13 @@
         "audit_id": "aud-cit-vag-vayigash-5673-03-01-008",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.593,
+          "composite_score": 0.5968,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4181,
             "relevance": 0.7446,
-            "topic_alignment": 0.3701,
+            "topic_alignment": 0.3788,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -740,7 +740,7 @@
         "char_end": 107,
         "exact_text": "ז\"ל יכוין את לבו נגד בית"
       },
-      "category": "acharonim_chassidus",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "יד רמה כ״ה ע״ב:א׳",
@@ -1057,7 +1057,7 @@
       "dibur_hamatchil_he": "ויפול על צוארי בנימין",
       "target_work": {
         "sefer_he": "מדרש רבה חומש בראשית",
-        "author_he": "מדרש רבה חומש בראשית",
+        "author_he": "מדרש אגדה",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"

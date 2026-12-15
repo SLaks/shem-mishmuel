@@ -164,6 +164,16 @@
             "text": ":"
           },
           {
+            "raw_pos": 288,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 304,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 319,
             "replace_len": 0,
             "text": "”"
@@ -298,16 +308,36 @@
       ],
       "resolves_kushya_ids": [],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 151,
+            "step_he": "יסוד מאביו הקדוש ששליטת גלות מצריכה אחיזה והשתוות עם המשעבד"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 152,
+            "raw_end": 484,
+            "step_he": "דיבור הבטלה של יעקב יצר פגם בברית הלשון לאחיזת גלות מצרים"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 485,
+            "raw_end": 820,
+            "step_he": "השם זימן דיבור זה ליעקב לקיום גלות קל לצורך כלל ישראל"
+          }
+        ],
         "punct_edits": [
+          {
+            "raw_pos": 54,
+            "replace_len": 0,
+            "text": "”"
+          },
           {
             "raw_pos": 64,
             "replace_len": 0,
             "text": ":"
-          },
-          {
-            "raw_pos": 65,
-            "replace_len": 0,
-            "text": "”"
           },
           {
             "raw_pos": 93,
@@ -378,26 +408,6 @@
             "raw_pos": 819,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 151,
-            "step_he": "יסוד מאביו הקדוש ששליטת גלות מצריכה אחיזה והשתוות עם המשעבד"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 152,
-            "raw_end": 484,
-            "step_he": "דיבור הבטלה של יעקב יצר פגם בברית הלשון לאחיזת גלות מצרים"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 485,
-            "raw_end": 820,
-            "step_he": "השם זימן דיבור זה ליעקב לקיום גלות קל לצורך כלל ישראל"
           }
         ]
       },
@@ -661,6 +671,38 @@
         "k1"
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 111,
+            "step_he": "קושיא כיצד הסיר השם שמירתו מעל השבטים הקדושים שיחטאו וייענשו"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 112,
+            "raw_end": 447,
+            "step_he": "שלושת פרטי דיבת יוסף במדרש מתפרשים כמאורעות שהשתלשלו זה אחר זה"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 448,
+            "raw_end": 837,
+            "step_he": "האחים לא עברו עבירה אלא התנהגותם נחשבה לחסרון רק לפי גדלותם"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 838,
+            "raw_end": 941,
+            "step_he": "המגמה הייתה רק שנדמה ליוסף שעברו על חובת והייתם נקיים"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 942,
+            "raw_end": 1128,
+            "step_he": "מניעת זהירות בלא כוונת חטא יכלה להזדמן מאת ההשגחה כשגגה"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 76,
@@ -791,38 +833,6 @@
             "raw_pos": 1127,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 111,
-            "step_he": "קושיא כיצד הסיר השם שמירתו מעל השבטים הקדושים שיחטאו וייענשו"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 112,
-            "raw_end": 447,
-            "step_he": "שלושת פרטי דיבת יוסף במדרש מתפרשים כמאורעות שהשתלשלו זה אחר זה"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 448,
-            "raw_end": 837,
-            "step_he": "האחים לא עברו עבירה אלא התנהגותם נחשבה לחסרון רק לפי גדלותם"
-          },
-          {
-            "sub_index": 4,
-            "raw_start": 838,
-            "raw_end": 941,
-            "step_he": "המגמה הייתה רק שנדמה ליוסף שעברו על חובת והייתם נקיים"
-          },
-          {
-            "sub_index": 5,
-            "raw_start": 942,
-            "raw_end": 1128,
-            "step_he": "מניעת זהירות בלא כוונת חטא יכלה להזדמן מאת ההשגחה כשגגה"
           }
         ]
       },
@@ -1236,7 +1246,7 @@
       "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 12:9",
       "discourse_role": "tirutz",
       "source_raw": "ונראה דהנה במדרש יוסף בן שבע עשרה שנה וגו' ואת אמר והוא נער אלא שהי' עושה מעשה נערות ממשמש בעיניו מתלה בעקיבו מתקן בשערו, ואף שבודאי הי' לו בזה כוונה טובה, ובפשיטות י\"ל שראה ברוה\"ק שעתיד למלוך, והי' צריך שיהי' נראה יפה, כאמרם ז\"ל והמלך והכלה ירחצו את פניהם, או כוונה אחרת טובה כענין הלל שעשה חסד לעלובתא, ומי עמד בסוד קדושים לידע כוונתו הטובה בזה, מ\"מ להרואים שלא ידעו כוונתו הטובה הי' נראה ח\"ו כמתייהר, והי' נראה בעיני הרואים שפגם באלו שלשה דברים, ויש לומר ששלשה אלו הם פגם בגוף ונפש ושכל, מתלה בעקיבו הוא פגם בגוף, ממשמש בעיניו הוא פגם בנפש, שהראי' הוא מכחות הנפש שמשכנה בלב כנ\"ל, שהלב הוא ג\"ע שבאדם והעינים הם שערי ג\"ע, מתקן בשערו פגם בשכל, דהשערות הם באים ממותרי ליחות המוח שבראש, וע\"כ מתייחסים השערות להשכל שבאדם, וכמו שדברנו בזה במצות גדל פרע שער ראשו של נזיר, וע\"כ שלשה אלה שהם מתייחסים לגוף ונפש ושכל הביאוהו לטעות לדמות באחיו שעברו על שלשה דברים הנ\"ל שמתייחסים לפגם גוף ונפש ושכל:",
-      "source_nikud": "וְנִרְאֶה דְּהִנֵּה בַּמִּדְרָשׁ יוֹסֵף בֶּן שְׁבַע עֶשְׂרֵה שָׁנָה וגו' וְאַתְּ אָמַר וְהוּא נַעַר אֶלָּא שֶׁהָיָ' עוֹשֶׂה מַעֲשֵׂה נַעֲרוּת מְמַשְׁמֵשׁ בְּעֵינָיו מְתַלֶּה בַּעֲקֵיבוֹ מְתַקֵּן בְּשַׂעֲרוֹ, וְאַף שֶׁבְּוַדַּאי הָיָ' לוֹ בָּזֶה כַּוָּונָה טוֹבָה, וּבִפְשִׁיטוּת י\"ל שֶׁרָאָה ברוה\"ק שֶׁעָתִיד לִמְלוֹךְ, וְהָיָ' צָרִיךְ שֶׁיִּהְיֶ' נִרְאֶה יָפֶה, כְּאׇמְרָם ז\"ל וְהַמֶּלֶךְ וְהַכַּלָּה יִרְחֲצוּ אֶת פְּנֵיהֶם, אוֹ כַּוָּונָה אַחֶרֶת טוֹבָה כְּעִנְיַן הִלֵּל שֶׁעָשָׂה חֶסֶד לְעַלּוּבְתָּא, וּמִי עָמַד בְּסוֹד קְדוֹשִׁים לֵידַע כַּוָּונָתוֹ הַטּוֹבָה בָּזֶה, מ\"מ לְהָרוֹאִים שֶׁלֹּא יָדְעוּ כַּוָּונָתוֹ הַטּוֹבָה הָיָ' נִרְאֶה ח\"ו כְּמִתְיַיהֵר, וְהָיָ' נִרְאֶה בְּעֵינֵי הָרוֹאִים שֶׁפָּגַם בְּאֵלּוּ שְׁלֹשָׁה דְּבָרִים, וְיֵשׁ לוֹמַר שֶׁשְּׁלֹשָׁה אֵלּוּ הֵם פְּגָם בְּגוּף וְנֶפֶשׁ וְשֵׂכֶל, מְתַלֶּה בַּעֲקֵיבוֹ הוּא פְּגָם בַּגּוּף, מְמַשְׁמֵשׁ בְּעֵינָיו הוּא פְּגָם בַּנֶּפֶשׁ, שֶׁהָרְאָיָ' הוּא מִכֹּחוֹת הַנֶּפֶשׁ שֶׁמִּשְׁכְּנָהּ בַּלֵּב כנ\"ל, שֶׁהַלֵּב הוּא ג\"ע שֶׁבָּאָדָם וְהָעֵינַיִם הֵם שַׁעֲרֵי ג\"ע, מְתַקֵּן בִּשְׂעָרוֹ פְּגָם בַּשֵּׂכֶל, דְּהַשְּׂעָרוֹת הֵם בָּאִים מִמּוֹתְרֵי לֵיחוֹת הַמּוֹחַ שֶׁבָּרֹאשׁ, וע\"כ מִתְיַיחֲסִים הַשְּׂעָרוֹת לְהַשֵּׂכֶל שֶׁבָּאָדָם, וּכְמוֹ שֶׁדִּבַּרְנוּ בָּזֶה בְּמִצְוַת גַּדֵּל פֶּרַע שְׂעַר רֹאשׁוֹ שֶׁל נְזִיר, וע\"כ שְׁלֹשָׁה אֵלֶּה שֶׁהֵם מִתְיַיחֲסִים לְגוּף וְנֶפֶשׁ וְשֵׂכֶל הֱבִיאוּהוּ לִטְעוֹת לְדַמּוֹת בְּאֶחָיו שֶׁעָבְרוּ עַל שְׁלֹשָׁה דְּבָרִים הנ\"ל שֶׁמִּתְיַיחֲסִים לִפְגָם גּוּף וְנֶפֶשׁ וְשֵׂכֶל:",
+      "source_nikud": "וְנִרְאֶה דְּהִנֵּה בַּמִּדְרָשׁ יוֹסֵף בֶּן שְׁבַע עֶשְׂרֵה שָׁנָה וגו' וְאַתְּ אָמַר וְהוּא נַעַר אֶלָּא שֶׁהָיָ' עוֹשֶׂה מַעֲשֵׂה נַעֲרוּת מְמַשְׁמֵשׁ בְּעֵינָיו מְתַלֶּה בַּעֲקֵיבוֹ מְתַקֵּן בְּשַׂעֲרוֹ, וְאַף שֶׁבְּוַדַּאי הָיָ' לוֹ בָּזֶה כַּוָּונָה טוֹבָה, וּבִפְשִׁיטוּת י\"ל שֶׁרָאָה ברוה\"ק שֶׁעָתִיד לִמְלוֹךְ, וְהָיָ' צָרִיךְ שֶׁיִּהְיֶ' נִרְאֶה יָפֶה, כְּאׇמְרָם ז\"ל וְהַמֶּלֶךְ וְהַכַּלָּה יִרְחֲצוּ אֶת פְּנֵיהֶם, אוֹ כַּוָּונָה אַחֶרֶת טוֹבָה כְּעִנְיַן הִלֵּל שֶׁעָשָׂה חֶסֶד לְעַלּוּבְתָּא, וּמִי עָמַד בְּסוֹד קְדוֹשִׁים לֵידַע כַּוָּונָתוֹ הַטּוֹבָה בָּזֶה, מ\"מ לְהָרוֹאִים שֶׁלֹּא יָדְעוּ כַּוָּונָתוֹ הַטּוֹבָה הָיָ' נִרְאֶה ח\"ו כְּמִתְיַיהֵר, וְהָיָ' נִרְאֶה בְּעֵינֵי הָרוֹאִים שֶׁפָּגַם בְּאֵלּוּ שְׁלֹשָׁה דְּבָרִים, וְיֵשׁ לוֹמַר שֶׁשְּׁלֹשָׁה אֵלּוּ הֵם פְּגָם בְּגוּף וְנֶפֶשׁ וְשֵׂכֶל, מְתַלֶּה בַּעֲקֵיבוֹ הוּא פְּגָם בַּגּוּף, מְמַשְׁמֵשׁ בְּעֵינָיו הוּא פְּגָם בַּנֶּפֶשׁ, שֶׁהָרְאָיָ' הוּא מִכֹּחוֹת הַנֶּפֶשׁ שֶׁמִּשְׁכְּנָהּ בַּלֵּב כנ\"ל, שֶׁהַלֵּב הוּא ג\"ע שֶׁבָּאָדָם וְהָעֵינַיִם הֵם שַׁעֲרֵי ג\"ע, מְתַקֵּן בְּשַׂעֲרוֹ פְּגָם בַּשֵּׂכֶל, דְּהַשְּׂעָרוֹת הֵם בָּאִים מִמּוֹתְרֵי לֵיחוֹת הַמּוֹחַ שֶׁבָּרֹאשׁ, וע\"כ מִתְיַיחֲסִים הַשְּׂעָרוֹת לְהַשֵּׂכֶל שֶׁבָּאָדָם, וּכְמוֹ שֶׁדִּבַּרְנוּ בָּזֶה בְּמִצְוַת גַּדֵּל פֶּרַע שְׂעַר רֹאשׁוֹ שֶׁל נְזִיר, וע\"כ שְׁלֹשָׁה אֵלֶּה שֶׁהֵם מִתְיַיחֲסִים לְגוּף וְנֶפֶשׁ וְשֵׂכֶל הֱבִיאוּהוּ לִטְעוֹת לְדַמּוֹת בְּאֶחָיו שֶׁעָבְרוּ עַל שְׁלֹשָׁה דְּבָרִים הנ\"ל שֶׁמִּתְיַיחֲסִים לִפְגָם גּוּף וְנֶפֶשׁ וְשֵׂכֶל:",
       "rashei_tevos": [
         {
           "char_start": 38,
@@ -1531,6 +1541,32 @@
         "k2"
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 134,
+            "step_he": "כדי שגלות מצרים הכללית תתפוס נדרש פגם כולל בכל חלקי האדם"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 135,
+            "raw_end": 462,
+            "step_he": "ביוסף התבטא הפגם השכלי בחשדו באחיו והימנעותו מלהוכיח אותם במישור"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 463,
+            "raw_end": 969,
+            "step_he": "היותו קטן בעיניו והימנעותו מלהוכיח פגמו במדרגתו כראש ושכל השבטים"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 970,
+            "raw_end": 1281,
+            "step_he": "מסירת הדיבה נחשבה פגם בדיבור הכולל גוף ונפש והשלימה אחיזת הגלות"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 116,
@@ -1593,7 +1629,7 @@
             "text": "."
           },
           {
-            "raw_pos": 533,
+            "raw_pos": 530,
             "replace_len": 0,
             "text": "”"
           },
@@ -1628,7 +1664,7 @@
             "text": "."
           },
           {
-            "raw_pos": 824,
+            "raw_pos": 821,
             "replace_len": 0,
             "text": "”"
           },
@@ -1682,32 +1718,6 @@
             "replace_len": 1,
             "text": "."
           }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 134,
-            "step_he": "כדי שגלות מצרים הכללית תתפוס נדרש פגם כולל בכל חלקי האדם"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 135,
-            "raw_end": 462,
-            "step_he": "ביוסף התבטא הפגם השכלי בחשדו באחיו והימנעותו מלהוכיח אותם במישור"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 463,
-            "raw_end": 969,
-            "step_he": "היותו קטן בעיניו והימנעותו מלהוכיח פגמו במדרגתו כראש ושכל השבטים"
-          },
-          {
-            "sub_index": 4,
-            "raw_start": 970,
-            "raw_end": 1281,
-            "step_he": "מסירת הדיבה נחשבה פגם בדיבור הכולל גוף ונפש והשלימה אחיזת הגלות"
-          }
         ]
       },
       "step_he": "גם ביוסף הושלם פגם בשכל ובדיבור הכולל גוף ונפש לאחיזת הגלות",
@@ -1725,7 +1735,7 @@
       "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 12:11",
       "discourse_role": "development",
       "source_raw": "וי\"ל ששלשתן תיקן יוסף במצרים, לעומת ממשמש בעיניו, איתא במדרש שאותה הרשעה אמרה לו מסמא אני את עיניך והי' אומר לה ה' פוקח עורים, עד היכן ר\"ה בשם ר\"א אומר עד שנתנה שרתוע של ברזל תחת צוארו עד שיתלה עיניו ויביט בה אעפי\"כ לא הי' מביט בה, ולעומת מתלה בעקיבו, רגלים שלא פסעו בעבירה, ולעומת מתקן בשערו כתיב ולקדקד נזיר אחיו:",
-      "source_nikud": "וי\"ל שֶׁשְּׁלׇשְׁתָּן תִּיקֵּן יוֹסֵף בְּמִצְרַיִם, לְעוּמַּת מְמַשְׁמֵשׁ בְּעֵינָיו, אִיתָא בַּמִּדְרָשׁ שֶׁאוֹתָהּ הָרִשְׁעָה אָמְרָה לוֹ מְסַמָּא אֲנִי אֶת עֵינֶיךָ וְהָיָ' אוֹמֵר לָהּ ה' פּוֹקֵחַ עִוְרִים, עַד הֵיכָן ר\"ה בְּשֵׁם ר\"א אָומַר עַד שֶׁנָּתְנָה שַׁרְתּוּעַ שֶׁל בַּרְזֶל תַּחַת צַוָּארוֹ עַד שֶׁיִּתְלֶה עֵינָיו וְיַבִּיט בָּהּ אעפי\"כ לֹא הָיָ' מַבִּיט בָּהּ, וּלְעוּמַּת מְתַלֶּה בַּעֲקֵיבוֹ, רַגְלַיִם שֶׁלֹא פָּסְעוּ בַּעֲבֵירָה, וּלְעוּמַּת מְתַקֵּן בִּשְׂעָרוֹ כְּתִיב וּלְקׇדְקֹד נְזִיר אֶחָיו:",
+      "source_nikud": "וי\"ל שֶׁשְּׁלׇשְׁתָּן תִּיקֵּן יוֹסֵף בְּמִצְרַיִם, לְעוּמַּת מְמַשְׁמֵשׁ בְּעֵינָיו, אִיתָא בַּמִּדְרָשׁ שֶׁאוֹתָהּ הָרִשְׁעָה אָמְרָה לוֹ מְסַמָּא אֲנִי אֶת עֵינֶיךָ וְהָיָ' אוֹמֵר לָהּ ה' פּוֹקֵחַ עִוְרִים, עַד הֵיכָן ר\"ה בְּשֵׁם ר\"א אוֹמַר עַד שֶׁנָּתְנָה שַׁרְתּוּעַ שֶׁל בַּרְזֶל תַּחַת צַוָּארוֹ עַד שֶׁיִּתְלֶה עֵינָיו וְיַבִּיט בָּהּ אעפי\"כ לֹא הָיָ' מַבִּיט בָּהּ, וּלְעוּמַּת מְתַלֶּה בַּעֲקֵיבוֹ, רַגְלַיִם שֶׁלֹא פָּסְעוּ בַּעֲבֵירָה, וּלְעוּמַּת מְתַקֵּן בְּשַׂעֲרוֹ כְּתִיב וּלְקׇדְקֹד נְזִיר אֶחָיו:",
       "rashei_tevos": [
         {
           "char_start": 0,
@@ -1930,7 +1940,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 233,
+            "raw_pos": 236,
             "replace_len": 0,
             "text": "”"
           },
@@ -2042,7 +2052,7 @@
       "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 12:14",
       "discourse_role": "chasima",
       "source_raw": "וכן יש לומר נמי לעומת שלשה דברים שביוסף מתלה בעקיבו, לעומתו התיקון בשבת שלא יהא הילוכך של שבת כהילוכך של חול, וכבזמירות הילוכך תהא בנחת, וכנגד ממשמש בעיניו, התיקון הוא נר של שבת, ולעומת מסלסל בשערו בשבת הוא חליפת הבגדים וברכו במאור הפנים:",
-      "source_nikud": "וְכֵן יֵשׁ לוֹמַר נָמֵי לְעוּמַּת שְׁלֹשָׁה דְּבָרִים שֶׁבְּיוֹסֵף מְתַלֶּה בַּעֲקֵיבוֹ, לְעוּמָּתוֹ הַתִּיקּוּן בְּשַׁבָּת שֶׁלֹּא יְהֵא הִילּוּכְךָ שֶׁל שַׁבָּת כְּהִילּוּכְךָ שֶׁל חוֹל, וּכְבִזְמִירוֹת הִילּוּכָךְ תְּהֵא בְנַחַת, וּכְנֶגֶד מְמַשְׁמֵשׁ בְּעֵינָיו, הַתִּיקּוּן הוּא נֵר שֶׁל שַׁבָּת, וּלְעוּמַּת מְסַלְסֵל בִּשְׂעָרוֹ בְּשַׁבָּת הוּא חֲלִיפַת הַבְּגָדִים וּבָרְכוּ בִּמְאוֹר הַפָּנִים:",
+      "source_nikud": "וְכֵן יֵשׁ לוֹמַר נָמֵי לְעוּמַּת שְׁלֹשָׁה דְּבָרִים שֶׁבְּיוֹסֵף מְתַלֶּה בַּעֲקֵיבוֹ, לְעוּמָּתוֹ הַתִּיקּוּן בְּשַׁבָּת שֶׁלֹּא יְהֵא הִילּוּכְךָ שֶׁל שַׁבָּת כְּהִילּוּכְךָ שֶׁל חוֹל, וּכְבִזְמִירוֹת הִילּוּכָךְ תְּהֵא בְנַחַת, וּכְנֶגֶד מְמַשְׁמֵשׁ בְּעֵינָיו, הַתִּיקּוּן הוּא נֵר שֶׁל שַׁבָּת, וּלְעוּמַּת מְסַלְסֵל בְּשַׂעֲרוֹ בְּשַׁבָּת הוּא חֲלִיפַת הַבְּגָדִים וּבָרְכוּ בִּמְאוֹר הַפָּנִים:",
       "rashei_tevos": [],
       "resolves_kushya_ids": [],
       "editorial": {
@@ -2205,13 +2215,13 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6601,
+          "composite_score": 0.7011,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5,
-            "relevance": 0.6002,
-            "topic_alignment": 0.63,
+            "lexical_fidelity": 0.5556,
+            "relevance": 0.683,
+            "topic_alignment": 0.6734,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2240,6 +2250,62 @@
         [
           69,
           150
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-mem-vayeshev-5680-01-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 288,
+        "char_end": 304,
+        "exact_text": "עשרה הרוגי מלכות"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רוממות אל על תהילים ס״ט:ה׳:א׳",
+      "sefaria_ref": "Romemot El on Psalms 69:5:1",
+      "sefaria_url": "https://www.sefaria.org/Romemot_El_on_Psalms_69.5.1",
+      "canonical_excerpt_he": "ועל גלות טיטוס שלא בלבד טיטוס היה בעוכרנו בחרבן בית שני כי אם הביא מכל לשונות הגוים כמפורש בספר בן גוריון על כן על הגלות ההוא אמר רבו משערות ראשי אויבי חנם כו' ועוד העולה על כלן והוא ענין עשרה הרוגי מלכות בתואנה שמכרו את יוסף בעשרים כסף ואינו דין של מטה להשיב גזילת אבות אבותיהם וזהו עצמו מצמיתי כי עצמו כח מצמיתי אויבי שקר שאומרים שהם אויבי על עשותנו גזל ושכונתם לעשות משפט והוא שקר כי אין עושים רק משנאתם אותנו להנקם ממנו כי אשר לא גזלתי אז אשיב ומלת אז היא לומר כי אז לא גזל כ\"א בדור שהי' יוסף חי אלא שנתגלגלו אז והוא שלא כדין בדיני אדם:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayeshev-5680-01-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.931,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Romemot_El_on_Psalms_69.5.1",
+      "quote_spans": [
+        [
+          188,
+          204
         ]
       ]
     },
@@ -2534,13 +2600,13 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s03-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6601,
+          "composite_score": 0.6872,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4779,
-            "relevance": 0.7868,
-            "topic_alignment": 0.5099,
+            "lexical_fidelity": 0.498,
+            "relevance": 0.8419,
+            "topic_alignment": 0.6284,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3393,7 +3459,7 @@
         "char_end": 773,
         "exact_text": "בירושלמי הובא במת\"כ ונוהגים בהם כעבדים"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "מתנות כהונה על בראשית רבה פ״ד:ז׳:ד׳",
@@ -3460,11 +3526,11 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s05-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.825,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -3888,7 +3954,7 @@
         "char_end": 877,
         "exact_text": "שנוהגין בבני השפחות כעבדים"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "מתנות כהונה על בראשית רבה פ״ד:ז׳:ד׳",
@@ -3957,13 +4023,13 @@
         "audit_id": "aud-cit-cue-vayeshev-5680-01-s06-148",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.746,
+          "composite_score": 0.7757,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5902,
+            "lexical_fidelity": 0.6429,
             "relevance": 0.9,
-            "topic_alignment": 0.7004,
+            "topic_alignment": 0.7415,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -5005,13 +5071,13 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s10-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6069,
+          "composite_score": 0.6509,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.414,
-            "relevance": 0.578,
-            "topic_alignment": 0.5403,
+            "lexical_fidelity": 0.4725,
+            "relevance": 0.7026,
+            "topic_alignment": 0.5464,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -5179,11 +5245,11 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s10-09",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8993,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9139,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8687,
+            "lexical_fidelity": 0.9435,
             "relevance": 0.8969,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -5374,13 +5440,13 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s11-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8272,
+          "composite_score": 0.8115,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7537,
-            "relevance": 0.8055,
-            "topic_alignment": 0.8279,
+            "lexical_fidelity": 0.727,
+            "relevance": 0.8005,
+            "topic_alignment": 0.8071,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -5484,23 +5550,21 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s11-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6376,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "escalate",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.2,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "EXPLICIT_WORK_MISMATCH"
-          ],
-          "recommended_action": "re_retrieve_with_context_constraint"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -5695,7 +5759,7 @@
         "char_end": 347,
         "exact_text": "בני השפחות ונוהגים בהם כעבדים"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "מתנות כהונה על בראשית רבה פ״ד:ז׳:ד׳",
@@ -5762,11 +5826,11 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s12-07",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6074,
+          "composite_score": 0.6102,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3789,
+            "lexical_fidelity": 0.3847,
             "relevance": 0.7043,
             "topic_alignment": 0.5734,
             "surrounding_context": 0.9,

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-11T20:36:19+00:00",
+  "updated_at": "2026-12-15T01:42:29+00:00",
   "applied_runs": {
     "typo": [
       "typo_pass_01",
@@ -27,7 +27,11 @@
     ],
     "nikud": [
       "contextual_override_sync"
-    ]
+    ],
+    "obligation_ledger": [],
+    "citation_actions": [],
+    "detector_recall": [],
+    "citation_zone": []
   },
   "pipelines": {
     "typo": {
@@ -38672,6 +38676,22 @@
         }
       },
       "suppressed_morph_rules": {}
+    },
+    "obligation_ledger": {
+      "obligation_thresholds": {},
+      "waived_obligations": {}
+    },
+    "citation_actions": {
+      "action_handler_precision": {}
+    },
+    "detector_recall": {
+      "class_recall": {}
+    },
+    "citation_zone": {
+      "learned_zone_cues": {},
+      "learned_zone_ref_compat": {},
+      "rejected_zone_ref_pairs": {},
+      "learned_discourse_breaks": {}
     }
   },
   "channel_metrics": {
@@ -38807,6 +38827,10 @@
         "rejected": 21
       }
     },
-    "nikud": {}
+    "nikud": {},
+    "obligation_ledger": {},
+    "citation_actions": {},
+    "detector_recall": {},
+    "citation_zone": {}
   }
 }

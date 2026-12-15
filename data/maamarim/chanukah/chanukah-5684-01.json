@@ -327,6 +327,38 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 262,
+            "step_he": "דיוק בהודאת על הנסים שלא הזכירה נס המנורה אלא הדלקה בחצרות"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 263,
+            "raw_end": 851,
+            "step_he": "ראיה מהפסיקתא שהנרות על הדלקה ההלל על הגאולה וההודאה על המלחמה"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 852,
+            "raw_end": 1058,
+            "step_he": "טעם ניסי המלחמה הגלויים לחיזוק אמונת ישראל בשעת רפיון רוחני"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 1059,
+            "raw_end": 1222,
+            "step_he": "העדפת הישועה הרוחנית על הגשמית כטעם המניעה מתקנת משתה ושמחה"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 1223,
+            "raw_end": 1309,
+            "step_he": "יישוב השמטת נס הנרות מנוסח ההודאה שנתקנה על ניצחון המלחמה"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 86,
@@ -359,14 +391,14 @@
             "text": "."
           },
           {
+            "raw_pos": 434,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
             "raw_pos": 452,
             "replace_len": 0,
             "text": ":"
-          },
-          {
-            "raw_pos": 453,
-            "replace_len": 0,
-            "text": "”"
           },
           {
             "raw_pos": 747,
@@ -397,38 +429,6 @@
             "raw_pos": 1308,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 262,
-            "step_he": "דיוק בהודאת על הנסים שלא הזכירה נס המנורה אלא הדלקה בחצרות"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 263,
-            "raw_end": 851,
-            "step_he": "ראיה מהפסיקתא שהנרות על הדלקה ההלל על הגאולה וההודאה על המלחמה"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 852,
-            "raw_end": 1058,
-            "step_he": "טעם ניסי המלחמה הגלויים לחיזוק אמונת ישראל בשעת רפיון רוחני"
-          },
-          {
-            "sub_index": 4,
-            "raw_start": 1059,
-            "raw_end": 1222,
-            "step_he": "העדפת הישועה הרוחנית על הגשמית כטעם המניעה מתקנת משתה ושמחה"
-          },
-          {
-            "sub_index": 5,
-            "raw_start": 1223,
-            "raw_end": 1309,
-            "step_he": "יישוב השמטת נס הנרות מנוסח ההודאה שנתקנה על ניצחון המלחמה"
           }
         ]
       },
@@ -468,7 +468,7 @@
         "char_end": 148,
         "exact_text": "בט\"ז הא דלא קבעו למשתה ולשמחה כמו בפורים, דבפורים הי' הנס מפורסם להצלת נפשות משא\"כ בחנוכה אע\"ג שהי' ישועה ממנו ית\"ש במלחמה מ\"מ לא הי' מפורסם ע\"צ הנס"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "opening_catalyst",
       "display_ref_he": "ט\"ז על שולחן ערוך, אורח חיים תר״ע:ג׳",
@@ -776,13 +776,13 @@
         "audit_id": "aud-cit-chanukah-5684-01-s03-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8505,
+          "composite_score": 0.8512,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7543,
             "relevance": 0.8765,
-            "topic_alignment": 0.9899,
+            "topic_alignment": 0.9971,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -897,7 +897,7 @@
       "dibur_hamatchil_he": "הא דלא קבעו למשתה ולשמחה כמו בפורים",
       "target_work": {
         "sefer_he": "פרי מגדים על אורח חיים",
-        "author_he": "רבותינו הראשונים והאחרונים",
+        "author_he": "רבי יוסף תאומים",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"

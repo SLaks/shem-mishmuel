@@ -134,7 +134,21 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "נוֹחַ"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 39,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 2,
@@ -269,7 +283,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 1162,
+            "raw_end": 1161,
             "step_he": "מדרגת בנימין כצדיק יסוד עולם ואי הרגשת השבטים בהשפעה כבנביאי אליהו"
           },
           {
@@ -339,6 +353,11 @@
             "raw_pos": 741,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 1160,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 1218,
@@ -451,7 +470,7 @@
         "char_end": 149,
         "exact_text": "שכתבו המפרשים שרצו לבדוק אותם באהבתם לבנימין"
       },
-      "category": "acharonim_chassidus",
+      "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "diyuk_wording",
       "display_ref_he": "צרור המור על התורה, בראשית מ״ג:ל״ג:א׳",
@@ -660,11 +679,11 @@
         "audit_id": "aud-cit-miketz-5672-09-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8187,
+          "composite_score": 0.8354,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.8833,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,

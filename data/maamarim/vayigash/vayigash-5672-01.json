@@ -266,7 +266,61 @@
           "expanded_he": "שם שמים"
         }
       ],
-      "step_he": "השוואת מהות יוסף בסתר ומהות יהודה בהתגלות מתוך קידוש השם"
+      "step_he": "השוואת מהות יוסף בסתר ומהות יהודה בהתגלות מתוך קידוש השם",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 301,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 337,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 344,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 378,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 870,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 888,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1003,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1017,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1119,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1139,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -369,7 +423,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 713,
+            "raw_end": 712,
             "step_he": "מעלת ההסתר בהמשכת השפע מול מעלת ההתגלות בהעלאת העולם התחתון"
           },
           {
@@ -389,6 +443,11 @@
             "raw_pos": 390,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 711,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 731,
@@ -512,7 +571,51 @@
           "phrase_he": "אנא איזיל עם כל בני היכלי ואתבע עלה",
           "gloss_he": "אני אלך עם כל פמליא של מעלה ואתבע את גאולתה"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 18,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 47,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 112,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 133,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 338,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 359,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 720,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 755,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 5,
@@ -561,7 +664,31 @@
           "phrase_he": "ועל חדא תרתי נהורא לה ימטי",
           "gloss_he": "במידה כפולה יגיע האור העליון לנשמת ישראל"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 165,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 186,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 288,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 314,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 6,
@@ -630,7 +757,41 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "פֶּתַח"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 163,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 168,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 195,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 201,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 310,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 341,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -642,7 +803,7 @@
         "char_end": 337,
         "exact_text": "ש\"ש בסתר לפיכך הוסיפו לו אות אחת משמו של"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "opening_catalyst",
       "display_ref_he": "עין יעקב, סוטה ל״ו ב ז׳:כ״א",
@@ -773,7 +934,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "display_ref_he": "בראשית ל״ט:ו׳",
       "sefaria_ref": "Genesis 39:6",
       "sefaria_url": "https://www.sefaria.org/Genesis_39.6",
@@ -1650,13 +1811,13 @@
         "audit_id": "aud-cit-vayigash-5672-01-15",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8442,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.8616,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7825,
+            "lexical_fidelity": 0.815,
             "relevance": 0.8124,
-            "topic_alignment": 0.8503,
+            "topic_alignment": 0.8757,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1706,8 +1867,8 @@
         "audit_id": "aud-cit-vayigash-5672-01-16",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6656,
-          "weakest_dimension": "surrounding_context",
+          "composite_score": 0.5792,
+          "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -1717,12 +1878,13 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.72
+            "chronological_plausibility": 0.12
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
           ],
-          "recommended_action": "blind_review_surrounding_context"
+          "recommended_action": "re_retrieve_classical_or_prune"
         }
       },
       "quote_spans": [

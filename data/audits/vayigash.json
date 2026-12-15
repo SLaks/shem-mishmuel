@@ -1718,6 +1718,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayigash-5674-01-s06-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayigash-5674-01-s06-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:1-7:6",
+        "candidate_sefaria_ref": "Romemot El on Psalms 69:5:1",
+        "input_payload_sha256": "21e644f41aa33e1325cca5f169838c117bea9c8c3f7d288ca79c8cf892efc65a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayigash-5674-01-s07-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayigash-5674-01-s07-01",
@@ -1828,6 +1850,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayigash-5674-03-s01-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayigash-5674-03-s01-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:10-12:1",
+        "candidate_sefaria_ref": "Romemot El on Psalms 69:5:1",
+        "input_payload_sha256": "4ca9af83c6584a5473a7513ea4d1a748a6caf3dc0d93386bce5b07625d50c57e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayigash-5674-03-s03-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayigash-5674-03-s03-01",
@@ -1841,6 +1885,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:10-12:3",
         "candidate_sefaria_ref": "Bereshit Rabbah 93:12",
         "input_payload_sha256": "13d728212cfd20908ac3581f2e94f11d66b7175d3c2d25a2645fae47b535c886"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayigash-5674-03-s03-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayigash-5674-03-s03-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:10-12:3",
+        "candidate_sefaria_ref": "Romemot El on Psalms 69:5:1",
+        "input_payload_sha256": "1abc4df3aef47ed8c3cd99a79fdebe406bcb4ec3f1d381ff6aaed5d95e7315e2"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -2422,6 +2488,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayigash-5677-02-s01-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayigash-5677-02-s01-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:19:1",
+        "candidate_sefaria_ref": "Romemot El on Psalms 69:5:1",
+        "input_payload_sha256": "48c9ffb58e811c9e4c0fdfa5058ca6e201de9fa90511fe7f4928f9e47871ab9f"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayigash-5677-03-s03-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayigash-5677-03-s03-01",
@@ -2620,6 +2708,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayigash-5678-01-s11-04",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayigash-5678-01-s11-04",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:1-17:11",
+        "candidate_sefaria_ref": "Sefer HaMitzvot, Positive Commandments 33:1",
+        "input_payload_sha256": "83cf5ebb6c5c9a0f9fdaa252f45ca4db5cd8053564b17b707009129d9fcf8213"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayigash-5678-01-s12-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayigash-5678-01-s12-01",
@@ -2765,6 +2875,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:18-23:2",
         "candidate_sefaria_ref": "Megalleh Amukkot on Torah, Miketz 8",
         "input_payload_sha256": "a34375edf16e98c668d8c929cb5bb470301a3e79b475d8921170c3f308edf06e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayigash-5678-02-s03-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayigash-5678-02-s03-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:18-23:3",
+        "candidate_sefaria_ref": "Romemot El on Psalms 69:5:1",
+        "input_payload_sha256": "e0625e6899bf0a107b44ca41970167cd08ccad325e5b3db48073851d5c35245f"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -12337,28 +12469,6 @@
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.85
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vayigash-5678-01-44",
-      "connection_class": "citation",
-      "target_object_id": "cit-vayigash-5678-01-44",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:1-17:11",
-        "candidate_sefaria_ref": "Keli Chemdah on Torah, Yitro 2:6",
-        "input_payload_sha256": "c154934cb814e6c324644494f3ba24725ae20cd90432e0c6e7ca51e9f1474d40"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.99
       },
       "verdict": "accepted"
     },

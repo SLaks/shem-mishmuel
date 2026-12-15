@@ -140,7 +140,61 @@
           "phrase_he": "איש מרכבה",
           "gloss_he": "דרגת צדיק שגופו ונפשו בטלים לגמרי להשראת השכינה"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 6,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 31,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 40,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 50,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 66,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 110,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 148,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 160,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 470,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 491,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -231,7 +285,41 @@
           "phrase_he": "דאחיד בשמיא וארעא",
           "gloss_he": "ביטוי בזוהר לצדיק המחבר בין העליונים לתחתונים"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 280,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 297,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 546,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 572,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 912,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 926,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 4,
@@ -302,7 +390,21 @@
           "expanded_he": "בפירוש"
         }
       ],
-      "step_he": "העונג בקדושת השבת נחשב מעשה וכלי לחול בו הברכה"
+      "step_he": "העונג בקדושת השבת נחשב מעשה וכלי לחול בו הברכה",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 78,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 99,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 5,
@@ -351,7 +453,21 @@
           "expanded_he": "בחינת"
         }
       ],
-      "step_he": "ליוסף שבמדרגת שבת נחשבה ההשתדלות החיצונית כחוסר ביטחון וכחילול שבת"
+      "step_he": "ליוסף שבמדרגת שבת נחשבה ההשתדלות החיצונית כחוסר ביטחון וכחילול שבת",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 114,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 135,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 6,
@@ -458,7 +574,51 @@
           "expanded_he": "בזוהר הקדוש"
         }
       ],
-      "step_he": "שאלה מדוע לא הבין יוסף זאת ופקפוק בתחבולתו להביא את בנימין"
+      "step_he": "שאלה מדוע לא הבין יוסף זאת ופקפוק בתחבולתו להביא את בנימין",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 271,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 290,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 367,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 388,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 466,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 491,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 613,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 639,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 7,
@@ -611,19 +771,19 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 521,
+            "raw_end": 520,
             "step_he": "התעלות היין בשבת וביום טוב לעומת ימי החול"
           },
           {
             "sub_index": 2,
             "raw_start": 521,
-            "raw_end": 705,
+            "raw_end": 704,
             "step_he": "חשש השבטים מהגשמת היין בהיעדר יוסף בחינת השבת"
           },
           {
             "sub_index": 3,
             "raw_start": 705,
-            "raw_end": 900,
+            "raw_end": 899,
             "step_he": "הרגשת קדושת השבת ועילוי היין בשבתם בסעודת יוסף"
           },
           {
@@ -655,6 +815,16 @@
             "text": "“"
           },
           {
+            "raw_pos": 519,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 703,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 805,
             "replace_len": 0,
             "text": "”"
@@ -663,6 +833,11 @@
             "raw_pos": 830,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 898,
+            "replace_len": 1,
+            "text": "."
           }
         ]
       },
@@ -987,13 +1162,13 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 240,
+            "raw_end": 239,
             "step_he": "שאלת אי הזכרת שבת של יוסף עד עתה ומשמעות הגוף והראש"
           },
           {
             "sub_index": 2,
             "raw_start": 240,
-            "raw_end": 1695,
+            "raw_end": 1694,
             "step_he": "הכרח חיבור הראש לגוף להשלמת השבת והמשוואת הזבח לקרבן"
           },
           {
@@ -1005,7 +1180,7 @@
         ],
         "punct_edits": [
           {
-            "raw_pos": 91,
+            "raw_pos": 87,
             "replace_len": 0,
             "text": "”"
           },
@@ -1013,6 +1188,11 @@
             "raw_pos": 115,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 238,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 641,
@@ -1053,6 +1233,11 @@
             "raw_pos": 1574,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 1693,
+            "replace_len": 1,
+            "text": "."
           }
         ]
       },
@@ -1114,7 +1299,21 @@
           "expanded_he": "כמו שנתבאר לעיל"
         }
       ],
-      "step_he": "רמז חנוכה בתיבות טבח והכן כתיקון פגם הלב והמוח"
+      "step_he": "רמז חנוכה בתיבות טבח והכן כתיקון פגם הלב והמוח",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 302,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 327,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 10,
@@ -1267,7 +1466,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 557,
+            "raw_end": 556,
             "step_he": "הבחנה בין גלות שהחלה מיצחק לשליטת אומות שנדחתה בזכות השבת"
           },
           {
@@ -1284,7 +1483,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 142,
+            "raw_pos": 146,
             "replace_len": 0,
             "text": "“"
           },
@@ -1299,7 +1498,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 256,
+            "raw_pos": 249,
             "replace_len": 0,
             "text": "”"
           },
@@ -1317,6 +1516,11 @@
             "raw_pos": 462,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 555,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 753,
@@ -1510,7 +1714,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 1310,
+            "raw_end": 1309,
             "step_he": "הצדקת יוסף את ההשתדלות בפירודו מאחיו משום שנמנע מלהוכיחם"
           },
           {
@@ -1570,6 +1774,11 @@
             "raw_pos": 1118,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 1308,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 1441,
@@ -1677,7 +1886,51 @@
           "phrase_he": "קולמסא דליבא",
           "gloss_he": "כינוי בזוהר לדיבור המשמש קולמוס לרגשות הלב"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 42,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 77,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 413,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 438,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 463,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 490,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 491,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 517,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -2180,13 +2433,13 @@
         "audit_id": "aud-cit-mem-miketz-5677-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8122,
+          "composite_score": 0.8135,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
             "relevance": 0.8763,
-            "topic_alignment": 0.8908,
+            "topic_alignment": 0.905,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2454,13 +2707,13 @@
         "audit_id": "aud-cit-miketz-5677-01-11",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7967,
+          "composite_score": 0.815,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.695,
+            "lexical_fidelity": 0.7275,
             "relevance": 0.828,
-            "topic_alignment": 0.7821,
+            "topic_alignment": 0.8075,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2682,11 +2935,11 @@
         "audit_id": "aud-cit-miketz-5677-01-16",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8917,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9015,
+          "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8634,
+            "lexical_fidelity": 0.8913,
             "relevance": 0.9074,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -2732,11 +2985,11 @@
         "audit_id": "aud-cit-miketz-5677-01-17",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9201,
+          "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9025,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -2768,7 +3021,7 @@
         "char_end": 52,
         "exact_text": "שמר את השבת"
       },
-      "category": "mishnah_tosefta",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "משך חכמה י״א",
@@ -2816,6 +3069,15 @@
           529,
           540
         ]
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-miketz-5677-01-20",
+          "sefaria_ref": "Exodus 16:5",
+          "display_he": "שמות ט״ז:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
     },
     {
@@ -2872,6 +3134,15 @@
           32,
           65
         ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-miketz-5677-01-19",
+          "sefaria_ref": "Meshekh Chokhmah, Ki Tisa 11",
+          "display_he": "משך חכמה י״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
     },
     {
@@ -2901,13 +3172,13 @@
         "audit_id": "aud-cit-vag-miketz-5677-01-08-021",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6031,
+          "composite_score": 0.604,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
             "relevance": 0.717,
-            "topic_alignment": 0.753,
+            "topic_alignment": 0.7628,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3749,11 +4020,11 @@
         "audit_id": "aud-cit-mem-miketz-5677-01-s11-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.825,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -4027,25 +4298,23 @@
         "audit_id": "aud-cit-miketz-5677-01-37",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5187,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.6346,
+          "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.93,
             "relevance": 1.0,
-            "topic_alignment": 0.9508,
-            "surrounding_context": 0.3,
+            "topic_alignment": 0.9828,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
-            "EXPLICIT_WORK_MISMATCH",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "EXPLICIT_WORK_MISMATCH"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
       "quote_spans": [
@@ -4299,7 +4568,7 @@
         "char_end": 507,
         "exact_text": "הרי שכחת הלב אמורה, הא מה"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "ראש דוד כ״א",
@@ -4578,7 +4847,7 @@
       "dibur_hamatchil_he": "בחינת שמירת השבת",
       "target_work": {
         "sefer_he": "שבת",
-        "author_he": "שבת",
+        "author_he": "חכמי התלמוד הבבלי",
         "intellectual_stream": "lomdus_halacha",
         "stream_label_he": "למדנות והלכה",
         "reliability": "primary"

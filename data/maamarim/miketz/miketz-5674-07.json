@@ -106,7 +106,21 @@
           "phrase_he": "צדיק דלתתא",
           "gloss_he": "דרגת הצדיק המשפיע ומחבר את התחתונים אל הקדושה מלמטה"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 56,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 2,
@@ -181,7 +195,41 @@
           "phrase_he": "פועל דמיוני",
           "gloss_he": "פעולה מוקדמת המציירת ומכינה את המציאות העתידה לבוא"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 346,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 363,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 505,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 536,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 642,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 677,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -272,19 +320,19 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 248,
+            "raw_end": 247,
             "step_he": "שאלת היעדר חובת הסעודה בחנוכה ובברית מילה לעומת יצחק"
           },
           {
             "sub_index": 2,
             "raw_start": 248,
-            "raw_end": 513,
+            "raw_end": 512,
             "step_he": "ביאור המילה כהכנה למילת הלב ולכן סעודתה רשות ולא חובה"
           },
           {
             "sub_index": 3,
             "raw_start": 513,
-            "raw_end": 756,
+            "raw_end": 755,
             "step_he": "הסרת טמטום הלב של יוון ויציאת המוח והלב לחירות בחנוכה"
           },
           {
@@ -292,6 +340,23 @@
             "raw_start": 756,
             "raw_end": 1170,
             "step_he": "חנוכה כהכנה לעבודת הלב לעומת פורים שהיה שלמות הצלת הגופים"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 246,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 511,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 754,
+            "replace_len": 1,
+            "text": "."
           }
         ]
       }

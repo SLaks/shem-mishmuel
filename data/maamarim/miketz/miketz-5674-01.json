@@ -178,13 +178,13 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 553,
+            "raw_end": 552,
             "step_he": "שאלת השנתיים של יוסף והקדמת תפקיד המזוזה בשמירת הפתח"
           },
           {
             "sub_index": 2,
             "raw_start": 553,
-            "raw_end": 827,
+            "raw_end": 826,
             "step_he": "הגדרת נר חנוכה כהתפשטות הקדושה מן הבית לרשות הרבים"
           },
           {
@@ -503,13 +503,13 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 446,
+            "raw_end": 445,
             "step_he": "הקבלת גיהנם של אש לעבירות ל״ת וגיהנם של שלג לעצלות"
           },
           {
             "sub_index": 2,
             "raw_start": 446,
-            "raw_end": 635,
+            "raw_end": 634,
             "step_he": "ההבדל בין מניעת כניסת הסטרא אחרא להרחבת גבול הקדושה"
           },
           {
@@ -709,7 +709,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 190,
+            "raw_end": 189,
             "step_he": "תמיהה כיצד מניחים תפילין ומדליקים חנוכה בלי ציצית ומזוזה"
           },
           {
@@ -862,7 +862,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 619,
+            "raw_end": 618,
             "step_he": "מדת השופט כשמירת גבול ארץ ישראל והדיפת הכנענים"
           },
           {
@@ -1183,13 +1183,13 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 359,
+            "raw_end": 358,
             "step_he": "הכרת האחים בצדקות יוסף כשומר הברית מתוך אור פניו"
           },
           {
             "sub_index": 2,
             "raw_start": 359,
-            "raw_end": 1167,
+            "raw_end": 1166,
             "step_he": "יחס האחים אל החלום הראשון כממשלת שמירה ולא כמלוכה"
           },
           {
@@ -1449,7 +1449,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 222,
+            "raw_end": 221,
             "step_he": "הבחנה בין דרך העולם להשתדלות לבין דרגת הביטחון של יוסף"
           },
           {
@@ -1769,23 +1769,21 @@
         "audit_id": "aud-cit-miketz-5674-01-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7003,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.948,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.35,
+            "topic_alignment": 0.9563,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MULTI_CHAPTER_SPAN"
-          ],
-          "recommended_action": "re_retrieve_with_topic_and_position_constraint"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2088,7 +2086,7 @@
         "char_end": 430,
         "exact_text": "כי ארץ ישראל מוחזקת היא להם"
       },
-      "category": "mishnah_tosefta",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "ראש דוד י״ב",
@@ -2108,21 +2106,24 @@
         "audit_id": "aud-cit-miketz-5674-01-16",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9143,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.5997,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.8833,
-            "relevance": 1.0,
+            "relevance": 0.58,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 0.72
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "MISSING_RARE_IDF",
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2508,7 +2509,7 @@
         "char_end": 43,
         "exact_text": "זכור ושמור בדיבור אחד נאמרו, שמור"
       },
-      "category": "acharonim_chassidus",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "מגדל עוז על משנה תורה, הלכות שבת כ״ט:א׳:ב׳",
@@ -2528,9 +2529,9 @@
         "audit_id": "aud-cit-miketz-5674-01-26",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6238,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "escalate",
+          "composite_score": 0.9209,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.93,
             "relevance": 1.0,
@@ -2539,12 +2540,10 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.92
           },
-          "action_flags": [
-            "UNATTRIBUTED_LATE_CONCURRENCY"
-          ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2636,13 +2635,13 @@
         "audit_id": "aud-cit-miketz-5674-01-33",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8814,
+          "composite_score": 0.9003,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7858,
+            "lexical_fidelity": 0.825,
             "relevance": 1.0,
-            "topic_alignment": 1.0,
+            "topic_alignment": 0.9954,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2866,11 +2865,11 @@
         "audit_id": "aud-cit-miketz-5674-01-39",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8183,
+          "composite_score": 0.8323,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.9025,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -3215,21 +3214,20 @@
         "audit_id": "aud-cit-miketz-5674-01-45",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5539,
+          "composite_score": 0.6085,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.3,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.2,
             "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.72
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
             "EXPLICIT_WORK_MISMATCH",
             "TRUNCATED_QUOTE_EDGE"
           ],
@@ -3331,9 +3329,9 @@
         "audit_id": "aud-cit-miketz-5674-01-47",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5507,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "escalate",
+          "composite_score": 0.7255,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5525,
             "relevance": 1.0,
@@ -3342,12 +3340,10 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
-          "action_flags": [
-            "UNATTRIBUTED_LATE_CONCURRENCY"
-          ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "quote_spans": [
@@ -3540,9 +3536,9 @@
         "char_end": 15,
         "exact_text": "ולפי האמור יובן"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "proof_text",
       "display_ref_he": "ראש דוד ל״א",
       "sefaria_ref": "Rosh David, Tetzaveh 31",
       "sefaria_url": "https://www.sefaria.org/Rosh_David%2C_Tetzaveh_31",
@@ -3560,21 +3556,23 @@
         "audit_id": "aud-cit-mem-miketz-5674-01-s11-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8672,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "high",
+          "composite_score": 0.6656,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.72
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",

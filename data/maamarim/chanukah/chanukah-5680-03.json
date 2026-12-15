@@ -610,13 +610,13 @@
         "audit_id": "aud-cit-chanukah-5680-02-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8043,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.8805,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7208,
-            "relevance": 0.8217,
-            "topic_alignment": 0.8022,
+            "lexical_fidelity": 0.8768,
+            "relevance": 0.8465,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -726,13 +726,13 @@
         "audit_id": "aud-cit-chanukah-5680-02-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.849,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.8943,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7825,
+            "lexical_fidelity": 0.906,
             "relevance": 0.8537,
-            "topic_alignment": 0.8503,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -790,13 +790,13 @@
         "audit_id": "aud-cit-chanukah-5680-02-s04-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7542,
+          "composite_score": 0.8275,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6042,
+            "lexical_fidelity": 0.7342,
             "relevance": 0.9024,
-            "topic_alignment": 0.7113,
+            "topic_alignment": 0.8127,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -804,7 +804,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -845,13 +845,13 @@
         "audit_id": "aud-cit-chanukah-5680-02-s04-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5127,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.5252,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.2775,
-            "relevance": 0.5468,
-            "topic_alignment": 0.2853,
+            "lexical_fidelity": 0.297,
+            "relevance": 0.598,
+            "topic_alignment": 0.2874,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -859,7 +859,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_provider": "sefaria",
@@ -1007,11 +1007,11 @@
         "audit_id": "aud-cit-chanukah-5680-02-s04-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.877,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.912,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8217,
+            "lexical_fidelity": 0.9235,
             "relevance": 0.9047,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -1062,7 +1062,7 @@
         "audit_id": "aud-cit-chanukah-5680-02-s04-11",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6823,
+          "composite_score": 0.6834,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1073,7 +1073,7 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 0.95
           },
           "action_flags": [],
           "recommended_action": "blind_review_lexical_fidelity"

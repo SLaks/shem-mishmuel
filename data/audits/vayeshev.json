@@ -281,19 +281,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:1-11:11",
-        "candidate_sefaria_ref": "External:מהר\"ל מפראג",
+        "candidate_sefaria_ref": "Otzaria:ספר ליקוטי הלכות אורח חיים א (קטע תתתתשמ״ח)",
         "input_payload_sha256": "bf3a7b9a1ea5270130428004e465a33a4711864ac98e3976ebea81485641a595"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": false,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
+        "ngram_jaccard_overlap": 0.8
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayeshev-5674-03-s01-109",
@@ -951,19 +951,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:1-13:8",
-        "candidate_sefaria_ref": "External:זוהר הקדוש",
+        "candidate_sefaria_ref": "Ohr HaChammah on Zohar 1:27:24",
         "input_payload_sha256": "12f272fac8b7a581ff8122bb2ea71d505f1a604874450193068259e3b802a758"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
+        "ngram_jaccard_overlap": 1.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayeshev-5679-01-s09-141",
@@ -1205,19 +1205,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 15:1-7:5",
-        "candidate_sefaria_ref": "External:מדרש חז\"ל",
+        "candidate_sefaria_ref": "Shir HaShirim Rabbah 2:7:1",
         "input_payload_sha256": "6b789880857aa61e8c6f5d23bf715296224756e2dc1dde7a18641e455901ba7b"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
+        "ngram_jaccard_overlap": 1.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayeshev-5683-01-s07-157",
@@ -2458,6 +2458,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5677-01-s06-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5677-01-s06-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:1-14:6",
+        "candidate_sefaria_ref": "Romemot El on Psalms 69:5:1",
+        "input_payload_sha256": "b3ca474941a786351e5386593128529b7129cfce5f04fdd0070d46e2c6f789db"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayeshev-5677-01-s10-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5677-01-s10-01",
@@ -2700,6 +2722,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5680-01-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5680-01-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 12:2",
+        "candidate_sefaria_ref": "Romemot El on Psalms 69:5:1",
+        "input_payload_sha256": "f145ddcb225fc622c05097ebdd6678aea7cb6fc32a025cb8161782a8cf5b46f2"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayeshev-5680-01-s04-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5680-01-s04-01",
@@ -2845,6 +2889,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 12:10",
         "candidate_sefaria_ref": "Proverbs 10:25",
         "input_payload_sha256": "5a11e241ac55363258580e775584a45cf040e2f7c7d42be7bb98f2f7e0f44058"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5681-01-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5681-01-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 13:2",
+        "candidate_sefaria_ref": "Romemot El on Psalms 69:5:1",
+        "input_payload_sha256": "b9522e740100c52a76ef48ec9b3ae4f0616b2f0a6bfc08842a9907fbc970bac4"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,

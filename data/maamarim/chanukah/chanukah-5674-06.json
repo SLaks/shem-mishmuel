@@ -211,6 +211,26 @@
       ],
       "kinyan_prompt_he": "לפי דקדוק ה'אבני נזר', הפסוק 'ולא תתורו אחרי לבבכם' פונה לשני הלבבות שבאדם – גם אל היצר הטוב! איזה פגם עלול להסתתר ב'תיור' ובחקירה שכלית גם כשהאדם בא לקיים מצווה?",
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 317,
+            "step_he": "דקדוק אביו בלשון לבבכם האוסר הליכה גם אחר היצר הטוב"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 318,
+            "raw_end": 956,
+            "step_he": "קבלת עול מלכות שמים בעשייה מתוך ציווי המלך ללא תלות בהבנה"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 957,
+            "raw_end": 1148,
+            "step_he": "הקדמת נעשה לנשמע שאין ההבנה מתנה את העשייה אלא באה לאחריה"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 4,
@@ -273,7 +293,7 @@
             "text": "."
           },
           {
-            "raw_pos": 637,
+            "raw_pos": 626,
             "replace_len": 0,
             "text": "”"
           },
@@ -301,26 +321,6 @@
             "raw_pos": 1147,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 317,
-            "step_he": "דקדוק אביו בלשון לבבכם האוסר הליכה גם אחר היצר הטוב"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 318,
-            "raw_end": 956,
-            "step_he": "קבלת עול מלכות שמים בעשייה מתוך ציווי המלך ללא תלות בהבנה"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 957,
-            "raw_end": 1148,
-            "step_he": "הקדמת נעשה לנשמע שאין ההבנה מתנה את העשייה אלא באה לאחריה"
           }
         ]
       },
@@ -689,13 +689,13 @@
         "audit_id": "aud-cit-chanukah-5674-06-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5658,
+          "composite_score": 0.5618,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3665,
             "relevance": 0.4947,
-            "topic_alignment": 0.453,
+            "topic_alignment": 0.4092,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -801,13 +801,13 @@
         "audit_id": "aud-cit-chanukah-5674-06-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.867,
+          "composite_score": 0.8779,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7886,
-            "relevance": 0.91,
-            "topic_alignment": 0.9424,
+            "lexical_fidelity": 0.8118,
+            "relevance": 0.9083,
+            "topic_alignment": 0.9388,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -954,12 +954,12 @@
         "audit_id": "aud-cit-chanukah-5674-06-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5243,
+          "composite_score": 0.528,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3458,
-            "relevance": 0.5771,
+            "lexical_fidelity": 0.3608,
+            "relevance": 0.5907,
             "topic_alignment": 0.2751,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

@@ -114,7 +114,31 @@
           "expanded_he": "עד כאן לשונו"
         }
       ],
-      "step_he": "הצגת פירוש האלשיך שלשון איש רמזה להשארת המלאכים להצלתו"
+      "step_he": "הצגת פירוש האלשיך שלשון איש רמזה להשארת המלאכים להצלתו",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 35,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 50,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 237,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 2,
@@ -167,7 +191,21 @@
           "expanded_he": "כמו שנתבאר לעיל"
         }
       ],
-      "step_he": "דחיית ראיית האלשיך מן המדרש רבה ומלשון ירידת המלאך בתנחומא"
+      "step_he": "דחיית ראיית האלשיך מן המדרש רבה ומלשון ירידת המלאך בתנחומא",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 87,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 112,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -252,7 +290,51 @@
           "expanded_he": "ועל כן"
         }
       ],
-      "step_he": "חידוש שלשון ולא עמד שוללת גם נוכחות מלאכים הנקראים עומדים"
+      "step_he": "חידוש שלשון ולא עמד שוללת גם נוכחות מלאכים הנקראים עומדים",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 43,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 74,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 79,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 101,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 151,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 178,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 223,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 238,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 4,
@@ -339,7 +421,31 @@
           "phrase_he": "לפועל דמיוני",
           "gloss_he": "מעשה ממשי המכוון כסמל ודוגמה לעניין רוחני"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 19,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 31,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 101,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 133,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 5,
@@ -450,7 +556,21 @@
           "phrase_he": "רזא דאחד",
           "gloss_he": "סוד האחדות העליונה שביום השבת שבה הכול מתאחד"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 17,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 29,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 6,
@@ -485,7 +605,21 @@
           "expanded_he": "ועל כן"
         }
       ],
-      "step_he": "ביאור פרידת מלאכי השבת בזמן הקידוש והסעודה כדוגמת התוודעות יוסף"
+      "step_he": "ביאור פרידת מלאכי השבת בזמן הקידוש והסעודה כדוגמת התוודעות יוסף",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 282,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 317,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -522,11 +656,11 @@
         "audit_id": "aud-cit-vayigash-5679-02-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5161,
+          "composite_score": 0.53,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.9025,
+            "lexical_fidelity": 1.0,
             "relevance": 0.58,
             "topic_alignment": 0.88,
             "surrounding_context": 0.3,
@@ -605,11 +739,11 @@
         "audit_id": "aud-cit-vayigash-5679-02-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9201,
+          "composite_score": 0.9332,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9025,
+            "lexical_fidelity": 0.9935,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -670,8 +804,12 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "ש בתנחומא לעיל מינה בסי' ד' שאמרו מלה"
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "באמור הוציאו כל איש",
+        "diyuk_span": [
+          376,
+          395
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -680,11 +818,11 @@
         "audit_id": "aud-cit-vayigash-5679-02-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8315,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9404,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.691,
+            "lexical_fidelity": 0.941,
             "relevance": 1.0,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
@@ -977,21 +1115,20 @@
         "audit_id": "aud-cit-vayigash-5679-02-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5064,
+          "composite_score": 0.561,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 0.8648,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.3,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.12
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
             "EXPLICIT_WORK_MISMATCH",
             "UNATTRIBUTED_LATE_CONCURRENCY"
           ],
@@ -1040,7 +1177,7 @@
         "char_end": 74,
         "exact_text": "איש והנה תועה בשדה"
       },
-      "category": "acharonim_chassidus",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "דעת זקנים על בראשית ל״ז:ט״ו:א׳",
@@ -1060,26 +1197,24 @@
         "audit_id": "aud-cit-vayigash-5679-02-11",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.504,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.6248,
+          "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.3,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.92
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
             "EXPLICIT_WORK_MISMATCH",
-            "TRUNCATED_QUOTE_EDGE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "TRUNCATED_QUOTE_EDGE"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
       "quote_spans": [
@@ -1226,7 +1361,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "diyuk_wording",
       "display_ref_he": "בראשית מ״ה:א׳",
       "sefaria_ref": "Genesis 45:1",
       "sefaria_url": "https://www.sefaria.org/Genesis_45.1",
@@ -1234,8 +1369,13 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "אִישׁ֙ אִתּ֔וֹ",
+        "diyuk_span": [
+          121,
+          135
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -1474,11 +1614,11 @@
         "audit_id": "aud-cit-vayigash-5679-02-15",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9201,
+          "composite_score": 0.9332,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9025,
+            "lexical_fidelity": 0.9935,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -1511,7 +1651,7 @@
       "dibur_hamatchil_he": "ולא עמד איש אתו בהתודע יוסף אל אחיו, ובאלשיך דקדק",
       "target_work": {
         "sefer_he": "תורת משה - אלשיך",
-        "author_he": "ראשונים / קבלה",
+        "author_he": "רבי משה אלשיך",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה"
       },

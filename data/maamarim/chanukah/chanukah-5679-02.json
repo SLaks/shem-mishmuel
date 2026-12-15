@@ -244,83 +244,6 @@
       ],
       "kinyan_prompt_he": "קושיית התוספות: מדוע לא חששה הגמרא שרב הונא פוסל שמנים גרועים בנר חנוכה של ערב שבת משום שסובר 'כבתה זקוק לה' – מדוע ברור לגמרא שבעיצומו של יום השבת אין שום חיוב להיזקק לנר שכבה?",
       "editorial": {
-        "punct_edits": [
-          {
-            "raw_pos": 119,
-            "replace_len": 1,
-            "text": "?"
-          },
-          {
-            "raw_pos": 170,
-            "replace_len": 0,
-            "text": "."
-          },
-          {
-            "raw_pos": 352,
-            "replace_len": 1,
-            "text": "."
-          },
-          {
-            "raw_pos": 434,
-            "replace_len": 1,
-            "text": "?"
-          },
-          {
-            "raw_pos": 535,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 639,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 644,
-            "replace_len": 1,
-            "text": "."
-          },
-          {
-            "raw_pos": 682,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 701,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 793,
-            "replace_len": 1,
-            "text": "."
-          },
-          {
-            "raw_pos": 810,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 920,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 925,
-            "replace_len": 1,
-            "text": "."
-          },
-          {
-            "raw_pos": 1178,
-            "replace_len": 1,
-            "text": "."
-          },
-          {
-            "raw_pos": 1327,
-            "replace_len": 1,
-            "text": "."
-          }
-        ],
         "sub_segments": [
           {
             "sub_index": 1,
@@ -351,6 +274,93 @@
             "raw_start": 1180,
             "raw_end": 1328,
             "step_he": "תכלית מצות הנר שעם הסתלקות הפחיתות החיצונית מסתיים זמן המצוה"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 119,
+            "replace_len": 1,
+            "text": "?"
+          },
+          {
+            "raw_pos": 170,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 352,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 434,
+            "replace_len": 1,
+            "text": "?"
+          },
+          {
+            "raw_pos": 531,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 535,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 552,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 639,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 644,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 682,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 701,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 793,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 807,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 920,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 925,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1178,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1327,
+            "replace_len": 1,
+            "text": "."
           }
         ]
       },
@@ -1079,13 +1089,13 @@
         "audit_id": "aud-cit-chanukah-5679-02-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8503,
+          "composite_score": 0.8808,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7853,
-            "relevance": 0.8511,
-            "topic_alignment": 0.8525,
+            "lexical_fidelity": 0.8312,
+            "relevance": 0.8971,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1116,7 +1126,7 @@
         "char_end": 1178,
         "exact_text": "עומק תחת, הוא לפי עומק רום"
       },
-      "category": "acharonim_chassidus",
+      "category": "zohar_kabbalah",
       "citation_mode": "implicit_allusion",
       "usage_role": "kushya_target",
       "display_ref_he": "ספר יצירה א׳:ה׳",

@@ -362,12 +362,12 @@
         "audit_id": "aud-cit-vayigash-5673-05-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8759,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9058,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8246,
-            "relevance": 0.883,
+            "lexical_fidelity": 0.9188,
+            "relevance": 0.8744,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -642,13 +642,13 @@
         "audit_id": "aud-cit-vayigash-5673-05-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.85,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9045,
+          "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7825,
+            "lexical_fidelity": 0.906,
             "relevance": 0.9157,
-            "topic_alignment": 0.8503,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -1116,7 +1116,7 @@
       "dibur_hamatchil_he": "יעקב לא נפל על צוארי יוסף",
       "target_work": {
         "sefer_he": "שפתי חכמים",
-        "author_he": "ראשונים / קבלה",
+        "author_he": "רבי שבתי בס",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"

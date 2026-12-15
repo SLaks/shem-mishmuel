@@ -168,7 +168,31 @@
           "phrase_he": "דכלהו ערקין לנוקבא דתהומא רבא",
           "gloss_he": "שכל כוחות הטומאה והחיצונים בורחים לעומק התהום"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 29,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 81,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 110,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [

@@ -304,7 +304,7 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 65,
+            "raw_pos": 54,
             "replace_len": 0,
             "text": "”"
           },
@@ -453,9 +453,35 @@
         "k2"
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 100,
+            "step_he": "דברי הנביא מלאכי בגנות הרואים את עבודת השם כבקשת בצע"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 101,
+            "raw_end": 679,
+            "step_he": "משל המלך השואל לנעלי איכרים לביאור זלזול העוסקים בתורה לבצע"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 680,
+            "raw_end": 919,
+            "step_he": "הוכחה שעלבון התורה וזלזולה נקראים בשם חילול התורה ממש"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 920,
+            "raw_end": 1213,
+            "step_he": "צמיחת פילוסופי יון בתחילת בית שני מחמת עלבון התורה בנבואת מלאכי"
+          }
+        ],
         "punct_edits": [
           {
-            "raw_pos": 26,
+            "raw_pos": 5,
             "replace_len": 0,
             "text": "”"
           },
@@ -485,7 +511,7 @@
             "text": "?"
           },
           {
-            "raw_pos": 290,
+            "raw_pos": 286,
             "replace_len": 0,
             "text": "”"
           },
@@ -558,32 +584,6 @@
             "raw_pos": 1212,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 100,
-            "step_he": "דברי הנביא מלאכי בגנות הרואים את עבודת השם כבקשת בצע"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 101,
-            "raw_end": 679,
-            "step_he": "משל המלך השואל לנעלי איכרים לביאור זלזול העוסקים בתורה לבצע"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 680,
-            "raw_end": 919,
-            "step_he": "הוכחה שעלבון התורה וזלזולה נקראים בשם חילול התורה ממש"
-          },
-          {
-            "sub_index": 4,
-            "raw_start": 920,
-            "raw_end": 1213,
-            "step_he": "צמיחת פילוסופי יון בתחילת בית שני מחמת עלבון התורה בנבואת מלאכי"
           }
         ]
       },
@@ -954,7 +954,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 336,
+            "raw_pos": 339,
             "replace_len": 0,
             "text": "”"
           },
@@ -1333,13 +1333,13 @@
         "audit_id": "aud-cit-chanukah-5678-04-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8796,
+          "composite_score": 0.9049,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8106,
-            "relevance": 0.8914,
-            "topic_alignment": 0.9856,
+            "lexical_fidelity": 0.8472,
+            "relevance": 0.9425,
+            "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1534,13 +1534,13 @@
         "audit_id": "aud-cit-chanukah-5678-04-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7418,
+          "composite_score": 0.7419,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6083,
+            "lexical_fidelity": 0.6086,
             "relevance": 0.83,
-            "topic_alignment": 0.7145,
+            "topic_alignment": 0.7147,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -1678,9 +1678,9 @@
         "char_end": 15,
         "exact_text": "ולפי האמור יובן"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "proof_text",
       "display_ref_he": "ראש דוד ל״א",
       "sefaria_ref": "Rosh David, Tetzaveh 31",
       "sefaria_url": "https://www.sefaria.org/Rosh_David%2C_Tetzaveh_31",
@@ -1698,21 +1698,23 @@
         "audit_id": "aud-cit-mem-chanukah-5678-04-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8672,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "high",
+          "composite_score": 0.6656,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.72
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1901,9 +1903,9 @@
         "char_end": 15,
         "exact_text": "ולפי האמור יובן"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "proof_text",
       "display_ref_he": "ראש דוד ל״א",
       "sefaria_ref": "Rosh David, Tetzaveh 31",
       "sefaria_url": "https://www.sefaria.org/Rosh_David%2C_Tetzaveh_31",
@@ -1921,21 +1923,23 @@
         "audit_id": "aud-cit-mem-chanukah-5678-04-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8672,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "high",
+          "composite_score": 0.6656,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.72
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2402,22 +2406,20 @@
         "audit_id": "aud-cit-chanukah-5678-04-s08-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.582,
+          "composite_score": 0.7504,
           "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6083,
-            "relevance": 0.3217,
-            "topic_alignment": 0.7145,
+            "lexical_fidelity": 0.7223,
+            "relevance": 0.6301,
+            "topic_alignment": 0.8034,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_relevance"
         }
       },

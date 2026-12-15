@@ -183,7 +183,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 143,
+            "raw_end": 142,
             "step_he": "השוואת פני אריה ושור במרכבה למידות חסד וגבורה"
           },
           {
@@ -543,7 +543,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 297,
+            "raw_end": 296,
             "step_he": "קושיית הראשונים ופירוש הרשב״א במילת עד בברכת יהודה"
           },
           {
@@ -807,13 +807,13 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 156,
+            "raw_end": 155,
             "step_he": "הקדמה שהמלאכים מעוררים בלב האדם סיוע כפי מהותם"
           },
           {
             "sub_index": 2,
             "raw_start": 156,
-            "raw_end": 337,
+            "raw_end": 336,
             "step_he": "מיכאל וגבריאל עושים שלום בין אש ומים במרומים"
           },
           {
@@ -1027,7 +1027,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "ישעיהו י״א:י״ג",
       "sefaria_ref": "Isaiah 11:13",
       "sefaria_url": "https://www.sefaria.org/Isaiah_11.13",
@@ -1125,8 +1125,8 @@
         "audit_id": "aud-cit-vayigash-5675-01-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5235,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.6099,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
@@ -1136,13 +1136,12 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "Public Domain",
@@ -1220,7 +1219,7 @@
         "char_end": 141,
         "exact_text": "את מה שאינו ראוי"
       },
-      "category": "mishnah_tosefta",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "כד הקמח א׳:א׳",
@@ -1240,7 +1239,7 @@
         "audit_id": "aud-cit-vayigash-5675-01-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.931,
+          "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1251,7 +1250,7 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 1.0
           },
           "action_flags": [],
           "recommended_action": "none"
@@ -1296,9 +1295,9 @@
         "audit_id": "aud-cit-vayigash-5675-01-07",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6156,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "escalate",
+          "composite_score": 0.8245,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
@@ -1307,13 +1306,12 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
-            "TRUNCATED_QUOTE_EDGE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "TRUNCATED_QUOTE_EDGE"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "quote_spans": [
@@ -1335,7 +1333,7 @@
         "char_end": 194,
         "exact_text": "עלה במחשבה לברוא את העולם במדת"
       },
-      "category": "acharonim_chassidus",
+      "category": "zohar_kabbalah",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "שני לוחות הברית, תורה שבכתב, בראשית, תורה אור ל״ה",
@@ -1471,9 +1469,9 @@
         "audit_id": "aud-cit-vayigash-5675-01-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6156,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "escalate",
+          "composite_score": 0.8245,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
@@ -1482,13 +1480,12 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
-            "TRUNCATED_QUOTE_EDGE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "TRUNCATED_QUOTE_EDGE"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1530,8 +1527,8 @@
         "audit_id": "aud-cit-vayigash-5675-01-11",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5428,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.6292,
+          "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -1541,14 +1538,13 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.3,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
             "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
-            "TRUNCATED_QUOTE_EDGE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "TRUNCATED_QUOTE_EDGE"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "quote_spans": [
@@ -1570,7 +1566,7 @@
         "char_end": 239,
         "exact_text": "שאין העולם מתקיים הקדים למדת רחמים"
       },
-      "category": "mishnah_tosefta",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "ראש דוד כ״ה",
@@ -1590,20 +1586,21 @@
         "audit_id": "aud-cit-vayigash-5675-01-12",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6715,
+          "composite_score": 0.6091,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.86,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.3,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
             "TRUNCATED_QUOTE_EDGE"
           ],
           "recommended_action": "snap_or_trim_anchor_span"
@@ -1915,7 +1912,7 @@
         "char_end": 286,
         "exact_text": "הקדים מדת הרחמים"
       },
-      "category": "mishnah_tosefta",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "ראש דוד כ״ה",
@@ -1935,20 +1932,21 @@
         "audit_id": "aud-cit-mem-vayigash-5675-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8072,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.6223,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
             "TRUNCATED_QUOTE_EDGE"
           ],
           "recommended_action": "snap_or_trim_anchor_span"
@@ -2105,13 +2103,13 @@
         "audit_id": "aud-cit-vayigash-5675-01-21",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7861,
+          "composite_score": 0.838,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6704,
+            "lexical_fidelity": 0.7625,
             "relevance": 0.8561,
-            "topic_alignment": 0.7629,
+            "topic_alignment": 0.8347,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2119,7 +2117,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "quote_spans": [
@@ -2212,7 +2210,7 @@
         "char_end": 775,
         "exact_text": "נגד שלשה שבתות, שבת בראשית, ושבת של"
       },
-      "category": "acharonim_chassidus",
+      "category": "zohar_kabbalah",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "שני לוחות הברית, עשרת הדברות, מסכת שבת, תורה אור ב׳",
@@ -2265,7 +2263,7 @@
         "char_end": 793,
         "exact_text": "שבתות, שבת בראשית, ושבת של מתן תורה, ושבת של"
       },
-      "category": "acharonim_chassidus",
+      "category": "zohar_kabbalah",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "שני לוחות הברית, עשרת הדברות, מסכת שבת, תורה אור כ״א",
@@ -2500,7 +2498,7 @@
         "char_end": 64,
         "exact_text": "יסור שבט מיהודה ומחוקק מבין רגליו"
       },
-      "category": "acharonim_chassidus",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "צרור המור על התורה, בראשית מ״ט:ט׳:א׳",
@@ -2635,13 +2633,13 @@
         "audit_id": "aud-cit-vayigash-5675-01-28",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6205,
+          "composite_score": 0.6339,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.815,
+            "lexical_fidelity": 0.906,
             "relevance": 1.0,
-            "topic_alignment": 0.8757,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
@@ -2694,8 +2692,8 @@
         "audit_id": "aud-cit-vayigash-5675-01-29",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5792,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.6656,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -2705,13 +2703,12 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -3151,7 +3148,7 @@
         "char_end": 648,
         "exact_text": "שהקדים מדת הרחמים"
       },
-      "category": "mishnah_tosefta",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "ראש דוד כ״ה",
@@ -3171,21 +3168,23 @@
         "audit_id": "aud-cit-mem-vayigash-5675-01-s11-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7883,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.6034,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
             "relevance": 1.0,
             "topic_alignment": 0.747,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 0.72
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -3263,7 +3262,7 @@
         "char_end": 68,
         "exact_text": "שני מלאכי השרת המלוים את האדם"
       },
-      "category": "acharonim_chassidus",
+      "category": "zohar_kabbalah",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "שני לוחות הברית, עשרת הדברות, מסכת יומא, נר מצוה ד׳:י״ז",
@@ -3463,11 +3462,11 @@
         "audit_id": "aud-cit-vayigash-5675-01-38",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9201,
+          "composite_score": 0.9332,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9025,
+            "lexical_fidelity": 0.9935,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,

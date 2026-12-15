@@ -94,7 +94,21 @@
           "phrase_he": "דלא ישתצון",
           "gloss_he": "שלא יכלו ולא יושמדו חלילה"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 40,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 2,
@@ -131,7 +145,51 @@
           "phrase_he": "דאחיד בשמים ובארץ",
           "gloss_he": "האוחז ומחבר יחד את בחינות השמים והארץ"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 69,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 113,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 137,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 149,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 161,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 175,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 299,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 326,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -154,7 +212,31 @@
           "expanded_he": "הדא מה דאת אמר (זהו שנאמר בפסוק)"
         }
       ],
-      "step_he": "כוחו של יוסף להתגבר על הטבע מתוך זכות האבות"
+      "step_he": "כוחו של יוסף להתגבר על הטבע מתוך זכות האבות",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 168,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 191,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 350,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 372,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 4,
@@ -244,7 +326,21 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "בִּשְׁלֵימוּת"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 19,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 59,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 6,
@@ -473,23 +569,21 @@
         "audit_id": "aud-cit-mem-vayigash-5681-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5925,
+          "composite_score": 0.8015,
           "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6083,
-            "relevance": 0.3309,
-            "topic_alignment": 0.7145,
+            "lexical_fidelity": 0.8185,
+            "relevance": 0.6821,
+            "topic_alignment": 0.8784,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",

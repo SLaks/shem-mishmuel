@@ -178,13 +178,13 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 1414,
+            "raw_end": 1413,
             "step_he": "הקושיא מדוע רצה יוסף להתאפק וביאור קץ מלחמות גוג ומגוג"
           },
           {
             "sub_index": 2,
             "raw_start": 1414,
-            "raw_end": 2075,
+            "raw_end": 2074,
             "step_he": "מגמת יוסף למרק חטא המכירה קודם ההתגלות כפועל דמיוני לגאולה"
           },
           {
@@ -226,12 +226,27 @@
             "text": "“"
           },
           {
+            "raw_pos": 1412,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 1494,
             "replace_len": 0,
             "text": "”"
           },
           {
             "raw_pos": 1511,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1536,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1552,
             "replace_len": 0,
             "text": "“"
           },
@@ -264,6 +279,11 @@
             "raw_pos": 2057,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 2073,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 2075,
@@ -332,7 +352,7 @@
       },
       "category": "rishonim",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "עקידת יצחק ל׳:א׳:י״ב",
       "sefaria_ref": "Akeidat Yitzchak 30:1:12",
       "sefaria_url": "https://www.sefaria.org/Akeidat_Yitzchak_30.1.12",
@@ -390,7 +410,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "display_ref_he": "בראשית מ״ה:א׳",
       "sefaria_ref": "Genesis 45:1",
       "sefaria_url": "https://www.sefaria.org/Genesis_45.1",
@@ -629,6 +649,62 @@
         [
           64,
           78
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-mem-vayigash-5677-02-s01-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1536,
+        "char_end": 1552,
+        "exact_text": "עשרה הרוגי מלכות"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רוממות אל על תהילים ס״ט:ה׳:א׳",
+      "sefaria_ref": "Romemot El on Psalms 69:5:1",
+      "sefaria_url": "https://www.sefaria.org/Romemot_El_on_Psalms_69.5.1",
+      "canonical_excerpt_he": "ועל גלות טיטוס שלא בלבד טיטוס היה בעוכרנו בחרבן בית שני כי אם הביא מכל לשונות הגוים כמפורש בספר בן גוריון על כן על הגלות ההוא אמר רבו משערות ראשי אויבי חנם כו' ועוד העולה על כלן והוא ענין עשרה הרוגי מלכות בתואנה שמכרו את יוסף בעשרים כסף ואינו דין של מטה להשיב גזילת אבות אבותיהם וזהו עצמו מצמיתי כי עצמו כח מצמיתי אויבי שקר שאומרים שהם אויבי על עשותנו גזל ושכונתם לעשות משפט והוא שקר כי אין עושים רק משנאתם אותנו להנקם ממנו כי אשר לא גזלתי אז אשיב ומלת אז היא לומר כי אז לא גזל כ\"א בדור שהי' יוסף חי אלא שנתגלגלו אז והוא שלא כדין בדיני אדם:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayigash-5677-02-s01-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.931,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Romemot_El_on_Psalms_69.5.1",
+      "quote_spans": [
+        [
+          188,
+          204
         ]
       ]
     },
@@ -910,7 +986,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "diyuk_wording",
       "display_ref_he": "תהלים מ״ח:ה׳",
       "sefaria_ref": "Psalms 48:5",
       "sefaria_url": "https://www.sefaria.org/Psalms_48.5",

@@ -956,7 +956,7 @@
         "audit_id": "aud-cit-chanukah-5677-04-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5408,
+          "composite_score": 0.542,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
@@ -967,7 +967,7 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 0.95
           },
           "action_flags": [],
           "recommended_action": "blind_review_topic_alignment"
@@ -1287,13 +1287,13 @@
         "audit_id": "aud-cit-chanukah-5677-04-s03-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6948,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6704,
+          "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.565,
-            "relevance": 0.584,
-            "topic_alignment": 0.6807,
+            "lexical_fidelity": 0.5502,
+            "relevance": 0.5242,
+            "topic_alignment": 0.6692,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1301,7 +1301,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1432,10 +1432,10 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "רַבּוֹת רָעוֹת לַצַּדִּיק לָא",
+        "diyuk_phrase_he": "רַבּוֹת רָעוֹת צַדִּיק",
         "diyuk_span": [
-          298,
-          327
+          245,
+          267
         ]
       },
       "verification": {

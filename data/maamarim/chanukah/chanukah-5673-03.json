@@ -626,13 +626,13 @@
         "audit_id": "aud-cit-chanukah-5673-03-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6307,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.837,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.4725,
+            "lexical_fidelity": 0.7591,
             "relevance": 0.8634,
-            "topic_alignment": 0.3993,
+            "topic_alignment": 0.8321,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -640,7 +640,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",

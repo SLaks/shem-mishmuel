@@ -171,6 +171,26 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 326,
+            "step_he": "קושית המהר\"ל על הדעה שמכירת יוסף גרמה לגלות מצרים"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 327,
+            "raw_end": 582,
+            "step_he": "אבחנה בגלות מצרים בין שעבוד הגוף לגלות הנפש בזימה"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 583,
+            "raw_end": 930,
+            "step_he": "מכירת יוסף הצריכה דוקא גלות במצרים לתיקון מדת היסוד"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 131,
@@ -208,6 +228,11 @@
             "text": "."
           },
           {
+            "raw_pos": 581,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 616,
             "replace_len": 1,
             "text": "."
@@ -236,26 +261,6 @@
             "raw_pos": 929,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 326,
-            "step_he": "קושית המהר\"ל על הדעה שמכירת יוסף גרמה לגלות מצרים"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 327,
-            "raw_end": 516,
-            "step_he": "אבחנה בגלות מצרים בין שעבוד הגוף לגלות הנפש בזימה"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 517,
-            "raw_end": 930,
-            "step_he": "מכירת יוסף הצריכה דוקא גלות במצרים לתיקון מדת היסוד"
           }
         ]
       },
@@ -312,13 +317,13 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6127,
+          "composite_score": 0.6112,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.401,
             "relevance": 0.6355,
-            "topic_alignment": 0.6347,
+            "topic_alignment": 0.6187,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -367,13 +372,13 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7237,
+          "composite_score": 0.7245,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5133,
             "relevance": 0.9,
-            "topic_alignment": 0.9066,
+            "topic_alignment": 0.9153,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

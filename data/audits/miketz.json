@@ -1388,6 +1388,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-miketz-5673-03-s07-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-miketz-5673-03-s07-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 4:9-16:7",
+        "candidate_sefaria_ref": "Haggai 2:11",
+        "input_payload_sha256": "ea437d71fd306bb56e00494938621183f56bc54f3c5786bc2b1bcfef39126f9b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-miketz-5673-04-s02-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-miketz-5673-04-s02-01",
@@ -6800,28 +6822,6 @@
         "independent_target_claim_he": "מדרש שמות רבה בפרשת כי תשא דורש שדעת ותבונה מפי ה׳ ניתנות למי שאוהב.",
         "scores": {},
         "notes": "אומת עיוורת מול לשון ספריא."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-miketz-5673-03-32",
-      "connection_class": "citation",
-      "target_object_id": "cit-miketz-5673-03-32",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 4:9-16:7",
-        "candidate_sefaria_ref": "Ma'amar Tzipita LeYeshuah 3:8",
-        "input_payload_sha256": "77eae8b2e087f5185a9e685959d92523fd8c4b5ad387dcc7979c89b8668f5698"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.99
       },
       "verdict": "accepted"
     },
@@ -14908,7 +14908,7 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
+        "target_text_fetched_from_local_db": false
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 11:1-13:5",

@@ -134,7 +134,41 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "שֶׁאֵין"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 6,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 20,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 38,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 140,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 607,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 630,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 2,
@@ -191,7 +225,51 @@
           "phrase_he": "דאנא גרימנא",
           "gloss_he": "שאני הוא שגרמתי לו את הצרה הזו"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 70,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 82,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 101,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 192,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 215,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 270,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 430,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 447,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -274,7 +352,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 255,
+            "raw_end": 254,
             "step_he": "ריפוי שיתוק הלב מן השמחה הפתאומית על ידי מעט עצב"
           },
           {
@@ -294,6 +372,11 @@
             "raw_pos": 119,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 253,
+            "replace_len": 1,
+            "text": "."
           }
         ]
       }
@@ -327,7 +410,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית מ״ה:כ״ז",
       "sefaria_ref": "Genesis 45:27",
       "sefaria_url": "https://www.sefaria.org/Genesis_45.27",
@@ -383,7 +466,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "kushya_target",
       "display_ref_he": "בראשית רבה צ״ד:ג׳",
       "sefaria_ref": "Bereshit Rabbah 94:3",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
@@ -401,23 +484,21 @@
         "audit_id": "aud-cit-vayigash-5673-04-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6997,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "escalate",
+          "composite_score": 0.9489,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9588,
+            "lexical_fidelity": 0.9781,
             "relevance": 1.0,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.3,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-NC",

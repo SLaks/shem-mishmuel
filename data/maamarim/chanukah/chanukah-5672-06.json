@@ -473,13 +473,13 @@
         "audit_id": "aud-cit-chanukah-5672-06-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6539,
+          "composite_score": 0.6526,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4286,
             "relevance": 0.7753,
-            "topic_alignment": 0.7239,
+            "topic_alignment": 0.7102,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -504,7 +504,7 @@
         "char_end": 98,
         "exact_text": "כמ\"ש הרמב\"ם בה' כלי המקדש"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "אברהם יגל על הרמב\"ם (קטע שפ״ה)",
@@ -525,24 +525,21 @@
         "audit_id": "aud-cit-cue-chanukah-5672-06-s02-012",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4797,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "escalate",
+          "composite_score": 0.8117,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.5775,
-            "relevance": 0.8339,
-            "topic_alignment": 0.6905,
+            "lexical_fidelity": 0.7101,
+            "relevance": 0.9,
+            "topic_alignment": 0.7939,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.22,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.95
           },
-          "action_flags": [
-            "EXPLICIT_WORK_MISMATCH",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
-          ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC BY-SA 4.0",
@@ -1000,13 +997,13 @@
         "audit_id": "aud-cit-chanukah-5672-06-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8062,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.8848,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7208,
-            "relevance": 0.8382,
-            "topic_alignment": 0.8022,
+            "lexical_fidelity": 0.8768,
+            "relevance": 0.8556,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,

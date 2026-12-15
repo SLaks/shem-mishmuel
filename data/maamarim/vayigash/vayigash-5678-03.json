@@ -101,12 +101,12 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 265,
+            "raw_end": 255,
             "step_he": "תמיהה מדוע נזכרו חורבנות המקדש בשעת התוודעות יוסף שנועדה כפועל דמיוני"
           },
           {
             "sub_index": 2,
-            "raw_start": 265,
+            "raw_start": 256,
             "raw_end": 607,
             "step_he": "הבדל בין ראיית החכמה הרואה את הסוף לנבואה הרואה כל שבבינתיים"
           }
@@ -123,7 +123,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 39,
+            "raw_pos": 42,
             "replace_len": 0,
             "text": "”"
           },
@@ -131,6 +131,11 @@
             "raw_pos": 88,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 255,
+            "replace_len": 0,
+            "text": "."
           }
         ]
       }
@@ -150,7 +155,41 @@
           "expanded_he": "ובזוהר הקדוש"
         }
       ],
-      "step_he": "יישום ההבחנה ביעקב אבינו שנסתלקה ממנו שכינה כשראה צרות הגלות"
+      "step_he": "יישום ההבחנה ביעקב אבינו שנסתלקה ממנו שכינה כשראה צרות הגלות",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 23,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 55,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 301,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 319,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 325,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 351,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -181,7 +220,21 @@
           "expanded_he": "במהרה בימינו"
         }
       ],
-      "step_he": "פתרון בכיו של יוסף כראיית נבואה ופועל דמיוני לגאולה עתידה"
+      "step_he": "פתרון בכיו של יוסף כראיית נבואה ופועל דמיוני לגאולה עתידה",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 271,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 330,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -728,13 +781,13 @@
         "audit_id": "aud-cit-vayigash-5678-03-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6927,
+          "composite_score": 0.6931,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.9125,
             "relevance": 1.0,
-            "topic_alignment": 0.9955,
+            "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.3,
@@ -767,7 +820,7 @@
       "dibur_hamatchil_he": "בבכי יבואו",
       "target_work": {
         "sefer_he": "דברי דוד על רש״י",
-        "author_he": "ראשונים / קבלה",
+        "author_he": "רבי שלמה יצחקי (רש\"י)",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"
@@ -807,7 +860,7 @@
       "dibur_hamatchil_he": "על שני מקדשים",
       "target_work": {
         "sefer_he": "מגילה",
-        "author_he": "מגילה",
+        "author_he": "חכמי התלמוד הבבלי",
         "intellectual_stream": "lomdus_halacha",
         "stream_label_he": "למדנות והלכה",
         "reliability": "primary"

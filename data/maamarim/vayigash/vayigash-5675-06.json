@@ -285,11 +285,11 @@
         "audit_id": "aud-cit-vayigash-5675-06-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9016,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9382,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8325,
+            "lexical_fidelity": 0.9235,
             "relevance": 1.0,
             "topic_alignment": 0.9687,
             "surrounding_context": 0.9,
@@ -451,7 +451,7 @@
         "char_end": 224,
         "exact_text": "בארץ לא להם ולא כך אמרו"
       },
-      "category": "acharonim_chassidus",
+      "category": "zohar_kabbalah",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "שני לוחות הברית, תורה שבכתב, לך לך, תורה אור כ״ד",

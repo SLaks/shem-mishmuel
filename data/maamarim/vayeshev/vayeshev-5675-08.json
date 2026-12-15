@@ -302,6 +302,32 @@
         }
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 271,
+            "step_he": "לעומת הבריאה נבראו כוחות חיצוניים שמגמתם להשחית את העולם"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 272,
+            "raw_end": 440,
+            "step_he": "אף לכוחות החיצוניים יש צורך בעולמות כשומר החופף לפרי"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 441,
+            "raw_end": 599,
+            "step_he": "משפט השמים מגביל את פעולת החיצונים אך לצורך שלם ומתוקן"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 600,
+            "raw_end": 835,
+            "step_he": "משפט אמת של הדיין מעורר למעלה להגביל את כוח הסטרא אחרא"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 18,
@@ -324,9 +350,19 @@
             "text": "."
           },
           {
-            "raw_pos": 176,
+            "raw_pos": 146,
             "replace_len": 0,
             "text": "”"
+          },
+          {
+            "raw_pos": 176,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 195,
+            "replace_len": 0,
+            "text": "‘"
           },
           {
             "raw_pos": 270,
@@ -367,32 +403,6 @@
             "raw_pos": 834,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 271,
-            "step_he": "לעומת הבריאה נבראו כוחות חיצוניים שמגמתם להשחית את העולם"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 272,
-            "raw_end": 440,
-            "step_he": "אף לכוחות החיצוניים יש צורך בעולמות כשומר החופף לפרי"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 441,
-            "raw_end": 599,
-            "step_he": "משפט השמים מגביל את פעולת החיצונים אך לצורך שלם ומתוקן"
-          },
-          {
-            "sub_index": 4,
-            "raw_start": 600,
-            "raw_end": 835,
-            "step_he": "משפט אמת של הדיין מעורר למעלה להגביל את כוח הסטרא אחרא"
           }
         ]
       },
@@ -1410,13 +1420,13 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s03-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6699,
+          "composite_score": 0.7255,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5464,
-            "relevance": 0.5249,
-            "topic_alignment": 0.6662,
+            "lexical_fidelity": 0.6433,
+            "relevance": 0.5995,
+            "topic_alignment": 0.7418,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1593,12 +1603,12 @@
         "audit_id": "aud-cit-cue-vayeshev-5675-08-s04-121",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4639,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.5656,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.375,
-            "relevance": 0.1921,
+            "lexical_fidelity": 0.4725,
+            "relevance": 0.3808,
             "topic_alignment": 0.3797,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1609,7 +1619,7 @@
           "action_flags": [
             "MISSING_RARE_IDF"
           ],
-          "recommended_action": "blind_review_relevance"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_url": "https://www.sefaria.org/Mishneh_Torah,_Heave_Offerings_11.7",
@@ -1699,13 +1709,13 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s04-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5391,
+          "composite_score": 0.5611,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.297,
-            "relevance": 0.4767,
-            "topic_alignment": 0.559,
+            "lexical_fidelity": 0.3263,
+            "relevance": 0.5311,
+            "topic_alignment": 0.5722,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1811,8 +1821,8 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4758,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.6073,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4031,
@@ -1822,12 +1832,10 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.95
           },
-          "action_flags": [
-            "UNATTRIBUTED_LATE_CONCURRENCY"
-          ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_text_available": true,
@@ -2168,13 +2176,13 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s07-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6252,
+          "composite_score": 0.6414,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4323,
-            "relevance": 0.6694,
-            "topic_alignment": 0.525,
+            "lexical_fidelity": 0.4557,
+            "relevance": 0.7054,
+            "topic_alignment": 0.5295,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

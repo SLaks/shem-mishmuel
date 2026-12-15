@@ -453,19 +453,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 1:5",
-        "candidate_sefaria_ref": "External:תפילת תחנון",
+        "candidate_sefaria_ref": "Otzaria:סידור אשכנז (קטע ד׳)",
         "input_payload_sha256": "188899045d2e51e1a2bcfc3abad19f557bef402c67c3c5bd653c581088433c81"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": false,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
+        "ngram_jaccard_overlap": 0.8
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-chanukah-5671-01-s06-01",
@@ -11867,19 +11867,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 31:3",
-        "candidate_sefaria_ref": "External:שערי אורה, שער א׳",
+        "candidate_sefaria_ref": "Sha'arei Orah, Fifth Gate, Sixth Sefirah 316",
         "input_payload_sha256": "f79d426d2decde8d605127677c191166fbd2068c76d1111a2a16bff889d0457b"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
+        "ngram_jaccard_overlap": 0.857
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-chanukah-5676-04-s03-03",
@@ -12343,7 +12343,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 33:2",
-        "candidate_sefaria_ref": "Bach, Orach Chaim 670",
+        "candidate_sefaria_ref": "Sefer Yereim 301:1",
         "input_payload_sha256": "cbdbe20d2903ab078a9a6d5ec1f37213cd6fee4abd0c446bb893bb15af2fa546"
       },
       "deterministic_checks": {
@@ -36249,19 +36249,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 60:2",
-        "candidate_sefaria_ref": "External:זוהר הקדוש",
+        "candidate_sefaria_ref": "Ohr HaChammah on Zohar 2:396:10",
         "input_payload_sha256": "7ef4cc53769e55959be8aa75d59239d554d88b5891d045c70c7fdfd2a5d63ecd"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
+        "ngram_jaccard_overlap": 0.833
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-chanukah-5680-07-s03-066",

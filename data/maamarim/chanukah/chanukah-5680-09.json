@@ -472,7 +472,7 @@
         "audit_id": "aud-cit-chanukah-5680-06-s10-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.931,
+          "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -483,7 +483,7 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 1.0
           },
           "action_flags": [],
           "recommended_action": "none"
@@ -841,13 +841,13 @@
         "audit_id": "aud-cit-chanukah-5680-06-s10-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6176,
+          "composite_score": 0.6178,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4262,
             "relevance": 0.6765,
-            "topic_alignment": 0.465,
+            "topic_alignment": 0.4671,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1041,7 +1041,7 @@
         "char_end": 301,
         "exact_text": "ולרדוף כוונת התורה"
       },
-      "category": "acharonim_chassidus",
+      "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "צפנת פענח על משנה תורה, הלכות כלאים ה׳:כ״ד:א׳",
@@ -1059,9 +1059,9 @@
         "audit_id": "aud-cit-chanukah-5680-06-s11-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5561,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "escalate",
+          "composite_score": 0.7994,
+          "weakest_dimension": "relevance",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7275,
             "relevance": 0.7259,
@@ -1070,12 +1070,10 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.92
           },
-          "action_flags": [
-            "UNATTRIBUTED_LATE_CONCURRENCY"
-          ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_text_available": true,

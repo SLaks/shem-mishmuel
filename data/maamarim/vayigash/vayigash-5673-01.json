@@ -250,25 +250,25 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 153,
+            "raw_end": 152,
             "step_he": "הבאת מדרש רבה המשווה את משא יהודה ויוסף לדלייה מבאר עמוקה"
           },
           {
             "sub_index": 2,
             "raw_start": 153,
-            "raw_end": 294,
+            "raw_end": 293,
             "step_he": "סתירת פשט המדרש והזוהר מיהו הבאר העמוקה ומיהו איש התבונות הדולה"
           },
           {
             "sub_index": 3,
             "raw_start": 294,
-            "raw_end": 661,
+            "raw_end": 660,
             "step_he": "דקדוק תואר המלוכה במדרש והשאלה מדוע יהודה חורש ויוסף קוצר"
           },
           {
             "sub_index": 4,
             "raw_start": 661,
-            "raw_end": 1065,
+            "raw_end": 1064,
             "step_he": "ביאור מידת יהודה כחורש המרכך קשיות הלב להפכו ללב בשר"
           },
           {
@@ -279,6 +279,11 @@
           }
         ],
         "punct_edits": [
+          {
+            "raw_pos": 151,
+            "replace_len": 1,
+            "text": "."
+          },
           {
             "raw_pos": 230,
             "replace_len": 0,
@@ -298,6 +303,11 @@
             "raw_pos": 255,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 292,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 305,
@@ -360,6 +370,11 @@
             "text": "“"
           },
           {
+            "raw_pos": 659,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 752,
             "replace_len": 0,
             "text": "”"
@@ -378,6 +393,11 @@
             "raw_pos": 888,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 1063,
+            "replace_len": 1,
+            "text": "."
           }
         ]
       }
@@ -529,19 +549,19 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 379,
+            "raw_end": 378,
             "step_he": "טבע המוח כמנהיג בלתי משתנה ויציבותו של יוסף בכל תמורות חייו"
           },
           {
             "sub_index": 2,
             "raw_start": 379,
-            "raw_end": 835,
+            "raw_end": 834,
             "step_he": "התפעלות הלב ושינוייו כמידת יהודה המביאה אותו להכנעה ותשובה"
           },
           {
             "sub_index": 3,
             "raw_start": 835,
-            "raw_end": 1179,
+            "raw_end": 1178,
             "step_he": "הזדקקות המוח להכנעת הלב והזדקקות הלב לתוקף המוח מול המלעיגים"
           },
           {
@@ -553,7 +573,7 @@
         ],
         "punct_edits": [
           {
-            "raw_pos": 50,
+            "raw_pos": 46,
             "replace_len": 0,
             "text": "”"
           },
@@ -583,6 +603,11 @@
             "text": "“"
           },
           {
+            "raw_pos": 377,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 712,
             "replace_len": 0,
             "text": "”"
@@ -601,6 +626,16 @@
             "raw_pos": 788,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 833,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1177,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 1196,
@@ -716,7 +751,101 @@
           "phrase_he": "צדיק דלתתא",
           "gloss_he": "כינוי קבלי לצדיק התחתון הכולל ומקבל השפעה לכלל ישראל בעולם הזה"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 64,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 93,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 120,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 131,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 175,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 189,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 451,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 465,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 546,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 561,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 821,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 848,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1014,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1034,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1069,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1084,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1196,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1215,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 6,
@@ -789,7 +918,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 351,
+            "raw_end": 350,
             "step_he": "התעוררות יהודה כמלך לפרוע את גזירת הגלות במקום בנימין עבור כולם"
           },
           {
@@ -800,6 +929,11 @@
           }
         ],
         "punct_edits": [
+          {
+            "raw_pos": 349,
+            "replace_len": 1,
+            "text": "."
+          },
           {
             "raw_pos": 458,
             "replace_len": 0,
@@ -940,25 +1074,25 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 194,
+            "raw_end": 193,
             "step_he": "הבאת דברי המדרש על תקוות יהודה למחילת עוון הטעיית אביו"
           },
           {
             "sub_index": 2,
             "raw_start": 194,
-            "raw_end": 540,
+            "raw_end": 539,
             "step_he": "הכרעת גירסת הילקוט והקושי בקשר שבין המחילה למסירת הנפש"
           },
           {
             "sub_index": 3,
             "raw_start": 540,
-            "raw_end": 1058,
+            "raw_end": 1057,
             "step_he": "רצון יהודה לפרוע כשלימות מלך מול ירידתו ממעלתו במכירת יוסף"
           },
           {
             "sub_index": 4,
             "raw_start": 1058,
-            "raw_end": 1457,
+            "raw_end": 1456,
             "step_he": "חובת מסירות הנפש שנדרשה מיהודה כמלך למנוע צער יעקב הצדיק"
           },
           {
@@ -980,7 +1114,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 95,
+            "raw_pos": 98,
             "replace_len": 0,
             "text": "”"
           },
@@ -988,6 +1122,11 @@
             "raw_pos": 144,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 192,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 211,
@@ -1010,6 +1149,11 @@
             "text": "“"
           },
           {
+            "raw_pos": 538,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 859,
             "replace_len": 0,
             "text": "”"
@@ -1020,7 +1164,17 @@
             "text": "“"
           },
           {
-            "raw_pos": 1498,
+            "raw_pos": 1056,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1455,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1501,
             "replace_len": 0,
             "text": "”"
           },
@@ -1030,7 +1184,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 1590,
+            "raw_pos": 1593,
             "replace_len": 0,
             "text": "”"
           },
@@ -1081,7 +1235,31 @@
           "expanded_he": "ואם כן"
         }
       ],
-      "step_he": "מיזוג מידות יהודה ויוסף והטבעת אחדות המוח והלב בעם ישראל לעתיד"
+      "step_he": "מיזוג מידות יהודה ויוסף והטבעת אחדות המוח והלב בעם ישראל לעתיד",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 272,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 286,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 336,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 370,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 9,
@@ -1120,7 +1298,21 @@
           "phrase_he": "פועל דמיוני",
           "gloss_he": "פעולה מוחשית בעולם הזה המציירת ומטביעה תיקון עתידי בסוד ההנהגה"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 29,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 10,
@@ -1145,7 +1337,41 @@
           "expanded_he": "והזוהר הקדוש"
         }
       ],
-      "step_he": "הכרעת המדרש והזוהר שיוסף ויהודה דלו והוציאו זה ממעלת זה לפועל"
+      "step_he": "הכרעת המדרש והזוהר שיוסף ויהודה דלו והוציאו זה ממעלת זה לפועל",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 11,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 27,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 145,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 160,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 167,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 206,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 11,
@@ -1180,7 +1406,61 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "הַשֵּׂכֶל"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 54,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 81,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 110,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 138,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 156,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 185,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 251,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 288,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 370,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 403,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -1250,7 +1530,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "משלי כ׳:ה׳",
       "sefaria_ref": "Proverbs 20:5",
       "sefaria_url": "https://www.sefaria.org/Proverbs_20.5",
@@ -1401,11 +1681,11 @@
         "audit_id": "aud-cit-vayigash-5673-01-08",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7934,
+          "composite_score": 0.8057,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.8488,
+            "lexical_fidelity": 0.9352,
             "relevance": 0.8259,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -1578,7 +1858,11 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "המלכים נועדו עברו"
+        "diyuk_phrase_he": "כִּי הִנֵּה הַמְּלָכִים נוֹעֲדוּ,",
+        "diyuk_span": [
+          54,
+          86
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -1653,7 +1937,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "diyuk_wording",
       "display_ref_he": "תהלים מ״ח:ה׳",
       "sefaria_ref": "Psalms 48:5",
       "sefaria_url": "https://www.sefaria.org/Psalms_48.5",
@@ -1661,8 +1945,13 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "הַ֭מְּלָכִים נ֥וֹעֲד֑וּ עָבְר֥וּ",
+        "diyuk_span": [
+          14,
+          46
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -1764,7 +2053,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "עמוס ט׳:י״ג",
       "sefaria_ref": "Amos 9:13",
       "sefaria_url": "https://www.sefaria.org/Amos_9.13",
@@ -1820,7 +2109,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "הושע י׳:י״א",
       "sefaria_ref": "Hosea 10:11",
       "sefaria_url": "https://www.sefaria.org/Hosea_10.11",
@@ -1876,7 +2165,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "בראשית ל״ז:ז׳",
       "sefaria_ref": "Genesis 37:7",
       "sefaria_url": "https://www.sefaria.org/Genesis_37.7",
@@ -2058,11 +2347,11 @@
         "audit_id": "aud-cit-vayigash-5673-01-14",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9201,
+          "composite_score": 0.9332,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9025,
+            "lexical_fidelity": 0.9935,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -2114,11 +2403,11 @@
         "audit_id": "aud-cit-vayigash-5673-01-15",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8887,
+          "composite_score": 0.9007,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8464,
+            "lexical_fidelity": 0.8708,
             "relevance": 0.9,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -2333,8 +2622,8 @@
         "audit_id": "aud-cit-vayigash-5673-01-18",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6681,
-          "weakest_dimension": "surrounding_context",
+          "composite_score": 0.5817,
+          "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -2344,12 +2633,13 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.72
+            "chronological_plausibility": 0.12
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
           ],
-          "recommended_action": "blind_review_surrounding_context"
+          "recommended_action": "re_retrieve_classical_or_prune"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2931,11 +3221,11 @@
         "audit_id": "aud-cit-vayigash-5673-01-24",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8261,
+          "composite_score": 0.8345,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.935,
+            "lexical_fidelity": 0.9935,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -2980,7 +3270,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "בראשית מ״ד:י״ז",
       "sefaria_ref": "Genesis 44:17",
       "sefaria_url": "https://www.sefaria.org/Genesis_44.17",
@@ -3057,13 +3347,13 @@
         "audit_id": "aud-cit-vag-vayigash-5673-01-05-006",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5999,
+          "composite_score": 0.5988,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4697,
             "relevance": 0.7505,
-            "topic_alignment": 0.6785,
+            "topic_alignment": 0.6666,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3116,7 +3406,7 @@
       },
       "category": "zohar_kabbalah",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "מגלה עמוקות על התורה, מקץ ח׳",
       "sefaria_ref": "Megalleh Amukkot on Torah, Miketz 8",
       "sefaria_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Torah%2C_Miketz_8",
@@ -3263,7 +3553,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "יהושע א׳:י״א",
       "sefaria_ref": "Joshua 1:11",
       "sefaria_url": "https://www.sefaria.org/Joshua_1.11",
@@ -3343,7 +3633,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "משלי י׳:כ״ה",
       "sefaria_ref": "Proverbs 10:25",
       "sefaria_url": "https://www.sefaria.org/Proverbs_10.25",
@@ -3525,11 +3815,11 @@
         "audit_id": "aud-cit-vayigash-5673-01-29",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8112,
+          "composite_score": 0.8235,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.9071,
+            "lexical_fidelity": 0.9935,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -3565,7 +3855,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "display_ref_he": "אגדת בראשית נ״ו:א׳",
       "sefaria_ref": "Aggadat Bereshit 56:1",
       "sefaria_url": "https://www.sefaria.org/Aggadat_Bereshit_56.1",
@@ -4057,25 +4347,23 @@
         "audit_id": "aud-cit-vayigash-5673-01-35",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5222,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.6352,
+          "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.3,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
-            "EXPLICIT_WORK_MISMATCH",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "EXPLICIT_WORK_MISMATCH"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
       "quote_spans": [
@@ -4117,7 +4405,7 @@
         "audit_id": "aud-cit-vayigash-5673-01-36",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6399,
+          "composite_score": 0.629,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -4128,7 +4416,7 @@
             "work_authority_match": 0.22,
             "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
             "EXPLICIT_WORK_MISMATCH"
@@ -4219,25 +4507,23 @@
         "audit_id": "aud-cit-vayigash-5673-01-37",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5331,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.6446,
+          "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 1.0,
-            "surrounding_context": 0.3,
+            "topic_alignment": 0.9834,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
-            "EXPLICIT_WORK_MISMATCH",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "EXPLICIT_WORK_MISMATCH"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -4622,11 +4908,11 @@
         "audit_id": "aud-cit-vayigash-5673-01-43",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.547,
+          "composite_score": 0.561,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.9025,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.3,
@@ -4800,11 +5086,11 @@
         "audit_id": "aud-cit-vayigash-5673-01-46",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8026,
+          "composite_score": 0.8133,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.8687,
+            "lexical_fidelity": 0.9435,
             "relevance": 0.8801,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,

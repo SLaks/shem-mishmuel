@@ -633,12 +633,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s14-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9177,
+          "composite_score": 0.9183,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8878,
-            "relevance": 0.9575,
+            "lexical_fidelity": 0.8907,
+            "relevance": 0.9585,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -708,13 +708,13 @@
         "audit_id": "aud-cit-vag-vayeshev-5679-01-15-083",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.641,
+          "composite_score": 0.6387,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5573,
             "relevance": 0.9,
-            "topic_alignment": 0.8001,
+            "topic_alignment": 0.7751,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

@@ -202,7 +202,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 781,
+            "raw_end": 780,
             "step_he": "שאלת טעם שלוש מצוות חנוכה והקבלת חמור שור כלב לאבות"
           },
           {
@@ -222,6 +222,11 @@
             "raw_pos": 198,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 779,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 844,
@@ -467,7 +472,21 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "לְקִידּוּשׁ"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 259,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 280,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -644,7 +663,7 @@
         "char_end": 280,
         "exact_text": "נר של שבת חובה ע\"ש נר"
       },
-      "category": "mishnah_tosefta",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "סידור רש\"י תע״ג:ב׳",

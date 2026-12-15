@@ -205,19 +205,19 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 305,
+            "raw_end": 304,
             "step_he": "שאלת הימנעות יוסף מהתייחדות עם יעקב ורמיזה לטעם שתיקתו במצרים"
           },
           {
             "sub_index": 2,
             "raw_start": 305,
-            "raw_end": 464,
+            "raw_end": 463,
             "step_he": "הסבר שתיקת יוסף כתיקון המשקל לפגם הוצאת הדיבה על אחיו"
           },
           {
             "sub_index": 3,
             "raw_start": 464,
-            "raw_end": 896,
+            "raw_end": 895,
             "step_he": "תורת האבני נזר על הקבלת ברית הלשון והמעור כפתח לירידת יעקב לגלות"
           },
           {
@@ -303,12 +303,12 @@
         "audit_id": "aud-cit-vayigash-5676-03-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7768,
-          "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "composite_score": 0.931,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.58,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -316,10 +316,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.92
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -417,8 +415,8 @@
         "audit_id": "aud-cit-vayigash-5676-03-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5328,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.6191,
+          "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.93,
@@ -428,14 +426,13 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.3,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
             "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
-            "TRUNCATED_QUOTE_EDGE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "TRUNCATED_QUOTE_EDGE"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "quote_spans": [

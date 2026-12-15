@@ -198,13 +198,13 @@
         "audit_id": "aud-cit-miketz-5673-05-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7311,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.8386,
+          "weakest_dimension": "relevance",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6083,
-            "relevance": 0.739,
-            "topic_alignment": 0.7145,
+            "lexical_fidelity": 0.8185,
+            "relevance": 0.7748,
+            "topic_alignment": 0.8784,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -212,7 +212,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -367,13 +367,13 @@
         "audit_id": "aud-cit-miketz-5673-05-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4574,
+          "composite_score": 0.483,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5733,
+            "lexical_fidelity": 0.6925,
             "relevance": 0.7013,
-            "topic_alignment": 0.6872,
+            "topic_alignment": 0.7802,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.0,

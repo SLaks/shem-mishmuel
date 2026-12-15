@@ -228,7 +228,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 306,
+            "raw_end": 305,
             "step_he": "תמיהת המדרש בשבח ביטחון יוסף ויסוד המהר״ל בשלוש המלכויות והרביעית"
           },
           {
@@ -608,7 +608,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 315,
+            "raw_end": 314,
             "step_he": "הקושיא מדוע נמנע יוסף מלהודיע לאביו ותירוץ הרמב״ן על קיום החלומות"
           },
           {
@@ -864,13 +864,13 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 432,
+            "raw_end": 431,
             "step_he": "תפקיד יוסף כצדיק יסוד עולם להיישר את אחיו בדברי אמת"
           },
           {
             "sub_index": 2,
             "raw_start": 432,
-            "raw_end": 1180,
+            "raw_end": 1179,
             "step_he": "חומרת הדקדוק עם הצדיק ומירוקו בעצירת הדיבור עשר שנים במאסר"
           },
           {
@@ -1283,19 +1283,19 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 396,
+            "raw_end": 395,
             "step_he": "דברי אביו על הימשכות השמן לפתילה כמשל לביטחון גמור בהשם"
           },
           {
             "sub_index": 2,
             "raw_start": 396,
-            "raw_end": 760,
+            "raw_end": 759,
             "step_he": "קושיית הרבי מקוצק בעונג שבת והקלות של הביטחון בעת טובה"
           },
           {
             "sub_index": 3,
             "raw_start": 760,
-            "raw_end": 1318,
+            "raw_end": 1317,
             "step_he": "עיקר העבודה בנר חנוכה להידבק בהשם בעת חושך והסתר פנים"
           },
           {
@@ -1862,7 +1862,7 @@
       },
       "category": "zohar_kabbalah",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "מגלה עמוקות על התורה, מקץ ח׳",
       "sefaria_ref": "Megalleh Amukkot on Torah, Miketz 8",
       "sefaria_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Torah%2C_Miketz_8",
@@ -2156,13 +2156,13 @@
         "audit_id": "aud-cit-miketz-5672-01-16",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8413,
+          "composite_score": 0.8454,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7475,
+            "lexical_fidelity": 0.7547,
             "relevance": 0.9566,
-            "topic_alignment": 0.8231,
+            "topic_alignment": 0.8287,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2574,7 +2574,7 @@
         "char_end": 88,
         "exact_text": "המפרשים מדוע לא שלח יוסף כתב לאביו להודיעו שהוא חי שלא יצטער עליו כ\"כ"
       },
-      "category": "acharonim_chassidus",
+      "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
       "display_ref_he": "שני לוחות הברית, תורה שבכתב, וישב, מקץ, ויגש, תורה אור מ״ח",
@@ -2651,8 +2651,8 @@
         "audit_id": "aud-cit-miketz-5672-01-21",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5222,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.5806,
+          "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -2662,14 +2662,13 @@
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
             "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
-            "EXPLICIT_WORK_MISMATCH",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "EXPLICIT_WORK_MISMATCH"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2749,7 +2748,7 @@
       },
       "category": "bavli",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "פסחים קי״ז ע״א",
       "sefaria_ref": "Pesachim 117a:13",
       "sefaria_url": "https://www.sefaria.org/Pesachim_117a.13",
@@ -3235,7 +3234,7 @@
         "char_end": 666,
         "exact_text": "המענג את השבת נותנים לו כל משאלות לבו"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "kushya_target",
       "display_ref_he": "חנוכת התורה קצ״ז:א׳",
@@ -3255,7 +3254,7 @@
         "audit_id": "aud-cit-miketz-5672-01-29",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6356,
+          "composite_score": 0.6345,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -3266,7 +3265,7 @@
             "work_authority_match": 0.2,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 0.92
           },
           "action_flags": [
             "EXPLICIT_WORK_MISMATCH"
@@ -3428,8 +3427,8 @@
         "audit_id": "aud-cit-miketz-5672-01-32",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5759,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.6623,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -3439,13 +3438,12 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "Public Domain",
@@ -3543,7 +3541,7 @@
       "dibur_hamatchil_he": "מידת הצניעות בניסיון יוסף",
       "target_work": {
         "sefer_he": "מעלות המדות",
-        "author_he": "ראשונים / קבלה",
+        "author_he": "רבי יחיאל בר יקותיאל הרופא",
         "intellectual_stream": "lomdus_halacha",
         "stream_label_he": "למדנות והלכה",
         "reliability": "primary"

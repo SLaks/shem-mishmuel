@@ -208,7 +208,71 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "וְהֶעָתִיד"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 38,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 177,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 194,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 333,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 354,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 613,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 652,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 928,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 948,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 985,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1005,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 2,
@@ -323,7 +387,41 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "חַלּוֹת"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 120,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 146,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 544,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 565,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 610,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 618,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -432,7 +530,41 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "זָכוֹר"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 15,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 31,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 126,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 142,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 273,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 290,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -535,13 +667,13 @@
         "audit_id": "aud-cit-vayigash-5674-03-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8336,
+          "composite_score": 0.8327,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.8946,
+            "topic_alignment": 0.8848,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
@@ -562,6 +694,62 @@
         [
           176,
           201
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-mem-vayigash-5674-03-s01-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 177,
+        "char_end": 194,
+        "exact_text": "שעשרה הרוגי מלכות"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רוממות אל על תהילים ס״ט:ה׳:א׳",
+      "sefaria_ref": "Romemot El on Psalms 69:5:1",
+      "sefaria_url": "https://www.sefaria.org/Romemot_El_on_Psalms_69.5.1",
+      "canonical_excerpt_he": "ועל גלות טיטוס שלא בלבד טיטוס היה בעוכרנו בחרבן בית שני כי אם הביא מכל לשונות הגוים כמפורש בספר בן גוריון על כן על הגלות ההוא אמר רבו משערות ראשי אויבי חנם כו' ועוד העולה על כלן והוא ענין עשרה הרוגי מלכות בתואנה שמכרו את יוסף בעשרים כסף ואינו דין של מטה להשיב גזילת אבות אבותיהם וזהו עצמו מצמיתי כי עצמו כח מצמיתי אויבי שקר שאומרים שהם אויבי על עשותנו גזל ושכונתם לעשות משפט והוא שקר כי אין עושים רק משנאתם אותנו להנקם ממנו כי אשר לא גזלתי אז אשיב ומלת אז היא לומר כי אז לא גזל כ\"א בדור שהי' יוסף חי אלא שנתגלגלו אז והוא שלא כדין בדיני אדם:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayigash-5674-03-s01-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8867,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Romemot_El_on_Psalms_69.5.1",
+      "quote_spans": [
+        [
+          188,
+          204
         ]
       ]
     },
@@ -631,7 +819,7 @@
       },
       "category": "rishonim",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "רש\"י על שמות כ׳:ט׳:א׳",
       "sefaria_ref": "Rashi on Exodus 20:9:1",
       "sefaria_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
@@ -649,13 +837,13 @@
         "audit_id": "aud-cit-mem-vayigash-5674-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.62,
+          "composite_score": 0.665,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6083,
+            "lexical_fidelity": 0.8185,
             "relevance": 0.3897,
-            "topic_alignment": 0.7145,
+            "topic_alignment": 0.8784,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -907,7 +1095,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "display_ref_he": "בראשית רבה צ״ג:י״ב",
       "sefaria_ref": "Bereshit Rabbah 93:12",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
@@ -952,6 +1140,75 @@
         [
           63,
           94
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-mem-vayigash-5674-03-s03-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 126,
+        "char_end": 142,
+        "exact_text": "עשרה הרוגי מלכות"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רוממות אל על תהילים ס״ט:ה׳:א׳",
+      "sefaria_ref": "Romemot El on Psalms 69:5:1",
+      "sefaria_url": "https://www.sefaria.org/Romemot_El_on_Psalms_69.5.1",
+      "canonical_excerpt_he": "ועל גלות טיטוס שלא בלבד טיטוס היה בעוכרנו בחרבן בית שני כי אם הביא מכל לשונות הגוים כמפורש בספר בן גוריון על כן על הגלות ההוא אמר רבו משערות ראשי אויבי חנם כו' ועוד העולה על כלן והוא ענין עשרה הרוגי מלכות בתואנה שמכרו את יוסף בעשרים כסף ואינו דין של מטה להשיב גזילת אבות אבותיהם וזהו עצמו מצמיתי כי עצמו כח מצמיתי אויבי שקר שאומרים שהם אויבי על עשותנו גזל ושכונתם לעשות משפט והוא שקר כי אין עושים רק משנאתם אותנו להנקם ממנו כי אשר לא גזלתי אז אשיב ומלת אז היא לומר כי אז לא גזל כ\"א בדור שהי' יוסף חי אלא שנתגלגלו אז והוא שלא כדין בדיני אדם:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayigash-5674-03-s03-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.931,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Romemot_El_on_Psalms_69.5.1",
+      "extra_anchors": [
+        {
+          "char_start": 273,
+          "char_end": 290,
+          "exact_text": "לעשרה הרוגי מלכות",
+          "quote_spans": [
+            [
+              188,
+              204
+            ]
+          ]
+        }
+      ],
+      "quote_spans": [
+        [
+          188,
+          204
         ]
       ]
     }

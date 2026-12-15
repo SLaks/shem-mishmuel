@@ -767,12 +767,12 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s20-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.56,
+          "composite_score": 0.5841,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5812,
-            "relevance": 0.815,
+            "lexical_fidelity": 0.7243,
+            "relevance": 0.8459,
             "topic_alignment": 0.8291,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
@@ -879,12 +879,12 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s21-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5396,
+          "composite_score": 0.571,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3463,
-            "relevance": 0.5831,
+            "lexical_fidelity": 0.4775,
+            "relevance": 0.6909,
             "topic_alignment": 0.3081,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -892,9 +892,7 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_topic_alignment"
         }
       },
@@ -1041,13 +1039,13 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s21-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.581,
+          "composite_score": 0.5814,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3555,
             "relevance": 0.5864,
-            "topic_alignment": 0.5965,
+            "topic_alignment": 0.6009,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1251,12 +1249,12 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s22-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.875,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8333,
-            "relevance": 0.8384,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1852,11 +1850,11 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s24-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8947,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9057,
+          "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8687,
+            "lexical_fidelity": 0.9175,
             "relevance": 0.9113,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -1883,7 +1881,7 @@
         "char_end": 195,
         "exact_text": "אלקים את יום השביעי"
       },
-      "category": "tanach",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "עזרא ו׳:ה׳:מ״א",
@@ -1903,12 +1901,12 @@
         "audit_id": "aud-cit-mem-vayeshev-5678-02-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8354,
-          "weakest_dimension": "span_boundary_integrity",
+          "composite_score": 0.7617,
+          "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.58,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1917,6 +1915,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "MISSING_RARE_IDF",
             "TRUNCATED_QUOTE_EDGE"
           ],
           "recommended_action": "snap_or_trim_anchor_span"
@@ -1959,13 +1958,13 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s24-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7827,
+          "composite_score": 0.7958,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6976,
+            "lexical_fidelity": 0.7208,
             "relevance": 0.776,
-            "topic_alignment": 0.7841,
+            "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,

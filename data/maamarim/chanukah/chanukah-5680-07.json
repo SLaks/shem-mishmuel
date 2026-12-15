@@ -577,6 +577,26 @@
         "k2"
       ],
       "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 282,
+            "step_he": "מלחמת הכהנים החשמונאים במידת הגבורה מכוח מסירות נפש שמעל הקווים"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 283,
+            "raw_end": 577,
+            "step_he": "ביאור זמרו לה׳ חסידיו המייחס כריתת הרע והשיר לאנשי החסד"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 578,
+            "raw_end": 1183,
+            "step_he": "ראיית הזוהר מדוד המלך ששינה סדר המשמחים מכוח ביטולו העליון"
+          }
+        ],
         "punct_edits": [
           {
             "raw_pos": 106,
@@ -689,7 +709,7 @@
             "text": "."
           },
           {
-            "raw_pos": 1107,
+            "raw_pos": 1103,
             "replace_len": 0,
             "text": "”"
           },
@@ -717,26 +737,6 @@
             "raw_pos": 1182,
             "replace_len": 1,
             "text": "."
-          }
-        ],
-        "sub_segments": [
-          {
-            "sub_index": 1,
-            "raw_start": 0,
-            "raw_end": 282,
-            "step_he": "מלחמת הכהנים החשמונאים במידת הגבורה מכוח מסירות נפש שמעל הקווים"
-          },
-          {
-            "sub_index": 2,
-            "raw_start": 283,
-            "raw_end": 577,
-            "step_he": "ביאור זמרו לה׳ חסידיו המייחס כריתת הרע והשיר לאנשי החסד"
-          },
-          {
-            "sub_index": 3,
-            "raw_start": 578,
-            "raw_end": 1183,
-            "step_he": "ראיית הזוהר מדוד המלך ששינה סדר המשמחים מכוח ביטולו העליון"
           }
         ]
       },
@@ -1173,43 +1173,53 @@
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "זוהר הקדוש",
-      "sefaria_ref": "External:זוהר הקדוש",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-chanukah-5680-07-s02-065",
+      "display_ref_he": "אור החמה על הזוהר ב׳:שצ״ו:י׳",
+      "sefaria_ref": "Ohr HaChammah on Zohar 2:396:10",
+      "sefaria_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_2.396.10",
+      "canonical_excerpt_he": "בההוא יומא אתני עמיה דיחשיך לשמשא במצרים וגומר הנה היה ראוי שיתנ' תנאי זה ביום הרביעי שאז נברא השמש. והנה יש נוסחאות שכתוב בהם בההוא יומא ברא נהורא ואתני ממיה וגומר וגם זה אינו נכון אצלי כי איך יתנה עם האור שנברא ביום ראשון שיחשך את השמש אם בטבעו להאיר ולכן נ\"ל להגיה ברא חשוכא וגומר כי החשך הם מבריאות יום ראשון ואתני עמיה שיחשך את השמש וזהו ויהי חשך אפילה וגומר ובזה יצדק איך לא החשיך השמש רק במצרים לבד ושאר העולם היה מאיר. אמנם לפי שמצינו שאותו החשך היה ממשי לכן נלע\"ד כמו שהגהתי ברא חשוכא וגומר כי חשך יום ראשון מקופל כנודע. עכ\"ל:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.85,
         "audit_id": "aud-cit-cue-chanukah-5680-07-s02-065",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.5799,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 0.6402,
+            "relevance": 0.9,
+            "topic_alignment": 0.7394,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.25,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 0.92
           },
           "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
+            "SUPERCOMMENTARY_OVER_BASE"
           ],
-          "recommended_action": "resolve_external_source_text"
+          "recommended_action": "prefer_base_work"
         }
-      }
+      },
+      "source_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_2.396.10",
+      "quote_spans": [
+        [
+          207,
+          223
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Ohr Hachama, Peremyshl, 1896-1898",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s02-05",
@@ -1354,13 +1364,13 @@
         "audit_id": "aud-cit-chanukah-5680-05-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5283,
+          "composite_score": 0.5522,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5644,
-            "relevance": 0.6721,
-            "topic_alignment": 0.7259,
+            "lexical_fidelity": 0.6488,
+            "relevance": 0.7575,
+            "topic_alignment": 0.7461,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -1411,11 +1421,11 @@
         "audit_id": "aud-cit-chanukah-5680-05-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.3363,
+          "composite_score": 0.3496,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.18,
+            "lexical_fidelity": 0.273,
             "relevance": 0.0,
             "topic_alignment": 0.2695,
             "surrounding_context": 0.9,
@@ -2018,13 +2028,13 @@
         "audit_id": "aud-cit-chanukah-5680-05-s03-13",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.3802,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.5474,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.2167,
+            "lexical_fidelity": 0.5473,
             "relevance": 0.2622,
-            "topic_alignment": 0.0737,
+            "topic_alignment": 0.6669,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2032,10 +2042,9 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "LEXICAL_COLLAPSE",
             "MISSING_RARE_IDF"
           ],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -2076,13 +2085,13 @@
         "audit_id": "aud-cit-chanukah-5680-05-s03-14",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.3234,
+          "composite_score": 0.3236,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.0,
             "relevance": 0.0,
-            "topic_alignment": 0.4794,
+            "topic_alignment": 0.4819,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -2128,13 +2137,13 @@
         "audit_id": "aud-cit-chanukah-5680-05-s03-15",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4874,
+          "composite_score": 0.4891,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
             "relevance": 0.5106,
-            "topic_alignment": 0.2158,
+            "topic_alignment": 0.2196,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2349,23 +2358,21 @@
         "audit_id": "aud-cit-chanukah-5680-05-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6001,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.8416,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.4,
+            "lexical_fidelity": 0.75,
             "relevance": 1.0,
-            "topic_alignment": 0.3313,
+            "topic_alignment": 0.825,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -3076,11 +3083,11 @@
         "audit_id": "aud-cit-chanukah-5680-05-s06-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9153,
+          "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9125,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,

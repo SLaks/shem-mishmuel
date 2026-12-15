@@ -123,7 +123,31 @@
           "phrase_he": "דאתקיימתא ברזא דברית קדישא",
           "gloss_he": "שנתקיימת ועמדת בסוד שמירת הברית הקדושה שהיא בחינת יסוד"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 26,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 27,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 53,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 2,
@@ -196,13 +220,13 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 157,
+            "raw_end": 156,
             "step_he": "הקושיא כיצד חיזקו העגלות את אמונת יעקב במדרגת יוסף"
           },
           {
             "sub_index": 2,
             "raw_start": 157,
-            "raw_end": 589,
+            "raw_end": 588,
             "step_he": "משל האופן המתגלגל המלמד שבכל ירידה גנוזה תחילת עלייה"
           },
           {
@@ -222,6 +246,16 @@
             "raw_pos": 65,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 155,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 587,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 893,
@@ -303,7 +337,41 @@
           "expanded_he": "ועל זה"
         }
       ],
-      "step_he": "חתימת הפסוק רב עוד יוסף בני חי והעדפת מדרגתו על מלכותו"
+      "step_he": "חתימת הפסוק רב עוד יוסף בני חי והעדפת מדרגתו על מלכותו",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 13,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 35,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 99,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 119,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 217,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 239,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -507,7 +575,7 @@
         "char_end": 53,
         "exact_text": "וכי הוא מושל בכל ארץ מצרים"
       },
-      "category": "acharonim_chassidus",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "kushya_target",
       "display_ref_he": "דעת זקנים על בראשית מ״ב:א׳:א׳",
@@ -527,25 +595,23 @@
         "audit_id": "aud-cit-vayigash-5677-03-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5388,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "escalate",
+          "composite_score": 0.787,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 0.58,
-            "topic_alignment": 0.9764,
-            "surrounding_context": 0.3,
+            "topic_alignment": 0.9915,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.92
           },
           "action_flags": [
-            "MISSING_RARE_IDF",
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "MISSING_RARE_IDF"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -587,8 +653,8 @@
         "audit_id": "aud-cit-vayigash-5677-03-07",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5792,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.6656,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -598,13 +664,12 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "quote_spans": [
@@ -686,7 +751,7 @@
         "char_end": 65,
         "exact_text": "העגלות אשר שלח יוסף לשאת אותו"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "kushya_target",
       "display_ref_he": "מנחת עני על התורה ז׳",
@@ -706,8 +771,8 @@
         "audit_id": "aud-cit-vayigash-5677-03-09",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8672,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.931,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -717,7 +782,7 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.72
+            "chronological_plausibility": 0.92
           },
           "action_flags": [],
           "recommended_action": "none"
@@ -762,8 +827,8 @@
         "audit_id": "aud-cit-vayigash-5677-03-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5792,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.6656,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -773,13 +838,12 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "quote_spans": [
@@ -1105,7 +1169,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "proof_text",
       "display_ref_he": "מדרש שכל טוב, בראשית מ״ה:כ״ו:ג׳",
       "sefaria_ref": "Midrash Sekhel Tov, Bereshit 45:26:3",
       "sefaria_url": "https://www.sefaria.org/Midrash_Sekhel_Tov%2C_Bereshit_45.26.3",

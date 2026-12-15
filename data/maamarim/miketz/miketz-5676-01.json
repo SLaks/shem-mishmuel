@@ -259,13 +259,13 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 179,
+            "raw_end": 178,
             "step_he": "דברי חידושי הרי״ם שנגד גזירת השכחה זכו למדת הזכירה"
           },
           {
             "sub_index": 2,
             "raw_start": 179,
-            "raw_end": 390,
+            "raw_end": 389,
             "step_he": "ביאור מידה כנגד מידה מרש״י על כאשר יענו אותו"
           },
           {
@@ -592,7 +592,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 586,
+            "raw_end": 585,
             "step_he": "נטילת מדת השכחה מן היוונים לשכוח כישלונות העבר בקדושה"
           },
           {
@@ -1291,11 +1291,11 @@
         "audit_id": "aud-cit-miketz-5676-01-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8166,
+          "composite_score": 0.8273,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.8687,
+            "lexical_fidelity": 0.9435,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -1329,7 +1329,7 @@
         "char_end": 230,
         "exact_text": "שכתוב וכאשר יענו אותו כן ירבה"
       },
-      "category": "acharonim_chassidus",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "צרור המור על התורה, בראשית כ״ח:י׳:ט׳",
@@ -2253,13 +2253,13 @@
         "audit_id": "aud-cit-mem-miketz-5676-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.62,
+          "composite_score": 0.665,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6083,
+            "lexical_fidelity": 0.8185,
             "relevance": 0.3897,
-            "topic_alignment": 0.7145,
+            "topic_alignment": 0.8784,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2433,11 +2433,11 @@
         "audit_id": "aud-cit-mem-miketz-5676-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.825,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -2469,7 +2469,7 @@
         "char_end": 55,
         "exact_text": "דברים ע\"ש אסף אלקים את חרפתי"
       },
-      "category": "acharonim_chassidus",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "צרור המור על התורה, בראשית ל׳:כ״ב:כ״ט",
@@ -2545,11 +2545,11 @@
         "audit_id": "aud-cit-miketz-5676-01-33",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8053,
+          "composite_score": 0.8214,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.695,
+            "lexical_fidelity": 0.7275,
             "relevance": 0.869,
             "topic_alignment": 0.8589,
             "surrounding_context": 0.9,
@@ -2601,25 +2601,24 @@
         "audit_id": "aud-cit-miketz-5676-01-34",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4647,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.565,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7208,
+            "lexical_fidelity": 0.7858,
             "relevance": 0.4236,
-            "topic_alignment": 0.8022,
+            "topic_alignment": 0.8529,
             "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
             "MISSING_RARE_IDF",
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "quote_spans": [
@@ -2661,11 +2660,11 @@
         "audit_id": "aud-cit-miketz-5676-01-35",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4682,
+          "composite_score": 0.4775,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7208,
+            "lexical_fidelity": 0.7858,
             "relevance": 0.3821,
             "topic_alignment": 0.9629,
             "surrounding_context": 0.3,

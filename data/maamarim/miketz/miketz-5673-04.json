@@ -85,7 +85,31 @@
           "expanded_he": "הקדוש ברוך הוא"
         }
       ],
-      "step_he": "תמיהה על לשון המדרש עוד לא נבנה ומהות עצת השבטים"
+      "step_he": "תמיהה על לשון המדרש עוד לא נבנה ומהות עצת השבטים",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 9,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 23,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 36,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 61,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 2,
@@ -180,7 +204,61 @@
           "expanded_he": "האות ה׳"
         }
       ],
-      "step_he": "קידוש השם בסתר של יוסף לעומת מלכות יהודה בפרהסיא"
+      "step_he": "קידוש השם בסתר של יוסף לעומת מלכות יהודה בפרהסיא",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 15,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 65,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 89,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 113,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 136,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 141,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 167,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 391,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 418,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -305,7 +383,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 400,
+            "raw_end": 399,
             "step_he": "התגלות כבוד השם בעולם כתכלית הבריאה שהחלו בה האבות"
           },
           {
@@ -347,7 +425,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 338,
+            "raw_pos": 333,
             "replace_len": 0,
             "text": "”"
           },
@@ -365,6 +443,11 @@
             "raw_pos": 393,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 398,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 610,
@@ -412,7 +495,21 @@
           "expanded_he": "על שם"
         }
       ],
-      "step_he": "ביאור תואר ראש השלישים לדוד כגומר עבודת שלושת האבות"
+      "step_he": "ביאור תואר ראש השלישים לדוד כגומר עבודת שלושת האבות",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 20,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 5,
@@ -447,7 +544,61 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "תְסֻבֶּינָה"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 20,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 53,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 54,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 74,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 87,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 104,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 228,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 245,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 351,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 382,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 6,
@@ -594,7 +745,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 310,
+            "raw_end": 309,
             "step_he": "חשש השבטים שמלוכת יוסף תגרום למרד עתידי במלכות בית דוד"
           },
           {
@@ -606,7 +757,12 @@
         ],
         "punct_edits": [
           {
-            "raw_pos": 782,
+            "raw_pos": 308,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 779,
             "replace_len": 0,
             "text": "”"
           },
@@ -693,7 +849,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 231,
+            "raw_end": 230,
             "step_he": "הבטחת יהונתן לדוד להיות לו למשנה שתתקיים לעתיד לבוא"
           },
           {
@@ -713,6 +869,11 @@
             "raw_pos": 85,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 229,
+            "replace_len": 1,
+            "text": "."
           }
         ]
       }
@@ -747,7 +908,41 @@
           "expanded_he": "על ידי"
         }
       ],
-      "step_he": "יישוב המדרש בהריסת עצת השבטים בעבר ובניינה מחדש בימות המשיח"
+      "step_he": "יישוב המדרש בהריסת עצת השבטים בעבר ובניינה מחדש בימות המשיח",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 56,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 81,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 318,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 343,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 419,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 435,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -937,7 +1132,7 @@
         "char_end": 71,
         "exact_text": "ש\"ש בסתר זכה והוסיפו לו אות"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "עין יעקב, סוטה ל״ו ב ז׳:כ״א",
@@ -957,13 +1152,13 @@
         "audit_id": "aud-cit-miketz-5673-04-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9419,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.975,
             "relevance": 1.0,
-            "topic_alignment": 0.9408,
+            "topic_alignment": 0.9624,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1167,13 +1362,13 @@
         "audit_id": "aud-cit-miketz-5673-04-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6494,
+          "composite_score": 0.6698,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7825,
+            "lexical_fidelity": 0.906,
             "relevance": 0.4119,
-            "topic_alignment": 0.8503,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
@@ -1341,11 +1536,11 @@
         "audit_id": "aud-cit-miketz-5673-04-13",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8689,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.8883,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8217,
+            "lexical_fidelity": 0.9235,
             "relevance": 0.8355,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -1455,13 +1650,13 @@
         "audit_id": "aud-cit-miketz-5673-04-15",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6425,
+          "composite_score": 0.6545,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7858,
+            "lexical_fidelity": 0.8768,
             "relevance": 1.0,
-            "topic_alignment": 0.9635,
+            "topic_alignment": 0.9521,
             "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1609,7 +1804,7 @@
         "char_end": 24,
         "exact_text": "ועם זה יובן מה שאמרו ז\"ל"
       },
-      "category": "acharonim_chassidus",
+      "category": "zohar_kabbalah",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "שני לוחות הברית, תורה שבכתב, קרח, תורה אור ל״ט",
@@ -1629,13 +1824,13 @@
         "audit_id": "aud-cit-miketz-5673-04-19",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8867,
+          "composite_score": 0.7883,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.825,
+            "lexical_fidelity": 0.65,
             "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1643,7 +1838,7 @@
             "chronological_plausibility": 0.92
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "Public Domain",
@@ -1823,12 +2018,12 @@
         "audit_id": "aud-cit-miketz-5673-04-23",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7799,
-          "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.58,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1836,10 +2031,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "chain_children": [
@@ -1890,24 +2083,24 @@
         "audit_id": "aud-cit-miketz-5673-04-25",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6156,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.6474,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
-            "TRUNCATED_QUOTE_EDGE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "TRUNCATED_QUOTE_EDGE"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "quote_spans": [
@@ -2036,20 +2229,21 @@
         "audit_id": "aud-cit-miketz-5673-04-26",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6156,
+          "composite_score": 0.561,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.12
           },
           "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
             "TRUNCATED_QUOTE_EDGE",
             "UNATTRIBUTED_LATE_CONCURRENCY"
           ],
@@ -2095,13 +2289,13 @@
         "audit_id": "aud-cit-miketz-5673-04-27",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6856,
+          "composite_score": 0.6847,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5525,
             "relevance": 0.58,
-            "topic_alignment": 0.7213,
+            "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -2429,8 +2623,8 @@
         "audit_id": "aud-cit-miketz-5673-04-39",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5792,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.6656,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -2440,13 +2634,12 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "Public Domain",

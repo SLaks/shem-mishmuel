@@ -678,7 +678,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 773,
+            "raw_end": 772,
             "step_he": "הוצאת טהרת חכמת היוונים בשריפת הרע ובהארת רשות הרבים"
           },
           {
@@ -875,13 +875,13 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 266,
+            "raw_end": 265,
             "step_he": "הקבלת שלושת השרים לקנה וושט וורידין שבצוואר לפי האר״י"
           },
           {
             "sub_index": 2,
             "raw_start": 266,
-            "raw_end": 1116,
+            "raw_end": 1115,
             "step_he": "מטרת יוסף לתקן את שר המשקים בכפל לשון הזכירה"
           },
           {
@@ -997,13 +997,13 @@
         "audit_id": "aud-cit-miketz-5681-01-07",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8453,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.8794,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7825,
+            "lexical_fidelity": 0.906,
             "relevance": 0.8218,
-            "topic_alignment": 0.8503,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1053,13 +1053,13 @@
         "audit_id": "aud-cit-miketz-5681-01-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8391,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.8732,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7825,
+            "lexical_fidelity": 0.906,
             "relevance": 0.8218,
-            "topic_alignment": 0.8503,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -1103,13 +1103,13 @@
         "audit_id": "aud-cit-miketz-5681-01-08",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8195,
+          "composite_score": 0.8198,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.815,
             "relevance": 1.0,
-            "topic_alignment": 0.9959,
+            "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
@@ -1803,13 +1803,13 @@
         "audit_id": "aud-cit-vag-miketz-5681-01-07-037",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5195,
+          "composite_score": 0.5235,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.333,
             "relevance": 0.5184,
-            "topic_alignment": 0.2911,
+            "topic_alignment": 0.3,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2619,11 +2619,11 @@
         "audit_id": "aud-cit-vag-miketz-5681-01-12-039",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6796,
+          "composite_score": 0.6808,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4962,
+            "lexical_fidelity": 0.4985,
             "relevance": 0.8064,
             "topic_alignment": 0.635,
             "surrounding_context": 0.9,
@@ -2935,7 +2935,7 @@
       "dibur_hamatchil_he": "ניתוסף לו שתי שנים",
       "target_work": {
         "sefer_he": "שפתי חכמים",
-        "author_he": "ראשונים / קבלה",
+        "author_he": "רבי שבתי בס",
         "intellectual_stream": "lomdus_halacha",
         "stream_label_he": "למדנות והלכה",
         "reliability": "primary"

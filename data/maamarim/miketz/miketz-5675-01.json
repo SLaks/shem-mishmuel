@@ -708,13 +708,13 @@
         "audit_id": "aud-cit-miketz-5675-01-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8167,
+          "composite_score": 0.8179,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8504,
             "relevance": 1.0,
-            "topic_alignment": 0.9101,
+            "topic_alignment": 0.9228,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
@@ -825,13 +825,13 @@
         "audit_id": "aud-cit-vag-miketz-5675-01-02-050",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5207,
+          "composite_score": 0.52,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4636,
             "relevance": 0.7433,
-            "topic_alignment": 0.9532,
+            "topic_alignment": 0.945,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -894,13 +894,13 @@
         "audit_id": "aud-cit-vag-miketz-5675-01-02-017",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5324,
+          "composite_score": 0.5322,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4794,
             "relevance": 0.7875,
-            "topic_alignment": 1.0,
+            "topic_alignment": 0.9973,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -1015,23 +1015,21 @@
         "audit_id": "aud-cit-mem-miketz-5675-01-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7003,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.944,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.35,
+            "topic_alignment": 0.9125,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MULTI_CHAPTER_SPAN"
-          ],
-          "recommended_action": "re_retrieve_with_topic_and_position_constraint"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1122,9 +1120,9 @@
         "char_end": 15,
         "exact_text": "ולפי האמור יובן"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "proof_text",
       "display_ref_he": "ראש דוד ל״א",
       "sefaria_ref": "Rosh David, Tetzaveh 31",
       "sefaria_url": "https://www.sefaria.org/Rosh_David%2C_Tetzaveh_31",
@@ -1142,21 +1140,23 @@
         "audit_id": "aud-cit-mem-miketz-5675-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8672,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "high",
+          "composite_score": 0.6656,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.72
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1296,7 +1296,7 @@
         "char_end": 358,
         "exact_text": "איש שעיר ואנכי איש חלק"
       },
-      "category": "acharonim_chassidus",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "רקנאטי על התורה ט״ו",
@@ -1594,23 +1594,21 @@
         "audit_id": "aud-cit-miketz-5675-01-18",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7003,
+          "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.35,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MULTI_CHAPTER_SPAN"
-          ],
-          "recommended_action": "re_retrieve_with_topic_and_position_constraint"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1632,9 +1630,9 @@
         "char_end": 15,
         "exact_text": "ולפי האמור יובן"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "proof_text",
       "display_ref_he": "ראש דוד ל״א",
       "sefaria_ref": "Rosh David, Tetzaveh 31",
       "sefaria_url": "https://www.sefaria.org/Rosh_David%2C_Tetzaveh_31",
@@ -1652,21 +1650,23 @@
         "audit_id": "aud-cit-mem-miketz-5675-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8672,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "high",
+          "composite_score": 0.6656,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.72
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1764,14 +1764,14 @@
         "audit_id": "aud-cit-miketz-5675-01-22",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4417,
+          "composite_score": 0.4968,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5525,
             "relevance": 0.58,
-            "topic_alignment": 0.6807,
-            "surrounding_context": 0.3,
+            "topic_alignment": 0.6864,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
@@ -1779,7 +1779,6 @@
           },
           "action_flags": [
             "MISSING_RARE_IDF",
-            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
             "UNATTRIBUTED_LATE_CONCURRENCY"
           ],
           "recommended_action": "re_retrieve_classical_or_prune"
@@ -1798,7 +1797,7 @@
         "char_end": 298,
         "exact_text": "כי שתים רעות עשו עמי אותי"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "אהבת יהונתן י״ז",
@@ -1818,20 +1817,21 @@
         "audit_id": "aud-cit-miketz-5675-01-23",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8245,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.6474,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.72
           },
           "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
             "TRUNCATED_QUOTE_EDGE"
           ],
           "recommended_action": "snap_or_trim_anchor_span"
@@ -1934,8 +1934,8 @@
         "audit_id": "aud-cit-miketz-5675-01-24",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.561,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.6474,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -1945,14 +1945,13 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
             "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
-            "TRUNCATED_QUOTE_EDGE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "TRUNCATED_QUOTE_EDGE"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "quote_spans": [
@@ -2032,7 +2031,7 @@
         "char_end": 358,
         "exact_text": "בורות נשברות אשר לא יכילו המים"
       },
-      "category": "rishonim",
+      "category": "zohar_kabbalah",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "שערי צדק ב׳:ז׳",
@@ -2052,7 +2051,7 @@
         "audit_id": "aud-cit-miketz-5675-01-27",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.931,
+          "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2063,7 +2062,7 @@
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 1.0
           },
           "action_flags": [],
           "recommended_action": "none"
@@ -2272,7 +2271,7 @@
       "dibur_hamatchil_he": "ולא זכר שר המשקים",
       "target_work": {
         "sefer_he": "מקדש מלך",
-        "author_he": "ראשונים / קבלה",
+        "author_he": "רבי שלום בוזגלו",
         "intellectual_stream": "lomdus_halacha",
         "stream_label_he": "למדנות והלכה",
         "reliability": "primary"

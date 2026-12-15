@@ -142,7 +142,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 530,
+            "raw_end": 529,
             "step_he": "קושית הימנעות השבטים מתשובה מידית משום שהחטא בתוקפו מסמא את העינים"
           },
           {
@@ -204,6 +204,11 @@
             "text": "“"
           },
           {
+            "raw_pos": 528,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 1062,
             "replace_len": 0,
             "text": "”"
@@ -228,7 +233,7 @@
       },
       "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "מנות הלוי על אסתר ד׳:ט״ז:ג׳",
       "sefaria_ref": "Menot HaLevi on Esther 4:16:3",
       "sefaria_url": "https://www.sefaria.org/Menot_HaLevi_on_Esther_4.16.3",
@@ -246,13 +251,13 @@
         "audit_id": "aud-cit-miketz-5674-05-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5887,
+          "composite_score": 0.5877,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9846,
+            "topic_alignment": 0.9734,
             "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -337,16 +342,16 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
-          "citation_id": "cit-miketz-5674-05-06",
-          "sefaria_ref": "Genesis 42:17-18",
-          "display_he": "בראשית מ״ב:י״ז–י״ח",
+          "citation_id": "cit-miketz-5674-05-05",
+          "sefaria_ref": "Midrash Tanchuma, Nasso 28:1",
+          "display_he": "מדרש תנחומא, נשא כ״ח:א׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         },
         {
-          "citation_id": "cit-miketz-5674-05-05",
-          "sefaria_ref": "Midrash Tanchuma, Nasso 28:1",
-          "display_he": "מדרש תנחומא, נשא כ״ח:א׳",
+          "citation_id": "cit-miketz-5674-05-06",
+          "sefaria_ref": "Genesis 42:17-18",
+          "display_he": "בראשית מ״ב:י״ז–י״ח",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -444,7 +449,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "display_ref_he": "בראשית מ״ב:י״ז–י״ח",
       "sefaria_ref": "Genesis 42:17-18",
       "sefaria_url": "https://www.sefaria.org/Genesis_42.17-18",
@@ -528,7 +533,7 @@
         "char_end": 99,
         "exact_text": "וגו' ויאמרו איש אל אחיו אבל"
       },
-      "category": "acharonim_chassidus",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "צרור המור על התורה, בראשית ל׳:כ״ב:ח׳",
@@ -548,13 +553,13 @@
         "audit_id": "aud-cit-miketz-5674-05-07",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.868,
+          "composite_score": 0.8351,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7858,
+            "lexical_fidelity": 0.7275,
             "relevance": 1.0,
-            "topic_alignment": 0.8529,
+            "topic_alignment": 0.8075,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -584,7 +589,7 @@
         "char_end": 120,
         "exact_text": "אחיו אבל אשמים אנחנו וגו' ויש"
       },
-      "category": "acharonim_chassidus",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "צרור המור על התורה, בראשית מ״ב:א׳:א׳",
@@ -640,7 +645,7 @@
         "char_end": 468,
         "exact_text": "שאסף אותם אל משמר שלשת ימים"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "אדרת אליהו (ר' יוסף חיים) י״ז",

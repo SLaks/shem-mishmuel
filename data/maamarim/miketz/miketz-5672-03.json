@@ -782,23 +782,21 @@
         "audit_id": "aud-cit-miketz-5672-03-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7003,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.9454,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.35,
+            "topic_alignment": 0.9278,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MULTI_CHAPTER_SPAN"
-          ],
-          "recommended_action": "re_retrieve_with_topic_and_position_constraint"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",

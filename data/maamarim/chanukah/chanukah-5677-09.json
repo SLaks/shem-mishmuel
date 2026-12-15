@@ -556,13 +556,13 @@
         "audit_id": "aud-cit-cue-chanukah-5677-09-s02-044",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7625,
+          "composite_score": 0.7882,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6358,
-            "relevance": 0.8211,
-            "topic_alignment": 0.7359,
+            "lexical_fidelity": 0.6713,
+            "relevance": 0.8701,
+            "topic_alignment": 0.7636,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -620,23 +620,21 @@
         "audit_id": "aud-cit-chanukah-5677-08-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6964,
-          "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "composite_score": 0.8409,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7321,
-            "relevance": 0.5099,
-            "topic_alignment": 0.811,
+            "lexical_fidelity": 0.7687,
+            "relevance": 0.9036,
+            "topic_alignment": 0.8396,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -662,7 +660,7 @@
         "char_end": 544,
         "exact_text": "בט\"ז שבדבר המפורש בתורה להיתר אין כח ביד חכמים לגזור עליו"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "טורי זהב על שולחן ערוך יורה דעה קי״ז:א׳",
@@ -680,13 +678,13 @@
         "audit_id": "aud-cit-chanukah-5677-08-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7768,
+          "composite_score": 0.7761,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6478,
             "relevance": 0.9,
-            "topic_alignment": 0.7611,
+            "topic_alignment": 0.7531,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -735,23 +733,21 @@
         "audit_id": "aud-cit-chanukah-5677-08-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7597,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.7937,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
             "relevance": 0.8024,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -847,13 +843,13 @@
         "audit_id": "aud-cit-chanukah-5677-08-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6837,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.7218,
+          "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5453,
-            "relevance": 0.5839,
-            "topic_alignment": 0.6653,
+            "lexical_fidelity": 0.6602,
+            "relevance": 0.584,
+            "topic_alignment": 0.755,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -861,7 +857,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",

@@ -499,13 +499,13 @@
         "audit_id": "aud-cit-chanukah-5681-07-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5323,
+          "composite_score": 0.5516,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
             "relevance": 0.5831,
-            "topic_alignment": 0.2632,
+            "topic_alignment": 0.307,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -562,7 +562,7 @@
           "dimensions": {
             "lexical_fidelity": 0.5529,
             "relevance": 0.9,
-            "topic_alignment": 0.7008,
+            "topic_alignment": 0.7009,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -788,23 +788,21 @@
         "audit_id": "aud-cit-cue-chanukah-5681-07-s02-079",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4309,
+          "composite_score": 0.4992,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3263,
-            "relevance": 0.6428,
-            "topic_alignment": 0.1858,
+            "lexical_fidelity": 0.3471,
+            "relevance": 0.6968,
+            "topic_alignment": 0.1904,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.22,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.95
           },
-          "action_flags": [
-            "EXPLICIT_WORK_MISMATCH"
-          ],
-          "recommended_action": "re_retrieve_with_context_constraint"
+          "action_flags": [],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_url": "https://he.wikisource.org/wiki/%D7%9E%D7%93%D7%A8%D7%A9_%D7%A8%D7%91%D7%94_%D7%A2%D7%9C_%D7%95%D7%99%D7%A7%D7%94%D7%9C",

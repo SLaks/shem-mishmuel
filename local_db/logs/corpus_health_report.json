@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-14T12:57:47+00:00",
+  "generated_at": "2026-12-15T04:48:37+00:00",
   "shards_scanned": 258,
   "dicta_cache": {
     "total_shards": 258,
@@ -10,7 +10,7 @@
     "coverage_ratio": 1.0
   },
   "citations": {
-    "cross_maamar_citation_drift_count": 308,
+    "cross_maamar_citation_drift_count": 306,
     "cross_maamar_citation_drift": [
       {
         "signature": "אבא נתנסה זקני",
@@ -149,6 +149,25 @@
             "maamar_id": "vayigash-5681-01",
             "citation_id": "cit-vayigash-5681-01-06",
             "exact_text": "הננו עבדים לאדוני גם אנחנו גם אשר נמצא"
+          }
+        ]
+      },
+      {
+        "signature": "אזני שפט יהה",
+        "refs": {
+          "Bereshit Rabbah 84:7": 1,
+          "Proverbs 16:11": 1
+        },
+        "sample_citations": [
+          {
+            "maamar_id": "vayeshev-5679-02",
+            "citation_id": "cit-vayeshev-5679-01-s14-02",
+            "exact_text": "פלס ומאזני משפט לה'"
+          },
+          {
+            "maamar_id": "vayeshev-5679-02",
+            "citation_id": "cit-vayeshev-5679-01-s14-01",
+            "exact_text": "במדרש פלס ומאזני משפט לה' אמר לו הקב\"ה אתה אמרת חשודים בניך על אמה\"ח חייך אפי' בשעת הקלקלה"
           }
         ]
       },
@@ -1016,36 +1035,11 @@
             "exact_text": "ובירושלמי כך גאולתן של ישראל קימעא קימעא בתחילה כעלות השחר וכו' והולך ואור עד כי נכון היום"
           }
         ]
-      },
-      {
-        "signature": "ארד בני אלה",
-        "refs": {
-          "Genesis 37:35": 2,
-          "Megalleh Amukkot on Torah, Vayeshev 50": 1,
-          "Zohar, Vayigash 11:116": 1
-        },
-        "sample_citations": [
-          {
-            "maamar_id": "vayeshev-5674-01",
-            "citation_id": "cit-vayeshev-5674-01-s08-04",
-            "exact_text": "כי ארד אל בני אבל שאלה"
-          },
-          {
-            "maamar_id": "vayigash-5673-04",
-            "citation_id": "cit-vayigash-5673-04-06",
-            "exact_text": "כי ארד אל בני אבל שאולה"
-          },
-          {
-            "maamar_id": "vayigash-5673-04",
-            "citation_id": "cit-vayigash-5673-04-05",
-            "exact_text": "יוסף כד אתפרש מאבוי בלא לוי' ובלא אכילה אשתדר והוה מה דהוה וכד אמר יעקב טרוף טורף יוסף אמר"
-          }
-        ]
       }
     ],
     "coarse_zohar_ref_count": 0,
     "coarse_zohar_refs": [],
-    "excerpt_high_idf_miss_count": 317,
+    "excerpt_high_idf_miss_count": 318,
     "excerpt_high_idf_misses": [
       {
         "maamar_id": "chanukah-5671-06",
@@ -1343,7 +1337,7 @@
     ]
   },
   "nikud": {
-    "minority_bigram_outlier_count": 56,
+    "minority_bigram_outlier_count": 55,
     "minority_bigram_outliers": [
       {
         "maamar_id": "chanukah-5683-01",
@@ -1825,19 +1819,6 @@
         "dominant_share": 0.933,
         "dominant_maamarim": 13,
         "context_he": "או עד שלא יצא אמר"
-      },
-      {
-        "maamar_id": "chanukah-5673-12",
-        "seg_index": 2,
-        "tok_idx": 39,
-        "direction": "prev",
-        "neighbor_cons": "בכל",
-        "raw_tok": "יום",
-        "minority_pointed": "יָום",
-        "dominant_pointed": "יוֹם",
-        "dominant_share": 0.947,
-        "dominant_maamarim": 11,
-        "context_he": "לאמור בכל יום מימי ניסן"
       },
       {
         "maamar_id": "chanukah-5674-01",

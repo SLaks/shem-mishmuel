@@ -311,12 +311,12 @@
         "audit_id": "aud-cit-vayigash-5672-06-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8759,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9058,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8246,
-            "relevance": 0.883,
+            "lexical_fidelity": 0.9188,
+            "relevance": 0.8744,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -672,7 +672,7 @@
       "dibur_hamatchil_he": "ואמרו רבותינו שהיה קורא את שמע",
       "target_work": {
         "sefer_he": "שפתי חכמים",
-        "author_he": "ראשונים / קבלה",
+        "author_he": "רבי שבתי בס",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"

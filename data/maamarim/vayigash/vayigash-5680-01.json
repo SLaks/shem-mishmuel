@@ -188,7 +188,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 842,
+            "raw_end": 841,
             "step_he": "תוקף השכל הבלתי משתנה של יוסף והשפעתו לאיחוד השבטים"
           },
           {
@@ -258,6 +258,11 @@
             "raw_pos": 484,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 840,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 1318,
@@ -381,13 +386,13 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 287,
+            "raw_end": 286,
             "step_he": "שאלת הקושי כיצד תשובה שבלב מועילה לפגם שבמוח"
           },
           {
             "sub_index": 2,
             "raw_start": 287,
-            "raw_end": 447,
+            "raw_end": 446,
             "step_he": "הגדרת תשובה סגי הכוללת את כל האיברים והשכל בכלל"
           },
           {
@@ -419,6 +424,11 @@
             "text": "“"
           },
           {
+            "raw_pos": 285,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 403,
             "replace_len": 0,
             "text": "”"
@@ -427,6 +437,11 @@
             "raw_pos": 434,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 445,
+            "replace_len": 1,
+            "text": "."
           }
         ]
       }
@@ -534,7 +549,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 253,
+            "raw_end": 252,
             "step_he": "השוואת פגם מכירת ראש ישראל לחטא הדורש תשובה שכלית"
           },
           {
@@ -574,6 +589,11 @@
             "raw_pos": 192,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 251,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 564,
@@ -630,7 +650,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית רבה צ״ג:ח׳",
       "sefaria_ref": "Bereshit Rabbah 93:8",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.8",
@@ -686,7 +706,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "kushya_target",
       "display_ref_he": "מדרש ילמדנו מתוך ילקוט תלמוד תורה קע״ו:א׳",
       "sefaria_ref": "Midrash Yelamdenu, Selections from Yalkut Talmud Torah 176:1",
       "sefaria_url": "https://www.sefaria.org/Midrash_Yelamdenu,_Selections_from_Yalkut_Talmud_Torah_176.1",
@@ -757,7 +777,7 @@
       },
       "category": "rishonim",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "רש\"י על שמות א׳:ה׳:א׳",
       "sefaria_ref": "Rashi on Exodus 1:5:1",
       "sefaria_url": "https://www.sefaria.org/Rashi_on_Exodus_1.5.1",
@@ -826,7 +846,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "בראשית ל״ז:ז׳",
       "sefaria_ref": "Genesis 37:7",
       "sefaria_url": "https://www.sefaria.org/Genesis_37.7",
@@ -1000,7 +1020,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "משלי ט״ז:ט״ו",
       "sefaria_ref": "Proverbs 16:15",
       "sefaria_url": "https://www.sefaria.org/Proverbs_16.15",
@@ -1560,7 +1580,7 @@
         "char_end": 802,
         "exact_text": "שאמר להם עלו לשלום אל אביכם"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "שד\"ל על בראשית מ״ד:י״ח:א׳",
@@ -1580,21 +1600,24 @@
         "audit_id": "aud-cit-vayigash-5680-01-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9184,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.5666,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.9125,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.3,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 0.12
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
         }
       },
       "quote_spans": [
@@ -1733,7 +1756,7 @@
       "dibur_hamatchil_he": "אינו מתכפר אלא בתורה",
       "target_work": {
         "sefer_he": "ראש השנה",
-        "author_he": "ראש השנה",
+        "author_he": "חכמי התלמוד הבבלי",
         "intellectual_stream": "lomdus_halacha",
         "stream_label_he": "למדנות והלכה",
         "reliability": "primary"
@@ -1772,7 +1795,7 @@
       "dibur_hamatchil_he": "הסכימה דעתם להחריב את מצרים",
       "target_work": {
         "sefer_he": "מדרש רבה חומש בראשית",
-        "author_he": "מדרש רבה חומש בראשית",
+        "author_he": "מדרש אגדה",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"

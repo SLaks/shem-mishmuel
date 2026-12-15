@@ -440,14 +440,14 @@
             "text": "."
           },
           {
+            "raw_pos": 207,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
             "raw_pos": 220,
             "replace_len": 0,
             "text": ":"
-          },
-          {
-            "raw_pos": 221,
-            "replace_len": 0,
-            "text": "”"
           },
           {
             "raw_pos": 259,
@@ -652,10 +652,10 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "שֶׁל אֵלּוּ, שֶׁיִּפְנוּ אֲלֵיהֶם",
+        "diyuk_phrase_he": "אֶת הַצַּדִּיק בְּפִי",
         "diyuk_span": [
-          147,
-          180
+          55,
+          76
         ]
       },
       "verification": {
@@ -944,13 +944,13 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s09-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5638,
+          "composite_score": 0.581,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6504,
+            "lexical_fidelity": 0.7305,
             "relevance": 0.9,
-            "topic_alignment": 0.7473,
+            "topic_alignment": 0.8098,
             "surrounding_context": 0.9,
             "work_authority_match": 0.2,
             "span_boundary_integrity": 1.0,
@@ -1001,13 +1001,13 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s09-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5022,
+          "composite_score": 0.5248,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3789,
-            "relevance": 0.6771,
-            "topic_alignment": 0.7233,
+            "lexical_fidelity": 0.4286,
+            "relevance": 0.7966,
+            "topic_alignment": 0.7407,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,

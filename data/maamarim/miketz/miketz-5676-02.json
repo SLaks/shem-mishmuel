@@ -201,7 +201,21 @@
           "phrase_he": "אור החוזר",
           "gloss_he": "הארה העולה מן המקבלים למטה כלפי מעלה בעבודת האדם"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 56,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 70,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -264,7 +278,7 @@
       "dibur_hamatchil_he": "בכ״ה בכסלו נגמר המשכן",
       "target_work": {
         "sefer_he": "חידושי אגדות למהר״ל שבת",
-        "author_he": "חידושי אגדות למהר״ל שבת",
+        "author_he": "מהר\"ל מפראג",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"
@@ -338,7 +352,7 @@
       "dibur_hamatchil_he": "קרבן קין והבל בחנוכה",
       "target_work": {
         "sefer_he": "יערות דבש חלק ב",
-        "author_he": "ראשונים / קבלה",
+        "author_he": "רבי יהונתן אייבשיץ",
         "intellectual_stream": "mussar_machshavah",
         "stream_label_he": "מוסר ומחשבה",
         "reliability": "primary"

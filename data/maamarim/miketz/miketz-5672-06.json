@@ -255,7 +255,7 @@
         "char_end": 317,
         "exact_text": "בשבת ויכל אלקים ביום השביעי וגו'"
       },
-      "category": "tanach",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "עזרא ו׳:ה׳:מ״א",
@@ -275,13 +275,13 @@
         "audit_id": "aud-cit-miketz-5672-06-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7803,
+          "composite_score": 0.8322,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6704,
+            "lexical_fidelity": 0.7625,
             "relevance": 0.8063,
-            "topic_alignment": 0.7629,
+            "topic_alignment": 0.8347,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -289,7 +289,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "quote_spans": [

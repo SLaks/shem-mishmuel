@@ -127,13 +127,13 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 116,
+            "raw_end": 115,
             "step_he": "דברי הרבי מרוזין בתיבת שמני במשמעות עשיתי לאדון"
           },
           {
             "sub_index": 2,
             "raw_start": 116,
-            "raw_end": 196,
+            "raw_end": 195,
             "step_he": "קושיית הדקדוק על השוואת שמני ללשון שמתי"
           },
           {
@@ -163,6 +163,16 @@
             "raw_pos": 114,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 114,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 194,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 311,
@@ -267,7 +277,21 @@
           "phrase_he": "צדיק יסוד עולם",
           "gloss_he": "כינוי בקבלה למידת היסוד שיוסף הצדיק אוחז בה בקדושת הברית"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 350,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 375,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,

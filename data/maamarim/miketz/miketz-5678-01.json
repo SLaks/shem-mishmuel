@@ -298,7 +298,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 510,
+            "raw_end": 509,
             "step_he": "טעם אי הועלת הנשמות הגבוהות לעשו מחמת קליפת הגיאות המתגאה מן האורות"
           },
           {
@@ -1155,7 +1155,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 305,
+            "raw_end": 304,
             "step_he": "הקבלת שרי פרעה לקנה וושט וורידין לפי הארי הקדוש"
           },
           {
@@ -1503,7 +1503,7 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 234,
+            "raw_end": 233,
             "step_he": "הדיוק בתיבות כי אם שלכאורה הן לשון תנאי בבקשת יוסף"
           },
           {
@@ -1939,13 +1939,13 @@
         "audit_id": "aud-cit-vag-miketz-5678-01-02-055",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5661,
+          "composite_score": 0.5673,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.333,
             "relevance": 0.5505,
-            "topic_alignment": 0.8452,
+            "topic_alignment": 0.8578,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1993,13 +1993,13 @@
         "audit_id": "aud-cit-mem-miketz-5678-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9007,
+          "composite_score": 0.8989,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.825,
             "relevance": 1.0,
-            "topic_alignment": 1.0,
+            "topic_alignment": 0.98,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2570,8 +2570,8 @@
         "audit_id": "aud-cit-miketz-5678-01-20",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4361,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.4875,
+          "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
@@ -2581,14 +2581,13 @@
             "work_authority_match": 0.2,
             "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.72
           },
           "action_flags": [
             "EXPLICIT_WORK_MISMATCH",
-            "TRUNCATED_QUOTE_EDGE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "TRUNCATED_QUOTE_EDGE"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -3012,13 +3011,13 @@
         "audit_id": "aud-cit-miketz-5678-01-26",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8549,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9216,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7625,
+            "lexical_fidelity": 0.9125,
             "relevance": 1.0,
-            "topic_alignment": 0.8347,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3176,7 +3175,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "diyuk_wording",
       "display_ref_he": "משלי י׳:כ״ה",
       "sefaria_ref": "Proverbs 10:25",
       "sefaria_url": "https://www.sefaria.org/Proverbs_10.25",
@@ -3184,8 +3183,13 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "יְס֣וֹד עוֹלָֽם׃",
+        "diyuk_span": [
+          47,
+          62
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -3244,11 +3248,11 @@
         "audit_id": "aud-cit-miketz-5678-01-32",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.878,
+          "composite_score": 0.8903,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8488,
+            "lexical_fidelity": 0.9352,
             "relevance": 0.8429,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -3412,11 +3416,11 @@
         "audit_id": "aud-cit-mem-miketz-5678-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4465,
+          "composite_score": 0.4489,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.325,
+            "lexical_fidelity": 0.3413,
             "relevance": 0.5822,
             "topic_alignment": 0.1042,
             "surrounding_context": 0.9,
@@ -3773,7 +3777,7 @@
         "char_end": 76,
         "exact_text": "המקובלים שביוסף נתעבר נשמת יצחק"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "פני דוד ה׳:ד׳",
@@ -4900,7 +4904,7 @@
         "char_end": 699,
         "exact_text": "נתן עיניו בו ונעשה גל של עצמות"
       },
-      "category": "zohar_kabbalah",
+      "category": "acharonim_chassidus",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "שער האמונה ויסוד החסידות, הקדמה כ״ח:ז׳",
@@ -4920,21 +4924,23 @@
         "audit_id": "aud-cit-miketz-5678-01-61",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.931,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.6352,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 0.72
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -4984,13 +4990,13 @@
         "audit_id": "aud-cit-vag-miketz-5678-01-16-029",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4755,
+          "composite_score": 0.4768,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4557,
+            "lexical_fidelity": 0.4618,
             "relevance": 0.6704,
-            "topic_alignment": 0.4036,
+            "topic_alignment": 0.4084,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -5056,11 +5062,11 @@
         "audit_id": "aud-cit-miketz-5678-01-62",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8222,
+          "composite_score": 0.8224,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.9269,
+            "lexical_fidelity": 0.9286,
             "relevance": 0.9764,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -5546,23 +5552,21 @@
         "audit_id": "aud-cit-mem-miketz-5678-01-s18-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7003,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.952,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.35,
+            "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MULTI_CHAPTER_SPAN"
-          ],
-          "recommended_action": "re_retrieve_with_topic_and_position_constraint"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",

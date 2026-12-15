@@ -764,7 +764,7 @@
           "dimensions": {
             "lexical_fidelity": 0.3263,
             "relevance": 0.6019,
-            "topic_alignment": 0.62,
+            "topic_alignment": 0.6203,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -991,13 +991,13 @@
         "audit_id": "aud-cit-chanukah-5684-01-s14-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7391,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.8485,
+          "weakest_dimension": "relevance",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6083,
-            "relevance": 0.7535,
-            "topic_alignment": 0.7145,
+            "lexical_fidelity": 0.8185,
+            "relevance": 0.7828,
+            "topic_alignment": 0.8784,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1005,7 +1005,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1561,13 +1561,13 @@
         "audit_id": "aud-cit-chanukah-5684-01-s17-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5649,
+          "composite_score": 0.5708,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5894,
+            "lexical_fidelity": 0.617,
             "relevance": 0.2804,
-            "topic_alignment": 0.6997,
+            "topic_alignment": 0.7213,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

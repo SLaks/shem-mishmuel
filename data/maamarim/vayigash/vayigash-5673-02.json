@@ -150,13 +150,13 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 240,
+            "raw_end": 239,
             "step_he": "הצגת תמיהת יהודה בנימוסיהם ומדרש האיום בחרבו כלפי פרעה"
           },
           {
             "sub_index": 2,
             "raw_start": 240,
-            "raw_end": 406,
+            "raw_end": 405,
             "step_he": "ביאור שיהודה תלה גבורתו בשם השם ולא בכוח בשר"
           },
           {
@@ -198,6 +198,11 @@
             "text": "“"
           },
           {
+            "raw_pos": 238,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
             "raw_pos": 251,
             "replace_len": 0,
             "text": "”"
@@ -216,6 +221,11 @@
             "raw_pos": 388,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 404,
+            "replace_len": 1,
+            "text": "."
           },
           {
             "raw_pos": 445,
@@ -262,7 +272,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "מדרש אגדה, שמות כ״א:ב׳:א׳",
       "sefaria_ref": "Midrash Aggadah, Exodus 21:2:1",
       "sefaria_url": "https://www.sefaria.org/Midrash_Aggadah,_Exodus_21.2.1",
@@ -321,7 +331,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "שמות כ״ב:ב׳",
       "sefaria_ref": "Exodus 22:2",
       "sefaria_url": "https://www.sefaria.org/Exodus_22.2",
@@ -442,7 +452,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "display_ref_he": "בראשית רבה צ״ג:ו׳",
       "sefaria_ref": "Bereshit Rabbah 93:6",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.6",
@@ -576,11 +586,11 @@
         "audit_id": "aud-cit-vayigash-5673-02-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5552,
+          "composite_score": 0.5682,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.8325,
+            "lexical_fidelity": 0.9235,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.3,
@@ -885,7 +895,7 @@
       "dibur_hamatchil_he": "בנימוסיות שלנו כתוב",
       "target_work": {
         "sefer_he": "אהל יעקב על התורה",
-        "author_he": "ראשונים / קבלה",
+        "author_he": "המגיד מדובנא",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"

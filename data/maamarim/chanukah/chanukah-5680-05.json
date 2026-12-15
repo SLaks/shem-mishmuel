@@ -375,13 +375,13 @@
         "audit_id": "aud-cit-chanukah-5680-03-s09-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.61,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.6173,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.401,
             "relevance": 0.7998,
-            "topic_alignment": 0.3925,
+            "topic_alignment": 0.4397,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -389,7 +389,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
@@ -440,7 +440,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.6713,
+            "relevance": 0.6712,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -553,7 +553,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.8433,
+            "relevance": 0.8432,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -609,13 +609,13 @@
         "audit_id": "aud-cit-cue-chanukah-5680-05-s01-064",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.3221,
+          "composite_score": 0.3181,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.1141,
+            "topic_alignment": 0.0698,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -681,7 +681,7 @@
       "dibur_hamatchil_he": "מלשון קבעום דאורות שישראל משיגים",
       "target_work": {
         "sefer_he": "בן יהוידע על שבת",
-        "author_he": "רבותינו הראשונים והאחרונים",
+        "author_he": "רבי יוסף חיים מבגדאד (בן איש חי)",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"
