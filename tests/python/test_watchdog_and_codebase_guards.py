@@ -113,6 +113,7 @@ class TestSiblingPipelineFixes(unittest.TestCase):
                 cwd=str(ROOT),
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
             )
             self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
             self.assertIn("1/1 items valid", res.stdout)

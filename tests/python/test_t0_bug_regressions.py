@@ -5,6 +5,7 @@ cleanup, docs verification, and legacy tools (runs under both standard and `pyth
 from __future__ import annotations
 
 import copy
+import io
 import json
 import subprocess
 import sys
@@ -454,6 +455,31 @@ class TestCollectBlindAndSplitterAndMisc(unittest.TestCase):
             bldb.atomic_replace_file(tmp_db, existing_db)
             self.assertEqual(existing_db.read_bytes(), b"NEW_ATOMIC_DB")
             self.assertFalse(tmp_db.exists())
+
+    def test_ensure_utf8_stdio_reconfigures_cp1252_and_skips_stringio(self) -> None:
+        from smlib.io import ensure_utf8_stdio
+
+        out_buf = io.BytesIO()
+        err_buf = io.BytesIO()
+        cp_out = io.TextIOWrapper(out_buf, encoding="cp1252", errors="strict", newline="\n")
+        cp_err = io.TextIOWrapper(err_buf, encoding="cp1252", errors="strict", newline="\n")
+        with mock.patch.object(sys, "stdout", cp_out), mock.patch.object(sys, "stderr", cp_err):
+            ensure_utf8_stdio()
+            sys.stdout.write("קושטא\n")
+            sys.stderr.write("שלום\n")
+            sys.stdout.flush()
+            sys.stderr.flush()
+        self.assertEqual(out_buf.getvalue().decode("utf-8"), "קושטא\n")
+        self.assertEqual(err_buf.getvalue().decode("utf-8"), "שלום\n")
+
+        str_out = io.StringIO()
+        str_err = io.StringIO()
+        with mock.patch.object(sys, "stdout", str_out), mock.patch.object(sys, "stderr", str_err):
+            ensure_utf8_stdio()
+            sys.stdout.write("קושטא")
+            sys.stderr.write("שלום")
+        self.assertEqual(str_out.getvalue(), "קושטא")
+        self.assertEqual(str_err.getvalue(), "שלום")
 
 
 if __name__ == "__main__":

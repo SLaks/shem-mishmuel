@@ -39,7 +39,7 @@ from smlib.audits_store import INDEX_FILENAME as AUDITS_INDEX_FILENAME, load_aud
 from smlib.citation_scorer import check_status_lattice
 from smlib.editorial_sync import verify_segment_editorial_parity
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
-from smlib.io import fast_loads
+from smlib.io import ensure_utf8_stdio, fast_loads
 from smlib.works_registry import get_works_registry
 
 SCHEMA_DIR = ROOT / "schema"
@@ -344,6 +344,7 @@ def validate_graph_integrity(
 
 
 def main(argv: list[str] | None = None) -> int:
+    ensure_utf8_stdio()
     ap = argparse.ArgumentParser(description="Validate Shem MiShmuel data schemas, invariants & referential integrity")
     ap.add_argument(
         "--report", action="store_true", help="Run non-fatal corpus health telemetry report after validation"

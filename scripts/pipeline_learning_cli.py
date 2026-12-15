@@ -27,6 +27,7 @@ from smlib.adaptive_learning import (
     record_typo_run_feedback,
 )
 from smlib.blind import enforce_canary_gate, gate, load_typed_verdicts_map
+from smlib.io import ensure_utf8_stdio
 from smlib.schemas import TypoBlindVerdict, TypoTriageVerdict
 
 
@@ -149,6 +150,7 @@ def _validate_pipeline_list(pipeline: str, list_name: str) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    ensure_utf8_stdio()
     ap = argparse.ArgumentParser(description="Inspect and manage local_db/pipeline_learning.json")
     ap.add_argument("--learning-path", default=str(DEFAULT_LEARNING_PATH), help="Path to pipeline_learning.json")
     ap.add_argument("--report", action="store_true", help="Print adaptive learning status report")

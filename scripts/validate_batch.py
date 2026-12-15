@@ -29,6 +29,7 @@ import rashei_tevos_resolver as rtr
 from smlib.blind import try_parse_verdict
 from smlib.catalog import VALID_RELS, VALID_ROLES
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
+from smlib.io import ensure_utf8_stdio
 from smlib.schemas import (
     BlindCitationVerdict,
     CueAuthorDecision,
@@ -1258,6 +1259,7 @@ VALIDATORS = {
 
 
 def main() -> int:
+    ensure_utf8_stdio()
     ap = argparse.ArgumentParser(description="Single-command batch self-validator for worker subagents")
     ap.add_argument("--kind", required=True, choices=sorted(VALIDATORS.keys()))
     ap.add_argument("--in", dest="in_path", required=True, help="Input batch JSON file")

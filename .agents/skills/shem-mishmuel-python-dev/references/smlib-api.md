@@ -16,6 +16,7 @@ Single source of truth for Hebrew diacritic/punctuation sanitization:
 
 ## `smlib.io`
 Crash-safe, fast-serialized JSON, SQLite lifecycle, and Windows lock-tolerant file I/O:
+- `ensure_utf8_stdio() -> None`: reconfigures `sys.stdout` / `sys.stderr` `io.TextIOWrapper` streams to UTF-8 (`errors="replace"`) when running on non-UTF-8 consoles such as Windows `cp1252`.
 - `atomic_replace_file(src: str | os.PathLike[str], dst: str | os.PathLike[str], *, retries: int = 8, base_delay: float = 0.04) -> None`: retries `os.replace` on Windows `PermissionError` (`winerror in (5, 32)`).
 - `atomic_write_text(path, content, *, encoding="utf-8", retries=8) -> Path`: writes temp sibling in destination directory, flushes, swaps via `atomic_replace_file`, cleans temp on error.
 - `atomic_write_json(path, obj, *, ensure_ascii=False, indent=2, sort_keys=False, trailing_newline=False, retries=8, pre_serialized=None) -> Path`: uses `orjson` fast compact dumps when `indent is None` and `ensure_ascii=False` (stdlib `json` fallback), serializing in memory before touching disk.

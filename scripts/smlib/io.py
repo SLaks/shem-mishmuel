@@ -11,9 +11,11 @@ from __future__ import annotations
 from collections.abc import Generator, Sequence
 from contextlib import contextmanager
 import hashlib
+import io
 import json
 import os
 import sqlite3
+import sys
 import tempfile
 import threading
 import time
@@ -30,6 +32,7 @@ except ImportError:  # pragma: no cover - stdlib fallback
     _orjson = None  # type: ignore[assignment]
 
 __all__ = [
+    "ensure_utf8_stdio",
     "atomic_replace_file",
     "atomic_write_text",
     "atomic_write_json",
@@ -940,3 +943,12 @@ def bump_sqlite_corpus_epoch(conn: sqlite3.Connection) -> int:
         (str(new_epoch),),
     )
     return new_epoch
+
+
+def ensure_utf8_stdio() -> None:
+    """Reconfigure stdout/stderr TextIOWrapper streams to UTF-8 on non-UTF-8 consoles (e.g. Windows cp1252)."""
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper) and not stream.closed:
+            enc = (stream.encoding or "").lower().replace("_", "-")
+            if enc not in ("utf-8", "utf8"):
+                stream.reconfigure(encoding="utf-8", errors="replace")

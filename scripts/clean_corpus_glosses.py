@@ -36,6 +36,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import gloss_filter as gf
 import rashei_tevos_resolver as rtr
 from smlib.blind import gate
+from smlib.io import ensure_utf8_stdio
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -202,6 +203,7 @@ CURATED_OBVIOUS_DROPS: set[tuple[str, int, str]] = {
 
 
 def run_cleanup(*, apply: bool) -> int:
+    ensure_utf8_stdio()
     overrides = rtr.load_contextual_overrides()
     shard_paths = sorted(SHARDS_DIR.rglob("*.json"))
 
