@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-15T14:26:04.911163+00:00",
+  "updated_at": "2026-12-15T16:27:32.194878+00:00",
   "authorities": [
     {
       "authority_id": "auto_shem_mishmuel",
@@ -78,7 +78,6 @@
         "באר הגולה",
         "מהר\"ל",
         "מהר\"ל מפראג",
-        "המהר\"ל",
         "ספרי מהר\"ל"
       ],
       "sefaria_book_prefixes": [
@@ -111,7 +110,6 @@
       "category": "acharonim_chassidus",
       "aliases_he": [
         "מהרש\"א",
-        "המהרש\"א",
         "חידושי אגדות מהרש\"א",
         "חדושי אגדות מהרש\"א"
       ],
@@ -128,7 +126,6 @@
       "aliases_he": [
         "שני לוחות הברית",
         "של\"ה",
-        "השל\"ה",
         "של\"ה הקדוש"
       ],
       "sefaria_book_prefixes": [
@@ -142,13 +139,11 @@
       "category": "zohar_kabbalah",
       "aliases_he": [
         "זוהר הקדוש",
-        "הזוהר הקדוש",
         "זוה\"ק",
         "ספר הזהר",
         "הזהר",
         "זוהר חלק",
-        "זוהר",
-        "קב\"ה"
+        "זוהר"
       ],
       "sefaria_book_prefixes": [
         "Zohar%",
@@ -373,7 +368,6 @@
       "category": "rishonim",
       "aliases_he": [
         "רש\"י",
-        "הרש\"י",
         "פירוש רש\"י",
         "פירש\"י"
       ],
@@ -422,7 +416,6 @@
       "category": "rishonim",
       "aliases_he": [
         "רמב\"ן",
-        "הרמב\"ן",
         "פירוש הרמב\"ן",
         "רמב\"ן על התורה",
         "חידושי הרמב\"ן",
@@ -472,7 +465,6 @@
       "category": "rishonim",
       "aliases_he": [
         "רמב\"ם",
-        "הרמב\"ם",
         "משנה תורה",
         "יד החזקה",
         "אגרות הרמב\"ם"
@@ -505,7 +497,6 @@
         "חידושי הרן",
         "חדושי הר\"ן",
         "ר\"ן",
-        "הר\"ן",
         "ר\"ן על"
       ],
       "sefaria_book_prefixes": [
@@ -530,8 +521,7 @@
       "aliases_he": [
         "חידושי הרשב\"א",
         "חדושי הרשב\"א",
-        "רשב\"א",
-        "הרשב\"א"
+        "רשב\"א"
       ],
       "sefaria_book_prefixes": [
         "Rashba on %",
@@ -544,15 +534,13 @@
       "category": "rishonim",
       "aliases_he": [
         "ריטב\"א",
-        "הריטב\"א",
         "חידושי הריטב\"א",
         "מיוחס להריטבא",
         "ביאור הריטב\"א על הגדה של פסח"
       ],
       "sefaria_book_prefixes": [
         "Ritva on %",
-        "Chiddushei HaRitva%",
-        "Ritva%"
+        "Chiddushei HaRitva%"
       ],
       "status": "active",
       "zone_rule": {
@@ -570,7 +558,6 @@
       "category": "rishonim",
       "aliases_he": [
         "כוזרי",
-        "הכוזרי",
         "ספר הכוזרי"
       ],
       "sefaria_book_prefixes": [
@@ -953,7 +940,18 @@
         "ילקוט שמעוני על התורה"
       ],
       "sefaria_book_prefixes": [
-        "Yalkut Shimoni on %"
+        "Yalkut Shimoni on Torah%"
+      ],
+      "status": "active"
+    },
+    {
+      "authority_id": "auto_yalkut_shimoni_nach",
+      "category": "midrash_aggadah",
+      "aliases_he": [
+        "ילקוט שמעוני על נ\"ך"
+      ],
+      "sefaria_book_prefixes": [
+        "Yalkut Shimoni on Nach%"
       ],
       "status": "active"
     },
@@ -1030,7 +1028,7 @@
         "מדרש תנאים על דברים"
       ],
       "sefaria_book_prefixes": [
-        "Midrash Tannaim on %"
+        "Midrash Tannaim on Deuteronomy%"
       ],
       "status": "active"
     },
@@ -1085,7 +1083,7 @@
         "שער הכוונות"
       ],
       "sefaria_book_prefixes": [
-        "Sha'ar HaKavanot, Sermons on %"
+        "Sha'ar HaKavanot%"
       ],
       "status": "active"
     },
@@ -1129,7 +1127,7 @@
         "מגלה עמוקות"
       ],
       "sefaria_book_prefixes": [
-        "Megalleh Amukkot on %"
+        "Megalleh Amukkot%"
       ],
       "status": "active"
     },
@@ -1195,7 +1193,7 @@
         "פירוש הרמ\"ז"
       ],
       "sefaria_book_prefixes": [
-        "Mikdash Melekh, RaMaZ Commentary on %"
+        "Mikdash Melekh, RaMaZ%"
       ],
       "status": "active"
     },
@@ -1217,7 +1215,7 @@
         "אור החמה על הזוהר"
       ],
       "sefaria_book_prefixes": [
-        "Ohr HaChammah on %"
+        "Ohr HaChammah%"
       ],
       "status": "active"
     },
@@ -1228,7 +1226,7 @@
         "ביאור הגר\"א על ספרא דצניעותא"
       ],
       "sefaria_book_prefixes": [
-        "Beur HaGra on %"
+        "Beur HaGra on Sifra DeTzniuta%"
       ],
       "status": "active"
     },
@@ -1239,7 +1237,7 @@
         "כתם פז על ספר הזהר"
       ],
       "sefaria_book_prefixes": [
-        "Ketem Paz on %"
+        "Ketem Paz%"
       ],
       "status": "active"
     },
@@ -1250,7 +1248,7 @@
         "יהל אור על ספר הזהר"
       ],
       "sefaria_book_prefixes": [
-        "Yahel Ohr on %"
+        "Yahel Ohr%"
       ],
       "status": "active"
     },
@@ -1261,7 +1259,7 @@
         "מקדש מלך"
       ],
       "sefaria_book_prefixes": [
-        "Mikdash Melekh on %"
+        "Mikdash Melekh%"
       ],
       "status": "active"
     },
@@ -1272,7 +1270,7 @@
         "נפש דוד על ספר הזהר"
       ],
       "sefaria_book_prefixes": [
-        "Nefesh David on %"
+        "Nefesh David%"
       ],
       "status": "active"
     },
@@ -1294,18 +1292,7 @@
         "תרגום אונקלוס על בראשית"
       ],
       "sefaria_book_prefixes": [
-        "Onkelos Genesis%"
-      ],
-      "status": "active"
-    },
-    {
-      "authority_id": "auto_onkelos_deuteronomy",
-      "category": "rishonim",
-      "aliases_he": [
-        "תרגום אונקלוס על דברים"
-      ],
-      "sefaria_book_prefixes": [
-        "Onkelos Deuteronomy%"
+        "Onkelos %"
       ],
       "status": "active"
     },
@@ -1316,7 +1303,7 @@
         "תרגום יונתן"
       ],
       "sefaria_book_prefixes": [
-        "Targum Jonathan on %"
+        "Targum Jonathan%"
       ],
       "status": "active"
     },
@@ -1349,7 +1336,7 @@
         "יד רמה"
       ],
       "sefaria_book_prefixes": [
-        "Yad Ramah on %"
+        "Yad Ramah%"
       ],
       "status": "active"
     },
@@ -1371,7 +1358,7 @@
         "מלחמת השם"
       ],
       "sefaria_book_prefixes": [
-        "Milchemet Hashem on %"
+        "Milchemet Hashem%"
       ],
       "status": "active"
     },
@@ -1388,12 +1375,12 @@
     },
     {
       "authority_id": "auto_ezra_song_of_songs",
-      "category": "tanach",
+      "category": "rishonim",
       "aliases_he": [
         "פירוש הרמב\"ן על שיר השירים"
       ],
       "sefaria_book_prefixes": [
-        "Ezra ben Solomon on %"
+        "Ezra ben Solomon on Song of Songs%"
       ],
       "status": "active"
     },
@@ -1404,7 +1391,7 @@
         "צרור המור"
       ],
       "sefaria_book_prefixes": [
-        "Tzror HaMor on %"
+        "Tzror HaMor%"
       ],
       "status": "active"
     },
@@ -1426,7 +1413,7 @@
         "השגות הראב\"ד על משנה תורה"
       ],
       "sefaria_book_prefixes": [
-        "Hasagot HaRa'avad on %"
+        "Hasagot HaRa'avad%"
       ],
       "status": "active"
     },
@@ -1437,7 +1424,7 @@
         "השגות הרמב\"ן על ספר המצוות"
       ],
       "sefaria_book_prefixes": [
-        "Hasagot HaRamban on %"
+        "Hasagot HaRamban%"
       ],
       "status": "active"
     },
@@ -1459,7 +1446,7 @@
         "חובות הלבבות"
       ],
       "sefaria_book_prefixes": [
-        "Duties of the Heart, Eighth Treatise on %"
+        "Duties of the Heart%"
       ],
       "status": "active"
     },
@@ -1558,7 +1545,7 @@
         "רלב\"ג"
       ],
       "sefaria_book_prefixes": [
-        "Ralbag on %"
+        "Ralbag%"
       ],
       "status": "active"
     },
@@ -1574,24 +1561,13 @@
       "status": "active"
     },
     {
-      "authority_id": "auto_tur_orach_chaim",
-      "category": "rishonim",
-      "aliases_he": [
-        "טור, אורח חיים"
-      ],
-      "sefaria_book_prefixes": [
-        "Tur%"
-      ],
-      "status": "active"
-    },
-    {
       "authority_id": "auto_bartenura",
       "category": "rishonim",
       "aliases_he": [
         "רע\"ב"
       ],
       "sefaria_book_prefixes": [
-        "Bartenura on %"
+        "Bartenura%"
       ],
       "status": "active"
     },
@@ -1602,7 +1578,7 @@
         "אברבנאל"
       ],
       "sefaria_book_prefixes": [
-        "Abarbanel on %"
+        "Abarbanel%"
       ],
       "status": "active"
     },
@@ -1613,7 +1589,7 @@
         "אשכול הכופר על רות"
       ],
       "sefaria_book_prefixes": [
-        "Eshkol HaKofer on %"
+        "Eshkol HaKofer%"
       ],
       "status": "active"
     },
@@ -1635,7 +1611,7 @@
         "תולדות יצחק על התורה"
       ],
       "sefaria_book_prefixes": [
-        "Toledot Yitzchak on %"
+        "Toledot Yitzchak%"
       ],
       "status": "active"
     },
@@ -1646,7 +1622,7 @@
         "מרפא לנפש"
       ],
       "sefaria_book_prefixes": [
-        "Marpeh la'Nefesh, Third Treatise on %"
+        "Marpeh la'Nefesh%"
       ],
       "status": "active"
     },
@@ -1657,7 +1633,7 @@
         "ספר הישר"
       ],
       "sefaria_book_prefixes": [
-        "Sefer HaYashar (midrash)%"
+        "Sefer HaYashar%"
       ],
       "status": "active"
     },
@@ -1915,28 +1891,6 @@
       "status": "active"
     },
     {
-      "authority_id": "auto_gur_aryeh",
-      "category": "maharal",
-      "aliases_he": [
-        "גור אריה"
-      ],
-      "sefaria_book_prefixes": [
-        "Gur Aryeh on %"
-      ],
-      "status": "active"
-    },
-    {
-      "authority_id": "auto_chidushei_agadot",
-      "category": "maharal",
-      "aliases_he": [
-        "חידושי אגדות מהר\"ל"
-      ],
-      "sefaria_book_prefixes": [
-        "Chidushei Agadot on %"
-      ],
-      "status": "active"
-    },
-    {
       "authority_id": "auto_or_chadash",
       "category": "maharal",
       "aliases_he": [
@@ -1965,7 +1919,7 @@
         "עבודת ישראל"
       ],
       "sefaria_book_prefixes": [
-        "Avodat Yisrael, Sefer Bereshit, Teachings on %"
+        "Avodat Yisrael%"
       ],
       "status": "active"
     },
@@ -2020,7 +1974,7 @@
         "חידושי הרי\"ם על התורה"
       ],
       "sefaria_book_prefixes": [
-        "Chiddushei HaRim on %"
+        "Chiddushei HaRim on Torah%"
       ],
       "status": "active"
     },
@@ -2031,7 +1985,7 @@
         "תפארת שלמה"
       ],
       "sefaria_book_prefixes": [
-        "Tiferet Shlomo, on %"
+        "Tiferet Shlomo%"
       ],
       "status": "active"
     },
@@ -2042,7 +1996,7 @@
         "בית יעקב על התורה"
       ],
       "sefaria_book_prefixes": [
-        "Beit Yaakov on %"
+        "Beit Yaakov on Torah%"
       ],
       "status": "active"
     },
@@ -2108,7 +2062,7 @@
         "ט\"ז על שולחן ערוך"
       ],
       "sefaria_book_prefixes": [
-        "Turei Zahav on %"
+        "Turei Zahav%"
       ],
       "status": "active"
     },
@@ -2141,7 +2095,7 @@
         "ש\"ך על שולחן ערוך"
       ],
       "sefaria_book_prefixes": [
-        "Siftei Kohen on %"
+        "Siftei Kohen on Shulchan Arukh%"
       ],
       "status": "active"
     },
@@ -2185,7 +2139,7 @@
         "יפה תואר"
       ],
       "sefaria_book_prefixes": [
-        "Yefeh To'ar on %"
+        "Yefeh To'ar%"
       ],
       "status": "active"
     },
@@ -2196,7 +2150,7 @@
         "מתנות כהונה"
       ],
       "sefaria_book_prefixes": [
-        "Matnot Kehunah on %"
+        "Matnot Kehunah%"
       ],
       "status": "active"
     },
@@ -2218,7 +2172,7 @@
         "העמק דבר"
       ],
       "sefaria_book_prefixes": [
-        "Haamek Davar on %"
+        "Haamek Davar%"
       ],
       "status": "active"
     },
@@ -2251,7 +2205,7 @@
         "עץ יוסף / ענף יוסף"
       ],
       "sefaria_book_prefixes": [
-        "Etz Yosef on %"
+        "Etz Yosef%"
       ],
       "status": "active"
     },
@@ -2284,7 +2238,7 @@
         "מלבי\"ם"
       ],
       "sefaria_book_prefixes": [
-        "Malbim Beur Hamilot on %"
+        "Malbim%"
       ],
       "status": "active"
     },
@@ -2317,7 +2271,7 @@
         "חתם סופר"
       ],
       "sefaria_book_prefixes": [
-        "Chidushei Chatam Sofer on %"
+        "Chidushei Chatam Sofer%"
       ],
       "status": "active"
     },
@@ -2372,7 +2326,7 @@
         "אדרת אליהו"
       ],
       "sefaria_book_prefixes": [
-        "Aderet Eliyahu (Rabbi Yosef Chaim)%"
+        "Aderet Eliyahu%"
       ],
       "status": "active"
     },
@@ -2405,7 +2359,7 @@
         "מנחת עני על התורה"
       ],
       "sefaria_book_prefixes": [
-        "Minchat Ani on %"
+        "Minchat Ani%"
       ],
       "status": "active"
     },
@@ -2416,7 +2370,7 @@
         "פני יהושע"
       ],
       "sefaria_book_prefixes": [
-        "Penei Yehoshua on %"
+        "Penei Yehoshua%"
       ],
       "status": "active"
     },
@@ -2443,6 +2397,17 @@
       "status": "active"
     },
     {
+      "authority_id": "auto_siftei_kohen_on_torah",
+      "category": "acharonim_chassidus",
+      "aliases_he": [
+        "שפתי כהן על התורה"
+      ],
+      "sefaria_book_prefixes": [
+        "Siftei Kohen on Torah%"
+      ],
+      "status": "active"
+    },
+    {
       "authority_id": "auto_ahavat_yehonatan",
       "category": "acharonim_chassidus",
       "aliases_he": [
@@ -2460,7 +2425,7 @@
         "בית הלוי"
       ],
       "sefaria_book_prefixes": [
-        "Beit HaLevi on %"
+        "Beit HaLevi%"
       ],
       "status": "active"
     },
@@ -2504,7 +2469,7 @@
         "יערות דבש"
       ],
       "sefaria_book_prefixes": [
-        "Ya'arot Devash II%"
+        "Ya'arot Devash%"
       ],
       "status": "active"
     },
@@ -2515,7 +2480,7 @@
         "יריעות שלמה"
       ],
       "sefaria_book_prefixes": [
-        "Yeriot Shlomo on %"
+        "Yeriot Shlomo%"
       ],
       "status": "active"
     },
@@ -2537,7 +2502,7 @@
         "פרי מגדים"
       ],
       "sefaria_book_prefixes": [
-        "Peri Megadim on %"
+        "Peri Megadim%"
       ],
       "status": "active"
     },
@@ -2581,7 +2546,7 @@
         "בית אהרן"
       ],
       "sefaria_book_prefixes": [
-        "Beit Aharon, Teachings on %"
+        "Beit Aharon%"
       ],
       "status": "active"
     },
@@ -2592,7 +2557,7 @@
         "דברי אמת"
       ],
       "sefaria_book_prefixes": [
-        "Divrei Emet, Divrei Emet on %"
+        "Divrei Emet%"
       ],
       "status": "active"
     },
@@ -2647,7 +2612,7 @@
         "תורה תמימה"
       ],
       "sefaria_book_prefixes": [
-        "Torah Temimah on %"
+        "Torah Temimah%"
       ],
       "status": "active"
     },
@@ -2669,7 +2634,7 @@
         "אהל יעקב"
       ],
       "sefaria_book_prefixes": [
-        "Ohel Ya'akov on %"
+        "Ohel Ya'akov%"
       ],
       "status": "active"
     },
@@ -2768,7 +2733,7 @@
         "קונטרס חיבה יתירה"
       ],
       "sefaria_book_prefixes": [
-        "Chibbah Yeteirah on %"
+        "Chibbah Yeteirah%"
       ],
       "status": "active"
     },
@@ -2790,7 +2755,7 @@
         "שמחת הרגל על הגדה של פסח"
       ],
       "sefaria_book_prefixes": [
-        "Simchat HaRegel on %"
+        "Simchat HaRegel%"
       ],
       "status": "active"
     },
@@ -2834,7 +2799,7 @@
         "חומת אנך"
       ],
       "sefaria_book_prefixes": [
-        "Chomat Anakh on %"
+        "Chomat Anakh%"
       ],
       "status": "active"
     },
@@ -2845,7 +2810,7 @@
         "מגן אבות"
       ],
       "sefaria_book_prefixes": [
-        "Magen Avot on %"
+        "Magen Avot%"
       ],
       "status": "active"
     },
@@ -2856,7 +2821,7 @@
         "שד\"ל"
       ],
       "sefaria_book_prefixes": [
-        "Shadal on %"
+        "Shadal%"
       ],
       "status": "active"
     },
@@ -2867,7 +2832,7 @@
         "דברי ירמיהו / תפארת מנחם / גושפנקא דמלכא / שולחן המלך"
       ],
       "sefaria_book_prefixes": [
-        "Divrei Yirmiyahu on %"
+        "Divrei Yirmiyahu%"
       ],
       "status": "active"
     },
@@ -2889,7 +2854,7 @@
         "מראה יחזקאל על התורה"
       ],
       "sefaria_book_prefixes": [
-        "Mareh Yechezkel on %"
+        "Mareh Yechezkel%"
       ],
       "status": "active"
     },
@@ -2911,7 +2876,7 @@
         "חידושי הלכות מהרש\"א"
       ],
       "sefaria_book_prefixes": [
-        "Chidushei Halachot on %"
+        "Chidushei Halachot%"
       ],
       "status": "active"
     },
