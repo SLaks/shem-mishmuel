@@ -17,6 +17,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import merge_extracted_citations as mec
 import repair_nikud_and_homographs as rnh
+import validate_data as vd
 from smlib.editorial_sync import (
     compute_quote_core,
     solve_sub_segment_boundaries,
@@ -235,6 +236,41 @@ class TestVocalizationLayersP2(unittest.TestCase):
 
         pausal_flags = rnh._pausal_positions_in_raw_source("בְּאֶרֶץ אָֽרֶץ׃")
         self.assertEqual(pausal_flags, [False, True])
+
+    def test_trailing_meta_q_re_and_compute_quote_core_introducer_parity(self) -> None:
+        self.assertIsNone(vd.TRAILING_META_Q_RE.search("אכים נזדווגו"))
+        self.assertIsNotNone(vd.TRAILING_META_Q_RE.search("דבריהם וגו"))
+        self.assertIsNotNone(vd.TRAILING_META_Q_RE.search('וכן עכ"ל'))
+
+        cases = [
+            (
+                "ונראה דהנה בפרשת משוח מלחמה כתיב ואמר אליהם שמע ישראל אתם קריבים היום למלחמה על אויביכם",
+                "בפרשת משוח מלחמה כתיב ואמר אליהם שמע ישראל אתם קריבים היום למלחמה על אויביכם",
+                "וְאָמַר אֲלֵהֶם שְׁמַע יִשְׂרָאֵל אַתֶּם קְרֵבִים הַיּוֹם לַמִּלְחָמָה עַל אֹיְבֵיכֶם",
+            ),
+            (
+                'בירושלמי הובא במת"כ ונוהגים לקרוא הלל ביום טוב',
+                'בירושלמי הובא במת"כ ונוהגים לקרוא הלל ביום טוב',
+                "הוּבָא בְּמַתָּנַת כְּהֻנָּה וְנוֹהֲגִים לִקְרוֹא הַלֵּל בְּיוֹם טוֹב",
+            ),
+            (
+                "הכתוב ויהי אחר הדברים האלה שהיה נסיון גדול",
+                "הכתוב ויהי אחר הדברים האלה",
+                "וַיְהִי אַחַר הַדְּבָרִים הָאֵלֶּה",
+            ),
+            (
+                "ששנינו ביבמות אין מקבלים גרים לימות המשיח",
+                "ששנינו ביבמות אין מקבלים גרים לימות המשיח",
+                "אֵין מְקַבְּלִים גֵּרִים לִימוֹת הַמָּשִׁיחַ",
+            ),
+        ]
+        for raw, anchor, excerpt in cases:
+            cs = raw.index(anchor)
+            ce = cs + len(anchor)
+            qc = compute_quote_core(raw, cs, ce, excerpt)
+            self.assertIsNotNone(qc)
+            assert qc is not None
+            self.assertFalse(vd.has_leading_intro_quote(raw[qc[0] : min(len(raw), qc[0] + 28)].lstrip()))
 
 
 if __name__ == "__main__":

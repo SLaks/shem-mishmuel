@@ -46,7 +46,7 @@ SCHEMA_DIR = ROOT / "schema"
 DATA_DIR = ROOT / "data"
 
 NIKUD_RE = DIACRITICS_RE
-TRAILING_META_Q_RE = re.compile(r'(?:עכ["״]ל|עכ["״]ד|וכו[\'׳]?|וגו[\'׳]?|עי["״]?ש)$')
+TRAILING_META_Q_RE = re.compile(r'(?:^|[\s(\[\-–—])(?:עכ["״]ל|עכ["״]ד|וכו[\'׳]?|וגו[\'׳]?|עי["״]?ש)$')
 AUTO_BOILERPLATE_GIRSA_RE = re.compile(r"^במאמר מודגש הדיוק המילולי .* ואילו בנוסח .* הסטנדרטי")
 
 
