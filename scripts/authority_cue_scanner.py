@@ -550,16 +550,32 @@ def _search_candidates_for_clause(
     cand_map: dict[str, dict[str, Any]] = {}
 
     def _add_cand(
-        sref: str, he_text: str, score: float, via: str, prov: str = "sefaria", disp_override: str = ""
+        sref: str,
+        he_text: str,
+        score: float,
+        via: str,
+        prov: str = "sefaria",
+        disp_override: str = "",
+        he_ref_hint: str = "",
     ) -> None:
         if not sref or hrr.is_non_classical_ref(sref):
             return
+        disp_he = disp_override
+        if not disp_he:
+            if prov == "sefaria":
+                try:
+                    disp_he = hrr.resolve_hebrew_ref(sref, he_ref_hint, allow_book_fallback=True)
+                except ValueError:
+                    log.debug("Skipping candidate with unresolvable Hebrew ref: %s", sref)
+                    return
+            else:
+                disp_he = sref
         ex = ccb._center_excerpt_for_anchor(he_text, expanded_clause, max_len=580)
         prev = cand_map.get(sref)
         if prev is None or score > prev["score"]:
             cand_map[sref] = {
                 "sefaria_ref": sref,
-                "display_ref_he": disp_override or (hrr.resolve_hebrew_ref(sref, sref) if prov == "sefaria" else sref),
+                "display_ref_he": disp_he,
                 "score": round(score, 3),
                 "via": via,
                 "source_provider": prov,
@@ -574,9 +590,9 @@ def _search_candidates_for_clause(
                 sr = hit["sefaria_ref"]
                 if prefixes and not any(sr.startswith(p.rstrip("%")) for p in prefixes):
                     continue
-                row = cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (sr,)).fetchone()
+                row = cur.execute("SELECT he_text, he_ref FROM segments WHERE sefaria_ref=?", (sr,)).fetchone()
                 if row and row[0]:
-                    _add_cand(sr, row[0], 0.92, "memory")
+                    _add_cand(sr, row[0], 0.92, "memory", he_ref_hint=row[1] or "")
 
     # 2. Scoped FTS5 search
     fts_terms: list[str] = []
@@ -597,22 +613,22 @@ def _search_candidates_for_clause(
             like_sql = " OR ".join("s.sefaria_ref LIKE ?" for _ in prefixes)
             params = [fts_q] + [p if p.endswith("%") else f"{p}%" for p in prefixes]
             rows = cur.execute(
-                f"SELECT s.sefaria_ref, s.he_text, bm25(segments_fts) AS r FROM segments_fts f JOIN segments s ON f.sefaria_ref = s.sefaria_ref WHERE segments_fts MATCH ? AND s.word_count <= 2500 AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' AND ({like_sql}) ORDER BY r LIMIT 30",
+                f"SELECT s.sefaria_ref, s.he_text, s.he_ref, bm25(segments_fts) AS r FROM segments_fts f JOIN segments s ON f.sefaria_ref = s.sefaria_ref WHERE segments_fts MATCH ? AND s.word_count <= 2500 AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' AND ({like_sql}) ORDER BY r LIMIT 30",
                 params,
             ).fetchall()
         else:
             rows = cur.execute(
-                "SELECT s.sefaria_ref, s.he_text, bm25(segments_fts) AS r FROM segments_fts f JOIN segments s ON f.sefaria_ref = s.sefaria_ref WHERE segments_fts MATCH ? AND s.word_count <= 2500 AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' ORDER BY r LIMIT 30",
+                "SELECT s.sefaria_ref, s.he_text, s.he_ref, bm25(segments_fts) AS r FROM segments_fts f JOIN segments s ON f.sefaria_ref = s.sefaria_ref WHERE segments_fts MATCH ? AND s.word_count <= 2500 AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' ORDER BY r LIMIT 30",
                 (fts_q,),
             ).fetchall()
         q_set = set(norm_words)
-        for idx, (sref, htxt, _rank) in enumerate(rows):
+        for idx, (sref, htxt, href, _rank) in enumerate(rows):
             if not htxt or len(htxt) > 20000 or str(sref).startswith("Shem MiShmuel"):
                 continue
             t_set = {czm.skeleton_vav_yod(_strip_proclitic(w)) for w in czm.norm_cons(htxt).split() if len(w) >= 2}
             ov = len(q_set & t_set) / max(1, len(q_set))
             sc_fts = min(0.97, 0.54 + 0.38 * ov + 0.06 * max(0.0, 1.0 - idx / 30.0))
-            _add_cand(sref, htxt, sc_fts, "scoped_fts")
+            _add_cand(sref, htxt, sc_fts, "scoped_fts", he_ref_hint=href or "")
 
     # 3. Scoped Dense E5 (reusing passage_embeddings + neighbor stitching!)
     if prefixes:
@@ -626,10 +642,10 @@ def _search_candidates_for_clause(
                 for sc, stbl, rkey in dense_hits:
                     if stbl == "segments":
                         row = cur.execute(
-                            "SELECT rowid, he_text, word_count FROM segments WHERE sefaria_ref=?", (rkey,)
+                            "SELECT rowid, he_text, word_count, he_ref FROM segments WHERE sefaria_ref=?", (rkey,)
                         ).fetchone()
                         if row and int(row[2] or 0) <= 2500:
-                            rid, htxt, _wc = row
+                            rid, htxt, _wc, href = row
                             # Check neighbor segments (rid-1..rid+1) for multi-paragraph paraphrases like Kuzari 2:60-62
                             nbrs = cur.execute(
                                 "SELECT sefaria_ref, he_text FROM segments WHERE rowid BETWEEN ? AND ? ORDER BY rowid",
@@ -640,7 +656,7 @@ def _search_candidates_for_clause(
                             if nbrs and all(n[0].startswith(base_pref[:8]) for n in nbrs if base_pref):
                                 combined = " ... ".join(n[1] for n in nbrs)
                             cal_sc = max(0.55, min(0.92, 0.55 + (sc - 0.78) * 2.0))
-                            _add_cand(rkey, combined, cal_sc, "scoped_e5")
+                            _add_cand(rkey, combined, cal_sc, "scoped_e5", he_ref_hint=href or "")
         except Exception as exc:
             log.debug("Scoped Dense E5 search failed for %s: %s", auth_alias or clause_raw[:30], exc)
 

@@ -21,6 +21,7 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import authority_cue_scanner as acs
 import external_source_resolver as esr
 import fetch_tanach_and_refs as ftr
 import fetch_vague_sefaria_candidates as fvsc
@@ -1274,6 +1275,72 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
             self.assertEqual(rc2, 0)
             b_cits_after = {c["citation_id"] for c in json.loads(shard_b_path.read_text(encoding="utf-8"))["citations"]}
             self.assertEqual(b_cits_after, {"cit-vag-miketz-5673-01-01-002"})
+
+
+class TestAuthorityCueScannerCandidateRefs(unittest.TestCase):
+    def test_search_candidates_uses_he_ref_hint_and_skips_unresolvable(self) -> None:
+        con = sqlite3.connect(":memory:")
+        try:
+            con.executescript(
+                """
+                CREATE TABLE segments (
+                    sefaria_ref TEXT, category TEXT, he_text TEXT, he_ref TEXT, word_count INTEGER
+                );
+                CREATE VIRTUAL TABLE segments_fts USING fts5(sefaria_ref, he_consonants);
+                """
+            )
+            rows = [
+                (
+                    "Unknown Unmapped Book 99:1",
+                    "zohar_kabbalah",
+                    "האור הגדול הנעלם בחכמה עליונה ובסוד",
+                    "",
+                    7,
+                ),
+                (
+                    "Sha'ar HaPesukim, Parashat 318:86",
+                    "zohar_kabbalah",
+                    "האור הגדול הנעלם בחכמה עליונה ובסוד הפסוק",
+                    "",
+                    8,
+                ),
+                (
+                    "Sha'ar HaPesukim, Parashat Vayetze 64",
+                    "zohar_kabbalah",
+                    "האור הגדול הנעלם בחכמה עליונה וסוד הפרשה",
+                    "שער הפסוקים, פרשת ויצא ס״ד",
+                    8,
+                ),
+                (
+                    "Genesis 1:3",
+                    "tanach",
+                    "ויאמר אלהים יהי אור גדול הנעלם ויהי אור",
+                    "בראשית א׳:ג׳",
+                    8,
+                ),
+            ]
+            for sref, cat, htxt, href, wc in rows:
+                con.execute("INSERT INTO segments VALUES (?, ?, ?, ?, ?)", (sref, cat, htxt, href, wc))
+                con.execute("INSERT INTO segments_fts VALUES (?, ?)", (sref, htxt))
+
+            ext_matcher = mock.MagicMock()
+            ext_matcher.resolve.return_value = {"resolved": False, "candidate_leads": []}
+            with mock.patch("semantic_embeddings.has_embeddings", return_value=False):
+                cands = acs._search_candidates_for_clause(
+                    con,
+                    "האור הגדול הנעלם בחכמה עליונה",
+                    prefixes=[],
+                    ext_matcher=ext_matcher,
+                    memory_shingles={},
+                )
+            refs = {c["sefaria_ref"]: c["display_ref_he"] for c in cands}
+            self.assertNotIn("Unknown Unmapped Book 99:1", refs)
+            self.assertIn("Sha'ar HaPesukim, Parashat 318:86", refs)
+            self.assertIn("Sha'ar HaPesukim, Parashat Vayetze 64", refs)
+            self.assertIn("Genesis 1:3", refs)
+            self.assertEqual(refs["Sha'ar HaPesukim, Parashat Vayetze 64"], "שער הפסוקים, פרשת ויצא ס״ד")
+        finally:
+            con.close()
 
 
 if __name__ == "__main__":
