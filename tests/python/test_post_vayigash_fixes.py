@@ -19,20 +19,20 @@ for p in (SCRIPTS_DIR, PIPELINE_SCRIPTS_DIR):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
-import assemble_and_merge as aam  # noqa: E402
-import audit_corpus_health as ach  # noqa: E402
-import build_compact_packets as bcp  # noqa: E402
-import citation_chain_builder as ccb  # noqa: E402
-import citation_zone_matcher as czm  # noqa: E402
-import detect_typos as dt  # noqa: E402
-import parallel_retriever as pr  # noqa: E402
-import prepare_blind_batches as pbb  # noqa: E402
-import semantic_embeddings as se  # noqa: E402
-import temporal_selfref_resolver as tsr  # noqa: E402
-from smlib.citation_matcher import is_coarse_tanach_ref, parse_coarse_tanach_bounds  # noqa: E402
-from smlib.citation_scorer import CitationCorpusContext, score_citation, should_auto_accept  # noqa: E402
-from smlib.hebrew_text import canonicalize_pointed_hebrew_key  # noqa: E402
-from smlib.io import open_sqlite  # noqa: E402
+import assemble_and_merge as aam
+import audit_corpus_health as ach
+import build_compact_packets as bcp
+import citation_chain_builder as ccb
+import citation_zone_matcher as czm
+import detect_typos as dt
+import parallel_retriever as pr
+import prepare_blind_batches as pbb
+import semantic_embeddings as se
+import temporal_selfref_resolver as tsr
+from smlib.citation_matcher import is_coarse_tanach_ref, parse_coarse_tanach_bounds
+from smlib.citation_scorer import CitationCorpusContext, score_citation, should_auto_accept
+from smlib.hebrew_text import canonicalize_pointed_hebrew_key
+from smlib.io import open_sqlite
 
 
 def _create_min_sefaria_db(db_path: Path, rows: list[tuple[str, str, str, str, str]]) -> None:

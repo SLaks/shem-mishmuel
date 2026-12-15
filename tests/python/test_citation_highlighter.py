@@ -15,8 +15,8 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_highlighter as ch  # noqa: E402
-import validate_data as vd  # noqa: E402
+import citation_highlighter as ch
+import validate_data as vd
 
 SCHEMA_PATH = ROOT / "schema" / "maamar.schema.json"
 

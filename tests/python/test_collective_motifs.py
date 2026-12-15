@@ -15,13 +15,13 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import extract_vague_refs as evr  # noqa: E402
-import merge_vague_citations as mvc  # noqa: E402
-import select_and_prepare_vague_blind as spvb  # noqa: E402
-import validate_batch as vb  # noqa: E402
-import validate_data as vd  # noqa: E402
-from smlib.adaptive_learning import AdaptiveLearningStore  # noqa: E402
-from smlib.collective_motifs import (  # noqa: E402
+import extract_vague_refs as evr
+import merge_vague_citations as mvc
+import select_and_prepare_vague_blind as spvb
+import validate_batch as vb
+import validate_data as vd
+from smlib.adaptive_learning import AdaptiveLearningStore
+from smlib.collective_motifs import (
     build_collective_motif_registry,
     build_collective_motifs_index,
     classify_cue_multiplicity,

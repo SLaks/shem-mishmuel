@@ -21,15 +21,15 @@ for p in (str(SCRIPTS_DIR), str(LEGACY_DIR)):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-import build_beit_midrash_graph as bmg  # noqa: E402
-import build_external_cocitations as bec  # noqa: E402
-import clean_corpus_glosses as ccg  # noqa: E402
-import collect_blind_verdicts as cbv  # noqa: E402
-import maamar_splitter as ms  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
-import validate_batch as vb  # noqa: E402
-import validate_data as vd  # noqa: E402
-import verify_docs as vdocs  # noqa: E402
+import build_beit_midrash_graph as bmg
+import build_external_cocitations as bec
+import clean_corpus_glosses as ccg
+import collect_blind_verdicts as cbv
+import maamar_splitter as ms
+import rashei_tevos_resolver as rtr
+import validate_batch as vb
+import validate_data as vd
+import verify_docs as vdocs
 
 
 def _make_schema_shard(

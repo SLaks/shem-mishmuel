@@ -19,24 +19,24 @@ for _p in (SCRIPTS_DIR, PIPELINE_SCRIPTS_DIR):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-import assemble_and_merge as aam  # noqa: E402
-import authority_cue_scanner as acs  # noqa: E402
-import citation_zone_matcher as czm  # noqa: E402
-import detect_typos as dt  # noqa: E402
-import merge_vague_citations as mvc  # noqa: E402
-import parallel_retriever as pr  # noqa: E402
-import pipeline_learning_cli as plc  # noqa: E402
-import resolve_unresolved_citations as ruc  # noqa: E402
-import select_and_prepare_vague_blind as spvb  # noqa: E402
-import source_license_resolver as slr  # noqa: E402
-import temporal_selfref_resolver as tsr  # noqa: E402
-from smlib.adaptive_learning import (  # noqa: E402
+import assemble_and_merge as aam
+import authority_cue_scanner as acs
+import citation_zone_matcher as czm
+import detect_typos as dt
+import merge_vague_citations as mvc
+import parallel_retriever as pr
+import pipeline_learning_cli as plc
+import resolve_unresolved_citations as ruc
+import select_and_prepare_vague_blind as spvb
+import source_license_resolver as slr
+import temporal_selfref_resolver as tsr
+from smlib.adaptive_learning import (
     PIPELINE_POLICIES,
     AdaptiveLearningStore,
     make_core_pair_key,
     record_typo_run_feedback,
 )
-from smlib.blind import GateError  # noqa: E402
+from smlib.blind import GateError
 
 
 class TestAdaptiveLearningStoreCore(unittest.TestCase):

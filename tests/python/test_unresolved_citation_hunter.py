@@ -19,14 +19,14 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import external_source_resolver as esr  # noqa: E402
-import fetch_tanach_and_refs as ftr  # noqa: E402
-import resolve_unresolved_citations as ruc  # noqa: E402
-import semantic_embeddings as se  # noqa: E402
-import unresolved_sources_store as uss  # noqa: E402
-import validate_batch as vb  # noqa: E402
-import validate_data as vd  # noqa: E402
-from smlib.blind import GateError  # noqa: E402
+import external_source_resolver as esr
+import fetch_tanach_and_refs as ftr
+import resolve_unresolved_citations as ruc
+import semantic_embeddings as se
+import unresolved_sources_store as uss
+import validate_batch as vb
+import validate_data as vd
+from smlib.blind import GateError
 
 
 class TestDirectionalWindowAndContractions(unittest.TestCase):
@@ -225,7 +225,8 @@ class TestTwoTierEmbeddingsIsolationAndRerankCache(unittest.TestCase):
                 fake_q_vecs[0, 4] = 0.6
 
                 class _FakeModel:
-                    prompts = {"document": "", "sources_of_ruling": ""}
+                    def __init__(self) -> None:
+                        self.prompts = {"document": "", "sources_of_ruling": ""}
 
                 with (
                     mock.patch.object(se, "_load_model", return_value=_FakeModel()),

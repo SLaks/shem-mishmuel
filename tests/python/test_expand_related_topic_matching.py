@@ -19,14 +19,14 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import build_beit_midrash_graph as bbmg  # noqa: E402
-import parallel_retriever as pr  # noqa: E402
-import sefaria_export_ingester as sei  # noqa: E402
-import semantic_embeddings as se  # noqa: E402
-import source_license_resolver as slr  # noqa: E402
-import temporal_selfref_resolver as tsr  # noqa: E402
-from smlib import audits_store  # noqa: E402
-from smlib.works_registry import clear_works_registry_cache, get_works_registry  # noqa: E402
+import build_beit_midrash_graph as bbmg
+import parallel_retriever as pr
+import sefaria_export_ingester as sei
+import semantic_embeddings as se
+import source_license_resolver as slr
+import temporal_selfref_resolver as tsr
+from smlib import audits_store
+from smlib.works_registry import clear_works_registry_cache, get_works_registry
 
 
 def _make_retrieval_fixture_db() -> sqlite3.Connection:

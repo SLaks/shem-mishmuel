@@ -14,14 +14,14 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_chain_builder as ccb  # noqa: E402
-import citation_zone_matcher as czm  # noqa: E402
-import repair_nikud_and_homographs as rnh  # noqa: E402
-from smlib import adaptive_learning as al  # noqa: E402
-from smlib import chronology as chron  # noqa: E402
-from smlib import citation_matcher as cm  # noqa: E402
-from smlib import citation_scorer as cs_mod  # noqa: E402
-from smlib.hebrew_text import strip_diacritics  # noqa: E402
+import citation_chain_builder as ccb
+import citation_zone_matcher as czm
+import repair_nikud_and_homographs as rnh
+from smlib import adaptive_learning as al
+from smlib import chronology as chron
+from smlib import citation_matcher as cm
+from smlib import citation_scorer as cs_mod
+from smlib.hebrew_text import strip_diacritics
 
 
 def _make_ctx() -> cs_mod.CitationCorpusContext:

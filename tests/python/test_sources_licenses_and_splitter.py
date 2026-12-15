@@ -17,9 +17,9 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import maamar_splitter as ms  # noqa: E402
-import source_license_resolver as slr  # noqa: E402
-import unresolved_sources_store as uss  # noqa: E402
+import maamar_splitter as ms
+import source_license_resolver as slr
+import unresolved_sources_store as uss
 
 
 class TestUnresolvedSourcesStore(unittest.TestCase):

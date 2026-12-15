@@ -19,17 +19,17 @@ for _p in (SCRIPTS_DIR, PIPELINE_SCRIPTS_DIR):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-import ingest_user_report as iur  # noqa: E402
-from smlib.adaptive_learning import AdaptiveLearningStore  # noqa: E402
-from smlib.citation_actions import (  # noqa: E402
+import ingest_user_report as iur
+from smlib.adaptive_learning import AdaptiveLearningStore
+from smlib.citation_actions import (
     build_blind_action_packet,
     execute_citation_action,
     rollback_citation_action,
 )
-from smlib.citation_matcher import close_citation_spans  # noqa: E402
-from smlib.citation_scorer import CitationCorpusContext, check_status_lattice, score_citation  # noqa: E402
-from smlib.corpus_quote_memory import _content_stem, _stem_equiv, build_corpus_quote_memory, find_memory_quote_matches  # noqa: E402
-from smlib.obligation_ledger import (  # noqa: E402
+from smlib.citation_matcher import close_citation_spans
+from smlib.citation_scorer import CitationCorpusContext, check_status_lattice, score_citation
+from smlib.corpus_quote_memory import _content_stem, _stem_equiv, build_corpus_quote_memory, find_memory_quote_matches
+from smlib.obligation_ledger import (
     audit_maamar_obligations,
     check_obligations_ratchet,
     fold_construct_he,

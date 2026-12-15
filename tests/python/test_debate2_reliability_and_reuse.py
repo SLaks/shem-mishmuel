@@ -18,22 +18,22 @@ for _p in (SCRIPTS_DIR, PIPELINE_SCRIPTS_DIR):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-import detect_typos as dt  # noqa: E402
-import parallel_retriever as pr  # noqa: E402
-import repair_nikud_and_homographs as rnh  # noqa: E402
-from smlib.adaptive_learning import (  # noqa: E402
+import detect_typos as dt
+import parallel_retriever as pr
+import repair_nikud_and_homographs as rnh
+from smlib.adaptive_learning import (
     DEFAULT_LEARNING_PATH,
     AdaptiveLearningStore,
     make_core_pair_key,
     make_witness_upgrade_key,
     resolve_learning_path,
 )
-from smlib.blind import GateError  # noqa: E402
-from smlib.citation_scorer import CitationCorpusContext  # noqa: E402
-from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
-from smlib.hebrew_norm import expand_divine_name  # noqa: E402
-from smlib.hebrew_text import strip_diacritics  # noqa: E402
-from smlib.io import (  # noqa: E402
+from smlib.blind import GateError
+from smlib.citation_scorer import CitationCorpusContext
+from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
+from smlib.hebrew_norm import expand_divine_name
+from smlib.hebrew_text import strip_diacritics
+from smlib.io import (
     bump_sqlite_corpus_epoch,
     file_lock,
     get_sqlite_corpus_epoch,
@@ -41,7 +41,7 @@ from smlib.io import (  # noqa: E402
     open_sqlite,
     safe_slug,
 )
-from smlib.topic_matcher import cluster_topics  # noqa: E402
+from smlib.topic_matcher import cluster_topics
 
 
 def _init_minimal_sqlite(db_path: Path, *, rows: list[tuple[str, str, str]] | None = None) -> None:

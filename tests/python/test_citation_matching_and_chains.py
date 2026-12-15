@@ -19,9 +19,9 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_chain_builder as ccb  # noqa: E402
-import citation_zone_matcher as czm  # noqa: E402
-from smlib import io as smio  # noqa: E402
+import citation_chain_builder as ccb
+import citation_zone_matcher as czm
+from smlib import io as smio
 
 
 class TestCitationZoneMatcher(unittest.TestCase):

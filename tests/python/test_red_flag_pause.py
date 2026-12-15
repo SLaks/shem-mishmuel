@@ -22,10 +22,10 @@ for p in (SCRIPTS_DIR, PIPELINE_SCRIPTS_DIR):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
-import ingest_range as ir  # noqa: E402
-import verify_stage_outputs as vso  # noqa: E402
-from smlib.logging_utils import SkipCounter  # noqa: E402
-from smlib.red_flags import (  # noqa: E402
+import ingest_range as ir
+import verify_stage_outputs as vso
+from smlib.logging_utils import SkipCounter
+from smlib.red_flags import (
     EXIT_RED_FLAG_PAUSE,
     CircuitBreaker,
     clear_red_flag_pause_report,

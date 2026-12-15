@@ -17,12 +17,12 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import external_source_resolver as esr  # noqa: E402
-import fetch_tanach_and_refs as ftr  # noqa: E402
-import source_license_resolver as slr  # noqa: E402
-import unresolved_sources_store as uss  # noqa: E402
-from smlib import sefaria_client as sc  # noqa: E402
-from smlib.blind import GateError, gate  # noqa: E402
+import external_source_resolver as esr
+import fetch_tanach_and_refs as ftr
+import source_license_resolver as slr
+import unresolved_sources_store as uss
+from smlib import sefaria_client as sc
+from smlib.blind import GateError, gate
 
 
 class TestVerifyTitleMatchExtended(unittest.TestCase):

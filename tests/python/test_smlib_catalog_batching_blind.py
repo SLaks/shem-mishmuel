@@ -18,7 +18,7 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from smlib import batching, blind, catalog, corpus_commit  # noqa: E402
+from smlib import batching, blind, catalog, corpus_commit
 
 
 class TestSmlibCatalog(unittest.TestCase):
@@ -454,7 +454,7 @@ class TestSmlibBlindAndCommit(unittest.TestCase):
         pipeline_scripts = ROOT / ".agents" / "skills" / "shem-mishmuel-pipeline" / "scripts"
         if str(pipeline_scripts) not in sys.path:
             sys.path.insert(0, str(pipeline_scripts))
-        import build_compact_packets as bcp  # noqa: E402
+        import build_compact_packets as bcp
 
         matched = bcp.match_catalog("Sefat Emet, Genesis, Miketz 1")
         assert matched is not None
@@ -468,7 +468,7 @@ class TestSmlibBlindAndCommit(unittest.TestCase):
         pipeline_scripts = ROOT / ".agents" / "skills" / "shem-mishmuel-pipeline" / "scripts"
         if str(pipeline_scripts) not in sys.path:
             sys.path.insert(0, str(pipeline_scripts))
-        import build_compact_packets as bcp  # noqa: E402
+        import build_compact_packets as bcp
 
         long_seg_raw = " ".join(["ויהי מקץ שנתים ימים ופרעה חולם והנה עומד על היאור"] * 35)
         segs = [{"seg_index": 1, "is_year_header": True, "source_raw": 'שנת תרע"ח.'}]

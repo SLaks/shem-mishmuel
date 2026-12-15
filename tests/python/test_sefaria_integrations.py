@@ -16,15 +16,15 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_zone_matcher as czm  # noqa: E402
-import detect_typos as dt  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
-import repair_rashei_tevos as rrt  # noqa: E402
-import sefaria_nlp as snlp  # noqa: E402
-import semantic_embeddings as se  # noqa: E402
-from smlib import net as smnet  # noqa: E402
-from smlib import obligation_ledger as ol  # noqa: E402
-from smlib import sefaria_client as sc  # noqa: E402
+import citation_zone_matcher as czm
+import detect_typos as dt
+import rashei_tevos_resolver as rtr
+import repair_rashei_tevos as rrt
+import sefaria_nlp as snlp
+import semantic_embeddings as se
+from smlib import net as smnet
+from smlib import obligation_ledger as ol
+from smlib import sefaria_client as sc
 
 
 class _FakeTorchMod:

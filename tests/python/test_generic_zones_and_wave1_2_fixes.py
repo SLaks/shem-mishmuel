@@ -17,27 +17,27 @@ for p in (SCRIPTS_DIR, PIPELINE_SCRIPTS_DIR):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
-import citation_zone_matcher as czm  # noqa: E402
-import detect_typos as dt  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import nikud_aligner as na  # noqa: E402
-import semantic_embeddings as se  # noqa: E402
-import wave_runner_core as wrc  # noqa: E402
-from smlib import citation_scorer as cs  # noqa: E402
-from smlib import collective_motifs as cmotifs  # noqa: E402
-from smlib import hebrew_norm as hn  # noqa: E402
-from smlib import net as smnet  # noqa: E402
-from smlib import work_matcher as wm  # noqa: E402
-from smlib.adaptive_learning import AdaptiveLearningStore  # noqa: E402
-from smlib.io import (  # noqa: E402
+import citation_zone_matcher as czm
+import detect_typos as dt
+import hebrew_ref_resolver as hrr
+import nikud_aligner as na
+import semantic_embeddings as se
+import wave_runner_core as wrc
+from smlib import citation_scorer as cs
+from smlib import collective_motifs as cmotifs
+from smlib import hebrew_norm as hn
+from smlib import net as smnet
+from smlib import work_matcher as wm
+from smlib.adaptive_learning import AdaptiveLearningStore
+from smlib.io import (
     fetch_existing_refs,
     fetch_segments_map_by_refs,
     file_lock,
     open_sqlite,
     search_segments_by_prefix,
 )
-from smlib.schemas import CitationZone  # noqa: E402
-from smlib.sefaria_client import verify_title_match  # noqa: E402
+from smlib.schemas import CitationZone
+from smlib.sefaria_client import verify_title_match
 
 
 class TestGenericZonesAndLearning(unittest.TestCase):
@@ -200,7 +200,9 @@ class TestWave1And2HardeningFixes(unittest.TestCase):
 
         class _Resp204:
             status = 204
-            headers: dict[str, str] = {}
+
+            def __init__(self) -> None:
+                self.headers: dict[str, str] = {}
 
             def __enter__(self) -> _Resp204:
                 return self

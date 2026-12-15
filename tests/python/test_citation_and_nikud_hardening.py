@@ -17,11 +17,11 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_chain_builder as ccb  # noqa: E402
-import merge_extracted_citations as mec  # noqa: E402
-import nikud_aligner as na  # noqa: E402
-import repair_nikud_and_homographs as rnh  # noqa: E402
-import validate_data as vd  # noqa: E402
+import citation_chain_builder as ccb
+import merge_extracted_citations as mec
+import nikud_aligner as na
+import repair_nikud_and_homographs as rnh
+import validate_data as vd
 
 
 def _make_toks(raw: str) -> list[dict[str, Any]]:

@@ -25,10 +25,10 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from smlib import io as smio  # noqa: E402
-from smlib import logging_utils as lu  # noqa: E402
-from smlib import net  # noqa: E402
-from smlib import sefaria_client as sc  # noqa: E402
+from smlib import io as smio
+from smlib import logging_utils as lu
+from smlib import net
+from smlib import sefaria_client as sc
 
 
 # --------------------------------------------------------------------------- helpers

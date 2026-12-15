@@ -21,16 +21,16 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import external_source_resolver as esr  # noqa: E402
-import fetch_tanach_and_refs as ftr  # noqa: E402
-import fetch_vague_sefaria_candidates as fvsc  # noqa: E402
-import hebrew_ref_data as hrd  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import nikud_aligner as na  # noqa: E402
-import parallel_retriever as pr  # noqa: E402
-import semantic_embeddings as se  # noqa: E402
-from smlib import batching as smbatch  # noqa: E402
-from smlib import net as smnet  # noqa: E402
+import external_source_resolver as esr
+import fetch_tanach_and_refs as ftr
+import fetch_vague_sefaria_candidates as fvsc
+import hebrew_ref_data as hrd
+import hebrew_ref_resolver as hrr
+import nikud_aligner as na
+import parallel_retriever as pr
+import semantic_embeddings as se
+from smlib import batching as smbatch
+from smlib import net as smnet
 
 
 class TestExternalAndSefariaCacheIntegrity(unittest.TestCase):

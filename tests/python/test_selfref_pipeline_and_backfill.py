@@ -17,17 +17,17 @@ for _p in (SCRIPTS_DIR, PIPELINE_SCRIPTS_DIR):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-import assemble_and_merge as aam  # noqa: E402
-import extract_vague_refs as evr  # noqa: E402
-import temporal_selfref_resolver as tsr  # noqa: E402
-import validate_batch as vb  # noqa: E402
-import verify_stage_outputs as vso  # noqa: E402
-from smlib.catalog import (  # noqa: E402
+import assemble_and_merge as aam
+import extract_vague_refs as evr
+import temporal_selfref_resolver as tsr
+import validate_batch as vb
+import verify_stage_outputs as vso
+from smlib.catalog import (
     LITURGICAL_CALENDAR_ORDER,
     NODE_CATALOG,
     is_chronologically_prior_sm,
 )
-from smlib.io import open_sqlite  # noqa: E402
+from smlib.io import open_sqlite
 
 
 def _make_shard(

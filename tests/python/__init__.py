@@ -1,21 +1,15 @@
-"""Test package initialization ensuring process-level `SM_ISSUES_LOG_PATH` isolation."""
+"""Test package initialization ensuring process-level `SM_ISSUES_LOG_PATH` and `local_db/` isolation."""
 
 from __future__ import annotations
 
-import atexit
-import os
-import shutil
-import tempfile
 from pathlib import Path
+import sys
 
-_TEMP_ISSUES_DIR: str | None = None
+_THIS_DIR = str(Path(__file__).resolve().parent)
+if _THIS_DIR not in sys.path:
+    sys.path.insert(0, _THIS_DIR)
 
-if not os.environ.get("SM_ISSUES_LOG_PATH"):
-    _TEMP_ISSUES_DIR = tempfile.mkdtemp(prefix="sm_unittest_issues_")
-    os.environ["SM_ISSUES_LOG_PATH"] = str(Path(_TEMP_ISSUES_DIR) / "pipeline_issues.jsonl")
+from _isolation import install_issues_log_isolation, register_unittest_local_db_guard
 
-    def _cleanup_temp_issues_dir() -> None:
-        if _TEMP_ISSUES_DIR:
-            shutil.rmtree(_TEMP_ISSUES_DIR, ignore_errors=True)
-
-    atexit.register(_cleanup_temp_issues_dir)
+install_issues_log_isolation()
+register_unittest_local_db_guard()

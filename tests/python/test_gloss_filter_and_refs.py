@@ -15,9 +15,9 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import gloss_filter as gf  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
+import gloss_filter as gf
+import hebrew_ref_resolver as hrr
+import rashei_tevos_resolver as rtr
 
 
 class TestGlossFilter(unittest.TestCase):

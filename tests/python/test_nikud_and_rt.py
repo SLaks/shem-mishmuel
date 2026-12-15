@@ -15,8 +15,8 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import nikud_aligner as na  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
+import nikud_aligner as na
+import rashei_tevos_resolver as rtr
 
 
 class TestNikudAligner(unittest.TestCase):

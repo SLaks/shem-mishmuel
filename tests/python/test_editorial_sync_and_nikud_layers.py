@@ -15,9 +15,9 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import merge_extracted_citations as mec  # noqa: E402
-import repair_nikud_and_homographs as rnh  # noqa: E402
-from smlib.editorial_sync import (  # noqa: E402
+import merge_extracted_citations as mec
+import repair_nikud_and_homographs as rnh
+from smlib.editorial_sync import (
     compute_quote_core,
     solve_sub_segment_boundaries,
     sync_segment_editorial,

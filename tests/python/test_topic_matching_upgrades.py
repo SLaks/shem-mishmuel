@@ -20,16 +20,16 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import build_beit_midrash_graph as bbmg  # noqa: E402
-import citation_chain_builder as ccb  # noqa: E402
-import citation_zone_matcher as czm  # noqa: E402
-import external_source_resolver as esr  # noqa: E402
-import fetch_tanach_and_refs as ftr  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import maamar_splitter as ms  # noqa: E402
-import temporal_selfref_resolver as tsr  # noqa: E402
-import unresolved_sources_store as uss  # noqa: E402
-import validate_data as vd  # noqa: E402
+import build_beit_midrash_graph as bbmg
+import citation_chain_builder as ccb
+import citation_zone_matcher as czm
+import external_source_resolver as esr
+import fetch_tanach_and_refs as ftr
+import hebrew_ref_resolver as hrr
+import maamar_splitter as ms
+import temporal_selfref_resolver as tsr
+import unresolved_sources_store as uss
+import validate_data as vd
 
 
 class TestTopicMatchingUpgrades(unittest.TestCase):

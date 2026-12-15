@@ -20,9 +20,9 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import collect_blind_verdicts as cbv  # noqa: E402
-import temporal_selfref_resolver as tsr  # noqa: E402
-import validate_batch as vb  # noqa: E402
+import collect_blind_verdicts as cbv
+import temporal_selfref_resolver as tsr
+import validate_batch as vb
 
 
 class TestValidateBatch(unittest.TestCase):
@@ -236,7 +236,7 @@ class TestAssembleAndMerge(unittest.TestCase):
         pipeline_scripts = ROOT / ".agents" / "skills" / "shem-mishmuel-pipeline" / "scripts"
         if str(pipeline_scripts) not in sys.path:
             sys.path.insert(0, str(pipeline_scripts))
-        import assemble_and_merge as aam  # noqa: E402
+        import assemble_and_merge as aam
 
         with tempfile.TemporaryDirectory() as tmp:
             troot = Path(tmp)
@@ -344,7 +344,7 @@ class TestAssembleAndMerge(unittest.TestCase):
         pipeline_scripts = ROOT / ".agents" / "skills" / "shem-mishmuel-pipeline" / "scripts"
         if str(pipeline_scripts) not in sys.path:
             sys.path.insert(0, str(pipeline_scripts))
-        import assemble_and_merge as aam  # noqa: E402
+        import assemble_and_merge as aam
 
         aid = aam._canary_audit_id("miketz_2026_12", "canary-01")
         self.assertEqual(aid, "aud-miketz-2026-12-canary-01")

@@ -25,8 +25,8 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import detect_typos as dt  # noqa: E402
-import ocr_scan_witness as osw  # noqa: E402
+import detect_typos as dt
+import ocr_scan_witness as osw
 
 
 def _make_local_shard(raw: str, nikud: str) -> dict:

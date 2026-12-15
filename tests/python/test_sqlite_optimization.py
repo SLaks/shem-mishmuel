@@ -17,9 +17,9 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import hebrew_ref_resolver as hrr  # noqa: E402
-import optimize_sqlite as opt_cli  # noqa: E402
-from smlib import io as smio  # noqa: E402
+import hebrew_ref_resolver as hrr
+import optimize_sqlite as opt_cli
+from smlib import io as smio
 
 
 def _create_full_schema_db(db_path: Path, *, with_redundant: bool = True) -> None:

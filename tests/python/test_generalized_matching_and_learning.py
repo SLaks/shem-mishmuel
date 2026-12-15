@@ -15,17 +15,17 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import audit_corpus_health as ach  # noqa: E402
-import citation_chain_builder as ccb  # noqa: E402
-import citation_highlighter as ch  # noqa: E402
-import merge_extracted_citations as mec  # noqa: E402
-import nikud_aligner as na  # noqa: E402
-import repair_nikud_and_homographs as rnh  # noqa: E402
-from smlib.adaptive_learning import (  # noqa: E402
+import audit_corpus_health as ach
+import citation_chain_builder as ccb
+import citation_highlighter as ch
+import merge_extracted_citations as mec
+import nikud_aligner as na
+import repair_nikud_and_homographs as rnh
+from smlib.adaptive_learning import (
     AdaptiveLearningStore,
     sync_contextual_overrides_to_learning,
 )
-from smlib.chronology import (  # noqa: E402
+from smlib.chronology import (
     TIER_CHAZAL,
     TIER_LATE_ACHARONIM,
     TIER_RISHONIM,
@@ -34,11 +34,11 @@ from smlib.chronology import (  # noqa: E402
     is_primary_classical_witness,
     migrate_sqlite_chronology,
 )
-from smlib.corpus_quote_memory import (  # noqa: E402
+from smlib.corpus_quote_memory import (
     build_corpus_quote_memory,
     find_memory_quote_matches,
 )
-from smlib.hebrew_norm import (  # noqa: E402
+from smlib.hebrew_norm import (
     canonical_prefix_free_stem,
     deduplicate_proclitic_aliases,
     is_valid_proclitic_prefix,

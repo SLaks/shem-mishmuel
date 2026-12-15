@@ -12,7 +12,7 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from smlib import hebrew_text as ht  # noqa: E402
+from smlib import hebrew_text as ht
 
 MAQAF = "\u05be"
 PASEQ = "\u05c0"

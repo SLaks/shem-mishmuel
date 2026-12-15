@@ -17,13 +17,13 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import hebrew_ref_resolver as hrr  # noqa: E402
-import semantic_embeddings as se  # noqa: E402
-from smlib import citation_matcher as cm  # noqa: E402
-from smlib import hebrew_norm as hn  # noqa: E402
-from smlib import topic_matcher as tm  # noqa: E402
-from smlib import work_matcher as wm  # noqa: E402
-from smlib.hebrew_text import strip_diacritics  # noqa: E402
+import hebrew_ref_resolver as hrr
+import semantic_embeddings as se
+from smlib import citation_matcher as cm
+from smlib import hebrew_norm as hn
+from smlib import topic_matcher as tm
+from smlib import work_matcher as wm
+from smlib.hebrew_text import strip_diacritics
 
 
 class TestUnifiedHebrewNorm(unittest.TestCase):

@@ -18,11 +18,11 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import hebrew_ref_data as hrd  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-from smlib import catalog as smcat  # noqa: E402
-from smlib import chronology as smchron  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+import hebrew_ref_data as hrd
+import hebrew_ref_resolver as hrr
+from smlib import catalog as smcat
+from smlib import chronology as smchron
+from smlib.works_registry import get_works_registry
 
 
 def _find_duplicate_json_keys(path: Path) -> list[str]:

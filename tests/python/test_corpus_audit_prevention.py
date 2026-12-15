@@ -16,17 +16,17 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_chain_builder as ccb  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
-import repair_nikud_and_homographs as rnh  # noqa: E402
-import validate_data as vd  # noqa: E402
-from smlib.citation_scorer import CitationCorpusContext  # noqa: E402
-from smlib.editorial_sync import sync_segment_editorial  # noqa: E402
-from smlib.hebrew_text import strip_diacritics, trim_word_boundary  # noqa: E402
-from smlib.io import open_sqlite  # noqa: E402
-from smlib.work_matcher import prefer_author_he  # noqa: E402
-from smlib.works_registry import get_works_registry  # noqa: E402
+import citation_chain_builder as ccb
+import hebrew_ref_resolver as hrr
+import rashei_tevos_resolver as rtr
+import repair_nikud_and_homographs as rnh
+import validate_data as vd
+from smlib.citation_scorer import CitationCorpusContext
+from smlib.editorial_sync import sync_segment_editorial
+from smlib.hebrew_text import strip_diacritics, trim_word_boundary
+from smlib.io import open_sqlite
+from smlib.work_matcher import prefer_author_he
+from smlib.works_registry import get_works_registry
 
 
 class TestCorpusAuditPrevention(unittest.TestCase):

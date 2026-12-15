@@ -18,13 +18,13 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import detect_typos as dt  # noqa: E402
-import maamar_splitter as ms  # noqa: E402
-import parallel_retriever as pr  # noqa: E402
-import temporal_selfref_resolver as tsr  # noqa: E402
-import validate_batch as vb  # noqa: E402
-import validate_data as vd  # noqa: E402
-from smlib import blind, io as smio, logging_utils as lu  # noqa: E402
+import detect_typos as dt
+import maamar_splitter as ms
+import parallel_retriever as pr
+import temporal_selfref_resolver as tsr
+import validate_batch as vb
+import validate_data as vd
+from smlib import blind, io as smio, logging_utils as lu
 
 
 class TestSkipCounterAndSqliteLifecycle(unittest.TestCase):

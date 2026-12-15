@@ -16,8 +16,8 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from smlib.blind import coerce_verdict, load_typed_verdicts_map, parse_verdict, try_parse_verdict  # noqa: E402
-from smlib.schemas import (  # noqa: E402
+from smlib.blind import coerce_verdict, load_typed_verdicts_map, parse_verdict, try_parse_verdict
+from smlib.schemas import (
     BlindCitationVerdict,
     CitationZone,
     CueAuthorDecision,

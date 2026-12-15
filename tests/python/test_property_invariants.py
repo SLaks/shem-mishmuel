@@ -15,8 +15,8 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import rashei_tevos_resolver as rtr  # noqa: E402
-from smlib import batching, hebrew_norm, hebrew_text  # noqa: E402
+import rashei_tevos_resolver as rtr
+from smlib import batching, hebrew_norm, hebrew_text
 
 HEBREW_LETTERS = [chr(c) for c in range(0x05D0, 0x05EB)]
 HEBREW_MARKS = [

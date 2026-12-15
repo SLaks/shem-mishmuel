@@ -26,13 +26,16 @@ for p in (SCRIPTS_DIR, PIPELINE_SCRIPTS_DIR):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
-import assemble_and_merge as aam  # noqa: E402
-import detect_typos as dt  # noqa: E402
-import parallel_retriever as pr  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
-import repair_nikud_and_homographs as rnh  # noqa: E402
-import repair_rashei_tevos as rrt  # noqa: E402
-from smlib.watchdog import ProgressWatchdog, WatchdogTimeoutError  # noqa: E402
+import assemble_and_merge as aam
+import detect_typos as dt
+import parallel_retriever as pr
+import rashei_tevos_resolver as rtr
+import repair_nikud_and_homographs as rnh
+import repair_rashei_tevos as rrt
+from pydantic import BaseModel
+from smlib import schemas as sm_schemas
+from smlib.hebrew_norm import is_valid_proclitic_prefix
+from smlib.watchdog import ProgressWatchdog, WatchdogTimeoutError
 
 
 class TestWatchdog(unittest.TestCase):
@@ -1064,6 +1067,242 @@ class TestStaticCodebaseGuards(unittest.TestCase):
                     if has_commit and not has_bump:
                         bad.append(f"{rel}:{node.lineno} {node.name}")
         self.assertEqual(bad, [], msg=f"Corpus SQLite commit() without bump_sqlite_corpus_epoch(): {bad}")
+
+    def test_no_proclitic_stem_enumerations_or_inline_char_sets(self) -> None:
+        # Audited finite orthographic, RT, grammatical-stopword, and geresh tables; any NEW table must stay prefix-free.
+        allowed_enumerated_symbols = {
+            (".agents/skills/shem-mishmuel-pipeline/scripts/ingest_range.py", "GERESH_HINTS"),
+            ("scripts/authority_cue_scanner.py", "_FRAMING_CUES_HE"),
+            ("scripts/citation_chain_builder.py", "_TRIVIAL_DIYUK_WORDS"),
+            ("scripts/citation_highlighter.py", "STOP_WORDS"),
+            ("scripts/citation_highlighter.py", "TRAILING_DANGLING"),
+            ("scripts/citation_highlighter.py", "LEADING_META"),
+            ("scripts/detect_typos.py", "CITATION_CUE_STOPWORDS"),
+            ("scripts/detect_typos.py", "LEGITIMATE_REDUPLICATIONS"),
+            ("scripts/detect_typos.py", "_BIBLIO_CUE_PRECEDERS"),
+            ("scripts/detect_typos.py", "find_nikud_homograph_anomalies()"),
+            ("scripts/extract_vague_refs.py", "DANGLING_ENDS"),
+            ("scripts/fetch_vague_sefaria_candidates.py", "GENERIC_CUE_WORDS"),
+            ("scripts/merge_extracted_citations.py", "_ALWAYS_INTRO_STEMS"),
+            ("scripts/nikud_aligner.py", "SKIP_GERESH_EXACT"),
+            ("scripts/nikud_aligner.py", "EXPLICIT_GERESH_EXPANSIONS"),
+            ("scripts/rashei_tevos_resolver.py", "DEFINITE_ENTRIES"),
+            ("scripts/rashei_tevos_resolver.py", "NOUN_ENTRIES"),
+            ("scripts/rashei_tevos_resolver.py", "CLAUSE_BASE"),
+            ("scripts/rashei_tevos_resolver.py", "POLYSEMOUS_OPTIONS"),
+            ("scripts/rashei_tevos_resolver.py", "STRUCTURAL_CHAPTERS"),
+            ("scripts/rashei_tevos_resolver.py", "GERESH_UNAMBIGUOUS"),
+            ("scripts/rashei_tevos_resolver.py", "POLYSEMOUS_GERESH"),
+            ("scripts/rashei_tevos_resolver.py", "COMMENTATOR_FOLLOWERS"),
+            ("scripts/rashei_tevos_resolver.py", "pirshi_map"),
+            ("scripts/repair_nikud_and_homographs.py", "_QUOTE_CUE_PREV"),
+            ("scripts/smlib/citation_matcher.py", "_PRE_CUE_MARKERS"),
+            ("scripts/smlib/citation_matcher.py", "_INTRO_STRIP_WORDS"),
+            ("scripts/smlib/collective_motifs.py", "_MOTIF_GENERIC_STEMS"),
+            ("scripts/smlib/editorial_sync.py", "OPEN_INTRODUCER_STEMS"),
+            ("scripts/smlib/editorial_sync.py", "_ALWAYS_INTRO_STEMS"),
+            ("scripts/smlib/hebrew_norm.py", "aram_only"),
+        }
+        proclitic_chars = set("הובכלמשד")
+        bad_inline: list[str] = []
+        bad_enums: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT).as_posix()
+            src = p.read_text(encoding="utf-8")
+            try:
+                tree = ast.parse(src, filename=str(p))
+            except SyntaxError:
+                tree = compile(src, str(p), "exec", flags=ast.PyCF_ONLY_AST | ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+            parents = {id(ch): par for par in ast.walk(tree) for ch in ast.iter_child_nodes(par)}
+
+            for node in ast.walk(tree):
+                if rel != "scripts/smlib/hebrew_norm.py" and isinstance(node, ast.Compare):
+                    if any(isinstance(op, ast.In) for op in node.ops):
+                        for cmp in node.comparators:
+                            if (
+                                isinstance(cmp, ast.Constant)
+                                and isinstance(cmp.value, str)
+                                and len(cmp.value) >= 4
+                                and set(cmp.value) <= proclitic_chars
+                            ):
+                                bad_inline.append(f"{rel}:{node.lineno} inline proclitic set {cmp.value!r}")
+
+                strs: list[str] = []
+                if isinstance(node, (ast.Set, ast.Tuple, ast.List)):
+                    strs = [e.value for e in node.elts if isinstance(e, ast.Constant) and isinstance(e.value, str)]
+                elif isinstance(node, ast.Dict):
+                    strs = [k.value for k in node.keys if isinstance(k, ast.Constant) and isinstance(k.value, str)]
+                heb = [s for s in strs if len(s) >= 3 and re.search(r"[\u05D0-\u05EA]", s)]
+                if len(heb) < 6:
+                    continue
+                hset = set(heb)
+                pairs = [
+                    (s, s[k:])
+                    for s in hset
+                    for k in (1, 2)
+                    if len(s) - k >= 3 and is_valid_proclitic_prefix(s[:k]) and s[k:] in hset
+                ]
+                if len(pairs) >= 3:
+                    cur: ast.AST | None = node
+                    sym = "<expr>"
+                    while cur is not None:
+                        if isinstance(cur, ast.Assign) and cur.targets and isinstance(cur.targets[0], ast.Name):
+                            sym = cur.targets[0].id
+                            break
+                        if isinstance(cur, ast.AnnAssign) and isinstance(cur.target, ast.Name):
+                            sym = cur.target.id
+                            break
+                        if isinstance(cur, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                            sym = f"{cur.name}()"
+                            break
+                        cur = parents.get(id(cur))
+                    if (rel, sym) not in allowed_enumerated_symbols:
+                        bad_enums.append(f"{rel}:{getattr(node, 'lineno', 0)} {sym} ({len(pairs)} pairs: {pairs[:3]})")
+
+        self.assertEqual(bad_inline, [], msg=f"Use smlib.hebrew_norm.strip_proclitics instead: {bad_inline}")
+        self.assertEqual(
+            bad_enums, [], msg=f"Store prefix-free stems + match via smlib.hebrew_norm instead: {bad_enums}"
+        )
+
+    def test_schemas_models_enforce_extra_forbid(self) -> None:
+        extensible_allowed = {
+            "_StrictSchemaModel",
+            "_ExtensibleSchemaModel",
+            "InternalBlindKeyEntry",
+            "AuditRecordEvaluation",
+            "AuditRecord",
+        }
+        bad: list[str] = []
+        for name, obj in vars(sm_schemas).items():
+            if isinstance(obj, type) and issubclass(obj, BaseModel) and obj is not BaseModel:
+                if name in extensible_allowed:
+                    continue
+                if obj.model_config.get("extra") != "forbid":
+                    bad.append(f"{name}: extra={obj.model_config.get('extra')!r}")
+        self.assertEqual(bad, [], msg=f"All worker/domain schemas in smlib.schemas must forbid extra fields: {bad}")
+
+    def test_smlib_no_unexpected_upward_script_imports(self) -> None:
+        top_script_mods = {p.stem for p in SCRIPTS_DIR.glob("*.py")}
+        # Recorded orchestration bridges only; smlib must never import top-level scripts like hebrew_ref_data.
+        allowed_bridges = {
+            "citation_highlighter",
+            "hebrew_ref_resolver",
+            "source_license_resolver",
+            "unresolved_sources_store",
+        }
+        bad: list[str] = []
+        for p in sorted((SCRIPTS_DIR / "smlib").glob("*.py")):
+            rel = p.relative_to(ROOT).as_posix()
+            tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    for alias in node.names:
+                        if alias.name in top_script_mods and alias.name not in allowed_bridges:
+                            bad.append(f"{rel}:{node.lineno} import {alias.name}")
+                elif isinstance(node, ast.ImportFrom) and node.level == 0:
+                    mod = node.module or ""
+                    if mod in top_script_mods and mod not in allowed_bridges:
+                        bad.append(f"{rel}:{node.lineno} from {mod}")
+        self.assertEqual(bad, [], msg=f"Unexpected upward imports from scripts/ into scripts/smlib/: {bad}")
+
+    def test_no_wildcard_imports(self) -> None:
+        bad: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT).as_posix()
+            src = p.read_text(encoding="utf-8")
+            tree = ast.parse(src, filename=str(p))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.ImportFrom) and any(a.name == "*" for a in node.names):
+                    bad.append(f"{rel}:{node.lineno} from {node.module} import *")
+        self.assertEqual(bad, [], msg=f"Wildcard imports forbidden: {bad}")
+
+    def test_no_legacy_diacritic_regex_outside_hebrew_text(self) -> None:
+        bad: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT).as_posix()
+            if rel == "scripts/smlib/hebrew_text.py":
+                continue
+            tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                    if r"\u0591-\u05c7" in node.value.lower():
+                        bad.append(f"{rel}:{node.lineno}")
+        self.assertEqual(bad, [], msg=f"Use smlib.hebrew_text.DIACRITICS_RE instead of \\u0591-\\u05C7: {bad}")
+
+    def test_no_silent_broad_exception_swallow(self) -> None:
+        bad: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT).as_posix()
+            tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.ExceptHandler):
+                    is_broad = node.type is None or (
+                        isinstance(node.type, ast.Name) and node.type.id in ("Exception", "BaseException")
+                    )
+                    if is_broad and len(node.body) == 1 and isinstance(node.body[0], (ast.Pass, ast.Continue)):
+                        bad.append(f"{rel}:{node.lineno}")
+        self.assertEqual(bad, [], msg=f"Never silently pass/continue on Exception/BaseException: {bad}")
+
+    def test_no_eager_module_path_defaults(self) -> None:
+        bad: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT).as_posix()
+            tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    defs = list(node.args.defaults) + [d for d in node.args.kw_defaults if d is not None]
+                    for d in defs:
+                        if (
+                            isinstance(d, ast.Name)
+                            and d.id.isupper()
+                            and (d.id.endswith(("_PATH", "_DIR", "_FILE", "_ROOT")) or "DIR" in d.id or "PATH" in d.id)
+                        ):
+                            bad.append(f"{rel}:{node.lineno} {node.name} default={d.id}")
+        self.assertEqual(bad, [], msg=f"Use Path | None = None instead of eager module path defaults: {bad}")
+
+    def test_no_unchunked_dynamic_sql_in_queries(self) -> None:
+        # Statically bounded small enums/slices allowed outside chunk loops.
+        allowed_bounded_in_funcs = {
+            ("scripts/build_external_cocitations.py", "run_ner_cocitation_mining"),  # 4 priority_streams
+            ("scripts/parallel_retriever.py", "_score_calendar_anchored_channel"),  # 5 target_streams
+            ("scripts/parallel_retriever.py", "_score_topic_graph_channel"),  # <=25 topics
+            ("scripts/repair_nikud_and_homographs.py", "build_tanach_shingle_index"),  # fixed category tuple
+            ("scripts/semantic_embeddings.py", "_group_section_bounded_passages"),  # 2 sibling refs
+            ("scripts/semantic_embeddings.py", "_open_dense_cursor"),  # <=3 table names
+            ("scripts/smlib/topic_matcher.py", "expand_sefaria_topics_for_refs"),  # <=12 seeds & chunked 60
+        }
+        dynamic_in_re = re.compile(r"\bIN\s*\(\s*\{\}\s*\)", re.IGNORECASE)
+        bad: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT).as_posix()
+            tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+            parents = {id(ch): par for par in ast.walk(tree) for ch in ast.iter_child_nodes(par)}
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "execute":
+                    if not node.args or not isinstance(node.args[0], ast.JoinedStr):
+                        continue
+                    tmpl = "".join(
+                        v.value
+                        if (isinstance(v, ast.Constant) and isinstance(v.value, str))
+                        else ("{}" if isinstance(v, ast.FormattedValue) else "")
+                        for v in node.args[0].values
+                    )
+                    if not dynamic_in_re.search(tmpl):
+                        continue
+                    cur: ast.AST | None = node
+                    enclosing_fn = "<module>"
+                    in_range_loop = False
+                    while cur is not None:
+                        if isinstance(cur, ast.For) and isinstance(cur.iter, ast.Call):
+                            if isinstance(cur.iter.func, ast.Name) and cur.iter.func.id == "range":
+                                in_range_loop = True
+                        if isinstance(cur, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                            enclosing_fn = cur.name
+                            break
+                        cur = parents.get(id(cur))
+                    if not in_range_loop and (rel, enclosing_fn) not in allowed_bounded_in_funcs:
+                        bad.append(f"{rel}:{node.lineno} {enclosing_fn}")
+        self.assertEqual(bad, [], msg=f"Chunk SQL IN clauses in <=500-item batches: {bad}")
 
 
 if __name__ == "__main__":

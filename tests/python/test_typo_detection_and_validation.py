@@ -23,10 +23,10 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import detect_typos as dt  # noqa: E402
-import validate_batch as vb  # noqa: E402
-import validate_data as vd  # noqa: E402
-from smlib.blind import GateError  # noqa: E402
+import detect_typos as dt
+import validate_batch as vb
+import validate_data as vd
+from smlib.blind import GateError
 
 
 def _make_minimal_valid_shard(
@@ -808,8 +808,8 @@ class TestDetectTyposPipeline(unittest.TestCase):
         pipe_scripts = str(ROOT / ".agents" / "skills" / "shem-mishmuel-pipeline" / "scripts")
         if pipe_scripts not in sys.path:
             sys.path.insert(0, pipe_scripts)
-        import assemble_and_merge as aam  # noqa: E402
-        import verify_stage_outputs as vso  # noqa: E402
+        import assemble_and_merge as aam
+        import verify_stage_outputs as vso
 
         self.assertTrue(hasattr(aam.dt, "apply_persisted_typo_overrides_to_shard"))
         self.assertTrue(hasattr(aam.dt, "apply_persisted_nikud_overrides_to_shard"))
