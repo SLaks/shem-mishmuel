@@ -282,13 +282,22 @@ def _merge_non_overlapping_anchors(anchors: list[dict[str, Any]]) -> list[dict[s
             continue
         prev = merged[-1]
         if cs < int(prev["char_end"]):
-            # Overlapping span for identical ref: keep the cleaner longer span (or earlier non-nested one)
+            # Overlapping span for identical ref: keep broader span or union crossing overlap
             if ce <= int(prev["char_end"]):
                 continue
             if int(prev["char_start"]) == cs:
                 prev["char_end"] = ce
                 prev["exact_text"] = txt
-            # Otherwise omit colliding secondary span to preserve strict non-overlap invariant
+            else:
+                ov_len = int(prev["char_end"]) - cs
+                prev_txt = str(prev["exact_text"])
+                if (
+                    len(prev_txt) == int(prev["char_end"]) - int(prev["char_start"])
+                    and len(txt) == ce - cs
+                    and 0 < ov_len < len(txt)
+                ):
+                    prev["char_end"] = ce
+                    prev["exact_text"] = prev_txt + txt[ov_len:]
             continue
         merged.append({"char_start": cs, "char_end": ce, "exact_text": txt})
     return merged
@@ -2555,19 +2564,26 @@ def enforce_laminar_citation_spans(
                             b_win,
                         )
                     )
-                    if (
-                        not b_has_own_cue
-                        and a_full
-                        and b_txt
-                        and max(
-                            czm.asymmetric_word_overlap(b_txt, a_full),
-                            czm._proclitic_stem_overlap(b_txt, a_full),
-                        )
-                        >= 0.65
-                    ):
-                        b_cit["_drop_laminar"] = True
-                        changed = True
-                        continue
+                    if not b_has_own_cue and a_full and b_txt:
+                        a_full_sp = a_full.replace("\u05be", " ")
+                        b_contained = _laminar_overlap(b_txt, a_full_sp) >= 0.65
+                        if not b_contained:
+                            b_cwords = [
+                                w
+                                for w in b_txt.split()
+                                if czm.norm_cons(w) and czm.norm_cons(w) not in czm.STOPWORDS_HE
+                            ]
+                            if b_cwords:
+                                a_st_set = _stem_set_for_text(a_full_sp)
+                                a_raw_w = {
+                                    w for w in czm.norm_cons(czm.expand_aramaic_abbrs(a_full_sp)).split() if len(w) >= 3
+                                }
+                                b_hits = sum(1 for bw in b_cwords if _token_matches_source_word(bw, a_st_set, a_raw_w))
+                                b_contained = (b_hits / len(b_cwords)) >= 0.65
+                        if b_contained:
+                            b_cit["_drop_laminar"] = True
+                            changed = True
+                            continue
                 if 0 <= (b_cs - a_ce) <= 3 and seg_raw:
                     comb_txt = seg_raw[a_cs:b_ce]
                     if a_cit.get("sefaria_ref") == b_cit.get("sefaria_ref"):

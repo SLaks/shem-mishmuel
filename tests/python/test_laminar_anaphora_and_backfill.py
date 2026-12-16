@@ -801,6 +801,47 @@ class TestLaminarAnaphoraAndBackfill(unittest.TestCase):
                     ccb.enforce_laminar_citation_spans(cross_doc, rconn2.cursor())
                     self.assertEqual([c["sefaria_ref"] for c in cross_doc["citations"]], ["Rashi on Genesis 1:1:3"])
                     self.assertTrue(cross_doc["citations"][0]["source_anchor"]["exact_text"].startswith("בתחילה"))
+
+                    # 5. Identical-ref crossing spans union completely, and nested Tier-2 `פני ארי' אל` drops inside Tier-1 Ezekiel 1:10
+                    tur_txt = "נגד שלשה שבתות, שבת בראשית, ושבת של מתן תורה, ושבת של לעתיד"
+                    merged_ancs = ccb._merge_non_overlapping_anchors(
+                        [
+                            {"char_start": 0, "char_end": 35, "exact_text": tur_txt[:35]},
+                            {"char_start": 9, "char_end": len(tur_txt), "exact_text": tur_txt[9:]},
+                        ]
+                    )
+                    self.assertEqual(len(merged_ancs), 1)
+                    self.assertEqual(merged_ancs[0]["exact_text"], tur_txt)
+
+                    ez_raw = "פני ארי' אל הימין ופני השור אל השמאל"
+                    ez_nested_doc: dict[str, Any] = {
+                        "maamar_id": "test-ez-nested",
+                        "segments": [{"seg_index": 1, "source_raw": ez_raw}],
+                        "citations": [
+                            {
+                                "citation_id": "cit-ez",
+                                "seg_index": 1,
+                                "sefaria_ref": "Ezekiel 1:10",
+                                "category": "tanach",
+                                "citation_mode": "paraphrase",
+                                "source_anchor": {"char_start": 0, "char_end": len(ez_raw), "exact_text": ez_raw},
+                            },
+                            {
+                                "citation_id": "cit-ari-sub",
+                                "seg_index": 1,
+                                "sefaria_ref": "Midrash Tanchuma Buber, Emor 23:1",
+                                "category": "midrash_aggadah",
+                                "citation_mode": "implicit_allusion",
+                                "source_anchor": {
+                                    "char_start": 0,
+                                    "char_end": len("פני ארי' אל"),
+                                    "exact_text": "פני ארי' אל",
+                                },
+                            },
+                        ],
+                    }
+                    ccb.enforce_laminar_citation_spans(ez_nested_doc, rconn2.cursor())
+                    self.assertEqual([c["sefaria_ref"] for c in ez_nested_doc["citations"]], ["Ezekiel 1:10"])
             _ = AdaptiveLearningStore
 
 
