@@ -17,14 +17,16 @@ from typing import Any
 
 import citation_zone_matcher as czm
 import hebrew_ref_resolver as hrr
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
 from smlib.chronology import (
+    TIER_EARLY_ACHARONIM,
     TIER_LATE_ACHARONIM,
     classify_witness_chronology,
     is_chronologically_eligible_upgrade,
     is_primary_classical_witness,
 )
 from smlib.citation_matcher import close_citation_spans, is_coarse_tanach_ref
-from smlib.citation_scorer import score_work_authority_for_candidate
+from smlib.citation_scorer import SEVERE_ACTION_FLAGS, score_work_authority_for_candidate
 from smlib.corpus_quote_memory import (
     DEFAULT_MEMORY_PATH,
     find_memory_quote_matches,
@@ -32,7 +34,9 @@ from smlib.corpus_quote_memory import (
 )
 from smlib.hebrew_norm import parse_hebrew_gematria, strip_proclitics
 from smlib.logging_utils import get_logger
+from smlib.quote_worthiness import evaluate_citation_worthiness, has_local_explicit_cue
 from smlib.work_matcher import zohar_daf_to_parsha_refs
+from smlib.works_registry import get_works_registry
 
 log = get_logger("citation_chain_builder")
 
@@ -458,6 +462,12 @@ def _are_chained_outer_inner(
     i_anc = inner["source_anchor"]
     o_cs, o_ce = int(o_anc["char_start"]), int(o_anc["char_end"])
     i_cs, i_ce = int(i_anc["char_start"]), int(i_anc["char_end"])
+
+    o_tier, _ = classify_witness_chronology(outer.get("sefaria_ref") or "", outer.get("category") or "")
+    # Never let an unattributed Tier >= 5 late work wrap a primary source as `cited_via`
+    if o_tier >= TIER_LATE_ACHARONIM and outer.get("source_text_available", True):
+        if not has_local_explicit_cue(outer, seg_raw):
+            return False
 
     # 1. Strict anchor span containment (e.g., External:אבני נזר wrapping Sanhedrin 52a / Genesis 27:1)
     if o_cs <= i_cs and i_ce <= o_ce and (o_ce - o_cs) > (i_ce - i_cs):
@@ -955,12 +965,13 @@ def harvest_inner_tanach_citations(
             parsed = _parse_he_tanach_ref(pm.group(1))
             if parsed and parsed not in cand_verses:
                 cand_verses.append(parsed)
-        for row_co in sqlite_cur.execute(
-            "SELECT target_ref FROM cocitations WHERE anchor_ref=? AND category='tanach' LIMIT 15",
-            (outer.get("sefaria_ref", ""),),
-        ).fetchall():
-            if row_co[0] not in cand_verses:
-                cand_verses.append(row_co[0])
+        if sqlite_cur.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='cocitations'").fetchone():
+            for row_co in sqlite_cur.execute(
+                "SELECT target_ref FROM cocitations WHERE anchor_ref=? AND category='tanach' LIMIT 15",
+                (outer.get("sefaria_ref", ""),),
+            ).fetchall():
+                if row_co[0] not in cand_verses:
+                    cand_verses.append(row_co[0])
 
         if not cand_verses:
             continue
@@ -1205,7 +1216,13 @@ def repair_wrong_witness_citations(
         if cit.get("citation_mode") == "explicit_locus":
             continue
         ver = cit.get("verification") or {}
-        if ver.get("status") not in ("verified_girsa_variant", "verified_paraphrase"):
+        cur_status = str(ver.get("status") or "")
+        acc_flags = {str(f) for f in ((ver.get("accuracy_scores") or {}).get("action_flags") or [])}
+        cur_tier_pre, _ = classify_witness_chronology(cit.get("sefaria_ref") or "", cit.get("category") or "")
+        is_flagged_or_late_exact = cur_status == "verified_exact" and (
+            bool(acc_flags & SEVERE_ACTION_FLAGS) or cur_tier_pre >= TIER_EARLY_ACHARONIM
+        )
+        if cur_status not in ("verified_girsa_variant", "verified_paraphrase") and not is_flagged_or_late_exact:
             continue
         exact_text = (cit.get("source_anchor") or {}).get("exact_text") or ""
         q_words = [
@@ -1243,6 +1260,63 @@ def repair_wrong_witness_citations(
                 continue
             if 0 < len(cnt_rows) < 60:
                 missing_rare.append((qw, probe))
+        # Tier >= 4 secondary works quoting an earlier primary work verbatim may have zero missing tokens;
+        # always trace classical Tier 1-3 ancestors unless this segment explicitly names the Tier >= 4 work itself.
+        seg_raw_pre = seg_raw_by_idx.get(int(cit.get("seg_index") or 0), "")
+        cur_ref_pre = (cit.get("sefaria_ref") or "").strip()
+        w_ent_pre = get_works_registry().lookup_sefaria(cur_ref_pre) if cur_ref_pre else None
+        named_late_work = False
+        if w_ent_pre is not None and seg_raw_pre:
+            sa_pre = cit.get("source_anchor") or {}
+            cs_pre = int(sa_pre.get("char_start") or 0)
+            win_pre = seg_raw_pre[max(0, cs_pre - 60) : cs_pre + 25]
+            late_names = [w_ent_pre.sefer_he, *w_ent_pre.aliases_he]
+            named_late_work = any(nm and len(nm) >= 3 and nm in win_pre for nm in late_names)
+        if cur_tier_pre >= TIER_EARLY_ACHARONIM and not named_late_work:
+            anc_hit = czm.trace_primary_ancestor_from_late_hits(sqlite_cur, exact_text, cur_full)
+            if anc_hit is not None:
+                anc_ref, anc_href, anc_cat, anc_text, anc_ov = anc_hit
+                if anc_ref and anc_ref != cur_ref_pre:
+                    anc_auth, _ = (
+                        score_work_authority_for_candidate(
+                            cit,
+                            seg_raw_pre,
+                            sefaria_ref=anc_ref,
+                            category=anc_cat,
+                            sql_category=anc_cat,
+                            lexical_fidelity=anc_ov,
+                        )
+                        if seg_raw_pre
+                        else (1.0, [])
+                    )
+                    if anc_auth >= 0.70:
+                        cit["sefaria_ref"] = anc_ref
+                        cit["sefaria_url"] = f"https://www.sefaria.org/{anc_ref.replace(' ', '_').replace(':', '.')}"
+                        cit["category"] = anc_cat
+                        try:
+                            cit["display_ref_he"] = hrr.resolve_hebrew_ref(
+                                anc_ref, anc_href or cit.get("display_ref_he") or ""
+                            )
+                        except (ValueError, sqlite3.Error) as exc:
+                            log.debug("display_ref_he unresolved for %s: %s", anc_ref, exc)
+                        cit["canonical_excerpt_he"] = _center_excerpt_for_anchor(anc_text, exact_text, max_len=560)
+                        cit.pop("quote_spans", None)
+                        ver["status"] = "verified_exact" if anc_ov >= 0.85 else "verified_paraphrase"
+                        if lic_resolver is not None:
+                            lic_meta = lic_resolver.resolve(
+                                "sefaria", sefaria_ref=anc_ref, sefaria_url=cit["sefaria_url"]
+                            )
+                            for lk in (
+                                "source_license",
+                                "source_license_url",
+                                "source_version_title",
+                                "source_version_url",
+                            ):
+                                if lic_meta.get(lk):
+                                    cit[lk] = lic_meta[lk]
+                        changed = True
+                        continue
+
         if not missing_rare:
             continue
 
@@ -1911,6 +1985,554 @@ def sanitize_paraphrase_girsa_status(doc: dict[str, Any]) -> bool:
     return changed
 
 
+_OTZARIA_CHUNK_RE = re.compile(r"\s*\(קטע\s+[^)]+\)|#\d+$")
+_SHAM_WORK_RE = re.compile(
+    r"(?:^|[\s,(])(?P<prefix>[ומשהבלכ]{0,2})(?P<work>רש[\"״']י|פירש[\"״']י|רמב[\"״']ן|רמב[\"״']ם|רשב[\"״']א|טור|תוס'|תוספות|גמ'|גמרא|מדרש|מד[\"״']ר|זוה[\"״']ק|זוהר|ספורנו|רשב[\"״']ם|אבן עזרא|ראב[\"״']ע|מהר[\"״']ל)\s+שם\b"
+)
+_EXPLICIT_WORK_LOCUS_RE = re.compile(
+    r"(?:וה?רשב[\"״']א\s+ב?תשוב[הות]+(?:\s+ח[\"״'][א-ז\d']+)?|ב?טור\s+(?:א[\"״']ח|או[\"״']ח|יו[\"״']ד|אבה[\"״']ע|ח[\"״']מ)(?:\s+סי'\s*[א-ת\"']+)?)"
+)
+
+
+def _normalize_otzaria_display(cits: list[dict[str, Any]]) -> bool:
+    """Strip raw Otzaria `(קטע ...)` / `#N` chunk artifacts from `display_ref_he`."""
+    changed = False
+    for cit in cits:
+        disp = str(cit.get("display_ref_he") or "")
+        if not disp:
+            continue
+        cleaned = _OTZARIA_CHUNK_RE.sub("", disp).strip()
+        if cleaned != disp and cleaned:
+            cit["display_ref_he"] = cleaned
+            changed = True
+    return changed
+
+
+def _extend_trailing_matched_word(cit: dict[str, Any], seg_raw: str, full_source_he: str) -> bool:
+    """Extend a quote span by 1-2 words rightward when canonical source matches trailing tokens in `seg_raw`."""
+    if cit.get("citation_mode") not in ("direct_quote", "paraphrase") or not full_source_he:
+        return False
+    anc = cit.get("source_anchor") or {}
+    cs = int(anc.get("char_start") or 0)
+    ce = int(anc.get("char_end") or 0)
+    if cs < 0 or ce <= cs or ce >= len(seg_raw):
+        return False
+    src_stems = _stem_set_for_text(full_source_he)
+    if not src_stems:
+        return False
+
+    cur_ce = ce
+    extended = False
+    for _step in range(2):
+        tail_slice = seg_raw[cur_ce:]
+        m_nxt = re.match(r"^\s*([^\s,.;:?!()\"״”']+)([,;:.?!]?)", tail_slice)
+        if not m_nxt:
+            break
+        nxt_word = m_nxt.group(1)
+        nxt_cons = czm.norm_cons(nxt_word)
+        if not nxt_cons or nxt_cons in czm.STOPWORDS_HE or nxt_cons in ("וגו", "וכו", "כתיב", "היינו"):
+            break
+        # Must match target source AND appear after current anchor match context
+        nxt_stems = _stem_set_for_text(nxt_word)
+        if not (nxt_stems & src_stems):
+            break
+        nxt_end = cur_ce + m_nxt.end(1)
+        if nxt_end <= cur_ce:
+            break
+        cur_ce = nxt_end
+        extended = True
+    if extended and cur_ce > ce and seg_raw[cs:cur_ce]:
+        anc["char_end"] = cur_ce
+        anc["exact_text"] = seg_raw[cs:cur_ce]
+        cit.pop("quote_spans", None)
+        return True
+    return False
+
+
+def _trim_non_source_trailing_clause(cit: dict[str, Any], seg_raw: str, full_source_he: str) -> bool:
+    """Trim trailing non-canonical clauses like `, שעדיין` / `, עד שבא` or outer quotes."""
+    if not full_source_he or cit.get("citation_mode") not in ("direct_quote", "paraphrase"):
+        return False
+    anc = cit.get("source_anchor") or {}
+    cs = int(anc.get("char_start") or 0)
+    ex = str(anc.get("exact_text") or "")
+    if not ex or len(ex) < 8:
+        return False
+    src_stems = _stem_set_for_text(full_source_he)
+    m_tail = re.search(r"(?:,\s*(?:שעדיין|עד שבא|אלא ש?|ומ\"מ)[^,.;:]{0,25}|,\s*)$", ex)
+    if not m_tail:
+        return False
+    tail_stems = {
+        czm.skeleton_vav_yod(_strip_single_proclitic(w))
+        for w in czm.norm_cons(m_tail.group(0)).split()
+        if len(w) >= 3 and w not in czm.STOPWORDS_HE
+    }
+    if tail_stems and (tail_stems & src_stems):
+        return False
+    new_ce = cs + m_tail.start()
+    while new_ce > cs and seg_raw[new_ce - 1] in " \t\n,.;:":
+        new_ce -= 1
+    if new_ce - cs >= 6 and seg_raw[cs:new_ce] != ex:
+        anc["char_end"] = new_ce
+        anc["exact_text"] = seg_raw[cs:new_ce]
+        cit.pop("quote_spans", None)
+        return True
+    return False
+
+
+def enforce_laminar_citation_spans(
+    doc: dict[str, Any],
+    sqlite_cur: sqlite3.Cursor,
+) -> bool:
+    """Enforce quote-worthiness, first-occurrence concept dedup, boundary precision, and Laminar nesting."""
+    cits = list(doc.get("citations") or [])
+    if not cits:
+        return False
+
+    segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", []) if s.get("seg_index") is not None}
+    reg = get_works_registry()
+    store = AdaptiveLearningStore.load(DEFAULT_LEARNING_PATH)
+    changed = _normalize_otzaria_display(cits)
+
+    # 1. Trailing extension & stray clause trim using full target text
+    full_cache: dict[str, str] = {}
+    for cit in cits:
+        cid = str(cit.get("citation_id") or "")
+        ft = _fetch_full_source_text(cit, sqlite_cur)
+        full_cache[cid] = ft
+        seg_raw = str((segs_by_idx.get(int(cit.get("seg_index") or 0)) or {}).get("source_raw") or "")
+        if seg_raw and ft:
+            if _extend_trailing_matched_word(cit, seg_raw, ft):
+                changed = True
+            if _trim_non_source_trailing_clause(cit, seg_raw, ft):
+                changed = True
+
+    # 2. Concept-vs-glue worthiness gate + first-occurrence concept dedup per paragraph
+    by_seg: dict[int, list[dict[str, Any]]] = {}
+    for c in cits:
+        by_seg.setdefault(int(c.get("seg_index") or 0), []).append(c)
+
+    kept_cits: list[dict[str, Any]] = []
+    for si in sorted(by_seg.keys()):
+        seg_raw = str((segs_by_idx.get(si) or {}).get("source_raw") or "")
+        seg_list = sorted(
+            by_seg[si],
+            key=lambda c: (
+                int((c.get("source_anchor") or {}).get("char_start") or 0),
+                -(int((c.get("source_anchor") or {}).get("char_end") or 0)),
+            ),
+        )
+        seen_concept_keys: set[str] = set()
+        seg_kept: list[dict[str, Any]] = []
+        for cit in seg_list:
+            dec = evaluate_citation_worthiness(
+                cit,
+                seg_raw,
+                seg_citations=seg_list,
+                sqlite_cur=sqlite_cur,
+                store=store,
+                reg=reg,
+            )
+            if not dec.keep:
+                changed = True
+                continue
+            if dec.recommended_mode == "implicit_allusion" and cit.get("citation_mode") != "implicit_allusion":
+                cit["citation_mode"] = "implicit_allusion"
+                changed = True
+            if cit.get("citation_mode") == "implicit_allusion":
+                # Substantive concepts link ONLY on first occurrence per paragraph and carry no extra_anchors
+                if cit.pop("extra_anchors", None) is not None:
+                    changed = True
+                sref_k = str(cit.get("sefaria_ref") or "").strip()
+                norm_concept = czm.norm_cons(str((cit.get("source_anchor") or {}).get("exact_text") or ""))
+                ckey = f"{sref_k}|{norm_concept}"
+                if (sref_k and sref_k in seen_concept_keys) or ckey in seen_concept_keys:
+                    changed = True
+                    continue
+                if sref_k:
+                    seen_concept_keys.add(sref_k)
+                seen_concept_keys.add(ckey)
+            seg_kept.append(cit)
+
+        # 3. Coalesce adjacent spans sharing same canonical fit & enforce strict Laminar nesting (no crossing overlaps)
+        seg_kept.sort(
+            key=lambda c: (
+                int((c.get("source_anchor") or {}).get("char_start") or 0),
+                -(int((c.get("source_anchor") or {}).get("char_end") or 0)),
+                classify_witness_chronology(c.get("sefaria_ref") or "", c.get("category") or "")[0],
+            )
+        )
+        for idx, b_cit in enumerate(seg_kept):
+            ba = b_cit["source_anchor"]
+            b_cs, b_ce = int(ba["char_start"]), int(ba["char_end"])
+            b_full = full_cache.get(str(b_cit.get("citation_id") or ""), "")
+            for a_cit in seg_kept[:idx]:
+                aa = a_cit["source_anchor"]
+                a_cs, a_ce = int(aa["char_start"]), int(aa["char_end"])
+                a_full = full_cache.get(str(a_cit.get("citation_id") or ""), "")
+                # Gap <= 3 chars: if same canonical text covers combined span, unify or strictly nest
+                if 0 <= (b_cs - a_ce) <= 3 and seg_raw:
+                    comb_txt = seg_raw[a_cs:b_ce]
+                    if a_cit.get("sefaria_ref") == b_cit.get("sefaria_ref"):
+                        aa["char_end"] = b_ce
+                        aa["exact_text"] = comb_txt
+                        a_ce = b_ce
+                        b_cit["_drop_laminar"] = True
+                        changed = True
+                        continue
+                    if b_full and czm.asymmetric_word_overlap(comb_txt, b_full) >= 0.72:
+                        # Coerce b to strictly cover a..b_ce so a is nested inside b (or identical if same-length phrase)
+                        ba["char_start"] = a_cs
+                        ba["exact_text"] = comb_txt
+                        b_cs = a_cs
+                        b_cit.pop("quote_spans", None)
+                        changed = True
+                        continue
+                # Partial crossing overlap: a_cs < b_cs < a_ce < b_ce
+                if a_cs < b_cs < a_ce < b_ce:
+                    comb_txt = seg_raw[a_cs:b_ce] if seg_raw else ""
+                    if a_full and comb_txt and czm.asymmetric_word_overlap(comb_txt, a_full) >= 0.72:
+                        aa["char_end"] = b_ce
+                        aa["exact_text"] = comb_txt
+                        a_ce = b_ce
+                        a_cit.pop("quote_spans", None)
+                        changed = True
+                    elif b_full and comb_txt and czm.asymmetric_word_overlap(comb_txt, b_full) >= 0.72:
+                        ba["char_start"] = a_cs
+                        ba["exact_text"] = comb_txt
+                        b_cs = a_cs
+                        b_cit.pop("quote_spans", None)
+                        changed = True
+                    else:
+                        # Disjoint split: trim outer trailing tail back before b_cs
+                        new_ce = b_cs
+                        while new_ce > a_cs and seg_raw and seg_raw[new_ce - 1] in " \t\n,.;:":
+                            new_ce -= 1
+                        if new_ce - a_cs >= 6 and seg_raw:
+                            aa["char_end"] = new_ce
+                            aa["exact_text"] = seg_raw[a_cs:new_ce]
+                            a_ce = new_ce
+                            a_cit.pop("quote_spans", None)
+                            changed = True
+                        else:
+                            new_bcs = a_ce
+                            while new_bcs < b_ce and seg_raw and seg_raw[new_bcs] in " \t\n,.;:":
+                                new_bcs += 1
+                            if b_ce - new_bcs >= 6 and seg_raw:
+                                ba["char_start"] = new_bcs
+                                ba["exact_text"] = seg_raw[new_bcs:b_ce]
+                                b_cs = new_bcs
+                                b_cit.pop("quote_spans", None)
+                                changed = True
+
+        kept_cits.extend(c for c in seg_kept if not c.pop("_drop_laminar", False))
+
+    if len(kept_cits) != len(cits):
+        changed = True
+    doc["citations"] = kept_cits
+    return changed
+
+
+def resolve_anaphoric_sham_citations(
+    doc: dict[str, Any],
+    sqlite_cur: sqlite3.Cursor,
+    audits_by_id: dict[str, dict[str, Any]],
+    lic_resolver: Any,
+) -> bool:
+    """Resolve `ברש\"י שם`, `הרמב\"ן שם`, `והרשב\"א בתשובה ח\"ד` using a maamar-wide work stack."""
+    segs = sorted(doc.get("segments") or [], key=lambda s: int(s.get("seg_index") or 0))
+    if not segs:
+        return False
+
+    reg = get_works_registry()
+    store = AdaptiveLearningStore.load(DEFAULT_LEARNING_PATH)
+    cits = list(doc.get("citations") or [])
+    by_seg: dict[int, list[dict[str, Any]]] = {}
+    for c in cits:
+        by_seg.setdefault(int(c.get("seg_index") or 0), []).append(c)
+
+    # Seed stack from mavo.opening_anchor and earlier resolved citations
+    work_stack: dict[str, str] = {}
+    oa = (doc.get("mavo") or {}).get("opening_anchor") or {}
+    if oa.get("sefaria_ref"):
+        work_stack["tanach"] = str(oa["sefaria_ref"])
+
+    work_key_map = {
+        'רש"י': "Rashi",
+        'פירש"י': "Rashi",
+        'רמב"ן': "Ramban",
+        'רמב"ם': "Rambam",
+        "טור": "Tur",
+        'רשב"א': "Rashba",
+        "תוס'": "Tosafot",
+        "תוספות": "Tosafot",
+        'רשב"ם': "Rashbam",
+        "אבן עזרא": "Ibn Ezra",
+        'ראב"ע': "Ibn Ezra",
+        "ספורנו": "Sforno",
+        'מהר"ל': "Maharal",
+        'מדר"ת': "Tanchuma",
+        "מדרש": "Rabbah",
+        'מד"ר': "Rabbah",
+        'זוה"ק': "Zohar",
+        "זוהר": "Zohar",
+    }
+
+    changed = False
+    mid = str(doc.get("maamar_id") or "")
+    for seg in segs:
+        si = int(seg.get("seg_index") or 0)
+        raw = str(seg.get("source_raw") or "")
+        seg_cits = by_seg.get(si, [])
+
+        # Update stack from already-resolved citations in this segment
+        for c in seg_cits:
+            sref = str(c.get("sefaria_ref") or "").strip()
+            if not sref:
+                continue
+            cat = str(c.get("category") or "")
+            if cat == "tanach":
+                work_stack["tanach"] = sref
+            for wk_en in work_key_map.values():
+                if wk_en in sref:
+                    work_stack[wk_en] = sref
+
+        # Check uncovered `<work> שם` or explicit `הרשב"א בתשובה ח"ד` / `בטור` cues
+        def _is_covered(s_pos: int, e_pos: int, cur_seg_cits: list[dict[str, Any]] = seg_cits) -> bool:
+            for c in cur_seg_cits:
+                for a in [c.get("source_anchor") or {}] + list(c.get("extra_anchors") or []):
+                    if max(s_pos, int(a.get("char_start") or 0)) < min(e_pos, int(a.get("char_end") or 0)):
+                        return True
+            return False
+
+        cand_spans: list[tuple[int, int, str, str]] = []
+        for m in _SHAM_WORK_RE.finditer(raw):
+            if _is_covered(m.start(), m.end()):
+                continue
+            w_he = m.group("work").replace("״", '"').replace("׳", "'")
+            wk_en = work_key_map.get(w_he, "")
+            prev_ref = work_stack.get(wk_en, "")
+            # Also try `Rashi on <last Tanach parsha/chapter>` if Rashi hasn't appeared independently yet
+            if (
+                not prev_ref
+                and wk_en in ("Rashi", "Ramban", "Sforno", "Ibn Ezra", "Rashbam")
+                and "tanach" in work_stack
+            ):
+                t_ref = work_stack["tanach"]
+                t_chap = re.sub(r":\d+(?:[-–]\d+)?$", "", t_ref)
+                prev_ref = f"{wk_en} on Torah, {t_chap}" if wk_en == "Sforno" else f"{wk_en} on {t_chap}"
+            if prev_ref:
+                cand_spans.append((m.start(), m.end(), wk_en, prev_ref))
+
+        for m in _EXPLICIT_WORK_LOCUS_RE.finditer(raw):
+            if _is_covered(m.start(), m.end()):
+                continue
+            frag = m.group(0)
+            if 'רשב"א' in frag:
+                cand_spans.append((m.start(), m.end(), "Teshuvot haRashba part IV", "Teshuvot haRashba part IV"))
+            elif "טור" in frag:
+                cand_spans.append((m.start(), m.end(), "Tur", "Tur"))
+
+        for raw_sp_cs, sp_ce, wk_pref, locus_hint in cand_spans:
+            sp_cs = raw_sp_cs
+            while sp_cs < sp_ce and raw[sp_cs] in " \t,([":
+                sp_cs += 1
+            # Inspect following clause up to sentence end or next citation introducer for FTS matching inside `wk_pref`
+            follow = raw[sp_ce : min(len(raw), sp_ce + 140)]
+            m_stop = re.search(r'[.;?!]|(?:\s+(?:וכ?מש["״\']?כ|ו?ד?איתא|ו?ב?גמ\'|ו?ב?מדרש|ו?ה?אר["״\']?י))', follow)
+            clause = follow[: m_stop.start()] if m_stop else follow
+            full_ce = min(len(raw), sp_ce + len(clause))
+            if full_ce - sp_cs < 14:
+                full_ce = min(len(raw), sp_ce + 55)
+            anchor_txt = raw[sp_cs:full_ce].strip(" ,.;:")
+            while full_ce > sp_cs and raw[full_ce - 1] in " \t,.;:":
+                full_ce -= 1
+            anchor_txt = raw[sp_cs:full_ce]
+            q_words = [
+                w
+                for w in czm.norm_cons(czm.expand_aramaic_abbrs(clause)).split()
+                if len(w) >= 3 and w not in czm.STOPWORDS_HE
+            ]
+            if len(q_words) < 2:
+                continue
+            terms_q = " ".join(f'"{w}"' for w in q_words[:4])
+            # Filter by chapter prefix first, then broader work prefix
+            chap_pref = re.sub(r":[^:]+$", "", locus_hint)
+            best_hit: tuple[float, str, str, str, str, str] | None = None
+            for pref_like in (f"{chap_pref}%", f"%{wk_pref}%"):
+                try:
+                    rows = sqlite_cur.execute(
+                        """
+                        SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text,
+                               COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref))
+                        FROM segments_fts f
+                        JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                        WHERE f.he_consonants MATCH ? AND s.sefaria_ref LIKE ?
+                        LIMIT 16
+                        """,
+                        (f"NEAR({terms_q}, 10)", pref_like),
+                    ).fetchall()
+                except sqlite3.Error:
+                    rows = []
+                for rs, rurl, rcat, rhe, rhref in rows:
+                    if not rhe or hrr.is_non_classical_ref(rs):
+                        continue
+                    ov = czm.asymmetric_word_overlap(clause or anchor_txt, rhe)
+                    if ov < 0.45:
+                        continue
+                    disambig = reg.disambiguate_ambiguous_work(
+                        rs, raw[max(0, sp_cs - 40) : full_ce], store=store, sqlite_cur=sqlite_cur
+                    )
+                    if not disambig["compatible"]:
+                        continue
+                    if best_hit is None or ov > best_hit[0]:
+                        best_hit = (ov, rs, str(rurl or ""), str(rcat or ""), str(rhe), str(rhref or ""))
+                if best_hit is not None:
+                    break
+
+            if best_hit is None:
+                continue
+            ov, new_ref, new_url, new_cat_raw, new_he, new_href = best_hit
+            canon_cat = hrr.citation_category_for_ref(new_ref, new_cat_raw)
+            try:
+                disp_he = hrr.resolve_hebrew_ref(new_ref, new_href or new_ref)
+            except (ValueError, sqlite3.Error):
+                disp_he = new_href or new_ref
+            if not new_url:
+                new_url = f"https://www.sefaria.org/{new_ref.replace(' ', '_').replace(':', '.')}"
+            new_cid = f"cit-sham-{mid}-s{si:02d}-{sp_cs}"
+            if any(c.get("citation_id") == new_cid or c.get("sefaria_ref") == new_ref for c in seg_cits):
+                continue
+            new_cit: dict[str, Any] = {
+                "citation_id": new_cid,
+                "seg_index": si,
+                "source_anchor": {"char_start": sp_cs, "char_end": full_ce, "exact_text": anchor_txt},
+                "sefaria_ref": new_ref,
+                "sefaria_url": new_url,
+                "display_ref_he": disp_he,
+                "category": canon_cat,
+                "citation_mode": "direct_quote" if ov >= 0.72 else "paraphrase",
+                "usage_role": "proof_text",
+                "source_text_available": True,
+                "source_provider": "sefaria",
+                "canonical_excerpt_he": _center_excerpt_for_anchor(new_he, anchor_txt, max_len=560),
+                "verification": {
+                    "status": "verified_exact" if ov >= 0.78 else "verified_paraphrase",
+                    "method": "deterministic_anaphora_stack",
+                    "accuracy_scores": {
+                        "scorer_version": "anaphora-stack-1",
+                        "composite_score": round(min(1.0, ov), 3),
+                        "weakest_dimension": "lexical_fidelity",
+                        "triage_tier": "high" if ov >= 0.75 else "review",
+                        "action_flags": [],
+                    },
+                },
+            }
+            if lic_resolver is not None:
+                lic_meta = lic_resolver.resolve("sefaria", sefaria_ref=new_ref, sefaria_url=new_url)
+                for lk in ("source_license", "source_license_url", "source_version_title", "source_version_url"):
+                    if lic_meta.get(lk):
+                        new_cit[lk] = lic_meta[lk]
+            cits.append(new_cit)
+            seg_cits.append(new_cit)
+            work_stack[wk_pref] = new_ref
+            changed = True
+
+    if changed:
+        doc["citations"] = cits
+    return changed
+
+
+def unify_intra_maamar_unresolved(doc: dict[str, Any], lic_resolver: Any) -> bool:
+    """Propagate resolved primary citations across segments of the same maamar when siblings are `External:`/unavailable."""
+    cits = doc.get("citations") or []
+    if len(cits) < 2:
+        return False
+    reg = get_works_registry()
+    resolved_by_norm_key: dict[str, dict[str, Any]] = {}
+    for c in cits:
+        sref = str(c.get("sefaria_ref") or "").strip()
+        if c.get("source_text_available") is False or reg.is_external_ref(sref):
+            continue
+        disp = str(c.get("display_ref_he") or "").split(",")[0].strip()
+        ex_key = " ".join(czm.norm_cons(str((c.get("source_anchor") or {}).get("exact_text") or "")).split()[:4])
+        if disp:
+            resolved_by_norm_key.setdefault(f"work:{disp}", c)
+        if len(ex_key) >= 6:
+            resolved_by_norm_key.setdefault(f"text:{ex_key}", c)
+
+    changed = False
+    for c in cits:
+        sref = str(c.get("sefaria_ref") or "").strip()
+        if c.get("source_text_available", True) and not reg.is_external_ref(sref):
+            continue
+        disp = str(c.get("display_ref_he") or "").split(",")[0].strip()
+        ex_key = " ".join(czm.norm_cons(str((c.get("source_anchor") or {}).get("exact_text") or "")).split()[:4])
+        donor = resolved_by_norm_key.get(f"text:{ex_key}") or resolved_by_norm_key.get(f"work:{disp}")
+        if donor is None:
+            continue
+        for k in ("sefaria_ref", "sefaria_url", "display_ref_he", "category", "canonical_excerpt_he"):
+            if donor.get(k):
+                c[k] = donor[k]
+        c["source_text_available"] = True
+        c["source_provider"] = str(donor.get("source_provider") or "sefaria")
+        c.pop("unresolved_source_id", None)
+        if isinstance(c.get("verification"), dict):
+            c["verification"]["status"] = str((donor.get("verification") or {}).get("status") or "verified_paraphrase")
+        if lic_resolver is not None:
+            lic_meta = lic_resolver.resolve(
+                "sefaria", sefaria_ref=c["sefaria_ref"], sefaria_url=c.get("sefaria_url", "")
+            )
+            for lk in ("source_license", "source_license_url", "source_version_title", "source_version_url"):
+                if lic_meta.get(lk):
+                    c[lk] = lic_meta[lk]
+        changed = True
+    return changed
+
+
+def enforce_primary_source_honesty(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -> bool:
+    """Ensure unavailable primary works (e.g. Arizal) carry `quoted_in_witnesses[]` rather than faking later books."""
+    cits = doc.get("citations") or []
+    if not cits:
+        return False
+    reg = get_works_registry()
+    store = AdaptiveLearningStore.load(DEFAULT_LEARNING_PATH)
+    segs_by_idx = {int(s["seg_index"]): str(s.get("source_raw") or "") for s in doc.get("segments", [])}
+    changed = False
+
+    for cit in cits:
+        sref = str(cit.get("sefaria_ref") or "").strip()
+        seg_raw = segs_by_idx.get(int(cit.get("seg_index") or 0), "")
+        sa = cit.get("source_anchor") or {}
+        cs, ce = int(sa.get("char_start") or 0), int(sa.get("char_end") or 0)
+        win = seg_raw[max(0, cs - 60) : min(len(seg_raw), ce + 20)]
+        disambig = reg.disambiguate_ambiguous_work(sref, win, store=store, sqlite_cur=sqlite_cur)
+        if not disambig["compatible"] and "era_mismatch" in str(disambig.get("reason") or ""):
+            # Move mis-resolved digitized later work (e.g. Chabad Likkutei Torah) into quoted_in_witnesses[]
+            witness = {
+                "sefaria_ref": sref,
+                "display_he": str(cit.get("display_ref_he") or sref),
+                "relationship_note_he": "מובא בעדות מאוחרת — המקור הראשי חסר בספריא",
+                "source_text_available": bool(cit.get("source_text_available", True)),
+            }
+            existing_w = list(cit.get("quoted_in_witnesses") or [])
+            if not any(w.get("sefaria_ref") == sref for w in existing_w):
+                existing_w.append(witness)
+            cit["quoted_in_witnesses"] = existing_w
+            hint_he = str(disambig.get("preferred_display_he") or 'כתבי האר"י (ליקוטי תורה להאריז"ל)')
+            cit["sefaria_ref"] = f"External:{hint_he}"
+            cit["sefaria_url"] = ""
+            cit["display_ref_he"] = hint_he
+            cit["category"] = "zohar_kabbalah"
+            cit["source_text_available"] = False
+            cit["source_provider"] = "unavailable"
+            cit["canonical_excerpt_he"] = ""
+            if isinstance(cit.get("verification"), dict):
+                cit["verification"]["status"] = "unconfirmed_marked_circle"
+            changed = True
+    return changed
+
+
 def process_shard_chains_and_diyuk(
     doc: dict[str, Any],
     sqlite_cur: sqlite3.Cursor,
@@ -1924,7 +2546,10 @@ def process_shard_chains_and_diyuk(
     ch0 = normalize_spaced_sefaria_refs(doc, sqlite_cur, audits_by_id)
     ch0a = resolve_coarse_tanach_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0b = repair_wrong_witness_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
+    ch0_hon = enforce_primary_source_honesty(doc, sqlite_cur)
     ch0c = backfill_known_distinctive_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
+    ch0_sham = resolve_anaphoric_sham_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
+    ch0_intra = unify_intra_maamar_unresolved(doc, lic_resolver)
     ch0d = canonicalize_zohar_and_repeated_quotes(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0d_amud = normalize_bavli_amud_citations(doc, audits_by_id)
     ch0e = trim_kushya_anchors_and_recenter(doc, sqlite_cur, idf_cache=_SHARED_IDF_CACHE)
@@ -1932,13 +2557,34 @@ def process_shard_chains_and_diyuk(
     ch2 = trim_tail_swallow_anchors(doc, sqlite_cur)
     ch3 = harvest_inner_tanach_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch4 = deduplicate_same_segment_citations(doc) if ch3 else False
+    ch_lam = enforce_laminar_citation_spans(doc, sqlite_cur)
     ch5 = populate_extra_anchor_excerpts(doc, sqlite_cur)
     ch6 = resync_opening_catalyst(doc)
     ch7 = link_citation_chains(doc)
     ch8 = run_semantic_diyuk_check(doc)
     ch8b = sanitize_paraphrase_girsa_status(doc)
     ch9 = close_shard_citation_spans(doc) if close_spans else False
-    if any((ch0_amud, ch0, ch0a, ch0b, ch0c, ch0d, ch0d_amud, ch0e, ch1, ch2, ch3, ch4, ch9)):
+    if any(
+        (
+            ch0_amud,
+            ch0,
+            ch0a,
+            ch0b,
+            ch0_hon,
+            ch0c,
+            ch0_sham,
+            ch0_intra,
+            ch0d,
+            ch0d_amud,
+            ch0e,
+            ch1,
+            ch2,
+            ch3,
+            ch4,
+            ch_lam,
+            ch9,
+        )
+    ):
         doc["citations"] = sorted(
             doc.get("citations") or [],
             key=lambda c: (
@@ -1949,5 +2595,28 @@ def process_shard_chains_and_diyuk(
             ),
         )
     return any(
-        (ch0_amud, ch0, ch0a, ch0b, ch0c, ch0d, ch0d_amud, ch0e, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch8b, ch9)
+        (
+            ch0_amud,
+            ch0,
+            ch0a,
+            ch0b,
+            ch0_hon,
+            ch0c,
+            ch0_sham,
+            ch0_intra,
+            ch0d,
+            ch0d_amud,
+            ch0e,
+            ch1,
+            ch2,
+            ch3,
+            ch4,
+            ch_lam,
+            ch5,
+            ch6,
+            ch7,
+            ch8,
+            ch8b,
+            ch9,
+        )
     )

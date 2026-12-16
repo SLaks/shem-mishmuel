@@ -40,6 +40,7 @@ if __package__ in (None, ""):
     from smlib import citation_matcher as cm
     from smlib import hebrew_norm as hn
     from smlib import hebrew_ref_data as hrd
+    from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
     from smlib.citation_matcher import is_coarse_tanach_ref
     from smlib.hebrew_text import strip_diacritics
     from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite
@@ -51,6 +52,7 @@ else:
     from . import citation_matcher as cm
     from . import hebrew_norm as hn
     from . import hebrew_ref_data as hrd
+    from .adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
     from .citation_matcher import is_coarse_tanach_ref
     from .hebrew_text import strip_diacritics
     from .io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite
@@ -1457,6 +1459,30 @@ def score_citation(
         if f not in all_flags:
             all_flags.append(f)
 
+    # Detect crossing partial-overlap spans within the same segment (`a_cs < b_cs < a_ce < b_ce`)
+    if ce > cs and seg_cits:
+        cur_cid = str(cit.get("citation_id") or "")
+        for other in seg_cits:
+            if str(other.get("citation_id") or "") == cur_cid:
+                continue
+            oa = other.get("source_anchor") or {}
+            ocs, oce = int(oa.get("char_start") or 0), int(oa.get("char_end") or 0)
+            if (cs < ocs < ce < oce) or (ocs < cs < oce < ce):
+                if "PARTIAL_OVERLAP_SPAN" not in all_flags:
+                    all_flags.append("PARTIAL_OVERLAP_SPAN")
+                break
+
+    # Detect homonymous/ambiguous work mismatch against surrounding context
+    if sref and window_text:
+        disambig = get_works_registry().disambiguate_ambiguous_work(
+            sref,
+            window_text,
+            store=AdaptiveLearningStore.load(DEFAULT_LEARNING_PATH),
+            sqlite_cur=sqlite_conn.cursor(),
+        )
+        if not disambig["compatible"] and "AMBIGUOUS_TITLE_MISMATCH" not in all_flags:
+            all_flags.append("AMBIGUOUS_TITLE_MISMATCH")
+
     hard_flags = {
         "MID_WORD_SLICE",
         "EXPLICIT_WORK_MISMATCH",
@@ -1471,6 +1497,8 @@ def score_citation(
         "OFF_TOPIC_SOURCE",
         "LEXICAL_COLLAPSE",
         "CLAUSE_CROSSING_SPAN",
+        "PARTIAL_OVERLAP_SPAN",
+        "AMBIGUOUS_TITLE_MISMATCH",
     }
     if (
         min_dim < thresholds.escalate_min_dim
@@ -1570,6 +1598,8 @@ SEVERE_ACTION_FLAGS: frozenset[str] = frozenset(
         "POST_1926_ANACHRONISM",
         "TRUNCATED_QUOTE_EDGE",
         "DANGLING_PREFIX_TAIL",
+        "PARTIAL_OVERLAP_SPAN",
+        "AMBIGUOUS_TITLE_MISMATCH",
     }
 )
 

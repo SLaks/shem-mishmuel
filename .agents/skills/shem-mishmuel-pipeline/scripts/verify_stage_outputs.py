@@ -1888,6 +1888,15 @@ def scan_post_merge(
             cits_by_seg: dict[int, list[dict[str, Any]]] = {}
             for rc_item in rdoc.get("citations") or []:
                 cits_by_seg.setdefault(int(rc_item.get("seg_index") or 0), []).append(rc_item)
+                disp_he = str(rc_item.get("display_ref_he") or "")
+                if re.search(r"#\d+$|\(קטע\s+[^)]+\)", disp_he):
+                    run_strict_errors.append(
+                        {
+                            "issue_type": "raw_otzaria_chunk_ref",
+                            "target_id": f"{rmid}:{rc_item.get('citation_id')}",
+                            "detail": f"Raw Otzaria chunk ref leaked into display_ref_he={disp_he!r}",
+                        }
+                    )
                 run_strict_errors.extend(
                     {
                         "issue_type": "status_lattice_violation",
@@ -1896,6 +1905,33 @@ def scan_post_merge(
                     }
                     for l_msg in check_status_lattice(rc_item, audits_by_id)
                 )
+            for rsi_c, sc_list in cits_by_seg.items():
+                seen_concepts_pm: set[str] = set()
+                for ci_i, ca in enumerate(sc_list):
+                    saa = ca.get("source_anchor") or {}
+                    acs, ace = int(saa.get("char_start") or 0), int(saa.get("char_end") or 0)
+                    if ca.get("citation_mode") == "implicit_allusion":
+                        ckey_pm = f"{ca.get('sefaria_ref') or ''}|{saa.get('exact_text') or ''}"
+                        if ca.get("extra_anchors") or ckey_pm in seen_concepts_pm:
+                            run_strict_errors.append(
+                                {
+                                    "issue_type": "duplicate_concept_citation",
+                                    "target_id": f"{rmid}:{ca.get('citation_id')}",
+                                    "detail": f"Concept citation duplicated or carries extra_anchors in seg {rsi_c}",
+                                }
+                            )
+                        seen_concepts_pm.add(ckey_pm)
+                    for cb in sc_list[ci_i + 1 :]:
+                        sab = cb.get("source_anchor") or {}
+                        bcs, bce = int(sab.get("char_start") or 0), int(sab.get("char_end") or 0)
+                        if (acs < bcs < ace < bce) or (bcs < acs < bce < ace):
+                            run_strict_errors.append(
+                                {
+                                    "issue_type": "partial_crossing_overlap",
+                                    "target_id": f"{rmid}:seg{rsi_c}",
+                                    "detail": f"Crossing overlap [{acs}:{ace}] vs [{bcs}:{bce}]",
+                                }
+                            )
             srefs_by_seg: dict[int, list[dict[str, Any]]] = {}
             for rsr in rdoc.get("self_refs") or []:
                 srefs_by_seg.setdefault(int(rsr.get("seg_index") or 0), []).append(rsr)

@@ -399,6 +399,22 @@
           "description": "Additional verified classical witnesses sharing this collective attribution or kushya.",
           "items": { "$ref": "#/$defs/CollectiveWitnessSummary" }
         },
+        "quoted_in_witnesses": {
+          "type": "array",
+          "maxItems": 6,
+          "description": "Digitized secondary witnesses preserving an unavailable primary classical text (displayed as 'מובא ב...').",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sefaria_ref", "display_he", "relationship_note_he", "source_text_available"],
+            "properties": {
+              "sefaria_ref": { "type": "string", "minLength": 1 },
+              "display_he": { "type": "string", "minLength": 1 },
+              "relationship_note_he": { "type": "string", "minLength": 1 },
+              "source_text_available": { "type": "boolean" }
+            }
+          }
+        },
         "extra_anchors": {
           "type": "array",
           "description": "Additional anchor spans within the same segment sharing this exact citation target.",

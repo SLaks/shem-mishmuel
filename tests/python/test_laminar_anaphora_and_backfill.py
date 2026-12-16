@@ -1,0 +1,362 @@
+#!/usr/bin/env python3
+"""Tests for Laminar spans, Tier-stratified FTS, inverse genealogy, anaphora stack, primary honesty, and backfill."""
+
+from __future__ import annotations
+
+from pathlib import Path
+import sys
+import tempfile
+from typing import Any
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import backfill_discovered_citations as bdc
+import citation_chain_builder as ccb
+import source_license_resolver as slr
+from smlib import citation_graph as cg
+from smlib.citation_scorer import CitationCorpusContext, score_citation
+from smlib.editorial_sync import sync_segment_editorial
+from smlib.io import open_sqlite
+
+
+def _build_mock_sefaria_db(db_path: Path) -> None:
+    with open_sqlite(db_path) as conn:
+        conn.execute(
+            """
+            CREATE TABLE segments (
+                sefaria_ref TEXT PRIMARY KEY,
+                sefaria_url TEXT NOT NULL DEFAULT '',
+                he_ref TEXT NOT NULL DEFAULT '',
+                book_he TEXT NOT NULL DEFAULT '',
+                author_he TEXT NOT NULL DEFAULT '',
+                category TEXT NOT NULL DEFAULT 'tanach',
+                he_text TEXT NOT NULL DEFAULT '',
+                he_consonants TEXT NOT NULL DEFAULT '',
+                word_count INTEGER NOT NULL DEFAULT 10,
+                chronology_tier INTEGER NOT NULL DEFAULT 1,
+                era_year INTEGER
+            )
+            """
+        )
+        conn.execute("CREATE TABLE seg_he_refs (sefaria_ref TEXT PRIMARY KEY, he_ref TEXT NOT NULL)")
+        conn.execute(
+            "CREATE VIRTUAL TABLE segments_fts USING fts5(sefaria_ref UNINDEXED, he_consonants, shingles_4gram)"
+        )
+        conn.execute("CREATE TABLE cocitations (anchor_ref TEXT, target_ref TEXT, category TEXT)")
+        conn.execute("CREATE TABLE corpus_meta (key TEXT PRIMARY KEY, value TEXT)")
+        conn.execute("INSERT INTO corpus_meta VALUES ('corpus_epoch', '1')")
+
+        rows = [
+            (
+                "Genesis 49:10",
+                "https://www.sefaria.org/Genesis.49.10",
+                "בראשית מ״ט:י׳",
+                "בראשית",
+                "",
+                "tanach",
+                "לא יסור שבט מיהודה ומחקק מבין רגליו עד כי יבא שילה ולו יקהת עמים",
+                "לא יסור שבט מיהודה ומחקק מבין רגליו עד כי יבא שילה ולו יקהת עמים",
+                1,
+            ),
+            (
+                "Pele Yoetz 225:1",
+                "https://www.sefaria.org/Pele_Yoetz.225.1",
+                "פלא יועץ רכ״ה:א׳",
+                "פלא יועץ",
+                "אליעזר פאפו",
+                "acharonim_chassidus",
+                "כאשר הבטיחנו על ידי יעקב אבינו (בראשית מח י) לא יסור שבט מיהודה ומחוקק מבין רגליו עד כי יבא שילה",
+                "כאשר הבטיחנו על ידי יעקב אבינו בראשית מח י לא יסור שבט מיהודה ומחוקק מבין רגליו עד כי יבא שילה",
+                6,
+            ),
+            (
+                "Rashi on Genesis 49:28:3",
+                "https://www.sefaria.org/Rashi_on_Genesis.49.28.3",
+                'רש"י על בראשית מ״ט:כ״ח:ג׳',
+                'רש"י על בראשית',
+                'רש"י',
+                "rishonim",
+                "לפי שנתן ליהודה גבורת ארי ולבנימין חטיפתו של זאב ולנפתלי קלותו של אילה",
+                "לפי שנתן ליהודה גבורת ארי ולבנימין חטיפתו של זאב ולנפתלי קלותו של אילה",
+                3,
+            ),
+            (
+                "Teshuvot haRashba part IV 187:1",
+                "https://www.sefaria.org/Teshuvot_haRashba_part_IV.187.1",
+                'שו"ת הרשב"א חלק ד קפ״ז:א׳',
+                'שו"ת הרשב"א חלק ד',
+                'רשב"א',
+                "rishonim",
+                "עד כי יבא שילה פירוש שהוא כמו לעד שלא תסור המלוכה לעד",
+                "עד כי יבא שילה פירוש שהוא כמו לעד שלא תסור המלוכה לעד",
+                3,
+            ),
+            (
+                "Likkutei Torah, Korach 1:37",
+                "https://www.sefaria.org/Likkutei_Torah,_Korach.1.37",
+                "לקוטי תורה, קרח א׳:ל״ז",
+                "לקוטי תורה",
+                "שניאור זלמן מליאדי",
+                "acharonim_chassidus",
+                "כי אז יתעלה בחינת הגבורות יותר במעלה מהחסדים",
+                "כי אז יתעלה בחינת הגבורות יותר במעלה מהחסדים",
+                6,
+            ),
+            (
+                "Yoma 72b:5",
+                "https://www.sefaria.org/Yoma.72b.5",
+                "יומא ע״ב ע״ב:ה׳",
+                "יומא",
+                'חז"ל',
+                "bavli",
+                "אלא שזכה דוד ונטלו לעתיד",
+                "אלא שזכה דוד ונטלו לעתיד",
+                2,
+            ),
+        ]
+        for sref, url, href, bhe, ahe, cat, he, cons, tier in rows:
+            conn.execute(
+                """
+                INSERT INTO segments
+                (sefaria_ref, sefaria_url, he_ref, book_he, author_he, category, he_text, he_consonants, word_count, chronology_tier)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (sref, url, href, bhe, ahe, cat, he, cons, len(cons.split()), tier),
+            )
+            conn.execute("INSERT INTO seg_he_refs (sefaria_ref, he_ref) VALUES (?, ?)", (sref, href))
+            conn.execute(
+                "INSERT INTO segments_fts (sefaria_ref, he_consonants, shingles_4gram) VALUES (?, ?, '')",
+                (sref, cons),
+            )
+        conn.commit()
+
+
+class TestLaminarAnaphoraAndBackfill(unittest.TestCase):
+    def test_wrong_witness_upgrade_and_laminar_nesting_and_concept_dedup(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tdir = Path(td)
+            db_p = tdir / "sefaria.sqlite"
+            gp = tdir / "citation_graph.sqlite"
+            _build_mock_sefaria_db(db_p)
+
+            seg_raw = (
+                "ולפי שנתן ליהודה גבורת ארי ולבנימין חטיפתו של זאב ולנפתלי קלותו של אילה "
+                "וכתיב מיהודה ומחוקק מבין רגליו עד כי יבא שילה, "
+                "כי אלא שזכה דוד ונטלו ואחר כך זכה דוד ונטלו שוב."
+            )
+            idx_rashi = seg_raw.index("לפי שנתן")
+            end_kalo = seg_raw.index("אילה") - 1  # Stops 1 word short ("קלותו של")
+            idx_gen = seg_raw.index("מיהודה")
+            end_gen = seg_raw.index("עד כי") + len("עד כי")
+            idx_c1 = seg_raw.index("זכה דוד ונטלו")
+            idx_c2 = seg_raw.index("זכה דוד ונטלו שוב")
+            # Partial crossing overlap: cit-ov-a [idx_rashi+3 : idx_rashi+25], cit-ov-b [idx_rashi+15 : idx_rashi+42]
+            doc: dict[str, Any] = {
+                "maamar_id": "test-vayigash-01",
+                "section": "vayigash",
+                "segments": [{"seg_index": 1, "source_raw": seg_raw, "rashei_tevos": []}],
+                "citations": [
+                    {
+                        "citation_id": "cit-rashi",
+                        "seg_index": 1,
+                        "source_anchor": {
+                            "char_start": idx_rashi,
+                            "char_end": end_kalo,
+                            "exact_text": seg_raw[idx_rashi:end_kalo],
+                        },
+                        "category": "rishonim",
+                        "citation_mode": "direct_quote",
+                        "usage_role": "proof_text",
+                        "display_ref_he": 'רש"י על בראשית מ״ט:כ״ח (קטע א׳)',
+                        "sefaria_ref": "Rashi on Genesis 49:28:3",
+                        "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis.49.28.3",
+                        "canonical_excerpt_he": "לפי שנתן ליהודה גבורת ארי ולבנימין חטיפתו של זאב ולנפתלי קלותו של אילה",
+                        "source_text_available": True,
+                        "source_provider": "sefaria",
+                        "verification": {"status": "verified_exact"},
+                    },
+                    {
+                        "citation_id": "cit-pele",
+                        "seg_index": 1,
+                        "source_anchor": {
+                            "char_start": idx_gen,
+                            "char_end": end_gen,
+                            "exact_text": seg_raw[idx_gen:end_gen],
+                        },
+                        "category": "acharonim_chassidus",
+                        "citation_mode": "direct_quote",
+                        "usage_role": "proof_text",
+                        "display_ref_he": "פלא יועץ רכ״ה:א׳",
+                        "sefaria_ref": "Pele Yoetz 225:1",
+                        "sefaria_url": "https://www.sefaria.org/Pele_Yoetz.225.1",
+                        "canonical_excerpt_he": "לא יסור שבט מיהודה ומחוקק מבין רגליו עד כי",
+                        "source_text_available": True,
+                        "source_provider": "sefaria",
+                        "verification": {"status": "verified_exact"},
+                    },
+                    {
+                        "citation_id": "cit-conc-1",
+                        "seg_index": 1,
+                        "source_anchor": {
+                            "char_start": idx_c1,
+                            "char_end": idx_c1 + len("זכה דוד ונטלו"),
+                            "exact_text": "זכה דוד ונטלו",
+                        },
+                        "category": "bavli",
+                        "citation_mode": "implicit_allusion",
+                        "usage_role": "supporting_illustration",
+                        "display_ref_he": "יומא ע״ב ע״ב:ה׳",
+                        "sefaria_ref": "Yoma 72b:5",
+                        "sefaria_url": "https://www.sefaria.org/Yoma.72b.5",
+                        "canonical_excerpt_he": "אלא שזכה דוד ונטלו",
+                        "source_text_available": True,
+                        "source_provider": "sefaria",
+                        "verification": {"status": "verified_exact"},
+                    },
+                    {
+                        "citation_id": "cit-conc-2",
+                        "seg_index": 1,
+                        "source_anchor": {
+                            "char_start": idx_c2,
+                            "char_end": idx_c2 + len("זכה דוד ונטלו"),
+                            "exact_text": "זכה דוד ונטלו",
+                        },
+                        "category": "bavli",
+                        "citation_mode": "implicit_allusion",
+                        "usage_role": "supporting_illustration",
+                        "display_ref_he": "יומא ע״ב ע״ב:ה׳",
+                        "sefaria_ref": "Yoma 72b:5",
+                        "sefaria_url": "https://www.sefaria.org/Yoma.72b.5",
+                        "canonical_excerpt_he": "אלא שזכה דוד ונטלו",
+                        "source_text_available": True,
+                        "source_provider": "sefaria",
+                        "verification": {"status": "verified_exact"},
+                    },
+                ],
+            }
+
+            lic = slr.SourceLicenseResolver()
+            with open_sqlite(db_p, readonly=True) as sconn, cg.open_citation_graph(gp) as gconn:
+                res = bdc.backfill_shard_citations(
+                    doc,
+                    sqlite_cur=sconn.cursor(),
+                    graph_conn=gconn,
+                    audits_by_id={},
+                    lic_resolver=lic,
+                )
+                self.assertTrue(res["changed"])
+                self.assertGreaterEqual(res["upgraded"], 1)
+                self.assertGreaterEqual(res["archived_expounders"], 1)
+
+                cits: dict[str, dict[str, Any]] = {str(c["citation_id"]): c for c in doc["citations"]}
+                # 1. Pele Yoetz upgraded to primary Genesis 49:10
+                self.assertEqual(cits["cit-pele"]["sefaria_ref"], "Genesis 49:10")
+                # 2. Archived Pele Yoetz as expounds_primary in citation_graph.sqlite
+                edge = gconn.execute(
+                    "SELECT edge_kind FROM citation_graph_edges WHERE base_ref='Genesis 49:10' AND related_ref='Pele Yoetz 225:1'"
+                ).fetchone()
+                self.assertIsNotNone(edge)
+                self.assertEqual(edge[0], "expounds_primary")
+                # 3. Trailing matched word extended ("...קלותו של אילה") & Otzaria chunk stripped
+                self.assertTrue(cits["cit-rashi"]["source_anchor"]["exact_text"].endswith("אילה"))
+                self.assertNotIn("קטע", cits["cit-rashi"]["display_ref_he"])
+                # 4. Second duplicate concept occurrence in same paragraph dropped
+                self.assertIn("cit-conc-1", cits)
+                self.assertNotIn("cit-conc-2", cits)
+
+    def test_anaphora_stack_intra_maamar_primary_honesty_editorial_and_scorer(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tdir = Path(td)
+            db_p = tdir / "sefaria.sqlite"
+            _build_mock_sefaria_db(db_p)
+
+            seg1_raw = 'נאמר לא יסור שבט מיהודה והרשב"א בתשובה ח"ד פירש שהוא כמו לעד שלא תסור המלוכה לעד.'
+            seg2_raw = (
+                'וברש"י שם לפי שנתן ליהודה גבורת ארי ולבנימין חטיפתו של זאב '
+                'וכמש"כ האר"י ז"ל שלעתיד יהי\' הגבורות יותר במעלה מהחסדים.'
+            )
+            idx_ari = seg2_raw.index("שלעתיד")
+            doc: dict[str, Any] = {
+                "maamar_id": "test-sham",
+                "mavo": {"opening_anchor": {"sefaria_ref": "Genesis 49:10"}},
+                "segments": [
+                    {"seg_index": 1, "source_raw": seg1_raw, "rashei_tevos": []},
+                    {"seg_index": 2, "source_raw": seg2_raw, "rashei_tevos": []},
+                ],
+                "citations": [
+                    {
+                        "citation_id": "cit-ari-wrong",
+                        "seg_index": 2,
+                        "source_anchor": {
+                            "char_start": idx_ari,
+                            "char_end": len(seg2_raw) - 1,
+                            "exact_text": seg2_raw[idx_ari:-1],
+                        },
+                        "category": "acharonim_chassidus",
+                        "citation_mode": "direct_quote",
+                        "usage_role": "proof_text",
+                        "display_ref_he": "לקוטי תורה, קרח א׳:ל״ז",
+                        "sefaria_ref": "Likkutei Torah, Korach 1:37",
+                        "sefaria_url": "https://www.sefaria.org/Likkutei_Torah,_Korach.1.37",
+                        "canonical_excerpt_he": "יתעלה בחינת הגבורות יותר במעלה מהחסדים",
+                        "source_text_available": True,
+                        "source_provider": "sefaria",
+                        "verification": {"status": "verified_paraphrase"},
+                    }
+                ],
+            }
+            lic = slr.SourceLicenseResolver()
+            with open_sqlite(db_p, readonly=False) as sconn:
+                cur = sconn.cursor()
+                # Primary honesty catches Arizal vs Chabad Likkutei Torah and adds quoted_in_witnesses[]
+                ch_h = ccb.enforce_primary_source_honesty(doc, cur)
+                self.assertTrue(ch_h)
+                c_ari: dict[str, Any] = doc["citations"][0]
+                self.assertFalse(c_ari["source_text_available"])
+                self.assertEqual(c_ari["source_provider"], "unavailable")
+                self.assertEqual(c_ari["quoted_in_witnesses"][0]["sefaria_ref"], "Likkutei Torah, Korach 1:37")
+
+                # Anaphora stack resolves both `ברש"י שם` (Seg 2 -> Rashi Genesis 49) & `הרשב"א בתשובה ח"ד` (Seg 1)
+                ch_s = ccb.resolve_anaphoric_sham_citations(doc, cur, {}, lic)
+                self.assertTrue(ch_s)
+                refs = {c["sefaria_ref"] for c in doc["citations"]}
+                self.assertIn("Rashi on Genesis 49:28:3", refs)
+                self.assertIn("Teshuvot haRashba part IV 187:1", refs)
+
+                # Editorial sync never emits curly quotes on unavailable or implicit_allusion citations
+                seg2: dict[str, Any] = doc["segments"][1]
+                sync_segment_editorial(seg2, [c for c in doc["citations"] if c["seg_index"] == 2])
+                pe_texts = [pe["text"] for pe in (seg2.get("editorial") or {}).get("punct_edits", [])]
+                # Count quote pairs — Rashi gets quotes, unavailable Arizal does NOT
+                self.assertEqual(pe_texts.count("”"), 1)
+
+                # Scorer detects PARTIAL_OVERLAP_SPAN on crossing intervals
+                ctx = CitationCorpusContext.from_sqlite(db_p)
+                sc = score_citation(
+                    {
+                        "citation_id": "cit-x1",
+                        "seg_index": 1,
+                        "source_anchor": {"char_start": 0, "char_end": 20, "exact_text": seg1_raw[:20]},
+                        "sefaria_ref": "Genesis 49:10",
+                        "category": "tanach",
+                        "citation_mode": "direct_quote",
+                        "canonical_excerpt_he": "לא יסור שבט מיהודה",
+                    },
+                    seg1_raw,
+                    doc,
+                    ctx,
+                    sqlite_conn=sconn,
+                    seg_cits=[
+                        {"citation_id": "cit-x1", "source_anchor": {"char_start": 0, "char_end": 20}},
+                        {"citation_id": "cit-x2", "source_anchor": {"char_start": 10, "char_end": 35}},
+                    ],
+                )
+                self.assertIn("PARTIAL_OVERLAP_SPAN", sc["action_flags"])
+
+
+if __name__ == "__main__":
+    unittest.main()

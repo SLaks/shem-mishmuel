@@ -60,7 +60,10 @@ from smlib.hebrew_ref_data import (
     SORTED_TANACH_BOOKS,
     TANACH_BOOKS_HE as TANACH_BOOKS_HE,
 )
-from smlib.hebrew_norm import int_to_hebrew_gematria as _smlib_int_to_hebrew_gematria
+from smlib.hebrew_norm import (
+    int_to_hebrew_gematria as _smlib_int_to_hebrew_gematria,
+    parse_hebrew_gematria as _smlib_parse_hebrew_gematria,
+)
 from smlib.hebrew_text import clean_html
 from smlib.io import fast_loads, get_sqlite_corpus_epoch, open_sqlite
 from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue
@@ -72,6 +75,71 @@ ISSUE_STAGE = "hebrew_ref_resolver"
 # Override (e.g. in tests / dry runs) to redirect pipeline-issue records; None -> smlib default
 # (`local_db/logs/pipeline_issues.jsonl`).
 ISSUES_LOG_PATH: Path | None = None
+
+
+_HE_CLASSICAL_TANACH_REV: dict[str, str] = {
+    **{he_b: en_b for en_b, (he_b, _ord_b) in TANACH_BOOKS_HE.items() if not en_b.startswith(("1 ", "2 "))},
+    "ישעיה": "Isaiah",
+    "ירמיה": "Jeremiah",
+    "תהילים": "Psalms",
+    "תהלים": "Psalms",
+    'דה"א': "I Chronicles",
+    'דה"ב': "II Chronicles",
+    'שה"ש': "Song of Songs",
+}
+_HE_CLASSICAL_BAVLI_REV: dict[str, str] = {he_t: en_t for en_t, he_t in BAVLI_TRACTATES_HE.items()}
+_HE_CLASSICAL_MIDRASH_REV: dict[str, str] = {
+    "בראשית רבה": "Bereishit Rabbah",
+    'ב"ר': "Bereishit Rabbah",
+    'מד"ר בראשית': "Bereishit Rabbah",
+    "שמות רבה": "Shemot Rabbah",
+    'שמו"ר': "Shemot Rabbah",
+    "ויקרא רבה": "Vayikra Rabbah",
+    "במדבר רבה": "Bamidbar Rabbah",
+    "דברים רבה": "Devarim Rabbah",
+    "מדרש תנחומא": "Midrash Tanchuma",
+    "תנחומא": "Midrash Tanchuma",
+}
+_HE_CLASSICAL_BOOKS_SORTED: tuple[tuple[str, str, str], ...] = tuple(
+    sorted(
+        (
+            *((k, v, "tanach") for k, v in _HE_CLASSICAL_TANACH_REV.items()),
+            *((k, v, "bavli") for k, v in _HE_CLASSICAL_BAVLI_REV.items()),
+            *((k, v, "midrash") for k, v in _HE_CLASSICAL_MIDRASH_REV.items()),
+        ),
+        key=lambda row: -len(row[0]),
+    )
+)
+
+
+def parse_hebrew_classical_ref(raw_he: str) -> str:
+    """Parse a Hebrew Tanach/Bavli/Midrash locus like `בראשית מח י` or `יומא עב:` into canonical Sefaria ref."""
+    cleaned = re.sub(r"[\"'״׳(),]", " ", (raw_he or "").strip())
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    if not cleaned:
+        return ""
+    for he_b, en_b, kind in _HE_CLASSICAL_BOOKS_SORTED:
+        if not (cleaned == he_b or cleaned.startswith(he_b + " ")):
+            continue
+        rest = cleaned[len(he_b) :].strip()
+        if not rest:
+            return ""
+        if kind == "bavli":
+            m_daf = re.match(r"^([^\s:]+)(?:[:.]| ע\"([אב]))?(?:\s+([^\s:]+))?$", rest)
+            if m_daf:
+                daf_tok = m_daf.group(1)
+                has_colon_b = ":" in rest
+                amud = "b" if (has_colon_b or m_daf.group(2) == "ב") else "a"
+                daf_n = _smlib_parse_hebrew_gematria(daf_tok.rstrip(":."))
+                if daf_n and daf_n >= 2:
+                    return f"{en_b} {daf_n}{amud}"
+        parts = [p for p in rest.replace(":", " ").split() if p]
+        if len(parts) >= 2:
+            c1 = int(parts[0]) if parts[0].isdigit() else _smlib_parse_hebrew_gematria(parts[0])
+            c2 = int(parts[1]) if parts[1].isdigit() else _smlib_parse_hebrew_gematria(parts[1])
+            if c1 and c2:
+                return f"{en_b} {c1}:{c2}"
+    return ""
 
 
 def strip_external_ref_prefix(sefaria_ref: str) -> tuple[str | None, str]:

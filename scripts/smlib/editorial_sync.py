@@ -25,6 +25,7 @@ _SCRIPTS_ROOT = str(Path(__file__).resolve().parents[1])
 if _SCRIPTS_ROOT not in sys.path:
     sys.path.insert(0, _SCRIPTS_ROOT)
 
+from .chronology import TIER_LATE_ACHARONIM, classify_witness_chronology
 from .hebrew_norm import (
     STOPWORDS_HE,
     expand_search_abbreviations,
@@ -36,6 +37,7 @@ from .hebrew_norm import (
     strip_proclitic_prefix,
 )
 from .hebrew_text import DIACRITICS_RE, strip_diacritics
+from .quote_worthiness import has_local_explicit_cue
 
 __all__ = [
     "TRAILING_META_TOKENS",
@@ -540,6 +542,44 @@ def _rt_overlaps(cs: int, ce: int, rt_spans: list[tuple[int, int]]) -> bool:
     return any(not (ce <= rs or cs >= re_p) for rs, re_p in rt_spans)
 
 
+_QUOTE_DISQUALIFYING_FLAGS: frozenset[str] = frozenset(
+    {
+        "EXPLICIT_WORK_MISMATCH",
+        "UNATTRIBUTED_LATE_CONCURRENCY",
+        "LEXICAL_COLLAPSE",
+        "POST_1926_ANACHRONISM",
+        "TRUNCATED_QUOTE_EDGE",
+        "DANGLING_PREFIX_TAIL",
+        "PARTIAL_OVERLAP_SPAN",
+        "AMBIGUOUS_TITLE_MISMATCH",
+    }
+)
+
+
+def _is_eligible_for_curly_quotes(cit: dict[str, Any], seg_raw: str) -> bool:
+    """Enforce strict quote-mark eligibility: zero quotes on concepts, flags, or unattributed Tier >= 5 hits."""
+    if cit.get("citation_mode") != "direct_quote":
+        return False
+    ver = cit.get("verification") or {}
+    if ver.get("status") == "unconfirmed_marked_circle":
+        return False
+    sa = cit.get("source_anchor") or {}
+    if (int(sa.get("char_end", 0)) - int(sa.get("char_start", 0))) < 12:
+        return False
+    scores = ver.get("accuracy_scores") or {}
+    if scores.get("triage_tier") == "low":
+        return False
+    flags = {str(f) for f in (scores.get("action_flags") or [])}
+    if flags & _QUOTE_DISQUALIFYING_FLAGS:
+        return False
+    sref = str(cit.get("sefaria_ref") or "").strip()
+    if sref:
+        tier, _ = classify_witness_chronology(sref, str(cit.get("category") or ""))
+        if tier >= TIER_LATE_ACHARONIM and not has_local_explicit_cue(cit, seg_raw):
+            return False
+    return True
+
+
 def sync_segment_editorial(
     seg: dict[str, Any],
     seg_cits: list[dict[str, Any]],
@@ -622,17 +662,7 @@ def sync_segment_editorial(
         if int(pe.get("replace_len", 0)) > 0
     ]
 
-    dir_quotes = [
-        c
-        for c in seg_cits
-        if c.get("citation_mode") == "direct_quote"
-        and (c.get("verification") or {}).get("status") != "unconfirmed_marked_circle"
-        and (
-            int((c.get("source_anchor") or {}).get("char_end", 0))
-            - int((c.get("source_anchor") or {}).get("char_start", 0))
-        )
-        >= 12
-    ]
+    dir_quotes = [c for c in seg_cits if _is_eligible_for_curly_quotes(c, raw)]
     raw_q_ranges: list[tuple[int, int]] = []
     for c in dir_quotes:
         src_txt = str(c.get("canonical_excerpt_he") or "")
@@ -804,7 +834,7 @@ def verify_segment_editorial_parity(
 
     dir_anchors: list[tuple[int, int]] = []
     for c in seg_cits:
-        if c.get("citation_mode") == "direct_quote":
+        if _is_eligible_for_curly_quotes(c, raw):
             dir_anchors.extend(
                 (int(anc["char_start"]), int(anc["char_end"]))
                 for anc in [c.get("source_anchor") or {}] + list(c.get("extra_anchors") or [])

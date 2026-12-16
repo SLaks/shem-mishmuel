@@ -952,6 +952,34 @@ def main(argv: list[str] | None = None) -> int:
                             else:
                                 editorial_warnings.append(f"maamar({mid}).seg[{sidx}]: {p_msg}")
 
+                        # Check Laminar span invariant (zero partial crossing overlaps) and concept dedup
+                        seg_c_list = shard_cits_by_seg.get(sidx, [])
+                        seen_concepts: set[str] = set()
+                        for ci_idx, ci_a in enumerate(seg_c_list):
+                            sa_a = ci_a.get("source_anchor") or {}
+                            a_cs, a_ce = int(sa_a.get("char_start") or 0), int(sa_a.get("char_end") or 0)
+                            if ci_a.get("citation_mode") == "implicit_allusion":
+                                c_key = f"{ci_a.get('sefaria_ref') or ''}|{sa_a.get('exact_text') or ''}"
+                                if ci_a.get("extra_anchors") or c_key in seen_concepts:
+                                    msg_cdup = f"Duplicate or multi-anchor concept citation {ci_a.get('citation_id')} in seg {sidx}"
+                                    if args.strict_editorial:
+                                        errs.add(f"maamar({mid}).seg[{sidx}].concept_dedup", msg_cdup)
+                                    else:
+                                        editorial_warnings.append(f"maamar({mid}).seg[{sidx}]: {msg_cdup}")
+                                seen_concepts.add(c_key)
+                            for ci_b in seg_c_list[ci_idx + 1 :]:
+                                sa_b = ci_b.get("source_anchor") or {}
+                                b_cs, b_ce = int(sa_b.get("char_start") or 0), int(sa_b.get("char_end") or 0)
+                                if (a_cs < b_cs < a_ce < b_ce) or (b_cs < a_cs < b_ce < a_ce):
+                                    msg_ov = (
+                                        f"Partial crossing overlap between {ci_a.get('citation_id')} [{a_cs}:{a_ce}] "
+                                        f"and {ci_b.get('citation_id')} [{b_cs}:{b_ce}]"
+                                    )
+                                    if args.strict_editorial:
+                                        errs.add(f"maamar({mid}).seg[{sidx}].laminar_span", msg_ov)
+                                    else:
+                                        editorial_warnings.append(f"maamar({mid}).seg[{sidx}]: {msg_ov}")
+
                     kush_by_id = {k["kushya_id"]: k for k in maamar["mavo"]["kushyos"] if k.get("kushya_id")}
                     for k_obj in maamar["mavo"]["kushyos"]:
                         kid = k_obj["kushya_id"]
@@ -1003,6 +1031,14 @@ def main(argv: list[str] | None = None) -> int:
                                 f"maamar({mid}).cit({cid})",
                                 f"Raw Otzaria chunk ID leaked into display_ref_he '{cit['display_ref_he']}'",
                             )
+                        if re.search(r"\(קטע\s+[^)]+\)", cit.get("display_ref_he") or ""):
+                            msg_chunk = (
+                                f"Raw chunk label '(קטע ...)' leaked into display_ref_he '{cit['display_ref_he']}'"
+                            )
+                            if args.strict_editorial:
+                                errs.add(f"maamar({mid}).cit({cid})", msg_chunk)
+                            else:
+                                editorial_warnings.append(f"maamar({mid}).cit({cid}): {msg_chunk}")
                         if (
                             cit.get("category") == "bavli"
                             and hrr.normalize_bavli_amud_ref(cit["sefaria_ref"]) != cit["sefaria_ref"].strip()

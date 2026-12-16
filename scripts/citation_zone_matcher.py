@@ -710,6 +710,187 @@ def resolve_coarse_tanach_ref(
     return best[1], best[2], best[3], round(best[0], 3)
 
 
+_PAREN_SOURCE_HINT_RE = re.compile(r"\(([^()]{3,45})\)")
+_BIDIR_CLAUSE_BREAK_CONS: frozenset[str] = frozenset(
+    {"היינו", "הינו", "לכן", "לכך", "עכ", "ע״כ", "כלומר", "פירוש", "רוצה", "לומר"}
+)
+
+
+def _norm_token_set(text: str) -> set[str]:
+    cleaned = norm_cons(rtr.expand_unambiguous_acronyms_for_search(text or ""))
+    out: set[str] = set()
+    for tok in cleaned.split():
+        if len(tok) < 2:
+            continue
+        out.add(tok)
+        st = hn.strip_proclitics(tok, max_strip=1, min_stem_len=2)
+        if st:
+            out.add(st)
+    return out
+
+
+def extend_candidate_span_bidirectional(
+    source_raw: str,
+    tokens: Sequence[ZoneToken | Mapping[str, Any]],
+    w0: int,
+    w1: int,
+    target_he_text: str,
+    *,
+    z_sw: int,
+    z_ew: int,
+) -> tuple[int, int]:
+    """Greedily extend `(w0, w1)` leftward and rightward inside zone bounds against `target_he_text`."""
+    tgt_stems = _norm_token_set(target_he_text)
+    if not tgt_stems:
+        return w0, w1
+
+    def _tok_matches(tok_raw: str) -> bool:
+        cons = norm_cons(rtr.expand_unambiguous_acronyms_for_search(tok_raw))
+        if not cons:
+            return False
+        if hn.matches_with_proclitics(cons, _BIDIR_CLAUSE_BREAK_CONS) and cons not in tgt_stems:
+            return False
+        tok_stems = _norm_token_set(tok_raw)
+        if tok_stems & tgt_stems:
+            return True
+        return any(len(s) >= 3 and any(s in ts or ts in s for ts in tgt_stems if len(ts) >= 3) for s in tok_stems)
+
+    # Extend right up to 1 skipped stopword/quote-gap
+    cur_r = w1
+    while cur_r + 1 <= z_ew:
+        nxt_raw = str(tokens[cur_r + 1]["raw"])
+        nxt_cons = norm_cons(nxt_raw)
+        if hn.matches_with_proclitics(nxt_cons, _BIDIR_CLAUSE_BREAK_CONS):
+            break
+        if _tok_matches(nxt_raw):
+            cur_r += 1
+            continue
+        if (nxt_cons in STOPWORDS_HE or nxt_cons in ("וגו", "וכו", "את", "אל", "על")) and cur_r + 2 <= z_ew:
+            if _tok_matches(str(tokens[cur_r + 2]["raw"])):
+                cur_r += 2
+                continue
+        break
+
+    # Extend left up to 1 skipped stopword/quote-gap (never consume explicit attribution cues)
+    cur_l = w0
+    while cur_l - 1 >= z_sw:
+        prv_raw = str(tokens[cur_l - 1]["raw"])
+        prv_cons = norm_cons(prv_raw)
+        if prv_cons in ("כתיב", "דכתיב", "שנאמר", "זש״ה", "זשה", "אמרו", "במדרש", "במדר״ת"):
+            break
+        if _tok_matches(prv_raw):
+            cur_l -= 1
+            continue
+        if (prv_cons in STOPWORDS_HE or prv_cons in ("את", "אל", "על")) and cur_l - 2 >= z_sw:
+            prv2_raw = str(tokens[cur_l - 2]["raw"])
+            if norm_cons(prv2_raw) not in ("כתיב", "דכתיב", "שנאמר") and _tok_matches(prv2_raw):
+                cur_l -= 2
+                continue
+        break
+
+    return _strip_edge_tokens(tokens, cur_l, cur_r)
+
+
+def trace_primary_ancestor_from_late_hits(
+    conn: sqlite3.Connection | sqlite3.Cursor,
+    phrase_raw: str,
+    late_he_text: str,
+) -> tuple[str, str, str, str, float] | None:
+    """When FTS hits a Tier >= 4 secondary work, trace parenthetical refs or Tier 1-3 FTS rows."""
+    q_words = [
+        w
+        for w in norm_cons(rtr.expand_unambiguous_acronyms_for_search(phrase_raw)).split()
+        if len(w) >= 2 and w not in STOPWORDS_HE
+    ]
+    if len(q_words) < 2:
+        return None
+
+    cols, has_seg_he_refs, _ = get_segments_schema_meta(conn.connection if isinstance(conn, sqlite3.Cursor) else conn)
+    has_tier = "chronology_tier" in cols
+    he_ref_expr = (
+        "COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref = s.sefaria_ref))"
+        if has_seg_he_refs
+        else "s.he_ref"
+    )
+
+    # 1. Check parenthetical classical citation hints embedded in the late witness text
+    for m_par in _PAREN_SOURCE_HINT_RE.finditer(late_he_text or ""):
+        hint = m_par.group(1).strip()
+        if len(hint) < 3:
+            continue
+        cand_sref = hrr.parse_hebrew_classical_ref(hint)
+        if cand_sref:
+            try:
+                row = conn.execute(
+                    f"SELECT s.sefaria_ref, {he_ref_expr}, s.category, s.he_text FROM segments s WHERE s.sefaria_ref=?",
+                    (cand_sref,),
+                ).fetchone()
+            except sqlite3.Error:
+                row = None
+            if row and row[3]:
+                ov = asymmetric_word_overlap(phrase_raw, row[3])
+                if ov >= 0.72:
+                    canon_cat = hrr.citation_category_for_ref(row[0], row[2])
+                    t_tier, _ = chron.classify_witness_chronology(row[0], row[2] or canon_cat)
+                    if t_tier <= chron.TIER_RISHONIM:
+                        return row[0], str(row[1] or ""), canon_cat, str(row[3]), ov
+
+    # 2. Query Tier 1-3 rows directly with core content terms (+ plene/defective subset fallback)
+    queries_to_try: list[str] = [f"NEAR({' '.join(chr(34) + w + chr(34) for w in q_words[:4])}, 10)"]
+    if len(q_words) >= 3:
+        # Subsets handle MT defective vs. Ashkenazi plene (`ומחוקק` vs `ומחקק`, `יחדיו` vs `יחדו`)
+        for drop_idx in range(min(4, len(q_words))):
+            sub_w = [w for idx_w, w in enumerate(q_words[:4]) if idx_w != drop_idx]
+            if len(sub_w) >= 2:
+                queries_to_try.append(f"NEAR({' '.join(chr(34) + w + chr(34) for w in sub_w[:3])}, 12)")
+
+    tier_cond = "AND COALESCE(s.chronology_tier, 6) <= 3" if has_tier else ""
+    rows: list[tuple[Any, ...]] = []
+    seen_rs: set[str] = set()
+    for nq in queries_to_try:
+        try:
+            hits_nq = conn.execute(
+                f"""
+                SELECT s.sefaria_ref, {he_ref_expr}, s.category, s.he_text
+                FROM segments_fts f
+                JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                WHERE f.he_consonants MATCH ?
+                  AND s.category != 'shem_mishmuel'
+                  AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
+                  {tier_cond}
+                LIMIT 20
+                """,
+                (nq,),
+            ).fetchall()
+            for r_hit in hits_nq:
+                if r_hit[0] not in seen_rs:
+                    seen_rs.add(r_hit[0])
+                    rows.append(r_hit)
+        except sqlite3.Error:
+            continue
+        if len(rows) >= 8:
+            break
+
+    best: tuple[tuple[float, int, int], tuple[str, str, str, str, float]] | None = None
+    for rs, rhs, rcat, rhe in rows:
+        if not rhe or hrr.is_non_classical_ref(rs):
+            continue
+        canon_cat = hrr.citation_category_for_ref(rs, rcat)
+        tier, era_y = chron.classify_witness_chronology(rs, rcat or canon_cat)
+        if era_y is not None and era_y > 1926:
+            continue
+        if tier > chron.TIER_RISHONIM:
+            continue
+        ov = asymmetric_word_overlap(phrase_raw, rhe)
+        if ov < 0.72:
+            continue
+        norm_cat = _REG.normalize_citation_category(canon_cat)
+        skey = (ov, -tier, -CLASSICAL_CAT_PRIORITY.get(norm_cat, 50))
+        if best is None or skey > best[0]:
+            best = (skey, (rs, str(rhs or ""), canon_cat, str(rhe), ov))
+    return best[1] if best else None
+
+
 def scan_fts_candidates_in_segment(
     conn: sqlite3.Connection,
     source_raw: str,
@@ -740,25 +921,38 @@ def scan_fts_candidates_in_segment(
     candidates_by_zone_ref: dict[tuple[int, str], dict[str, Any]] = {}
     cols, _has_seg_he_refs, _has_fts = get_segments_schema_meta(conn)
     has_word_count = "word_count" in cols
-    fts_sql = (
+    has_tier = "chronology_tier" in cols
+    wc_clause = "AND s.word_count <= 2500" if has_word_count else ""
+    if has_tier:
+        fts_sql_primary = f"""
+            SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
+            FROM segments_fts f
+            JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+            WHERE f.he_consonants MATCH ? {wc_clause}
+              AND COALESCE(s.chronology_tier, 6) <= 3
+              AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
+            LIMIT 24
         """
-        SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
-        FROM segments_fts f
-        JOIN segments s ON s.sefaria_ref = f.sefaria_ref
-        WHERE f.he_consonants MATCH ? AND s.word_count <= 2500
-          AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
-        LIMIT 16
+        fts_sql_secondary = f"""
+            SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
+            FROM segments_fts f
+            JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+            WHERE f.he_consonants MATCH ? {wc_clause}
+              AND COALESCE(s.chronology_tier, 6) >= 4
+              AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
+            LIMIT 12
         """
-        if has_word_count
-        else """
-        SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
-        FROM segments_fts f
-        JOIN segments s ON s.sefaria_ref = f.sefaria_ref
-        WHERE f.he_consonants MATCH ?
-          AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
-        LIMIT 16
+        fts_queries = (fts_sql_primary, fts_sql_secondary)
+    else:
+        fts_sql_single = f"""
+            SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
+            FROM segments_fts f
+            JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+            WHERE f.he_consonants MATCH ? {wc_clause}
+              AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
+            LIMIT 24
         """
-    )
+        fts_queries = (fts_sql_single,)
     if fts_cache is None:
         fts_cache = {}
     elif len(fts_cache) > 50_000:
@@ -794,9 +988,16 @@ def scan_fts_candidates_in_segment(
             )
             rows = fts_cache.get(fts_q)
             if rows is None:
+                collected: list[tuple[str, str, str, str]] = []
+                seen_refs: set[str] = set()
                 try:
-                    rows = conn.execute(fts_sql, (fts_q,)).fetchall()
-                    fts_cache[fts_q] = rows
+                    for sql_q in fts_queries:
+                        for row_hit in conn.execute(sql_q, (fts_q,)).fetchall():
+                            if row_hit[0] not in seen_refs:
+                                seen_refs.add(row_hit[0])
+                                collected.append(row_hit)
+                    fts_cache[fts_q] = collected
+                    rows = collected
                 except sqlite3.Error as e:
                     # Malformed FTS5 MATCH expression or transient error: treat as "no hits" without poisoning cache.
                     log.debug("FTS query failed (%s) for %r", e, fts_q)
@@ -818,13 +1019,19 @@ def scan_fts_candidates_in_segment(
                 tier, era_year = chron.classify_witness_chronology(r_sref, r_cat or canon_cat)
                 if era_year is not None and era_year > 1926:
                     continue
+                eff_sref, eff_he_ref, eff_he = r_sref, r_he_ref, r_he
+                # Inverse quotation genealogy: if hit is Tier >= 4, check if a Tier 1-3 primary source owns the phrase
+                if tier >= chron.TIER_EARLY_ACHARONIM:
+                    anc_hit = trace_primary_ancestor_from_late_hits(conn, phrase_raw, str(r_he))
+                    if anc_hit is not None:
+                        eff_sref, eff_he_ref, canon_cat, eff_he, _anc_ov = anc_hit
+                        tier, _ = chron.classify_witness_chronology(eff_sref, canon_cat)
                 if z["cue_kind"] in ("opening", "discourse") and (
                     canon_cat == "acharonim_chassidus" or tier >= chron.TIER_LATE_ACHARONIM
                 ):
                     continue
-                if not compatible_zone_for_ref(z, r_sref, overlap=0.90 if canon_cat == "tanach" else 0.0):
+                if not compatible_zone_for_ref(z, eff_sref, overlap=0.90 if canon_cat == "tanach" else 0.0):
                     continue
-                eff_sref, eff_he_ref, eff_he = r_sref, r_he_ref, r_he
                 if canon_cat == "tanach" and cm.is_coarse_tanach_ref(eff_sref):
                     resolved = resolve_coarse_tanach_ref(conn, eff_sref, phrase_raw)
                     if resolved is not None:
@@ -850,22 +1057,33 @@ def scan_fts_candidates_in_segment(
                 if k not in candidates_by_zone_ref:
                     candidates_by_zone_ref[k] = {
                         "z_idx": z["z_idx"],
+                        "z_sw": z_sw,
+                        "z_ew": z_ew,
                         "w_start": i,
                         "w_end": win_end,
                         "sefaria_ref": eff_sref,
                         "category": canon_cat,
                         "overlap": ov,
+                        "full_he_text": eff_he,
                         "he_text": ht.trim_word_boundary(eff_he, 320),
                     }
                 else:
                     cur = candidates_by_zone_ref[k]
-                    if i <= cur["w_end"] + 2:
+                    if i <= cur["w_end"] + 4:
                         cur["w_end"] = max(cur["w_end"], win_end)
                         cur["overlap"] = max(cur["overlap"], ov)
 
     out: list[dict[str, Any]] = []
     for item in candidates_by_zone_ref.values():
-        w0, w1 = _strip_edge_tokens(tokens, item["w_start"], item["w_end"])
+        w0, w1 = extend_candidate_span_bidirectional(
+            source_raw,
+            tokens,
+            item["w_start"],
+            item["w_end"],
+            str(item.get("full_he_text") or item.get("he_text") or ""),
+            z_sw=int(item.get("z_sw", 0)),
+            z_ew=int(item.get("z_ew", max(0, len(tokens) - 1))),
+        )
         if w1 < len(tokens) - 1:
             nxt = tokens[w1 + 1]["raw"].strip(",.;:")
             if nxt in ("וכו'", "וכו׳", "וגו'", "וגו׳"):
