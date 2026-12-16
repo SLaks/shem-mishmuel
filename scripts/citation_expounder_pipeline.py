@@ -21,6 +21,7 @@ import argparse
 from collections import defaultdict
 import hashlib
 from pathlib import Path
+import re
 import sqlite3
 import sys
 from typing import Any
@@ -100,6 +101,36 @@ def _load_existing_embedding(
     return text_to_feature_vec(fallback_text, dim=_VEC_DIM)
 
 
+def _build_commentary_index(
+    sqlite_cur: sqlite3.Cursor,
+    *,
+    has_word_count: bool,
+) -> dict[str, list[str]]:
+    """Pre-index `<Commentary> on <TargetRef>` rows in one sequential scan instead of O(N*M) LIKE scans."""
+    wc_sql = " AND word_count <= 2500" if has_word_count else ""
+    rows = sqlite_cur.execute(f"SELECT sefaria_ref FROM segments WHERE sefaria_ref LIKE '% on %'{wc_sql}").fetchall()
+    idx: dict[str, list[str]] = defaultdict(list)
+    for (sref_raw,) in rows:
+        sref = str(sref_raw or "").strip()
+        if " on " not in sref:
+            continue
+        rhs = sref.split(" on ", 1)[1].strip()
+        if not rhs:
+            continue
+        keys = [rhs]
+        if rhs.startswith("Torah, "):
+            keys.append(rhs[len("Torah, ") :].strip())
+        for k_base in list(keys):
+            k_no_dibbur = re.sub(r":\d+$", "", k_base).strip()
+            if k_no_dibbur and k_no_dibbur not in keys:
+                keys.append(k_no_dibbur)
+        for k in keys:
+            bucket = idx[k]
+            if len(bucket) < 16:
+                bucket.append(sref)
+    return dict(idx)
+
+
 def _find_candidate_expounders_for_citation(
     sqlite_cur: sqlite3.Cursor,
     graph_conn: sqlite3.Connection,
@@ -110,6 +141,7 @@ def _find_candidate_expounders_for_citation(
     existing_cands: set[str],
     has_links_table: bool,
     has_cocit_table: bool,
+    commentary_index: dict[str, list[str]],
 ) -> list[tuple[str, str, str, str, str]]:
     """Retrieve classical & Chassidic commentators expounding the same base citation (`<= 8` candidates)."""
     seen: set[str] = set(existing_cands) | {base_ref}
@@ -150,21 +182,16 @@ def _find_candidate_expounders_for_citation(
         if r_db:
             _add_row(r_db, str(erow[1] or "expounds_primary"))
 
-    # 2. Structural Sefaria commentary `<Mefaresh> on <base_ref>:%` + direct links/cocitations
-    try:
-        comm_rows = sqlite_cur.execute(
-            """
-            SELECT sefaria_ref, sefaria_url, category, he_text
-            FROM segments
-            WHERE sefaria_ref LIKE ? AND word_count <= 2500
-            LIMIT 10
-            """,
-            (f"% on {base_ref}%",),
-        ).fetchall()
-        for cr in comm_rows:
+    # 2. Structural Sefaria commentary `<Mefaresh> on <base_ref>:%` (O(1) pre-indexed lookup) + links/cocitations
+    for comm_ref in commentary_index.get(base_ref, [])[:10]:
+        if comm_ref in seen:
+            continue
+        cr = sqlite_cur.execute(
+            "SELECT sefaria_ref, sefaria_url, category, he_text FROM segments WHERE sefaria_ref=?",
+            (comm_ref,),
+        ).fetchone()
+        if cr:
             _add_row(cr, "expounds_primary")
-    except sqlite3.Error as exc:
-        log.debug("Commentary LIKE scan skipped for %s: %s", base_ref, exc)
 
     if has_links_table:
         try:
@@ -266,18 +293,20 @@ def run_stage0(
         passage_key_col = "ref_key" if "ref_key" in p_cols else ("passage_id" if "passage_id" in p_cols else "")
     has_links = "links" in tbls
     has_cocit = "cocitations" in tbls
+    seg_cols = {str(r[1]) for r in sqlite_cur.execute("PRAGMA table_info(segments)").fetchall()}
+    commentary_index = _build_commentary_index(sqlite_cur, has_word_count="word_count" in seg_cols)
 
     nodes_added = 0
     edges_added = 0
     angles_stamped = 0
     base_refs_touched: set[str] = set()
+    loaded_docs: list[tuple[Path, dict[str, Any]]] = []
 
     for sp in shard_paths:
         doc = fast_loads(sp.read_text(encoding="utf-8"))
+        loaded_docs.append((sp, doc))
         mid = str(doc.get("maamar_id") or "")
         segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", []) if s.get("seg_index") is not None}
-        doc_changed = False
-        shard_base_refs: set[str] = set()
 
         for cit in doc.get("citations") or []:
             sref = str(cit.get("sefaria_ref") or "").strip()
@@ -311,7 +340,6 @@ def run_stage0(
                 base_vec=base_vec,
             )
             base_refs_touched.add(sref)
-            shard_base_refs.add(sref)
             nodes_added += 1
 
             # Register Shem MiShmuel segment node & sm_expounds_primary edge
@@ -356,6 +384,7 @@ def run_stage0(
                     existing_cands=set(),
                     has_links_table=has_links,
                     has_cocit_table=has_cocit,
+                    commentary_index=commentary_index,
                 )
                 for cand_ref, _curl, cand_cat, cand_he, e_kind in cands:
                     c_tier, c_yr = classify_witness_chronology(cand_ref, cand_cat)
@@ -397,20 +426,22 @@ def run_stage0(
                     )
                     edges_added += 1
 
-        # Cluster only this shard's touched base_refs (avoiding O(shards^2) re-clustering), then stamp angles
-        for bref in sorted(shard_base_refs):
-            cg.cluster_angles_for_base_ref(graph_conn, bref)
+    # Cluster each unique touched base_ref ONCE across all shards in scope, then stamp angle metadata
+    angle_map_by_ref: dict[str, list[dict[str, Any]]] = {}
+    for bref in sorted(base_refs_touched):
+        cg.cluster_angles_for_base_ref(graph_conn, bref)
+        angle_map_by_ref[bref] = cg.get_angle_groups_for_base_ref(graph_conn, bref)
 
-        angle_map_by_ref: dict[str, list[dict[str, Any]]] = {}
+    for sp, doc in loaded_docs:
+        mid = str(doc.get("maamar_id") or "")
+        doc_changed = False
         for cit in doc.get("citations") or []:
             sref = str(cit.get("sefaria_ref") or "").strip()
             if not sref or cit.get("source_text_available") is False:
                 continue
             si = int(cit.get("seg_index") or 0)
             sm_key = f"sm:{mid}:s{si}"
-            if sref not in angle_map_by_ref:
-                angle_map_by_ref[sref] = cg.get_angle_groups_for_base_ref(graph_conn, sref)
-            groups = angle_map_by_ref[sref]
+            groups = angle_map_by_ref.get(sref, [])
             matched_grp = next(
                 (g for g in groups if any(sm.get("ref") == sm_key for sm in g.get("sm_members", []))),
                 None,
@@ -456,6 +487,11 @@ def prepare_s1(
         doc = fast_loads(sp.read_text(encoding="utf-8"))
         mid = str(doc.get("maamar_id") or "")
         segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", []) if s.get("seg_index") is not None}
+        cited_refs_by_seg: dict[int, set[str]] = defaultdict(set)
+        for c_all in doc.get("citations") or []:
+            c_ref = str(c_all.get("sefaria_ref") or "").strip()
+            if c_ref and c_all.get("seg_index") is not None:
+                cited_refs_by_seg[int(c_all["seg_index"])].add(c_ref)
         for cit in doc.get("citations") or []:
             sref = str(cit.get("sefaria_ref") or "").strip()
             if not sref or cit.get("source_text_available") is False:
@@ -464,6 +500,7 @@ def prepare_s1(
             if tier > TIER_RISHONIM:
                 continue
             si = int(cit.get("seg_index") or 0)
+            seg_cited_refs = cited_refs_by_seg.get(si, set())
             seg = segs_by_idx.get(si) or {}
             seg_raw = str(seg.get("source_raw") or "")
             anchor_ex = str((cit.get("source_anchor") or {}).get("exact_text") or "")
@@ -482,6 +519,8 @@ def prepare_s1(
             )
             for idx_r, cand in enumerate(ranked):
                 r_ref = str(cand["related_ref"])
+                if r_ref in seg_cited_refs:
+                    continue
                 r_row = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (r_ref,)).fetchone()
                 c_txt = trim_word_boundary(str(r_row[0] or ""), 280) if r_row else ""
                 if not c_txt:
