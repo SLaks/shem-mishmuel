@@ -404,8 +404,8 @@ class TestLaminarAnaphoraAndBackfill(unittest.TestCase):
                         "טור",
                         'רא"ש',
                         "rishonim",
-                        "אתה אחד וכו ומה שתקנו בשבת ג ענייני תפלות ערבית שחרית ומנחה שבת בראשית מתן תורה לעתיד",
-                        "אתה אחד וכו ומה שתקנו בשבת ג ענייני תפלות ערבית שחרית ומנחה שבת בראשית מתן תורה לעתיד",
+                        "אתה אחד וכו תקנום כנגד ג שבתות בשבת שלש תפילות ערבית שחרית ומנחה כנגד שבת בראשית מתן תורה לעתיד",
+                        "אתה אחד וכו תקנום כנגד ג שבתות בשבת שלש תפילות ערבית שחרית ומנחה כנגד שבת בראשית מתן תורה לעתיד",
                         4,
                     ),
                     (
@@ -727,6 +727,80 @@ class TestLaminarAnaphoraAndBackfill(unittest.TestCase):
                 surv_ids = [c["citation_id"] for c in acro_doc["citations"]]
                 self.assertEqual(surv_ids, ["cit-main"])
                 self.assertTrue(acro_doc["citations"][0]["source_anchor"]["exact_text"].startswith("בתחילה"))
+
+                # 4. Explicit named work cue (`ובטור`) overrides Tier-3 Tikkunei Zohar in trace_primary_ancestor_from_late_hits
+                # and Crossing overlap (`Rabbeinu Bahya [157..183]` + `Rashi [164..255]`) merges into Rashi [157..255].
+                with open_sqlite(db_p) as wconn2:
+                    wconn2.execute(
+                        "INSERT INTO segments (sefaria_ref, sefaria_url, he_ref, book_he, author_he, category, he_text, he_consonants, word_count, chronology_tier, era_year) VALUES (?, '', '', '', '', 'zohar_kabbalah', ?, ?, 30, 3, 1290)",
+                        (
+                            "Tikkunei Zohar 154:4",
+                            "בראשית דאיהו שבת בראשית דהא שבע שבתות אינון נגד שלשה שבתות ושבת של מתן תורה",
+                            "בראשית דאיהו שבת בראשית דהא שבע שבתות אינון נגד שלשה שבתות ושבת של מתן תורה",
+                        ),
+                    )
+                    wconn2.execute(
+                        "INSERT INTO segments_fts (sefaria_ref, he_consonants, shingles_4gram) VALUES ('Tikkunei Zohar 154:4', 'בראשית דאיהו שבת בראשית דהא שבע שבתות אינון נגד שלשה שבתות ושבת של מתן תורה', '')"
+                    )
+                    wconn2.execute(
+                        "INSERT INTO segments (sefaria_ref, sefaria_url, he_ref, book_he, author_he, category, he_text, he_consonants, word_count, chronology_tier, era_year) VALUES (?, '', '', '', '', 'rishonim', ?, ?, 20, 4, 1340)",
+                        (
+                            "Rabbeinu Bahya, Bereshit 2:18:3",
+                            "בתחילה עלה במחשבה לברוא את העולם",
+                            "בתחילה עלה במחשבה לברוא את העולם",
+                        ),
+                    )
+                    bump_sqlite_corpus_epoch(wconn2)
+                    wconn2.commit()
+                with open_sqlite(db_p, readonly=True) as rconn2:
+                    anc_tur = czm.trace_primary_ancestor_from_late_hits(
+                        rconn2.cursor(),
+                        "נגד שלשה שבתות, שבת בראשית, וש",
+                        "",
+                        local_context_he="ובטור ששלש תפילות של שבת ערבית שחרית ומנחה נגד שלשה שבתות, שבת בראשית",
+                    )
+                    self.assertIsNotNone(anc_tur)
+                    if anc_tur is not None:
+                        self.assertEqual(anc_tur[0], "Tur, Orach Chayim 292:1")
+
+                    cross_src = 'והנה אמרו ז"ל בתחילה עלה במחשבה לברוא את העולם במדת הדין וראה שאין העולם מתקיים הקדים למדת רחמים ושתפה למדת הדין.'
+                    c_bahya_s = cross_src.index("בתחילה")
+                    c_bahya_e = cross_src.index(" את") + len(" את")
+                    c_rashi_s = cross_src.index("עלה")
+                    c_rashi_e = len(cross_src) - 1
+                    cross_doc: dict[str, Any] = {
+                        "maamar_id": "test-cross-rashi",
+                        "segments": [{"seg_index": 1, "source_raw": cross_src}],
+                        "citations": [
+                            {
+                                "citation_id": "cit-bahya",
+                                "seg_index": 1,
+                                "sefaria_ref": "Rabbeinu Bahya, Bereshit 2:18:3",
+                                "category": "rishonim",
+                                "citation_mode": "direct_quote",
+                                "source_anchor": {
+                                    "char_start": c_bahya_s,
+                                    "char_end": c_bahya_e,
+                                    "exact_text": cross_src[c_bahya_s:c_bahya_e],
+                                },
+                            },
+                            {
+                                "citation_id": "cit-rashi",
+                                "seg_index": 1,
+                                "sefaria_ref": "Rashi on Genesis 1:1:3",
+                                "category": "rishonim",
+                                "citation_mode": "direct_quote",
+                                "source_anchor": {
+                                    "char_start": c_rashi_s,
+                                    "char_end": c_rashi_e,
+                                    "exact_text": cross_src[c_rashi_s:c_rashi_e],
+                                },
+                            },
+                        ],
+                    }
+                    ccb.enforce_laminar_citation_spans(cross_doc, rconn2.cursor())
+                    self.assertEqual([c["sefaria_ref"] for c in cross_doc["citations"]], ["Rashi on Genesis 1:1:3"])
+                    self.assertTrue(cross_doc["citations"][0]["source_anchor"]["exact_text"].startswith("בתחילה"))
             _ = AdaptiveLearningStore
 
 

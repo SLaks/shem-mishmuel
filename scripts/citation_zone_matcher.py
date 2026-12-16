@@ -862,6 +862,50 @@ def _proclitic_stem_overlap(phrase_text: str, target_he: str) -> float:
     return best_hits / len(p_toks)
 
 
+@functools.lru_cache(maxsize=1)
+def _named_work_prefix_index() -> dict[str, tuple[str, ...]]:
+    """Build Hebrew alias -> Sefaria prefix tuple from `WorksRegistry` for classical (Tier <= 4) works."""
+    idx: dict[str, list[str]] = {}
+    skip_generic = frozenset({"ספר", "מדרש", "גמרא", "תלמוד", "תורה", "זוהר", "פירוש"})
+    for w in _REG.works:
+        if w.chronology_tier is None or w.chronology_tier > chron.TIER_RISHONIM or not w.sefaria_prefixes:
+            continue
+        names = [w.sefer_he, *w.aliases_he]
+        for nm in names:
+            k = (nm or "").strip()
+            if len(k) < 2 or k in skip_generic:
+                continue
+            bucket = idx.setdefault(k, [])
+            for pref in w.sefaria_prefixes:
+                if pref not in bucket:
+                    bucket.append(pref)
+    return {k: tuple(v) for k, v in idx.items()}
+
+
+def _detect_named_work_prefixes(local_context_he: str) -> tuple[str, ...]:
+    """Detect explicitly named classical work Sefaria prefixes in `local_context_he`."""
+    ctx = (local_context_he or "").strip()
+    if not ctx:
+        return ()
+    idx = _named_work_prefix_index()
+    # Prefer longest multi-word alias first, then proclitic-aware token match
+    for multi in sorted((k for k in idx if " " in k), key=len, reverse=True):
+        if multi in ctx:
+            return idx[multi]
+    single_keys = {k for k in idx if " " not in k}
+    for raw_tok in ctx.split():
+        tok_no_outer = raw_tok.strip(",.;:()[]?!")
+        if tok_no_outer in idx:
+            return idx[tok_no_outer]
+        hit = hn.strip_proclitic_prefix(tok_no_outer, single_keys)
+        if hit is not None:
+            return idx[hit[1]]
+        cleaned = raw_tok.strip(",.;:()[]?!\"'״׳")
+        if cleaned in idx:
+            return idx[cleaned]
+    return ()
+
+
 def trace_primary_ancestor_from_late_hits(
     conn: sqlite3.Connection | sqlite3.Cursor,
     phrase_raw: str,
@@ -947,11 +991,44 @@ def trace_primary_ancestor_from_late_hits(
     liturgical_hint = any(
         cue in ctx_all for cue in ("אומרים", "במנחה", "בשחרית", "בערבית", "במוסף", "בסדור", "בסידור", "תפלה", "תפלות")
     )
+    named_prefs = _detect_named_work_prefixes(local_context_he)
 
     wc_cond = "AND s.word_count <= 2500" if "word_count" in cols else ""
     tier_cond = f"AND COALESCE(s.chronology_tier, 6) <= {chron.TIER_RISHONIM}" if has_tier else ""
     rows: list[tuple[Any, ...]] = []
     seen_rs: set[str] = set()
+    if named_prefs:
+        named_queries = list(queries_to_try)
+        for p_idx in range(len(q_words) - 1):
+            pair_q = f'NEAR("{q_words[p_idx]}" "{q_words[p_idx + 1]}", 18)'
+            if pair_q not in named_queries:
+                named_queries.append(pair_q)
+            sp_q = f'NEAR("{stripped_all[p_idx]}" "{stripped_all[p_idx + 1]}", 18)'
+            if sp_q not in named_queries:
+                named_queries.append(sp_q)
+        for p_pref in named_prefs[:3]:
+            p_like = f"{p_pref}%"
+            for nq in named_queries:
+                try:
+                    hits_named = conn.execute(
+                        f"""
+                        SELECT s.sefaria_ref, {he_ref_expr}, s.category, s.he_text
+                        FROM segments_fts f
+                        JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                        WHERE f.he_consonants MATCH ? {wc_cond}
+                          AND s.sefaria_ref LIKE ?
+                          {tier_cond}
+                        LIMIT 16
+                        """,
+                        (nq, p_like),
+                    ).fetchall()
+                    for r_hit in hits_named:
+                        if r_hit[0] not in seen_rs:
+                            seen_rs.add(r_hit[0])
+                            rows.append(r_hit)
+                except sqlite3.Error:
+                    continue
+
     for nq in queries_to_try:
         try:
             hits_nq = conn.execute(
@@ -973,10 +1050,10 @@ def trace_primary_ancestor_from_late_hits(
                     rows.append(r_hit)
         except sqlite3.Error:
             continue
-        if len(rows) >= 12 and not liturgical_hint:
+        if len(rows) >= 12 and not liturgical_hint and not named_prefs:
             break
 
-    best: tuple[tuple[float, int, int, int, int, int], tuple[str, str, str, str, float]] | None = None
+    best: tuple[tuple[int, float, int, int, int, int, int], tuple[str, str, str, str, float]] | None = None
     for rs, rhs, rcat, rhe in rows:
         if not rhe or hrr.is_non_classical_ref(rs):
             continue
@@ -986,10 +1063,12 @@ def trace_primary_ancestor_from_late_hits(
             continue
         if tier > chron.TIER_RISHONIM:
             continue
+        is_named_work = 1 if (named_prefs and any(str(rs).startswith(p) for p in named_prefs)) else 0
         ov = asymmetric_word_overlap(clean_phrase, rhe)
-        stem_ov = _proclitic_stem_overlap(clean_phrase, rhe) if ov >= 0.45 else 0.0
+        stem_ov = _proclitic_stem_overlap(clean_phrase, rhe) if (ov >= 0.45 or is_named_work) else 0.0
         eff_ov = max(ov, stem_ov)
-        if eff_ov < 0.72:
+        min_ov = 0.60 if is_named_work else 0.72
+        if eff_ov < min_ov:
             continue
         is_siddur = (
             1
@@ -998,6 +1077,7 @@ def trace_primary_ancestor_from_late_hits(
         )
         norm_cat = _REG.normalize_citation_category(canon_cat)
         skey = (
+            is_named_work,
             round(eff_ov, 1),
             is_siddur,
             -tier,

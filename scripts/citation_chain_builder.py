@@ -2414,32 +2414,53 @@ def enforce_laminar_citation_spans(
                 classify_witness_chronology(c.get("sefaria_ref") or "", c.get("category") or "")[0],
             )
         )
+
         # 3A. First resolve partial crossing overlaps (`a_cs < b_cs < a_ce < b_ce`) before Rule B absorption
+        def _laminar_overlap(txt_q: str, full_q: str) -> float:
+            if not txt_q or not full_q:
+                return 0.0
+            return max(czm.asymmetric_word_overlap(txt_q, full_q), czm._proclitic_stem_overlap(txt_q, full_q))
+
+        trimmed_any = False
         for idx, b_cit in enumerate(seg_kept):
             if b_cit.get("_drop_laminar"):
                 continue
             ba = b_cit["source_anchor"]
             b_cs, b_ce = int(ba["char_start"]), int(ba["char_end"])
             b_full = full_cache.get(str(b_cit.get("citation_id") or ""), "")
+            b_tier_3a, b_yr_3a = classify_witness_chronology(
+                str(b_cit.get("sefaria_ref") or ""), str(b_cit.get("category") or "")
+            )
             for a_cit in seg_kept[:idx]:
                 if a_cit.get("_drop_laminar"):
                     continue
                 aa = a_cit["source_anchor"]
                 a_cs, a_ce = int(aa["char_start"]), int(aa["char_end"])
                 a_full = full_cache.get(str(a_cit.get("citation_id") or ""), "")
+                a_tier_3a, a_yr_3a = classify_witness_chronology(
+                    str(a_cit.get("sefaria_ref") or ""), str(a_cit.get("category") or "")
+                )
                 if a_cs < b_cs < a_ce < b_ce:
                     comb_txt = seg_raw[a_cs:b_ce] if seg_raw else ""
-                    if a_full and comb_txt and czm.asymmetric_word_overlap(comb_txt, a_full) >= 0.72:
-                        aa["char_end"] = b_ce
-                        aa["exact_text"] = comb_txt
-                        a_ce = b_ce
-                        a_cit.pop("quote_spans", None)
-                        changed = True
-                    elif b_full and comb_txt and czm.asymmetric_word_overlap(comb_txt, b_full) >= 0.72:
-                        ba["char_start"] = a_cs
-                        ba["exact_text"] = comb_txt
-                        b_cs = a_cs
-                        b_cit.pop("quote_spans", None)
+                    ov_a = _laminar_overlap(comb_txt, a_full)
+                    ov_b = _laminar_overlap(comb_txt, b_full)
+                    if ov_a >= 0.72 or ov_b >= 0.72:
+                        if ov_b >= 0.72 and ov_a >= 0.72:
+                            b_key = (b_tier_3a, b_yr_3a or 1900, -(b_ce - b_cs), -ov_b)
+                            a_key = (a_tier_3a, a_yr_3a or 1900, -(a_ce - a_cs), -ov_a)
+                            pick_b = b_key < a_key
+                        else:
+                            pick_b = ov_b >= 0.72
+                        if not pick_b:
+                            aa["char_end"] = b_ce
+                            aa["exact_text"] = comb_txt
+                            a_ce = b_ce
+                            a_cit.pop("quote_spans", None)
+                        else:
+                            ba["char_start"] = a_cs
+                            ba["exact_text"] = comb_txt
+                            b_cs = a_cs
+                            b_cit.pop("quote_spans", None)
                         changed = True
                     else:
                         new_ce = b_cs
@@ -2450,6 +2471,17 @@ def enforce_laminar_citation_spans(
                             aa["exact_text"] = seg_raw[a_cs:new_ce]
                             a_ce = new_ce
                             a_cit.pop("quote_spans", None)
+                            trimmed_any = True
+                            dec_t = evaluate_citation_worthiness(
+                                a_cit,
+                                seg_raw,
+                                seg_citations=seg_kept,
+                                sqlite_cur=sqlite_cur,
+                                store=store,
+                                reg=reg,
+                            )
+                            if not dec_t.keep:
+                                a_cit["_drop_laminar"] = True
                             changed = True
                         else:
                             new_bcs = a_ce
@@ -2460,7 +2492,40 @@ def enforce_laminar_citation_spans(
                                 ba["exact_text"] = seg_raw[new_bcs:b_ce]
                                 b_cs = new_bcs
                                 b_cit.pop("quote_spans", None)
+                                trimmed_any = True
+                                dec_tb = evaluate_citation_worthiness(
+                                    b_cit,
+                                    seg_raw,
+                                    seg_citations=seg_kept,
+                                    sqlite_cur=sqlite_cur,
+                                    store=store,
+                                    reg=reg,
+                                )
+                                if not dec_tb.keep:
+                                    b_cit["_drop_laminar"] = True
                                 changed = True
+
+        # Re-sort after Step 3A expansion so widened outer spans precede inner ones in Step 3B;
+        # also re-extend leading tokens if any crossing stub was pruned.
+        seg_kept = [c for c in seg_kept if not c.get("_drop_laminar")]
+        seg_kept.sort(
+            key=lambda c: (
+                int((c.get("source_anchor") or {}).get("char_start") or 0),
+                -(int((c.get("source_anchor") or {}).get("char_end") or 0)),
+                classify_witness_chronology(c.get("sefaria_ref") or "", c.get("category") or "")[0],
+                classify_witness_chronology(c.get("sefaria_ref") or "", c.get("category") or "")[1] or 1900,
+            )
+        )
+        if trimmed_any and seg_raw:
+            for idx_e, ec in enumerate(seg_kept):
+                ft_e = full_cache.get(str(ec.get("citation_id") or ""), "")
+                if not ft_e:
+                    continue
+                min_left = (
+                    int((seg_kept[idx_e - 1].get("source_anchor") or {}).get("char_end") or 0) if idx_e > 0 else 0
+                )
+                if _extend_leading_matched_words(ec, seg_raw, ft_e, min_cs=min_left):
+                    changed = True
 
         # 3B. Strict nesting drop (`a_tier <= b_tier`) + adjacent Tier-1 primary absorption (`0 <= b_cs - a_ce <= 3`)
         for idx, b_cit in enumerate(seg_kept):
