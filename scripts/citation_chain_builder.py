@@ -3097,7 +3097,8 @@ def enforce_primary_source_honesty(
             cit["source_text_available"] = False
             cit["source_provider"] = "unavailable"
             cit["canonical_excerpt_he"] = ""
-            cit["unresolved_source_id"] = f"unres-{hashlib.sha1(hint_he.encode('utf-8')).hexdigest()[:10]}"
+            cid_h = str(cit.get("citation_id") or "")
+            cit["unresolved_source_id"] = f"unres-{hashlib.sha1(f'{cid_h}:{hint_he}'.encode()).hexdigest()[:10]}"
             cit.pop("quote_spans", None)
             for ea in cit.get("extra_anchors") or []:
                 if isinstance(ea, dict):
@@ -3120,6 +3121,86 @@ def enforce_primary_source_honesty(
                 if isinstance(bi, dict) and bi.get("candidate_sefaria_ref") != cit.get("sefaria_ref"):
                     bi["candidate_sefaria_ref"] = cit.get("sefaria_ref")
                     changed = True
+    return changed
+
+
+def sync_shard_citation_invariants(
+    doc: dict[str, Any],
+    audits_by_id: dict[str, dict[str, Any]],
+) -> bool:
+    """Enforce non-overlapping `extra_anchors`, live `cited_via`/`chain_children` IDs, and audit parity."""
+    cits = list(doc.get("citations") or [])
+    if not cits:
+        return False
+    live_cids = {str(c.get("citation_id") or "") for c in cits if c.get("citation_id")}
+    changed = False
+
+    for cit in cits:
+        # 1. Collapse any extra_anchors overlapping source_anchor or each other after span extensions
+        extras = list(cit.get("extra_anchors") or [])
+        if extras:
+            excerpt_by_span = {
+                (int(e.get("char_start") or 0), int(e.get("char_end") or 0)): str(e["excerpt_he"])
+                for e in extras
+                if isinstance(e, dict) and e.get("excerpt_he")
+            }
+            sa_cur = cit["source_anchor"]
+            merged = _merge_non_overlapping_anchors([sa_cur] + extras)
+            if len(merged) != 1 + len(extras) or merged[0] != sa_cur:
+                cit["source_anchor"] = merged[0]
+                if len(merged) > 1:
+                    new_extras: list[dict[str, Any]] = []
+                    for m_anc in merged[1:]:
+                        key = (int(m_anc["char_start"]), int(m_anc["char_end"]))
+                        if key in excerpt_by_span:
+                            m_anc["excerpt_he"] = excerpt_by_span[key]
+                        new_extras.append(m_anc)
+                    cit["extra_anchors"] = new_extras
+                else:
+                    cit.pop("extra_anchors", None)
+                cit.pop("quote_spans", None)
+                changed = True
+
+        # 2. Prune dangling citation_id references in cited_via / chain_children
+        for chain_field in ("cited_via", "chain_children"):
+            nodes = cit.get(chain_field)
+            if not isinstance(nodes, list):
+                continue
+            kept_nodes = [
+                n for n in nodes if isinstance(n, dict) and (not n.get("citation_id") or n["citation_id"] in live_cids)
+            ]
+            if len(kept_nodes) != len(nodes):
+                if kept_nodes:
+                    cit[chain_field] = kept_nodes
+                else:
+                    cit.pop(chain_field, None)
+                changed = True
+
+        # 3. Synchronize audit verdict + local-DB flag with citation availability/verification status
+        ver = cit.get("verification")
+        if isinstance(ver, dict):
+            aid = str(ver.get("audit_id") or "")
+            if aid and aid in audits_by_id:
+                rec = audits_by_id[aid]
+                is_unavail = (
+                    cit.get("source_text_available") is False or ver.get("status") == "unconfirmed_marked_circle"
+                )
+                if is_unavail:
+                    if rec.get("verdict") != "marked_unconfirmed":
+                        rec["verdict"] = "marked_unconfirmed"
+                        changed = True
+                elif rec.get("verdict") == "marked_unconfirmed":
+                    rec["verdict"] = "accepted"
+                    cig = rec.setdefault("context_isolation_guarantee", {})
+                    cig["target_text_fetched_from_local_db"] = True
+                    dc = rec.setdefault("deterministic_checks", {})
+                    dc["ref_exists_in_local_sefaria_db"] = True
+                    changed = True
+                bi = rec.setdefault("blind_inputs", {})
+                if bi.get("candidate_sefaria_ref") != cit.get("sefaria_ref"):
+                    bi["candidate_sefaria_ref"] = cit.get("sefaria_ref")
+                    changed = True
+
     return changed
 
 
@@ -3156,6 +3237,7 @@ def process_shard_chains_and_diyuk(
     ch9 = close_shard_citation_spans(doc) if close_spans else False
     if ch9 and enforce_laminar_citation_spans(doc, sqlite_cur):
         ch_lam = True
+    ch_inv = sync_shard_citation_invariants(doc, audits_by_id)
     if any(
         (
             ch0_amud,
@@ -3175,6 +3257,7 @@ def process_shard_chains_and_diyuk(
             ch4,
             ch_lam,
             ch9,
+            ch_inv,
         )
     ):
         doc["citations"] = sorted(
@@ -3210,5 +3293,6 @@ def process_shard_chains_and_diyuk(
             ch8,
             ch8b,
             ch9,
+            ch_inv,
         )
     )

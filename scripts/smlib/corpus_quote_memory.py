@@ -184,7 +184,9 @@ def build_corpus_quote_memory(
                 continue
             acc_scores = ver.get("accuracy_scores")
             if isinstance(acc_scores, dict):
-                if acc_scores.get("triage_tier") != "high" or acc_scores.get("action_flags"):
+                tier_s = acc_scores.get("triage_tier")
+                comp_s = float(acc_scores.get("composite_score") or 0.0)
+                if acc_scores.get("action_flags") or not (tier_s == "high" or (tier_s == "review" and comp_s >= 0.70)):
                     continue
             if cit.get("source_provider", "sefaria") != "sefaria" or not cit.get("source_text_available", True):
                 continue
@@ -203,9 +205,6 @@ def build_corpus_quote_memory(
                 if not ex:
                     continue
                 if store is not None and store.is_non_citational_phrase(ex):
-                    continue
-                log_odds, _sm_df, canon_df = compute_prose_log_odds(ex, sqlite_cur=sqlite_cur)
-                if log_odds >= 1.5 and canon_df <= 2:
                     continue
                 toks = [st for _, _, _, st in _tokenize_with_spans(ex) if st]
                 if len(toks) < 2:
@@ -238,6 +237,10 @@ def build_corpus_quote_memory(
         sref, info = next(iter(by_ref.items()))
         mid_cnt = len(info["mids"])
         min_df = min((_sqlite_rare_df(sqlite_cur, st, df_cache) for st in sig), default=9999)
+        if min_df >= 50:
+            log_odds, _sm_df, canon_df = compute_prose_log_odds(str(info.get("sample") or ""), sqlite_cur=sqlite_cur)
+            if log_odds >= 1.5 and canon_df <= 2:
+                continue
         # Keep if repeated across >= 2 maamarim OR (rare lexical token df < 40 and >= 3 content words or 2 rare)
         qualifies = False
         if (len(sig) >= 3 and (mid_cnt >= 2 or min_df < 40)) or (len(sig) == 2 and min_df < 30 and mid_cnt >= 2):

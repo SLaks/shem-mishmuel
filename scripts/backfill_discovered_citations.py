@@ -319,7 +319,11 @@ def main(argv: list[str] | None = None) -> int:
     audits_doc = load_audits_doc(DATA_DIR / "audits", manifest={}, root=ROOT) if (DATA_DIR / "audits").exists() else {}
     audits_by_id = {str(a.get("audit_id") or ""): a for a in (audits_doc.get("audits") or []) if a.get("audit_id")}
     audit_snap = {
-        k: (v.get("verdict"), (v.get("blind_inputs") or {}).get("candidate_sefaria_ref"))
+        k: (
+            v.get("verdict"),
+            (v.get("blind_inputs") or {}).get("candidate_sefaria_ref"),
+            (v.get("context_isolation_guarantee") or {}).get("target_text_fetched_from_local_db"),
+        )
         for k, v in audits_by_id.items()
     }
     lic_resolver = slr.SourceLicenseResolver()
@@ -350,7 +354,12 @@ def main(argv: list[str] | None = None) -> int:
                     atomic_write_json(sp, doc)
 
     audits_changed = len(audits_by_id) != len(audit_snap) or any(
-        audit_snap.get(k) != (v.get("verdict"), (v.get("blind_inputs") or {}).get("candidate_sefaria_ref"))
+        audit_snap.get(k)
+        != (
+            v.get("verdict"),
+            (v.get("blind_inputs") or {}).get("candidate_sefaria_ref"),
+            (v.get("context_isolation_guarantee") or {}).get("target_text_fetched_from_local_db"),
+        )
         for k, v in audits_by_id.items()
     )
     if audits_changed and not args.dry_run and (DATA_DIR / "audits").exists():

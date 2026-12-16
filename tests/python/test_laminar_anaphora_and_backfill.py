@@ -860,6 +860,83 @@ class TestLaminarAnaphoraAndBackfill(unittest.TestCase):
                     }
                     ccb.enforce_laminar_citation_spans(ez_nested_doc, rconn2.cursor())
                     self.assertEqual([c["sefaria_ref"] for c in ez_nested_doc["citations"]], ["Ezekiel 1:10"])
+
+                    # 6. sync_shard_citation_invariants cleans overlapping extra_anchors, dangling cited_via,
+                    # upgrades marked_unconfirmed audits when resolved, and creates distinct unresolved_source_ids.
+                    inv_audits: dict[str, dict[str, Any]] = {
+                        "aud-cit-upgraded": {
+                            "audit_id": "aud-cit-upgraded",
+                            "verdict": "marked_unconfirmed",
+                            "context_isolation_guarantee": {"target_text_fetched_from_local_db": False},
+                            "blind_inputs": {"candidate_sefaria_ref": "External:מדרש תנחומא"},
+                            "deterministic_checks": {"ref_exists_in_local_sefaria_db": False},
+                        }
+                    }
+                    inv_doc: dict[str, Any] = {
+                        "maamar_id": "test-inv",
+                        "segments": [
+                            {"seg_index": 1, "source_raw": "ויחי שאמר יוסף לשבטים אתם הגוף ואני הראש ובאר" * 2}
+                        ],
+                        "citations": [
+                            {
+                                "citation_id": "cit-upgraded",
+                                "seg_index": 1,
+                                "sefaria_ref": "Midrash Tanchuma, Vayigash 4:2",
+                                "source_text_available": True,
+                                "source_anchor": {
+                                    "char_start": 0,
+                                    "char_end": 40,
+                                    "exact_text": "ויחי שאמר יוסף לשבטים אתם הגוף ואני הראש",
+                                },
+                                "extra_anchors": [
+                                    {
+                                        "char_start": 22,
+                                        "char_end": 40,
+                                        "exact_text": "אתם הגוף ואני הראש",
+                                    }
+                                ],
+                                "cited_via": [{"citation_id": "cit-deleted-parent", "sefaria_ref": "Old"}],
+                                "verification": {"status": "verified_paraphrase", "audit_id": "aud-cit-upgraded"},
+                            }
+                        ],
+                    }
+                    self.assertTrue(ccb.sync_shard_citation_invariants(inv_doc, inv_audits))
+                    c_up = inv_doc["citations"][0]
+                    self.assertNotIn("extra_anchors", c_up)
+                    self.assertNotIn("cited_via", c_up)
+                    self.assertEqual(inv_audits["aud-cit-upgraded"]["verdict"], "accepted")
+                    self.assertTrue(
+                        inv_audits["aud-cit-upgraded"]["context_isolation_guarantee"][
+                            "target_text_fetched_from_local_db"
+                        ]
+                    )
+                    hon_pair: dict[str, Any] = {
+                        "maamar_id": "test-hon-pair",
+                        "segments": [{"seg_index": 1, "source_raw": 'וכתב האר"י ז"ל בלק"ת ... וגם האר"י ז"ל כתב'}],
+                        "citations": [
+                            {
+                                "citation_id": "cit-a1",
+                                "seg_index": 1,
+                                "sefaria_ref": "Likkutei Torah, Korach 1:37",
+                                "display_ref_he": "לקוטי תורה",
+                                "source_anchor": {"char_start": 5, "char_end": 18, "exact_text": 'האר"י ז"ל בלק'},
+                                "verification": {"status": "verified_paraphrase"},
+                            },
+                            {
+                                "citation_id": "cit-a2",
+                                "seg_index": 1,
+                                "sefaria_ref": "Likkutei Torah, Korach 1:37",
+                                "display_ref_he": "לקוטי תורה",
+                                "source_anchor": {"char_start": 25, "char_end": 39, "exact_text": 'האר"י ז"ל כתב'},
+                                "verification": {"status": "verified_paraphrase"},
+                            },
+                        ],
+                    }
+                    ccb.enforce_primary_source_honesty(hon_pair, rconn2.cursor(), inv_audits)
+                    self.assertNotEqual(
+                        hon_pair["citations"][0]["unresolved_source_id"],
+                        hon_pair["citations"][1]["unresolved_source_id"],
+                    )
             _ = AdaptiveLearningStore
 
 
