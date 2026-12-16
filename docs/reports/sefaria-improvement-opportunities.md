@@ -33,6 +33,13 @@ Building a scholarly digital edition and citation-verified knowledge graph on to
 - **Impact**: Naive ref parsers fail with 404 or index mismatches when resolving `Pesachim 111:7` against `Pesachim 56a:7`.
 - **Recommended Improvement**: Normalize all Bavli link/export refs to standard `[daf][a|b]:[seg]` at export time, and add a canonical normalization helper in `Sefaria-Project` ref parsing so numeric *amud* refs resolve cleanly (`daf = (n + 1) // 2`, `a` if `n % 2 == 1` else `b`; implemented in [`scripts/hebrew_ref_resolver.py`](../../scripts/hebrew_ref_resolver.py)).
 
+### 1.5 Category Taxonomy Pollution, Missing Whole-Work Pillars, Unsplit Mega-Blobs & Homonymous Titles
+- **Observed Gaps (`Sefaria-Export` / `Sefaria-Data`)**:
+  1. **Stale `mishnah_tosefta` Fallbacks**: Ingestion fallback paths labeled `1,271` non-Tannaitic books (`36,703` rows, including *Pele Yoetz*, *Mashmia Yeshuah*, *Tur*, *Siddur Ashkenaz*, *Midrash Lekach Tov*, and even modern commentators like *Cassuto*) under `category='mishnah_tosefta'`, causing downstream ranking/authority scorers to misclassify later works as Tier 2 Tannaitic texts.
+  2. **Missing Classical Pillars & `>115K`-Word Unsplit Mega-Blobs**: Bulk exports omitted complete canonical texts frequently cited in Ashkenazi/Chassidic *drush* (*Tur* *Orach Chayim*/*Yoreh Deah*, *Siddur Ashkenaz/Sefard*, *Midrash Tanchuma*, *Teshuvot haRashba* parts I–VII), and bundled entire subsections (e.g. `Teshuvot haRashba part IV`) into single `115,791`-word rows excluded by standard `<= 2,500`-word FTS length guards.
+  3. **Homonymous Title Collisions**: Queries for works sharing a classical and later Chassidic title (notably the Arizal's *Likkutei Torah* vs. Chabad's 1812 *Likkutei Torah*, despite the Arizal's work missing from Sefaria) silently resolved 18th–19th c. *acharonim* to earlier Kabbalistic attributions (`13` corpus instances).
+- **Recommended Improvement**: Enforce canonical category allowlists (`is_canonical_mishnah_tosefta_ref()`), chunk `> 2,500`-word Sefaria nodes at section boundaries on export (`split_mega_blobs`, [`scripts/repair_sqlite_taxonomy.py`](../../scripts/repair_sqlite_taxonomy.py)), ingest complete classical pillars, and maintain automated duplicate-title author/era disambiguation ([`scripts/smlib/works_registry.py`](../../scripts/smlib/works_registry.py)) with honest `"Quoted via..."` (`quoted_in_witnesses[]`) provenance when a primary work is undigitized.
+
 ### 1.3 Diplomatic Preservation vs. Unmarked OCR/Print Mutations
 - **Observed Gap**: Across *Vayeshev* and *Chanukah* alone, live Sefaria *Shem MiShmuel* text differs from the 1927–1934 Piotrków first printing in dozens of places—some fixing genuine printer errors, others silently altering valid Rabbinic forms or introducing new typos without provenance. Conversely, many OCR typos remain unmarked in Sefaria's live text.
 - **Recommended Improvement**: Adopt a non-destructive layered schema alongside raw diplomatic text (`source_raw`):
@@ -81,6 +88,16 @@ During large-scale programmatic citation verification, Sefaria's text endpoints 
 ### 3.4 Reference Obligation Auditing & Negative-Canary Evaluation
 - **Observed Gap**: Precision/recall evaluations on `Sefaria/links` rarely distinguish *missed explicit authority cues* from *unmarked allusions*, and lack automated adversarial decoy checks in verification pipelines.
 - **Recommended Improvement**: Adopt a deterministic **Reference Obligation Ledger** ([`scripts/smlib/obligation_ledger.py`](../../scripts/smlib/obligation_ledger.py)) that flags every explicit authority cue (`המהר"ל`, `בגמ'`, `תקה"ז`) lacking a covering link within `[cs - 55, ce + 95]`, and pair automated/LLM link verification with `6%–12%` shuffled **Negative Canary Decoys** enforced by a strict `< 3%` false-accept gate.
+
+### 3.5 Quote-Worthiness Filtering, Secondary-Work Hijacks, Laminar Spans & Online Citation Graph
+- **Observed Gaps**:
+  1. **Unattributed Late-Work & Liturgy Hijacks**: Flat FTS `LIMIT 16` queries allow late *acharonim* (*Pele Yoetz*, *Tiferet Shlomo*, *Rosh David*, *Mashmia Yeshuah*, *Peri Tzadik*) that quote classical verses, *Siddur* prayers (`מי כעמך ישראל`), or *Midrash* verbatim to hijack primary sources and insert false `cited_via` edges—alongside non-citational Rabbinic prose glue (`ולפי האמור יובן`) mining false 3-word templates.
+  2. **Partial Crossing Overlaps & Concept Clutter**: Independent n-gram matchers emit overlapping crossing spans (`cs1 < cs2 < ce1 < ce2`) instead of unified multi-source spans or strictly nested sub-spans, and repeat identical links on recurring conceptual terms in the same paragraph.
+- **Recommended Improvements**:
+  1. **Tier-Stratified FTS & Inverse Quotation Genealogy**: Query classical Tier 1–3 strata ahead of Tier `>= 4` works and trace embedded parenthetical refs or Tier 1–3 FTS ancestors whenever a late work matches ([`scripts/citation_zone_matcher.py`](../../scripts/citation_zone_matcher.py)).
+  2. **Contrastive Prose Log-Odds & Concept-vs-Glue Gating**: Compare phrase document frequency in a broad target corpus vs. classical canon ([`scripts/smlib/quote_worthiness.py`](../../scripts/smlib/quote_worthiness.py)), archive non-primary expounders off inline footnotes into an external graph rather than dropping or mis-citing them, and deduplicate conceptual allusions to first occurrence per paragraph without curly quote marks.
+  3. **Local Vector+Graph Store (`citation_graph.sqlite`) with Gram-Schmidt Delta Vectors & Interpretive Angles**: Encode orthogonalized `delta_vec` (`expounder - proj_base(expounder)`), quote-masked `residual_vec`, and online positive/negative prototype feedback vectors directly on local SQLite graph edges ([`scripts/smlib/citation_graph.py`](../../scripts/smlib/citation_graph.py)), clustering both external expounders (`expounding_sources[]`) and corpus discourses by interpretive angle ([`scripts/citation_expounder_pipeline.py`](../../scripts/citation_expounder_pipeline.py)).
+  4. **Laminar Span Tree & Multi-Segment Anaphora Stack**: Enforce strictly nested or disjoint citation spans (zero partial crossing overlaps) and resolve anaphoric `"שם"` (`ברש"י שם`) across prior paragraphs via a typed work-locus stack ([`scripts/citation_chain_builder.py`](../../scripts/citation_chain_builder.py)).
 
 ---
 
@@ -135,6 +152,10 @@ During large-scale programmatic citation verification, Sefaria's text endpoints 
   2. **Sefaria Tanach/Chazal `skeleton_vav_yod` shingle overlay** transferring Masoretic/Dicta vocalization onto quoted verses without altering source consonants.
   3. **Declarative consonant-locked collocation rules** (`local_db/rabbinic_nikud_rules.json`) + morphological clash sieves (`scripts/nikud_aligner.py`).
 
+### 6.3 Syntactic Direct-Object Transitivity, Cohortatives & 2-Word Canonical Idiom Overlays
+- **Observed Gap**: Neural vocalizers misread transitive verbs before direct-object pronouns/markers (`יִחְיֶ' אוֹתוֹ` vs. `יְחַיֶּ' אוֹתוֹ`, `הֲדָחָה אֶת` vs. `הִדְחָה אֶת`), plural/cohortative invitations (`בּוֹאוּ נֵרְדְּ` vs. `בּוֹאוּ נֵרֵד`), and uncited 2-word Biblical idioms (`סוּר מְרַע` / `עָשָׂה טוֹב` from *Psalms* 34:15) below 3-word shingle thresholds.
+- **Recommended Improvement**: Pair syntactic prefix-free transitivity/cohortative rules with a consensus 2-word pointed Tanach/Siddur idiom overlay (`build_shadow_idiom_index()` / `overlay_shadow_idioms()` in [`scripts/repair_nikud_and_homographs.py`](../../scripts/repair_nikud_and_homographs.py), stripping Masoretic *maqaf* `U+05BE` and leading canonical proclitics while enforcing consonant locking).
+
 ---
 
 ## 7. Summary Matrix of Upstreamable Components
@@ -152,3 +173,5 @@ During large-scale programmatic citation verification, Sefaria's text endpoints 
 | Stream-debiased embeddings & `HardNeg@12` eval | `-20%` `HardNeg@12` across 10-stream 4-split benchmark | `Sefaria/Rabbinic-Embedding-Bench` | [`scripts/eval_parallel_recall.py`](../../scripts/eval_parallel_recall.py), [`scripts/semantic_embeddings.py`](../../scripts/semantic_embeddings.py) |
 | Rabbinic discourse-aware local `Patot` chunking | Parenthesis/quote-safe Pass-2 snapping at zero API cost | `Sefaria/Patot` | [`scripts/semantic_embeddings.py`](../../scripts/semantic_embeddings.py) |
 | Consonant-locked Rabbinic nikud & homograph rules | `100.00%` vocalizable coverage (`76,231/76,231` tokens) | Dicta/Sefaria vocalization pipelines | [`scripts/nikud_aligner.py`](../../scripts/nikud_aligner.py), [`scripts/repair_nikud_and_homographs.py`](../../scripts/repair_nikud_and_homographs.py) |
+| Taxonomy repair, whole-work pillars & mega-blob splitting | Reclassified `36,703` `mishnah_tosefta` rows; split `115K`-word Rashba blob | `Sefaria-Export` ingestion & categories | [`scripts/repair_sqlite_taxonomy.py`](../../scripts/repair_sqlite_taxonomy.py), [`scripts/smlib/works_registry.py`](../../scripts/smlib/works_registry.py) |
+| Local vector+graph expounder store, Laminar spans & worthiness gate | Eliminated crossing overlaps, Tier 5+ hijacks, & homonym collisions | `Sefaria/links`, Linker v3 & RAG graph | [`scripts/smlib/citation_graph.py`](../../scripts/smlib/citation_graph.py), [`scripts/smlib/quote_worthiness.py`](../../scripts/smlib/quote_worthiness.py), [`scripts/citation_expounder_pipeline.py`](../../scripts/citation_expounder_pipeline.py) |

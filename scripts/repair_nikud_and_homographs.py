@@ -151,7 +151,13 @@ def overlay_shadow_idioms(
         sref, src_toks = hit
         for k in range(2):
             idx = i + k
-            if layer_tags[idx] in ("skip", "sefaria_overlay", "shingle_overlay", "ctx_override"):
+            if layer_tags[idx] in (
+                "skip",
+                "sefaria_overlay",
+                "shingle_overlay",
+                "canonical_repeat_overlay",
+                "ctx_override",
+            ):
                 continue
             rtok = raw_words[idx]
             st_tok = src_toks[k]
@@ -2498,6 +2504,7 @@ def apply_post_merge_overlay_to_doc(
     """Apply Sefaria citation overlay, shingle overlay, repeat propagation, collocation guardrails, and overrides."""
     mid = doc.get("maamar_id", "")
     changed = False
+    idiom_idx = build_shadow_idiom_index(sqlite_cur)
 
     seg_records: list[dict[str, Any]] = []
     for seg in doc.get("segments", []):
@@ -2530,16 +2537,6 @@ def apply_post_merge_overlay_to_doc(
                 provenance_out=provenance_out,
                 prov_prefix=f"{mid}:{seg.get('seg_index')}",
             )
-        idiom_idx = build_shadow_idiom_index(sqlite_cur)
-        if idiom_idx:
-            overlay_shadow_idioms(
-                tok_spans,
-                idiom_idx,
-                choices,
-                tags,
-                provenance_out=provenance_out,
-                prov_prefix=f"{mid}:{seg.get('seg_index')}",
-            )
         seg_records.append(
             {
                 "seg": seg,
@@ -2555,6 +2552,16 @@ def apply_post_merge_overlay_to_doc(
 
     if seg_records:
         propagate_canonical_vocalization_in_maamar(seg_records, mid=mid, provenance_out=provenance_out)
+        if idiom_idx:
+            for rec in seg_records:
+                overlay_shadow_idioms(
+                    rec["tok_spans"],
+                    idiom_idx,
+                    rec["choices"],
+                    rec["layer_tags"],
+                    provenance_out=provenance_out,
+                    prov_prefix=f"{mid}:{rec['seg_index']}",
+                )
 
     for rec in seg_records:
         seg = rec["seg"]

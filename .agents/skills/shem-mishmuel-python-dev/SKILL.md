@@ -66,5 +66,6 @@ All pipeline and maintenance scripts under `scripts/` and `.agents/skills/shem-m
 
 ## Further Reference
 
-- Exact `smlib` exports & signatures: [smlib-api.md](./references/smlib-api.md)
+- Exact `smlib` exports & signatures: [smlib-api.md](./references/smlib-api.md) (`citation_graph`, `quote_worthiness`, `ExpounderStage1Verdict`, `ExpounderStage2Verdict`)
 - Historical bug root causes and safeguards: [Engineering Fixes Index](../../../docs/engineering-fixes/INDEX.md)
+- Upstream Sefaria findings rule: whenever Python/SQLite work reveals a new Sefaria export/API/taxonomy/Linker/NLP gap, append it cleanly to [docs/reports/sefaria-improvement-opportunities.md](../../../docs/reports/sefaria-improvement-opportunities.md) in the code/docs commit.

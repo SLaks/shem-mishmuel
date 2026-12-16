@@ -1302,6 +1302,10 @@ def repair_wrong_witness_citations(
                         cit["canonical_excerpt_he"] = _center_excerpt_for_anchor(anc_text, exact_text, max_len=560)
                         cit.pop("quote_spans", None)
                         ver["status"] = "verified_exact" if anc_ov >= 0.85 else "verified_paraphrase"
+                        if anc_ov >= 0.85 and isinstance(cit.get("diyuk_check"), dict):
+                            dc = cit["diyuk_check"]
+                            dc.pop("girsa_variant_note_he", None)
+                            dc.pop("diyuk_span", None)
                         if lic_resolver is not None:
                             lic_meta = lic_resolver.resolve(
                                 "sefaria", sefaria_ref=anc_ref, sefaria_url=cit["sefaria_url"]
@@ -1314,6 +1318,14 @@ def repair_wrong_witness_citations(
                             ):
                                 if lic_meta.get(lk):
                                     cit[lk] = lic_meta[lk]
+                        if audits_by_id is not None:
+                            aid = ver.get("audit_id")
+                            if aid and aid in audits_by_id:
+                                bi = audits_by_id[aid].get("blind_inputs")
+                                if isinstance(bi, dict):
+                                    bi["candidate_sefaria_ref"] = anc_ref
+                                if ver["status"] == "verified_exact":
+                                    audits_by_id[aid]["verdict"] = "accepted"
                         changed = True
                         continue
 
@@ -2163,10 +2175,14 @@ def enforce_laminar_citation_spans(
             )
         )
         for idx, b_cit in enumerate(seg_kept):
+            if b_cit.get("_drop_laminar"):
+                continue
             ba = b_cit["source_anchor"]
             b_cs, b_ce = int(ba["char_start"]), int(ba["char_end"])
             b_full = full_cache.get(str(b_cit.get("citation_id") or ""), "")
             for a_cit in seg_kept[:idx]:
+                if a_cit.get("_drop_laminar"):
+                    continue
                 aa = a_cit["source_anchor"]
                 a_cs, a_ce = int(aa["char_start"]), int(aa["char_end"])
                 a_full = full_cache.get(str(a_cit.get("citation_id") or ""), "")
@@ -2329,7 +2345,18 @@ def resolve_anaphoric_sham_citations(
                 continue
             frag = m.group(0)
             if 'רשב"א' in frag:
-                cand_spans.append((m.start(), m.end(), "Teshuvot haRashba part IV", "Teshuvot haRashba part IV"))
+                part_map = {
+                    'ח"א': "I",
+                    'ח"ב': "II",
+                    'ח"ג': "III",
+                    'ח"ד': "IV",
+                    'ח"ה': "V",
+                    'ח"ו': "VI",
+                    'ח"ז': "VII",
+                }
+                roman = next((rom for h_part, rom in part_map.items() if h_part in frag), "")
+                rk = f"Teshuvot haRashba part {roman}" if roman else "Teshuvot haRashba"
+                cand_spans.append((m.start(), m.end(), rk, rk))
             elif "טור" in frag:
                 cand_spans.append((m.start(), m.end(), "Tur", "Tur"))
 
@@ -2401,6 +2428,8 @@ def resolve_anaphoric_sham_citations(
             if not new_url:
                 new_url = f"https://www.sefaria.org/{new_ref.replace(' ', '_').replace(':', '.')}"
             new_cid = f"cit-sham-{mid}-s{si:02d}-{sp_cs}"
+            if _is_covered(sp_cs, full_ce):
+                continue
             if any(c.get("citation_id") == new_cid or c.get("sefaria_ref") == new_ref for c in seg_cits):
                 continue
             new_cit: dict[str, Any] = {
@@ -2519,7 +2548,14 @@ def enforce_primary_source_honesty(doc: dict[str, Any], sqlite_cur: sqlite3.Curs
             if not any(w.get("sefaria_ref") == sref for w in existing_w):
                 existing_w.append(witness)
             cit["quoted_in_witnesses"] = existing_w
-            hint_he = str(disambig.get("preferred_display_he") or 'כתבי האר"י (ליקוטי תורה להאריז"ל)')
+            pref_wid = str(disambig.get("preferred_work_id") or "")
+            pref_ent = reg.by_id.get(pref_wid) if pref_wid else None
+            disp_he = pref_ent.sefer_he if pref_ent is not None else str(disambig.get("preferred_display_he") or "")
+            hint_he = disp_he or (
+                'כתבי האר"י (ליקוטי תורה להאריז"ל)'
+                if any(tok in win for tok in ('אר"י', 'אריז"ל', "הארי"))
+                else str(cit.get("display_ref_he") or sref)
+            )
             cit["sefaria_ref"] = f"External:{hint_he}"
             cit["sefaria_url"] = ""
             cit["display_ref_he"] = hint_he
@@ -2527,6 +2563,13 @@ def enforce_primary_source_honesty(doc: dict[str, Any], sqlite_cur: sqlite3.Curs
             cit["source_text_available"] = False
             cit["source_provider"] = "unavailable"
             cit["canonical_excerpt_he"] = ""
+            cit["unresolved_source_id"] = f"unres-{hashlib.sha1(hint_he.encode('utf-8')).hexdigest()[:10]}"
+            cit.pop("quote_spans", None)
+            for ea in cit.get("extra_anchors") or []:
+                if isinstance(ea, dict):
+                    ea.pop("quote_spans", None)
+            if isinstance(cit.get("diyuk_check"), dict):
+                cit["diyuk_check"].pop("diyuk_span", None)
             if isinstance(cit.get("verification"), dict):
                 cit["verification"]["status"] = "unconfirmed_marked_circle"
             changed = True

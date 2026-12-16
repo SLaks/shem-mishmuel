@@ -22,7 +22,7 @@ import citation_expounder_pipeline as cep
 from smlib import citation_graph as cg
 from smlib.blind import GateError
 from smlib.corpus_commit import rebuild_sources_index
-from smlib.io import atomic_write_json, open_sqlite
+from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, open_sqlite
 
 
 def _make_expounder_mock_db(db_p: Path) -> None:
@@ -150,6 +150,7 @@ class TestExpounderPipelineAndAngleGrouping(unittest.TestCase):
                 s0 = cep.run_stage0([sp], sqlite_cur=scur, graph_conn=gconn)
                 self.assertGreaterEqual(s0["nodes_upserted"], 1)
                 self.assertGreaterEqual(s0["edges_upserted"], 2)
+                self.assertGreaterEqual(s0["angles_stamped"], 1)
 
                 p1 = cep.prepare_s1([sp], run_dir=run_dir, sqlite_cur=scur, graph_conn=gconn)
                 self.assertGreaterEqual(p1["items"], 1)
@@ -191,13 +192,16 @@ class TestExpounderPipelineAndAngleGrouping(unittest.TestCase):
                 with self.assertRaises(GateError):
                     cep.merge_s2([sp], run_dir=run_dir, sqlite_cur=scur, graph_conn=gconn)
 
-                # Clean verdicts reject decoy while accepting genuine Ramban expounder
+                # Clean verdicts reject decoy (looked up via internal key; opaque es2-NNNN ID)
+                key_doc = json.loads((run_dir / "expounder_internal_key.json").read_text(encoding="utf-8"))["items"]
                 clean_verdicts = []
                 for it in s2_batch["items"]:
-                    is_decoy = str(it["bid"]).startswith("es2-decoy-")
+                    bid_s = str(it["bid"])
+                    self.assertFalse(bid_s.startswith("es2-decoy-"))
+                    is_decoy = bool(key_doc[bid_s]["is_canary"])
                     clean_verdicts.append(
                         {
-                            "bid": it["bid"],
+                            "bid": bid_s,
                             "verdict": "rejected" if is_decoy else "accepted",
                             "relationship_tier": "primary_expounder",
                             "angle_label_he": "" if is_decoy else "קיום המלוכה בישראל",
@@ -215,6 +219,35 @@ class TestExpounderPipelineAndAngleGrouping(unittest.TestCase):
                     "SELECT pos_count FROM citation_graph_edges WHERE base_ref='Genesis 49:10' AND related_ref='Ramban on Genesis 49:10:1'"
                 ).fetchone()[0]
                 self.assertGreaterEqual(pos_cnt, 1)
+
+                # Register a DB-only extra expounder under the same angle cluster to test Layer 7 DB enrichment
+                updated_pre = json.loads(sp.read_text(encoding="utf-8"))
+                cur_aid = str(updated_pre["citations"][0]["angle_id"])
+                gconn.execute(
+                    """
+                    INSERT OR IGNORE INTO citation_angle_clusters (base_ref, angle_id, label_he, top_stems_json, sm_count, ext_count)
+                    VALUES ('Genesis 49:10', ?, 'קיום המלוכה בישראל', '[]', 1, 1)
+                    """,
+                    (cur_aid,),
+                )
+                cg.upsert_graph_node(
+                    gconn,
+                    ref_key="Sforno on Genesis 49:10:1",
+                    node_kind="expounder",
+                    source_table="segments",
+                    display_ref_he="ספורנו על בראשית מ״ט:י׳",
+                    chronology_tier=4,
+                )
+                cg.upsert_graph_edge(
+                    gconn,
+                    base_ref="Genesis 49:10",
+                    related_ref="Sforno on Genesis 49:10:1",
+                    edge_kind="expounds_primary",
+                    angle_id=cur_aid,
+                    angle_label_he="קיום המלוכה בישראל",
+                )
+                bump_sqlite_corpus_epoch(gconn)
+                gconn.commit()
 
             updated_doc = json.loads(sp.read_text(encoding="utf-8"))
             cit0 = updated_doc["citations"][0]
@@ -240,7 +273,11 @@ class TestExpounderPipelineAndAngleGrouping(unittest.TestCase):
             self.assertGreaterEqual(graph_doc["stats"]["citation_expounder_graph_count"], 1)
             l7 = graph_doc["citation_expounder_graph"][0]
             self.assertEqual(l7["base_ref"], "Genesis 49:10")
-            self.assertEqual(l7["angles"][0]["external_expounders"][0]["sefaria_ref"], "Ramban on Genesis 49:10:1")
+            # Also verify DB-only Sforno angle enrichment merged into Layer 7
+            cur_aid = str(cit0["angle_id"])
+            matching_angle = next((a for a in l7["angles"] if a["angle_id"] == cur_aid), l7["angles"][0])
+            ext_refs_l7 = {e["sefaria_ref"] for e in matching_angle["external_expounders"]}
+            self.assertIn("Sforno on Genesis 49:10:1", ext_refs_l7)
 
 
 if __name__ == "__main__":

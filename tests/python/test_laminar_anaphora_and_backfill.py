@@ -16,6 +16,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import backfill_discovered_citations as bdc
 import citation_chain_builder as ccb
+import citation_zone_matcher as czm
 import source_license_resolver as slr
 from smlib import citation_graph as cg
 from smlib.citation_scorer import CitationCorpusContext, score_citation
@@ -82,7 +83,7 @@ def _build_mock_sefaria_db(db_path: Path) -> None:
                 "rishonim",
                 "לפי שנתן ליהודה גבורת ארי ולבנימין חטיפתו של זאב ולנפתלי קלותו של אילה",
                 "לפי שנתן ליהודה גבורת ארי ולבנימין חטיפתו של זאב ולנפתלי קלותו של אילה",
-                3,
+                4,
             ),
             (
                 "Teshuvot haRashba part IV 187:1",
@@ -93,7 +94,7 @@ def _build_mock_sefaria_db(db_path: Path) -> None:
                 "rishonim",
                 "עד כי יבא שילה פירוש שהוא כמו לעד שלא תסור המלוכה לעד",
                 "עד כי יבא שילה פירוש שהוא כמו לעד שלא תסור המלוכה לעד",
-                3,
+                4,
             ),
             (
                 "Likkutei Torah, Korach 1:37",
@@ -240,13 +241,25 @@ class TestLaminarAnaphoraAndBackfill(unittest.TestCase):
             }
 
             lic = slr.SourceLicenseResolver()
+            ctx = CitationCorpusContext.from_sqlite(db_p)
             with open_sqlite(db_p, readonly=True) as sconn, cg.open_citation_graph(gp) as gconn:
+                anc = czm.trace_primary_ancestor_from_late_hits(
+                    sconn.cursor(),
+                    "פירוש שהוא כמו לעד שלא תסור המלוכה לעד",
+                    "",
+                )
+                if anc is None:
+                    self.fail("Expected Rashba Tier-4 ancestor")
+                self.assertEqual(anc[0], "Teshuvot haRashba part IV 187:1")
+
                 res = bdc.backfill_shard_citations(
                     doc,
                     sqlite_cur=sconn.cursor(),
+                    sqlite_conn=sconn,
                     graph_conn=gconn,
                     audits_by_id={},
                     lic_resolver=lic,
+                    ctx=ctx,
                 )
                 self.assertTrue(res["changed"])
                 self.assertGreaterEqual(res["upgraded"], 1)
@@ -303,6 +316,8 @@ class TestLaminarAnaphoraAndBackfill(unittest.TestCase):
                         "sefaria_ref": "Likkutei Torah, Korach 1:37",
                         "sefaria_url": "https://www.sefaria.org/Likkutei_Torah,_Korach.1.37",
                         "canonical_excerpt_he": "יתעלה בחינת הגבורות יותר במעלה מהחסדים",
+                        "quote_spans": [{"char_start": 0, "char_end": 10, "quote_text": "שלעתיד"}],
+                        "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False, "diyuk_span": "x"},
                         "source_text_available": True,
                         "source_provider": "sefaria",
                         "verification": {"status": "verified_paraphrase"},
@@ -318,6 +333,9 @@ class TestLaminarAnaphoraAndBackfill(unittest.TestCase):
                 c_ari: dict[str, Any] = doc["citations"][0]
                 self.assertFalse(c_ari["source_text_available"])
                 self.assertEqual(c_ari["source_provider"], "unavailable")
+                self.assertTrue(str(c_ari.get("unresolved_source_id") or "").startswith("unres-"))
+                self.assertNotIn("quote_spans", c_ari)
+                self.assertNotIn("diyuk_span", c_ari["diyuk_check"])
                 self.assertEqual(c_ari["quoted_in_witnesses"][0]["sefaria_ref"], "Likkutei Torah, Korach 1:37")
 
                 # Anaphora stack resolves both `ברש"י שם` (Seg 2 -> Rashi Genesis 49) & `הרשב"א בתשובה ח"ד` (Seg 1)

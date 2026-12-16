@@ -27,12 +27,14 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import citation_chain_builder as ccb
+import citation_highlighter as ch
 import citation_zone_matcher as czm
 import hebrew_ref_resolver as hrr
 import source_license_resolver as slr
 from smlib import citation_graph as cg
 from smlib.audits_store import load_audits_doc
 from smlib.chronology import TIER_EARLY_ACHARONIM, TIER_RISHONIM, classify_witness_chronology
+from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations
 from smlib.editorial_sync import sync_shard_editorial
 from smlib.io import (
     atomic_write_json,
@@ -122,9 +124,11 @@ def backfill_shard_citations(
     doc: dict[str, Any],
     *,
     sqlite_cur: sqlite3.Cursor,
+    sqlite_conn: sqlite3.Connection,
     graph_conn: sqlite3.Connection,
     audits_by_id: dict[str, dict[str, Any]],
     lic_resolver: slr.SourceLicenseResolver,
+    ctx: CitationCorpusContext,
 ) -> dict[str, Any]:
     """Run deterministic upgrades + primary-source discovery on one shard and update graph bridges."""
     before_map: dict[str, tuple[str, int, int, int, int, str, str]] = {}
@@ -146,6 +150,9 @@ def backfill_shard_citations(
     ch_bridge = _try_upgrade_unavailable_via_bridge(doc, sqlite_cur, graph_conn, lic_resolver)
     ch_chain = ccb.process_shard_chains_and_diyuk(doc, sqlite_cur, audits_by_id, lic_resolver, close_spans=True)
     ch_ed = sync_shard_editorial(doc) if (ch_bridge or ch_chain) else False
+    if ch_bridge or ch_chain or ch_ed:
+        ch.annotate_shard_citations(doc)
+        score_maamar_citations(doc, ctx, sqlite_conn=sqlite_conn)
 
     after_cits = doc.get("citations") or []
     after_by_id = {str(c.get("citation_id") or ""): c for c in after_cits}
@@ -313,18 +320,22 @@ def main(argv: list[str] | None = None) -> int:
     audits_by_id = {str(a.get("audit_id") or ""): a for a in (audits_doc.get("audits") or []) if a.get("audit_id")}
     lic_resolver = slr.SourceLicenseResolver()
     g_path = Path(args.graph_path) if args.graph_path else None
+    db_path = Path(args.db_path)
+    ctx = CitationCorpusContext.from_sqlite(db_path)
 
     totals = {"shards": len(shard_paths), "modified": 0, "upgraded": 0, "archived_expounders": 0, "bridges": 0}
-    with open_sqlite(Path(args.db_path), readonly=True) as sconn, cg.open_citation_graph(g_path) as gconn:
+    with open_sqlite(db_path, readonly=True) as sconn, cg.open_citation_graph(g_path) as gconn:
         scur = sconn.cursor()
         for sp in shard_paths:
             doc = fast_loads(sp.read_text(encoding="utf-8"))
             res = backfill_shard_citations(
                 doc,
                 sqlite_cur=scur,
+                sqlite_conn=sconn,
                 graph_conn=gconn,
                 audits_by_id=audits_by_id,
                 lic_resolver=lic_resolver,
+                ctx=ctx,
             )
             totals["upgraded"] += int(res["upgraded"])
             totals["archived_expounders"] += int(res["archived_expounders"])

@@ -682,10 +682,8 @@ def index_core_pillars() -> dict[str, Any]:
                         f"UPDATE segments SET category=?, chronology_tier=?, era_year=? WHERE sefaria_ref IN ({ph})",
                         (canon_cat, tier, era_yr, *chunk),
                     )
-            con.commit()
-        if segs_added:
-            bump_sqlite_corpus_epoch(con)
-            con.commit()
+                bump_sqlite_corpus_epoch(con)
+                con.commit()
 
     rep = rst.repair_sqlite_taxonomy(DB_PATH)
     return {"works_indexed": works_indexed, "new_segments": segs_added, "repair": rep}

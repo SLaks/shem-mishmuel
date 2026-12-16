@@ -35,7 +35,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import hebrew_ref_resolver as hrr
 from smlib import citation_graph as cg
 from smlib.batching import pack_batches
-from smlib.blind import enforce_canary_gate, gate, load_verdicts_map
+from smlib.blind import enforce_canary_gate, gate, inject_canary_decoys, load_verdicts_map
 from smlib.chronology import TIER_EARLY_ACHARONIM, TIER_RISHONIM, classify_witness_chronology
 from smlib.hebrew_norm import expand_search_abbreviations, fold_final_letters, norm_search_text, strip_proclitics
 from smlib.hebrew_text import trim_word_boundary
@@ -271,6 +271,7 @@ def run_stage0(
         mid = str(doc.get("maamar_id") or "")
         segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", []) if s.get("seg_index") is not None}
         doc_changed = False
+        shard_base_refs: set[str] = set()
 
         for cit in doc.get("citations") or []:
             sref = str(cit.get("sefaria_ref") or "").strip()
@@ -299,6 +300,7 @@ def run_stage0(
                 base_vec=base_vec,
             )
             base_refs_touched.add(sref)
+            shard_base_refs.add(sref)
             nodes_added += 1
 
             # Register Shem MiShmuel segment node & sm_expounds_primary edge
@@ -380,8 +382,8 @@ def run_stage0(
                     )
                     edges_added += 1
 
-        # Cluster angles & stamp provisional angle_id/angle_label_he onto citations
-        for bref in sorted(base_refs_touched):
+        # Cluster only this shard's touched base_refs (avoiding O(shards^2) re-clustering), then stamp angles
+        for bref in sorted(shard_base_refs):
             cg.cluster_angles_for_base_ref(graph_conn, bref)
 
         angle_map_by_ref: dict[str, list[dict[str, Any]]] = {}
@@ -395,12 +397,12 @@ def run_stage0(
                 angle_map_by_ref[sref] = cg.get_angle_groups_for_base_ref(graph_conn, sref)
             groups = angle_map_by_ref[sref]
             matched_grp = next(
-                (g for g in groups if any(sm["ref_key"] == sm_key for sm in g.get("sm_nodes", []))),
+                (g for g in groups if any(sm.get("ref") == sm_key for sm in g.get("sm_members", []))),
                 None,
             )
             if matched_grp:
                 aid = str(matched_grp["angle_id"])
-                albl = str(matched_grp["angle_label_he"])
+                albl = str(matched_grp.get("label_he") or matched_grp.get("angle_label_he") or "")
                 if cit.get("angle_id") != aid or cit.get("angle_label_he") != albl:
                     cit["angle_id"] = aid
                     cit["angle_label_he"] = albl
@@ -530,17 +532,65 @@ def prepare_s2(
     for old_f in batch_dir.glob("es2batch_*.json"):
         old_f.unlink()
 
-    # Inject deterministic off-topic Canary decoys (>= 5 when real_items >= 5, else 1 if >= 1 real item)
-    n_decoys = 5 if len(real_items) >= 5 else (1 if real_items else 0)
+    # Inject shuffled negative Canary decoys via smlib.blind.inject_canary_decoys with opaque sequential IDs
+    min_d = 5 if len(real_items) >= 5 else (1 if real_items else 0)
     decoy_rows = sqlite_cur.execute(
-        "SELECT sefaria_ref, category, he_text FROM segments WHERE category IN ('bavli', 'rishonim') LIMIT 30"
+        "SELECT sefaria_ref, category, he_text FROM segments WHERE category IN ('bavli', 'rishonim') LIMIT 40"
     ).fetchall()
+
+    def _sample_decoys(rng: Any, target_count: int) -> list[dict[str, Any]]:
+        out_d: list[dict[str, Any]] = []
+        if not real_items or not decoy_rows:
+            return out_d
+        shuffled_rows = list(decoy_rows)
+        rng.shuffle(shuffled_rows)
+        for d_idx in range(target_count):
+            anchor_it = real_items[d_idx % len(real_items)]
+            base_pref = anchor_it["base_ref"].split()[0]
+            dec_row = next(
+                (
+                    r
+                    for r in shuffled_rows
+                    if base_pref not in str(r[0]) and str(r[0]) != anchor_it["cand_ref"] and r[2]
+                ),
+                shuffled_rows[d_idx % len(shuffled_rows)],
+            )
+            out_d.append(
+                {
+                    "_is_canary": True,
+                    "base_ref": anchor_it["base_ref"],
+                    "base_display_he": anchor_it["base_display_he"],
+                    "sm_context_he": anchor_it["sm_context_he"],
+                    "cand_ref": str(dec_row[0]),
+                    "cand_display_he": str(dec_row[0]),
+                    "cand_excerpt_he": trim_word_boundary(str(dec_row[2]), 260),
+                    "maamar_id": anchor_it["maamar_id"],
+                    "seg_index": anchor_it["seg_index"],
+                    "citation_id": anchor_it["citation_id"],
+                }
+            )
+        return out_d
+
+    combined, _seed = inject_canary_decoys(
+        [{**it, "_is_canary": False} for it in real_items],
+        _sample_decoys,
+        run_id=run_dir.name,
+        stage="expounder_s2",
+        ratio=0.10,
+        min_decoys=min_d,
+    )
+
     internal_key: dict[str, dict[str, Any]] = {}
     blind_rows: list[dict[str, Any]] = []
-
-    for it in real_items:
-        bid = f"es2-{len(blind_rows) + 1:04d}"
-        internal_key[bid] = {**it, "is_canary": False}
+    n_decoys = 0
+    for idx_row, it in enumerate(combined, 1):
+        bid = f"es2-{idx_row:04d}"
+        is_c = bool(it.get("_is_canary"))
+        if is_c:
+            n_decoys += 1
+        internal_key[bid] = {k: v for k, v in it.items() if k != "_is_canary"}
+        internal_key[bid]["bid"] = bid
+        internal_key[bid]["is_canary"] = is_c
         blind_rows.append(
             {
                 "bid": bid,
@@ -548,35 +598,6 @@ def prepare_s2(
                 "sm_context_he": it["sm_context_he"],
                 "cand_display_he": it["cand_display_he"],
                 "cand_excerpt_he": it["cand_excerpt_he"],
-            }
-        )
-
-    for d_idx in range(n_decoys):
-        if not real_items or not decoy_rows:
-            break
-        anchor_it = real_items[d_idx % len(real_items)]
-        base_pref = anchor_it["base_ref"].split()[0]
-        dec_row = next(
-            (r for r in decoy_rows if base_pref not in str(r[0]) and str(r[0]) != anchor_it["cand_ref"] and r[2]),
-            decoy_rows[d_idx % len(decoy_rows)],
-        )
-        bid = f"es2-decoy-{d_idx + 1:03d}"
-        internal_key[bid] = {
-            "bid": bid,
-            "is_canary": True,
-            "base_ref": anchor_it["base_ref"],
-            "cand_ref": str(dec_row[0]),
-            "maamar_id": anchor_it["maamar_id"],
-            "seg_index": anchor_it["seg_index"],
-            "citation_id": anchor_it["citation_id"],
-        }
-        blind_rows.append(
-            {
-                "bid": bid,
-                "base_ref_he": anchor_it["base_display_he"],
-                "sm_context_he": anchor_it["sm_context_he"],
-                "cand_display_he": str(dec_row[0]),
-                "cand_excerpt_he": trim_word_boundary(str(dec_row[2]), 260),
             }
         )
 
@@ -606,7 +627,7 @@ def merge_s2(
     total_decoys = 0
     false_accepts = 0
     accepted_by_cit: dict[tuple[str, str], list[tuple[int, int, dict[str, Any]]]] = defaultdict(list)
-    feedback_updates = 0
+    feedback_events: list[tuple[str, str, bool, np.ndarray]] = []
     base_refs_touched: set[str] = set()
 
     for bid, meta in internal_items.items():
@@ -624,15 +645,7 @@ def merge_s2(
         q_vec = text_to_feature_vec(str(meta.get("cand_excerpt_he") or "")) - text_to_feature_vec(
             str(meta.get("sm_context_he") or "")
         )
-        cg.record_edge_feedback(
-            graph_conn,
-            base_ref=base_ref,
-            related_ref=cand_ref,
-            edge_kind="expounds_primary",
-            accepted=v_obj.is_accepted,
-            q_delta=cg.normalize_vec(q_vec),
-        )
-        feedback_updates += 1
+        feedback_events.append((base_ref, cand_ref, v_obj.is_accepted, cg.normalize_vec(q_vec)))
         base_refs_touched.add(base_ref)
 
         if v_obj.is_accepted:
@@ -656,12 +669,31 @@ def merge_s2(
             }
             accepted_by_cit[(str(meta["maamar_id"]), str(meta["citation_id"]))].append((tier_rank, tier_c, exp_obj))
 
+    # Enforce BOTH Canary gates strictly BEFORE mutating shards or committing online prototype vectors
+    gate(
+        total_decoys > 0 or not internal_items,
+        "expounder_s2",
+        "missing_canary_verdicts",
+        "Zero canary decoys evaluated.",
+    )
     enforce_canary_gate(
         total_decoys,
         false_accepts,
         max_rate=0.03,
         min_decoys=5 if len(internal_items) >= 6 else min(1, int(key_doc.get("decoy_count") or 0)),
     )
+
+    feedback_updates = 0
+    for base_ref, cand_ref, accepted_flag, q_delta_vec in feedback_events:
+        cg.record_edge_feedback(
+            graph_conn,
+            base_ref=base_ref,
+            related_ref=cand_ref,
+            edge_kind="expounds_primary",
+            accepted=accepted_flag,
+            q_delta=q_delta_vec,
+        )
+        feedback_updates += 1
 
     for bref in sorted(base_refs_touched):
         cg.cluster_angles_for_base_ref(graph_conn, bref)
@@ -699,12 +731,6 @@ def merge_s2(
 
     bump_sqlite_corpus_epoch(graph_conn)
     graph_conn.commit()
-    gate(
-        total_decoys > 0 or not internal_items,
-        "expounder_s2",
-        "missing_canary_verdicts",
-        "Zero canary decoys evaluated.",
-    )
     return {
         "decoys_checked": total_decoys,
         "false_accepts": false_accepts,

@@ -29,7 +29,7 @@ if __package__ in (None, ""):
 
 from smlib.hebrew_norm import norm_quotes, skeleton_vav_yod
 from smlib.hebrew_text import strip_diacritics
-from smlib.io import atomic_write_json
+from smlib.io import atomic_write_json, get_sqlite_corpus_epoch
 from smlib.logging_utils import get_logger
 
 log = get_logger("smlib.works_registry")
@@ -42,6 +42,7 @@ _PUNCT_NORM_RE = re.compile(r"[\"'״׳()\[\],.:;\-/\\#]+")
 _BOUNDARY_CHARS = frozenset((" ", ",", ":", ".", "-", "(", ")", ";", "/"))
 SHORT_CHRONOLOGY_ONLY_PREFIXES = frozenset(("Sha'ar ", "Shaar "))
 _SHORT_CHRONOLOGY_ONLY_PREFIXES = SHORT_CHRONOLOGY_ONLY_PREFIXES
+_AMBIGUOUS_TITLE_CACHE: dict[tuple[int, str, int], dict[str, list[dict[str, Any]]]] = {}
 
 
 def _norm_title_key(text: str) -> str:
@@ -1145,6 +1146,22 @@ class WorksRegistry:
 
     def detect_ambiguous_work_names(self, *, sqlite_cur: Any) -> dict[str, list[dict[str, Any]]]:
         """Automatically detect every Hebrew/English work title shared by >= 2 distinct works/authors."""
+        cache_key: tuple[int, str, int] | None = None
+        if sqlite_cur is not None:
+            db_file = next(
+                (
+                    str(row[2] or "")
+                    for row in sqlite_cur.execute("PRAGMA database_list").fetchall()
+                    if row[1] == "main"
+                ),
+                "",
+            )
+            if db_file:
+                epoch = get_sqlite_corpus_epoch(sqlite_cur.connection)
+                cache_key = (id(self), str(Path(db_file).resolve()), epoch)
+                if cache_key in _AMBIGUOUS_TITLE_CACHE:
+                    return _AMBIGUOUS_TITLE_CACHE[cache_key]
+
         by_norm: dict[str, dict[str, dict[str, Any]]] = {}
 
         def _reg_cand(raw_title: str, ident: str, display_he: str, era_year: int | None, cat: str, stream: str) -> None:
@@ -1189,7 +1206,12 @@ class WorksRegistry:
             except Exception as exc:
                 log.debug("SQLite ambiguous-title scan skipped: %s", exc)
 
-        return {k: list(v.values()) for k, v in sorted(by_norm.items()) if len(v) >= 2}
+        res = {k: list(v.values()) for k, v in sorted(by_norm.items()) if len(v) >= 2}
+        if cache_key is not None:
+            if len(_AMBIGUOUS_TITLE_CACHE) > 64:
+                _AMBIGUOUS_TITLE_CACHE.clear()
+            _AMBIGUOUS_TITLE_CACHE[cache_key] = res
+        return res
 
     def disambiguate_ambiguous_work(
         self,

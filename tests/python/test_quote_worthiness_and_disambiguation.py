@@ -275,6 +275,40 @@ class TestQuoteWorthinessAndDisambiguation(unittest.TestCase):
                 )
             self.assertEqual(mem["entry_count"], 0)
 
+    def test_log_odds_cache_isolated_across_distinct_db_files(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            db1 = Path(td) / "db1.sqlite"
+            db2 = Path(td) / "db2.sqlite"
+            _make_mock_corpus_db(db1)
+            with open_sqlite(db2) as conn2:
+                conn2.execute(
+                    """
+                    CREATE TABLE segments (
+                        sefaria_ref TEXT PRIMARY KEY,
+                        sefaria_url TEXT NOT NULL DEFAULT '',
+                        book_he TEXT NOT NULL DEFAULT '',
+                        author_he TEXT NOT NULL DEFAULT '',
+                        category TEXT NOT NULL DEFAULT 'tanach',
+                        he_text TEXT NOT NULL DEFAULT '',
+                        chronology_tier INTEGER NOT NULL DEFAULT 1,
+                        era_year INTEGER
+                    )
+                    """
+                )
+                conn2.execute("CREATE VIRTUAL TABLE segments_fts USING fts5(sefaria_ref UNINDEXED, he_consonants)")
+                conn2.execute(
+                    "CREATE VIRTUAL TABLE shem_mishmuel_corpus_fts USING fts5(sefaria_ref UNINDEXED, he_consonants)"
+                )
+                conn2.execute("CREATE TABLE corpus_meta (key TEXT PRIMARY KEY, value TEXT)")
+                conn2.execute("INSERT INTO corpus_meta VALUES ('corpus_epoch', '1')")
+                conn2.execute("INSERT INTO shem_mishmuel_corpus_fts VALUES ('Shem MiShmuel 1:1', 'מדבר על ענין זה')")
+            with open_sqlite(db1, readonly=True) as c1, open_sqlite(db2, readonly=True) as c2:
+                lo1, sm1, ca1 = compute_prose_log_odds("ולפי האמור יובן", sqlite_cur=c1.cursor())
+                lo2, sm2, ca2 = compute_prose_log_odds("ולפי האמור יובן", sqlite_cur=c2.cursor())
+            self.assertGreater(sm1, sm2)
+            self.assertGreater(lo1, lo2)
+            self.assertEqual(ca1, ca2)
+
 
 if __name__ == "__main__":
     unittest.main()

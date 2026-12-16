@@ -767,8 +767,8 @@ def _build_citation_expounder_graph(
                     if aid not in entry["angles"]:
                         continue
                     ang = entry["angles"][aid]
-                    for ext in agrp.get("ext_nodes") or []:
-                        er = str(ext.get("ref_key") or "").strip()
+                    for ext in agrp.get("ext_members") or []:
+                        er = str(ext.get("ref") or "").strip()
                         if er and er not in ang["external_expounders"] and not er.startswith("sm:"):
                             ang["external_expounders"][er] = {
                                 "sefaria_ref": er,

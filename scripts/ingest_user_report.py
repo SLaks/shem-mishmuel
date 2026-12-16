@@ -175,7 +175,7 @@ def check_item_detected(
                     int((cb.get("source_anchor") or {}).get("char_start") or 0),
                     int((cb.get("source_anchor") or {}).get("char_end") or 0),
                 )
-                if (acs < bcs < ace < bce) or (bcs < acs < bce < ace) or (0 <= bcs - ace <= 3):
+                if (acs < bcs < ace < bce) or (bcs < acs < bce < ace) or (0 <= bcs - ace <= 3) or (0 <= acs - bce <= 3):
                     return True, "laminar_span_detector"
         return False, ""
 
@@ -450,7 +450,13 @@ def ingest_report(
                     seen_ids.add(cid)
         atomic_write_json(canaries_path, {"schema_version": "1.0.0", "canaries": existing}, indent=2)
 
-    sibling_counts = run_sibling_sweep(signatures, shards_dir=shards_dir, registry_path=registry_path)
+    sibling_counts = run_sibling_sweep(
+        signatures,
+        shards_dir=eff_shards_dir,
+        registry_path=registry_path,
+        learning_path=eff_learning_path,
+        sqlite_path=eff_sqlite_path,
+    )
     return {
         "total_items": len(results),
         "detected_count": sum(1 for r in results if r["detected"]),

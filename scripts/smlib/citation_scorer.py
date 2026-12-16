@@ -1389,6 +1389,23 @@ def _recommended_action(weakest: str, flags: list[str], triage_tier: str) -> str
     return f"blind_review_{weakest}"
 
 
+_LEARNING_STORE_CACHE: tuple[str, int, AdaptiveLearningStore] | None = None
+
+
+def _cached_scorer_learning_store(path: Path | None = None) -> AdaptiveLearningStore:
+    """Return mtime-cached AdaptiveLearningStore so score_citation avoids reloading JSON per citation."""
+    global _LEARNING_STORE_CACHE
+    eff_path = DEFAULT_LEARNING_PATH if path is None else path
+    try:
+        mt = eff_path.stat().st_mtime_ns if eff_path.exists() else -1
+    except OSError:
+        mt = -1
+    p_str = str(eff_path)
+    if _LEARNING_STORE_CACHE is None or _LEARNING_STORE_CACHE[0] != p_str or _LEARNING_STORE_CACHE[1] != mt:
+        _LEARNING_STORE_CACHE = (p_str, mt, AdaptiveLearningStore.load(eff_path))
+    return _LEARNING_STORE_CACHE[2]
+
+
 def score_citation(
     cit: dict[str, Any],
     seg_raw: str,
@@ -1477,7 +1494,7 @@ def score_citation(
         disambig = get_works_registry().disambiguate_ambiguous_work(
             sref,
             window_text,
-            store=AdaptiveLearningStore.load(DEFAULT_LEARNING_PATH),
+            store=_cached_scorer_learning_store(),
             sqlite_cur=sqlite_conn.cursor(),
         )
         if not disambig["compatible"] and "AMBIGUOUS_TITLE_MISMATCH" not in all_flags:

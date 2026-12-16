@@ -63,6 +63,7 @@ Run this review in a **fresh read-only `research` subagent** (`invoke_subagent`)
    - Recompute `citation_highlighter.annotate_shard_citations(doc)` **after** any `citation_chain_builder` or `editorial_sync` pass (`pop("quote_spans", None)` must never leave verified citations unhighlighted), and ensure `score_maamar_citations()` + `POST_1926_ANACHRONISM` pruning/replacement run before commit.
    - Route `author_he` through `smlib.work_matcher.prefer_author_he()` so curated `works_registry` entries override generic SQLite placeholders (`"ראשונים / קבלה"`), guard against title-prefix homonym collisions (`Siftei Kohen on Torah` vs. Shach), strip `#<id>` Otzaria chunk IDs from `display_ref_he`, normalize 1-indexed Bavli amud refs (`normalize_bavli_amud_ref`), gate `verified_girsa_variant` to `direct_quote`/`composite_quote`, enforce bidirectional `mavo.kushyos` <-> `segments[].resolves_kushya_ids` sync, and snap `punct_edits` quotes away from mid-word Hebrew positions.
    - When auditing character offsets (`quote_spans`, `diyuk_span`) in pointed Hebrew, never count Unicode nikud codepoints manually—verify slices programmatically in Python.
+   - Verify Laminar citation spans (zero partial crossing overlaps), `citation_graph.sqlite` mutations call `bump_sqlite_corpus_epoch()`, ambiguous-work disambiguation (`WorksRegistry`), and confirm any newly discovered Sefaria/export gaps are recorded in `docs/reports/sefaria-improvement-opportunities.md`.
 
 ## Required Output Format
 

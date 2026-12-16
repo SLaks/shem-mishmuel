@@ -91,7 +91,7 @@ _EXPLICIT_CUE_RE = re.compile(
     r")"
 )
 
-_LOG_ODDS_CACHE: dict[tuple[int, str], tuple[float, int, int]] = {}
+_LOG_ODDS_CACHE: dict[tuple[str, int, str], tuple[float, int, int]] = {}
 
 
 @dataclass(frozen=True)
@@ -153,10 +153,16 @@ def compute_prose_log_odds(
     if len(q_toks) < 2:
         return 0.0, 0, 0
     sig = " ".join(q_toks[:4])
-    epoch = get_sqlite_corpus_epoch(sqlite_cur.connection)
-    ck = (epoch, sig)
-    if ck in _LOG_ODDS_CACHE:
-        return _LOG_ODDS_CACHE[ck]
+    db_file = next(
+        (str(row[2] or "") for row in sqlite_cur.execute("PRAGMA database_list").fetchall() if row[1] == "main"),
+        "",
+    )
+    ck: tuple[str, int, str] | None = None
+    if db_file:
+        epoch = get_sqlite_corpus_epoch(sqlite_cur.connection)
+        ck = (str(Path(db_file).resolve()), epoch, sig)
+        if ck in _LOG_ODDS_CACHE:
+            return _LOG_ODDS_CACHE[ck]
 
     if len(_LOG_ODDS_CACHE) > 20_000:
         _LOG_ODDS_CACHE.clear()
@@ -201,7 +207,8 @@ def compute_prose_log_odds(
 
     log_odds = round(math.log((sm_df + 0.5) / (canon_df + 1.0)), 4)
     res = (log_odds, sm_df, canon_df)
-    _LOG_ODDS_CACHE[ck] = res
+    if ck is not None:
+        _LOG_ODDS_CACHE[ck] = res
     return res
 
 

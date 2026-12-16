@@ -195,23 +195,30 @@ uv run python scripts/pipeline_learning_cli.py --revoke <pipeline> <list_name> <
 ```
 Commit updates to `local_db/pipeline_learning.json`, `local_db/authority_cues_registry.json`, `local_db/rabbinic_nikud_rules.json`, and `local_db/corpus_quote_memory.json` in separate **data** Git commits per `AGENTS.md` Rule 2.
 
-### Step 6F: Contextual Rashei Tevos Disambiguation (`repair_rashei_tevos.py`)
-Before running Step 7 validation, disambiguate any newly added polysemous *rashei tevos* spans across the assembled shards (using `run_batch_wave.py` with `batch_glob: "rtbatch_[0-9]*.json"` and `Model: "flash"` when batches exist):
+### Step 6F: Contextual Rashei Tevos Disambiguation (`repair_rashei_tevos.py`) & Post-Merge Backfill / Expounders (`backfill_discovered_citations.py`, `citation_expounder_pipeline.py`)
+Before running Step 7 validation, disambiguate any newly added polysemous *rashei tevos* spans across the assembled shards (using `run_batch_wave.py` with `batch_glob: "rtbatch_[0-9]*.json"` and `Model: "flash"` when batches exist), run retroactive primary-source upgrades + Laminar/anaphora enforcement (`backfill_discovered_citations.py`), and run the 3-stage expounders & angle-clustering pass (`citation_expounder_pipeline.py`):
 ```powershell
 uv run python scripts/repair_rashei_tevos.py --prepare-batches
 # Run shem-author (Model: flash, --kind rtbatch) -> local_db/rt_disambig_authored/rtauthored_*.json
 uv run python scripts/repair_rashei_tevos.py --apply
+uv run python scripts/backfill_discovered_citations.py --run-dir local_db/runs/<run_id>
+uv run python scripts/citation_expounder_pipeline.py --stage0 --run-dir local_db/runs/<run_id>
+uv run python scripts/citation_expounder_pipeline.py --prepare-s1 --run-dir local_db/runs/<run_id>
+# Stage 1 flash triage -> exp_s1_verdicts/es1verdict_*.json -> --merge-s1 -> --prepare-s2
+# Stage 2 inherit blind verification -> exp_s2_verdicts/es2verdict_*.json -> --merge-s2
 ```
 
 ### Step 7: End-to-End Validation & Health Telemetry
-Run the deterministic schema, consonant, nikud (`>= 97%`), per-paragraph `step_he`, anti-RT-mirror `glosses_he` (`scripts/gloss_filter.py`), Two-Tier parallel, cross-index gates, and docs check:
-- **Post-Merge Ordering & Hard Gates**: Ensure `citation_highlighter.annotate_shard_citations(doc)` runs **after** `citation_chain_builder.process_shard_chains_and_diyuk()` and `editorial_sync.sync_shard_editorial()` (so popped `quote_spans` are always recomputed), `score_maamar_citations()` scores every citation (`0` missing `accuracy_scores`), `POST_1926_ANACHRONISM` citations are replaced or pruned, 1-indexed Bavli amud refs are normalized to `<daf>[ab]`, `verified_girsa_variant` is restricted to `direct_quote`/`composite_quote`, `mavo.kushyos[].resolved_in_segs` stays synced with `segments[].resolves_kushya_ids`, `punct_edits` never split Hebrew words, and raw `#<id>` Otzaria chunk IDs are stripped from `display_ref_he` (`validate_data.py` enforces all of these as hard errors).
+Run the deterministic schema, consonant, nikud (`>= 97%`), per-paragraph `step_he`, anti-RT-mirror `glosses_he` (`scripts/gloss_filter.py`), Two-Tier parallel, cross-index gates, 10-point systemic process audit, and docs check:
+- **Post-Merge Ordering & Hard Gates**: Ensure `citation_highlighter.annotate_shard_citations(doc)` runs **after** `citation_chain_builder.process_shard_chains_and_diyuk()` and `editorial_sync.sync_shard_editorial()` (so popped `quote_spans` are always recomputed), `score_maamar_citations()` scores every citation (`0` missing `accuracy_scores`), `POST_1926_ANACHRONISM` citations are replaced or pruned, 1-indexed Bavli amud refs are normalized to `<daf>[ab]`, `verified_girsa_variant` is restricted to `direct_quote`/`composite_quote`, `mavo.kushyos[].resolved_in_segs` stays synced with `segments[].resolves_kushya_ids`, `punct_edits` never split Hebrew words, partial crossing citation overlaps (`PARTIAL_OVERLAP_SPAN`) and duplicate paragraph `implicit_allusion` concepts are eliminated, and raw `#<id>` / `(קטע ...)` Otzaria chunk IDs are stripped from `display_ref_he`.
 ```powershell
 uv run python scripts/repair_editorial_punct.py
+uv run python scripts/ingest_user_report.py --audit-process --run-dir local_db/runs/<run_id>
 uv run python scripts/validate_data.py --report
 uv run python scripts/verify_docs.py
 ```
 
-## Engineering Fixes Knowledge Base & Python Development Standards
+## Engineering Fixes Knowledge Base, Sefaria Report & Python Development Standards
+- **Upstream Sefaria Report Discipline**: Whenever any pipeline run, SQLite repair, or user-report audit discovers a new Sefaria export/API/taxonomy/Linker/NLP gap (missing classical works, unsplit mega-blobs, wrong category tags, homonymous collisions, or Rabbinic orthography/nikud traps), append the concise evidence and fix reference to [docs/reports/sefaria-improvement-opportunities.md](../../../../docs/reports/sefaria-improvement-opportunities.md) in the corresponding code/docs commit.
 - Before modifying Python scripts, validators, retrievers, or tests, follow `.agents/skills/shem-mishmuel-python-dev/SKILL.md` ([Python Dev Guide](../shem-mishmuel-python-dev/SKILL.md)), parse blind/decision/zone contracts through `smlib.schemas`, pass all runtime dependency parameters explicitly (no optional `=None` dependencies), use `scripts/smlib/` primitives (`open_sqlite`, `bump_sqlite_corpus_epoch`, `SkipCounter`, `gate`), pass explicit `--run-dir` on all run-scoped CLIs, run a fresh `research` subagent review using `.agents/skills/shem-mishmuel-python-review/SKILL.md` after non-trivial Python changes, and run `uv run ruff check`, `uv run ty check`, `uv run pytest -n auto`, and both `unittest` + `python -O -m unittest discover -s tests/python`.
 - Consult `docs/engineering-fixes/INDEX.md` ([Engineering Fixes Index](../../../../docs/engineering-fixes/INDEX.md)) for architectural decisions and regression safeguards.

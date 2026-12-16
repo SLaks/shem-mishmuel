@@ -776,7 +776,7 @@ def extend_candidate_span_bidirectional(
     while cur_l - 1 >= z_sw:
         prv_raw = str(tokens[cur_l - 1]["raw"])
         prv_cons = norm_cons(prv_raw)
-        if prv_cons in ("כתיב", "דכתיב", "שנאמר", "זש״ה", "זשה", "אמרו", "במדרש", "במדר״ת"):
+        if prv_cons in ("כתיב", "דכתיב", "שנאמר", "זשה", "אמרו", "במדרש", "במדרת"):
             break
         if _tok_matches(prv_raw):
             cur_l -= 1
@@ -835,7 +835,7 @@ def trace_primary_ancestor_from_late_hits(
                     if t_tier <= chron.TIER_RISHONIM:
                         return row[0], str(row[1] or ""), canon_cat, str(row[3]), ov
 
-    # 2. Query Tier 1-3 rows directly with core content terms (+ plene/defective subset fallback)
+    # 2. Query Tier 1-4 rows directly with core content terms (+ plene/defective subset fallback)
     queries_to_try: list[str] = [f"NEAR({' '.join(chr(34) + w + chr(34) for w in q_words[:4])}, 10)"]
     if len(q_words) >= 3:
         # Subsets handle MT defective vs. Ashkenazi plene (`ומחוקק` vs `ומחקק`, `יחדיו` vs `יחדו`)
@@ -844,7 +844,8 @@ def trace_primary_ancestor_from_late_hits(
             if len(sub_w) >= 2:
                 queries_to_try.append(f"NEAR({' '.join(chr(34) + w + chr(34) for w in sub_w[:3])}, 12)")
 
-    tier_cond = "AND COALESCE(s.chronology_tier, 6) <= 3" if has_tier else ""
+    wc_cond = "AND s.word_count <= 2500" if "word_count" in cols else ""
+    tier_cond = f"AND COALESCE(s.chronology_tier, 6) <= {chron.TIER_RISHONIM}" if has_tier else ""
     rows: list[tuple[Any, ...]] = []
     seen_rs: set[str] = set()
     for nq in queries_to_try:
@@ -854,7 +855,7 @@ def trace_primary_ancestor_from_late_hits(
                 SELECT s.sefaria_ref, {he_ref_expr}, s.category, s.he_text
                 FROM segments_fts f
                 JOIN segments s ON s.sefaria_ref = f.sefaria_ref
-                WHERE f.he_consonants MATCH ?
+                WHERE f.he_consonants MATCH ? {wc_cond}
                   AND s.category != 'shem_mishmuel'
                   AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
                   {tier_cond}
@@ -929,7 +930,7 @@ def scan_fts_candidates_in_segment(
             FROM segments_fts f
             JOIN segments s ON s.sefaria_ref = f.sefaria_ref
             WHERE f.he_consonants MATCH ? {wc_clause}
-              AND COALESCE(s.chronology_tier, 6) <= 3
+              AND COALESCE(s.chronology_tier, 6) <= 4
               AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
             LIMIT 24
         """
@@ -938,7 +939,7 @@ def scan_fts_candidates_in_segment(
             FROM segments_fts f
             JOIN segments s ON s.sefaria_ref = f.sefaria_ref
             WHERE f.he_consonants MATCH ? {wc_clause}
-              AND COALESCE(s.chronology_tier, 6) >= 4
+              AND COALESCE(s.chronology_tier, 6) >= 5
               AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
             LIMIT 12
         """
