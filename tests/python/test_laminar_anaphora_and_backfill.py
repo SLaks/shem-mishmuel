@@ -559,6 +559,69 @@ class TestLaminarAnaphoraAndBackfill(unittest.TestCase):
             self.assertNotIn("Midrash Tanchuma, Bamidbar 12:1", by_ref)
             # Explicit 'ובטור ...' resolves to Tur, Orach Chayim 292:1
             self.assertIn("Tur, Orach Chayim 292:1", by_ref)
+            # Proclitic explicit cue 'וברש"י' must be recognized
+            rashi_seg = 'וברש"י פ ויחי לפי שנתן ליהודה גבורת ארי'
+            self.assertTrue(
+                has_local_explicit_cue(
+                    {
+                        "citation_id": "cit-r",
+                        "source_anchor": {
+                            "char_start": rashi_seg.index("לפי"),
+                            "char_end": len(rashi_seg),
+                            "exact_text": "לפי שנתן ליהודה גבורת ארי",
+                        },
+                    },
+                    rashi_seg,
+                )
+            )
+            with open_sqlite(db_p) as wconn:
+                wconn.execute(
+                    "INSERT INTO segments (sefaria_ref, sefaria_url, he_ref, book_he, author_he, category, he_text, he_consonants, word_count, chronology_tier, era_year) VALUES (?, '', '', '', '', 'rishonim', ?, ?, 20, 4, 1105)",
+                    (
+                        "Rashi on Genesis 1:1:3",
+                        'שֶׁבַּתְּחִלָּה עָלָה בְמַחֲשָׁבָה לִבְרֹאתוֹ בְּמִדַּת הַדִּין הִקְדִּים מִדַּת רַחֲמִים וְשִׁתְּפָהּ לְמִהַ"דִּ',
+                        "שבתחלה עלה במחשבה לבראתו במדת הדין הקדים מדת רחמים ושתפה למהד",
+                    ),
+                )
+                wconn.execute(
+                    "INSERT INTO segments_fts (sefaria_ref, he_consonants, shingles_4gram) VALUES ('Rashi on Genesis 1:1:3', 'שבתחלה עלה במחשבה לבראתו במדת הדין הקדים מדת רחמים ושתפה למהד', '')"
+                )
+                wconn.execute(
+                    "INSERT INTO segments (sefaria_ref, sefaria_url, he_ref, book_he, author_he, category, he_text, he_consonants, word_count, chronology_tier, era_year) VALUES (?, '', '', '', '', 'rishonim', ?, ?, 2000, 4, 1494)",
+                    (
+                        "Akeidat Yitzchak 63:1:14",
+                        "הקדים מדת רחמים בתחילה עלה במחשבה לבראתו במדת הדין " + ("דבר " * 1500),
+                        "הקדים מדת רחמים בתחילה עלה במחשבה לבראתו במדת הדין " + ("דבר " * 1500),
+                    ),
+                )
+                wconn.execute(
+                    "INSERT INTO segments_fts (sefaria_ref, he_consonants, shingles_4gram) VALUES ('Akeidat Yitzchak 63:1:14', 'הקדים מדת רחמים בתחילה עלה במחשבה לבראתו במדת הדין', '')"
+                )
+                wconn.execute(
+                    "INSERT INTO segments (sefaria_ref, sefaria_url, he_ref, book_he, author_he, category, he_text, he_consonants, word_count, chronology_tier, era_year) VALUES ('Teshuvot haRashba part IV', '', '', 'שו\"ת הרשב\"א חלק ד', 'רשב\"א', 'rishonim', 'עד כי יבא שילה פירוש שהוא כמו לעד שלא תסור המלוכה לעד', 'עד כי יבא שילה פירוש שהוא כמו לעד שלא תסור המלוכה לעד', 115791, 4, 1310)"
+                )
+                wconn.execute(
+                    "INSERT INTO segments_fts (sefaria_ref, he_consonants, shingles_4gram) VALUES ('Teshuvot haRashba part IV', 'עד כי יבא שילה פירוש שהוא כמו לעד שלא תסור המלוכה לעד', '')"
+                )
+                bump_sqlite_corpus_epoch(wconn)
+                wconn.commit()
+            with open_sqlite(db_p, readonly=True) as rconn:
+                anc_rashi = czm.trace_primary_ancestor_from_late_hits(rconn.cursor(), "הקדים מדת הרחמים", "")
+                if anc_rashi is None:
+                    self.fail("Expected Rashi on Genesis 1:1:3 from proclitic-stripped 'הקדים מדת הרחמים'")
+                self.assertEqual(anc_rashi[0], "Rashi on Genesis 1:1:3")
+                sham_doc: dict[str, Any] = {
+                    "maamar_id": "test-blob-skip",
+                    "segments": [
+                        {
+                            "seg_index": 1,
+                            "source_raw": 'והרשב"א בתשובה ח"ד פירש שהוא כמו לעד שלא תסור המלוכה לעד, אבל נוסחת התרגום אינו כן.',
+                        }
+                    ],
+                    "citations": [],
+                }
+                ccb.resolve_anaphoric_sham_citations(sham_doc, rconn.cursor(), {}, lic)
+                self.assertEqual(sham_doc["citations"][0]["sefaria_ref"], "Teshuvot haRashba part IV 187:1")
             _ = AdaptiveLearningStore
 
 

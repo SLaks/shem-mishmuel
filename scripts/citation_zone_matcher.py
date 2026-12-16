@@ -796,6 +796,32 @@ def extend_candidate_span_bidirectional(
     return _strip_edge_tokens(tokens, cur_l, cur_r)
 
 
+def _proclitic_stem_overlap(phrase_text: str, target_he: str) -> float:
+    """Fallback overlap allowing proclitics (`שבתחלה`/`בתחילה`) & vav/yod spelling (`מדת`/`מידת`)."""
+    p_toks = [
+        hn.skeleton_vav_yod(hn.strip_proclitics(w, max_strip=1, min_stem_len=3))
+        for w in norm_cons(rtr.expand_unambiguous_acronyms_for_search(phrase_text)).split()
+        if len(w) >= 2 and w not in STOPWORDS_HE and w not in ("וכו", "וגו")
+    ]
+    if len(p_toks) < 3:
+        return 0.0
+    t_toks = [
+        hn.skeleton_vav_yod(hn.strip_proclitics(w, max_strip=1, min_stem_len=3))
+        for w in norm_cons(rtr.expand_unambiguous_acronyms_for_search(target_he)).split()
+        if len(w) >= 2
+    ]
+    if not t_toks:
+        return 0.0
+    t_set = set(t_toks)
+    hits = sum(
+        1
+        for pw in p_toks
+        if pw in t_set
+        or (len(pw) >= 3 and any(tw.startswith(pw[:3]) or pw.startswith(tw[:3]) for tw in t_set if len(tw) >= 3))
+    )
+    return hits / len(p_toks)
+
+
 def trace_primary_ancestor_from_late_hits(
     conn: sqlite3.Connection | sqlite3.Cursor,
     phrase_raw: str,
@@ -804,10 +830,11 @@ def trace_primary_ancestor_from_late_hits(
     local_context_he: str = "",
 ) -> tuple[str, str, str, str, float] | None:
     """When FTS hits a Tier >= 4 secondary work, trace parenthetical refs or Tier 1-4 FTS rows."""
+    clean_phrase = re.sub(r"\b(?:וכו|וגו)['\"״׳]*", " ", (phrase_raw or "").replace("\u05be", " "))
     raw_qw = [
         w
-        for w in norm_cons(rtr.expand_unambiguous_acronyms_for_search(phrase_raw)).split()
-        if len(w) >= 2 and w not in STOPWORDS_HE
+        for w in norm_cons(rtr.expand_unambiguous_acronyms_for_search(clean_phrase)).split()
+        if len(w) >= 2 and w not in STOPWORDS_HE and w not in ("וכו", "וגו")
     ]
     q_words = [
         w
@@ -851,12 +878,20 @@ def trace_primary_ancestor_from_late_hits(
 
     # 2. Query Tier 1-4 rows directly with core content terms (+ middle/tail & proclitic-stripped fallbacks)
     queries_to_try: list[str] = [f"NEAR({' '.join(chr(34) + w + chr(34) for w in q_words[:4])}, 10)"]
+    stripped_all = [hn.strip_proclitics(w, max_strip=1, min_stem_len=3) for w in q_words]
+    if stripped_all[:4] != q_words[:4]:
+        queries_to_try.append(f"NEAR({' '.join(chr(34) + w + chr(34) for w in stripped_all[:4])}, 12)")
     if len(q_words) >= 3:
-        # Subsets handle MT defective vs. Ashkenazi plene (`ומחוקק` vs `ומחקק`, `יחדיו` vs `יחדו`)
+        # Subsets handle MT defective vs. Ashkenazi plene (`ומחוקק` vs `ומחקק`, `יחדיו` vs `יחדו`, `הקדים`+`רחמים`)
         for drop_idx in range(min(4, len(q_words))):
             sub_w = [w for idx_w, w in enumerate(q_words[:4]) if idx_w != drop_idx]
             if len(sub_w) >= 2:
                 queries_to_try.append(f"NEAR({' '.join(chr(34) + w + chr(34) for w in sub_w[:3])}, 12)")
+        sub_s = [w for w in stripped_all[1:4] if len(w) >= 3]
+        if len(sub_s) >= 2:
+            queries_to_try.append(f"NEAR({' '.join(chr(34) + w + chr(34) for w in sub_s)}, 12)")
+        if len(q_words) >= 4:
+            queries_to_try.append(f"NEAR({' '.join(chr(34) + w + chr(34) for w in q_words[1:3])}, 8)")
     if len(q_words) >= 5:
         mid_w = [w for w in q_words[1:-1] if len(w) >= 3]
         if len(mid_w) >= 3:
@@ -864,10 +899,7 @@ def trace_primary_ancestor_from_late_hits(
         tail_w = [w for w in q_words[-4:] if len(w) >= 3][:3]
         if len(tail_w) >= 2:
             queries_to_try.append(f"NEAR({' '.join(chr(34) + w + chr(34) for w in tail_w)}, 12)")
-        stripped_core = [
-            hn.strip_proclitics(w, max_strip=1, min_stem_len=3)
-            for w in (q_words[1], q_words[len(q_words) // 2], q_words[-1])
-        ]
+        stripped_core = [stripped_all[1], stripped_all[len(q_words) // 2], stripped_all[-1]]
         if len(stripped_core) >= 2:
             queries_to_try.append(f"NEAR({' '.join(chr(34) + w + chr(34) for w in stripped_core)}, 14)")
 
@@ -904,7 +936,7 @@ def trace_primary_ancestor_from_late_hits(
         if len(rows) >= 12 and not liturgical_hint:
             break
 
-    best: tuple[tuple[float, int, int, int], tuple[str, str, str, str, float]] | None = None
+    best: tuple[tuple[float, int, int, int, int, int], tuple[str, str, str, str, float]] | None = None
     for rs, rhs, rcat, rhe in rows:
         if not rhe or hrr.is_non_classical_ref(rs):
             continue
@@ -914,8 +946,10 @@ def trace_primary_ancestor_from_late_hits(
             continue
         if tier > chron.TIER_RISHONIM:
             continue
-        ov = asymmetric_word_overlap(phrase_raw, rhe)
-        if ov < 0.72:
+        ov = asymmetric_word_overlap(clean_phrase, rhe)
+        stem_ov = _proclitic_stem_overlap(clean_phrase, rhe) if ov >= 0.45 else 0.0
+        eff_ov = max(ov, stem_ov)
+        if eff_ov < 0.72:
             continue
         is_siddur = (
             1
@@ -923,9 +957,16 @@ def trace_primary_ancestor_from_late_hits(
             else 0
         )
         norm_cat = _REG.normalize_citation_category(canon_cat)
-        skey = (round(ov, 2), is_siddur, -tier, -CLASSICAL_CAT_PRIORITY.get(norm_cat, 50))
+        skey = (
+            round(eff_ov, 1),
+            is_siddur,
+            -tier,
+            -(era_y if era_y is not None else 1900),
+            -CLASSICAL_CAT_PRIORITY.get(norm_cat, 50),
+            -len(rhe),
+        )
         if best is None or skey > best[0]:
-            best = (skey, (rs, str(rhs or ""), canon_cat, str(rhe), ov))
+            best = (skey, (rs, str(rhs or ""), canon_cat, str(rhe), eff_ov))
     return best[1] if best else None
 
 

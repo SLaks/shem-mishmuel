@@ -1167,7 +1167,7 @@ def run_semantic_diyuk_check(doc: dict[str, Any]) -> bool:
 
 def _stem_set_for_text(text: str) -> set[str]:
     stems: set[str] = set()
-    for w in czm.norm_cons(czm.expand_aramaic_abbrs(text)).split():
+    for w in czm.norm_cons(czm.expand_aramaic_abbrs((text or "").replace("\u05be", " "))).split():
         if not w:
             continue
         stems.add(czm.skeleton_vav_yod(w))
@@ -1242,6 +1242,17 @@ def repair_wrong_witness_citations(
             continue
 
         cur_full = _fetch_full_source_text(cit, sqlite_cur)
+        seg_raw_trim = seg_raw_by_idx.get(int(cit.get("seg_index") or 0), "")
+        if seg_raw_trim and cur_full and _trim_non_source_trailing_clause(cit, seg_raw_trim, cur_full):
+            exact_text = (cit.get("source_anchor") or {}).get("exact_text") or ""
+            q_words = [
+                w
+                for w in czm.norm_cons(czm.expand_aramaic_abbrs(exact_text)).split()
+                if len(w) >= 3 and w not in czm.STOPWORDS_HE
+            ]
+            changed = True
+            if len(q_words) < 2:
+                continue
         if not cur_full:
             continue
         cur_stems = _stem_set_for_text(cur_full)
@@ -1353,7 +1364,13 @@ def repair_wrong_witness_citations(
                                 idx_lit = seg_raw_pre.find(lit_phrase, max(0, cs_pre - 55), ce_pre + 5)
                                 if idx_lit >= 0:
                                     new_cs = idx_lit
-                            m_lead = re.match(r"^(?:ז[\"״']ל|ו?הנה|כי)\s+", seg_raw_pre[new_cs:new_ce])
+                            if (
+                                new_cs >= 2
+                                and seg_raw_pre[new_cs - 2 : new_cs] in ('ז"', "ז״", "ז'")
+                                and seg_raw_pre[new_cs : new_cs + 2] == "ל "
+                            ):
+                                new_cs += 2
+                            m_lead = re.match(r"^(?:ז[\"״']ל|[\"״']?ל|ו?הנה|כי)\s+", seg_raw_pre[new_cs:new_ce])
                             if m_lead:
                                 new_cs += m_lead.end()
                             sa_cur = cit.setdefault("source_anchor", {})
@@ -2379,6 +2396,55 @@ def enforce_laminar_citation_spans(
                 classify_witness_chronology(c.get("sefaria_ref") or "", c.get("category") or "")[0],
             )
         )
+        # 3A. First resolve partial crossing overlaps (`a_cs < b_cs < a_ce < b_ce`) before Rule B absorption
+        for idx, b_cit in enumerate(seg_kept):
+            if b_cit.get("_drop_laminar"):
+                continue
+            ba = b_cit["source_anchor"]
+            b_cs, b_ce = int(ba["char_start"]), int(ba["char_end"])
+            b_full = full_cache.get(str(b_cit.get("citation_id") or ""), "")
+            for a_cit in seg_kept[:idx]:
+                if a_cit.get("_drop_laminar"):
+                    continue
+                aa = a_cit["source_anchor"]
+                a_cs, a_ce = int(aa["char_start"]), int(aa["char_end"])
+                a_full = full_cache.get(str(a_cit.get("citation_id") or ""), "")
+                if a_cs < b_cs < a_ce < b_ce:
+                    comb_txt = seg_raw[a_cs:b_ce] if seg_raw else ""
+                    if a_full and comb_txt and czm.asymmetric_word_overlap(comb_txt, a_full) >= 0.72:
+                        aa["char_end"] = b_ce
+                        aa["exact_text"] = comb_txt
+                        a_ce = b_ce
+                        a_cit.pop("quote_spans", None)
+                        changed = True
+                    elif b_full and comb_txt and czm.asymmetric_word_overlap(comb_txt, b_full) >= 0.72:
+                        ba["char_start"] = a_cs
+                        ba["exact_text"] = comb_txt
+                        b_cs = a_cs
+                        b_cit.pop("quote_spans", None)
+                        changed = True
+                    else:
+                        new_ce = b_cs
+                        while new_ce > a_cs and seg_raw and seg_raw[new_ce - 1] in " \t\n,.;:":
+                            new_ce -= 1
+                        if new_ce - a_cs >= 6 and seg_raw:
+                            aa["char_end"] = new_ce
+                            aa["exact_text"] = seg_raw[a_cs:new_ce]
+                            a_ce = new_ce
+                            a_cit.pop("quote_spans", None)
+                            changed = True
+                        else:
+                            new_bcs = a_ce
+                            while new_bcs < b_ce and seg_raw and seg_raw[new_bcs] in " \t\n,.;:":
+                                new_bcs += 1
+                            if b_ce - new_bcs >= 6 and seg_raw:
+                                ba["char_start"] = new_bcs
+                                ba["exact_text"] = seg_raw[new_bcs:b_ce]
+                                b_cs = new_bcs
+                                b_cit.pop("quote_spans", None)
+                                changed = True
+
+        # 3B. Strict nesting drop (`a_tier <= b_tier`) + adjacent Tier-1 primary absorption (`0 <= b_cs - a_ce <= 3`)
         for idx, b_cit in enumerate(seg_kept):
             if b_cit.get("_drop_laminar"):
                 continue
@@ -2397,7 +2463,6 @@ def enforce_laminar_citation_spans(
                 b_tier, _ = classify_witness_chronology(
                     str(b_cit.get("sefaria_ref") or ""), str(b_cit.get("category") or "")
                 )
-                # Strict nesting `a_cs <= b_cs and b_ce <= a_ce`: drop unattributed later witness covered by earlier outer primary
                 if a_cs <= b_cs and b_ce <= a_ce and a_tier <= b_tier:
                     b_txt = str(ba.get("exact_text") or "")
                     b_win = seg_raw[max(0, b_cs - 40) : min(len(seg_raw), b_cs + 12)]
@@ -2411,7 +2476,6 @@ def enforce_laminar_citation_spans(
                         b_cit["_drop_laminar"] = True
                         changed = True
                         continue
-                # Gap <= 3 chars: unify same canonical fit or absorb adjacent unattributed fragment into Tier 1 primary
                 if 0 <= (b_cs - a_ce) <= 3 and seg_raw:
                     comb_txt = seg_raw[a_cs:b_ce]
                     if a_cit.get("sefaria_ref") == b_cit.get("sefaria_ref"):
@@ -2433,7 +2497,6 @@ def enforce_laminar_citation_spans(
                         hits_a = sum(1 for aw in a_txt_words if _token_matches_source_word(aw, b_st_set, b_raw_w))
                         b_abs_ok = (hits_a / len(a_txt_words)) >= 0.75
                     if b_abs_ok:
-                        # Coerce b to strictly cover a..b_ce; drop adjacent unattributed fragment when Tier 1 absorbs Tier >= 2
                         ba["char_start"] = a_cs
                         ba["exact_text"] = comb_txt
                         b_cs = a_cs
@@ -2450,42 +2513,6 @@ def enforce_laminar_citation_spans(
                                 b_ce = int(ba["char_end"])
                         changed = True
                         continue
-                # Partial crossing overlap: a_cs < b_cs < a_ce < b_ce
-                if a_cs < b_cs < a_ce < b_ce:
-                    comb_txt = seg_raw[a_cs:b_ce] if seg_raw else ""
-                    if a_full and comb_txt and czm.asymmetric_word_overlap(comb_txt, a_full) >= 0.72:
-                        aa["char_end"] = b_ce
-                        aa["exact_text"] = comb_txt
-                        a_ce = b_ce
-                        a_cit.pop("quote_spans", None)
-                        changed = True
-                    elif b_full and comb_txt and czm.asymmetric_word_overlap(comb_txt, b_full) >= 0.72:
-                        ba["char_start"] = a_cs
-                        ba["exact_text"] = comb_txt
-                        b_cs = a_cs
-                        b_cit.pop("quote_spans", None)
-                        changed = True
-                    else:
-                        # Disjoint split: trim outer trailing tail back before b_cs
-                        new_ce = b_cs
-                        while new_ce > a_cs and seg_raw and seg_raw[new_ce - 1] in " \t\n,.;:":
-                            new_ce -= 1
-                        if new_ce - a_cs >= 6 and seg_raw:
-                            aa["char_end"] = new_ce
-                            aa["exact_text"] = seg_raw[a_cs:new_ce]
-                            a_ce = new_ce
-                            a_cit.pop("quote_spans", None)
-                            changed = True
-                        else:
-                            new_bcs = a_ce
-                            while new_bcs < b_ce and seg_raw and seg_raw[new_bcs] in " \t\n,.;:":
-                                new_bcs += 1
-                            if b_ce - new_bcs >= 6 and seg_raw:
-                                ba["char_start"] = new_bcs
-                                ba["exact_text"] = seg_raw[new_bcs:b_ce]
-                                b_cs = new_bcs
-                                b_cit.pop("quote_spans", None)
-                                changed = True
 
         kept_cits.extend(c for c in seg_kept if not c.pop("_drop_laminar", False))
 
@@ -2612,7 +2639,10 @@ def resolve_anaphoric_sham_citations(
                 sp_cs += 1
             # Inspect following clause up to sentence end or next citation introducer for FTS matching inside `wk_pref`
             follow = raw[sp_ce : min(len(raw), sp_ce + 140)]
-            m_stop = re.search(r'[.;?!]|(?:\s+(?:וכ?מש["״\']?כ|ו?ד?איתא|ו?ב?גמ\'|ו?ב?מדרש|ו?ה?אר["״\']?י))', follow)
+            m_stop = re.search(
+                r'[.;?!]|,\s*אבל\b|(?:\s+(?:וכ?מש["״\']?כ|ו?ד?איתא|ו?ב?גמ\'|ו?ב?מדרש|ו?ה?אר["״\']?י))',
+                follow,
+            )
             clause = follow[: m_stop.start()] if m_stop else follow
             full_ce = min(len(raw), sp_ce + len(clause))
             if full_ce - sp_cs < 14:
@@ -2671,36 +2701,37 @@ def resolve_anaphoric_sham_citations(
                     f"NEAR({' '.join(chr(34) + w + chr(34) for w in (verse_kw[-2:] + stripped_qw[:2]))}, 35)"
                 )
             if len(stripped_qw) >= 2:
-                t0 = (
-                    f'("{q_words[0]}" OR "{stripped_qw[0]}")' if q_words[0] != stripped_qw[0] else f'"{stripped_qw[0]}"'
-                )
-                t1 = (
-                    f'("{q_words[1]}" OR "{stripped_qw[1]}")' if q_words[1] != stripped_qw[1] else f'"{stripped_qw[1]}"'
-                )
+                for pi in range(min(len(stripped_qw) - 1, 7)):
+                    wa_p, wa_r = stripped_qw[pi], q_words[pi]
+                    wb_p, wb_r = stripped_qw[pi + 1], q_words[pi + 1]
+                    ta = f'("{wa_r}" OR "{wa_p}")' if wa_r != wa_p else f'"{wa_p}"'
+                    tb = f'("{wb_r}" OR "{wb_p}")' if wb_r != wb_p else f'"{wb_p}"'
+                    locus_queries.append(f"{ta} AND {tb}")
                 t_last = (
                     f'("{q_words[-1]}" OR "{stripped_qw[-1]}")'
                     if q_words[-1] != stripped_qw[-1]
                     else f'"{stripped_qw[-1]}"'
                 )
-                locus_queries.append(f"{t0} AND {t1}")
-                locus_queries.append(f"{t1} AND {t_last}")
                 locus_queries.append(t_last)
 
-            # Filter by chapter prefix first, then broader work prefix
+            # Filter by chapter prefix first, then exact work prefix (`Tur, %` never `Turei Zahav`)
+            cols_sham = {str(r[1]) for r in sqlite_cur.execute("PRAGMA table_info(segments)").fetchall()}
+            wc_cond_sham = "AND (s.word_count IS NULL OR s.word_count <= 2500)" if "word_count" in cols_sham else ""
             chap_pref = re.sub(r":[^:]+$", "", locus_hint)
+            work_like = "Tur, %" if wk_pref == "Tur" else f"%{wk_pref}%"
             best_hit: tuple[float, str, str, str, str, str] | None = None
             clause_plus_ctx = f"{clause} {' '.join(verse_kw)}" if verse_kw else (clause or anchor_txt)
-            for pref_like in (f"{chap_pref}%", f"%{wk_pref}%"):
+            for pref_like in (f"{chap_pref}%", work_like):
                 seen_loc_rs: set[str] = set()
                 for fts_q in locus_queries:
                     try:
                         rows = sqlite_cur.execute(
-                            """
+                            f"""
                             SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text,
                                    COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref))
                             FROM segments_fts f
                             JOIN segments s ON s.sefaria_ref = f.sefaria_ref
-                            WHERE f.he_consonants MATCH ? AND s.sefaria_ref LIKE ?
+                            WHERE f.he_consonants MATCH ? AND s.sefaria_ref LIKE ? {wc_cond_sham}
                             LIMIT 16
                             """,
                             (fts_q, pref_like),
@@ -2918,6 +2949,8 @@ def process_shard_chains_and_diyuk(
     ch8 = run_semantic_diyuk_check(doc)
     ch8b = sanitize_paraphrase_girsa_status(doc)
     ch9 = close_shard_citation_spans(doc) if close_spans else False
+    if ch9 and enforce_laminar_citation_spans(doc, sqlite_cur):
+        ch_lam = True
     if any(
         (
             ch0_amud,

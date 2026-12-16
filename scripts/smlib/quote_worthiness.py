@@ -85,7 +85,7 @@ _CONNECTOR_STEMS: frozenset[str] = frozenset(
 
 _EXPLICIT_CUE_RE = re.compile(
     r"(?:^|[\s,(])(?:"
-    r"ב?(?:מדר\"ת|מדרש|מד\"ר|רש\"י|פירש\"י|רמב\"ן|רמב\"ם|רשב\"א|טור|תוס'|תוספות|זוה\"ק|זוהר|תקה\"ז|מהר\"ל|מהרש\"א|גמ'|גמרא|ש\"ס|ירושלמי|סדור|סידור|זמירות|תרגום|ראשונים)"
+    r"ו?ב?(?:מדר\"ת|מדרש|מד\"ר|רש\"י|פירש\"י|רמב\"ן|רמב\"ם|רשב\"א|טור|תוס'|תוספות|זוה\"ק|זוהר|תקה\"ז|מהר\"ל|מהרש\"א|גמ'|גמרא|ש\"ס|ירושלמי|סדור|סידור|זמירות|תרגום|ראשונים)"
     r"|כמ\"ש|וכמ\"ש|זש\"ה|שנא'|שנאמר|כתיב|דכתיב|אמרו\s+ז\"ל|שאמרו\s+ז\"ל|תנו\s+רבנן|ת\"ר|תנן|תניא|דאיתא|איתא\s+ב"
     r"|כמו\s+שכתב|שכתב\s|וז\"ל|האר\"י|אריז\"ל|כ\"ק\s+אאמו\"ר|כ\"ק\s+אבי"
     r")"
@@ -304,7 +304,7 @@ def evaluate_citation_worthiness(
         return WorthinessDecision(False, orig_mode, False, False, False, 0.0, "post_1926_anachronism")
 
     explicit_cue = has_local_explicit_cue(cit, segment_raw)
-    log_odds, _sm_df, canon_df = compute_prose_log_odds(exact, sqlite_cur=sqlite_cur)
+    log_odds, sm_df, canon_df = compute_prose_log_odds(exact, sqlite_cur=sqlite_cur)
     is_glue = _is_syntactic_discourse_glue(exact)
 
     if not explicit_cue and is_glue and tier >= TIER_RISHONIM:
@@ -333,7 +333,7 @@ def evaluate_citation_worthiness(
             return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "syntactic_discourse_glue")
         if _echoes_nearby_cited_verse(exact, seg_citations, cs, ce, cid):
             return WorthinessDecision(False, orig_mode, False, False, True, log_odds, "echoes_nearby_cited_verse")
-        if log_odds >= 0.8 and canon_df <= 2 and orig_mode != "implicit_allusion":
+        if sm_df >= 5 and log_odds >= 0.8 and canon_df <= 2 and orig_mode != "implicit_allusion":
             return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "high_sm_prose_log_odds")
 
     # 4. Concept-allusion retention (keep substantive concepts without curly quotes, dedup per segment)
