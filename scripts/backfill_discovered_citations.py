@@ -32,7 +32,7 @@ import citation_zone_matcher as czm
 import hebrew_ref_resolver as hrr
 import source_license_resolver as slr
 from smlib import citation_graph as cg
-from smlib.audits_store import load_audits_doc
+from smlib.audits_store import load_audits_doc, save_sharded_audits
 from smlib.chronology import TIER_EARLY_ACHARONIM, TIER_RISHONIM, classify_witness_chronology
 from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations
 from smlib.editorial_sync import sync_shard_editorial
@@ -318,6 +318,10 @@ def main(argv: list[str] | None = None) -> int:
 
     audits_doc = load_audits_doc(DATA_DIR / "audits", manifest={}, root=ROOT) if (DATA_DIR / "audits").exists() else {}
     audits_by_id = {str(a.get("audit_id") or ""): a for a in (audits_doc.get("audits") or []) if a.get("audit_id")}
+    audit_snap = {
+        k: (v.get("verdict"), (v.get("blind_inputs") or {}).get("candidate_sefaria_ref"))
+        for k, v in audits_by_id.items()
+    }
     lic_resolver = slr.SourceLicenseResolver()
     g_path = Path(args.graph_path) if args.graph_path else None
     db_path = Path(args.db_path)
@@ -344,6 +348,17 @@ def main(argv: list[str] | None = None) -> int:
                 totals["modified"] += 1
                 if not args.dry_run:
                     atomic_write_json(sp, doc)
+
+    audits_changed = len(audits_by_id) != len(audit_snap) or any(
+        audit_snap.get(k) != (v.get("verdict"), (v.get("blind_inputs") or {}).get("candidate_sefaria_ref"))
+        for k, v in audits_by_id.items()
+    )
+    if audits_changed and not args.dry_run and (DATA_DIR / "audits").exists():
+        save_sharded_audits(
+            {"schema_version": str(audits_doc.get("schema_version") or "1.0.0"), "audits": list(audits_by_id.values())},
+            audits_dir=DATA_DIR / "audits",
+            root=ROOT,
+        )
 
     print(
         f"Backfill summary ({'dry-run' if args.dry_run else 'applied'}): "

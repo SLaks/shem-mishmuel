@@ -320,16 +320,24 @@ class TestLaminarAnaphoraAndBackfill(unittest.TestCase):
                         "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False, "diyuk_span": "x"},
                         "source_text_available": True,
                         "source_provider": "sefaria",
-                        "verification": {"status": "verified_paraphrase"},
+                        "verification": {"status": "verified_paraphrase", "audit_id": "aud-cit-ari"},
                     }
                 ],
             }
             lic = slr.SourceLicenseResolver()
+            audits_map: dict[str, dict[str, Any]] = {
+                "aud-cit-ari": {
+                    "audit_id": "aud-cit-ari",
+                    "verdict": "accepted",
+                    "blind_inputs": {"candidate_sefaria_ref": "Likkutei Torah, Korach 1:37"},
+                }
+            }
             with open_sqlite(db_p, readonly=False) as sconn:
                 cur = sconn.cursor()
-                # Primary honesty catches Arizal vs Chabad Likkutei Torah and adds quoted_in_witnesses[]
-                ch_h = ccb.enforce_primary_source_honesty(doc, cur)
+                # Primary honesty catches Arizal vs Chabad Likkutei Torah, adds quoted_in_witnesses[], and syncs audit verdict
+                ch_h = ccb.enforce_primary_source_honesty(doc, cur, audits_map)
                 self.assertTrue(ch_h)
+                self.assertEqual(audits_map["aud-cit-ari"]["verdict"], "marked_unconfirmed")
                 c_ari: dict[str, Any] = doc["citations"][0]
                 self.assertFalse(c_ari["source_text_available"])
                 self.assertEqual(c_ari["source_provider"], "unavailable")
@@ -339,11 +347,21 @@ class TestLaminarAnaphoraAndBackfill(unittest.TestCase):
                 self.assertEqual(c_ari["quoted_in_witnesses"][0]["sefaria_ref"], "Likkutei Torah, Korach 1:37")
 
                 # Anaphora stack resolves both `ברש"י שם` (Seg 2 -> Rashi Genesis 49) & `הרשב"א בתשובה ח"ד` (Seg 1)
-                ch_s = ccb.resolve_anaphoric_sham_citations(doc, cur, {}, lic)
+                ch_s = ccb.resolve_anaphoric_sham_citations(doc, cur, audits_map, lic)
                 self.assertTrue(ch_s)
                 refs = {c["sefaria_ref"] for c in doc["citations"]}
                 self.assertIn("Rashi on Genesis 49:28:3", refs)
                 self.assertIn("Teshuvot haRashba part IV 187:1", refs)
+                sham_cits: list[dict[str, Any]] = list(doc["citations"])
+                for c_sh in sham_cits:
+                    if str(c_sh.get("citation_id") or "").startswith("cit-sham-"):
+                        v_sh = c_sh["verification"]
+                        self.assertEqual(v_sh["method"], "deterministic_ngram")
+                        self.assertIsInstance(v_sh["confidence"], float)
+                        self.assertIn("diyuk_check", c_sh)
+                        aid_sh = str(v_sh["audit_id"])
+                        self.assertIn(aid_sh, audits_map)
+                        self.assertEqual(audits_map[aid_sh]["verdict"], "accepted")
 
                 # Editorial sync never emits curly quotes on unavailable or implicit_allusion citations
                 seg2: dict[str, Any] = doc["segments"][1]
