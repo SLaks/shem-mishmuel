@@ -35,7 +35,8 @@
         "lineage_triads_count": { "type": "integer", "minimum": 0 },
         "rare_pair_bridges_count": { "type": "integer", "minimum": 0 },
         "halacha_bridges_count": { "type": "integer", "minimum": 0 },
-        "beit_abba_echoes_count": { "type": "integer", "minimum": 0 }
+        "beit_abba_echoes_count": { "type": "integer", "minimum": 0 },
+        "citation_expounder_graph_count": { "type": "integer", "minimum": 0 }
       }
     },
     "kushya_matrix": {
@@ -302,6 +303,61 @@
                 "seg_index": { "type": "integer", "minimum": 1 },
                 "cue_he": { "type": "string" },
                 "excerpt_he": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "citation_expounder_graph": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["base_ref", "display_he", "angles"],
+        "properties": {
+          "base_ref": { "type": "string", "minLength": 1 },
+          "display_he": { "type": "string", "minLength": 1 },
+          "angles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["angle_id", "angle_label_he", "sm_occurrences", "external_expounders"],
+              "properties": {
+                "angle_id": { "type": "string", "minLength": 1 },
+                "angle_label_he": { "type": "string", "minLength": 1 },
+                "sm_occurrences": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["maamar_id", "seg_index", "title_he", "parsha_id", "year_he"],
+                    "properties": {
+                      "maamar_id": { "type": "string", "minLength": 1 },
+                      "seg_index": { "type": "integer", "minimum": 1 },
+                      "citation_id": { "type": "string" },
+                      "title_he": { "type": "string" },
+                      "parsha_id": { "type": "string" },
+                      "year_he": { "type": "string" }
+                    }
+                  }
+                },
+                "external_expounders": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["sefaria_ref", "display_he", "relationship_tier", "one_line_note_he"],
+                    "properties": {
+                      "sefaria_ref": { "type": "string", "minLength": 1 },
+                      "display_he": { "type": "string", "minLength": 1 },
+                      "sefaria_url": { "type": "string" },
+                      "relationship_tier": { "type": "string", "enum": ["primary_expounder", "parallel_drasha"] },
+                      "one_line_note_he": { "type": "string" }
+                    }
+                  }
+                }
               }
             }
           }

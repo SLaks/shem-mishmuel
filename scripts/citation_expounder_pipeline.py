@@ -1,0 +1,764 @@
+#!/usr/bin/env python3
+"""3-Stage Citation Expounder & Angle-Clustering Pipeline (`local_db/citation_graph.sqlite`).
+
+Pipeline Stages (token-efficient & Canary-gated):
+  - `--stage0`: Build/refresh `citation_graph.sqlite` nodes & edges for all primary
+    citations and *Shem MiShmuel* segments in scope, reuse precomputed embeddings in
+    `sefaria.sqlite` (when present) or deterministic stem-projection vectors, compute
+    Gram-Schmidt orthogonalized `delta_vec` + quote-masked `residual_vec`, and cluster
+    *Shem MiShmuel* + external expounders by interpretive angle (`angle_id`/`angle_label_he`).
+  - `--prepare-s1` / `--merge-s1`: Pack `flash` triage batches (`<= 42 KB`) and merge
+    `ExpounderStage1Verdict` outputs (`es1verdict_*.json`).
+  - `--prepare-s2` / `--merge-s2`: Pack Canary-seeded blind Stage 2 batches (`<= 42 KB`)
+    for `inherit` verification (`es2verdict_*.json`), enforce `enforce_canary_gate`,
+    update `pos_proto_vec`/`neg_proto_vec`, attach tiered `expounding_sources[]`
+    (max 3 per citation), and stamp updated `angle_id`/`angle_label_he` on shards.
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+import hashlib
+from pathlib import Path
+import sqlite3
+import sys
+from typing import Any
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import hebrew_ref_resolver as hrr
+from smlib import citation_graph as cg
+from smlib.batching import pack_batches
+from smlib.blind import enforce_canary_gate, gate, load_verdicts_map
+from smlib.chronology import TIER_EARLY_ACHARONIM, TIER_RISHONIM, classify_witness_chronology
+from smlib.hebrew_norm import expand_search_abbreviations, fold_final_letters, norm_search_text, strip_proclitics
+from smlib.hebrew_text import trim_word_boundary
+from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, ensure_utf8_stdio, fast_loads, open_sqlite
+from smlib.logging_utils import get_logger
+from smlib.schemas import ExpounderStage1Verdict, ExpounderStage2Verdict
+
+DATA_DIR = ROOT / "data"
+MAAMARIM_DIR = DATA_DIR / "maamarim"
+DEFAULT_DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
+
+log = get_logger("citation_expounder_pipeline")
+
+_MAX_BATCH_BYTES = 42_000
+_VEC_DIM = 64
+
+
+def text_to_feature_vec(text: str, *, dim: int = _VEC_DIM) -> np.ndarray:
+    """Deterministic unit-normalized hashed bag-of-stems vector (`float32[dim]`) for fast CPU graph ops."""
+    vec = np.zeros(dim, dtype=np.float32)
+    cleaned = norm_search_text(expand_search_abbreviations(text or ""))
+    tokens = [
+        fold_final_letters(strip_proclitics(tok, max_strip=1, min_stem_len=2))
+        for tok in cleaned.split()
+        if len(tok) >= 2
+    ]
+    if not tokens:
+        vec[0] = 1.0
+        return vec
+    for idx, tok in enumerate(tokens):
+        h = int.from_bytes(hashlib.blake2b(tok.encode(), digest_size=4).digest(), "little")
+        vec[h % dim] += 1.0
+        if idx + 1 < len(tokens):
+            bh = int.from_bytes(hashlib.blake2b(f"{tok}_{tokens[idx + 1]}".encode(), digest_size=4).digest(), "little")
+            vec[bh % dim] += 1.5
+    return cg.normalize_vec(vec)
+
+
+def _load_existing_embedding(
+    sqlite_cur: sqlite3.Cursor,
+    ref_key: str,
+    fallback_text: str,
+    *,
+    has_fast_table: bool,
+    has_passage_table: bool,
+) -> np.ndarray:
+    """Reuse precomputed `sefaria.sqlite` embedding if available and matching dimension, else hashed stem vector."""
+    if has_fast_table:
+        row = sqlite_cur.execute("SELECT vec FROM citation_embeddings_fast WHERE sefaria_ref=?", (ref_key,)).fetchone()
+        if row and row[0]:
+            arr = np.frombuffer(row[0], dtype=np.float16).astype(np.float32)
+            if arr.size == _VEC_DIM:
+                return cg.normalize_vec(arr)
+    if has_passage_table:
+        row = sqlite_cur.execute("SELECT vec FROM passage_embeddings WHERE passage_id=?", (ref_key,)).fetchone()
+        if row and row[0]:
+            arr = np.frombuffer(row[0], dtype=np.float16).astype(np.float32)
+            if arr.size >= _VEC_DIM:
+                # Deterministic orthogonal-stride projection down to _VEC_DIM
+                folded = arr[: (arr.size // _VEC_DIM) * _VEC_DIM].reshape(-1, _VEC_DIM).mean(axis=0)
+                return cg.normalize_vec(folded)
+    return text_to_feature_vec(fallback_text, dim=_VEC_DIM)
+
+
+def _find_candidate_expounders_for_citation(
+    sqlite_cur: sqlite3.Cursor,
+    graph_conn: sqlite3.Connection,
+    *,
+    base_ref: str,
+    seg_raw: str,
+    anchor_exact: str,
+    existing_cands: set[str],
+    has_links_table: bool,
+    has_cocit_table: bool,
+) -> list[tuple[str, str, str, str, str]]:
+    """Retrieve classical & Chassidic commentators expounding the same base citation (`<= 8` candidates)."""
+    seen: set[str] = set(existing_cands) | {base_ref}
+    out: list[tuple[str, str, str, str, str]] = []
+
+    def _add_row(row: tuple[Any, ...], origin_kind: str) -> None:
+        sref = str(row[0] or "").strip()
+        if not sref or sref in seen:
+            return
+        if sref.startswith("Shem MiShmuel") or hrr.is_non_classical_ref(sref):
+            return
+        tier, era_yr = classify_witness_chronology(sref, str(row[2] or ""))
+        if era_yr is not None and era_yr > 1926:
+            return
+        if tier < TIER_RISHONIM:
+            # Skip citing a bare Tanach verse as an expounder of another primary text unless secondary commentary
+            cat_c = str(row[2] or "")
+            if cat_c in ("tanach", "bavli", "yerushalmi", "mishnah_tosefta"):
+                return
+        he_txt = str(row[3] or "").strip()
+        if len(he_txt) < 20:
+            return
+        seen.add(sref)
+        out.append((sref, str(row[1] or ""), str(row[2] or ""), he_txt, origin_kind))
+
+    # 1. Existing graph edges in citation_graph.sqlite
+    for erow in graph_conn.execute(
+        "SELECT related_ref, edge_kind FROM citation_graph_edges WHERE base_ref=? LIMIT 12",
+        (base_ref,),
+    ).fetchall():
+        rel_ref = str(erow[0] or "")
+        if rel_ref.startswith("sm:") or rel_ref in seen:
+            continue
+        r_db = sqlite_cur.execute(
+            "SELECT sefaria_ref, sefaria_url, category, he_text FROM segments WHERE sefaria_ref=?",
+            (rel_ref,),
+        ).fetchone()
+        if r_db:
+            _add_row(r_db, str(erow[1] or "expounds_primary"))
+
+    # 2. Structural Sefaria commentary `<Mefaresh> on <base_ref>:%` + direct links/cocitations
+    try:
+        comm_rows = sqlite_cur.execute(
+            """
+            SELECT sefaria_ref, sefaria_url, category, he_text
+            FROM segments
+            WHERE sefaria_ref LIKE ? AND word_count <= 2500
+            LIMIT 10
+            """,
+            (f"% on {base_ref}%",),
+        ).fetchall()
+        for cr in comm_rows:
+            _add_row(cr, "expounds_primary")
+    except sqlite3.Error as exc:
+        log.debug("Commentary LIKE scan skipped for %s: %s", base_ref, exc)
+
+    if has_links_table:
+        try:
+            lnk_rows = sqlite_cur.execute(
+                """
+                SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text
+                FROM links l
+                JOIN segments s ON s.sefaria_ref = l.target_ref
+                WHERE l.source_ref = ? AND s.word_count <= 2500
+                LIMIT 12
+                """,
+                (base_ref,),
+            ).fetchall()
+            for lr in lnk_rows:
+                _add_row(lr, "expounds_primary")
+        except sqlite3.Error as exc:
+            log.debug("Links scan skipped for %s: %s", base_ref, exc)
+
+    if has_cocit_table:
+        try:
+            co_rows = sqlite_cur.execute(
+                """
+                SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text
+                FROM cocitations c
+                JOIN segments s ON s.sefaria_ref = c.target_ref
+                WHERE c.anchor_ref = ? AND s.word_count <= 2500
+                LIMIT 10
+                """,
+                (base_ref,),
+            ).fetchall()
+            for co in co_rows:
+                _add_row(co, "expounds_primary")
+        except sqlite3.Error as exc:
+            log.debug("Cocitations scan skipped for %s: %s", base_ref, exc)
+
+    # 3. Discourse-context FTS probe using residual surrounding words from Shem MiShmuel
+    masked = cg.mask_base_quote_tokens(seg_raw, anchor_exact)
+    q_words = [w for w in norm_search_text(expand_search_abbreviations(masked)).split() if len(w) >= 3][:4]
+    if len(q_words) >= 2:
+        try:
+            fts_q = f"NEAR({' '.join(chr(34) + w + chr(34) for w in q_words)}, 10)"
+            fts_rows = sqlite_cur.execute(
+                """
+                SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text
+                FROM segments_fts f
+                JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                WHERE f.he_consonants MATCH ? AND s.category != 'shem_mishmuel'
+                LIMIT 8
+                """,
+                (fts_q,),
+            ).fetchall()
+            for fr in fts_rows:
+                _add_row(fr, "expounds_primary")
+        except sqlite3.Error:
+            pass
+
+    return out[:8]
+
+
+def _resolve_shard_paths(*, run_dir: Path | None, all_shards: bool, maamarim_dir: Path) -> list[Path]:
+    if all_shards:
+        return sorted(maamarim_dir.glob("*/*.json"))
+    if run_dir is None:
+        return []
+    plan_p = run_dir / "range_plan.json"
+    if not plan_p.exists():
+        raise FileNotFoundError(f"Missing {plan_p}")
+    plan = fast_loads(plan_p.read_text(encoding="utf-8"))
+    out: list[Path] = []
+    for m in plan.get("maamarim") or []:
+        sec = str(m.get("section") or "")
+        mid = str(m.get("maamar_id") or "")
+        if sec and mid:
+            p = maamarim_dir / sec / f"{mid}.json"
+            if p.exists():
+                out.append(p)
+    return sorted(out)
+
+
+def run_stage0(
+    shard_paths: list[Path],
+    *,
+    sqlite_cur: sqlite3.Cursor,
+    graph_conn: sqlite3.Connection,
+    write_shards: bool = True,
+) -> dict[str, Any]:
+    """Populate `citation_graph.sqlite`, encode delta vectors, and cluster interpretive angles."""
+    tbls = {
+        str(r[0])
+        for r in sqlite_cur.execute("SELECT name FROM sqlite_master WHERE type IN ('table', 'view')").fetchall()
+    }
+    has_fast = "citation_embeddings_fast" in tbls
+    has_passage = "passage_embeddings" in tbls
+    has_links = "links" in tbls
+    has_cocit = "cocitations" in tbls
+
+    nodes_added = 0
+    edges_added = 0
+    angles_stamped = 0
+    base_refs_touched: set[str] = set()
+
+    for sp in shard_paths:
+        doc = fast_loads(sp.read_text(encoding="utf-8"))
+        mid = str(doc.get("maamar_id") or "")
+        segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", []) if s.get("seg_index") is not None}
+        doc_changed = False
+
+        for cit in doc.get("citations") or []:
+            sref = str(cit.get("sefaria_ref") or "").strip()
+            if not sref or cit.get("source_text_available") is False:
+                continue
+            si = int(cit.get("seg_index") or 0)
+            seg = segs_by_idx.get(si) or {}
+            seg_raw = str(seg.get("source_raw") or "")
+            step_he = str(seg.get("step_he") or "")
+            anchor_ex = str((cit.get("source_anchor") or {}).get("exact_text") or "")
+            base_he = str(cit.get("canonical_excerpt_he") or anchor_ex)
+            tier, era_yr = classify_witness_chronology(sref, str(cit.get("category") or ""))
+
+            base_vec = _load_existing_embedding(
+                sqlite_cur, sref, base_he, has_fast_table=has_fast, has_passage_table=has_passage
+            )
+            cg.upsert_graph_node(
+                graph_conn,
+                ref_key=sref,
+                node_kind="canonical_source",
+                source_table="segments",
+                display_ref_he=str(cit.get("display_ref_he") or sref),
+                category=str(cit.get("category") or ""),
+                chronology_tier=tier,
+                era_year=era_yr,
+                base_vec=base_vec,
+            )
+            base_refs_touched.add(sref)
+            nodes_added += 1
+
+            # Register Shem MiShmuel segment node & sm_expounds_primary edge
+            sm_key = f"sm:{mid}:s{si}"
+            sm_context = f"{step_he} {cg.mask_base_quote_tokens(seg_raw, anchor_ex)}".strip()
+            sm_vec = text_to_feature_vec(sm_context or seg_raw, dim=_VEC_DIM)
+            sm_delta = cg.gram_schmidt_delta(sm_vec, base_vec)
+            hdr_he = str((doc.get("title") or {}).get("header_he") or mid)
+            cg.upsert_graph_node(
+                graph_conn,
+                ref_key=sm_key,
+                node_kind="shem_mishmuel",
+                source_table="maamarim",
+                display_ref_he=hdr_he,
+                category="acharonim_chassidus",
+                chronology_tier=TIER_EARLY_ACHARONIM,
+                stream="sochatchov_avnei_nezer",
+                era_year=1926,
+                base_vec=sm_vec,
+            )
+            sm_stems = cg.content_stems(step_he or anchor_ex)[:8]
+            cg.upsert_graph_edge(
+                graph_conn,
+                base_ref=sref,
+                related_ref=sm_key,
+                edge_kind="sm_expounds_primary",
+                delta_vec=sm_delta,
+                residual_vec=sm_vec,
+                angle_stems=sm_stems,
+                source_origin="stage0",
+            )
+            edges_added += 1
+
+            # Populate external expounder edges for primary citations
+            if tier <= TIER_RISHONIM:
+                cands = _find_candidate_expounders_for_citation(
+                    sqlite_cur,
+                    graph_conn,
+                    base_ref=sref,
+                    seg_raw=seg_raw,
+                    anchor_exact=anchor_ex,
+                    existing_cands=set(),
+                    has_links_table=has_links,
+                    has_cocit_table=has_cocit,
+                )
+                for cand_ref, _curl, cand_cat, cand_he, e_kind in cands:
+                    c_tier, c_yr = classify_witness_chronology(cand_ref, cand_cat)
+                    try:
+                        c_disp = hrr.resolve_hebrew_ref(cand_ref, cand_ref)
+                    except (ValueError, sqlite3.Error):
+                        c_disp = cand_ref
+                    c_vec = _load_existing_embedding(
+                        sqlite_cur, cand_ref, cand_he, has_fast_table=has_fast, has_passage_table=has_passage
+                    )
+                    res_txt = cg.mask_base_quote_tokens(cand_he, base_he)
+                    res_vec = text_to_feature_vec(res_txt, dim=_VEC_DIM)
+                    d_vec = cg.gram_schmidt_delta(res_vec, base_vec)
+                    cg.upsert_graph_node(
+                        graph_conn,
+                        ref_key=cand_ref,
+                        node_kind="expounder",
+                        source_table="segments",
+                        display_ref_he=c_disp,
+                        category=cand_cat,
+                        chronology_tier=c_tier,
+                        era_year=c_yr,
+                        base_vec=c_vec,
+                    )
+                    cand_stems = cg.content_stems(res_txt)[:8]
+                    cg.upsert_graph_edge(
+                        graph_conn,
+                        base_ref=sref,
+                        related_ref=cand_ref,
+                        edge_kind=e_kind if e_kind in cg.VALID_EDGE_KINDS else "expounds_primary",
+                        delta_vec=d_vec,
+                        residual_vec=res_vec,
+                        angle_stems=cand_stems,
+                        source_origin="stage0",
+                    )
+                    edges_added += 1
+
+        # Cluster angles & stamp provisional angle_id/angle_label_he onto citations
+        for bref in sorted(base_refs_touched):
+            cg.cluster_angles_for_base_ref(graph_conn, bref)
+
+        angle_map_by_ref: dict[str, list[dict[str, Any]]] = {}
+        for cit in doc.get("citations") or []:
+            sref = str(cit.get("sefaria_ref") or "").strip()
+            if not sref or cit.get("source_text_available") is False:
+                continue
+            si = int(cit.get("seg_index") or 0)
+            sm_key = f"sm:{mid}:s{si}"
+            if sref not in angle_map_by_ref:
+                angle_map_by_ref[sref] = cg.get_angle_groups_for_base_ref(graph_conn, sref)
+            groups = angle_map_by_ref[sref]
+            matched_grp = next(
+                (g for g in groups if any(sm["ref_key"] == sm_key for sm in g.get("sm_nodes", []))),
+                None,
+            )
+            if matched_grp:
+                aid = str(matched_grp["angle_id"])
+                albl = str(matched_grp["angle_label_he"])
+                if cit.get("angle_id") != aid or cit.get("angle_label_he") != albl:
+                    cit["angle_id"] = aid
+                    cit["angle_label_he"] = albl
+                    doc_changed = True
+                    angles_stamped += 1
+
+        if doc_changed and write_shards:
+            atomic_write_json(sp, doc)
+
+    bump_sqlite_corpus_epoch(graph_conn)
+    graph_conn.commit()
+    return {
+        "shards": len(shard_paths),
+        "nodes_upserted": nodes_added,
+        "edges_upserted": edges_added,
+        "base_refs_clustered": len(base_refs_touched),
+        "angles_stamped": angles_stamped,
+    }
+
+
+def prepare_s1(
+    shard_paths: list[Path],
+    *,
+    run_dir: Path,
+    sqlite_cur: sqlite3.Cursor,
+    graph_conn: sqlite3.Connection,
+) -> dict[str, Any]:
+    """Pack Stage 1 `flash` triage batches (`exp_s1_batches/es1batch_*.json`, `<= 42 KB`)."""
+    items: list[dict[str, Any]] = []
+    batch_dir = run_dir / "exp_s1_batches"
+    batch_dir.mkdir(parents=True, exist_ok=True)
+    for old_f in batch_dir.glob("es1batch_*.json"):
+        old_f.unlink()
+
+    for sp in shard_paths:
+        doc = fast_loads(sp.read_text(encoding="utf-8"))
+        mid = str(doc.get("maamar_id") or "")
+        segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", []) if s.get("seg_index") is not None}
+        for cit in doc.get("citations") or []:
+            sref = str(cit.get("sefaria_ref") or "").strip()
+            if not sref or cit.get("source_text_available") is False:
+                continue
+            tier, _ = classify_witness_chronology(sref, str(cit.get("category") or ""))
+            if tier > TIER_RISHONIM:
+                continue
+            si = int(cit.get("seg_index") or 0)
+            seg = segs_by_idx.get(si) or {}
+            seg_raw = str(seg.get("source_raw") or "")
+            anchor_ex = str((cit.get("source_anchor") or {}).get("exact_text") or "")
+            masked_ctx = cg.mask_base_quote_tokens(seg_raw, anchor_ex)
+            sm_vec = text_to_feature_vec(f"{seg.get('step_he') or ''} {masked_ctx}")
+            base_vec = text_to_feature_vec(str(cit.get("canonical_excerpt_he") or anchor_ex))
+            q_delta = cg.gram_schmidt_delta(sm_vec, base_vec)
+            q_stems = set(cg.content_stems(masked_ctx or seg_raw))
+            ranked = cg.rank_edges_for_context(
+                graph_conn,
+                sref,
+                q_delta,
+                q_stems,
+                {},
+                top_k=4,
+            )
+            for idx_r, cand in enumerate(ranked):
+                r_ref = str(cand["related_ref"])
+                r_row = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (r_ref,)).fetchone()
+                c_txt = trim_word_boundary(str(r_row[0] or ""), 280) if r_row else ""
+                if not c_txt:
+                    continue
+                bid = f"es1-{mid}-s{si:02d}-{cit['citation_id']}-{idx_r}"
+                items.append(
+                    {
+                        "bid": bid,
+                        "maamar_id": mid,
+                        "seg_index": si,
+                        "citation_id": cit["citation_id"],
+                        "base_ref": sref,
+                        "base_display_he": str(cit.get("display_ref_he") or sref),
+                        "sm_context_he": trim_word_boundary(seg_raw, 260),
+                        "cand_ref": r_ref,
+                        "cand_display_he": str(cand.get("display_ref_he") or r_ref),
+                        "cand_excerpt_he": c_txt,
+                        "graph_score": cand["context_score"],
+                    }
+                )
+
+    packed = pack_batches(items, target_bytes=40_000, max_bytes=44_800, hard_cap_bytes=46_080)
+    for b_idx, b_items in enumerate(packed, 1):
+        atomic_write_json(
+            batch_dir / f"es1batch_{b_idx:03d}.json",
+            {"batch_index": b_idx, "stage": "expounder_s1", "items": b_items},
+        )
+    atomic_write_json(run_dir / "expounder_s1_manifest.json", {"items": items})
+    return {"items": len(items), "batches": len(packed)}
+
+
+def merge_s1(*, run_dir: Path) -> dict[str, Any]:
+    """Validate and merge `exp_s1_verdicts/es1verdict_*.json` into `expounder_s1_passed.json`."""
+    manifest = fast_loads((run_dir / "expounder_s1_manifest.json").read_text(encoding="utf-8"))
+    items_by_bid = {str(it["bid"]): it for it in manifest.get("items") or []}
+    verdicts_dir = run_dir / "exp_s1_verdicts"
+    raw_map = load_verdicts_map(verdicts_dir, pattern="es1verdict_*.json") if verdicts_dir.exists() else {}
+
+    passed: list[dict[str, Any]] = []
+    rejected = 0
+    for bid, item in items_by_bid.items():
+        if bid not in raw_map:
+            continue
+        v_obj = ExpounderStage1Verdict.model_validate(raw_map[bid])
+        if v_obj.pass_to_s2:
+            passed.append({**item, "s1_reason": v_obj.reason_short})
+        else:
+            rejected += 1
+    atomic_write_json(run_dir / "expounder_s1_passed.json", {"items": passed, "rejected_s1": rejected})
+    return {"passed": len(passed), "rejected_s1": rejected, "total": len(items_by_bid)}
+
+
+def prepare_s2(
+    *,
+    run_dir: Path,
+    sqlite_cur: sqlite3.Cursor,
+) -> dict[str, Any]:
+    """Pack Canary-seeded blind Stage 2 batches (`exp_s2_batches/es2batch_*.json`)."""
+    passed_doc = fast_loads((run_dir / "expounder_s1_passed.json").read_text(encoding="utf-8"))
+    real_items = list(passed_doc.get("items") or [])
+    batch_dir = run_dir / "exp_s2_batches"
+    batch_dir.mkdir(parents=True, exist_ok=True)
+    for old_f in batch_dir.glob("es2batch_*.json"):
+        old_f.unlink()
+
+    # Inject deterministic off-topic Canary decoys (>= 5 when real_items >= 5, else 1 if >= 1 real item)
+    n_decoys = 5 if len(real_items) >= 5 else (1 if real_items else 0)
+    decoy_rows = sqlite_cur.execute(
+        "SELECT sefaria_ref, category, he_text FROM segments WHERE category IN ('bavli', 'rishonim') LIMIT 30"
+    ).fetchall()
+    internal_key: dict[str, dict[str, Any]] = {}
+    blind_rows: list[dict[str, Any]] = []
+
+    for it in real_items:
+        bid = f"es2-{len(blind_rows) + 1:04d}"
+        internal_key[bid] = {**it, "is_canary": False}
+        blind_rows.append(
+            {
+                "bid": bid,
+                "base_ref_he": it["base_display_he"],
+                "sm_context_he": it["sm_context_he"],
+                "cand_display_he": it["cand_display_he"],
+                "cand_excerpt_he": it["cand_excerpt_he"],
+            }
+        )
+
+    for d_idx in range(n_decoys):
+        if not real_items or not decoy_rows:
+            break
+        anchor_it = real_items[d_idx % len(real_items)]
+        base_pref = anchor_it["base_ref"].split()[0]
+        dec_row = next(
+            (r for r in decoy_rows if base_pref not in str(r[0]) and str(r[0]) != anchor_it["cand_ref"] and r[2]),
+            decoy_rows[d_idx % len(decoy_rows)],
+        )
+        bid = f"es2-decoy-{d_idx + 1:03d}"
+        internal_key[bid] = {
+            "bid": bid,
+            "is_canary": True,
+            "base_ref": anchor_it["base_ref"],
+            "cand_ref": str(dec_row[0]),
+            "maamar_id": anchor_it["maamar_id"],
+            "seg_index": anchor_it["seg_index"],
+            "citation_id": anchor_it["citation_id"],
+        }
+        blind_rows.append(
+            {
+                "bid": bid,
+                "base_ref_he": anchor_it["base_display_he"],
+                "sm_context_he": anchor_it["sm_context_he"],
+                "cand_display_he": str(dec_row[0]),
+                "cand_excerpt_he": trim_word_boundary(str(dec_row[2]), 260),
+            }
+        )
+
+    packed = pack_batches(blind_rows, target_bytes=40_000, max_bytes=44_800, hard_cap_bytes=46_080)
+    for b_idx, b_items in enumerate(packed, 1):
+        atomic_write_json(
+            batch_dir / f"es2batch_{b_idx:03d}.json",
+            {"batch_index": b_idx, "stage": "expounder_s2", "items": b_items},
+        )
+    atomic_write_json(run_dir / "expounder_internal_key.json", {"items": internal_key, "decoy_count": n_decoys})
+    return {"real_items": len(real_items), "decoys": n_decoys, "batches": len(packed)}
+
+
+def merge_s2(
+    shard_paths: list[Path],
+    *,
+    run_dir: Path,
+    sqlite_cur: sqlite3.Cursor,
+    graph_conn: sqlite3.Connection,
+) -> dict[str, Any]:
+    """Validate Stage 2 verdicts with Canary gate, update feedback vectors, and attach `expounding_sources[]`."""
+    key_doc = fast_loads((run_dir / "expounder_internal_key.json").read_text(encoding="utf-8"))
+    internal_items: dict[str, dict[str, Any]] = dict(key_doc.get("items") or {})
+    verdicts_dir = run_dir / "exp_s2_verdicts"
+    raw_map = load_verdicts_map(verdicts_dir, pattern="es2verdict_*.json") if verdicts_dir.exists() else {}
+
+    total_decoys = 0
+    false_accepts = 0
+    accepted_by_cit: dict[tuple[str, str], list[tuple[int, int, dict[str, Any]]]] = defaultdict(list)
+    feedback_updates = 0
+    base_refs_touched: set[str] = set()
+
+    for bid, meta in internal_items.items():
+        if bid not in raw_map:
+            continue
+        v_obj = ExpounderStage2Verdict.model_validate(raw_map[bid])
+        if meta.get("is_canary"):
+            total_decoys += 1
+            if v_obj.is_canary_false_accept:
+                false_accepts += 1
+            continue
+
+        base_ref = str(meta["base_ref"])
+        cand_ref = str(meta["cand_ref"])
+        q_vec = text_to_feature_vec(str(meta.get("cand_excerpt_he") or "")) - text_to_feature_vec(
+            str(meta.get("sm_context_he") or "")
+        )
+        cg.record_edge_feedback(
+            graph_conn,
+            base_ref=base_ref,
+            related_ref=cand_ref,
+            edge_kind="expounds_primary",
+            accepted=v_obj.is_accepted,
+            q_delta=cg.normalize_vec(q_vec),
+        )
+        feedback_updates += 1
+        base_refs_touched.add(base_ref)
+
+        if v_obj.is_accepted:
+            row = sqlite_cur.execute(
+                "SELECT sefaria_url, category, he_text FROM segments WHERE sefaria_ref=?",
+                (cand_ref,),
+            ).fetchone()
+            s_url = str(row[0] or "") if row else ""
+            cat_c = str(row[1] or "") if row else ""
+            tier_c, _ = classify_witness_chronology(cand_ref, cat_c)
+            rel_tier = v_obj.relationship_tier
+            tier_rank = 0 if rel_tier == "primary_expounder" else 1
+            exp_obj: dict[str, Any] = {
+                "sefaria_ref": cand_ref,
+                "display_he": str(meta.get("cand_display_he") or cand_ref),
+                "sefaria_url": s_url or f"https://www.sefaria.org/{cand_ref.replace(' ', '_').replace(':', '.')}",
+                "relationship_tier": rel_tier,
+                "angle_label_he": v_obj.angle_label_he or "כיוון מקביל",
+                "one_line_note_he": v_obj.one_line_note_he or v_obj.angle_label_he or "ביאור באותו כיוון",
+                "excerpt_he": trim_word_boundary(str(row[2] if row else meta.get("cand_excerpt_he") or ""), 320),
+            }
+            accepted_by_cit[(str(meta["maamar_id"]), str(meta["citation_id"]))].append((tier_rank, tier_c, exp_obj))
+
+    enforce_canary_gate(
+        total_decoys,
+        false_accepts,
+        max_rate=0.03,
+        min_decoys=5 if len(internal_items) >= 6 else min(1, int(key_doc.get("decoy_count") or 0)),
+    )
+
+    for bref in sorted(base_refs_touched):
+        cg.cluster_angles_for_base_ref(graph_conn, bref)
+
+    shards_updated = 0
+    expounders_attached = 0
+    for sp in shard_paths:
+        doc = fast_loads(sp.read_text(encoding="utf-8"))
+        mid = str(doc.get("maamar_id") or "")
+        changed = False
+        for cit in doc.get("citations") or []:
+            cid = str(cit.get("citation_id") or "")
+            items = accepted_by_cit.get((mid, cid))
+            if items:
+                items.sort(key=lambda t: (t[0], t[1], t[2]["sefaria_ref"]))
+                deduped: list[dict[str, Any]] = []
+                seen_r: set[str] = set()
+                for _tr, _tc, obj in items:
+                    if obj["sefaria_ref"] not in seen_r:
+                        seen_r.add(obj["sefaria_ref"])
+                        deduped.append(obj)
+                    if len(deduped) >= 3:
+                        break
+                cit["expounding_sources"] = deduped
+                cit["angle_label_he"] = deduped[0]["angle_label_he"]
+                if not cit.get("angle_id"):
+                    cit["angle_id"] = (
+                        "ang-" + hashlib.sha1(deduped[0]["angle_label_he"].encode("utf-8")).hexdigest()[:8]
+                    )
+                expounders_attached += len(deduped)
+                changed = True
+        if changed:
+            atomic_write_json(sp, doc)
+            shards_updated += 1
+
+    bump_sqlite_corpus_epoch(graph_conn)
+    graph_conn.commit()
+    gate(
+        total_decoys > 0 or not internal_items,
+        "expounder_s2",
+        "missing_canary_verdicts",
+        "Zero canary decoys evaluated.",
+    )
+    return {
+        "decoys_checked": total_decoys,
+        "false_accepts": false_accepts,
+        "feedback_updates": feedback_updates,
+        "shards_updated": shards_updated,
+        "expounders_attached": expounders_attached,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    ensure_utf8_stdio()
+    ap = argparse.ArgumentParser(description="3-stage Citation Expounder & Angle-Clustering Pipeline")
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--stage0", action="store_true", help="Populate citation_graph.sqlite + angle clusters")
+    mode.add_argument("--prepare-s1", action="store_true", help="Pack Stage 1 flash triage batches")
+    mode.add_argument("--merge-s1", action="store_true", help="Merge Stage 1 verdicts")
+    mode.add_argument("--prepare-s2", action="store_true", help="Pack Canary-seeded Stage 2 blind batches")
+    mode.add_argument("--merge-s2", action="store_true", help="Merge Stage 2 verdicts & attach expounding_sources[]")
+
+    ap.add_argument("--run-dir", default="", help="Run directory containing range_plan.json & batch dirs")
+    ap.add_argument("--all-shards", action="store_true", help="Scope Stage 0 across all shards in data/maamarim/")
+    ap.add_argument("--db-path", default=str(DEFAULT_DB_PATH), help="Path to local_db/sefaria.sqlite")
+    ap.add_argument("--graph-path", default="", help="Optional override for local_db/citation_graph.sqlite")
+    ap.add_argument("--maamarim-dir", default=str(MAAMARIM_DIR), help="Path to data/maamarim directory")
+    args = ap.parse_args(argv)
+
+    run_dir = Path(args.run_dir) if args.run_dir else None
+    if not args.all_shards and run_dir is None:
+        ap.error("Specify either --run-dir <dir> or --all-shards")
+    if (args.prepare_s1 or args.merge_s1 or args.prepare_s2 or args.merge_s2) and run_dir is None:
+        ap.error("Stages 1 and 2 require --run-dir <dir>")
+
+    m_dir = Path(args.maamarim_dir)
+    g_path = Path(args.graph_path) if args.graph_path else None
+    shard_paths = _resolve_shard_paths(run_dir=run_dir, all_shards=bool(args.all_shards), maamarim_dir=m_dir)
+
+    with open_sqlite(Path(args.db_path), readonly=True) as sconn, cg.open_citation_graph(g_path) as gconn:
+        scur = sconn.cursor()
+        if args.stage0:
+            res = run_stage0(shard_paths, sqlite_cur=scur, graph_conn=gconn)
+        elif args.prepare_s1 and run_dir is not None:
+            res = prepare_s1(shard_paths, run_dir=run_dir, sqlite_cur=scur, graph_conn=gconn)
+        elif args.merge_s1 and run_dir is not None:
+            res = merge_s1(run_dir=run_dir)
+        elif args.prepare_s2 and run_dir is not None:
+            res = prepare_s2(run_dir=run_dir, sqlite_cur=scur)
+        elif args.merge_s2 and run_dir is not None:
+            res = merge_s2(shard_paths, run_dir=run_dir, sqlite_cur=scur, graph_conn=gconn)
+        else:
+            return 2
+
+    log.info("citation_expounder_pipeline complete: %s", res)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

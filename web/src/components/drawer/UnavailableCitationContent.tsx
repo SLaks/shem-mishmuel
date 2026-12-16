@@ -288,6 +288,20 @@ export const UnavailableCitationContent = memo(function UnavailableCitationConte
         </details>
       )}
 
+      {(cit.quoted_in_witnesses?.length ?? 0) > 0 && (
+        <div className="drawer-box">
+          <h4 dir={dir}>{dict.quotedInWitnessesLabel}</h4>
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
+            {cit.quoted_in_witnesses?.map((qw, idx) => (
+              <div key={`${qw.sefaria_ref}-${String(idx)}`} className="provider-pill" dir={dir}>
+                <strong>{qw.display_he}</strong>
+                {qw.relationship_note_he ? <span> · {qw.relationship_note_he}</span> : null}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {searchLinks.length > 0 && (
         <div className="drawer-box">
           <h4 dir={dir}>{dict.unavailSearchLabel}</h4>

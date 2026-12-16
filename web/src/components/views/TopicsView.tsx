@@ -496,7 +496,7 @@ const TopicsQuestionsTab = memo(function TopicsQuestionsTab({
 });
 
 interface TopicsGraphSubtabProps {
-  readonly topicSubtab: "bridges" | "meshalim" | "lineage";
+  readonly topicSubtab: "bridges" | "meshalim" | "lineage" | "expounders";
   readonly graph: GraphDocument | null;
   readonly tocById: Readonly<Record<string, TocEntry>>;
   readonly uiLang: UiLang;
@@ -597,11 +597,102 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
     );
   }, [graph, topicSubtab, q]);
 
+  const expounders = useMemo(() => {
+    if (graph === null || topicSubtab !== "expounders") return [];
+    const raw = graph.citation_expounder_graph ?? [];
+    if (q === "") return raw;
+    return raw.filter((entry) =>
+      matchesQuery(
+        [
+          entry.display_he,
+          entry.base_ref,
+          ...entry.angles.flatMap((a) => [
+            a.angle_label_he,
+            ...a.sm_occurrences.map((o) => o.title_he),
+            ...a.external_expounders.flatMap((e) => [e.display_he, e.one_line_note_he]),
+          ]),
+        ],
+        q,
+        { domain: "topic" },
+      ),
+    );
+  }, [graph, topicSubtab, q]);
+
   if (graph === null) {
     return (
       <div className="loading-state" dir={dir}>
         {topicSubtab === "bridges" ? dict.loadingBridges : dict.noGraphDataHint}
       </div>
+    );
+  }
+
+  if (topicSubtab === "expounders") {
+    if (expounders.length === 0) {
+      return (
+        <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
+          {dict.noTopicsFound}
+        </p>
+      );
+    }
+    return (
+      <>
+        <h3 className="graph-section-heading" dir={dir}>
+          {dict.expoundersGraphHeading} ({expounders.length})
+        </h3>
+        {expounders.map((entry) => (
+          <div key={entry.base_ref} className="index-card">
+            <h3 dir="rtl">{entry.display_he}</h3>
+            {entry.angles.map((ang) => (
+              <div
+                key={ang.angle_id}
+                style={{
+                  marginTop: "0.65rem",
+                  borderTop: "1px solid var(--border-subtle)",
+                  paddingTop: "0.5rem",
+                }}
+              >
+                <div dir="rtl" style={{ fontWeight: 700, marginBottom: "0.4rem" }}>
+                  {ang.angle_label_he}
+                </div>
+                {ang.external_expounders.length > 0 && (
+                  <div className="collective-witness-list" style={{ marginBottom: "0.45rem" }}>
+                    {ang.external_expounders.map((ex, i) => (
+                      <div key={`${ex.sefaria_ref}-${String(i)}`} className="provider-pill" dir={dir}>
+                        <strong>{ex.display_he}</strong>
+                        <span className="seg-role-tag" style={{ marginInlineStart: "0.35rem" }}>
+                          {ex.relationship_tier === "primary_expounder"
+                            ? dict.expounderPrimaryBadge
+                            : dict.expounderParallelBadge}
+                        </span>
+                        {ex.one_line_note_he ? <span> · {ex.one_line_note_he}</span> : null}
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <div className="locus-chips">
+                  {ang.sm_occurrences.map((occ, idx) => {
+                    const href =
+                      actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
+                      `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
+                    return (
+                      <a
+                        key={`${occ.maamar_id}-${String(occ.seg_index)}-${String(idx)}`}
+                        className="locus-chip"
+                        href={href}
+                      >
+                        <div className="chip-meta-en" dir={dir}>
+                          {occ.parsha_id ?? ""} · {occ.year_he ?? ""}
+                        </div>
+                        <div dir="rtl">{occ.title_he}</div>
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </>
     );
   }
 
@@ -1160,7 +1251,8 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
     } else if (
       topicSubtab === "bridges" ||
       topicSubtab === "meshalim" ||
-      topicSubtab === "lineage"
+      topicSubtab === "lineage" ||
+      topicSubtab === "expounders"
     ) {
       void actions.ensureGraphForTopics?.();
     } else if (topicSubtab === "motifs") {
@@ -1175,6 +1267,7 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
       { id: "bridges", label: dict.subtabBridges },
       { id: "meshalim", label: dict.subtabMeshalim },
       { id: "lineage", label: dict.subtabLineage },
+      { id: "expounders", label: dict.subtabExpounders },
       { id: "motifs", label: dict.subtabMotifs },
     ];
 
@@ -1203,7 +1296,8 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
   } else if (
     topicSubtab === "bridges" ||
     topicSubtab === "meshalim" ||
-    topicSubtab === "lineage"
+    topicSubtab === "lineage" ||
+    topicSubtab === "expounders"
   ) {
     bodyNode = (
       <TopicsGraphSubtab

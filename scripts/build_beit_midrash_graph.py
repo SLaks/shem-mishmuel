@@ -31,6 +31,7 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+from smlib import citation_graph as cg
 from smlib.hebrew_text import DIACRITICS_RE
 from smlib.io import atomic_write_json, open_sqlite
 from smlib.topic_matcher import match_mashal_motifs
@@ -696,10 +697,118 @@ def _build_beit_abba_echoes(
     return out
 
 
+def _build_citation_expounder_graph(
+    shard_docs: dict[str, dict[str, Any]],
+    citation_graph_path: Path | None,
+) -> list[dict[str, Any]]:
+    """Layer 7: Unify *Shem MiShmuel* occurrences and external expounders grouped by interpretive angle."""
+    by_base: dict[str, dict[str, Any]] = {}
+
+    for mid, doc in sorted(shard_docs.items()):
+        hdr_he = str((doc.get("title") or {}).get("header_he") or mid)
+        pid = str(doc.get("section_id") or "")
+        yr_he = str((doc.get("year") or {}).get("hebrew") or "")
+        for cit in doc.get("citations") or []:
+            bref = str(cit.get("sefaria_ref") or "").strip()
+            exps = list(cit.get("expounding_sources") or [])
+            aid = str(cit.get("angle_id") or "")
+            albl = str(cit.get("angle_label_he") or "")
+            if not bref or (not exps and not aid):
+                continue
+            disp_he = str(cit.get("display_ref_he") or bref)
+            entry = by_base.setdefault(
+                bref,
+                {"base_ref": bref, "display_he": disp_he, "angles": {}},
+            )
+            eff_lbl = albl or (exps[0].get("angle_label_he") if exps else "") or "כיוון כללי"
+            eff_aid = aid or f"ang-{hashlib.sha1(eff_lbl.encode('utf-8')).hexdigest()[:8]}"
+            ang = entry["angles"].setdefault(
+                eff_aid,
+                {
+                    "angle_id": eff_aid,
+                    "angle_label_he": eff_lbl,
+                    "sm_occurrences": [],
+                    "seen_sm": set(),
+                    "external_expounders": {},
+                },
+            )
+            si = int(cit.get("seg_index") or 1)
+            sm_k = (mid, si)
+            if sm_k not in ang["seen_sm"]:
+                ang["seen_sm"].add(sm_k)
+                ang["sm_occurrences"].append(
+                    {
+                        "maamar_id": mid,
+                        "seg_index": si,
+                        "citation_id": str(cit.get("citation_id") or ""),
+                        "title_he": hdr_he,
+                        "parsha_id": pid,
+                        "year_he": yr_he,
+                    }
+                )
+            for ex in exps:
+                ex_ref = str(ex.get("sefaria_ref") or "").strip()
+                if ex_ref and ex_ref not in ang["external_expounders"]:
+                    ang["external_expounders"][ex_ref] = {
+                        "sefaria_ref": ex_ref,
+                        "display_he": str(ex.get("display_he") or ex_ref),
+                        "sefaria_url": str(ex.get("sefaria_url") or ""),
+                        "relationship_tier": str(ex.get("relationship_tier") or "primary_expounder"),
+                        "one_line_note_he": str(ex.get("one_line_note_he") or eff_lbl),
+                    }
+
+    # Enrich with additional angle clusters persisted in citation_graph.sqlite if present
+    eff_gp = cg.DEFAULT_GRAPH_DB_PATH if citation_graph_path is None else citation_graph_path
+    if eff_gp.exists():
+        with cg.open_citation_graph(eff_gp, readonly=True) as gconn:
+            for bref, entry in by_base.items():
+                for agrp in cg.get_angle_groups_for_base_ref(gconn, bref):
+                    aid = str(agrp["angle_id"])
+                    if aid not in entry["angles"]:
+                        continue
+                    ang = entry["angles"][aid]
+                    for ext in agrp.get("ext_nodes") or []:
+                        er = str(ext.get("ref_key") or "").strip()
+                        if er and er not in ang["external_expounders"] and not er.startswith("sm:"):
+                            ang["external_expounders"][er] = {
+                                "sefaria_ref": er,
+                                "display_he": str(ext.get("display_ref_he") or er),
+                                "sefaria_url": f"https://www.sefaria.org/{er.replace(' ', '_').replace(':', '.')}",
+                                "relationship_tier": "parallel_drasha",
+                                "one_line_note_he": str(ang["angle_label_he"]),
+                            }
+
+    out: list[dict[str, Any]] = []
+    for bref, entry in sorted(by_base.items()):
+        angles_list: list[dict[str, Any]] = []
+        for ang in entry["angles"].values():
+            exts = list(ang["external_expounders"].values())
+            if not ang["sm_occurrences"] and not exts:
+                continue
+            angles_list.append(
+                {
+                    "angle_id": ang["angle_id"],
+                    "angle_label_he": ang["angle_label_he"],
+                    "sm_occurrences": ang["sm_occurrences"],
+                    "external_expounders": exts,
+                }
+            )
+        if angles_list:
+            out.append(
+                {
+                    "base_ref": bref,
+                    "display_he": entry["display_he"],
+                    "angles": angles_list,
+                }
+            )
+    return out
+
+
 def build_graph(
     shard_docs: dict[str, dict[str, Any]],
     db_path: Path | None = None,
     out_path: Path | None = None,
+    citation_graph_path: Path | None = None,
 ) -> dict[str, Any]:
     eff_db_path = DB_PATH if db_path is None else db_path
     kushya_matrix = _build_kushya_matrix(shard_docs)
@@ -708,6 +817,7 @@ def build_graph(
     rare_pair_bridges = _build_rare_pair_bridges(shard_docs, eff_db_path)
     halacha_bridge_graph = _build_halacha_bridge_graph(shard_docs)
     beit_abba_echoes = _build_beit_abba_echoes(shard_docs, eff_db_path)
+    citation_expounder_graph = _build_citation_expounder_graph(shard_docs, citation_graph_path)
 
     doc: dict[str, Any] = {
         "schema_version": "1.0.0",
@@ -720,6 +830,7 @@ def build_graph(
             "rare_pair_bridges_count": len(rare_pair_bridges),
             "halacha_bridges_count": len(halacha_bridge_graph),
             "beit_abba_echoes_count": len(beit_abba_echoes),
+            "citation_expounder_graph_count": len(citation_expounder_graph),
         },
         "kushya_matrix": kushya_matrix,
         "mashal_index": mashal_index,
@@ -727,6 +838,7 @@ def build_graph(
         "rare_pair_bridges": rare_pair_bridges,
         "halacha_bridge_graph": halacha_bridge_graph,
         "beit_abba_echoes": beit_abba_echoes,
+        "citation_expounder_graph": citation_expounder_graph,
     }
     if out_path is not None:
         atomic_write_json(out_path, doc)

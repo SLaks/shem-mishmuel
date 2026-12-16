@@ -16,6 +16,7 @@ export type TopicSubtab =
   | "bridges"
   | "meshalim"
   | "lineage"
+  | "expounders"
   | "motifs";
 export type ModalType =
   | null
@@ -324,6 +325,23 @@ export interface CitationVerification {
   readonly audit_id?: string | null;
 }
 
+export interface QuotedInWitness {
+  readonly sefaria_ref: string;
+  readonly display_he: string;
+  readonly relationship_note_he: string;
+  readonly source_text_available: boolean;
+}
+
+export interface ExpoundingSource {
+  readonly sefaria_ref: string;
+  readonly display_he: string;
+  readonly sefaria_url?: string;
+  readonly relationship_tier: "primary_expounder" | "parallel_drasha";
+  readonly angle_label_he: string;
+  readonly one_line_note_he: string;
+  readonly excerpt_he: string;
+}
+
 export interface Citation {
   readonly citation_id: string;
   readonly seg_index: number;
@@ -355,6 +373,10 @@ export interface Citation {
   readonly chain_children?: readonly CitationChainNode[];
   readonly attribution_note_he?: string;
   readonly collective_witnesses?: readonly CollectiveMotifWitness[];
+  readonly quoted_in_witnesses?: readonly QuotedInWitness[];
+  readonly expounding_sources?: readonly ExpoundingSource[];
+  readonly angle_id?: string;
+  readonly angle_label_he?: string;
   readonly _num?: number;
 }
 
@@ -638,6 +660,8 @@ export interface SourceAppearance {
   readonly year_he?: string;
   readonly section_title_he?: string;
   readonly maamar_header_he?: string;
+  readonly angle_id?: string;
+  readonly angle_label_he?: string;
 }
 
 export interface SourceLocus {
@@ -839,6 +863,32 @@ export interface LineageTriadItem {
   readonly shared_anchors?: readonly string[];
 }
 
+export interface CitationExpounderAngleGroup {
+  readonly angle_id: string;
+  readonly angle_label_he: string;
+  readonly sm_occurrences: readonly {
+    readonly maamar_id: string;
+    readonly seg_index: number;
+    readonly citation_id?: string;
+    readonly title_he: string;
+    readonly parsha_id?: string;
+    readonly year_he?: string;
+  }[];
+  readonly external_expounders: readonly {
+    readonly sefaria_ref: string;
+    readonly display_he: string;
+    readonly sefaria_url?: string;
+    readonly relationship_tier: "primary_expounder" | "parallel_drasha";
+    readonly one_line_note_he: string;
+  }[];
+}
+
+export interface CitationExpounderGraphItem {
+  readonly base_ref: string;
+  readonly display_he: string;
+  readonly angles: readonly CitationExpounderAngleGroup[];
+}
+
 export interface GraphDocument {
   readonly schema_version?: string;
   readonly generated_at?: string;
@@ -847,4 +897,5 @@ export interface GraphDocument {
   readonly rare_pair_bridges?: readonly RarePairBridgeItem[];
   readonly mashal_index?: readonly MashalIndexItem[];
   readonly lineage_triads?: readonly LineageTriadItem[];
+  readonly citation_expounder_graph?: readonly CitationExpounderGraphItem[];
 }

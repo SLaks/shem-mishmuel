@@ -164,6 +164,12 @@ export interface UiStrings {
   readonly openSourceOnProvider: (prov: string) => string;
   readonly openInProvider: (prov: string) => string;
   readonly otherAppearancesLabel: (n: number) => string;
+  readonly quotedInWitnessesLabel: string;
+  readonly expoundingSourcesLabel: (n: number) => string;
+  readonly expounderPrimaryBadge: string;
+  readonly expounderParallelBadge: string;
+  readonly sameAngleGroupLabel: string;
+  readonly otherAnglesGroupLabel: string;
   readonly auditReceiptHeader: (aid: string) => string;
   readonly auditDetChecks: (pct: number) => string;
   readonly auditDetChecksExternal: (prov: string, pct: number) => string;
@@ -202,6 +208,8 @@ export interface UiStrings {
   readonly subtabBridges: string;
   readonly subtabMeshalim: string;
   readonly subtabLineage: string;
+  readonly subtabExpounders: string;
+  readonly expoundersGraphHeading: string;
   readonly subtabMotifs: string;
   readonly collectiveMotifsHeading: string;
   readonly additionalWitnessesLabel: (n: number) => string;
@@ -525,6 +533,12 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     openSourceOnProvider: (prov) => `פתח את המקור ב-${prov} ↗`,
     openInProvider: (prov) => `פתח ב-${prov} ↗`,
     otherAppearancesLabel: (n) => `מאמרים נוספים במהדורה זו המביאים מקור זה (${String(n)}):`,
+    quotedInWitnessesLabel: "מובא ב:",
+    expoundingSourcesLabel: (n) => `מפרשים בכיוון דומה (${String(n)}):`,
+    expounderPrimaryBadge: "מפרש ישיר",
+    expounderParallelBadge: "דרשה מקבילה",
+    sameAngleGroupLabel: "באותו כיוון",
+    otherAnglesGroupLabel: "כיוונים נוספים",
     auditReceiptHeader: (aid) => `קבלה מאת סוכן האימות חסר-ההקשר (${aid}):`,
     auditDetChecks: (pct) => `בדיקת קיום במאגר ספריא מקומי: ✓ | חפיפת תווים: ${String(pct)}%`,
     auditDetChecksExternal: (prov, pct) =>
@@ -568,6 +582,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     subtabBridges: "גשר הלכה–חסידות (בית אבא)",
     subtabMeshalim: "מפתח המשלים",
     subtabLineage: "שלשלת המסירה",
+    subtabExpounders: "מפת מפרשים וכיוונים",
+    expoundersGraphHeading: "מפת מקורות, מפרשים וכיווני ביאור",
     subtabMotifs: "קושיות ומקורות שבספרים",
     collectiveMotifsHeading: "מקורות קבוצתיים שבספרים ובמפרשים לאורך השנים",
     additionalWitnessesLabel: (n) => `מקורות נוספים בספרים (${String(n)})`,
@@ -908,6 +924,12 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     openSourceOnProvider: (prov) => `Open Source on ${prov} ↗`,
     openInProvider: (prov) => `Open in ${prov} ↗`,
     otherAppearancesLabel: (n) => `Other Discourses Citing This Source (${String(n)}):`,
+    quotedInWitnessesLabel: "Quoted via:",
+    expoundingSourcesLabel: (n) => `Expounding Sources Along Similar Lines (${String(n)}):`,
+    expounderPrimaryBadge: "Direct Expounder",
+    expounderParallelBadge: "Parallel Drasha",
+    sameAngleGroupLabel: "Same Interpretive Angle",
+    otherAnglesGroupLabel: "Other Angles",
     auditReceiptHeader: (aid) => `Context-Free Verifier Receipt (${aid}):`,
     auditDetChecks: (pct) => `Local Sefaria DB Check: ✓ | Character Overlap: ${String(pct)}%`,
     auditDetChecksExternal: (prov, pct) =>
@@ -953,6 +975,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     subtabBridges: "Halacha–Chassidus Bridges",
     subtabMeshalim: "Parables (Meshalim)",
     subtabLineage: "Lineage Triads",
+    subtabExpounders: "Expounders & Angles Map",
+    expoundersGraphHeading: "Shared Citations, Expounders & Interpretive Angles",
     subtabMotifs: "Collective Sources (Sefarim)",
     collectiveMotifsHeading: "Collective Classical Sources & Recurring Kushyos Across Years",
     additionalWitnessesLabel: (n) => `Additional Classical Sources (${String(n)})`,

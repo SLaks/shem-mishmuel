@@ -316,13 +316,100 @@ export const CitationDrawerContent = memo(function CitationDrawerContent({
         </div>
       )}
 
+      {(cit.quoted_in_witnesses?.length ?? 0) > 0 && (
+        <div style={{ marginTop: "1rem", borderTop: "1px solid var(--border-subtle)", paddingTop: "0.85rem" }}>
+          <div dir={dir} style={{ fontWeight: 700, marginBottom: "0.45rem" }}>
+            {dict.quotedInWitnessesLabel}
+          </div>
+          <div className="collective-witness-list">
+            {cit.quoted_in_witnesses?.map((qw, idx) => (
+              <div key={`${qw.sefaria_ref}-${String(idx)}`} className="provider-pill" dir={dir}>
+                <strong>{qw.display_he}</strong>
+                {qw.relationship_note_he ? <span> · {qw.relationship_note_he}</span> : null}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {(cit.expounding_sources?.length ?? 0) > 0 && (
+        <div style={{ marginTop: "1.25rem", borderTop: "1px solid var(--border-subtle)", paddingTop: "1rem" }}>
+          <div dir={dir} style={{ fontWeight: 700, marginBottom: "0.55rem" }}>
+            {dict.expoundingSourcesLabel(cit.expounding_sources?.length ?? 0)}
+          </div>
+          <div className="collective-witness-list">
+            {cit.expounding_sources?.map((exp, idx) => {
+              const eUrl = safeHttpUrl(exp.sefaria_url);
+              const badge =
+                exp.relationship_tier === "primary_expounder"
+                  ? dict.expounderPrimaryBadge
+                  : dict.expounderParallelBadge;
+              return (
+                <div key={`${exp.sefaria_ref}-${String(idx)}`} className="collective-witness-card">
+                  <div className="collective-witness-head">
+                    <span className="collective-witness-ref" dir="rtl">
+                      {exp.display_he}
+                    </span>
+                    <div className="collective-witness-meta" dir={dir}>
+                      <span className="seg-role-tag" dir={dir}>
+                        {badge}
+                      </span>
+                      {exp.angle_label_he ? (
+                        <span className="occ-chip era" dir="rtl">
+                          {exp.angle_label_he}
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+                  {exp.one_line_note_he ? (
+                    <div className="collective-witness-note" dir="rtl">
+                      {exp.one_line_note_he}
+                    </div>
+                  ) : null}
+                  {exp.excerpt_he ? (
+                    <details className="collective-witness-details">
+                      <summary dir={dir}>{dict.showExcerptLabel}</summary>
+                      <div className="iyun-quote collective-witness-excerpt" dir="rtl">
+                        {exp.excerpt_he}
+                      </div>
+                    </details>
+                  ) : null}
+                  {eUrl ? (
+                    <div style={{ marginTop: "0.35rem" }} dir={dir}>
+                      <a className="ext-link" href={eUrl} target="_blank" rel="noopener noreferrer">
+                        {dict.openInSefaria}
+                      </a>
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {otherAppearances.length > 0 && (
         <div style={{ marginTop: "1.4rem", borderTop: "1px solid var(--border-subtle)", paddingTop: "1rem" }}>
           <div dir={dir} style={{ fontWeight: 700, marginBottom: "0.55rem" }}>
             {dict.otherAppearancesLabel(otherAppearances.length)}
+            {cit.angle_label_he ? (
+              <span className="occ-chip era" style={{ marginInlineStart: "0.5rem" }} dir="rtl">
+                {cit.angle_label_he}
+              </span>
+            ) : null}
           </div>
-          <div className="locus-chips">
-            {otherAppearances.map((a, idx) => {
+          {(() => {
+            const curAid = cit.angle_id ?? "";
+            const sortedApps = [...otherAppearances].sort((x, y) => {
+              const xSame = curAid !== "" && x.angle_id === curAid ? 0 : 1;
+              const ySame = curAid !== "" && y.angle_id === curAid ? 0 : 1;
+              if (xSame !== ySame) return xSame - ySame;
+              return (x.angle_label_he ?? "").localeCompare(y.angle_label_he ?? "");
+            });
+            const hasAngles = curAid !== "" && sortedApps.some((a) => (a.angle_id ?? "") !== "");
+            const sameApps = hasAngles ? sortedApps.filter((a) => a.angle_id === curAid) : sortedApps;
+            const otherApps = hasAngles ? sortedApps.filter((a) => a.angle_id !== curAid) : [];
+            const renderAppChip = (a: (typeof otherAppearances)[number], idx: number): ReactNode => {
               const te = tocById[a.maamar_id];
               const secLbl = te
                 ? sectionTitleUi(uiLang, te.section_id ?? "", a.section_title_he ?? "")
@@ -335,12 +422,35 @@ export const CitationDrawerContent = memo(function CitationDrawerContent({
                 <a key={`${a.maamar_id}-${String(a.seg_index)}-${String(idx)}`} className="locus-chip" href={href}>
                   <div className="chip-meta-en" dir={dir}>
                     {secLbl} · {yrLbl}
+                    {a.angle_label_he && a.angle_id !== curAid ? ` · ${a.angle_label_he}` : ""}
                   </div>
                   <div dir="rtl">{a.maamar_header_he}</div>
                 </a>
               );
-            })}
-          </div>
+            };
+            return (
+              <>
+                {hasAngles && sameApps.length > 0 && (
+                  <div dir={dir} style={{ fontSize: "0.82rem", fontWeight: 600, marginBottom: "0.35rem" }}>
+                    {dict.sameAngleGroupLabel}
+                    {cit.angle_label_he ? `: ${cit.angle_label_he}` : ""}
+                  </div>
+                )}
+                <div className="locus-chips">{sameApps.map(renderAppChip)}</div>
+                {otherApps.length > 0 && (
+                  <>
+                    <div
+                      dir={dir}
+                      style={{ fontSize: "0.82rem", fontWeight: 600, margin: "0.7rem 0 0.35rem" }}
+                    >
+                      {dict.otherAnglesGroupLabel}
+                    </div>
+                    <div className="locus-chips">{otherApps.map(renderAppChip)}</div>
+                  </>
+                )}
+              </>
+            );
+          })()}
         </div>
       )}
 

@@ -415,6 +415,40 @@
             }
           }
         },
+        "expounding_sources": {
+          "type": "array",
+          "maxItems": 5,
+          "description": "Blind-verified commentators or parallel midrashim expounding along the same interpretive angle ('מפרשים בכיוון דומה').",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sefaria_ref",
+              "display_he",
+              "relationship_tier",
+              "angle_label_he",
+              "one_line_note_he",
+              "excerpt_he"
+            ],
+            "properties": {
+              "sefaria_ref": { "type": "string", "minLength": 1 },
+              "display_he": { "type": "string", "minLength": 1 },
+              "sefaria_url": { "type": "string" },
+              "relationship_tier": { "type": "string", "enum": ["primary_expounder", "parallel_drasha"] },
+              "angle_label_he": { "type": "string", "minLength": 1 },
+              "one_line_note_he": { "type": "string", "minLength": 1 },
+              "excerpt_he": { "type": "string" }
+            }
+          }
+        },
+        "angle_id": {
+          "type": "string",
+          "description": "Stable interpretive-angle cluster ID grouping this citation with matching external expounders and other Shem MiShmuel discourses."
+        },
+        "angle_label_he": {
+          "type": "string",
+          "description": "Short Hebrew label naming this interpretive angle on the base citation."
+        },
         "extra_anchors": {
           "type": "array",
           "description": "Additional anchor spans within the same segment sharing this exact citation target.",

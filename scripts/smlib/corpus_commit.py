@@ -312,23 +312,28 @@ def rebuild_sources_index(
             bk_key = match_book_fn(s_ref, cit.get("category", ""))
             raw_disp = cit.get("display_ref_he", "")
             cit_disp = raw_disp if is_curated_composite_fn(s_ref, raw_disp) else resolve_he_ref_fn(s_ref, raw_disp)
+            appearance_obj: dict[str, Any] = {
+                "maamar_id": mid,
+                "seg_index": cit["seg_index"],
+                "reference_kind": "citation",
+                "ref_id": cit["citation_id"],
+                "role_in_maamar": cit["usage_role"],
+                "role_label_he": ROLE_HE_MAP.get(cit["usage_role"], "מקור"),
+                "year_he": yr_he,
+                "section_title_he": sec_title_he,
+                "maamar_header_he": hdr_he,
+            }
+            if cit.get("angle_id"):
+                appearance_obj["angle_id"] = str(cit["angle_id"])
+            if cit.get("angle_label_he"):
+                appearance_obj["angle_label_he"] = str(cit["angle_label_he"])
             _add_locus(
                 bk_key,
                 s_ref,
                 cit["sefaria_url"],
                 cit_disp,
                 cit["canonical_excerpt_he"],
-                {
-                    "maamar_id": mid,
-                    "seg_index": cit["seg_index"],
-                    "reference_kind": "citation",
-                    "ref_id": cit["citation_id"],
-                    "role_in_maamar": cit["usage_role"],
-                    "role_label_he": ROLE_HE_MAP.get(cit["usage_role"], "מקור"),
-                    "year_he": yr_he,
-                    "section_title_he": sec_title_he,
-                    "maamar_header_he": hdr_he,
-                },
+                appearance_obj,
                 source_provider=cit.get("source_provider"),
                 source_url=cit.get("source_url"),
                 source_license=cit.get("source_license"),

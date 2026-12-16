@@ -31,6 +31,8 @@ __all__ = [
     "SelfRefBlindVerdict",
     "TypoTriageVerdict",
     "TypoBlindVerdict",
+    "ExpounderStage1Verdict",
+    "ExpounderStage2Verdict",
     "VagueAuthorWitness",
     "VagueAuthorDecision",
     "CueAuthorDecision",
@@ -388,6 +390,43 @@ class TypoBlindVerdict(_StrictSchemaModel):
     notes: str = Field(default="")
 
     @field_validator("blind_id", "context_reading_he", "suggested_he", "kind", "note_he", "notes", mode="before")
+    @classmethod
+    def _clean_text(cls, value: Any) -> str:
+        return _coerce_str(value)
+
+    @property
+    def is_accepted(self) -> bool:
+        return self.verdict == "accepted"
+
+    @property
+    def is_canary_false_accept(self) -> bool:
+        return self.verdict != "rejected"
+
+
+class ExpounderStage1Verdict(_StrictSchemaModel):
+    """Expounder Stage 1 fast flash triage verdict (`es1verdict_*.json`)."""
+
+    blind_id: str = Field(min_length=1, validation_alias=AliasChoices("bid", "blind_id", "id"))
+    pass_to_s2: bool
+    reason_short: str = Field(default="")
+
+    @field_validator("blind_id", "reason_short", mode="before")
+    @classmethod
+    def _clean_text(cls, value: Any) -> str:
+        return _coerce_str(value)
+
+
+class ExpounderStage2Verdict(_StrictSchemaModel):
+    """Expounder Stage 2 Canary-gated blind verdict (`es2verdict_*.json`)."""
+
+    blind_id: str = Field(min_length=1, validation_alias=AliasChoices("bid", "blind_id", "id"))
+    verdict: Literal["accepted", "rejected"] = Field(validation_alias=AliasChoices("v", "verdict"))
+    relationship_tier: Literal["primary_expounder", "parallel_drasha"] = Field(default="primary_expounder")
+    angle_label_he: str = Field(default="")
+    one_line_note_he: str = Field(default="")
+    notes: str = Field(default="")
+
+    @field_validator("blind_id", "angle_label_he", "one_line_note_he", "notes", mode="before")
     @classmethod
     def _clean_text(cls, value: Any) -> str:
         return _coerce_str(value)
