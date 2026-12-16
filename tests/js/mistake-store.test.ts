@@ -142,6 +142,9 @@ test("formatMistakesForPrompt formats clean AI-ready Markdown with and without o
 
   const prompt = formatMistakesForPrompt([r1, r2]);
   assert.match(prompt, /Please fix the following reported mistakes in Shem MiShmuel \(2 items\):/);
+  assert.match(prompt, /Systemic Root-Cause & Process-Audit Protocol:/);
+  assert.match(prompt, /ingest_user_report\.py --audit-process/);
+  assert.match(prompt, /docs\/reports\/sefaria-improvement-opportunities\.md/);
   assert.match(prompt, /1\. \*\*\[citation\]\*\* `vayeshev-5671-01` · Segment 2\.1 \(פרשת וישב תרע״א\)/);
   assert.match(prompt, /- URL: `\/maamar\/vayeshev-5671-01\/2\?footnote=1`/);
   assert.match(prompt, /- Target: `citation` · id=`cit-1` · ref=`Genesis 2:1` · current="ויכולו השמים"/);

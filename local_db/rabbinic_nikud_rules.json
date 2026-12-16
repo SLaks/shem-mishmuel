@@ -579,6 +579,34 @@
       "target_pointed": "וַיִּשְׁכְּרוּ",
       "allow_proclitics": false,
       "require_prev_window": {"radius": 3, "tokens": ["וישתו", "ששתו", "שתו"]}
+    },
+    {
+      "rule_id": "colloc_yechayeh_abbr_trans",
+      "stem": "יחי",
+      "target_pointed": "יְחַיֶּ",
+      "allowed_prefixes": ["", "ו", "ש"],
+      "require_next": ["אותו", "אותה", "אותם", "אותן", "את", "לנו"]
+    },
+    {
+      "rule_id": "colloc_yechayeh_full_trans",
+      "stem": "יחיה",
+      "target_pointed": "יְחַיֶּה",
+      "allowed_prefixes": ["", "ו", "ש"],
+      "require_next": ["אותו", "אותה", "אותם", "אותן", "את", "לנו"]
+    },
+    {
+      "rule_id": "colloc_hidchah_trans",
+      "stem": "הדחה",
+      "target_pointed": "הִדְחָה",
+      "allow_proclitics": true,
+      "require_next": ["את", "אותו", "אותה", "אותם", "אותן"]
+    },
+    {
+      "rule_id": "colloc_nered_cohortative",
+      "stem": "נרד",
+      "target_pointed": "נֵרֵד",
+      "allow_proclitics": false,
+      "require_prev_window": {"radius": 3, "match_proclitics": true, "tokens": ["בואו", "לכה", "ונצא"]}
     }
   ]
 }

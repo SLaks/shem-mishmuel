@@ -29,13 +29,16 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from smlib.adaptive_learning import AdaptiveLearningStore, DEFAULT_LEARNING_PATH
 from smlib.audits_store import load_audits_doc
+from smlib.chronology import TIER_EARLY_ACHARONIM, TIER_LATE_ACHARONIM, classify_witness_chronology
 from smlib.citation_matcher import close_citation_spans
 from smlib.citation_scorer import check_status_lattice
 from smlib.editorial_sync import verify_segment_editorial_parity
 from smlib.hebrew_norm import expand_search_abbreviations, fold_final_letters, norm_search_text, skeleton_vav_yod
-from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite
+from smlib.io import atomic_write_json, fast_loads, open_readonly_or_empty_sqlite
 from smlib.logging_utils import record_pipeline_issue
 from smlib.obligation_ledger import audit_maamar_obligations, load_authority_index
+from smlib.quote_worthiness import evaluate_citation_worthiness, has_local_explicit_cue
+from smlib.works_registry import get_works_registry
 
 DEFAULT_SHARDS_DIR = ROOT / "data" / "maamarim"
 DEFAULT_CANARIES_PATH = ROOT / "local_db" / "never_forget_canaries.json"
@@ -82,23 +85,40 @@ def parse_user_report(report_path: Path) -> list[dict[str, Any]]:
 
 
 def classify_item_signature(item: dict[str, Any]) -> str:
-    """Assign a canonical defect-class signature to a reported mistake item."""
+    """Assign a canonical defect-class signature across all 12 citation, editorial, and nikud classes."""
     cat = str(item.get("category") or "").lower()
     ctx = str(item.get("context") or "").lower()
     sel = str(item.get("selected_text") or "")
     tid = str(item.get("target_id") or "")
+    ttype = str(item.get("target_type") or "").lower()
     if cat == "nikud":
+        if any(obj in sel or obj in ctx for obj in ("אותו", "אותה", "אותם", "את", "הֲדָחָה", "יִחְי")):
+            return "nikud_transitivity_object"
+        if "נֵרְד" in sel or "נרד" in sel or "בואו" in ctx:
+            return "nikud_cohortative_verb"
+        if any(p in sel for p in ("סוּר", "מְרַע", "עָשָׂה", "טוֹב")):
+            return "nikud_idiom_bigram"
         return "uncited_verse_nikud"
     if cat == "punctuation":
+        if "should not be in quotes" in ctx or "shouldn't have quotes" in ctx:
+            return "unworthy_or_unattributed_quote_marks"
         if "\n" in sel or "שאמרו" in sel:
             return "split_after_introducer"
         if sel.strip().endswith("“") or "אַךְ“" in sel or "אך“" in sel:
             return "stale_quote_overshoot"
         return "orphan_quote_pair"
+    if any(k in ctx for k in ("irrelevant", "entirely irrelevant", "glue")):
+        return "unworthy_or_glue_citation"
+    if any(k in ctx for k in ("primary", "original", "siddur", "טור", "מדרש", "ליקוטי תורה", "סידור", "אריז")):
+        return "secondary_work_hijack"
+    if any(k in ctx for k in ("extend", "next word", "misplaced", "split", "part of next", "one citation")):
+        return "span_boundary_error"
     if "hole" in ctx:
         return "span_hole"
     if tid.startswith("s") and "-g" in tid:
         return "missing_gloss_source"
+    if ttype == "selection":
+        return "missing_explicit_or_anaphoric_citation"
     return "missing_authority_or_quote_citation"
 
 
@@ -122,10 +142,41 @@ def check_item_detected(
     seg_cits = [c for c in (doc.get("citations") or []) if int(c.get("seg_index") or 0) == si]
     seg_srefs = [sr for sr in (doc.get("self_refs") or []) if int(sr.get("seg_index") or 0) == si]
 
-    if sig in ("split_after_introducer", "stale_quote_overshoot", "orphan_quote_pair"):
+    if sig in (
+        "split_after_introducer",
+        "stale_quote_overshoot",
+        "orphan_quote_pair",
+        "unworthy_or_unattributed_quote_marks",
+    ):
         issues = verify_segment_editorial_parity(seg, seg_cits, seg_srefs)
         if issues:
             return True, "editorial_sync.verify_segment_editorial_parity"
+        return False, ""
+
+    if sig in ("unworthy_or_glue_citation", "secondary_work_hijack"):
+        reg = get_works_registry()
+        raw_seg = str(seg.get("source_raw") or "")
+        for c in seg_cits:
+            dec = evaluate_citation_worthiness(
+                c, raw_seg, seg_citations=seg_cits, sqlite_cur=sqlite_cur, store=store, reg=reg
+            )
+            if not dec.keep:
+                return True, f"quote_worthiness.{dec.reason}"
+        return False, ""
+
+    if sig == "span_boundary_error":
+        for i_c, ca in enumerate(seg_cits):
+            acs, ace = (
+                int((ca.get("source_anchor") or {}).get("char_start") or 0),
+                int((ca.get("source_anchor") or {}).get("char_end") or 0),
+            )
+            for cb in seg_cits[i_c + 1 :]:
+                bcs, bce = (
+                    int((cb.get("source_anchor") or {}).get("char_start") or 0),
+                    int((cb.get("source_anchor") or {}).get("char_end") or 0),
+                )
+                if (acs < bcs < ace < bce) or (bcs < acs < bce < ace) or (0 <= bcs - ace <= 3):
+                    return True, "laminar_span_detector"
         return False, ""
 
     if sig == "span_hole":
@@ -143,7 +194,7 @@ def check_item_detected(
                 return True, "citation_scorer.check_status_lattice"
         return False, ""
 
-    if sig in ("missing_authority_or_quote_citation", "missing_gloss_source"):
+    if sig in ("missing_authority_or_quote_citation", "missing_gloss_source", "missing_explicit_or_anaphoric_citation"):
         res = audit_maamar_obligations(
             {"maamar_id": doc.get("maamar_id"), "segments": [seg], "citations": seg_cits, "self_refs": seg_srefs},
             store=store,
@@ -155,7 +206,7 @@ def check_item_detected(
             return True, "obligation_ledger.audit_maamar_obligations"
         return False, ""
 
-    if sig == "uncited_verse_nikud":
+    if sig in ("uncited_verse_nikud", "nikud_transitivity_object", "nikud_cohortative_verb", "nikud_idiom_bigram"):
         # Check if the phrase has skeleton overlap with an uncited phrase or known shingle target
         sel_clean = norm_search_text(expand_search_abbreviations(str(item.get("selected_text") or "")))
         sk_toks = [fold_final_letters(skeleton_vav_yod(w)) for w in sel_clean.split() if w]
@@ -408,13 +459,131 @@ def ingest_report(
     }
 
 
+def audit_corpus_process(
+    *,
+    shards_dir: Path,
+    db_path: Path,
+    run_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Run a 10-point systemic health audit across shards (or `--run-dir`) and `sefaria.sqlite`."""
+    shard_paths = sorted(shards_dir.rglob("*.json"))
+    if run_dir is not None and (run_dir / "range_plan.json").exists():
+        plan = fast_loads((run_dir / "range_plan.json").read_text(encoding="utf-8"))
+        scoped = {str(m.get("maamar_id") or "") for m in (plan.get("maamarim") or [])}
+        shard_paths = [p for p in shard_paths if p.stem in scoped]
+
+    metrics: dict[str, int] = {
+        "shards_scanned": len(shard_paths),
+        "sqlite_non_tannaitic_mishnah": 0,
+        "crossing_overlaps": 0,
+        "unattributed_tier5plus": 0,
+        "tier5plus_cited_via": 0,
+        "raw_otzaria_chunk_refs": 0,
+        "post_1926_anachronisms": 0,
+        "intra_maamar_unresolved_splits": 0,
+        "illegal_curly_quote_spans": 0,
+        "duplicate_paragraph_concepts": 0,
+        "syntactic_nikud_traps": 0,
+    }
+    nikud_trap_re = re.compile(
+        r"(?:י\u05b4ח\u05b0?י\u05b6'\s+או\u05b9?תו\u05b9|ה\u05b2ד\u05b8ח\u05b8ה\s+א\u05b6ת|נ\u05b5ר\u05b0ד)"
+    )
+
+    with open_readonly_or_empty_sqlite(db_path) as sconn:
+        cols = {str(r[1]) for r in sconn.execute("PRAGMA table_info(segments)").fetchall()}
+        if "category" in cols:
+            mish_rows = sconn.execute(
+                "SELECT DISTINCT sefaria_ref FROM segments WHERE category='mishnah_tosefta'"
+            ).fetchall()
+            from hebrew_ref_resolver import is_canonical_mishnah_tosefta_ref
+
+            metrics["sqlite_non_tannaitic_mishnah"] = sum(
+                1 for (sr,) in mish_rows if not is_canonical_mishnah_tosefta_ref(str(sr or ""))
+            )
+
+    for sp in shard_paths:
+        doc = fast_loads(sp.read_text(encoding="utf-8"))
+        cits = list(doc.get("citations") or [])
+        by_seg: dict[int, list[dict[str, Any]]] = {}
+        resolved_works: set[str] = set()
+        unres_works: set[str] = set()
+        for c in cits:
+            si = int(c.get("seg_index") or 0)
+            by_seg.setdefault(si, []).append(c)
+            disp = str(c.get("display_ref_he") or "")
+            sref = str(c.get("sefaria_ref") or "")
+            if re.search(r"#\d+$|\(קטע\s+[^)]+\)", disp):
+                metrics["raw_otzaria_chunk_refs"] += 1
+            _tier, era_yr = classify_witness_chronology(sref, str(c.get("category") or ""))
+            flags = set(((c.get("verification") or {}).get("accuracy_scores") or {}).get("action_flags") or [])
+            if (era_yr is not None and era_yr > 1926) or "POST_1926_ANACHRONISM" in flags:
+                metrics["post_1926_anachronisms"] += 1
+            for via in c.get("cited_via") or []:
+                v_tier, _ = classify_witness_chronology(str(via.get("sefaria_ref") or ""), "")
+                if v_tier >= TIER_LATE_ACHARONIM:
+                    metrics["tier5plus_cited_via"] += 1
+            if c.get("source_text_available", True) and sref and not sref.startswith("External:"):
+                resolved_works.add(disp.split(",")[0].strip())
+            elif disp:
+                unres_works.add(disp.split(",")[0].strip())
+
+        metrics["intra_maamar_unresolved_splits"] += len(resolved_works & unres_works)
+
+        for seg in doc.get("segments") or []:
+            si = int(seg.get("seg_index") or 0)
+            raw = str(seg.get("source_raw") or "")
+            nk = str(seg.get("source_nikud") or "")
+            if nikud_trap_re.search(nk):
+                metrics["syntactic_nikud_traps"] += 1
+            sc = by_seg.get(si, [])
+            seen_conc: set[str] = set()
+            for idx_a, ca in enumerate(sc):
+                sa = ca.get("source_anchor") or {}
+                acs, ace = int(sa.get("char_start") or 0), int(sa.get("char_end") or 0)
+                tier_a, _ = classify_witness_chronology(str(ca.get("sefaria_ref") or ""), str(ca.get("category") or ""))
+                if (
+                    tier_a >= TIER_EARLY_ACHARONIM
+                    and ca.get("source_text_available", True)
+                    and not has_local_explicit_cue(ca, raw)
+                ):
+                    metrics["unattributed_tier5plus"] += 1
+                if ca.get("citation_mode") == "implicit_allusion":
+                    ck = f"{ca.get('sefaria_ref') or ''}|{sa.get('exact_text') or ''}"
+                    if ca.get("extra_anchors") or ck in seen_conc:
+                        metrics["duplicate_paragraph_concepts"] += 1
+                    seen_conc.add(ck)
+                for cb in sc[idx_a + 1 :]:
+                    sb = cb.get("source_anchor") or {}
+                    bcs, bce = int(sb.get("char_start") or 0), int(sb.get("char_end") or 0)
+                    if (acs < bcs < ace < bce) or (bcs < acs < bce < ace):
+                        metrics["crossing_overlaps"] += 1
+            for p_msg in verify_segment_editorial_parity(
+                seg, sc, [sr for sr in (doc.get("self_refs") or []) if int(sr.get("seg_index") or 0) == si]
+            ):
+                if "quote" in p_msg.lower():
+                    metrics["illegal_curly_quote_spans"] += 1
+
+    return metrics
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Ingest user mistake reports and verify never-forget recall canaries")
     ap.add_argument("--report", default="", help="Path to user mistake report (.json or .md)")
     ap.add_argument("--verify-canaries", action="store_true", help="Verify permanent never-forget recall canaries")
+    ap.add_argument("--audit-process", action="store_true", help="Run 10-point systemic pipeline health audit")
+    ap.add_argument("--run-dir", default="", help="Optional run directory scoping --audit-process")
     ap.add_argument("--canaries-path", default=str(DEFAULT_CANARIES_PATH))
     ap.add_argument("--learning-path", default="")
     args = ap.parse_args()
+
+    if args.audit_process:
+        audit_res = audit_corpus_process(
+            shards_dir=DEFAULT_SHARDS_DIR,
+            db_path=DEFAULT_SQLITE_PATH,
+            run_dir=Path(args.run_dir) if args.run_dir else None,
+        )
+        print(json.dumps(audit_res, ensure_ascii=False, indent=2))
+        return 0
 
     if args.verify_canaries:
         res = verify_never_forget_canaries(canaries_path=Path(args.canaries_path))

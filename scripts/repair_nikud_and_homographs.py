@@ -10,7 +10,7 @@ import json
 import re
 import sqlite3
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Collection
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -25,6 +25,7 @@ from smlib import net as smnet
 from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
 from smlib.blind import gate
 from smlib.hebrew_norm import (
+    STOPWORDS_HE,
     expand_search_abbreviations,
     fold_final_letters,
     is_valid_proclitic_prefix,
@@ -36,7 +37,7 @@ from smlib.hebrew_norm import (
     strip_proclitic_prefix,
     strip_proclitics,
 )
-from smlib.hebrew_text import strip_diacritics
+from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
 from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite, safe_slug
 from smlib.logging_utils import get_logger
 
@@ -58,6 +59,128 @@ PROVENANCE_PATH = LOCAL_DB / "nikud_overlay_provenance.json"
 
 _PAUSAL_CANTILLATION_RE = re.compile(r"[\u0591\u05C3]")
 _SHINGLE_INDEX_CACHE: dict[tuple[str, int], dict[tuple[str, ...], list[tuple[str, list[str]]]]] = {}
+_SHADOW_IDIOM_CACHE: dict[tuple[str, int], dict[tuple[str, str], tuple[str, list[str]]]] = {}
+
+
+def build_shadow_idiom_index(
+    sqlite_cur: sqlite3.Cursor,
+    *,
+    categories: tuple[str, ...] = ("tanach", "siddur", "mishnah_tosefta"),
+) -> dict[tuple[str, str], tuple[str, list[str]]]:
+    """Build a consensus 2-word idiom nikud index from pointed canonical Tanach/Siddur texts."""
+    db_file = next(
+        (str(row[2] or "") for row in sqlite_cur.execute("PRAGMA database_list").fetchall() if row[1] == "main"),
+        "",
+    )
+    cache_key: tuple[str, int] | None = None
+    if db_file:
+        epoch = get_sqlite_corpus_epoch(sqlite_cur.connection)
+        cache_key = (f"idiom:{Path(db_file).resolve()}:{','.join(categories)}", epoch)
+        if cache_key in _SHADOW_IDIOM_CACHE:
+            return _SHADOW_IDIOM_CACHE[cache_key]
+
+    cols = {str(r[1]) for r in sqlite_cur.execute("PRAGMA table_info(segments)").fetchall()}
+    cat_set = set(categories)
+    wc_cond = "AND word_count <= 2500" if "word_count" in cols else ""
+    base_cat_cond = (
+        "category IN ('tanach', 'siddur', 'mishnah_tosefta')"
+        if cat_set <= {"tanach", "siddur", "mishnah_tosefta"}
+        else "1=1"
+    )
+    rows_raw = sqlite_cur.execute(
+        f"SELECT sefaria_ref, category, he_text FROM segments WHERE {base_cat_cond} {wc_cond}",
+    ).fetchall()
+    rows = [(sr, ht_v) for sr, cat_v, ht_v in rows_raw if str(cat_v or "") in cat_set]
+
+    counts: dict[tuple[str, str], Counter[tuple[str, str]]] = defaultdict(Counter)
+    sample_ref: dict[tuple[str, str], str] = {}
+    for sref, he_txt in rows:
+        if not he_txt or ("word_count" not in cols and len(str(he_txt).split()) > 2500):
+            continue
+        cleaned = na.clean_sefaria_for_alignment(str(he_txt).replace("\u05be", " "))
+        toks = [t for t in cleaned.split() if na.has_vowel(t)]
+        keys = [_shingle_token_key(t) for t in toks]
+        for idx in range(len(toks) - 1):
+            k0, k1 = keys[idx], keys[idx + 1]
+            if not k0 or not k1 or len(k0) < 2 or len(k1) < 2:
+                continue
+            if len(k0) + len(k1) < 5:
+                continue
+            if k0 in STOPWORDS_HE and k1 in STOPWORDS_HE:
+                continue
+            _, c0, _ = strip_outer_punct(toks[idx])
+            _, c1, _ = strip_outer_punct(toks[idx + 1])
+            sig = (k0, k1)
+            counts[sig][(c0, c1)] += 1
+            sample_ref.setdefault(sig, str(sref))
+
+    idiom_idx: dict[tuple[str, str], tuple[str, list[str]]] = {}
+    for sig, cnt in counts.items():
+        total = sum(cnt.values())
+        top_pair, top_freq = cnt.most_common(1)[0]
+        if total >= 1 and (top_freq / total) >= 0.85:
+            idiom_idx[sig] = (sample_ref[sig], [top_pair[0], top_pair[1]])
+    if cache_key is not None:
+        _SHADOW_IDIOM_CACHE.clear()
+        _SHADOW_IDIOM_CACHE[cache_key] = idiom_idx
+    return idiom_idx
+
+
+def overlay_shadow_idioms(
+    tok_spans: list[tuple[int, int, str]],
+    idiom_index: dict[tuple[str, str], tuple[str, list[str]]],
+    cur_choices: list[str],
+    layer_tags: list[str],
+    *,
+    provenance_out: dict[str, Any] | None = None,
+    prov_prefix: str = "",
+) -> int:
+    """Overlay canonical Tanach/Siddur 2-word idiom vocalization (`סוּר מֵרָע`, `עֲשֵׂה טוֹב`) when unanimous."""
+    if not idiom_index or len(tok_spans) < 2:
+        return 0
+    raw_words = [t[2] for t in tok_spans]
+    keys = ["" if na.should_skip_token_nikud(w) else _shingle_token_key(w) for w in raw_words]
+    applied = 0
+    for i in range(len(tok_spans) - 1):
+        sig = (keys[i], keys[i + 1])
+        if not sig[0] or not sig[1]:
+            continue
+        hit = idiom_index.get(sig)
+        if not hit:
+            continue
+        sref, src_toks = hit
+        for k in range(2):
+            idx = i + k
+            if layer_tags[idx] in ("skip", "sefaria_overlay", "shingle_overlay", "ctx_override"):
+                continue
+            rtok = raw_words[idx]
+            st_tok = src_toks[k]
+            proj = na.project_nikud_onto_raw(rtok, st_tok)
+            if proj is None:
+                proj = na.project_proclitic_root_nikud(rtok, st_tok)
+            if proj is None:
+                # Handle verse token carrying a leading proclitic absent in raw (`וַעֲשֵׂה` -> `עֲשֵׂה` for `עשה`)
+                st_core = strip_diacritics(st_tok).strip(na.PUNCT_TRIM)
+                rt_core = strip_diacritics(rtok).strip(na.PUNCT_TRIM)
+                if len(st_core) == len(rt_core) + 1 and st_core[1:] == rt_core:
+                    idx_tail = 1
+                    while idx_tail < len(st_tok) and DIACRITICS_RE.match(st_tok[idx_tail]):
+                        idx_tail += 1
+                    st_tail = st_tok[idx_tail:]
+                    proj = na.project_nikud_onto_raw(rtok, st_tail)
+            if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
+                if cur_choices[idx] != proj:
+                    applied += 1
+                cur_choices[idx] = proj
+                layer_tags[idx] = "shadow_idiom_overlay"
+                if provenance_out is not None and prov_prefix:
+                    provenance_out[f"{prov_prefix}:{idx}"] = {
+                        "layer": "shadow_idiom_overlay",
+                        "source_ref": sref,
+                        "pointed": proj,
+                    }
+    return applied
+
 
 DICTA_ENDPOINTS = list(na.DICTA_ENDPOINTS)
 
@@ -1219,14 +1342,18 @@ def _rule_matches_token(
     req_prev_win = rule.get("require_prev_window")
     if req_prev_win:
         r = int(req_prev_win.get("radius", 3))
-        before = set(stripped[max(0, i - r) : i])
-        if not (before & set(req_prev_win.get("tokens") or [])):
+        before = stripped[max(0, i - r) : i]
+        p_cues = set(req_prev_win.get("tokens") or [])
+        use_p = bool(req_prev_win.get("match_proclitics", False))
+        if not any(_tok_in_set(nb, p_cues, use_proclitics=use_p) for nb in before):
             return None
     req_next_win = rule.get("require_next_window")
     if req_next_win:
         r = int(req_next_win.get("radius", 3))
-        after = set(stripped[i + 1 : min(n, i + 1 + r)])
-        if not (after & set(req_next_win.get("tokens") or [])):
+        after = stripped[i + 1 : min(n, i + 1 + r)]
+        n_cues = set(req_next_win.get("tokens") or [])
+        use_p = bool(req_next_win.get("match_proclitics", False))
+        if not any(_tok_in_set(nb, n_cues, use_proclitics=use_p) for nb in after):
             return None
 
     req_win = rule.get("require_window")
@@ -1354,7 +1481,12 @@ def apply_collocation_guardrails(
                     new_pointed = picked_opt
                 else:
                     pointed_body = point_proclitic_prefix(pref, str(rule["target_pointed"]))
-                    new_pointed = f"{lead}{pointed_body}{trail}"
+                    geresh_suf = (
+                        _core[-1]
+                        if _core and _core[-1] in ("'", "\u05f3") and not pointed_body.endswith(("'", "\u05f3"))
+                        else ""
+                    )
+                    new_pointed = f"{lead}{pointed_body}{geresh_suf}{trail}"
                 if na.strip_nikud(new_pointed) != na.strip_nikud(rtok):
                     continue
                 choices[i] = new_pointed
@@ -2003,6 +2135,7 @@ def run_layers_1_to_3(
     ctx_overrides = load_contextual_overrides()
     cur = sqlite_conn.cursor()
     shingle_index = build_tanach_shingle_index(cur)
+    idiom_index = build_shadow_idiom_index(cur)
     stats = {
         "total_tokens": 0,
         "skipped": 0,
@@ -2111,6 +2244,15 @@ def run_layers_1_to_3(
                     choices,
                     layer_tags,
                     all_opts=all_opts,
+                    provenance_out=provenance_out,
+                    prov_prefix=f"{mid}:{s_idx}",
+                )
+            if idiom_index:
+                overlay_shadow_idioms(
+                    tok_spans,
+                    idiom_index,
+                    choices,
+                    layer_tags,
                     provenance_out=provenance_out,
                     prov_prefix=f"{mid}:{s_idx}",
                 )
@@ -2385,6 +2527,16 @@ def apply_post_merge_overlay_to_doc(
                 choices,
                 tags,
                 all_opts=all_opts,
+                provenance_out=provenance_out,
+                prov_prefix=f"{mid}:{seg.get('seg_index')}",
+            )
+        idiom_idx = build_shadow_idiom_index(sqlite_cur)
+        if idiom_idx:
+            overlay_shadow_idioms(
+                tok_spans,
+                idiom_idx,
+                choices,
+                tags,
                 provenance_out=provenance_out,
                 prov_prefix=f"{mid}:{seg.get('seg_index')}",
             )

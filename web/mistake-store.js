@@ -335,7 +335,15 @@ export function formatMistakesForPrompt(mistakes) {
   if (!items.length) return "";
 
   const header = `Please fix the following reported mistakes in Shem MiShmuel (${items.length} ${items.length === 1 ? "item" : "items"}):`;
-  const lines = [header, ""];
+  const protocol = [
+    "",
+    "Systemic Root-Cause & Process-Audit Protocol:",
+    "- Diagnose the generic systemic root cause across pipeline/SQLite/UI layers before fixing individual shards (never apply one-off band-aids).",
+    "- Run `uv run python scripts/ingest_user_report.py --audit-process` to quantify all sibling defects across the corpus.",
+    "- Update `docs/reports/sefaria-improvement-opportunities.md` with any newly uncovered Sefaria/data/taxonomy/missing-work gaps.",
+    "- Feed verified patterns into `AdaptiveLearningStore` (`local_db/pipeline_learning.json`) and never-forget canaries (`--verify-canaries`), and keep code/docs commits separate from `data/` commits.",
+  ];
+  const lines = [header, ...protocol, ""];
 
   items.forEach((rawItem, idx) => {
     const m = normalizeMistakeRecord(rawItem) || rawItem;
