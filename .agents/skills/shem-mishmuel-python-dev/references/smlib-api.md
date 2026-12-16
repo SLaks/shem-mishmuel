@@ -224,3 +224,8 @@ Stop-the-Line red-flag clustering, thread-safe loop circuit breakers, and pause 
 ## `smlib.hebrew_ref_data`
 
 Single source of truth for static Rabbinic Hebrew reference hierarchy, book-ordering, commentary-prefix, Bible/Talmud/Hilchot Rambam tables, and external provider mappings (`TANACH_BOOKS_HE`, `BAVLI_TRACTATES_HE`, `MISHNEH_TORAH_HILCHOT_HE`, `COMMENTATOR_PREFIXES_HE`, `SHEM_MISHMUEL_NODES_HE`, `CANONICAL_PREFIX_HE`, `EXACT_REF_OVERRIDES`, `NON_CLASSICAL_BLACKLIST`, `EXTERNAL_REF_PREFIXES`, `EXTERNAL_HE_BOOK_META`, `BOOK_ORDER_META`, `CORPUS_META`, `SHARED_TITLES_HE`, and sorted tuples); `scripts/hebrew_ref_data.py` is kept strictly as a thin backward-compatible re-export shim.
+
+---
+
+## `smlib/citation_graph.py`
+Manages the dedicated local vector+graph SQLite store (`local_db/citation_graph.sqlite`) via `open_citation_graph()` with `citation_graph_nodes`, `citation_graph_edges`, `citation_angle_clusters`, and `paraphrase_bridges`, providing float16 vector encoding, Gram-Schmidt `gram_schmidt_delta()`, `mask_base_quote_tokens()`, `rank_edges_for_context()`, non-destructive online prototype updates (`record_edge_feedback()`), unified *Shem MiShmuel* + external `cluster_angles_for_base_ref()`, and paraphrase bridge persistence.

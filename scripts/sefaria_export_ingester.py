@@ -64,6 +64,15 @@ COVERAGE_PATH = ROOT / "local_db" / "corpus_coverage.json"
 GCS_LIST_API = "https://storage.googleapis.com/storage/v1/b/sefaria-export/o"
 GCS_PUBLIC_BASE = "https://storage.googleapis.com/sefaria-export"
 
+CORE_PILLAR_GCS_PREFIXES: tuple[str, ...] = (
+    "json/Halakhah/Tur/Tur/",
+    "json/Liturgy/Siddur/Siddur Ashkenaz/",
+    "json/Liturgy/Siddur/Siddur Sefard/",
+    "json/Midrash/Aggadah/Midrash Tanchuma/",
+    "json/Midrash/Aggadah/Midrash Tanchuma Buber/",
+    "json/Responsa/Rishonim/Rashba/",
+)
+
 EXPORT_JSON_PREFIXES: tuple[str, ...] = (
     "json/Chasidut/",
     "json/Jewish Thought/Acharonim/Maharal/",
@@ -72,6 +81,7 @@ EXPORT_JSON_PREFIXES: tuple[str, ...] = (
     "json/Tanakh/Rishonim on Tanakh/",
     "json/Tanakh/Acharonim on Tanakh/",
     "json/Talmud/Bavli/Acharonim on Talmud/Maharsha/",
+    *CORE_PILLAR_GCS_PREFIXES,
 )
 
 # Explicit modern/post-1926 Sefaria work folder names or prefixes excluded from retrieval corpus
@@ -560,6 +570,127 @@ def index_export_phase() -> dict[str, Any]:
     return cov
 
 
+def fetch_core_pillars(*, max_workers: int = 4) -> dict[str, Any]:
+    """Download the complete `Sefaria-Export` JSONs for `CORE_PILLAR_GCS_PREFIXES`."""
+    WORKS_DIR.mkdir(parents=True, exist_ok=True)
+    limiter = smnet.HostRateLimiter(rate_per_sec=6.0, burst=12)
+    targets: list[dict[str, str]] = []
+    for pfx in CORE_PILLAR_GCS_PREFIXES:
+        for obj in list_gcs_objects(pfx, limiter=limiter):
+            name = str(obj.get("name") or "")
+            if not name.endswith("/Hebrew/merged.json"):
+                continue
+            parts = name.split("/")
+            title = parts[-3] if len(parts) >= 3 else name
+            if _is_excluded_export_work(name, title):
+                continue
+            targets.append({"gcs_name": name, "title": title, "prefix": pfx})
+
+    downloaded: list[str] = []
+    skipped_cached = 0
+    for w in targets:
+        gname = w["gcs_name"]
+        out_p = WORKS_DIR / f"{_slug_for_gcs(gname)}.json"
+        if out_p.exists():
+            skipped_cached += 1
+            continue
+        url = f"{GCS_PUBLIC_BASE}/{urllib.parse.quote(gname)}"
+        res = smnet.http_get_json(url, timeout=60.0, rate_limiter=limiter, max_retries=3)
+        if not res.ok or not isinstance(res.data, dict):
+            log.warning("Failed downloading pillar %s: status=%s err=%s", gname, res.status, res.error)
+            continue
+        if _is_excluded_export_work(
+            gname, str(res.data.get("title") or w["title"]), str(res.data.get("heTitle") or ""), res.data
+        ):
+            continue
+        atomic_write_json(out_p, {"gcs_name": gname, "prefix": w["prefix"], "merged": res.data}, indent=None)
+        downloaded.append(w["title"])
+    return {"planned": len(targets), "downloaded": downloaded, "skipped_cached": skipped_cached}
+
+
+def index_core_pillars() -> dict[str, Any]:
+    """Index cached whole-work `CORE_PILLAR_GCS_PREFIXES` JSONs into `local_db/sefaria.sqlite`."""
+    if not DB_PATH.exists():
+        raise FileNotFoundError(f"Missing SQLite database at {DB_PATH}")
+    import repair_sqlite_taxonomy as rst
+    from smlib import chronology as chron
+
+    target_files: list[Path] = []
+    for wf in sorted(WORKS_DIR.glob("*.json")):
+        try:
+            wrapper = json.loads(wf.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        gname = str(wrapper.get("gcs_name") or "")
+        if any(gname.startswith(p) for p in CORE_PILLAR_GCS_PREFIXES):
+            target_files.append(wf)
+
+    segs_added = 0
+    works_indexed = 0
+    with open_sqlite(DB_PATH) as con:
+        con.execute("PRAGMA journal_mode=WAL")
+        con.execute("PRAGMA synchronous=NORMAL")
+        ftr.ensure_db_schema(con)
+        ensure_topic_tables(con)
+        existing_seg_refs = {r[0] for r in con.execute("SELECT sefaria_ref FROM segments")}
+        existing_fts_refs = {r[0] for r in con.execute("SELECT sefaria_ref FROM segments_fts")}
+
+        for wf in target_files:
+            wrapper = json.loads(wf.read_text(encoding="utf-8"))
+            gcs_name = str(wrapper.get("gcs_name") or "")
+            merged = wrapper.get("merged") or wrapper
+            if not isinstance(merged, dict):
+                continue
+            title = str(merged.get("title") or "").strip()
+            he_title = str(merged.get("heTitle") or "").strip()
+            text_node = merged.get("text")
+            if not title or not text_node or _is_excluded_export_work(gcs_name, title, he_title, merged):
+                continue
+            cats = merged.get("categories") or []
+            cat_hint = "/".join(str(c) for c in cats if c)
+            works_indexed += 1
+            added_this_work: list[str] = []
+            for sref, href, txt in flatten_merged_text(text_node, title, he_title):
+                if _is_excluded_export_work(gcs_name, sref, he_title):
+                    continue
+                resolved_href = href
+                try:
+                    if not resolved_href or resolved_href == he_title:
+                        resolved_href = hrr.resolve_hebrew_ref(sref, href or he_title, allow_book_fallback=True)
+                except ValueError:
+                    resolved_href = href or he_title
+                n_ins = epc.upsert_segment_row(
+                    con,
+                    existing_seg_refs,
+                    existing_fts_refs,
+                    sref,
+                    txt,
+                    he_ref=resolved_href or href or he_title,
+                    book_he_hint=he_title,
+                    cat_hint=cat_hint,
+                )
+                if n_ins:
+                    segs_added += n_ins
+                    added_this_work.append(sref)
+            if added_this_work:
+                canon_cat = rst._map_raw_sql_category(title, cat_hint)
+                tier, era_yr = chron.classify_witness_chronology(title, canon_cat)
+                for chunk_start in range(0, len(added_this_work), 400):
+                    chunk = added_this_work[chunk_start : chunk_start + 400]
+                    ph = ",".join("?" for _ in chunk)
+                    con.execute(
+                        f"UPDATE segments SET category=?, chronology_tier=?, era_year=? WHERE sefaria_ref IN ({ph})",
+                        (canon_cat, tier, era_yr, *chunk),
+                    )
+            con.commit()
+        if segs_added:
+            bump_sqlite_corpus_epoch(con)
+            con.commit()
+
+    rep = rst.repair_sqlite_taxonomy(DB_PATH)
+    return {"works_indexed": works_indexed, "new_segments": segs_added, "repair": rep}
+
+
 def write_coverage_report() -> dict[str, Any]:
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Missing SQLite database at {DB_PATH}")
@@ -580,18 +711,40 @@ def main() -> int:
     ap.add_argument(
         "--index-export", action="store_true", help="Index cached Sefaria-Export data into local_db/sefaria.sqlite"
     )
+    ap.add_argument(
+        "--fetch-pillars",
+        action="store_true",
+        help="Download complete Sefaria-Export works for core missing pillars (Tur, Siddur, Tanchuma, Rashba)",
+    )
+    ap.add_argument(
+        "--index-pillars",
+        action="store_true",
+        help="Index cached whole-work core pillars into local_db/sefaria.sqlite",
+    )
     ap.add_argument("--coverage-report", action="store_true", help="Compute and write local_db/corpus_coverage.json")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    if not args.fetch_export and not args.index_export and not args.coverage_report:
-        ap.error("Specify --fetch-export, --index-export, and/or --coverage-report")
+    if (
+        not args.fetch_export
+        and not args.index_export
+        and not args.fetch_pillars
+        and not args.index_pillars
+        and not args.coverage_report
+    ):
+        ap.error("Specify --fetch-export, --index-export, --fetch-pillars, --index-pillars, and/or --coverage-report")
 
     if args.fetch_export:
         fetch_export_phase(dry_run=args.dry_run)
+    if args.fetch_pillars and not args.dry_run:
+        res_fp = fetch_core_pillars()
+        log.info("Core pillars downloaded: %s", res_fp)
     if args.index_export and not args.dry_run:
         index_export_phase()
-    if args.coverage_report and not args.index_export and not args.dry_run:
+    if args.index_pillars and not args.dry_run:
+        res_ip = index_core_pillars()
+        log.info("Core pillars indexed: %s", res_ip)
+    if args.coverage_report and not args.index_export and not args.index_pillars and not args.dry_run:
         write_coverage_report()
     return 0
 

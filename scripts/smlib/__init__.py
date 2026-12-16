@@ -4,6 +4,7 @@ Modules:
 - `smlib.adaptive_learning` Post-Canary self-healing adaptive learning store (`pipeline_learning.json`).
 - `smlib.audits_store`      Section-sharded verification audit reader & writer (`data/audits/`).
 - `smlib.citation_actions`  Self-tuning Tier D/R/B citation flag action executor & rollback journal.
+- `smlib.citation_graph`    Dedicated local vector+graph SQLite store (`citation_graph.sqlite`) with orthogonal `delta_vec`, online prototypes, and angle clusters.
 - `smlib.hebrew_norm`       Unified Rabbinic/Aramaic normalization, stemming, abbreviations, gematria, excerpt centering.
 - `smlib.hebrew_ref_data`   Canonical static Sefaria/Hebrew reference tables projected from `works_registry`.
 - `smlib.hebrew_text`       Hebrew diacritic / punctuation normalization (base primitive).
@@ -42,6 +43,7 @@ __all__ = [
     "catalog",
     "chronology",
     "citation_actions",
+    "citation_graph",
     "citation_matcher",
     "citation_scorer",
     "collective_motifs",

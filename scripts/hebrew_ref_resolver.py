@@ -809,6 +809,41 @@ def resolve_hebrew_ref(sefaria_ref: str, fallback_he: str = "", allow_book_fallb
     raise ValueError(f"Unable to resolve complete Hebrew reference for {sref!r}")
 
 
+_TANNAITIC_MISHNAH_PREFIXES: tuple[str, ...] = (
+    "Mishnah ",
+    "Tosefta ",
+    "Pirkei Avot",
+    "Avot D'Rabbi Natan",
+    "Avot d'Rabbi Natan",
+    "Avot DeRabbi Natan",
+    "Tractate ",
+    "Masekhet Soferim",
+    "Derekh Eretz ",
+    "Kallah ",
+    "Semachot ",
+    "Gerim ",
+    "Kuttim ",
+    "Avadim ",
+    "Sefer Torah ",
+    "Tefillin ",
+    "Tzitzit ",
+    "Mezuzah ",
+    "Soferim ",
+)
+_MISHNAH_TAMID_RE = re.compile(r"^Tamid\s+(\d+):\d+")
+
+
+def is_canonical_mishnah_tosefta_ref(sefaria_ref: str) -> bool:
+    """Return True only for authentic Tannaitic Mishnah, Tosefta, Avot, or Minor Tractates."""
+    sref = (sefaria_ref or "").strip()
+    if not sref or sref.startswith("Mishnah Berurah"):
+        return False
+    if sref.startswith(_TANNAITIC_MISHNAH_PREFIXES):
+        return True
+    m_tamid = _MISHNAH_TAMID_RE.match(sref)
+    return bool(m_tamid and int(m_tamid.group(1)) < 25)
+
+
 def slugify_book(prefix: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", prefix.lower()).strip("-") or "source"
 
@@ -878,9 +913,13 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
         "intra_shem_mishmuel": "shem_mishmuel",
     }
     fb_low = (fallback_category or "").lower()
+    if fb_low in ("mishnah", "mishnah_tosefta") and not is_canonical_mishnah_tosefta_ref(sref):
+        fb_low = ""
     corp_alias = _sefaria_cat_aliases.get(fb_low, fb_low)
     norm_corp = get_works_registry().normalize_corpus_id(corp_alias)
     corp = norm_corp if norm_corp in CORPUS_META else "rishonim"
+    if corp == "mishnah_tosefta" and not is_canonical_mishnah_tosefta_ref(sref):
+        corp = "rishonim"
     if sref.startswith("Shem MiShmuel"):
         corp = "shem_mishmuel"
     elif "Sifra DeTzniuta" in sref or "Sifra DiTzniuta" in sref:
@@ -897,7 +936,15 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
 
             reg_ent = get_works_registry().lookup_sefaria(sref, book_he=he_title)
             if reg_ent is not None and reg_ent.work_id not in _UMBRELLA_WORK_IDS:
-                if reg_ent.intellectual_stream in (
+                if reg_ent.corpus_id in (
+                    "zohar_kabbalah",
+                    "midrash_aggadah",
+                    "midrash_halacha",
+                    "maharal",
+                    "chassidus_acharonim",
+                ):
+                    corp = reg_ent.corpus_id
+                elif reg_ent.intellectual_stream in (
                     "classic_chassidus",
                     "kotzk_gur_peshischa",
                     "izhbitz_radzin_lublin",
@@ -912,9 +959,9 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
                     corp = "rishonim"
         except Exception as exc:
             LOG.debug("works_registry lookup skipped in resolve_book_meta for %s: %s", sref, exc)
-        # Never allow a `"<Commentator> on <Base>"` work to inherit `mishnah_tosefta` from stale LLM fallback
-        if corp == "mishnah_tosefta" and " on " in sref:
-            corp = "chassidus_acharonim"
+        # Never allow a non-Tannaitic work to inherit `mishnah_tosefta` from stale fallback
+        if corp == "mishnah_tosefta" and not is_canonical_mishnah_tosefta_ref(sref):
+            corp = "chassidus_acharonim" if " on " in sref else "rishonim"
     return corp, slugify_book(top_book_en), he_title, 500
 
 

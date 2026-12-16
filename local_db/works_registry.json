@@ -2140,6 +2140,7 @@
     "bilvavi",
     "birkat asher",
     "bnei machshava tova",
+    "cassuto",
     "ceremony and celebration",
     "chazon ish",
     "contemporary",
@@ -8760,13 +8761,19 @@
         "ספר הליקוטים",
         "ליקוטי תורה להאריז\"ל",
         "לקוטי תורה (אריז\"ל)",
-        "ספר לקוטי תורה (האר\"י)"
+        "ספר לקוטי תורה (האר\"י)",
+        "ספר ליקוטי תורה (האר\"י)",
+        "ליקוטי תורה (האר\"י)",
+        "ליקוטי תורה להאר\"י"
       ],
       "aliases_he": [
         "ספר הליקוטים",
         "ליקוטי תורה להאריז\"ל",
         "לקוטי תורה (אריז\"ל)",
-        "ספר לקוטי תורה (האר\"י)"
+        "ספר לקוטי תורה (האר\"י)",
+        "ספר ליקוטי תורה (האר\"י)",
+        "ליקוטי תורה (האר\"י)",
+        "ליקוטי תורה להאר\"י"
       ],
       "aliases_en": [],
       "authority_cue_id": null,
@@ -9837,8 +9844,7 @@
         "Masekhet Soferim",
         "Avot DeRabbi Natan",
         "Avot D'Rabbi Natan",
-        "Avot d'Rabbi Natan",
-        "Halakhot Gedolot"
+        "Avot d'Rabbi Natan"
       ],
       "provider_bindings": [],
       "external_work_he_aliases": [
@@ -14218,7 +14224,7 @@
       "court_id": null,
       "book_slug": "siddur-ashkenaz",
       "canonical_order": 21,
-      "chronology_tier": 4,
+      "chronology_tier": 2,
       "author_death_year": 1200,
       "published_year": null,
       "license_class": "public_domain",
@@ -14289,7 +14295,7 @@
       "court_id": null,
       "book_slug": "pesach-haggadah",
       "canonical_order": 22,
-      "chronology_tier": 4,
+      "chronology_tier": 2,
       "author_death_year": 1200,
       "published_year": null,
       "license_class": "public_domain",
@@ -14331,7 +14337,7 @@
       "court_id": null,
       "book_slug": "machzor-rosh-hashanah",
       "canonical_order": 23,
-      "chronology_tier": 4,
+      "chronology_tier": 2,
       "author_death_year": 1200,
       "published_year": null,
       "license_class": "public_domain",
@@ -14420,7 +14426,7 @@
       "court_id": null,
       "book_slug": "piyut-maoz-tzur",
       "canonical_order": 24,
-      "chronology_tier": 4,
+      "chronology_tier": 2,
       "author_death_year": 1200,
       "published_year": null,
       "license_class": "public_domain",
@@ -18382,6 +18388,547 @@
       "min_words_embed": 18,
       "display_ref_en_base": "Toledot Yitzchak",
       "oral_tradition_author_he": "רבי יצחק קארו",
+      "in_web_sefer_aliases": false,
+      "web_sefer_order": null
+    },
+    {
+      "work_id": "pele_yoetz",
+      "sefer_he": "פלא יועץ",
+      "sefer_en": "Pele Yoetz",
+      "author_id": "",
+      "author_he": "רבי אליעזר פאפו",
+      "corpus_id": "chassidus_acharonim",
+      "category": "acharonim_chassidus",
+      "intellectual_stream": "mussar_machshavah",
+      "court_id": null,
+      "book_slug": "pele-yoetz",
+      "canonical_order": 25,
+      "chronology_tier": 6,
+      "author_death_year": 1828,
+      "published_year": 1824,
+      "license_class": "public_domain",
+      "reliability": "primary",
+      "register": "he",
+      "is_supercommentary_of": null,
+      "is_halachic": false,
+      "is_multi_volume": false,
+      "is_umbrella": false,
+      "include_in_chassidic_catalog": false,
+      "sefaria_prefixes": [
+        "Pele Yoetz"
+      ],
+      "provider_bindings": [
+        {
+          "provider": "sefaria",
+          "sefaria_index": "Pele Yoetz"
+        }
+      ],
+      "external_work_he_aliases": [
+        "פלא יועץ"
+      ],
+      "aliases_he": [
+        "פלא יועץ"
+      ],
+      "aliases_en": [
+        "Pele Yoetz"
+      ],
+      "authority_cue_id": null,
+      "authority_cue_prefixes": [],
+      "min_words_embed": 18,
+      "display_ref_en_base": "Pele Yoetz",
+      "oral_tradition_author_he": "רבי אליעזר פאפו",
+      "in_web_sefer_aliases": false,
+      "web_sefer_order": null
+    },
+    {
+      "work_id": "mashmia_yeshuah",
+      "sefer_he": "משמיע ישועה",
+      "sefer_en": "Mashmia Yeshuah",
+      "author_id": "abarbanel",
+      "author_he": "רבי יצחק אברבנאל",
+      "corpus_id": "rishonim",
+      "category": "rishonim",
+      "intellectual_stream": "parshanut_aggadah",
+      "court_id": null,
+      "book_slug": "mashmia-yeshuah",
+      "canonical_order": 13,
+      "chronology_tier": 4,
+      "author_death_year": 1508,
+      "published_year": 1526,
+      "license_class": "public_domain",
+      "reliability": "primary",
+      "register": "he",
+      "is_supercommentary_of": null,
+      "is_halachic": false,
+      "is_multi_volume": false,
+      "is_umbrella": false,
+      "include_in_chassidic_catalog": false,
+      "sefaria_prefixes": [
+        "Mashmia Yeshuah"
+      ],
+      "provider_bindings": [
+        {
+          "provider": "sefaria",
+          "sefaria_index": "Mashmia Yeshuah"
+        }
+      ],
+      "external_work_he_aliases": [
+        "משמיע ישועה"
+      ],
+      "aliases_he": [
+        "משמיע ישועה"
+      ],
+      "aliases_en": [
+        "Mashmia Yeshuah"
+      ],
+      "authority_cue_id": null,
+      "authority_cue_prefixes": [],
+      "min_words_embed": 18,
+      "display_ref_en_base": "Mashmia Yeshuah",
+      "oral_tradition_author_he": "רבי יצחק אברבנאל",
+      "in_web_sefer_aliases": false,
+      "web_sefer_order": null
+    },
+    {
+      "work_id": "taamei_haminhagim",
+      "sefer_he": "טעמי המנהגים",
+      "sefer_en": "Ta'amei HaMinhagim",
+      "author_id": "",
+      "author_he": "רבי אברהם יצחק שפרלינג",
+      "corpus_id": "chassidus_acharonim",
+      "category": "acharonim_chassidus",
+      "intellectual_stream": "lomdus_halacha",
+      "court_id": null,
+      "book_slug": "taamei-haminhagim",
+      "canonical_order": 26,
+      "chronology_tier": 6,
+      "author_death_year": 1921,
+      "published_year": 1896,
+      "license_class": "public_domain",
+      "reliability": "primary",
+      "register": "he",
+      "is_supercommentary_of": null,
+      "is_halachic": false,
+      "is_multi_volume": false,
+      "is_umbrella": false,
+      "include_in_chassidic_catalog": false,
+      "sefaria_prefixes": [
+        "Ta'amei HaMinhagim"
+      ],
+      "provider_bindings": [
+        {
+          "provider": "sefaria",
+          "sefaria_index": "Ta'amei HaMinhagim"
+        }
+      ],
+      "external_work_he_aliases": [
+        "טעמי המנהגים"
+      ],
+      "aliases_he": [
+        "טעמי המנהגים"
+      ],
+      "aliases_en": [
+        "Ta'amei HaMinhagim"
+      ],
+      "authority_cue_id": null,
+      "authority_cue_prefixes": [],
+      "min_words_embed": 18,
+      "display_ref_en_base": "Ta'amei HaMinhagim",
+      "oral_tradition_author_he": "רבי אברהם יצחק שפרלינג",
+      "in_web_sefer_aliases": false,
+      "web_sefer_order": null
+    },
+    {
+      "work_id": "ben_ish_hai",
+      "sefer_he": "בן איש חי",
+      "sefer_en": "Ben Ish Hai",
+      "author_id": "ben_ish_hai",
+      "author_he": "רבי יוסף חיים מבגדד (בן איש חי)",
+      "corpus_id": "chassidus_acharonim",
+      "category": "acharonim_chassidus",
+      "intellectual_stream": "parshanut_aggadah",
+      "court_id": null,
+      "book_slug": "ben-ish-hai",
+      "canonical_order": 25,
+      "chronology_tier": 6,
+      "author_death_year": 1909,
+      "published_year": 1898,
+      "license_class": "public_domain",
+      "reliability": "primary",
+      "register": "he",
+      "is_supercommentary_of": null,
+      "is_halachic": true,
+      "is_multi_volume": false,
+      "is_umbrella": false,
+      "include_in_chassidic_catalog": false,
+      "sefaria_prefixes": [
+        "Ben Ish Hai"
+      ],
+      "provider_bindings": [
+        {
+          "provider": "sefaria",
+          "sefaria_index": "Ben Ish Hai"
+        }
+      ],
+      "external_work_he_aliases": [
+        "בן איש חי"
+      ],
+      "aliases_he": [
+        "בן איש חי"
+      ],
+      "aliases_en": [
+        "Ben Ish Hai"
+      ],
+      "authority_cue_id": null,
+      "authority_cue_prefixes": [],
+      "min_words_embed": 18,
+      "display_ref_en_base": "Ben Ish Hai",
+      "oral_tradition_author_he": "רבי יוסף חיים מבגדד",
+      "in_web_sefer_aliases": false,
+      "web_sefer_order": null
+    },
+    {
+      "work_id": "kaf_hachayim",
+      "sefer_he": "כף החיים",
+      "sefer_en": "Kaf HaChayim on Shulchan Arukh",
+      "author_id": "",
+      "author_he": "רבי יעקב חיים סופר",
+      "corpus_id": "chassidus_acharonim",
+      "category": "acharonim_chassidus",
+      "intellectual_stream": "lomdus_halacha",
+      "court_id": null,
+      "book_slug": "kaf-hachayim",
+      "canonical_order": 26,
+      "chronology_tier": 6,
+      "author_death_year": 1939,
+      "published_year": 1904,
+      "license_class": "public_domain",
+      "reliability": "primary",
+      "register": "halachic",
+      "is_supercommentary_of": null,
+      "is_halachic": true,
+      "is_multi_volume": true,
+      "is_umbrella": false,
+      "include_in_chassidic_catalog": false,
+      "sefaria_prefixes": [
+        "Kaf HaChayim on Shulchan Arukh"
+      ],
+      "provider_bindings": [
+        {
+          "provider": "sefaria",
+          "sefaria_index": "Kaf HaChayim on Shulchan Arukh"
+        }
+      ],
+      "external_work_he_aliases": [
+        "כף החיים"
+      ],
+      "aliases_he": [
+        "כף החיים"
+      ],
+      "aliases_en": [
+        "Kaf HaChayim"
+      ],
+      "authority_cue_id": null,
+      "authority_cue_prefixes": [],
+      "min_words_embed": 18,
+      "display_ref_en_base": "Kaf HaChayim",
+      "oral_tradition_author_he": "רבי יעקב חיים סופר",
+      "in_web_sefer_aliases": false,
+      "web_sefer_order": null
+    },
+    {
+      "work_id": "netinah_lager",
+      "sefer_he": "נתינה לגר",
+      "sefer_en": "Netinah LaGer",
+      "author_id": "",
+      "author_he": "רבי נתן מרקוס אדלר",
+      "corpus_id": "chassidus_acharonim",
+      "category": "acharonim_chassidus",
+      "intellectual_stream": "parshanut_aggadah",
+      "court_id": null,
+      "book_slug": "netinah-lager",
+      "canonical_order": 25,
+      "chronology_tier": 6,
+      "author_death_year": 1890,
+      "published_year": 1874,
+      "license_class": "public_domain",
+      "reliability": "primary",
+      "register": "he",
+      "is_supercommentary_of": null,
+      "is_halachic": false,
+      "is_multi_volume": false,
+      "is_umbrella": false,
+      "include_in_chassidic_catalog": false,
+      "sefaria_prefixes": [
+        "Netinah LaGer"
+      ],
+      "provider_bindings": [
+        {
+          "provider": "sefaria",
+          "sefaria_index": "Netinah LaGer"
+        }
+      ],
+      "external_work_he_aliases": [
+        "נתינה לגר"
+      ],
+      "aliases_he": [
+        "נתינה לגר"
+      ],
+      "aliases_en": [
+        "Netinah LaGer"
+      ],
+      "authority_cue_id": null,
+      "authority_cue_prefixes": [],
+      "min_words_embed": 18,
+      "display_ref_en_base": "Netinah LaGer",
+      "oral_tradition_author_he": "רבי נתן מרקוס אדלר",
+      "in_web_sefer_aliases": false,
+      "web_sefer_order": null
+    },
+    {
+      "work_id": "maskil_ledavid",
+      "sefer_he": "משכיל לדוד",
+      "sefer_en": "Maskil LeDavid",
+      "author_id": "",
+      "author_he": "רבי דוד פארדו",
+      "corpus_id": "chassidus_acharonim",
+      "category": "acharonim_chassidus",
+      "intellectual_stream": "parshanut_aggadah",
+      "court_id": null,
+      "book_slug": "maskil-ledavid",
+      "canonical_order": 23,
+      "chronology_tier": 6,
+      "author_death_year": 1790,
+      "published_year": 1761,
+      "license_class": "public_domain",
+      "reliability": "primary",
+      "register": "he",
+      "is_supercommentary_of": "Rashi",
+      "is_halachic": false,
+      "is_multi_volume": false,
+      "is_umbrella": false,
+      "include_in_chassidic_catalog": false,
+      "sefaria_prefixes": [
+        "Maskil LeDavid"
+      ],
+      "provider_bindings": [
+        {
+          "provider": "sefaria",
+          "sefaria_index": "Maskil LeDavid"
+        }
+      ],
+      "external_work_he_aliases": [
+        "משכיל לדוד"
+      ],
+      "aliases_he": [
+        "משכיל לדוד"
+      ],
+      "aliases_en": [
+        "Maskil LeDavid"
+      ],
+      "authority_cue_id": null,
+      "authority_cue_prefixes": [],
+      "min_words_embed": 18,
+      "display_ref_en_base": "Maskil LeDavid",
+      "oral_tradition_author_he": "רבי דוד פארדו",
+      "in_web_sefer_aliases": false,
+      "web_sefer_order": null
+    },
+    {
+      "work_id": "divrei_david_rashi",
+      "sefer_he": "דברי דוד (ט״ז על רש״י)",
+      "sefer_en": "Divrei David on Rashi",
+      "author_id": "taz",
+      "author_he": "רבי דוד הלוי סגל (הט״ז)",
+      "corpus_id": "chassidus_acharonim",
+      "category": "acharonim_chassidus",
+      "intellectual_stream": "parshanut_aggadah",
+      "court_id": null,
+      "book_slug": "divrei-david-rashi",
+      "canonical_order": 21,
+      "chronology_tier": 5,
+      "author_death_year": 1667,
+      "published_year": 1689,
+      "license_class": "public_domain",
+      "reliability": "primary",
+      "register": "he",
+      "is_supercommentary_of": "Rashi",
+      "is_halachic": false,
+      "is_multi_volume": false,
+      "is_umbrella": false,
+      "include_in_chassidic_catalog": false,
+      "sefaria_prefixes": [
+        "Divrei David on Rashi"
+      ],
+      "provider_bindings": [
+        {
+          "provider": "sefaria",
+          "sefaria_index": "Divrei David on Rashi"
+        }
+      ],
+      "external_work_he_aliases": [
+        "דברי דוד על רש\"י"
+      ],
+      "aliases_he": [
+        "דברי דוד על רש\"י"
+      ],
+      "aliases_en": [
+        "Divrei David on Rashi"
+      ],
+      "authority_cue_id": null,
+      "authority_cue_prefixes": [],
+      "min_words_embed": 18,
+      "display_ref_en_base": "Divrei David on Rashi",
+      "oral_tradition_author_he": "רבי דוד הלוי סגל",
+      "in_web_sefer_aliases": false,
+      "web_sefer_order": null
+    },
+    {
+      "work_id": "paaneach_raza",
+      "sefer_he": "פענח רזא",
+      "sefer_en": "Paaneach Raza",
+      "author_id": "",
+      "author_he": "רבי יצחק בן יהודה הלוי",
+      "corpus_id": "rishonim",
+      "category": "rishonim",
+      "intellectual_stream": "parshanut_aggadah",
+      "court_id": null,
+      "book_slug": "paaneach-raza",
+      "canonical_order": 10,
+      "chronology_tier": 4,
+      "author_death_year": 1300,
+      "published_year": null,
+      "license_class": "public_domain",
+      "reliability": "primary",
+      "register": "he",
+      "is_supercommentary_of": null,
+      "is_halachic": false,
+      "is_multi_volume": false,
+      "is_umbrella": false,
+      "include_in_chassidic_catalog": false,
+      "sefaria_prefixes": [
+        "Paaneach Raza"
+      ],
+      "provider_bindings": [
+        {
+          "provider": "sefaria",
+          "sefaria_index": "Paaneach Raza"
+        }
+      ],
+      "external_work_he_aliases": [
+        "פענח רזא"
+      ],
+      "aliases_he": [
+        "פענח רזא"
+      ],
+      "aliases_en": [
+        "Paaneach Raza"
+      ],
+      "authority_cue_id": null,
+      "authority_cue_prefixes": [],
+      "min_words_embed": 18,
+      "display_ref_en_base": "Paaneach Raza",
+      "oral_tradition_author_he": "רבי יצחק בן יהודה הלוי",
+      "in_web_sefer_aliases": false,
+      "web_sefer_order": null
+    },
+    {
+      "work_id": "hadar_zekenim",
+      "sefer_he": "הדר זקנים",
+      "sefer_en": "Hadar Zekenim on Torah",
+      "author_id": "baalei_hatosafot",
+      "author_he": "בעלי התוספות",
+      "corpus_id": "rishonim",
+      "category": "rishonim",
+      "intellectual_stream": "parshanut_aggadah",
+      "court_id": null,
+      "book_slug": "hadar-zekenim",
+      "canonical_order": 10,
+      "chronology_tier": 4,
+      "author_death_year": 1300,
+      "published_year": null,
+      "license_class": "public_domain",
+      "reliability": "primary",
+      "register": "he",
+      "is_supercommentary_of": null,
+      "is_halachic": false,
+      "is_multi_volume": false,
+      "is_umbrella": false,
+      "include_in_chassidic_catalog": false,
+      "sefaria_prefixes": [
+        "Hadar Zekenim on Torah"
+      ],
+      "provider_bindings": [
+        {
+          "provider": "sefaria",
+          "sefaria_index": "Hadar Zekenim on Torah"
+        }
+      ],
+      "external_work_he_aliases": [
+        "הדר זקנים"
+      ],
+      "aliases_he": [
+        "הדר זקנים"
+      ],
+      "aliases_en": [
+        "Hadar Zekenim"
+      ],
+      "authority_cue_id": null,
+      "authority_cue_prefixes": [],
+      "min_words_embed": 18,
+      "display_ref_en_base": "Hadar Zekenim on Torah",
+      "oral_tradition_author_he": "בעלי התוספות",
+      "in_web_sefer_aliases": false,
+      "web_sefer_order": null
+    },
+    {
+      "work_id": "halakhot_gedolot",
+      "sefer_he": "הלכות גדולות",
+      "sefer_en": "Halakhot Gedolot",
+      "author_id": "",
+      "author_he": "רב שמעון קיירא (גאונים)",
+      "corpus_id": "rishonim",
+      "category": "rishonim",
+      "intellectual_stream": "lomdus_halacha",
+      "court_id": null,
+      "book_slug": "halakhot-gedolot",
+      "canonical_order": 1,
+      "chronology_tier": 3,
+      "author_death_year": 850,
+      "published_year": null,
+      "license_class": "public_domain",
+      "reliability": "primary",
+      "register": "halachic",
+      "is_supercommentary_of": null,
+      "is_halachic": true,
+      "is_multi_volume": false,
+      "is_umbrella": false,
+      "include_in_chassidic_catalog": false,
+      "sefaria_prefixes": [
+        "Halakhot Gedolot"
+      ],
+      "provider_bindings": [
+        {
+          "provider": "sefaria",
+          "sefaria_index": "Halakhot Gedolot"
+        }
+      ],
+      "external_work_he_aliases": [
+        "הלכות גדולות",
+        "בה\"ג"
+      ],
+      "aliases_he": [
+        "הלכות גדולות",
+        "בה\"ג"
+      ],
+      "aliases_en": [
+        "Halakhot Gedolot"
+      ],
+      "authority_cue_id": null,
+      "authority_cue_prefixes": [],
+      "min_words_embed": 18,
+      "display_ref_en_base": "Halakhot Gedolot",
+      "oral_tradition_author_he": "רב שמעון קיירא",
       "in_web_sefer_aliases": false,
       "web_sefer_order": null
     }

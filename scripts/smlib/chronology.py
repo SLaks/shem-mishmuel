@@ -118,13 +118,16 @@ def classify_witness_chronology(sefaria_ref: str, sql_category: str = "") -> tup
         if is_boundary_prefix_match(sref, pref):
             return tier, yr
 
-    if sref and hrr.is_non_classical_ref(sref):
+    reg = get_works_registry()
+    if sref and (hrr.is_non_classical_ref(sref) or reg.is_non_classical_text(sref)):
         return TIER_MODERN_OR_SELF, 1980
 
     # 2. WorksRegistry exact single-work chronology
-    reg = get_works_registry()
     w_ent = reg.lookup_sefaria(sref)
     if w_ent is not None and not w_ent.is_umbrella and w_ent.work_id not in _UMBRELLA_WORK_IDS:
+        if w_ent.chronology_tier is not None:
+            yr_opt = w_ent.author_death_year if w_ent.author_death_year is not None else w_ent.published_year
+            return int(w_ent.chronology_tier), yr_opt
         years = [y for y in (w_ent.author_death_year, w_ent.published_year) if y is not None]
         if years:
             yr = min(years)
@@ -149,7 +152,7 @@ def classify_witness_chronology(sefaria_ref: str, sql_category: str = "") -> tup
     if cand_cat == "tanach":
         return TIER_TANAKH, -400
     if cand_cat in ("bavli", "yerushalmi", "mishnah_tosefta", "midrash_halacha"):
-        if cand_cat == "mishnah_tosefta" and not sref.startswith(("Mishnah ", "Tosefta ", "Pirkei Avot", "Avot")):
+        if cand_cat == "mishnah_tosefta" and not hrr.is_canonical_mishnah_tosefta_ref(sref):
             # Non-Mishnah/Tosefta row stored inside SQLite's `mishnah_tosefta` bucket: treat conservatively as Tier 5.
             return TIER_EARLY_ACHARONIM, 1700
         return TIER_CHAZAL, 400
