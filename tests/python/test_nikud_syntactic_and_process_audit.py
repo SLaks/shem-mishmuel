@@ -18,7 +18,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import ingest_user_report as iur
 import repair_nikud_and_homographs as rnh
 from smlib.hebrew_text import strip_diacritics
-from smlib.io import atomic_write_json, open_sqlite
+from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, open_sqlite
 
 
 class TestNikudSyntacticAndProcessAudit(unittest.TestCase):
@@ -59,6 +59,12 @@ class TestNikudSyntacticAndProcessAudit(unittest.TestCase):
         self.assertEqual(strip_diacritics(choices[8]), "נרד")
         self.assertEqual(choices[8], "נֵרֵד")
 
+        raw_w2 = ["מדתו", "הי'", "עשה", "טוב"]
+        ch_w2 = ["מִדָּתוֹ", "הָיָ'", "עָשָׂה", "טוֹב"]
+        tg_w2 = ["dicta_ktm"] * 4
+        rnh.apply_collocation_guardrails(raw_w2, [[c] for c in ch_w2], ch_w2, tg_w2)
+        self.assertEqual(unicodedata.normalize("NFC", ch_w2[2]), unicodedata.normalize("NFC", "עֲשֵׂה"))
+
     def test_shadow_idiom_vocalizer_on_psalm_34_bigrams(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             db_p = Path(td) / "sefaria.sqlite"
@@ -83,6 +89,11 @@ class TestNikudSyntacticAndProcessAudit(unittest.TestCase):
                     "INSERT INTO segments (sefaria_ref, category, he_text, word_count) VALUES (?, 'tanach', ?, 6)",
                     ("Psalms 37:27", "סוּר מֵרָע וַעֲשֵׂה־טוֹב וּשְׁכֹן לְעוֹלָם"),
                 )
+                conn.execute(
+                    "INSERT INTO segments (sefaria_ref, category, he_text, word_count) VALUES (?, 'tanach', ?, 5)",
+                    ("Psalms 14:1b", "וְסוּר מֵרָע וּמְבַקֵּשׁ שָׁלוֹם"),
+                )
+                bump_sqlite_corpus_epoch(conn)
                 conn.commit()
 
             with open_sqlite(db_p, readonly=True) as conn:

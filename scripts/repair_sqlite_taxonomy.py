@@ -40,6 +40,8 @@ _BOOK_SPLIT_RE = re.compile(r",|\s+\d")
 
 def _map_raw_sql_category(sref: str, raw_cat: str) -> str:
     """Translate raw Sefaria slash taxonomy paths and drop stale `mishnah_tosefta` fallbacks."""
+    if sref.startswith(("Siddur Ashkenaz", "Siddur Sefard")):
+        return "siddur"
     cat = (raw_cat or "").strip()
     low = cat.lower()
     if low == "mishnah_tosefta" and not hrr.is_canonical_mishnah_tosefta_ref(sref):

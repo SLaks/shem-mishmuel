@@ -87,7 +87,7 @@ _EXPLICIT_CUE_RE = re.compile(
     r"(?:^|[\s,(])(?:"
     r"ב?(?:מדר\"ת|מדרש|מד\"ר|רש\"י|פירש\"י|רמב\"ן|רמב\"ם|רשב\"א|טור|תוס'|תוספות|זוה\"ק|זוהר|תקה\"ז|מהר\"ל|מהרש\"א|גמ'|גמרא|ש\"ס|ירושלמי|סדור|סידור|זמירות|תרגום|ראשונים)"
     r"|כמ\"ש|וכמ\"ש|זש\"ה|שנא'|שנאמר|כתיב|דכתיב|אמרו\s+ז\"ל|שאמרו\s+ז\"ל|תנו\s+רבנן|ת\"ר|תנן|תניא|דאיתא|איתא\s+ב"
-    r"|האר\"י|אריז\"ל|כ\"ק\s+אאמו\"ר|כ\"ק\s+אבי"
+    r"|כמו\s+שכתב|שכתב\s|וז\"ל|האר\"י|אריז\"ל|כ\"ק\s+אאמו\"ר|כ\"ק\s+אבי"
     r")"
 )
 
@@ -125,7 +125,7 @@ def _surface_fts_tokens(text: str) -> list[str]:
 
 
 def has_local_explicit_cue(cit: Mapping[str, Any], segment_raw: str) -> bool:
-    """True when the citation itself or the immediate `[-45, +15]` window carries an explicit attribution cue."""
+    """True when the citation itself or the immediate `[-45, +12]` pre-span window carries an explicit cue."""
     cid = str(cit.get("citation_id") or "")
     if cid.startswith(("cit-cue-", "cit-vag-")):
         return True
@@ -138,8 +138,11 @@ def has_local_explicit_cue(cit: Mapping[str, Any], segment_raw: str) -> bool:
     win_l = segment_raw[max(0, cs - 45) : min(len(segment_raw), cs + 12)]
     if _EXPLICIT_CUE_RE.search(win_l):
         return True
-    if ce > cs and _EXPLICIT_CUE_RE.search(segment_raw[max(0, ce - 8) : min(len(segment_raw), ce + 18)]):
-        return True
+    if ce > cs:
+        tail = segment_raw[ce : min(len(segment_raw), ce + 24)]
+        # Only parenthetical right-hand locus citations count — never cues after comma/clause breaks
+        if tail.lstrip().startswith("(") and _EXPLICIT_CUE_RE.search(tail):
+            return True
     return False
 
 
@@ -326,9 +329,11 @@ def evaluate_citation_worthiness(
             )
 
     if not explicit_cue and tier >= TIER_RISHONIM:
+        if is_glue:
+            return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "syntactic_discourse_glue")
         if _echoes_nearby_cited_verse(exact, seg_citations, cs, ce, cid):
             return WorthinessDecision(False, orig_mode, False, False, True, log_odds, "echoes_nearby_cited_verse")
-        if log_odds >= 1.5 and canon_df <= 2 and orig_mode != "implicit_allusion":
+        if log_odds >= 0.8 and canon_df <= 2 and orig_mode != "implicit_allusion":
             return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "high_sm_prose_log_odds")
 
     # 4. Concept-allusion retention (keep substantive concepts without curly quotes, dedup per segment)

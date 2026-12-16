@@ -607,6 +607,14 @@
       "target_pointed": "נֵרֵד",
       "allow_proclitics": false,
       "require_prev_window": {"radius": 3, "match_proclitics": true, "tokens": ["בואו", "לכה", "ונצא"]}
+    },
+    {
+      "rule_id": "colloc_aseh_tov_imperative",
+      "stem": "עשה",
+      "target_pointed": "עֲשֵׂה",
+      "allowed_prefixes": ["", "ו"],
+      "require_next": ["טוב"],
+      "require_prev_window": {"radius": 4, "tokens": ["מדתו", "מדת", "ענין", "בחינת", "סור", "מרע", "הי", "היה"]}
     }
   ]
 }

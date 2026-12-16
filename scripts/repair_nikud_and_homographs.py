@@ -92,6 +92,19 @@ def build_shadow_idiom_index(
     ).fetchall()
     rows = [(sr, ht_v) for sr, cat_v, ht_v in rows_raw if str(cat_v or "") in cat_set]
 
+    def _strip_proclitic_pointed(tok: str) -> str:
+        cons = strip_diacritics(tok)
+        if (
+            len(cons) >= 4
+            and is_valid_proclitic_prefix(cons[0])
+            and strip_proclitics(cons, max_strip=1, min_stem_len=3) != cons
+        ):
+            i = 1
+            while i < len(tok) and DIACRITICS_RE.match(tok[i]):
+                i += 1
+            return tok[i:]
+        return tok
+
     counts: dict[tuple[str, str], Counter[tuple[str, str]]] = defaultdict(Counter)
     sample_ref: dict[tuple[str, str], str] = {}
     for sref, he_txt in rows:
@@ -110,8 +123,9 @@ def build_shadow_idiom_index(
                 continue
             _, c0, _ = strip_outer_punct(toks[idx])
             _, c1, _ = strip_outer_punct(toks[idx + 1])
+            p0, p1 = _strip_proclitic_pointed(c0), _strip_proclitic_pointed(c1)
             sig = (k0, k1)
-            counts[sig][(c0, c1)] += 1
+            counts[sig][(p0, p1)] += 1
             sample_ref.setdefault(sig, str(sref))
 
     idiom_idx: dict[tuple[str, str], tuple[str, list[str]]] = {}

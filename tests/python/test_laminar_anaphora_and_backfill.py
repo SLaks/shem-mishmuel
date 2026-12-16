@@ -21,7 +21,7 @@ import source_license_resolver as slr
 from smlib import citation_graph as cg
 from smlib.citation_scorer import CitationCorpusContext, score_citation
 from smlib.editorial_sync import sync_segment_editorial
-from smlib.io import open_sqlite
+from smlib.io import bump_sqlite_corpus_epoch, open_sqlite
 
 
 def _build_mock_sefaria_db(db_path: Path) -> None:
@@ -374,6 +374,192 @@ class TestLaminarAnaphoraAndBackfill(unittest.TestCase):
                     ],
                 )
                 self.assertIn("PARTIAL_OVERLAP_SPAN", sc["action_flags"])
+
+    def test_laminar_tier_nesting_tier4_glue_prune_and_morph_extend(self) -> None:
+        from smlib.adaptive_learning import AdaptiveLearningStore
+        from smlib.quote_worthiness import has_local_explicit_cue
+
+        with tempfile.TemporaryDirectory() as td:
+            tdir = Path(td)
+            db_p = tdir / "sefaria.sqlite"
+            gp = tdir / "citation_graph.sqlite"
+            _build_mock_sefaria_db(db_p)
+            with open_sqlite(db_p) as conn:
+                for sref, url, href, bk, au, cat, htxt, hcons, tier in [
+                    (
+                        "Ezekiel 1:10",
+                        "https://www.sefaria.org/Ezekiel.1.10",
+                        "יחזקאל א׳:י׳",
+                        "יחזקאל",
+                        "",
+                        "tanach",
+                        "וּפְנֵי אַרְיֵה אֶל הַיָּמִין לְאַרְבַּעְתָּם וּפְנֵי שׁוֹר מֵהַשְּׂמֹאול לְאַרְבַּעְתָּן",
+                        "ופני אריה אל הימין לארבעתם ופני שור מהשמאול לארבעתן",
+                        1,
+                    ),
+                    (
+                        "Tur, Orach Chayim 292:1",
+                        "https://www.sefaria.org/Tur,_Orach_Chayim.292.1",
+                        "טור אורח חיים רצ״ב:א׳",
+                        "טור",
+                        'רא"ש',
+                        "rishonim",
+                        "אתה אחד וכו ומה שתקנו בשבת ג ענייני תפלות ערבית שחרית ומנחה שבת בראשית מתן תורה לעתיד",
+                        "אתה אחד וכו ומה שתקנו בשבת ג ענייני תפלות ערבית שחרית ומנחה שבת בראשית מתן תורה לעתיד",
+                        4,
+                    ),
+                    (
+                        "Midrash Tanchuma, Bamidbar 12:1",
+                        "https://www.sefaria.org/Midrash_Tanchuma,_Bamidbar.12.1",
+                        "מדרש תנחומא, במדבר י״ב:א׳",
+                        "מדרש תנחומא",
+                        'חז"ל',
+                        "midrash_aggadah",
+                        "לא יסור שבט מיהודה ומחוקק מבין רגליו עד כי יבוא שילה",
+                        "לא יסור שבט מיהודה ומחוקק מבין רגליו עד כי יבוא שילה",
+                        2,
+                    ),
+                ]:
+                    conn.execute(
+                        """
+                        INSERT INTO segments (sefaria_ref, sefaria_url, he_ref, book_he, author_he, category, he_text, he_consonants, word_count, chronology_tier)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 15, ?)
+                        """,
+                        (sref, url, href, bk, au, cat, htxt, hcons, tier),
+                    )
+                    conn.execute(
+                        "INSERT INTO segments_fts (sefaria_ref, he_consonants, shingles_4gram) VALUES (?, ?, '')",
+                        (sref, hcons),
+                    )
+                bump_sqlite_corpus_epoch(conn)
+                conn.commit()
+
+            seg1 = "פני ארי' אל הימין ופני השור אל השמאל, דוחה את מה שאינו ראוי, אמרו ז\"ל לא יסור שבט מיהודה ומחוקק מבין רגליו עד כי יבוא שילה, ובטור ששלש תפילות של שבת ערבית שחרית ומנחה."
+            doc: dict[str, Any] = {
+                "maamar_id": "test-lam2",
+                "segments": [{"seg_index": 1, "source_raw": seg1, "rashei_tevos": []}],
+                "citations": [
+                    {
+                        "citation_id": "cit-ari-frag",
+                        "seg_index": 1,
+                        "source_anchor": {
+                            "char_start": 0,
+                            "char_end": len("פני ארי'"),
+                            "exact_text": "פני ארי'",
+                        },
+                        "category": "midrash_aggadah",
+                        "citation_mode": "implicit_allusion",
+                        "usage_role": "proof_text",
+                        "sefaria_ref": "Midrash Tanchuma, Bamidbar 12:1",
+                        "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma,_Bamidbar.12.1",
+                        "display_ref_he": "מדרש תנחומא",
+                        "canonical_excerpt_he": "פני אריה",
+                        "source_text_available": True,
+                        "verification": {"status": "verified_exact"},
+                    },
+                    {
+                        "citation_id": "cit-ezek",
+                        "seg_index": 1,
+                        "source_anchor": {
+                            "char_start": seg1.index("אל הימין"),
+                            "char_end": seg1.index("אל הימין") + len("אל הימין ופני השור"),
+                            "exact_text": "אל הימין ופני השור",
+                        },
+                        "category": "tanach",
+                        "citation_mode": "direct_quote",
+                        "usage_role": "proof_text",
+                        "sefaria_ref": "Ezekiel 1:10",
+                        "sefaria_url": "https://www.sefaria.org/Ezekiel.1.10",
+                        "display_ref_he": "יחזקאל א׳:י׳",
+                        "canonical_excerpt_he": "ופני אריה אל הימין",
+                        "source_text_available": True,
+                        "verification": {"status": "verified_exact"},
+                    },
+                    {
+                        "citation_id": "cit-kad-glue",
+                        "seg_index": 1,
+                        "source_anchor": {
+                            "char_start": seg1.index("את מה שאינו ראוי"),
+                            "char_end": seg1.index("את מה שאינו ראוי") + len("את מה שאינו ראוי"),
+                            "exact_text": "את מה שאינו ראוי",
+                        },
+                        "category": "rishonim",
+                        "citation_mode": "direct_quote",
+                        "usage_role": "proof_text",
+                        "sefaria_ref": "Kad HaKemach, Desire 1:1",
+                        "sefaria_url": "https://www.sefaria.org/Kad_HaKemach,_Desire.1.1",
+                        "display_ref_he": "כד הקמח",
+                        "canonical_excerpt_he": "מה שאינו ראוי",
+                        "source_text_available": True,
+                        "verification": {"status": "verified_exact"},
+                    },
+                    {
+                        "citation_id": "cit-gen-outer",
+                        "seg_index": 1,
+                        "source_anchor": {
+                            "char_start": seg1.index("לא יסור"),
+                            "char_end": seg1.index("לא יסור")
+                            + len("לא יסור שבט מיהודה ומחוקק מבין רגליו עד כי יבוא שילה"),
+                            "exact_text": "לא יסור שבט מיהודה ומחוקק מבין רגליו עד כי יבוא שילה",
+                        },
+                        "category": "tanach",
+                        "citation_mode": "direct_quote",
+                        "usage_role": "proof_text",
+                        "sefaria_ref": "Genesis 49:10",
+                        "sefaria_url": "https://www.sefaria.org/Genesis.49.10",
+                        "display_ref_he": "בראשית מ״ט:י׳",
+                        "canonical_excerpt_he": "לא יסור שבט מיהודה ומחקק מבין רגליו עד כי יבא שילה",
+                        "source_text_available": True,
+                        "verification": {"status": "verified_exact"},
+                    },
+                    {
+                        "citation_id": "cit-tanch-inner",
+                        "seg_index": 1,
+                        "source_anchor": {
+                            "char_start": seg1.index("מיהודה ומחוקק"),
+                            "char_end": seg1.index("מיהודה ומחוקק") + len("מיהודה ומחוקק מבין רגליו עד כי יבוא שילה"),
+                            "exact_text": "מיהודה ומחוקק מבין רגליו עד כי יבוא שילה",
+                        },
+                        "category": "midrash_aggadah",
+                        "citation_mode": "direct_quote",
+                        "usage_role": "proof_text",
+                        "sefaria_ref": "Midrash Tanchuma, Bamidbar 12:1",
+                        "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma,_Bamidbar.12.1",
+                        "display_ref_he": "מדרש תנחומא",
+                        "canonical_excerpt_he": "מיהודה ומחוקק מבין רגליו",
+                        "source_text_available": True,
+                        "verification": {"status": "verified_exact"},
+                    },
+                ],
+            }
+            self.assertFalse(has_local_explicit_cue(doc["citations"][2], seg1))
+            lic = slr.SourceLicenseResolver()
+            ctx = CitationCorpusContext.from_sqlite(db_p)
+            with open_sqlite(db_p, readonly=True) as sconn, cg.open_citation_graph(gp) as gconn:
+                bdc.backfill_shard_citations(
+                    doc,
+                    sqlite_cur=sconn.cursor(),
+                    sqlite_conn=sconn,
+                    graph_conn=gconn,
+                    audits_by_id={},
+                    lic_resolver=lic,
+                    ctx=ctx,
+                )
+            by_ref: dict[str, dict[str, Any]] = {str(c["sefaria_ref"]): c for c in doc["citations"]}
+            # Tier-1 Ezekiel absorbs adjacent 'פני ארי' and extends through 'אל השמאל'
+            self.assertIn("Ezekiel 1:10", by_ref)
+            self.assertEqual(
+                by_ref["Ezekiel 1:10"]["source_anchor"]["exact_text"], "פני ארי' אל הימין ופני השור אל השמאל"
+            )
+            self.assertNotIn("cit-ari-frag", {c["citation_id"] for c in doc["citations"]})
+            # Tier-4 unattributed generic prose pruned despite following comma + 'אמרו ז"ל'
+            self.assertNotIn("Kad HaKemach, Desire 1:1", by_ref)
+            # Outer Genesis 49:10 drops strictly-nested secondary Midrash Tanchuma
+            self.assertIn("Genesis 49:10", by_ref)
+            self.assertNotIn("Midrash Tanchuma, Bamidbar 12:1", by_ref)
+            # Explicit 'ובטור ...' resolves to Tur, Orach Chayim 292:1
+            self.assertIn("Tur, Orach Chayim 292:1", by_ref)
+            _ = AdaptiveLearningStore
 
 
 if __name__ == "__main__":

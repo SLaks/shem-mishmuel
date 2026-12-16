@@ -47,6 +47,10 @@ class TestTaxonomyRepair(unittest.TestCase):
         )
         self.assertEqual(chron.classify_witness_chronology("Cassuto on Genesis 1:1")[0], chron.TIER_MODERN_OR_SELF)
         self.assertEqual(chron.classify_witness_chronology("Siddur Ashkenaz, Shabbat, Minchah 1")[0], 2)
+        import repair_sqlite_taxonomy as rst
+
+        self.assertEqual(rst._map_raw_sql_category("Siddur Ashkenaz, Shabbat 1", "mishnah_tosefta"), "siddur")
+        self.assertEqual(rst._map_raw_sql_category("Siddur Sefard, Weekday 1", "rishonim"), "siddur")
 
     def test_repair_sqlite_taxonomy_fixes_mislabeled_rows_and_splits_rashba_blob(self) -> None:
         with tempfile.TemporaryDirectory() as td:

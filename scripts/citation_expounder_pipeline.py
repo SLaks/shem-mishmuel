@@ -79,22 +79,22 @@ def _load_existing_embedding(
     ref_key: str,
     fallback_text: str,
     *,
-    has_fast_table: bool,
-    has_passage_table: bool,
+    fast_key_col: str = "",
+    passage_key_col: str = "",
 ) -> np.ndarray:
-    """Reuse precomputed `sefaria.sqlite` embedding if available and matching dimension, else hashed stem vector."""
-    if has_fast_table:
-        row = sqlite_cur.execute("SELECT vec FROM citation_embeddings_fast WHERE sefaria_ref=?", (ref_key,)).fetchone()
+    """Reuse precomputed `sefaria.sqlite` embedding if available and compatible, else hashed stem vector."""
+    for tbl, col in (
+        ("citation_embeddings_fast", fast_key_col),
+        ("passage_embeddings", passage_key_col),
+    ):
+        if not col:
+            continue
+        row = sqlite_cur.execute(f"SELECT vec FROM {tbl} WHERE {col}=? LIMIT 1", (ref_key,)).fetchone()
         if row and row[0]:
             arr = np.frombuffer(row[0], dtype=np.float16).astype(np.float32)
             if arr.size == _VEC_DIM:
                 return cg.normalize_vec(arr)
-    if has_passage_table:
-        row = sqlite_cur.execute("SELECT vec FROM passage_embeddings WHERE passage_id=?", (ref_key,)).fetchone()
-        if row and row[0]:
-            arr = np.frombuffer(row[0], dtype=np.float16).astype(np.float32)
-            if arr.size >= _VEC_DIM:
-                # Deterministic orthogonal-stride projection down to _VEC_DIM
+            if arr.size > _VEC_DIM:
                 folded = arr[: (arr.size // _VEC_DIM) * _VEC_DIM].reshape(-1, _VEC_DIM).mean(axis=0)
                 return cg.normalize_vec(folded)
     return text_to_feature_vec(fallback_text, dim=_VEC_DIM)
@@ -256,8 +256,14 @@ def run_stage0(
         str(r[0])
         for r in sqlite_cur.execute("SELECT name FROM sqlite_master WHERE type IN ('table', 'view')").fetchall()
     }
-    has_fast = "citation_embeddings_fast" in tbls
-    has_passage = "passage_embeddings" in tbls
+    fast_key_col = ""
+    if "citation_embeddings_fast" in tbls:
+        f_cols = {str(r[1]) for r in sqlite_cur.execute("PRAGMA table_info(citation_embeddings_fast)").fetchall()}
+        fast_key_col = "ref_key" if "ref_key" in f_cols else ("sefaria_ref" if "sefaria_ref" in f_cols else "")
+    passage_key_col = ""
+    if "passage_embeddings" in tbls:
+        p_cols = {str(r[1]) for r in sqlite_cur.execute("PRAGMA table_info(passage_embeddings)").fetchall()}
+        passage_key_col = "ref_key" if "ref_key" in p_cols else ("passage_id" if "passage_id" in p_cols else "")
     has_links = "links" in tbls
     has_cocit = "cocitations" in tbls
 
@@ -286,8 +292,13 @@ def run_stage0(
             tier, era_yr = classify_witness_chronology(sref, str(cit.get("category") or ""))
 
             base_vec = _load_existing_embedding(
-                sqlite_cur, sref, base_he, has_fast_table=has_fast, has_passage_table=has_passage
+                sqlite_cur,
+                sref,
+                base_he,
+                fast_key_col=fast_key_col,
+                passage_key_col=passage_key_col,
             )
+            base_stem_vec = text_to_feature_vec(base_he, dim=_VEC_DIM)
             cg.upsert_graph_node(
                 graph_conn,
                 ref_key=sref,
@@ -307,7 +318,7 @@ def run_stage0(
             sm_key = f"sm:{mid}:s{si}"
             sm_context = f"{step_he} {cg.mask_base_quote_tokens(seg_raw, anchor_ex)}".strip()
             sm_vec = text_to_feature_vec(sm_context or seg_raw, dim=_VEC_DIM)
-            sm_delta = cg.gram_schmidt_delta(sm_vec, base_vec)
+            sm_delta = cg.gram_schmidt_delta(sm_vec, base_stem_vec)
             hdr_he = str((doc.get("title") or {}).get("header_he") or mid)
             cg.upsert_graph_node(
                 graph_conn,
@@ -353,11 +364,15 @@ def run_stage0(
                     except (ValueError, sqlite3.Error):
                         c_disp = cand_ref
                     c_vec = _load_existing_embedding(
-                        sqlite_cur, cand_ref, cand_he, has_fast_table=has_fast, has_passage_table=has_passage
+                        sqlite_cur,
+                        cand_ref,
+                        cand_he,
+                        fast_key_col=fast_key_col,
+                        passage_key_col=passage_key_col,
                     )
                     res_txt = cg.mask_base_quote_tokens(cand_he, base_he)
                     res_vec = text_to_feature_vec(res_txt, dim=_VEC_DIM)
-                    d_vec = cg.gram_schmidt_delta(res_vec, base_vec)
+                    d_vec = cg.gram_schmidt_delta(res_vec, base_stem_vec)
                     cg.upsert_graph_node(
                         graph_conn,
                         ref_key=cand_ref,

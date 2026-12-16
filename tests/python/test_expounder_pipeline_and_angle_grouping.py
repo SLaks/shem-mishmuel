@@ -10,6 +10,7 @@ import tempfile
 import unittest
 
 import jsonschema
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DIR = ROOT / "scripts"
@@ -48,6 +49,17 @@ def _make_expounder_mock_db(db_p: Path) -> None:
             "CREATE VIRTUAL TABLE segments_fts USING fts5(sefaria_ref UNINDEXED, he_consonants, shingles_4gram)"
         )
         conn.execute("CREATE TABLE links (source_ref TEXT, target_ref TEXT)")
+        conn.execute(
+            "CREATE TABLE citation_embeddings_fast (source_table TEXT, ref_key TEXT, chunk_idx INTEGER, work_key TEXT, vec BLOB)"
+        )
+        conn.execute(
+            "CREATE TABLE passage_embeddings (source_table TEXT, ref_key TEXT, stream TEXT, work_key TEXT, vec BLOB)"
+        )
+        sample_vec = np.ones(384, dtype=np.float16).tobytes()
+        conn.execute(
+            "INSERT INTO citation_embeddings_fast VALUES ('segments', 'Genesis 49:10', 0, 'Genesis', ?)",
+            (sample_vec,),
+        )
         conn.execute("CREATE TABLE corpus_meta (key TEXT PRIMARY KEY, value TEXT)")
         conn.execute("INSERT INTO corpus_meta VALUES ('corpus_epoch', '1')")
 
