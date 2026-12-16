@@ -155,6 +155,11 @@ PIPELINE_POLICIES: dict[str, dict[str, RulePolicy]] = {
         "rejected_citation_pairs": RulePolicy("reject", min_count=1, min_distinct_sources=1, min_rate=1.0),
         "learned_quote_witnesses": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.95),
         "learned_witness_upgrades": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.90),
+        "non_citational_phrases": RulePolicy("reject", min_count=2, min_distinct_sources=1, min_rate=0.85),
+        "non_citational_templates": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.85),
+        "work_unattributed_precision": RulePolicy("accept", min_count=3, min_distinct_sources=2, min_rate=0.70),
+        "paraphrase_to_primary_redirects": RulePolicy("accept", min_count=1, min_distinct_sources=1, min_rate=0.90),
+        "homonymous_title_priors": RulePolicy("accept", min_count=1, min_distinct_sources=1, min_rate=0.85),
     },
     "nikud": {
         "learned_bigram_overrides": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.95),
@@ -720,6 +725,200 @@ class AdaptiveLearningStore:
     def get_learned_discourse_breaks(self) -> set[str]:
         """Return active promoted/pinned discourse-break phrases."""
         return self.get_active_set("citation_zone", "learned_discourse_breaks")
+
+    def _normalize_phrase_sig(self, phrase_text: str) -> str:
+        from .hebrew_norm import expand_search_abbreviations, fold_final_letters, norm_search_text, strip_proclitics
+
+        cleaned = norm_search_text(expand_search_abbreviations(strip_diacritics(phrase_text or "")))
+        stems: list[str] = []
+        for tok in cleaned.split():
+            if len(tok) < 2 or tok in STOPWORDS_HE:
+                continue
+            stems.append(fold_final_letters(strip_proclitics(tok, max_strip=2, min_stem_len=2)))
+        return " ".join(stems)
+
+    def is_non_citational_phrase(self, phrase_text: str) -> bool:
+        """True if `phrase_text` matches an active suppressed non-citational prose/glue pattern."""
+        sig = self._normalize_phrase_sig(phrase_text)
+        if not sig:
+            return False
+        active_phrases = self.get_active_set("core_citation", "non_citational_phrases")
+        if sig in active_phrases:
+            return True
+        toks = sig.split()
+        if len(toks) >= 3:
+            active_templates = self.get_active_set("core_citation", "non_citational_templates")
+            for idx in range(len(toks)):
+                masked = " ".join(toks[:idx] + ["<X>"] + toks[idx + 1 :])
+                if masked in active_templates:
+                    return True
+        return False
+
+    def revoke_non_citational_phrase(
+        self,
+        phrase_text: str,
+        *,
+        source_id: str = "",
+        run_id: str = "",
+        example: str = "",
+        record_template: bool = True,
+    ) -> str:
+        """Track 1 revocation: mark prose/boilerplate non-citational globally for quote-memory purge."""
+        sig = self._normalize_phrase_sig(phrase_text)
+        if not sig:
+            return ""
+        self.record_observation(
+            "core_citation",
+            "non_citational_phrases",
+            sig,
+            outcome="reject",
+            source_id=source_id,
+            run_id=run_id,
+            example=example or phrase_text[:100],
+            payload={"sample_he": phrase_text[:120]},
+        )
+        toks = sig.split()
+        if record_template and len(toks) >= 4:
+            # Generalize the middle or last content slot to catch `אלא שזכה <X> ונטלו` / `וזה הי' מדתו של <X>`
+            slot_idx = len(toks) - 2 if len(toks) >= 4 else len(toks) - 1
+            tpl = " ".join(toks[:slot_idx] + ["<X>"] + toks[slot_idx + 1 :])
+            self.record_observation(
+                "core_citation",
+                "non_citational_templates",
+                tpl,
+                outcome="reject",
+                source_id=source_id,
+                run_id=run_id,
+                example=example or phrase_text[:100],
+            )
+        return sig
+
+    def archive_off_topic_expounder(
+        self,
+        base_ref: str,
+        related_ref: str,
+        *,
+        graph_conn: Any,
+        q_delta: Any = None,
+        edge_kind: str = "expounds_primary",
+    ) -> bool:
+        """Track 2 revocation: keep real Torah commentary in `citation_graph.sqlite` with updated `neg_proto_vec`."""
+        from . import citation_graph as cg
+
+        return cg.record_edge_feedback(
+            graph_conn,
+            base_ref,
+            related_ref,
+            edge_kind,
+            q_delta,
+            accepted=False,
+        )
+
+    def get_work_unattributed_precision(self, work_key: str) -> tuple[float, int]:
+        """Return `(beta_binomial_posterior, total_observations)` for unattributed hits on `work_key`."""
+        bucket = self.doc.get("pipelines", {}).get("core_citation", {}).get("work_unattributed_precision", {})
+        entry = bucket.get(str(work_key or "").strip())
+        if not isinstance(entry, dict):
+            return 0.5, 0
+        if entry.get("status") == "revoked":
+            return 0.0, int(entry.get("accepts", 0)) + int(entry.get("rejects", 0))
+        if entry.get("status") == "pinned":
+            return 1.0, int(entry.get("accepts", 0)) + int(entry.get("rejects", 0))
+        acc = int(entry.get("accepts", 0))
+        rej = int(entry.get("rejects", 0))
+        tot = acc + rej
+        posterior = (acc + 1.0) / (tot + 2.0)
+        return round(posterior, 4), tot
+
+    def record_work_unattributed_outcome(
+        self,
+        work_key: str,
+        *,
+        accepted: bool,
+        source_id: str = "",
+        run_id: str = "",
+        example: str = "",
+    ) -> tuple[str, str]:
+        """Track per-work precision when a work matches without an explicit attribution cue."""
+        return self.record_observation(
+            "core_citation",
+            "work_unattributed_precision",
+            str(work_key or "").strip(),
+            outcome=("accept" if accepted else "reject"),
+            source_id=source_id,
+            run_id=run_id,
+            example=example,
+        )
+
+    def lookup_paraphrase_redirect(self, phrase_text: str) -> str | None:
+        """Return canonical primary `sefaria_ref` if a Rabbinic paraphrase redirect is active."""
+        sig = self._normalize_phrase_sig(phrase_text)
+        if not sig:
+            return None
+        pay = self.get_active_payloads("core_citation", "paraphrase_to_primary_redirects").get(sig)
+        if isinstance(pay, dict) and pay.get("canonical_ref"):
+            return str(pay["canonical_ref"])
+        return None
+
+    def record_paraphrase_redirect(
+        self,
+        phrase_text: str,
+        canonical_ref: str,
+        *,
+        source_id: str = "",
+        run_id: str = "",
+    ) -> str:
+        """Record a verified Rabbinic paraphrase -> classical primary source redirect."""
+        sig = self._normalize_phrase_sig(phrase_text)
+        if not sig or not canonical_ref:
+            return ""
+        self.record_observation(
+            "core_citation",
+            "paraphrase_to_primary_redirects",
+            sig,
+            outcome="accept",
+            source_id=source_id,
+            run_id=run_id,
+            payload={"canonical_ref": canonical_ref, "sample_he": phrase_text[:120]},
+            example=canonical_ref,
+        )
+        return sig
+
+    def get_homonymous_title_prior(self, norm_title: str, cue_context: str) -> dict[str, Any] | None:
+        """Return active homonymous title disambiguation prior `{preferred_work_id, blocked_work_ids}`."""
+        key = f"{str(norm_title or '').strip()}::{str(cue_context or '').strip()}"
+        pay = self.get_active_payloads("core_citation", "homonymous_title_priors").get(key)
+        return dict(pay) if isinstance(pay, dict) else None
+
+    def record_homonymous_title_prior(
+        self,
+        norm_title: str,
+        cue_context: str,
+        *,
+        preferred_work_id: str,
+        blocked_work_ids: list[str] | tuple[str, ...] = (),
+        accepted: bool = True,
+        source_id: str = "",
+        run_id: str = "",
+    ) -> str:
+        """Record context-conditioned disambiguation prior for a colliding work title."""
+        key = f"{str(norm_title or '').strip()}::{str(cue_context or '').strip()}"
+        self.record_observation(
+            "core_citation",
+            "homonymous_title_priors",
+            key,
+            outcome=("accept" if accepted else "reject"),
+            source_id=source_id,
+            run_id=run_id,
+            payload={
+                "norm_title": norm_title,
+                "cue_context": cue_context,
+                "preferred_work_id": preferred_work_id,
+                "blocked_work_ids": list(blocked_work_ids),
+            },
+            example=f"{key} -> {preferred_work_id}",
+        )
+        return key
 
 
 def load_learning_store(path: Path | str | None = None) -> AdaptiveLearningStore:

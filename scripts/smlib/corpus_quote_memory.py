@@ -26,7 +26,7 @@ if __package__ in (None, ""):
     if str(_SCRIPTS_DIR) not in sys.path:
         sys.path.insert(0, str(_SCRIPTS_DIR))
     from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
-    from smlib.chronology import TIER_LATE_ACHARONIM, classify_witness_chronology
+    from smlib.chronology import TIER_EARLY_ACHARONIM, classify_witness_chronology
     from smlib.hebrew_norm import (
         STOPWORDS_HE,
         expand_search_abbreviations,
@@ -38,9 +38,10 @@ if __package__ in (None, ""):
     from smlib.hebrew_text import trim_word_boundary
     from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite
     from smlib.logging_utils import get_logger
+    from smlib.quote_worthiness import compute_prose_log_odds
 else:
     from .adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
-    from .chronology import TIER_LATE_ACHARONIM, classify_witness_chronology
+    from .chronology import TIER_EARLY_ACHARONIM, classify_witness_chronology
     from .hebrew_norm import (
         STOPWORDS_HE,
         expand_search_abbreviations,
@@ -52,6 +53,7 @@ else:
     from .hebrew_text import trim_word_boundary
     from .io import atomic_write_json, open_readonly_or_empty_sqlite
     from .logging_utils import get_logger
+    from .quote_worthiness import compute_prose_log_odds
 
 __all__ = [
     "DEFAULT_MEMORY_PATH",
@@ -166,6 +168,13 @@ def build_corpus_quote_memory(
             except Exception as exc:
                 log.debug("Skipping unreadable shard %s: %s", sp, exc)
 
+    store: AdaptiveLearningStore | None = None
+    if eff_learning is not None and Path(eff_learning).exists():
+        try:
+            store = AdaptiveLearningStore.load(eff_learning)
+        except Exception as exc:
+            log.debug("Could not load adaptive learning store %s: %s", eff_learning, exc)
+
     # Map signature tuple -> {sefaria_ref: {"mids": set, "roles": list, "sample": str}}
     sig_stats: dict[tuple[str, ...], dict[str, dict[str, Any]]] = defaultdict(dict)
     for mid, doc in sorted(docs.items()):
@@ -173,6 +182,10 @@ def build_corpus_quote_memory(
             ver = cit.get("verification") or {}
             if ver.get("status") != "verified_exact":
                 continue
+            acc_scores = ver.get("accuracy_scores")
+            if isinstance(acc_scores, dict):
+                if acc_scores.get("triage_tier") != "high" or acc_scores.get("action_flags"):
+                    continue
             if cit.get("source_provider", "sefaria") != "sefaria" or not cit.get("source_text_available", True):
                 continue
             if cit.get("citation_mode") != "direct_quote":
@@ -180,7 +193,7 @@ def build_corpus_quote_memory(
             sref = str(cit.get("sefaria_ref") or "").strip()
             if not sref:
                 continue
-            if classify_witness_chronology(sref, str(cit.get("category") or ""))[0] >= TIER_LATE_ACHARONIM:
+            if classify_witness_chronology(sref, str(cit.get("category") or ""))[0] >= TIER_EARLY_ACHARONIM:
                 continue
             role = str(cit.get("usage_role") or "proof_text")
             for anc in [cit.get("source_anchor")] + list(cit.get("extra_anchors") or []):
@@ -188,6 +201,11 @@ def build_corpus_quote_memory(
                     continue
                 ex = str(anc.get("exact_text") or "").strip()
                 if not ex:
+                    continue
+                if store is not None and store.is_non_citational_phrase(ex):
+                    continue
+                log_odds, _sm_df, canon_df = compute_prose_log_odds(ex, sqlite_cur=sqlite_cur)
+                if log_odds >= 1.5 and canon_df <= 2:
                     continue
                 toks = [st for _, _, _, st in _tokenize_with_spans(ex) if st]
                 if len(toks) < 2:
@@ -243,16 +261,18 @@ def build_corpus_quote_memory(
         )
 
     # Merge promoted entries from AdaptiveLearningStore (`core_citation.learned_quote_witnesses`)
-    if eff_learning is not None and eff_learning.exists():
+    if store is not None:
         try:
-            store = AdaptiveLearningStore.load(eff_learning)
             learned_map = store.get_active_payloads("core_citation", "learned_quote_witnesses")
             for _k, payload in sorted(learned_map.items()):
                 if not isinstance(payload, dict):
                     continue
                 stems = [str(s) for s in (payload.get("stems") or []) if s]
                 sref = str(payload.get("sefaria_ref") or "").strip()
-                if sref and classify_witness_chronology(sref, "")[0] >= TIER_LATE_ACHARONIM:
+                if sref and classify_witness_chronology(sref, "")[0] >= TIER_EARLY_ACHARONIM:
+                    continue
+                sample_he = str(payload.get("sample_he") or "")
+                if sample_he and store.is_non_citational_phrase(sample_he):
                     continue
                 if len(stems) >= 2 and sref and tuple(stems) not in seen_sigs:
                     seen_sigs.add(tuple(stems))

@@ -229,3 +229,8 @@ Single source of truth for static Rabbinic Hebrew reference hierarchy, book-orde
 
 ## `smlib/citation_graph.py`
 Manages the dedicated local vector+graph SQLite store (`local_db/citation_graph.sqlite`) via `open_citation_graph()` with `citation_graph_nodes`, `citation_graph_edges`, `citation_angle_clusters`, and `paraphrase_bridges`, providing float16 vector encoding, Gram-Schmidt `gram_schmidt_delta()`, `mask_base_quote_tokens()`, `rank_edges_for_context()`, non-destructive online prototype updates (`record_edge_feedback()`), unified *Shem MiShmuel* + external `cluster_angles_for_base_ref()`, and paraphrase bridge persistence.
+
+---
+
+## `smlib/quote_worthiness.py`
+Adaptive quote-worthiness gate (`evaluate_citation_worthiness()`, `compute_prose_log_odds()`, `has_local_explicit_cue()`) combining 68-volume *Shem MiShmuel* contrastive prose-vs-canon log-odds, `AdaptiveLearningStore` non-citational phrase/template suppression, Bayesian per-work unattributed precision, automatic homonymous title disambiguation, and substantive concept-allusion retention (`implicit_allusion`).

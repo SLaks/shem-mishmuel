@@ -30,6 +30,9 @@ if __package__ in (None, ""):
 from smlib.hebrew_norm import norm_quotes, skeleton_vav_yod
 from smlib.hebrew_text import strip_diacritics
 from smlib.io import atomic_write_json
+from smlib.logging_utils import get_logger
+
+log = get_logger("smlib.works_registry")
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_REGISTRY_PATH = ROOT / "local_db" / "works_registry.json"
@@ -1139,6 +1142,130 @@ class WorksRegistry:
                 if prov == "otzaria" and rpath:
                     out.append((w, rpath))
         return out
+
+    def detect_ambiguous_work_names(self, *, sqlite_cur: Any) -> dict[str, list[dict[str, Any]]]:
+        """Automatically detect every Hebrew/English work title shared by >= 2 distinct works/authors."""
+        by_norm: dict[str, dict[str, dict[str, Any]]] = {}
+
+        def _reg_cand(raw_title: str, ident: str, display_he: str, era_year: int | None, cat: str, stream: str) -> None:
+            nk = _norm_title_key(raw_title)
+            if not nk or len(nk) < 3:
+                return
+            by_norm.setdefault(nk, {})[ident] = {
+                "work_id": ident,
+                "sefer_he": display_he or raw_title,
+                "era_year": era_year,
+                "category": cat,
+                "stream": stream,
+            }
+
+        for w in self.works:
+            if w.is_umbrella:
+                continue
+            yr = w.author_death_year if w.author_death_year is not None else w.published_year
+            for title in (w.sefer_he, *w.aliases_he, *w.external_work_he_aliases):
+                base = re.sub(r"\s*\([^)]*\)\s*", " ", str(title or "")).strip()
+                _reg_cand(base, w.work_id, w.sefer_he, yr, w.category, w.intellectual_stream)
+
+        if sqlite_cur is not None:
+            try:
+                rows = sqlite_cur.execute(
+                    "SELECT DISTINCT book_he, author_he, category, MIN(era_year) FROM segments WHERE book_he != '' GROUP BY book_he, author_he"
+                ).fetchall()
+                for bk_he, auth_he, cat, min_yr in rows:
+                    base = re.sub(r"\s*\([^)]*\)\s*", " ", str(bk_he or "")).strip()
+                    ident = f"sql::{base}::{auth_he or ''}"
+                    nk = _norm_title_key(base)
+                    existing = by_norm.get(nk, {})
+                    # Only treat as a separate SQLite author if no registry work shares the same author/era
+                    same_era = any(
+                        e.get("era_year") is not None
+                        and min_yr is not None
+                        and abs(int(e["era_year"]) - int(min_yr)) <= 40
+                        for e in existing.values()
+                    )
+                    if not same_era:
+                        _reg_cand(base, ident, str(bk_he), min_yr, str(cat or ""), "")
+            except Exception as exc:
+                log.debug("SQLite ambiguous-title scan skipped: %s", exc)
+
+        return {k: list(v.values()) for k, v in sorted(by_norm.items()) if len(v) >= 2}
+
+    def disambiguate_ambiguous_work(
+        self,
+        title_or_ref: str,
+        surrounding_window_he: str,
+        *,
+        store: Any,
+        sqlite_cur: Any,
+    ) -> dict[str, Any]:
+        """Verify whether `title_or_ref` matches the author/era cues in `surrounding_window_he`."""
+        sref = (title_or_ref or "").strip()
+        win = (surrounding_window_he or "").strip()
+        ent = self.lookup_sefaria(sref) if sref else None
+        amb_map = self.detect_ambiguous_work_names(sqlite_cur=sqlite_cur)
+
+        # Check explicit author/era cues inside surrounding window using registry authors + classical cues
+        cue_max_year: int | None = None
+        cue_id = ""
+        cue_stream = ""
+        for aid, a in self.authors.items():
+            cues = [a.canonical_he, *a.aliases_he, *a.abbreviations_he]
+            if any(c and len(c) >= 3 and c in win for c in cues):
+                if a.death_year is not None:
+                    cue_max_year = a.death_year if cue_max_year is None else min(cue_max_year, a.death_year)
+                    cue_id = aid
+                    break
+        if any(tok in win for tok in ('האר"י', 'האריז"ל', 'אריז"ל', 'רח"ו', "כתבי הארי")):
+            cue_max_year = 1620
+            cue_id = "vital_ari"
+            cue_stream = "kabbalah_rishonim"
+
+        norm_title = _norm_title_key(ent.sefer_he if ent is not None else sref)
+        is_ambig = norm_title in amb_map or any(k in norm_title for k in amb_map)
+
+        # Consult adaptive homonymous_title_priors first
+        if store is not None and cue_id and norm_title:
+            prior = store.get_homonymous_title_prior(norm_title, cue_id)
+            if isinstance(prior, dict):
+                blocked = set(prior.get("blocked_work_ids") or [])
+                pref_id = str(prior.get("preferred_work_id") or "")
+                if ent is not None and ent.work_id in blocked:
+                    return {
+                        "is_ambiguous": True,
+                        "compatible": False,
+                        "preferred_work_id": pref_id or None,
+                        "reason": f"homonymous_prior_blocked:{cue_id}",
+                    }
+
+        if ent is not None and cue_max_year is not None:
+            ent_yr = ent.author_death_year if ent.author_death_year is not None else ent.published_year
+            if ent_yr is not None and ent_yr > cue_max_year + 30:
+                cands = amb_map.get(norm_title, [])
+                earlier = [
+                    c for c in cands if c.get("era_year") is not None and int(c["era_year"]) <= cue_max_year + 30
+                ]
+                pref = earlier[0]["work_id"] if earlier else None
+                return {
+                    "is_ambiguous": True,
+                    "compatible": False,
+                    "preferred_work_id": pref,
+                    "reason": f"era_mismatch:{ent.work_id}({ent_yr})>{cue_id}({cue_max_year})",
+                }
+            if cue_stream and ent.intellectual_stream != cue_stream and is_ambig:
+                return {
+                    "is_ambiguous": True,
+                    "compatible": False,
+                    "preferred_work_id": None,
+                    "reason": f"stream_mismatch:{ent.intellectual_stream}!={cue_stream}",
+                }
+
+        return {
+            "is_ambiguous": is_ambig,
+            "compatible": True,
+            "preferred_work_id": ent.work_id if ent is not None else None,
+            "reason": "ok",
+        }
 
 
 def load_works_registry(path: str | os.PathLike[str] | None = None) -> WorksRegistry:
