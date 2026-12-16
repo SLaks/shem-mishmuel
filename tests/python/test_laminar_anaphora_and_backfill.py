@@ -622,6 +622,111 @@ class TestLaminarAnaphoraAndBackfill(unittest.TestCase):
                 }
                 ccb.resolve_anaphoric_sham_citations(sham_doc, rconn.cursor(), {}, lic)
                 self.assertEqual(sham_doc["citations"][0]["sefaria_ref"], "Teshuvot haRashba part IV 187:1")
+
+                # 1. Sliding-window _proclitic_stem_overlap rejects scattered tokens in 2,000-word Midrash
+                # while matching dense Rashi on Genesis 1:1:3
+                scattered_midrash = (
+                    "העולם "
+                    + ("מילה " * 400)
+                    + "במדת "
+                    + ("אחר " * 400)
+                    + "הדין "
+                    + ("שורה " * 400)
+                    + "וראה "
+                    + ("טעם " * 400)
+                    + "שאין "
+                    + ("סיום " * 200)
+                )
+                self.assertLess(
+                    czm._proclitic_stem_overlap("העולם במדת הדין וראה שאין העולם", scattered_midrash),
+                    0.50,
+                )
+                rashi_gen1 = 'שֶׁבַּתְּחִלָּה עָלָה בְמַחֲשָׁבָה לִבְרֹאתוֹ בְּמִדַּת הַדִּין הִקְדִּים מִדַּת רַחֲמִים וְשִׁתְּפָהּ לְמִהַ"דִּ'
+                self.assertGreaterEqual(
+                    czm._proclitic_stem_overlap(
+                        "בתחילה עלה במחשבה לברוא את העולם במדת הדין",
+                        rashi_gen1,
+                    ),
+                    0.70,
+                )
+
+                # 2. _extend_leading_matched_words must not slice into acronyms like ח"ד
+                # yet must extend Rashi on Genesis 1:1:3 leftward over בתחילה
+                rashba_seg = 'יותר, והרשב"א בתשובה ח"ד פירש שהוא כמו לעד'
+                cit_rashba = {
+                    "citation_id": "cit-rashba-acro",
+                    "citation_mode": "paraphrase",
+                    "source_anchor": {
+                        "char_start": rashba_seg.index("פירש"),
+                        "char_end": len(rashba_seg),
+                        "exact_text": "פירש שהוא כמו לעד",
+                    },
+                }
+                self.assertFalse(
+                    ccb._extend_leading_matched_words(
+                        cit_rashba,
+                        rashba_seg,
+                        "פירוש שהוא כמו לעד עד דלא תסור המלוכה",
+                    )
+                )
+                self.assertTrue(cit_rashba["source_anchor"]["exact_text"].startswith("פירש"))
+
+                rashi_raw = 'והנה אמרו ז"ל בתחילה עלה במחשבה לברוא את העולם במדת הדין'
+                cit_rashi_gen1 = {
+                    "citation_id": "cit-rashi-gen1",
+                    "citation_mode": "direct_quote",
+                    "source_anchor": {
+                        "char_start": rashi_raw.index("עלה"),
+                        "char_end": len(rashi_raw),
+                        "exact_text": "עלה במחשבה לברוא את העולם במדת הדין",
+                    },
+                }
+                self.assertTrue(ccb._extend_leading_matched_words(cit_rashi_gen1, rashi_raw, rashi_gen1))
+                self.assertTrue(cit_rashi_gen1["source_anchor"]["exact_text"].startswith("בתחילה"))
+
+                # 3. Mid-acronym leading-tail cleanup + single-word unattributed fragment pruning
+                acro_src = 'והנה אמרו ז"ל בתחילה עלה במחשבה לברוא את העולם במדת הדין וראה שאין העולם מתקיים.'
+                idx_acro_l = acro_src.index("ל בתחילה")
+                idx_acro_ala = acro_src.index("עלה")
+                acro_doc: dict[str, Any] = {
+                    "maamar_id": "test-acro-prune",
+                    "segments": [
+                        {
+                            "seg_index": 1,
+                            "source_raw": acro_src,
+                        }
+                    ],
+                    "citations": [
+                        {
+                            "citation_id": "cit-frag",
+                            "seg_index": 1,
+                            "sefaria_ref": "Rabbeinu Bahya, Bereshit 2:18:5",
+                            "category": "rishonim",
+                            "citation_mode": "direct_quote",
+                            "source_anchor": {
+                                "char_start": idx_acro_l,
+                                "char_end": idx_acro_l + len("ל בתחילה"),
+                                "exact_text": "ל בתחילה",
+                            },
+                        },
+                        {
+                            "citation_id": "cit-main",
+                            "seg_index": 1,
+                            "sefaria_ref": "Rashi on Genesis 1:1:3",
+                            "category": "rishonim",
+                            "citation_mode": "direct_quote",
+                            "source_anchor": {
+                                "char_start": idx_acro_ala,
+                                "char_end": len(acro_src) - 1,
+                                "exact_text": acro_src[idx_acro_ala:-1],
+                            },
+                        },
+                    ],
+                }
+                ccb.enforce_laminar_citation_spans(acro_doc, rconn.cursor())
+                surv_ids = [c["citation_id"] for c in acro_doc["citations"]]
+                self.assertEqual(surv_ids, ["cit-main"])
+                self.assertTrue(acro_doc["citations"][0]["source_anchor"]["exact_text"].startswith("בתחילה"))
             _ = AdaptiveLearningStore
 
 

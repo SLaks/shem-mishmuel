@@ -2131,7 +2131,7 @@ _EXTEND_BOUNDARY_CUES = frozenset({"כתיב", "דכתיב", "שנאמר", "תל
 
 def _token_matches_source_word(word: str, src_stems: set[str], raw_src_words: set[str]) -> bool:
     """True when `word` matches `src_stems` directly, via `-ה/-ות/-ים` suffix, or via >=3-letter prefix."""
-    nxt_stems = set(_stem_set_for_text(word))
+    nxt_stems = {s for s in _stem_set_for_text(word) if len(s) >= 2}
     for s in list(nxt_stems):
         if len(s) >= 4 and s.endswith(("ות", "ים")):
             nxt_stems.add(czm.skeleton_vav_yod(s[:-2]))
@@ -2170,24 +2170,26 @@ def _extend_trailing_matched_word(
     extended = False
     for _step in range(2):
         tail_slice = seg_raw[cur_ce:limit_ce]
-        m_nxt = re.match(r"^\s*([^\s,.;:?!()\"״”']+)([,;:.?!]?)", tail_slice)
+        m_nxt = re.match(r"^\s*([^\s,.;:?!()“”]+)([,;:.?!]?)", tail_slice)
         if not m_nxt:
             break
         nxt_word = m_nxt.group(1)
         nxt_cons = czm.norm_cons(nxt_word)
         if (
-            not nxt_cons
+            len(nxt_cons) < 2
             or nxt_cons in ("וגו", "וכו")
             or czm.hn.matches_with_proclitics(nxt_cons, _EXTEND_BOUNDARY_CUES)
         ):
             break
         if nxt_cons in czm.STOPWORDS_HE:
             tail_after = tail_slice[m_nxt.end(1) :]
-            m_nxt2 = re.match(r"^\s*([^\s,.;:?!()\"״”']+)", tail_after)
+            m_nxt2 = re.match(r"^\s*([^\s,.;:?!()“”]+)", tail_after)
             if m_nxt2:
                 n2_cons = czm.norm_cons(m_nxt2.group(1))
-                if not czm.hn.matches_with_proclitics(n2_cons, _EXTEND_BOUNDARY_CUES) and _token_matches_source_word(
-                    m_nxt2.group(1), src_stems, raw_src_words
+                if (
+                    len(n2_cons) >= 2
+                    and not czm.hn.matches_with_proclitics(n2_cons, _EXTEND_BOUNDARY_CUES)
+                    and _token_matches_source_word(m_nxt2.group(1), src_stems, raw_src_words)
                 ):
                     cur_ce = cur_ce + m_nxt.end(1) + m_nxt2.end(1)
                     extended = True
@@ -2215,7 +2217,7 @@ def _extend_leading_matched_words(
     *,
     min_cs: int = 0,
 ) -> bool:
-    """Extend a quote span up to 2 contiguous matching tokens leftward without crossing cues or spans."""
+    """Extend a quote span up to 2 contiguous matching tokens leftward without crossing cues or acronyms."""
     if cit.get("citation_mode") not in ("direct_quote", "paraphrase") or not full_source_he:
         return False
     anc = cit.get("source_anchor") or {}
@@ -2228,11 +2230,13 @@ def _extend_leading_matched_words(
     if not src_stems:
         return False
 
+    from smlib.editorial_sync import _is_intro_or_wrapper
+
     cur_cs = cs
     extended = False
     for _step in range(2):
         head_slice = seg_raw[min_cs:cur_cs]
-        m_prv = re.search(r"([^\s,.;:?!()\"״”']+)\s*$", head_slice)
+        m_prv = re.search(r"([^\s,.;:?!()“”]+)\s*$", head_slice)
         if not m_prv:
             break
         between = head_slice[m_prv.end(1) :]
@@ -2241,8 +2245,11 @@ def _extend_leading_matched_words(
         prv_word = m_prv.group(1)
         prv_cons = czm.norm_cons(prv_word)
         if (
-            not prv_cons
+            len(prv_cons) < 2
+            or '"' in prv_word
+            or "״" in prv_word
             or prv_cons in czm.STOPWORDS_HE
+            or _is_intro_or_wrapper(prv_word)
             or czm.hn.matches_with_proclitics(prv_cons, _EXTEND_BOUNDARY_CUES)
             or not _token_matches_source_word(prv_word, src_stems, raw_src_words)
         ):
@@ -2302,13 +2309,24 @@ def enforce_laminar_citation_spans(
     store = AdaptiveLearningStore.load(DEFAULT_LEARNING_PATH)
     changed = _normalize_otzaria_display(cits)
 
-    # 1. Trailing extension & stray clause trim using full target text
+    # 1. Trailing extension, mid-acronym start cleanup, & stray clause trim using full target text
     full_cache: dict[str, str] = {}
     for cit in cits:
         cid = str(cit.get("citation_id") or "")
         ft = _fetch_full_source_text(cit, sqlite_cur)
         full_cache[cid] = ft
         seg_raw = str((segs_by_idx.get(int(cit.get("seg_index") or 0)) or {}).get("source_raw") or "")
+        if seg_raw:
+            anc = cit.get("source_anchor") or {}
+            cs0 = int(anc.get("char_start") or 0)
+            ce0 = int(anc.get("char_end") or 0)
+            if 2 <= cs0 < ce0 <= len(seg_raw) and seg_raw[cs0 - 1] in ('"', "״", "'", "׳"):
+                m_tail_acro = re.match(r"^[א-ת]\s+", seg_raw[cs0:ce0])
+                if m_tail_acro and ce0 - (cs0 + m_tail_acro.end()) >= 2:
+                    anc["char_start"] = cs0 + m_tail_acro.end()
+                    anc["exact_text"] = seg_raw[anc["char_start"] : ce0]
+                    cit.pop("quote_spans", None)
+                    changed = True
         if seg_raw and ft:
             if _extend_trailing_matched_word(cit, seg_raw, ft):
                 changed = True
@@ -2472,7 +2490,16 @@ def enforce_laminar_citation_spans(
                             b_win,
                         )
                     )
-                    if not b_has_own_cue and a_full and b_txt and czm.asymmetric_word_overlap(b_txt, a_full) >= 0.65:
+                    if (
+                        not b_has_own_cue
+                        and a_full
+                        and b_txt
+                        and max(
+                            czm.asymmetric_word_overlap(b_txt, a_full),
+                            czm._proclitic_stem_overlap(b_txt, a_full),
+                        )
+                        >= 0.65
+                    ):
                         b_cit["_drop_laminar"] = True
                         changed = True
                         continue

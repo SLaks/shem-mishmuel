@@ -796,30 +796,70 @@ def extend_candidate_span_bidirectional(
     return _strip_edge_tokens(tokens, cur_l, cur_r)
 
 
+def _stem_variants(stem: str) -> set[str]:
+    """Return morphological suffix variants (`-ות/-ים/-ה/-ו`) of a normalized skeleton stem."""
+    out = {stem}
+    if len(stem) >= 4 and stem.endswith(("ות", "ים")):
+        out.add(hn.skeleton_vav_yod(stem[:-2]))
+    if len(stem) >= 3 and stem.endswith(("ה", "ו")):
+        out.add(hn.skeleton_vav_yod(stem[:-1]))
+    return out
+
+
 def _proclitic_stem_overlap(phrase_text: str, target_he: str) -> float:
-    """Fallback overlap allowing proclitics (`שבתחלה`/`בתחילה`) & vav/yod spelling (`מדת`/`מידת`)."""
+    """Sliding-window localized overlap allowing proclitics, vav/yod plene, and plural/fem suffixes."""
     p_toks = [
-        hn.skeleton_vav_yod(hn.strip_proclitics(w, max_strip=1, min_stem_len=3))
-        for w in norm_cons(rtr.expand_unambiguous_acronyms_for_search(phrase_text)).split()
+        hn.skeleton_vav_yod(hn.strip_proclitics(w, max_strip=2, min_stem_len=3))
+        for w in norm_cons(
+            rtr.expand_unambiguous_acronyms_for_search((phrase_text or "").replace("\u05be", " "))
+        ).split()
         if len(w) >= 2 and w not in STOPWORDS_HE and w not in ("וכו", "וגו")
     ]
     if len(p_toks) < 3:
         return 0.0
     t_toks = [
-        hn.skeleton_vav_yod(hn.strip_proclitics(w, max_strip=1, min_stem_len=3))
-        for w in norm_cons(rtr.expand_unambiguous_acronyms_for_search(target_he)).split()
+        hn.skeleton_vav_yod(hn.strip_proclitics(w, max_strip=2, min_stem_len=3))
+        for w in norm_cons(rtr.expand_unambiguous_acronyms_for_search((target_he or "").replace("\u05be", " "))).split()
         if len(w) >= 2
     ]
     if not t_toks:
         return 0.0
-    t_set = set(t_toks)
-    hits = sum(
-        1
-        for pw in p_toks
-        if pw in t_set
-        or (len(pw) >= 3 and any(tw.startswith(pw[:3]) or pw.startswith(tw[:3]) for tw in t_set if len(tw) >= 3))
-    )
-    return hits / len(p_toks)
+
+    win_len = max(20, 3 * len(p_toks))
+    if len(t_toks) <= win_len:
+        win_starts = [0]
+    else:
+        step = max(1, win_len // 4)
+        win_starts = list(range(0, len(t_toks) - win_len + 1, step))
+        tail_start = len(t_toks) - win_len
+        if win_starts[-1] != tail_start:
+            win_starts.append(tail_start)
+
+    p_variants = [(pw, _stem_variants(pw)) for pw in p_toks]
+    best_hits = 0
+    for ws in win_starts:
+        w_toks = t_toks[ws : ws + win_len]
+        w_set = set(w_toks)
+        w_variants: set[str] = set()
+        for tw in w_set:
+            w_variants.update(_stem_variants(tw))
+        hits = sum(
+            1
+            for pw, pvars in p_variants
+            if (pvars & w_variants)
+            or (
+                len(pw) >= 4
+                and any(
+                    len(tw) >= 4 and abs(len(pw) - len(tw)) <= 2 and (tw.startswith(pw[:4]) or pw.startswith(tw[:4]))
+                    for tw in w_set
+                )
+            )
+        )
+        if hits > best_hits:
+            best_hits = hits
+            if best_hits == len(p_toks):
+                break
+    return best_hits / len(p_toks)
 
 
 def trace_primary_ancestor_from_late_hits(

@@ -336,8 +336,17 @@ def evaluate_citation_worthiness(
         if sm_df >= 5 and log_odds >= 0.8 and canon_df <= 2 and orig_mode != "implicit_allusion":
             return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "high_sm_prose_log_odds")
 
-    # 4. Concept-allusion retention (keep substantive concepts without curly quotes, dedup per segment)
+    # 4. Prune single-word non-Tanach fragments (`direct_quote`/`paraphrase` < 2 words when digitized or unattributed)
     words = exact.split()
+    if (
+        len(words) < 2
+        and cat != "tanach"
+        and orig_mode != "implicit_allusion"
+        and ((cit.get("source_text_available", True) and not reg.is_external_ref(sref)) or not explicit_cue)
+    ):
+        return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "single_word_fragment")
+
+    # 5. Concept-allusion retention (keep substantive concepts without curly quotes, dedup per segment)
     is_concept_allusion = orig_mode == "implicit_allusion" or (
         not explicit_cue and tier <= TIER_RISHONIM and len(words) <= 5 and cat != "tanach" and not is_glue
     )
