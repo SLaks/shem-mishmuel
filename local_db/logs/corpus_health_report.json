@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-15T04:48:37+00:00",
+  "generated_at": "2026-12-15T14:38:38+00:00",
   "shards_scanned": 258,
   "dicta_cache": {
     "total_shards": 258,
@@ -10,7 +10,7 @@
     "coverage_ratio": 1.0
   },
   "citations": {
-    "cross_maamar_citation_drift_count": 306,
+    "cross_maamar_citation_drift_count": 337,
     "cross_maamar_citation_drift": [
       {
         "signature": "אבא נתנסה זקני",
@@ -35,7 +35,8 @@
         "signature": "אבד בלי טרפ",
         "refs": {
           "Aggadat Bereshit 56:1": 1,
-          "Job 4:11": 2,
+          "Bereshit Rabbah 93:7": 1,
+          "Job 4:11": 4,
           "Midrash Tanchuma Buber, Vayishlach 8:2": 1,
           "Yalkut Shimoni on Torah 150:2": 2
         },
@@ -51,15 +52,16 @@
             "exact_text": "אובד מבלי טרף זה יהודה"
           },
           {
-            "maamar_id": "vayigash-5677-02",
-            "citation_id": "cit-iv-vayigash-5677-02-s01-01",
-            "exact_text": "אובד מבלי טרף"
+            "maamar_id": "vayigash-5674-01",
+            "citation_id": "cit-cue-vayigash-5674-01-s06-417",
+            "exact_text": "כבמדרש ליש אובד בלי טרף"
           }
         ]
       },
       {
         "signature": "אבדתי חכממ אדמ",
         "refs": {
+          "Bereshit Rabbah 89:6": 1,
           "Obadiah 1": 1,
           "Obadiah 1:8": 1
         },
@@ -73,6 +75,30 @@
             "maamar_id": "miketz-5680-01",
             "citation_id": "cit-miketz-5680-01-14",
             "exact_text": "שנאמר והאבדתי חכמים מאדום ותבונה מהר עשו וחתו גבוריך תימן, וכל"
+          },
+          {
+            "maamar_id": "miketz-5680-01",
+            "citation_id": "cit-cue-miketz-5680-01-s04-249",
+            "exact_text": "במדרש ד\"א וישלח ויקרא להודיעך שכל אומה ואומה שעומדת בעולם מעמדת לה חמשה חכמים שישמשו אותה "
+          }
+        ]
+      },
+      {
+        "signature": "אבו ורדו צרמ",
+        "refs": {
+          "Bereshit Rabbah 93:5": 1,
+          "Yalkut Shimoni on Torah 150:2": 1
+        },
+        "sample_citations": [
+          {
+            "maamar_id": "vayigash-5681-02",
+            "citation_id": "cit-cue-vayigash-5681-02-s01-552",
+            "exact_text": "[בילקוט מסיים בה שנאמר ארכיב אפרים יחרוש יהודה] בקוצר זה יוסף שנאמר והנה אנחנו מאלמים אלומ"
+          },
+          {
+            "maamar_id": "vayigash-5681-02",
+            "citation_id": "cit-vayigash-5681-02-10",
+            "exact_text": "שמשך זרעו של אביו והורידו למצרים"
           }
         ]
       },
@@ -115,6 +141,25 @@
         ]
       },
       {
+        "signature": "אברהמ ענו ירא",
+        "refs": {
+          "Bereshit Rabbah 65:19": 1,
+          "Genesis 22:13": 1
+        },
+        "sample_citations": [
+          {
+            "maamar_id": "miketz-5677-01",
+            "citation_id": "cit-miketz-5677-01-23",
+            "exact_text": "שנא' וישא אברהם את עיניו וירא"
+          },
+          {
+            "maamar_id": "miketz-5677-01",
+            "citation_id": "cit-cue-miketz-5677-01-s08-184",
+            "exact_text": "שבמדרש בהא ששאל יצחק את יעקב מה זה מהרת למצוא בני, ויאמר כי הקרה ה' אלקיך לפני, ר' יוחנן ו"
+          }
+        ]
+      },
+      {
         "signature": "אגדתו ארצ יסדה",
         "refs": {
           "Amos 9:6": 1,
@@ -130,6 +175,44 @@
             "maamar_id": "miketz-5673-01",
             "citation_id": "cit-miketz-5673-01-13",
             "exact_text": "ואגודתו על ארץ יסדה, אך אם"
+          }
+        ]
+      },
+      {
+        "signature": "אדמ תבנה מהר",
+        "refs": {
+          "Bereshit Rabbah 89:6": 1,
+          "Obadiah 1": 1
+        },
+        "sample_citations": [
+          {
+            "maamar_id": "miketz-5680-01",
+            "citation_id": "cit-miketz-5680-01-14",
+            "exact_text": "שנאמר והאבדתי חכמים מאדום ותבונה מהר עשו וחתו גבוריך תימן, וכל"
+          },
+          {
+            "maamar_id": "miketz-5680-01",
+            "citation_id": "cit-cue-miketz-5680-01-s04-249",
+            "exact_text": "במדרש ד\"א וישלח ויקרא להודיעך שכל אומה ואומה שעומדת בעולם מעמדת לה חמשה חכמים שישמשו אותה "
+          }
+        ]
+      },
+      {
+        "signature": "אדמני ולו אדרת",
+        "refs": {
+          "Bereshit Rabbah 63:8": 1,
+          "Genesis 25:25": 2
+        },
+        "sample_citations": [
+          {
+            "maamar_id": "chanukah-5676-06",
+            "citation_id": "cit-chanukah-5676-06-s03-01",
+            "exact_text": "ויצא הראשון אדמוני כולו כאדרת שער"
+          },
+          {
+            "maamar_id": "miketz-5681-01",
+            "citation_id": "cit-cue-miketz-5681-01-s09-276",
+            "exact_text": "ובמדרש ויצא הראשון אדמוני כולו כאדרת שער מפוזר ומפורד כאדרת"
           }
         ]
       },
@@ -193,6 +276,7 @@
       {
         "signature": "אחד אחד יגשו",
         "refs": {
+          "Bereshit Rabbah 93:2": 1,
           "Job 41:8": 1,
           "Yalkut Shimoni on Torah 150:2": 1
         },
@@ -206,6 +290,11 @@
             "maamar_id": "vayigash-5680-03",
             "citation_id": "cit-vayigash-5680-03-03",
             "exact_text": "ויגש אליו יהודה אחד באחד יגשו זה יהודה ויוסף ורוח לא"
+          },
+          {
+            "maamar_id": "vayigash-5680-03",
+            "citation_id": "cit-cue-vayigash-5680-03-s01-539",
+            "exact_text": "במדרש כי הנה המלכים נועדו עברו יחדיו, כי הנה המלכים זה יהודה ויוסף וכו' רעדה אחזתם שם אלו "
           }
         ]
       },
@@ -232,6 +321,44 @@
             "maamar_id": "vayigash-5672-01",
             "citation_id": "cit-vayigash-5672-01-15",
             "exact_text": "אל אחד והיו לאחדים בידיך וגו'"
+          }
+        ]
+      },
+      {
+        "signature": "אחד יגשו יהדה",
+        "refs": {
+          "Bereshit Rabbah 93:2": 1,
+          "Yalkut Shimoni on Torah 150:2": 1
+        },
+        "sample_citations": [
+          {
+            "maamar_id": "vayigash-5680-03",
+            "citation_id": "cit-vayigash-5680-03-03",
+            "exact_text": "ויגש אליו יהודה אחד באחד יגשו זה יהודה ויוסף ורוח לא"
+          },
+          {
+            "maamar_id": "vayigash-5680-03",
+            "citation_id": "cit-cue-vayigash-5680-03-s01-539",
+            "exact_text": "במדרש כי הנה המלכים נועדו עברו יחדיו, כי הנה המלכים זה יהודה ויוסף וכו' רעדה אחזתם שם אלו "
+          }
+        ]
+      },
+      {
+        "signature": "אחד נחמנ יצחק",
+        "refs": {
+          "Arakhin 16b:11": 1,
+          "Pesachim 50a:19": 1
+        },
+        "sample_citations": [
+          {
+            "maamar_id": "vayigash-5673-05",
+            "citation_id": "cit-vayigash-5673-05-07",
+            "exact_text": "אחד אמר רב נחמן בר יצחק"
+          },
+          {
+            "maamar_id": "vayigash-5673-05",
+            "citation_id": "cit-cue-vayigash-5673-05-s01-403",
+            "exact_text": "בש\"ס פסחים ביום ההוא יהי' ה' אחד ושמו אחד אטו האידנא לאו שמו אחד אמר רב נחמן בר יצחק לא כע"
           }
         ]
       },
@@ -325,6 +452,25 @@
         ]
       },
       {
+        "signature": "אחנו ראנו צרת",
+        "refs": {
+          "Genesis 42:21": 2,
+          "Ramban on Genesis 42:21:1": 1
+        },
+        "sample_citations": [
+          {
+            "maamar_id": "miketz-5676-04",
+            "citation_id": "cit-miketz-5676-04-02",
+            "exact_text": "אבל אשמים אנחנו על אחינו אשר ראינו צרת נפשו בהתחננו אלינו ולא שמענו"
+          },
+          {
+            "maamar_id": "vayigash-5676-01",
+            "citation_id": "cit-cue-vayigash-5676-01-s03-458",
+            "exact_text": "וכמ\"ש הרמב\"ן בפסוק אבל אשמים אנחנו על אחינו אשר ראינו צרת נפשו בהתחננו אלינו, שחשבו להם הא"
+          }
+        ]
+      },
+      {
         "signature": "אחת ינתי תמתי",
         "refs": {
           "Shir HaShirim Rabbah 5:2:2": 1,
@@ -340,25 +486,6 @@
             "maamar_id": "chanukah-5679-08",
             "citation_id": "cit-chanukah-5679-08-s04-04",
             "exact_text": "במדרש אחת היא יונתי תמתי כמו תאומתי מה תאומים אם חש אחד בראשו חבירו מרגיש כך כביכול עמו אנ"
-          }
-        ]
-      },
-      {
-        "signature": "אחת שמו קדש",
-        "refs": {
-          "Sotah 36b 20": 2,
-          "Sotah 36b:10": 1
-        },
-        "sample_citations": [
-          {
-            "maamar_id": "miketz-5673-04",
-            "citation_id": "cit-miketz-5673-04-07",
-            "exact_text": "לו אות אחת משמו של הקב\"ה"
-          },
-          {
-            "maamar_id": "vayigash-5672-01",
-            "citation_id": "cit-vayigash-5672-01-06",
-            "exact_text": "לו אות אחת משמו של הקב\"ה"
           }
         ]
       },
@@ -428,6 +555,7 @@
       {
         "signature": "אלהי אבו יצחק",
         "refs": {
+          "Genesis 31:53": 1,
           "Genesis 46:1": 1,
           "Torat HaOlah, Part Three 73:7": 1
         },
@@ -436,6 +564,11 @@
             "maamar_id": "chanukah-5680-03",
             "citation_id": "cit-chanukah-5680-02-s04-10",
             "exact_text": "כמ\"ש ויזבח זבחים לאלקי אביו יצחק"
+          },
+          {
+            "maamar_id": "vayigash-5672-06",
+            "citation_id": "cit-iv-vayigash-5672-06-s01-01",
+            "exact_text": "לאלקי אביו יצחק"
           },
           {
             "maamar_id": "vayigash-5675-04",
@@ -597,20 +730,33 @@
         ]
       },
       {
+        "signature": "אמ נאמ יהה",
+        "refs": {
+          "Amos 9:13": 1,
+          "Bereshit Rabbah 93:5": 1
+        },
+        "sample_citations": [
+          {
+            "maamar_id": "vayigash-5673-01",
+            "citation_id": "cit-iv-vayigash-5673-01-s02-02",
+            "exact_text": "ימים באים נאום ה' ונגש חורש בקוצר חורש"
+          },
+          {
+            "maamar_id": "vayigash-5673-01",
+            "citation_id": "cit-cue-vayigash-5673-01-s02-377",
+            "exact_text": "ובמדרש הנה ימים באים נאום ה' ונגש חורש בקוצר חורש זה יהודה"
+          }
+        ]
+      },
+      {
         "signature": "אמר לשר משקמ",
         "refs": {
-          "Bereshit Rabbah 89:2": 3,
-          "Bereshit Rabbah 89:3": 1,
+          "Bereshit Rabbah 89:2": 4,
           "Shemot Rabbah 7:1": 1,
           "Siftei Chakhamim, Genesis 40:23:1": 1,
           "Yalkut Shimoni on Torah 147:4": 2
         },
         "sample_citations": [
-          {
-            "maamar_id": "miketz-5671-01",
-            "citation_id": "cit-miketz-5671-01-16",
-            "exact_text": "אשרי הגבר אשר שם ה' מבטחו זה יוסף ולא פנה אל רהבים ע\"י שאמר לשר המשקים זכרתני והזכרתני נית"
-          },
           {
             "maamar_id": "miketz-5672-01",
             "citation_id": "cit-miketz-5672-01-08",
@@ -620,6 +766,11 @@
             "maamar_id": "miketz-5675-01",
             "citation_id": "cit-miketz-5675-01-05",
             "exact_text": "מבטחו זה יוסף ולא פנה אל רהבים ע\"י שאמר לשר המשקים כי אם זכרתני והזכרתני נתוסף"
+          },
+          {
+            "maamar_id": "miketz-5681-01",
+            "citation_id": "cit-miketz-5681-01-08",
+            "exact_text": "שאמר לשר המשקים כי אם זכרתני וגו'"
           }
         ]
       },
@@ -708,7 +859,7 @@
         "sample_citations": [
           {
             "maamar_id": "miketz-5673-03",
-            "citation_id": "cit-miketz-5673-03-13",
+            "citation_id": "cit-cue-miketz-5673-03-s03-091",
             "exact_text": "לץ חכמה ואין אלו חכמי פרעה"
           },
           {
@@ -759,6 +910,31 @@
             "maamar_id": "vayigash-5675-01",
             "citation_id": "cit-vayigash-5675-01-12",
             "exact_text": "שאין העולם מתקיים הקדים למדת רחמים"
+          }
+        ]
+      },
+      {
+        "signature": "אנחנו אלממ אלממ",
+        "refs": {
+          "Genesis 37:7": 6,
+          "Maor VaShemesh, Vayeshev 5": 1,
+          "Yalkut Shimoni on Torah 150:2": 1
+        },
+        "sample_citations": [
+          {
+            "maamar_id": "miketz-5677-01",
+            "citation_id": "cit-mem-miketz-5677-01-s06-01",
+            "exact_text": "אנחנו מאלמים אלומים"
+          },
+          {
+            "maamar_id": "vayigash-5677-01",
+            "citation_id": "cit-vayigash-5677-01-11",
+            "exact_text": "והנה אנחנו מאלמים אלומים בתוך השדה"
+          },
+          {
+            "maamar_id": "vayigash-5681-02",
+            "citation_id": "cit-cue-vayigash-5681-02-s01-552",
+            "exact_text": "[בילקוט מסיים בה שנאמר ארכיב אפרים יחרוש יהודה] בקוצר זה יוסף שנאמר והנה אנחנו מאלמים אלומ"
           }
         ]
       },
@@ -870,176 +1046,11 @@
             "exact_text": "רשב\"נ פתח כי אנכי ידעתי את המחשבות שבטים הי' עוסקין במכירתו של יוסף, ויוסף הי' עסוק בשקו ו"
           }
         ]
-      },
-      {
-        "signature": "אנכי יהה אלהכ",
-        "refs": {
-          "Exodus 20:2": 3,
-          "Shir HaShirim Rabbah 1:2:4": 1
-        },
-        "sample_citations": [
-          {
-            "maamar_id": "chanukah-5678-01",
-            "citation_id": "cit-chanukah-5678-01-s04-02",
-            "exact_text": "אנכי ה' אלקיך"
-          },
-          {
-            "maamar_id": "chanukah-5680-04",
-            "citation_id": "cit-cue-chanukah-5680-04-s04-062",
-            "exact_text": "במדרש חזית פרשה א' רבי יהודה אומר בשעה ששמעו ישראל אנכי ה' אלקיך נתקע ת\"ת בלבם והי' לומדין"
-          }
-        ]
-      },
-      {
-        "signature": "אנכי סתר אסתר",
-        "refs": {
-          "Ben Yehoyada on Gittin 58a:5": 1,
-          "Deuteronomy 31:18": 1,
-          "HaKtav VeHaKabalah, Deuteronomy 31:18:1": 1
-        },
-        "sample_citations": [
-          {
-            "maamar_id": "vayeshev-5674-03",
-            "citation_id": "cit-vayeshev-5674-01-s13-09",
-            "exact_text": "ואנכי הסתר אסתיר וגו'"
-          },
-          {
-            "maamar_id": "vayigash-5672-05",
-            "citation_id": "cit-vayigash-5672-05-11",
-            "exact_text": "אין אלקי בקרבי מצאוני הרעות האלה ואנכי הסתר אסתיר פני"
-          },
-          {
-            "maamar_id": "vayigash-5672-05",
-            "citation_id": "cit-vayigash-5672-05-12",
-            "exact_text": "ואנכי הסתר אסתיר פני ביום ההוא"
-          }
-        ]
-      },
-      {
-        "signature": "אננו אתי אראה",
-        "refs": {
-          "Genesis 44:34": 1,
-          "Tiferet Yehonatan on Torah, Genesis 44:34:1": 1
-        },
-        "sample_citations": [
-          {
-            "maamar_id": "vayigash-5676-01",
-            "citation_id": "cit-vayigash-5676-01-21",
-            "exact_text": "כי איך אעלה אל אבי והנער איננו אתי פן אראה"
-          },
-          {
-            "maamar_id": "vayigash-5676-01",
-            "citation_id": "cit-vayigash-5676-01-22",
-            "exact_text": "איננו אתי פן אראה ברעה אשר ימצא את"
-          }
-        ]
-      },
-      {
-        "signature": "אספ אלהמ חרפתי",
-        "refs": {
-          "Genesis 30": 1,
-          "Genesis 30:23": 2,
-          "Megalleh Amukkot on Torah, Vayeshev 59": 1,
-          "Tzror HaMor on Torah, Genesis 30:22:29": 1
-        },
-        "sample_citations": [
-          {
-            "maamar_id": "miketz-5676-01",
-            "citation_id": "cit-miketz-5676-01-32",
-            "exact_text": "דברים ע\"ש אסף אלקים את חרפתי"
-          },
-          {
-            "maamar_id": "miketz-5676-01",
-            "citation_id": "cit-miketz-5676-01-33",
-            "exact_text": "אסף אלקים את חרפתי וע\"ש יוסף"
-          },
-          {
-            "maamar_id": "miketz-5676-01",
-            "citation_id": "cit-miketz-5676-01-36",
-            "exact_text": "אסף אלקים את חרפתי"
-          }
-        ]
-      },
-      {
-        "signature": "אסתר פני ימ",
-        "refs": {
-          "Deuteronomy 31:18": 1,
-          "HaKtav VeHaKabalah, Deuteronomy 31:18:1": 1
-        },
-        "sample_citations": [
-          {
-            "maamar_id": "vayigash-5672-05",
-            "citation_id": "cit-vayigash-5672-05-12",
-            "exact_text": "ואנכי הסתר אסתיר פני ביום ההוא"
-          },
-          {
-            "maamar_id": "vayigash-5672-05",
-            "citation_id": "cit-vayigash-5672-05-13",
-            "exact_text": "אסתיר פני ביום ההוא על כל הרעה אשר עשה כי פנה אל אלהים אחרים"
-          }
-        ]
-      },
-      {
-        "signature": "אעברה אראה ארצ",
-        "refs": {
-          "Deuteronomy 3:25": 1,
-          "Megalleh Amukkot on Parashat VaEtchanan 243:1": 1
-        },
-        "sample_citations": [
-          {
-            "maamar_id": "vayigash-5675-03",
-            "citation_id": "cit-vayigash-5675-03-03",
-            "exact_text": "ביקש אעברה נא ואראה את הארץ"
-          },
-          {
-            "maamar_id": "vayigash-5675-03",
-            "citation_id": "cit-vayigash-5675-03-04",
-            "exact_text": "אעברה נא ואראה את הארץ הטובה"
-          }
-        ]
-      },
-      {
-        "signature": "אפרמ פרני אלהמ",
-        "refs": {
-          "Beit Yaakov on Torah, Vayechi 49:1": 1,
-          "Genesis 41:52": 1
-        },
-        "sample_citations": [
-          {
-            "maamar_id": "miketz-5676-01",
-            "citation_id": "cit-miketz-5676-01-38",
-            "exact_text": "את כל עמלי ואת כל בית אבי, ואת שם השני קרא אפרים כי הפרני אלקים בארץ עניי, מנשה ע\"ש"
-          },
-          {
-            "maamar_id": "miketz-5681-01",
-            "citation_id": "cit-miketz-5681-01-25",
-            "exact_text": "קרא אפרים כי הפרני אלקים בארץ"
-          }
-        ]
-      },
-      {
-        "signature": "אר נכנ ימ",
-        "refs": {
-          "Jerusalem Talmud Berakhot 1:1:21": 1,
-          "Proverbs 4:18": 1
-        },
-        "sample_citations": [
-          {
-            "maamar_id": "chanukah-5671-01",
-            "citation_id": "cit-chanukah-5671-01-s04-06",
-            "exact_text": "הולך ואור עד נכון היום"
-          },
-          {
-            "maamar_id": "chanukah-5679-03",
-            "citation_id": "cit-chanukah-5679-03-s09-02",
-            "exact_text": "ובירושלמי כך גאולתן של ישראל קימעא קימעא בתחילה כעלות השחר וכו' והולך ואור עד כי נכון היום"
-          }
-        ]
       }
     ],
     "coarse_zohar_ref_count": 0,
     "coarse_zohar_refs": [],
-    "excerpt_high_idf_miss_count": 318,
+    "excerpt_high_idf_miss_count": 371,
     "excerpt_high_idf_misses": [
       {
         "maamar_id": "chanukah-5671-06",
@@ -1112,6 +1123,14 @@
           "משה",
           "וחולק",
           "שהיה"
+        ]
+      },
+      {
+        "maamar_id": "chanukah-5672-03",
+        "citation_id": "cit-cue-chanukah-5672-03-s02-006",
+        "sefaria_ref": "Beit Yosef, Orach Chayim 670:1:1",
+        "missing_high_idf_words": [
+          "חנוכה"
         ]
       },
       {
@@ -1299,21 +1318,19 @@
         "missing_high_idf_words": [
           "המנורה"
         ]
-      },
-      {
-        "maamar_id": "chanukah-5674-02",
-        "citation_id": "cit-chanukah-5674-02-s02-09",
-        "sefaria_ref": "Bamidbar Rabbah 7:8",
-        "missing_high_idf_words": [
-          "מקום",
-          "שאין",
-          "נכנסים",
-          "לשם"
-        ]
       }
     ],
-    "girsa_variant_rare_rival_count": 2,
+    "girsa_variant_rare_rival_count": 3,
     "girsa_variant_rare_rivals": [
+      {
+        "maamar_id": "chanukah-5672-01",
+        "citation_id": "cit-cue-chanukah-5672-01-s02-004",
+        "current_ref": "Midrash Tanchuma Buber, Yitro 11:1",
+        "missing_rare_word": "יתארסו",
+        "rival_refs": [
+          "Menorat HaMaor, v; On Fixed Hours of Study, Giving of the Torah 19"
+        ]
+      },
       {
         "maamar_id": "chanukah-5672-02",
         "citation_id": "cit-chanukah-5672-02-s02-11",
@@ -1337,7 +1354,7 @@
     ]
   },
   "nikud": {
-    "minority_bigram_outlier_count": 55,
+    "minority_bigram_outlier_count": 54,
     "minority_bigram_outliers": [
       {
         "maamar_id": "chanukah-5683-01",
@@ -1509,6 +1526,19 @@
         "context_he": "ההורים בתולדות הוא רק במדות"
       },
       {
+        "maamar_id": "vayigash-5676-03",
+        "seg_index": 1,
+        "tok_idx": 30,
+        "direction": "next",
+        "neighbor_cons": "לא",
+        "raw_tok": "למה",
+        "minority_pointed": "לָמָה",
+        "dominant_pointed": "לָמָּה",
+        "dominant_share": 0.971,
+        "dominant_maamarim": 25,
+        "context_he": "לידע ממנו למה לא קרא"
+      },
+      {
         "maamar_id": "vayeshev-5672-01",
         "seg_index": 7,
         "tok_idx": 264,
@@ -1639,19 +1669,6 @@
         "context_he": "הש\"י כי לא עביד רחמנא"
       },
       {
-        "maamar_id": "chanukah-5677-03",
-        "seg_index": 2,
-        "tok_idx": 32,
-        "direction": "next",
-        "neighbor_cons": "זה",
-        "raw_tok": "ענין",
-        "minority_pointed": "עִנְיַן",
-        "dominant_pointed": "עִנְיָן",
-        "dominant_share": 0.905,
-        "dominant_maamarim": 18,
-        "context_he": "להבין מה ענין זה לזה,"
-      },
-      {
         "maamar_id": "miketz-5680-02",
         "seg_index": 1,
         "tok_idx": 16,
@@ -1663,19 +1680,6 @@
         "dominant_share": 0.926,
         "dominant_maamarim": 18,
         "context_he": "זו היתה פועל דמיוני על"
-      },
-      {
-        "maamar_id": "vayigash-5675-01",
-        "seg_index": 3,
-        "tok_idx": 71,
-        "direction": "next",
-        "neighbor_cons": "זה",
-        "raw_tok": "ענין",
-        "minority_pointed": "עִנְיַן",
-        "dominant_pointed": "עִנְיָן",
-        "dominant_share": 0.905,
-        "dominant_maamarim": 18,
-        "context_he": "מובן מה ענין זה לזה:"
       },
       {
         "maamar_id": "vayigash-5677-01",
@@ -1860,6 +1864,19 @@
         "context_he": "שנתערב בהם, והוא ענין להבה"
       },
       {
+        "maamar_id": "vayigash-5680-01",
+        "seg_index": 2,
+        "tok_idx": 265,
+        "direction": "next",
+        "neighbor_cons": "הי",
+        "raw_tok": "ואם",
+        "minority_pointed": "וָאֵם",
+        "dominant_pointed": "וְאִם",
+        "dominant_share": 0.923,
+        "dominant_maamarim": 10,
+        "context_he": "שום שינוי, ואם הי' כה,"
+      },
+      {
         "maamar_id": "chanukah-5674-04",
         "seg_index": 8,
         "tok_idx": 177,
@@ -1977,19 +1994,6 @@
         "context_he": "שמשך ממנו את כל נשמות"
       },
       {
-        "maamar_id": "miketz-5680-01",
-        "seg_index": 11,
-        "tok_idx": 36,
-        "direction": "next",
-        "neighbor_cons": "בו",
-        "raw_tok": "ואין",
-        "minority_pointed": "וָאָיִן",
-        "dominant_pointed": "וְאֵין",
-        "dominant_share": 0.9,
-        "dominant_maamarim": 7,
-        "context_he": "פסול מיקרי, ואין בו משום"
-      },
-      {
         "maamar_id": "vayigash-5678-01",
         "seg_index": 15,
         "tok_idx": 30,
@@ -2042,17 +2046,17 @@
         "context_he": "בו מקודם נמשך אחר ראות"
       },
       {
-        "maamar_id": "vayigash-5676-03",
-        "seg_index": 1,
-        "tok_idx": 153,
-        "direction": "prev",
-        "neighbor_cons": "של",
-        "raw_tok": "בטלה",
-        "minority_pointed": "בָּטְלָה",
-        "dominant_pointed": "בַּטָּלָה",
-        "dominant_share": 0.962,
-        "dominant_maamarim": 6,
-        "context_he": "דיבור של בטלה וברית המעור"
+        "maamar_id": "vayigash-5678-01",
+        "seg_index": 5,
+        "tok_idx": 51,
+        "direction": "next",
+        "neighbor_cons": "לו",
+        "raw_tok": "ניתוסף",
+        "minority_pointed": "נִיתְוַסֵּף",
+        "dominant_pointed": "נִיתּוֹסַף",
+        "dominant_share": 0.9,
+        "dominant_maamarim": 5,
+        "context_he": "בשלמא יוסף ניתוסף לו אות"
       }
     ],
     "routed_typo_queue_count": 0
