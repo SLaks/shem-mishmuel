@@ -779,6 +779,147 @@ class TestGeneralizedBackfillAndBoundaries(unittest.TestCase):
             self.assertEqual(m_opts[0]["pointed"], "עִם")
             self.assertEqual(m_opts[0]["morph"]["pos"], "PREP")
 
+    def test_paraphrase_bridge_stem_floor_pruning_and_unconfirmed_external_subsumption(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            db_path = tdir / "test.sqlite"
+            graph_path = tdir / "citation_graph.sqlite"
+            _seed_db(
+                db_path,
+                [
+                    ("Job 38:28", "איוב", "tanach", "הֲיֵשׁ לַמָּטָר אָב אוֹ מִי הוֹלִיד אֶגְלֵי טָל", 'איוב ל"ח:כ"ח'),
+                    ("Zohar, Miketz 11:19", "זוהר הקדוש", "zohar_kabbalah", "וְכַד סְלִיק עֲמּוּדָא דְּשַׁחְרָא", "זוהר מקץ"),
+                    (
+                        "Ramban on Leviticus 23:2:1",
+                        'רמב"ן על התורה',
+                        "rishonim",
+                        "וְזֶהוּ מִדְרַשׁ חֲכָמִים שֶׁאָמְרוּ מָה עִנְיַן שַׁבָּת אֵצֶל מוֹעֲדוֹת",
+                        'רמב"ן ויקרא כ"ג:ב\'',
+                    ),
+                ],
+            )
+            with cg.open_citation_graph(graph_path) as gconn:
+                # 1. Weak < 3 content-stem phrases are rejected by upsert_paraphrase_bridge
+                self.assertEqual(
+                    cg.upsert_paraphrase_bridge(gconn, phrase_text='כבזוה"ק', canonical_ref="Zohar, Miketz 11:19"), ""
+                )
+                self.assertEqual(
+                    cg.upsert_paraphrase_bridge(gconn, phrase_text="אגלי טל", canonical_ref="Job 38:28"), ""
+                )
+                self.assertEqual(
+                    cg.upsert_paraphrase_bridge(
+                        gconn, phrase_text='כמ"ש הרמב"ן', canonical_ref="Ramban on Leviticus 23:2:1"
+                    ),
+                    "",
+                )
+                # Seed legacy poisoned <3-stem rows directly and confirm prune_weak_paraphrase_bridges deletes them
+                gconn.execute(
+                    """
+                    INSERT INTO paraphrase_bridges
+                        (phrase_sig, sample_phrase_he, canonical_ref, alt_refs_json, evidence_count, confidence, source_origin, updated_at)
+                    VALUES ('אגלי', 'אגלי טל', 'Job 38:28', '[]', 10, 0.9, 'backfill', '2026-01-01T00:00:00+00:00'),
+                           ('מדרש חכמ שבת מועד', 'מדרש חכמים שבת מועדות', 'Ramban on Leviticus 23:2:1', '[]', 3, 0.9, 'backfill', '2026-01-01T00:00:00+00:00')
+                    """
+                )
+                gconn.commit()
+                self.assertEqual(cg.prune_weak_paraphrase_bridges(gconn), 1)
+                self.assertIsNotNone(
+                    gconn.execute("SELECT 1 FROM paraphrase_bridges WHERE phrase_sig = 'מדרש חכמ שבת מועד'").fetchone()
+                )
+
+                # 2. _try_upgrade_unavailable_via_bridge refuses Tier >= 4 overwrite and zero-overlap bridges
+                doc_bridge = _minimal_shard(
+                    "m-br",
+                    'כמ"ש באגלי טל וכבזוה"ק',
+                    [
+                        {
+                            "citation_id": "br-ext",
+                            "seg_index": 1,
+                            "sefaria_ref": "External:אגלי טל",
+                            "category": "acharonim",
+                            "source_text_available": False,
+                            "source_provider": "external",
+                            "source_anchor": {"char_start": 5, "char_end": 12, "exact_text": "אגלי טל"},
+                            "verification": {"status": "unconfirmed_marked_circle"},
+                        },
+                        {
+                            "citation_id": "br-bad",
+                            "seg_index": 1,
+                            "sefaria_ref": "External:זוהר הקדוש",
+                            "category": "zohar_kabbalah",
+                            "source_text_available": False,
+                            "source_provider": "external",
+                            "source_anchor": {"char_start": 14, "char_end": 21, "exact_text": 'כבזוה"ק'},
+                            "verification": {"status": "unconfirmed_marked_circle"},
+                        },
+                    ],
+                )
+                lic = slr.SourceLicenseResolver()
+                ctx = CitationCorpusContext.from_sqlite(db_path)
+                with open_sqlite(db_path, readonly=True) as sconn:
+                    self.assertFalse(bdc._try_upgrade_unavailable_via_bridge(doc_bridge, sconn.cursor(), gconn, lic))
+                    self.assertEqual(doc_bridge["citations"][0]["sefaria_ref"], "External:אגלי טל")
+
+                    # 3. Unconfirmed External stub upgraded to verified ref & merged into overlapping verified survivor does NOT trip GateError
+                    doc_unconf = _minimal_shard(
+                        "m-unconf",
+                        " ".join(["בדיקה"] * 10),
+                        [
+                            {
+                                "citation_id": "unc-1",
+                                "seg_index": 1,
+                                "sefaria_ref": "External:ספרא",
+                                "category": "midrash_halacha",
+                                "source_text_available": False,
+                                "source_anchor": {"char_start": 0, "char_end": 5, "exact_text": "בדיקה"},
+                                "verification": {"status": "unconfirmed_marked_circle"},
+                            },
+                            {
+                                "citation_id": "unc-2",
+                                "seg_index": 1,
+                                "sefaria_ref": "External:זוהר הקדוש",
+                                "category": "zohar_kabbalah",
+                                "source_text_available": False,
+                                "source_anchor": {"char_start": 6, "char_end": 11, "exact_text": "בדיקה"},
+                                "verification": {"status": "unconfirmed_marked_circle"},
+                            },
+                            *[
+                                {
+                                    "citation_id": f"ok-{i}",
+                                    "seg_index": 1,
+                                    "sefaria_ref": "Ramban on Leviticus 23:2:1",
+                                    "category": "rishonim",
+                                    "source_text_available": True,
+                                    "source_anchor": {
+                                        "char_start": i * 6,
+                                        "char_end": i * 6 + 5,
+                                        "exact_text": "בדיקה",
+                                    },
+                                    "verification": {"status": "verified_exact"},
+                                }
+                                for i in range(8)
+                            ],
+                        ],
+                    )
+                    with mock.patch.object(
+                        sf,
+                        "finalize_shard",
+                        side_effect=lambda d, **_kw: (
+                            d.__setitem__("citations", d["citations"][2:]) or {"changed": True}
+                        ),
+                    ):
+                        res_unconf = bdc.backfill_shard_citations(
+                            doc_unconf,
+                            sqlite_cur=sconn.cursor(),
+                            sqlite_conn=sconn,
+                            graph_conn=gconn,
+                            audits_by_id={},
+                            lic_resolver=lic,
+                            ctx=ctx,
+                            memory_doc=None,
+                        )
+                        self.assertTrue(res_unconf["changed"])
+
 
 if __name__ == "__main__":
     unittest.main()

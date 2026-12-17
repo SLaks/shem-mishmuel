@@ -74,13 +74,22 @@ def _try_upgrade_unavailable_via_bridge(
             continue
 
         cand_ref = ""
-        # 1. Check paraphrase bridge learned from other shards
-        br = cg.lookup_paraphrase_bridge(graph_conn, exact)
-        if br is not None:
-            cand_ref = str(br.get("canonical_ref") or "").strip()
+        stem_cnt = len(set(cg.content_stems(exact)))
+        # 1. Check paraphrase bridge learned from other shards (>=3 unique content stems required)
+        if stem_cnt >= cg.MIN_BRIDGE_CONTENT_STEMS:
+            br = cg.lookup_paraphrase_bridge(graph_conn, exact)
+            if br is not None:
+                cand_ref = str(br.get("canonical_ref") or "").strip()
 
-        # 2. Check Tier 1-3 ancestor in newly indexed SQLite corpus (skip intentionally unavailable Arizal)
-        if not cand_ref and 'האר"י' not in sref and 'אריז"ל' not in sref:
+        # 2. Check Tier 1-3 ancestor in newly indexed SQLite corpus (skip Arizal & Tier >= 4 print works)
+        old_tier, _ = classify_witness_chronology(sref, str(cit.get("category") or ""))
+        has_arizal = any(marker in sref for marker in ('האר"י', "האר״י", 'אריז"ל', "אריז״ל"))
+        if (
+            not cand_ref
+            and stem_cnt >= cg.MIN_BRIDGE_CONTENT_STEMS
+            and old_tier < TIER_EARLY_ACHARONIM
+            and not has_arizal
+        ):
             anc = czm.trace_primary_ancestor_from_late_hits(sqlite_cur, exact, "")
             if anc is not None and anc[4] >= 0.78:
                 cand_ref = anc[0]
@@ -124,6 +133,12 @@ def _try_upgrade_unavailable_via_bridge(
         if not row or not row[3]:
             continue
         new_ref, new_url, new_cat_raw, new_he, new_href = row
+        ov_new = max(
+            czm.asymmetric_word_overlap(exact, str(new_he)),
+            czm._proclitic_stem_overlap(exact, str(new_he)),
+        )
+        if ov_new < 0.45:
+            continue
         canon_cat = hrr.citation_category_for_ref(new_ref, str(new_cat_raw or ""))
         try:
             disp_he = hrr.resolve_hebrew_ref(new_ref, str(new_href or cit.get("display_ref_he") or new_ref))
@@ -336,7 +351,7 @@ def backfill_shard_citations(
     re_score: bool = False,
 ) -> dict[str, Any]:
     """Run deterministic upgrades + primary-source discovery on one shard and update graph bridges."""
-    before_map: dict[str, tuple[str, int, int, int, int, str, str]] = {}
+    before_map: dict[str, tuple[str, int, int, int, int, str, str, bool]] = {}
     for c in doc.get("citations") or []:
         cid = str(c.get("citation_id") or "")
         sref = str(c.get("sefaria_ref") or "").strip()
@@ -350,6 +365,7 @@ def backfill_shard_citations(
             int(sa.get("char_end") or 0),
             str(sa.get("exact_text") or ""),
             str(c.get("display_ref_he") or ""),
+            bool(c.get("source_text_available", True)),
         )
 
     ch_bridge = _try_upgrade_unavailable_via_bridge(doc, sqlite_cur, graph_conn, lic_resolver)
@@ -367,6 +383,9 @@ def backfill_shard_citations(
     )
     mem_cids = set(mem_res.get("canonicalized_cids") or [])
     ch_mem = int(mem_res["canonicalized"]) > 0
+    post_upgrade_refs = {
+        str(c.get("citation_id") or ""): str(c.get("sefaria_ref") or "").strip() for c in doc.get("citations") or []
+    }
     fin_res = sf.finalize_shard(
         doc,
         sqlite_cur=sqlite_cur,
@@ -383,27 +402,32 @@ def backfill_shard_citations(
     after_cits = doc.get("citations") or []
     before_cnt = len(before_map)
     after_by_id = {str(c.get("citation_id") or ""): c for c in after_cits}
-    after_by_seg: dict[int, list[tuple[int, int, str, int]]] = {}
+    after_by_seg: dict[int, list[tuple[int, int, str, int, bool]]] = {}
     for c in after_cits:
         a_ref = str(c.get("sefaria_ref") or "").strip()
         a_tier, _ = classify_witness_chronology(a_ref, str(c.get("category") or ""))
+        a_avail = bool(c.get("source_text_available", True))
         seg_idx = int(c.get("seg_index") or 0)
         for anc in [c.get("source_anchor"), *(c.get("extra_anchors") or [])]:
             if isinstance(anc, dict):
                 after_by_seg.setdefault(seg_idx, []).append(
-                    (int(anc.get("char_start") or 0), int(anc.get("char_end") or 0), a_ref, a_tier)
+                    (int(anc.get("char_start") or 0), int(anc.get("char_end") or 0), a_ref, a_tier, a_avail)
                 )
 
     unexplained_drops = 0
-    for cid, (old_ref, old_tier, si, ocs, oce, _exact_txt, _old_disp) in before_map.items():
+    for cid, (old_ref, old_tier, si, ocs, oce, _exact_txt, _old_disp, old_avail) in before_map.items():
         if cid in after_by_id:
             continue
+        post_ref = post_upgrade_refs.get(cid, "")
         explained = any(
             max(ocs, acs) < min(oce, ace)
             and (
-                (bool(old_ref) and a_ref == old_ref) or (bool(a_ref) and a_tier <= TIER_RISHONIM and a_tier <= old_tier)
+                (bool(old_ref) and a_ref == old_ref)
+                or (bool(post_ref) and a_ref == post_ref)
+                or (bool(a_ref) and a_tier <= TIER_RISHONIM and a_tier <= old_tier)
+                or ((not old_avail) and a_avail)
             )
-            for acs, ace, a_ref, a_tier in after_by_seg.get(si, [])
+            for acs, ace, a_ref, a_tier, a_avail in after_by_seg.get(si, [])
         )
         if not explained:
             unexplained_drops += 1
@@ -435,7 +459,7 @@ def backfill_shard_citations(
     bridges_recorded = 0
     graph_mutated = False
 
-    for cid, (old_ref, old_tier, si, ocs, oce, exact_txt, old_disp) in before_map.items():
+    for cid, (old_ref, old_tier, si, ocs, oce, exact_txt, old_disp, _old_avail) in before_map.items():
         if not old_ref or cid in mem_cids:
             continue
         after = after_by_id.get(cid)

@@ -57,6 +57,8 @@ __all__ = [
     "record_edge_feedback",
     "cluster_angles_for_base_ref",
     "get_angle_groups_for_base_ref",
+    "MIN_BRIDGE_CONTENT_STEMS",
+    "prune_weak_paraphrase_bridges",
     "upsert_paraphrase_bridge",
     "lookup_paraphrase_bridge",
 ]
@@ -64,6 +66,7 @@ __all__ = [
 log = get_logger("smlib.citation_graph")
 
 DEFAULT_GRAPH_DB_PATH = ROOT / "local_db" / "citation_graph.sqlite"
+MIN_BRIDGE_CONTENT_STEMS = 3
 
 VALID_NODE_KINDS: frozenset[str] = frozenset({"canonical_source", "expounder", "shem_mishmuel"})
 VALID_EDGE_KINDS: frozenset[str] = frozenset(
@@ -182,6 +185,7 @@ def open_citation_graph(
     with open_sqlite(eff_path, readonly=readonly) as conn:
         if not readonly:
             ensure_citation_graph_schema(conn)
+            prune_weak_paraphrase_bridges(conn)
         yield conn
 
 
@@ -818,9 +822,25 @@ def get_angle_groups_for_base_ref(conn: sqlite3.Connection, base_ref: str) -> li
 
 def _phrase_sig(phrase_text: str) -> str:
     stems = content_stems(phrase_text)
-    if stems:
-        return " ".join(stems[:12])
-    return norm_search_text(phrase_text or "").strip()
+    if len(set(stems)) < MIN_BRIDGE_CONTENT_STEMS:
+        return ""
+    return " ".join(stems[:12])
+
+
+def prune_weak_paraphrase_bridges(conn: sqlite3.Connection) -> int:
+    """Remove persisted paraphrase bridges with fewer than `MIN_BRIDGE_CONTENT_STEMS` unique stems."""
+    rows = conn.execute("SELECT phrase_sig, sample_phrase_he FROM paraphrase_bridges").fetchall()
+    bad_sigs = [
+        str(sig)
+        for sig, sample in rows
+        if len(set(str(sig or "").split())) < MIN_BRIDGE_CONTENT_STEMS or not _phrase_sig(str(sample or ""))
+    ]
+    if not bad_sigs:
+        return 0
+    conn.executemany("DELETE FROM paraphrase_bridges WHERE phrase_sig = ?", [(s,) for s in bad_sigs])
+    bump_sqlite_corpus_epoch(conn)
+    conn.commit()
+    return len(bad_sigs)
 
 
 def upsert_paraphrase_bridge(
