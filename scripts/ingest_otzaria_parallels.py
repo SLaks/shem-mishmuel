@@ -36,7 +36,13 @@ import external_source_resolver as esr
 import fetch_tanach_and_refs as ftr
 import hebrew_ref_resolver as hrr
 from smlib import net as smnet
-from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, ensure_sefaria_indexes, open_sqlite
+from smlib.io import (
+    atomic_write_json,
+    bump_sqlite_corpus_epoch,
+    ensure_sefaria_indexes,
+    is_external_content_fts,
+    open_sqlite,
+)
 from smlib.logging_utils import get_logger
 from smlib.works_registry import WorkEntry, get_works_registry
 
@@ -181,8 +187,13 @@ def index_gap_works() -> dict[str, int]:
         con.execute("PRAGMA synchronous=NORMAL")
         esr.ensure_external_tables(con)
 
+        ext_fts_managed = is_external_content_fts(con, "external_segments_fts")
         existing_refs = {r[0] for r in con.execute("SELECT ext_ref FROM external_segments").fetchall()}
-        existing_fts = {r[0] for r in con.execute("SELECT ext_ref FROM external_segments_fts").fetchall()}
+        existing_fts = (
+            set(existing_refs)
+            if ext_fts_managed
+            else {r[0] for r in con.execute("SELECT ext_ref FROM external_segments_fts").fetchall()}
+        )
         existing_hashes: set[str] = {
             hashlib.md5((r[0] or "")[:180].encode("utf-8")).hexdigest()[:12]
             for r in con.execute("SELECT he_consonants FROM external_segments").fetchall()
@@ -247,7 +258,7 @@ def index_gap_works() -> dict[str, int]:
                     seg_rows.append(
                         (ext_ref, "otzaria", url, work_he, author_he, cat, ch, cons, len(cons.split()), he_ref)
                     )
-                    if ext_ref not in existing_fts:
+                    if not ext_fts_managed and ext_ref not in existing_fts:
                         existing_fts.add(ext_ref)
                         fts_rows.append((ext_ref, work_he, cons, ftr.make_4grams(cons)))
 
@@ -290,7 +301,7 @@ def index_gap_works() -> dict[str, int]:
                         f"{clean_title} (קטע {hrr.int_to_hebrew_gematria(idx)})" if len(chunks) > 1 else clean_title
                     )
                     seg_rows.append((ext_ref, prov, url, work_he, author_he, cat, ch, cons, len(cons.split()), he_ref))
-                    if ext_ref not in existing_fts:
+                    if not ext_fts_managed and ext_ref not in existing_fts:
                         existing_fts.add(ext_ref)
                         fts_rows.append((ext_ref, work_he, cons, ftr.make_4grams(cons)))
 
@@ -299,7 +310,7 @@ def index_gap_works() -> dict[str, int]:
                 "INSERT OR IGNORE INTO external_segments (ext_ref, provider, source_url, work_he, author_he, category, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?)",
                 seg_rows,
             )
-        if fts_rows:
+        if fts_rows and not ext_fts_managed:
             con.executemany(
                 "INSERT INTO external_segments_fts (ext_ref, work_he, he_consonants, shingles_4gram) VALUES (?,?,?,?)",
                 fts_rows,

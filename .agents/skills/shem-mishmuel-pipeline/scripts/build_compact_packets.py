@@ -44,8 +44,10 @@ from smlib.hebrew_text import clean_html, norm_search_consonants, trim_word_boun
 from smlib.io import (
     atomic_write_json,
     bump_sqlite_corpus_epoch,
+    ensure_external_content_fts_schema,
     ensure_sefaria_indexes,
     fetch_existing_refs,
+    is_external_content_fts,
     open_sqlite,
     safe_slug,
 )
@@ -160,11 +162,6 @@ def ensure_sqlite_updated() -> None:
                 sefaria_ref TEXT PRIMARY KEY,
                 he_ref TEXT NOT NULL
             );
-            CREATE VIRTUAL TABLE IF NOT EXISTS segments_fts USING fts5(
-                sefaria_ref UNINDEXED,
-                he_consonants,
-                shingles_4gram
-            );
             CREATE TABLE IF NOT EXISTS cocitations (
                 anchor_ref TEXT NOT NULL,
                 target_ref TEXT NOT NULL,
@@ -177,6 +174,7 @@ def ensure_sqlite_updated() -> None:
         seg_cols = {r[1] for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
         if "he_ref" not in seg_cols:
             conn.execute("ALTER TABLE segments ADD COLUMN he_ref TEXT NOT NULL DEFAULT ''")
+        ensure_external_content_fts_schema(conn, rebuild_if_migrated=True)
 
         staged_segs: dict[str, tuple[str, str, str, str, str]] = {}
         new_edges: list[tuple[str, str, str]] = []
@@ -266,8 +264,13 @@ def ensure_sqlite_updated() -> None:
                 cat = cats[0] if cats else (tdoc.get("type") or "")
                 _flatten_vague_doc(tdoc.get("he"), base_ref, base_he, cat, tdoc.get("indexTitle") or "")
 
+        fts_managed = is_external_content_fts(conn, "segments_fts")
         existing_refs = fetch_existing_refs(conn, "segments", "sefaria_ref", set(staged_segs.keys()))
-        existing_fts_refs = fetch_existing_refs(conn, "segments_fts", "sefaria_ref", set(staged_segs.keys()))
+        existing_fts_refs = (
+            set(existing_refs)
+            if fts_managed
+            else fetch_existing_refs(conn, "segments_fts", "sefaria_ref", set(staged_segs.keys()))
+        )
         new_segs: list[tuple[Any, ...]] = []
         new_he_refs: list[tuple[str, str]] = []
         for tref, he_txt, cat, idx_title, he_ref_hint in staged_segs.values():
@@ -312,12 +315,13 @@ def ensure_sqlite_updated() -> None:
                 new_segs,
             )
             conn.executemany("INSERT OR IGNORE INTO seg_he_refs VALUES (?,?)", new_he_refs)
-            new_fts_rows = [(r[0], r[8], ftr.make_4grams(r[8])) for r in new_segs if r[0] not in existing_fts_refs]
-            if new_fts_rows:
-                conn.executemany(
-                    "INSERT INTO segments_fts(sefaria_ref, he_consonants, shingles_4gram) VALUES (?,?,?)",
-                    new_fts_rows,
-                )
+            if not fts_managed:
+                new_fts_rows = [(r[0], r[8], ftr.make_4grams(r[8])) for r in new_segs if r[0] not in existing_fts_refs]
+                if new_fts_rows:
+                    conn.executemany(
+                        "INSERT INTO segments_fts(sefaria_ref, he_consonants, shingles_4gram) VALUES (?,?,?)",
+                        new_fts_rows,
+                    )
         if new_edges:
             conn.executemany("INSERT OR IGNORE INTO cocitations VALUES (?,?,?)", new_edges)
         if new_segs or new_edges:

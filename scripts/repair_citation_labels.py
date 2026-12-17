@@ -39,7 +39,7 @@ from smlib.blind import gate
 from smlib.catalog import SECTION_META_BY_ID
 from smlib.corpus_commit import commit_corpus_files, rebuild_sources_index
 from smlib.hebrew_text import norm_search_consonants
-from smlib.io import bump_sqlite_corpus_epoch, open_sqlite
+from smlib.io import bump_sqlite_corpus_epoch, is_external_content_fts, open_sqlite
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -85,12 +85,14 @@ def migrate_and_clean_sqlite() -> int:
             cur.execute("ALTER TABLE segments ADD COLUMN he_ref TEXT NOT NULL DEFAULT ''")
 
         # 1. Delete non-classical works from segments, FTS, seg_he_refs, and cocitations
+        fts_managed = is_external_content_fts(conn, "segments_fts")
         all_seg_refs = [r[0] for r in cur.execute("SELECT sefaria_ref FROM segments").fetchall()]
         blacklisted_refs = [r for r in all_seg_refs if hrr.is_non_classical_ref(r)]
         if blacklisted_refs:
             for sr in blacklisted_refs:
                 cur.execute("DELETE FROM segments WHERE sefaria_ref=?", (sr,))
-                cur.execute("DELETE FROM segments_fts WHERE sefaria_ref=?", (sr,))
+                if not fts_managed:
+                    cur.execute("DELETE FROM segments_fts WHERE sefaria_ref=?", (sr,))
                 cur.execute("DELETE FROM seg_he_refs WHERE sefaria_ref=?", (sr,))
                 cur.execute("DELETE FROM cocitations WHERE anchor_ref=? OR target_ref=?", (sr, sr))
 
@@ -127,11 +129,12 @@ def migrate_and_clean_sqlite() -> int:
                 sam_he_ref,
             ),
         )
-        cur.execute("DELETE FROM segments_fts WHERE sefaria_ref=?", (sam_ref,))
-        cur.execute(
-            "INSERT INTO segments_fts (sefaria_ref, he_consonants, shingles_4gram) VALUES (?,?,?)",
-            (sam_ref, sam_cons, sam_shingles),
-        )
+        if not fts_managed:
+            cur.execute("DELETE FROM segments_fts WHERE sefaria_ref=?", (sam_ref,))
+            cur.execute(
+                "INSERT INTO segments_fts (sefaria_ref, he_consonants, shingles_4gram) VALUES (?,?,?)",
+                (sam_ref, sam_cons, sam_shingles),
+            )
         cur.execute("INSERT OR REPLACE INTO seg_he_refs (sefaria_ref, he_ref) VALUES (?,?)", (sam_ref, sam_he_ref))
 
         # 3. Populate clean Hebrew book_he, category, and he_ref across all classical rows

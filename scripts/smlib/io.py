@@ -49,6 +49,8 @@ __all__ = [
     "sql_prefix_range",
     "ensure_sefaria_indexes",
     "drop_redundant_sefaria_indexes",
+    "is_external_content_fts",
+    "ensure_external_content_fts_schema",
     "optimize_sqlite",
     "sqlite_health_report",
     "get_sqlite_corpus_epoch",
@@ -270,6 +272,11 @@ def open_sqlite(
     else:
         con = sqlite3.connect(str(path), timeout=timeout)
     try:
+        if not readonly:
+            try:
+                con.execute("PRAGMA recursive_triggers = ON")
+            except sqlite3.OperationalError:
+                pass
         if busy_timeout_ms > 0:
             con.execute(f"PRAGMA busy_timeout = {int(busy_timeout_ms)}")
         if not is_memory:
@@ -327,7 +334,8 @@ CREATE TABLE IF NOT EXISTS seg_he_refs (
 CREATE VIRTUAL TABLE IF NOT EXISTS segments_fts USING fts5(
     sefaria_ref UNINDEXED,
     he_consonants,
-    shingles_4gram
+    content='segments',
+    content_rowid='rowid'
 );
 CREATE TABLE IF NOT EXISTS cocitations (
     anchor_ref TEXT NOT NULL,
@@ -679,6 +687,126 @@ _FTS5_TABLES: tuple[str, ...] = (
     "shem_mishmuel_corpus_fts",
 )
 
+_EXTERNAL_FTS5_SPECS: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
+    (
+        "segments_fts",
+        "segments",
+        ("sefaria_ref", "he_consonants"),
+        "sefaria_ref UNINDEXED, he_consonants",
+    ),
+    (
+        "external_segments_fts",
+        "external_segments",
+        ("ext_ref", "work_he", "he_consonants"),
+        "ext_ref UNINDEXED, work_he, he_consonants",
+    ),
+    (
+        "shem_mishmuel_corpus_fts",
+        "shem_mishmuel_corpus",
+        ("unit_ref", "he_consonants"),
+        "unit_ref UNINDEXED, he_consonants",
+    ),
+)
+
+
+def is_external_content_fts(conn: sqlite3.Connection, fts_table: str) -> bool:
+    """Return True when `fts_table` is an FTS5 virtual table backed by external `content=` storage."""
+    row = conn.execute(
+        "SELECT sql FROM sqlite_master WHERE type='table' AND name=?",
+        (fts_table,),
+    ).fetchone()
+    if not row or not row[0]:
+        return False
+    sql_low = re.sub(r"\s+", "", str(row[0]).lower())
+    return "usingfts5(" in sql_low and "content='" in sql_low and "content=''" not in sql_low
+
+
+def _fts_trigger_ddl(fts_tbl: str, base_tbl: str, cols: tuple[str, ...]) -> list[str]:
+    cols_csv = ", ".join(cols)
+    new_vals = ", ".join(f"COALESCE(new.{c}, '')" for c in cols)
+    old_vals = ", ".join(f"COALESCE(old.{c}, '')" for c in cols)
+    return [
+        (
+            f'CREATE TRIGGER IF NOT EXISTS "trg_{fts_tbl}_ai" AFTER INSERT ON "{base_tbl}" BEGIN '
+            f'INSERT INTO "{fts_tbl}"(rowid, {cols_csv}) VALUES (new.rowid, {new_vals}); '
+            f"END"
+        ),
+        (
+            f'CREATE TRIGGER IF NOT EXISTS "trg_{fts_tbl}_ad" AFTER DELETE ON "{base_tbl}" BEGIN '
+            f'INSERT INTO "{fts_tbl}"("{fts_tbl}", rowid, {cols_csv}) VALUES (\'delete\', old.rowid, {old_vals}); '
+            f"END"
+        ),
+        (
+            f'CREATE TRIGGER IF NOT EXISTS "trg_{fts_tbl}_au" AFTER UPDATE OF {cols_csv} ON "{base_tbl}" BEGIN '
+            f'INSERT INTO "{fts_tbl}"("{fts_tbl}", rowid, {cols_csv}) VALUES (\'delete\', old.rowid, {old_vals}); '
+            f'INSERT INTO "{fts_tbl}"(rowid, {cols_csv}) VALUES (new.rowid, {new_vals}); '
+            f"END"
+        ),
+    ]
+
+
+def ensure_external_content_fts_schema(
+    conn: sqlite3.Connection,
+    *,
+    rebuild_if_migrated: bool = True,
+) -> dict[str, list[str]]:
+    """Create or migrate FTS5 tables to external-content storage + triggers (zero `*_fts_content` bloat)."""
+    try:
+        conn.execute("PRAGMA recursive_triggers = ON")
+    except sqlite3.OperationalError:
+        pass
+    tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+    existing_trigs = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='trigger'").fetchall()}
+    migrated: list[str] = []
+    triggers_created: list[str] = []
+    rebuilt: list[str] = []
+
+    for fts_tbl, base_tbl, cols, col_ddl in _EXTERNAL_FTS5_SPECS:
+        if base_tbl not in tables:
+            continue
+        base_cols = {r[1] for r in conn.execute(f'PRAGMA table_info("{base_tbl}")').fetchall()}
+        if not set(cols).issubset(base_cols):
+            continue
+
+        needs_recreate = False
+        if fts_tbl not in tables:
+            needs_recreate = True
+        else:
+            fts_cols = {r[1] for r in conn.execute(f'PRAGMA table_info("{fts_tbl}")').fetchall()}
+            if not is_external_content_fts(conn, fts_tbl) or "shingles_4gram" in fts_cols:
+                needs_recreate = True
+
+        if needs_recreate:
+            conn.execute(f'DROP TABLE IF EXISTS "{fts_tbl}"')
+            conn.execute(
+                f"CREATE VIRTUAL TABLE \"{fts_tbl}\" USING fts5({col_ddl}, content='{base_tbl}', content_rowid='rowid')"
+            )
+            migrated.append(fts_tbl)
+            tables.add(fts_tbl)
+
+        for trig_suffix in ("ai", "ad", "au"):
+            tname = f"trg_{fts_tbl}_{trig_suffix}"
+            if needs_recreate and tname in existing_trigs:
+                conn.execute(f'DROP TRIGGER IF EXISTS "{tname}"')
+                existing_trigs.discard(tname)
+        for ddl in _fts_trigger_ddl(fts_tbl, base_tbl, cols):
+            m_t = re.search(r'"(trg_[^"]+)"', ddl)
+            tname = m_t.group(1) if m_t else ""
+            if tname and tname not in existing_trigs:
+                conn.execute(ddl)
+                existing_trigs.add(tname)
+                triggers_created.append(tname)
+
+        if needs_recreate and rebuild_if_migrated:
+            has_rows = conn.execute(f'SELECT 1 FROM "{base_tbl}" LIMIT 1').fetchone() is not None
+            if has_rows:
+                conn.execute(f'INSERT INTO "{fts_tbl}"("{fts_tbl}") VALUES(\'rebuild\')')
+                rebuilt.append(fts_tbl)
+
+    if migrated or triggers_created or rebuilt:
+        conn.commit()
+    return {"migrated": migrated, "triggers_created": triggers_created, "rebuilt": rebuilt}
+
 
 def ensure_sefaria_indexes(conn: sqlite3.Connection) -> list[str]:
     """Idempotently create missing query indexes on `sefaria.sqlite`, skipping absent tables/columns.
@@ -726,6 +854,7 @@ def optimize_sqlite(
     conn_or_path: sqlite3.Connection | str | os.PathLike[str],
     *,
     analysis_limit: int = 0,
+    compact_fts: bool = False,
     optimize_fts: bool = False,
     fts_merge_pages: int | None = None,
     vacuum: bool = False,
@@ -739,19 +868,26 @@ def optimize_sqlite(
     def _run(conn: sqlite3.Connection) -> dict[str, Any]:
         indexes_created = ensure_sefaria_indexes(conn)
         indexes_dropped = drop_redundant_sefaria_indexes(conn)
-
-        lim = max(0, int(analysis_limit))
-        try:
-            conn.execute(f"PRAGMA analysis_limit = {lim}")
-        except sqlite3.OperationalError:
-            pass
-        conn.execute("ANALYZE")
-        conn.execute("PRAGMA optimize")
-        conn.commit()
-        analyzed = True
+        fts_compacted: dict[str, list[str]] = {"migrated": [], "triggers_created": [], "rebuilt": []}
+        if compact_fts:
+            fts_compacted = ensure_external_content_fts_schema(conn, rebuild_if_migrated=not vacuum)
 
         tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+        vacuumed = False
         fts_optimized: list[str] = []
+        if vacuum:
+            conn.commit()
+            conn.execute("VACUUM")
+            vacuumed = True
+            # VACUUM can renumber implicit rowids on TEXT PRIMARY KEY tables, so rebuild any external-content FTS5.
+            for tbl, base_tbl, _cols, _ddl in _EXTERNAL_FTS5_SPECS:
+                if tbl in tables and base_tbl in tables and is_external_content_fts(conn, tbl):
+                    if conn.execute(f'SELECT 1 FROM "{base_tbl}" LIMIT 1').fetchone() is not None:
+                        conn.execute(f'INSERT INTO "{tbl}"("{tbl}") VALUES(\'rebuild\')')
+                        conn.commit()
+                        fts_compacted["rebuilt"].append(tbl)
+                        fts_optimized.append(f"{tbl}:rebuild")
+
         for tbl in _FTS5_TABLES:
             if tbl not in tables:
                 continue
@@ -764,6 +900,16 @@ def optimize_sqlite(
                 conn.commit()
                 fts_optimized.append(f"{tbl}:merge({int(fts_merge_pages)})")
 
+        lim = max(0, int(analysis_limit))
+        try:
+            conn.execute(f"PRAGMA analysis_limit = {lim}")
+        except sqlite3.OperationalError:
+            pass
+        conn.execute("ANALYZE")
+        conn.execute("PRAGMA optimize")
+        conn.commit()
+        analyzed = True
+
         wal_checkpoint: list[int] | None = None
         try:
             row = conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
@@ -772,22 +918,11 @@ def optimize_sqlite(
         except sqlite3.Error:
             wal_checkpoint = None
 
-        vacuumed = False
-        if vacuum:
-            conn.commit()
-            conn.execute("VACUUM")
-            vacuumed = True
-            try:
-                row = conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
-                if row is not None:
-                    wal_checkpoint = [int(row[0]), int(row[1]), int(row[2])]
-            except sqlite3.Error:
-                pass
-
         return {
             "indexes_created": indexes_created,
             "indexes_dropped": indexes_dropped,
             "analyzed": analyzed,
+            "fts_compacted": fts_compacted,
             "fts_optimized": fts_optimized,
             "wal_checkpoint": wal_checkpoint,
             "vacuumed": vacuumed,
@@ -852,7 +987,8 @@ def sqlite_health_report(conn_or_path: sqlite3.Connection | str | os.PathLike[st
 
         indexes_redundant = [idx_name for idx_name in _REDUNDANT_SEFARIA_INDEXES if idx_name in explicit_idx]
 
-        fts_fragmentation: dict[str, dict[str, int]] = {}
+        fts_fragmentation: dict[str, dict[str, Any]] = {}
+        legacy_content_fts: list[str] = []
         for tbl in _FTS5_TABLES:
             idx_tbl = f"{tbl}_idx"
             docsize_tbl = f"{tbl}_docsize"
@@ -860,10 +996,14 @@ def sqlite_health_report(conn_or_path: sqlite3.Connection | str | os.PathLike[st
                 continue
             segs, idx_rows = conn.execute(f'SELECT COUNT(DISTINCT segid), COUNT(*) FROM "{idx_tbl}"').fetchone()
             docs = conn.execute(f'SELECT COUNT(*) FROM "{docsize_tbl}"').fetchone()[0] if docsize_tbl in tables else 0
+            ext_content = is_external_content_fts(conn, tbl)
+            if not ext_content or f"{tbl}_content" in tables:
+                legacy_content_fts.append(tbl)
             fts_fragmentation[tbl] = {
                 "segments": int(segs or 0),
                 "idx_rows": int(idx_rows or 0),
                 "docs": int(docs or 0),
+                "external_content": ext_content,
             }
 
         recommendations: list[str] = []
@@ -871,6 +1011,10 @@ def sqlite_health_report(conn_or_path: sqlite3.Connection | str | os.PathLike[st
             recommendations.append(f"Create {len(indexes_missing)} missing index(es): {', '.join(indexes_missing)}")
         if indexes_redundant:
             recommendations.append(f"Drop {len(indexes_redundant)} redundant index(es): {', '.join(indexes_redundant)}")
+        if legacy_content_fts:
+            recommendations.append(
+                f"Convert FTS5 table(s) to external-content + VACUUM (--compact-fts --vacuum): {', '.join(legacy_content_fts)}"
+            )
         if not has_stat1 or stat1_entries == 0:
             recommendations.append("Run bounded ANALYZE (sqlite_stat1 is missing or empty)")
         if freelist_pct >= 5.0:
@@ -897,6 +1041,7 @@ def sqlite_health_report(conn_or_path: sqlite3.Connection | str | os.PathLike[st
             "indexes_present_count": len(existing_idx),
             "indexes_missing": indexes_missing,
             "indexes_redundant": indexes_redundant,
+            "fts_external_content": {k: v["external_content"] for k, v in fts_fragmentation.items()},
             "fts_fragmentation": fts_fragmentation,
             "recommendations": recommendations,
         }

@@ -54,7 +54,13 @@ from smlib.hebrew_text import (
     norm_search_consonants,
     strip_diacritics,
 )
-from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, open_sqlite, sql_prefix_range
+from smlib.io import (
+    atomic_write_json,
+    bump_sqlite_corpus_epoch,
+    is_external_content_fts,
+    open_sqlite,
+    sql_prefix_range,
+)
 from smlib.logging_utils import get_logger
 from smlib.sefaria_client import verify_title_match
 from smlib.watchdog import ProgressWatchdog
@@ -1170,7 +1176,10 @@ def main() -> int:
         if "he_ref" not in seg_cols:
             cur.execute("ALTER TABLE segments ADD COLUMN he_ref TEXT NOT NULL DEFAULT ''")
         existing_refs = {r[0] for r in cur.execute("SELECT sefaria_ref FROM segments")}
-        existing_fts_refs = {r[0] for r in cur.execute("SELECT sefaria_ref FROM segments_fts")}
+        fts_managed = is_external_content_fts(conn, "segments_fts")
+        existing_fts_refs = (
+            set(existing_refs) if fts_managed else {r[0] for r in cur.execute("SELECT sefaria_ref FROM segments_fts")}
+        )
         existing_he_refs = {r[0]: r[1] for r in cur.execute("SELECT sefaria_ref, he_ref FROM seg_he_refs")}
 
         new_segments: list[tuple[Any, ...]] = []
@@ -1520,7 +1529,7 @@ def main() -> int:
                                 resolved_href,
                             )
                         )
-                    if sref not in existing_fts_refs:
+                    if not fts_managed and sref not in existing_fts_refs:
                         existing_fts_refs.add(sref)
                         ws = cons.split()
                         shingles = " ".join("_".join(ws[i : i + 4]) for i in range(max(0, len(ws) - 3)))
@@ -1570,7 +1579,7 @@ def main() -> int:
                         combined_href,
                     ),
                 )
-            if k89 not in existing_fts_refs:
+            if not fts_managed and k89 not in existing_fts_refs:
                 existing_fts_refs.add(k89)
                 k89_inserted = True
                 cur.execute("INSERT INTO segments_fts VALUES (?,?,?)", (k89, combined_cons, sh89))
@@ -1580,7 +1589,7 @@ def main() -> int:
                 "INSERT OR IGNORE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                 new_segments,
             )
-        if new_fts:
+        if new_fts and not fts_managed:
             cur.executemany("INSERT INTO segments_fts VALUES (?,?,?)", new_fts)
         if new_he_refs:
             cur.executemany("INSERT OR IGNORE INTO seg_he_refs VALUES (?,?)", new_he_refs)

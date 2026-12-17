@@ -73,6 +73,7 @@ from smlib.hebrew_text import strip_diacritics, trim_word_boundary
 from smlib.io import (
     atomic_write_json,
     bump_sqlite_corpus_epoch,
+    is_external_content_fts,
     open_readonly_or_empty_sqlite,
     open_sqlite,
 )
@@ -2221,7 +2222,11 @@ def cmd_ground_proposals(run_dir: Path, fetch_proposed: bool = False) -> int:
         shards_by_mid = _load_shards_by_mid(with_paths=False)
 
         existing_seg_refs = {r[0] for r in con.execute("SELECT sefaria_ref FROM segments")}
-        existing_fts_refs = {r[0] for r in con.execute("SELECT sefaria_ref FROM segments_fts")}
+        existing_fts_refs = (
+            set(existing_seg_refs)
+            if is_external_content_fts(con, "segments_fts")
+            else {r[0] for r in con.execute("SELECT sefaria_ref FROM segments_fts")}
+        )
 
         grounded_added = 0
         for pf in sorted(prop_dir.glob("*.json")):

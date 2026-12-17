@@ -25,7 +25,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import hebrew_ref_resolver as hrr
 from smlib import chronology as chron
 from smlib.hebrew_text import norm_search_consonants
-from smlib.io import bump_sqlite_corpus_epoch, ensure_sefaria_indexes, open_sqlite
+from smlib.io import bump_sqlite_corpus_epoch, ensure_sefaria_indexes, is_external_content_fts, open_sqlite
 from smlib.logging_utils import get_logger
 from smlib.watchdog import ProgressWatchdog
 from smlib.works_registry import get_works_registry
@@ -254,11 +254,12 @@ def _split_known_mega_blobs(conn: sqlite3.Connection) -> int:
                     yr,
                 ),
             )
-            conn.execute("DELETE FROM segments_fts WHERE sefaria_ref=?", (sub_ref,))
-            conn.execute(
-                "INSERT INTO segments_fts (sefaria_ref, he_consonants, shingles_4gram) VALUES (?, ?, ?)",
-                (sub_ref, cons, sh),
-            )
+            if not is_external_content_fts(conn, "segments_fts"):
+                conn.execute("DELETE FROM segments_fts WHERE sefaria_ref=?", (sub_ref,))
+                conn.execute(
+                    "INSERT INTO segments_fts (sefaria_ref, he_consonants, shingles_4gram) VALUES (?, ?, ?)",
+                    (sub_ref, cons, sh),
+                )
             conn.execute(
                 "INSERT OR REPLACE INTO seg_he_refs (sefaria_ref, he_ref) VALUES (?, ?)",
                 (sub_ref, sub_he_ref),

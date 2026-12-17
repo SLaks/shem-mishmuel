@@ -60,7 +60,9 @@ from smlib.io import (
     atomic_write_json,
     atomic_write_text,
     bump_sqlite_corpus_epoch,
+    ensure_external_content_fts_schema,
     ensure_sefaria_indexes,
+    is_external_content_fts,
     open_sqlite,
 )
 from smlib.logging_utils import get_logger
@@ -682,12 +684,14 @@ def upsert_segment_row(
         existing_seg_refs.add(sefaria_ref)
         inserted = 1
 
-    if sefaria_ref not in existing_fts_refs:
+    if sefaria_ref not in existing_fts_refs and not is_external_content_fts(con, "segments_fts"):
         shingles = make_shingles(cons)
         con.execute(
             "INSERT INTO segments_fts(sefaria_ref, he_consonants, shingles_4gram) VALUES (?, ?, ?)",
             (sefaria_ref, cons, shingles),
         )
+        existing_fts_refs.add(sefaria_ref)
+    elif sefaria_ref not in existing_fts_refs and is_external_content_fts(con, "segments_fts"):
         existing_fts_refs.add(sefaria_ref)
     return inserted
 
@@ -720,18 +724,25 @@ def _index_all_with_con(con: sqlite3.Connection) -> None:
         con.executemany("INSERT OR IGNORE INTO _polluted_refs(ref) VALUES (?)", [(pr,) for pr in p_refs])
         con.execute("DELETE FROM segments WHERE sefaria_ref IN (SELECT ref FROM _polluted_refs)")
         con.execute("DELETE FROM seg_he_refs WHERE sefaria_ref IN (SELECT ref FROM _polluted_refs)")
-        bad_rowids = [
-            (rid,) for rid, sr in con.execute("SELECT rowid, sefaria_ref FROM segments_fts").fetchall() if sr in p_set
-        ]
-        if bad_rowids:
-            con.executemany("DELETE FROM segments_fts WHERE rowid = ?", bad_rowids)
+        if not is_external_content_fts(con, "segments_fts"):
+            bad_rowids = [
+                (rid,)
+                for rid, sr in con.execute("SELECT rowid, sefaria_ref FROM segments_fts").fetchall()
+                if sr in p_set
+            ]
+            if bad_rowids:
+                con.executemany("DELETE FROM segments_fts WHERE rowid = ?", bad_rowids)
         con.execute("DROP TABLE IF EXISTS _polluted_refs")
         bump_sqlite_corpus_epoch(con)
         con.commit()
         safe_print(f"[cleanup] Removed {len(p_refs)} polluted Gemara-fallback rows under Chiddushei Ag* refs.")
 
     existing_seg_refs = {r[0] for r in con.execute("SELECT sefaria_ref FROM segments")}
-    existing_fts_refs = {r[0] for r in con.execute("SELECT sefaria_ref FROM segments_fts")}
+    existing_fts_refs = (
+        set(existing_seg_refs)
+        if is_external_content_fts(con, "segments_fts")
+        else {r[0] for r in con.execute("SELECT sefaria_ref FROM segments_fts")}
+    )
 
     # 2. Re-classify existing `segments.intellectual_stream` across all 10 schema enums
     reclass_updates: list[tuple[str, str, str]] = []
@@ -842,15 +853,14 @@ def _index_all_with_con(con: sqlite3.Connection) -> None:
             he_ref TEXT NOT NULL DEFAULT ''
         )"""
     )
-    con.execute(
-        """CREATE VIRTUAL TABLE IF NOT EXISTS shem_mishmuel_corpus_fts USING fts5(
-            unit_ref UNINDEXED,
-            he_consonants,
-            shingles_4gram
-        )"""
-    )
+    ensure_external_content_fts_schema(con, rebuild_if_migrated=True)
+    sm_fts_managed = is_external_content_fts(con, "shem_mishmuel_corpus_fts")
     existing_sm_refs = {r[0] for r in con.execute("SELECT unit_ref FROM shem_mishmuel_corpus")}
-    existing_sm_fts = {r[0] for r in con.execute("SELECT unit_ref FROM shem_mishmuel_corpus_fts")}
+    existing_sm_fts = (
+        set(existing_sm_refs)
+        if sm_fts_managed
+        else {r[0] for r in con.execute("SELECT unit_ref FROM shem_mishmuel_corpus_fts")}
+    )
 
     sm_added = 0
     for node_name, (sec_id, vol_id, sec_type, _ord, title_he, _aliases) in NODE_CATALOG.items():
@@ -918,7 +928,7 @@ def _index_all_with_con(con: sqlite3.Connection) -> None:
                            WHERE unit_ref = ? AND (year_he != ? OR year_num != ? OR occasion_he != ? OR he_ref != ?)""",
                         (yr_he, yr_num, occ["label_he"], disp_he, unit_ref, yr_he, yr_num, occ["label_he"], disp_he),
                     )
-                if unit_ref not in existing_sm_fts:
+                if unit_ref not in existing_sm_fts and not sm_fts_managed:
                     con.execute(
                         "INSERT INTO shem_mishmuel_corpus_fts(unit_ref, he_consonants, shingles_4gram) VALUES (?, ?, ?)",
                         (unit_ref, cons, make_shingles(cons)),

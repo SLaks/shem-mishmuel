@@ -46,6 +46,7 @@ from smlib.io import (
     atomic_write_text,
     bump_sqlite_corpus_epoch,
     ensure_sefaria_indexes,
+    is_external_content_fts,
     open_sqlite,
 )
 from smlib.logging_utils import get_logger
@@ -68,9 +69,44 @@ CORE_PILLAR_GCS_PREFIXES: tuple[str, ...] = (
     "json/Halakhah/Tur/Tur/",
     "json/Liturgy/Siddur/Siddur Ashkenaz/",
     "json/Liturgy/Siddur/Siddur Sefard/",
-    "json/Midrash/Aggadah/Midrash Tanchuma/",
-    "json/Midrash/Aggadah/Midrash Tanchuma Buber/",
     "json/Responsa/Rishonim/Rashba/",
+    # Tier A Classical Pillars (pre-1926 Bavli, Bavli Rishonim/Maharsha, Mishnah/Tosefta, Yerushalmi, Midrash, core Halakhah)
+    "json/Talmud/Bavli/Seder Zeraim/",
+    "json/Talmud/Bavli/Seder Moed/",
+    "json/Talmud/Bavli/Seder Nashim/",
+    "json/Talmud/Bavli/Seder Nezikin/",
+    "json/Talmud/Bavli/Seder Kodashim/",
+    "json/Talmud/Bavli/Seder Tahorot/",
+    "json/Talmud/Bavli/Rishonim on Talmud/Rashi/",
+    "json/Talmud/Bavli/Rishonim on Talmud/Tosafot/",
+    "json/Talmud/Bavli/Rishonim on Talmud/Rashbam/",
+    "json/Talmud/Bavli/Rishonim on Talmud/Ran/",
+    "json/Talmud/Bavli/Rishonim on Talmud/Rosh/",
+    "json/Talmud/Bavli/Rishonim on Talmud/Ritva/",
+    "json/Talmud/Bavli/Acharonim on Talmud/Chidushei Agadot/",
+    "json/Talmud/Bavli/Acharonim on Talmud/Chidushei Halachot/",
+    "json/Mishnah/Seder Zeraim/",
+    "json/Mishnah/Seder Moed/",
+    "json/Mishnah/Seder Nashim/",
+    "json/Mishnah/Seder Nezikin/",
+    "json/Mishnah/Seder Kodashim/",
+    "json/Mishnah/Seder Tahorot/",
+    "json/Tosefta/Vilna Edition/",
+    "json/Talmud/Yerushalmi/Seder Zeraim/",
+    "json/Talmud/Yerushalmi/Seder Moed/",
+    "json/Talmud/Yerushalmi/Seder Nashim/",
+    "json/Talmud/Yerushalmi/Seder Nezikin/",
+    "json/Talmud/Yerushalmi/Seder Tahorot/",
+    "json/Midrash/Aggadah/",
+    "json/Midrash/Halakhah/Mekhilta DeRabbi Shimon Ben Yochai/",
+    "json/Midrash/Halakhah/Mekhilta DeRabbi Yishmael/",
+    "json/Midrash/Halakhah/Midrash Tannaim on Deuteronomy/",
+    "json/Midrash/Halakhah/Sifra/",
+    "json/Midrash/Halakhah/Sifrei Bamidbar/",
+    "json/Midrash/Halakhah/Sifrei Devarim/",
+    "json/Midrash/Halakhah/Sifrei Zuta/",
+    "json/Halakhah/Mishneh Torah/Sefer ",
+    "json/Halakhah/Shulchan Arukh/Shulchan Arukh, ",
 )
 
 EXPORT_JSON_PREFIXES: tuple[str, ...] = (
@@ -80,7 +116,6 @@ EXPORT_JSON_PREFIXES: tuple[str, ...] = (
     "json/Kabbalah/",
     "json/Tanakh/Rishonim on Tanakh/",
     "json/Tanakh/Acharonim on Tanakh/",
-    "json/Talmud/Bavli/Acharonim on Talmud/Maharsha/",
     *CORE_PILLAR_GCS_PREFIXES,
 )
 
@@ -280,19 +315,51 @@ def fetch_export_phase(*, dry_run: bool = False, max_workers: int = 6) -> dict[s
     return {"works_downloaded": ok_works, "links_downloaded": ok_links, "misc_downloaded": ok_misc}
 
 
+def _flatten_daf_list(
+    text_node: list[Any],
+    base_ref: str,
+) -> list[tuple[str, str, str]]:
+    """Flatten Sefaria Bavli `Daf`-indexed 0-based arrays (`idx >= 2` -> `2a`, `2b`, ...)."""
+    out: list[tuple[str, str, str]] = []
+
+    def _walk_lines(node: Any, daf_ref: str, sub_path: tuple[int, ...]) -> None:
+        if isinstance(node, str):
+            txt = epc.clean_he(node)
+            if len(txt.split()) < 8 or not sub_path:
+                return
+            sref = f"{daf_ref}:{':'.join(str(x) for x in sub_path)}"
+            out.append((sref, "", txt))
+        elif isinstance(node, list):
+            for s_idx, child in enumerate(node, 1):
+                _walk_lines(child, daf_ref, sub_path + (s_idx,))
+
+    for idx, daf_node in enumerate(text_node):
+        if idx < 2 or not daf_node:
+            continue
+        daf_num = (idx // 2) + 1
+        amud = "a" if idx % 2 == 0 else "b"
+        _walk_lines(daf_node, f"{base_ref} {daf_num}{amud}", ())
+    return out
+
+
 def flatten_merged_text(
     text_node: Any,
     base_ref: str,
     base_he: str = "",
+    *,
+    section_names: list[str] | tuple[str, ...] | None = None,
 ) -> list[tuple[str, str, str]]:
     """
     Recursively flatten both simple (`list[...]`) and complex schema (`dict[str, ...]`)
     `Sefaria-Export` `Hebrew/merged.json` `text` payloads into `(sefaria_ref, he_ref, text_he)`.
+    Supports 0-based `Daf`-indexed Bavli arrays (`idx >= 2 -> 2a, 2b, ...`).
     """
     if not text_node or not base_ref:
         return []
     out: list[tuple[str, str, str]] = []
     if isinstance(text_node, list):
+        if section_names and str(section_names[0] or "").strip().lower() == "daf":
+            return _flatten_daf_list(text_node, base_ref)
         for sref, href, txt in epc.flatten_sefaria_he(text_node, base_ref, base_he):
             if isinstance(txt, str) and txt.strip():
                 out.append((sref, href, txt))
@@ -307,7 +374,7 @@ def flatten_merged_text(
             else:
                 sub_ref = f"{base_ref}, {k}"
                 sub_he = base_he
-            out.extend(flatten_merged_text(sub_val, sub_ref, sub_he))
+            out.extend(flatten_merged_text(sub_val, sub_ref, sub_he, section_names=section_names))
     return out
 
 
@@ -414,7 +481,11 @@ def index_export_phase() -> dict[str, Any]:
         # First purge any polluted/blacklisted rows cleanly
         ftr.purge_polluted_sefaria_rows(con)
         existing_seg_refs = {r[0] for r in con.execute("SELECT sefaria_ref FROM segments")}
-        existing_fts_refs = {r[0] for r in con.execute("SELECT sefaria_ref FROM segments_fts")}
+        existing_fts_refs = (
+            set(existing_seg_refs)
+            if is_external_content_fts(con, "segments_fts")
+            else {r[0] for r in con.execute("SELECT sefaria_ref FROM segments_fts")}
+        )
 
         works_indexed = 0
         segs_added = 0
@@ -438,8 +509,9 @@ def index_export_phase() -> dict[str, Any]:
                     continue
                 cats = merged.get("categories") or []
                 cat_hint = "/".join(str(c) for c in cats if c)
+                sec_names = merged.get("sectionNames") or []
                 works_indexed += 1
-                for sref, href, txt in flatten_merged_text(text_node, title, he_title):
+                for sref, href, txt in flatten_merged_text(text_node, title, he_title, section_names=sec_names):
                     if _is_excluded_export_work(gcs_name, sref, he_title):
                         continue
                     resolved_href = href
@@ -570,51 +642,68 @@ def index_export_phase() -> dict[str, Any]:
     return cov
 
 
-def fetch_core_pillars(*, max_workers: int = 4) -> dict[str, Any]:
-    """Download the complete `Sefaria-Export` JSONs for `CORE_PILLAR_GCS_PREFIXES`."""
+def fetch_core_pillars(*, max_workers: int = 6, prefixes: tuple[str, ...] | None = None) -> dict[str, Any]:
+    """Download the complete `Sefaria-Export` JSONs for `CORE_PILLAR_GCS_PREFIXES` (or subset `prefixes`)."""
     WORKS_DIR.mkdir(parents=True, exist_ok=True)
-    limiter = smnet.HostRateLimiter(rate_per_sec=6.0, burst=12)
+    limiter = smnet.HostRateLimiter(rate_per_sec=8.0, burst=16)
+    active_prefixes = tuple(prefixes) if prefixes else CORE_PILLAR_GCS_PREFIXES
     targets: list[dict[str, str]] = []
-    for pfx in CORE_PILLAR_GCS_PREFIXES:
+    seen_gcs: set[str] = set()
+    for pfx in active_prefixes:
         for obj in list_gcs_objects(pfx, limiter=limiter):
             name = str(obj.get("name") or "")
-            if not name.endswith("/Hebrew/merged.json"):
+            if not name.endswith("/Hebrew/merged.json") or name in seen_gcs:
                 continue
             parts = name.split("/")
             title = parts[-3] if len(parts) >= 3 else name
             if _is_excluded_export_work(name, title):
                 continue
+            seen_gcs.add(name)
             targets.append({"gcs_name": name, "title": title, "prefix": pfx})
 
+    todo = [w for w in targets if not (WORKS_DIR / f"{_slug_for_gcs(w['gcs_name'])}.json").exists()]
+    skipped_cached = len(targets) - len(todo)
+    print(f"[fetch_core_pillars] total={len(targets)}, cached={skipped_cached}, to_download={len(todo)}", flush=True)
+
     downloaded: list[str] = []
-    skipped_cached = 0
-    for w in targets:
+
+    def _dl_one(w: dict[str, str]) -> str | None:
         gname = w["gcs_name"]
         out_p = WORKS_DIR / f"{_slug_for_gcs(gname)}.json"
         if out_p.exists():
-            skipped_cached += 1
-            continue
+            return None
         url = f"{GCS_PUBLIC_BASE}/{urllib.parse.quote(gname)}"
         res = smnet.http_get_json(url, timeout=60.0, rate_limiter=limiter, max_retries=3)
         if not res.ok or not isinstance(res.data, dict):
             log.warning("Failed downloading pillar %s: status=%s err=%s", gname, res.status, res.error)
-            continue
+            return None
         if _is_excluded_export_work(
             gname, str(res.data.get("title") or w["title"]), str(res.data.get("heTitle") or ""), res.data
         ):
-            continue
+            return None
         atomic_write_json(out_p, {"gcs_name": gname, "prefix": w["prefix"], "merged": res.data}, indent=None)
-        downloaded.append(w["title"])
+        return w["title"]
+
+    if todo:
+        with ThreadPoolExecutor(max_workers=max_workers) as pool:
+            futs = [pool.submit(_dl_one, w) for w in todo]
+            for idx, fut in enumerate(as_completed(futs), 1):
+                res_title = fut.result()
+                if res_title:
+                    downloaded.append(res_title)
+                if idx % 25 == 0 or idx == len(futs):
+                    print(f"  [pillars] {idx}/{len(futs)} processed ({len(downloaded)} kept)", flush=True)
     return {"planned": len(targets), "downloaded": downloaded, "skipped_cached": skipped_cached}
 
 
-def index_core_pillars() -> dict[str, Any]:
+def index_core_pillars(*, prefixes: tuple[str, ...] | None = None) -> dict[str, Any]:
     """Index cached whole-work `CORE_PILLAR_GCS_PREFIXES` JSONs into `local_db/sefaria.sqlite`."""
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Missing SQLite database at {DB_PATH}")
     import repair_sqlite_taxonomy as rst
     from smlib import chronology as chron
 
+    active_prefixes = tuple(prefixes) if prefixes else CORE_PILLAR_GCS_PREFIXES
     target_files: list[Path] = []
     for wf in sorted(WORKS_DIR.glob("*.json")):
         try:
@@ -622,7 +711,7 @@ def index_core_pillars() -> dict[str, Any]:
         except (OSError, json.JSONDecodeError):
             continue
         gname = str(wrapper.get("gcs_name") or "")
-        if any(gname.startswith(p) for p in CORE_PILLAR_GCS_PREFIXES):
+        if any(gname.startswith(p) for p in active_prefixes):
             target_files.append(wf)
 
     segs_added = 0
@@ -633,9 +722,13 @@ def index_core_pillars() -> dict[str, Any]:
         ftr.ensure_db_schema(con)
         ensure_topic_tables(con)
         existing_seg_refs = {r[0] for r in con.execute("SELECT sefaria_ref FROM segments")}
-        existing_fts_refs = {r[0] for r in con.execute("SELECT sefaria_ref FROM segments_fts")}
+        existing_fts_refs = (
+            set(existing_seg_refs)
+            if is_external_content_fts(con, "segments_fts")
+            else {r[0] for r in con.execute("SELECT sefaria_ref FROM segments_fts")}
+        )
 
-        for wf in target_files:
+        for idx, wf in enumerate(target_files, 1):
             wrapper = json.loads(wf.read_text(encoding="utf-8"))
             gcs_name = str(wrapper.get("gcs_name") or "")
             merged = wrapper.get("merged") or wrapper
@@ -648,9 +741,10 @@ def index_core_pillars() -> dict[str, Any]:
                 continue
             cats = merged.get("categories") or []
             cat_hint = "/".join(str(c) for c in cats if c)
+            sec_names = merged.get("sectionNames") or []
             works_indexed += 1
             added_this_work: list[str] = []
-            for sref, href, txt in flatten_merged_text(text_node, title, he_title):
+            for sref, href, txt in flatten_merged_text(text_node, title, he_title, section_names=sec_names):
                 if _is_excluded_export_work(gcs_name, sref, he_title):
                     continue
                 resolved_href = href
@@ -684,6 +778,10 @@ def index_core_pillars() -> dict[str, Any]:
                     )
                 bump_sqlite_corpus_epoch(con)
                 con.commit()
+            if idx % 25 == 0 or idx == len(target_files):
+                print(
+                    f"  [pillar index] {idx}/{len(target_files)} works processed (+{segs_added:,} new segs)", flush=True
+                )
 
     rep = rst.repair_sqlite_taxonomy(DB_PATH)
     return {"works_indexed": works_indexed, "new_segments": segs_added, "repair": rep}
@@ -719,9 +817,18 @@ def main() -> int:
         action="store_true",
         help="Index cached whole-work core pillars into local_db/sefaria.sqlite",
     )
+    ap.add_argument(
+        "--prefixes",
+        default="",
+        help="Optional comma-separated GCS prefix filter for --fetch-pillars / --index-pillars.",
+    )
     ap.add_argument("--coverage-report", action="store_true", help="Compute and write local_db/corpus_coverage.json")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+
+    pfx_tuple: tuple[str, ...] | None = (
+        tuple(p.strip() for p in args.prefixes.split(",") if p.strip()) if args.prefixes else None
+    )
 
     if (
         not args.fetch_export
@@ -735,12 +842,12 @@ def main() -> int:
     if args.fetch_export:
         fetch_export_phase(dry_run=args.dry_run)
     if args.fetch_pillars and not args.dry_run:
-        res_fp = fetch_core_pillars()
+        res_fp = fetch_core_pillars(prefixes=pfx_tuple)
         log.info("Core pillars downloaded: %s", res_fp)
     if args.index_export and not args.dry_run:
         index_export_phase()
     if args.index_pillars and not args.dry_run:
-        res_ip = index_core_pillars()
+        res_ip = index_core_pillars(prefixes=pfx_tuple)
         log.info("Core pillars indexed: %s", res_ip)
     if args.coverage_report and not args.index_export and not args.index_pillars and not args.dry_run:
         write_coverage_report()

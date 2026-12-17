@@ -215,6 +215,7 @@ def run_self_test() -> int:
                     category TEXT NOT NULL,
                     intellectual_stream TEXT NOT NULL,
                     he_text TEXT NOT NULL,
+                    he_consonants TEXT NOT NULL DEFAULT '',
                     word_count INTEGER NOT NULL
                 );
                 CREATE VIRTUAL TABLE segments_fts USING fts5(sefaria_ref UNINDEXED, he_consonants, shingles_4gram);
@@ -286,7 +287,7 @@ def run_self_test() -> int:
                 """
             )
             con.executemany(
-                "INSERT INTO segments VALUES (?, ?, ?, ?, 'טקסט', 30)",
+                "INSERT INTO segments VALUES (?, ?, ?, ?, 'טקסט', 'טקסט', 30)",
                 [
                     (f"Ref {i}", f"ספר {i % 5}", cat, strm)
                     for i, (cat, strm) in enumerate(
@@ -298,7 +299,7 @@ def run_self_test() -> int:
                 ],
             )
             con.execute(
-                "INSERT INTO segments VALUES ('Rashi on Genesis 37:1:1', 'רש\"י', 'rishonim', 'parshanut_aggadah', 'טקסט', 30)"
+                "INSERT INTO segments VALUES ('Rashi on Genesis 37:1:1', 'רש\"י', 'rishonim', 'parshanut_aggadah', 'טקסט', 'טקסט', 30)"
             )
             con.execute("INSERT INTO segments_fts VALUES ('Rashi on Genesis 37:1:1', 'טקסט', 'טקסט')")
             con.execute(
@@ -344,7 +345,39 @@ def run_self_test() -> int:
                 "query_plan_regression",
                 f"Query plan failures: {plan_res['failures']}",
             )
-            # Confirm idempotency on second run via direct helper check
+            # Verify FTS5 external-content migration + trigger synchronization
+            comp_res = optimize_sqlite(db_path, compact_fts=True, vacuum=True)
+            gate(
+                comp_res["vacuumed"] and "segments_fts" in comp_res["fts_compacted"]["migrated"],
+                "optimize_sqlite_selftest",
+                "fts_compact_failed",
+                f"Expected external-content FTS5 migration, got {comp_res}",
+            )
+            with open_sqlite(db_path) as chk:
+                has_content_tbl = chk.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='segments_fts_content'"
+                ).fetchone()
+                gate(
+                    has_content_tbl is None,
+                    "optimize_sqlite_selftest",
+                    "fts_content_still_present",
+                    "segments_fts_content should be absent after --compact-fts",
+                )
+                chk.execute(
+                    "INSERT OR REPLACE INTO segments VALUES "
+                    "('Test Trigger 1:1', 'בדיקה', 'tanach', 'chazal', 'מילהחדשה', 'מילהחדשה', 1)"
+                )
+                bump_sqlite_corpus_epoch(chk)
+                chk.commit()
+                hits = chk.execute(
+                    "SELECT sefaria_ref FROM segments_fts WHERE he_consonants MATCH '\"מילהחדשה\"'"
+                ).fetchall()
+                gate(
+                    hits == [("Test Trigger 1:1",)],
+                    "optimize_sqlite_selftest",
+                    "fts_trigger_desync",
+                    f"Expected trigger sync hit, got {hits}",
+                )
         with open_sqlite(db_path) as rw:
             gate(
                 ensure_sefaria_indexes(rw) == [],
@@ -397,6 +430,11 @@ def main(argv: list[str] | None = None) -> int:
         default=0,
         help="PRAGMA analysis_limit value (0 = exact full ANALYZE; default: 0).",
     )
+    parser.add_argument(
+        "--compact-fts",
+        action="store_true",
+        help="Convert FTS5 virtual tables to trigger-managed external-content storage (drops *_fts_content).",
+    )
     parser.add_argument("--optimize-fts", action="store_true", help="Run full FTS5 'optimize' on FTS5 tables.")
     parser.add_argument("--fts-merge-pages", type=int, default=None, help="Bounded FTS5 incremental merge page budget.")
     parser.add_argument("--vacuum", action="store_true", help="Run VACUUM after maintenance (explicit opt-in).")
@@ -415,13 +453,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Database not found: {db_path}", file=sys.stderr)
         return 1
 
-    do_report = args.report or (not args.apply and not args.check_plans)
+    do_report = args.report or (
+        not args.apply and not args.compact_fts and not args.optimize_fts and not args.vacuum and not args.check_plans
+    )
     out: dict[str, Any] = {}
 
-    if args.apply:
+    if args.apply or args.compact_fts or args.optimize_fts or args.vacuum:
         out["apply"] = optimize_sqlite(
             db_path,
             analysis_limit=args.analysis_limit,
+            compact_fts=args.compact_fts,
             optimize_fts=args.optimize_fts,
             fts_merge_pages=args.fts_merge_pages,
             vacuum=args.vacuum,

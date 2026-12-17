@@ -444,6 +444,33 @@ class TestIndexesOptimizeAndHealthReport(unittest.TestCase):
             self.assertEqual(ap_data["report"]["indexes_redundant"], [])
             self.assertEqual(ap_data["query_plans"]["failures"], [])
 
+            # Run --compact-fts --vacuum and confirm *_fts_content tables are eliminated and triggers work
+            cp = subprocess.run(
+                [
+                    sys.executable,
+                    "scripts/optimize_sqlite.py",
+                    "--db",
+                    str(dbp),
+                    "--compact-fts",
+                    "--vacuum",
+                    "--report",
+                    "--json",
+                ],
+                cwd=str(ROOT),
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(cp.returncode, 0, msg=cp.stdout + cp.stderr)
+            cp_data = json.loads(cp.stdout)
+            self.assertEqual(
+                sorted(cp_data["apply"]["fts_compacted"]["migrated"]),
+                ["external_segments_fts", "segments_fts", "shem_mishmuel_corpus_fts"],
+            )
+            self.assertTrue(
+                all(cp_data["report"]["fts_external_content"].values()),
+                msg=f"Expected all FTS5 tables external-content: {cp_data['report']}",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -74,6 +74,7 @@ from smlib.io import (
     bump_sqlite_corpus_epoch,
     ensure_sefaria_indexes,
     hashed_slug,
+    is_external_content_fts,
     open_sqlite,
     sql_prefix_range,
 )
@@ -611,6 +612,8 @@ def compute_strict_overlap(quote_text: str, candidate_he: str) -> tuple[float, i
 
 
 def ensure_external_tables(conn: sqlite3.Connection) -> None:
+    from smlib.io import ensure_external_content_fts_schema
+
     conn.executescript(
         """
         CREATE TABLE IF NOT EXISTS external_segments (
@@ -625,14 +628,9 @@ def ensure_external_tables(conn: sqlite3.Connection) -> None:
             word_count INTEGER NOT NULL,
             he_ref TEXT NOT NULL DEFAULT ''
         );
-        CREATE VIRTUAL TABLE IF NOT EXISTS external_segments_fts USING fts5(
-            ext_ref UNINDEXED,
-            work_he,
-            he_consonants,
-            shingles_4gram
-        );
         """
     )
+    ensure_external_content_fts_schema(conn, rebuild_if_migrated=True)
 
 
 def _norm_for_work_check(s: str) -> str:
@@ -2107,10 +2105,12 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
             prev_refs.append(er)
             prev_crcs[c_idx] = zlib.crc32((htxt or "").encode("utf-8"))
             existing_work_chunks[(prov, ref_stem)] = (prev_refs, prev_len + len(htxt or ""), prev_crcs)
+        ext_fts_managed = is_external_content_fts(conn, "external_segments_fts")
         existing_fts_rowids: dict[str, list[int]] = {}
-        for fts_rid, fts_ref in conn.execute("SELECT rowid, ext_ref FROM external_segments_fts"):
-            existing_fts_rowids.setdefault(fts_ref, []).append(int(fts_rid))
-        existing_fts = set(existing_fts_rowids)
+        if not ext_fts_managed:
+            for fts_rid, fts_ref in conn.execute("SELECT rowid, ext_ref FROM external_segments_fts"):
+                existing_fts_rowids.setdefault(fts_ref, []).append(int(fts_rid))
+        existing_fts = set(existing_refs) if ext_fts_managed else set(existing_fts_rowids)
 
         rows_seg: list[tuple[Any, ...]] = []
         rows_fts: list[tuple[str, str, str, str]] = []
@@ -2175,7 +2175,7 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
                 rows_seg.append(
                     (ext_ref, provider, url, clean_title, clean_title, cat, chunk_txt, cons, len(cons.split()), he_ref)
                 )
-                if ext_ref not in existing_fts:
+                if not ext_fts_managed and ext_ref not in existing_fts:
                     existing_fts.add(ext_ref)
                     rows_fts.append((ext_ref, clean_title, cons, ftr.make_4grams(cons)))
 
@@ -2291,7 +2291,11 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
         if stale_refs_to_delete:
             unique_stale = list(dict.fromkeys(stale_refs_to_delete))
             stale_params = [(sr_del,) for sr_del in unique_stale]
-            stale_fts_rids = [(rid,) for sr_del in unique_stale for rid in existing_fts_rowids.get(sr_del, ())]
+            stale_fts_rids = (
+                []
+                if ext_fts_managed
+                else [(rid,) for sr_del in unique_stale for rid in existing_fts_rowids.get(sr_del, ())]
+            )
             has_meta = (
                 conn.execute(
                     "SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'"
@@ -2323,7 +2327,7 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
                 "INSERT OR IGNORE INTO external_segments (ext_ref, provider, source_url, work_he, author_he, category, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?)",
                 rows_seg,
             )
-        if rows_fts:
+        if rows_fts and not ext_fts_managed:
             conn.executemany(
                 "INSERT INTO external_segments_fts (ext_ref, work_he, he_consonants, shingles_4gram) VALUES (?,?,?,?)",
                 rows_fts,
@@ -2947,13 +2951,15 @@ class LocalMultiProviderMatcher:
                 except sqlite3.Error as exc:
                     SKIPS.add("scoped_fts_query_skipped", example=str(exc))
             if include_4gram:
-                gram_src = " ".join(q_terms[:6])
-                q_grams = [g for g in ftr.make_4grams(gram_src).split() if g]
-                if q_grams:
-                    gram_q = " OR ".join(f'"{g}"' for g in q_grams[:8])
+                gram_words = [w for w in q_terms[:6] if len(w) >= 2]
+                q_grams = [
+                    "NEAR(" + " ".join(f'"{w}"' for w in gram_words[i : i + 4]) + ", 8)"
+                    for i in range(max(0, len(gram_words) - 3))
+                ]
+                for gram_q in q_grams[:4]:
                     try:
                         for (fsr,) in self.conn.execute(
-                            "SELECT sefaria_ref FROM segments_fts WHERE shingles_4gram MATCH ? LIMIT ?", (gram_q, limit)
+                            "SELECT sefaria_ref FROM segments_fts WHERE he_consonants MATCH ? LIMIT ?", (gram_q, limit)
                         ):
                             if fsr not in hits_seg_seen:
                                 hits_seg_seen.add(fsr)
@@ -2962,7 +2968,7 @@ class LocalMultiProviderMatcher:
                         SKIPS.add("scoped_fts_query_skipped", example=str(exc))
                     try:
                         for (er,) in self.conn.execute(
-                            "SELECT ext_ref FROM external_segments_fts WHERE shingles_4gram MATCH ? LIMIT ?",
+                            "SELECT ext_ref FROM external_segments_fts WHERE he_consonants MATCH ? LIMIT ?",
                             (gram_q, limit),
                         ):
                             if er not in self.dup_ext_refs and er not in hits_ext_seen:

@@ -37,9 +37,11 @@ from smlib.catalog import classify_stream
 from smlib.io import (
     atomic_write_json,
     bump_sqlite_corpus_epoch,
+    ensure_external_content_fts_schema,
     ensure_sefaria_indexes,
     fast_loads,
     hashed_slug,
+    is_external_content_fts,
     open_sqlite,
 )
 from smlib.logging_utils import get_logger, record_pipeline_issue
@@ -280,11 +282,6 @@ def ensure_db_schema(conn: sqlite3.Connection) -> None:
             sefaria_ref TEXT PRIMARY KEY,
             he_ref TEXT NOT NULL
         );
-        CREATE VIRTUAL TABLE IF NOT EXISTS segments_fts USING fts5(
-            sefaria_ref UNINDEXED,
-            he_consonants,
-            shingles_4gram
-        );
         CREATE TABLE IF NOT EXISTS cocitations (
             anchor_ref TEXT NOT NULL,
             target_ref TEXT NOT NULL,
@@ -296,6 +293,7 @@ def ensure_db_schema(conn: sqlite3.Connection) -> None:
     cols = {r[1] for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
     if "he_ref" not in cols:
         conn.execute("ALTER TABLE segments ADD COLUMN he_ref TEXT NOT NULL DEFAULT ''")
+    ensure_external_content_fts_schema(conn, rebuild_if_migrated=True)
     ensure_sefaria_indexes(conn)
 
 
@@ -306,7 +304,10 @@ def upsert_sqlite_segments(conn: sqlite3.Connection, rows: list[tuple[str, str, 
     """
     if not rows:
         return 0
-    existing_fts = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments_fts").fetchall()}
+    fts_managed = is_external_content_fts(conn, "segments_fts")
+    existing_fts = (
+        set() if fts_managed else {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments_fts").fetchall()}
+    )
     seg_batch: list[tuple[Any, ...]] = []
     shr_batch: list[tuple[str, str]] = []
     fts_batch: list[tuple[str, str, str]] = []
@@ -322,15 +323,14 @@ def upsert_sqlite_segments(conn: sqlite3.Connection, rows: list[tuple[str, str, 
         if not cons:
             continue
         seen_local.add(sref)
-        shingles = make_4grams(cons)
         wc = len(cons.split())
         url = ref_to_sefaria_url(sref)
         he_ref = hrr.resolve_hebrew_ref(sref, he_hint, allow_book_fallback=True)
         stream_id, stream_lbl, _bk, _auth, _cat = classify_stream(sref, bk_he, cat)
         seg_batch.append((sref, url, bk_he, auth_he, cat, stream_id, stream_lbl, cleaned, cons, wc, he_ref))
         shr_batch.append((sref, he_ref))
-        if sref not in existing_fts:
-            fts_batch.append((sref, cons, shingles))
+        if not fts_managed and sref not in existing_fts:
+            fts_batch.append((sref, cons, make_4grams(cons)))
             existing_fts.add(sref)
 
     if seg_batch:
@@ -339,7 +339,7 @@ def upsert_sqlite_segments(conn: sqlite3.Connection, rows: list[tuple[str, str, 
             seg_batch,
         )
         conn.executemany("INSERT OR REPLACE INTO seg_he_refs (sefaria_ref, he_ref) VALUES (?,?)", shr_batch)
-    if fts_batch:
+    if fts_batch and not fts_managed:
         conn.executemany(
             "INSERT INTO segments_fts (sefaria_ref, he_consonants, shingles_4gram) VALUES (?,?,?)",
             fts_batch,
@@ -541,7 +541,7 @@ def purge_polluted_sefaria_rows(conn: sqlite3.Connection) -> int:
     cur.execute("DELETE FROM segments WHERE sefaria_ref IN (SELECT ref FROM _purge_refs)")
     deleted = cur.rowcount
 
-    if "segments_fts" in existing_tables:
+    if "segments_fts" in existing_tables and not is_external_content_fts(conn, "segments_fts"):
         # FTS5 `sefaria_ref` is UNINDEXED; a single scan by `rowid` avoids O(N*M) full-table scans.
         bad_rowids = [
             (rid,)
