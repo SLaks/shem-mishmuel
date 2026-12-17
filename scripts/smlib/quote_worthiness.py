@@ -308,8 +308,11 @@ def _echoes_nearby_source_stems(
             continue
         if other.get("source_text_available") is False:
             continue
-        osa = other.get("source_anchor") or {}
-        other_txt = f"{osa.get('exact_text') or ''} {other.get('canonical_excerpt_he') or ''}"
+        # Inspect ONLY the other citation's canonical source excerpt (never its anchor text)
+        # so a spurious neighboring anchor cannot echo-prune a genuine primary citation.
+        other_txt = str(other.get("canonical_excerpt_he") or "")
+        if not other_txt:
+            continue
         other_tokens.update(
             fold_final_letters(t)
             for t in norm_search_text(expand_search_abbreviations(other_txt)).split()

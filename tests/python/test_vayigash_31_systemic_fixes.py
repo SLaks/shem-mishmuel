@@ -326,6 +326,10 @@ class TestVayigash31SystemicFixes(unittest.TestCase):
                     c30b, seg30, seg_citations=[c30a, c30b], sqlite_cur=cur, store=store, reg=reg
                 )
                 self.assertFalse(dec30.keep)
+                dec30a = evaluate_citation_worthiness(
+                    c30a, seg30, seg_citations=[c30a, c30b], sqlite_cur=cur, store=store, reg=reg
+                )
+                self.assertTrue(dec30a.keep)
 
                 # #31 Unattributed >= 6 word paraphrase < 0.85 alignment -> no curly quotes
                 seg31 = "משיחים משיח בן יוסף ומשיח בן דוד, ומשיח בן יוסף"
