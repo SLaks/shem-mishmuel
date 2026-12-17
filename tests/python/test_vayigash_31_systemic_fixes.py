@@ -368,6 +368,224 @@ class TestVayigash31SystemicFixes(unittest.TestCase):
                 ]
                 self.assertEqual(quote_chars, [])
 
+                # Chronology guard: a later Tier 6 Acharon quoting Chazal must never echo-prune Tier 2 Bavli
+                c_late = {
+                    "citation_id": "c_late",
+                    "citation_mode": "implicit_allusion",
+                    "category": "acharonim_chassidus",
+                    "sefaria_ref": "Machshavot Charutz 9:7",
+                    "source_text_available": True,
+                    "canonical_excerpt_he": 'ומשיח בן יוסף יהרג (סוכה נ"ב ע"ב) אבל משיח בן דוד ינצחנו',
+                    "source_anchor": {"char_start": 0, "char_end": 1, "exact_text": "מ"},
+                }
+                dec31_late = evaluate_citation_worthiness(
+                    c31, seg31, seg_citations=[c31, c_late], sqlite_cur=cur, store=store, reg=reg
+                )
+                self.assertTrue(dec31_late.keep)
+                self.assertFalse(dec31_late.allow_quotes)
+                self.assertEqual(dec31_late.reason, "unattributed_paraphrase_no_quotes")
+
+                # Proclitic / registry explicit cues must be recognized without truncating or bleeding across clauses
+                from smlib.quote_worthiness import has_local_explicit_cue
+
+                for seg_txt, anchor_txt, sref in (
+                    ('ובהרמ"ז דלשון חשך', 'ובהרמ"ז דלשון חשך', "Mikdash Melekh, RaMaZ Commentary on Zohar 2:192b:18"),
+                    ("כמפורש ביוסיפון שהיו מכריחים", "כמפורש ביוסיפון שהיו מכריחים", "External:ספר יוסיפון"),
+                    ('שמעתי מכ"ק אבי אדומו"ר זצ"ל', 'שמעתי מכ"ק אבי אדומו"ר זצ"ל', "External:אבני נזר"),
+                    ('והמהר"ל דפירוד הלבבות', 'והמהר"ל דפירוד הלבבות', 'External:מהר"ל מפראג'),
+                    ('עפ"י דברי האריז"ל שהטעם', 'עפ"י דברי האריז"ל שהטעם', "Pri Etz Chaim, Gate of The New Month 4:5"),
+                ):
+                    self.assertTrue(
+                        has_local_explicit_cue(
+                            {
+                                "citation_id": "cit-cue-test",
+                                "sefaria_ref": sref,
+                                "source_anchor": {
+                                    "char_start": 0,
+                                    "char_end": len(anchor_txt),
+                                    "exact_text": anchor_txt,
+                                },
+                            },
+                            seg_txt,
+                        ),
+                        f"Expected explicit cue recognition for {anchor_txt}",
+                    )
+
+                # Named-work & sham short locus citations must NOT be dropped as bare_introducer_glue
+                for loc_txt, loc_ref in (
+                    ("כמבואר ביוסיפון", "Wikisource:יוסיפון/קינת יוסף/טעמים#15"),
+                    ('בתקה"ז שם', "Tikkunei Zohar 57:2"),
+                ):
+                    c_loc = {
+                        "citation_id": "cit-loc",
+                        "citation_mode": "paraphrase",
+                        "category": "acharonim_chassidus" if "יוסיפון" in loc_txt else "zohar_kabbalah",
+                        "sefaria_ref": loc_ref,
+                        "source_anchor": {"char_start": 0, "char_end": len(loc_txt), "exact_text": loc_txt},
+                    }
+                    dec_loc = evaluate_citation_worthiness(
+                        c_loc, loc_txt, seg_citations=[c_loc], sqlite_cur=cur, store=store, reg=reg
+                    )
+                    self.assertTrue(dec_loc.keep, f"Expected named-work locus {loc_txt} to be kept: {dec_loc}")
+
+                # Clause-clipped disambiguation: preceding clause naming Rashi must not trigger era_mismatch on Tosafot
+                seg_tos = 'פירש"י שנטל, ולתוס\' על פתח חצירו ברה"ר'
+                cs_tos = seg_tos.index("ולתוס'")
+                c_tos = {
+                    "citation_id": "cit-tos",
+                    "citation_mode": "paraphrase",
+                    "category": "rishonim",
+                    "sefaria_ref": "Tosafot on Shabbat 21b:8:1",
+                    "canonical_excerpt_he": "על פתח חצירו ברשות הרבים",
+                    "source_anchor": {
+                        "char_start": cs_tos,
+                        "char_end": len(seg_tos),
+                        "exact_text": seg_tos[cs_tos:],
+                    },
+                }
+                dec_tos = evaluate_citation_worthiness(
+                    c_tos, seg_tos, seg_citations=[c_tos], sqlite_cur=cur, store=store, reg=reg
+                )
+                self.assertTrue(dec_tos.keep, f"Expected Tosafot after Rashi clause to be kept: {dec_tos}")
+
+                # _registry_cue_index acronyms not in static list (`ושל"ה`) must still match cleanly
+                self.assertTrue(
+                    has_local_explicit_cue(
+                        {
+                            "citation_id": "cit-reg-acro",
+                            "sefaria_ref": "Shnei Luchot HaBrit 1:1",
+                            "source_anchor": {
+                                "char_start": 0,
+                                "char_end": 18,
+                                "exact_text": 'ושל"ה הקדוש כתב כן',
+                            },
+                        },
+                        'ושל"ה הקדוש כתב כן',
+                    )
+                )
+
+                # WorksRegistry work_abbreviations self-match + narrative "על <author>" on Tier <= 2 Bavli
+                res_abbr = reg.disambiguate_ambiguous_work(
+                    "Or HaChaim on Genesis 1:1:1",
+                    'באור החיים הקדוש ורש"י',
+                    store=store,
+                    sqlite_cur=cur,
+                )
+                self.assertTrue(res_abbr["compatible"])
+                res_narr = reg.disambiguate_ambiguous_work(
+                    "Sukkah 28a:7",
+                    "אמר על יהודה בן תימא דבר זה",
+                    store=store,
+                    sqlite_cur=cur,
+                )
+                self.assertTrue(
+                    res_narr["compatible"],
+                    f"Narrative 'על <author>' leaked into Tier<=2 Bavli: {res_narr}",
+                )
+
+                # Trailing parenthetical author mismatch right after exact (`מדבר בזה (רש"י)`) must reject late work
+                seg_par = 'מדבר בזה (רש"י)'
+                c_par = {
+                    "citation_id": "cit-par-mismatch",
+                    "citation_mode": "paraphrase",
+                    "category": "acharonim_chassidus",
+                    "sefaria_ref": "Or HaChaim on Genesis 1:1:1",
+                    "source_anchor": {"char_start": 0, "char_end": len("מדבר בזה"), "exact_text": "מדבר בזה"},
+                }
+                dec_par = evaluate_citation_worthiness(
+                    c_par, seg_par, seg_citations=[c_par], sqlite_cur=cur, store=store, reg=reg
+                )
+                self.assertFalse(dec_par.keep)
+                self.assertTrue(dec_par.reason.startswith("era_mismatch:"), dec_par.reason)
+
+                # Multi-word quoted registry cues and parenthetical Gra/HaGaon cues must match
+                for cue_seg, cue_anc, cue_ref in (
+                    ('ובכתבי האר"י מבואר עניין זה', 'ובכתבי האר"י מבואר עניין זה', "Pri Etz Chaim 1:1"),
+                    ('ובהגר"א מווילנא פירש כן', 'ובהגר"א מווילנא פירש כן', "Shenot Eliyahu 1:1"),
+                ):
+                    self.assertTrue(
+                        has_local_explicit_cue(
+                            {
+                                "citation_id": "cit-multi-reg",
+                                "sefaria_ref": cue_ref,
+                                "source_anchor": {"char_start": 0, "char_end": len(cue_anc), "exact_text": cue_anc},
+                            },
+                            cue_seg,
+                        ),
+                        f"Expected registry cue recognition for {cue_seg}",
+                    )
+
+    def test_corpus_quote_memory_eligibility_boundaries(self) -> None:
+        from smlib.corpus_quote_memory import build_corpus_quote_memory
+
+        with tempfile.TemporaryDirectory() as td:
+            db_p = Path(td) / "sefaria.sqlite"
+            _make_min_sqlite(db_p)
+            with open_sqlite(db_p) as wconn:
+                wconn.execute(
+                    "INSERT INTO segments (sefaria_ref, category, he_text) VALUES (?, 'rishonim', ?)",
+                    ("Rashi on Shabbat 23a:2:1", "שגזרו שבתולת ישראל תבעל לטפסר תחילה"),
+                )
+                wconn.commit()
+            exact_acc = {"triage_tier": "review", "composite_score": 0.71, "action_flags": []}
+            shard_docs = {
+                "m1": {
+                    "maamar_id": "m1",
+                    "citations": [
+                        {
+                            "citation_id": "c-exact-allusion-1",
+                            "sefaria_ref": "Rashi on Shabbat 23a:2:1",
+                            "category": "rishonim",
+                            "citation_mode": "implicit_allusion",
+                            "source_anchor": {"exact_text": "שתבעל לטפסר תחילה"},
+                            "verification": {"status": "verified_exact", "accuracy_scores": exact_acc},
+                        },
+                        {
+                            "citation_id": "c-paraphrase-allusion",
+                            "sefaria_ref": "Bereshit Rabbah 11:2",
+                            "category": "midrash_aggadah",
+                            "citation_mode": "implicit_allusion",
+                            "source_anchor": {"exact_text": "האדם מוסיף הבל פיו"},
+                            "verification": {
+                                "status": "verified_paraphrase",
+                                "accuracy_scores": {"triage_tier": "high", "composite_score": 0.90, "action_flags": []},
+                            },
+                        },
+                    ],
+                },
+                "m2": {
+                    "maamar_id": "m2",
+                    "citations": [
+                        {
+                            "citation_id": "c-exact-allusion-2",
+                            "sefaria_ref": "Rashi on Shabbat 23a:2:1",
+                            "category": "rishonim",
+                            "citation_mode": "implicit_allusion",
+                            "source_anchor": {"exact_text": "שתבעל לטפסר תחילה"},
+                            "verification": {"status": "verified_exact", "accuracy_scores": exact_acc},
+                        },
+                        {
+                            "citation_id": "c-unscored-allusion",
+                            "sefaria_ref": "Bereshit Rabbah 11:2",
+                            "category": "midrash_aggadah",
+                            "citation_mode": "implicit_allusion",
+                            "source_anchor": {"exact_text": "מאור פנים בשבת קודש"},
+                            "verification": {"status": "verified_exact"},
+                        },
+                    ],
+                },
+            }
+            with open_sqlite(db_p, readonly=True) as sconn:
+                mem = build_corpus_quote_memory(
+                    sqlite_cur=sconn.cursor(),
+                    shard_docs=shard_docs,
+                    learning_path=Path(td) / "missing_learn.json",
+                    write=False,
+                )
+            refs = {e["sefaria_ref"] for e in mem["entries"]}
+            self.assertIn("Rashi on Shabbat 23a:2:1", refs)
+            self.assertNotIn("Bereshit Rabbah 11:2", refs)
+
     def test_chain_builder_left_extension_unification_and_zohar_stitching(self) -> None:
         # #6: extend across maqaf `כׇּל־רֹאֵיהֶם` to include leading `כל`, never include `כי`
         seg6 = "שנאמר כל רואיהם יכירום כי הם זרע ברך ה'"

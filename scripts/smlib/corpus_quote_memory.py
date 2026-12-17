@@ -179,18 +179,21 @@ def build_corpus_quote_memory(
     sig_stats: dict[tuple[str, ...], dict[str, dict[str, Any]]] = defaultdict(dict)
     for mid, doc in sorted(docs.items()):
         for cit in doc.get("citations") or []:
+            mode = str(cit.get("citation_mode") or "")
+            if mode not in ("direct_quote", "implicit_allusion"):
+                continue
             ver = cit.get("verification") or {}
             if ver.get("status") != "verified_exact":
                 continue
             acc_scores = ver.get("accuracy_scores")
+            if mode == "implicit_allusion" and not isinstance(acc_scores, dict):
+                continue
             if isinstance(acc_scores, dict):
                 tier_s = acc_scores.get("triage_tier")
                 comp_s = float(acc_scores.get("composite_score") or 0.0)
                 if acc_scores.get("action_flags") or not (tier_s == "high" or (tier_s == "review" and comp_s >= 0.70)):
                     continue
             if cit.get("source_provider", "sefaria") != "sefaria" or not cit.get("source_text_available", True):
-                continue
-            if cit.get("citation_mode") != "direct_quote":
                 continue
             sref = str(cit.get("sefaria_ref") or "").strip()
             if not sref:

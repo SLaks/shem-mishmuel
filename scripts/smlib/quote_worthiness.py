@@ -28,14 +28,17 @@ from .adaptive_learning import AdaptiveLearningStore
 from .chronology import TIER_EARLY_ACHARONIM, TIER_RISHONIM, classify_witness_chronology
 from .hebrew_norm import (
     STOPWORDS_HE,
+    deduplicate_proclitic_aliases,
     expand_search_abbreviations,
     fold_final_letters,
+    norm_quotes,
     norm_search_text,
+    strip_proclitic_prefix,
     strip_proclitics,
 )
 from .io import get_sqlite_corpus_epoch
 from .logging_utils import get_logger
-from .works_registry import WorksRegistry
+from .works_registry import WorksRegistry, get_works_registry
 
 __all__ = [
     "WorthinessDecision",
@@ -83,13 +86,91 @@ _CONNECTOR_STEMS: frozenset[str] = frozenset(
     }
 )
 
-_EXPLICIT_CUE_RE = re.compile(
-    r"(?:^|[\s,(])(?:"
-    r"[ושדכ]?ב?(?:מדר\"ת|מדרש|מד\"ר|רש\"י|פירש\"י|רמב\"ן|רמב\"ם|רשב\"א|טור|תוס'|תוספות|זוה\"ק|זוהר|תקה\"ז|מהר\"ל|מהרש\"א|גמ'|גמרא|ש\"ס|ירושלמי|סדור|סידור|זמירות|תרגום|ראשונים)"
-    r"|כמ\"ש|וכמ\"ש|זש\"ה|שנא'|שנאמר|כתיב|דכתיב|אמרו\s+ז\"ל|שאמרו\s+ז\"ל|תנו\s+רבנן|ת\"ר|תנן|תניא|דאיתא|איתא\s+ב"
-    r"|כמו\s+שכתב|שכתב\s|וז\"ל|האר\"י|אריז\"ל|כ\"ק\s+אאמו\"ר|כ\"ק\s+אבי"
-    r")"
+_EXPLICIT_SINGLE_STEMS: frozenset[str] = frozenset(
+    {
+        'מדר"ת',
+        "מדרש",
+        'מד"ר',
+        'ב"ר',
+        'ויק"ר',
+        'רש"י',
+        'פירש"י',
+        'רמב"ן',
+        'רמב"ם',
+        'רשב"א',
+        'ראב"ד',
+        'רא"ש',
+        "טור",
+        'טוש"ע',
+        'שו"ע',
+        "תוס'",
+        "תוספות",
+        'זוה"ק',
+        "זוהר",
+        'תקה"ז',
+        'מהר"ל',
+        'מהרש"א',
+        "גמ'",
+        "גמרא",
+        'ש"ס',
+        "משנה",
+        "ירושלמי",
+        "סדור",
+        "סידור",
+        "זמירות",
+        "תרגום",
+        "ראשונים",
+        "יוסיפון",
+        "ספורנו",
+        'אריז"ל',
+        'ארי"ז',
+        'אר"י',
+        'כמ"ש',
+        'זש"ה',
+        "שנא'",
+        "שנאמר",
+        "כתיב",
+        'ת"ר',
+        "תנן",
+        "תניא",
+        "איתא",
+        'ז"ל',
+        'חז"ל',
+        'רז"ל',
+        "דרשו",
+        "מפורש",
+        "מבואר",
+        'עיי"ש',
+        'עכ"ד',
+        'עכ"ל',
+        "ס'",
+    }
 )
+_EXPLICIT_MULTI_PHRASES: frozenset[str] = frozenset(
+    {
+        'אמרו ז"ל',
+        "תנו רבנן",
+        "כמו שכתב",
+        'עפ"י דברי',
+        "כלשון ה",
+        "לשון ה",
+        'בשם כ"ק',
+        'כ"ק אאמו"ר',
+        'כ"ק אבי',
+        'כ"ק אדומו"ר',
+        'כ"ק אדמו"ר',
+        'שמעתי מכ"ק',
+        "אמר הרבי",
+        "הובא בס",
+        "חיבר ספר",
+        "עי' ב",
+        "עיין ב",
+    }
+)
+_CLAUSE_SPLIT_RE = re.compile(r"[,.;?!]")
+_SHAM_TOKEN_RE = re.compile(r"(?:^|\s)שם(?:$|[\s,.:;)])")
+_HE_ONLY_WORD_RE = re.compile(r"^[\u05D0-\u05EA]+$")
+_REG_CUE_CACHE: dict[tuple[int, int, int], tuple[frozenset[str], frozenset[str], frozenset[str]]] = {}
 _INTRODUCER_STRIP_RE = re.compile(
     r"(?:ו?הנה|ידוע|כבר|מה\s+ש?אמרו\s+ז[\"״']ל|ש?אמרו\s+ז[\"״']ל|תנו\s+רבנן|ת[\"״']ר|"
     r"ו?כמ[\"״']ש|כמו\s+שכתב[וה]?|כמו\s+שאמרו|דאיתא|איתא\s+ב\S+|"
@@ -152,25 +233,196 @@ def _surface_fts_tokens(text: str) -> list[str]:
     return non_stop if len(non_stop) >= 2 else all_toks
 
 
+def _registry_cue_index(
+    reg: WorksRegistry,
+) -> tuple[frozenset[str], frozenset[str], frozenset[str]]:
+    """Build prefix-free cue stems, multi-word cues, and structural book exclusions."""
+    ck = (id(reg), len(reg.works), len(reg.authors))
+    cached = _REG_CUE_CACHE.get(ck)
+    if cached is not None:
+        return cached
+
+    skip_books: set[str] = set()
+    for sb_key in ("tanach_books", "bavli_tractates"):
+        for row in reg.structural_books.get(sb_key, ()):
+            he_val = row.get("he")
+            raw_name = he_val[0] if isinstance(he_val, (list, tuple)) and he_val else he_val
+            if raw_name:
+                skip_books.add(norm_quotes(str(raw_name)).strip())
+    for work in reg.works:
+        if work.corpus_id in ("tanach", "bavli"):
+            for bname in (work.sefer_he, *work.aliases_he):
+                if bname:
+                    skip_books.add(norm_quotes(str(bname)).strip())
+
+    raw_acronyms: list[str] = []
+    candidate_strings: list[tuple[str, bool]] = []
+
+    def _collect(raw_cue: str, *, allow_single: bool) -> None:
+        for sub in re.split(r"[()\[\]]", raw_cue or ""):
+            cq = norm_quotes(sub).strip(".,;: ")
+            if len(cq) < 3:
+                continue
+            words = cq.split()
+            if len(words) >= 2:
+                candidate_strings.append((cq, allow_single))
+            elif '"' in cq or "'" in cq:
+                raw_acronyms.append(cq)
+            else:
+                candidate_strings.append((cq, allow_single))
+
+    for abbr in reg.work_abbreviations:
+        _collect(abbr, allow_single=False)
+    for author in reg.authors.values():
+        _collect(author.canonical_he, allow_single=False)
+        for alias in author.aliases_he:
+            _collect(alias, allow_single=True)
+        for abbr in author.abbreviations_he:
+            _collect(abbr, allow_single=False)
+    for work in reg.works:
+        allow_s = work.category != "tanach"
+        _collect(work.sefer_he, allow_single=allow_s)
+        for alias in (*work.aliases_he, *work.external_work_he_aliases):
+            _collect(alias, allow_single=False)
+
+    clean_acros: set[str] = set()
+    for stem in deduplicate_proclitic_aliases(raw_acronyms, min_core_len=2):
+        # Strip leading definite article ה on acronyms (e.g. הגר"א -> גר"א) so וב/לה proclitics also match
+        if (
+            stem.startswith("ה")
+            and len(stem) >= 4
+            and stem[1] not in ('"', "'")
+            and len(re.findall(r"[\u05D0-\u05EA]", stem[1:])) >= 3
+        ):
+            clean_acros.add(stem[1:])
+        else:
+            clean_acros.add(stem)
+
+    single_cues: set[str] = set()
+    multi_phrases: set[str] = set()
+    for cq, allow_single in candidate_strings:
+        words = cq.split()
+        if len(words) >= 2:
+            if cq not in skip_books:
+                multi_phrases.add(cq)
+        elif (
+            allow_single
+            and _HE_ONLY_WORD_RE.match(cq)
+            and len(cq) >= 5
+            and cq not in STOPWORDS_HE
+            and cq not in skip_books
+        ):
+            single_cues.add(cq)
+
+    built = (frozenset(clean_acros) | frozenset(single_cues), frozenset(multi_phrases), frozenset(skip_books))
+    if len(_REG_CUE_CACHE) > 8:
+        _REG_CUE_CACHE.clear()
+    _REG_CUE_CACHE[ck] = built
+    return built
+
+
+def _tokenize_cue_window(text_nq: str) -> list[str]:
+    return [tok for raw in (text_nq or "").split() if (tok := raw.strip(".,;:?!()[]"))]
+
+
+def _tokens_match_stems(
+    toks: Sequence[str],
+    single_stems: frozenset[str],
+    multi_stems: frozenset[str],
+) -> bool:
+    """True if any token or contiguous `2..4`-word window in `toks` matches a cue stem with valid proclitics."""
+    n_toks = len(toks)
+    for i, tok in enumerate(toks):
+        if strip_proclitic_prefix(tok, single_stems) is not None:
+            return True
+        if multi_stems:
+            for win_len in (2, 3, 4):
+                if i + win_len <= n_toks:
+                    ngram = " ".join(toks[i : i + win_len])
+                    if strip_proclitic_prefix(ngram, multi_stems) is not None:
+                        return True
+    return False
+
+
+def _matches_registry_cue(text_nq: str, *, sref: str, reg: WorksRegistry) -> bool:
+    """True if `text_nq` names a registered work/author acronym, multi-word title, or the citation's target work."""
+    if not text_nq:
+        return False
+    toks = _tokenize_cue_window(text_nq)
+    if not toks:
+        return False
+    all_single_cues, multi_phrases, skip_books = _registry_cue_index(reg)
+    if _tokens_match_stems(toks, all_single_cues, multi_phrases):
+        return True
+    ent = reg.lookup_sefaria(sref) if sref else None
+    target_singles: set[str] = set()
+    target_multis: set[str] = set()
+    target_names: list[str] = []
+    if ent is not None:
+        target_names.extend([ent.sefer_he, *ent.aliases_he, *ent.external_work_he_aliases])
+        if ent.author_id in reg.authors:
+            au = reg.authors[ent.author_id]
+            target_names.extend([au.canonical_he, *au.abbreviations_he])
+    elif ":" in sref and reg.is_external_ref(sref):
+        base = sref.split(":", 1)[1].split("#", 1)[0].split(",", 1)[0].split("/", 1)[0].strip()
+        if base:
+            target_names.append(base)
+    for tn in target_names:
+        tq = norm_quotes(tn or "").strip()
+        if len(tq) < 4 or tq in skip_books:
+            continue
+        if " " in tq:
+            target_multis.add(tq)
+        else:
+            target_singles.add(tq)
+    if target_singles or target_multis:
+        return _tokens_match_stems(toks, frozenset(target_singles), frozenset(target_multis))
+    return False
+
+
+def _has_explicit_or_registry_cue(text_nq: str, *, sref: str, reg: WorksRegistry) -> bool:
+    if not text_nq:
+        return False
+    toks = _tokenize_cue_window(text_nq)
+    if not toks:
+        return False
+    if _tokens_match_stems(toks, _EXPLICIT_SINGLE_STEMS, _EXPLICIT_MULTI_PHRASES):
+        return True
+    return _matches_registry_cue(text_nq, sref=sref, reg=reg)
+
+
 def has_local_explicit_cue(cit: Mapping[str, Any], segment_raw: str) -> bool:
-    """True when the citation itself or the immediate `[-45, +12]` pre-span window carries an explicit cue."""
+    """True when the citation itself or the clause-local pre-span window carries an explicit cue."""
+    return _has_local_explicit_cue_with_reg(cit, segment_raw, reg=get_works_registry())
+
+
+def _has_local_explicit_cue_with_reg(cit: Mapping[str, Any], segment_raw: str, *, reg: WorksRegistry) -> bool:
     cid = str(cit.get("citation_id") or "")
     if cid.startswith(("cit-cue-", "cit-vag-")):
         return True
     sa = cit.get("source_anchor") or {}
     cs = int(sa.get("char_start") or 0)
     ce = int(sa.get("char_end") or 0)
-    exact = str(sa.get("exact_text") or "")
-    if _EXPLICIT_CUE_RE.search(exact[:40]):
+    sref = str(cit.get("sefaria_ref") or "").strip()
+    exact_nq = norm_quotes(str(sa.get("exact_text") or ""))
+    if _has_explicit_or_registry_cue(exact_nq, sref=sref, reg=reg):
         return True
-    win_l = segment_raw[max(0, cs - 45) : min(len(segment_raw), cs + 12)]
-    if _EXPLICIT_CUE_RE.search(win_l):
+    pre_win = segment_raw[max(0, cs - 55) : cs]
+    breaks = list(_CLAUSE_SPLIT_RE.finditer(pre_win))
+    if breaks:
+        pre_win = pre_win[breaks[-1].end() :]
+    win_l_nq = norm_quotes(f"{pre_win} {exact_nq[:24]}".strip())
+    if _has_explicit_or_registry_cue(win_l_nq, sref=sref, reg=reg):
         return True
     if ce > cs:
         tail = segment_raw[ce : min(len(segment_raw), ce + 24)]
         # Only parenthetical right-hand locus citations count — never cues after comma/clause breaks
-        if tail.lstrip().startswith("(") and _EXPLICIT_CUE_RE.search(tail):
-            return True
+        tail_stripped = tail.lstrip()
+        if tail_stripped.startswith("("):
+            close_idx = tail_stripped.find(")")
+            paren_chunk = tail_stripped[: close_idx + 1] if close_idx >= 0 else tail_stripped
+            if _has_explicit_or_registry_cue(norm_quotes(paren_chunk), sref=sref, reg=reg):
+                return True
     return False
 
 
@@ -179,7 +431,7 @@ def compute_prose_log_odds(
     *,
     sqlite_cur: sqlite3.Cursor,
 ) -> tuple[float, int, int]:
-    """Return `(log_odds, sm_prose_df, tier1_3_canon_df)` comparing 68-vol *Shem MiShmuel* vs. classical canon."""
+    """Return `(log_odds, sm_prose_df, tier1_4_canon_df)` comparing 68-vol *Shem MiShmuel* vs. classical canon."""
     q_toks = [t for t in _surface_fts_tokens(phrase_text) if len(t) >= 2]
     if len(q_toks) < 2:
         return 0.0, 0, 0
@@ -227,7 +479,7 @@ def compute_prose_log_odds(
                     SELECT 1
                     FROM segments_fts f
                     JOIN segments s ON s.sefaria_ref = f.sefaria_ref
-                    WHERE f.he_consonants MATCH ? AND COALESCE(s.chronology_tier, 6) <= 3
+                    WHERE f.he_consonants MATCH ? AND COALESCE(s.chronology_tier, 6) <= 4
                     LIMIT 80
                     """,
                     (near_q,),
@@ -291,8 +543,10 @@ def _echoes_nearby_source_stems(
     phrase_text: str,
     seg_citations: Sequence[Mapping[str, Any]],
     cur_cid: str,
+    *,
+    cur_tier: int,
 ) -> bool:
-    """True when unattributed non-Tanach prose shares >=50% of its substantive stems with an earlier segment citation."""
+    """True when unattributed non-Tanach prose shares >=45% of its substantive stems with a same-or-earlier citation."""
     p_words = [
         fold_final_letters(t)
         for t in norm_search_text(expand_search_abbreviations(phrase_text or "")).split()
@@ -307,6 +561,12 @@ def _echoes_nearby_source_stems(
         if str(other.get("citation_id") or "") == cur_cid:
             continue
         if other.get("source_text_available") is False:
+            continue
+        other_tier, _ = classify_witness_chronology(
+            str(other.get("sefaria_ref") or ""),
+            str(other.get("category") or ""),
+        )
+        if other_tier > cur_tier:
             continue
         # Inspect ONLY the other citation's canonical source excerpt (never its anchor text)
         # so a spurious neighboring anchor cannot echo-prune a genuine primary citation.
@@ -398,8 +658,18 @@ def evaluate_citation_worthiness(
     if store.is_non_citational_phrase(exact):
         return WorthinessDecision(False, orig_mode, False, False, False, 2.0, "adaptive_non_citational_phrase")
 
-    # 2. Ambiguous / homonymous work disambiguation against local attribution cues
-    win_he = segment_raw[max(0, cs - 60) : min(len(segment_raw), ce + 25)]
+    # 2. Ambiguous / homonymous work disambiguation against clause-local attribution cues
+    pre_dis = segment_raw[max(0, cs - 55) : cs]
+    dis_breaks = list(_CLAUSE_SPLIT_RE.finditer(pre_dis))
+    if dis_breaks:
+        pre_dis = pre_dis[dis_breaks[-1].end() :]
+    tail_raw = segment_raw[ce : min(len(segment_raw), ce + 25)] if ce > cs else ""
+    tail_dis = ""
+    tail_l = tail_raw.lstrip()
+    if tail_l.startswith("("):
+        close_idx = tail_l.find(")")
+        tail_dis = tail_l[: close_idx + 1] if close_idx >= 0 else tail_l
+    win_he = " ".join(p for p in (pre_dis.strip(), exact, tail_dis) if p)
     disambig = reg.disambiguate_ambiguous_work(sref, win_he, store=store, sqlite_cur=sqlite_cur)
     if not disambig["compatible"]:
         return WorthinessDecision(False, orig_mode, False, False, True, 0.0, str(disambig["reason"]))
@@ -409,7 +679,7 @@ def evaluate_citation_worthiness(
     if era_yr is not None and era_yr > 1926:
         return WorthinessDecision(False, orig_mode, False, False, False, 0.0, "post_1926_anachronism")
 
-    explicit_cue = has_local_explicit_cue(cit, segment_raw)
+    explicit_cue = _has_local_explicit_cue_with_reg(cit, segment_raw, reg=reg)
     log_odds, sm_df, canon_df = compute_prose_log_odds(exact, sqlite_cur=sqlite_cur)
     is_glue = _is_syntactic_discourse_glue(exact)
     ver_flags = {
@@ -417,10 +687,16 @@ def evaluate_citation_worthiness(
     }
     can_excerpt = str(cit.get("canonical_excerpt_he") or "")
 
-    # Reject bare introducer/authority stubs even when explicit cues (`שאמרו ז"ל`, `והנה ידוע`) appear inside them
+    # Reject bare introducer/authority stubs even when explicit cues (`שאמרו ז"ל`, `והנה ידוע`) appear inside them,
+    # unless the span explicitly names a specific work/author or anaphoric `שם` locus.
     if is_glue and cat != "tanach":
         stripped_core = _strip_introducer_tokens(exact)
-        if not stripped_core or len([s for s in _content_stems(stripped_core) if s not in _CONNECTOR_STEMS]) <= 1:
+        has_named_work_or_sham = bool(
+            _SHAM_TOKEN_RE.search(exact) or _matches_registry_cue(norm_quotes(exact), sref=sref, reg=reg)
+        )
+        if not has_named_work_or_sham and (
+            not stripped_core or len([s for s in _content_stems(stripped_core) if s not in _CONNECTOR_STEMS]) <= 1
+        ):
             return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "bare_introducer_glue")
 
     if not explicit_cue and "EXPLICIT_WORK_MISMATCH" in ver_flags and tier >= TIER_RISHONIM:
@@ -451,19 +727,27 @@ def evaluate_citation_worthiness(
             )
 
     if not explicit_cue and cat != "tanach":
-        if _echoes_nearby_cited_verse(exact, seg_citations, cs, ce, cid):
+        if (not can_excerpt or ordered_token_coverage(exact, can_excerpt) < 0.70) and _echoes_nearby_cited_verse(
+            exact, seg_citations, cs, ce, cid
+        ):
             return WorthinessDecision(False, orig_mode, False, False, True, log_odds, "echoes_nearby_cited_verse")
         if (
             can_excerpt
             and ordered_token_coverage(exact, can_excerpt) < 0.58
-            and _echoes_nearby_source_stems(exact, seg_citations, cid)
+            and _echoes_nearby_source_stems(exact, seg_citations, cid, cur_tier=tier)
         ):
             return WorthinessDecision(False, orig_mode, False, False, True, log_odds, "unattributed_prose_echo")
 
     if not explicit_cue and tier >= TIER_RISHONIM:
         if is_glue:
             return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "syntactic_discourse_glue")
-        if sm_df >= 5 and log_odds >= 0.8 and canon_df <= 2 and orig_mode != "implicit_allusion":
+        if (
+            sm_df >= 5
+            and log_odds >= 0.8
+            and canon_df == 0
+            and orig_mode != "implicit_allusion"
+            and (not can_excerpt or ordered_token_coverage(exact, can_excerpt) < 0.55)
+        ):
             return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "high_sm_prose_log_odds")
 
     # 4. Prune single-word non-Tanach fragments (`direct_quote`/`paraphrase` < 2 words when digitized or unattributed)

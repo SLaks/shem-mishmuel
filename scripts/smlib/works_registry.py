@@ -18,6 +18,7 @@ import argparse
 import json
 import os
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -27,7 +28,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from smlib.hebrew_norm import norm_quotes, skeleton_vav_yod
+from smlib.hebrew_norm import norm_quotes, skeleton_vav_yod, strip_proclitic_prefix
 from smlib.hebrew_text import strip_diacritics
 from smlib.io import atomic_write_json, get_sqlite_corpus_epoch
 from smlib.logging_utils import get_logger
@@ -372,6 +373,19 @@ class WorksRegistry:
             )
             for aid, a in authors_raw.items()
         }
+        self._author_era_cues: tuple[tuple[str, int, frozenset[str]], ...] = tuple(
+            (
+                aid,
+                a.death_year,
+                frozenset(
+                    cq
+                    for c in (a.canonical_he, *a.aliases_he, *a.abbreviations_he)
+                    if len(cq := norm_quotes(c or "").strip()) >= 3
+                ),
+            )
+            for aid, a in self.authors.items()
+            if a.death_year is not None
+        )
 
         self.non_classical_blacklist: tuple[str, ...] = tuple(
             str(x).lower() for x in (doc.get("non_classical_blacklist") or []) if str(x).strip()
@@ -1224,27 +1238,82 @@ class WorksRegistry:
         """Verify whether `title_or_ref` matches the author/era cues in `surrounding_window_he`."""
         sref = (title_or_ref or "").strip()
         win = (surrounding_window_he or "").strip()
+        win_nq = norm_quotes(win)
         ent = self.lookup_sefaria(sref) if sref else None
         amb_map = self.detect_ambiguous_work_names(sqlite_cur=sqlite_cur)
 
-        # Check explicit author/era cues inside surrounding window using registry authors + classical cues
-        cue_max_year: int | None = None
-        cue_id = ""
-        cue_stream = ""
-        for aid, a in self.authors.items():
-            cues = [a.canonical_he, *a.aliases_he, *a.abbreviations_he]
-            if any(c and len(c) >= 3 and c in win for c in cues):
-                if a.death_year is not None:
-                    cue_max_year = a.death_year if cue_max_year is None else min(cue_max_year, a.death_year)
-                    cue_id = aid
-                    break
-        if any(tok in win for tok in ('האר"י', 'האריז"ל', 'אריז"ל', 'רח"ו', "כתבי הארי")):
-            cue_max_year = 1620
-            cue_id = "vital_ari"
-            cue_stream = "kabbalah_rishonim"
+        # Tokenize window once into cleaned contiguous 1..4-word slices paired with preceding token
+        win_toks = [tok for raw in win_nq.split() if (tok := raw.strip(".,;:?!()[]"))]
+        n_toks = len(win_toks)
+        win_slices: list[tuple[int, str]] = [
+            (idx, " ".join(win_toks[idx : idx + wlen]))
+            for idx in range(n_toks)
+            for wlen in (1, 2, 3, 4)
+            if idx + wlen <= n_toks
+        ]
+
+        def _cues_in_window(cues: frozenset[str] | list[str] | tuple[str, ...], *, reject_narrative_al: bool) -> bool:
+            cue_set = (
+                cues
+                if isinstance(cues, frozenset)
+                else frozenset(cq for c in cues if len(cq := norm_quotes(c or "").strip()) >= 3)
+            )
+            if not cue_set:
+                return False
+            for idx, sl in win_slices:
+                if strip_proclitic_prefix(sl, cue_set) is not None:
+                    if reject_narrative_al and idx > 0 and win_toks[idx - 1] == "על":
+                        continue
+                    return True
+            return False
 
         norm_title = _norm_title_key(ent.sefer_he if ent is not None else sref)
         is_ambig = norm_title in amb_map or any(k in norm_title for k in amb_map)
+
+        # Self-match fast path: when the citation's own work or author is explicitly named, allow it
+        if ent is not None:
+            own_cues: list[str] = [ent.sefer_he, *ent.aliases_he, *ent.external_work_he_aliases]
+            for abbr, meta in self.work_abbreviations.items():
+                if isinstance(meta, Mapping) and (
+                    meta.get("work_id") == ent.work_id
+                    or (bool(ent.author_id) and meta.get("author_id") == ent.author_id)
+                ):
+                    own_cues.append(abbr)
+            if ent.author_id in self.authors:
+                own_au = self.authors[ent.author_id]
+                own_cues.extend([own_au.canonical_he, *own_au.aliases_he, *own_au.abbreviations_he])
+            if _cues_in_window(own_cues, reject_narrative_al=False):
+                return {
+                    "is_ambiguous": is_ambig,
+                    "compatible": True,
+                    "preferred_work_id": ent.work_id,
+                    "reason": "ok",
+                }
+
+        ent_tier = (
+            ent.chronology_tier
+            if ent is not None and ent.chronology_tier is not None
+            else (
+                self.corpora[ent.corpus_id].default_chronology_tier
+                if ent is not None and ent.corpus_id in self.corpora
+                else 6
+            )
+        )
+        reject_narr_al = ent is not None and ent_tier <= 2
+
+        # Check explicit author/era cues inside surrounding window using pre-indexed registry authors
+        cue_max_year: int | None = None
+        cue_id = ""
+        cue_stream = ""
+        for aid, death_yr, cue_set in self._author_era_cues:
+            if _cues_in_window(cue_set, reject_narrative_al=reject_narr_al):
+                cue_max_year = death_yr if cue_max_year is None else min(cue_max_year, death_yr)
+                cue_id = aid
+                break
+        if _cues_in_window(('האר"י', 'האריז"ל', 'אריז"ל', 'רח"ו', "כתבי הארי"), reject_narrative_al=False):
+            cue_max_year = 1620
+            cue_id = "vital_ari"
+            cue_stream = "kabbalah_rishonim"
 
         # Consult adaptive homonymous_title_priors first
         if store is not None and cue_id and norm_title:
