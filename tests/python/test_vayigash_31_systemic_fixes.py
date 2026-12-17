@@ -298,6 +298,22 @@ class TestVayigash31SystemicFixes(unittest.TestCase):
                 )
                 self.assertTrue(dec_mid.keep)
 
+                # Explicit cue with שֶׁבְּ prefix (`שבמדרש`) must be recognized so direct_quote stays allowed
+                seg_sh = "וזהו שבמדרש אוי לנו מיום הדין ויערוך לפני כל אחד ואחד"
+                c_sh = {
+                    "citation_id": "c_sh",
+                    "citation_mode": "direct_quote",
+                    "category": "midrash_aggadah",
+                    "sefaria_ref": "Bereshit Rabbah 93:10",
+                    "canonical_excerpt_he": "אוי לנו מיום הדין אוי לנו מיום התוכחה",
+                    "source_anchor": {"char_start": 12, "char_end": 29, "exact_text": "אוי לנו מיום הדין"},
+                }
+                dec_sh = evaluate_citation_worthiness(
+                    c_sh, seg_sh, seg_citations=[c_sh], sqlite_cur=cur, store=store, reg=reg
+                )
+                self.assertTrue(dec_sh.keep)
+                self.assertEqual(dec_sh.recommended_mode, "direct_quote")
+
                 # #30 Unattributed prose echo near Sukkah 52b
                 seg30 = "ארבעה חרשים משיח בן דוד ומשיח בן יוסף יהי' משיח בן יוסף שעל ידו יהי' כל"
                 c30a = {
