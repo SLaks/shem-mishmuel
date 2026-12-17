@@ -170,22 +170,22 @@
       "editorial": {
         "punct_edits": [
           {
+            "raw_pos": 78,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 114,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 193,
             "replace_len": 0,
             "text": "”"
           },
           {
             "raw_pos": 212,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 609,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 637,
             "replace_len": 0,
             "text": "“"
           }
@@ -345,6 +345,64 @@
           "excerpt_he": "אני יוסף העוד אבי חי ולא יכלו אחיו לענות אותו כי נבהלו מפניו. הנה בפסוק זה יש להתבונן בו הרבה. אחד דהרי כל דברי יהודה אליו בויכוחו עם יוסף עתה היה רק שחושש לצערו של אביו וכמו שאמר לו כי איך אעלה אל אבי גו' והנער יעל אל אביו ותוך כדי דיבור שואל ממנו העוד אבי חי. וגם דהרי תיכף בעת ביאתם פעם שני למצרים שאל להם השלום אביכם"
         }
       ]
+    },
+    {
+      "citation_id": "cit-mem-vayigash-5679-03-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 78,
+        "char_end": 114,
+        "exact_text": "והשיבו לו שלום לעבדך לאבינו עודנו חי"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "הדר זקנים על התורה מ״ג:כ״ז:א׳",
+      "sefaria_ref": "Hadar Zekenim on Torah, Genesis 43:27:1",
+      "sefaria_url": "https://www.sefaria.org/Hadar_Zekenim_on_Torah%2C_Genesis_43.27.1",
+      "canonical_excerpt_he": "אביכם הזקן. אביכם זה יעקב הזקן זה יצחק והם השיבו שלום לעבדך לאבינו עודנו חי. אבל יצחק מת ולא רצה להשיבו בפירוש שמת דאין משיבין על הקלקלה כדאמרי' בפסחים גבי אייבו קיים אימא קיימת:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayigash-5679-03-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9241,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.93,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Hadar_Zekenim_on_Torah%2C_Genesis_43.27.1",
+      "quote_spans": [
+        [
+          43,
+          75
+        ]
+      ],
+      "angle_id": "ang-88a1ab7f",
+      "angle_label_he": "כיוון: יישוב הכפילות והחלוקה מחמת הספק בהשראת"
     },
     {
       "citation_id": "cit-iv-vayigash-5679-03-s01-01",
@@ -507,15 +565,15 @@
         ]
       ],
       "angle_id": "ang-6cb3bae0",
-      "angle_label_he": "כיוון: אלת · אבי · וונה"
+      "angle_label_he": "כיוון: שאלת העוד אבי חי כוונה לרוח"
     },
     {
       "citation_id": "cit-vayigash-5679-03-07",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 609,
+        "char_start": 601,
         "char_end": 637,
-        "exact_text": "אבי וגו' כה אמר בנך יוסף שהם"
+        "exact_text": "ועלו אל אבי וגו' כה אמר בנך יוסף שהם"
       },
       "category": "rishonim",
       "citation_mode": "direct_quote",
@@ -537,35 +595,41 @@
         "audit_id": "aud-cit-vayigash-5679-03-07",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8204,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.7936,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6925,
+            "lexical_fidelity": 0.7321,
             "relevance": 1.0,
-            "topic_alignment": 0.8348,
+            "topic_alignment": 0.8414,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Genesis_45.5.1",
+      "angle_id": "ang-df7d5b38",
+      "angle_label_he": "כיוון: שאלת העוד אבי חי כוונה לרוח",
       "quote_spans": [
+        [
+          414,
+          425
+        ],
         [
           466,
           481
         ]
-      ],
-      "angle_id": "ang-df7d5b38",
-      "angle_label_he": "כיוון: אלת · אבי · וונה"
+      ]
     }
   ],
   "parallels": [

@@ -404,8 +404,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-4aefe8a5",
-      "angle_label_he": "כיוון: אברהמ · אמנמ · יעקב"
+      "angle_id": "ang-ea9feeb3",
+      "angle_label_he": "כיוון: תירוץ קושיית טומאה דחויה בציבור מכוח"
     },
     {
       "citation_id": "cit-vayigash-5675-04-03",
@@ -473,7 +473,7 @@
         ]
       ],
       "angle_id": "ang-e5768060",
-      "angle_label_he": "כיוון: קישור · אכילת · מימ"
+      "angle_label_he": "כיוון: קישור אכילת שלמים לכלל ישראל והקושי"
     },
     {
       "citation_id": "cit-vayigash-5675-04-05",
@@ -540,7 +540,7 @@
         ]
       ],
       "angle_id": "ang-13c0bd15",
-      "angle_label_he": "כיוון: קישור · אכילת · מימ"
+      "angle_label_he": "כיוון: קישור אכילת שלמים לכלל ישראל והקושי"
     },
     {
       "citation_id": "cit-vayigash-5675-04-06",
@@ -607,7 +607,7 @@
         }
       ],
       "angle_id": "ang-77a66bc9",
-      "angle_label_he": "כיוון: קישור · אכילת · מימ"
+      "angle_label_he": "כיוון: קישור אכילת שלמים לכלל ישראל והקושי"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-04-s02-447",
@@ -724,6 +724,66 @@
       ]
     },
     {
+      "citation_id": "cit-mem-vayigash-5675-04-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 10,
+        "char_end": 26,
+        "exact_text": "דכשנתגלה כבוד ה'"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו מ׳:ה׳",
+      "sefaria_ref": "Isaiah 40:5",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_40.5",
+      "canonical_excerpt_he": "וְנִגְלָ֖ה כְּב֣וֹד יְהֹוָ֑ה וְרָא֤וּ כׇל־בָּשָׂר֙ יַחְדָּ֔ו כִּ֛י פִּ֥י יְהֹוָ֖ה דִּבֵּֽר׃ {פ}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayigash-5675-04-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5264,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.1893,
+            "topic_alignment": 0.7145,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          11,
+          28
+        ]
+      ],
+      "angle_id": "ang-0ceeb169",
+      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+    },
+    {
       "citation_id": "cit-cue-vayigash-5675-04-s03-448",
       "seg_index": 3,
       "source_anchor": {
@@ -779,7 +839,7 @@
         ]
       ],
       "angle_id": "ang-a671be86",
-      "angle_label_he": "כיוון: תאחדות · עימ · נפש"
+      "angle_label_he": "כיוון: התאחדות שבעים נפש בהתגלות הכבוד ותירוץ"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-04-s03-449",

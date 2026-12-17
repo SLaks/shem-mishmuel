@@ -483,6 +483,71 @@
       ]
     },
     {
+      "citation_id": "cit-cue-vayigash-5674-05-s01-427",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 521,
+        "char_end": 740,
+        "exact_text": "הטרף וכמ\"ש הרמב\"ן בפרשת נח כי כתיב הנה נתתי וכו' ולכל חית הארץ וכו' את כל ירק עשב לאכלה ואמר הכתוב ויהי כן כי הוא טבעם ומנהגם, ואח\"כ במבול שנשתנה סדרי בראשית ונעשו כולם נפרדים משורשם נשתנו טבעם לטרוף ולאכול קצתם את קצתם"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב\"ן על בראשית ט׳:ה׳:ב׳",
+      "sefaria_ref": "Ramban on Genesis 9:5:2",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_9.5.2",
+      "canonical_excerpt_he": "...מִיַּד הַחַיָּה הִיא שֶׁלֹּא תִּטְרֹף הָאָדָם, כִּי כֵן שָׂם בְּטִבְעָם. וְסוֹד הָעִנְיָן כִּי בְּעֵת הַיְּצִירָה נָתַן לָאָדָם אֶת כָּל עֵשֶׂב זֹרֵעַ זֶרַע וְאֶת כָּל הָעֵץ אֲשֶׁר בּוֹ פְרִי עֵץ לְאָכְלָה, וְנָתַן לַחַיָּה אֶת כָּל יֶרֶק עֵשֶׂב לְאָכְלָה, וְאָמַר הַכָּתוּב (בראשית א':ל') \"וַיְהִי כֵן\", כִּי הוּא טִבְעָם וּמִנְהָגָם. וְעַתָּה כַּאֲשֶׁר אָמַר בָּאָדָם שֶׁיִּשְׁחֹט הַבַּעֲלֵי הַחַיִּים, וְהוּשַׂם בַּטֶּבַע אוֹ בַּמִּנְהָג שֶׁיִּהְיוּ בַּעֲלֵי הַחַיִּים זֶה לָזֶה לְאָכְלָה, הֻצְרַךְ לְצַוּוֹת שֶׁיִּהְיוּ שְׁאָר בַּעֲלֵי הַחַיִּים לִבְנֵי אָדָם טֶרֶף...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5674-05-s01-427",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6863,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5141,
+            "relevance": 0.7564,
+            "topic_alignment": 0.641,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayigash-5674-05-s01-01",
+          "sefaria_ref": "Genesis 1:30",
+          "display_he": "בראשית א׳:ל׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "quote_spans": [
+        [
+          227,
+          337
+        ]
+      ],
+      "angle_id": "ang-21a0a1f2",
+      "angle_label_he": "כיוון: ביטול מדת הטרף לעתיד על ידי"
+    },
+    {
       "citation_id": "cit-iv-vayigash-5674-05-s01-01",
       "seg_index": 1,
       "source_anchor": {
@@ -547,72 +612,7 @@
         ]
       ],
       "angle_id": "ang-ddb02b45",
-      "angle_label_he": "כיוון: יטול · מדת · טרפ"
-    },
-    {
-      "citation_id": "cit-cue-vayigash-5674-05-s01-427",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 521,
-        "char_end": 740,
-        "exact_text": "הטרף וכמ\"ש הרמב\"ן בפרשת נח כי כתיב הנה נתתי וכו' ולכל חית הארץ וכו' את כל ירק עשב לאכלה ואמר הכתוב ויהי כן כי הוא טבעם ומנהגם, ואח\"כ במבול שנשתנה סדרי בראשית ונעשו כולם נפרדים משורשם נשתנו טבעם לטרוף ולאכול קצתם את קצתם"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על בראשית ט׳:ה׳:ב׳",
-      "sefaria_ref": "Ramban on Genesis 9:5:2",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_9.5.2",
-      "canonical_excerpt_he": "...מִיַּד הַחַיָּה הִיא שֶׁלֹּא תִּטְרֹף הָאָדָם, כִּי כֵן שָׂם בְּטִבְעָם. וְסוֹד הָעִנְיָן כִּי בְּעֵת הַיְּצִירָה נָתַן לָאָדָם אֶת כָּל עֵשֶׂב זֹרֵעַ זֶרַע וְאֶת כָּל הָעֵץ אֲשֶׁר בּוֹ פְרִי עֵץ לְאָכְלָה, וְנָתַן לַחַיָּה אֶת כָּל יֶרֶק עֵשֶׂב לְאָכְלָה, וְאָמַר הַכָּתוּב (בראשית א':ל') \"וַיְהִי כֵן\", כִּי הוּא טִבְעָם וּמִנְהָגָם. וְעַתָּה כַּאֲשֶׁר אָמַר בָּאָדָם שֶׁיִּשְׁחֹט הַבַּעֲלֵי הַחַיִּים, וְהוּשַׂם בַּטֶּבַע אוֹ בַּמִּנְהָג שֶׁיִּהְיוּ בַּעֲלֵי הַחַיִּים זֶה לָזֶה לְאָכְלָה, הֻצְרַךְ לְצַוּוֹת שֶׁיִּהְיוּ שְׁאָר בַּעֲלֵי הַחַיִּים לִבְנֵי אָדָם טֶרֶף...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayigash-5674-05-s01-427",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6863,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.5141,
-            "relevance": 0.7564,
-            "topic_alignment": 0.641,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-vayigash-5674-05-s01-01",
-          "sefaria_ref": "Genesis 1:30",
-          "display_he": "בראשית א׳:ל׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "CC-BY",
-      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "quote_spans": [
-        [
-          227,
-          337
-        ]
-      ],
-      "angle_id": "ang-21a0a1f2",
-      "angle_label_he": "כיוון: יוספ · יהודה · שלח"
+      "angle_label_he": "כיוון: ביטול מדת הטרף לעתיד על ידי"
     },
     {
       "citation_id": "cit-vayigash-5674-05-04",

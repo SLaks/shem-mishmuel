@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "audits": [
+    {
+      "audit_id": "aud-cit-sham-vayigash-5675-01-s08-136",
+      "connection_class": "citation",
+      "target_object_id": "cit-sham-vayigash-5675-01-s08-136",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:1-12:8",
+        "candidate_sefaria_ref": "Teshuvot haRashba part IV, Chunk 75",
+        "input_payload_sha256": "6d4f2576dd3dee554b0d4f33451c2adeafe46bfaa16957704ac49020ee72d880"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.659
+      },
+      "verdict": "accepted"
+    }
+  ]
+}

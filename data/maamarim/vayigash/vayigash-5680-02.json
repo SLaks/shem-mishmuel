@@ -169,7 +169,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 82,
+            "raw_pos": 79,
             "replace_len": 0,
             "text": "”"
           },
@@ -272,16 +272,6 @@
           },
           {
             "raw_pos": 50,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 64,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 80,
             "replace_len": 0,
             "text": "“"
           },
@@ -412,9 +402,9 @@
       "citation_id": "cit-vayigash-5680-02-02",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 82,
+        "char_start": 79,
         "char_end": 123,
-        "exact_text": "יעמוד משה ושמואל לפני אין נפשי אל העם הזה"
+        "exact_text": "אם יעמוד משה ושמואל לפני אין נפשי אל העם הזה"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -457,12 +447,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "quote_spans": [
-        [
-          31,
-          104
-        ]
-      ],
       "angle_id": "ang-91e09ad0",
       "angle_label_he": "זכות התפילה של משה ושמואל",
       "expounding_sources": [
@@ -493,6 +477,12 @@
           "one_line_note_he": "חומת אנך מבאר שאפילו משה ושמואל הגדולים ושבטו של ירמיהו לא יועילו בתפילה.",
           "excerpt_he": "אם יעמוד משה ושמואל לפני. כלומר למה תרבה בתפלה אפי' יעמדו אלו שהם גדולי הנביאים והם גם כן לויים משבטך אין נפשי אל העם הזה:"
         }
+      ],
+      "quote_spans": [
+        [
+          27,
+          104
+        ]
       ]
     },
     {
@@ -564,7 +554,7 @@
         ]
       ],
       "angle_id": "ang-9eaccce1",
-      "angle_label_he": "כיוון: צגת · יחת · יהודה"
+      "angle_label_he": "כיוון: הצגת שליחת יהודה ויסוד הצורך בכלי"
     },
     {
       "citation_id": "cit-vayigash-5680-02-03",
@@ -646,60 +636,6 @@
       ]
     },
     {
-      "citation_id": "cit-mem-vayigash-5680-02-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 64,
-        "char_end": 80,
-        "exact_text": "יוסף בני חי שהוא"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "מדרש תנחומא (בובר), ויגש י׳:ב׳",
-      "sefaria_ref": "Midrash Tanchuma Buber, Vayigash 10:2",
-      "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayigash_10.2",
-      "canonical_excerpt_he": "כי ארד אל בני אבל שאולה (שם שם לה), מהו אבל שאולה, שמא אני מת במיתת הרשעים בעולם הזה ולעולם הבא, למה שהבטיחני הקב\"ה שיהא נותן לי שנים עשר שבטים, והרי מת אחד מהם, שמא לא זכיתי בהם ואני מת בשני עולמות, לכך אמר כי ארד אל בני אבל שאולה (שם שם לה), מהו אבל שאולה, שמא אני מת במיתת הרשעים בעולם הזה ולעולם הבא, למה שהבטיחני הקב\"ה שיהא נותן לי שנים עשר שבטים, והרי מת אחד מהם, שמא זכיתי בהם ואני מת בשני עולמות, לכך אמר כי ארד אל בני אבל שאולה. רצונך לידע כשראה אותו שהוא חי מה אמר, ויאמר ישראל אל יוסף אמותה הפעם (שם מו ל), ומה ראה לומר אמותה הפעם, אלא אמר כשבאו...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayigash-5680-02-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7115,
-          "weakest_dimension": "relevance",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 0.58,
-            "topic_alignment": 0.747,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
-        }
-      },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Midrash Tanchuma -- Torat Emet",
-      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
-      "angle_id": "ang-901a7822",
-      "angle_label_he": "כיוון: יאור · ראיית · יעקב"
-    },
-    {
       "citation_id": "cit-mem-vayigash-5680-02-s02-02",
       "seg_index": 2,
       "source_anchor": {
@@ -761,7 +697,7 @@
           "display_he": "ספורנו על התורה",
           "source_text_available": false,
           "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-cue-vayigash-5680-02-s02-538"
+          "unresolved_source_id": "unres-d588596f31"
         }
       ],
       "angle_id": "ang-d310f2d8",
@@ -922,8 +858,8 @@
           60
         ]
       ],
-      "angle_id": "ang-c7e9a4b3",
-      "angle_label_he": "כיוון: יהודה · יאור · יעקב"
+      "angle_id": "ang-621c8047",
+      "angle_label_he": "כיוון: ביאור ראיית יעקב להמשכת הברכה ושליחת"
     }
   ],
   "parallels": [

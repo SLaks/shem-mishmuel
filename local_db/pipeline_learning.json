@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-15T14:26:06+00:00",
+  "updated_at": "2026-12-17T12:43:21+00:00",
   "applied_runs": {
     "typo": [
       "typo_pass_01",
@@ -39826,7 +39826,67 @@
             "new_ref": "Zohar, Emor 24:13"
           }
         }
-      }
+      },
+      "non_citational_phrases": {},
+      "non_citational_templates": {},
+      "work_unattributed_precision": {
+        "shaarei_teshuvah": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayigash-5675-02"
+          ],
+          "examples": [],
+          "last_run": "vayigash_31_report"
+        },
+        "midrash_rabbah": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayigash-5675-02",
+            "vayigash-5675-01"
+          ],
+          "examples": [],
+          "last_run": "vayigash_31_report"
+        }
+      },
+      "paraphrase_to_primary_redirects": {
+        "קדימ דת רחמימ": {
+          "status": "promoted",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayigash-5675-01"
+          ],
+          "examples": [
+            "Rashi on Genesis 1:1:3"
+          ],
+          "last_run": "vayigash_31_report",
+          "payload": {
+            "canonical_ref": "Rashi on Genesis 1:1:3",
+            "sample_he": "שהקדים מדת הרחמים"
+          }
+        },
+        "אוי נו יומ דינ": {
+          "status": "promoted",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayigash-5675-02"
+          ],
+          "examples": [
+            "Bereshit Rabbah 93:10"
+          ],
+          "last_run": "vayigash_31_report",
+          "payload": {
+            "canonical_ref": "Bereshit Rabbah 93:10",
+            "sample_he": "אוי לנו מיום הדין"
+          }
+        }
+      },
+      "homonymous_title_priors": {}
     },
     "nikud": {
       "learned_bigram_overrides": {
@@ -43413,7 +43473,130 @@
       "action_handler_precision": {}
     },
     "detector_recall": {
-      "class_recall": {}
+      "class_recall": {
+        "span_boundary_error": {
+          "status": "promoted",
+          "accepts": 5,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayigash-5672-03",
+            "vayigash-5675-02",
+            "vayigash-5675-01"
+          ],
+          "examples": [
+            "ולא יכלו אחיו לענות אותו כי נבהלו מפניו, ולא נאמר",
+            "רואיהם יכירום כי הם זרע ברך ה'",
+            "כי, אין לדיין אלא מה שעיניו רואות, אך כ\"ז בדין"
+          ],
+          "last_run": "user_report_2026_12_16_vayigash_31"
+        },
+        "garbled_angle_label": {
+          "status": "promoted",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayigash-5675-02"
+          ],
+          "examples": [
+            "אחד ואחד כמו שהוא"
+          ],
+          "last_run": "user_report_2026_12_16_vayigash_31"
+        },
+        "missing_explicit_or_anaphoric_citation": {
+          "status": "promoted",
+          "accepts": 8,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayigash-5675-02",
+            "vayigash-5675-01"
+          ],
+          "examples": [
+            "בְּשַׁבָּת בָּרְכוּ בִּמְאוֹר פָּנִים",
+            "שֶׁפְּנֵי הַצַּדִּיקִים דּוֹמֶה לְחַמָּה וּלְבָנָה וכו'",
+            "וְעַמֵּךְ כּוּלָּם צַדִּיקִים"
+          ],
+          "last_run": "user_report_2026_12_16_vayigash_31"
+        },
+        "nikud_tense_or_pos_clash": {
+          "status": "promoted",
+          "accepts": 8,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayigash-5675-02",
+            "vayigash-5675-01"
+          ],
+          "examples": [
+            "בָּרְכוּ",
+            "וַיַּעֲרוֹךְ",
+            "הָאֱדֹם"
+          ],
+          "last_run": "user_report_2026_12_16_vayigash_31"
+        },
+        "secondary_work_hijack": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayigash-5675-02",
+            "vayigash-5675-01"
+          ],
+          "examples": [
+            "אוי לנו מיום הדין",
+            "שהי' ציס\"ע ובזוה\"ק",
+            "שהקדים מדת הרחמים"
+          ],
+          "last_run": "user_report_2026_12_16_vayigash_31"
+        },
+        "anaphoric_excerpt_missing_referent": {
+          "status": "promoted",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayigash-5675-02"
+          ],
+          "examples": [
+            "דכל הדורא דגופא בי'"
+          ],
+          "last_run": "user_report_2026_12_16_vayigash_31"
+        },
+        "unworthy_or_glue_citation": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayigash-5675-01"
+          ],
+          "examples": [
+            "והנה ידוע מה שאמרו ז\"ל",
+            "יהי' משיח בן יוסף שעל ידו יהי' כל"
+          ],
+          "last_run": "user_report_2026_12_16_vayigash_31"
+        },
+        "missing_authority_or_quote_citation": {
+          "status": "promoted",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayigash-5675-01"
+          ],
+          "examples": [
+            "וְהִנֵּה כׇּל עִנְיַן יְהוּדָה וְיוֹסֵף הָיָ' דּוּגְמָא עַל לֶעָתִיד כַּמְבוֹאָר בַּמִּדְרָשׁ ובזוה\"ק,"
+          ],
+          "last_run": "user_report_2026_12_16_vayigash_31"
+        },
+        "unworthy_or_unattributed_quote_marks": {
+          "status": "promoted",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayigash-5675-01"
+          ],
+          "examples": [
+            "משיחים משיח בן יוסף ומשיח בן דוד, ומשיח בן יוסף"
+          ],
+          "last_run": "user_report_2026_12_16_vayigash_31"
+        }
+      }
     },
     "citation_zone": {
       "learned_zone_cues": {
