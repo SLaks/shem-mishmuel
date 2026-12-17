@@ -524,16 +524,16 @@ class TestGeneralizedBackfillAndBoundaries(unittest.TestCase):
                 )
                 self.assertFalse(res_e2e_2["changed"])
 
-                # Circuit-breaker raises GateError if >2% and >=2 citations drop on normal shards (>=8 citations)
+                # Circuit-breaker raises GateError if >2% and >=2 unexplained citations drop on normal shards (>=8 citations)
                 doc_drop = _minimal_shard(
                     "m-drop",
-                    "בדיקה",
+                    " ".join(["בדיקה"] * 10),
                     [
                         {
                             "citation_id": f"d{i}",
                             "seg_index": 1,
                             "sefaria_ref": "Genesis 1:1",
-                            "source_anchor": {"char_start": 0, "char_end": 5, "exact_text": "בדיקה"},
+                            "source_anchor": {"char_start": i * 6, "char_end": i * 6 + 5, "exact_text": "בדיקה"},
                             "verification": {"status": "verified_exact"},
                         }
                         for i in range(10)
@@ -555,6 +555,57 @@ class TestGeneralizedBackfillAndBoundaries(unittest.TestCase):
                             ctx=ctx,
                             memory_doc=None,
                         )
+
+                # Explained same-ref deduplication and overlapping <= TIER_RISHONIM primary subsumption do NOT trip the breaker
+                doc_subsumed = _minimal_shard(
+                    "m-subsumed",
+                    " ".join(["בדיקה"] * 10),
+                    [
+                        {
+                            "citation_id": "sub-dup",
+                            "seg_index": 1,
+                            "sefaria_ref": "Isaiah 61:9",
+                            "category": "tanach",
+                            "source_anchor": {"char_start": 0, "char_end": 5, "exact_text": "בדיקה"},
+                            "verification": {"status": "verified_exact"},
+                        },
+                        {
+                            "citation_id": "sub-ach",
+                            "seg_index": 1,
+                            "sefaria_ref": "Pele Yoetz, Ahavah 1:1",
+                            "category": "acharonim",
+                            "source_anchor": {"char_start": 6, "char_end": 11, "exact_text": "בדיקה"},
+                            "verification": {"status": "verified_exact"},
+                        },
+                        *[
+                            {
+                                "citation_id": f"keep-{i}",
+                                "seg_index": 1,
+                                "sefaria_ref": "Isaiah 61:9",
+                                "category": "tanach",
+                                "source_anchor": {"char_start": i * 6, "char_end": i * 6 + 5, "exact_text": "בדיקה"},
+                                "verification": {"status": "verified_exact"},
+                            }
+                            for i in range(8)
+                        ],
+                    ],
+                )
+                with mock.patch.object(
+                    sf,
+                    "finalize_shard",
+                    side_effect=lambda d, **_kw: d.__setitem__("citations", d["citations"][2:]) or {"changed": True},
+                ):
+                    res_sub = bdc.backfill_shard_citations(
+                        doc_subsumed,
+                        sqlite_cur=sconn.cursor(),
+                        sqlite_conn=sconn,
+                        graph_conn=gconn,
+                        audits_by_id={},
+                        lic_resolver=lic,
+                        ctx=ctx,
+                        memory_doc=None,
+                    )
+                    self.assertTrue(res_sub["changed"])
 
     def test_assemble_and_merge_auto_backfills_existing_shards(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -382,14 +382,37 @@ def backfill_shard_citations(
 
     after_cits = doc.get("citations") or []
     before_cnt = len(before_map)
-    after_cnt = len(after_cits)
-    dropped_cnt = before_cnt - after_cnt
-    if before_cnt >= 8 and dropped_cnt >= 2 and (dropped_cnt / before_cnt) > 0.02:
+    after_by_id = {str(c.get("citation_id") or ""): c for c in after_cits}
+    after_by_seg: dict[int, list[tuple[int, int, str, int]]] = {}
+    for c in after_cits:
+        a_ref = str(c.get("sefaria_ref") or "").strip()
+        a_tier, _ = classify_witness_chronology(a_ref, str(c.get("category") or ""))
+        seg_idx = int(c.get("seg_index") or 0)
+        for anc in [c.get("source_anchor"), *(c.get("extra_anchors") or [])]:
+            if isinstance(anc, dict):
+                after_by_seg.setdefault(seg_idx, []).append(
+                    (int(anc.get("char_start") or 0), int(anc.get("char_end") or 0), a_ref, a_tier)
+                )
+
+    unexplained_drops = 0
+    for cid, (old_ref, old_tier, si, ocs, oce, _exact_txt, _old_disp) in before_map.items():
+        if cid in after_by_id:
+            continue
+        explained = any(
+            max(ocs, acs) < min(oce, ace)
+            and (
+                (bool(old_ref) and a_ref == old_ref) or (bool(a_ref) and a_tier <= TIER_RISHONIM and a_tier <= old_tier)
+            )
+            for acs, ace, a_ref, a_tier in after_by_seg.get(si, [])
+        )
+        if not explained:
+            unexplained_drops += 1
+
+    if before_cnt >= 8 and unexplained_drops >= 2 and (unexplained_drops / before_cnt) > 0.02:
         raise GateError(
             f"Backfill drop circuit-breaker tripped on {doc.get('maamar_id')}: "
-            f"dropped {dropped_cnt}/{before_cnt} ({dropped_cnt / before_cnt:.1%}) > 2.0%"
+            f"dropped {unexplained_drops}/{before_cnt} unexplained ({unexplained_drops / before_cnt:.1%}) > 2.0%"
         )
-    after_by_id = {str(c.get("citation_id") or ""): c for c in after_cits}
 
     # Index overlapping surviving primary citations per segment for archiving displaced Tier >= 4 hits
     primary_by_seg: dict[int, list[tuple[int, int, str, str]]] = {}
