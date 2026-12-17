@@ -1211,18 +1211,28 @@ def _stem_set_for_text(text: str) -> set[str]:
 
 
 def _word_matches_stems(word: str, target_stems: set[str]) -> bool:
-    sk = czm.skeleton_vav_yod(word)
-    if sk in target_stems:
-        return True
-    sk_np = czm.skeleton_vav_yod(word[1:]) if len(word) >= 4 and word[0] in _PROCLITICS else ""
-    if sk_np and sk_np in target_stems:
-        return True
-    # Also allow root substring match for prefixed/inflected forms of 3+ consonant stems (e.g. שתבעל / תבעל vs להיבעל)
-    for base in (sk, sk_np):
-        if len(base) >= 4 and base[0] in "תאמיהנ":
-            root3 = base[1:]
-            if len(root3) >= 3 and any(ts.endswith(root3) or root3 in ts for ts in target_stems if len(ts) >= 4):
-                return True
+    raw = (word or "").strip()
+    variants: list[str] = [raw]
+    bare = raw.rstrip("'׳\"״")
+    c_bare = czm.norm_cons(bare)
+    if bare and len(c_bare) >= 2:
+        variants.append(bare)
+        if raw.endswith(("'", "׳")) or c_bare.endswith("י") or len(c_bare) >= 5:
+            # Rabbinic geresh-contraction stem equivalence (`הי'`/`היה`, `יהי'`/`יהיה`, `ראי'`/`ראיה`, `בי'`/`ביה`, `עלי'`/`עליה`, `דאוריית'`/`דאורייתא`).
+            variants.extend((f"{c_bare}ה", f"{c_bare}א"))
+    for v in variants:
+        sk = czm.skeleton_vav_yod(v)
+        if sk in target_stems:
+            return True
+        sk_np = czm.skeleton_vav_yod(v[1:]) if len(v) >= 4 and czm.hn.is_valid_proclitic_prefix(v[0]) else ""
+        if sk_np and sk_np in target_stems:
+            return True
+        # Also allow root substring match for prefixed/inflected forms of 3+ consonant stems (e.g. שתבעל / תבעל vs להיבעל)
+        for base in (sk, sk_np):
+            if len(base) >= 4 and base[0] in "תאמיהנ":
+                root3 = base[1:]
+                if len(root3) >= 3 and any(ts.endswith(root3) or root3 in ts for ts in target_stems if len(ts) >= 4):
+                    return True
     return False
 
 
@@ -1848,15 +1858,21 @@ def _unify_witnesses_within_maamar(
 _ZOHAR_SINGLE_VERS_RE = re.compile(r"^(Zohar,\s+.+?\s+\d+):(\d+)$")
 
 
-def _stitch_anaphoric_zohar_verse(
+_COLON_VERSE_REF_RE = re.compile(r"^(.+):(\d+)$")
+_ANAPHORIC_OPEN_RE = re.compile(
+    r"^\s*(?:אמאי|ומאן|הני|ואילין|דאיהו|ביה|עליה|אף\s+על\s+גב|אלא\s+(?:ד|כי)|דקאמר|והיינו|ומאי|מאי|וכגון|דבר\s+אחר)"
+)
+
+
+def _stitch_anaphoric_context(
     doc: dict[str, Any],
     sqlite_cur: sqlite3.Cursor,
 ) -> bool:
     """
-    When a Zohar citation points to verse `N >= 2` whose text opens with a pronoun/question
-    (`אמאי אקרי`, `ביה`, `דאיהו`, `עליה`) and verse `N - 1` supplies the referent subject sentence
-    (`ומאן איהו... אלא דא...`) relevant to the Maamar segment, prepend that closing referent
-    clause to `canonical_excerpt_he` so the citation is immediately intelligible.
+    Cross-corpus anaphoric stitching across Zohar, Bavli, Midrash, and Rashi/Tosafot/Rishonim:
+    when a citation points to sub-segment `N >= 2` whose text opens anaphorically (`ביה`, `עליה`,
+    `אמאי`, `ומאן`, `דבר אחר`, or `...`) and `N - 1` supplies the referent subject clause or
+    opening `[ד"ה ...]`, prepend that referent clause to `canonical_excerpt_he`.
     """
     cits = doc.get("citations") or []
     if not cits:
@@ -1868,32 +1884,51 @@ def _stitch_anaphoric_zohar_verse(
             continue
         sref = str(cit.get("sefaria_ref") or "").strip()
         m_z = _ZOHAR_SINGLE_VERS_RE.match(sref)
-        if not m_z:
+        m_col = _COLON_VERSE_REF_RE.match(sref)
+        if not m_col:
             continue
-        v_num = int(m_z.group(2))
+        cat = str(cit.get("category") or hrr.citation_category_for_ref(sref) or "")
+        is_zohar = bool(m_z) or cat == "zohar" or sref.startswith("Zohar")
+        is_rishon_comm = cat == "rishonim" or " on " in sref
+        is_talmud_midrash = cat in ("bavli", "midrash")
+        if not (is_zohar or is_rishon_comm or is_talmud_midrash):
+            continue
+        v_num = int(m_col.group(2))
         if v_num < 2:
             continue
         cur_txt = _fetch_full_source_text(cit, sqlite_cur)
         cur_ex = str(cit.get("canonical_excerpt_he") or "").strip()
-        if not cur_txt or not cur_ex:
+        if not cur_txt or not cur_ex or (cur_ex.startswith("[") and "]" in cur_ex[:260]):
             continue
         cur_plain = strip_diacritics(re.sub(r"<[^>]+>", "", cur_txt).replace("&nbsp;", " ")).strip()
-        if not re.match(
-            r"^\s*(?:אמאי|ומאן|הני|ואילין|דאיהו|ביה|עליה|אף\s+על\s+גב)", cur_plain
-        ) and not cur_ex.startswith("..."):
+        needs_stitch = bool(_ANAPHORIC_OPEN_RE.match(cur_plain)) or cur_ex.startswith("...")
+        if not needs_stitch:
             continue
-        prev_ref = f"{m_z.group(1)}:{v_num - 1}"
+        prev_ref = f"{m_col.group(1)}:{v_num - 1}"
         row_prev = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (prev_ref,)).fetchone()
         if not row_prev or not (row_prev[0] or "").strip():
             continue
-        prev_txt = re.sub(r"<[^>]+>", "", row_prev[0]).replace("&nbsp;", " ").strip()
-        m_tail = re.search(
-            r"((?:וּ?מַאן|אֶלָּא\s+דָּא|דָּא\s+)[^.?!]{8,140}[.?!:](?:\s*[^.?!]{4,90}[.?!])?)\s*$",
-            prev_txt[-260:],
-        )
-        if not m_tail:
+        raw_prev = str(row_prev[0])
+        prev_txt = re.sub(r"<[^>]+>", "", raw_prev).replace("&nbsp;", " ").strip()
+        ref_intro = ""
+        if is_rishon_comm and "<b>" not in cur_txt[:80] and 'ד"ה' not in cur_ex[:40]:
+            m_dh = re.match(r"^\s*<b>([^<]{2,65})</b>", raw_prev)
+            if m_dh:
+                dh_clean = re.sub(r"\s+", " ", m_dh.group(1)).strip(" .:-")
+                if dh_clean and czm.norm_cons(dh_clean[:18]) not in czm.norm_cons(cur_ex):
+                    ref_intro = f'ד"ה {dh_clean}'
+        if not ref_intro:
+            prev_tail = prev_txt[-280:]
+            tail_sents = [m_s for m_s in re.finditer(r"[^.?!:]+[.?!:]?", prev_tail) if m_s.group(0).strip()]
+            for si_t, m_s in enumerate(tail_sents):
+                s_plain = strip_diacritics(m_s.group(0)).strip()
+                if re.match(r"^(?:ו?מאן|אלא\s+דא|דא\s+|תנו\s+רבנן|תניא|אמר\s+ר['\u05f3]?|דרש\s+ר['\u05f3]?)", s_plain):
+                    joined = " ".join(x.group(0).strip() for x in tail_sents[si_t : min(len(tail_sents), si_t + 2)])
+                    if 8 <= len(joined) <= 230:
+                        ref_intro = re.sub(r"\s+", " ", joined).strip()
+                    break
+        if not ref_intro:
             continue
-        ref_intro = re.sub(r"\s+", " ", m_tail.group(1)).strip()
         if czm.norm_cons(ref_intro[:24]) in czm.norm_cons(cur_ex):
             continue
         seg_raw = str((segs_by_idx.get(int(cit.get("seg_index") or 0)) or {}).get("source_raw") or "")
@@ -1913,6 +1948,9 @@ def _stitch_anaphoric_zohar_verse(
         cit.pop("quote_spans", None)
         changed = True
     return changed
+
+
+_stitch_anaphoric_zohar_verse = _stitch_anaphoric_context
 
 
 def backfill_known_distinctive_citations(
@@ -2464,19 +2502,57 @@ def _normalize_otzaria_display(cits: list[dict[str, Any]]) -> bool:
 _EXTEND_BOUNDARY_CUES = frozenset({"כתיב", "דכתיב", "שנאמר", "תלמוד", "היינו", "לכן", "לכך", "עכ", "אמרו", "זל", "כמש"})
 
 
+_EXTEND_STOPWORDS_EXCLUDED = frozenset(
+    {"כי", "וכי", "וכן", "ולא", "אלא", "אבל", "הנה", "והנה", "לפיכך", "היינו", "דהיינו"}
+)
+
+
+def _split_maqaf_skels(token: str) -> list[str]:
+    """Normalize `token`, splitting on maqaf/hyphen into skeletonized words."""
+    expanded = czm.expand_aramaic_abbrs((token or "").replace("\u05be", " ").replace("-", " "))
+    return [czm.skeleton_vav_yod(w) for w in czm.norm_cons(expanded).split() if w]
+
+
+def _build_source_match_data(full_source_he: str) -> tuple[set[str], set[str], set[tuple[str, str]]]:
+    """Build `(src_stems, raw_src_words, src_bigrams)` splitting maqaf and hyphens cleanly."""
+    src_stems = _stem_set_for_text(full_source_he)
+    raw_src_words = {
+        w
+        for w in czm.norm_cons(
+            czm.expand_aramaic_abbrs(full_source_he.replace("\u05be", " ").replace("-", " "))
+        ).split()
+        if len(w) >= 3
+    }
+    norm_full_seq = _split_maqaf_skels(full_source_he)
+    src_bigrams = {(norm_full_seq[i], norm_full_seq[i + 1]) for i in range(len(norm_full_seq) - 1)}
+    return src_stems, raw_src_words, src_bigrams
+
+
+def _bigram_contiguous(left_skel: str, right_skel: str, src_bigrams: set[tuple[str, str]]) -> bool:
+    return bool(left_skel and right_skel) and (
+        (left_skel, right_skel) in src_bigrams
+        or (_strip_single_proclitic(left_skel), _strip_single_proclitic(right_skel)) in src_bigrams
+    )
+
+
 def _token_matches_source_word(word: str, src_stems: set[str], raw_src_words: set[str]) -> bool:
-    """True when `word` matches `src_stems` directly, via `-ה/-ות/-ים` suffix, or via >=3-letter prefix."""
-    nxt_stems = {s for s in _stem_set_for_text(word) if len(s) >= 2}
-    for s in list(nxt_stems):
-        if len(s) >= 4 and s.endswith(("ות", "ים")):
-            nxt_stems.add(czm.skeleton_vav_yod(s[:-2]))
-        elif len(s) >= 3 and s.endswith("ה"):
-            nxt_stems.add(czm.skeleton_vav_yod(s[:-1]))
-    if nxt_stems & src_stems:
-        return True
-    cons = czm.norm_cons(czm.expand_aramaic_abbrs(word))
-    if len(cons) >= 3 and any(sw.startswith(cons) or cons.startswith(sw) for sw in raw_src_words if len(sw) >= 3):
-        return True
+    """True when `word` matches `src_stems` directly, via `-ה/-ות/-ים` suffix, geresh expansion, or >=3-letter prefix."""
+    for sub_w in (word or "").replace("\u05be", " ").replace("-", " ").split():
+        clean_sub = sub_w.strip(",.;:?!()")
+        if clean_sub in ("ה'", "ה׳", "י'", "י׳", "ד'", "ד׳"):
+            if src_stems & {"ה", "יהוה", "יהה", "יקוק"}:
+                return True
+        nxt_stems = {s for s in _stem_set_for_text(sub_w) if len(s) >= 2}
+        for s in list(nxt_stems):
+            if len(s) >= 4 and s.endswith(("ות", "ים")):
+                nxt_stems.add(czm.skeleton_vav_yod(s[:-2]))
+            elif len(s) >= 3 and s.endswith("ה"):
+                nxt_stems.add(czm.skeleton_vav_yod(s[:-1]))
+        if (nxt_stems & src_stems) or _word_matches_stems(sub_w, src_stems):
+            return True
+        cons = czm.norm_cons(czm.expand_aramaic_abbrs(sub_w))
+        if len(cons) >= 3 and any(sw.startswith(cons) or cons.startswith(sw) for sw in raw_src_words if len(sw) >= 3):
+            return True
     return False
 
 
@@ -2487,7 +2563,7 @@ def _extend_trailing_matched_word(
     *,
     max_ce: int = 0,
 ) -> bool:
-    """Extend a quote span by 1-2 words rightward when canonical source matches trailing tokens in `seg_raw`."""
+    """Extend a quote span by 1-2 words rightward matching leading boundary rigor (maqaf & bigrams)."""
     if cit.get("citation_mode") not in ("direct_quote", "paraphrase") or not full_source_he:
         return False
     anc = cit.get("source_anchor") or {}
@@ -2496,10 +2572,11 @@ def _extend_trailing_matched_word(
     limit_ce = max_ce if max_ce > ce else len(seg_raw)
     if cs < 0 or ce <= cs or ce >= limit_ce:
         return False
-    src_stems = _stem_set_for_text(full_source_he)
-    raw_src_words = {w for w in czm.norm_cons(czm.expand_aramaic_abbrs(full_source_he)).split() if len(w) >= 3}
+    src_stems, raw_src_words, src_bigrams = _build_source_match_data(full_source_he)
     if not src_stems:
         return False
+
+    from smlib.editorial_sync import _is_intro_or_wrapper
 
     cur_ce = ce
     extended = False
@@ -2510,26 +2587,53 @@ def _extend_trailing_matched_word(
             break
         nxt_word = m_nxt.group(1)
         nxt_cons = czm.norm_cons(nxt_word)
+        is_divine_abbr = nxt_word in ("ה'", "ה׳", "י'", "י׳", "ד'", "ד׳")
         if (
-            len(nxt_cons) < 2
+            (len(nxt_cons) < 2 and not is_divine_abbr)
+            or '"' in nxt_word
+            or "״" in nxt_word
+            or (_is_intro_or_wrapper(nxt_word) and not is_divine_abbr)
             or nxt_cons in ("וגו", "וכו")
-            or czm.hn.matches_with_proclitics(nxt_cons, _EXTEND_BOUNDARY_CUES)
+            or (czm.hn.matches_with_proclitics(nxt_cons, _EXTEND_BOUNDARY_CUES) and not is_divine_abbr)
         ):
             break
-        if nxt_cons in czm.STOPWORDS_HE:
+
+        m_last = re.search(r"([^\s,.;:?!()“”]+)\s*$", seg_raw[cs:cur_ce])
+        last_skels = _split_maqaf_skels(m_last.group(1)) if m_last else []
+        last_skel = last_skels[-1] if last_skels else ""
+        nxt_skels = _split_maqaf_skels(nxt_word)
+        nxt_first_skel = nxt_skels[0] if nxt_skels else ""
+
+        if not is_divine_abbr and nxt_cons in czm.STOPWORDS_HE:
+            if nxt_cons in _EXTEND_STOPWORDS_EXCLUDED:
+                break
             tail_after = tail_slice[m_nxt.end(1) :]
             m_nxt2 = re.match(r"^\s*([^\s,.;:?!()“”]+)", tail_after)
             if m_nxt2:
-                n2_cons = czm.norm_cons(m_nxt2.group(1))
+                n2_w = m_nxt2.group(1)
+                n2_cons = czm.norm_cons(n2_w)
                 if (
                     len(n2_cons) >= 2
+                    and '"' not in n2_w
+                    and "״" not in n2_w
+                    and not _is_intro_or_wrapper(n2_w)
+                    and n2_cons not in ("וגו", "וכו")
+                    and n2_cons not in _EXTEND_STOPWORDS_EXCLUDED
                     and not czm.hn.matches_with_proclitics(n2_cons, _EXTEND_BOUNDARY_CUES)
-                    and _token_matches_source_word(m_nxt2.group(1), src_stems, raw_src_words)
+                    and _token_matches_source_word(n2_w, src_stems, raw_src_words)
                 ):
                     cur_ce = cur_ce + m_nxt.end(1) + m_nxt2.end(1)
                     extended = True
                     continue
+            if _bigram_contiguous(last_skel, nxt_first_skel, src_bigrams):
+                nxt_end = cur_ce + m_nxt.end(1)
+                if nxt_end <= cur_ce:
+                    break
+                cur_ce = nxt_end
+                extended = True
+                continue
             break
+
         if not _token_matches_source_word(nxt_word, src_stems, raw_src_words):
             break
         nxt_end = cur_ce + m_nxt.end(1)
@@ -2560,18 +2664,9 @@ def _extend_leading_matched_words(
     ce = int(anc.get("char_end") or 0)
     if cs <= min_cs or ce <= cs or not seg_raw:
         return False
-    src_stems = _stem_set_for_text(full_source_he)
-    raw_src_words = {w for w in czm.norm_cons(czm.expand_aramaic_abbrs(full_source_he)).split() if len(w) >= 3}
+    src_stems, raw_src_words, src_bigrams = _build_source_match_data(full_source_he)
     if not src_stems:
         return False
-    norm_full_seq = [
-        czm.skeleton_vav_yod(w)
-        for w in czm.norm_cons(
-            czm.expand_aramaic_abbrs(full_source_he.replace("\u05be", " ").replace("-", " "))
-        ).split()
-        if w
-    ]
-    src_bigrams = {(norm_full_seq[i], norm_full_seq[i + 1]) for i in range(len(norm_full_seq) - 1)}
 
     from smlib.editorial_sync import _is_intro_or_wrapper
 
@@ -2588,16 +2683,14 @@ def _extend_leading_matched_words(
         prv_word = m_prv.group(1)
         prv_cons = czm.norm_cons(prv_word)
         m_first = re.match(r"^\s*([^\s,.;:?!()“”]+)", seg_raw[cur_cs:ce])
-        first_skel = czm.skeleton_vav_yod(czm.norm_cons(m_first.group(1))) if m_first else ""
-        prv_skel = czm.skeleton_vav_yod(prv_cons)
+        first_skels = _split_maqaf_skels(m_first.group(1)) if m_first else []
+        first_skel = first_skels[0] if first_skels else ""
+        prv_skels = _split_maqaf_skels(prv_word)
+        prv_skel = prv_skels[-1] if prv_skels else ""
         is_contiguous_stop = (
             prv_cons in czm.STOPWORDS_HE
-            and prv_cons not in {"כי", "וכי", "וכן", "ולא", "אלא", "אבל", "הנה", "והנה", "לפיכך", "היינו", "דהיינו"}
-            and bool(first_skel)
-            and (
-                (prv_skel, first_skel) in src_bigrams
-                or (_strip_single_proclitic(prv_skel), _strip_single_proclitic(first_skel)) in src_bigrams
-            )
+            and prv_cons not in _EXTEND_STOPWORDS_EXCLUDED
+            and _bigram_contiguous(prv_skel, first_skel, src_bigrams)
         )
         if (
             len(prv_cons) < 2
@@ -3571,7 +3664,7 @@ def process_shard_chains_and_diyuk(
     ch0d = canonicalize_zohar_and_repeated_quotes(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0d_amud = normalize_bavli_amud_citations(doc, audits_by_id)
     ch0e = trim_kushya_anchors_and_recenter(doc, sqlite_cur, idf_cache=_SHARED_IDF_CACHE)
-    ch0e_zohar = _stitch_anaphoric_zohar_verse(doc, sqlite_cur)
+    ch0e_zohar = _stitch_anaphoric_context(doc, sqlite_cur)
     ch1 = deduplicate_same_segment_citations(doc)
     ch2 = trim_tail_swallow_anchors(doc, sqlite_cur)
     ch3 = harvest_inner_tanach_citations(doc, sqlite_cur, audits_by_id, lic_resolver)

@@ -1774,6 +1774,20 @@ def scan_post_merge(
         for ue in untracked_unavail_errors[:15]:
             print(f"  - {ue}")
         return 2
+    if (
+        DATA_DIR.resolve() == (ROOT / "data").resolve()
+        and missing_cache_mids
+        and (run_mids is None or any(m in run_mids for m in missing_cache_mids))
+    ):
+        scoped_m_cache = (
+            [m for m in missing_cache_mids if m in run_mids] if run_mids is not None else missing_cache_mids
+        )
+        if scoped_m_cache:
+            print(
+                f"POST-MERGE GATE FAILED: {len(scoped_m_cache)} shard(s) lack Dicta Nakdan cache "
+                f"(first: {scoped_m_cache[:5]}). Hydrate local_db/nakdan_ktivmale_cache before merging."
+            )
+            return 2
 
     if run_dir:
         inv_p = run_dir / "vague_refs_inventory.json"

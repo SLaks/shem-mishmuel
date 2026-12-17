@@ -27,15 +27,17 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import citation_chain_builder as ccb
-import citation_highlighter as ch
 import citation_zone_matcher as czm
 import hebrew_ref_resolver as hrr
+import shard_finalizer as sf
 import source_license_resolver as slr
+import unresolved_sources_store as uss
 from smlib import citation_graph as cg
 from smlib.audits_store import load_audits_doc, save_sharded_audits
+from smlib.blind import GateError
 from smlib.chronology import TIER_EARLY_ACHARONIM, TIER_RISHONIM, classify_witness_chronology
-from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations
-from smlib.editorial_sync import sync_shard_editorial
+from smlib.citation_scorer import CitationCorpusContext
+from smlib.corpus_quote_memory import _tokenize_with_spans, load_corpus_quote_memory
 from smlib.io import (
     atomic_write_json,
     bump_sqlite_corpus_epoch,
@@ -147,6 +149,179 @@ def _try_upgrade_unavailable_via_bridge(
     return changed
 
 
+def _has_explicit_secondary_cue(cit: dict[str, Any], seg_raw: str) -> bool:
+    """Return True if context explicitly names a secondary work or commentary (never overwrite with primary)."""
+    if str(cit.get("citation_mode") or "") == "explicit_locus":
+        return True
+    sa = cit.get("source_anchor") or {}
+    cs = int(sa.get("char_start") or 0)
+    ce = int(sa.get("char_end") or 0)
+    win = seg_raw[max(0, cs - 80) : min(len(seg_raw), ce + 25)] if seg_raw else ""
+    if not win:
+        return False
+    disp = str(cit.get("display_ref_he") or "").strip()
+    work_he, _, _, _ = uss.parse_work_and_locus(disp, list(cit.get("requested_refs") or []))
+    cand_names: list[str] = []
+    if work_he:
+        cand_names.append(work_he)
+    reg = get_works_registry()
+    for ent in reg.by_id.values():
+        if ent.is_umbrella:
+            continue
+        names = [ent.sefer_he, *ent.aliases_he, *ent.external_work_he_aliases]
+        if work_he and work_he in names:
+            cand_names.extend(nm for nm in names if nm and len(nm) >= 3)
+            break
+    win_clean = czm.norm_cons(win)
+    for nm in cand_names:
+        nm_c = czm.norm_cons(nm)
+        if len(nm_c) >= 3 and nm_c in win_clean:
+            return True
+    matched_cue = str(cit.get("matched_cue") or "").strip()
+    return bool(matched_cue and czm.norm_cons(matched_cue) in win_clean)
+
+
+def canonicalize_shard_witnesses_from_memory(
+    doc: dict[str, Any],
+    *,
+    memory_doc: dict[str, Any],
+    sqlite_cur: sqlite3.Cursor,
+    graph_conn: sqlite3.Connection,
+    lic_resolver: slr.SourceLicenseResolver,
+    audits_by_id: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Upgrade secondary-witness citations matching primary quote-memory witnesses; archive displaced Tier >= 4."""
+    entries = memory_doc.get("entries") or []
+    wmap = memory_doc.get("witness_canonical_map") or {}
+    if not entries and not wmap:
+        return {"canonicalized": 0, "archived": 0, "canonicalized_cids": []}
+
+    entries_by_sec: dict[str, list[tuple[str, set[str]]]] = {}
+    for ent in entries:
+        p_ref = str(ent.get("sefaria_ref") or "").strip()
+        stems = {str(s) for s in (ent.get("stems") or []) if s}
+        if not p_ref or len(stems) < 2:
+            continue
+        for sec_r in ent.get("canonical_over_refs") or []:
+            entries_by_sec.setdefault(str(sec_r), []).append((p_ref, stems))
+
+    reg = get_works_registry()
+    cat_prio = {c.citation_category: c.priority for c in reg.corpora.values()}
+    segs_by_idx = {int(s["seg_index"]): s for s in (doc.get("segments") or []) if s.get("seg_index") is not None}
+
+    canonicalized = 0
+    archived = 0
+    canonicalized_cids: list[str] = []
+    graph_mutated = False
+
+    for cit in doc.get("citations") or []:
+        if cit.get("source_provider", "sefaria") != "sefaria" or not cit.get("source_text_available", True):
+            continue
+        cur_ref = str(cit.get("sefaria_ref") or "").strip()
+        if not cur_ref:
+            continue
+        seg_raw = str((segs_by_idx.get(int(cit.get("seg_index") or 0)) or {}).get("source_raw") or "")
+        if _has_explicit_secondary_cue(cit, seg_raw):
+            continue
+        sa = cit.get("source_anchor") or {}
+        exact_txt = str(sa.get("exact_text") or "").strip()
+        if not exact_txt:
+            continue
+
+        cur_tier, _ = classify_witness_chronology(cur_ref, str(cit.get("category") or ""))
+        cur_prio = cat_prio.get(str(cit.get("category") or ""), 99)
+
+        target_ref = ""
+        ex_stems = {st for _, _, _, st in _tokenize_with_spans(exact_txt) if st} | ccb._stem_set_for_text(exact_txt)
+        for cand_p, req_stems in entries_by_sec.get(cur_ref, []):
+            if len(req_stems & ex_stems) >= min(len(req_stems), 2):
+                target_ref = cand_p
+                break
+        if not target_ref and cur_ref in wmap and cur_tier >= TIER_EARLY_ACHARONIM:
+            target_ref = str(wmap[cur_ref] or "").strip()
+        if not target_ref or target_ref == cur_ref:
+            continue
+
+        row = sqlite_cur.execute(
+            "SELECT sefaria_ref, sefaria_url, category, he_text, he_ref FROM segments WHERE sefaria_ref=?",
+            (target_ref,),
+        ).fetchone()
+        if not row:
+            continue
+        t_ref, t_url, t_cat, t_he, t_href = row
+        norm_cat = hrr.citation_category_for_ref(t_ref, t_cat or "")
+        t_tier, _ = classify_witness_chronology(t_ref, norm_cat)
+        t_prio = cat_prio.get(norm_cat, 99)
+        if t_tier > TIER_RISHONIM or (t_tier, t_prio) >= (cur_tier, cur_prio):
+            continue
+        if czm.asymmetric_word_overlap(exact_txt, str(t_he or "")) < 0.45:
+            continue
+
+        old_disp = str(cit.get("display_ref_he") or cur_ref)
+        cit["sefaria_ref"] = t_ref
+        if t_url:
+            cit["sefaria_url"] = t_url
+            cit["source_url"] = t_url
+        cit["category"] = norm_cat
+        try:
+            cit["display_ref_he"] = hrr.resolve_hebrew_ref(t_ref, t_href or t_ref)
+        except Exception:
+            cit["display_ref_he"] = str(t_href or t_ref)
+        cit["canonical_excerpt_he"] = ccb._center_excerpt_for_anchor(str(t_he or ""), exact_txt, max_len=560)
+        cit.pop("quote_spans", None)
+
+        aid = str((cit.get("verification") or {}).get("audit_id") or "")
+        if aid and aid in audits_by_id:
+            aud = audits_by_id[aid]
+            aud.setdefault("blind_inputs", {})["candidate_sefaria_ref"] = t_ref
+            aud["verdict"] = "accepted"
+
+        canonicalized += 1
+        cid_val = str(cit.get("citation_id") or "")
+        if cid_val:
+            canonicalized_cids.append(cid_val)
+        if cur_tier >= TIER_EARLY_ACHARONIM:
+            cg.upsert_graph_node(
+                graph_conn,
+                ref_key=t_ref,
+                node_kind="canonical_source",
+                source_table="segments",
+                display_ref_he=str(cit["display_ref_he"] or t_ref),
+                category=norm_cat,
+                chronology_tier=t_tier,
+            )
+            cg.upsert_graph_node(
+                graph_conn,
+                ref_key=cur_ref,
+                node_kind="expounder",
+                source_table="segments",
+                display_ref_he=old_disp,
+                chronology_tier=cur_tier,
+            )
+            cg.upsert_graph_edge(
+                graph_conn,
+                base_ref=t_ref,
+                related_ref=cur_ref,
+                edge_kind="expounds_primary",
+            )
+            cg.upsert_paraphrase_bridge(
+                graph_conn,
+                phrase_text=exact_txt,
+                canonical_ref=t_ref,
+                alt_refs=[cur_ref],
+                source_origin="quote_memory_canonicalization",
+            )
+            archived += 1
+            graph_mutated = True
+
+    if canonicalized > 0:
+        slr.enrich_shard_licenses(doc, lic_resolver)
+    if graph_mutated:
+        bump_sqlite_corpus_epoch(graph_conn)
+        graph_conn.commit()
+    return {"canonicalized": canonicalized, "archived": archived, "canonicalized_cids": canonicalized_cids}
+
+
 def backfill_shard_citations(
     doc: dict[str, Any],
     *,
@@ -156,6 +331,9 @@ def backfill_shard_citations(
     audits_by_id: dict[str, dict[str, Any]],
     lic_resolver: slr.SourceLicenseResolver,
     ctx: CitationCorpusContext,
+    memory_doc: dict[str, Any] | None = None,
+    close_spans: bool = True,
+    re_score: bool = False,
 ) -> dict[str, Any]:
     """Run deterministic upgrades + primary-source discovery on one shard and update graph bridges."""
     before_map: dict[str, tuple[str, int, int, int, int, str, str]] = {}
@@ -175,13 +353,42 @@ def backfill_shard_citations(
         )
 
     ch_bridge = _try_upgrade_unavailable_via_bridge(doc, sqlite_cur, graph_conn, lic_resolver)
-    ch_chain = ccb.process_shard_chains_and_diyuk(doc, sqlite_cur, audits_by_id, lic_resolver, close_spans=True)
-    ch_ed = sync_shard_editorial(doc) if (ch_bridge or ch_chain) else False
-    if ch_bridge or ch_chain or ch_ed:
-        ch.annotate_shard_citations(doc)
-        score_maamar_citations(doc, ctx, sqlite_conn=sqlite_conn)
+    mem_res = (
+        canonicalize_shard_witnesses_from_memory(
+            doc,
+            memory_doc=memory_doc,
+            sqlite_cur=sqlite_cur,
+            graph_conn=graph_conn,
+            lic_resolver=lic_resolver,
+            audits_by_id=audits_by_id,
+        )
+        if memory_doc is not None
+        else {"canonicalized": 0, "archived": 0, "canonicalized_cids": []}
+    )
+    mem_cids = set(mem_res.get("canonicalized_cids") or [])
+    ch_mem = int(mem_res["canonicalized"]) > 0
+    fin_res = sf.finalize_shard(
+        doc,
+        sqlite_cur=sqlite_cur,
+        sqlite_conn=sqlite_conn,
+        audits_by_id=audits_by_id,
+        lic_resolver=lic_resolver,
+        ctx=ctx,
+        close_spans=close_spans,
+        force_editorial_sync=bool(ch_bridge or ch_mem),
+        create_editorial_if_missing=False,
+        re_score=bool(ch_bridge or ch_mem or re_score),
+    )
 
     after_cits = doc.get("citations") or []
+    before_cnt = len(before_map)
+    after_cnt = len(after_cits)
+    dropped_cnt = before_cnt - after_cnt
+    if before_cnt >= 8 and dropped_cnt >= 2 and (dropped_cnt / before_cnt) > 0.02:
+        raise GateError(
+            f"Backfill drop circuit-breaker tripped on {doc.get('maamar_id')}: "
+            f"dropped {dropped_cnt}/{before_cnt} ({dropped_cnt / before_cnt:.1%}) > 2.0%"
+        )
     after_by_id = {str(c.get("citation_id") or ""): c for c in after_cits}
 
     # Index overlapping surviving primary citations per segment for archiving displaced Tier >= 4 hits
@@ -200,13 +407,13 @@ def backfill_shard_citations(
                 )
             )
 
-    upgraded = 0
-    archived_expounders = 0
+    upgraded = mem_res["canonicalized"]
+    archived_expounders = mem_res["archived"]
     bridges_recorded = 0
     graph_mutated = False
 
     for cid, (old_ref, old_tier, si, ocs, oce, exact_txt, old_disp) in before_map.items():
-        if not old_ref:
+        if not old_ref or cid in mem_cids:
             continue
         after = after_by_id.get(cid)
         if after is not None:
@@ -286,7 +493,7 @@ def backfill_shard_citations(
         graph_conn.commit()
 
     return {
-        "changed": bool(ch_bridge or ch_chain or ch_ed),
+        "changed": bool(ch_bridge or ch_mem or fin_res["changed"]),
         "upgraded": upgraded,
         "archived_expounders": archived_expounders,
         "bridges_recorded": bridges_recorded,
@@ -357,6 +564,7 @@ def main(argv: list[str] | None = None) -> int:
     g_path = Path(args.graph_path) if args.graph_path else None
     db_path = Path(args.db_path)
     ctx = CitationCorpusContext.from_sqlite(db_path)
+    memory_doc = load_corpus_quote_memory()
 
     totals = {"shards": len(shard_paths), "modified": 0, "upgraded": 0, "archived_expounders": 0, "bridges": 0}
     with open_sqlite(db_path, readonly=True) as sconn, cg.open_citation_graph(g_path) as gconn:
@@ -371,6 +579,7 @@ def main(argv: list[str] | None = None) -> int:
                 audits_by_id=audits_by_id,
                 lic_resolver=lic_resolver,
                 ctx=ctx,
+                memory_doc=memory_doc,
             )
             totals["upgraded"] += int(res["upgraded"])
             totals["archived_expounders"] += int(res["archived_expounders"])

@@ -40,6 +40,7 @@ from build_compact_packets import (
     norm_cons,
 )
 import build_beit_midrash_graph as bbmg
+import backfill_discovered_citations as bdc
 import citation_chain_builder as ccb
 import citation_highlighter as ch
 import citation_zone_matcher as czm
@@ -48,9 +49,11 @@ import gloss_filter as gf
 import hebrew_ref_resolver as hrr
 import rashei_tevos_resolver as rtr
 import repair_nikud_and_homographs as rnh
+import shard_finalizer as sf
 import source_license_resolver as slr
 import temporal_selfref_resolver as tsr
 import unresolved_sources_store as uss
+from smlib import citation_graph as cg
 from smlib.adaptive_learning import (
     AdaptiveLearningStore,
     resolve_learning_path,
@@ -63,12 +66,11 @@ from smlib.citation_scorer import (
     SCORER_VERSION,
     CitationCorpusContext,
     score_citation,
-    score_maamar_citations,
     should_auto_accept,
 )
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
-from smlib.corpus_quote_memory import find_memory_quote_matches, load_corpus_quote_memory
-from smlib.editorial_sync import solve_sub_segment_boundaries, sync_shard_editorial
+from smlib.corpus_quote_memory import build_corpus_quote_memory, find_memory_quote_matches, load_corpus_quote_memory
+from smlib.editorial_sync import solve_sub_segment_boundaries
 from smlib.hebrew_text import trim_word_boundary
 from smlib.io import fast_loads
 from smlib.schemas import OptionCBlindVerdict, resolve_citation_mode_and_status
@@ -1705,29 +1707,42 @@ def upgrade_and_rebuild_global_indexes(
 
     tsr.backfill_assembled_selfref_targets({m: d for m, (_p, d) in all_shards.items()})
 
-    shards_needing_score = {
-        mid
-        for mid, (_sp, d) in all_shards.items()
-        if any(
-            ((c.get("verification") or {}).get("accuracy_scores") or {}).get("scorer_version") != SCORER_VERSION
-            for c in (d.get("citations") or [])
-        )
-    }
-    needed_score_refs = {
-        str(c.get("sefaria_ref") or "").strip()
-        for mid in shards_needing_score
-        for c in (all_shards[mid][1].get("citations") or [])
-        if c.get("sefaria_ref") and not str(c.get("sefaria_ref")).startswith("External:")
-    }
-    score_ctx = (
-        CitationCorpusContext.from_sqlite(DB_PATH, needed_refs=needed_score_refs)
-        if (shards_needing_score and DB_PATH.exists())
-        else CitationCorpusContext()
-    )
-
+    all_shard_docs_pre = {mid: doc for mid, (_, doc) in all_shards.items()}
+    graph_db_path = DB_PATH.parent / "citation_graph.sqlite"
     with ExitStack() as score_stack:
         conn_score = score_stack.enter_context(open_readonly_or_empty_sqlite(DB_PATH))
         cur_score = conn_score.cursor()
+        gconn_score = score_stack.enter_context(cg.open_citation_graph(graph_db_path))
+        corpus_memory_doc = build_corpus_quote_memory(
+            sqlite_cur=cur_score,
+            shard_docs=all_shard_docs_pre,
+            learning_path=ROOT / "local_db" / "pipeline_learning.json",
+            write=False,
+        )
+        mem_refs = {
+            str(e.get("sefaria_ref") or "").strip()
+            for e in (corpus_memory_doc.get("entries") or [])
+            if e.get("sefaria_ref")
+        }
+        shards_needing_score = {
+            mid
+            for mid, (_sp, d) in all_shards.items()
+            if any(
+                ((c.get("verification") or {}).get("accuracy_scores") or {}).get("scorer_version") != SCORER_VERSION
+                for c in (d.get("citations") or [])
+            )
+        }
+        needed_score_refs = {
+            str(c.get("sefaria_ref") or "").strip()
+            for mid in shards_needing_score
+            for c in (all_shards[mid][1].get("citations") or [])
+            if c.get("sefaria_ref") and not str(c.get("sefaria_ref")).startswith("External:")
+        } | mem_refs
+        score_ctx = (
+            CitationCorpusContext.from_sqlite(DB_PATH, needed_refs=needed_score_refs)
+            if ((shards_needing_score or mem_refs) and DB_PATH.exists())
+            else CitationCorpusContext()
+        )
         for mid, (sp, doc) in sorted(all_shards.items()):
             doc["theme_memberships"] = maamar_theme_map.get(mid, [])
             if any(is_coarse_tanach_ref(str(c.get("sefaria_ref") or "")) for c in (doc.get("citations") or [])):
@@ -1749,21 +1764,33 @@ def upgrade_and_rebuild_global_indexes(
                         if kid not in cur_rks:
                             cur_rks.append(kid)
                             target_seg["resolves_kushya_ids"] = cur_rks
-            if ccb.process_shard_chains_and_diyuk(
-                doc,
-                sqlite_cur=cur_score,
-                audits_by_id=existing_audits,
-                lic_resolver=lic_resolver,
-                close_spans=is_run_shard,
-            ):
-                shards_needing_score.add(mid)
-            if is_run_shard or mid in shards_needing_score:
-                sync_shard_editorial(doc, create_if_missing=True)
-            # Run citation_highlighter AFTER chain/editorial refinements so popped quote_spans are recomputed.
-            ch.annotate_shard_citations(doc)
-            if mid in shards_needing_score and (doc.get("citations") or []):
-                score_maamar_citations(doc, score_ctx, sqlite_conn=conn_score, write_into_doc=True)
-            slr.enrich_shard_licenses(doc, lic_resolver)
+            if is_run_shard:
+                sf.finalize_shard(
+                    doc,
+                    sqlite_cur=cur_score,
+                    sqlite_conn=conn_score,
+                    audits_by_id=existing_audits,
+                    lic_resolver=lic_resolver,
+                    ctx=score_ctx,
+                    close_spans=True,
+                    force_editorial_sync=True,
+                    create_editorial_if_missing=True,
+                    re_score=(mid in shards_needing_score),
+                )
+            else:
+                # Automatically backfill existing corpus shards whenever new discoveries/memory entries land
+                bdc.backfill_shard_citations(
+                    doc,
+                    sqlite_cur=cur_score,
+                    sqlite_conn=conn_score,
+                    graph_conn=gconn_score,
+                    audits_by_id=existing_audits,
+                    lic_resolver=lic_resolver,
+                    ctx=score_ctx,
+                    memory_doc=corpus_memory_doc,
+                    close_spans=False,
+                    re_score=(mid in shards_needing_score),
+                )
             candidate_serialized = json.dumps(doc, ensure_ascii=False, indent=2)
             prior_serialized: str | None = None
             if sp.exists():

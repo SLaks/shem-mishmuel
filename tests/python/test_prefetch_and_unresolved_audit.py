@@ -402,6 +402,10 @@ class TestPrefetchAndUnresolvedAudit(unittest.TestCase):
                 tdir / "local_db" / "external_sources" / "catalogs" / "otzaria_catalog.json",
                 json.loads(otz_path.read_text(encoding="utf-8")),
             )
+            nk_cache_dir = tdir / "local_db" / "nakdan_ktivmale_cache"
+            nk_cache_dir.mkdir(parents=True, exist_ok=True)
+            atomic_write_json(nk_cache_dir / "vayigash-5675-02.json", {"maamar_id": "vayigash-5675-02", "segments": {}})
+            atomic_write_json(nk_cache_dir / "vayigash-5675-03.json", {"maamar_id": "vayigash-5675-03", "segments": {}})
 
             atomic_write_json(run_dir / "deterministic_packets.json", [{"maamar_id": "vayigash-5675-02"}])
             atomic_write_json(

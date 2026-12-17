@@ -149,14 +149,68 @@ def route_nikud_consonant_mismatches_to_typo_queue(
     return items
 
 
+def _load_dicta_morph_options(
+    maamar_id: str,
+    seg_index: int,
+    tok_idx: int,
+    raw_tok: str,
+    *,
+    cache_dir: Path,
+    loaded_caches: dict[str, dict[str, Any] | None],
+) -> list[dict[str, Any]]:
+    """Read Dicta Nakdan `opts` + `morph` entries lazily for a single flagged outlier token."""
+    if maamar_id not in loaded_caches:
+        cpath = cache_dir / f"{maamar_id}.json"
+        loaded_caches[maamar_id] = None
+        if cpath.exists():
+            try:
+                loaded_caches[maamar_id] = json.loads(cpath.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                loaded_caches[maamar_id] = None
+    doc = loaded_caches.get(maamar_id)
+    if not isinstance(doc, dict):
+        return []
+    seg_entry = (doc.get("segments") or {}).get(str(seg_index))
+    if not isinstance(seg_entry, dict):
+        return []
+    raw_toks = seg_entry.get("raw_toks") or []
+    opts_list = seg_entry.get("opts") or []
+    morph_list = seg_entry.get("morph") or []
+    if not raw_toks or not opts_list:
+        return []
+
+    target_idx = -1
+    clean_target = _strip_edge(raw_tok)
+    if 0 <= tok_idx < len(raw_toks) and _strip_edge(str(raw_toks[tok_idx])) == clean_target:
+        target_idx = tok_idx
+    else:
+        for cand_i, rt in enumerate(raw_toks):
+            if _strip_edge(str(rt)) == clean_target and (
+                target_idx == -1 or abs(cand_i - tok_idx) < abs(target_idx - tok_idx)
+            ):
+                target_idx = cand_i
+    if target_idx < 0 or target_idx >= len(opts_list):
+        return []
+    tok_opts = opts_list[target_idx] or []
+    tok_morphs = morph_list[target_idx] if target_idx < len(morph_list) else []
+    out: list[dict[str, Any]] = []
+    for idx_o, opt_val in enumerate(tok_opts):
+        morph_val = tok_morphs[idx_o] if isinstance(tok_morphs, list) and idx_o < len(tok_morphs) else None
+        out.append({"pointed": str(opt_val), "morph": morph_val})
+    return out
+
+
 def audit_global_nikud_consistency(
     shard_docs: dict[str, dict[str, Any]],
     *,
     min_dominant_maamarim: int = 5,
     min_dominant_share: float = 0.90,
     max_minority_count: int = 2,
+    nakdan_cache_dir: Path | None = None,
 ) -> list[dict[str, Any]]:
-    """Flag minority bigram vocalizations contradicted by >=90% usage across >=5 maamarim."""
+    """Flag minority bigram vocalizations contradicted by >=90% usage across >=5 maamarim, enriched with Dicta POS."""
+    eff_cache_dir = CACHE_DIR if nakdan_cache_dir is None else nakdan_cache_dir
+    loaded_caches: dict[str, dict[str, Any] | None] = {}
     # Map (dir, nbr_cons, core_cons) -> {canon_pointed_key: [(mid, si, ti, raw_tok, ctx, orig_pointed), ...]}
     bigram_occ: dict[tuple[str, str, str], dict[str, list[tuple[str, int, int, str, str, str]]]] = defaultdict(
         lambda: defaultdict(list)
@@ -218,6 +272,14 @@ def audit_global_nikud_consistency(
                         "dominant_share": round(dom_share, 3),
                         "dominant_maamarim": len(dom_mids),
                         "context_he": ctx,
+                        "dicta_morph_options": _load_dicta_morph_options(
+                            mid,
+                            si,
+                            ti,
+                            rtok,
+                            cache_dir=eff_cache_dir,
+                            loaded_caches=loaded_caches,
+                        ),
                     }
                 )
     outliers.sort(key=lambda o: (-o["dominant_maamarim"], o["maamar_id"], o["seg_index"], o["tok_idx"]))

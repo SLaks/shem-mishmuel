@@ -26,7 +26,8 @@ if __package__ in (None, ""):
     if str(_SCRIPTS_DIR) not in sys.path:
         sys.path.insert(0, str(_SCRIPTS_DIR))
     from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
-    from smlib.chronology import TIER_EARLY_ACHARONIM, classify_witness_chronology
+    from smlib.chronology import TIER_EARLY_ACHARONIM, TIER_RISHONIM, classify_witness_chronology
+    from smlib.works_registry import get_works_registry
     from smlib.hebrew_norm import (
         STOPWORDS_HE,
         expand_search_abbreviations,
@@ -41,7 +42,8 @@ if __package__ in (None, ""):
     from smlib.quote_worthiness import compute_prose_log_odds
 else:
     from .adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
-    from .chronology import TIER_EARLY_ACHARONIM, classify_witness_chronology
+    from .chronology import TIER_EARLY_ACHARONIM, TIER_RISHONIM, classify_witness_chronology
+    from .works_registry import get_works_registry
     from .hebrew_norm import (
         STOPWORDS_HE,
         expand_search_abbreviations,
@@ -175,8 +177,11 @@ def build_corpus_quote_memory(
         except Exception as exc:
             log.debug("Could not load adaptive learning store %s: %s", eff_learning, exc)
 
-    # Map signature tuple -> {sefaria_ref: {"mids": set, "roles": list, "sample": str}}
+    # Map signature tuple -> {sefaria_ref: {"mids": set, "roles": list, "cats": list, "sample": str}}
     sig_stats: dict[tuple[str, ...], dict[str, dict[str, Any]]] = defaultdict(dict)
+    # Track Tier >= TIER_EARLY_ACHARONIM secondary refs separately so they never win as standalone primary entries,
+    # while still being captured in `canonical_over_refs` and `witness_canonical_map`.
+    secondary_by_sig: dict[tuple[str, ...], set[str]] = defaultdict(set)
     for mid, doc in sorted(docs.items()):
         for cit in doc.get("citations") or []:
             mode = str(cit.get("citation_mode") or "")
@@ -198,8 +203,8 @@ def build_corpus_quote_memory(
             sref = str(cit.get("sefaria_ref") or "").strip()
             if not sref:
                 continue
-            if classify_witness_chronology(sref, str(cit.get("category") or ""))[0] >= TIER_EARLY_ACHARONIM:
-                continue
+            cit_cat = str(cit.get("category") or "")
+            is_secondary_witness = classify_witness_chronology(sref, cit_cat)[0] >= TIER_EARLY_ACHARONIM
             role = str(cit.get("usage_role") or "proof_text")
             for anc in [cit.get("source_anchor")] + list(cit.get("extra_anchors") or []):
                 if not isinstance(anc, dict):
@@ -218,26 +223,55 @@ def build_corpus_quote_memory(
                         sig = tuple(toks[i : i + n])
                         if len(set(sig)) < 2:
                             continue
+                        if is_secondary_witness:
+                            secondary_by_sig[sig].add(sref)
+                            continue
                         rec = sig_stats[sig].setdefault(
-                            sref, {"mids": set(), "roles": [], "sample": trim_word_boundary(ex, 160)}
+                            sref, {"mids": set(), "roles": [], "cats": [], "sample": trim_word_boundary(ex, 160)}
                         )
                         rec["mids"].add(mid)
                         rec["roles"].append(role)
+                        if cit_cat:
+                            rec["cats"].append(cit_cat)
                 if len(toks) == 2 and len(set(toks)) == 2:
                     sig2 = tuple(toks)
+                    if is_secondary_witness:
+                        secondary_by_sig[sig2].add(sref)
+                        continue
                     rec2 = sig_stats[sig2].setdefault(
-                        sref, {"mids": set(), "roles": [], "sample": trim_word_boundary(ex, 160)}
+                        sref, {"mids": set(), "roles": [], "cats": [], "sample": trim_word_boundary(ex, 160)}
                     )
                     rec2["mids"].add(mid)
                     rec2["roles"].append(role)
+                    if cit_cat:
+                        rec2["cats"].append(cit_cat)
+
+    reg = get_works_registry()
+    cat_priority = {c.citation_category: c.priority for c in reg.corpora.values()}
 
     df_cache: dict[str, int] = {}
     entries: list[dict[str, Any]] = []
     seen_sigs: set[tuple[str, ...]] = set()
+    wmap_votes: dict[str, set[str]] = defaultdict(set)
     for sig, by_ref in sorted(sig_stats.items(), key=lambda kv: (-len(kv[0]), kv[0])):
-        if len(by_ref) != 1:
-            continue  # Conflicting refs across corpus -> skip
-        sref, info = next(iter(by_ref.items()))
+        canonical_over: list[str] = []
+        if len(by_ref) == 1:
+            sref, info = next(iter(by_ref.items()))
+        else:
+            scored: list[tuple[int, int, int, str, dict[str, Any]]] = []
+            for r_cand, r_info in by_ref.items():
+                top_cat = max(set(r_info["cats"]), key=r_info["cats"].count) if r_info["cats"] else ""
+                c_tier, _ = classify_witness_chronology(r_cand, top_cat)
+                c_prio = cat_priority.get(top_cat, 99)
+                scored.append((c_tier, c_prio, -len(r_info["mids"]), r_cand, r_info))
+            scored.sort()
+            best_tier, best_prio, _, sref, info = scored[0]
+            strictly_dominant = best_tier <= TIER_RISHONIM and all(
+                (best_tier, best_prio) < (ot, op) for ot, op, _, _, _ in scored[1:]
+            )
+            if not strictly_dominant:
+                continue  # Same-tier / same-category ties remain uncollapsed
+            canonical_over = sorted(or_ref for _, _, _, or_ref, _ in scored[1:])
         mid_cnt = len(info["mids"])
         min_df = min((_sqlite_rare_df(sqlite_cur, st, df_cache) for st in sig), default=9999)
         if min_df >= 50:
@@ -255,16 +289,21 @@ def build_corpus_quote_memory(
             continue
         seen_sigs.add(sig)
         top_role = max(set(info["roles"]), key=info["roles"].count)
-        entries.append(
-            {
-                "stems": list(sig),
-                "sefaria_ref": sref,
-                "default_role": top_role,
-                "distinct_maamarim": mid_cnt,
-                "min_sqlite_df": min_df if min_df < 9999 else None,
-                "sample_he": info["sample"],
-            }
-        )
+        ent_out: dict[str, Any] = {
+            "stems": list(sig),
+            "sefaria_ref": sref,
+            "default_role": top_role,
+            "distinct_maamarim": mid_cnt,
+            "min_sqlite_df": min_df if min_df < 9999 else None,
+            "sample_he": info["sample"],
+        }
+        sec_extra = secondary_by_sig.get(sig, set())
+        all_over = sorted((set(canonical_over) | sec_extra) - {sref})
+        if all_over:
+            ent_out["canonical_over_refs"] = all_over
+            for sec_r in all_over:
+                wmap_votes[sec_r].add(sref)
+        entries.append(ent_out)
 
     # Merge promoted entries from AdaptiveLearningStore (`core_citation.learned_quote_witnesses`)
     if store is not None:
@@ -295,11 +334,15 @@ def build_corpus_quote_memory(
         except Exception as exc:
             log.debug("Could not merge learned_quote_witnesses: %s", exc)
 
+    witness_canonical_map = {
+        sec_r: next(iter(prim_set)) for sec_r, prim_set in sorted(wmap_votes.items()) if len(prim_set) == 1
+    }
     entries.sort(key=lambda e: (-len(e["stems"]), -e["distinct_maamarim"], e["sefaria_ref"], e["stems"]))
     mem_doc = {
         "schema_version": SCHEMA_VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "entry_count": len(entries),
+        "witness_canonical_map": witness_canonical_map,
         "entries": entries,
     }
     if write and eff_out is not None:
@@ -311,14 +354,14 @@ def load_corpus_quote_memory(memory_path: Path | None = None) -> dict[str, Any]:
     """Load `corpus_quote_memory.json` cleanly, returning an empty structure if missing."""
     eff_mem = DEFAULT_MEMORY_PATH if memory_path is None else memory_path
     if not Path(eff_mem).exists():
-        return {"schema_version": SCHEMA_VERSION, "entry_count": 0, "entries": []}
+        return {"schema_version": SCHEMA_VERSION, "entry_count": 0, "witness_canonical_map": {}, "entries": []}
     try:
         doc = json.loads(Path(eff_mem).read_text(encoding="utf-8"))
         if isinstance(doc, dict) and isinstance(doc.get("entries"), list):
             return doc
     except Exception as exc:
         log.warning("Failed reading corpus quote memory %s: %s", eff_mem, exc)
-    return {"schema_version": SCHEMA_VERSION, "entry_count": 0, "entries": []}
+    return {"schema_version": SCHEMA_VERSION, "entry_count": 0, "witness_canonical_map": {}, "entries": []}
 
 
 def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list[tuple[int, int, str, str]]:
