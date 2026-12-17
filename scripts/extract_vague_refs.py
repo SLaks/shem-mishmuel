@@ -101,7 +101,9 @@ LEAD_BACKTRACK_RE = re.compile(
     r"דאיתא|איתא|וכתב[וה]?|שפירשו|ופירשו|ש?דחקו)\s+$"
 )
 
-TRAILING_CUE_RE = re.compile(r"^(?:\s+ז[\"״]ל|\s+עכת?[\"״]ד|\s+עכ[\"״]ל)*\s*(?:[,:\]\)]|אך\b)")
+TRAILING_CUE_RE = re.compile(
+    r"^(?:\s+(?:ז[\"״]ל|עכת?[\"״]ד|עכ[\"״]ל|ובזוה[\"״]ק|ובמדרש|ובספה[\"״]ק|ובספרים|ובכתבי\s+האר[\"״]י))*\s*(?:[.,:\]\)]|אך\b)"
+)
 
 PRE_INTRO_ONLY_RE = re.compile(r"^\s*(?:ו?הדבר\s+ידוע|ו?עוד\s+הדבר\s+ידוע|כידוע)\s*$")
 
@@ -122,10 +124,13 @@ def compute_clause_anchor(raw: str, cue_start: int, cue_end: int) -> tuple[int, 
     cs = cue_start
     ce = cue_end
 
-    # Check if this is a trailing cue right before comma/colon/closing bracket (e.g., "...שהן העיינין כידוע בכתבי האריז\"ל:")
+    # Check if this is a trailing cue right before comma/period/colon/closing bracket
     tail = raw[cue_end:]
     prev_slice = raw[:cue_start]
     m_prev_all = list(re.finditer(r"[,:\[\(\n]", prev_slice))
+    # Skip an immediately adjacent delimiter right before a trailing cue (`..., כדאיתא בספה"ק,`)
+    while m_prev_all and len(re.sub(r"\s+", "", prev_slice[m_prev_all[-1].end() :])) < 12:
+        m_prev_all.pop()
     prev_seg = prev_slice[m_prev_all[-1].end() :] if m_prev_all else prev_slice[-90:]
     is_trailing = (
         bool(TRAILING_CUE_RE.match(tail))
@@ -139,7 +144,10 @@ def compute_clause_anchor(raw: str, cue_start: int, cue_end: int) -> tuple[int, 
             cs = max(m_prev_all[-1].end(), cue_start - 135)
         else:
             cs = max(0, cue_start - 110)
-        m_trail_end = re.match(r"^(?:\s+ז[\"״]ל|\s+עכת?[\"״]ד|\s+עכ[\"״]ל)*", tail)
+        m_trail_end = re.match(
+            r"^(?:\s+(?:ז[\"״]ל|עכת?[\"״]ד|עכ[\"״]ל|ובזוה[\"״]ק|ובמדרש|ובספה[\"״]ק|ובספרים|ובכתבי\s+האר[\"״]י))*",
+            tail,
+        )
         ce = cue_end + (m_trail_end.end() if m_trail_end else 0)
     else:
         # Include short preposition before cue (e.g. עפ"י / כידוע / כמו שכתבו / ודחקו)

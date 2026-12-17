@@ -202,7 +202,8 @@ _SELF_V_STEMS = (
 _BMAK_EXPR = r"(?<![א-ת])(?:ו?(?:במק[\"״׳']א|במ[\"״]א|במקו[\"״]א|במקום\s+אחר|במקומות\s+אחרים))(?![א-ת])"
 _MID_MOD = r"(?:\s+(?:בזה|כבר|גם|שם|לעיל|אצלינו|אצלנו|זאת|זה|דבר\s+זה)){0,3}"
 _LEAD_CONJ = (
-    r"(?:(?:עפ[\"״]י|עפי[\"״]מ|על\s+פי)\s+)?(?:(?:עם|את)\s+)?(?:מה\s+ש|כמו\s+ש|כאשר\s+|כפי\s+ש|שכבר\s+|כבר\s+|אשר\s+)"
+    r"(?:(?:עפ[\"״]י|עפי[\"״]מ|על\s+פי)\s+)?(?:(?:עם|את)\s+)?"
+    r"(?:מה\s+ש(?:כבר\s+)?|כמו\s+ש(?:כבר\s+)?|כאשר\s+(?:כבר\s+)?|כפי\s+ש(?:כבר\s+)?|שכבר\s+|כבר\s+|אשר\s+(?:כבר\s+)?)"
 )
 
 _AUTHOR_ACTION_RE = re.compile(
@@ -223,7 +224,8 @@ _NAMED_SECTION_CUE_RE = re.compile(
 )
 
 BEIT_ABBA_CUE_RE = re.compile(
-    r'(?:אבי\s+אדמו["״]ר(?:\s+זצוק["״]ל)?|אאמו["״]ר(?:\s+זצוק["״]ל)?|'
+    r'(?:אבי\s+אדו?מו["״]ר(?:\s+ז(?:צוק|נללה|צללה|צ)["״](?:ל|ה))?|'
+    r'אאמו["״]ר(?:\s+ז(?:צוק|נללה|צללה|צ)["״](?:ל|ה))?|'
     r'מפי\s+אבא\s+מארי|אבא\s+מארי(?:\s+ז["״]ל)?|אבני\s+נזר|אגלי\s+טל)'
 )
 _BEIT_ABBA_STOP_STEMS = frozenset(
@@ -2235,6 +2237,7 @@ def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[dict[str, Any]]:
         SELECT unit_ref, section_id, section_title_he, chapter, year_he, year_num, he_ref, he_text
         FROM shem_mishmuel_corpus
         WHERE he_text LIKE '%אבי אדמו%'
+           OR he_text LIKE '%אבי אדומו%'
            OR he_text LIKE '%אאמו%'
            OR he_text LIKE '%אבא מארי%'
            OR he_text LIKE '%אבני נזר%'

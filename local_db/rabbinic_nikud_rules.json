@@ -615,6 +615,55 @@
       "allowed_prefixes": ["", "ו"],
       "require_next": ["טוב"],
       "require_prev_window": {"radius": 4, "tokens": ["מדתו", "מדת", "ענין", "בחינת", "סור", "מרע", "הי", "היה"]}
+    },
+    {
+      "rule_id": "colloc_toar_noun",
+      "stem": "תואר",
+      "target_pointed": "תּוֹאַר",
+      "allow_proclitics": true
+    },
+    {
+      "rule_id": "colloc_meidan_daynuhu",
+      "stem": "מידן",
+      "target_pointed": "מֵידָן",
+      "allow_proclitics": false,
+      "require_next_prefixes": ["דיינ", "דינ", "דן"]
+    },
+    {
+      "rule_id": "colloc_bercho_bemaor",
+      "stem": "ברכו",
+      "target_pointed": "בֵּרְכוֹ",
+      "allow_proclitics": false,
+      "require_next_prefixes": ["במאור", "באור", "במן", "בנר"]
+    },
+    {
+      "rule_id": "colloc_kulo_esh",
+      "stem": "אש",
+      "target_pointed": "אֵשׁ",
+      "allow_proclitics": false,
+      "require_prev_stems_proclitic": ["כולו", "כלו"]
+    },
+    {
+      "rule_id": "colloc_esh_mechalah",
+      "stem": "מכלה",
+      "target_pointed": "מְכַלָּה",
+      "allow_proclitics": true,
+      "require_prev_stems_proclitic": ["אש"]
+    },
+    {
+      "rule_id": "colloc_eino_meniach",
+      "stem": "מניח",
+      "target_pointed": "מֵנִיחַ",
+      "allow_proclitics": false,
+      "require_prev_stems_proclitic": ["אינו", "איננו"],
+      "forbid_window": {"radius": 2, "match_proclitics": false, "tokens": ["תפילין", "תפילי", "תפלין", "ברכה"]}
+    },
+    {
+      "rule_id": "colloc_velo_neemar_diyuk",
+      "stem": "נאמר",
+      "target_pointed": "נֶאֱמַר",
+      "allow_proclitics": false,
+      "require_prev": ["ולא"]
     }
   ]
 }

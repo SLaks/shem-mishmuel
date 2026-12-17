@@ -432,6 +432,7 @@ def run_corpus_health_audit(
             mid, doc, cache_dir=eff_cache_dir, nakdan_dir=eff_nakdan_dir, sec_nikud_cache=sec_nikud_cache
         )
     )
+    missing_hinted_cache = sorted(mid for mid in shard_docs if not (eff_cache_dir / f"{mid}.json").exists())
     nikud_outliers = audit_global_nikud_consistency(shard_docs)
 
     with open_readonly_or_empty_sqlite(eff_sqlite_path) as conn:
@@ -455,6 +456,9 @@ def run_corpus_health_audit(
             "missing_count": len(missing_cache),
             "missing_maamarim": missing_cache,
             "coverage_ratio": round((len(shard_docs) - len(missing_cache)) / max(1, len(shard_docs)), 4),
+            "hinted_ktm_cached_shards": len(shard_docs) - len(missing_hinted_cache),
+            "missing_hinted_ktm_count": len(missing_hinted_cache),
+            "missing_hinted_ktm_maamarim": missing_hinted_cache,
         },
         "citations": citation_report,
         "nikud": {
@@ -476,6 +480,11 @@ def print_health_summary(report: dict[str, Any]) -> None:
     print("\nCORPUS HEALTH TELEMETRY REPORT:")
     print(f"  Shards scanned:              {report['shards_scanned']}")
     print(f"  Dicta cache coverage:        {dc['cached_shards']}/{dc['total_shards']} ({dc['coverage_ratio']:.1%})")
+    if dc.get("missing_hinted_ktm_count", 0) > 0:
+        print(
+            f"  Hinted KTM cache missing:    {dc['missing_hinted_ktm_count']}/{dc['total_shards']} "
+            "(run repair_nikud_and_homographs.py --fetch-dicta --apply)"
+        )
     print(f"  Coarse Zohar daf refs:       {cr['coarse_zohar_ref_count']}")
     print(f"  Cross-maamar citation drift: {cr['cross_maamar_citation_drift_count']}")
     print(f"  Girsa rare-word rivals:      {cr['girsa_variant_rare_rival_count']}")

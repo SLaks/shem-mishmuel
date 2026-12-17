@@ -563,8 +563,15 @@ def find_anchor_span_in_segment(
         tok_skels[k] = [skeleton_word_clean(w) for w in ws]
         tok_arams[k] = [aramaic_stem_norm(w) for w in ws]
 
-    for win in range(3, max_win + 1):
+    pre_zone_txt = " ".join(tokens[k]["cons"] for k in range(max(0, z_sw - 3), min(len(tokens), z_sw + 1)))
+    scriptural_cue_rx = r"(?<![\u05D0-\u05EA])(?:כתיב|דכתיב|שנאמר|שנא|בפסוק|כמש|הכתוב|האמור)(?![\u05D0-\u05EA])"
+    zone_has_scriptural_cue = bool(re.search(scriptural_cue_rx, pre_zone_txt))
+    for win in range(2, max_win + 1):
         for wi in range(z_sw, z_ew - win + 2):
+            if win == 2 and not zone_has_scriptural_cue:
+                pre_wi_txt = " ".join(tokens[k]["cons"] for k in range(max(0, wi - 3), wi))
+                if not re.search(scriptural_cue_rx, pre_wi_txt):
+                    continue
             wj = wi + win - 1
             sub_toks = tokens[wi : wj + 1]
             w_list = [w for t in sub_toks if t["cons"] for w in t["cons"].split() if len(w) >= 2]
@@ -575,9 +582,15 @@ def find_anchor_span_in_segment(
 
             exact_hits = len(set(w_list) & t_words)
             skel_hits = len(set(w_skel_list) & t_skels)
+            morph_prefix_hits = 0.0
+            for sk in set(w_skel_list) - t_skels:
+                if len(sk) >= 4 and any(len(ts) >= 4 and sk[:4] == ts[:4] for ts in t_skels):
+                    morph_prefix_hits += 0.85
             aram_hits = len(set(w_aram_list) & t_aram)
-            eff_hits = max(exact_hits, skel_hits * 0.95, aram_hits * 0.90)
-            if eff_hits < 2.0:
+            eff_hits = max(exact_hits, skel_hits * 0.95 + morph_prefix_hits, aram_hits * 0.90)
+            if eff_hits < (1.75 if win == 2 else 2.0):
+                continue
+            if win == 2 and not any(len(w) >= 4 for w in w_list):
                 continue
 
             denom = max(1, len(w_skel_list) or len(w_list))
@@ -805,7 +818,13 @@ def close_citation_spans(
     if not raw or not citations:
         return False
 
-    from .editorial_sync import CLAUSE_BREAK_STEMS, TRAILING_META_TOKENS, _clean_tok, _is_intro_or_wrapper
+    from .editorial_sync import (
+        CLAUSE_BREAK_STEMS,
+        TRAILING_META_TOKENS,
+        _clean_tok,
+        _is_intro_or_wrapper,
+        trim_anchor_token_bounds,
+    )
 
     def _same_sub(cs: int, ce: int) -> bool:
         if not seg_subs:
@@ -867,27 +886,47 @@ def close_citation_spans(
                 cit.pop("quote_spans", None)
                 changed = True
 
-        # 2. Trim swallowed leading introducers / trailing meta-conjunctions, and clip chain children
+        # 2. Trim swallowed leading introducers, locators, commentary cues, post-comma breaks, and chain children
         is_chain_child = bool(cit.get("cited_via"))
+        sref_c = str(cit.get("sefaria_ref") or "")
+        is_comm_cit = (
+            " on " in sref_c
+            or any(x in sref_c for x in ('רש"י', "רשי", 'רמב"ן', "תוספות"))
+            or any(x in str(cit.get("display_ref_he") or "") for x in ('רש"י', "רשי", 'רמב"ן', "תוספות"))
+        )
         for anc_idx, anc in enumerate([cit["source_anchor"]] + list(cit.get("extra_anchors") or [])):
             cs, ce = int(anc["char_start"]), int(anc["char_end"])
             if cs < 0 or ce <= cs or ce > len(raw):
                 continue
             anc_ex = str(anc.get("excerpt_he") or excerpt)
             anc_stems = _canonical_stem_set(anc_ex)
-            toks = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", raw[cs:ce])]
-            if len(toks) < 2:
+            toks_rel = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", raw[cs:ce])]
+            if len(toks_rel) < 2:
                 continue
-            w0, w1 = 0, len(toks) - 1
-            while w0 < w1 and _is_intro_or_wrapper(toks[w0][2]):
-                w_norm = norm_search_text(expand_search_abbreviations(_clean_tok(toks[w0][2]), include_aramaic=True))
+            tok_objs = [
+                {"w": i, "cs": cs + rs, "ce": cs + re_i, "raw": rtxt} for i, (rs, re_i, rtxt) in enumerate(toks_rel)
+            ]
+            w0, w1 = 0, len(toks_rel) - 1
+            while w0 < w1 and _is_intro_or_wrapper(toks_rel[w0][2]):
+                w_norm = norm_search_text(
+                    expand_search_abbreviations(_clean_tok(toks_rel[w0][2]), include_aramaic=True)
+                )
                 if not w_norm or not any(_fold_mem_nun_stem(p) in anc_stems for p in w_norm.split()):
                     w0 += 1
                 else:
                     break
+            w0, w1 = trim_anchor_token_bounds(
+                raw,
+                tok_objs,
+                w0,
+                w1,
+                anc_stems,
+                anc_ex,
+                is_commentary=is_comm_cit,
+            )
             while w1 > w0:
-                rt = _clean_tok(toks[w1][2])
-                prev_raw = toks[w1 - 1][2]
+                rt = _clean_tok(toks_rel[w1][2])
+                prev_raw = toks_rel[w1 - 1][2]
                 is_meta_or_conj = rt in TRAILING_META_TOKENS or matches_with_proclitics(rt, CLAUSE_BREAK_STEMS)
                 if is_meta_or_conj or (
                     prev_raw.endswith((",", ";", ":")) and not _gap_words_align_to_canonical(rt, anc_stems)
@@ -897,8 +936,8 @@ def close_citation_spans(
                         w1 -= 1
                         continue
                 break
-            new_cs = cs + toks[w0][0]
-            new_ce = cs + toks[w1][1]
+            new_cs = cs + toks_rel[w0][0]
+            new_ce = cs + toks_rel[w1][1]
             while new_ce > new_cs and raw[new_ce - 1] in ",.;:?! ":
                 new_ce -= 1
 

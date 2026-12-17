@@ -34,6 +34,7 @@ from smlib.corpus_quote_memory import (
     load_corpus_quote_memory,
 )
 from smlib.hebrew_norm import parse_hebrew_gematria, strip_proclitics
+from smlib.hebrew_text import strip_diacritics
 from smlib.logging_utils import get_logger
 from smlib.quote_worthiness import evaluate_citation_worthiness, has_local_explicit_cue
 from smlib.work_matcher import zohar_daf_to_parsha_refs
@@ -728,9 +729,30 @@ def _center_excerpt_for_anchor(target_he: str, query_text: str, max_len: int = 6
         best_pos = (sp + 1) if sp >= 0 else best_pos
     slice_t = txt[best_pos : best_pos + max_len]
     if best_pos + max_len < len(txt):
-        sp_end = slice_t.rfind(" ")
-        if sp_end > max_len // 2:
-            slice_t = slice_t[:sp_end]
+        sent_cut = -1
+        min_sent_cut = int(max_len * 0.65)
+        for sep in (". ", ": ", "׃ ", "? ", "! "):
+            pos_s = slice_t.rfind(sep)
+            if pos_s >= min_sent_cut:
+                sent_cut = max(sent_cut, pos_s + len(sep.rstrip()))
+        if sent_cut >= min_sent_cut:
+            slice_t = slice_t[:sent_cut]
+        else:
+            sp_end = slice_t.rfind(" ")
+            if sp_end > max_len // 2:
+                slice_t = slice_t[:sp_end]
+            while slice_t:
+                tail_s = slice_t.rstrip()
+                if tail_s.endswith((",", ";", ":")) and len(tail_s) > max_len // 2:
+                    slice_t = tail_s[:-1].rstrip()
+                    continue
+                sp_last = tail_s.rfind(" ")
+                if sp_last > max_len // 2:
+                    last_plain = strip_diacritics(tail_s[sp_last + 1 :]).strip(",;:")
+                    if re.fullmatch(r"[א-ת][\"״׳']?", last_plain):
+                        slice_t = tail_s[:sp_last].rstrip().rstrip(",;:")
+                        continue
+                break
     prefix = "..." if best_pos > 0 else ""
     suffix = "..." if (best_pos + len(slice_t)) < len(txt) else ""
     return f"{prefix}{slice_t.strip()}{suffix}".strip()
@@ -1589,6 +1611,310 @@ def _cached_quote_memory() -> dict[str, Any]:
     return _SHARED_QUOTE_MEMORY_CACHE[1]
 
 
+def _apply_sefaria_witness_update(
+    cit: dict[str, Any],
+    *,
+    new_ref: str,
+    new_url: str,
+    new_cat: str,
+    new_text: str,
+    new_href: str,
+    exact_text: str,
+    audits_by_id: dict[str, dict[str, Any]],
+    lic_resolver: Any,
+) -> None:
+    """Update a citation's Sefaria witness fields, excerpt, license, and audit record in place."""
+    cit["sefaria_ref"] = new_ref
+    cit["sefaria_url"] = new_url or f"https://www.sefaria.org/{new_ref.replace(' ', '_').replace(':', '.')}"
+    if new_cat or new_ref:
+        cit["category"] = hrr.citation_category_for_ref(new_ref, new_cat) if new_ref else new_cat
+    try:
+        cit["display_ref_he"] = hrr.resolve_hebrew_ref(new_ref, new_href or cit.get("display_ref_he") or "")
+    except (ValueError, sqlite3.Error) as exc:
+        log.debug("display_ref_he unresolved for %s: %s", new_ref, exc)
+    cit["canonical_excerpt_he"] = _center_excerpt_for_anchor(new_text, exact_text, max_len=560)
+    cit.pop("quote_spans", None)
+    if lic_resolver is not None:
+        lic_meta = lic_resolver.resolve("sefaria", sefaria_ref=new_ref, sefaria_url=cit["sefaria_url"])
+        for lk in ("source_license", "source_license_url", "source_version_title", "source_version_url"):
+            if lic_meta.get(lk):
+                cit[lk] = lic_meta[lk]
+    aid = (cit.get("verification") or {}).get("audit_id")
+    if aid and aid in audits_by_id:
+        bi = audits_by_id[aid].get("blind_inputs")
+        if isinstance(bi, dict):
+            bi["candidate_sefaria_ref"] = new_ref
+
+
+def _unify_witnesses_within_maamar(
+    doc: dict[str, Any],
+    sqlite_cur: sqlite3.Cursor,
+    audits_by_id: dict[str, dict[str, Any]],
+    lic_resolver: Any,
+) -> bool:
+    """
+    Systemic witness unification inside a Maamar:
+    1. Prefer canonical Midrash Rabbah over Midrash Tanchuma (Buber) when Rabbah matches equally well
+       or already co-occurs in the same sentence (unless the text explicitly cites Tanchuma).
+    2. Propagate earlier canonical witnesses (e.g. Rashi cited earlier and recalled with כנ"ל / identical
+       author paraphrase stems in later segments) instead of re-guessing generic Midrashim.
+    """
+    cits = list(doc.get("citations") or [])
+    if not cits:
+        return False
+    segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", []) if s.get("seg_index") is not None}
+    changed = False
+
+    def _non_stop_stems(txt: str) -> list[str]:
+        return [
+            czm.skeleton_vav_yod(_strip_single_proclitic(w))
+            for w in czm.norm_cons(czm.expand_aramaic_abbrs(txt)).split()
+            if len(w) >= 3 and w not in czm.STOPWORDS_HE
+        ]
+
+    # Pass A: Upgrade unattributed Midrash Tanchuma (Buber) to matching Midrash Rabbah
+    by_seg: dict[int, list[dict[str, Any]]] = {}
+    for c in cits:
+        by_seg.setdefault(int(c.get("seg_index") or 0), []).append(c)
+
+    for si, seg_cits in by_seg.items():
+        seg_raw = str((segs_by_idx.get(si) or {}).get("source_raw") or "")
+        rabbah_neighbors = [
+            nc
+            for nc in seg_cits
+            if "Rabbah" in str(nc.get("sefaria_ref") or "") and nc.get("source_text_available", True)
+        ]
+        for cit in seg_cits:
+            sref = str(cit.get("sefaria_ref") or "").strip()
+            if not sref.startswith("Midrash Tanchuma"):
+                continue
+            anc = cit.get("source_anchor") or {}
+            ex = str(anc.get("exact_text") or "").strip()
+            cs = int(anc.get("char_start") or 0)
+            win = seg_raw[max(0, cs - 60) : min(len(seg_raw), cs + len(ex) + 40)] if seg_raw else ""
+            if "תנחומא" in win:
+                continue
+            q_stems = _non_stop_stems(ex)
+            if len(q_stems) < 2:
+                continue
+            q_set = set(q_stems)
+
+            picked: tuple[str, str, str, str, str] | None = None
+            for rc in rabbah_neighbors:
+                r_anc = rc.get("source_anchor") or {}
+                r_cs = int(r_anc.get("char_start") or 0)
+                if abs(r_cs - cs) > 220:
+                    continue
+                r_ref = str(rc.get("sefaria_ref") or "")
+                row_r = sqlite_cur.execute(
+                    """
+                    SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text,
+                           COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref))
+                    FROM segments s WHERE s.sefaria_ref=?
+                    """,
+                    (r_ref,),
+                ).fetchone()
+                if not row_r or not row_r[3]:
+                    continue
+                r_stems = set(_non_stop_stems(row_r[3]))
+                if sum(1 for st in q_set if st in r_stems) / len(q_set) >= 0.65:
+                    picked = (row_r[0], row_r[1] or "", row_r[2] or "midrash", row_r[3], row_r[4] or "")
+                    break
+
+            if picked is None:
+                probes = sorted(
+                    {
+                        _strip_single_proclitic(w)
+                        for w in czm.norm_cons(czm.expand_aramaic_abbrs(ex)).split()
+                        if len(w) >= 3 and w not in czm.STOPWORDS_HE
+                    },
+                    key=len,
+                    reverse=True,
+                )[:2]
+                if len(probes) >= 2:
+                    try:
+                        rows_rb = sqlite_cur.execute(
+                            """
+                            SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text,
+                                   COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref))
+                            FROM segments_fts f
+                            JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                            WHERE f.he_consonants MATCH ?
+                              AND s.sefaria_ref LIKE '%Rabbah%'
+                              AND s.word_count <= 2500
+                            LIMIT 25
+                            """,
+                            (" ".join(f'"{p}"' for p in probes),),
+                        ).fetchall()
+                    except sqlite3.Error:
+                        rows_rb = []
+                    best_rb: tuple[float, tuple[str, str, str, str, str]] | None = None
+                    for rrow in rows_rb:
+                        if not rrow[3]:
+                            continue
+                        ov = czm.asymmetric_word_overlap(ex, rrow[3])
+                        if ov >= 0.72 and (best_rb is None or ov > best_rb[0]):
+                            best_rb = (ov, (rrow[0], rrow[1] or "", rrow[2] or "midrash", rrow[3], rrow[4] or ""))
+                    if best_rb is not None:
+                        picked = best_rb[1]
+
+            if picked is not None:
+                n_ref, n_url, n_cat, n_txt, n_href = picked
+                if n_ref != sref:
+                    _apply_sefaria_witness_update(
+                        cit,
+                        new_ref=n_ref,
+                        new_url=n_url,
+                        new_cat=n_cat,
+                        new_text=n_txt,
+                        new_href=n_href,
+                        exact_text=ex,
+                        audits_by_id=audits_by_id,
+                        lic_resolver=lic_resolver,
+                    )
+                    changed = True
+
+    # Pass B: Intra-maamar callback propagation (`כנ"ל` / repeated paraphrase phrase from earlier segment)
+    ordered_cits = sorted(
+        cits,
+        key=lambda c: (int(c.get("seg_index") or 0), int((c.get("source_anchor") or {}).get("char_start") or 0)),
+    )
+    for idx_c, cit in enumerate(ordered_cits):
+        if cit.get("category") == "tanach" or cit.get("source_provider", "sefaria") != "sefaria":
+            continue
+        cur_ref = str(cit.get("sefaria_ref") or "").strip()
+        if not cur_ref or get_works_registry().is_external_ref(cur_ref):
+            continue
+        si = int(cit.get("seg_index") or 0)
+        anc = cit.get("source_anchor") or {}
+        ex = str(anc.get("exact_text") or "").strip()
+        cs, ce = int(anc.get("char_start") or 0), int(anc.get("char_end") or 0)
+        c_stems = set(_non_stop_stems(ex))
+        if len(c_stems) < 2:
+            continue
+        seg_raw = str((segs_by_idx.get(si) or {}).get("source_raw") or "")
+        win = seg_raw[max(0, cs - 60) : min(len(seg_raw), ce + 50)] if seg_raw else ""
+        has_callback = bool(re.search(r'(?:כ?נ["״]ל|כמ["״]ש\s+לעיל|לעיל)', win))
+        cur_is_tanchuma = cur_ref.startswith("Midrash Tanchuma")
+        if not (has_callback or cur_is_tanchuma):
+            continue
+        if "תנחומא" in win:
+            continue
+
+        for prev in ordered_cits[:idx_c]:
+            p_si = int(prev.get("seg_index") or 0)
+            if p_si >= si:
+                continue
+            p_ref = str(prev.get("sefaria_ref") or "").strip()
+            if not p_ref or p_ref == cur_ref or p_ref.startswith("Midrash Tanchuma"):
+                continue
+            p_ex = str((prev.get("source_anchor") or {}).get("exact_text") or "").strip()
+            p_stems = set(_non_stop_stems(p_ex))
+            if not p_stems:
+                continue
+            shared = len(c_stems & p_stems)
+            if shared < 2 or shared / min(len(c_stems), len(p_stems)) < 0.65:
+                continue
+            p_tier, _ = classify_witness_chronology(p_ref, str(prev.get("category") or ""))
+            c_tier, _ = classify_witness_chronology(cur_ref, str(cit.get("category") or ""))
+            if not (has_callback or p_tier <= c_tier):
+                continue
+            row_p = sqlite_cur.execute(
+                """
+                SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text,
+                       COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref))
+                FROM segments s WHERE s.sefaria_ref=?
+                """,
+                (p_ref,),
+            ).fetchone()
+            if row_p and row_p[3]:
+                _apply_sefaria_witness_update(
+                    cit,
+                    new_ref=row_p[0],
+                    new_url=row_p[1] or "",
+                    new_cat=row_p[2] or str(prev.get("category") or ""),
+                    new_text=row_p[3],
+                    new_href=row_p[4] or str(prev.get("display_ref_he") or ""),
+                    exact_text=ex,
+                    audits_by_id=audits_by_id,
+                    lic_resolver=lic_resolver,
+                )
+                changed = True
+                break
+
+    return changed
+
+
+_ZOHAR_SINGLE_VERS_RE = re.compile(r"^(Zohar,\s+.+?\s+\d+):(\d+)$")
+
+
+def _stitch_anaphoric_zohar_verse(
+    doc: dict[str, Any],
+    sqlite_cur: sqlite3.Cursor,
+) -> bool:
+    """
+    When a Zohar citation points to verse `N >= 2` whose text opens with a pronoun/question
+    (`אמאי אקרי`, `ביה`, `דאיהו`, `עליה`) and verse `N - 1` supplies the referent subject sentence
+    (`ומאן איהו... אלא דא...`) relevant to the Maamar segment, prepend that closing referent
+    clause to `canonical_excerpt_he` so the citation is immediately intelligible.
+    """
+    cits = doc.get("citations") or []
+    if not cits:
+        return False
+    segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", []) if s.get("seg_index") is not None}
+    changed = False
+    for cit in cits:
+        if cit.get("source_provider", "sefaria") != "sefaria" or not cit.get("source_text_available", True):
+            continue
+        sref = str(cit.get("sefaria_ref") or "").strip()
+        m_z = _ZOHAR_SINGLE_VERS_RE.match(sref)
+        if not m_z:
+            continue
+        v_num = int(m_z.group(2))
+        if v_num < 2:
+            continue
+        cur_txt = _fetch_full_source_text(cit, sqlite_cur)
+        cur_ex = str(cit.get("canonical_excerpt_he") or "").strip()
+        if not cur_txt or not cur_ex:
+            continue
+        cur_plain = strip_diacritics(re.sub(r"<[^>]+>", "", cur_txt).replace("&nbsp;", " ")).strip()
+        if not re.match(
+            r"^\s*(?:אמאי|ומאן|הני|ואילין|דאיהו|ביה|עליה|אף\s+על\s+גב)", cur_plain
+        ) and not cur_ex.startswith("..."):
+            continue
+        prev_ref = f"{m_z.group(1)}:{v_num - 1}"
+        row_prev = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (prev_ref,)).fetchone()
+        if not row_prev or not (row_prev[0] or "").strip():
+            continue
+        prev_txt = re.sub(r"<[^>]+>", "", row_prev[0]).replace("&nbsp;", " ").strip()
+        m_tail = re.search(
+            r"((?:וּ?מַאן|אֶלָּא\s+דָּא|דָּא\s+)[^.?!]{8,140}[.?!:](?:\s*[^.?!]{4,90}[.?!])?)\s*$",
+            prev_txt[-260:],
+        )
+        if not m_tail:
+            continue
+        ref_intro = re.sub(r"\s+", " ", m_tail.group(1)).strip()
+        if czm.norm_cons(ref_intro[:24]) in czm.norm_cons(cur_ex):
+            continue
+        seg_raw = str((segs_by_idx.get(int(cit.get("seg_index") or 0)) or {}).get("source_raw") or "")
+        ex = str((cit.get("source_anchor") or {}).get("exact_text") or "")
+        ref_stems = {
+            czm.skeleton_vav_yod(_strip_single_proclitic(w))
+            for w in czm.norm_cons(ref_intro).split()
+            if len(w) >= 3 and w not in czm.STOPWORDS_HE
+        }
+        cur_stems = _stem_set_for_text(cur_ex)
+        seg_stems = _stem_set_for_text(seg_raw)
+        if not (ref_stems & seg_stems) and not (ref_stems & cur_stems):
+            continue
+        body_len = max(240, 580 - len(ref_intro))
+        centered_body = _center_excerpt_for_anchor(cur_txt, ex, max_len=body_len)
+        cit["canonical_excerpt_he"] = f"[{ref_intro}] {centered_body}"
+        cit.pop("quote_spans", None)
+        changed = True
+    return changed
+
+
 def backfill_known_distinctive_citations(
     doc: dict[str, Any],
     sqlite_cur: sqlite3.Cursor,
@@ -2238,6 +2564,14 @@ def _extend_leading_matched_words(
     raw_src_words = {w for w in czm.norm_cons(czm.expand_aramaic_abbrs(full_source_he)).split() if len(w) >= 3}
     if not src_stems:
         return False
+    norm_full_seq = [
+        czm.skeleton_vav_yod(w)
+        for w in czm.norm_cons(
+            czm.expand_aramaic_abbrs(full_source_he.replace("\u05be", " ").replace("-", " "))
+        ).split()
+        if w
+    ]
+    src_bigrams = {(norm_full_seq[i], norm_full_seq[i + 1]) for i in range(len(norm_full_seq) - 1)}
 
     from smlib.editorial_sync import _is_intro_or_wrapper
 
@@ -2253,14 +2587,26 @@ def _extend_leading_matched_words(
             break
         prv_word = m_prv.group(1)
         prv_cons = czm.norm_cons(prv_word)
+        m_first = re.match(r"^\s*([^\s,.;:?!()“”]+)", seg_raw[cur_cs:ce])
+        first_skel = czm.skeleton_vav_yod(czm.norm_cons(m_first.group(1))) if m_first else ""
+        prv_skel = czm.skeleton_vav_yod(prv_cons)
+        is_contiguous_stop = (
+            prv_cons in czm.STOPWORDS_HE
+            and prv_cons not in {"כי", "וכי", "וכן", "ולא", "אלא", "אבל", "הנה", "והנה", "לפיכך", "היינו", "דהיינו"}
+            and bool(first_skel)
+            and (
+                (prv_skel, first_skel) in src_bigrams
+                or (_strip_single_proclitic(prv_skel), _strip_single_proclitic(first_skel)) in src_bigrams
+            )
+        )
         if (
             len(prv_cons) < 2
             or '"' in prv_word
             or "״" in prv_word
-            or prv_cons in czm.STOPWORDS_HE
             or _is_intro_or_wrapper(prv_word)
             or czm.hn.matches_with_proclitics(prv_cons, _EXTEND_BOUNDARY_CUES)
-            or not _token_matches_source_word(prv_word, src_stems, raw_src_words)
+            or (prv_cons in czm.STOPWORDS_HE and not is_contiguous_stop)
+            or (not is_contiguous_stop and not _token_matches_source_word(prv_word, src_stems, raw_src_words))
         ):
             break
         cur_cs = min_cs + m_prv.start(1)
@@ -3217,6 +3563,7 @@ def process_shard_chains_and_diyuk(
     ch0 = normalize_spaced_sefaria_refs(doc, sqlite_cur, audits_by_id)
     ch0a = resolve_coarse_tanach_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0b = repair_wrong_witness_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
+    ch0b_uni = _unify_witnesses_within_maamar(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0_hon = enforce_primary_source_honesty(doc, sqlite_cur, audits_by_id)
     ch0c = backfill_known_distinctive_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0_sham = resolve_anaphoric_sham_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
@@ -3224,6 +3571,7 @@ def process_shard_chains_and_diyuk(
     ch0d = canonicalize_zohar_and_repeated_quotes(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0d_amud = normalize_bavli_amud_citations(doc, audits_by_id)
     ch0e = trim_kushya_anchors_and_recenter(doc, sqlite_cur, idf_cache=_SHARED_IDF_CACHE)
+    ch0e_zohar = _stitch_anaphoric_zohar_verse(doc, sqlite_cur)
     ch1 = deduplicate_same_segment_citations(doc)
     ch2 = trim_tail_swallow_anchors(doc, sqlite_cur)
     ch3 = harvest_inner_tanach_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
@@ -3244,6 +3592,7 @@ def process_shard_chains_and_diyuk(
             ch0,
             ch0a,
             ch0b,
+            ch0b_uni,
             ch0_hon,
             ch0c,
             ch0_sham,
@@ -3251,6 +3600,7 @@ def process_shard_chains_and_diyuk(
             ch0d,
             ch0d_amud,
             ch0e,
+            ch0e_zohar,
             ch1,
             ch2,
             ch3,
@@ -3275,6 +3625,7 @@ def process_shard_chains_and_diyuk(
             ch0,
             ch0a,
             ch0b,
+            ch0b_uni,
             ch0_hon,
             ch0c,
             ch0_sham,
@@ -3282,6 +3633,7 @@ def process_shard_chains_and_diyuk(
             ch0d,
             ch0d_amud,
             ch0e,
+            ch0e_zohar,
             ch1,
             ch2,
             ch3,

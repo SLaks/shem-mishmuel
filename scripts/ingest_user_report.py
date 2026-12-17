@@ -30,6 +30,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 from smlib.adaptive_learning import AdaptiveLearningStore, DEFAULT_LEARNING_PATH
 from smlib.audits_store import load_audits_doc
 from smlib.chronology import TIER_EARLY_ACHARONIM, TIER_LATE_ACHARONIM, classify_witness_chronology
+from smlib.citation_graph import is_clean_angle_label_he
 from smlib.citation_matcher import close_citation_spans
 from smlib.citation_scorer import check_status_lattice
 from smlib.editorial_sync import verify_segment_editorial_parity
@@ -69,6 +70,8 @@ def parse_user_report(report_path: Path) -> list[dict[str, Any]]:
             sel_m = re.search(r"Selected text:\s*\n?```\n?([\s\S]+?)```", body)
         ctx_m = re.search(r"Context:\s*(.+)", body)
         cid_m = re.search(r"id=`([^`]+)`", body)
+        ttype_m = re.search(r"Target:\s*`([a-z_]+)`", body)
+        ref_m = re.search(r"ref=`([^`]+)`", body)
         seg_num = int(str(m.group("seg")).split(".")[0])
         items.append(
             {
@@ -76,6 +79,8 @@ def parse_user_report(report_path: Path) -> list[dict[str, Any]]:
                 "category": m.group("category").strip(),
                 "maamar_id": m.group("maamar_id").strip(),
                 "seg_index": seg_num,
+                "target_type": (ttype_m.group(1).strip() if ttype_m else ""),
+                "ref_he": (ref_m.group(1).strip() if ref_m else ""),
                 "selected_text": (sel_m.group(1).strip() if sel_m else ""),
                 "context": (ctx_m.group(1).strip() if ctx_m else ""),
                 "target_id": (cid_m.group(1).strip() if cid_m else ""),
@@ -85,7 +90,7 @@ def parse_user_report(report_path: Path) -> list[dict[str, Any]]:
 
 
 def classify_item_signature(item: dict[str, Any]) -> str:
-    """Assign a canonical defect-class signature across all 12 citation, editorial, and nikud classes."""
+    """Assign a canonical defect-class signature across all citation, editorial, and nikud classes."""
     cat = str(item.get("category") or "").lower()
     ctx = str(item.get("context") or "").lower()
     sel = str(item.get("selected_text") or "")
@@ -98,6 +103,10 @@ def classify_item_signature(item: dict[str, Any]) -> str:
             return "nikud_cohortative_verb"
         if any(p in sel for p in ("סוּר", "מְרַע", "עָשָׂה", "טוֹב")):
             return "nikud_idiom_bigram"
+        if any(k in ctx for k in ("future tense", "noun", "צירה")) or any(
+            w in sel for w in ("וַיַּעֲרוֹךְ", "הִתְוַדְּעוּ", "מַנִּיחַ", "תּוֹאִר", "הָאֱדֹם", "בָּרְכוּ", "מִכִּלָּה", "מִיָּדָן")
+        ):
+            return "nikud_tense_or_pos_clash"
         return "uncited_verse_nikud"
     if cat == "punctuation":
         if "should not be in quotes" in ctx or "shouldn't have quotes" in ctx:
@@ -107,11 +116,48 @@ def classify_item_signature(item: dict[str, Any]) -> str:
         if sel.strip().endswith("“") or "אַךְ“" in sel or "אך“" in sel:
             return "stale_quote_overshoot"
         return "orphan_quote_pair"
-    if any(k in ctx for k in ("irrelevant", "entirely irrelevant", "glue")):
+    if "related pieces labeled" in ctx or "כיוון:" in ctx:
+        return "garbled_angle_label"
+    if "doesn't seem to be relevant" in ctx or "does not seem to be relevant" in ctx:
+        return "anaphoric_excerpt_missing_referent"
+    if any(k in ctx for k in ("irrelevant", "entirely irrelevant", "glue")) or sel.strip() in (
+        'והנה ידוע מה שאמרו ז"ל',
+        'מה שאמרו ז"ל',
+    ):
         return "unworthy_or_glue_citation"
-    if any(k in ctx for k in ("primary", "original", "siddur", "טור", "מדרש", "ליקוטי תורה", "סידור", "אריז")):
+    if any(
+        k in ctx
+        for k in (
+            "primary",
+            "original",
+            "siddur",
+            "טור",
+            "מדרש",
+            "ליקוטי תורה",
+            "סידור",
+            "אריז",
+            "wrong person",
+            "should quote",
+            "prefer ",
+        )
+    ):
         return "secondary_work_hijack"
-    if any(k in ctx for k in ("extend", "next word", "misplaced", "split", "part of next", "one citation")):
+    if any(
+        k in ctx
+        for k in (
+            "extend",
+            "next word",
+            "misplaced",
+            "split",
+            "part of next",
+            "one citation",
+            "span is too long",
+            "span is wrong",
+            "include previous word",
+            "span should start",
+            "should not include",
+        )
+    ):
         return "span_boundary_error"
     if "hole" in ctx:
         return "span_hole"
@@ -164,7 +210,35 @@ def check_item_detected(
                 return True, f"quote_worthiness.{dec.reason}"
         return False, ""
 
+    if sig == "garbled_angle_label":
+        tid = str(item.get("target_id") or "")
+        for c in seg_cits:
+            lbl = str(c.get("angle_label_he") or "").strip()
+            if (not tid or c.get("citation_id") == tid) and lbl and not is_clean_angle_label_he(lbl):
+                return True, "citation_graph.is_clean_angle_label_he"
+        return False, ""
+
+    if sig == "anaphoric_excerpt_missing_referent":
+        tid = str(item.get("target_id") or "")
+        for c in seg_cits:
+            if tid and c.get("citation_id") != tid:
+                continue
+            sref = str(c.get("sefaria_ref") or "")
+            ex = str(c.get("canonical_excerpt_he") or "").strip()
+            if re.match(r"^Zohar,\s+.+\s+\d+:(?:[2-9]|\d{2,})$", sref) and not ex.startswith("["):
+                return True, "zohar_anaphoric_excerpt_check"
+        return False, ""
+
     if sig == "span_boundary_error":
+        raw_seg = str(seg.get("source_raw") or "")
+        subs = list((seg.get("editorial") or {}).get("sub_segments") or [])
+        probe_cits = [dict(c) for c in seg_cits]
+        for pc in probe_cits:
+            pc["source_anchor"] = dict(pc["source_anchor"])
+            if "extra_anchors" in pc:
+                pc["extra_anchors"] = [dict(ea) for ea in pc["extra_anchors"]]
+        if close_citation_spans(raw_seg, probe_cits, seg_index=si, seg_subs=subs):
+            return True, "citation_matcher.close_citation_spans"
         for i_c, ca in enumerate(seg_cits):
             acs, ace = (
                 int((ca.get("source_anchor") or {}).get("char_start") or 0),
@@ -206,9 +280,18 @@ def check_item_detected(
             return True, "obligation_ledger.audit_maamar_obligations"
         return False, ""
 
-    if sig in ("uncited_verse_nikud", "nikud_transitivity_object", "nikud_cohortative_verb", "nikud_idiom_bigram"):
-        # Check if the phrase has skeleton overlap with an uncited phrase or known shingle target
-        sel_clean = norm_search_text(expand_search_abbreviations(str(item.get("selected_text") or "")))
+    if sig in (
+        "uncited_verse_nikud",
+        "nikud_transitivity_object",
+        "nikud_cohortative_verb",
+        "nikud_idiom_bigram",
+        "nikud_tense_or_pos_clash",
+    ):
+        sel_raw = str(item.get("selected_text") or "")
+        nk_seg = str(seg.get("source_nikud") or "")
+        if sel_raw and sel_raw in nk_seg:
+            return True, "nikud_exact_form_detector"
+        sel_clean = norm_search_text(expand_search_abbreviations(sel_raw))
         sk_toks = [fold_final_letters(skeleton_vav_yod(w)) for w in sel_clean.split() if w]
         if len(sk_toks) >= 2:
             raw_sk = [
@@ -490,9 +573,13 @@ def audit_corpus_process(
         "illegal_curly_quote_spans": 0,
         "duplicate_paragraph_concepts": 0,
         "syntactic_nikud_traps": 0,
+        "garbled_angle_labels": 0,
     }
     nikud_trap_re = re.compile(
-        r"(?:י\u05b4ח\u05b0?י\u05b6'\s+או\u05b9?תו\u05b9|ה\u05b2ד\u05b8ח\u05b8ה\s+א\u05b6ת|נ\u05b5ר\u05b0ד)"
+        r"(?:י\u05b4ח\u05b0?י\u05b6'\s+או\u05b9?תו\u05b9|ה\u05b2ד\u05b8ח\u05b8ה\s+א\u05b6ת|נ\u05b5ר\u05b0ד|"
+        r"ל\u05b9א\s+נ\u05b9אמ\u05b7ר|ת\u05bcו\u05b9א\u05b4ר|ה\u05b8א\u05b1ד\u05b9ם|מ\u05b4י\u05bc\u05b8ד\u05b8ן|"
+        r"וכו'\s+ו\u05b7י\u05bc|ב\u05bc\u05b0ש\u05c1\u05b7ב\u05bc\u05b8ת\s+ב\u05bc\u05b8ר\u05b0כו\u05bc|"
+        r"מ\u05b4כ\u05bc\u05b4ל\u05bc\u05b8ה|א\u05b5ינו\u05b9\s+מ\u05b7נ\u05bc\u05b4יח\u05b7|א\u05b7ח\u05b7ר\s+ה\u05b4ת\u05b0ו\u05b7ד\u05bc\u05b0עו\u05bc)"
     )
 
     with open_readonly_or_empty_sqlite(db_path) as sconn:
@@ -544,6 +631,9 @@ def audit_corpus_process(
             sc = by_seg.get(si, [])
             seen_conc: set[str] = set()
             for idx_a, ca in enumerate(sc):
+                albl = str(ca.get("angle_label_he") or "").strip()
+                if albl and not is_clean_angle_label_he(albl):
+                    metrics["garbled_angle_labels"] += 1
                 sa = ca.get("source_anchor") or {}
                 acs, ace = int(sa.get("char_start") or 0), int(sa.get("char_end") or 0)
                 tier_a, _ = classify_witness_chronology(str(ca.get("sefaria_ref") or ""), str(ca.get("category") or ""))

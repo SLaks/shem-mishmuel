@@ -866,9 +866,27 @@
       "era_tier": 4,
       "court_id": null,
       "aliases_he": [
-        "רבנו יונה"
+        "רבנו יונה",
+        "רבינו יונה"
       ],
-      "abbreviations_he": []
+      "abbreviations_he": [
+        "ר\"י"
+      ]
+    },
+    "ben_ish_chai": {
+      "canonical_he": "רבי יוסף חיים מבגדאד (הבן איש חי)",
+      "canonical_en": "Rabbi Yosef Chaim of Baghdad (Ben Ish Chai)",
+      "death_year": 1909,
+      "era_tier": 6,
+      "court_id": null,
+      "aliases_he": [
+        "הבן איש חי",
+        "רבי יוסף חיים מבגדאד",
+        "רבנו יוסף חיים"
+      ],
+      "abbreviations_he": [
+        "בא\"ח"
+      ]
     },
     "arama": {
       "canonical_he": "רבי יצחק עראמה",
@@ -3438,7 +3456,9 @@
         "אבני נזר (הגדה של פסח)",
         "אבני נזר (מסורת בית אבא)",
         "אאמו\"ר",
-        "כ\"ק אאמו\"ר"
+        "כ\"ק אאמו\"ר",
+        "אבי אדומו\"ר",
+        "אבי אדמו\"ר"
       ],
       "aliases_en": [
         "avnei nezer",
@@ -13864,11 +13884,19 @@
         "שערי תשובה"
       ],
       "aliases_he": [
-        "שערי תשובה"
+        "שערי תשובה",
+        "רבינו יונה",
+        "רבנו יונה",
+        "ר\"י"
       ],
-      "aliases_en": [],
-      "authority_cue_id": null,
-      "authority_cue_prefixes": [],
+      "aliases_en": [
+        "shaarei teshuvah",
+        "rabbeinu yonah"
+      ],
+      "authority_cue_id": "rabbeinu_yonah",
+      "authority_cue_prefixes": [
+        "Sha'arei Teshuvah%"
+      ],
       "min_words_embed": 18,
       "display_ref_en_base": "Sha'arei Teshuvah",
       "oral_tradition_author_he": "רבנו יונה מגירונדי",
@@ -15843,6 +15871,50 @@
       "web_sefer_order": null
     },
     {
+      "work_id": "aderet_eliyahu_ben_ish_chai",
+      "sefer_he": "אדרת אליהו (בן איש חי)",
+      "sefer_en": "Aderet Eliyahu (Ben Ish Chai)",
+      "author_id": "ben_ish_chai",
+      "author_he": "רבי יוסף חיים מבגדאד (הבן איש חי)",
+      "corpus_id": "chassidus_acharonim",
+      "category": "acharonim_chassidus",
+      "intellectual_stream": "parshanut_aggadah",
+      "court_id": null,
+      "book_slug": "aderet-eliyahu-ben-ish-chai",
+      "canonical_order": 22,
+      "chronology_tier": 6,
+      "author_death_year": 1909,
+      "published_year": null,
+      "license_class": "public_domain",
+      "reliability": "primary",
+      "register": "he",
+      "is_supercommentary_of": null,
+      "is_halachic": false,
+      "is_multi_volume": false,
+      "is_umbrella": false,
+      "include_in_chassidic_catalog": false,
+      "sefaria_prefixes": [
+        "Aderet Eliyahu (Rabbi Yosef Chaim)"
+      ],
+      "provider_bindings": [],
+      "external_work_he_aliases": [
+        "אדרת אליהו (בן איש חי)",
+        "אדרת אליהו לבן איש חי"
+      ],
+      "aliases_he": [
+        "אדרת אליהו (בן איש חי)",
+        "אדרת אליהו לבן איש חי"
+      ],
+      "aliases_en": [],
+      "authority_cue_id": null,
+      "authority_cue_prefixes": [],
+      "min_words_embed": 18,
+      "display_ref_en_base": "Aderet Eliyahu (Ben Ish Chai)",
+      "oral_tradition_author_he": "רבי יוסף חיים מבגדאד (הבן איש חי)",
+      "in_web_sefer_aliases": false,
+      "web_sefer_order": null
+    },
+    {
       "work_id": "pnei_yehoshua",
       "sefer_he": "פני יהושע",
       "sefer_en": "Pnei Yehoshua",
@@ -17620,6 +17692,50 @@
       "web_sefer_order": null
     },
     {
+      "work_id": "aderet_eliyahu_ben_ish_chai",
+      "sefer_he": "אדרת אליהו (בן איש חי)",
+      "sefer_en": "Aderet Eliyahu (Ben Ish Chai)",
+      "author_id": "ben_ish_chai",
+      "author_he": "רבי יוסף חיים מבגדאד (הבן איש חי)",
+      "corpus_id": "chassidus_acharonim",
+      "category": "acharonim_chassidus",
+      "intellectual_stream": "parshanut_aggadah",
+      "court_id": null,
+      "book_slug": "aderet-eliyahu-ben-ish-chai",
+      "canonical_order": 22,
+      "chronology_tier": 6,
+      "author_death_year": 1909,
+      "published_year": null,
+      "license_class": "public_domain",
+      "reliability": "primary",
+      "register": "he",
+      "is_supercommentary_of": null,
+      "is_halachic": false,
+      "is_multi_volume": false,
+      "is_umbrella": false,
+      "include_in_chassidic_catalog": false,
+      "sefaria_prefixes": [
+        "Aderet Eliyahu (Rabbi Yosef Chaim)"
+      ],
+      "provider_bindings": [],
+      "external_work_he_aliases": [
+        "אדרת אליהו (בן איש חי)",
+        "אדרת אליהו לבן איש חי"
+      ],
+      "aliases_he": [
+        "אדרת אליהו (בן איש חי)",
+        "אדרת אליהו לבן איש חי"
+      ],
+      "aliases_en": [],
+      "authority_cue_id": null,
+      "authority_cue_prefixes": [],
+      "min_words_embed": 18,
+      "display_ref_en_base": "Aderet Eliyahu (Ben Ish Chai)",
+      "oral_tradition_author_he": "רבי יוסף חיים מבגדאד (הבן איש חי)",
+      "in_web_sefer_aliases": false,
+      "web_sefer_order": null
+    },
+    {
       "work_id": "beur_hagra",
       "sefer_he": "ביאור הגר\"א",
       "sefer_en": "Beur HaGra",
@@ -17658,6 +17774,50 @@
       "min_words_embed": 22,
       "display_ref_en_base": "Beur HaGra",
       "oral_tradition_author_he": "הגאון מווילנא (הגר\"א)",
+      "in_web_sefer_aliases": false,
+      "web_sefer_order": null
+    },
+    {
+      "work_id": "aderet_eliyahu_ben_ish_chai",
+      "sefer_he": "אדרת אליהו (בן איש חי)",
+      "sefer_en": "Aderet Eliyahu (Ben Ish Chai)",
+      "author_id": "ben_ish_chai",
+      "author_he": "רבי יוסף חיים מבגדאד (הבן איש חי)",
+      "corpus_id": "chassidus_acharonim",
+      "category": "acharonim_chassidus",
+      "intellectual_stream": "parshanut_aggadah",
+      "court_id": null,
+      "book_slug": "aderet-eliyahu-ben-ish-chai",
+      "canonical_order": 22,
+      "chronology_tier": 6,
+      "author_death_year": 1909,
+      "published_year": null,
+      "license_class": "public_domain",
+      "reliability": "primary",
+      "register": "he",
+      "is_supercommentary_of": null,
+      "is_halachic": false,
+      "is_multi_volume": false,
+      "is_umbrella": false,
+      "include_in_chassidic_catalog": false,
+      "sefaria_prefixes": [
+        "Aderet Eliyahu (Rabbi Yosef Chaim)"
+      ],
+      "provider_bindings": [],
+      "external_work_he_aliases": [
+        "אדרת אליהו (בן איש חי)",
+        "אדרת אליהו לבן איש חי"
+      ],
+      "aliases_he": [
+        "אדרת אליהו (בן איש חי)",
+        "אדרת אליהו לבן איש חי"
+      ],
+      "aliases_en": [],
+      "authority_cue_id": null,
+      "authority_cue_prefixes": [],
+      "min_words_embed": 18,
+      "display_ref_en_base": "Aderet Eliyahu (Ben Ish Chai)",
+      "oral_tradition_author_he": "רבי יוסף חיים מבגדאד (הבן איש חי)",
       "in_web_sefer_aliases": false,
       "web_sefer_order": null
     },
@@ -17702,6 +17862,50 @@
       "min_words_embed": 18,
       "display_ref_en_base": "Yahel Ohr on Zohar",
       "oral_tradition_author_he": "הגאון מווילנא (הגר\"א)",
+      "in_web_sefer_aliases": false,
+      "web_sefer_order": null
+    },
+    {
+      "work_id": "aderet_eliyahu_ben_ish_chai",
+      "sefer_he": "אדרת אליהו (בן איש חי)",
+      "sefer_en": "Aderet Eliyahu (Ben Ish Chai)",
+      "author_id": "ben_ish_chai",
+      "author_he": "רבי יוסף חיים מבגדאד (הבן איש חי)",
+      "corpus_id": "chassidus_acharonim",
+      "category": "acharonim_chassidus",
+      "intellectual_stream": "parshanut_aggadah",
+      "court_id": null,
+      "book_slug": "aderet-eliyahu-ben-ish-chai",
+      "canonical_order": 22,
+      "chronology_tier": 6,
+      "author_death_year": 1909,
+      "published_year": null,
+      "license_class": "public_domain",
+      "reliability": "primary",
+      "register": "he",
+      "is_supercommentary_of": null,
+      "is_halachic": false,
+      "is_multi_volume": false,
+      "is_umbrella": false,
+      "include_in_chassidic_catalog": false,
+      "sefaria_prefixes": [
+        "Aderet Eliyahu (Rabbi Yosef Chaim)"
+      ],
+      "provider_bindings": [],
+      "external_work_he_aliases": [
+        "אדרת אליהו (בן איש חי)",
+        "אדרת אליהו לבן איש חי"
+      ],
+      "aliases_he": [
+        "אדרת אליהו (בן איש חי)",
+        "אדרת אליהו לבן איש חי"
+      ],
+      "aliases_en": [],
+      "authority_cue_id": null,
+      "authority_cue_prefixes": [],
+      "min_words_embed": 18,
+      "display_ref_en_base": "Aderet Eliyahu (Ben Ish Chai)",
+      "oral_tradition_author_he": "רבי יוסף חיים מבגדאד (הבן איש חי)",
       "in_web_sefer_aliases": false,
       "web_sefer_order": null
     },

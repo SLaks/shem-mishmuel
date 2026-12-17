@@ -10,12 +10,13 @@ and verified `paraphrase_bridges` in an isolated local SQLite store.
 from __future__ import annotations
 
 from collections import Counter, defaultdict
-from collections.abc import Generator
+from collections.abc import Generator, Mapping
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import re
 import sqlite3
 import sys
 from typing import Any
@@ -530,11 +531,123 @@ def record_edge_feedback(
     return True
 
 
+_SURFACE_PUNCT_RE = re.compile(r"[^\u05D0-\u05EA\"'״׳\s\-]")
+_TRAILING_CONNECTOR_WORDS = frozenset({"של", "על", "אל", "עם", "מן", "את", "כי", "אשר", "הוא", "היא", "ו", "וב"})
+
+
+def _is_clean_surface_token(tok: str) -> bool:
+    """True when `tok` has natural Hebrew spelling (digits, quoted acronyms, or normal non-folded endings)."""
+    w = (tok or "").strip(".,;:?!()[] \t\n")
+    if not w:
+        return False
+    if w.isdigit():
+        return True
+    if any(q in w for q in ('"', "״", "'", "׳")):
+        return True
+    w_letters = w.strip(".,;:?!()[]\"'״׳ \t\n")
+    if len(w_letters) < 2:
+        return False
+    return w_letters[-1] not in ("כ", "מ", "נ", "פ", "צ")
+
+
+def is_clean_angle_label_he(label: str) -> bool:
+    """True when an `angle_label_he` string is non-empty and free of garbled search-stem tokens."""
+    raw = (label or "").strip()
+    if not raw:
+        return False
+    if re.fullmatch(r"כיוון\s+\d+", raw):
+        return True
+    body = re.sub(r"^כיוון:\s*", "", raw).strip()
+    toks = [t for t in re.split(r"[\s·]+", body) if t.strip(".,;:?!()[]\"'״׳")]
+    if not toks:
+        return False
+    return all(_is_clean_surface_token(t) for t in toks)
+
+
+def _build_natural_angle_label(
+    members: list[tuple[str, str]],
+    top_stems: list[str],
+    surface_phrases_by_rel: Mapping[str, str] | None,
+    *,
+    fallback_idx: int,
+) -> str:
+    """Build a natural Hebrew interpretive-angle label (never raw final-folded search stems)."""
+    sm_phrases: list[str] = []
+    ext_phrases: list[str] = []
+    if surface_phrases_by_rel:
+        for rel_ref, ekind in members:
+            raw_p = re.sub(r"\s+", " ", str(surface_phrases_by_rel.get(rel_ref) or "").strip())
+            if not raw_p:
+                continue
+            if ekind == "sm_expounds_primary":
+                sm_phrases.append(raw_p)
+            else:
+                ext_phrases.append(raw_p)
+
+    # 1. Map folded `top_stems` back to the most common clean surface words from cluster phrases
+    surface_by_stem: dict[str, Counter[str]] = defaultdict(Counter)
+    for phrase in sm_phrases + ext_phrases:
+        cleaned_p = _SURFACE_PUNCT_RE.sub(" ", phrase)
+        for raw_w in cleaned_p.split():
+            w = raw_w.strip(".,;:?!()[] \t\n-'\"׳״")
+            if len(w) < 2 or w in STOPWORDS_HE or not _is_clean_surface_token(w):
+                continue
+            for st in content_stems(w):
+                surface_by_stem[st][w] += 1
+
+    # 2. Prefer a clean, concise `step_he` from the cluster's Shem MiShmuel segments
+    if sm_phrases:
+        top_set = set(top_stems)
+
+        def _phrase_rank(p: str) -> tuple[int, int, int, str]:
+            p_stems = set(content_stems(p))
+            overlap = len(p_stems & top_set)
+            # Prefer moderate length phrases (<= 46 chars) with strong topical overlap
+            within_cap = 1 if len(p) <= 46 else 0
+            return (-within_cap, -overlap, len(p), p)
+
+        best_p = min(sm_phrases, key=_phrase_rank)
+        words = [w.strip(".,;:?!") for w in best_p.split() if w.strip(".,;:?!")]
+        chosen_words: list[str] = []
+        total_len = 0
+        for w in words:
+            add_len = len(w) + (1 if chosen_words else 0)
+            if chosen_words and (len(chosen_words) >= 6 or total_len + add_len > 44):
+                break
+            chosen_words.append(w)
+            total_len += add_len
+        while len(chosen_words) >= 2 and chosen_words[-1] in _TRAILING_CONNECTOR_WORDS:
+            chosen_words.pop()
+        if len(chosen_words) >= 2 and all(_is_clean_surface_token(w) for w in chosen_words):
+            return f"כיוון: {' '.join(chosen_words)}"
+
+    # 3. Fallback: join natural surface words recovered for top_stems (preserving ם/ן/ף/ך/ץ and prefixes)
+    picked_words: list[str] = []
+    seen_w: set[str] = set()
+    for st in top_stems:
+        cnt = surface_by_stem.get(st)
+        if cnt:
+            surf = cnt.most_common(1)[0][0]
+            if surf not in seen_w and _is_clean_surface_token(surf):
+                picked_words.append(surf)
+                seen_w.add(surf)
+                if len(picked_words) >= 3:
+                    break
+    if picked_words:
+        return "כיוון: " + " · ".join(picked_words)
+
+    clean_stems = [st for st in top_stems if _is_clean_surface_token(st)][:3]
+    if len(clean_stems) >= 2:
+        return "כיוון: " + " · ".join(clean_stems)
+    return f"כיוון {fallback_idx}"
+
+
 def cluster_angles_for_base_ref(
     conn: sqlite3.Connection,
     base_ref: str,
     *,
     sim_threshold: float = 0.72,
+    surface_phrases_by_rel: Mapping[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     """Cluster *Shem MiShmuel* & external edges on `base_ref` into shared interpretive angles."""
     rows = conn.execute(
@@ -599,7 +712,12 @@ def cluster_angles_for_base_ref(
         top_stems = [st for st, _ in cl["stem_counts"].most_common(4)]
         sig_key = f"{base_ref}|{'|'.join(sorted(top_stems[:3]))}|{idx}"
         angle_id = "ang-" + hashlib.sha1(sig_key.encode("utf-8")).hexdigest()[:8]
-        label_he = "כיוון: " + " · ".join(top_stems[:3]) if top_stems else f"כיוון {idx}"
+        label_he = _build_natural_angle_label(
+            cl["members"],
+            top_stems,
+            surface_phrases_by_rel,
+            fallback_idx=idx,
+        )
         sm_refs = [r for r, k in cl["members"] if k == "sm_expounds_primary"]
         ext_refs = [r for r, k in cl["members"] if k == "expounds_primary"]
         cent_blob = encode_f16_vec(cl["centroid"])

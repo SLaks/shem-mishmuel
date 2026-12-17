@@ -90,6 +90,34 @@ _EXPLICIT_CUE_RE = re.compile(
     r"|כמו\s+שכתב|שכתב\s|וז\"ל|האר\"י|אריז\"ל|כ\"ק\s+אאמו\"ר|כ\"ק\s+אבי"
     r")"
 )
+_INTRODUCER_STRIP_RE = re.compile(
+    r"(?:ו?הנה|ידוע|כבר|מה\s+ש?אמרו\s+ז[\"״']ל|ש?אמרו\s+ז[\"״']ל|תנו\s+רבנן|ת[\"״']ר|"
+    r"ו?כמ[\"״']ש|כמו\s+שכתב[וה]?|כמו\s+שאמרו|דאיתא|איתא\s+ב\S+|"
+    r"דכתיב|כתיב|שנא[\"״']?|שנאמר|וז[\"״']ל|עכ[\"״']ל|ז[\"״']ל)"
+)
+_TRAILING_AUTH_MISMATCH_RE = re.compile(
+    r"\s+ו?ב?(?P<auth>זוה[\"״']ק|תקה[\"״']ז|מדרש|רש[\"״']י|רמב[\"״']ן|גמ[\"״']|ש[\"״']ס)$"
+)
+
+
+def _has_conflicting_trailing_authority(exact: str, sref: str, cat: str) -> bool:
+    """True only when a trailing authority cue names a different corpus family than `sref`/`cat`."""
+    m = _TRAILING_AUTH_MISMATCH_RE.search(exact or "")
+    if not m:
+        return False
+    auth = re.sub(r"[\"'״׳\s]+", "", m.group("auth"))
+    if auth in ("זוהק", "תקהז"):
+        return cat != "zohar_kabbalah"
+    if auth == "מדרש":
+        return cat not in ("midrash", "midrash_aggadah", "midrash_halacha")
+    if auth in ("גמ", "שס"):
+        return cat not in ("bavli", "yerushalmi")
+    if auth == "רשי":
+        return "rashi" not in sref.lower() and 'רש"י' not in sref and "רשי" not in sref
+    if auth == "רמבן":
+        return "ramban" not in sref.lower() and 'רמב"ן' not in sref
+    return False
+
 
 _LOG_ODDS_CACHE: dict[tuple[str, int, str], tuple[float, int, int]] = {}
 
@@ -111,8 +139,8 @@ def _content_stems(text: str) -> list[str]:
     for tok in cleaned.split():
         if len(tok) < 2 or tok in STOPWORDS_HE:
             continue
-        st = fold_final_letters(strip_proclitics(tok, max_strip=2, min_stem_len=2))
-        if len(st) >= 2 and st not in STOPWORDS_HE:
+        st = fold_final_letters(strip_proclitics(tok, max_strip=1, min_stem_len=3))
+        if len(st) >= 3 and st not in STOPWORDS_HE:
             out.append(st)
     return out
 
@@ -215,12 +243,87 @@ def compute_prose_log_odds(
     return res
 
 
+def _strip_introducer_tokens(phrase_text: str) -> str:
+    """Strip framing/authority introducer cues (`מה שאמרו ז\"ל`, `והנה`, `ידוע`) before glue checking."""
+    return re.sub(r"\s+", " ", _INTRODUCER_STRIP_RE.sub(" ", phrase_text or "")).strip(".,;:?!()[]\"'״׳ ")
+
+
 def _is_syntactic_discourse_glue(phrase_text: str) -> bool:
-    stems = _content_stems(phrase_text)
+    stripped_core = _strip_introducer_tokens(phrase_text)
+    if not stripped_core:
+        return True
+    stems = _content_stems(stripped_core)
     if not stems:
         return True
     substantive = [s for s in stems if s not in _CONNECTOR_STEMS and len(s) >= 3]
     return len(substantive) <= 1
+
+
+def ordered_token_coverage(exact_he: str, source_he: str) -> float:
+    """Fraction of tokens in `exact_he` that align monotonically in `source_he`."""
+    ex_toks = norm_search_text(expand_search_abbreviations(exact_he or "", include_aramaic=True)).split()
+    ex_toks = [fold_final_letters(strip_proclitics(t, max_strip=1, min_stem_len=3)) for t in ex_toks if len(t) >= 2]
+    if not ex_toks:
+        return 0.0
+    src_toks = norm_search_text(
+        expand_search_abbreviations((source_he or "").replace("\u05be", " "), include_aramaic=True)
+    ).split()
+    src_norm = [fold_final_letters(strip_proclitics(t, max_strip=1, min_stem_len=3)) for t in src_toks if len(t) >= 2]
+    if not src_norm:
+        return 0.0
+    pos = 0
+    hits = 0
+    for et in ex_toks:
+        found = -1
+        for k in range(pos, len(src_norm)):
+            if src_norm[k] == et or (
+                len(et) >= 3 and len(src_norm[k]) >= 3 and (et in src_norm[k] or src_norm[k] in et)
+            ):
+                found = k
+                break
+        if found >= 0:
+            hits += 1
+            pos = found + 1
+    return hits / len(ex_toks)
+
+
+def _echoes_nearby_source_stems(
+    phrase_text: str,
+    seg_citations: Sequence[Mapping[str, Any]],
+    cur_cid: str,
+) -> bool:
+    """True when unattributed non-Tanach prose shares >=50% of its substantive stems with an earlier segment citation."""
+    p_words = [
+        fold_final_letters(t)
+        for t in norm_search_text(expand_search_abbreviations(phrase_text or "")).split()
+        if len(t) >= 3 and t not in STOPWORDS_HE
+    ]
+    p_stems = [s for s in _content_stems(phrase_text) if s not in _CONNECTOR_STEMS and len(s) >= 3]
+    p_probes = list(dict.fromkeys([*p_words, *p_stems]))
+    if len(p_probes) < 2:
+        return False
+    other_tokens: set[str] = set()
+    for other in seg_citations:
+        if str(other.get("citation_id") or "") == cur_cid:
+            continue
+        if other.get("source_text_available") is False:
+            continue
+        osa = other.get("source_anchor") or {}
+        other_txt = f"{osa.get('exact_text') or ''} {other.get('canonical_excerpt_he') or ''}"
+        other_tokens.update(
+            fold_final_letters(t)
+            for t in norm_search_text(expand_search_abbreviations(other_txt)).split()
+            if len(t) >= 3
+        )
+        other_tokens.update(s for s in _content_stems(other_txt) if len(s) >= 3)
+    if not other_tokens:
+        return False
+    hits = sum(
+        1
+        for ps in p_probes
+        if any(ps == os or (len(ps) >= 4 and len(os) >= 4 and ps[:4] == os[:4]) for os in other_tokens)
+    )
+    return (hits / len(p_probes)) >= 0.45
 
 
 def _echoes_nearby_cited_verse(
@@ -306,6 +409,22 @@ def evaluate_citation_worthiness(
     explicit_cue = has_local_explicit_cue(cit, segment_raw)
     log_odds, sm_df, canon_df = compute_prose_log_odds(exact, sqlite_cur=sqlite_cur)
     is_glue = _is_syntactic_discourse_glue(exact)
+    ver_flags = {
+        str(f) for f in (((cit.get("verification") or {}).get("accuracy_scores") or {}).get("action_flags") or [])
+    }
+    can_excerpt = str(cit.get("canonical_excerpt_he") or "")
+
+    # Reject bare introducer/authority stubs even when explicit cues (`שאמרו ז"ל`, `והנה ידוע`) appear inside them
+    if is_glue and cat != "tanach":
+        stripped_core = _strip_introducer_tokens(exact)
+        if not stripped_core or len([s for s in _content_stems(stripped_core) if s not in _CONNECTOR_STEMS]) <= 1:
+            return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "bare_introducer_glue")
+
+    if not explicit_cue and "EXPLICIT_WORK_MISMATCH" in ver_flags and tier >= TIER_RISHONIM:
+        return WorthinessDecision(False, orig_mode, False, False, True, log_odds, "explicit_work_mismatch")
+
+    if _has_conflicting_trailing_authority(exact, sref, cat) and tier >= TIER_RISHONIM:
+        return WorthinessDecision(False, orig_mode, False, False, True, log_odds, "trailing_authority_mismatch")
 
     if not explicit_cue and is_glue and tier >= TIER_RISHONIM:
         return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "syntactic_discourse_glue")
@@ -328,11 +447,19 @@ def evaluate_citation_worthiness(
                 f"unattributed_tier{tier}_archived(prec={prec:.2f})",
             )
 
+    if not explicit_cue and cat != "tanach":
+        if _echoes_nearby_cited_verse(exact, seg_citations, cs, ce, cid):
+            return WorthinessDecision(False, orig_mode, False, False, True, log_odds, "echoes_nearby_cited_verse")
+        if (
+            can_excerpt
+            and ordered_token_coverage(exact, can_excerpt) < 0.58
+            and _echoes_nearby_source_stems(exact, seg_citations, cid)
+        ):
+            return WorthinessDecision(False, orig_mode, False, False, True, log_odds, "unattributed_prose_echo")
+
     if not explicit_cue and tier >= TIER_RISHONIM:
         if is_glue:
             return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "syntactic_discourse_glue")
-        if _echoes_nearby_cited_verse(exact, seg_citations, cs, ce, cid):
-            return WorthinessDecision(False, orig_mode, False, False, True, log_odds, "echoes_nearby_cited_verse")
         if sm_df >= 5 and log_odds >= 0.8 and canon_df <= 2 and orig_mode != "implicit_allusion":
             return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "high_sm_prose_log_odds")
 
@@ -346,12 +473,19 @@ def evaluate_citation_worthiness(
     ):
         return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "single_word_fragment")
 
-    # 5. Concept-allusion retention (keep substantive concepts without curly quotes, dedup per segment)
+    # 5. Concept-allusion / unattributed non-Tanach paraphrase retention (zero curly quotes without >= 0.85 verbatim match)
     is_concept_allusion = orig_mode == "implicit_allusion" or (
         not explicit_cue and tier <= TIER_RISHONIM and len(words) <= 5 and cat != "tanach" and not is_glue
     )
     if is_concept_allusion:
         return WorthinessDecision(True, "implicit_allusion", False, True, False, log_odds, "substantive_concept")
+
+    if not explicit_cue and cat != "tanach":
+        ord_cov = ordered_token_coverage(exact, can_excerpt) if can_excerpt else 0.0
+        if ord_cov < 0.85:
+            return WorthinessDecision(
+                True, "paraphrase", False, False, False, log_odds, "unattributed_paraphrase_no_quotes"
+            )
 
     allow_q = orig_mode == "direct_quote"
     return WorthinessDecision(True, orig_mode, allow_q, False, False, log_odds, "worthy_citation")

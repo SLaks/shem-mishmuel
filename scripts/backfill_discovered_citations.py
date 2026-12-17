@@ -64,7 +64,8 @@ def _try_upgrade_unavailable_via_bridge(
     changed = False
     for cit in doc.get("citations") or []:
         sref = str(cit.get("sefaria_ref") or "").strip()
-        if cit.get("source_text_available", True) and not reg.is_external_ref(sref):
+        is_otzaria_fallback = sref.startswith("Otzaria:")
+        if cit.get("source_text_available", True) and not reg.is_external_ref(sref) and not is_otzaria_fallback:
             continue
         exact = str((cit.get("source_anchor") or {}).get("exact_text") or "").strip()
         if len(exact) < 6:
@@ -81,6 +82,32 @@ def _try_upgrade_unavailable_via_bridge(
             anc = czm.trace_primary_ancestor_from_late_hits(sqlite_cur, exact, "")
             if anc is not None and anc[4] >= 0.78:
                 cand_ref = anc[0]
+
+        # 3. Upgrade Otzaria Rashi/Bavli fallback to newly indexed `Rashi on <Tractate>` in Sefaria SQLite
+        if not cand_ref and is_otzaria_fallback and ("רשי" in sref or 'רש"י' in sref):
+            probes = [w for w in czm.norm_cons(exact).split() if len(w) >= 3 and w not in czm.STOPWORDS_HE][:3]
+            if len(probes) >= 2:
+                try:
+                    rows_r = sqlite_cur.execute(
+                        """
+                        SELECT s.sefaria_ref, s.he_text
+                        FROM segments_fts f
+                        JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                        WHERE f.he_consonants MATCH ?
+                          AND s.sefaria_ref LIKE 'Rashi on %'
+                          AND s.word_count <= 2500
+                        LIMIT 15
+                        """,
+                        (" ".join(f'"{p}"' for p in probes),),
+                    ).fetchall()
+                except sqlite3.Error:
+                    rows_r = []
+                best_r = max(
+                    ((czm.asymmetric_word_overlap(exact, str(ht or "")), str(sr)) for sr, ht in rows_r if ht),
+                    default=(0.0, ""),
+                )
+                if best_r[0] >= 0.65:
+                    cand_ref = best_r[1]
 
         if not cand_ref:
             continue

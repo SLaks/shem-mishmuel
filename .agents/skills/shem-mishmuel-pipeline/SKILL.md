@@ -195,9 +195,11 @@ uv run python scripts/pipeline_learning_cli.py --revoke <pipeline> <list_name> <
 ```
 Commit updates to `local_db/pipeline_learning.json`, `local_db/authority_cues_registry.json`, `local_db/rabbinic_nikud_rules.json`, and `local_db/corpus_quote_memory.json` in separate **data** Git commits per `AGENTS.md` Rule 2.
 
-### Step 6F: Contextual Rashei Tevos Disambiguation (`repair_rashei_tevos.py`) & Post-Merge Backfill / Expounders (`backfill_discovered_citations.py`, `citation_expounder_pipeline.py`)
-Before running Step 7 validation, disambiguate any newly added polysemous *rashei tevos* spans across the assembled shards (using `run_batch_wave.py` with `batch_glob: "rtbatch_[0-9]*.json"` and `Model: "flash"` when batches exist), run retroactive primary-source upgrades + Laminar/anaphora enforcement (`backfill_discovered_citations.py`), and run the 3-stage expounders & angle-clustering pass (`citation_expounder_pipeline.py`):
+### Step 6F: Contextual Rashei Tevos & Context-Hinted Dicta Nikud (`repair_rashei_tevos.py`, `repair_nikud_and_homographs.py`) & Post-Merge Backfill / Expounders (`backfill_discovered_citations.py`, `citation_expounder_pipeline.py`)
+Before running Step 7 validation, ensure every new shard has context-hinted `local_db/nakdan_ktivmale_cache/<maamar_id>.json` fetched and Layers 2–4 applied (`repair_nikud_and_homographs.py --fetch-dicta` / `--apply`, checked automatically by `audit_corpus_health.py`), disambiguate any newly added polysemous *rashei tevos* spans across the assembled shards (using `run_batch_wave.py` with `batch_glob: "rtbatch_[0-9]*.json"` and `Model: "flash"` when batches exist), run retroactive primary-source upgrades + Laminar/anaphora enforcement (`backfill_discovered_citations.py`), and run the 3-stage expounders & angle-clustering pass (`citation_expounder_pipeline.py`):
 ```powershell
+uv run python scripts/repair_nikud_and_homographs.py --fetch-dicta   # BypassSandbox=true when new shards lack nakdan_ktivmale_cache
+uv run python scripts/repair_nikud_and_homographs.py --apply --run-dir local_db/runs/<run_id>
 uv run python scripts/repair_rashei_tevos.py --prepare-batches
 # Run shem-author (Model: flash, --kind rtbatch) -> local_db/rt_disambig_authored/rtauthored_*.json
 uv run python scripts/repair_rashei_tevos.py --apply

@@ -16,6 +16,7 @@ Pure Python stdlib module keeping `segments[].editorial.sub_segments` and
 
 from __future__ import annotations
 
+from functools import lru_cache
 from pathlib import Path
 import re
 import sys
@@ -25,6 +26,7 @@ _SCRIPTS_ROOT = str(Path(__file__).resolve().parents[1])
 if _SCRIPTS_ROOT not in sys.path:
     sys.path.insert(0, _SCRIPTS_ROOT)
 
+from . import hebrew_ref_data as _hrd
 from .chronology import TIER_LATE_ACHARONIM, classify_witness_chronology
 from .hebrew_norm import (
     STOPWORDS_HE,
@@ -37,7 +39,7 @@ from .hebrew_norm import (
     strip_proclitic_prefix,
 )
 from .hebrew_text import DIACRITICS_RE, strip_diacritics
-from .quote_worthiness import has_local_explicit_cue
+from .quote_worthiness import has_local_explicit_cue, ordered_token_coverage
 
 __all__ = [
     "TRAILING_META_TOKENS",
@@ -210,6 +212,150 @@ _RHETORIC_SPLIT_STEMS: frozenset[str] = frozenset(
 _EXTRA_WRAPPER_TOKENS: frozenset[str] = frozenset(
     {"בשינוי", "לשון", "מעט", "הצריך", "לענינינו", "לעניינינו", "על", "בן", "בר", "רב", "רבי", "בשם", "של"}
 )
+_PRE_LOCUS_MARKER_RE = re.compile(
+    r"(?:^|[\s,(])(?:פ['׳]|פרשת|סדר|בסדר|בש[\"״]ס|בגמ['׳]|בגמרא|במס['׳]|במסכת|בריש|בד[\"״]ה)\s*$"
+)
+_COMMENTARY_INTERNAL_CUE_RE = re.compile(
+    r"^(?:ש?פ[יי]?רש[\"״']י|ש?פ[יי]?ר[\"״']ש[יי]|כ?מ[\"״]ש\s+רש[\"״']י|ש?פי['׳]|ו?פ[יי]?רש[\"״']י)$"
+)
+_TRAILING_AUTH_CUE_RE = re.compile(
+    r"^ו?ב?(?:זוה[\"״']ק|זוהר|תקה[\"״']ז|רש[\"״']י|רמב[\"״']ן|תוס['׳]|תוספות|מדרש|מד[\"״']ר|ש[\"״']ס|גמ['׳]|גמרא|כמ[\"״]ש|כדאיתא|וכמ[\"״]ש|וכדאיתא)$"
+)
+_NEGATIVE_DIYUK_TAIL_RE = re.compile(r"^ו?ל[או]\s+(?:נאמר|כתב|כתיב|אמר|הוזכר|קאמר|דבר|דיבר|מזכיר)\b")
+_LEADING_CONJ_WITH_COMMA: frozenset[str] = frozenset({"כי", "דכי", "הרי", "שהרי", "אף", "הנה", "והנה", "אך", "אבל"})
+_EXTENDED_CLAUSE_BREAKS: frozenset[str] = CLAUSE_BREAK_STEMS | {
+    "אך",
+    "אבל",
+    "רק",
+    "אלא",
+    "היינו",
+    "ודווקא",
+    "ודוקא",
+    'ומ"מ',
+    'וע"כ',
+    "לפיכך",
+}
+
+
+@lru_cache(maxsize=1)
+def _canonical_locator_names() -> tuple[frozenset[str], frozenset[str]]:
+    """Build prefix-free single-word and multi-word Parsha/Book/Tractate locator names from `hebrew_ref_data`."""
+    single: set[str] = set()
+    multi: set[str] = set()
+    sources: list[str] = []
+    sources.extend(_hrd.BAVLI_TRACTATES_HE.values())
+    sources.extend(v[0] for v in _hrd.TANACH_BOOKS_HE.values())
+    sources.extend(_hrd.SHARED_TITLES_HE.values())
+    for title in sources:
+        clean = _clean_tok(title)
+        for pref in ("פרשת ", "ספר ", "מגילת "):
+            if clean.startswith(pref):
+                clean = clean[len(pref) :].strip()
+        parts = clean.split()
+        if len(parts) == 1 and len(parts[0]) >= 2:
+            single.add(parts[0])
+        elif len(parts) >= 2:
+            multi.add(" ".join(parts[:2]))
+    return frozenset(single), frozenset(multi)
+
+
+def trim_anchor_token_bounds(
+    raw_full: str,
+    toks: list[dict[str, Any]],
+    w0: int,
+    w1: int,
+    src_stems: set[str],
+    canonical_excerpt_he: str = "",
+    *,
+    is_commentary: bool = False,
+) -> tuple[int, int]:
+    """Trim swallowed Parsha/Tractate locators, comma+conjunctions, commentary cues, and post-break tails."""
+    loc_single, loc_multi = _canonical_locator_names()
+
+    # 1. Trim leading Parsha/Tractate locator following `פ'` / `פרשת` / `בש"ס` / `בגמ'` / `במס'`
+    changed_head = True
+    while w0 < w1 and changed_head:
+        changed_head = False
+        raw_t0 = str(toks[w0]["raw"])
+        clean_t0 = _clean_tok(raw_t0)
+        cs_t0 = int(toks[w0]["cs"])
+        pre_txt = raw_full[:cs_t0] if raw_full else ""
+        if _PRE_LOCUS_MARKER_RE.search(pre_txt):
+            if w1 - (w0 + 2) >= 1:
+                bi = f"{clean_t0} {_clean_tok(str(toks[w0 + 1]['raw']))}"
+                if bi in loc_multi:
+                    w0 += 2
+                    changed_head = True
+                    continue
+            if clean_t0 in loc_single:
+                w0 += 1
+                changed_head = True
+                continue
+        if raw_t0.rstrip().endswith(",") and clean_t0 in _LEADING_CONJ_WITH_COMMA and (w1 - w0) >= 2:
+            w0 += 1
+            changed_head = True
+            continue
+        if clean_t0 in ("שהי'", "יהי'", "והי'", "הי'") and not _token_matches_source(raw_t0, src_stems):
+            w0 += 1
+            changed_head = True
+            continue
+
+    # 2. Skip internal commentary introducer `[base_word] שפירש"י ...` on commentary citations
+    if is_commentary and (w1 - w0) >= 2:
+        for k in range(w0, min(w1 - 1, w0 + 3)):
+            if _COMMENTARY_INTERNAL_CUE_RE.match(_clean_tok(str(toks[k]["raw"]))):
+                if w1 - (k + 1) >= 2:
+                    w0 = k + 1
+                break
+
+    # 3. Truncate trailing authority introducers (`ובזוה"ק`, `וכמ"ש`) & unaligned post-comma clause/diyuk tails
+    while w1 > w0:
+        t_last_clean = _clean_tok(str(toks[w1]["raw"]))
+        if _TRAILING_AUTH_CUE_RE.match(t_last_clean) and not _token_matches_source(str(toks[w1]["raw"]), src_stems):
+            w1 -= 1
+            continue
+        break
+
+    if canonical_excerpt_he.strip() and (w1 - w0) >= 2:
+        cur_cs = int(toks[w0]["cs"])
+        cur_ce = int(toks[w1]["ce"])
+        sub_txt = raw_full[cur_cs:cur_ce] if raw_full else " ".join(str(toks[k]["raw"]) for k in range(w0, w1 + 1))
+        al = _aligned_bounds(sub_txt, canonical_excerpt_he)
+        al_ce_abs = (cur_cs + al[1]) if al is not None else -1
+
+        for k in range(w0 + 2, w1 + 1):
+            prev_raw = str(toks[k - 1]["raw"])
+            if not prev_raw.rstrip().endswith((",", ";", ":")):
+                continue
+            tail_words = " ".join(_clean_tok(str(toks[m]["raw"])) for m in range(k, min(w1 + 1, k + 3)))
+            head_tok_clean = _clean_tok(str(toks[k]["raw"]))
+            is_neg_diyuk = bool(_NEGATIVE_DIYUK_TAIL_RE.match(tail_words))
+            is_clause_break = matches_with_proclitics(head_tok_clean, _EXTENDED_CLAUSE_BREAKS)
+            if not (is_neg_diyuk or is_clause_break):
+                continue
+            tok_k_cs = int(toks[k]["cs"])
+            # Keep post-comma break ONLY if it falls inside a verified contiguous ordered alignment AND isn't negative diyuk
+            head_sub = (
+                raw_full[cur_cs : int(toks[k - 1]["ce"])]
+                if raw_full
+                else " ".join(str(toks[m]["raw"]) for m in range(w0, k))
+            )
+            tail_sub = (
+                raw_full[tok_k_cs:cur_ce] if raw_full else " ".join(str(toks[m]["raw"]) for m in range(k, w1 + 1))
+            )
+            norm_tail = norm_search_text(expand_search_abbreviations(tail_sub, include_aramaic=True))
+            norm_src = norm_search_text(expand_search_abbreviations(canonical_excerpt_he, include_aramaic=True))
+            if is_neg_diyuk and norm_tail and norm_tail not in norm_src:
+                w1 = k - 1
+                break
+            if al_ce_abs > 0 and tok_k_cs >= al_ce_abs and (k - 1) - w0 >= 1:
+                w1 = k - 1
+                break
+            if not _aligned_bounds(tail_sub, canonical_excerpt_he) and _aligned_bounds(head_sub, canonical_excerpt_he):
+                w1 = k - 1
+                break
+
+    return w0, w1
 
 
 def _tokenize_raw(raw: str) -> list[dict[str, Any]]:
@@ -301,6 +447,7 @@ def compute_quote_core(
     canonical_excerpt_he: str = "",
     *,
     tokens: list[dict[str, Any]] | None = None,
+    is_commentary: bool = False,
 ) -> tuple[int, int] | None:
     """Compute whole-token `[q_cs, q_ce]` quote boundaries inside `[cs, ce]`.
 
@@ -323,8 +470,20 @@ def compute_quote_core(
     if w1 - w0 < 1:
         return None
 
+    src_stems = _source_stem_set(canonical_excerpt_he) if canonical_excerpt_he.strip() else set()
+    w0, w1 = trim_anchor_token_bounds(
+        raw_full,
+        toks,
+        w0,
+        w1,
+        src_stems,
+        canonical_excerpt_he,
+        is_commentary=is_commentary,
+    )
+    if w1 - w0 < 1:
+        return None
+
     if canonical_excerpt_he.strip():
-        src_stems = _source_stem_set(canonical_excerpt_he)
         win_ctx = raw_full[max(0, cs - 12) : min(len(raw_full), ce + 14)] if raw_full else ""
         has_explicit_marker = any(mk in win_ctx for mk in ('עכ"ל', 'עכ"ד', 'וז"ל', 'ז"ל'))
 
@@ -577,6 +736,10 @@ def _is_eligible_for_curly_quotes(cit: dict[str, Any], seg_raw: str) -> bool:
         tier, _ = classify_witness_chronology(sref, str(cit.get("category") or ""))
         if tier >= TIER_LATE_ACHARONIM and not has_local_explicit_cue(cit, seg_raw):
             return False
+    can_he = str(cit.get("canonical_excerpt_he") or "")
+    if str(cit.get("category") or "") != "tanach" and not has_local_explicit_cue(cit, seg_raw) and can_he:
+        if ordered_token_coverage(str(sa.get("exact_text") or ""), can_he) < 0.85:
+            return False
     return True
 
 
@@ -666,6 +829,9 @@ def sync_segment_editorial(
     raw_q_ranges: list[tuple[int, int]] = []
     for c in dir_quotes:
         src_txt = str(c.get("canonical_excerpt_he") or "")
+        is_comm = " on " in str(c.get("sefaria_ref") or "") or any(
+            x in str(c.get("display_ref_he") or "") for x in ('רש"י', "רשי", 'רמב"ן', "תוספות")
+        )
         for anc in [c["source_anchor"]] + list(c.get("extra_anchors") or []):
             anc_txt = str(anc.get("excerpt_he") or src_txt)
             q_bounds = compute_quote_core(
@@ -674,6 +840,7 @@ def sync_segment_editorial(
                 int(anc["char_end"]),
                 anc_txt,
                 tokens=toks,
+                is_commentary=is_comm,
             )
             if not q_bounds:
                 continue

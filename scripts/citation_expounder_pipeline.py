@@ -300,6 +300,7 @@ def run_stage0(
     edges_added = 0
     angles_stamped = 0
     base_refs_touched: set[str] = set()
+    surface_phrases_by_rel: dict[str, str] = {}
     loaded_docs: list[tuple[Path, dict[str, Any]]] = []
 
     for sp in shard_paths:
@@ -344,6 +345,10 @@ def run_stage0(
 
             # Register Shem MiShmuel segment node & sm_expounds_primary edge
             sm_key = f"sm:{mid}:s{si}"
+            if step_he:
+                surface_phrases_by_rel[sm_key] = step_he
+            elif seg_raw:
+                surface_phrases_by_rel.setdefault(sm_key, trim_word_boundary(seg_raw, 120))
             sm_context = f"{step_he} {cg.mask_base_quote_tokens(seg_raw, anchor_ex)}".strip()
             sm_vec = text_to_feature_vec(sm_context or seg_raw, dim=_VEC_DIM)
             sm_delta = cg.gram_schmidt_delta(sm_vec, base_stem_vec)
@@ -400,6 +405,8 @@ def run_stage0(
                         passage_key_col=passage_key_col,
                     )
                     res_txt = cg.mask_base_quote_tokens(cand_he, base_he)
+                    if res_txt:
+                        surface_phrases_by_rel.setdefault(cand_ref, trim_word_boundary(res_txt, 160))
                     res_vec = text_to_feature_vec(res_txt, dim=_VEC_DIM)
                     d_vec = cg.gram_schmidt_delta(res_vec, base_stem_vec)
                     cg.upsert_graph_node(
@@ -429,7 +436,7 @@ def run_stage0(
     # Cluster each unique touched base_ref ONCE across all shards in scope, then stamp angle metadata
     angle_map_by_ref: dict[str, list[dict[str, Any]]] = {}
     for bref in sorted(base_refs_touched):
-        cg.cluster_angles_for_base_ref(graph_conn, bref)
+        cg.cluster_angles_for_base_ref(graph_conn, bref, surface_phrases_by_rel=surface_phrases_by_rel)
         angle_map_by_ref[bref] = cg.get_angle_groups_for_base_ref(graph_conn, bref)
 
     for sp, doc in loaded_docs:
@@ -449,9 +456,16 @@ def run_stage0(
             if matched_grp:
                 aid = str(matched_grp["angle_id"])
                 albl = str(matched_grp.get("label_he") or matched_grp.get("angle_label_he") or "")
-                if cit.get("angle_id") != aid or cit.get("angle_label_he") != albl:
+                existing_lbl = str(cit.get("angle_label_he") or "").strip()
+                should_update_lbl = (
+                    (not existing_lbl)
+                    or (not cg.is_clean_angle_label_he(existing_lbl))
+                    or existing_lbl.startswith("כיוון:")
+                )
+                new_lbl = albl if (should_update_lbl or not existing_lbl) else existing_lbl
+                if cit.get("angle_id") != aid or cit.get("angle_label_he") != new_lbl:
                     cit["angle_id"] = aid
-                    cit["angle_label_he"] = albl
+                    cit["angle_label_he"] = new_lbl
                     doc_changed = True
                     angles_stamped += 1
 

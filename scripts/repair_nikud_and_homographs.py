@@ -1466,6 +1466,58 @@ def apply_collocation_guardrails(
                 layer_tags[i] = "colloc_hifil_iy"
             continue
 
+        # Structural 3: Definite `האדם` (`הָאֱדֹם` -> `הָאָדָם`; Edom never takes the definite article)
+        if layer_tags[i] != "sefaria_overlay" and strip_proclitics(w, max_strip=1, min_stem_len=4) == "האדם":
+            if "\u05d0\u05b1\u05d3" in choices[i] or "\u05d0\u05b1\u05d3\u05bc" in choices[i]:
+                fixed_adam = re.sub(
+                    r"\u05d0\u05b1\u05d3\u05bc?[\u05b9\u05bb\u05b8\u05b7]?\u05dd",
+                    "\u05d0\u05b8\u05d3\u05b8\u05dd",
+                    choices[i],
+                )
+                if na.strip_nikud(fixed_adam) == na.strip_nikud(rtok) and fixed_adam != choices[i]:
+                    choices[i] = fixed_adam
+                    layer_tags[i] = "colloc_haadam_not_edom"
+                    continue
+
+        # Structural 4: Temporal preposition (`אחר`/`לאחר`/`קודם`/`בעת`/`בשעת`) + verbal noun ending in `וּ` -> `וֹ`
+        if (
+            i >= 1
+            and layer_tags[i] not in ("sefaria_overlay", "shingle_overlay", "canonical_repeat_overlay")
+            and not raw_words[i - 1].endswith((",", ".", ";", ":", "?", "!", ")"))
+            and matches_with_proclitics(stripped[i - 1], ("אחר", "קודם", "בעת", "בשעת"))
+            and "\u05b5" not in choices[i - 1]
+            and len(na.HEBREW_LETTER_RE.findall(w)) >= 4
+            and not w.startswith(("ש", "ו", "ב", "כ", "ל", "מ"))
+            and not w.endswith(("נו", "הו", "לו", "יו", "מו"))
+            and w not in ("היינו", "אלו", "כמוהו", "עמו", "ממנו", "אותו", "איתו", "עצמו", "עצמו'")
+        ):
+            _cl_l, _cl_body, _cl_t = strip_outer_punct(choices[i])
+            if _cl_body.endswith("\u05d5\u05bc"):
+                fixed_vn = f"{_cl_l}{_cl_body[:-2]}\u05d5\u05b9{_cl_t}"
+                if na.strip_nikud(fixed_vn) == na.strip_nikud(rtok):
+                    choices[i] = fixed_vn
+                    layer_tags[i] = "colloc_temporal_verbal_noun"
+                    continue
+
+        # Structural 5: Uncited Rabbinic prose `וכו' וַיּ...` spurious vav-hahipukh -> conjunctive future `וְי...`
+        m_vav_hip = re.match(r"^([^\u05D0-\u05EA]*)\u05d5\u05b7(\u05d9[^\u05D0-\u05EA]*)(.*)$", choices[i])
+        if (
+            m_vav_hip is not None
+            and i >= 1
+            and layer_tags[i] not in ("sefaria_overlay", "shingle_overlay", "canonical_repeat_overlay")
+            and stripped[i - 1] in ("וכו'", "וכו׳", "וכו")
+            and (
+                i + 1 >= n
+                or stripped[i + 1] not in ("יהודה", "יוסף", "יעקב", "משה", "ישראל", "אהרן", "דוד", "אליו", "אל", "לו")
+            )
+        ):
+            yod_part = m_vav_hip.group(2).replace("\u05bc", "")
+            fixed_fut = f"{m_vav_hip.group(1)}\u05d5\u05b0{yod_part}{m_vav_hip.group(3)}"
+            if na.strip_nikud(fixed_fut) == na.strip_nikud(rtok) and fixed_fut != choices[i]:
+                choices[i] = fixed_fut
+                layer_tags[i] = "colloc_prose_future_vav"
+                continue
+
         # Declarative rules from local_db/rabbinic_nikud_rules.json (proclitic-aware & consonant-locked)
         cand_hit = strip_proclitic_prefix(w, rule_stems, allow_leading_he_drop=False)
         if cand_hit is not None:
@@ -2008,7 +2060,7 @@ def _classify_morph_clash_inner(
             if not any(stem in skel for stem in SAFE_SHIN_STEMS):
                 return "r9b_shin_to_sin", cand_opts
 
-    # Rule 9c: Quote-cue vav-hahipuch (כתיב וַיִּ... instead of וְיִ...)
+    # Rule 9c: Quote-cue or post-וכו' vav-hahipuch (`כתיב וַיִּ...` vs `וְיִ...`, `וכו' וַיַּ...` vs `וְיַ...`)
     if core.startswith(("וי", "ות", "וא")) and tok_idx >= 1:
         prev_w = stripped[tok_idx - 1]
         if prev_w in _QUOTE_CUE_PREV or raw_tok.startswith(('"', "”", "“")):
@@ -2016,6 +2068,8 @@ def _classify_morph_clash_inner(
                 na.clean_dicta_option(o).lstrip(na.PUNCT_TRIM).startswith("ו\u05b7") for o in cand_opts[1:]
             ):
                 return "r9c_quote_vav_hahipuch", cand_opts
+        if prev_w in ("וכו'", "וכו׳", "וכו") and c_norm.startswith("\u05d5\u05b7\u05d9\u05bc"):
+            return "r9c_quote_vav_hahipuch", cand_opts
 
     # Rule 10: Illegal keepktivmale tsere-yod (`ֵי`) vs. chirik-yod (`ִי`) + hifil הֶ...ֵי...ם
     if "\u05b5\u05d9" in c_norm:
@@ -2077,8 +2131,16 @@ def _classify_morph_clash_inner(
         if ends_shuruk and any(
             na.clean_dicta_option(o).rstrip(na.PUNCT_TRIM).endswith("\u05d5\u05b9") for o in cand_opts[1:]
         ):
-            if tok_idx >= 1 and stripped[tok_idx - 1] in ("מה", "כל", "עד"):
+            if tok_idx >= 1 and (
+                stripped[tok_idx - 1] in ("מה", "כל", "עד")
+                or (
+                    not core.startswith("ש")
+                    and matches_with_proclitics(stripped[tok_idx - 1], ("אחר", "קודם", "בעת", "בשעת"))
+                )
+            ):
                 return "r14_o_vs_u_pos_clash", cand_opts
+    if strip_proclitics(core, max_strip=1, min_stem_len=4) == "האדם" and "\u05d0\u05b1\u05d3" in c_norm:
+        return "r14_haadam_vs_haedom", cand_opts
     if core == "אתם" and (
         set(stripped[max(0, tok_idx - 3) : min(n, tok_idx + 4)]) & {"יוסף", "בנימין", "חשבו", "עצמם", "אחיו"}
     ):
