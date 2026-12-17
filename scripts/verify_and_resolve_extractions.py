@@ -587,6 +587,16 @@ def run_resolve_refs(
                 upgrades_by_old.setdefault(old_r, new_r)
     skips = SkipCounter("resolve_refs", logger=log)
 
+    # Self-healing offline index pass: if --stage fetch-missing populated local_db/sefaria_raw/cited_refs/,
+    # index cached payloads for any remaining missing_srefs before resolving.
+    if (
+        DB_PATH.exists()
+        and paths.missing_srefs_path.exists()
+        and ftr.CITED_REFS_DIR.exists()
+        and DB_PATH.resolve() == (ROOT / "local_db" / "sefaria.sqlite").resolve()
+    ):
+        ftr.index_cached_cited_refs()
+
     hrr._load_local_cache(force=True)
     candidate_refs: set[str] = set(upgrades_by_old.values()) | set(upgrades_by_old_anchor.values())
     prefix_roots: set[str] = set()
@@ -883,6 +893,7 @@ def run_resolve_refs(
         }
         label_errors: list[str] = []
         missing_report: list[dict[str, str]] = []
+        still_missing_downloadable: list[str] = []
         ext_matcher = esr.LocalMultiProviderMatcher()
         stack.callback(ext_matcher.close)
 
@@ -955,6 +966,14 @@ def run_resolve_refs(
 
                     hit = resolve_to_sqlite_row(sref, ex, cmode)
                     if not hit:
+                        if (
+                            sref
+                            and not reg_res.is_external_ref(sref)
+                            and not hrr.is_non_classical_ref(sref)
+                            and hrr.ASCII_ALPHA_RE.search(sref)
+                            and sref not in still_missing_downloadable
+                        ):
+                            still_missing_downloadable.append(sref)
                         ext_fb = map_to_external_fallback(sref)
                         if ext_fb:
                             ext_title, ext_cat = ext_fb
@@ -1039,14 +1058,28 @@ def run_resolve_refs(
                 resolved_all[mid][s_key] = {**sobj, "cits": new_cits}
 
     smio.atomic_write_json(paths.resolved_path, resolved_all, indent=None)
+    smio.atomic_write_json(paths.missing_srefs_path, still_missing_downloadable, indent=2)
     smio.atomic_write_json(
         paths.run_dir / "resolve_refs_report.json",
-        {"stats": stats, "label_errors": label_errors, "missing": missing_report},
+        {
+            "stats": stats,
+            "label_errors": label_errors,
+            "missing": missing_report,
+            "downloadable_missing_srefs": still_missing_downloadable,
+        },
         indent=2,
     )
     skips.log_summary()
     skips.flush(stage=STAGE)
-    print(f"RESOLVE-REFS complete: {stats} | label_errors={len(label_errors)} | missing={len(missing_report)}")
+    print(
+        f"RESOLVE-REFS complete: {stats} | label_errors={len(label_errors)} "
+        f"| missing={len(missing_report)} | downloadable_missing_srefs={len(still_missing_downloadable)}"
+    )
+    if still_missing_downloadable:
+        print(
+            f"  [Step 4.5 hint] {len(still_missing_downloadable)} proposed Sefaria ref(s) missing from SQLite; "
+            f"run `--stage fetch-missing --run-dir {paths.run_dir}` then re-run `--stage resolve-refs`."
+        )
     if label_errors:
         print("  Label errors (add to hebrew_ref_resolver.py!):")
         for le in label_errors[:25]:
@@ -1057,9 +1090,29 @@ def run_resolve_refs(
     return 0
 
 
+def run_fetch_missing(run_dir: str | Path | None = None) -> int:
+    """Fetch any uncached Sefaria refs recorded in `<run_dir>/missing_srefs.json` (requires network)."""
+    paths = _resolve_paths(run_dir)
+    if not paths.missing_srefs_path.is_file():
+        print(f"No {paths.missing_srefs_path} found; nothing to fetch.")
+        return 0
+    raw = smio.fast_loads(paths.missing_srefs_path.read_bytes())
+    refs = (
+        raw.get("downloadable_missing_srefs") or [] if isinstance(raw, dict) else (raw if isinstance(raw, list) else [])
+    )
+    if not refs:
+        print("missing_srefs.json is empty; nothing to fetch.")
+        return 0
+    refs_list_path = paths.missing_srefs_path
+    if isinstance(raw, dict):
+        refs_list_path = paths.run_dir / "missing_srefs_list.json"
+        smio.atomic_write_json(refs_list_path, refs, indent=2)
+    return int(ftr.fetch_refs_list(refs_list_path))
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", required=True, choices=["check-extract", "resolve-refs"])
+    ap.add_argument("--stage", required=True, choices=["check-extract", "resolve-refs", "fetch-missing"])
     ap.add_argument(
         "--run-dir",
         required=True,
@@ -1071,6 +1124,8 @@ def main(argv: list[str] | None = None) -> int:
     configure_run_dir(run_dir)
     if args.stage == "check-extract":
         return run_check_extract(run_dir)
+    if args.stage == "fetch-missing":
+        return run_fetch_missing(run_dir)
     lp = Path(args.learning_path) if args.learning_path else None
     return run_resolve_refs(run_dir, learning_path=lp)
 

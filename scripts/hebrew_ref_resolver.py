@@ -62,7 +62,8 @@ from smlib.hebrew_ref_data import (
 )
 from smlib.hebrew_norm import (
     int_to_hebrew_gematria as _smlib_int_to_hebrew_gematria,
-    parse_hebrew_gematria as _smlib_parse_hebrew_gematria,
+    norm_quotes,
+    parse_canonical_hebrew_gematria as _smlib_parse_canonical_hebrew_gematria,
 )
 from smlib.hebrew_text import clean_html
 from smlib.io import fast_loads, get_process_corpus_epoch_seq, get_sqlite_corpus_epoch, open_sqlite
@@ -114,7 +115,7 @@ _HE_CLASSICAL_BOOKS_SORTED: tuple[tuple[str, str, str], ...] = tuple(
 
 def parse_hebrew_classical_ref(raw_he: str) -> str:
     """Parse a Hebrew Tanach/Bavli/Midrash locus like `בראשית מח י` or `יומא עב:` into canonical Sefaria ref."""
-    cleaned = re.sub(r"[\"'״׳(),]", " ", (raw_he or "").strip())
+    cleaned = re.sub(r"[(),]", " ", norm_quotes((raw_he or "").strip()))
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     if not cleaned:
         return ""
@@ -124,20 +125,26 @@ def parse_hebrew_classical_ref(raw_he: str) -> str:
         rest = cleaned[len(he_b) :].strip()
         if not rest:
             return ""
+        rest_clean = re.sub(r"[\"'״׳]", "", rest)
+        rest_clean = re.sub(r"^דף\s+", "", rest_clean).strip()
+        if not rest_clean:
+            return ""
         if kind == "bavli":
-            m_daf = re.match(r"^([^\s:]+)(?:[:.]| ע\"([אב]))?(?:\s+([^\s:]+))?$", rest)
+            m_daf = re.match(r"^([א-ת]+|\d+)(?:([:.])|\s+ע([אב]))?$", rest_clean)
             if m_daf:
                 daf_tok = m_daf.group(1)
-                has_colon_b = ":" in rest
-                amud = "b" if (has_colon_b or m_daf.group(2) == "ב") else "a"
-                daf_n = _smlib_parse_hebrew_gematria(daf_tok.rstrip(":."))
-                if daf_n and daf_n >= 2:
+                amud = "b" if (m_daf.group(2) == ":" or m_daf.group(3) == "ב") else "a"
+                daf_n = (
+                    int(daf_tok) if daf_tok.isdigit() else _smlib_parse_canonical_hebrew_gematria(daf_tok, max_val=176)
+                )
+                if daf_n and 2 <= daf_n <= 176:
                     return f"{en_b} {daf_n}{amud}"
-        parts = [p for p in rest.replace(":", " ").split() if p]
-        if len(parts) >= 2:
-            c1 = int(parts[0]) if parts[0].isdigit() else _smlib_parse_hebrew_gematria(parts[0])
-            c2 = int(parts[1]) if parts[1].isdigit() else _smlib_parse_hebrew_gematria(parts[1])
-            if c1 and c2:
+            continue
+        parts = [p for p in re.split(r"[:.\s]+", rest_clean) if p]
+        if len(parts) == 2:
+            c1 = int(parts[0]) if parts[0].isdigit() else _smlib_parse_canonical_hebrew_gematria(parts[0], max_val=150)
+            c2 = int(parts[1]) if parts[1].isdigit() else _smlib_parse_canonical_hebrew_gematria(parts[1], max_val=176)
+            if c1 and c2 and 1 <= c1 <= 150 and 1 <= c2 <= 176:
                 return f"{en_b} {c1}:{c2}"
     return ""
 

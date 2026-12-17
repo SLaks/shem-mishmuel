@@ -47,6 +47,7 @@ __all__ = [
     "get_segments_schema_meta",
     "search_segments_by_prefix",
     "sql_prefix_range",
+    "ref_or_descendant_in_segments",
     "ensure_sefaria_indexes",
     "drop_redundant_sefaria_indexes",
     "is_external_content_fts",
@@ -390,6 +391,23 @@ def sql_prefix_range(prefix: str) -> tuple[str, str]:
         if code < 0x10FFFF:
             return prefix, "".join(chars[:i]) + chr(code + 1)
     raise ValueError(f"Cannot compute exclusive upper bound for prefix {prefix!r}")
+
+
+def ref_or_descendant_in_segments(cur: sqlite3.Cursor, ref_candidates: Sequence[str]) -> bool:
+    """Return True if any Sefaria ref candidate (or its `:descendant`) exists in `segments`."""
+    for cand in ref_candidates:
+        c = str(cand or "").strip()
+        if not c:
+            continue
+        lo, hi = sql_prefix_range(c)
+        row = cur.execute(
+            "SELECT 1 FROM segments WHERE sefaria_ref >= ? AND sefaria_ref < ? "
+            "AND (sefaria_ref = ? OR sefaria_ref LIKE ?) LIMIT 1",
+            (lo, hi, c, f"{c}:%"),
+        ).fetchone()
+        if row is not None:
+            return True
+    return False
 
 
 _SCHEMA_META_LOCK = threading.Lock()

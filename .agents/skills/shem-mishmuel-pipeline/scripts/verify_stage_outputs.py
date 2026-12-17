@@ -36,6 +36,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import detect_typos as dt
+import external_source_resolver as esr
 import gloss_filter as gf
 import nikud_aligner as na
 import rashei_tevos_resolver as rtr
@@ -1861,6 +1862,14 @@ def scan_post_merge(
                 store=AdaptiveLearningStore.load(),
                 sqlite_cur=ob_con.cursor(),
             )
+            unres_audit: dict[str, Any] | None = None
+            if (ROOT / "local_db" / "sefaria.sqlite").exists():
+                unres_audit = esr.audit_importable_unresolved_works(
+                    {str(d.get("maamar_id") or ""): d for d in run_docs if d.get("maamar_id")},
+                    sqlite_conn=ob_con,
+                    run_dir=run_dir,
+                    unresolved_path=DATA_DIR / "unresolved_sources.json",
+                )
         if int(ob_summary.get("tier1_undischarged_count", 0)) > 0:
             sample = ob_summary["tier1_undischarged"][:5]
             print(
@@ -1883,6 +1892,21 @@ def scan_post_merge(
             )
 
         run_strict_errors: list[dict[str, Any]] = []
+        if unres_audit is not None:
+            for bucket_name in ("already_in_sqlite_needs_recheck", "available_in_open_catalog_not_indexed"):
+                for uwork in unres_audit.get("buckets", {}).get(bucket_name, []):
+                    if int(uwork.get("non_oral_count") or 0) <= 0:
+                        continue
+                    run_strict_errors.append(
+                        {
+                            "issue_type": f"importable_unresolved_{bucket_name}",
+                            "target_id": ",".join(uwork.get("maamar_ids") or [run_dir.name]),
+                            "detail": (
+                                f"Unresolved work '{uwork.get('work_title_he')}' classified as {bucket_name} "
+                                f"({uwork.get('non_oral_count')} non-oral citation(s)); run Step 6C fetch/apply."
+                            ),
+                        }
+                    )
         for rdoc in run_docs:
             rmid = str(rdoc.get("maamar_id") or "")
             cits_by_seg: dict[int, list[dict[str, Any]]] = {}

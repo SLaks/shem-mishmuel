@@ -19,6 +19,7 @@ import sys
 import urllib.parse
 from collections import Counter
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -29,7 +30,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import hebrew_ref_data as hrd
 from smlib.blind import gate
-from smlib.hebrew_norm import STOPWORDS_HE
+from smlib.hebrew_norm import STOPWORDS_HE, norm_quotes
 from smlib.works_registry import get_works_registry
 
 DATA_DIR = ROOT / "data"
@@ -94,14 +95,61 @@ def is_forbidden_url(url: str | None) -> bool:
 
 def normalize_source_key(display_ref_he: str) -> str:
     """Canonical grouping key for an external/unresolved reference across discourses."""
-    s = (display_ref_he or "").strip()
-    s = s.replace("״", '"').replace("׳", "'")
+    s = norm_quotes((display_ref_he or "").strip())
     s = re.sub(r"\s+", " ", s).strip(" .,:;")
     return s or "מקור-לא-מזוהה"
 
 
 def _clean_match_prefix(s: str) -> str:
-    return s.replace("״", '"').replace("׳", "'").strip()
+    return norm_quotes(s).strip()
+
+
+@lru_cache(maxsize=1)
+def _unique_registry_title_map() -> dict[str, str]:
+    """Build normalized unambiguous alias -> canonical Hebrew work title lookup."""
+    reg = get_works_registry()
+    candidates: dict[str, set[str]] = {}
+    umbrella_aliases: set[str] = set()
+    for ent in reg.by_id.values():
+        names = [ent.sefer_he, *ent.aliases_he, *ent.external_work_he_aliases]
+        if ent.is_umbrella:
+            for nm in names:
+                if nm:
+                    k = norm_quotes(str(nm)).strip()
+                    if k:
+                        umbrella_aliases.add(k)
+            continue
+        canon = norm_quotes(ent.sefer_he).strip()
+        if not canon:
+            continue
+        for nm in names:
+            if not nm:
+                continue
+            key = norm_quotes(str(nm)).strip()
+            if key:
+                candidates.setdefault(key, set()).add(canon)
+    return {k: next(iter(vals)) for k, vals in candidates.items() if len(vals) == 1 and k not in umbrella_aliases}
+
+
+def canonicalize_work_title_he(work_he: str) -> str:
+    """Normalize quotes and unambiguous commentary/work aliases on a Hebrew work title."""
+    w = re.sub(r"\s+", " ", norm_quotes((work_he or "").strip())).strip(" .,:;")
+    if not w:
+        return ""
+    title_map = _unique_registry_title_map()
+
+    direct = title_map.get(w)
+    if direct:
+        return direct
+    for pref in ("פירוש ", "ספרי "):
+        if w.startswith(pref):
+            rem = w[len(pref) :].strip()
+            mapped = title_map.get(rem)
+            if mapped:
+                return mapped
+            if rem in {'מהר"ל', 'מהר"ל מפראג', 'המהר"ל', 'המהר"ל מפראג', 'רש"י', 'הר"י', 'ראב"ע', 'רמב"ן', 'רד"ק'}:
+                return 'מהר"ל' if "מהר" in rem else rem
+    return w
 
 
 def parse_work_and_locus(
@@ -135,10 +183,12 @@ def parse_work_and_locus(
     else:
         # 2. Split on depth-0 ` על <target>` (commentaries like פני יהושע על שבת כ"א ע"ב)
         al_pos = _find_depth0(disp, " על ")
-        if al_pos > 0 and not disp.startswith(("פירוש ", "השגות ")):
-            work = disp[:al_pos].strip()
-            locator = f"על {disp[al_pos + 4 :].strip()}"
-        else:
+        if al_pos > 0 and not disp.startswith("השגות "):
+            left_part = disp[:al_pos].strip()
+            if not left_part.startswith("פירוש ") or canonicalize_work_title_he(left_part) != norm_quotes(left_part):
+                work = left_part
+                locator = f"על {disp[al_pos + 4 :].strip()}"
+        if not locator:
             # 3. Balanced trailing parenthetical annotation (e.g. "הגדה של פסח (אנוס על פי הדיבור)")
             m_par = re.match(r"^(.+?)\s*\(([^()]+)\)$", disp)
             if m_par and len(m_par.group(1).strip()) >= 3:
@@ -157,9 +207,9 @@ def parse_work_and_locus(
                 if m_zh:
                     work, locator = m_zh.group(1).strip(), m_zh.group(2).strip()
                 else:
-                    # 5. Trailing Hebrew numeral/gematria locator (`שאגת אריה נ"ג`, `יומא כ"ח ע"ב`)
+                    # 5. Trailing Hebrew numeral/gematria locator (`שאגת אריה נ"ג`, `כתובות קי"א ע"א`, `יומא כ"ח ע"ב`)
                     m_loc = re.match(
-                        r"^(.+?)\s+([\u05D0-\u05EA\"״'׳]+(?::[\u05D0-\u05EA\"״'׳]+)+|[\u05D0-\u05EA]{1,4}[\"״'׳](?:\s+ע[\"״][אב])?)$",
+                        r"^(.+?)\s+([\u05D0-\u05EA\"״'׳]+(?::[\u05D0-\u05EA\"״'׳]+)+|(?:[\u05D0-\u05EA]{1,3}[\"״][\u05D0-\u05EA]|[\u05D0-\u05EA]['׳])(?:\s+ע[\"״'׳]?[אב])?)$",
                         disp,
                     )
                     if m_loc and len(m_loc.group(1).strip()) >= 3:
@@ -199,7 +249,7 @@ def parse_work_and_locus(
     elif en_base:
         display_ref_en = en_base
 
-    return work or disp, locator, author_he, display_ref_en
+    return canonicalize_work_title_he(work or disp), norm_quotes(locator), author_he, display_ref_en
 
 
 def extract_surrounding_context(source_raw: str, char_start: int, char_end: int, max_len: int = 360) -> str:

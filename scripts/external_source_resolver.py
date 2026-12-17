@@ -62,6 +62,7 @@ import source_license_resolver as slr
 import unresolved_sources_store as uss
 from smlib import citation_matcher as cm
 from smlib import hebrew_norm as hn
+from smlib import hebrew_ref_data as hrd
 from smlib import net
 from smlib import work_matcher as wm
 from smlib.audits_store import load_audits_doc
@@ -73,9 +74,11 @@ from smlib.io import (
     atomic_write_text,
     bump_sqlite_corpus_epoch,
     ensure_sefaria_indexes,
+    fast_loads,
     hashed_slug,
     is_external_content_fts,
     open_sqlite,
+    ref_or_descendant_in_segments,
     sql_prefix_range,
 )
 from smlib.logging_utils import SkipCounter, get_logger
@@ -3607,6 +3610,326 @@ def run_apply(
     return 0
 
 
+def _book_present_in_segments(cur: sqlite3.Cursor, book_title: str) -> bool:
+    """Return True if any segment for English Sefaria `book_title` exists in `segments` (no homonym prefix collisions)."""
+    bt = (book_title or "").strip()
+    if not bt:
+        return False
+    for cand in (bt, bt.replace("_", " ")):
+        lo, hi = sql_prefix_range(cand)
+        row = cur.execute(
+            "SELECT 1 FROM segments WHERE sefaria_ref >= ? AND sefaria_ref < ? "
+            "AND (sefaria_ref = ? OR sefaria_ref GLOB ? OR sefaria_ref LIKE ?) "
+            "AND category != 'shem_mishmuel' LIMIT 1",
+            (lo, hi, cand, f"{cand} [0-9]*", f"{cand},%"),
+        ).fetchone()
+        if row is not None:
+            return True
+    return False
+
+
+def audit_importable_unresolved_works(
+    shard_docs: dict[str, dict[str, Any]],
+    *,
+    sqlite_conn: sqlite3.Connection,
+    run_dir: Path | None = None,
+    gcs_catalog_path: Path | None = None,
+    otzaria_catalog_path: Path | None = None,
+    unresolved_path: Path | None = None,
+    out_path: Path | None = None,
+) -> dict[str, Any]:
+    """
+    Audit unresolved citations in `shard_docs`, grouped by canonical Hebrew work title,
+    against local `sqlite_conn` (`segments` + `external_segments`), `gcs_catalog.json`,
+    and `otzaria_catalog.json`.
+    """
+    eff_gcs = (
+        gcs_catalog_path if gcs_catalog_path is not None else (LOCAL_DB / "sefaria_raw" / "export" / "gcs_catalog.json")
+    )
+    eff_otz = otzaria_catalog_path if otzaria_catalog_path is not None else (CATALOGS_DIR / "otzaria_catalog.json")
+    eff_unres = unresolved_path if unresolved_path is not None else UNRESOLVED_PATH
+    eff_out = (
+        out_path
+        if out_path is not None
+        else (
+            (run_dir / "unresolved_work_audit.json")
+            if run_dir is not None
+            else (LOCAL_DB / "logs" / "unresolved_work_audit.json")
+        )
+    )
+
+    checked_by_uid: dict[str, list[dict[str, Any]]] = {}
+    if eff_unres.exists():
+        try:
+            udoc = fast_loads(eff_unres.read_bytes())
+            for ent in udoc.get("entries") or []:
+                if isinstance(ent, dict) and ent.get("unresolved_id"):
+                    checked_by_uid[str(ent["unresolved_id"])] = list(ent.get("checked_providers") or [])
+        except (OSError, ValueError) as exc:
+            log.warning("Could not parse unresolved catalog %s: %s", eff_unres, exc)
+
+    reg = get_works_registry()
+    reg_by_he_norm: dict[str, list[Any]] = {}
+    for ent in reg.by_id.values():
+        if ent.is_umbrella:
+            continue
+        for nm in (ent.sefer_he, *ent.aliases_he, *ent.external_work_he_aliases):
+            k = hn.norm_quotes(str(nm or "")).strip()
+            if k:
+                reg_by_he_norm.setdefault(k, []).append(ent)
+
+    gcs_by_title: dict[str, list[dict[str, Any]]] = {}
+    if eff_gcs.exists():
+        try:
+            gdoc = fast_loads(eff_gcs.read_bytes())
+            for w in gdoc.get("works") or []:
+                title = str(w.get("title") or "").strip()
+                if title:
+                    gcs_by_title.setdefault(title.lower(), []).append(
+                        {"title": title, "gcs_name": str(w.get("gcs_name") or ""), "prefix": str(w.get("prefix") or "")}
+                    )
+        except (OSError, ValueError) as exc:
+            log.warning("Could not parse GCS catalog %s: %s", eff_gcs, exc)
+
+    otz_by_title: dict[str, list[dict[str, Any]]] = {}
+    if eff_otz.exists():
+        try:
+            odoc = fast_loads(eff_otz.read_bytes())
+            if isinstance(odoc, list):
+                for item in odoc:
+                    if not isinstance(item, dict):
+                        continue
+                    t = hn.norm_quotes(str(item.get("title") or "")).strip()
+                    if not t:
+                        continue
+                    entry = {
+                        "title": str(item.get("title") or ""),
+                        "path": str(item.get("path") or ""),
+                        "owner": str(item.get("owner") or ""),
+                    }
+                    otz_by_title.setdefault(t, []).append(entry)
+                    canon_t = uss.canonicalize_work_title_he(t)
+                    if canon_t and canon_t != t:
+                        otz_by_title.setdefault(canon_t, []).append(entry)
+        except (OSError, ValueError) as exc:
+            log.warning("Could not parse Otzaria catalog %s: %s", eff_otz, exc)
+
+    cur = sqlite_conn.cursor()
+    tables = {r[0] for r in cur.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+    has_segments = "segments" in tables
+    has_ext = "external_segments" in tables
+    ext_works_norm: set[str] = set()
+    if has_ext:
+        for (wh,) in cur.execute("SELECT DISTINCT work_he FROM external_segments WHERE work_he != ''"):
+            nw = uss.canonicalize_work_title_he(str(wh or ""))
+            if nw:
+                ext_works_norm.add(nw)
+            raw_nw = hn.norm_quotes(str(wh or "")).strip()
+            if raw_nw:
+                ext_works_norm.add(raw_nw)
+
+    groups: dict[str, dict[str, Any]] = {}
+    total_unresolved = 0
+    for mid in sorted(shard_docs):
+        doc = shard_docs[mid]
+        for cit in doc.get("citations") or []:
+            ver = cit.get("verification") or {}
+            is_unavail = (
+                not cit.get("source_text_available", True)
+                or cit.get("source_provider") == "unavailable"
+                or ver.get("status") == "unconfirmed_marked_circle"
+                or bool((cit.get("unresolved_source_id") or "").strip())
+            )
+            if not is_unavail:
+                continue
+            total_unresolved += 1
+            cid = str(cit.get("citation_id") or "")
+            disp = str(cit.get("display_ref_he") or "").strip()
+            sref = str(cit.get("sefaria_ref") or "").strip()
+            req_refs = [r for r in (cit.get("requested_refs") or []) if isinstance(r, str) and r.strip()]
+            exact_text = str((cit.get("source_anchor") or {}).get("exact_text") or "")
+
+            work_he, _locator_he, _author_he, _disp_en = uss.parse_work_and_locus(disp, req_refs)
+            canon_work = uss.canonicalize_work_title_he(work_he or disp) or "מקור-לא-מזוהה"
+
+            unavail_cat, _, _ = uss.classify_unavailability(disp, exact_text, req_refs, [], [])
+            is_oral = (
+                unavail_cat == "oral_or_family_tradition"
+                or cit.get("unavailability_category") == "oral_or_family_tradition"
+            )
+
+            cand_srefs: list[str] = []
+            if sref and not sref.startswith(hrd.EXTERNAL_REF_PREFIXES) and not re.search(r"[\u0590-\u05ff]", sref):
+                cand_srefs.append(sref)
+            cand_srefs.extend(
+                rr
+                for rr in req_refs
+                if not rr.startswith(hrd.EXTERNAL_REF_PREFIXES) and not re.search(r"[\u0590-\u05ff]", rr)
+            )
+            cand_srefs.extend(
+                mr
+                for mr in hebrew_display_to_sefaria_refs(disp, req_refs)
+                if mr and not mr.startswith(hrd.EXTERNAL_REF_PREFIXES) and not re.search(r"[\u0590-\u05ff]", mr)
+            )
+
+            grp = groups.setdefault(
+                canon_work,
+                {
+                    "work_title_he": canon_work,
+                    "citation_count": 0,
+                    "oral_count": 0,
+                    "non_oral_count": 0,
+                    "already_searched_count": 0,
+                    "citation_ids": [],
+                    "maamar_ids": set(),
+                    "sample_displays": [],
+                    "candidate_sefaria_refs": [],
+                },
+            )
+            uid = str(cit.get("unresolved_source_id") or (f"unres-{cid}" if cid else ""))
+            cps = checked_by_uid.get(uid, [])
+            is_already_searched = cit.get("unavailability_category") == "locus_not_matched_in_available_text" or any(
+                cp.get("status") == "no_confident_match" for cp in cps
+            )
+            grp["citation_count"] += 1
+            if is_oral:
+                grp["oral_count"] += 1
+            else:
+                grp["non_oral_count"] += 1
+                if is_already_searched:
+                    grp["already_searched_count"] += 1
+            if cid and cid not in grp["citation_ids"]:
+                grp["citation_ids"].append(cid)
+            grp["maamar_ids"].add(mid)
+            if disp and disp not in grp["sample_displays"] and len(grp["sample_displays"]) < 5:
+                grp["sample_displays"].append(disp)
+            for cr in cand_srefs:
+                if cr not in grp["candidate_sefaria_refs"]:
+                    grp["candidate_sefaria_refs"].append(cr)
+
+    buckets: dict[str, list[dict[str, Any]]] = {
+        "already_in_sqlite_needs_recheck": [],
+        "available_in_open_catalog_not_indexed": [],
+        "partial_work_missing_loci": [],
+        "checked_no_exact_match": [],
+        "oral_or_family_tradition": [],
+        "print_only_gap": [],
+    }
+    works_list: list[dict[str, Any]] = []
+
+    for canon_work in sorted(groups):
+        grp = groups[canon_work]
+        cand_srefs: list[str] = grp["candidate_sefaria_refs"]
+        book_titles_en: list[str] = []
+        he_aliases: set[str] = {canon_work, hn.norm_quotes(canon_work).strip()}
+        for ent in reg_by_he_norm.get(canon_work, []):
+            sefer_candidates = [
+                ent.sefer_en,
+                *ent.aliases_en,
+                *[pfx.rstrip(" ,:") for pfx in ent.sefaria_prefixes],
+                *[pb[1] for pb in ent.provider_bindings if pb[0] == "sefaria" and pb[1]],
+            ]
+            for st in sefer_candidates:
+                if st and st not in book_titles_en:
+                    book_titles_en.append(st)
+            for nm in (ent.sefer_he, *ent.aliases_he, *ent.external_work_he_aliases):
+                k = hn.norm_quotes(str(nm or "")).strip()
+                if k:
+                    he_aliases.add(k)
+        for cr in cand_srefs:
+            base = re.sub(r"\s+\d+[ab]?(?::\d+)*$", "", cr.split(",", 1)[0]).strip()
+            if base and base not in book_titles_en:
+                book_titles_en.append(base)
+
+        exact_locus_in_sqlite = False
+        book_in_sqlite_segments = False
+        if has_segments:
+            for cr in cand_srefs:
+                if ref_or_descendant_in_segments(cur, ftr.ref_aliases(cr)):
+                    exact_locus_in_sqlite = True
+                    book_in_sqlite_segments = True
+                    break
+            if not book_in_sqlite_segments:
+                for bt in book_titles_en:
+                    if _book_present_in_segments(cur, bt):
+                        book_in_sqlite_segments = True
+                        break
+
+        book_in_ext_segments = bool(has_ext and (he_aliases & ext_works_norm))
+
+        gcs_matches: list[dict[str, Any]] = []
+        seen_gcs: set[str] = set()
+        for bt in book_titles_en:
+            for m in gcs_by_title.get(bt.lower(), []):
+                if m["title"] not in seen_gcs:
+                    seen_gcs.add(m["title"])
+                    gcs_matches.append(m)
+
+        otz_matches: list[dict[str, Any]] = []
+        seen_otz: set[str] = set()
+        for ha in sorted(he_aliases):
+            for m in otz_by_title.get(ha, []):
+                if m["path"] not in seen_otz:
+                    seen_otz.add(m["path"])
+                    otz_matches.append(m)
+
+        all_non_oral_checked = grp["non_oral_count"] > 0 and grp["already_searched_count"] >= grp["non_oral_count"]
+        if grp["oral_count"] == grp["citation_count"]:
+            bucket = "oral_or_family_tradition"
+        elif exact_locus_in_sqlite:
+            bucket = "already_in_sqlite_needs_recheck"
+        elif (book_in_sqlite_segments and not cand_srefs) or book_in_ext_segments:
+            bucket = "checked_no_exact_match" if all_non_oral_checked else "already_in_sqlite_needs_recheck"
+        elif book_in_sqlite_segments and cand_srefs and not exact_locus_in_sqlite:
+            bucket = "partial_work_missing_loci"
+        elif gcs_matches or otz_matches:
+            bucket = "checked_no_exact_match" if all_non_oral_checked else "available_in_open_catalog_not_indexed"
+        else:
+            bucket = "print_only_gap"
+
+        rec = {
+            "work_title_he": canon_work,
+            "bucket": bucket,
+            "citation_count": grp["citation_count"],
+            "oral_count": grp["oral_count"],
+            "non_oral_count": grp["non_oral_count"],
+            "maamar_ids": sorted(grp["maamar_ids"]),
+            "citation_ids": sorted(grp["citation_ids"]),
+            "sample_displays": grp["sample_displays"],
+            "candidate_sefaria_refs": cand_srefs[:10],
+            "book_titles_en": book_titles_en[:6],
+            "in_sqlite_segments": book_in_sqlite_segments,
+            "exact_locus_in_sqlite": exact_locus_in_sqlite,
+            "in_external_segments": book_in_ext_segments,
+            "gcs_matches": gcs_matches[:5],
+            "otzaria_matches": otz_matches[:5],
+        }
+        buckets[bucket].append(rec)
+        works_list.append(rec)
+
+    bucket_counts = {k: len(v) for k, v in buckets.items()}
+    actionable = (
+        bucket_counts["already_in_sqlite_needs_recheck"]
+        + bucket_counts["available_in_open_catalog_not_indexed"]
+        + bucket_counts["partial_work_missing_loci"]
+    )
+    report = {
+        "schema_version": "1.0.0",
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "run_dir": str(run_dir) if run_dir is not None else None,
+        "summary": {
+            "total_unresolved_citations": total_unresolved,
+            "unique_works": len(works_list),
+            "buckets": bucket_counts,
+            "actionable_work_count": actionable,
+        },
+        "buckets": buckets,
+        "works": works_list,
+    }
+    atomic_write_json(eff_out, report)
+    return report
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Multi-provider external source resolution for Shem MiShmuel")
     ap.add_argument("--scan-corpus", action="store_true", help="Scan all data/maamarim shards")
@@ -3618,6 +3941,11 @@ def main() -> int:
         "--apply",
         action="store_true",
         help="Index offline caches, promote deterministic matches, strip placeholders, and rebuild unresolved_sources.json",
+    )
+    ap.add_argument(
+        "--audit-importable-works",
+        action="store_true",
+        help="Audit unresolved works against SQLite, GCS catalog, and Otzaria catalog",
     )
     ap.add_argument(
         "--fetch-jewishbooks",
@@ -3656,8 +3984,8 @@ def main() -> int:
 
     if not args.scan_corpus and not args.run_dir:
         ap.error("Specify --scan-corpus or --run-dir <path> (or --fetch-jewishbooks / --index-only)")
-    if not args.fetch_only and not args.apply:
-        ap.error("Specify --fetch-only or --apply")
+    if not args.fetch_only and not args.apply and not args.audit_importable_works:
+        ap.error("Specify --fetch-only, --apply, or --audit-importable-works")
 
     run_dir = Path(args.run_dir) if args.run_dir else None
     shard_docs, items = collect_target_items_from_corpus(run_dir=run_dir)
@@ -3665,7 +3993,47 @@ def main() -> int:
 
     if args.fetch_only:
         return run_fetch_only(items)
-    return run_apply(shard_docs, items, run_dir=run_dir)
+    rc = 0
+    if args.apply:
+        rc = run_apply(shard_docs, items, run_dir=run_dir)
+    if args.audit_importable_works:
+        scoped_docs = shard_docs
+        if run_dir is not None:
+            run_mids_set: set[str] = set()
+            run_secs_set: set[str] = set()
+            det_p = run_dir / "deterministic_packets.json"
+            if det_p.exists():
+                for dp in fast_loads(det_p.read_bytes()):
+                    if isinstance(dp, dict) and dp.get("maamar_id"):
+                        run_mids_set.add(str(dp["maamar_id"]))
+            plan_path = run_dir / "range_plan.json"
+            if plan_path.exists():
+                plan_doc = fast_loads(plan_path.read_bytes())
+                run_mids_set.update(str(m) for m in (plan_doc.get("maamar_ids") or []) if m)
+                run_mids_set.update(
+                    str(it["maamar_id"])
+                    for it in (plan_doc.get("maamarim") or [])
+                    if isinstance(it, dict) and it.get("maamar_id")
+                )
+                run_secs_set.update(
+                    str(t.get("section_id") or "").lower()
+                    for t in (plan_doc.get("targets") or [])
+                    if isinstance(t, dict) and t.get("section_id")
+                )
+            if run_mids_set or run_secs_set:
+                scoped_docs = {
+                    m: d
+                    for m, d in shard_docs.items()
+                    if (m in run_mids_set) or (str(d.get("section_id") or "").lower() in run_secs_set)
+                }
+        with open_sqlite(DB_PATH, readonly=True) as audit_conn:
+            rep = audit_importable_unresolved_works(scoped_docs, sqlite_conn=audit_conn, run_dir=run_dir)
+        s = rep["summary"]
+        print(
+            f"UNRESOLVED WORK AUDIT COMPLETE: total_unresolved={s['total_unresolved_citations']}, "
+            f"unique_works={s['unique_works']}, buckets={s['buckets']}"
+        )
+    return rc
 
 
 if __name__ == "__main__":
