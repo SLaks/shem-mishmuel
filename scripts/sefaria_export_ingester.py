@@ -512,15 +512,7 @@ def index_export_phase() -> dict[str, Any]:
                 sec_names = merged.get("sectionNames") or []
                 works_indexed += 1
                 for sref, href, txt in flatten_merged_text(text_node, title, he_title, section_names=sec_names):
-                    if _is_excluded_export_work(gcs_name, sref, he_title):
-                        continue
-                    resolved_href = href
-                    try:
-                        # Only keep refs whose Hebrew display ref can be resolved cleanly
-                        if not resolved_href or resolved_href == he_title:
-                            resolved_href = hrr.resolve_hebrew_ref(sref, href or he_title, allow_book_fallback=True)
-                    except ValueError as exc:
-                        log.debug("Skipping unresolvable export ref %s: %s", sref, exc)
+                    if sref in existing_seg_refs or _is_excluded_export_work(gcs_name, sref, he_title):
                         continue
                     segs_added += epc.upsert_segment_row(
                         con,
@@ -528,7 +520,7 @@ def index_export_phase() -> dict[str, Any]:
                         existing_fts_refs,
                         sref,
                         txt,
-                        he_ref=resolved_href or href or he_title,
+                        he_ref=href or he_title,
                         book_he_hint=he_title,
                         cat_hint=cat_hint,
                     )
@@ -728,6 +720,7 @@ def index_core_pillars(*, prefixes: tuple[str, ...] | None = None) -> dict[str, 
             else {r[0] for r in con.execute("SELECT sefaria_ref FROM segments_fts")}
         )
 
+        uncommitted_new = 0
         for idx, wf in enumerate(target_files, 1):
             wrapper = json.loads(wf.read_text(encoding="utf-8"))
             gcs_name = str(wrapper.get("gcs_name") or "")
@@ -745,26 +738,21 @@ def index_core_pillars(*, prefixes: tuple[str, ...] | None = None) -> dict[str, 
             works_indexed += 1
             added_this_work: list[str] = []
             for sref, href, txt in flatten_merged_text(text_node, title, he_title, section_names=sec_names):
-                if _is_excluded_export_work(gcs_name, sref, he_title):
+                if sref in existing_seg_refs or _is_excluded_export_work(gcs_name, sref, he_title):
                     continue
-                resolved_href = href
-                try:
-                    if not resolved_href or resolved_href == he_title:
-                        resolved_href = hrr.resolve_hebrew_ref(sref, href or he_title, allow_book_fallback=True)
-                except ValueError:
-                    resolved_href = href or he_title
                 n_ins = epc.upsert_segment_row(
                     con,
                     existing_seg_refs,
                     existing_fts_refs,
                     sref,
                     txt,
-                    he_ref=resolved_href or href or he_title,
+                    he_ref=href or he_title,
                     book_he_hint=he_title,
                     cat_hint=cat_hint,
                 )
                 if n_ins:
                     segs_added += n_ins
+                    uncommitted_new += n_ins
                     added_this_work.append(sref)
             if added_this_work:
                 canon_cat = rst._map_raw_sql_category(title, cat_hint)
@@ -776,12 +764,17 @@ def index_core_pillars(*, prefixes: tuple[str, ...] | None = None) -> dict[str, 
                         f"UPDATE segments SET category=?, chronology_tier=?, era_year=? WHERE sefaria_ref IN ({ph})",
                         (canon_cat, tier, era_yr, *chunk),
                     )
+            if (idx % 50 == 0 or idx == len(target_files)) and uncommitted_new > 0:
                 bump_sqlite_corpus_epoch(con)
                 con.commit()
+                uncommitted_new = 0
             if idx % 25 == 0 or idx == len(target_files):
                 print(
                     f"  [pillar index] {idx}/{len(target_files)} works processed (+{segs_added:,} new segs)", flush=True
                 )
+        if uncommitted_new > 0:
+            bump_sqlite_corpus_epoch(con)
+            con.commit()
 
     rep = rst.repair_sqlite_taxonomy(DB_PATH)
     return {"works_indexed": works_indexed, "new_segments": segs_added, "repair": rep}

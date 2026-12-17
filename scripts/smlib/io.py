@@ -54,6 +54,7 @@ __all__ = [
     "optimize_sqlite",
     "sqlite_health_report",
     "get_sqlite_corpus_epoch",
+    "get_process_corpus_epoch_seq",
     "bump_sqlite_corpus_epoch",
 ]
 
@@ -1078,8 +1079,19 @@ def get_sqlite_corpus_epoch(conn_or_path: sqlite3.Connection | str | os.PathLike
         return 0
 
 
+_PROCESS_EPOCH_LOCK = threading.Lock()
+_PROCESS_EPOCH_SEQ: int = 0
+
+
+def get_process_corpus_epoch_seq() -> int:
+    """Return in-process monotonic counter incremented whenever `bump_sqlite_corpus_epoch()` runs."""
+    with _PROCESS_EPOCH_LOCK:
+        return _PROCESS_EPOCH_SEQ
+
+
 def bump_sqlite_corpus_epoch(conn: sqlite3.Connection) -> int:
     """Idempotently create `corpus_meta` and increment monotonic `corpus_epoch` in SQLite."""
+    global _PROCESS_EPOCH_SEQ
     conn.execute("CREATE TABLE IF NOT EXISTS corpus_meta (key TEXT PRIMARY KEY, value TEXT)")
     cur_epoch = get_sqlite_corpus_epoch(conn)
     new_epoch = cur_epoch + 1
@@ -1087,6 +1099,8 @@ def bump_sqlite_corpus_epoch(conn: sqlite3.Connection) -> int:
         "INSERT OR REPLACE INTO corpus_meta (key, value) VALUES ('corpus_epoch', ?)",
         (str(new_epoch),),
     )
+    with _PROCESS_EPOCH_LOCK:
+        _PROCESS_EPOCH_SEQ += 1
     return new_epoch
 
 

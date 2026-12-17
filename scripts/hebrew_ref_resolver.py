@@ -65,7 +65,7 @@ from smlib.hebrew_norm import (
     parse_hebrew_gematria as _smlib_parse_hebrew_gematria,
 )
 from smlib.hebrew_text import clean_html
-from smlib.io import fast_loads, get_sqlite_corpus_epoch, open_sqlite
+from smlib.io import fast_loads, get_process_corpus_epoch_seq, get_sqlite_corpus_epoch, open_sqlite
 from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue
 from smlib.work_matcher import norm_work_title, resolve_external_book_meta
 from smlib.works_registry import get_works_registry
@@ -153,6 +153,7 @@ def strip_external_ref_prefix(sefaria_ref: str) -> tuple[str | None, str]:
 
 _CACHE_LOADED = False
 _CACHE_KEY: tuple[Path, Path, int] | None = None
+_CACHE_STAT_SIG: tuple[Any, ...] | None = None
 _EXACT_HE_REFS: dict[str, str] = {}
 _PREFIX_HE_MAP: dict[str, str] = {}
 _SORTED_PREFIX_HE_KEYS: tuple[str, ...] = ()
@@ -409,6 +410,24 @@ def _load_sqlite_he_refs() -> int:
 _CACHE_LOCK = threading.RLock()
 
 
+def _db_stat_sig(db_path: Path, raw_dir: Path) -> tuple[Any, ...]:
+    """Fast `os.stat` + in-process epoch sequence signature so `_load_local_cache` avoids reopening SQLite."""
+    db_sig: tuple[int, int] | None = None
+    wal_sig: tuple[int, int] | None = None
+    try:
+        st = db_path.stat()
+        db_sig = (int(st.st_mtime_ns), int(st.st_size))
+    except OSError:
+        db_sig = None
+    if db_sig is not None:
+        try:
+            wst = Path(f"{db_path}-wal").stat()
+            wal_sig = (int(wst.st_mtime_ns), int(wst.st_size))
+        except OSError:
+            wal_sig = None
+    return (db_path.resolve(), raw_dir.resolve(), db_sig, wal_sig, get_process_corpus_epoch_seq())
+
+
 def _load_local_cache(force: bool = False) -> None:
     """Lazy-load exact Sefaria Hebrew refs and index schema hierarchies from local cache.
 
@@ -418,20 +437,25 @@ def _load_local_cache(force: bool = False) -> None:
     are deterministic across filesystems. Reloads automatically when `DB_PATH`, `RAW_DIR`, or the
     SQLite `corpus_epoch` changes, or when `force=True`.
     """
-    global _CACHE_LOADED, _CACHE_KEY, _SORTED_PREFIX_HE_KEYS
+    global _CACHE_LOADED, _CACHE_KEY, _CACHE_STAT_SIG, _SORTED_PREFIX_HE_KEYS
     with _CACHE_LOCK:
+        cur_stat_sig = _db_stat_sig(DB_PATH, RAW_DIR)
+        if _CACHE_LOADED and not force and _CACHE_STAT_SIG == cur_stat_sig:
+            return
         cur_key = (
             DB_PATH.resolve(),
             RAW_DIR.resolve(),
             get_sqlite_corpus_epoch(DB_PATH) if DB_PATH.exists() else -1,
         )
         if _CACHE_LOADED and not force and _CACHE_KEY == cur_key:
+            _CACHE_STAT_SIG = cur_stat_sig
             return
         _EXACT_HE_REFS.clear()
         _PREFIX_HE_MAP.clear()
         _SORTED_PREFIX_HE_KEYS = ()
         _CACHE_LOADED = False
         _CACHE_KEY = None
+        _CACHE_STAT_SIG = None
 
         skips = SkipCounter("hebrew_ref_resolver_cache", logger=LOG)
         stats: dict[str, Any] = {"sqlite_rows": 0, "index_files": 0, "text_files": 0, "link_files": 0}
@@ -509,6 +533,7 @@ def _load_local_cache(force: bool = False) -> None:
             skips.flush(stage=ISSUE_STAGE, code="cache_files_skipped", log_path=ISSUES_LOG_PATH)
         _SORTED_PREFIX_HE_KEYS = tuple(sorted(_PREFIX_HE_MAP.keys(), key=len, reverse=True))
         _CACHE_KEY = cur_key
+        _CACHE_STAT_SIG = _db_stat_sig(DB_PATH, RAW_DIR)
         _CACHE_LOADED = True
 
 

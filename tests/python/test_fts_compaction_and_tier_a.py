@@ -17,6 +17,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import external_source_resolver as esr
 import fetch_tanach_and_refs as ftr
+import hebrew_ref_resolver as hrr
 import sefaria_export_ingester as sei
 from smlib import io as smio
 
@@ -201,6 +202,73 @@ class TestTierABavliFlatteningAndPrefixes(unittest.TestCase):
                 out = sei.fetch_core_pillars(prefixes=("json/Midrash/Aggadah/", "json/Midrash/Aggadah/"))
             self.assertEqual(out["planned"], 1)
             self.assertEqual(out["downloaded"], ["Seder Olam Rabbah"])
+
+    def test_hrr_cache_skips_reopening_sqlite_until_epoch_bump(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            dbp = Path(td) / "cache_sig.sqlite"
+            rawp = Path(td) / "raw"
+            rawp.mkdir()
+            with smio.open_sqlite(dbp) as con:
+                ftr.ensure_db_schema(con)
+                con.execute(
+                    "INSERT INTO segments(sefaria_ref, sefaria_url, book_he, author_he, category, "
+                    "intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) "
+                    "VALUES ('Fake Book 1:1', '', 'ספר א', '', 'rishonim', 'chazal', 'חז\"ל', "
+                    "'טקסט א', 'טקסט א', 2, 'ספר דמה א׳:א׳')"
+                )
+                con.execute("INSERT INTO seg_he_refs VALUES ('Fake Book 1:1', 'ספר דמה א׳:א׳')")
+                smio.bump_sqlite_corpus_epoch(con)
+                con.commit()
+
+            orig_loaded = hrr._CACHE_LOADED
+            orig_key = hrr._CACHE_KEY
+            orig_stat = hrr._CACHE_STAT_SIG
+            orig_exact = dict(hrr._EXACT_HE_REFS)
+            orig_pref = dict(hrr._PREFIX_HE_MAP)
+            orig_sorted = hrr._SORTED_PREFIX_HE_KEYS
+            try:
+                hrr._CACHE_LOADED = False
+                hrr._CACHE_KEY = None
+                hrr._CACHE_STAT_SIG = None
+                with (
+                    mock.patch.object(hrr, "DB_PATH", dbp),
+                    mock.patch.object(hrr, "RAW_DIR", rawp),
+                    mock.patch.object(
+                        hrr,
+                        "get_sqlite_corpus_epoch",
+                        wraps=hrr.get_sqlite_corpus_epoch,
+                    ) as mock_epoch,
+                ):
+                    self.assertEqual(hrr.resolve_hebrew_ref("Fake Book 1:1"), "ספר דמה א׳:א׳")
+                    self.assertEqual(mock_epoch.call_count, 1)
+                    # Repeated lookups must NOT reopen SQLite via get_sqlite_corpus_epoch
+                    self.assertEqual(hrr.resolve_hebrew_ref("Fake Book 1:1"), "ספר דמה א׳:א׳")
+                    self.assertEqual(hrr.resolve_hebrew_ref("Genesis 1:1"), "בראשית א׳:א׳")
+                    self.assertEqual(mock_epoch.call_count, 1)
+
+                    # Mutate DB in-process via bump_sqlite_corpus_epoch -> must invalidate immediately
+                    with smio.open_sqlite(dbp) as con2:
+                        con2.execute(
+                            "INSERT INTO segments(sefaria_ref, sefaria_url, book_he, author_he, category, "
+                            "intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) "
+                            "VALUES ('Fake Book 2:1', '', 'ספר א', '', 'rishonim', 'chazal', 'חז\"ל', "
+                            "'טקסט ב', 'טקסט ב', 2, 'ספר דמה ב׳:א׳')"
+                        )
+                        con2.execute("INSERT INTO seg_he_refs VALUES ('Fake Book 2:1', 'ספר דמה ב׳:א׳')")
+                        smio.bump_sqlite_corpus_epoch(con2)
+                        con2.commit()
+
+                    self.assertEqual(hrr.resolve_hebrew_ref("Fake Book 2:1"), "ספר דמה ב׳:א׳")
+                    self.assertEqual(mock_epoch.call_count, 2)
+            finally:
+                hrr._CACHE_LOADED = orig_loaded
+                hrr._CACHE_KEY = orig_key
+                hrr._CACHE_STAT_SIG = orig_stat
+                hrr._EXACT_HE_REFS.clear()
+                hrr._EXACT_HE_REFS.update(orig_exact)
+                hrr._PREFIX_HE_MAP.clear()
+                hrr._PREFIX_HE_MAP.update(orig_pref)
+                hrr._SORTED_PREFIX_HE_KEYS = orig_sorted
 
 
 if __name__ == "__main__":
