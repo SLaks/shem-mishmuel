@@ -24,6 +24,9 @@ local_db/query_embedding_cache.sqlite-shm
 local_db/citation_rerank_cache.sqlite
 local_db/citation_rerank_cache.sqlite-wal
 local_db/citation_rerank_cache.sqlite-shm
+local_db/citation_graph.sqlite
+local_db/citation_graph.sqlite-wal
+local_db/citation_graph.sqlite-shm
 local_db/classical_vocab_stats.json
 local_db/license_index_cache.json
 local_db/sefaria_raw/
@@ -49,6 +52,7 @@ dist/
 # Playwright artifacts
 playwright-report/
 test-results/
+debug.log
 
 # Node dependencies
 node_modules/
