@@ -269,6 +269,31 @@ class TestRasheiTevosResolver(unittest.TestCase):
         self.assertEqual(bare_spans['הבהמ"ק'], "בית המקדש")
         self.assertEqual(bare_spans['ר"ב'], "רבי שמחה בונם מפרשיסחא")
 
+    def test_vaetchanan_acronyms_and_exemptions(self) -> None:
+        raw = (
+            'שנת תשרע"ו ובזוה"ק ח"ג (צ"ג: וצ"ד.) ובפסוק תהלים ק"ד ל"ה '
+            'כנה"ג הש"ץ רבש"ע מע"ב במע"ב בעשי"ת במוצ"ש בע"מ בע"ת דבע"ת לבע"ת '
+            'ריה"ג לריה"ג דוהמע"ה שכ"ק לאומ"ה אוה"ח וזשה"כ שאה"כ כמש"ה איה"ש'
+        )
+        spans = rtr.extract_rashei_tevos(raw, contextual_overrides={})
+        by_abbr = {s["abbr"]: s["expanded_he"] for s in spans}
+        self.assertNotIn('תשרע"ו', by_abbr)
+        self.assertNotIn('וצ"ד', by_abbr)
+        self.assertNotIn('ל"ה', by_abbr)
+        self.assertEqual(by_abbr['כנה"ג'], "כנסת הגדולה")
+        self.assertEqual(by_abbr['הש"ץ'], "השליח ציבור")
+        self.assertEqual(by_abbr['רבש"ע'], "ריבונו של עולם")
+        self.assertEqual(by_abbr['במע"ב'], "במעשה בראשית")
+        self.assertEqual(by_abbr['בעשי"ת'], "בעשרת ימי תשובה")
+        self.assertEqual(by_abbr['במוצ"ש'], "במוצאי שבת")
+        self.assertEqual(by_abbr['בע"מ'], "בעל מום")
+        self.assertEqual(by_abbr['לבע"ת'], "לבעל תשובה")
+        self.assertEqual(by_abbr['לריה"ג'], "לרבי יוסי הגלילי")
+        self.assertEqual(by_abbr['שכ"ק'], "שכבוד קדושת")
+        self.assertEqual(by_abbr['לאומ"ה'], "לאומות העולם")
+        self.assertIn("אור החיים", by_abbr['אוה"ח'])
+        self.assertEqual(by_abbr['איה"ש'], "אם ירצה השם")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2785,14 +2785,14 @@ def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_a
             if meta.get("tgt_ref"):
                 s1_canary_refs.add(meta["tgt_ref"])
             v_copy = vr.model_dump(by_alias=False)
-            v_copy["_verifier_tier"] = "blind-mashgiach-s1-flash"
+            v_copy["verifier_tier"] = "blind-mashgiach-s1-flash"
             s1_settled.append(v_copy)
             continue
 
         if cd <= 1 or tot <= 3:
             real_autoreject_cnt += 1
             v_copy = vr.model_dump(by_alias=False)
-            v_copy["_verifier_tier"] = "blind-mashgiach-s1-flash"
+            v_copy["verifier_tier"] = "blind-mashgiach-s1-flash"
             s1_settled.append(v_copy)
             continue
 

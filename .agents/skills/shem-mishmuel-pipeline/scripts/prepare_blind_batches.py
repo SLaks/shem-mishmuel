@@ -286,7 +286,7 @@ def main() -> int:
                                 "fresh_stateless_session": True,
                                 "generator_cot_excluded": True,
                                 "generator_rationale_excluded_in_stage1": True,
-                                "target_text_fetched_from_local_db": False,
+                                "target_text_fetched_from_local_db": True,
                             },
                             "blind_inputs": {
                                 "shem_mishmuel_ref": f"{pkt['sefaria_ref']}:{s_idx}",
