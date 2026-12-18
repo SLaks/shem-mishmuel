@@ -31,7 +31,7 @@ from smlib.adaptive_learning import AdaptiveLearningStore, DEFAULT_LEARNING_PATH
 from smlib.audits_store import load_audits_doc
 from smlib.chronology import TIER_EARLY_ACHARONIM, TIER_LATE_ACHARONIM, classify_witness_chronology
 from smlib.citation_graph import is_clean_angle_label_he
-from smlib.citation_matcher import close_citation_spans
+from smlib.citation_matcher import close_citation_spans, is_quote_only_parallel
 from smlib.citation_scorer import check_status_lattice
 from smlib.editorial_sync import verify_segment_editorial_parity
 from smlib.hebrew_norm import expand_search_abbreviations, fold_final_letters, norm_search_text, skeleton_vav_yod
@@ -567,6 +567,8 @@ def audit_corpus_process(
         "unattributed_tier5plus": 0,
         "tier5plus_cited_via": 0,
         "raw_otzaria_chunk_refs": 0,
+        "unbalanced_bracket_spans": 0,
+        "quote_only_parallels": 0,
         "post_1926_anachronisms": 0,
         "intra_maamar_unresolved_splits": 0,
         "illegal_curly_quote_spans": 0,
@@ -578,7 +580,12 @@ def audit_corpus_process(
         r"(?:י\u05b4ח\u05b0?י\u05b6'\s+או\u05b9?תו\u05b9|ה\u05b2ד\u05b8ח\u05b8ה\s+א\u05b6ת|נ\u05b5ר\u05b0ד|"
         r"ל\u05b9א\s+נ\u05b9אמ\u05b7ר|ת\u05bcו\u05b9א\u05b4ר|ה\u05b8א\u05b1ד\u05b9ם|מ\u05b4י\u05bc\u05b8ד\u05b8ן|"
         r"וכו'\s+ו\u05b7י\u05bc|ב\u05bc\u05b0ש\u05c1\u05b7ב\u05bc\u05b8ת\s+ב\u05bc\u05b8ר\u05b0כו\u05bc|"
-        r"מ\u05b4כ\u05bc\u05b4ל\u05bc\u05b8ה|א\u05b5ינו\u05b9\s+מ\u05b7נ\u05bc\u05b4יח\u05b7|א\u05b7ח\u05b7ר\s+ה\u05b4ת\u05b0ו\u05b7ד\u05bc\u05b0עו\u05bc)"
+        r"מ\u05b4כ\u05bc\u05b4ל\u05bc\u05b8ה|א\u05b5ינו\u05b9\s+מ\u05b7נ\u05bc\u05b4יח\u05b7|א\u05b7ח\u05b7ר\s+ה\u05b4ת\u05b0ו\u05b7ד\u05bc\u05b0עו\u05bc|"
+        r"כ\u05bc?\u05b0ח\u05b7ו\u05b9ת|מ\u05b4ט\u05bc?\u05b8ע\u05b7ם|כ\u05bc?\u05b7מ\u05bc?\u05b6ה|מ\u05b6ה\s+ש\u05c1|"
+        r"מ\u05b5או\u05bcמ\u05b8ה|כ\u05bc?\u05b0ב\u05bc?\u05b7וד|מ\u05b5עו\u05b9ל\u05b4ם|ש\u05c1\u05b6ה\u05b0יו\u05bc|"
+        r"ח\u05b0ש\u05c1\u05b8ך\u05b0|מ\u05b4ת\u05bc?\u05b9נ\u05b6ת|כ\u05bc?\u05b0ט\u05b8ב\u05b7ע|"
+        r"ל\u05b0פ\u05b8נ\u05b7י\s+ר\u05b6ג\u05b7ע|מ\u05b7ת\u05bc?\u05b0נ\u05b7ת\s+ש\u05c1\u05b6מ\u05bc?\u05b8י\u05b4ם|"
+        r"פ\u05bc?\u05b8ש\u05c1ו\u05bcט\s+ה\u05b2מו\u05b9נ\u05b5י|ש\u05c1\u05b6ק\u05bc?\u05b7נ\u05b0או\u05b9)"
     )
 
     with open_readonly_or_empty_sqlite(db_path) as sconn:
@@ -606,6 +613,14 @@ def audit_corpus_process(
             sref = str(c.get("sefaria_ref") or "")
             if re.search(r"#\d+$|\(קטע\s+[^)]+\)", disp):
                 metrics["raw_otzaria_chunk_refs"] += 1
+            anc_txt = str((c.get("source_anchor") or {}).get("exact_text") or "")
+            if (
+                ("]" in anc_txt and "[" not in anc_txt)
+                or ("[" in anc_txt and "]" not in anc_txt)
+                or (")" in anc_txt and "(" not in anc_txt)
+                or ("(" in anc_txt and ")" not in anc_txt)
+            ):
+                metrics["unbalanced_bracket_spans"] += 1
             _tier, era_yr = classify_witness_chronology(sref, str(c.get("category") or ""))
             flags = set(((c.get("verification") or {}).get("accuracy_scores") or {}).get("action_flags") or [])
             if (era_yr is not None and era_yr > 1926) or "POST_1926_ANACHRONISM" in flags:
@@ -620,6 +635,17 @@ def audit_corpus_process(
                 unres_works.add(disp.split(",")[0].strip())
 
         metrics["intra_maamar_unresolved_splits"] += len(resolved_works & unres_works)
+
+        for par in doc.get("parallels") or []:
+            p_disp = str(par.get("display_ref_he") or "")
+            if re.search(r"#\d+$|\(קטע\s+[^)]+\)", p_disp):
+                metrics["raw_otzaria_chunk_refs"] += 1
+            p_si = int(par.get("seg_index") or 0)
+            seg_cited_excerpts = [
+                str(c.get("canonical_excerpt_he") or "") for c in by_seg.get(p_si, []) if c.get("canonical_excerpt_he")
+            ]
+            if is_quote_only_parallel(str(par.get("target_excerpt_he") or ""), seg_cited_excerpts):
+                metrics["quote_only_parallels"] += 1
 
         for seg in doc.get("segments") or []:
             si = int(seg.get("seg_index") or 0)

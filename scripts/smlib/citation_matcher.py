@@ -11,7 +11,7 @@ import functools
 from pathlib import Path
 import re
 import sys
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -21,6 +21,7 @@ if _SCRIPTS_ROOT not in sys.path:
 
 from . import hebrew_ref_data as _hrd
 
+from .hebrew_text import strip_diacritics
 from .hebrew_norm import (
     ARAMAIC_STOPWORDS_SKEL,
     STOPWORDS_HE,
@@ -52,6 +53,7 @@ __all__ = [
     "is_coarse_tanach_ref",
     "calibrated_dense_min_score",
     "close_citation_spans",
+    "is_quote_only_parallel",
 ]
 
 _INTRO_STRIP_WORDS = frozenset(
@@ -941,6 +943,24 @@ def close_citation_spans(
             while new_ce > new_cs and raw[new_ce - 1] in ",.;:?! ":
                 new_ce -= 1
 
+            # Clip unbalanced bracket/parenthesis boundary overshoots
+            # (e.g. `[פירש"י לעבד נמכר יוסף ע"י קנאת אחיו] יכשל` -> clip before `]`;
+            #  `ולמי שהוא אוהב [ויש עוד לומר` -> clip before `[`).
+            span_slice = raw[new_cs:new_ce]
+            for open_ch, close_ch in (("[", "]"), ("(", ")")):
+                if close_ch in span_slice and open_ch not in span_slice:
+                    c_pos = span_slice.find(close_ch)
+                    if c_pos >= 6:
+                        new_ce = new_cs + c_pos
+                        span_slice = raw[new_cs:new_ce]
+                elif open_ch in span_slice and close_ch not in span_slice:
+                    o_pos = span_slice.find(open_ch)
+                    if o_pos >= 6:
+                        new_ce = new_cs + o_pos
+                        span_slice = raw[new_cs:new_ce]
+            while new_ce > new_cs and raw[new_ce - 1] in ",.;:?! ":
+                new_ce -= 1
+
             # Chain-child sequential clipping (e.g. `הראש תבואתה לראש יוסף` -> `תבואתה לראש יוסף`)
             if is_chain_child and anc_idx == 0 and new_ce > new_cs:
                 ch_mod = None
@@ -969,3 +989,38 @@ def close_citation_spans(
                 changed = True
 
     return changed
+
+
+_QUOTE_ONLY_OPENERS_RE = re.compile(
+    r"^\s*(?:עוד\s+)?(?:אמרו|איתא|שנינו|תניא|תנן|דרשו)\s+(?:במדרש|בחז\"?ל|בגמרא|בבראשית\s+רבה|במדרש\s+רבה|בש\"?ס)"
+    r"|^\s*(?:במדרש|בבראשית\s+רבה|במדרש\s+רבה)\s+(?:איתא|אמרו|אמר)"
+)
+
+
+def is_quote_only_parallel(target_excerpt_he: str, cited_excerpts_he: Sequence[str]) -> bool:
+    """Return True when a parallel excerpt merely quotes an already-cited Midrash/Gemara without adding insight."""
+    if not target_excerpt_he or not cited_excerpts_he:
+        return False
+    t_norm = norm_search_text(expand_search_abbreviations(target_excerpt_he, include_aramaic=True))
+    t_words = [w for w in t_norm.split() if len(w) >= 2 and w not in STOPWORDS_HE]
+    if len(t_words) < 10:
+        return False
+    t_skels = [skeleton_vav_yod(w) for w in t_words]
+    t_set = set(t_skels)
+    has_quote_opener = bool(_QUOTE_ONLY_OPENERS_RE.search(norm_quotes(strip_diacritics(target_excerpt_he))))
+
+    for cex in cited_excerpts_he:
+        if not cex:
+            continue
+        c_norm = norm_search_text(expand_search_abbreviations(cex, include_aramaic=True))
+        c_skels = {skeleton_vav_yod(w) for w in c_norm.split() if len(w) >= 2 and w not in STOPWORDS_HE}
+        if len(c_skels) < 6:
+            continue
+        shared = t_set & c_skels
+        overlap_ratio = len(shared) / max(1, len(t_set))
+        novel_words = len(t_set - c_skels)
+        if overlap_ratio >= 0.72 and novel_words <= 14:
+            return True
+        if has_quote_opener and overlap_ratio >= 0.55 and novel_words <= 22:
+            return True
+    return False

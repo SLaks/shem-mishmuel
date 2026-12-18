@@ -664,6 +664,115 @@
       "target_pointed": "נֶאֱמַר",
       "allow_proclitics": false,
       "require_prev": ["ולא"]
+    },
+    {
+      "rule_id": "colloc_kochos_defective",
+      "stem": "כחות",
+      "target_pointed": "כֹּחוֹת",
+      "allow_proclitics": true
+    },
+    {
+      "rule_id": "colloc_mitaam_patach",
+      "stem": "טעם",
+      "target_pointed": "טַּעַם",
+      "allowed_prefixes": ["מ", "ומ"],
+      "require_chosen_contains": ["טָּעַם", "טָעַם"]
+    },
+    {
+      "rule_id": "colloc_hamoni_adj",
+      "stem": "המוני",
+      "target_pointed": "הֲמוֹנִי",
+      "allow_proclitics": false,
+      "require_prev_stems_proclitic": ["פשוט", "איש", "עם", "אדם"]
+    },
+    {
+      "rule_id": "colloc_meolam_kamatz",
+      "stem": "עולם",
+      "target_pointed": "עוֹלָם",
+      "allowed_prefixes": ["מ", "ומ"],
+      "require_chosen_contains": ["עוֹלִם", "עֹלִם"]
+    },
+    {
+      "rule_id": "colloc_shehayu_kamatz",
+      "stem": "היו",
+      "target_pointed": "הָיוּ",
+      "allowed_prefixes": ["", "ו", "ש", "וש"],
+      "require_chosen_contains": ["הְיוּ"]
+    },
+    {
+      "rule_id": "colloc_kinu_trans",
+      "stem": "קנאו",
+      "target_pointed": "קִנְאוּ",
+      "allowed_prefixes": ["", "ו", "ש", "וש"],
+      "require_next": ["את", "בו", "ביוסף"],
+      "require_chosen_contains": ["קַּנְאוֹ", "קַנְאוֹ"]
+    },
+    {
+      "rule_id": "colloc_matnas_shamayim",
+      "stem": "שמים",
+      "target_pointed": "שָׁמַיִם",
+      "allow_proclitics": false,
+      "require_prev_stems_proclitic": ["מתנת", "יראת", "מלכות", "שם", "שמי"],
+      "require_chosen_contains": ["שֶׁמָּיִם", "שֶׁמָיִם"]
+    },
+    {
+      "rule_id": "colloc_kavod_garbled",
+      "stem": "כבוד",
+      "target_pointed": "כָּבוֹד",
+      "allow_proclitics": true,
+      "require_chosen_contains": ["בַּוד", "בַוד"]
+    },
+    {
+      "rule_id": "colloc_matnas_construct",
+      "stem": "מתנת",
+      "target_pointed": "מַתְּנַת",
+      "allow_proclitics": true,
+      "require_chosen_contains": ["מִתֹּנֶת", "מִתֹנֶת"]
+    },
+    {
+      "rule_id": "colloc_mah_before_shin",
+      "stem": "מה",
+      "target_pointed": "מַה",
+      "allow_proclitics": false,
+      "require_chosen_contains": ["מֶה"],
+      "require_next_prefixes": ["ש"]
+    },
+    {
+      "rule_id": "colloc_chashach_guttural",
+      "stem": "חשך",
+      "target_pointed": "חָשַׁךְ",
+      "allow_proclitics": false,
+      "require_chosen_contains": ["חְשָׁךְ", "חְשַׁךְ"]
+    },
+    {
+      "rule_id": "colloc_kamah_kamatz",
+      "stem": "כמה",
+      "target_pointed": "כַּמָּה",
+      "allow_proclitics": false,
+      "require_chosen_contains": ["כַּמֶּה", "כַמֶּה"]
+    },
+    {
+      "rule_id": "colloc_lifnei_rega",
+      "stem": "לפני",
+      "target_pointed": "לִפְנֵי",
+      "allow_proclitics": false,
+      "require_chosen_contains": ["לְפָנַי"],
+      "require_next": ["רגע", "זמן", "כן", "זה", "שעה", "יום", "ימים"]
+    },
+    {
+      "rule_id": "colloc_keteva_segol",
+      "stem": "טבע",
+      "target_pointed": "טֶבַע",
+      "allowed_prefixes": ["", "כ", "וכ", "ב", "וב", "ל", "ול", "ה", "וה"],
+      "require_chosen_contains": ["טָבַע"]
+    },
+    {
+      "rule_id": "colloc_meumah_shva",
+      "stem": "מאומה",
+      "target_pointed": "מְאוּמָה",
+      "allow_proclitics": false,
+      "require_chosen_contains": ["מֵאוּמָה"],
+      "require_prev_window": {"radius": 4, "match_proclitics": true, "tokens": ["לא", "אין", "בלי"]}
     }
   ]
 }

@@ -34,7 +34,6 @@ if str(SCRIPTS_DIR) not in sys.path:
 import build_external_cocitations as bec
 import external_source_resolver as esr
 import fetch_tanach_and_refs as ftr
-import hebrew_ref_resolver as hrr
 from smlib import net as smnet
 from smlib.io import (
     atomic_write_json,
@@ -252,9 +251,7 @@ def index_gap_works() -> dict[str, int]:
                         continue
                     existing_refs.add(ext_ref)
                     existing_hashes.add(c_hash)
-                    he_ref = (
-                        f"{clean_title} (קטע {hrr.int_to_hebrew_gematria(idx)})" if len(chunks) > 1 else clean_title
-                    )
+                    he_ref = clean_title
                     seg_rows.append(
                         (ext_ref, "otzaria", url, work_he, author_he, cat, ch, cons, len(cons.split()), he_ref)
                     )
@@ -297,9 +294,7 @@ def index_gap_works() -> dict[str, int]:
                     if not cons or len(cons.split()) < 8:
                         continue
                     existing_refs.add(ext_ref)
-                    he_ref = (
-                        f"{clean_title} (קטע {hrr.int_to_hebrew_gematria(idx)})" if len(chunks) > 1 else clean_title
-                    )
+                    he_ref = clean_title
                     seg_rows.append((ext_ref, prov, url, work_he, author_he, cat, ch, cons, len(cons.split()), he_ref))
                     if not ext_fts_managed and ext_ref not in existing_fts:
                         existing_fts.add(ext_ref)

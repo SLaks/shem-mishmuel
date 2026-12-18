@@ -2174,7 +2174,7 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
                 if not cons or len(cons.split()) < 3:
                     continue
                 existing_refs.add(ext_ref)
-                he_ref = f"{clean_title} (קטע {hrr.int_to_hebrew_gematria(idx)})" if len(chunks) > 1 else clean_title
+                he_ref = clean_title
                 rows_seg.append(
                     (ext_ref, provider, url, clean_title, clean_title, cat, chunk_txt, cons, len(cons.split()), he_ref)
                 )

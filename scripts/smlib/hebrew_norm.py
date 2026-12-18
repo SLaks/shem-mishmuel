@@ -904,11 +904,17 @@ def parse_canonical_hebrew_gematria(tok: str | None, *, max_val: int = 1500) -> 
 
 
 def int_to_hebrew_gematria(n: int, *, punctuate: bool = True) -> str:
-    """Format a positive integer into standard Hebrew gematria (`ט״ו`, `ט״ז`, optional geresh/gershayim)."""
-    if n <= 0:
+    """Format a positive integer into standard Hebrew gematria (`ט״ו`, `ט״ז`, thousands `ב׳קט״ו`)."""
+    if n <= 0 or n >= 10_000:
         return str(n)
+    thousands, rem = divmod(n, 1000)
+    prefix = ""
+    if thousands > 0:
+        th_letter = int_to_hebrew_gematria(thousands, punctuate=False)
+        prefix = f"{th_letter}׳" if punctuate else th_letter
+        if rem == 0:
+            return prefix
     out: list[str] = []
-    rem = n
     while rem > 0:
         if rem == 15:
             out.append("טו")
@@ -923,10 +929,10 @@ def int_to_hebrew_gematria(n: int, *, punctuate: bool = True) -> str:
                 break
     s = "".join(out)
     if not punctuate:
-        return s
+        return prefix + s
     if len(s) == 1:
-        return s + "׳"
-    return s[:-1] + "״" + s[-1]
+        return prefix + s + "׳"
+    return prefix + s[:-1] + "״" + s[-1]
 
 
 def center_excerpt(

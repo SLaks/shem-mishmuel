@@ -1376,6 +1376,15 @@ def main(argv: list[str] | None = None) -> int:
                                 f"maamar({mid}).par({pid})",
                                 f"Raw Otzaria chunk ID leaked into display_ref_he '{par['display_ref_he']}'",
                             )
+                        if re.search(r"\(קטע\s+[^)]+\)", par.get("display_ref_he") or ""):
+                            msg_pchunk = (
+                                f"Raw chunk label '(קטע ...)' leaked into parallel display_ref_he "
+                                f"'{par['display_ref_he']}'"
+                            )
+                            if args.strict_editorial:
+                                errs.add(f"maamar({mid}).par({pid})", msg_pchunk)
+                            else:
+                                editorial_warnings.append(f"maamar({mid}).par({pid}): {msg_pchunk}")
                         if "Volume II" in par["sefaria_ref"] and "חלק א׳" in par["display_ref_he"]:
                             errs.add(
                                 f"maamar({mid}).par({pid})",

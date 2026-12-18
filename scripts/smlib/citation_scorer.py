@@ -534,11 +534,15 @@ class CitationCorpusContext:
                 reg = get_works_registry()
                 clean_refs = sorted({r for r in needed_refs if r and not reg.is_external_ref(r)})
                 amud_to_canon: dict[str, str] = {}
+                extra_base_refs: set[str] = set()
                 for cr in list(clean_refs):
                     am_ref = hrr.daf_to_1indexed_amud_ref(cr)
                     if am_ref:
                         amud_to_canon[am_ref] = cr
-                fetch_list = sorted(set(clean_refs) | set(amud_to_canon.keys()))
+                    base_tan = _extract_base_tanach_ref(cr)
+                    if base_tan:
+                        extra_base_refs.add(base_tan)
+                fetch_list = sorted(set(clean_refs) | set(amud_to_canon.keys()) | extra_base_refs)
                 for idx in range(0, len(fetch_list), 500):
                     chunk = fetch_list[idx : idx + 500]
                     placeholders = ",".join("?" for _ in chunk)
@@ -944,6 +948,18 @@ def _score_surrounding_context(
     return round(min(1.0, max(0.0, score)), 4), flags
 
 
+def _extract_base_tanach_ref(sref: str) -> str | None:
+    """Return the base `<TanachBook> C:V` ref if `sref` is a non-Targum commentary on a Tanach verse."""
+    if not sref or " on " not in sref or sref.startswith(("Targum ", "Onkelos ")):
+        return None
+    base_ref_raw = sref.split(" on ", 1)[1].strip()
+    m_tan = re.match(r"^([A-Za-z ]+?\s+\d+:\d+)(?::\d+)*$", base_ref_raw)
+    if not m_tan:
+        return None
+    base_tanach_ref = m_tan.group(1).strip()
+    return base_tanach_ref if hrr.citation_category_for_ref(base_tanach_ref, "") == "tanach" else None
+
+
 def _score_work_authority_match(
     cit: dict[str, Any],
     seg_raw: str,
@@ -969,7 +985,8 @@ def _score_work_authority_match(
         hrr.citation_category_for_ref(sref, sql_cat) if sref and not is_ext_ref else str(cit.get("category") or "")
     )
 
-    # 1. Generic supercommentary-over-base-work detection (`<Acharon> on <BaseWork>` when BaseWork is cued)
+    # 1. Generic supercommentary-over-base-work detection (`<Acharon> on <BaseWork>` when BaseWork is cued,
+    #    or `<Commentator> on <TanachBook> C:V(:S)` shadowing an uncued direct Tanach quote)
     w_ent = reg.lookup_sefaria(sref) if sref and not is_ext_ref else None
     super_of = w_ent.is_supercommentary_of if w_ent else None
     if (" on " in sref or super_of) and target_tier >= chron.TIER_EARLY_ACHARONIM:
@@ -988,6 +1005,60 @@ def _score_work_authority_match(
         if base_cued and not commentator_named:
             score = min(score, 0.25)
             flags.append("SUPERCOMMENTARY_OVER_BASE")
+
+    # 1b. Tanach commentary shadowing an uncued direct Tanach verse quote
+    #     (e.g. `Ibn Ezra on Proverbs 21:2:2` when text only quotes `כל דרך איש ישר בעיניו` with no commentator cue)
+    base_tanach_ref = (
+        _extract_base_tanach_ref(sref)
+        if ("SUPERCOMMENTARY_OVER_BASE" not in flags and not is_ext_ref and cit.get("citation_mode") == "direct_quote")
+        else None
+    )
+    if base_tanach_ref:
+        probe_norm = hn.norm_quotes(probe)
+        disp_he = hn.norm_quotes(strip_diacritics(str(cit.get("display_ref_he") or "")))
+        comm_he = disp_he.split(" על ", 1)[0].split(",", 1)[0].strip() if " על " in disp_he else ""
+        comm_names = {comm_he} if len(comm_he) >= 3 else set()
+        if w_ent is not None:
+            for cand_name in (w_ent.sefer_he, w_ent.author_he, *(w_ent.aliases_he or ())):
+                cn = hn.norm_quotes(strip_diacritics(str(cand_name or ""))).strip()
+                if len(cn) >= 3:
+                    comm_names.add(cn)
+        comm_named = any(cn in probe_norm for cn in comm_names)
+        has_comm_cue = comm_named or any(
+            kw in probe_norm
+            for kw in (
+                'רש"י',
+                'רמב"ן',
+                'ראב"ע',
+                "אבן עזרא",
+                'רד"ק',
+                "ספורנו",
+                'רלב"ג',
+                "מצודת",
+                'מלבי"ם',
+                "אלשיך",
+                "אור החיים",
+                "פירש",
+                "פירוש",
+                "בפירוש",
+                "מפרש",
+            )
+        )
+        base_seg = ctx.segments_by_ref.get(base_tanach_ref)
+        if not has_comm_cue and base_seg:
+            anc_toks = [
+                hn.skeleton_vav_yod(w)
+                for w in hn.norm_search_text(anc_cons, expand_abbr=True).split()
+                if len(w) >= 2 and w not in hn.STOPWORDS_HE
+            ]
+            base_toks = [
+                hn.skeleton_vav_yod(w)
+                for w in hn.norm_search_text(str(base_seg.get("he_text") or ""), expand_abbr=True).split()
+                if len(w) >= 2 and w not in hn.STOPWORDS_HE
+            ]
+            if len(anc_toks) >= 3 and len(set(anc_toks) & set(base_toks)) >= 3:
+                score = min(score, 0.25)
+                flags.append("SUPERCOMMENTARY_OVER_BASE")
 
     # 2. Generic oral/liturgical framing or explicit prayer-text variant conflict on non-liturgical source
     is_liturgical_ref = (
@@ -1420,6 +1491,9 @@ def score_citation(
     """Compute the 8-dimension `accuracy_scores` payload for one citation entry."""
     sref = str(cit.get("sefaria_ref") or "")
     ref_row = ctx.fetch_ref(sqlite_conn, sref) if sref and not get_works_registry().is_external_ref(sref) else None
+    base_tan_ref = _extract_base_tanach_ref(sref)
+    if base_tan_ref:
+        ctx.fetch_ref(sqlite_conn, base_tan_ref)
     target_text = (ref_row.get("he_text") if ref_row else "") or str(cit.get("canonical_excerpt_he") or "")
 
     anc = cit.get("source_anchor") or {}

@@ -174,7 +174,7 @@ Conciseness & Scoring Rubric:
 - `tgt_claim_he`: 8-18 unpointed Hebrew words summarizing ONLY `tgt_txt`.
 - `scores`: integers where `total == shared_anchor + conceptual_depth + pedagogical_value`:
   - `shared_anchor` (0-2): 2 = specific shared verse/halacha/concept anchor; 1 = broad topic overlap; 0 = unrelated.
-  - `conceptual_depth` (0-5): 3-5 = illuminates underlying mechanism/kushya (iyun); 2 = helpful supplementary nuance/cross-ref (ayen_od); 0-1 = superficial keyword echo or unrelated -> REJECT.
+  - `conceptual_depth` (0-5): 3-5 = illuminates underlying mechanism/kushya (iyun); 2 = helpful supplementary nuance/cross-ref (ayen_od); 0-1 = superficial keyword echo, quote-only repetition of an already-cited Midrash/Gemara without original insight, or unrelated -> REJECT. Every accepted parallel MUST add an original explanation, angle, or derivation beyond quoting the Midrash/Gemara, and its footnote MUST explicitly state what the parallel adds.
   - `pedagogical_value` (0-3): learner value (0-3).
 - `notes`: concise unpointed Hebrew rationale. Keep rejected-item `notes` <= 10 words!
 

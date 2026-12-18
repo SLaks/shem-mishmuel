@@ -69,7 +69,7 @@ from smlib.blind import (
     parse_verdict,
 )
 from smlib.catalog import NODE_CATALOG, STREAM_LABELS_HE, VALID_RELS
-from smlib.citation_matcher import calibrated_dense_min_score
+from smlib.citation_matcher import calibrated_dense_min_score, is_quote_only_parallel
 from smlib.hebrew_text import strip_diacritics, trim_word_boundary
 from smlib.io import (
     atomic_write_json,
@@ -3196,6 +3196,14 @@ def cmd_merge(
         if len((cand.get("target_excerpt_he") or "").split()) < 3:
             rejected_cnt += 1
             continue
+        seg_cited_excerpts = [
+            str(c.get("canonical_excerpt_he") or "")
+            for c in doc.get("citations") or []
+            if int(c.get("seg_index") or 0) == int(prop.get("seg_index") or 0) and c.get("canonical_excerpt_he")
+        ]
+        if is_quote_only_parallel(str(cand.get("target_excerpt_he") or ""), seg_cited_excerpts):
+            rejected_cnt += 1
+            continue
 
         rel_type = prop["relationship_type"] if prop["relationship_type"] in VALID_RELS else "parallel_synthesis"
         cand_rel = reg_ent.reliability if reg_ent else cand.get("reliability") or "primary"
@@ -3220,13 +3228,17 @@ def cmd_merge(
         if cand_rel in ("primary", "oral_tradition"):
             target_work_obj["reliability"] = cand_rel
 
+        clean_disp_he = re.sub(r"\s*(?:\(קטע\s+[^)]+\)|#\d+)$", "", str(cand["display_ref_he"] or "")).strip()
+        if not clean_disp_he:
+            clean_disp_he = str(cand["display_ref_he"] or "")
+
         par_obj: dict[str, Any] = {
             "parallel_id": pid,
             "tier": final_tier,
             "seg_index": prop["seg_index"],
             "dibur_hamatchil_he": prop["dibur_hamatchil_he"],
             "target_work": target_work_obj,
-            "display_ref_he": cand["display_ref_he"],
+            "display_ref_he": clean_disp_he,
             "sefaria_ref": cand["sefaria_ref"],
             "sefaria_url": cand["sefaria_url"],
             "source_provider": normalize_source_provider(cand.get("source_provider")),
@@ -3238,7 +3250,7 @@ def cmd_merge(
                 "status": "verified",
                 "audit_id": aid,
                 "blind_scores": clean_scores,
-                "blind_target_thesis_he": thesis_he or cand["display_ref_he"],
+                "blind_target_thesis_he": thesis_he or clean_disp_he,
             },
         }
         if cand.get("source_url"):
