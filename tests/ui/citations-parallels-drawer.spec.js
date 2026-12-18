@@ -227,7 +227,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     const kotzkFilter = iyunim.getByRole("button", {
       name: "קוצק – גור – פשיסחא",
     });
-    const sefatEmetCardText = "שפת אמת, בראשית, וישב ו׳:ה׳";
+    const sefatEmetCardText = 'שפת אמת, בראשית, וישב תרל"ו';
     const reishitChochmahCardText = "ראשית חכמה י״ג:מ״ג";
 
     await expect(allFilter).toHaveAttribute("aria-pressed", "true");
