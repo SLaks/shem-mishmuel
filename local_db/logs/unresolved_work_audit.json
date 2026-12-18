@@ -1,0 +1,6186 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-18T00:35:30+00:00",
+  "run_dir": null,
+  "summary": {
+    "total_unresolved_citations": 292,
+    "unique_works": 83,
+    "buckets": {
+      "already_in_sqlite_needs_recheck": 42,
+      "available_in_open_catalog_not_indexed": 1,
+      "partial_work_missing_loci": 4,
+      "checked_no_exact_match": 7,
+      "oral_or_family_tradition": 4,
+      "print_only_gap": 25
+    },
+    "actionable_work_count": 47
+  },
+  "buckets": {
+    "already_in_sqlite_needs_recheck": [
+      {
+        "work_title_he": "אגלי טל",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "miketz-5678-02"
+        ],
+        "citation_ids": [
+          "cit-miketz-5678-02-17"
+        ],
+        "sample_displays": [
+          "אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Eglei Tal",
+          "eglei tal",
+          "aglei tal"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": [
+          {
+            "title": "אגלי טל",
+            "path": "DictaToOtzaria/ערוך/ספרים/אוצריא/הלכה/שולחן ערוך/מפרשים/אגלי טל.txt",
+            "owner": "Otzaria"
+          }
+        ]
+      },
+      {
+        "work_title_he": "אור החיים הקדוש",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 2,
+        "oral_count": 0,
+        "non_oral_count": 2,
+        "maamar_ids": [
+          "chanukah-5674-05",
+          "vayeshev-5672-03"
+        ],
+        "citation_ids": [
+          "cit-cue-chanukah-5674-05-s02-018",
+          "cit-vag-vayeshev-5672-01-10-055"
+        ],
+        "sample_displays": [
+          "אור החיים",
+          "אור החיים על בראשית ל״ז:כ׳:ד׳"
+        ],
+        "candidate_sefaria_refs": [
+          "Or HaChaim",
+          "Or HaChaim on Genesis 37:20:4"
+        ],
+        "book_titles_en": [
+          "Or HaChaim",
+          "or hachaim",
+          "ohr hachaim",
+          "Ohr HaChaim",
+          "Or HaChaim on Genesis"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Or HaChaim on Genesis",
+            "gcs_name": "json/Tanakh/Acharonim on Tanakh/Or HaChaim/Torah/Or HaChaim on Genesis/Hebrew/merged.json",
+            "prefix": "json/Tanakh/Acharonim on Tanakh/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "אור חדש",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 3,
+        "oral_count": 0,
+        "non_oral_count": 3,
+        "maamar_ids": [
+          "miketz-5679-01",
+          "vayigash-5678-01",
+          "vayigash-5681-02"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5679-01-s10-238",
+          "cit-cue-vayigash-5678-01-s09-495",
+          "cit-cue-vayigash-5681-02-s03-557"
+        ],
+        "sample_displays": [
+          "אור חדש"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Or Chadash",
+          "or chadash",
+          "Ohr Chadash"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Ohr Chadash",
+            "gcs_name": "json/Tanakh/Acharonim on Tanakh/Ohr Chadash/Hebrew/merged.json",
+            "prefix": "json/Tanakh/Acharonim on Tanakh/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "אסתר רבה",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayeshev-5679-01"
+        ],
+        "citation_ids": [
+          "cit-cue-vayeshev-5679-01-s05-136"
+        ],
+        "sample_displays": [
+          "מדרש אסתר רבה"
+        ],
+        "candidate_sefaria_refs": [
+          "Esther Rabbah"
+        ],
+        "book_titles_en": [
+          "Esther Rabbah",
+          "esther rabbah"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "ב\"ח",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 2,
+        "oral_count": 0,
+        "non_oral_count": 2,
+        "maamar_ids": [
+          "chanukah-5679-05",
+          "chanukah-5681-09"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5679-05-s03-01",
+          "cit-chanukah-5681-08-s04-04"
+        ],
+        "sample_displays": [
+          "ב\"ח, אורח חיים תר״ע"
+        ],
+        "candidate_sefaria_refs": [
+          "Bach, Orach Chayim",
+          "Bach, Orach Chaim",
+          "Bach, Yoreh De'ah",
+          "Bach, Orach Chayim 670",
+          "Bach, Orach Chaim 670"
+        ],
+        "book_titles_en": [
+          "Bach (Bayit Chadash)",
+          "bayit chadash",
+          "Bach",
+          "Bayit Chadash"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "בראשית רבה",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 2,
+        "oral_count": 0,
+        "non_oral_count": 2,
+        "maamar_ids": [
+          "vayigash-5672-01",
+          "vayigash-5679-01"
+        ],
+        "citation_ids": [
+          "cit-cue-vayigash-5672-01-s03-362",
+          "cit-cue-vayigash-5679-01-s03-510"
+        ],
+        "sample_displays": [
+          "בראשית רבה",
+          "מדרש בראשית רבה"
+        ],
+        "candidate_sefaria_refs": [
+          "Bereshit Rabbah",
+          "Genesis 207"
+        ],
+        "book_titles_en": [
+          "Bereshit Rabbah",
+          "bereshit rabbah",
+          "Bereishit Rabbah",
+          "Genesis"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "ויקרא רבה",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayigash-5681-04"
+        ],
+        "citation_ids": [
+          "cit-cue-vayigash-5681-04-s05-561"
+        ],
+        "sample_displays": [
+          "ויקרא רבה"
+        ],
+        "candidate_sefaria_refs": [
+          "Vayikra Rabbah",
+          "Leviticus 207"
+        ],
+        "book_titles_en": [
+          "Vayikra Rabbah",
+          "vayikra rabbah",
+          "Leviticus"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "זוהר הקדוש",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 24,
+        "oral_count": 0,
+        "non_oral_count": 24,
+        "maamar_ids": [
+          "chanukah-5672-05",
+          "chanukah-5676-01",
+          "chanukah-5677-10",
+          "chanukah-5679-07",
+          "chanukah-5680-04",
+          "chanukah-5680-08",
+          "chanukah-5681-03",
+          "chanukah-5681-07",
+          "miketz-5674-03",
+          "miketz-5676-03",
+          "miketz-5677-01",
+          "miketz-5677-03",
+          "miketz-5678-03",
+          "miketz-5679-01",
+          "miketz-5681-02",
+          "miketz-5681-03",
+          "vayeshev-5676-02",
+          "vayeshev-5683-02",
+          "vayigash-5679-02",
+          "vayigash-5681-02"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5672-05-s03-05",
+          "cit-chanukah-5680-06-s02-02",
+          "cit-chanukah-5681-03-s03-03",
+          "cit-chanukah-5681-07-s02-09",
+          "cit-cue-chanukah-5676-01-s02-034",
+          "cit-cue-chanukah-5677-10-s01-046",
+          "cit-cue-chanukah-5679-07-s03-057",
+          "cit-cue-chanukah-5680-04-s08-035",
+          "cit-cue-chanukah-5680-08-s04-037",
+          "cit-cue-chanukah-5680-08-s05-038",
+          "cit-cue-chanukah-5680-08-s08-040",
+          "cit-cue-miketz-5674-03-s02-127",
+          "cit-cue-miketz-5676-03-s01-164",
+          "cit-cue-miketz-5677-01-s11-189",
+          "cit-cue-miketz-5677-03-s01-195",
+          "cit-cue-miketz-5678-03-s02-225",
+          "cit-cue-miketz-5679-01-s05-235",
+          "cit-cue-miketz-5681-02-s03-288",
+          "cit-cue-miketz-5681-03-s01-291",
+          "cit-cue-vayeshev-5676-02-s02-123",
+          "cit-cue-vayeshev-5683-02-s03-332",
+          "cit-cue-vayigash-5679-02-s04-524",
+          "cit-cue-vayigash-5679-02-s05-525",
+          "cit-cue-vayigash-5681-02-s03-555"
+        ],
+        "sample_displays": [
+          "זוהר הקדוש, שלח לך",
+          "זוהר הקדוש",
+          "זוהר הקדוש ח״א דף קע״ד ע״ב",
+          "זוהר",
+          "זוהר הקדוש פרשת תזריע"
+        ],
+        "candidate_sefaria_refs": [
+          "Zohar, Sh'lach",
+          "Zohar 1:174b",
+          "Zohar.1.174b",
+          "Zohar, Vayishlach"
+        ],
+        "book_titles_en": [
+          "Zohar HaKadosh",
+          "zohar",
+          "Zohar",
+          "Zohar 1:174b",
+          "Zohar.1.174b"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [
+          {
+            "title": "Zohar",
+            "gcs_name": "json/Kabbalah/Zohar/Zohar/Hebrew/merged.json",
+            "prefix": "json/Kabbalah/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "זוהר חדש",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 2,
+        "oral_count": 0,
+        "non_oral_count": 2,
+        "maamar_ids": [
+          "vayeshev-5672-05",
+          "vayigash-5671-02"
+        ],
+        "citation_ids": [
+          "cit-cue-vayigash-5671-02-s01-342",
+          "cit-vayeshev-5672-01-s13-01"
+        ],
+        "sample_displays": [
+          "זוהר חדש, פרשת וישב א׳",
+          "זוהר חדש"
+        ],
+        "candidate_sefaria_refs": [
+          "Zohar Chadash"
+        ],
+        "book_titles_en": [
+          "Zohar Chadash",
+          "zohar chadash",
+          "magen david"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [
+          {
+            "title": "Zohar Chadash",
+            "gcs_name": "json/Kabbalah/Zohar/Zohar Chadash/Hebrew/merged.json",
+            "prefix": "json/Kabbalah/"
+          }
+        ],
+        "otzaria_matches": [
+          {
+            "title": "הזוהר הקדוש - זוהר חדש",
+            "path": "OraytaToOtzaria/ספרים/לא ממויין/קבלה/זוהר/הזוהר הקדוש - זוהר חדש.txt",
+            "owner": "Otzaria"
+          }
+        ]
+      },
+      {
+        "work_title_he": "זרע קודש",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayigash-5680-01"
+        ],
+        "citation_ids": [
+          "cit-cue-vayigash-5680-01-s03-533"
+        ],
+        "sample_displays": [
+          "זרע קודש"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Zera Kodesh"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Zera Kodesh",
+            "gcs_name": "json/Chasidut/Other Chasidut Works/Zera Kodesh/Hebrew/merged.json",
+            "prefix": "json/Chasidut/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "חידושי",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayeshev-5674-01"
+        ],
+        "citation_ids": [
+          "cit-vayeshev-5674-01-s11-02"
+        ],
+        "sample_displays": [
+          "חידושי הרי\"ם"
+        ],
+        "candidate_sefaria_refs": [
+          "Chiddushei HaRim on Torah"
+        ],
+        "book_titles_en": [
+          "Chiddushei HaRim on Torah"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Chiddushei HaRim on Torah",
+            "gcs_name": "json/Chasidut/Other Chasidut Works/Chiddushei HaRim on Torah/Hebrew/merged.json",
+            "prefix": "json/Chasidut/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "חידושי אגדות",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 2,
+        "oral_count": 0,
+        "non_oral_count": 2,
+        "maamar_ids": [
+          "chanukah-5681-04",
+          "vayeshev-5681-01"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5681-04-s04-01",
+          "cit-vayeshev-5681-01-s04-04"
+        ],
+        "sample_displays": [
+          "חידושי אגדות, שבת כ״א ע״ב",
+          "חידושי אגדות על נדה ל׳ ע״ב"
+        ],
+        "candidate_sefaria_refs": [
+          "Chiddushei Agadot on Niddah 30b",
+          "Chidushei Agadot on Niddah 30b"
+        ],
+        "book_titles_en": [
+          "Chiddushei Agadot on Niddah",
+          "Chidushei Agadot on Niddah"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "חידושי הרי\"ם על התורה",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "chanukah-5680-06"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5680-04-s02-05"
+        ],
+        "sample_displays": [
+          "חידושי הרי\"ם על התורה, וארא"
+        ],
+        "candidate_sefaria_refs": [
+          "Chiddushei HaRim on Torah",
+          "Chiddushei HaRim on Torah 208"
+        ],
+        "book_titles_en": [
+          "Chiddushei HaRim on Torah",
+          "chiddushei harim on torah",
+          "Chidushei HaRim on Torah"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [
+          {
+            "title": "Chiddushei HaRim on Torah",
+            "gcs_name": "json/Chasidut/Other Chasidut Works/Chiddushei HaRim on Torah/Hebrew/merged.json",
+            "prefix": "json/Chasidut/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "ישמח משה",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayigash-5677-01"
+        ],
+        "citation_ids": [
+          "cit-cue-vayigash-5677-01-s04-466"
+        ],
+        "sample_displays": [
+          "ישמח משה"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Yismach Moshe"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Yismach Moshe",
+            "gcs_name": "json/Chasidut/Other Chasidut Works/Yismach Moshe/Hebrew/merged.json",
+            "prefix": "json/Chasidut/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "כתבי",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 5,
+        "oral_count": 0,
+        "non_oral_count": 5,
+        "maamar_ids": [
+          "miketz-5677-04",
+          "vayeshev-5672-01",
+          "vayigash-5671-01",
+          "vayigash-5675-03"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5677-04-s01-200",
+          "cit-cue-vayeshev-5672-01-s04-294",
+          "cit-cue-vayeshev-5672-01-s07-098",
+          "cit-cue-vayigash-5671-01-s03-336",
+          "cit-vag-vayigash-5675-03-01-016"
+        ],
+        "sample_displays": [
+          "כתבי האר\"י",
+          "כתבי האר״י",
+          "כתבי האר\"י (ליקוטי תורה להאריז\"ל)"
+        ],
+        "candidate_sefaria_refs": [
+          "Sefer HaLikutim",
+          "Sha'ar HaPesukim",
+          "Sha'ar HaKavanot"
+        ],
+        "book_titles_en": [
+          "Sefer HaLikutim",
+          "Sha'ar HaPesukim",
+          "Sha'ar HaKavanot"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Sha'ar HaPesukim",
+            "gcs_name": "json/Kabbalah/Arizal and Chaim Vital/Sha'ar HaPesukim/Hebrew/merged.json",
+            "prefix": "json/Kabbalah/"
+          },
+          {
+            "title": "Sha'ar HaKavanot",
+            "gcs_name": "json/Kabbalah/Arizal and Chaim Vital/Sha'ar HaKavanot/Hebrew/merged.json",
+            "prefix": "json/Kabbalah/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "מדרש אגדה",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 22,
+        "oral_count": 0,
+        "non_oral_count": 22,
+        "maamar_ids": [
+          "chanukah-5678-01",
+          "chanukah-5681-03",
+          "chanukah-5681-04",
+          "chanukah-5683-05",
+          "miketz-5674-07",
+          "miketz-5676-02",
+          "miketz-5678-01",
+          "miketz-5681-01",
+          "vayeshev-5673-01",
+          "vayeshev-5674-01",
+          "vayeshev-5679-03",
+          "vayeshev-5680-01",
+          "vayigash-5671-02",
+          "vayigash-5673-01",
+          "vayigash-5674-01",
+          "vayigash-5677-02",
+          "vayigash-5677-04",
+          "vayigash-5680-01",
+          "vayigash-5680-03",
+          "vayigash-5681-01",
+          "vayigash-5681-02"
+        ],
+        "citation_ids": [
+          "cit-cue-chanukah-5678-01-s03-047",
+          "cit-cue-chanukah-5681-03-s03-075",
+          "cit-cue-chanukah-5681-04-s05-076",
+          "cit-cue-chanukah-5683-05-s02-085",
+          "cit-cue-miketz-5674-07-s01-131",
+          "cit-cue-miketz-5676-02-s02-161",
+          "cit-cue-miketz-5678-01-s16-215",
+          "cit-cue-miketz-5681-01-s12-280",
+          "cit-cue-vayeshev-5673-01-s04-298",
+          "cit-cue-vayeshev-5674-01-s04-107",
+          "cit-cue-vayeshev-5679-03-s02-318",
+          "cit-cue-vayeshev-5680-01-s10-149",
+          "cit-cue-vayigash-5671-02-s01-343",
+          "cit-cue-vayigash-5673-01-s05-384",
+          "cit-cue-vayigash-5674-01-s05-416",
+          "cit-cue-vayigash-5674-01-s07-419",
+          "cit-cue-vayigash-5677-02-s01-476",
+          "cit-cue-vayigash-5677-04-s02-481",
+          "cit-cue-vayigash-5680-01-s04-535",
+          "cit-cue-vayigash-5680-03-s01-540",
+          "cit-cue-vayigash-5681-01-s04-546",
+          "cit-cue-vayigash-5681-02-s01-554"
+        ],
+        "sample_displays": [
+          "מדרש חז\"ל",
+          "מדרש חז\"ל, פרשת ויצא",
+          "מדרש",
+          "מדרש רבה",
+          "מדרש אגדה"
+        ],
+        "candidate_sefaria_refs": [
+          "Midrash Aggadah"
+        ],
+        "book_titles_en": [
+          "Midrash Aggadah",
+          "midrash aggadah"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "מדרש תנחומא",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 6,
+        "oral_count": 0,
+        "non_oral_count": 6,
+        "maamar_ids": [
+          "chanukah-5674-01",
+          "chanukah-5681-13",
+          "vayigash-5674-03",
+          "vayigash-5679-02"
+        ],
+        "citation_ids": [
+          "cit-cue-chanukah-5674-01-s03-021",
+          "cit-cue-chanukah-5681-13-s01-046",
+          "cit-cue-vayigash-5674-03-s01-424",
+          "cit-cue-vayigash-5679-02-s01-520",
+          "cit-cue-vayigash-5679-02-s02-522",
+          "cit-cue-vayigash-5679-02-s06-527"
+        ],
+        "sample_displays": [
+          "מדרש תנחומא, פנחס",
+          "מדרש תנחומא פרשת נצבים",
+          "מדרש תנחומא בראשית",
+          "מדרש תנחומא"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Midrash Tanchuma",
+          "midrash tanchuma"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "מהר\"ל",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 10,
+        "oral_count": 0,
+        "non_oral_count": 10,
+        "maamar_ids": [
+          "chanukah-5681-01",
+          "miketz-5672-01",
+          "miketz-5679-01",
+          "vayeshev-5673-01",
+          "vayeshev-5675-05",
+          "vayeshev-5675-06",
+          "vayeshev-5680-01",
+          "vayigash-5678-01",
+          "vayigash-5681-01"
+        ],
+        "citation_ids": [
+          "cit-cue-chanukah-5681-01-s06-072",
+          "cit-cue-miketz-5672-01-s05-059",
+          "cit-cue-miketz-5679-01-s04-233",
+          "cit-cue-vayeshev-5673-01-s08-299",
+          "cit-cue-vayeshev-5675-05-s02-116",
+          "cit-cue-vayeshev-5675-06-s01-118",
+          "cit-cue-vayeshev-5680-01-s10-150",
+          "cit-cue-vayigash-5678-01-s04-486",
+          "cit-cue-vayigash-5678-01-s11-499",
+          "cit-cue-vayigash-5681-01-s06-550"
+        ],
+        "sample_displays": [
+          "מהר\"ל, נר מצוה",
+          "מהר\"ל",
+          "מהר״ל",
+          "מהר\"ל, נצח ישראל",
+          "מהר\"ל, תפארת ישראל"
+        ],
+        "candidate_sefaria_refs": [
+          "Ner Mitzvah",
+          "Netzach Yisrael",
+          "Tiferet Yisrael"
+        ],
+        "book_titles_en": [
+          "Be'er HaGolah",
+          "be'er hagolah",
+          "Ner Mitzvah",
+          "Netzach Yisrael",
+          "Tiferet Yisrael"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Be'er HaGolah",
+            "gcs_name": "json/Jewish Thought/Acharonim/Maharal/Be'er HaGolah/Hebrew/merged.json",
+            "prefix": "json/Jewish Thought/Acharonim/Maharal/"
+          },
+          {
+            "title": "Ner Mitzvah",
+            "gcs_name": "json/Jewish Thought/Acharonim/Maharal/Ner Mitzvah/Hebrew/merged.json",
+            "prefix": "json/Jewish Thought/Acharonim/Maharal/"
+          },
+          {
+            "title": "Netzach Yisrael",
+            "gcs_name": "json/Jewish Thought/Acharonim/Maharal/Netzach Yisrael/Hebrew/merged.json",
+            "prefix": "json/Jewish Thought/Acharonim/Maharal/"
+          },
+          {
+            "title": "Tiferet Yisrael",
+            "gcs_name": "json/Jewish Thought/Acharonim/Maharal/Tiferet Yisrael/Hebrew/merged.json",
+            "prefix": "json/Jewish Thought/Acharonim/Maharal/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "מהר\"ל מפראג",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayeshev-5671-01"
+        ],
+        "citation_ids": [
+          "cit-vayeshev-5671-01-s02-05"
+        ],
+        "sample_displays": [
+          "מהר\"ל מפראג"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Be'er HaGolah",
+          "be'er hagolah"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Be'er HaGolah",
+            "gcs_name": "json/Jewish Thought/Acharonim/Maharal/Be'er HaGolah/Hebrew/merged.json",
+            "prefix": "json/Jewish Thought/Acharonim/Maharal/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "מזרחי",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayeshev-5680-01"
+        ],
+        "citation_ids": [
+          "cit-cue-vayeshev-5680-01-s06-324"
+        ],
+        "sample_displays": [
+          "מזרחי על התורה"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Mizrachi"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Mizrachi",
+            "gcs_name": "json/Tanakh/Acharonim on Tanakh/Mizrachi/Torah/Mizrachi/Hebrew/merged.json",
+            "prefix": "json/Tanakh/Acharonim on Tanakh/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "נר מצוה",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 5,
+        "oral_count": 0,
+        "non_oral_count": 5,
+        "maamar_ids": [
+          "chanukah-5674-04",
+          "miketz-5674-01",
+          "miketz-5676-01",
+          "miketz-5676-03",
+          "vayigash-5675-05"
+        ],
+        "citation_ids": [
+          "cit-cue-chanukah-5674-04-s04-013",
+          "cit-cue-miketz-5674-01-s04-114",
+          "cit-cue-miketz-5676-01-s07-154",
+          "cit-cue-miketz-5676-03-s01-165",
+          "cit-cue-vayigash-5675-05-s01-450"
+        ],
+        "sample_displays": [
+          "נר מצוה",
+          "נר מצוה למהר\"ל"
+        ],
+        "candidate_sefaria_refs": [
+          "Ner Mitzvah",
+          "Ner Mitzvah 305"
+        ],
+        "book_titles_en": [
+          "Ner Mitzvah",
+          "ner mitzvah"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Ner Mitzvah",
+            "gcs_name": "json/Jewish Thought/Acharonim/Maharal/Ner Mitzvah/Hebrew/merged.json",
+            "prefix": "json/Jewish Thought/Acharonim/Maharal/"
+          }
+        ],
+        "otzaria_matches": [
+          {
+            "title": "נר מצוה",
+            "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/מחשבה/המהר'ל מפראג/נר מצוה.txt",
+            "owner": "Otzaria"
+          }
+        ]
+      },
+      {
+        "work_title_he": "ספר הישר",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 3,
+        "oral_count": 0,
+        "non_oral_count": 3,
+        "maamar_ids": [
+          "miketz-5674-03",
+          "vayeshev-5673-01",
+          "vayigash-5673-04"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5674-03-s01-124",
+          "cit-cue-vayeshev-5673-01-s09-300",
+          "cit-cue-vayigash-5673-04-s01-400"
+        ],
+        "sample_displays": [
+          "ספר הישר לרבנו תם",
+          "ספר הישר לר״ת",
+          "ספר הישר"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Sefer HaYashar"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Sefer HaYashar",
+            "gcs_name": "json/Musar/Rishonim/Sefer HaYashar/Hebrew/merged.json",
+            "prefix": "json/Musar/"
+          }
+        ],
+        "otzaria_matches": [
+          {
+            "title": "ספר הישר",
+            "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/מוסר/ספר הישר.txt",
+            "owner": "Otzaria"
+          },
+          {
+            "title": "ספר הישר",
+            "path": "OraytaToOtzaria/ספרים/לא ממויין/מוסר/ספר הישר.txt",
+            "owner": "Otzaria"
+          }
+        ]
+      },
+      {
+        "work_title_he": "ספר הליקוטים",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 9,
+        "oral_count": 0,
+        "non_oral_count": 9,
+        "maamar_ids": [
+          "chanukah-5674-02",
+          "chanukah-5676-01",
+          "chanukah-5677-02",
+          "chanukah-5680-08",
+          "miketz-5681-01",
+          "vayeshev-5674-01",
+          "vayeshev-5678-03",
+          "vayigash-5675-01",
+          "vayigash-5680-01"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5681-01-s12-278",
+          "cit-cue-vayigash-5680-01-s03-534",
+          "cit-vag-chanukah-5674-02-02-020",
+          "cit-vag-chanukah-5676-01-02-025",
+          "cit-vag-chanukah-5677-02-02-030",
+          "cit-vag-chanukah-5680-06-03-040",
+          "cit-vag-vayeshev-5674-01-04-063",
+          "cit-vag-vayeshev-5678-01-27-079",
+          "cit-vag-vayigash-5675-01-07-013"
+        ],
+        "sample_displays": [
+          "ליקוטי תורה להאריז\"ל",
+          "ליקוטי תורה להאריז״ל",
+          "ספר הליקוטים"
+        ],
+        "candidate_sefaria_refs": [
+          "Sefer HaLikutim",
+          "Sha'ar HaPesukim",
+          "Sha'ar HaKavanot"
+        ],
+        "book_titles_en": [
+          "Sefer HaLikkutim",
+          "Sefer HaLikutim",
+          "Likkutei Torah (Arizal)",
+          "Sha'ar HaPesukim",
+          "Sha'ar HaKavanot"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [
+          {
+            "title": "Sha'ar HaPesukim",
+            "gcs_name": "json/Kabbalah/Arizal and Chaim Vital/Sha'ar HaPesukim/Hebrew/merged.json",
+            "prefix": "json/Kabbalah/"
+          },
+          {
+            "title": "Sha'ar HaKavanot",
+            "gcs_name": "json/Kabbalah/Arizal and Chaim Vital/Sha'ar HaKavanot/Hebrew/merged.json",
+            "prefix": "json/Kabbalah/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "ספר יוסיפון",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 4,
+        "oral_count": 0,
+        "non_oral_count": 4,
+        "maamar_ids": [
+          "chanukah-5679-06",
+          "chanukah-5680-10",
+          "chanukah-5681-02",
+          "chanukah-5681-04"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5679-06-s04-01",
+          "cit-chanukah-5680-07-s06-01",
+          "cit-chanukah-5681-02-s03-04",
+          "cit-chanukah-5681-04-s03-05"
+        ],
+        "sample_displays": [
+          "ספר יוסיפון"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Sefer Yosippon",
+          "yosippon",
+          "sefer yosippon",
+          "Yosippon"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "ספר מצוות גדול (סמ\"ג)",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 3,
+        "oral_count": 0,
+        "non_oral_count": 3,
+        "maamar_ids": [
+          "chanukah-5677-02",
+          "chanukah-5677-08",
+          "chanukah-5680-04"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5677-02-s02-02",
+          "cit-chanukah-5677-07-s02-03",
+          "cit-chanukah-5680-03-s08-02"
+        ],
+        "sample_displays": [
+          "ספר מצוות גדול (סמ\"ג), הלכות חנוכה",
+          "ספר מצוות גדול (סמ\"ג)"
+        ],
+        "candidate_sefaria_refs": [
+          "Sefer Mitzvot Gadol, Positive Commandments",
+          "Sefer Mitzvot Gadol, Positive Commandments Commandments",
+          "Sefer Mitzvot Gadol, Rabbinic Commandments, Chanukah"
+        ],
+        "book_titles_en": [
+          "Sefer Mitzvot Gadol (Semag)",
+          "sefer mitzvot gadol",
+          "semag",
+          "smag",
+          "Sefer Mitzvot Gadol"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "ספרי במדבר",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 10,
+        "oral_count": 0,
+        "non_oral_count": 10,
+        "maamar_ids": [
+          "chanukah-5674-02",
+          "chanukah-5680-08",
+          "miketz-5672-01",
+          "miketz-5675-01",
+          "miketz-5677-01",
+          "vayeshev-5673-01",
+          "vayeshev-5679-01",
+          "vayigash-5673-01",
+          "vayigash-5679-02"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5674-02-s03-07",
+          "cit-cue-chanukah-5680-08-s03-069",
+          "cit-cue-miketz-5672-01-s05-061",
+          "cit-cue-miketz-5675-01-s04-137",
+          "cit-cue-miketz-5677-01-s02-172",
+          "cit-cue-miketz-5677-01-s04-176",
+          "cit-cue-vayeshev-5673-01-s04-297",
+          "cit-cue-vayeshev-5679-01-s05-135",
+          "cit-cue-vayigash-5673-01-s04-381",
+          "cit-cue-vayigash-5679-02-s05-526"
+        ],
+        "sample_displays": [
+          "ספרי חסידות (דורשי רשומות)",
+          "ספרי מהר\"ל",
+          "ספרי",
+          "ספרי מהר״ל",
+          "ספרי חכמי האמת"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Sifrei Bamidbar",
+          "sifrei bamidbar"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "ספרי דברים",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "miketz-5674-01"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5674-01-s06-116"
+        ],
+        "sample_displays": [
+          "ספרי דברים"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Sifrei Devarim",
+          "sifrei devarim",
+          "Sifrei"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "עבודת ישראל",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 2,
+        "oral_count": 0,
+        "non_oral_count": 2,
+        "maamar_ids": [
+          "miketz-5677-06",
+          "vayeshev-5673-03"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5677-06-s01-203",
+          "cit-vayeshev-5673-01-s14-02"
+        ],
+        "sample_displays": [
+          "עבודת ישראל"
+        ],
+        "candidate_sefaria_refs": [
+          "Avodat Yisrael"
+        ],
+        "book_titles_en": [
+          "Avodat Yisrael",
+          "avodat yisrael"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [
+          {
+            "title": "Avodat Yisrael",
+            "gcs_name": "json/Chasidut/Other Chasidut Works/Avodat Yisrael/Hebrew/merged.json",
+            "prefix": "json/Chasidut/"
+          }
+        ],
+        "otzaria_matches": [
+          {
+            "title": "ספר עבודת ישראל - מסכת אבות - מהמגיד מקאזניץ",
+            "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/חסידות/ספר עבודת ישראל - מסכת אבות - מהמגיד מקאזניץ.txt",
+            "owner": "Otzaria"
+          },
+          {
+            "title": "ספר עבודת ישראל מהמגיד מקאזניץ",
+            "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/חסידות/ספר עבודת ישראל מהמגיד מקאזניץ.txt",
+            "owner": "Otzaria"
+          }
+        ]
+      },
+      {
+        "work_title_he": "פסיקתא דרב כהנא",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayigash-5681-01"
+        ],
+        "citation_ids": [
+          "cit-cue-vayigash-5681-01-s04-547"
+        ],
+        "sample_displays": [
+          "פסיקתא דרב כהנא"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Pesikta DeRav Kahana",
+          "pesikta derav kahana",
+          "Pesikta D'Rav Kahana",
+          "Pesikta d'Rav Kahana"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": [
+          {
+            "title": "פסיקתא דרב כהנא",
+            "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/מדרשים/פסיקתא דרב כהנא.txt",
+            "owner": "Otzaria"
+          }
+        ]
+      },
+      {
+        "work_title_he": "פסיקתא רבתי",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 6,
+        "oral_count": 0,
+        "non_oral_count": 6,
+        "maamar_ids": [
+          "chanukah-5677-03",
+          "chanukah-5681-11",
+          "miketz-5676-03",
+          "vayigash-5673-01",
+          "vayigash-5676-03"
+        ],
+        "citation_ids": [
+          "cit-cue-chanukah-5677-03-s02-025",
+          "cit-cue-chanukah-5681-11-s04-081",
+          "cit-cue-miketz-5676-03-s02-168",
+          "cit-cue-vayigash-5673-01-s05-385",
+          "cit-cue-vayigash-5673-01-s06-387",
+          "cit-cue-vayigash-5676-03-s01-463"
+        ],
+        "sample_displays": [
+          "פסיקתא רבתי",
+          "פסיקתא"
+        ],
+        "candidate_sefaria_refs": [
+          "Pesikta Rabbati"
+        ],
+        "book_titles_en": [
+          "Pesikta Rabbati",
+          "pesikta rabbati"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": [
+          {
+            "title": "פסיקתא רבתי",
+            "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/מדרשים/פסיקתא רבתי.txt",
+            "owner": "Otzaria"
+          }
+        ]
+      },
+      {
+        "work_title_he": "פרי עץ חיים",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 2,
+        "oral_count": 0,
+        "non_oral_count": 2,
+        "maamar_ids": [
+          "chanukah-5673-08",
+          "miketz-5678-01"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5673-06-s04-03",
+          "cit-vag-miketz-5678-01-19-030"
+        ],
+        "sample_displays": [
+          "פרי עץ חיים",
+          "פרי עץ חיים, שער חג המצות"
+        ],
+        "candidate_sefaria_refs": [
+          "Pri Etz Chaim"
+        ],
+        "book_titles_en": [
+          "Pri Etz Chaim",
+          "pri etz chaim",
+          "Peri Etz Chaim"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [
+          {
+            "title": "Pri Etz Chaim",
+            "gcs_name": "json/Kabbalah/Arizal and Chaim Vital/Pri Etz Chaim/Hebrew/merged.json",
+            "prefix": "json/Kabbalah/"
+          }
+        ],
+        "otzaria_matches": [
+          {
+            "title": "פרי עץ חיים",
+            "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/קבלה/רבי חיים ויטאל/פרי עץ חיים.txt",
+            "owner": "Otzaria"
+          }
+        ]
+      },
+      {
+        "work_title_he": "פרקי דרבי אליעזר",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 2,
+        "oral_count": 0,
+        "non_oral_count": 2,
+        "maamar_ids": [
+          "miketz-5679-01",
+          "vayigash-5672-01"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5679-01-s10-239",
+          "cit-cue-vayigash-5672-01-s03-363"
+        ],
+        "sample_displays": [
+          "פרקי דרבי אליעזר"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Pirkei DeRabbi Eliezer",
+          "pirkei derabbi eliezer"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": [
+          {
+            "title": "פרקי דרבי אליעזר",
+            "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/מדרשים/פרקי דרבי אליעזר.txt",
+            "owner": "Otzaria"
+          }
+        ]
+      },
+      {
+        "work_title_he": "רמב\"ם משנה תורה",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 3,
+        "oral_count": 0,
+        "non_oral_count": 3,
+        "maamar_ids": [
+          "chanukah-5672-05",
+          "vayeshev-5680-01",
+          "vayigash-5673-01"
+        ],
+        "citation_ids": [
+          "cit-cue-chanukah-5672-05-s02-009",
+          "cit-cue-vayigash-5673-01-s06-386",
+          "cit-vayeshev-5680-01-s05-13"
+        ],
+        "sample_displays": [
+          "אגרות הרמב\"ם",
+          "רמב\"ם, הלכות חובל ומזיק ז׳:ז׳",
+          "משנה תורה"
+        ],
+        "candidate_sefaria_refs": [
+          "Iggerot HaRambam",
+          "Teshuvot HaRambam",
+          "Mishneh Torah, Wounding and Damaging 7:7",
+          "Mishneh Torah, One Who Injures a Person or Property 7:7",
+          "Mishneh Torah, Wounding and Damaging"
+        ],
+        "book_titles_en": [
+          "Rambam, Mishneh Torah",
+          "mishneh torah",
+          "rambam",
+          "maimonides",
+          "Mishneh Torah",
+          "Rambam on Mishnah"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "רמב\"ן",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 13,
+        "oral_count": 0,
+        "non_oral_count": 13,
+        "maamar_ids": [
+          "chanukah-5674-01",
+          "chanukah-5674-04",
+          "chanukah-5677-01",
+          "chanukah-5683-06",
+          "miketz-5672-04",
+          "miketz-5674-03",
+          "miketz-5676-01",
+          "miketz-5679-01",
+          "vayeshev-5672-01",
+          "vayeshev-5675-09",
+          "vayigash-5676-02",
+          "vayigash-5678-01"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5674-01-s04-04",
+          "cit-chanukah-5674-04-s07-04",
+          "cit-chanukah-5677-01-s02-04",
+          "cit-cue-chanukah-5683-06-s06-091",
+          "cit-cue-miketz-5672-04-s02-071",
+          "cit-cue-miketz-5674-03-s01-121",
+          "cit-cue-miketz-5676-01-s03-149",
+          "cit-cue-miketz-5679-01-s04-231",
+          "cit-cue-miketz-5679-01-s05-234",
+          "cit-cue-vayeshev-5672-01-s05-097",
+          "cit-cue-vayeshev-5675-09-s01-122",
+          "cit-cue-vayigash-5676-02-s02-462",
+          "cit-cue-vayigash-5678-01-s04-484"
+        ],
+        "sample_displays": [
+          "פירוש הרמב\"ן על שיר השירים",
+          "רמב\"ן על בראשית א׳:ב׳",
+          "רמב\"ן על התורה, פרשת אמור",
+          "פירוש הרמב״ן",
+          "רמב\"ן"
+        ],
+        "candidate_sefaria_refs": [
+          "Ezra ben Solomon on Song of Songs",
+          "Ramban on Genesis 1:2",
+          "Ramban onLeviticus",
+          "Ramban on Genesis"
+        ],
+        "book_titles_en": [
+          "Ramban",
+          "ramban",
+          "nachmanides",
+          "Ramban on",
+          "Chiddushei HaRamban",
+          "Chidushei HaRamban"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [
+          {
+            "title": "Ezra ben Solomon on Song of Songs",
+            "gcs_name": "json/Tanakh/Rishonim on Tanakh/Ezra ben Solomon on Song of Songs/Hebrew/merged.json",
+            "prefix": "json/Tanakh/Rishonim on Tanakh/"
+          },
+          {
+            "title": "Ramban on Genesis",
+            "gcs_name": "json/Tanakh/Rishonim on Tanakh/Ramban/Torah/Ramban on Genesis/Hebrew/merged.json",
+            "prefix": "json/Tanakh/Rishonim on Tanakh/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "רש\"י",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 12,
+        "oral_count": 0,
+        "non_oral_count": 12,
+        "maamar_ids": [
+          "chanukah-5679-06",
+          "miketz-5677-01",
+          "miketz-5677-03",
+          "vayeshev-5677-03",
+          "vayeshev-5680-01",
+          "vayigash-5671-04",
+          "vayigash-5672-01",
+          "vayigash-5676-02",
+          "vayigash-5678-01",
+          "vayigash-5680-01"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5679-06-s03-09",
+          "cit-cue-miketz-5677-01-s06-179",
+          "cit-cue-miketz-5677-03-s01-194",
+          "cit-cue-vayeshev-5677-03-s01-304",
+          "cit-cue-vayeshev-5680-01-s04-321",
+          "cit-cue-vayeshev-5680-01-s05-322",
+          "cit-cue-vayigash-5671-04-s01-352",
+          "cit-cue-vayigash-5672-01-s02-360",
+          "cit-cue-vayigash-5676-02-s02-461",
+          "cit-cue-vayigash-5678-01-s05-488",
+          "cit-cue-vayigash-5678-01-s13-501",
+          "cit-cue-vayigash-5680-01-s04-536"
+        ],
+        "sample_displays": [
+          "פירוש רש\"י על בראשית רבה",
+          "פירוש רש״י על התורה",
+          "רש\"י על שמות",
+          "רש״י",
+          "רש״י על התורה"
+        ],
+        "candidate_sefaria_refs": [
+          "Rashi on Genesis 207",
+          "Rashi on Genesis",
+          "Rashi on Exodus"
+        ],
+        "book_titles_en": [
+          "Rashi",
+          "rashi",
+          "Rashi on",
+          "Rashi on Genesis",
+          "Rashi on Exodus"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Rashi on Genesis",
+            "gcs_name": "json/Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Genesis/Hebrew/merged.json",
+            "prefix": "json/Tanakh/Rishonim on Tanakh/"
+          },
+          {
+            "title": "Rashi on Exodus",
+            "gcs_name": "json/Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Exodus/Hebrew/merged.json",
+            "prefix": "json/Tanakh/Rishonim on Tanakh/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "שמות רבה",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "miketz-5673-03"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5673-03-s04-093"
+        ],
+        "sample_displays": [
+          "שמות רבה"
+        ],
+        "candidate_sefaria_refs": [
+          "Shemot Rabbah",
+          "Exodus 207"
+        ],
+        "book_titles_en": [
+          "Shemot Rabbah",
+          "shemot rabbah",
+          "Exodus"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "שער הכוונות",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 5,
+        "oral_count": 0,
+        "non_oral_count": 5,
+        "maamar_ids": [
+          "chanukah-5672-07",
+          "chanukah-5674-02",
+          "chanukah-5685-01",
+          "miketz-5676-01"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5672-06-s04-02",
+          "cit-chanukah-5672-06-s08-07",
+          "cit-chanukah-5674-02-s04-04",
+          "cit-chanukah-5685-01-s02-06",
+          "cit-cue-miketz-5676-01-s03-150"
+        ],
+        "sample_displays": [
+          "שער הכוונות, דרושי ראש חודש",
+          "כתבי האריז\"ל",
+          "שער הכוונות, דרושי חנוכה",
+          "כתבי האריז״ל"
+        ],
+        "candidate_sefaria_refs": [
+          "Sha'ar HaKavanot",
+          "Sha'ar HaKavanot Inyan Rosh Chodesh",
+          "Sha'ar HaKavanot, Sermons on Rosh Chodesh",
+          "Sha'ar HaKavanot, Inyan Rosh Chodesh",
+          "Sha'ar HaKavanot Sermons on the Festival of Hanukkah",
+          "Sha'ar HaKavanot, Sermons on Hanukkah"
+        ],
+        "book_titles_en": [
+          "Sha'ar HaKavanot",
+          "shaar hakavanot",
+          "sha'ar hakavanot",
+          "Shaar HaKavanot",
+          "Sha'ar",
+          "Shaar"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [
+          {
+            "title": "Sha'ar HaKavanot",
+            "gcs_name": "json/Kabbalah/Arizal and Chaim Vital/Sha'ar HaKavanot/Hebrew/merged.json",
+            "prefix": "json/Kabbalah/"
+          }
+        ],
+        "otzaria_matches": [
+          {
+            "title": "שער הכוונות",
+            "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/קבלה/רבי חיים ויטאל/שער הכוונות.txt",
+            "owner": "Otzaria"
+          },
+          {
+            "title": "שער הכוונות",
+            "path": "OraytaToOtzaria/ספרים/לא ממויין/קבלה/כתבי ר חיים ויטל/שער הכוונות.txt",
+            "owner": "Otzaria"
+          }
+        ]
+      },
+      {
+        "work_title_he": "שער הפסוקים",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 2,
+        "oral_count": 0,
+        "non_oral_count": 2,
+        "maamar_ids": [
+          "chanukah-5672-08",
+          "chanukah-5680-04"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5672-07-s03-07",
+          "cit-chanukah-5680-03-s04-14"
+        ],
+        "sample_displays": [
+          "שער הפסוקים, פרשת שמיני",
+          "שער הפסוקים, שמות"
+        ],
+        "candidate_sefaria_refs": [
+          "Sha'ar HaPesukim",
+          "Sha'ar HaPesukim Shmini",
+          "Sha'ar HaPesukim, Parashat Shmini",
+          "Sha'ar HaPesukim, Parashat Shemini",
+          "Sha'ar HaPesukim 746",
+          "Sha'ar HaPesukim, Parashat 746"
+        ],
+        "book_titles_en": [
+          "Sha'ar HaPesukim",
+          "shaar hapesukim",
+          "sha'ar hapesukim",
+          "Shaar HaPesukim",
+          "Sha'ar HaPesukim Shmini"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [
+          {
+            "title": "Sha'ar HaPesukim",
+            "gcs_name": "json/Kabbalah/Arizal and Chaim Vital/Sha'ar HaPesukim/Hebrew/merged.json",
+            "prefix": "json/Kabbalah/"
+          }
+        ],
+        "otzaria_matches": [
+          {
+            "title": "שער הפסוקים",
+            "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/קבלה/רבי חיים ויטאל/שער הפסוקים.txt",
+            "owner": "Otzaria"
+          }
+        ]
+      },
+      {
+        "work_title_he": "תלמוד בבלי",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 13,
+        "oral_count": 0,
+        "non_oral_count": 13,
+        "maamar_ids": [
+          "chanukah-5672-04",
+          "chanukah-5681-07",
+          "chanukah-5681-09",
+          "miketz-5673-02",
+          "miketz-5674-01",
+          "miketz-5674-07",
+          "miketz-5677-01",
+          "miketz-5677-03",
+          "miketz-5681-02",
+          "vayigash-5674-02",
+          "vayigash-5678-01"
+        ],
+        "citation_ids": [
+          "cit-cue-chanukah-5672-04-s02-005",
+          "cit-cue-chanukah-5681-07-s02-078",
+          "cit-cue-chanukah-5681-09-s03-044",
+          "cit-cue-miketz-5673-02-s01-086",
+          "cit-cue-miketz-5674-01-s09-118",
+          "cit-cue-miketz-5674-07-s02-132",
+          "cit-cue-miketz-5677-01-s07-182",
+          "cit-cue-miketz-5677-03-s01-196",
+          "cit-cue-miketz-5681-02-s03-287",
+          "cit-cue-vayigash-5674-02-s01-421",
+          "cit-cue-vayigash-5678-01-s04-485",
+          "cit-cue-vayigash-5678-01-s05-487",
+          "cit-cue-vayigash-5678-01-s07-491"
+        ],
+        "sample_displays": [
+          "תלמוד בבלי, מגילה ז׳ ע״א",
+          "תלמוד בבלי, מסכת בבא קמא",
+          "תלמוד בבלי פסחים",
+          "תלמוד בבלי בבא מציעא",
+          "תלמוד בבלי מסכת מגילה"
+        ],
+        "candidate_sefaria_refs": [
+          "Megillah 7a",
+          "Bava Kamma"
+        ],
+        "book_titles_en": [
+          "Babylonian Talmud",
+          "Berakhot",
+          "Shabbat",
+          "Eruvin",
+          "Pesachim",
+          "Shekalim"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "תלמוד בבלי יבמות",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "miketz-5680-01"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5680-01-s07-256"
+        ],
+        "sample_displays": [
+          "תלמוד בבלי יבמות ס״א ע״א"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "תלמוד ירושלמי",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 2,
+        "oral_count": 0,
+        "non_oral_count": 2,
+        "maamar_ids": [
+          "miketz-5680-02",
+          "miketz-5680-03"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5680-02-s01-265",
+          "cit-cue-miketz-5680-03-s01-267"
+        ],
+        "sample_displays": [
+          "תלמוד ירושלמי"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Jerusalem Talmud"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "תפארת שלמה",
+        "bucket": "already_in_sqlite_needs_recheck",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayeshev-5671-06"
+        ],
+        "citation_ids": [
+          "cit-cue-vayeshev-5671-06-s01-096"
+        ],
+        "sample_displays": [
+          "תפארת שלמה"
+        ],
+        "candidate_sefaria_refs": [
+          "Tiferet Shlomo"
+        ],
+        "book_titles_en": [
+          "Tiferet Shlomo",
+          "tiferet shlomo"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": true,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Tiferet Shlomo",
+            "gcs_name": "json/Chasidut/Other Chasidut Works/Tiferet Shlomo/Hebrew/merged.json",
+            "prefix": "json/Chasidut/"
+          }
+        ],
+        "otzaria_matches": []
+      }
+    ],
+    "available_in_open_catalog_not_indexed": [
+      {
+        "work_title_he": "גור אריה",
+        "bucket": "available_in_open_catalog_not_indexed",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayigash-5673-05"
+        ],
+        "citation_ids": [
+          "cit-cue-vayigash-5673-05-s01-402"
+        ],
+        "sample_displays": [
+          "גור אריה"
+        ],
+        "candidate_sefaria_refs": [
+          "Gur Aryeh"
+        ],
+        "book_titles_en": [
+          "Gur Aryeh",
+          "gur aryeh"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": [
+          {
+            "title": "גור אריה",
+            "path": "National-LibraryToOtzaria/ספרים/אוצריא/הלכה/משנה תורה/מפרשים/גור אריה.txt",
+            "owner": "Otzaria"
+          }
+        ]
+      }
+    ],
+    "partial_work_missing_loci": [
+      {
+        "work_title_he": "נתיבות עולם",
+        "bucket": "partial_work_missing_loci",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayigash-5677-01"
+        ],
+        "citation_ids": [
+          "cit-cue-vayigash-5677-01-s08-468"
+        ],
+        "sample_displays": [
+          "נתיבות עולם"
+        ],
+        "candidate_sefaria_refs": [
+          "Netivot Olam"
+        ],
+        "book_titles_en": [
+          "Netivot Olam",
+          "netivot olam"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Netivot Olam",
+            "gcs_name": "json/Jewish Thought/Acharonim/Maharal/Netivot Olam/Hebrew/merged.json",
+            "prefix": "json/Jewish Thought/Acharonim/Maharal/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "ספורנו",
+        "bucket": "partial_work_missing_loci",
+        "citation_count": 4,
+        "oral_count": 0,
+        "non_oral_count": 4,
+        "maamar_ids": [
+          "miketz-5676-04",
+          "vayigash-5674-01",
+          "vayigash-5677-04",
+          "vayigash-5680-02"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5676-04-s01-170",
+          "cit-cue-vayigash-5674-01-s03-414",
+          "cit-cue-vayigash-5677-04-s02-482",
+          "cit-cue-vayigash-5680-02-s02-538"
+        ],
+        "sample_displays": [
+          "ספורנו על בראשית",
+          "ספורנו",
+          "ספורנו על התורה"
+        ],
+        "candidate_sefaria_refs": [
+          "Sforno",
+          "Sforno on Genesis",
+          "Sforno 716"
+        ],
+        "book_titles_en": [
+          "Sforno",
+          "sforno",
+          "Sforno on",
+          "Sforno on Genesis"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Sforno on Genesis",
+            "gcs_name": "json/Tanakh/Rishonim on Tanakh/Sforno/Torah/Sforno on Genesis/Hebrew/merged.json",
+            "prefix": "json/Tanakh/Rishonim on Tanakh/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "רבנו בחיי",
+        "bucket": "partial_work_missing_loci",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayigash-5675-01"
+        ],
+        "citation_ids": [
+          "cit-mem-vayigash-5675-01-s10-03"
+        ],
+        "sample_displays": [
+          "רבנו בחיי, במדבר ל׳:ג׳:ג׳"
+        ],
+        "candidate_sefaria_refs": [
+          "Rabbeinu Bahya, Numbers 30:3:3"
+        ],
+        "book_titles_en": [
+          "Rabbeinu Bahya",
+          "Rabeinu Bahya"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Rabbeinu Bahya",
+            "gcs_name": "json/Tanakh/Rishonim on Tanakh/Rabbeinu Bahya/Rabbeinu Bahya/Hebrew/merged.json",
+            "prefix": "json/Tanakh/Rishonim on Tanakh/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "תוספות",
+        "bucket": "partial_work_missing_loci",
+        "citation_count": 2,
+        "oral_count": 0,
+        "non_oral_count": 2,
+        "maamar_ids": [
+          "chanukah-5680-05",
+          "miketz-5673-02"
+        ],
+        "citation_ids": [
+          "cit-cue-chanukah-5680-05-s01-036",
+          "cit-cue-miketz-5673-02-s01-087"
+        ],
+        "sample_displays": [
+          "תוספות על מגילה",
+          "תוספות"
+        ],
+        "candidate_sefaria_refs": [
+          "Tosafot on Megillah"
+        ],
+        "book_titles_en": [
+          "Tosafot",
+          "tosafot",
+          "tosfos",
+          "Tosafot on",
+          "Piskei Tosafot",
+          "Tosafot on Megillah"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      }
+    ],
+    "checked_no_exact_match": [
+      {
+        "work_title_he": "דרישה",
+        "bucket": "checked_no_exact_match",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayeshev-5675-02"
+        ],
+        "citation_ids": [
+          "cit-vayeshev-5675-01-s10-01"
+        ],
+        "sample_displays": [
+          "דרישה, יורה דעה רס״ה"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Derishah",
+          "derishah",
+          "drisha",
+          "Drisha"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "חידושי הרשב\"א",
+        "bucket": "checked_no_exact_match",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "chanukah-5676-05"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5676-05-s02-03"
+        ],
+        "sample_displays": [
+          "חידושי הרשב\"א על תענית ט״ו ע״א"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Chiddushei HaRashba",
+          "chiddushei harashba",
+          "rashba",
+          "Chidushei HaRashba",
+          "Rashba on"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "סידור ותפילה",
+        "bucket": "checked_no_exact_match",
+        "citation_count": 2,
+        "oral_count": 0,
+        "non_oral_count": 2,
+        "maamar_ids": [
+          "chanukah-5673-12"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5673-09-s02-02",
+          "cit-chanukah-5673-09-s02-04"
+        ],
+        "sample_displays": [
+          "סידורים",
+          "סידור האר\"י"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Traditional Prayerbooks (Siddurim)",
+          "Siddur Ashkenaz",
+          "Siddur Sefard",
+          "Siddur",
+          "Hallel"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "ספרי קבלה",
+        "bucket": "checked_no_exact_match",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "chanukah-5673-12"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5673-09-s02-01"
+        ],
+        "sample_displays": [
+          "ספרי קבלה"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "ספרי קבלה וחסידות",
+        "bucket": "checked_no_exact_match",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "chanukah-5674-02"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5674-02-s02-03"
+        ],
+        "sample_displays": [
+          "ספרי קבלה וחסידות"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "שולחן ערוך",
+        "bucket": "checked_no_exact_match",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayeshev-5681-01"
+        ],
+        "citation_ids": [
+          "cit-vag-vayeshev-5681-01-08-086"
+        ],
+        "sample_displays": [
+          "שלחן ערוך האר\"י (הלכות תפילין)"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Shulchan Arukh",
+          "shulchan arukh",
+          "shulchan aruch",
+          "Shulchan Aruch"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "תניא",
+        "bucket": "checked_no_exact_match",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "miketz-5680-01"
+        ],
+        "citation_ids": [
+          "cit-vag-miketz-5680-01-05-034"
+        ],
+        "sample_displays": [
+          "תניא, ליקוטי אמרים פרק ג"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Tanya",
+          "tanya"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": true,
+        "gcs_matches": [
+          {
+            "title": "Tanya",
+            "gcs_name": "json/Chasidut/Chabad/Tanya/Hebrew/merged.json",
+            "prefix": "json/Chasidut/"
+          }
+        ],
+        "otzaria_matches": []
+      }
+    ],
+    "oral_or_family_tradition": [
+      {
+        "work_title_he": "אבני נזר",
+        "bucket": "oral_or_family_tradition",
+        "citation_count": 49,
+        "oral_count": 49,
+        "non_oral_count": 0,
+        "maamar_ids": [
+          "chanukah-5671-01",
+          "chanukah-5671-06",
+          "chanukah-5674-03",
+          "chanukah-5676-05",
+          "chanukah-5676-06",
+          "chanukah-5676-07",
+          "chanukah-5677-01",
+          "chanukah-5677-02",
+          "chanukah-5679-05",
+          "chanukah-5679-07",
+          "chanukah-5679-08",
+          "chanukah-5680-01",
+          "chanukah-5680-02",
+          "chanukah-5680-03",
+          "chanukah-5680-04",
+          "chanukah-5680-06",
+          "chanukah-5680-07",
+          "chanukah-5680-08",
+          "chanukah-5680-09",
+          "chanukah-5680-10",
+          "chanukah-5681-01",
+          "chanukah-5681-03",
+          "chanukah-5681-04",
+          "chanukah-5681-05",
+          "chanukah-5681-06",
+          "chanukah-5681-07",
+          "miketz-5672-08",
+          "miketz-5673-07",
+          "miketz-5679-01",
+          "vayeshev-5671-01",
+          "vayeshev-5671-05",
+          "vayeshev-5673-01",
+          "vayeshev-5673-02",
+          "vayeshev-5674-04",
+          "vayeshev-5675-08",
+          "vayeshev-5678-01",
+          "vayeshev-5678-04",
+          "vayeshev-5679-01",
+          "vayeshev-5679-03",
+          "vayeshev-5679-05",
+          "vayeshev-5680-01",
+          "vayigash-5675-02"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5671-01-s04-07",
+          "cit-chanukah-5671-01-s09-04",
+          "cit-chanukah-5674-03-s03-02",
+          "cit-chanukah-5676-05-s02-05",
+          "cit-chanukah-5676-06-s02-01",
+          "cit-chanukah-5676-07-s02-03",
+          "cit-chanukah-5677-01-s03-01",
+          "cit-chanukah-5677-02-s02-15",
+          "cit-chanukah-5679-05-s03-09",
+          "cit-chanukah-5679-07-s02-02",
+          "cit-chanukah-5679-07-s07-05",
+          "cit-chanukah-5679-08-s02-02",
+          "cit-chanukah-5679-08-s04-02",
+          "cit-chanukah-5680-01-s07-02",
+          "cit-chanukah-5680-02-s02-07",
+          "cit-chanukah-5680-02-s04-01",
+          "cit-chanukah-5680-03-s03-01",
+          "cit-chanukah-5680-03-s07-05",
+          "cit-chanukah-5680-04-s04-02",
+          "cit-chanukah-5680-05-s05-03",
+          "cit-chanukah-5680-06-s02-01",
+          "cit-chanukah-5680-06-s04-05",
+          "cit-chanukah-5680-06-s08-01",
+          "cit-chanukah-5680-06-s11-02",
+          "cit-chanukah-5680-07-s04-04",
+          "cit-chanukah-5681-01-s02-08",
+          "cit-chanukah-5681-03-s02-02",
+          "cit-chanukah-5681-04-s03-04",
+          "cit-chanukah-5681-05-s03-04",
+          "cit-chanukah-5681-06-s02-01",
+          "cit-chanukah-5681-06-s04-05",
+          "cit-chanukah-5681-07-s02-08",
+          "cit-cue-vayigash-5675-02-s01-450",
+          "cit-miketz-5672-08-ext02",
+          "cit-miketz-5673-07-ext03",
+          "cit-miketz-5679-01-ext41",
+          "cit-vayeshev-5671-01-s03-07",
+          "cit-vayeshev-5671-01-s08-02",
+          "cit-vayeshev-5673-01-s04-02",
+          "cit-vayeshev-5673-01-s13-02",
+          "cit-vayeshev-5674-01-s14-28",
+          "cit-vayeshev-5675-03-s06-02",
+          "cit-vayeshev-5678-01-s06-06",
+          "cit-vayeshev-5678-01-s09-03",
+          "cit-vayeshev-5678-01-s29-02",
+          "cit-vayeshev-5679-01-s09-07",
+          "cit-vayeshev-5679-01-s17-01",
+          "cit-vayeshev-5679-01-s20-01",
+          "cit-vayeshev-5680-01-s03-01"
+        ],
+        "sample_displays": [
+          "אבני נזר",
+          "אבני נזר (מסורת בית אבא)",
+          "אבני נזר (הגדה של פסח)",
+          "אבני נזר על התורה"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Avnei Nezer",
+          "avnei nezer",
+          "abnei nezer"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": true,
+        "gcs_matches": [],
+        "otzaria_matches": [
+          {
+            "title": "אבני נזר אבן העזר",
+            "path": "DictaToOtzaria/ערוך/ספרים/אוצריא/שות/אחרונים/אבני נזר/אבני נזר אבן העזר.txt",
+            "owner": "Otzaria"
+          },
+          {
+            "title": "אבני נזר אורח חיים",
+            "path": "DictaToOtzaria/ערוך/ספרים/אוצריא/שות/אחרונים/אבני נזר/אבני נזר אורח חיים.txt",
+            "owner": "Otzaria"
+          },
+          {
+            "title": "אבני נזר חושן משפט",
+            "path": "DictaToOtzaria/ערוך/ספרים/אוצריא/שות/אחרונים/אבני נזר/אבני נזר חושן משפט.txt",
+            "owner": "Otzaria"
+          },
+          {
+            "title": "אבני נזר יורה דעה",
+            "path": "DictaToOtzaria/ערוך/ספרים/אוצריא/שות/אחרונים/אבני נזר/אבני נזר יורה דעה.txt",
+            "owner": "Otzaria"
+          },
+          {
+            "title": "אבני נזר",
+            "path": "wikiJewishBooksToOtzaria/ספרים/לא להכנסה כרגע/אבני נזר.txt",
+            "owner": "Otzaria"
+          }
+        ]
+      },
+      {
+        "work_title_he": "דברי אמת",
+        "bucket": "oral_or_family_tradition",
+        "citation_count": 1,
+        "oral_count": 1,
+        "non_oral_count": 0,
+        "maamar_ids": [
+          "chanukah-5671-04"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5671-01-s07-06"
+        ],
+        "sample_displays": [
+          "החוזה מלובלין"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Divrei Emet"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Divrei Emet",
+            "gcs_name": "json/Chasidut/Other Chasidut Works/Divrei Emet/Hebrew/merged.json",
+            "prefix": "json/Chasidut/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "מגיד דבריו ליעקב",
+        "bucket": "oral_or_family_tradition",
+        "citation_count": 1,
+        "oral_count": 1,
+        "non_oral_count": 0,
+        "maamar_ids": [
+          "vayeshev-5674-01"
+        ],
+        "citation_ids": [
+          "cit-vayeshev-5674-01-s10-07"
+        ],
+        "sample_displays": [
+          "המגיד ממעזריטש"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Maggid Devarav leYaakov"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Maggid Devarav leYaakov",
+            "gcs_name": "json/Chasidut/Early Works/Maggid Devarav leYaakov/Hebrew/merged.json",
+            "prefix": "json/Chasidut/"
+          }
+        ],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "צוואת הריב\"ש",
+        "bucket": "oral_or_family_tradition",
+        "citation_count": 1,
+        "oral_count": 1,
+        "non_oral_count": 0,
+        "maamar_ids": [
+          "vayeshev-5674-01"
+        ],
+        "citation_ids": [
+          "cit-vayeshev-5674-01-s10-06"
+        ],
+        "sample_displays": [
+          "בעל שם טוב"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Tzava'at HaRivash",
+          "Ba'al Shem Tov",
+          "Keter Shem Tov"
+        ],
+        "in_sqlite_segments": true,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [
+          {
+            "title": "Tzava'at HaRivash",
+            "gcs_name": "json/Chasidut/Early Works/Tzava'at HaRivash/Hebrew/merged.json",
+            "prefix": "json/Chasidut/"
+          },
+          {
+            "title": "Ba'al Shem Tov",
+            "gcs_name": "json/Chasidut/Other Chasidut Works/Ba'al Shem Tov/Hebrew/merged.json",
+            "prefix": "json/Chasidut/"
+          },
+          {
+            "title": "Keter Shem Tov",
+            "gcs_name": "json/Chasidut/Other Chasidut Works/Keter Shem Tov/Hebrew/merged.json",
+            "prefix": "json/Chasidut/"
+          }
+        ],
+        "otzaria_matches": []
+      }
+    ],
+    "print_only_gap": [
+      {
+        "work_title_he": "אבן עזרא",
+        "bucket": "print_only_gap",
+        "citation_count": 3,
+        "oral_count": 0,
+        "non_oral_count": 3,
+        "maamar_ids": [
+          "miketz-5678-01",
+          "vayigash-5677-04",
+          "vayigash-5678-01"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5678-01-s10-210",
+          "cit-cue-vayigash-5677-04-s01-479",
+          "cit-cue-vayigash-5678-01-s07-492"
+        ],
+        "sample_displays": [
+          "אבן עזרא על בראשית פרשת תולדות",
+          "אבן עזרא"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Ibn Ezra",
+          "Ibn Ezra on",
+          "Yesod Mora"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "אברבנאל",
+        "bucket": "print_only_gap",
+        "citation_count": 2,
+        "oral_count": 0,
+        "non_oral_count": 2,
+        "maamar_ids": [
+          "chanukah-5680-02",
+          "miketz-5672-02"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5680-02-s03-02",
+          "cit-cue-miketz-5672-02-s01-066"
+        ],
+        "sample_displays": [
+          "אברבנאל על שמואל ב כ״ב:ד׳:א׳",
+          "אברבנאל על שמואל א ח׳:ד׳:י׳"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Abarbanel"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "אברבנאל על התורה",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "chanukah-5677-08"
+        ],
+        "citation_ids": [
+          "cit-cue-chanukah-5677-08-s02-028"
+        ],
+        "sample_displays": [
+          "אברבנאל על התורה, במדבר ט׳:א׳:א׳"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "אור תורה למגיד ממעזריטש",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "chanukah-5683-07"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5683-07-s02-06"
+        ],
+        "sample_displays": [
+          "אור תורה למגיד ממעזריטש"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Ohr Torah (Maggid of Mezeritch)",
+          "Ohr HaEmet"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "דברי",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "chanukah-5674-03"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5674-03-s02-15"
+        ],
+        "sample_displays": [
+          "דברי חז\"ל"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "הקדמת הרמב\"ם לסדר טהרות",
+        "bucket": "print_only_gap",
+        "citation_count": 2,
+        "oral_count": 0,
+        "non_oral_count": 2,
+        "maamar_ids": [
+          "miketz-5673-03",
+          "miketz-5680-01"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5673-03-s07-098",
+          "cit-cue-miketz-5680-01-s05-254"
+        ],
+        "sample_displays": [
+          "הקדמת הרמב״ם לסדר טהרות"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "טעמי המצות להאר\"י פרשת שופטים",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayigash-5673-04"
+        ],
+        "citation_ids": [
+          "cit-vag-vayigash-5673-04-02-009"
+        ],
+        "sample_displays": [
+          "טעמי המצות להאר״י פרשת שופטים"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "טעמי המצות להרדב\"ז",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayeshev-5673-01"
+        ],
+        "citation_ids": [
+          "cit-vayeshev-5673-01-s08-04"
+        ],
+        "sample_displays": [
+          "טעמי המצות להרדב\"ז"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Ta'amei HaMitzvot (Radbaz)"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "כוונת המקוה להאר\"י",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "chanukah-5674-01"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5674-01-s04-06"
+        ],
+        "sample_displays": [
+          "כוונת המקוה להאר\"י"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Kavanat HaMikveh (Arizal)"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "כלי יקר",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayigash-5679-01"
+        ],
+        "citation_ids": [
+          "cit-cue-vayigash-5679-01-s05-511"
+        ],
+        "sample_displays": [
+          "כלי יקר"
+        ],
+        "candidate_sefaria_refs": [
+          "Kli Yakar"
+        ],
+        "book_titles_en": [
+          "Kli Yakar",
+          "kli yakar"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "כתבי הארי",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayigash-5671-02"
+        ],
+        "citation_ids": [
+          "cit-cue-vayigash-5671-02-s01-346"
+        ],
+        "sample_displays": [
+          "כתבי הארי"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "כתבי האריזל",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "miketz-5678-03"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5678-03-s01-224"
+        ],
+        "sample_displays": [
+          "כתבי האריזל"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "מסכת סוטה",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "miketz-5671-04"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5671-04-s01-050"
+        ],
+        "sample_displays": [
+          "מסכת סוטה"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "מסכת ערכין",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "miketz-5679-01"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5679-01-s04-228"
+        ],
+        "sample_displays": [
+          "מסכת ערכין"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "מסכת פסחים",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayigash-5675-04"
+        ],
+        "citation_ids": [
+          "cit-cue-vayigash-5675-04-s02-447"
+        ],
+        "sample_displays": [
+          "מסכת פסחים"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "מצודת דוד להרדב\"ז",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "vayeshev-5681-01"
+        ],
+        "citation_ids": [
+          "cit-vayeshev-5681-01-s12-05"
+        ],
+        "sample_displays": [
+          "מצודת דוד להרדב\"ז"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Metzudat David (Radbaz)"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "מתנות כהונה",
+        "bucket": "print_only_gap",
+        "citation_count": 2,
+        "oral_count": 0,
+        "non_oral_count": 2,
+        "maamar_ids": [
+          "vayigash-5679-02",
+          "vayigash-5681-01"
+        ],
+        "citation_ids": [
+          "cit-cue-vayigash-5679-02-s03-523",
+          "cit-cue-vayigash-5681-01-s02-544"
+        ],
+        "sample_displays": [
+          "מתנות כהונה"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Matnot Kehunah"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "ספר האמונה והבטחון",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "miketz-5675-01"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5675-01-s04-140"
+        ],
+        "sample_displays": [
+          "ספר האמונה והבטחון"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "ספר המדות לאריסטו",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "chanukah-5671-01"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5671-01-s02-05"
+        ],
+        "sample_displays": [
+          "ספר המדות לאריסטו"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Nicomachean Ethics (Aristotle)"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "ספר חקור דין",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "chanukah-5677-06"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5677-05-s02-09"
+        ],
+        "sample_displays": [
+          "מאמר חקור דין"
+        ],
+        "candidate_sefaria_refs": [
+          "Asarah Maamarot, Ma'amar Chikur Din"
+        ],
+        "book_titles_en": [
+          "Sefer Chikur Din (Rama MiPano)",
+          "chikur din",
+          "Ma'amar Chikur Din",
+          "Asarah Maamarot"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "פירוש",
+        "bucket": "print_only_gap",
+        "citation_count": 4,
+        "oral_count": 0,
+        "non_oral_count": 4,
+        "maamar_ids": [
+          "chanukah-5677-01",
+          "chanukah-5677-05",
+          "miketz-5673-03",
+          "vayigash-5674-02"
+        ],
+        "citation_ids": [
+          "cit-cue-chanukah-5677-01-s05-040",
+          "cit-cue-chanukah-5677-05-s01-042",
+          "cit-cue-miketz-5673-03-s04-095",
+          "cit-cue-vayigash-5674-02-s01-422"
+        ],
+        "sample_displays": [
+          "פירוש רש\"י",
+          "פירוש רש״י"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "קול שמחה",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "chanukah-5674-01"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5674-01-s04-01"
+        ],
+        "sample_displays": [
+          "קול שמחה"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Kol Simchah"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "ריטב\"א",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "chanukah-5679-04"
+        ],
+        "citation_ids": [
+          "cit-chanukah-5679-04-s02-04"
+        ],
+        "sample_displays": [
+          "ריטב\"א על שבת כ״א ע״ב"
+        ],
+        "candidate_sefaria_refs": [
+          "Ritva on Shabbat 21b"
+        ],
+        "book_titles_en": [
+          "Ritva",
+          "ritva",
+          "Ritva on",
+          "Chiddushei HaRitva",
+          "Chidushei HaRitva",
+          "Commentary of Ritva on"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "תיקוני זהר",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "miketz-5674-01"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5674-01-s08-117"
+        ],
+        "sample_displays": [
+          "תיקוני זהר"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      },
+      {
+        "work_title_he": "תרגום אונקלוס",
+        "bucket": "print_only_gap",
+        "citation_count": 1,
+        "oral_count": 0,
+        "non_oral_count": 1,
+        "maamar_ids": [
+          "miketz-5677-01"
+        ],
+        "citation_ids": [
+          "cit-cue-miketz-5677-01-s03-175"
+        ],
+        "sample_displays": [
+          "תרגום אונקלוס"
+        ],
+        "candidate_sefaria_refs": [],
+        "book_titles_en": [
+          "Onkelos"
+        ],
+        "in_sqlite_segments": false,
+        "exact_locus_in_sqlite": false,
+        "in_external_segments": false,
+        "gcs_matches": [],
+        "otzaria_matches": []
+      }
+    ]
+  },
+  "works": [
+    {
+      "work_title_he": "אבן עזרא",
+      "bucket": "print_only_gap",
+      "citation_count": 3,
+      "oral_count": 0,
+      "non_oral_count": 3,
+      "maamar_ids": [
+        "miketz-5678-01",
+        "vayigash-5677-04",
+        "vayigash-5678-01"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5678-01-s10-210",
+        "cit-cue-vayigash-5677-04-s01-479",
+        "cit-cue-vayigash-5678-01-s07-492"
+      ],
+      "sample_displays": [
+        "אבן עזרא על בראשית פרשת תולדות",
+        "אבן עזרא"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Ibn Ezra",
+        "Ibn Ezra on",
+        "Yesod Mora"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "אבני נזר",
+      "bucket": "oral_or_family_tradition",
+      "citation_count": 49,
+      "oral_count": 49,
+      "non_oral_count": 0,
+      "maamar_ids": [
+        "chanukah-5671-01",
+        "chanukah-5671-06",
+        "chanukah-5674-03",
+        "chanukah-5676-05",
+        "chanukah-5676-06",
+        "chanukah-5676-07",
+        "chanukah-5677-01",
+        "chanukah-5677-02",
+        "chanukah-5679-05",
+        "chanukah-5679-07",
+        "chanukah-5679-08",
+        "chanukah-5680-01",
+        "chanukah-5680-02",
+        "chanukah-5680-03",
+        "chanukah-5680-04",
+        "chanukah-5680-06",
+        "chanukah-5680-07",
+        "chanukah-5680-08",
+        "chanukah-5680-09",
+        "chanukah-5680-10",
+        "chanukah-5681-01",
+        "chanukah-5681-03",
+        "chanukah-5681-04",
+        "chanukah-5681-05",
+        "chanukah-5681-06",
+        "chanukah-5681-07",
+        "miketz-5672-08",
+        "miketz-5673-07",
+        "miketz-5679-01",
+        "vayeshev-5671-01",
+        "vayeshev-5671-05",
+        "vayeshev-5673-01",
+        "vayeshev-5673-02",
+        "vayeshev-5674-04",
+        "vayeshev-5675-08",
+        "vayeshev-5678-01",
+        "vayeshev-5678-04",
+        "vayeshev-5679-01",
+        "vayeshev-5679-03",
+        "vayeshev-5679-05",
+        "vayeshev-5680-01",
+        "vayigash-5675-02"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5671-01-s04-07",
+        "cit-chanukah-5671-01-s09-04",
+        "cit-chanukah-5674-03-s03-02",
+        "cit-chanukah-5676-05-s02-05",
+        "cit-chanukah-5676-06-s02-01",
+        "cit-chanukah-5676-07-s02-03",
+        "cit-chanukah-5677-01-s03-01",
+        "cit-chanukah-5677-02-s02-15",
+        "cit-chanukah-5679-05-s03-09",
+        "cit-chanukah-5679-07-s02-02",
+        "cit-chanukah-5679-07-s07-05",
+        "cit-chanukah-5679-08-s02-02",
+        "cit-chanukah-5679-08-s04-02",
+        "cit-chanukah-5680-01-s07-02",
+        "cit-chanukah-5680-02-s02-07",
+        "cit-chanukah-5680-02-s04-01",
+        "cit-chanukah-5680-03-s03-01",
+        "cit-chanukah-5680-03-s07-05",
+        "cit-chanukah-5680-04-s04-02",
+        "cit-chanukah-5680-05-s05-03",
+        "cit-chanukah-5680-06-s02-01",
+        "cit-chanukah-5680-06-s04-05",
+        "cit-chanukah-5680-06-s08-01",
+        "cit-chanukah-5680-06-s11-02",
+        "cit-chanukah-5680-07-s04-04",
+        "cit-chanukah-5681-01-s02-08",
+        "cit-chanukah-5681-03-s02-02",
+        "cit-chanukah-5681-04-s03-04",
+        "cit-chanukah-5681-05-s03-04",
+        "cit-chanukah-5681-06-s02-01",
+        "cit-chanukah-5681-06-s04-05",
+        "cit-chanukah-5681-07-s02-08",
+        "cit-cue-vayigash-5675-02-s01-450",
+        "cit-miketz-5672-08-ext02",
+        "cit-miketz-5673-07-ext03",
+        "cit-miketz-5679-01-ext41",
+        "cit-vayeshev-5671-01-s03-07",
+        "cit-vayeshev-5671-01-s08-02",
+        "cit-vayeshev-5673-01-s04-02",
+        "cit-vayeshev-5673-01-s13-02",
+        "cit-vayeshev-5674-01-s14-28",
+        "cit-vayeshev-5675-03-s06-02",
+        "cit-vayeshev-5678-01-s06-06",
+        "cit-vayeshev-5678-01-s09-03",
+        "cit-vayeshev-5678-01-s29-02",
+        "cit-vayeshev-5679-01-s09-07",
+        "cit-vayeshev-5679-01-s17-01",
+        "cit-vayeshev-5679-01-s20-01",
+        "cit-vayeshev-5680-01-s03-01"
+      ],
+      "sample_displays": [
+        "אבני נזר",
+        "אבני נזר (מסורת בית אבא)",
+        "אבני נזר (הגדה של פסח)",
+        "אבני נזר על התורה"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Avnei Nezer",
+        "avnei nezer",
+        "abnei nezer"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": [
+        {
+          "title": "אבני נזר אבן העזר",
+          "path": "DictaToOtzaria/ערוך/ספרים/אוצריא/שות/אחרונים/אבני נזר/אבני נזר אבן העזר.txt",
+          "owner": "Otzaria"
+        },
+        {
+          "title": "אבני נזר אורח חיים",
+          "path": "DictaToOtzaria/ערוך/ספרים/אוצריא/שות/אחרונים/אבני נזר/אבני נזר אורח חיים.txt",
+          "owner": "Otzaria"
+        },
+        {
+          "title": "אבני נזר חושן משפט",
+          "path": "DictaToOtzaria/ערוך/ספרים/אוצריא/שות/אחרונים/אבני נזר/אבני נזר חושן משפט.txt",
+          "owner": "Otzaria"
+        },
+        {
+          "title": "אבני נזר יורה דעה",
+          "path": "DictaToOtzaria/ערוך/ספרים/אוצריא/שות/אחרונים/אבני נזר/אבני נזר יורה דעה.txt",
+          "owner": "Otzaria"
+        },
+        {
+          "title": "אבני נזר",
+          "path": "wikiJewishBooksToOtzaria/ספרים/לא להכנסה כרגע/אבני נזר.txt",
+          "owner": "Otzaria"
+        }
+      ]
+    },
+    {
+      "work_title_he": "אברבנאל",
+      "bucket": "print_only_gap",
+      "citation_count": 2,
+      "oral_count": 0,
+      "non_oral_count": 2,
+      "maamar_ids": [
+        "chanukah-5680-02",
+        "miketz-5672-02"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5680-02-s03-02",
+        "cit-cue-miketz-5672-02-s01-066"
+      ],
+      "sample_displays": [
+        "אברבנאל על שמואל ב כ״ב:ד׳:א׳",
+        "אברבנאל על שמואל א ח׳:ד׳:י׳"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Abarbanel"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "אברבנאל על התורה",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "chanukah-5677-08"
+      ],
+      "citation_ids": [
+        "cit-cue-chanukah-5677-08-s02-028"
+      ],
+      "sample_displays": [
+        "אברבנאל על התורה, במדבר ט׳:א׳:א׳"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "אגלי טל",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "miketz-5678-02"
+      ],
+      "citation_ids": [
+        "cit-miketz-5678-02-17"
+      ],
+      "sample_displays": [
+        "אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Eglei Tal",
+        "eglei tal",
+        "aglei tal"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": [
+        {
+          "title": "אגלי טל",
+          "path": "DictaToOtzaria/ערוך/ספרים/אוצריא/הלכה/שולחן ערוך/מפרשים/אגלי טל.txt",
+          "owner": "Otzaria"
+        }
+      ]
+    },
+    {
+      "work_title_he": "אור החיים הקדוש",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 2,
+      "oral_count": 0,
+      "non_oral_count": 2,
+      "maamar_ids": [
+        "chanukah-5674-05",
+        "vayeshev-5672-03"
+      ],
+      "citation_ids": [
+        "cit-cue-chanukah-5674-05-s02-018",
+        "cit-vag-vayeshev-5672-01-10-055"
+      ],
+      "sample_displays": [
+        "אור החיים",
+        "אור החיים על בראשית ל״ז:כ׳:ד׳"
+      ],
+      "candidate_sefaria_refs": [
+        "Or HaChaim",
+        "Or HaChaim on Genesis 37:20:4"
+      ],
+      "book_titles_en": [
+        "Or HaChaim",
+        "or hachaim",
+        "ohr hachaim",
+        "Ohr HaChaim",
+        "Or HaChaim on Genesis"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Or HaChaim on Genesis",
+          "gcs_name": "json/Tanakh/Acharonim on Tanakh/Or HaChaim/Torah/Or HaChaim on Genesis/Hebrew/merged.json",
+          "prefix": "json/Tanakh/Acharonim on Tanakh/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "אור חדש",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 3,
+      "oral_count": 0,
+      "non_oral_count": 3,
+      "maamar_ids": [
+        "miketz-5679-01",
+        "vayigash-5678-01",
+        "vayigash-5681-02"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5679-01-s10-238",
+        "cit-cue-vayigash-5678-01-s09-495",
+        "cit-cue-vayigash-5681-02-s03-557"
+      ],
+      "sample_displays": [
+        "אור חדש"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Or Chadash",
+        "or chadash",
+        "Ohr Chadash"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Ohr Chadash",
+          "gcs_name": "json/Tanakh/Acharonim on Tanakh/Ohr Chadash/Hebrew/merged.json",
+          "prefix": "json/Tanakh/Acharonim on Tanakh/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "אור תורה למגיד ממעזריטש",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "chanukah-5683-07"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5683-07-s02-06"
+      ],
+      "sample_displays": [
+        "אור תורה למגיד ממעזריטש"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Ohr Torah (Maggid of Mezeritch)",
+        "Ohr HaEmet"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "אסתר רבה",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayeshev-5679-01"
+      ],
+      "citation_ids": [
+        "cit-cue-vayeshev-5679-01-s05-136"
+      ],
+      "sample_displays": [
+        "מדרש אסתר רבה"
+      ],
+      "candidate_sefaria_refs": [
+        "Esther Rabbah"
+      ],
+      "book_titles_en": [
+        "Esther Rabbah",
+        "esther rabbah"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "ב\"ח",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 2,
+      "oral_count": 0,
+      "non_oral_count": 2,
+      "maamar_ids": [
+        "chanukah-5679-05",
+        "chanukah-5681-09"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5679-05-s03-01",
+        "cit-chanukah-5681-08-s04-04"
+      ],
+      "sample_displays": [
+        "ב\"ח, אורח חיים תר״ע"
+      ],
+      "candidate_sefaria_refs": [
+        "Bach, Orach Chayim",
+        "Bach, Orach Chaim",
+        "Bach, Yoreh De'ah",
+        "Bach, Orach Chayim 670",
+        "Bach, Orach Chaim 670"
+      ],
+      "book_titles_en": [
+        "Bach (Bayit Chadash)",
+        "bayit chadash",
+        "Bach",
+        "Bayit Chadash"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "בראשית רבה",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 2,
+      "oral_count": 0,
+      "non_oral_count": 2,
+      "maamar_ids": [
+        "vayigash-5672-01",
+        "vayigash-5679-01"
+      ],
+      "citation_ids": [
+        "cit-cue-vayigash-5672-01-s03-362",
+        "cit-cue-vayigash-5679-01-s03-510"
+      ],
+      "sample_displays": [
+        "בראשית רבה",
+        "מדרש בראשית רבה"
+      ],
+      "candidate_sefaria_refs": [
+        "Bereshit Rabbah",
+        "Genesis 207"
+      ],
+      "book_titles_en": [
+        "Bereshit Rabbah",
+        "bereshit rabbah",
+        "Bereishit Rabbah",
+        "Genesis"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "גור אריה",
+      "bucket": "available_in_open_catalog_not_indexed",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayigash-5673-05"
+      ],
+      "citation_ids": [
+        "cit-cue-vayigash-5673-05-s01-402"
+      ],
+      "sample_displays": [
+        "גור אריה"
+      ],
+      "candidate_sefaria_refs": [
+        "Gur Aryeh"
+      ],
+      "book_titles_en": [
+        "Gur Aryeh",
+        "gur aryeh"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": [
+        {
+          "title": "גור אריה",
+          "path": "National-LibraryToOtzaria/ספרים/אוצריא/הלכה/משנה תורה/מפרשים/גור אריה.txt",
+          "owner": "Otzaria"
+        }
+      ]
+    },
+    {
+      "work_title_he": "דברי",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "chanukah-5674-03"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5674-03-s02-15"
+      ],
+      "sample_displays": [
+        "דברי חז\"ל"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "דברי אמת",
+      "bucket": "oral_or_family_tradition",
+      "citation_count": 1,
+      "oral_count": 1,
+      "non_oral_count": 0,
+      "maamar_ids": [
+        "chanukah-5671-04"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5671-01-s07-06"
+      ],
+      "sample_displays": [
+        "החוזה מלובלין"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Divrei Emet"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Divrei Emet",
+          "gcs_name": "json/Chasidut/Other Chasidut Works/Divrei Emet/Hebrew/merged.json",
+          "prefix": "json/Chasidut/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "דרישה",
+      "bucket": "checked_no_exact_match",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayeshev-5675-02"
+      ],
+      "citation_ids": [
+        "cit-vayeshev-5675-01-s10-01"
+      ],
+      "sample_displays": [
+        "דרישה, יורה דעה רס״ה"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Derishah",
+        "derishah",
+        "drisha",
+        "Drisha"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "הקדמת הרמב\"ם לסדר טהרות",
+      "bucket": "print_only_gap",
+      "citation_count": 2,
+      "oral_count": 0,
+      "non_oral_count": 2,
+      "maamar_ids": [
+        "miketz-5673-03",
+        "miketz-5680-01"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5673-03-s07-098",
+        "cit-cue-miketz-5680-01-s05-254"
+      ],
+      "sample_displays": [
+        "הקדמת הרמב״ם לסדר טהרות"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "ויקרא רבה",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayigash-5681-04"
+      ],
+      "citation_ids": [
+        "cit-cue-vayigash-5681-04-s05-561"
+      ],
+      "sample_displays": [
+        "ויקרא רבה"
+      ],
+      "candidate_sefaria_refs": [
+        "Vayikra Rabbah",
+        "Leviticus 207"
+      ],
+      "book_titles_en": [
+        "Vayikra Rabbah",
+        "vayikra rabbah",
+        "Leviticus"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "זוהר הקדוש",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 24,
+      "oral_count": 0,
+      "non_oral_count": 24,
+      "maamar_ids": [
+        "chanukah-5672-05",
+        "chanukah-5676-01",
+        "chanukah-5677-10",
+        "chanukah-5679-07",
+        "chanukah-5680-04",
+        "chanukah-5680-08",
+        "chanukah-5681-03",
+        "chanukah-5681-07",
+        "miketz-5674-03",
+        "miketz-5676-03",
+        "miketz-5677-01",
+        "miketz-5677-03",
+        "miketz-5678-03",
+        "miketz-5679-01",
+        "miketz-5681-02",
+        "miketz-5681-03",
+        "vayeshev-5676-02",
+        "vayeshev-5683-02",
+        "vayigash-5679-02",
+        "vayigash-5681-02"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5672-05-s03-05",
+        "cit-chanukah-5680-06-s02-02",
+        "cit-chanukah-5681-03-s03-03",
+        "cit-chanukah-5681-07-s02-09",
+        "cit-cue-chanukah-5676-01-s02-034",
+        "cit-cue-chanukah-5677-10-s01-046",
+        "cit-cue-chanukah-5679-07-s03-057",
+        "cit-cue-chanukah-5680-04-s08-035",
+        "cit-cue-chanukah-5680-08-s04-037",
+        "cit-cue-chanukah-5680-08-s05-038",
+        "cit-cue-chanukah-5680-08-s08-040",
+        "cit-cue-miketz-5674-03-s02-127",
+        "cit-cue-miketz-5676-03-s01-164",
+        "cit-cue-miketz-5677-01-s11-189",
+        "cit-cue-miketz-5677-03-s01-195",
+        "cit-cue-miketz-5678-03-s02-225",
+        "cit-cue-miketz-5679-01-s05-235",
+        "cit-cue-miketz-5681-02-s03-288",
+        "cit-cue-miketz-5681-03-s01-291",
+        "cit-cue-vayeshev-5676-02-s02-123",
+        "cit-cue-vayeshev-5683-02-s03-332",
+        "cit-cue-vayigash-5679-02-s04-524",
+        "cit-cue-vayigash-5679-02-s05-525",
+        "cit-cue-vayigash-5681-02-s03-555"
+      ],
+      "sample_displays": [
+        "זוהר הקדוש, שלח לך",
+        "זוהר הקדוש",
+        "זוהר הקדוש ח״א דף קע״ד ע״ב",
+        "זוהר",
+        "זוהר הקדוש פרשת תזריע"
+      ],
+      "candidate_sefaria_refs": [
+        "Zohar, Sh'lach",
+        "Zohar 1:174b",
+        "Zohar.1.174b",
+        "Zohar, Vayishlach"
+      ],
+      "book_titles_en": [
+        "Zohar HaKadosh",
+        "zohar",
+        "Zohar",
+        "Zohar 1:174b",
+        "Zohar.1.174b"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [
+        {
+          "title": "Zohar",
+          "gcs_name": "json/Kabbalah/Zohar/Zohar/Hebrew/merged.json",
+          "prefix": "json/Kabbalah/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "זוהר חדש",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 2,
+      "oral_count": 0,
+      "non_oral_count": 2,
+      "maamar_ids": [
+        "vayeshev-5672-05",
+        "vayigash-5671-02"
+      ],
+      "citation_ids": [
+        "cit-cue-vayigash-5671-02-s01-342",
+        "cit-vayeshev-5672-01-s13-01"
+      ],
+      "sample_displays": [
+        "זוהר חדש, פרשת וישב א׳",
+        "זוהר חדש"
+      ],
+      "candidate_sefaria_refs": [
+        "Zohar Chadash"
+      ],
+      "book_titles_en": [
+        "Zohar Chadash",
+        "zohar chadash",
+        "magen david"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [
+        {
+          "title": "Zohar Chadash",
+          "gcs_name": "json/Kabbalah/Zohar/Zohar Chadash/Hebrew/merged.json",
+          "prefix": "json/Kabbalah/"
+        }
+      ],
+      "otzaria_matches": [
+        {
+          "title": "הזוהר הקדוש - זוהר חדש",
+          "path": "OraytaToOtzaria/ספרים/לא ממויין/קבלה/זוהר/הזוהר הקדוש - זוהר חדש.txt",
+          "owner": "Otzaria"
+        }
+      ]
+    },
+    {
+      "work_title_he": "זרע קודש",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayigash-5680-01"
+      ],
+      "citation_ids": [
+        "cit-cue-vayigash-5680-01-s03-533"
+      ],
+      "sample_displays": [
+        "זרע קודש"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Zera Kodesh"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Zera Kodesh",
+          "gcs_name": "json/Chasidut/Other Chasidut Works/Zera Kodesh/Hebrew/merged.json",
+          "prefix": "json/Chasidut/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "חידושי",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayeshev-5674-01"
+      ],
+      "citation_ids": [
+        "cit-vayeshev-5674-01-s11-02"
+      ],
+      "sample_displays": [
+        "חידושי הרי\"ם"
+      ],
+      "candidate_sefaria_refs": [
+        "Chiddushei HaRim on Torah"
+      ],
+      "book_titles_en": [
+        "Chiddushei HaRim on Torah"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Chiddushei HaRim on Torah",
+          "gcs_name": "json/Chasidut/Other Chasidut Works/Chiddushei HaRim on Torah/Hebrew/merged.json",
+          "prefix": "json/Chasidut/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "חידושי אגדות",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 2,
+      "oral_count": 0,
+      "non_oral_count": 2,
+      "maamar_ids": [
+        "chanukah-5681-04",
+        "vayeshev-5681-01"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5681-04-s04-01",
+        "cit-vayeshev-5681-01-s04-04"
+      ],
+      "sample_displays": [
+        "חידושי אגדות, שבת כ״א ע״ב",
+        "חידושי אגדות על נדה ל׳ ע״ב"
+      ],
+      "candidate_sefaria_refs": [
+        "Chiddushei Agadot on Niddah 30b",
+        "Chidushei Agadot on Niddah 30b"
+      ],
+      "book_titles_en": [
+        "Chiddushei Agadot on Niddah",
+        "Chidushei Agadot on Niddah"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "חידושי הרי\"ם על התורה",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "chanukah-5680-06"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5680-04-s02-05"
+      ],
+      "sample_displays": [
+        "חידושי הרי\"ם על התורה, וארא"
+      ],
+      "candidate_sefaria_refs": [
+        "Chiddushei HaRim on Torah",
+        "Chiddushei HaRim on Torah 208"
+      ],
+      "book_titles_en": [
+        "Chiddushei HaRim on Torah",
+        "chiddushei harim on torah",
+        "Chidushei HaRim on Torah"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [
+        {
+          "title": "Chiddushei HaRim on Torah",
+          "gcs_name": "json/Chasidut/Other Chasidut Works/Chiddushei HaRim on Torah/Hebrew/merged.json",
+          "prefix": "json/Chasidut/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "חידושי הרשב\"א",
+      "bucket": "checked_no_exact_match",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "chanukah-5676-05"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5676-05-s02-03"
+      ],
+      "sample_displays": [
+        "חידושי הרשב\"א על תענית ט״ו ע״א"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Chiddushei HaRashba",
+        "chiddushei harashba",
+        "rashba",
+        "Chidushei HaRashba",
+        "Rashba on"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "טעמי המצות להאר\"י פרשת שופטים",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayigash-5673-04"
+      ],
+      "citation_ids": [
+        "cit-vag-vayigash-5673-04-02-009"
+      ],
+      "sample_displays": [
+        "טעמי המצות להאר״י פרשת שופטים"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "טעמי המצות להרדב\"ז",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayeshev-5673-01"
+      ],
+      "citation_ids": [
+        "cit-vayeshev-5673-01-s08-04"
+      ],
+      "sample_displays": [
+        "טעמי המצות להרדב\"ז"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Ta'amei HaMitzvot (Radbaz)"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "ישמח משה",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayigash-5677-01"
+      ],
+      "citation_ids": [
+        "cit-cue-vayigash-5677-01-s04-466"
+      ],
+      "sample_displays": [
+        "ישמח משה"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Yismach Moshe"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Yismach Moshe",
+          "gcs_name": "json/Chasidut/Other Chasidut Works/Yismach Moshe/Hebrew/merged.json",
+          "prefix": "json/Chasidut/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "כוונת המקוה להאר\"י",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "chanukah-5674-01"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5674-01-s04-06"
+      ],
+      "sample_displays": [
+        "כוונת המקוה להאר\"י"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Kavanat HaMikveh (Arizal)"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "כלי יקר",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayigash-5679-01"
+      ],
+      "citation_ids": [
+        "cit-cue-vayigash-5679-01-s05-511"
+      ],
+      "sample_displays": [
+        "כלי יקר"
+      ],
+      "candidate_sefaria_refs": [
+        "Kli Yakar"
+      ],
+      "book_titles_en": [
+        "Kli Yakar",
+        "kli yakar"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "כתבי",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 5,
+      "oral_count": 0,
+      "non_oral_count": 5,
+      "maamar_ids": [
+        "miketz-5677-04",
+        "vayeshev-5672-01",
+        "vayigash-5671-01",
+        "vayigash-5675-03"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5677-04-s01-200",
+        "cit-cue-vayeshev-5672-01-s04-294",
+        "cit-cue-vayeshev-5672-01-s07-098",
+        "cit-cue-vayigash-5671-01-s03-336",
+        "cit-vag-vayigash-5675-03-01-016"
+      ],
+      "sample_displays": [
+        "כתבי האר\"י",
+        "כתבי האר״י",
+        "כתבי האר\"י (ליקוטי תורה להאריז\"ל)"
+      ],
+      "candidate_sefaria_refs": [
+        "Sefer HaLikutim",
+        "Sha'ar HaPesukim",
+        "Sha'ar HaKavanot"
+      ],
+      "book_titles_en": [
+        "Sefer HaLikutim",
+        "Sha'ar HaPesukim",
+        "Sha'ar HaKavanot"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Sha'ar HaPesukim",
+          "gcs_name": "json/Kabbalah/Arizal and Chaim Vital/Sha'ar HaPesukim/Hebrew/merged.json",
+          "prefix": "json/Kabbalah/"
+        },
+        {
+          "title": "Sha'ar HaKavanot",
+          "gcs_name": "json/Kabbalah/Arizal and Chaim Vital/Sha'ar HaKavanot/Hebrew/merged.json",
+          "prefix": "json/Kabbalah/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "כתבי הארי",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayigash-5671-02"
+      ],
+      "citation_ids": [
+        "cit-cue-vayigash-5671-02-s01-346"
+      ],
+      "sample_displays": [
+        "כתבי הארי"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "כתבי האריזל",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "miketz-5678-03"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5678-03-s01-224"
+      ],
+      "sample_displays": [
+        "כתבי האריזל"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "מגיד דבריו ליעקב",
+      "bucket": "oral_or_family_tradition",
+      "citation_count": 1,
+      "oral_count": 1,
+      "non_oral_count": 0,
+      "maamar_ids": [
+        "vayeshev-5674-01"
+      ],
+      "citation_ids": [
+        "cit-vayeshev-5674-01-s10-07"
+      ],
+      "sample_displays": [
+        "המגיד ממעזריטש"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Maggid Devarav leYaakov"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Maggid Devarav leYaakov",
+          "gcs_name": "json/Chasidut/Early Works/Maggid Devarav leYaakov/Hebrew/merged.json",
+          "prefix": "json/Chasidut/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "מדרש אגדה",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 22,
+      "oral_count": 0,
+      "non_oral_count": 22,
+      "maamar_ids": [
+        "chanukah-5678-01",
+        "chanukah-5681-03",
+        "chanukah-5681-04",
+        "chanukah-5683-05",
+        "miketz-5674-07",
+        "miketz-5676-02",
+        "miketz-5678-01",
+        "miketz-5681-01",
+        "vayeshev-5673-01",
+        "vayeshev-5674-01",
+        "vayeshev-5679-03",
+        "vayeshev-5680-01",
+        "vayigash-5671-02",
+        "vayigash-5673-01",
+        "vayigash-5674-01",
+        "vayigash-5677-02",
+        "vayigash-5677-04",
+        "vayigash-5680-01",
+        "vayigash-5680-03",
+        "vayigash-5681-01",
+        "vayigash-5681-02"
+      ],
+      "citation_ids": [
+        "cit-cue-chanukah-5678-01-s03-047",
+        "cit-cue-chanukah-5681-03-s03-075",
+        "cit-cue-chanukah-5681-04-s05-076",
+        "cit-cue-chanukah-5683-05-s02-085",
+        "cit-cue-miketz-5674-07-s01-131",
+        "cit-cue-miketz-5676-02-s02-161",
+        "cit-cue-miketz-5678-01-s16-215",
+        "cit-cue-miketz-5681-01-s12-280",
+        "cit-cue-vayeshev-5673-01-s04-298",
+        "cit-cue-vayeshev-5674-01-s04-107",
+        "cit-cue-vayeshev-5679-03-s02-318",
+        "cit-cue-vayeshev-5680-01-s10-149",
+        "cit-cue-vayigash-5671-02-s01-343",
+        "cit-cue-vayigash-5673-01-s05-384",
+        "cit-cue-vayigash-5674-01-s05-416",
+        "cit-cue-vayigash-5674-01-s07-419",
+        "cit-cue-vayigash-5677-02-s01-476",
+        "cit-cue-vayigash-5677-04-s02-481",
+        "cit-cue-vayigash-5680-01-s04-535",
+        "cit-cue-vayigash-5680-03-s01-540",
+        "cit-cue-vayigash-5681-01-s04-546",
+        "cit-cue-vayigash-5681-02-s01-554"
+      ],
+      "sample_displays": [
+        "מדרש חז\"ל",
+        "מדרש חז\"ל, פרשת ויצא",
+        "מדרש",
+        "מדרש רבה",
+        "מדרש אגדה"
+      ],
+      "candidate_sefaria_refs": [
+        "Midrash Aggadah"
+      ],
+      "book_titles_en": [
+        "Midrash Aggadah",
+        "midrash aggadah"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "מדרש תנחומא",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 6,
+      "oral_count": 0,
+      "non_oral_count": 6,
+      "maamar_ids": [
+        "chanukah-5674-01",
+        "chanukah-5681-13",
+        "vayigash-5674-03",
+        "vayigash-5679-02"
+      ],
+      "citation_ids": [
+        "cit-cue-chanukah-5674-01-s03-021",
+        "cit-cue-chanukah-5681-13-s01-046",
+        "cit-cue-vayigash-5674-03-s01-424",
+        "cit-cue-vayigash-5679-02-s01-520",
+        "cit-cue-vayigash-5679-02-s02-522",
+        "cit-cue-vayigash-5679-02-s06-527"
+      ],
+      "sample_displays": [
+        "מדרש תנחומא, פנחס",
+        "מדרש תנחומא פרשת נצבים",
+        "מדרש תנחומא בראשית",
+        "מדרש תנחומא"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Midrash Tanchuma",
+        "midrash tanchuma"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "מהר\"ל",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 10,
+      "oral_count": 0,
+      "non_oral_count": 10,
+      "maamar_ids": [
+        "chanukah-5681-01",
+        "miketz-5672-01",
+        "miketz-5679-01",
+        "vayeshev-5673-01",
+        "vayeshev-5675-05",
+        "vayeshev-5675-06",
+        "vayeshev-5680-01",
+        "vayigash-5678-01",
+        "vayigash-5681-01"
+      ],
+      "citation_ids": [
+        "cit-cue-chanukah-5681-01-s06-072",
+        "cit-cue-miketz-5672-01-s05-059",
+        "cit-cue-miketz-5679-01-s04-233",
+        "cit-cue-vayeshev-5673-01-s08-299",
+        "cit-cue-vayeshev-5675-05-s02-116",
+        "cit-cue-vayeshev-5675-06-s01-118",
+        "cit-cue-vayeshev-5680-01-s10-150",
+        "cit-cue-vayigash-5678-01-s04-486",
+        "cit-cue-vayigash-5678-01-s11-499",
+        "cit-cue-vayigash-5681-01-s06-550"
+      ],
+      "sample_displays": [
+        "מהר\"ל, נר מצוה",
+        "מהר\"ל",
+        "מהר״ל",
+        "מהר\"ל, נצח ישראל",
+        "מהר\"ל, תפארת ישראל"
+      ],
+      "candidate_sefaria_refs": [
+        "Ner Mitzvah",
+        "Netzach Yisrael",
+        "Tiferet Yisrael"
+      ],
+      "book_titles_en": [
+        "Be'er HaGolah",
+        "be'er hagolah",
+        "Ner Mitzvah",
+        "Netzach Yisrael",
+        "Tiferet Yisrael"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Be'er HaGolah",
+          "gcs_name": "json/Jewish Thought/Acharonim/Maharal/Be'er HaGolah/Hebrew/merged.json",
+          "prefix": "json/Jewish Thought/Acharonim/Maharal/"
+        },
+        {
+          "title": "Ner Mitzvah",
+          "gcs_name": "json/Jewish Thought/Acharonim/Maharal/Ner Mitzvah/Hebrew/merged.json",
+          "prefix": "json/Jewish Thought/Acharonim/Maharal/"
+        },
+        {
+          "title": "Netzach Yisrael",
+          "gcs_name": "json/Jewish Thought/Acharonim/Maharal/Netzach Yisrael/Hebrew/merged.json",
+          "prefix": "json/Jewish Thought/Acharonim/Maharal/"
+        },
+        {
+          "title": "Tiferet Yisrael",
+          "gcs_name": "json/Jewish Thought/Acharonim/Maharal/Tiferet Yisrael/Hebrew/merged.json",
+          "prefix": "json/Jewish Thought/Acharonim/Maharal/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "מהר\"ל מפראג",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayeshev-5671-01"
+      ],
+      "citation_ids": [
+        "cit-vayeshev-5671-01-s02-05"
+      ],
+      "sample_displays": [
+        "מהר\"ל מפראג"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Be'er HaGolah",
+        "be'er hagolah"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Be'er HaGolah",
+          "gcs_name": "json/Jewish Thought/Acharonim/Maharal/Be'er HaGolah/Hebrew/merged.json",
+          "prefix": "json/Jewish Thought/Acharonim/Maharal/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "מזרחי",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayeshev-5680-01"
+      ],
+      "citation_ids": [
+        "cit-cue-vayeshev-5680-01-s06-324"
+      ],
+      "sample_displays": [
+        "מזרחי על התורה"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Mizrachi"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Mizrachi",
+          "gcs_name": "json/Tanakh/Acharonim on Tanakh/Mizrachi/Torah/Mizrachi/Hebrew/merged.json",
+          "prefix": "json/Tanakh/Acharonim on Tanakh/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "מסכת סוטה",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "miketz-5671-04"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5671-04-s01-050"
+      ],
+      "sample_displays": [
+        "מסכת סוטה"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "מסכת ערכין",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "miketz-5679-01"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5679-01-s04-228"
+      ],
+      "sample_displays": [
+        "מסכת ערכין"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "מסכת פסחים",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayigash-5675-04"
+      ],
+      "citation_ids": [
+        "cit-cue-vayigash-5675-04-s02-447"
+      ],
+      "sample_displays": [
+        "מסכת פסחים"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "מצודת דוד להרדב\"ז",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayeshev-5681-01"
+      ],
+      "citation_ids": [
+        "cit-vayeshev-5681-01-s12-05"
+      ],
+      "sample_displays": [
+        "מצודת דוד להרדב\"ז"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Metzudat David (Radbaz)"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "מתנות כהונה",
+      "bucket": "print_only_gap",
+      "citation_count": 2,
+      "oral_count": 0,
+      "non_oral_count": 2,
+      "maamar_ids": [
+        "vayigash-5679-02",
+        "vayigash-5681-01"
+      ],
+      "citation_ids": [
+        "cit-cue-vayigash-5679-02-s03-523",
+        "cit-cue-vayigash-5681-01-s02-544"
+      ],
+      "sample_displays": [
+        "מתנות כהונה"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Matnot Kehunah"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "נר מצוה",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 5,
+      "oral_count": 0,
+      "non_oral_count": 5,
+      "maamar_ids": [
+        "chanukah-5674-04",
+        "miketz-5674-01",
+        "miketz-5676-01",
+        "miketz-5676-03",
+        "vayigash-5675-05"
+      ],
+      "citation_ids": [
+        "cit-cue-chanukah-5674-04-s04-013",
+        "cit-cue-miketz-5674-01-s04-114",
+        "cit-cue-miketz-5676-01-s07-154",
+        "cit-cue-miketz-5676-03-s01-165",
+        "cit-cue-vayigash-5675-05-s01-450"
+      ],
+      "sample_displays": [
+        "נר מצוה",
+        "נר מצוה למהר\"ל"
+      ],
+      "candidate_sefaria_refs": [
+        "Ner Mitzvah",
+        "Ner Mitzvah 305"
+      ],
+      "book_titles_en": [
+        "Ner Mitzvah",
+        "ner mitzvah"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Ner Mitzvah",
+          "gcs_name": "json/Jewish Thought/Acharonim/Maharal/Ner Mitzvah/Hebrew/merged.json",
+          "prefix": "json/Jewish Thought/Acharonim/Maharal/"
+        }
+      ],
+      "otzaria_matches": [
+        {
+          "title": "נר מצוה",
+          "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/מחשבה/המהר'ל מפראג/נר מצוה.txt",
+          "owner": "Otzaria"
+        }
+      ]
+    },
+    {
+      "work_title_he": "נתיבות עולם",
+      "bucket": "partial_work_missing_loci",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayigash-5677-01"
+      ],
+      "citation_ids": [
+        "cit-cue-vayigash-5677-01-s08-468"
+      ],
+      "sample_displays": [
+        "נתיבות עולם"
+      ],
+      "candidate_sefaria_refs": [
+        "Netivot Olam"
+      ],
+      "book_titles_en": [
+        "Netivot Olam",
+        "netivot olam"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Netivot Olam",
+          "gcs_name": "json/Jewish Thought/Acharonim/Maharal/Netivot Olam/Hebrew/merged.json",
+          "prefix": "json/Jewish Thought/Acharonim/Maharal/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "סידור ותפילה",
+      "bucket": "checked_no_exact_match",
+      "citation_count": 2,
+      "oral_count": 0,
+      "non_oral_count": 2,
+      "maamar_ids": [
+        "chanukah-5673-12"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5673-09-s02-02",
+        "cit-chanukah-5673-09-s02-04"
+      ],
+      "sample_displays": [
+        "סידורים",
+        "סידור האר\"י"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Traditional Prayerbooks (Siddurim)",
+        "Siddur Ashkenaz",
+        "Siddur Sefard",
+        "Siddur",
+        "Hallel"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "ספורנו",
+      "bucket": "partial_work_missing_loci",
+      "citation_count": 4,
+      "oral_count": 0,
+      "non_oral_count": 4,
+      "maamar_ids": [
+        "miketz-5676-04",
+        "vayigash-5674-01",
+        "vayigash-5677-04",
+        "vayigash-5680-02"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5676-04-s01-170",
+        "cit-cue-vayigash-5674-01-s03-414",
+        "cit-cue-vayigash-5677-04-s02-482",
+        "cit-cue-vayigash-5680-02-s02-538"
+      ],
+      "sample_displays": [
+        "ספורנו על בראשית",
+        "ספורנו",
+        "ספורנו על התורה"
+      ],
+      "candidate_sefaria_refs": [
+        "Sforno",
+        "Sforno on Genesis",
+        "Sforno 716"
+      ],
+      "book_titles_en": [
+        "Sforno",
+        "sforno",
+        "Sforno on",
+        "Sforno on Genesis"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Sforno on Genesis",
+          "gcs_name": "json/Tanakh/Rishonim on Tanakh/Sforno/Torah/Sforno on Genesis/Hebrew/merged.json",
+          "prefix": "json/Tanakh/Rishonim on Tanakh/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "ספר האמונה והבטחון",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "miketz-5675-01"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5675-01-s04-140"
+      ],
+      "sample_displays": [
+        "ספר האמונה והבטחון"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "ספר הישר",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 3,
+      "oral_count": 0,
+      "non_oral_count": 3,
+      "maamar_ids": [
+        "miketz-5674-03",
+        "vayeshev-5673-01",
+        "vayigash-5673-04"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5674-03-s01-124",
+        "cit-cue-vayeshev-5673-01-s09-300",
+        "cit-cue-vayigash-5673-04-s01-400"
+      ],
+      "sample_displays": [
+        "ספר הישר לרבנו תם",
+        "ספר הישר לר״ת",
+        "ספר הישר"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Sefer HaYashar"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Sefer HaYashar",
+          "gcs_name": "json/Musar/Rishonim/Sefer HaYashar/Hebrew/merged.json",
+          "prefix": "json/Musar/"
+        }
+      ],
+      "otzaria_matches": [
+        {
+          "title": "ספר הישר",
+          "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/מוסר/ספר הישר.txt",
+          "owner": "Otzaria"
+        },
+        {
+          "title": "ספר הישר",
+          "path": "OraytaToOtzaria/ספרים/לא ממויין/מוסר/ספר הישר.txt",
+          "owner": "Otzaria"
+        }
+      ]
+    },
+    {
+      "work_title_he": "ספר הליקוטים",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 9,
+      "oral_count": 0,
+      "non_oral_count": 9,
+      "maamar_ids": [
+        "chanukah-5674-02",
+        "chanukah-5676-01",
+        "chanukah-5677-02",
+        "chanukah-5680-08",
+        "miketz-5681-01",
+        "vayeshev-5674-01",
+        "vayeshev-5678-03",
+        "vayigash-5675-01",
+        "vayigash-5680-01"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5681-01-s12-278",
+        "cit-cue-vayigash-5680-01-s03-534",
+        "cit-vag-chanukah-5674-02-02-020",
+        "cit-vag-chanukah-5676-01-02-025",
+        "cit-vag-chanukah-5677-02-02-030",
+        "cit-vag-chanukah-5680-06-03-040",
+        "cit-vag-vayeshev-5674-01-04-063",
+        "cit-vag-vayeshev-5678-01-27-079",
+        "cit-vag-vayigash-5675-01-07-013"
+      ],
+      "sample_displays": [
+        "ליקוטי תורה להאריז\"ל",
+        "ליקוטי תורה להאריז״ל",
+        "ספר הליקוטים"
+      ],
+      "candidate_sefaria_refs": [
+        "Sefer HaLikutim",
+        "Sha'ar HaPesukim",
+        "Sha'ar HaKavanot"
+      ],
+      "book_titles_en": [
+        "Sefer HaLikkutim",
+        "Sefer HaLikutim",
+        "Likkutei Torah (Arizal)",
+        "Sha'ar HaPesukim",
+        "Sha'ar HaKavanot"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [
+        {
+          "title": "Sha'ar HaPesukim",
+          "gcs_name": "json/Kabbalah/Arizal and Chaim Vital/Sha'ar HaPesukim/Hebrew/merged.json",
+          "prefix": "json/Kabbalah/"
+        },
+        {
+          "title": "Sha'ar HaKavanot",
+          "gcs_name": "json/Kabbalah/Arizal and Chaim Vital/Sha'ar HaKavanot/Hebrew/merged.json",
+          "prefix": "json/Kabbalah/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "ספר המדות לאריסטו",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "chanukah-5671-01"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5671-01-s02-05"
+      ],
+      "sample_displays": [
+        "ספר המדות לאריסטו"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Nicomachean Ethics (Aristotle)"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "ספר חקור דין",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "chanukah-5677-06"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5677-05-s02-09"
+      ],
+      "sample_displays": [
+        "מאמר חקור דין"
+      ],
+      "candidate_sefaria_refs": [
+        "Asarah Maamarot, Ma'amar Chikur Din"
+      ],
+      "book_titles_en": [
+        "Sefer Chikur Din (Rama MiPano)",
+        "chikur din",
+        "Ma'amar Chikur Din",
+        "Asarah Maamarot"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "ספר יוסיפון",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 4,
+      "oral_count": 0,
+      "non_oral_count": 4,
+      "maamar_ids": [
+        "chanukah-5679-06",
+        "chanukah-5680-10",
+        "chanukah-5681-02",
+        "chanukah-5681-04"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5679-06-s04-01",
+        "cit-chanukah-5680-07-s06-01",
+        "cit-chanukah-5681-02-s03-04",
+        "cit-chanukah-5681-04-s03-05"
+      ],
+      "sample_displays": [
+        "ספר יוסיפון"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Sefer Yosippon",
+        "yosippon",
+        "sefer yosippon",
+        "Yosippon"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "ספר מצוות גדול (סמ\"ג)",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 3,
+      "oral_count": 0,
+      "non_oral_count": 3,
+      "maamar_ids": [
+        "chanukah-5677-02",
+        "chanukah-5677-08",
+        "chanukah-5680-04"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5677-02-s02-02",
+        "cit-chanukah-5677-07-s02-03",
+        "cit-chanukah-5680-03-s08-02"
+      ],
+      "sample_displays": [
+        "ספר מצוות גדול (סמ\"ג), הלכות חנוכה",
+        "ספר מצוות גדול (סמ\"ג)"
+      ],
+      "candidate_sefaria_refs": [
+        "Sefer Mitzvot Gadol, Positive Commandments",
+        "Sefer Mitzvot Gadol, Positive Commandments Commandments",
+        "Sefer Mitzvot Gadol, Rabbinic Commandments, Chanukah"
+      ],
+      "book_titles_en": [
+        "Sefer Mitzvot Gadol (Semag)",
+        "sefer mitzvot gadol",
+        "semag",
+        "smag",
+        "Sefer Mitzvot Gadol"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "ספרי במדבר",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 10,
+      "oral_count": 0,
+      "non_oral_count": 10,
+      "maamar_ids": [
+        "chanukah-5674-02",
+        "chanukah-5680-08",
+        "miketz-5672-01",
+        "miketz-5675-01",
+        "miketz-5677-01",
+        "vayeshev-5673-01",
+        "vayeshev-5679-01",
+        "vayigash-5673-01",
+        "vayigash-5679-02"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5674-02-s03-07",
+        "cit-cue-chanukah-5680-08-s03-069",
+        "cit-cue-miketz-5672-01-s05-061",
+        "cit-cue-miketz-5675-01-s04-137",
+        "cit-cue-miketz-5677-01-s02-172",
+        "cit-cue-miketz-5677-01-s04-176",
+        "cit-cue-vayeshev-5673-01-s04-297",
+        "cit-cue-vayeshev-5679-01-s05-135",
+        "cit-cue-vayigash-5673-01-s04-381",
+        "cit-cue-vayigash-5679-02-s05-526"
+      ],
+      "sample_displays": [
+        "ספרי חסידות (דורשי רשומות)",
+        "ספרי מהר\"ל",
+        "ספרי",
+        "ספרי מהר״ל",
+        "ספרי חכמי האמת"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Sifrei Bamidbar",
+        "sifrei bamidbar"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "ספרי דברים",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "miketz-5674-01"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5674-01-s06-116"
+      ],
+      "sample_displays": [
+        "ספרי דברים"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Sifrei Devarim",
+        "sifrei devarim",
+        "Sifrei"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "ספרי קבלה",
+      "bucket": "checked_no_exact_match",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "chanukah-5673-12"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5673-09-s02-01"
+      ],
+      "sample_displays": [
+        "ספרי קבלה"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "ספרי קבלה וחסידות",
+      "bucket": "checked_no_exact_match",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "chanukah-5674-02"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5674-02-s02-03"
+      ],
+      "sample_displays": [
+        "ספרי קבלה וחסידות"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "עבודת ישראל",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 2,
+      "oral_count": 0,
+      "non_oral_count": 2,
+      "maamar_ids": [
+        "miketz-5677-06",
+        "vayeshev-5673-03"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5677-06-s01-203",
+        "cit-vayeshev-5673-01-s14-02"
+      ],
+      "sample_displays": [
+        "עבודת ישראל"
+      ],
+      "candidate_sefaria_refs": [
+        "Avodat Yisrael"
+      ],
+      "book_titles_en": [
+        "Avodat Yisrael",
+        "avodat yisrael"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [
+        {
+          "title": "Avodat Yisrael",
+          "gcs_name": "json/Chasidut/Other Chasidut Works/Avodat Yisrael/Hebrew/merged.json",
+          "prefix": "json/Chasidut/"
+        }
+      ],
+      "otzaria_matches": [
+        {
+          "title": "ספר עבודת ישראל - מסכת אבות - מהמגיד מקאזניץ",
+          "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/חסידות/ספר עבודת ישראל - מסכת אבות - מהמגיד מקאזניץ.txt",
+          "owner": "Otzaria"
+        },
+        {
+          "title": "ספר עבודת ישראל מהמגיד מקאזניץ",
+          "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/חסידות/ספר עבודת ישראל מהמגיד מקאזניץ.txt",
+          "owner": "Otzaria"
+        }
+      ]
+    },
+    {
+      "work_title_he": "פירוש",
+      "bucket": "print_only_gap",
+      "citation_count": 4,
+      "oral_count": 0,
+      "non_oral_count": 4,
+      "maamar_ids": [
+        "chanukah-5677-01",
+        "chanukah-5677-05",
+        "miketz-5673-03",
+        "vayigash-5674-02"
+      ],
+      "citation_ids": [
+        "cit-cue-chanukah-5677-01-s05-040",
+        "cit-cue-chanukah-5677-05-s01-042",
+        "cit-cue-miketz-5673-03-s04-095",
+        "cit-cue-vayigash-5674-02-s01-422"
+      ],
+      "sample_displays": [
+        "פירוש רש\"י",
+        "פירוש רש״י"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "פסיקתא דרב כהנא",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayigash-5681-01"
+      ],
+      "citation_ids": [
+        "cit-cue-vayigash-5681-01-s04-547"
+      ],
+      "sample_displays": [
+        "פסיקתא דרב כהנא"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Pesikta DeRav Kahana",
+        "pesikta derav kahana",
+        "Pesikta D'Rav Kahana",
+        "Pesikta d'Rav Kahana"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": [
+        {
+          "title": "פסיקתא דרב כהנא",
+          "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/מדרשים/פסיקתא דרב כהנא.txt",
+          "owner": "Otzaria"
+        }
+      ]
+    },
+    {
+      "work_title_he": "פסיקתא רבתי",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 6,
+      "oral_count": 0,
+      "non_oral_count": 6,
+      "maamar_ids": [
+        "chanukah-5677-03",
+        "chanukah-5681-11",
+        "miketz-5676-03",
+        "vayigash-5673-01",
+        "vayigash-5676-03"
+      ],
+      "citation_ids": [
+        "cit-cue-chanukah-5677-03-s02-025",
+        "cit-cue-chanukah-5681-11-s04-081",
+        "cit-cue-miketz-5676-03-s02-168",
+        "cit-cue-vayigash-5673-01-s05-385",
+        "cit-cue-vayigash-5673-01-s06-387",
+        "cit-cue-vayigash-5676-03-s01-463"
+      ],
+      "sample_displays": [
+        "פסיקתא רבתי",
+        "פסיקתא"
+      ],
+      "candidate_sefaria_refs": [
+        "Pesikta Rabbati"
+      ],
+      "book_titles_en": [
+        "Pesikta Rabbati",
+        "pesikta rabbati"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": [
+        {
+          "title": "פסיקתא רבתי",
+          "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/מדרשים/פסיקתא רבתי.txt",
+          "owner": "Otzaria"
+        }
+      ]
+    },
+    {
+      "work_title_he": "פרי עץ חיים",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 2,
+      "oral_count": 0,
+      "non_oral_count": 2,
+      "maamar_ids": [
+        "chanukah-5673-08",
+        "miketz-5678-01"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5673-06-s04-03",
+        "cit-vag-miketz-5678-01-19-030"
+      ],
+      "sample_displays": [
+        "פרי עץ חיים",
+        "פרי עץ חיים, שער חג המצות"
+      ],
+      "candidate_sefaria_refs": [
+        "Pri Etz Chaim"
+      ],
+      "book_titles_en": [
+        "Pri Etz Chaim",
+        "pri etz chaim",
+        "Peri Etz Chaim"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [
+        {
+          "title": "Pri Etz Chaim",
+          "gcs_name": "json/Kabbalah/Arizal and Chaim Vital/Pri Etz Chaim/Hebrew/merged.json",
+          "prefix": "json/Kabbalah/"
+        }
+      ],
+      "otzaria_matches": [
+        {
+          "title": "פרי עץ חיים",
+          "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/קבלה/רבי חיים ויטאל/פרי עץ חיים.txt",
+          "owner": "Otzaria"
+        }
+      ]
+    },
+    {
+      "work_title_he": "פרקי דרבי אליעזר",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 2,
+      "oral_count": 0,
+      "non_oral_count": 2,
+      "maamar_ids": [
+        "miketz-5679-01",
+        "vayigash-5672-01"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5679-01-s10-239",
+        "cit-cue-vayigash-5672-01-s03-363"
+      ],
+      "sample_displays": [
+        "פרקי דרבי אליעזר"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Pirkei DeRabbi Eliezer",
+        "pirkei derabbi eliezer"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": [
+        {
+          "title": "פרקי דרבי אליעזר",
+          "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/מדרשים/פרקי דרבי אליעזר.txt",
+          "owner": "Otzaria"
+        }
+      ]
+    },
+    {
+      "work_title_he": "צוואת הריב\"ש",
+      "bucket": "oral_or_family_tradition",
+      "citation_count": 1,
+      "oral_count": 1,
+      "non_oral_count": 0,
+      "maamar_ids": [
+        "vayeshev-5674-01"
+      ],
+      "citation_ids": [
+        "cit-vayeshev-5674-01-s10-06"
+      ],
+      "sample_displays": [
+        "בעל שם טוב"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Tzava'at HaRivash",
+        "Ba'al Shem Tov",
+        "Keter Shem Tov"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Tzava'at HaRivash",
+          "gcs_name": "json/Chasidut/Early Works/Tzava'at HaRivash/Hebrew/merged.json",
+          "prefix": "json/Chasidut/"
+        },
+        {
+          "title": "Ba'al Shem Tov",
+          "gcs_name": "json/Chasidut/Other Chasidut Works/Ba'al Shem Tov/Hebrew/merged.json",
+          "prefix": "json/Chasidut/"
+        },
+        {
+          "title": "Keter Shem Tov",
+          "gcs_name": "json/Chasidut/Other Chasidut Works/Keter Shem Tov/Hebrew/merged.json",
+          "prefix": "json/Chasidut/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "קול שמחה",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "chanukah-5674-01"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5674-01-s04-01"
+      ],
+      "sample_displays": [
+        "קול שמחה"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Kol Simchah"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "רבנו בחיי",
+      "bucket": "partial_work_missing_loci",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayigash-5675-01"
+      ],
+      "citation_ids": [
+        "cit-mem-vayigash-5675-01-s10-03"
+      ],
+      "sample_displays": [
+        "רבנו בחיי, במדבר ל׳:ג׳:ג׳"
+      ],
+      "candidate_sefaria_refs": [
+        "Rabbeinu Bahya, Numbers 30:3:3"
+      ],
+      "book_titles_en": [
+        "Rabbeinu Bahya",
+        "Rabeinu Bahya"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Rabbeinu Bahya",
+          "gcs_name": "json/Tanakh/Rishonim on Tanakh/Rabbeinu Bahya/Rabbeinu Bahya/Hebrew/merged.json",
+          "prefix": "json/Tanakh/Rishonim on Tanakh/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "ריטב\"א",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "chanukah-5679-04"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5679-04-s02-04"
+      ],
+      "sample_displays": [
+        "ריטב\"א על שבת כ״א ע״ב"
+      ],
+      "candidate_sefaria_refs": [
+        "Ritva on Shabbat 21b"
+      ],
+      "book_titles_en": [
+        "Ritva",
+        "ritva",
+        "Ritva on",
+        "Chiddushei HaRitva",
+        "Chidushei HaRitva",
+        "Commentary of Ritva on"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "רמב\"ם משנה תורה",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 3,
+      "oral_count": 0,
+      "non_oral_count": 3,
+      "maamar_ids": [
+        "chanukah-5672-05",
+        "vayeshev-5680-01",
+        "vayigash-5673-01"
+      ],
+      "citation_ids": [
+        "cit-cue-chanukah-5672-05-s02-009",
+        "cit-cue-vayigash-5673-01-s06-386",
+        "cit-vayeshev-5680-01-s05-13"
+      ],
+      "sample_displays": [
+        "אגרות הרמב\"ם",
+        "רמב\"ם, הלכות חובל ומזיק ז׳:ז׳",
+        "משנה תורה"
+      ],
+      "candidate_sefaria_refs": [
+        "Iggerot HaRambam",
+        "Teshuvot HaRambam",
+        "Mishneh Torah, Wounding and Damaging 7:7",
+        "Mishneh Torah, One Who Injures a Person or Property 7:7",
+        "Mishneh Torah, Wounding and Damaging"
+      ],
+      "book_titles_en": [
+        "Rambam, Mishneh Torah",
+        "mishneh torah",
+        "rambam",
+        "maimonides",
+        "Mishneh Torah",
+        "Rambam on Mishnah"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "רמב\"ן",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 13,
+      "oral_count": 0,
+      "non_oral_count": 13,
+      "maamar_ids": [
+        "chanukah-5674-01",
+        "chanukah-5674-04",
+        "chanukah-5677-01",
+        "chanukah-5683-06",
+        "miketz-5672-04",
+        "miketz-5674-03",
+        "miketz-5676-01",
+        "miketz-5679-01",
+        "vayeshev-5672-01",
+        "vayeshev-5675-09",
+        "vayigash-5676-02",
+        "vayigash-5678-01"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5674-01-s04-04",
+        "cit-chanukah-5674-04-s07-04",
+        "cit-chanukah-5677-01-s02-04",
+        "cit-cue-chanukah-5683-06-s06-091",
+        "cit-cue-miketz-5672-04-s02-071",
+        "cit-cue-miketz-5674-03-s01-121",
+        "cit-cue-miketz-5676-01-s03-149",
+        "cit-cue-miketz-5679-01-s04-231",
+        "cit-cue-miketz-5679-01-s05-234",
+        "cit-cue-vayeshev-5672-01-s05-097",
+        "cit-cue-vayeshev-5675-09-s01-122",
+        "cit-cue-vayigash-5676-02-s02-462",
+        "cit-cue-vayigash-5678-01-s04-484"
+      ],
+      "sample_displays": [
+        "פירוש הרמב\"ן על שיר השירים",
+        "רמב\"ן על בראשית א׳:ב׳",
+        "רמב\"ן על התורה, פרשת אמור",
+        "פירוש הרמב״ן",
+        "רמב\"ן"
+      ],
+      "candidate_sefaria_refs": [
+        "Ezra ben Solomon on Song of Songs",
+        "Ramban on Genesis 1:2",
+        "Ramban onLeviticus",
+        "Ramban on Genesis"
+      ],
+      "book_titles_en": [
+        "Ramban",
+        "ramban",
+        "nachmanides",
+        "Ramban on",
+        "Chiddushei HaRamban",
+        "Chidushei HaRamban"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [
+        {
+          "title": "Ezra ben Solomon on Song of Songs",
+          "gcs_name": "json/Tanakh/Rishonim on Tanakh/Ezra ben Solomon on Song of Songs/Hebrew/merged.json",
+          "prefix": "json/Tanakh/Rishonim on Tanakh/"
+        },
+        {
+          "title": "Ramban on Genesis",
+          "gcs_name": "json/Tanakh/Rishonim on Tanakh/Ramban/Torah/Ramban on Genesis/Hebrew/merged.json",
+          "prefix": "json/Tanakh/Rishonim on Tanakh/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "רש\"י",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 12,
+      "oral_count": 0,
+      "non_oral_count": 12,
+      "maamar_ids": [
+        "chanukah-5679-06",
+        "miketz-5677-01",
+        "miketz-5677-03",
+        "vayeshev-5677-03",
+        "vayeshev-5680-01",
+        "vayigash-5671-04",
+        "vayigash-5672-01",
+        "vayigash-5676-02",
+        "vayigash-5678-01",
+        "vayigash-5680-01"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5679-06-s03-09",
+        "cit-cue-miketz-5677-01-s06-179",
+        "cit-cue-miketz-5677-03-s01-194",
+        "cit-cue-vayeshev-5677-03-s01-304",
+        "cit-cue-vayeshev-5680-01-s04-321",
+        "cit-cue-vayeshev-5680-01-s05-322",
+        "cit-cue-vayigash-5671-04-s01-352",
+        "cit-cue-vayigash-5672-01-s02-360",
+        "cit-cue-vayigash-5676-02-s02-461",
+        "cit-cue-vayigash-5678-01-s05-488",
+        "cit-cue-vayigash-5678-01-s13-501",
+        "cit-cue-vayigash-5680-01-s04-536"
+      ],
+      "sample_displays": [
+        "פירוש רש\"י על בראשית רבה",
+        "פירוש רש״י על התורה",
+        "רש\"י על שמות",
+        "רש״י",
+        "רש״י על התורה"
+      ],
+      "candidate_sefaria_refs": [
+        "Rashi on Genesis 207",
+        "Rashi on Genesis",
+        "Rashi on Exodus"
+      ],
+      "book_titles_en": [
+        "Rashi",
+        "rashi",
+        "Rashi on",
+        "Rashi on Genesis",
+        "Rashi on Exodus"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Rashi on Genesis",
+          "gcs_name": "json/Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Genesis/Hebrew/merged.json",
+          "prefix": "json/Tanakh/Rishonim on Tanakh/"
+        },
+        {
+          "title": "Rashi on Exodus",
+          "gcs_name": "json/Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Exodus/Hebrew/merged.json",
+          "prefix": "json/Tanakh/Rishonim on Tanakh/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "שולחן ערוך",
+      "bucket": "checked_no_exact_match",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayeshev-5681-01"
+      ],
+      "citation_ids": [
+        "cit-vag-vayeshev-5681-01-08-086"
+      ],
+      "sample_displays": [
+        "שלחן ערוך האר\"י (הלכות תפילין)"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Shulchan Arukh",
+        "shulchan arukh",
+        "shulchan aruch",
+        "Shulchan Aruch"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "שמות רבה",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "miketz-5673-03"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5673-03-s04-093"
+      ],
+      "sample_displays": [
+        "שמות רבה"
+      ],
+      "candidate_sefaria_refs": [
+        "Shemot Rabbah",
+        "Exodus 207"
+      ],
+      "book_titles_en": [
+        "Shemot Rabbah",
+        "shemot rabbah",
+        "Exodus"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "שער הכוונות",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 5,
+      "oral_count": 0,
+      "non_oral_count": 5,
+      "maamar_ids": [
+        "chanukah-5672-07",
+        "chanukah-5674-02",
+        "chanukah-5685-01",
+        "miketz-5676-01"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5672-06-s04-02",
+        "cit-chanukah-5672-06-s08-07",
+        "cit-chanukah-5674-02-s04-04",
+        "cit-chanukah-5685-01-s02-06",
+        "cit-cue-miketz-5676-01-s03-150"
+      ],
+      "sample_displays": [
+        "שער הכוונות, דרושי ראש חודש",
+        "כתבי האריז\"ל",
+        "שער הכוונות, דרושי חנוכה",
+        "כתבי האריז״ל"
+      ],
+      "candidate_sefaria_refs": [
+        "Sha'ar HaKavanot",
+        "Sha'ar HaKavanot Inyan Rosh Chodesh",
+        "Sha'ar HaKavanot, Sermons on Rosh Chodesh",
+        "Sha'ar HaKavanot, Inyan Rosh Chodesh",
+        "Sha'ar HaKavanot Sermons on the Festival of Hanukkah",
+        "Sha'ar HaKavanot, Sermons on Hanukkah"
+      ],
+      "book_titles_en": [
+        "Sha'ar HaKavanot",
+        "shaar hakavanot",
+        "sha'ar hakavanot",
+        "Shaar HaKavanot",
+        "Sha'ar",
+        "Shaar"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [
+        {
+          "title": "Sha'ar HaKavanot",
+          "gcs_name": "json/Kabbalah/Arizal and Chaim Vital/Sha'ar HaKavanot/Hebrew/merged.json",
+          "prefix": "json/Kabbalah/"
+        }
+      ],
+      "otzaria_matches": [
+        {
+          "title": "שער הכוונות",
+          "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/קבלה/רבי חיים ויטאל/שער הכוונות.txt",
+          "owner": "Otzaria"
+        },
+        {
+          "title": "שער הכוונות",
+          "path": "OraytaToOtzaria/ספרים/לא ממויין/קבלה/כתבי ר חיים ויטל/שער הכוונות.txt",
+          "owner": "Otzaria"
+        }
+      ]
+    },
+    {
+      "work_title_he": "שער הפסוקים",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 2,
+      "oral_count": 0,
+      "non_oral_count": 2,
+      "maamar_ids": [
+        "chanukah-5672-08",
+        "chanukah-5680-04"
+      ],
+      "citation_ids": [
+        "cit-chanukah-5672-07-s03-07",
+        "cit-chanukah-5680-03-s04-14"
+      ],
+      "sample_displays": [
+        "שער הפסוקים, פרשת שמיני",
+        "שער הפסוקים, שמות"
+      ],
+      "candidate_sefaria_refs": [
+        "Sha'ar HaPesukim",
+        "Sha'ar HaPesukim Shmini",
+        "Sha'ar HaPesukim, Parashat Shmini",
+        "Sha'ar HaPesukim, Parashat Shemini",
+        "Sha'ar HaPesukim 746",
+        "Sha'ar HaPesukim, Parashat 746"
+      ],
+      "book_titles_en": [
+        "Sha'ar HaPesukim",
+        "shaar hapesukim",
+        "sha'ar hapesukim",
+        "Shaar HaPesukim",
+        "Sha'ar HaPesukim Shmini"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [
+        {
+          "title": "Sha'ar HaPesukim",
+          "gcs_name": "json/Kabbalah/Arizal and Chaim Vital/Sha'ar HaPesukim/Hebrew/merged.json",
+          "prefix": "json/Kabbalah/"
+        }
+      ],
+      "otzaria_matches": [
+        {
+          "title": "שער הפסוקים",
+          "path": "OnYourWayToOtzaria/ספרים/לא רלוונטי/קבלה/רבי חיים ויטאל/שער הפסוקים.txt",
+          "owner": "Otzaria"
+        }
+      ]
+    },
+    {
+      "work_title_he": "תוספות",
+      "bucket": "partial_work_missing_loci",
+      "citation_count": 2,
+      "oral_count": 0,
+      "non_oral_count": 2,
+      "maamar_ids": [
+        "chanukah-5680-05",
+        "miketz-5673-02"
+      ],
+      "citation_ids": [
+        "cit-cue-chanukah-5680-05-s01-036",
+        "cit-cue-miketz-5673-02-s01-087"
+      ],
+      "sample_displays": [
+        "תוספות על מגילה",
+        "תוספות"
+      ],
+      "candidate_sefaria_refs": [
+        "Tosafot on Megillah"
+      ],
+      "book_titles_en": [
+        "Tosafot",
+        "tosafot",
+        "tosfos",
+        "Tosafot on",
+        "Piskei Tosafot",
+        "Tosafot on Megillah"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "תיקוני זהר",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "miketz-5674-01"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5674-01-s08-117"
+      ],
+      "sample_displays": [
+        "תיקוני זהר"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "תלמוד בבלי",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 13,
+      "oral_count": 0,
+      "non_oral_count": 13,
+      "maamar_ids": [
+        "chanukah-5672-04",
+        "chanukah-5681-07",
+        "chanukah-5681-09",
+        "miketz-5673-02",
+        "miketz-5674-01",
+        "miketz-5674-07",
+        "miketz-5677-01",
+        "miketz-5677-03",
+        "miketz-5681-02",
+        "vayigash-5674-02",
+        "vayigash-5678-01"
+      ],
+      "citation_ids": [
+        "cit-cue-chanukah-5672-04-s02-005",
+        "cit-cue-chanukah-5681-07-s02-078",
+        "cit-cue-chanukah-5681-09-s03-044",
+        "cit-cue-miketz-5673-02-s01-086",
+        "cit-cue-miketz-5674-01-s09-118",
+        "cit-cue-miketz-5674-07-s02-132",
+        "cit-cue-miketz-5677-01-s07-182",
+        "cit-cue-miketz-5677-03-s01-196",
+        "cit-cue-miketz-5681-02-s03-287",
+        "cit-cue-vayigash-5674-02-s01-421",
+        "cit-cue-vayigash-5678-01-s04-485",
+        "cit-cue-vayigash-5678-01-s05-487",
+        "cit-cue-vayigash-5678-01-s07-491"
+      ],
+      "sample_displays": [
+        "תלמוד בבלי, מגילה ז׳ ע״א",
+        "תלמוד בבלי, מסכת בבא קמא",
+        "תלמוד בבלי פסחים",
+        "תלמוד בבלי בבא מציעא",
+        "תלמוד בבלי מסכת מגילה"
+      ],
+      "candidate_sefaria_refs": [
+        "Megillah 7a",
+        "Bava Kamma"
+      ],
+      "book_titles_en": [
+        "Babylonian Talmud",
+        "Berakhot",
+        "Shabbat",
+        "Eruvin",
+        "Pesachim",
+        "Shekalim"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "תלמוד בבלי יבמות",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "miketz-5680-01"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5680-01-s07-256"
+      ],
+      "sample_displays": [
+        "תלמוד בבלי יבמות ס״א ע״א"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "תלמוד ירושלמי",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 2,
+      "oral_count": 0,
+      "non_oral_count": 2,
+      "maamar_ids": [
+        "miketz-5680-02",
+        "miketz-5680-03"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5680-02-s01-265",
+        "cit-cue-miketz-5680-03-s01-267"
+      ],
+      "sample_displays": [
+        "תלמוד ירושלמי"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Jerusalem Talmud"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": true,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "תניא",
+      "bucket": "checked_no_exact_match",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "miketz-5680-01"
+      ],
+      "citation_ids": [
+        "cit-vag-miketz-5680-01-05-034"
+      ],
+      "sample_displays": [
+        "תניא, ליקוטי אמרים פרק ג"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Tanya",
+        "tanya"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": true,
+      "gcs_matches": [
+        {
+          "title": "Tanya",
+          "gcs_name": "json/Chasidut/Chabad/Tanya/Hebrew/merged.json",
+          "prefix": "json/Chasidut/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "תפארת שלמה",
+      "bucket": "already_in_sqlite_needs_recheck",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "vayeshev-5671-06"
+      ],
+      "citation_ids": [
+        "cit-cue-vayeshev-5671-06-s01-096"
+      ],
+      "sample_displays": [
+        "תפארת שלמה"
+      ],
+      "candidate_sefaria_refs": [
+        "Tiferet Shlomo"
+      ],
+      "book_titles_en": [
+        "Tiferet Shlomo",
+        "tiferet shlomo"
+      ],
+      "in_sqlite_segments": true,
+      "exact_locus_in_sqlite": true,
+      "in_external_segments": false,
+      "gcs_matches": [
+        {
+          "title": "Tiferet Shlomo",
+          "gcs_name": "json/Chasidut/Other Chasidut Works/Tiferet Shlomo/Hebrew/merged.json",
+          "prefix": "json/Chasidut/"
+        }
+      ],
+      "otzaria_matches": []
+    },
+    {
+      "work_title_he": "תרגום אונקלוס",
+      "bucket": "print_only_gap",
+      "citation_count": 1,
+      "oral_count": 0,
+      "non_oral_count": 1,
+      "maamar_ids": [
+        "miketz-5677-01"
+      ],
+      "citation_ids": [
+        "cit-cue-miketz-5677-01-s03-175"
+      ],
+      "sample_displays": [
+        "תרגום אונקלוס"
+      ],
+      "candidate_sefaria_refs": [],
+      "book_titles_en": [
+        "Onkelos"
+      ],
+      "in_sqlite_segments": false,
+      "exact_locus_in_sqlite": false,
+      "in_external_segments": false,
+      "gcs_matches": [],
+      "otzaria_matches": []
+    }
+  ]
+}

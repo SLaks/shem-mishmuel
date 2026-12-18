@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "audits": [
+    {
+      "audit_id": "aud-cit-sham-vayeshev-5680-01-s12-400",
+      "connection_class": "citation",
+      "target_object_id": "cit-sham-vayeshev-5680-01-s12-400",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 12:12",
+        "candidate_sefaria_ref": "Otzar Midrashim, The Book of Zerubavel 1:4",
+        "input_payload_sha256": "7670fcfd0ee89d73056d08aae7c6321b22828f4ed0ab0f97ed64a791333c383d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.538
+      },
+      "verdict": "accepted"
+    }
+  ]
+}

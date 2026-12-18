@@ -10066,6 +10066,1153 @@
       "verdict": "rejected"
     },
     {
+      "audit_id": "aud-vayigash-2026-12-canary-01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:14-15:1",
+        "candidate_sefaria_ref": "Zohar, Idra Rabba 23:1",
+        "input_payload_sha256": "5932727a7de316b22f9a254c86b40c4cf16279a83fc41d4bc4eda2a55e0f53ad"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "שמירת הברית מכשירה את האדם לקבל שפע וכך ראיית יעקב את יוסף הוסיפה בו ברכה והשפעה.",
+        "independent_target_claim_he": "רבי שמעון מתאר באדרא רבא פרוכת עליונה הנפרסת בארבעה עמודים ומאירה בתיקונים היורדים בתוכה.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-02",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 3:17-20:1",
+        "candidate_sefaria_ref": "Ohel Ya'akov on Torah, Ki Teitzei 13:2",
+        "input_payload_sha256": "b5173f85241b36d533bdde5022d3c6d2086348dce96b8dfcb7df7b5e6f5b4d6e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המעבר ממוצאי שבת לימי החול הוא כעין גלות ולכן שרים זמירות בשמחה להחליש את כוח הגלות.",
+        "independent_target_claim_he": "הפרשן מבאר את האזהרה הכפולה באיסור ריבית בין הלווה למלווה על פי פסוקי התורה ודברי חזל.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-03",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-03",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:23-24:1",
+        "candidate_sefaria_ref": "Tikkunei Zohar 144:1",
+        "input_payload_sha256": "f55ec6fa591e968835453e85d6d751d5c067ed4e802b0413c984aec257e3f10a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "הזוהר מקשה מדוע ביקש יעקב להיקבר בכנען ולא במצרים להגן על בניו מהשעבוד ומיישב במינוי יוסף.",
+        "independent_target_claim_he": "תיקוני זוהר מבאר את מקום נפש רוח ונשמה באברי האדם וכיצד חליצה מצילה אותם מקשרי הנחש.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-04",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-04",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 3:13-16:1",
+        "candidate_sefaria_ref": "Rabbeinu Bahya, Vayikra 8:33:1",
+        "input_payload_sha256": "241eb8e17e7136476c9f7c59a28c483ea0be245278559a0322712f293a2e9778"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השבת היא אמצעית בזמן כמקדש בעולם וכנגדה שבע ברכות בתפילות ושלוש סעודות כחלקי הצוואר.",
+        "independent_target_claim_he": "המפרש מסביר ששבעת ימי המילואים של אהרן הכהן מכוונים כנגד השבעה הידועים ולשלמות.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-05",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-05",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:1-12:1",
+        "candidate_sefaria_ref": "Shabbat HaAretz, Introduction 9",
+        "input_payload_sha256": "d7bd65bd86df63f013aab71670a2b7d02b2dfd7a293250ad25bb13679c121670"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "בשבת מאירים באדם שני מלאכי השרת המאחדים את מדות יהודה ויוסף זכור ושמור.",
+        "independent_target_claim_he": "הקטע מתאר כיצד השבת משחררת את נפש היחיד ומגלה את טבעה האלוהי.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-06",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-06",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:1-17:1",
+        "candidate_sefaria_ref": "Maskil LeDavid, Genesis 17:5:1",
+        "input_payload_sha256": "e8917c387cb5ca49e57565e8af436b406ff48689c1d436b8bd6f62cac3d77ea2"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "בשבת מתאחדות מדות יהודה ויוסף בלא חשש כוחות הרע ואין צריך הסתרה.",
+        "independent_target_claim_he": "הפירוש מבאר מדוע העביר הקדוש ברוך הוא אות משרי לאברהם ולא מאברהם.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-07",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-07",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:1-4:1",
+        "candidate_sefaria_ref": "Recanati on the Torah, Bereshit 120",
+        "input_payload_sha256": "211f2f73b259967791761c601fca56a0414ce8b09087077296ca85829136440a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "מכירת יוסף נחשבה כפגם בשכל ובמוח ועל כן נדרשה הזכרת כיבוד אב לתיקון החטא.",
+        "independent_target_claim_he": "המפרש מבאר שהשכינה מקבלת תחילה מן הקרבנות שנרמזו בציווי לעבדה ולשמרה בגן עדן.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-08",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-08",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 11:11-13:1",
+        "candidate_sefaria_ref": "Ralbag on Torah, Introduction 305",
+        "input_payload_sha256": "6056626018135739b95770f4ca37d33eb97e7911fa716eabaeed441698cc26f4"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "יוסף תיקן את הגלות והסתיר קדושתו תחת לבוש חיצוני כדי לשומרה מכוחות החיצונים.",
+        "independent_target_claim_he": "המאמר מונה את שמות פרקי המסכתות בסדר טהרות לפי סדרם במשנה.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-09",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-09",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 6:1-12:1",
+        "candidate_sefaria_ref": "Radak on II Samuel 1:19:1",
+        "input_payload_sha256": "dc81d2523da9e89197b482ea704c4085acfcd2e53e8d09341ce312f3b2c26498"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "כיבוד אב של יהודה ושמירת שבת מתקנים את חטא המכירה ומזככים את הכוונה.",
+        "independent_target_claim_he": "המפרש דן בדקדוק המילה הצבי בקינת דוד ובמשמעותה כלשון חפץ ורצון.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-10",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-10",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 3:1-11:1",
+        "candidate_sefaria_ref": "Zohar Chadash, Midrash Rut 511",
+        "input_payload_sha256": "e84ca2c2d550d882d05e3af4efa53109c9295bf6d8623bc52e786f178e50b9a4"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "בכל שבת מתאחדים בחינות המוח והלב בזכור ושמור כרמוז בזמירות ובחרוזי לכה דודי.",
+        "independent_target_claim_he": "המאמר מבאר את סוד השם כה המתקשר בשני הכרובים ובכוח עשרים וחמש אותיות שמע ישראל.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-11",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-11",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:20-22:1",
+        "candidate_sefaria_ref": "Kalach Pitchei Chokhmah 55:15",
+        "input_payload_sha256": "a82afbb7bc898975e290b82e6e97fb9821e2c3b12cf38bd6fdd1fcfab93231ab"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "יעקב שמח בעיקר על מדרגתו הרוחנית של יוסף כחי ולא על מלכותו החיצונית במצרים.",
+        "independent_target_claim_he": "כל אחד מארבעת הלבושים של אריך אנפין פועל בפרטיות אך צריך להגיע לשורשו השווה.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-12",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-12",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:23-24:1",
+        "candidate_sefaria_ref": "Ezra ben Solomon on Song of Songs 6:5:38",
+        "input_payload_sha256": "04d0b57eee13c06237e207948fe5fd2998a3a8c81ca3d92779cd0ec677529928"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "הזוהר מקשה מדוע ביקש יעקב להיקבר בכנען ולא במצרים להגן על בניו מהשעבוד ומיישב במינוי יוסף.",
+        "independent_target_claim_he": "הפירוש לשיר השירים דן בבריאת אדם הראשון ביום השישי כהשלמת הבניין ועשר הספירות וחותם התבנית.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-13",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-13",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:23:1",
+        "candidate_sefaria_ref": "Shadal on Isaiah 28:8:3",
+        "input_payload_sha256": "1ff45e6825d41c7f1e356231c78d98459b6f4f461cf25c508ab4673d0d94a03b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המחבר דוחה את הכלי יקר שהאשים את ישראל בבקשת אחוזה במצרים ומסביר שנהגו בצדקות.",
+        "independent_target_claim_he": "שדל מפרש את המילה צואה בישעיהו במשמעות של זוהמה היוצאת מן הגוף ולא כדעת קודמיו.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-14",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-14",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 2:13-14:1",
+        "candidate_sefaria_ref": "Etz Yosef on Bereishit Rabbah 98:18:3",
+        "input_payload_sha256": "2a843954b53367de3ad1cfe546ae75c64f4cb1b7585c688295089cea7bf63b83"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "האומר אין אלוקי בקרבי גורם להסתרת פנים מעלה כי במחשבתו שאין השגחה הוא מסתיר פניו מטה.",
+        "independent_target_claim_he": "המדרש מפרש את הביטוי בן פורת יוסף מלשון רביה וגדולה שזכה לה בזכות אמו.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-15",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-15",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 2:10-12:1",
+        "candidate_sefaria_ref": "Romemot El on Psalms 72:4:1",
+        "input_payload_sha256": "97dbd85e6a9476b99665b379645b36417fd188696d4fafd82048695c2fccd930"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השפעת השבת אינה עוברת דרך השר ולכן אינה מגשימה אך לקבלתה צריך האדם להידמות לשבת.",
+        "independent_target_claim_he": "הפרשן מבאר את הפסוק בתהלים על מלך עשיר השופט את עניי העם ומושיע אביונים מיד עושקיהם.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-16",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-16",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:13:1",
+        "candidate_sefaria_ref": "Siftei Kohen on Torah, Numbers 4:20:15",
+        "input_payload_sha256": "71ac469dbc8b08f352deea1c600b55299908a559490ca660c66bcf349a426f41"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "מדוע לא עשה יוסף סעודה בהתוודעו לאחיו ובשבת מקבלים שפע חיות גם באכילה גשמית.",
+        "independent_target_claim_he": "המפרש דן בסדר הדגלים במדבר ובכבוד שעשה שבט אפרים למנשה אחיו הגדול.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-17",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-17",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 3:1-11:1",
+        "candidate_sefaria_ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayetzei, Torah Ohr 60",
+        "input_payload_sha256": "ebb2389de65a65d343da1bd99ff65588cc1e046f306f06f385d5bc600a2a9f80"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "בכל שבת מתאחדים בחינות המוח והלב בזכור ושמור כרמוז בזמירות ובחרוזי לכה דודי.",
+        "independent_target_claim_he": "החושך והצרות בגלויות יגרמו ליתרון האור לעתיד לבוא ותשעה באב ייהפך למועד גדול.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-18",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-18",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 11:16-21:1",
+        "candidate_sefaria_ref": "Chomat Anakh on Ezekiel 26:1:1",
+        "input_payload_sha256": "88a00e31f5a29791233cae4b0068fb94becffc4d3e9a60d4d87a12dd48b74dc0"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "שבת נחלת יעקב ומוסף יוסף כי שמירת הברית בערב שבת מביאה להארת השבת.",
+        "independent_target_claim_he": "הנבואה נאמרה באחד לחודש הראשון של השנה האחת עשרה בלי שפירש הכתוב.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-19",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-19",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:16-19:1",
+        "candidate_sefaria_ref": "Tzava'at HaRivash 116:2",
+        "input_payload_sha256": "85140d09857f63e0edc372e80acc59cbf5d282f522ba493d2d360316bfb720c4"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "אף שישראל מפוזרים בגלות שבת היא סוד האחדות ולכן אכילת סעודותיה אינה מגשמת כקדשים.",
+        "independent_target_claim_he": "המאמר מפרש שהאדם צריך ללכת בזריזות לדבר מצווה כדי שלא יעכבוהו לאחר פטירתו.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-20",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-20",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 11:11-13:1",
+        "candidate_sefaria_ref": "Mechokekei Yehudah; Yahel Ohr, Exodus 19:96:1",
+        "input_payload_sha256": "1367fbb1365f48cdaa2c045001e69c51fd9b5c4c7a69fb35b07241e9fdb432b8"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "יוסף תיקן את הגלות והסתיר קדושתו תחת לבוש חיצוני כדי לשומרה מכוחות החיצונים.",
+        "independent_target_claim_he": "הפירוש מבאר את משמעות הביטוי בעב הענן ואת השימוש בהא הידיעה בסמיכות.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-21",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-21",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 1:5:1",
+        "candidate_sefaria_ref": "Chayyim VaChesed 224:1",
+        "input_payload_sha256": "1e40db2b9c2a64045c8c58ef991c852f5b372c45600a83df85461be589522920"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "האחים התביישו ממאור פני יוסף בראותם העיוות שעשו וכן לעתיד יראו לאדם גדולת נשמתו.",
+        "independent_target_claim_he": "המאמר מבאר שהלומד תורה לשמה יכול לזכך דברים הרבה ולהתחבר לקדושה.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-22",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-22",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:10-12:1",
+        "candidate_sefaria_ref": "Tur HaArokh, Genesis 38:2:2",
+        "input_payload_sha256": "2d163aa6f2025157153c8233c93f2f2fc46cb3ae23b5400b78f2e37e99505949"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "יוסף ביקש לתקן את אחיו מעונש עשרה הרוגי מלכות על ידי שמחה ועונג שבת.",
+        "independent_target_claim_he": "המפרש מביא דעות שונות בפירוש שמות בני יהודה ער ואונן ושהשמות מורים לעתיד.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-23",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-23",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 6:15:1",
+        "candidate_sefaria_ref": "Sichot HaRan 308:2",
+        "input_payload_sha256": "d2231e6ccb0ffd699866c5a007c29e5d0a92049243cf910da4af60cdf14354d6"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "הימנעות יוסף מהתייחדות עם אביו ושתיקתו היתה תיקון במשקל על פגם הוצאת דיבה בברית הלשון.",
+        "independent_target_claim_he": "המחבר מוכיח שבכל דור מתעשרים אנשים והתלונה על ירידת השנים נובעת מרדיפת העם אחר מותרות.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-24",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-24",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 1:5:1",
+        "candidate_sefaria_ref": "Malbim on I Kings 6:11:1",
+        "input_payload_sha256": "522e00a2adcb3f2b3e1d5d1cf74126ba03f22738101a323f80a748091765aa7a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "האחים התביישו ממאור פני יוסף בראותם העיוות שעשו וכן לעתיד יראו לאדם גדולת נשמתו.",
+        "independent_target_claim_he": "המפרש מסביר מדוע בא דבר השם אל שלמה בעת גמר הבניין החיצוני.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-25",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-25",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:19:1",
+        "candidate_sefaria_ref": "Sha'ar Ma'amarei Rashbi, Parashat Pinchas 3",
+        "input_payload_sha256": "b1c88f4ffc84123420eed03033961c94976e4a6356474394337b9f073860c7f2"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "הקטע תמה מדוע רצה יוסף להמשיך ולהתאפק מהתוודעות למרות צער אביו ומתחיל לבאר ממלחמת משיח.",
+        "independent_target_claim_he": "ציטוט קצר מהזוהר העוסק בשיעור אורך רצועות התפילין של יד ושל ראש עד הלב והטבור.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-26",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-26",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:20-22:1",
+        "candidate_sefaria_ref": "Tanya, Part IV; Iggeret HaKodesh 15:7",
+        "input_payload_sha256": "fc0a375327993e4cf48bdd7e91c175de6ab15226f737524678eb344c20566e90"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "קריאת שמע של יעקב פתחה כוח לכל ישראל לצמצם מחשבתם בקריאת שמע אף בחשכת הגלות.",
+        "independent_target_claim_he": "עיקר גופו החומרי של העץ וצורתו באים מיסוד העפר הנשאר כאפר לאחר שריפתו.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-27",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-27",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:1-17:1",
+        "candidate_sefaria_ref": "Zohar, Bereshit 95:6",
+        "input_payload_sha256": "7b0482b0e8a120ed696cd587abb54077a1678542a2537029f9109c1f031c9ca0"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "בשבת מתאחדות מדות יהודה ויוסף בלא חשש כוחות הרע ואין צריך הסתרה.",
+        "independent_target_claim_he": "הזוהר מבאר את סוד האותיות שין ותיו בשמו של שת בן אדם.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-28",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-28",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:5-6:1",
+        "candidate_sefaria_ref": "Sefat Emet, Leviticus, Passover 27:7",
+        "input_payload_sha256": "9e7d7112e230bfdfe251c080ae6f05fd4c9e35116e2ddf1299714d784362b39f"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "יעקב מבקש לראות את יוסף במעלת צדיק חי עולמים כדי להמשיך בראייתו ברכות שמיים לפני מותו.",
+        "independent_target_claim_he": "יציאת מצרים וקריעת ים סוף נועדו להוציא אל הפועל את כוח הדיבור והקול של ישראל לתפילה.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-29",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-29",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:7-8:1",
+        "candidate_sefaria_ref": "Ma'arekhet HaElokut 15:44",
+        "input_payload_sha256": "fcd8eb7146e9cbe3cc875ec9928ce3bf326912ec2b06fc09f7a0f33d0b5a8916"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "כוח המלכות של יהודה ויוסף מגלה את הנקודה הפנימית הנעלמת ומאחד את השבטים לגאולה.",
+        "independent_target_claim_he": "מערכת האלוקות מבאר את הכוונות הקבליות והתנועות בעת אמירת ברכו בתפילה.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-30",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-30",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:1-4:1",
+        "candidate_sefaria_ref": "Turei Zahav on Shulchan Arukh, Orach Chayim 539:3",
+        "input_payload_sha256": "557d73a8526db92180bda894d0d195da3d71510ce4de8995c8bf63587c44e4ea"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "מכירת יוסף נחשבה כפגם בשכל ובמוח ועל כן נדרשה הזכרת כיבוד אב לתיקון החטא.",
+        "independent_target_claim_he": "הפוסק דן בהיתר מסחר בימי השוק והירידים הקבועים בחול המועד משום הפסד קרן.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-31",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-31",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:13:1",
+        "candidate_sefaria_ref": "Rashi on Isaiah 26:7:1",
+        "input_payload_sha256": "c08d48d31162cabfc0b8c26e073bedbd1bdb4428fec0c1b9a46f33f6ccce294f"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "מדוע לא עשה יוסף סעודה בהתוודעו לאחיו ובשבת מקבלים שפע חיות גם באכילה גשמית.",
+        "independent_target_claim_he": "הפרשן מבאר שהקדוש ברוך הוא מיישר את דרכו של הצדיק לקבל את שכרו.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-32",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-32",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 11:11-13:1",
+        "candidate_sefaria_ref": "Zohar, Vayera 11:17",
+        "input_payload_sha256": "92d57a33c74b0bcf375c928a5b285b510a78144c95568333c1d8e5bf16d37de2"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "יוסף תיקן את הגלות והסתיר קדושתו תחת לבוש חיצוני כדי לשומרה מכוחות החיצונים.",
+        "independent_target_claim_he": "הזוהר דן בצדיקים העוסקים בחמשים פרשיות התורה שלא לשמה ובשכרם בעולם הבא.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-33",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-33",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:1-7:1",
+        "candidate_sefaria_ref": "Pardes Rimmonim 23:20:32",
+        "input_payload_sha256": "a36a770e32d5443d8fb7e91a303ec4ffb8c7a14e2580904516567553f4d707d7"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מבאר מדוע התמלא יוסף עברה על יהודה ומדוע נתעכב הקטרוג על מכירתו.",
+        "independent_target_claim_he": "פרדס רימונים מבאר את משמעות המילה ריקם בקבלה ביחס לקליפות ולשמות הקדושים.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-34",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-34",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 6:13-14:1",
+        "candidate_sefaria_ref": "Sefer Etz Chaim 40:13:3",
+        "input_payload_sha256": "da55b1ca4e50900d792c2d7f6fcf88ceba2bf060726a0beb8e8bbfc220ee702c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "מדוע כפל יוסף לשאול העוד אבי חי ומדוע לא הודיע ליעקב כל השנים.",
+        "independent_target_claim_he": "ספר עץ חיים מבאר את סוד השם אבגיתץ והכללת עשר הספירות בתוכו.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-35",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-35",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 1:1-3:1",
+        "candidate_sefaria_ref": "Or HaChaim on Exodus 34:11:4",
+        "input_payload_sha256": "7843efc38c2375d72500cdb7a2fc206dfa447c11a28c7152c9d609d946fc88d6"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "קבלת קדושת השבת תלויה בשבירת הלב של האדם המתאבל על אובדן נשמתו בחטאיו.",
+        "independent_target_claim_he": "רמז הפסוק מורה שמשה רבנו שגאל את ישראל יגאל אותם שוב לעתיד לבוא.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-36",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-36",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 9:1-13:1",
+        "candidate_sefaria_ref": "Zohar, Nasso 12:2",
+        "input_payload_sha256": "aa35dc21a25bc28ab9f448314f4470b0a4998df2747197e5d97b5d88ef7576ff"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "יוסף כעס על יהודה שדחק אותו להתוודע במקום לקבל דין שמים בשמחה לחזרת רוח הקודש.",
+        "independent_target_claim_he": "הזוהר מבאר מדוע הנזיר נזקק לתיקון כפרה אצל הכהן כדי להתחבר שוב למקומות העליונים.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-vayigash-2026-12-canary-37",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-37",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:24-26:1",
+        "candidate_sefaria_ref": "Haamek Davar on Numbers 36:2:2",
+        "input_payload_sha256": "f22726c799d5732679f60936894863968e122d43918d1daddd6727acc427355b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.02
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "בכי יוסף על צווארי בנימין שיקף ראיית החורבנות ורמז לגאולה שתבוא מתוך בכייה.",
+        "independent_target_claim_he": "הפירוש מבדיל בין הציווי הראשון לשני בעניין חלוקת הנחלה לבנות צלפחד.",
+        "scores": {
+          "total": 0
+        },
+        "notes": "Canary decoy -> rejected"
+      },
+      "verdict": "rejected"
+    },
+    {
       "audit_id": "aud-thm-001",
       "connection_class": "theme_cluster",
       "target_object_id": "yosef-vs-yavan-inner-point",
@@ -26344,1153 +27491,6 @@
         "ngram_jaccard_overlap": 0.75
       },
       "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-01",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:14-15:1",
-        "candidate_sefaria_ref": "Zohar, Idra Rabba 23:1",
-        "input_payload_sha256": "5932727a7de316b22f9a254c86b40c4cf16279a83fc41d4bc4eda2a55e0f53ad"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "שמירת הברית מכשירה את האדם לקבל שפע וכך ראיית יעקב את יוסף הוסיפה בו ברכה והשפעה.",
-        "independent_target_claim_he": "רבי שמעון מתאר באדרא רבא פרוכת עליונה הנפרסת בארבעה עמודים ומאירה בתיקונים היורדים בתוכה.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-02",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-02",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 3:17-20:1",
-        "candidate_sefaria_ref": "Ohel Ya'akov on Torah, Ki Teitzei 13:2",
-        "input_payload_sha256": "b5173f85241b36d533bdde5022d3c6d2086348dce96b8dfcb7df7b5e6f5b4d6e"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המעבר ממוצאי שבת לימי החול הוא כעין גלות ולכן שרים זמירות בשמחה להחליש את כוח הגלות.",
-        "independent_target_claim_he": "הפרשן מבאר את האזהרה הכפולה באיסור ריבית בין הלווה למלווה על פי פסוקי התורה ודברי חזל.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-03",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-03",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:23-24:1",
-        "candidate_sefaria_ref": "Tikkunei Zohar 144:1",
-        "input_payload_sha256": "f55ec6fa591e968835453e85d6d751d5c067ed4e802b0413c984aec257e3f10a"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "הזוהר מקשה מדוע ביקש יעקב להיקבר בכנען ולא במצרים להגן על בניו מהשעבוד ומיישב במינוי יוסף.",
-        "independent_target_claim_he": "תיקוני זוהר מבאר את מקום נפש רוח ונשמה באברי האדם וכיצד חליצה מצילה אותם מקשרי הנחש.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-04",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-04",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 3:13-16:1",
-        "candidate_sefaria_ref": "Rabbeinu Bahya, Vayikra 8:33:1",
-        "input_payload_sha256": "241eb8e17e7136476c9f7c59a28c483ea0be245278559a0322712f293a2e9778"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "השבת היא אמצעית בזמן כמקדש בעולם וכנגדה שבע ברכות בתפילות ושלוש סעודות כחלקי הצוואר.",
-        "independent_target_claim_he": "המפרש מסביר ששבעת ימי המילואים של אהרן הכהן מכוונים כנגד השבעה הידועים ולשלמות.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-05",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-05",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:1-12:1",
-        "candidate_sefaria_ref": "Shabbat HaAretz, Introduction 9",
-        "input_payload_sha256": "d7bd65bd86df63f013aab71670a2b7d02b2dfd7a293250ad25bb13679c121670"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "בשבת מאירים באדם שני מלאכי השרת המאחדים את מדות יהודה ויוסף זכור ושמור.",
-        "independent_target_claim_he": "הקטע מתאר כיצד השבת משחררת את נפש היחיד ומגלה את טבעה האלוהי.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-06",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-06",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:1-17:1",
-        "candidate_sefaria_ref": "Maskil LeDavid, Genesis 17:5:1",
-        "input_payload_sha256": "e8917c387cb5ca49e57565e8af436b406ff48689c1d436b8bd6f62cac3d77ea2"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "בשבת מתאחדות מדות יהודה ויוסף בלא חשש כוחות הרע ואין צריך הסתרה.",
-        "independent_target_claim_he": "הפירוש מבאר מדוע העביר הקדוש ברוך הוא אות משרי לאברהם ולא מאברהם.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-07",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-07",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:1-4:1",
-        "candidate_sefaria_ref": "Recanati on the Torah, Bereshit 120",
-        "input_payload_sha256": "211f2f73b259967791761c601fca56a0414ce8b09087077296ca85829136440a"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "מכירת יוסף נחשבה כפגם בשכל ובמוח ועל כן נדרשה הזכרת כיבוד אב לתיקון החטא.",
-        "independent_target_claim_he": "המפרש מבאר שהשכינה מקבלת תחילה מן הקרבנות שנרמזו בציווי לעבדה ולשמרה בגן עדן.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-08",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-08",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 11:11-13:1",
-        "candidate_sefaria_ref": "Ralbag on Torah, Introduction 305",
-        "input_payload_sha256": "6056626018135739b95770f4ca37d33eb97e7911fa716eabaeed441698cc26f4"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "יוסף תיקן את הגלות והסתיר קדושתו תחת לבוש חיצוני כדי לשומרה מכוחות החיצונים.",
-        "independent_target_claim_he": "המאמר מונה את שמות פרקי המסכתות בסדר טהרות לפי סדרם במשנה.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-09",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-09",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 6:1-12:1",
-        "candidate_sefaria_ref": "Radak on II Samuel 1:19:1",
-        "input_payload_sha256": "dc81d2523da9e89197b482ea704c4085acfcd2e53e8d09341ce312f3b2c26498"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "כיבוד אב של יהודה ושמירת שבת מתקנים את חטא המכירה ומזככים את הכוונה.",
-        "independent_target_claim_he": "המפרש דן בדקדוק המילה הצבי בקינת דוד ובמשמעותה כלשון חפץ ורצון.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-10",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-10",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 3:1-11:1",
-        "candidate_sefaria_ref": "Zohar Chadash, Midrash Rut 511",
-        "input_payload_sha256": "e84ca2c2d550d882d05e3af4efa53109c9295bf6d8623bc52e786f178e50b9a4"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "בכל שבת מתאחדים בחינות המוח והלב בזכור ושמור כרמוז בזמירות ובחרוזי לכה דודי.",
-        "independent_target_claim_he": "המאמר מבאר את סוד השם כה המתקשר בשני הכרובים ובכוח עשרים וחמש אותיות שמע ישראל.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-11",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-11",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:20-22:1",
-        "candidate_sefaria_ref": "Kalach Pitchei Chokhmah 55:15",
-        "input_payload_sha256": "a82afbb7bc898975e290b82e6e97fb9821e2c3b12cf38bd6fdd1fcfab93231ab"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "יעקב שמח בעיקר על מדרגתו הרוחנית של יוסף כחי ולא על מלכותו החיצונית במצרים.",
-        "independent_target_claim_he": "כל אחד מארבעת הלבושים של אריך אנפין פועל בפרטיות אך צריך להגיע לשורשו השווה.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-12",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-12",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:23-24:1",
-        "candidate_sefaria_ref": "Ezra ben Solomon on Song of Songs 6:5:38",
-        "input_payload_sha256": "04d0b57eee13c06237e207948fe5fd2998a3a8c81ca3d92779cd0ec677529928"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "הזוהר מקשה מדוע ביקש יעקב להיקבר בכנען ולא במצרים להגן על בניו מהשעבוד ומיישב במינוי יוסף.",
-        "independent_target_claim_he": "הפירוש לשיר השירים דן בבריאת אדם הראשון ביום השישי כהשלמת הבניין ועשר הספירות וחותם התבנית.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-13",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-13",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:23:1",
-        "candidate_sefaria_ref": "Shadal on Isaiah 28:8:3",
-        "input_payload_sha256": "1ff45e6825d41c7f1e356231c78d98459b6f4f461cf25c508ab4673d0d94a03b"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המחבר דוחה את הכלי יקר שהאשים את ישראל בבקשת אחוזה במצרים ומסביר שנהגו בצדקות.",
-        "independent_target_claim_he": "שדל מפרש את המילה צואה בישעיהו במשמעות של זוהמה היוצאת מן הגוף ולא כדעת קודמיו.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-14",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-14",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 2:13-14:1",
-        "candidate_sefaria_ref": "Etz Yosef on Bereishit Rabbah 98:18:3",
-        "input_payload_sha256": "2a843954b53367de3ad1cfe546ae75c64f4cb1b7585c688295089cea7bf63b83"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "האומר אין אלוקי בקרבי גורם להסתרת פנים מעלה כי במחשבתו שאין השגחה הוא מסתיר פניו מטה.",
-        "independent_target_claim_he": "המדרש מפרש את הביטוי בן פורת יוסף מלשון רביה וגדולה שזכה לה בזכות אמו.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-15",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-15",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 2:10-12:1",
-        "candidate_sefaria_ref": "Romemot El on Psalms 72:4:1",
-        "input_payload_sha256": "97dbd85e6a9476b99665b379645b36417fd188696d4fafd82048695c2fccd930"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "השפעת השבת אינה עוברת דרך השר ולכן אינה מגשימה אך לקבלתה צריך האדם להידמות לשבת.",
-        "independent_target_claim_he": "הפרשן מבאר את הפסוק בתהלים על מלך עשיר השופט את עניי העם ומושיע אביונים מיד עושקיהם.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-16",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-16",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:13:1",
-        "candidate_sefaria_ref": "Siftei Kohen on Torah, Numbers 4:20:15",
-        "input_payload_sha256": "71ac469dbc8b08f352deea1c600b55299908a559490ca660c66bcf349a426f41"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "מדוע לא עשה יוסף סעודה בהתוודעו לאחיו ובשבת מקבלים שפע חיות גם באכילה גשמית.",
-        "independent_target_claim_he": "המפרש דן בסדר הדגלים במדבר ובכבוד שעשה שבט אפרים למנשה אחיו הגדול.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-17",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-17",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 3:1-11:1",
-        "candidate_sefaria_ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayetzei, Torah Ohr 60",
-        "input_payload_sha256": "ebb2389de65a65d343da1bd99ff65588cc1e046f306f06f385d5bc600a2a9f80"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "בכל שבת מתאחדים בחינות המוח והלב בזכור ושמור כרמוז בזמירות ובחרוזי לכה דודי.",
-        "independent_target_claim_he": "החושך והצרות בגלויות יגרמו ליתרון האור לעתיד לבוא ותשעה באב ייהפך למועד גדול.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-18",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-18",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 11:16-21:1",
-        "candidate_sefaria_ref": "Chomat Anakh on Ezekiel 26:1:1",
-        "input_payload_sha256": "88a00e31f5a29791233cae4b0068fb94becffc4d3e9a60d4d87a12dd48b74dc0"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "שבת נחלת יעקב ומוסף יוסף כי שמירת הברית בערב שבת מביאה להארת השבת.",
-        "independent_target_claim_he": "הנבואה נאמרה באחד לחודש הראשון של השנה האחת עשרה בלי שפירש הכתוב.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-19",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-19",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:16-19:1",
-        "candidate_sefaria_ref": "Tzava'at HaRivash 116:2",
-        "input_payload_sha256": "85140d09857f63e0edc372e80acc59cbf5d282f522ba493d2d360316bfb720c4"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "אף שישראל מפוזרים בגלות שבת היא סוד האחדות ולכן אכילת סעודותיה אינה מגשמת כקדשים.",
-        "independent_target_claim_he": "המאמר מפרש שהאדם צריך ללכת בזריזות לדבר מצווה כדי שלא יעכבוהו לאחר פטירתו.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-20",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-20",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 11:11-13:1",
-        "candidate_sefaria_ref": "Mechokekei Yehudah; Yahel Ohr, Exodus 19:96:1",
-        "input_payload_sha256": "1367fbb1365f48cdaa2c045001e69c51fd9b5c4c7a69fb35b07241e9fdb432b8"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "יוסף תיקן את הגלות והסתיר קדושתו תחת לבוש חיצוני כדי לשומרה מכוחות החיצונים.",
-        "independent_target_claim_he": "הפירוש מבאר את משמעות הביטוי בעב הענן ואת השימוש בהא הידיעה בסמיכות.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-21",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-21",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 1:5:1",
-        "candidate_sefaria_ref": "Chayyim VaChesed 224:1",
-        "input_payload_sha256": "1e40db2b9c2a64045c8c58ef991c852f5b372c45600a83df85461be589522920"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "האחים התביישו ממאור פני יוסף בראותם העיוות שעשו וכן לעתיד יראו לאדם גדולת נשמתו.",
-        "independent_target_claim_he": "המאמר מבאר שהלומד תורה לשמה יכול לזכך דברים הרבה ולהתחבר לקדושה.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-22",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-22",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:10-12:1",
-        "candidate_sefaria_ref": "Tur HaArokh, Genesis 38:2:2",
-        "input_payload_sha256": "2d163aa6f2025157153c8233c93f2f2fc46cb3ae23b5400b78f2e37e99505949"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "יוסף ביקש לתקן את אחיו מעונש עשרה הרוגי מלכות על ידי שמחה ועונג שבת.",
-        "independent_target_claim_he": "המפרש מביא דעות שונות בפירוש שמות בני יהודה ער ואונן ושהשמות מורים לעתיד.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-23",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-23",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 6:15:1",
-        "candidate_sefaria_ref": "Sichot HaRan 308:2",
-        "input_payload_sha256": "d2231e6ccb0ffd699866c5a007c29e5d0a92049243cf910da4af60cdf14354d6"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "הימנעות יוסף מהתייחדות עם אביו ושתיקתו היתה תיקון במשקל על פגם הוצאת דיבה בברית הלשון.",
-        "independent_target_claim_he": "המחבר מוכיח שבכל דור מתעשרים אנשים והתלונה על ירידת השנים נובעת מרדיפת העם אחר מותרות.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-24",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-24",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 1:5:1",
-        "candidate_sefaria_ref": "Malbim on I Kings 6:11:1",
-        "input_payload_sha256": "522e00a2adcb3f2b3e1d5d1cf74126ba03f22738101a323f80a748091765aa7a"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "האחים התביישו ממאור פני יוסף בראותם העיוות שעשו וכן לעתיד יראו לאדם גדולת נשמתו.",
-        "independent_target_claim_he": "המפרש מסביר מדוע בא דבר השם אל שלמה בעת גמר הבניין החיצוני.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-25",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-25",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:19:1",
-        "candidate_sefaria_ref": "Sha'ar Ma'amarei Rashbi, Parashat Pinchas 3",
-        "input_payload_sha256": "b1c88f4ffc84123420eed03033961c94976e4a6356474394337b9f073860c7f2"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "הקטע תמה מדוע רצה יוסף להמשיך ולהתאפק מהתוודעות למרות צער אביו ומתחיל לבאר ממלחמת משיח.",
-        "independent_target_claim_he": "ציטוט קצר מהזוהר העוסק בשיעור אורך רצועות התפילין של יד ושל ראש עד הלב והטבור.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-26",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-26",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:20-22:1",
-        "candidate_sefaria_ref": "Tanya, Part IV; Iggeret HaKodesh 15:7",
-        "input_payload_sha256": "fc0a375327993e4cf48bdd7e91c175de6ab15226f737524678eb344c20566e90"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "קריאת שמע של יעקב פתחה כוח לכל ישראל לצמצם מחשבתם בקריאת שמע אף בחשכת הגלות.",
-        "independent_target_claim_he": "עיקר גופו החומרי של העץ וצורתו באים מיסוד העפר הנשאר כאפר לאחר שריפתו.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-27",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-27",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:1-17:1",
-        "candidate_sefaria_ref": "Zohar, Bereshit 95:6",
-        "input_payload_sha256": "7b0482b0e8a120ed696cd587abb54077a1678542a2537029f9109c1f031c9ca0"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "בשבת מתאחדות מדות יהודה ויוסף בלא חשש כוחות הרע ואין צריך הסתרה.",
-        "independent_target_claim_he": "הזוהר מבאר את סוד האותיות שין ותיו בשמו של שת בן אדם.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-28",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-28",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:5-6:1",
-        "candidate_sefaria_ref": "Sefat Emet, Leviticus, Passover 27:7",
-        "input_payload_sha256": "9e7d7112e230bfdfe251c080ae6f05fd4c9e35116e2ddf1299714d784362b39f"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "יעקב מבקש לראות את יוסף במעלת צדיק חי עולמים כדי להמשיך בראייתו ברכות שמיים לפני מותו.",
-        "independent_target_claim_he": "יציאת מצרים וקריעת ים סוף נועדו להוציא אל הפועל את כוח הדיבור והקול של ישראל לתפילה.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-29",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-29",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:7-8:1",
-        "candidate_sefaria_ref": "Ma'arekhet HaElokut 15:44",
-        "input_payload_sha256": "fcd8eb7146e9cbe3cc875ec9928ce3bf326912ec2b06fc09f7a0f33d0b5a8916"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "כוח המלכות של יהודה ויוסף מגלה את הנקודה הפנימית הנעלמת ומאחד את השבטים לגאולה.",
-        "independent_target_claim_he": "מערכת האלוקות מבאר את הכוונות הקבליות והתנועות בעת אמירת ברכו בתפילה.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-30",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-30",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:1-4:1",
-        "candidate_sefaria_ref": "Turei Zahav on Shulchan Arukh, Orach Chayim 539:3",
-        "input_payload_sha256": "557d73a8526db92180bda894d0d195da3d71510ce4de8995c8bf63587c44e4ea"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "מכירת יוסף נחשבה כפגם בשכל ובמוח ועל כן נדרשה הזכרת כיבוד אב לתיקון החטא.",
-        "independent_target_claim_he": "הפוסק דן בהיתר מסחר בימי השוק והירידים הקבועים בחול המועד משום הפסד קרן.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-31",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-31",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:13:1",
-        "candidate_sefaria_ref": "Rashi on Isaiah 26:7:1",
-        "input_payload_sha256": "c08d48d31162cabfc0b8c26e073bedbd1bdb4428fec0c1b9a46f33f6ccce294f"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "מדוע לא עשה יוסף סעודה בהתוודעו לאחיו ובשבת מקבלים שפע חיות גם באכילה גשמית.",
-        "independent_target_claim_he": "הפרשן מבאר שהקדוש ברוך הוא מיישר את דרכו של הצדיק לקבל את שכרו.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-32",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-32",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 11:11-13:1",
-        "candidate_sefaria_ref": "Zohar, Vayera 11:17",
-        "input_payload_sha256": "92d57a33c74b0bcf375c928a5b285b510a78144c95568333c1d8e5bf16d37de2"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "יוסף תיקן את הגלות והסתיר קדושתו תחת לבוש חיצוני כדי לשומרה מכוחות החיצונים.",
-        "independent_target_claim_he": "הזוהר דן בצדיקים העוסקים בחמשים פרשיות התורה שלא לשמה ובשכרם בעולם הבא.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-33",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-33",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:1-7:1",
-        "candidate_sefaria_ref": "Pardes Rimmonim 23:20:32",
-        "input_payload_sha256": "a36a770e32d5443d8fb7e91a303ec4ffb8c7a14e2580904516567553f4d707d7"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מבאר מדוע התמלא יוסף עברה על יהודה ומדוע נתעכב הקטרוג על מכירתו.",
-        "independent_target_claim_he": "פרדס רימונים מבאר את משמעות המילה ריקם בקבלה ביחס לקליפות ולשמות הקדושים.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-34",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-34",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 6:13-14:1",
-        "candidate_sefaria_ref": "Sefer Etz Chaim 40:13:3",
-        "input_payload_sha256": "da55b1ca4e50900d792c2d7f6fcf88ceba2bf060726a0beb8e8bbfc220ee702c"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "מדוע כפל יוסף לשאול העוד אבי חי ומדוע לא הודיע ליעקב כל השנים.",
-        "independent_target_claim_he": "ספר עץ חיים מבאר את סוד השם אבגיתץ והכללת עשר הספירות בתוכו.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-35",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-35",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 1:1-3:1",
-        "candidate_sefaria_ref": "Or HaChaim on Exodus 34:11:4",
-        "input_payload_sha256": "7843efc38c2375d72500cdb7a2fc206dfa447c11a28c7152c9d609d946fc88d6"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "קבלת קדושת השבת תלויה בשבירת הלב של האדם המתאבל על אובדן נשמתו בחטאיו.",
-        "independent_target_claim_he": "רמז הפסוק מורה שמשה רבנו שגאל את ישראל יגאל אותם שוב לעתיד לבוא.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-36",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-36",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 9:1-13:1",
-        "candidate_sefaria_ref": "Zohar, Nasso 12:2",
-        "input_payload_sha256": "aa35dc21a25bc28ab9f448314f4470b0a4998df2747197e5d97b5d88ef7576ff"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "יוסף כעס על יהודה שדחק אותו להתוודע במקום לקבל דין שמים בשמחה לחזרת רוח הקודש.",
-        "independent_target_claim_he": "הזוהר מבאר מדוע הנזיר נזקק לתיקון כפרה אצל הכהן כדי להתחבר שוב למקומות העליונים.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
-    },
-    {
-      "audit_id": "aud-vayigash-2026-12-canary-37",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "canary-37",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:24-26:1",
-        "candidate_sefaria_ref": "Haamek Davar on Numbers 36:2:2",
-        "input_payload_sha256": "f22726c799d5732679f60936894863968e122d43918d1daddd6727acc427355b"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.02
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "בכי יוסף על צווארי בנימין שיקף ראיית החורבנות ורמז לגאולה שתבוא מתוך בכייה.",
-        "independent_target_claim_he": "הפירוש מבדיל בין הציווי הראשון לשני בעניין חלוקת הנחלה לבנות צלפחד.",
-        "scores": {
-          "total": 0
-        },
-        "notes": "Canary decoy -> rejected"
-      },
-      "verdict": "rejected"
     }
   ]
 }

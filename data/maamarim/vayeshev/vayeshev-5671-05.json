@@ -230,6 +230,79 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-vayeshev-5671-01-s08-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 5,
+        "char_end": 211,
+        "exact_text": "ויהי בעת ההוא מה כתיב למעלה מן הענין והמדינים מכרו אותו ולא הי' צריך קריי' למימר אלא ויוסף הורד מצרימה ומפני מה הסמיך פרשה זו לזו ר' אלעזר ור' יוחנן ר\"א אמר כדי לסמוך ירידה לירידה ר\"י אמר כדי לסמוך הכר להכר"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית רבה פ״ה:א׳–ב׳",
+      "sefaria_ref": "Bereshit Rabbah 85:1-2",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_85.1",
+      "canonical_excerpt_he": "...שֶׁלֹא נוֹלַד מְשַׁעְבֵּד הָרִאשׁוֹן נוֹלַד גּוֹאֵל הָאַחֲרוֹן, וַיְהִי בָּעֵת הַהִוא, מַה כְּתִיב לְמַעְלָה מִן הָעִנְיָן, וְהַמְּדָנִים מָכְרוּ אֹתוֹ אֶל מִצְרַיִם. וַיְהִי בָּעֵת הַהִוא, וְלֹא הָיָה צָרִיךְ קְרָיָה לְמֵימַר אֶלָּא (בראשית לט, א): וְיוֹסֵף הוּרַד מִצְרָיְמָה, וּמִפְּנֵי מָה הִסְמִיךְ פָּרָשָׁה זוֹ לָזוֹ, רַבִּי אֶלְעָזָר וְרַבִּי יוֹחָנָן, רַבִּי אֶלְעָזָר אָמַר כְּדֵי לִסְמֹךְ יְרִידָה לִירִידָה. רַבִּי יוֹחָנָן אָמַר כְּדֵי לִסְמֹךְ הַכֶּר לְהַכֶּר. רַבִּי שְׁמוּאֵל בַּר נַחְמָן אָמַר כְּדֵי לִסְמֹךְ מַעֲשֵׂה תָּמָר לְמַעֲשֵׂה...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5671-01-s08-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8991,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.837,
+            "relevance": 0.9358,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayeshev-5671-05-s01-01",
+          "sefaria_ref": "Genesis 38:1",
+          "display_he": "בראשית ל״ח:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-vayeshev-5671-05-s01-02",
+          "sefaria_ref": "Genesis 39:1",
+          "display_he": "בראשית ל״ט:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          67,
+          476
+        ]
+      ],
+      "angle_id": "ang-a9498843",
+      "angle_label_he": "כיוון: הורדת האדם ממדרגותיו הגבוהות כתנאי הכרחי"
+    },
+    {
       "citation_id": "cit-iv-vayeshev-5671-05-s01-01",
       "seg_index": 1,
       "source_anchor": {
@@ -364,77 +437,63 @@
       "angle_label_he": "כיוון: הורדת האדם ממדרגותיו הגבוהות כתנאי הכרחי"
     },
     {
-      "citation_id": "cit-vayeshev-5671-01-s08-01",
+      "citation_id": "cit-vayeshev-5671-01-s08-02",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 5,
-        "char_end": 211,
-        "exact_text": "ויהי בעת ההוא מה כתיב למעלה מן הענין והמדינים מכרו אותו ולא הי' צריך קריי' למימר אלא ויוסף הורד מצרימה ומפני מה הסמיך פרשה זו לזו ר' אלעזר ור' יוחנן ר\"א אמר כדי לסמוך ירידה לירידה ר\"י אמר כדי לסמוך הכר להכר"
+        "char_start": 316,
+        "char_end": 494,
+        "exact_text": "כ\"ק אאמו\"ר זצוקלל\"ה על אברהם אבינו שאמר עליו הכתוב בעת העקידה וירא את המקום מרחוק, דהיינו שראה את הקב\"ה מרחוק כי נלקח ממנו המדרגות הגבוהות שלו דאל\"כ לא הי' שום נסיון אצלו עכתדה\"ק"
       },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "בראשית רבה פ״ה:א׳–ב׳",
-      "sefaria_ref": "Bereshit Rabbah 85:1-2",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_85.1",
-      "canonical_excerpt_he": "...שֶׁלֹא נוֹלַד מְשַׁעְבֵּד הָרִאשׁוֹן נוֹלַד גּוֹאֵל הָאַחֲרוֹן, וַיְהִי בָּעֵת הַהִוא, מַה כְּתִיב לְמַעְלָה מִן הָעִנְיָן, וְהַמְּדָנִים מָכְרוּ אֹתוֹ אֶל מִצְרַיִם. וַיְהִי בָּעֵת הַהִוא, וְלֹא הָיָה צָרִיךְ קְרָיָה לְמֵימַר אֶלָּא (בראשית לט, א): וְיוֹסֵף הוּרַד מִצְרָיְמָה, וּמִפְּנֵי מָה הִסְמִיךְ פָּרָשָׁה זוֹ לָזוֹ, רַבִּי אֶלְעָזָר וְרַבִּי יוֹחָנָן, רַבִּי אֶלְעָזָר אָמַר כְּדֵי לִסְמֹךְ יְרִידָה לִירִידָה. רַבִּי יוֹחָנָן אָמַר כְּדֵי לִסְמֹךְ הַכֶּר לְהַכֶּר. רַבִּי שְׁמוּאֵל בַּר נַחְמָן אָמַר כְּדֵי לִסְמֹךְ מַעֲשֵׂה תָּמָר לְמַעֲשֵׂה...",
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבני נזר",
+      "sefaria_ref": "External:אבני נזר",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5671-01-s08-01",
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vayeshev-5671-01-s08-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8991,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.7278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.837,
-            "relevance": 0.9358,
-            "topic_alignment": 1.0,
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.6,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT",
+            "CLAUSE_CROSSING_SPAN"
+          ],
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-vayeshev-5671-01-s08-02",
       "chain_children": [
         {
-          "citation_id": "cit-iv-vayeshev-5671-05-s01-01",
-          "sefaria_ref": "Genesis 38:1",
-          "display_he": "בראשית ל״ח:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-iv-vayeshev-5671-05-s01-02",
-          "sefaria_ref": "Genesis 39:1",
-          "display_he": "בראשית ל״ט:א׳",
+          "citation_id": "cit-vayeshev-5671-01-s08-03",
+          "sefaria_ref": "Genesis 22:4",
+          "display_he": "בראשית כ״ב:ד׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "quote_spans": [
-        [
-          67,
-          476
-        ]
-      ],
-      "angle_id": "ang-a9498843",
-      "angle_label_he": "כיוון: הורדת האדם ממדרגותיו הגבוהות כתנאי הכרחי"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s08-03",
@@ -501,65 +560,6 @@
       ],
       "angle_id": "ang-157f5dff",
       "angle_label_he": "כיוון: הורדת האדם ממדרגותיו הגבוהות כתנאי הכרחי"
-    },
-    {
-      "citation_id": "cit-vayeshev-5671-01-s08-02",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 316,
-        "char_end": 494,
-        "exact_text": "כ\"ק אאמו\"ר זצוקלל\"ה על אברהם אבינו שאמר עליו הכתוב בעת העקידה וירא את המקום מרחוק, דהיינו שראה את הקב\"ה מרחוק כי נלקח ממנו המדרגות הגבוהות שלו דאל\"כ לא הי' שום נסיון אצלו עכתדה\"ק"
-      },
-      "category": "acharonim_chassidus",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "אבני נזר",
-      "sefaria_ref": "External:אבני נזר",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-vayeshev-5671-01-s08-02",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
-            "topic_alignment": 0.74,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.6,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
-          },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT",
-            "CLAUSE_CROSSING_SPAN"
-          ],
-          "recommended_action": "resolve_external_source_text"
-        }
-      },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5671-01-s08-02",
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5671-01-s08-03",
-          "sefaria_ref": "Genesis 22:4",
-          "display_he": "בראשית כ״ב:ד׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
     }
   ],
   "parallels": [
