@@ -235,3 +235,8 @@ Manages the dedicated local vector+graph SQLite store (`local_db/citation_graph.
 
 ## `smlib/quote_worthiness.py`
 Adaptive quote-worthiness gate (`evaluate_citation_worthiness()`, `compute_prose_log_odds()`, `has_local_explicit_cue()`) combining 68-volume *Shem MiShmuel* contrastive prose-vs-canon log-odds, `AdaptiveLearningStore` non-citational phrase/template suppression, Bayesian per-work unattributed precision, automatic homonymous title disambiguation, and substantive concept-allusion retention (`implicit_allusion`).
+
+---
+
+## `smlib/year_refs.py`
+Offline canonical Sefaria-chapter -> Hebrew-year mapping for dated *Sefat Emet* (`1,785` chapters) and *Shem MiShmuel* (`838` chapters) sections backed by static `scripts/smlib/year_ref_map.json`: `YEAR_REF_MAP_PATH`, `load_year_ref_map()`, `lookup_year_he()`, `is_year_indexed_ref()`, `has_hebrew_year()`, `normalize_sefat_emet_year_header()`, and `build_year_ref_map()`.

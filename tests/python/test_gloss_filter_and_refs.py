@@ -115,6 +115,18 @@ class TestHebrewRefResolver(unittest.TestCase):
         self.assertIsNotNone(
             hrr.validate_display_ref_completeness("Sefat Emet, Genesis, Vayeshev 1", "שפת אמת, וישב א׳")
         )
+        # Sefat Emet and Shem MiShmuel must use Hebrew year, never Sefaria index
+        self.assertIsNotNone(
+            hrr.validate_display_ref_completeness("Sefat Emet, Genesis, Vayeshev 1", "שפת אמת, בראשית, וישב א׳")
+        )
+        self.assertIsNotNone(
+            hrr.validate_display_ref_completeness(
+                "Sefat Emet, Genesis, For Chanuka 25:6", "שפת אמת, בראשית, לחנוכה כ״ה:ו׳"
+            )
+        )
+        self.assertIsNotNone(
+            hrr.validate_display_ref_completeness("Shem MiShmuel, Chanukah 15", "שם משמואל, חנוכה ט״ו")
+        )
 
         # Valid complete refs
         self.assertIsNone(hrr.validate_display_ref_completeness("Bereshit Rabbah 1:1", "בראשית רבה א׳:א׳"))
@@ -122,8 +134,32 @@ class TestHebrewRefResolver(unittest.TestCase):
             hrr.validate_display_ref_completeness("Mishneh Torah, Repentance 1:1", "משנה תורה, הלכות תשובה א׳:א׳")
         )
         self.assertIsNone(
-            hrr.validate_display_ref_completeness("Sefat Emet, Genesis, Vayeshev 1", "שפת אמת, בראשית, וישב א׳")
+            hrr.validate_display_ref_completeness("Sefat Emet, Genesis, Vayeshev 1", 'שפת אמת, בראשית, וישב תרל"א')
         )
+        self.assertIsNone(hrr.validate_display_ref_completeness("Shem MiShmuel, Chanukah 15", 'שם משמואל, חנוכה תרע"ג'))
+
+    def test_resolve_hebrew_ref_year_based_sefat_emet_and_shem_mishmuel(self) -> None:
+        from smlib.year_refs import normalize_sefat_emet_year_header
+
+        self.assertEqual(
+            hrr.resolve_hebrew_ref("Sefat Emet, Genesis, For Chanuka 4:12"), 'שפת אמת, בראשית, לחנוכה תרל"ד'
+        )
+        self.assertEqual(
+            hrr.resolve_hebrew_ref("Sefat Emet, Genesis, For Chanuka 12:11"),
+            'שפת אמת, בראשית, לחנוכה תרמ"ב–תרמ"ג',
+        )
+        self.assertEqual(hrr.resolve_hebrew_ref("Sefat Emet, Deuteronomy, Devarim 18:1"), 'שפת אמת, דברים, דברים תר"נ')
+        self.assertEqual(
+            hrr.resolve_hebrew_ref("Sefat Emet, Deuteronomy, For the Day of Atonement 5:2"),
+            'שפת אמת, דברים, ליום כיפור תרמ"ז–תרמ"ח',
+        )
+        self.assertEqual(hrr.resolve_hebrew_ref("Shem MiShmuel, Chanukah 15"), 'שם משמואל, חנוכה תרע"ג')
+        self.assertEqual(hrr.resolve_hebrew_ref("Shem MiShmuel, Vayeshev 1:6-7"), 'שם משמואל, וישב תרע"א')
+        # Header normalization edge cases
+        self.assertEqual(normalize_sefat_emet_year_header('<b>תר"ן</b>'), 'תר"נ')
+        self.assertEqual(normalize_sefat_emet_year_header('מר"ה דשנת תרמ"ז'), 'תרמ"ז')
+        self.assertEqual(normalize_sefat_emet_year_header('תרנ"ד ותרנ"ו'), 'תרנ"ד ותרנ"ו')
+        self.assertEqual(normalize_sefat_emet_year_header('תרמ"ב - תרמ"ג'), 'תרמ"ב–תרמ"ג')
 
     def test_resolve_hebrew_ref_canonical_and_error_cases(self) -> None:
         self.assertEqual(hrr.resolve_hebrew_ref("Genesis 37:4-11"), "בראשית ל״ז:ד׳–י״א")

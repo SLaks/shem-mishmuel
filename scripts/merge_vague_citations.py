@@ -97,8 +97,6 @@ EXACT_HE_REF_OVERRIDES: dict[str, str] = {
     "Ner Mitzvah, Volume I 17": "נר מצוה, חלק א׳ י״ז",
     "Parashat Derakhim 1:48": "פרשת דרכים, דרוש א׳:מ״ח",
     "Peri Tzadik, Chanukah 16:1": "פרי צדיק, חנוכה ט״ז:א׳",
-    "Sefat Emet, Genesis, For Chanuka 6:6": "שפת אמת, בראשית, לחנוכה ו׳:ו׳",
-    "Sefat Emet, Genesis, For Chanuka 28:9": "שפת אמת, בראשית, לחנוכה כ״ח:ט׳",
     "Sefer HaIkkarim, Maamar 4:26:10": "ספר העקרים, מאמר ד׳:כ״ו:י׳",
     "Yismach Moshe, Vayeshev 9:5": "ישמח משה, פרשת וישב ט׳:ה׳",
 }

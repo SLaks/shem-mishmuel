@@ -122,6 +122,7 @@ Rules:
 - Select 1-4 Tier 1 `iyun` cards (`gq` required) and 1-6 Tier 2 `ayen_od` pills (`note` required) per maamar when candidates justify them, prioritizing multi-stream diversity (`parshanut_aggadah`, `sochatchov_avnei_nezer`, `lomdus_halacha`, `maharal`, `kotzk_gur_peshischa`, `izhbitz_radzin_lublin`, `kabbalah_rishonim`, `classic_chassidus`, `intra_shem_mishmuel`) and non-duplication against `existing`.
 - Valid `rel` enum: `lineage_root`, `parallel_synthesis`, `complementary_angle`, `dialectical_contrast`, `shared_mashal`, `halachic_bridge`, `self_cross_reference`.
 - All text (`dh`, `gq`, `note`, `fn`) MUST be unpointed Rabbinic Hebrew with zero ASCII letters. `fn` >= 20 chars.
+- **Year-Only Citations for שפת אמת & שם משמואל**: Whenever referring to a piece by **שפת אמת** or **שם משמואל** in `fn`, `gq`, or `note`, ALWAYS cite it by its Hebrew year from `ref_he` (e.g., `שפת אמת לחנוכה תרנ"ה`, `שם משמואל חנוכה תרע"ג`), NEVER by Sefaria chapter/segment index (never `חנוכה טו`, `חנוכה יב`, `קרח ב כא`, `לחנוכה כ"ה`).
 
 Golden 1-item output format:
 [

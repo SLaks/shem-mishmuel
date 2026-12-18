@@ -30,6 +30,7 @@ Modules:
 - `smlib.corpus_commit`     Pre-validated, ordered atomic corpus commit (`shards -> indexes -> manifest`).
 - `smlib.corpus_quote_memory` Auto-mined high-consensus corpus citation memory.
 - `smlib.watchdog`          Hang-detection heartbeats, slow-item warnings, and self-healing deadlines.
+- `smlib.year_refs`         Offline Sefaria-chapter -> Hebrew-year map for *Sefat Emet* and *Shem MiShmuel*.
 
 Import as `from smlib import hebrew_text` after putting `scripts/` on `sys.path`.
 """
@@ -66,4 +67,5 @@ __all__ = [
     "watchdog",
     "work_matcher",
     "works_registry",
+    "year_refs",
 ]

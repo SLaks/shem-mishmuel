@@ -367,7 +367,7 @@ class TestCorpusAuditPrevention(unittest.TestCase):
                             "intellectual_stream": "kotzk_gur_peshischa",
                             "stream_label_he": "קוצק וגור",
                         },
-                        "display_ref_he": "שפת אמת, בראשית, לחנוכה א׳:א׳",
+                        "display_ref_he": 'שפת אמת, בראשית, לחנוכה תרל"א',
                         "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 1:1",
                         "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka.1.1",
                         "source_provider": "sefaria",
@@ -505,7 +505,7 @@ class TestCorpusAuditPrevention(unittest.TestCase):
                                     {
                                         "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 1:1",
                                         "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka.1.1",
-                                        "display_ref_he": "שפת אמת, בראשית, לחנוכה א׳:א׳",
+                                        "display_ref_he": 'שפת אמת, בראשית, לחנוכה תרל"א',
                                         "sort_key": "001",
                                         "canonical_snippet_he": "דבר נאה",
                                         "appearances": [

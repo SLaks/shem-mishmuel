@@ -1313,6 +1313,17 @@ def main(argv: list[str] | None = None) -> int:
                             )
                         if sr.get("target_maamar_id"):
                             total_delayed_target_mids.append((mid, srid, sr["target_maamar_id"]))
+                        sr_unit_ref = (sr.get("target_unit_ref") or "").strip()
+                        sr_disp = (sr.get("display_ref_he") or "").strip()
+                        if (
+                            sr_unit_ref
+                            and sr_disp
+                            and sr.get("cue_kind") != "same_maamar"
+                            and not sr_disp.startswith("לעיל במאמר זה")
+                        ):
+                            sr_err = hrr.validate_display_ref_completeness(sr_unit_ref, sr_disp)
+                            if sr_err:
+                                errs.add(f"maamar({mid}).self_ref({srid})", sr_err)
 
                     shard_cit_ids = {c["citation_id"] for c in maamar["citations"]}
                     for cit in maamar["citations"]:

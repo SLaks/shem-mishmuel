@@ -71,6 +71,7 @@ from smlib.io import fast_loads, get_process_corpus_epoch_seq, get_sqlite_corpus
 from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue
 from smlib.work_matcher import norm_work_title, resolve_external_book_meta
 from smlib.works_registry import get_works_registry
+from smlib.year_refs import has_hebrew_year, is_year_indexed_ref, lookup_year_he
 
 LOG = get_logger("hebrew_ref_resolver")
 ISSUE_STAGE = "hebrew_ref_resolver"
@@ -775,6 +776,21 @@ def _try_resolve_tanach_or_avot(sefaria_ref: str) -> str | None:
     return None
 
 
+def _try_resolve_year_based_ref(sefaria_ref: str) -> str | None:
+    """Format dated Sefat Emet and Shem MiShmuel refs using the Hebrew year, never the Sefaria index."""
+    year_he = lookup_year_he(sefaria_ref)
+    if not year_he:
+        return None
+    en_prefix, _ = _split_prefix_and_locator(sefaria_ref)
+    he_prefix = CANONICAL_PREFIX_HE.get(en_prefix) or _resolve_prefix_he(en_prefix)
+    if not he_prefix:
+        _load_local_cache()
+        he_prefix = _resolve_prefix_he(en_prefix)
+    if not he_prefix or ASCII_ALPHA_RE.search(he_prefix):
+        return None
+    return _normalize_hebrew_ref(f"{he_prefix} {year_he}", sefaria_ref)
+
+
 def is_curated_composite_ref_he(sefaria_ref: str, display_ref_he: str) -> bool:
     """
     Return True when an existing display_ref_he is an intentionally authored composite
@@ -807,6 +823,8 @@ def validate_display_ref_completeness(sefaria_ref: str, display_ref_he: str) -> 
     failing = _first_failing_display_rule(sref, disp)
     if failing is not None:
         return failing.message.format(sref=sref, disp=disp)
+    if is_year_indexed_ref(sref) and not has_hebrew_year(disp):
+        return f"Year-indexed ref '{sref}' must use Hebrew year (not Sefaria index) in display_ref_he '{disp}'"
     return None
 
 
@@ -873,6 +891,11 @@ def resolve_hebrew_ref(sefaria_ref: str, fallback_he: str = "", allow_book_fallb
     zohar_daf_he = _try_resolve_zohar_daf(sref)
     if zohar_daf_he:
         return _normalize_hebrew_ref(zohar_daf_he, sref)
+
+    # Dated Sefat Emet and Shem MiShmuel pieces: always cite by Hebrew year, never Sefaria index
+    year_based_he = _try_resolve_year_based_ref(sref)
+    if year_based_he:
+        return year_based_he
 
     # Split prefix and check canonical table first for uniform naming
     en_prefix, sec_tail = _split_prefix_and_locator(sref)
@@ -1126,8 +1149,8 @@ def _run_self_test() -> int:
         ("Zohar, Pekudei 51:734-743", "זוהר הקדוש, פקודי נ״א:תשל״ד–תשמ״ג"),
         ("Zohar, Emor 1:2", "זוהר הקדוש, אמור א׳:ב׳"),
         ("Zohar, Miketz 1:1", "זוהר הקדוש, מקץ א׳:א׳"),
-        ("Sefat Emet, Genesis, For Chanuka 12:11", "שפת אמת, בראשית, לחנוכה י״ב:י״א"),
-        ("Sefat Emet, Genesis, Noach 22:3", "שפת אמת, בראשית, נח כ״ב:ג׳"),
+        ("Sefat Emet, Genesis, For Chanuka 12:11", 'שפת אמת, בראשית, לחנוכה תרמ"ב–תרמ"ג'),
+        ("Sefat Emet, Genesis, Noach 22:3", 'שפת אמת, בראשית, נח תרנ"ב'),
         ("Chiddushei HaRim on Torah, Chanuka 2", 'חידושי הרי"ם על התורה, חנוכה ב׳'),
         ("Gevurot Hashem, Third Introduction to Gevurot Hashem 7", "גבורות ה', הקדמה שלישית ז׳"),
         ("Midrash Tanchuma, Vayeshev 4:4", "מדרש תנחומא, וישב ד׳:ד׳"),
@@ -1155,9 +1178,9 @@ def _run_self_test() -> int:
         ("Wikisource:פיוט מעוז צור", "פיוט מעוז צור"),
         ("Dicta:פני יהושע על שבת כ״א ע״ב", "פני יהושע על שבת כ״א ע״ב"),
         ("Duties of the Heart, Fifth Treatise on Devotion of All Deeds 5", "חובות הלבבות, שער יחוד המעשה ה׳"),
-        ("Shem MiShmuel, Vayeshev 1:6-7", "שם משמואל, וישב א׳:ו׳–ז׳"),
-        ("Shem MiShmuel, Passover 12:3", "שם משמואל, פסח והגדה י״ב:ג׳"),
-        ("Shem MiShmuel, Shemini Atzeret and Simchat Torah 4:2", "שם משמואל, שמיני עצרת ושמחת תורה ד׳:ב׳"),
+        ("Shem MiShmuel, Vayeshev 1:6-7", 'שם משמואל, וישב תרע"א'),
+        ("Shem MiShmuel, Passover 12:3", 'שם משמואל, פסח והגדה תרע"ג'),
+        ("Shem MiShmuel, Shemini Atzeret and Simchat Torah 4:2", 'שם משמואל, שמיני עצרת ושמחת תורה תרע"ב'),
         ("Otzaria:אבני נזר אורח חיים סימן ת״נ", "אבני נזר אורח חיים סימן ת״נ"),
         ("JewishBooks:אבני נזר/אורח חיים/א", "אבני נזר/אורח חיים/א"),
     ]

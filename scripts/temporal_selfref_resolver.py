@@ -666,7 +666,7 @@ def _score_unit_rows_for_cue(
     """Score `all_rows` for a single `TemporalCue`, updating `best_by_ref` and returning True if any matched."""
     found_any = False
     for row in all_rows:
-        (t_ref, t_sec, t_sec_he, t_ch, t_yr_he, t_yr_num, _t_occ, t_url, t_text, _t_cons, _wc, t_href) = row
+        (t_ref, t_sec, t_sec_he, t_ch, t_yr_he, t_yr_num, _t_occ, t_url, t_text, _t_cons, _wc, _t_href) = row
         t_yr = int(t_yr_num or 0)
         t_ch_i = int(t_ch or 0)
 
@@ -732,7 +732,7 @@ def _score_unit_rows_for_cue(
                 "stream_label_he": "הקבלות פנימיות בשם משמואל",
                 "sefaria_url": t_url or "",
                 "source_provider": "sefaria",
-                "target_he_ref": t_href or f"שם משמואל, {t_sec_he}",
+                "target_he_ref": _resolve_sm_display_ref(t_ref, t_sec_he, t_yr_he),
                 "target_excerpt_he": (t_text or "")[:850],
                 "target_year_he": t_yr_he or "",
                 "target_year_num": t_yr,
@@ -1313,7 +1313,7 @@ def _prepare_candidates_with_con(
                 ):
                     c_row = unit_by_ref[c_ref]
                     c_mid, c_seg = _resolve_target_shard(c_ref, ref_to_shard, shards, c_row)
-                    c_disp = c_row[12] or f"שם משמואל, {c_row[2]} ({c_row[6]})"
+                    c_disp = _resolve_sm_display_ref(c_ref, c_row[2], c_row[6])
                     c_exc = (c_row[9] or "")[:650]
                     cand_entry: dict[str, Any] = {
                         "rank": rank_idx,
@@ -1378,6 +1378,17 @@ def hrr_gematria(n: int) -> str:
     import hebrew_ref_resolver as hrr
 
     return hrr.int_to_hebrew_gematria(n)
+
+
+def _resolve_sm_display_ref(unit_ref: str, section_title_he: str, year_he: str) -> str:
+    """Resolve a Shem MiShmuel unit ref to year-based Hebrew display format (never Sefaria index)."""
+    import hebrew_ref_resolver as hrr
+
+    fallback = f"שם משמואל, {section_title_he} {year_he}".strip() if year_he else f"שם משמואל, {section_title_he}"
+    try:
+        return hrr.resolve_hebrew_ref(unit_ref, fallback)
+    except ValueError:
+        return fallback
 
 
 def _resolve_target_shard(
@@ -1528,7 +1539,7 @@ def prepare_selfref_blind(
     eff_db = Path(db_path) if db_path is not None else SQLITE_PATH
     with open_sqlite(eff_db, readonly=True) as con:
         pool = con.execute(
-            "SELECT unit_ref, section_title_he, he_text, he_ref "
+            "SELECT unit_ref, section_title_he, he_text, year_he "
             "FROM shem_mishmuel_corpus WHERE word_count >= 35 ORDER BY unit_ref LIMIT 400"
         ).fetchall()
 
@@ -1594,7 +1605,7 @@ def prepare_selfref_blind(
                     {
                         "blind_id": cbid,
                         "sm_passage_he": sm_ctx,
-                        "candidate_ref_he": dec[3] or f"שם משמואל, {dec[1]}",
+                        "candidate_ref_he": _resolve_sm_display_ref(dec[0], dec[1], dec[3] or ""),
                         "candidate_text_he": (dec[2] or "")[:560],
                     }
                 )
@@ -2248,7 +2259,7 @@ def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[dict[str, Any]]:
     ).fetchall()
 
     spans: list[dict[str, Any]] = []
-    for uref, sec_id, sec_he, ch, yr_he, yr_num, href, txt in rows:
+    for uref, sec_id, sec_he, ch, yr_he, yr_num, _href, txt in rows:
         for cue, span in extract_beit_abba_spans(txt or ""):
             stems, feats = _beit_abba_features(span)
             unique_stems = set(stems)
@@ -2263,7 +2274,7 @@ def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[dict[str, Any]]:
                     "chapter": int(ch or 0),
                     "year_he": yr_he or "",
                     "year_num": int(yr_num or 0),
-                    "he_ref": href or "",
+                    "he_ref": _resolve_sm_display_ref(uref, sec_he or "", yr_he or ""),
                     "cue_he": cue,
                     "span_he": span,
                     "stems": unique_stems,
