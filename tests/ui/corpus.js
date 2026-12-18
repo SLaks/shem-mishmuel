@@ -52,11 +52,30 @@ export function loadMaamar(maamarId) {
   return readJson(entry.shard_path);
 }
 
+function findMaamarIdWithCitation(predicate, fallbackId) {
+  for (const entry of flatToc) {
+    const doc = readJson(entry.shard_path);
+    if ((doc.citations || []).some(predicate)) {
+      return entry.maamar_id;
+    }
+  }
+  return fallbackId;
+}
+
 export const FIRST_MAAMAR_ID = flatToc[0].maamar_id; // vayeshev-5671-01
 export const SECOND_MAAMAR_ID = flatToc[1].maamar_id; // vayeshev-5671-02
 export const RICH_MAAMAR_ID = "vayeshev-5680-01";
-export const EXT_PROVIDER_MAAMAR_ID = "chanukah-5677-04";
-export const VAGUE_ATTR_MAAMAR_ID = "chanukah-5685-01";
+export const EXT_PROVIDER_MAAMAR_ID = findMaamarIdWithCitation(
+  (c) =>
+    c.source_provider === "otzaria" &&
+    Boolean(c.source_url) &&
+    Boolean((c.source_license || "").trim() || (c.source_version_title || "").trim()),
+  "vayeshev-5671-04"
+);
+export const VAGUE_ATTR_MAAMAR_ID = findMaamarIdWithCitation(
+  (c) => Boolean((c.attribution_note_he || "").trim()),
+  "vayeshev-5672-01"
+);
 
 const vs = manifest.verification_summary;
 export const MANIFEST_TOTAL_MAAMARIM = vs.total_maamarim;

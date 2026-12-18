@@ -80,11 +80,22 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
   test("renders non-Sefaria Otzaria citation attribution and link", async ({
     page,
   }) => {
+    const otzariaIdx =
+      extMaamar.citations.findIndex(
+        (c) =>
+          c.source_provider === "otzaria" &&
+          Boolean(c.source_url) &&
+          Boolean((c.source_license || "").trim() || (c.source_version_title || "").trim())
+      ) + 1;
+    expect(otzariaIdx).toBeGreaterThan(0);
+    const otzariaCit = extMaamar.citations[otzariaIdx - 1];
+    const escapedRef = otzariaCit.display_ref_he.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
     await page.goto(`/maamar/${EXT_PROVIDER_MAAMAR_ID}`);
     await waitForReaderReady(page, extMaamar.title.header_he);
 
     const hearot = page.getByRole("region", { name: "הערות ומראי מקומות" });
-    await hearot.getByRole("link", { name: /זוהר חדש.*אוצריא/ }).click();
+    await hearot.getByRole("link", { name: new RegExp(`${escapedRef}.*אוצריא`) }).click();
 
     const drawer = page.getByRole("dialog", { name: /עיין בפנים:/ });
     await expect(drawer).toBeVisible({ timeout: 15_000 });
@@ -182,7 +193,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
       parentDrawer.getByRole("link", { name: childCit.display_ref_he })
     ).toBeVisible();
 
-    // Vague attribution note on chanukah-5685-01
+    // Vague attribution note on VAGUE_ATTR_MAAMAR_ID
     const vagueIdx =
       vagueMaamar.citations.findIndex((c) => Boolean((c.attribution_note_he || "").trim())) + 1;
     expect(vagueIdx).toBeGreaterThan(0);
