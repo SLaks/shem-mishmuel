@@ -1,0 +1,169 @@
+/* D2 — Tzuras HaDaf: Centered 30em Makor flanked by 13em Inner Biur & 13em Outer Ein Mishpat */
+
+.d2-stage {
+  position: relative;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: var(--s6) var(--s4) var(--s9);
+}
+
+.d2-daf-head {
+  text-align: center;
+  padding-bottom: var(--s4);
+  margin-bottom: var(--s5);
+  border-bottom: 1.5px solid var(--rule-2);
+}
+
+.d2-folio-tag {
+  font-size: var(--fs-micro);
+  color: var(--ink-3);
+  margin-bottom: var(--s1);
+}
+
+.d2-title {
+  font-family: var(--font-makor);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  color: var(--ink-1);
+  margin: 0 0 var(--s1);
+}
+
+.d2-dh {
+  font-family: var(--font-makor);
+  font-size: var(--fs-excerpt);
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.d2-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(11em, 13em) minmax(0, 30em) minmax(11em, 13em);
+  justify-content: center;
+  align-items: start;
+}
+
+.d2-col-ein {
+  position: relative;
+  border-inline-end: 1px solid var(--rule-1);
+  padding-inline-end: var(--s4);
+  min-height: 400px;
+}
+
+.d2-col-makor {
+  padding-inline: var(--s5);
+}
+
+.d2-col-biur {
+  border-inline-start: 1px solid var(--rule-1);
+  padding-inline-start: var(--s4);
+}
+
+.d2-col-caption {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--ink-3);
+  padding-bottom: var(--s2);
+  margin-bottom: var(--s3);
+  border-bottom: 1px solid var(--rule-1);
+}
+
+.d2-seg-wrap {
+  margin-bottom: var(--s5);
+}
+
+.d2-seg-badge {
+  font-family: var(--font-makor);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--slate);
+  margin-bottom: 2px;
+}
+
+.d2-col-makor .makor-p {
+  font-family: var(--font-makor);
+  font-size: var(--fs-makor);
+  line-height: 1.88;
+  color: var(--ink-1);
+  text-align: justify;
+  margin: 0;
+}
+
+.d2-em-item {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 2px var(--s2) 2px 0;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  border-radius: var(--r1);
+  transition: background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.d2-em-item:hover,
+.d2-em-item.is-hover,
+.d2-em-item.is-active {
+  background: var(--slate-wash);
+  color: var(--slate);
+}
+
+.d2-em-sig {
+  font-family: var(--font-makor);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--slate);
+  flex-shrink: 0;
+}
+
+.d2-em-ref {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.d2-biur-item {
+  margin-bottom: var(--s4);
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--rule-1);
+  font-family: var(--font-biur);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.d2-biur-head {
+  font-family: var(--font-makor);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--slate);
+  margin-bottom: 2px;
+}
+
+@media (max-width: 980px) {
+  .d2-grid {
+    grid-template-columns: 1fr;
+    gap: var(--s5);
+  }
+  .d2-col-ein,
+  .d2-col-makor,
+  .d2-col-biur {
+    border-inline: none;
+    padding-inline: 0;
+    min-height: auto;
+  }
+  .d2-col-ein {
+    border-top: 1px solid var(--rule-1);
+    padding-top: var(--s3);
+  }
+  .d2-em-item {
+    position: static !important;
+    margin-bottom: 4px;
+  }
+}

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>שם משמואל — Two-Ink Design Language &amp; D1–D3 Demos</title>
+    <link rel="stylesheet" href="/web/demos/shared/tokens.css" />
+    <style>
+      .gallery-main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: var(--s7) var(--s5) var(--s9);
+      }
+      .gallery-hero {
+        max-width: 44rem;
+        padding-bottom: var(--s6);
+        border-bottom: 1px solid var(--rule-1);
+      }
+      .gallery-eyebrow {
+        font-size: var(--fs-micro);
+        font-weight: 600;
+        color: var(--slate);
+        margin-bottom: var(--s2);
+      }
+      .gallery-hero h1 {
+        font-family: var(--font-makor);
+        font-size: var(--fs-h2);
+        font-weight: 700;
+        margin: 0 0 var(--s3);
+        line-height: 1.25;
+      }
+      .gallery-hero p {
+        font-family: var(--font-biur);
+        font-size: var(--fs-biur);
+        line-height: 1.65;
+        color: var(--ink-2);
+        margin: 0;
+      }
+      .specimen-band {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: var(--s6);
+        padding: var(--s6) 0;
+        border-bottom: 1px solid var(--rule-1);
+      }
+      .specimen-col h2 {
+        font-size: var(--fs-ui);
+        font-weight: 600;
+        color: var(--ink-1);
+        margin: 0 0 var(--s3);
+      }
+      .swatch-row {
+        display: flex;
+        align-items: center;
+        gap: var(--s2);
+        margin-bottom: var(--s2);
+        font-size: var(--fs-micro);
+        color: var(--ink-2);
+      }
+      .swatch-chip {
+        width: 22px;
+        height: 22px;
+        border-radius: var(--r1);
+        border: 1px solid var(--rule-2);
+        flex-shrink: 0;
+      }
+      .seal-row {
+        display: flex;
+        align-items: center;
+        gap: var(--s2);
+        margin-bottom: var(--s2);
+        font-size: var(--fs-micro);
+        color: var(--ink-2);
+      }
+      .design-list {
+        margin-top: var(--s6);
+        display: flex;
+        flex-direction: column;
+      }
+      .design-row {
+        display: grid;
+        grid-template-columns: 200px 1fr auto;
+        align-items: baseline;
+        gap: var(--s5);
+        padding: var(--s5) 0;
+        border-bottom: 1px solid var(--rule-1);
+      }
+      .design-code {
+        font-size: var(--fs-micro);
+        font-weight: 600;
+        color: var(--slate);
+        margin-bottom: var(--s1);
+      }
+      .design-title {
+        font-family: var(--font-makor);
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--ink-1);
+      }
+      .design-desc {
+        font-family: var(--font-biur);
+        font-size: var(--fs-note);
+        line-height: 1.65;
+        color: var(--ink-2);
+      }
+      .design-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border: 1px solid var(--rule-2);
+        border-radius: var(--r1);
+        background: var(--paper-1);
+        color: var(--slate);
+        font-size: var(--fs-micro);
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+      }
+      .design-cta:hover {
+        background: var(--slate-wash);
+        border-color: var(--slate);
+      }
+      @media (max-width: 780px) {
+        .design-row {
+          grid-template-columns: 1fr;
+          gap: var(--s3);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="demo-topbar" class="demo-topbar"></header>
+    <main class="gallery-main">
+      <section class="gallery-hero">
+        <div class="gallery-eyebrow">Two-Ink Sefer Craft · Phase 1 &amp; Layout Directions</div>
+        <h1>טיפוגרפיה נקייה לספר הקודש, מראי מקומות מתחת לשורה ושלוש גישות דף</h1>
+        <p>
+          מערכת העיצוב מאחדת שלוש חלופות של צבע נייר (קלף, ספיה, דיו), שני צבעי דיו פונקציונליים
+          בלבד (צפחה לקישורי מקורות, חום-רובריק להערות נוסח), חוברת ציטוטים צפה מתחת למילים בשם
+          משמואל המציגה תחילה לשון ומראה מקום בלבד, ושלושה אבות-טיפוס שלמים הטעונים מתוך המאגר האמיתי.
+        </p>
+      </section>
+
+      <section class="specimen-band" aria-label="עקרונות המערכת">
+        <div class="specimen-col">
+          <h2>משטח נייר ושני צבעי דיו</h2>
+          <div class="swatch-row">
+            <span class="swatch-chip" style="background: #F7F4EE"></span>
+            <span>Linen (#F7F4EE) · כותב ראשי #1C1A17</span>
+          </div>
+          <div class="swatch-row">
+            <span class="swatch-chip" style="background: #F1E7D4"></span>
+            <span>Sepia (#F1E7D4) · דף פיוטרקוב חמים</span>
+          </div>
+          <div class="swatch-row">
+            <span class="swatch-chip" style="background: #141312"></span>
+            <span>Ink (#141312) · דיו כהה ללילה</span>
+          </div>
+          <div class="swatch-row">
+            <span class="swatch-chip" style="background: #1F3A5F"></span>
+            <span>Prussian Slate (#1F3A5F) · מובאות וציטוטים</span>
+          </div>
+          <div class="swatch-row">
+            <span class="swatch-chip" style="background: #8C2D19"></span>
+            <span>Rubric Oxblood (#8C2D19) · תיקוני דפוס</span>
+          </div>
+        </div>
+
+        <div class="specimen-col">
+          <h2>חותם אימות בן ארבעה מצבים (14px)</h2>
+          <div class="seal-row">
+            <svg width="14" height="14" viewBox="0 0 14 14" class="sm-seal sm-seal-deterministic"><circle cx="7" cy="7" r="4.5" fill="currentColor" /></svg>
+            <span>התאמה מילולית דטרמיניסטית (N-gram / חיפוש מדויק)</span>
+          </div>
+          <div class="seal-row">
+            <svg width="14" height="14" viewBox="0 0 14 14" class="sm-seal sm-seal-blind"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5" /><circle cx="7" cy="7" r="2" fill="currentColor" /></svg>
+            <span>אומת ע״י משגיח עיוור חסר-הקשר</span>
+          </div>
+          <div class="seal-row">
+            <svg width="14" height="14" viewBox="0 0 14 14" class="sm-seal sm-seal-unconfirmed"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2" /></svg>
+            <span>ממתין לאימות מלא</span>
+          </div>
+          <div class="seal-row">
+            <svg width="14" height="14" viewBox="0 0 14 14" class="sm-seal sm-seal-unavailable"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="1.6 2" /></svg>
+            <span>טקסט המקור המלא אינו זמין כעת</span>
+          </div>
+        </div>
+
+        <div class="specimen-col">
+          <h2>מדרג גופנים וללא חיתוך ניקוד</h2>
+          <p style="font-family: var(--font-makor); font-size: 1.375rem; line-height: 1.9; margin: 0;">
+            הִנֵּה <span class="cit-phrase">וַיְכֻלּוּ הַשָּׁמַיִם<sup class="cit-siglum">[1]</sup></span> הַיְסוֹד
+            <span class="rt-abbr" title="ר״ת: כמו שכתוב">כמ״ש</span>
+            ב<span class="text-typo" title="צ״ל: חִיצוֹנִים">חוּצּוּנִים</span>.
+          </p>
+          <p style="font-family: var(--font-biur); font-size: 0.95rem; color: var(--ink-3); margin: var(--s2) 0 0;">
+            ציון צבע צפחה שקט ללא קו תחתון במנוחה; סימון מעלה רובריק נקי (°).
+          </p>
+        </div>
+      </section>
+
+      <section class="design-list" aria-label="אבות-טיפוס לבחינה">
+        <article class="design-row">
+          <div>
+            <div class="design-code">LIVE · PHASE 1</div>
+            <div class="design-title">האפליקציה החיה</div>
+          </div>
+          <div class="design-desc">
+            מימוש מלא של שלב 1 בתוך אפליקציית React הקיימת: סרגל עליון מאוורר, תוכן עניינים שטוח,
+            פסקאות עם ניקוד נקי וכלי צד מוחבאים עד ריחוף, ו־Citation Slip מתחת למובאה.
+          </div>
+          <a class="design-cta" href="/">פתח אפליקציה ←</a>
+        </article>
+
+        <article class="design-row">
+          <div>
+            <div class="design-code">D1 · QUIET CODEX</div>
+            <div class="design-title">דף שקט (Quiet Codex)</div>
+          </div>
+          <div class="design-desc">
+            זרימת ספר ללא כרטיסיות וללא מסגרות מיותרות: עמודת מקור מרכזית ברוחב 32em, מרחב נשימה
+            נדיב, כותרות צד (Step Biur) בחוץ בשוליים מעל 1100px, וחלונית ציטוט מתחת לשורה.
+          </div>
+          <a class="design-cta" href="/web/demos/designs/d1-quiet-codex.html">בחן D1 ←</a>
+        </article>
+
+        <article class="design-row">
+          <div>
+            <div class="design-code">D2 · TZURAS HADAF</div>
+            <div class="design-title">צורת הדף המדורגת</div>
+          </div>
+          <div class="design-desc">
+            דף תלת-אזורי מופרד בקווי שיער דקיקים (1px): ביאור פנימי (13em), גוף הש״מ ממורכז
+            (30em) עם אותיות מפתח (א)(ב)(ג), ו״עין משפט״ חיצוני המיושר דינמית לגובה המילים בפנים.
+          </div>
+          <a class="design-cta" href="/web/demos/designs/d2-tzuras-hadaf.html">בחן D2 ←</a>
+        </article>
+
+        <article class="design-row">
+          <div>
+            <div class="design-code">D3 · STUDY DESK</div>
+            <div class="design-title">שולחן חברותא</div>
+          </div>
+          <div class="design-desc">
+            שולחן עבודה אדריכלי בן שלושה טורים המופרדים בקווי 1px: תוכן עניינים משמאל, טקסט מיושר
+            לימין ומבוא כרונולוגי במרכז, ועמודת מנגנון משיח שמעבירה בלחיצה את לשוניות השכבה השנייה.
+          </div>
+          <a class="design-cta" href="/web/demos/designs/d3-study-desk.html">בחן D3 ←</a>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="/web/demos/index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+# 64 — Two-Ink Design Language, Below-Span Citation Slip & D1–D3 Layout Prototypes
+
+## Summary
+
+- Replaces rainbow stream badges, emoji-prefixed UI buttons, decorative double borders, and an intrusive full-height citation drawer with a cohesive **Two-Ink Sefer Craft** design system across the React reading application ([web/styles.css](../../web/styles.css), [index.html](../../index.html), [Icons.tsx](../../web/src/components/common/Icons.tsx), [DisplayPrefsPopover.tsx](../../web/src/components/common/DisplayPrefsPopover.tsx)).
+- Reorganizes citation, parallel, and internal self-reference popups into an anchored **below-span Citation Slip** ([CitationSlip.tsx](../../web/src/components/reader/CitationSlip.tsx), [CitationSlip.module.css](../../web/src/components/reader/CitationSlip.module.css)) whose Layer 1 presents strictly the source reference, 4-state Verification Seal, external source link, and source excerpt directly below the clicked *Shem MiShmuel* span, progressively disclosing witnesses, expounders, parallels, cross-references, unavailable search leads, and verification receipts in Layer-2 underline tabs (and reserving `#source-drawer` for the dockable Blind Audit viewer).
+- Builds three interactive layout prototypes (`D1: Quiet Codex`, `D2: Tzuras HaDaf`, `D3: Study Desk`) plus a shared design-system gallery under `web/demos/` ([web/demos/index.html](../../web/demos/index.html)) powered by real corpus JSON shards and safe DOM construction ([demo-core.js](../../web/demos/shared/demo-core.js)).
+
+---
+
+## Details
+
+### 1. Unified Two-Ink Design Language & Nikud-Safe Inline Grammar
+
+1. **Three Paper Surfaces & Two Functional Inks** ([web/styles.css](../../web/styles.css), [index.html](../../index.html)):
+   - Defines explicit tonal surfaces (`--paper-0`, `--paper-1`, `--paper-2`), four ink levels (`--ink-1`..`--ink-4`), hairline rules (`--rule-1`, `--rule-2`), and semantic inks: Prussian Slate (`--slate`) for cited/parallel links and Rubric Oxblood (`--rubric`) exclusively for diplomatic typo notes, alongside forest Seal Green (`--seal`) for verification status.
+   - Paper presets are calibrated for Linen (`#F7F4EE`, default), Sepia (`#F1E7D4`), and Ink (`#141312`), with `Frank Ruhl Libre` defaulted for Makor text.
+   - Retires all 10 `--stream-*` rainbow pill colors and decorative double card borders (`.sefer-sheet::before` removed).
+2. **Unified 1.5px Monoline Iconography & 4-State Verification Seal** ([Icons.tsx](../../web/src/components/common/Icons.tsx), [sealStatus.ts](../../web/src/utils/sealStatus.ts)):
+   - Replaces Unicode dingbats and emoji prefixes (`🖨`, `✓`, `⤢`, `↩`, `📋`, `🖍`, `📝`, `🔖`, `⬇`, `⬆`, `📥`, `🚩`, `🗑`, `○`) across TopBar, ToC, segment gutter tools, selection toolbar, study controls, print modal, and mistake modal with crisp `20x20` (`stroke-width: 1.5`) monoline SVG icons.
+   - Introduces the `14x14` `VerificationSeal` with four distinct geometric states (`deterministic` filled disc, `blind` concentric seal, `unconfirmed` dashed circle, `unavailable` muted dotted ring) and clean `sealStatus.ts` helpers separated from React component files for Fast Refresh compatibility.
+3. **Decluttered TopBar, Display Preferences & Cardless Concordances** ([TopBar.tsx](../../web/src/components/layout/TopBar.tsx), [DisplayPrefsPopover.tsx](../../web/src/components/common/DisplayPrefsPopover.tsx)):
+   - Trims desktop TopBar to four underline-indicated section links plus five monoline utility controls (`Search`, `My Study`, `Mistakes`, `Display Prefs`, and the `VerificationSeal` provenance badge), consolidating Theme, Font Family, Font Scale (`%`), Nikud/Punctuation toggles, Density, Language (`עב | EN`), and inline annotation checkboxes inside `#display-prefs-popover`.
+   - Flattens ToC navigation and index views (`.index-card`, `.theme-constellation-card`, `.locus-chip`) onto hairline rules (`32px` breathing rhythm between segments; `.seg-gutter-tools` revealed on hover/focus/active).
+4. **Nikud-Safe Inline Grammar** ([web/styles.css](../../web/styles.css), [SeferReader.tsx](../../web/src/components/reader/SeferReader.tsx)):
+   - Replaces resting underlines on `.cit-phrase`, `.rt-abbr`, and `.term-gloss` (which previously crossed Hebrew sub-linear vowel points) with quiet Slate ink shift (`--slate`) on citations and hover/focus-only dotted underlines offset to `0.52em`.
+   - Marks diplomatic Piotrków print typos via a superscript rubric degree glyph (`.text-typo::after` `"°"`), suppressed cleanly when `data-quiet-markup="true"` is enabled.
+   - Orders inline annotation trigger matching (`.rt-abbr, .term-gloss, .text-typo`) ahead of `.cit-phrase` inside `SeferReader` `handleClick` so nested glosses/abbreviations inside cited phrases open `#rt-popover` rather than opening the citation slip.
+
+### 2. Below-Span Citation Slip (`CitationSlip.tsx`)
+
+1. **Viewport-Anchored Layer-1 Purity** ([CitationSlip.tsx](../../web/src/components/reader/CitationSlip.tsx), [popoverStore.ts](../../web/src/reader/popoverStore.ts)):
+   - Uses `getClientRects()` (`getLastLineAnchorRect`) so `#citation-slip` (`<= 544px` wide) anchors directly below the last line of the clicked origin span (flipping above only when bottom clearance is insufficient) with its notched pointer aligned horizontally to the span.
+   - Layer 1 displays strictly the source header (with `VerificationSeal`), prev/next citation controls (plus overlap-range switcher when multiple citations cover overlapping words), external source link, close button, and the source excerpt (`HighlightedExcerpt` with `quote_spans` + `diyuk_span`).
+   - On viewports under `720px`, renders as a touch swipe-down bottom sheet (`attachBottomSheetSwipe` bound to `[data-slip-header="1"]`).
+2. **Progressive Layer-2 Disclosure Tabs**:
+   - Moves Classical Witnesses (`עדים`), Expounding Sources (`מפרשים`), In-Maamar Parallels (`מקבילות`), Cross-Year Shem MiShmuel Occurrences (`בשם משמואל`), Unavailable Catalog Search Links & Leads (`חיפוש`), and Verification / Chain / Quote-in-SM / Source License / Report Mistake (`אימות`) into accessible WAI-ARIA `role="tablist"` tabs along the slip footer.
+   - Preserves `#source-drawer` exclusively for full Blind Audit reports (`?audit=...`) including side-by-side desktop docking (`#btn-drawer-dock`).
+
+### 3. Interactive D1–D3 Layout Prototypes (`web/demos/`)
+
+1. **Shared Corpus & Slip Runtime** ([demo-core.js](../../web/demos/shared/demo-core.js), [tokens.css](../../web/demos/shared/tokens.css)):
+   - Fetches real corpus JSON shards (`/data/maamarim/vayeshev/vayeshev-5680-01.json` and `vayeshev-5671-01.json`) via safe DOM helpers (`createElement` / `textContent`, zero `innerHTML`) with shared Linen/Sepia/Ink theme persistence, Nikud toggle, raw-to-pointed span mapping, and a shared below-span Citation Slip controller.
+   - Serves Vite dev assets via external `.js` entry modules (`web/demos/index.js`, `d1-quiet-codex.js`, `d2-tzuras-hadaf.js`, `d3-study-desk.js`) to avoid `@vitejs/plugin-react` `?html-proxy` script-transform failures on auxiliary HTML pages, and uses local `/fonts/SBL_Hbrw.ttf` plus system font stacks for zero offline console errors.
+2. **Three Distinct Typographic Directions**:
+   - **D1 — Quiet Codex** ([d1-quiet-codex.html](../../web/demos/designs/d1-quiet-codex.html)): sheetless `--paper-0` surface, centered `32em` reading column, hairline prologue + `❧` fleuron, and `11em` outer shoulder-note *biur* above `1100px`.
+   - **D2 — Tzuras HaDaf** ([d2-tzuras-hadaf.html](../../web/demos/designs/d2-tzuras-hadaf.html)): 3-zone classical Daf (`13em | 30em | 13em`) divided by `1px` rules with per-segment `(א)(ב)(ג)` Hebrew sigla and dynamic `positionEinMishpat()` vertical alignment with collision-free stacking and bidirectional hover highlighting.
+   - **D3 — Study Desk** ([d3-study-desk.html](../../web/demos/designs/d3-study-desk.html)): 3-column architectural workbench (`220px` structure rail, `33em` ragged-RTL Makor + 2-column Mavo reference table, `360px` `IntersectionObserver`-synced Chavruta ledger) featuring right-pane Layer-2 tab handoff and a `[◫]` pin-beside comparison slot.
+
+### 4. Verification
+
+- TypeScript + ESLint + JS Unit Tests (`npm run check`): passed cleanly (`tsc`, `eslint --max-warnings=0`, 171/171 unit tests).
+- Vite Production Build (`npm run build`): passed cleanly (`dist/` bundle generated).
+- Demo Playwright Probe (`verify-demos.mjs`): verified `/web/demos/index.html`, `d1-quiet-codex.html`, `d2-tzuras-hadaf.html`, and `d3-study-desk.html` render real Hebrew corpus segments (`13` segments on D1, `67` collision-free *Ein Mishpat* entries on D2), open below-span Citation Slips with hidden Layer 2 until tab activation, pin comparisons beside D3, toggle Sepia/Nikud, and emit `0` console/page errors.
+- Full Live-UI Playwright Suite (`npx playwright test`) and `uv run python scripts/verify_docs.py` verified clean before final commits.
