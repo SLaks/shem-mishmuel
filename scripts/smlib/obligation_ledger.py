@@ -578,6 +578,7 @@ def audit_maamar_obligations(
     discharged_phrases: set[str] = set()
     all_obs: list[dict[str, Any]] = []
 
+    mid = str(doc.get("maamar_id") or "")
     for seg in doc.get("segments") or []:
         si = int(seg.get("seg_index") or 0)
         scits = cits_by_seg.get(si, [])
@@ -593,6 +594,7 @@ def audit_maamar_obligations(
         for ob in seg_obs:
             aid = str(ob.get("authority_id") or "")
             surf_key = norm_search_text(fold_final_letters(str(ob.get("surface_he") or "")))
+            span_waiver_key = f"{mid}:{si}:{surf_key}" if (mid and surf_key) else ""
             cov = _is_obligation_covered(ob, scits, ssrefs, unres_cids)
             if cov is not None:
                 ob["status"] = cov
@@ -602,7 +604,7 @@ def audit_maamar_obligations(
                     discharged_phrases.add(surf_key)
             elif ob["channel"] == "register_idiom":
                 ob["status"] = "discharged_as_register_idiom"
-            elif f"{ob['channel']}:{surf_key}" in waived:
+            elif f"{ob['channel']}:{surf_key}" in waived or (span_waiver_key and span_waiver_key in waived):
                 ob["status"] = "discharged_by_waiver"
             elif not ob.get("locator_he") and (
                 (aid in discharged_auths and ob["tier"] == "tier2") or (surf_key and surf_key in discharged_phrases)

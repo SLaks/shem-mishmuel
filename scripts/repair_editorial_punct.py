@@ -284,7 +284,7 @@ def _repair_parallels_metadata(doc: dict[str, Any], works_reg: Any) -> bool:
     return changed
 
 
-def run_repair() -> int:
+def run_repair(*, run_dir: Path | None = None) -> int:
     lic_resolver = slr.SourceLicenseResolver()
     lrn_store = AdaptiveLearningStore.load()
     ctx_overrides = rnh.load_contextual_overrides()
@@ -303,6 +303,12 @@ def run_repair() -> int:
     iv_before = 0
     iv_after = 0
 
+    scoped_mids: set[str] | None = None
+    if run_dir is not None:
+        from smlib.schemas import resolve_run_scope
+
+        scoped_mids = {sp.stem for sp in resolve_run_scope(run_dir, SHARDS_DIR).shard_paths}
+
     all_paths = sorted(SHARDS_DIR.rglob("*.json"))
     all_needed_refs: set[str] = set()
     for sp in all_paths:
@@ -312,10 +318,11 @@ def run_repair() -> int:
         shard_docs[mid] = doc
         shard_paths[mid] = sp
         prior_hashes[mid] = hashlib.sha1(raw_txt.encode("utf-8")).hexdigest()
-        for c in doc.get("citations") or []:
-            sr = str(c.get("sefaria_ref") or "").strip()
-            if sr and not sr.startswith("External:"):
-                all_needed_refs.add(sr)
+        if scoped_mids is None or mid in scoped_mids:
+            for c in doc.get("citations") or []:
+                sr = str(c.get("sefaria_ref") or "").strip()
+                if sr and not sr.startswith("External:"):
+                    all_needed_refs.add(sr)
 
     score_ctx = (
         CitationCorpusContext.from_sqlite(SQLITE_PATH, needed_refs=all_needed_refs)
@@ -327,6 +334,8 @@ def run_repair() -> int:
         cur = conn.cursor()
         shingle_index = rnh.build_tanach_shingle_index(cur)
         for mid, doc in sorted(shard_docs.items()):
+            if scoped_mids is not None and mid not in scoped_mids:
+                continue
             sp = shard_paths[mid]
             iv_before += sum(1 for c in doc.get("citations", []) if c["citation_id"].startswith("cit-iv-"))
             ch_cit = ccb.process_shard_chains_and_diyuk(
@@ -422,8 +431,11 @@ def run_repair() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Repair citations, inner verses, diyuk, and editorial punctuation.")
-    ap.parse_args()
-    return run_repair()
+    ap.add_argument(
+        "--run-dir", default=None, help="Optional run dir to scope repair strictly to its range_plan sections"
+    )
+    args = ap.parse_args()
+    return run_repair(run_dir=Path(args.run_dir) if args.run_dir else None)
 
 
 if __name__ == "__main__":

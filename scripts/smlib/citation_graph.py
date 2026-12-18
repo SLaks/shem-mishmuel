@@ -620,7 +620,11 @@ def _build_natural_angle_label(
                 break
             chosen_words.append(w)
             total_len += add_len
-        while len(chosen_words) >= 2 and chosen_words[-1] in _TRAILING_CONNECTOR_WORDS:
+        was_truncated = len(chosen_words) < len(words)
+        while len(chosen_words) >= 2 and (
+            chosen_words[-1] in _TRAILING_CONNECTOR_WORDS
+            or (was_truncated and len(chosen_words[-1]) >= 4 and chosen_words[-1].endswith("ת"))
+        ):
             chosen_words.pop()
         if len(chosen_words) >= 2 and all(_is_clean_surface_token(w) for w in chosen_words):
             return f"כיוון: {' '.join(chosen_words)}"

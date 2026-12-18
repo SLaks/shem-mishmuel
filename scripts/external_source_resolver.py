@@ -3196,8 +3196,9 @@ class LocalMultiProviderMatcher:
             ):
                 _consider(f_prov, f_ref, f_u, f_whe, f_ht, f_hr, f_cat)
 
-        # 4(b). Work-scoped Aramaic/liturgical inverted scan (full work scan up to 40,000 when work-specific)
-        if best_match is None and can_auto_verify:
+        # 4(b). Work-scoped Aramaic/liturgical inverted scan (skip oral/family traditions & broad non-specific buckets)
+        unavail_cat_probe, _, _ = uss.classify_unavailability(display_ref_he, exact_text, eff_req_refs, [], [])
+        if best_match is None and can_auto_verify and unavail_cat_probe != "oral_or_family_tradition":
             wd_res = ProgressWatchdog(
                 "ext_step4b", total=1, heartbeat_s=30.0, warn_item_s=10.0, max_item_s=max_resolve_seconds, logger=log
             )
@@ -3217,7 +3218,7 @@ class LocalMultiProviderMatcher:
             ]
             use_stem_prefilter = len(q_prefilter_stems) >= 2
             scan_cap = 40_000 if is_specific_work else 1_600
-            max_raw_checks = 200_000
+            max_raw_checks = 40_000 if is_specific_work else 12_000
             raw_checked = 0
             rescue_scanned = 0
             for bk_prefix, bk_cat, bk_he, srefs in self.sef_by_book:
@@ -3227,6 +3228,8 @@ class LocalMultiProviderMatcher:
                     or wd_res.check_item_deadline(citation_id)
                 ):
                     break
+                if not is_specific_work and len(srefs) > 5_000:
+                    continue
                 if hrr.is_non_classical_ref(bk_prefix):
                     continue
                 ok_w, _ = is_work_consistent(display_ref_he, eff_req_refs, bk_prefix, bk_he, bk_cat, "sefaria")

@@ -37,6 +37,8 @@ from smlib.schemas import (
     ParallelBlindVerdict,
     ParallelScores,
     RTDisambiguationDecision,
+    ExpounderStage1Verdict,
+    ExpounderStage2Verdict,
     SelfRefAuthorDecision,
     SelfRefBlindVerdict,
     TypoBlindVerdict,
@@ -1237,6 +1239,67 @@ def validate_typo_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int,
     return len(exp_by_id), errors, warnings
 
 
+def validate_expounder_s1(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_ids = [
+        str(it.get("bid") or it.get("blind_id") or it.get("id"))
+        for it in in_items
+        if isinstance(it, dict) and (it.get("bid") or it.get("blind_id") or it.get("id"))
+    ]
+    out_by_id = _check_id_parity(
+        exp_ids,
+        out_items,
+        lambda x: x.get("bid") or x.get("blind_id") or x.get("id"),
+        "expounder_s1",
+        errors,
+    )
+    for bid in exp_ids:
+        raw_v = out_by_id.get(bid)
+        if not raw_v:
+            continue
+        parsed_v, parse_err = try_parse_verdict(raw_v, ExpounderStage1Verdict)
+        if parsed_v is None:
+            errors.append(f"[{bid}] Invalid expounder_s1 verdict: {parse_err}")
+            continue
+        if not _is_valid_unpointed_he(parsed_v.reason_short, min_len=4, max_len=160):
+            errors.append(f"[{bid}] Invalid/short/pointed/ASCII reason_short: {parsed_v.reason_short!r}")
+    return len(exp_ids), errors, warnings
+
+
+def validate_expounder_s2(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_ids = [
+        str(it.get("bid") or it.get("blind_id") or it.get("id"))
+        for it in in_items
+        if isinstance(it, dict) and (it.get("bid") or it.get("blind_id") or it.get("id"))
+    ]
+    out_by_id = _check_id_parity(
+        exp_ids,
+        out_items,
+        lambda x: x.get("bid") or x.get("blind_id") or x.get("id"),
+        "expounder_s2",
+        errors,
+    )
+    for bid in exp_ids:
+        raw_v = out_by_id.get(bid)
+        if not raw_v:
+            continue
+        parsed_v, parse_err = try_parse_verdict(raw_v, ExpounderStage2Verdict)
+        if parsed_v is None:
+            errors.append(f"[{bid}] Invalid expounder_s2 verdict: {parse_err}")
+            continue
+        if parsed_v.verdict == "accepted":
+            if not _is_valid_unpointed_he(parsed_v.angle_label_he, min_len=4, max_len=60):
+                errors.append(f"[{bid}] Invalid/short/pointed/ASCII angle_label_he: {parsed_v.angle_label_he!r}")
+            if not _is_valid_unpointed_he(parsed_v.one_line_note_he, min_len=8, max_len=200):
+                errors.append(f"[{bid}] Invalid/short/pointed/ASCII one_line_note_he: {parsed_v.one_line_note_he!r}")
+        elif parsed_v.notes and not _is_valid_unpointed_he(parsed_v.notes, min_len=3, max_len=200):
+            errors.append(f"[{bid}] Invalid/pointed/ASCII rejected notes: {parsed_v.notes!r}")
+    return len(exp_ids), errors, warnings
+
+
 VALIDATORS = {
     "split": (validate_split, None),
     "option_c": (validate_option_c, None),
@@ -1256,6 +1319,8 @@ VALIDATORS = {
     "unresolved_blind": (validate_unresolved_blind, "verdicts"),
     "typo_triage": (validate_typo_triage, None),
     "typo_blind": (validate_typo_blind, "verdicts"),
+    "expounder_s1": (validate_expounder_s1, "verdicts"),
+    "expounder_s2": (validate_expounder_s2, "verdicts"),
 }
 
 
@@ -1271,7 +1336,7 @@ def main() -> int:
     out_path = Path(args.out_path)
     validator_fn, out_wrapper = VALIDATORS[args.kind]
 
-    in_wrapper = "items" if args.kind == "rtbatch" else None
+    in_wrapper = "items" if args.kind in ("rtbatch", "expounder_s1", "expounder_s2") else None
     in_items, in_err = _load_json_list(in_path, wrapper_key=in_wrapper)
     if in_err or in_items is None:
         print(f"ERROR: {in_err}")

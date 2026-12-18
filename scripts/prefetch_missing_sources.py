@@ -146,6 +146,25 @@ def _load_run_segments(run_dir: Path, *, maamarim_dir: Path | None = None) -> li
         if out:
             return out
 
+    units_p = run_dir / "split_units.json"
+    if units_p.exists():
+        units_doc = fast_loads(units_p.read_bytes())
+        units = (
+            units_doc.get("units")
+            if isinstance(units_doc, dict)
+            else (units_doc if isinstance(units_doc, list) else [])
+        )
+        for it in units or []:
+            if not isinstance(it, dict):
+                continue
+            mid = str(it.get("maamar_id") or it.get("id") or "")
+            for seg in it.get("segments") or []:
+                raw = str(seg.get("source_raw") or seg.get("raw") or seg.get("text") or "")
+                if raw:
+                    out.append((mid, int(seg.get("seg_index") or seg.get("s") or 0), raw))
+        if out:
+            return out
+
     split_p = run_dir / "split_chapters.json"
     if split_p.exists():
         split_doc = fast_loads(split_p.read_bytes())
@@ -153,7 +172,7 @@ def _load_run_segments(run_dir: Path, *, maamarim_dir: Path | None = None) -> li
         for it in items:
             mid = str(it.get("maamar_id") or it.get("id") or "")
             for seg in it.get("segments") or []:
-                raw = str(seg.get("source_raw") or seg.get("text") or "")
+                raw = str(seg.get("source_raw") or seg.get("raw") or seg.get("text") or "")
                 if raw:
                     out.append((mid, int(seg.get("seg_index") or seg.get("s") or 0), raw))
         if out:

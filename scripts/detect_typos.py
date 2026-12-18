@@ -2044,7 +2044,8 @@ def score_mlm_logodds_for_segment(
 
     max_sub = int(getattr(cfg, "mlm_max_subtokens", 4))
     mlm_max_len = int(getattr(cfg, "mlm_max_length", cfg.max_length))
-    hits: list[dict[str, Any]] = []
+    mlm_batch_size = max(1, int(getattr(cfg, "mlm_batch_size", 16)))
+    pending: list[tuple[int, str, list[int], list[tuple[str, list[int], int, int]], str]] = []
     evaluated = 0
     for idx, raw_tok in enumerate(tok_words):
         if evaluated >= cfg.mlm_max_targets_per_seg:
@@ -2089,25 +2090,19 @@ def score_mlm_logodds_for_segment(
                 cleaned_ctx = strip_diacritics(tok_words[j])
                 if cleaned_ctx != mask_tok:
                     ctx_words.append(cleaned_ctx)
-        enc = tokenizer(" ".join(ctx_words), truncation=True, max_length=mlm_max_len, return_tensors="pt")
-        in_ids = enc["input_ids"][0]
-        seq_list = in_ids.tolist() if hasattr(in_ids, "tolist") else list(in_ids)
-        mask_positions = [p for p, tid in enumerate(seq_list) if tid == mask_id]
-        if len(mask_positions) != sub_k:
-            continue
+        pending.append((idx, core, orig_sub_ids, nbr_cands, " ".join(ctx_words)))
 
-        model_inputs = {k: v for k, v in enc.items() if k != "offset_mapping"}
-        with torch.no_grad():
-            logits = model(**model_inputs).logits
-            log_probs_raw = torch.log_softmax(logits, dim=-1)
-            mask_log_probs: list[list[float]] = []
-            for mp in mask_positions:
-                try:
-                    lp = log_probs_raw[0, mp]
-                except TypeError:
-                    lp = log_probs_raw[0][mp]
-                mask_log_probs.append(lp.tolist() if hasattr(lp, "tolist") else list(lp))
+    if not pending:
+        return []
 
+    def _score_row(
+        idx: int,
+        core: str,
+        orig_sub_ids: list[int],
+        nbr_cands: list[tuple[str, list[int], int, int]],
+        mask_log_probs: list[list[float]],
+    ) -> dict[str, Any] | None:
+        sub_k = len(orig_sub_ids)
         orig_lp = sum(float(mask_log_probs[k][orig_sub_ids[k]]) for k in range(sub_k))
         best_hit: dict[str, Any] | None = None
         for nw, alt_sub_ids, nsm, ncl in nbr_cands:
@@ -2125,8 +2120,67 @@ def score_mlm_logodds_for_segment(
                         "sm_count": nsm,
                         "classical_count": ncl,
                     }
-        if best_hit is not None:
-            hits.append(best_hit)
+        return best_hit
+
+    hits: list[dict[str, Any]] = []
+    for b_start in range(0, len(pending), mlm_batch_size):
+        chunk = pending[b_start : b_start + mlm_batch_size]
+        ctx_batch = [item[4] for item in chunk]
+        used_batched = False
+        if len(chunk) > 1:
+            try:
+                enc = tokenizer(
+                    ctx_batch,
+                    padding=True,
+                    truncation=True,
+                    max_length=mlm_max_len,
+                    return_tensors="pt",
+                )
+                model_inputs = {k: v for k, v in enc.items() if k != "offset_mapping"}
+                with torch.no_grad():
+                    logits = model(**model_inputs).logits
+                    log_probs_raw = torch.log_softmax(logits, dim=-1)
+                for row_i, (idx, core, orig_sub_ids, nbr_cands, _ctx_str) in enumerate(chunk):
+                    in_ids = enc["input_ids"][row_i]
+                    seq_list = in_ids.tolist() if hasattr(in_ids, "tolist") else list(in_ids)
+                    mask_positions = [p for p, tid in enumerate(seq_list) if tid == mask_id]
+                    if len(mask_positions) != len(orig_sub_ids):
+                        continue
+                    mask_log_probs: list[list[float]] = []
+                    for mp in mask_positions:
+                        try:
+                            lp = log_probs_raw[row_i, mp]
+                        except TypeError:
+                            lp = log_probs_raw[row_i][mp]
+                        mask_log_probs.append(lp.tolist() if hasattr(lp, "tolist") else list(lp))
+                    hit = _score_row(idx, core, orig_sub_ids, nbr_cands, mask_log_probs)
+                    if hit is not None:
+                        hits.append(hit)
+                used_batched = True
+            except (TypeError, ValueError, KeyError, IndexError):
+                used_batched = False
+        if not used_batched:
+            for idx, core, orig_sub_ids, nbr_cands, ctx_str in chunk:
+                enc = tokenizer(ctx_str, truncation=True, max_length=mlm_max_len, return_tensors="pt")
+                in_ids = enc["input_ids"][0]
+                seq_list = in_ids.tolist() if hasattr(in_ids, "tolist") else list(in_ids)
+                mask_positions = [p for p, tid in enumerate(seq_list) if tid == mask_id]
+                if len(mask_positions) != len(orig_sub_ids):
+                    continue
+                model_inputs = {k: v for k, v in enc.items() if k != "offset_mapping"}
+                with torch.no_grad():
+                    logits = model(**model_inputs).logits
+                    log_probs_raw = torch.log_softmax(logits, dim=-1)
+                    mask_log_probs = []
+                    for mp in mask_positions:
+                        try:
+                            lp = log_probs_raw[0, mp]
+                        except TypeError:
+                            lp = log_probs_raw[0][mp]
+                        mask_log_probs.append(lp.tolist() if hasattr(lp, "tolist") else list(lp))
+                hit = _score_row(idx, core, orig_sub_ids, nbr_cands, mask_log_probs)
+                if hit is not None:
+                    hits.append(hit)
     return hits
 
 

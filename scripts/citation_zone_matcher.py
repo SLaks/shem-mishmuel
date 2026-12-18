@@ -1157,11 +1157,15 @@ def scan_fts_candidates_in_segment(
     elif len(fts_cache) > 50_000:
         fts_cache.clear()
 
+    ancestor_cache: dict[tuple[str, str], tuple[str, str, str, str, float] | None] = {}
+    coarse_tanach_cache: dict[tuple[str, str], tuple[str, str, str, float] | None] = {}
     for z in zones:
         if wd.check_item_deadline():
             break
         z_sw, z_ew = z["start_w"], z["end_w"]
-        step = 2 if z.get("cue_kind") in ("opening", "discourse") else 1
+        zone_len = z_ew - z_sw + 1
+        step = 2 if (z.get("cue_kind") in ("opening", "discourse") or zone_len > 25) else 1
+        prev_fts_q = ""
         # Collect content tokens in zone
         for i in range(z_sw, z_ew + 1, step):
             if wd.check_item_deadline():
@@ -1185,6 +1189,9 @@ def scan_fts_candidates_in_segment(
                 if near_distance > 0 and len(fts_terms) >= 2
                 else quoted_terms
             )
+            if fts_q == prev_fts_q:
+                continue
+            prev_fts_q = fts_q
             rows = fts_cache.get(fts_q)
             if rows is None:
                 collected: list[tuple[str, str, str, str]] = []
@@ -1219,9 +1226,16 @@ def scan_fts_candidates_in_segment(
                 if era_year is not None and era_year > 1926:
                     continue
                 eff_sref, eff_he_ref, eff_he = r_sref, r_he_ref, r_he
+                raw_ov = asymmetric_word_overlap(phrase_raw, eff_he)
+                # Fast-reject low-overlap hits BEFORE expensive inner-loop SQL ancestor/coarse-Tanach queries
+                if raw_ov < 0.60 and not (canon_cat == "tanach" and cm.is_coarse_tanach_ref(eff_sref)):
+                    continue
                 # Inverse quotation genealogy: if hit is Tier >= 4, check if a Tier 1-3 primary source owns the phrase
                 if tier >= chron.TIER_EARLY_ACHARONIM:
-                    anc_hit = trace_primary_ancestor_from_late_hits(conn, phrase_raw, str(r_he))
+                    anc_key = (exp_cons, r_sref)
+                    if anc_key not in ancestor_cache:
+                        ancestor_cache[anc_key] = trace_primary_ancestor_from_late_hits(conn, phrase_raw, str(r_he))
+                    anc_hit = ancestor_cache[anc_key]
                     if anc_hit is not None:
                         eff_sref, eff_he_ref, canon_cat, eff_he, _anc_ov = anc_hit
                         tier, _ = chron.classify_witness_chronology(eff_sref, canon_cat)
@@ -1232,12 +1246,15 @@ def scan_fts_candidates_in_segment(
                 if not compatible_zone_for_ref(z, eff_sref, overlap=0.90 if canon_cat == "tanach" else 0.0):
                     continue
                 if canon_cat == "tanach" and cm.is_coarse_tanach_ref(eff_sref):
-                    resolved = resolve_coarse_tanach_ref(conn, eff_sref, phrase_raw)
+                    ct_key = (exp_cons, eff_sref)
+                    if ct_key not in coarse_tanach_cache:
+                        coarse_tanach_cache[ct_key] = resolve_coarse_tanach_ref(conn, eff_sref, phrase_raw)
+                    resolved = coarse_tanach_cache[ct_key]
                     if resolved is not None:
                         eff_sref, eff_he_ref, eff_he, _ov_r = resolved
                     elif len(eff_he.split()) > 120:
                         continue
-                ov = asymmetric_word_overlap(phrase_raw, eff_he)
+                ov = raw_ov if eff_he is r_he else asymmetric_word_overlap(phrase_raw, eff_he)
                 if not compatible_zone_for_ref(z, eff_sref, overlap=ov):
                     continue
                 # Strict threshold: >= 0.72 for Tanach/Bavli/Rashi/Midrash, or >= 0.80 in discourse zone

@@ -242,9 +242,27 @@ def bootstrap_registry() -> dict[str, Any]:
         for item in (reg.get("authorities") or [])
         if isinstance(item, dict) and item.get("authority_id") and isinstance(item.get("zone_rule"), dict)
     }
+    generic_title_words = frozenset(
+        {"קדוש", "ספר", "חלק", "דברי", "פירוש", "חדושי", "חידושי", "תורה", "רבי", "רב", "מדרש"}
+    )
+
+    def _is_generic_standalone_title(title_he: str) -> bool:
+        toks = [t for t in title_he.replace('"', "").replace("'", "").split() if t]
+        return not toks or all(strip_proclitic_prefix(t, generic_title_words) is not None for t in toks)
+
     seed_ids = {item["authority_id"] for item in _SEED_AUTHORITIES}
     preserved_curated = [
-        item for item in (reg.get("authorities") or []) if item.get("status") in ("curated", "non_source")
+        item
+        for item in (reg.get("authorities") or [])
+        if isinstance(item, dict)
+        and (
+            item.get("status") in ("curated", "non_source")
+            or (
+                item.get("status") == "active"
+                and str(item.get("authority_id") or "").startswith("auto_")
+                and any(not _is_generic_standalone_title(str(a)) for a in (item.get("aliases_he") or []))
+            )
+        )
     ]
     auth_by_id: dict[str, dict[str, Any]] = {}
     for item in _SEED_AUTHORITIES + preserved_curated:
@@ -299,6 +317,7 @@ def bootstrap_registry() -> dict[str, Any]:
                 if (
                     t_he
                     and len(t_he) >= 4
+                    and not _is_generic_standalone_title(t_he)
                     and pref
                     and pref not in prefix_to_id
                     and cid not in ("tanach", "bavli", "yerushalmi", "mishnah_tosefta")
@@ -322,7 +341,6 @@ def bootstrap_registry() -> dict[str, Any]:
                             prefix_to_id[pref] = aid
 
     # Build content-word lexicon per authority to prevent promoting unrelated discourse acronyms
-    generic_title_words = frozenset({"קדוש", "ספר", "חלק", "דברי", "פירוש", "חדושי", "חידושי", "תורה", "רבי", "רב"})
     auth_title_words: dict[str, set[str]] = {}
     for aid, ent in auth_by_id.items():
         words: set[str] = set()
@@ -606,6 +624,27 @@ def _search_candidates_for_clause(
                 "excerpt_he": ex,
             }
 
+    # 0. Deterministic explicit Hebrew locator fast-path (`פסחים (ס"ח)`, `רמב"ם פ"ט מה' מלכים הל' י"ד`, `כוזרי ב' ס"ב`)
+    for probe_txt in (clause_raw[:90], expanded_clause[:110]):
+        parsed_sref = hrr.parse_hebrew_classical_ref(probe_txt)
+        if not parsed_sref:
+            continue
+        exact_rows = cur.execute(
+            "SELECT sefaria_ref, he_text, he_ref FROM segments "
+            "WHERE (sefaria_ref = ? OR sefaria_ref LIKE ? OR sefaria_ref LIKE ?) "
+            "AND word_count <= 2500 LIMIT 8",
+            (parsed_sref, f"{parsed_sref}:%", f"{parsed_sref} %"),
+        ).fetchall()
+        if exact_rows:
+            q_set_loc = set(norm_words)
+            for sr, htxt, href in exact_rows:
+                if not htxt or len(htxt) > 20000:
+                    continue
+                t_set = {czm.skeleton_vav_yod(_strip_proclitic(w)) for w in czm.norm_cons(htxt).split() if len(w) >= 2}
+                ov = len(q_set_loc & t_set) / max(1, len(q_set_loc))
+                _add_cand(sr, htxt, min(0.98, 0.80 + 0.18 * ov), "explicit_locator", he_ref_hint=href or "")
+            break
+
     # 1. Cross-maamar citation memory
     for n in (4, 3):
         for i in range(max(0, len(norm_words) - n + 1)):
@@ -712,6 +751,7 @@ def _search_candidates_for_clause(
     ranked = sorted(cand_map.values(), key=lambda x: -x["score"])
     chosen: dict[str, dict[str, Any]] = {}
     for bucket in (
+        [c for c in ranked if c["via"] == "explicit_locator"][:2],
         [c for c in ranked if c["via"] == "memory"][:2],
         [c for c in ranked if c["via"] == "scoped_fts"][:3],
         [c for c in ranked if c["via"] == "scoped_e5"][:3],
@@ -1177,6 +1217,19 @@ def record_cue_rescan_feedback(
                 run_id=run_id,
                 example=str(inv_it.get("clause_he") or "")[:120],
             )
+            inv_mid = str(inv_it.get("maamar_id") or "")
+            inv_si = inv_it.get("seg_index")
+            if inv_mid and inv_si is not None:
+                from smlib.hebrew_norm import fold_final_letters, norm_search_text
+
+                surf_key = norm_search_text(fold_final_letters(str(inv_it.get("cue_token") or "")))
+                if surf_key:
+                    store.pin(
+                        "obligation_ledger",
+                        "waived_obligations",
+                        f"{inv_mid}:{int(inv_si)}:{surf_key}",
+                        note=f"verified non_citational in cue_rescan ({run_id})",
+                    )
             recorded += 1
         elif res in ("sefaria_match", "external_print"):
             store.record_observation(
@@ -1280,6 +1333,7 @@ def merge_cue_rescan(
         stack3.callback(ext_matcher.close)
         lic_resolver = slr.SourceLicenseResolver()
         extra_meta_by_cid: dict[str, dict[str, Any]] = {}
+        touched_mids: set[str] = set()
         counts = {"accepted": 0, "external_resolved": 0, "external_circle": 0, "rejected": 0, "non_citational": 0}
 
         # 1. Process blind-verified sefaria_match entries
@@ -1422,6 +1476,7 @@ def merge_cue_rescan(
             if girsa_res.girsa_variant_note_he:
                 new_cit["diyuk_check"]["girsa_variant_note_he"] = girsa_res.girsa_variant_note_he
             doc["citations"].append(new_cit)
+            touched_mids.add(str(doc["maamar_id"]))
             counts["accepted"] += 1
 
         # 2. Process external_print entries -> resolve via multi-provider or log ○
@@ -1510,6 +1565,7 @@ def merge_cue_rescan(
                     "verdict": "accepted",
                 }
                 counts["external_resolved"] += 1
+                touched_mids.add(mid)
             else:
                 uid = f"unres-{cid}"
                 doc["citations"].append(
@@ -1564,22 +1620,35 @@ def merge_cue_rescan(
                     "verdict": "marked_unconfirmed",
                 }
                 counts["external_circle"] += 1
+                touched_mids.add(mid)
 
-        # 3. Post-merge chain/inner-verse/diyuk/punct/license enrichment across all shards & index rebuild
+        # 3. Post-merge chain/inner-verse/diyuk/punct/license/accuracy enrichment scoped to touched shards
+        from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations
+
+        needed_refs = {
+            str(c.get("sefaria_ref") or "").strip()
+            for m in touched_mids
+            for c in (shard_docs[m].get("citations") or [])
+            if str(c.get("sefaria_ref") or "").strip() and not str(c.get("sefaria_ref") or "").startswith("External:")
+        }
+        score_ctx = CitationCorpusContext.from_sqlite(SQLITE_PATH, needed_refs=needed_refs) if touched_mids else None
         used_cit_aids: set[str] = set()
-        for _mid, doc in sorted(shard_docs.items()):
-            ccb.process_shard_chains_and_diyuk(
-                doc, sqlite_cur=cur, audits_by_id=audits_by_id, lic_resolver=lic_resolver
-            )
-            by_seg: dict[int, list[dict[str, Any]]] = defaultdict(list)
-            for c in doc.get("citations") or []:
-                by_seg[int(c["seg_index"])].append(c)
-            for seg in doc.get("segments", []):
-                mec.repair_segment_editorial_punct(seg, by_seg.get(int(seg["seg_index"]), []))
-            sync_shard_editorial(doc, create_if_missing=True)
-            ch.annotate_shard_citations(doc)
-            rnh.apply_post_merge_overlay_to_doc(doc, cur, rnh_ctx_overrides, shingle_index=rnh_shingle_index)
-            slr.enrich_shard_licenses(doc, lic_resolver)
+        for mid, doc in sorted(shard_docs.items()):
+            if mid in touched_mids:
+                ccb.process_shard_chains_and_diyuk(
+                    doc, sqlite_cur=cur, audits_by_id=audits_by_id, lic_resolver=lic_resolver
+                )
+                by_seg: dict[int, list[dict[str, Any]]] = defaultdict(list)
+                for c in doc.get("citations") or []:
+                    by_seg[int(c["seg_index"])].append(c)
+                for seg in doc.get("segments", []):
+                    mec.repair_segment_editorial_punct(seg, by_seg.get(int(seg["seg_index"]), []))
+                sync_shard_editorial(doc, create_if_missing=True)
+                ch.annotate_shard_citations(doc)
+                rnh.apply_post_merge_overlay_to_doc(doc, cur, rnh_ctx_overrides, shingle_index=rnh_shingle_index)
+                slr.enrich_shard_licenses(doc, lic_resolver)
+                if score_ctx is not None and (doc.get("citations") or []):
+                    score_maamar_citations(doc, score_ctx, sqlite_conn=con, write_into_doc=True)
             for c in doc.get("citations") or []:
                 used_cit_aids.add(c["verification"]["audit_id"])
 
@@ -1592,7 +1661,7 @@ def merge_cue_rescan(
     rebuild_and_commit_corpus_indexes(
         data_dir=DATA_DIR,
         shard_docs=shard_docs,
-        changed_shard_writes=[(shard_paths[m], shard_docs[m]) for m in sorted(shard_docs)],
+        changed_shard_writes=[(shard_paths[m], shard_docs[m]) for m in sorted(touched_mids)],
         audits_doc=audits_doc,
         sqlite_path=SQLITE_PATH,
         extra_meta_by_cid=extra_meta_by_cid,

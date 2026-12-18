@@ -729,7 +729,37 @@ def fetch_refs_list(refs_file: Path) -> int:
     return 0
 
 
+def _compute_cited_refs_cache_sig(cache_dir: Path) -> str:
+    if not cache_dir.exists():
+        return "missing"
+    count = 0
+    max_mtime_ns = 0
+    total_size = 0
+    for cf in cache_dir.glob("*.json"):
+        try:
+            st = cf.stat()
+        except OSError:
+            continue
+        count += 1
+        if st.st_mtime_ns > max_mtime_ns:
+            max_mtime_ns = st.st_mtime_ns
+        total_size += st.st_size
+    return f"{count}:{max_mtime_ns}:{total_size}"
+
+
 def index_cached_cited_refs(refs_file: Path | None = None, out_map_path: Path | None = None) -> int:
+    cache_sig = _compute_cited_refs_cache_sig(CITED_REFS_DIR)
+    if out_map_path is None and refs_file is None and DB_PATH.exists():
+        with open_sqlite(DB_PATH) as probe_conn:
+            ensure_db_schema(probe_conn)
+            probe_conn.execute("CREATE TABLE IF NOT EXISTS corpus_meta (key TEXT PRIMARY KEY, value TEXT)")
+            row_sig = probe_conn.execute("SELECT value FROM corpus_meta WHERE key = 'cited_refs_cache_sig'").fetchone()
+            if row_sig and str(row_sig[0]) == cache_sig:
+                total_rows = probe_conn.execute("SELECT COUNT(*) FROM segments").fetchone()[0]
+                print(
+                    f"Indexed cited_refs (unchanged cache sig {cache_sig}; skipped upsert). Total SQLite={total_rows:,}."
+                )
+                return 0
     hrr._load_local_cache(force=True)
     with open_sqlite(DB_PATH) as conn:
         ensure_db_schema(conn)
@@ -835,6 +865,13 @@ def index_cached_cited_refs(refs_file: Path | None = None, out_map_path: Path | 
                 unresolved_labels.append(f"{sref}: {e}")
 
         upserted = upsert_sqlite_segments(conn, safe_rows)
+        conn.execute("CREATE TABLE IF NOT EXISTS corpus_meta (key TEXT PRIMARY KEY, value TEXT)")
+        conn.execute(
+            "INSERT INTO corpus_meta(key, value) VALUES('cited_refs_cache_sig', ?) "
+            "ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+            (cache_sig,),
+        )
+        conn.commit()
         if out_map_path:
             # Also include already-present refs from refs_file
             if refs_file and refs_file.exists():

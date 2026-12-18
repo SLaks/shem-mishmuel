@@ -363,3 +363,17 @@ After `write_file` to `<OUT_FILE>`, run ONLY:
   uv run python scripts/validate_batch.py --kind selfref_blind --in <IN_FILE> --out <OUT_FILE>
 If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` ONLY `"Wrote <OUT_FILE> (<N> items)"` (NO JSON in `send_message` or final reply) and end with `"Done."`.
 ```
+
+---
+
+## 11. Citation Expounder Triage & Blind Judge (`--kind expounder_s1` / `--kind expounder_s2`)
+
+- **Stage 1 Triage (`Model: "flash"`, `es1batch_*.json` -> `exp_s1_verdicts/es1verdict_*.json`, `--kind expounder_s1`)**: Emit ONE JSON object per `bid` using ONLY keys `bid`, `pass_to_s2` (bool), `reason_short` (4–12 unpointed Hebrew words, zero ASCII). Validate via `uv run python scripts/validate_batch.py --kind expounder_s1 --in <IN_FILE> --out <OUT_FILE>`.
+- **Stage 2 Blind Judge (`Model: "inherit"`, `es2batch_*.json` -> `exp_s2_verdicts/es2verdict_*.json`, `--kind expounder_s2`)**: Read ONLY `<IN_FILE>`. Emit ONE JSON object per `bid` using ONLY keys `bid`, `v` (`"accepted"|"rejected"`), `relationship_tier` (`"primary_expounder"|"parallel_drasha"`), `angle_label_he` (2–6 unpointed Hebrew words, `""` if rejected), `one_line_note_he` (6–18 unpointed Hebrew words, `""` if rejected), `notes` (<= 10 words if rejected). Validate via `uv run python scripts/validate_batch.py --kind expounder_s2 --in <IN_FILE> --out <OUT_FILE>`.
+
+---
+
+## 12. Authority Cue Author & Blind Judge (`--kind cue_author` / `--kind cue_blind`)
+
+- **Cue Author (`Model: "inherit"`, `cabatch_*.json` -> `cue_authored/caauthored_*.json`, `--kind cue_author`)**: Emit ONE JSON object per `cue_id` (`resolution`: `"sefaria_match"|"external_print"|"non_citational"`, `w_start`/`w_end`, `selected_sefaria_ref` strictly from `candidates[]`, `external_title_he`, `citation_mode`, `reason_he`). Validate via `uv run python scripts/validate_batch.py --kind cue_author --in <IN_FILE> --out <OUT_FILE>`.
+- **Cue Blind Judge (`Model: "inherit"`, `cbbatch_*.json` -> `cue_blind_verdicts/cbverdict_*.json`, `--kind cue_blind`)**: Read ONLY `<IN_FILE>`. Emit ONE JSON object per `blind_id` (`src_claim_he`, `tgt_claim_he`, `verdict`: `"accepted"|"accepted_with_girsa_note"|"marked_unconfirmed"|"rejected"`, optional `notes`). Validate via `uv run python scripts/validate_batch.py --kind cue_blind --in <IN_FILE> --out <OUT_FILE>`.
