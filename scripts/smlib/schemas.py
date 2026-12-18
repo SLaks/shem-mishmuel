@@ -54,6 +54,10 @@ __all__ = [
     "RangePlanTarget",
     "RangePlan",
     "RunScope",
+    "ReviewDeterministicIssue",
+    "ReviewShardSummary",
+    "ReviewPacketEntry",
+    "ReviewPacketManifest",
     "load_range_plan",
     "resolve_run_scope",
     "CitationDict",
@@ -951,3 +955,53 @@ def resolve_run_scope(run_dir: Path, maamarim_dir: Path) -> RunScope:
         maamar_ids=resolved_mids,
         shard_paths=tuple(matched_paths),
     )
+
+
+class ReviewDeterministicIssue(_StrictSchemaModel):
+    """Single automated pre-check issue attached to a citation-review packet."""
+
+    maamar_id: str = Field(min_length=1)
+    seg_index: int = Field(ge=0)
+    target_id: str = ""
+    severity: Literal["P0", "P1", "P2", "P3"]
+    defect_class: str = Field(min_length=1)
+    message: str = Field(min_length=1)
+
+
+class ReviewShardSummary(_StrictSchemaModel):
+    """Metadata and pre-check summary for one sampled maamar shard."""
+
+    maamar_id: str = Field(min_length=1)
+    section_id: str = Field(min_length=1)
+    year_he: str = ""
+    title_he: str = ""
+    segment_count: int = Field(ge=0)
+    citation_count: int = Field(ge=0)
+    parallel_count: int = Field(ge=0)
+    self_ref_count: int = Field(ge=0)
+    expounder_count: int = Field(ge=0)
+    deterministic_issues: list[ReviewDeterministicIssue] = Field(default_factory=list)
+
+
+class ReviewPacketEntry(_StrictSchemaModel):
+    """Single byte-capped Markdown packet emitted for a citation reviewer."""
+
+    packet_id: str = Field(min_length=1)
+    section_id: str = Field(min_length=1)
+    file_path: str = Field(min_length=1)
+    byte_size: int = Field(ge=0)
+    maamar_ids: list[str] = Field(default_factory=list)
+    citation_count: int = Field(ge=0)
+    parallel_count: int = Field(ge=0)
+
+
+class ReviewPacketManifest(_StrictSchemaModel):
+    """Manifest describing a stratified citation, span, and parallel review run."""
+
+    seed: int
+    per_section: int = Field(ge=1)
+    sampled_maamar_ids: list[str] = Field(default_factory=list)
+    excluded_maamar_ids: list[str] = Field(default_factory=list)
+    packets: list[ReviewPacketEntry] = Field(default_factory=list)
+    shard_summaries: list[ReviewShardSummary] = Field(default_factory=list)
+    corpus_precheck_counts: dict[str, int] = Field(default_factory=dict)
