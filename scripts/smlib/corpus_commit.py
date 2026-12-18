@@ -23,6 +23,10 @@ from .catalog import CORPUS_META, ROLE_HE_MAP, SECTION_META_BY_ID, compute_sort_
 from .hebrew_text import trim_word_boundary
 from .io import atomic_write_json, fast_loads, serialize_json_bytes, open_sqlite
 
+from smlib.logging_utils import get_logger
+
+_LOG = get_logger("smlib.corpus_commit")
+
 __all__ = [
     "PathLike",
     "WriteSpec",
@@ -494,6 +498,7 @@ def rebuild_and_commit_corpus_indexes(
                             m_entry.setdefault("stats", {})["citation_count"] = cit_count_by_mid[mid]
         index_writes.append((toc_path, toc_doc))
 
+    _LOG.info("[commit:%s] Building sources/unresolved/audits across %d shard(s)...", stage, len(shard_docs))
     build_sources = sources_builder or rebuild_sources_index
     sources_doc = build_sources(shard_docs)
     index_writes.append((sources_path, sources_doc))

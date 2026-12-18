@@ -2044,7 +2044,7 @@ def score_mlm_logodds_for_segment(
 
     max_sub = int(getattr(cfg, "mlm_max_subtokens", 4))
     mlm_max_len = int(getattr(cfg, "mlm_max_length", cfg.max_length))
-    mlm_batch_size = max(1, int(getattr(cfg, "mlm_batch_size", 16)))
+    mlm_batch_size = max(1, int(getattr(cfg, "mlm_batch_size", 32)))
     pending: list[tuple[int, str, list[int], list[tuple[str, list[int], int, int]], str]] = []
     evaluated = 0
     for idx, raw_tok in enumerate(tok_words):
@@ -2122,6 +2122,8 @@ def score_mlm_logodds_for_segment(
                     }
         return best_hit
 
+    # Sort by context length to minimize padding waste per mini-batch (100% lossless; restored by tok_idx below).
+    pending.sort(key=lambda item: len(item[4]))
     hits: list[dict[str, Any]] = []
     for b_start in range(0, len(pending), mlm_batch_size):
         chunk = pending[b_start : b_start + mlm_batch_size]
@@ -2137,7 +2139,8 @@ def score_mlm_logodds_for_segment(
                     return_tensors="pt",
                 )
                 model_inputs = {k: v for k, v in enc.items() if k != "offset_mapping"}
-                with torch.no_grad():
+                ctx_mgr = getattr(torch, "inference_mode", torch.no_grad)
+                with ctx_mgr():
                     logits = model(**model_inputs).logits
                     log_probs_raw = torch.log_softmax(logits, dim=-1)
                 for row_i, (idx, core, orig_sub_ids, nbr_cands, _ctx_str) in enumerate(chunk):
@@ -2168,7 +2171,8 @@ def score_mlm_logodds_for_segment(
                 if len(mask_positions) != len(orig_sub_ids):
                     continue
                 model_inputs = {k: v for k, v in enc.items() if k != "offset_mapping"}
-                with torch.no_grad():
+                ctx_mgr = getattr(torch, "inference_mode", torch.no_grad)
+                with ctx_mgr():
                     logits = model(**model_inputs).logits
                     log_probs_raw = torch.log_softmax(logits, dim=-1)
                     mask_log_probs = []
@@ -2181,6 +2185,7 @@ def score_mlm_logodds_for_segment(
                 hit = _score_row(idx, core, orig_sub_ids, nbr_cands, mask_log_probs)
                 if hit is not None:
                     hits.append(hit)
+    hits.sort(key=lambda h: int(h["tok_idx"]))
     return hits
 
 

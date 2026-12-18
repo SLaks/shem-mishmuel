@@ -225,7 +225,8 @@ uv run python scripts/citation_expounder_pipeline.py --prepare-s1 --run-dir loca
 Run the deterministic schema, consonant, nikud (`>= 97%`), per-paragraph `step_he`, anti-RT-mirror `glosses_he` (`scripts/gloss_filter.py`), Two-Tier parallel, cross-index gates, 10-point systemic process audit, and docs check:
 - **Post-Merge Ordering & Hard Gates**: Ensure `citation_highlighter.annotate_shard_citations(doc)` runs **after** `citation_chain_builder.process_shard_chains_and_diyuk()` and `editorial_sync.sync_shard_editorial()` (so popped `quote_spans` are always recomputed), `score_maamar_citations()` scores every citation (`0` missing `accuracy_scores`), `POST_1926_ANACHRONISM` citations are replaced or pruned, 1-indexed Bavli amud refs are normalized to `<daf>[ab]`, `verified_girsa_variant` is restricted to `direct_quote`/`composite_quote`, `mavo.kushyos[].resolved_in_segs` stays synced with `segments[].resolves_kushya_ids`, `punct_edits` never split Hebrew words, partial crossing citation overlaps (`PARTIAL_OVERLAP_SPAN`) and duplicate paragraph `implicit_allusion` concepts are eliminated, and raw `#<id>` / `(קטע ...)` Otzaria chunk IDs are stripped from `display_ref_he`.
 ```powershell
-uv run python scripts/repair_editorial_punct.py
+uv run python scripts/repair_editorial_punct.py --run-dir local_db/runs/<run_id>
+uv run python scripts/enrich_corpus_post_import.py
 uv run python scripts/ingest_user_report.py --audit-process --run-dir local_db/runs/<run_id>
 uv run python scripts/validate_data.py --report
 uv run python scripts/verify_docs.py

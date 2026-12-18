@@ -238,6 +238,60 @@ class TestVaetchananHardening(unittest.TestCase):
         hits = dt.score_mlm_logodds_for_segment(toks, sm_c, cl_c, _FakeTok(), _FakeModel())
         self.assertEqual(len(hits), 2)
         self.assertEqual({h["neighbor"] for h in hits}, {"שלום", "דבר"})
+        self.assertEqual([h["tok_idx"] for h in hits], [0, 1])
+
+    def test_enrich_corpus_post_import_dry_run_is_side_effect_free(self) -> None:
+        import enrich_corpus_post_import as ecpi
+
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            data_dir = td_p / "data"
+            shards_dir = data_dir / "maamarim" / "vaeschanan"
+            shards_dir.mkdir(parents=True, exist_ok=True)
+            shard_p = shards_dir / "vaeschanan-5670-01.json"
+            shard_payload = {
+                "maamar_id": "vaeschanan-5670-01",
+                "section_id": "vaeschanan",
+                "year_he": "תר״ע",
+                "provenance": {"sefaria_ref": "Shem MiShmuel, Vaetchanan 1:1-2"},
+                "segments": [{"seg_index": 1, "source_raw": "שנת תר״ע", "source_nikud": "שְׁנַת תר״ע"}],
+                "citations": [],
+                "parallels": [],
+                "self_refs": [],
+            }
+            orig_bytes = json.dumps(shard_payload, ensure_ascii=False, indent=2).encode("utf-8")
+            shard_p.write_bytes(orig_bytes)
+            with (
+                mock.patch.object(ecpi.bdc, "main", return_value=0) as m_bdc,
+                mock.patch.object(ecpi.cep, "run_stage0", return_value={"shards": 1}) as m_s0,
+            ):
+                res = ecpi.enrich_all_existing_works(
+                    dry_run=True,
+                    data_dir=data_dir,
+                    shards_dir=data_dir / "maamarim",
+                    audits_dir=data_dir / "audits",
+                    sqlite_path=td_p / "empty.sqlite",
+                    citation_graph_path=td_p / "graph.sqlite",
+                    quote_memory_path=td_p / "qmem.json",
+                )
+            self.assertTrue(res["dry_run"])
+            self.assertEqual(res["shards_scanned"], 1)
+            m_bdc.assert_called_once_with(
+                [
+                    "--all-shards",
+                    "--maamarim-dir",
+                    str(data_dir / "maamarim"),
+                    "--db-path",
+                    str(td_p / "empty.sqlite"),
+                    "--graph-path",
+                    str(td_p / "graph.sqlite"),
+                    "--dry-run",
+                ]
+            )
+            m_s0.assert_not_called()
+            self.assertEqual(shard_p.read_bytes(), orig_bytes)
+            self.assertFalse((td_p / "qmem.json").exists())
+            self.assertFalse((td_p / "graph.sqlite").exists())
 
 
 if __name__ == "__main__":

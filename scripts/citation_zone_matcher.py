@@ -1163,8 +1163,7 @@ def scan_fts_candidates_in_segment(
         if wd.check_item_deadline():
             break
         z_sw, z_ew = z["start_w"], z["end_w"]
-        zone_len = z_ew - z_sw + 1
-        step = 2 if (z.get("cue_kind") in ("opening", "discourse") or zone_len > 25) else 1
+        step = 2 if z.get("cue_kind") in ("opening", "discourse") else 1
         prev_fts_q = ""
         # Collect content tokens in zone
         for i in range(z_sw, z_ew + 1, step):

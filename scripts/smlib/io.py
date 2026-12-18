@@ -1373,9 +1373,11 @@ def sqlite_corpus_write_tx(conn: sqlite3.Connection) -> Generator[sqlite3.Connec
 
 
 def ensure_utf8_stdio() -> None:
-    """Reconfigure stdout/stderr TextIOWrapper streams to UTF-8 on non-UTF-8 consoles (e.g. Windows cp1252)."""
+    """Reconfigure stdout/stderr TextIOWrapper streams to UTF-8 + line buffering (prevents silent piped stalls)."""
     for stream in (sys.stdout, sys.stderr):
         if isinstance(stream, io.TextIOWrapper) and not stream.closed:
             enc = (stream.encoding or "").lower().replace("_", "-")
             if enc not in ("utf-8", "utf8"):
-                stream.reconfigure(encoding="utf-8", errors="replace")
+                stream.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
+            elif not stream.line_buffering:
+                stream.reconfigure(line_buffering=True)

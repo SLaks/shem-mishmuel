@@ -3218,7 +3218,13 @@ class LocalMultiProviderMatcher:
             ]
             use_stem_prefilter = len(q_prefilter_stems) >= 2
             scan_cap = 40_000 if is_specific_work else 1_600
-            max_raw_checks = 40_000 if is_specific_work else 12_000
+            max_raw_checks = 200_000 if is_specific_work else 12_000
+            sef_novy_cache: dict[str, str] = getattr(self, "_sef_novy_by_ref", None) or {}
+            if not hasattr(self, "_sef_novy_by_ref"):
+                self._sef_novy_by_ref = sef_novy_cache
+            ext_novy_cache: dict[str, str] = getattr(self, "_ext_novy_by_ref", None) or {}
+            if not hasattr(self, "_ext_novy_by_ref"):
+                self._ext_novy_by_ref = ext_novy_cache
             raw_checked = 0
             rescue_scanned = 0
             for bk_prefix, bk_cat, bk_he, srefs in self.sef_by_book:
@@ -3246,7 +3252,10 @@ class LocalMultiProviderMatcher:
                         continue
                     raw_checked += 1
                     if use_stem_prefilter:
-                        cons_novy = self.sef_cons_by_ref.get(fsr, "").translate(vy_strip)
+                        cons_novy = sef_novy_cache.get(fsr)
+                        if cons_novy is None:
+                            cons_novy = self.sef_cons_by_ref.get(fsr, "").translate(vy_strip)
+                            sef_novy_cache[fsr] = cons_novy
                         if sum(1 for st in q_prefilter_stems if st in cons_novy) < 2:
                             continue
                     u, c, ht, hr, bk = self.sef_by_ref[fsr]
@@ -3277,7 +3286,10 @@ class LocalMultiProviderMatcher:
                             continue
                         raw_ext_checked += 1
                         if use_stem_prefilter:
-                            cons_novy = self.ext_cons_by_ref.get(er, "").translate(vy_strip)
+                            cons_novy = ext_novy_cache.get(er)
+                            if cons_novy is None:
+                                cons_novy = self.ext_cons_by_ref.get(er, "").translate(vy_strip)
+                                ext_novy_cache[er] = cons_novy
                             if sum(1 for st in q_prefilter_stems if st in cons_novy) < 2:
                                 continue
                         _p, u, _w, ht, hr = self.ext_by_ref[er]
