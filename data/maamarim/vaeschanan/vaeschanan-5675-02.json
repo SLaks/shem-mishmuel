@@ -1,0 +1,992 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vaeschanan-5675-02",
+  "volume_id": "devarim",
+  "section_id": "vaeschanan",
+  "sequence_in_year": 2,
+  "year": {
+    "hebrew": "תרע\"ה",
+    "numeric": 5675,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vaeschanan",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ה"
+  },
+  "title": {
+    "header_he": "סמיכת גאולה לתפילה והתחדשות החיים מתוך ייחוד קריאת שמע",
+    "subtitle_he": "מהתבטלות בייחוד השם אל תפילת תחנונים המתחדשת",
+    "dibur_hamatchil_he": "במדרש הלכה אדם מישראל שהי' קורא את שמע מהו שיהא"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vaetchanan 3:12-14",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.3.12-14",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vaetchanan 3",
+    "maamar_index_in_chapter": 2,
+    "chapter_maamar_count": 5
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר את סגולת הסמיכות בין קריאת שמע לתפילה על ידי כוח ההתחדשות הנולד מייחוד השם, ההופך את התפילה מתפילת קבע לתחנונים.",
+    "opening_anchor": {
+      "display_ref_he": "דברים רבה ב׳:י׳",
+      "sefaria_ref": "Devarim Rabbah 2:10",
+      "sefaria_url": "https://www.sefaria.org/Devarim_Rabbah_2.10",
+      "focus_quote_he": "קורא את שמע מהו שיהא"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "כיצד מדמה רש״י את קריאת שמע לדיוטגמא חדשה שהכל רצים לשמוע חידושה, והרי כבר ידועה היא לכל ישראל?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          2
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "מדוע הקורא קריאת שמע ומתפלל מיד מובטח שתפילתו נשמעת?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          3
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "ההתבטלות הגמורה בייחוד השם שבקריאת שמע מעוררת באדם התחדשות חיים מתמדת, ומוציאה את תפילתו מגדר קבע אל מעלת תחנונים.",
+      "intellectual_roots": [
+        "תורת סוכטשוב",
+        "תורת הזוהר"
+      ]
+    },
+    "avodah_takeaway_he": "לכוון בקריאת שמע לבטל את תחושת ישותו בייחוד השם, כדי לגשת מיד לתפילה בלב מתחדש ובלשון תחנונים."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 3:12",
+      "discourse_role": "opening_quote",
+      "resolves_kushya_ids": [],
+      "source_raw": "במדרש הלכה אדם מישראל שהי' קורא את שמע מהו שיהא מותר לו להמתין אחר ק\"ש ואח\"כ יתפלל וכו' ואם קרא ק\"ש והתפלל מיד יהא מובטח שתפילתו נשמעת, ע\"כ:",
+      "source_nikud": "בַּמִּדְרָשׁ הֲלָכָה אָדָם מִיִּשְׂרָאֵל שֶׁהָיָ' קוֹרֵא אֶת שְׁמַע מַהוּ שֶׁיְהֵא מוּתָּר לוֹ לְהַמְתִּין אַחַר ק\"ש ואח\"כ יִתְפַּלֵּל וכו' וְאִם קָרָא ק\"ש וְהִתְפַּלֵּל מִיָּד יְהֵא מוּבְטָח שֶׁתְּפִילָּתוֹ נִשְׁמַעַת, ע\"כ:",
+      "rashei_tevos": [
+        {
+          "char_start": 67,
+          "char_end": 70,
+          "abbr": "ק\"ש",
+          "expanded_he": "קריאת שמע"
+        },
+        {
+          "char_start": 71,
+          "char_end": 76,
+          "abbr": "ואח\"כ",
+          "expanded_he": "ואחר כך"
+        },
+        {
+          "char_start": 83,
+          "char_end": 87,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 96,
+          "char_end": 99,
+          "abbr": "ק\"ש",
+          "expanded_he": "קריאת שמע"
+        },
+        {
+          "char_start": 136,
+          "char_end": 139,
+          "abbr": "ע\"כ",
+          "expanded_he": "עד כאן"
+        }
+      ],
+      "step_he": "מדרש הלכה על הבטחת קבלת התפילה בסמוך לקריאת שמע"
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 3:13",
+      "discourse_role": "yesod",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "ונראה לפרש דהנה בפסוק אשר אנכי מצוך היום פירש\"י לא יהי' בעיניך כדיוטגמא ישנה שאין אדם סופגה אלא כחדשה שהכל רצין לקראתה, ויש להבין דדיוטגמא חדשה שהכל רצין לקראתה הוא לשמוע הדבר חידוש שיש בה, ומה שייך ק\"ש לזה להיות רץ לקראתה כי כבר נודעת היא לכל ישראל, אך נראה דהנה יחוד הש\"י באמרו ה' אחד היינו שאין עוד מלבדו ואפס ואין זולתו ואין מציאות בעולם אלא מציאותו וכל הנמצאים הם מאמיתת המצאו, וזהו שבזוה\"ק לכלל עצמו ביחודא, היינו שכל אדם יראה א\"ע נמי שאינו תופס מקום ואינו דוחה את האלקות במציאותו, כי מציאותו היא נמי רק מאמיתת המצאו, כי כל העולם ומלואה הוא רק אלקית, ובכוונה זו הנכונה מעורר בקרבו התחדשות החיים להיות הוא עצמו מקור מים חיים כמ\"ש תהלים ל\"ו יוד כי עמך מקור חיים, וע\"כ יכול כל איש ואיש למצוא חדשות תמיד בק\"ש לפי מסת הרצון והריצה לקראתה, והיא ממש כדיוטגמא חדשה שהכל רצין לקראתה לשמוע החדשות שבקרבה:",
+      "source_nikud": "וְנִרְאֶה לְפָרֵשׁ דְּהִנֵּה בַּפָּסוּק אֲשֶׁר אָנֹכִי מְצַוְּךָ הַיּוֹם פירש\"י לֹא יִהְיֶ' בְּעֵינֶיךָ כִדְיוּטְגְּמָא יְשָׁנָה שֶׁאֵין אָדָם סוּפְּגָה אֶלָּא כַּחֲדָשָׁה שֶׁהַכֹּל רָצִין לִקְרָאתָהּ, וְיֵשׁ לְהָבִין דִּדְיוּטְגָּמָא חֲדָשָׁה שֶׁהַכֹּל רָצִין לִקְרָאתָהּ הוּא לִשְׁמוֹעַ הַדְּבַר חִידּוּשׁ שֶׁיֵּשׁ בָּהּ, וּמַה שַׁיָּיךְ ק\"ש לָזֶה לִהְיוֹת רָץ לִקְרָאתָהּ כִּי כְבָר נוֹדַעַת הִיא לְכׇל יִשְׂרָאֵל, אַךְ נִרְאֶה דְּהִנֵּה יִחוּד הש\"י בְּאׇמְרוֹ ה' אֶחָד הַיְינוּ שֶׁאֵין עוֹד מִלְּבַדּוֹ וְאֶפֶס וְאֵין זוּלָתוֹ וְאֵין מְצִיאוּת בְּעוֹלָם אֶלָּא מְצִיאוּתוֹ וְכׇל הַנִּמְצְאִים הֵם מֵאֲמִיתַּת הֻמְצְאוּ, וְזֶהוּ שבזוה\"ק לִכְלַל עַצְמוֹ בִּיחוּדָא, הַיְינוּ שֶׁכׇּל אָדָם יִרְאֶה א\"ע נָמֵי שֶׁאֵינוֹ תּוֹפֵס מָקוֹם וְאֵינוֹ דְּוֹחֶה אֶת הָאֱלֹקוּת בִּמְצִיאוּתוֹ, כִּי מְצִיאוּתוֹ הִיא נָמֵי רַק מֵאֲמִיתַּת הִמָּצְאוּ, כִּי כׇּל הָעוֹלָם וּמְלוֹאָהּ הוּא רַק אֱלֹקִית, וּבְכַוָּונָה זוֹ הַנְּכוֹנָה מְעוֹרֵר בְּקִרְבּוֹ הִתְחַדְּשׁוּת הַחַיִּים לִהְיוֹת הוּא עַצְמוֹ מְקוֹר מַיִם חַיִּים כמ\"ש תְּהִלִּים ל\"ו יוֹד כִּי עִמְּךָ מְקוֹר חַיִּים, וע\"כ יָכוֹל כׇּל אִישׁ וְאִישׁ לִמְצוֹא חֲדָשׁוֹת תָּמִיד בק\"ש לְפִי מִסַּת הָרָצוֹן וְהָרִיצָה לִקְרָאתָהּ, וְהִיא מַמָּשׁ כִדְיוּטְגְּמָא חֲדָשָׁה שֶׁהַכֹּל רָצִין לִקְרָאתָהּ לִשְׁמוֹעַ הַחֲדָשׁוֹת שֶׁבְּקָרְבָה:",
+      "rashei_tevos": [
+        {
+          "char_start": 41,
+          "char_end": 47,
+          "abbr": "פירש\"י",
+          "expanded_he": "פירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 199,
+          "char_end": 202,
+          "abbr": "ק\"ש",
+          "expanded_he": "קריאת שמע"
+        },
+        {
+          "char_start": 269,
+          "char_end": 273,
+          "abbr": "הש\"י",
+          "expanded_he": "השם יתברך"
+        },
+        {
+          "char_start": 388,
+          "char_end": 395,
+          "abbr": "שבזוה\"ק",
+          "expanded_he": "שבזוהר הקדוש"
+        },
+        {
+          "char_start": 433,
+          "char_end": 436,
+          "abbr": "א\"ע",
+          "expanded_he": "כמו שכתוב"
+        },
+        {
+          "char_start": 630,
+          "char_end": 634,
+          "abbr": "כמ\"ש",
+          "expanded_he": "אחת עשרה"
+        },
+        {
+          "char_start": 667,
+          "char_end": 671,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 706,
+          "char_end": 710,
+          "abbr": "בק\"ש",
+          "expanded_he": "בקריאת שמע"
+        }
+      ],
+      "step_he": "קושיא על רש״י בדיוטגמא חדשה וביאור ההתחדשות בייחוד קריאת שמע",
+      "glosses_he": [
+        {
+          "char_start": 63,
+          "char_end": 76,
+          "phrase_he": "כדיוטגמא ישנה",
+          "gloss_he": "כאיגרת או צו מלכותי ישן שאין הבריות מתרגשים ממנו עוד"
+        },
+        {
+          "char_start": 396,
+          "char_end": 412,
+          "phrase_he": "לכלל עצמו ביחודא",
+          "gloss_he": "להכניס ולבטל את עצמו בתוך ייחוד האלוקות שבקריאת שמע"
+        }
+      ],
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 250,
+            "step_he": "תמיהה כיצד נחשבת קריאת שמע הידועה כאיגרת מלך חדשה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 251,
+            "raw_end": 800,
+            "step_he": "ייחוד השם וביטול הישות כמקור להתחדשות החיים בקריאת שמע"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 48,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 118,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 139,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 160,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 249,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 758,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 779,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      },
+      "typos": [
+        {
+          "char_start": 86,
+          "char_end": 91,
+          "original_he": "סופגה",
+          "suggested_he": "סופנה",
+          "kind": "ocr_letter_swap",
+          "note_he": "החלפת נו״ן בגימ״ל בציטוט דברי רש״י סופנה",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "סוֹפְנָהּ"
+        }
+      ]
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 3:14",
+      "discourse_role": "chasima",
+      "resolves_kushya_ids": [
+        "k2"
+      ],
+      "source_raw": "והנה אמרו ז\"ל העושה תפילתו קבע אין תפילתו תחנונים ובש\"ס ברכות (כ\"ט:) מאי קבע וכו' רבה ור' יוסף דאמרי תרוייהו כל שאינו יכול לחדש בה דבר פירש\"י לשון קבע כהיום כן אתמול כן מחר, עכ\"ל, והנה ידיעת הפכים אחד דכמו העושה תפילתו קבע אין תפילתו תחנונים, מובן להיפוך דבכח הק\"ש שמעורר בעצמו כח ההתחדשות כנ\"ל נעשה תפילתו תחנונים ולשון תחנונים הוא לשון העשירי שבלשונות התפילה כבמדרש ובלשון זה התפלל משה, והוא הגדולה שבתפילות ע\"כ מובטח שתפילתו נשמעת:",
+      "source_nikud": "וְהִנֵּה אָמְרוּ ז\"ל הָעוֹשֶׂה תְּפִילָּתוֹ קֶבַע אֵין תְּפִילָּתוֹ תַּחֲנוּנִים ובש\"ס בְּרָכוֹת (כ\"ט:) מַאי קֶבַע וכו' רַבָּה ור' יוֹסֵף דְאָמְרִי תַּרְוַיְיהוּ כֹּל שֶׁאֵינוֹ יָכוֹל לְחַדֵּשׁ בָּהּ דָּבָר פירש\"י לְשׁוֹן קֶבַע כְּהַיּוֹם כֵּן אֶתְמוֹל כֵּן מָחָר, עכ\"ל, וְהִנֵּה יְדִיעַת הֲפָכִים אֶחָד דִּכְמוֹ הָעוֹשֶׂה תְּפִילָּתוֹ קֶבַע אֵין תְּפִילָּתוֹ תַּחֲנוּנִים, מוּבָן לְהִיפּוּךְ דִּבְכֹחַ הק\"ש שֶׁמְּעוֹרֵר בְּעַצְמוֹ כֹּחַ הַהִתְחַדְּשׁוּת כנ\"ל נַעֲשֶׂה תְּפִילָּתוֹ תַּחֲנוּנִים וּלְשׁוֹן תַּחֲנוּנִים הוּא לְשׁוֹן הָעֲשִׂירִי שֶׁבַּלְּשׁוֹנוֹת הַתְּפִילָּה כְּבַמִּדְרָשׁ וּבְלָשׁוֹן זֶה הִתְפַּלֵּל משֶׁה, וְהוּא הַגְּדוֹלָה שֶׁבַּתְּפִילּוֹת ע\"כ מוּבְטָח שֶׁתְּפִילָּתוֹ נִשְׁמַעַת:",
+      "rashei_tevos": [
+        {
+          "char_start": 10,
+          "char_end": 13,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 50,
+          "char_end": 55,
+          "abbr": "ובש\"ס",
+          "expanded_he": "ובששה סדרים (ובתלמוד)"
+        },
+        {
+          "char_start": 77,
+          "char_end": 81,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 86,
+          "char_end": 89,
+          "abbr": "ור'",
+          "expanded_he": "ורבי"
+        },
+        {
+          "char_start": 135,
+          "char_end": 141,
+          "abbr": "פירש\"י",
+          "expanded_he": "פירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 174,
+          "char_end": 178,
+          "abbr": "עכ\"ל",
+          "expanded_he": "עד כאן לשונו"
+        },
+        {
+          "char_start": 260,
+          "char_end": 264,
+          "abbr": "הק\"ש",
+          "expanded_he": "הקריאת שמע"
+        },
+        {
+          "char_start": 290,
+          "char_end": 294,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        },
+        {
+          "char_start": 410,
+          "char_end": 413,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        }
+      ],
+      "step_he": "הפיכת התפילה לתחנונים בכוח ההתחדשות שבקריאת שמע והבטחת קבלתה",
+      "glosses_he": [
+        {
+          "char_start": 185,
+          "char_end": 200,
+          "phrase_he": "ידיעת הפכים אחד",
+          "gloss_he": "כלל פילוסופי שלפיו הבנת דבר אחד מלמדת גם על היפוכו"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 14,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 49,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 69,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 134,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 147,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 172,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 212,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 241,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vaeschanan-5675-02-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 66,
+        "exact_text": "הלכה אדם מישראל שהי' קורא את שמע מהו שיהא מותר לו להמתין אחר"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "דברים רבה ב׳:י׳",
+      "sefaria_ref": "Devarim Rabbah 2:10",
+      "sefaria_url": "https://www.sefaria.org/Devarim_Rabbah_2.10",
+      "canonical_excerpt_he": "כִּי מִי גּוֹי גָדוֹל וגו' (דברים ד, ז), הֲלָכָה אָדָם מִיִּשְׂרָאֵל שֶׁהָיָה קוֹרֵא אֶת שְׁמַע מַהוּ שֶׁיְהֵא לוֹ מֻתָּר לְהַמְתִּין אַחַר קְרִיאַת שְׁמַע וְאַחַר כָּךְ יִתְפַּלֵּל, כָּךְ שָׁנוּ חֲכָמִים, שְׁלשָׁה תְּכִיפוֹת הֵן, תֵּכֶף לִסְמִיכָה שְׁחִיטָה, תֵּכֶף לִנְטִילַת יָדַיִם בְּרָכָה, תֵּכֶף לִגְאֻלָּה תְּפִלָּה, וּמִי שֶׁהוּא עוֹשֶׂה כֵן מַהוּ מַת",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vaeschanan-5675-02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8463,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html",
+      "extra_anchors": [
+        {
+          "char_start": 88,
+          "char_end": 134,
+          "exact_text": "ואם קרא ק\"ש והתפלל מיד יהא מובטח שתפילתו נשמעת",
+          "quote_spans": [
+            [
+              546,
+              635
+            ]
+          ],
+          "excerpt_he": "...גָדוֹל וגו' (דברים ד, ז), הֲלָכָה אָדָם מִיִּשְׂרָאֵל שֶׁהָיָה קוֹרֵא אֶת שְׁמַע מַהוּ שֶׁיְהֵא לוֹ מֻתָּר לְהַמְתִּין אַחַר קְרִיאַת שְׁמַע וְאַחַר כָּךְ יִתְפַּלֵּל, כָּךְ שָׁנוּ חֲכָמִים, שְׁלשָׁה תְּכִיפוֹת הֵן, תֵּכֶף לִסְמִיכָה שְׁחִיטָה, תֵּכֶף לִנְטִילַת יָדַיִם בְּרָכָה, תֵּכֶף לִגְאֻלָּה תְּפִלָּה, וּמִי שֶׁהוּא עוֹשֶׂה כֵן מַהוּ מַתַּן שְׂכָרוֹ, אָמַר רַבָּה בַּר אַבָּהוּ, אִם סָמַךְ וְשָׁחַט יְהֵא מֻבְטָח שֶׁקָּרְבָּנוֹ נִתְקַבֵּל. וְאִם נָטַל יָדָיו וּבֵרַךְ מִיָּד, יְהֵא מֻבְטָח שֶׁלֹא יְהֵא שָׂטָן מְקַטְרֵג בִּסְעוּדָתוֹ. וְאִם קָרָא קְרִיאַת שְׁמַע וְנִתְפַּלֵּל מִיָּד, יְהֵא מֻבְטָח שֶׁתְּפִלָּתוֹ נִשְׁמַעַת...."
+        }
+      ],
+      "quote_spans": [
+        [
+          41,
+          139
+        ]
+      ],
+      "angle_id": "ang-f6d84353",
+      "angle_label_he": "כיוון: מדרש הלכה על הבטחת קבלת התפילה"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5675-02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 48,
+        "char_end": 118,
+        "exact_text": "לא יהי' בעיניך כדיוטגמא ישנה שאין אדם סופגה אלא כחדשה שהכל רצין לקראתה"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רש\"י על דברים ו׳:ו׳:ב׳",
+      "sefaria_ref": "Rashi on Deuteronomy 6:6:2",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_6.6.2",
+      "canonical_excerpt_he": "אשר אנכי מצוך היום. לֹא יִהְיוּ בְּעֵינֶיךָ כִדְיוּטְגְּמָא יְשָׁנָה שֶׁאֵין אָדָם סוֹפְנָהּ, אֶלָּא כַּחֲדָשָׁה שֶׁהַכֹּל רָצִין לִקְרָאתָהּ; דְּיוּטְגְּמָא – מִצְוַת הַמֶּלֶךְ הַבָּאָה בְּמִכְתָּב (ספרי):",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5675-02-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8385,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7768,
+            "relevance": 0.7911,
+            "topic_alignment": 0.8459,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          32,
+          141
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "extra_anchors": [
+        {
+          "char_start": 139,
+          "char_end": 160,
+          "exact_text": "חדשה שהכל רצין לקראתה",
+          "quote_spans": [
+            [
+              101,
+              141
+            ]
+          ]
+        },
+        {
+          "char_start": 758,
+          "char_end": 779,
+          "exact_text": "חדשה שהכל רצין לקראתה",
+          "quote_spans": [
+            [
+              101,
+              141
+            ]
+          ]
+        }
+      ],
+      "angle_id": "ang-a6f806aa",
+      "angle_label_he": "דיוק רשי במילת היום כדיוטגמא חדשה",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Mizrachi, Deuteronomy 6:6:2",
+          "display_he": "מזרחי, דברים ו׳:ו׳:ב׳",
+          "sefaria_url": "https://www.sefaria.org/Mizrachi%2C_Deuteronomy_6.6.2",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דיוק רשי במילת היום כדיוטגמא חדשה",
+          "one_line_note_he": "המזרחי מבאר את מקור רשי בספרי שמילת היום באה ללמד שיהיו המצוות בעיניך כחדשות",
+          "excerpt_he": "אשר אנכי מצוך היום לא יהו בעיניך כדיוטגמא ישנה כו'. אלא כחדש' שהכל רצון לקראתה. בספרי דאם לא כן מה היום והלא מצוה זו להם ולבניהם אחריהם היא:"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Deuteronomy 6:6:3",
+          "display_he": "שפתי חכמים, דברים ו׳:ו׳:ג׳",
+          "sefaria_url": "https://www.sefaria.org/Siftei_Chakhamim%2C_Deuteronomy_6.6.3",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דיוק לשון היום כמצוה חדשה",
+          "one_line_note_he": "השפתי חכמים מבאר שדרשת רשי כחדשה נלמדת מן המלה היום אף שכבר נצטוו ארבעים שנה",
+          "excerpt_he": "אלא כחדשה שהכל רצין לקראתה כו'. וזהו דכתיב היום כלומר כאילו נאמר היום. דאם לא כן, מאי היום, והלא זה ארבעים שנה שנצטוו עליה ועל כל התורה. וכן כתב הרא\"ם בעצמו לקמן (ז יא) בפסוק היום לעשותם:"
+        },
+        {
+          "sefaria_ref": "Likutei Halakhot, Orach Chaim, Laws of Morning Conduct 3:5:11",
+          "display_he": "ליקוטי הלכות ג׳:ה׳:י״א",
+          "sefaria_url": "https://www.sefaria.org/Likutei_Halakhot%2C_Orach_Chaim%2C_Laws_of_Morning_Conduct_3.5.11",
+          "relationship_tier": "parallel_drasha",
+          "angle_label_he": "התחדשות יומית בעבודת השם",
+          "one_line_note_he": "ליקוטי הלכות מבאר שבכל בוקר יש להתחיל בעבודת השם מחדש כציווי שניתן היום",
+          "excerpt_he": "וְזֶה צְרִיכִין בַּבֹּקֶר, כִּי בְּכָל יוֹם וָיוֹם בַּבֹּקֶר צְרִיכִין לְהַתְחִיל לַעֲסֹק בַּעֲבוֹדַת ה׳ מֵחָדָשׁ, בִּבְחִינַת ״חֲדָשִׁים לַבְּקָרִים וְכוּ׳״, כְּאִלּוּ לֹא הִתְחִיל עֲדַיִן מֵעוֹלָם כְּלָל. וּכְמוֹ שֶׁאָמְרוּ רַבּוֹתֵינוּ זַ״ל: ״אֲשֶׁר אָנֹכִי מְצַוְּךָ הַיּוֹם״ (דברים ו, ו) – ״בְּכָל יוֹם וָיוֹם"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vaeschanan-5675-02-s02-028",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 388,
+        "char_end": 412,
+        "exact_text": "שבזוה\"ק לכלל עצמו ביחודא"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "אור החמה על הזוהר א׳:פ״ב:י״ז",
+      "sefaria_ref": "Ohr HaChammah on Zohar 1:82:17",
+      "sefaria_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_1.82.17",
+      "canonical_excerpt_he": "...וכיון שהוא אינו שקט מור' על היותו שואב תמיד. ונקשר בשורש העליון. ולזה הוא כולל בעצמו סוד נצוצות שם בן ד' המתפשט למטה. והיינו אור השמש יהו\"ד. מיא הוא סוד שם אדנ\"י. דהיינו לבנת שמכין עצמו ומזדכך כדי לכלול בעצמו סוד ספיר. והיינו שם אדנ\"י המוכן לקבל שם יהו\"ד כשמשא גו מיא: וסוד העלם זה שהוא נשמה להיכל דהיינו סוד יאהדונה\"י. לית מאן דקאים עלי'. שאין שם זה עצם הנראה בהיכל והוא [רק הוא] פועל בחיה ופועל באופנים *ולא הזכיר הגלגלים כי לעיל הקדים ואמר שהאופנים הם הם גלגלים וחד אינון וכן אמר להדיא שם בפקודי באור החמה וכן בפרדס שם וזכור זאת. ובעמודים ומעמידם וכוללם....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_1.82.17",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.86,
+        "audit_id": "aud-cit-cue-vaeschanan-5675-02-s02-028",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.4814,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.414,
+            "relevance": 0.66,
+            "topic_alignment": 0.3205,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.25,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [
+            "SUPERCOMMENTARY_OVER_BASE"
+          ],
+          "recommended_action": "prefer_base_work"
+        }
+      },
+      "quote_spans": [
+        [
+          200,
+          211
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Ohr Hachama, Peremyshl, 1896-1898",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5675-02-05",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 14,
+        "char_end": 49,
+        "exact_text": "העושה תפילתו קבע אין תפילתו תחנונים"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ברכות כ״ח ע״ב",
+      "sefaria_ref": "Berakhot 28b:13",
+      "sefaria_url": "https://www.sefaria.org/Berakhot_28b.13",
+      "canonical_excerpt_he": "רַבִּי אֱלִיעֶזֶר אוֹמֵר: הָעוֹשֶׂה תְּפִלָּתוֹ קֶבַע — אֵין תְּפִלָּתוֹ תַּחֲנוּנִים.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5675-02-05",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
+      "source_url": "https://www.sefaria.org/Berakhot_28b.13",
+      "extra_anchors": [
+        {
+          "char_start": 212,
+          "char_end": 241,
+          "exact_text": "תפילתו קבע אין תפילתו תחנונים"
+        }
+      ],
+      "angle_id": "ang-62295b8c",
+      "angle_label_he": "שלושת פירושי קבע בתפילה",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Derekh Chayyim 2:13:2",
+          "display_he": "דרך חיים ב׳:י״ג:ב׳",
+          "sefaria_url": "https://www.sefaria.org/Derekh_Chayyim_2.13.2",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "שלושת פירושי קבע בתפילה",
+          "one_line_note_he": "המהר״ל מקביל את משנת אבות לסוגיית ברכות המבארת קבע כמשא או חיסרון תחנונים וחידוש",
+          "excerpt_he": "ואמר 'כשאתה מתפלל אל תעש תפלתך קבע'. בפרק תפלת השחר (ברכות כח:), רבי אליעזר אומר, כל העושה תפלתו קבע, אין תפלתו תחנונים. (ברכות כט:) מאי קבע, אמר רבי יעקב בר אידי אמר רבי אושיעא, כל שתפלתו דומה עליו כמשא. ורבנן אמרי, כל שאינו אומרה בלשון תחנונים. רבה ורב יוסף דאמרי תרווייהו, כל שאינו יכול לחדש בה דבר. אמר רבי זירא, אנא"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vaeschanan-5675-02-s03-029",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 69,
+        "char_end": 134,
+        "exact_text": "מאי קבע וכו' רבה ור' יוסף דאמרי תרוייהו כל שאינו יכול לחדש בה דבר"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ברכות כ״ט ע״ב",
+      "sefaria_ref": "Berakhot 29b:7",
+      "sefaria_url": "https://www.sefaria.org/Berakhot_29b.7",
+      "canonical_excerpt_he": "רַבִּי אֱלִיעֶזֶר אוֹמֵר כׇּל הָעוֹשֶׂה תְּפִלָּתוֹ קֶבַע וְכוּ׳: מַאי ״קֶבַע״? אָמַר רַבִּי יַעֲקֹב בַּר אִידֵּי אָמַר רַבִּי אוֹשַׁעְיָא: כֹּל שֶׁתְּפִלָּתוֹ דּוֹמָה עָלָיו כְּמַשּׂוֹי. וְרַבָּנַן אָמְרִי: כׇּל מִי שֶׁאֵינוֹ אוֹמְרָהּ בִּלְשׁוֹן תַּחֲנוּנִים. רַבָּה וְרַב יוֹסֵף דְאָמְרִי תַּרְוַיְיהוּ: כֹּל שֶׁאֵינוֹ יָכוֹל לְחַדֵּשׁ בָּהּ דָּבָר.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vaeschanan-5675-02-s03-029",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8366,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7473,
+            "relevance": 0.9172,
+            "topic_alignment": 0.8229,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          262,
+          351
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5675-02-06",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 142,
+        "char_end": 172,
+        "exact_text": "לשון קבע כהיום כן אתמול כן מחר"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על ברכות כ״ט ע״ב:ז׳:ג׳",
+      "sefaria_ref": "Rashi on Berakhot 29b:7:3",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Berakhot_29b.7.3",
+      "canonical_excerpt_he": "לחדש בה דבר – בבקשתו והיינו לשון קבע כיום כן אתמול כן מחר:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5675-02-06",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7872,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.695,
+            "relevance": 0.7473,
+            "topic_alignment": 0.7821,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          28,
+          57
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+      "angle_id": "ang-50008cc8",
+      "angle_label_he": "כיוון: הפיכת התפילה לתחנונים בכוח ההתחדשות שבקריאת"
+    },
+    {
+      "citation_id": "cit-cue-vaeschanan-5675-02-s03-030",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 361,
+        "char_end": 387,
+        "exact_text": "כבמדרש ובלשון זה התפלל משה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "פירוש מהרז״ו על במדבר רבה י״ט:ט״ו:ז׳",
+      "sefaria_ref": "Perush Maharzu on Bamidbar Rabbah 19:15:7",
+      "sefaria_url": "https://www.sefaria.org/Perush_Maharzu_on_Bamidbar_Rabbah_19.15.7",
+      "canonical_excerpt_he": "אמר להם משה. תחלה אמר המדרש כך אמר הקב\"ה למשה ואח\"כ אמר להם משה כי המדרש דקדק לשון הכתוב שאמר שם דברים ב' ויאמר ה' אלי לאמר ואת העם צו לאמר וגו' עד כי לא אתן עד אוכל תשברו וגו' ושתיתם הכל דברי הש\"י ואח\"כ אמר כי ה' אלהיך ברכך וגו' ידע לכתך וגו' וזה דברי משה שאם היה דבור הש\"י כמו הפסוקים הקודמים היל\"ל כי אני ברכתי אתכם וזהו אמתת כוונת המדרש בפשט הכתוב:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Perush_Maharzu_on_Bamidbar_Rabbah_19.15.7",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.86,
+        "audit_id": "aud-cit-cue-vaeschanan-5675-02-s03-030",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.734,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.57,
+            "relevance": 0.8945,
+            "topic_alignment": 0.6846,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Perush_Maharzu_on_Bamidbar_Rabbah_19.15.7"
+    },
+    {
+      "citation_id": "cit-mem-vaeschanan-5675-02-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 414,
+        "char_end": 433,
+        "exact_text": "מובטח שתפילתו נשמעת"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "דברים רבה ב׳:י׳",
+      "sefaria_ref": "Devarim Rabbah 2:10",
+      "sefaria_url": "https://www.sefaria.org/Devarim_Rabbah_2.10",
+      "canonical_excerpt_he": "...וְאִם קָרָא קְרִיאַת שְׁמַע וְנִתְפַּלֵּל מִיָּד, יְהֵא מֻבְטָח שֶׁתְּפִלָּתוֹ נִשְׁמַעַת. אָמַר רַבִּי יְהוּדָה בְּרַבִּי סִימוֹן אַתְּ מוֹצֵא עֲבוֹדַת כּוֹכָבִים קְרוֹבָה וּרְחוֹקָה, וְהַקָּדוֹשׁ בָּרוּךְ הוּא רָחוֹק וְקָרוֹב. כֵּיצַד עֲבוֹדַת כּוֹכָבִים קְרוֹבָה, עוֹבֵד כּוֹכָבִים עוֹשֶׂה עֲבוֹדַת כּוֹכָבִים וּמַעֲמִידָהּ בְּתוֹךְ בֵּיתוֹ אֶצְלוֹ, הֲרֵי קָרוֹב. וּמִנַּיִן שֶׁהִיא רְחוֹקָה, שֶׁנֶּאֱמַר (ישעיה מו, ז):...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vaeschanan-5675-02-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html",
+      "quote_spans": [
+        [
+          59,
+          92
+        ]
+      ],
+      "angle_id": "ang-cac84a49",
+      "angle_label_he": "כיוון: הפיכת התפילה לתחנונים בכוח ההתחדשות שבקריאת"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vaeschanan-5675-02-01",
+      "tier": "ayen_od",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "כל שאינו יכול לחדש בה דבר",
+      "target_work": {
+        "sefer_he": "צוואת הריב\"ש",
+        "author_he": "הבעל שם טוב והמגיד ממזריטש",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "besht_maggid",
+        "reliability": "oral_tradition"
+      },
+      "display_ref_he": "בעל שם טוב, נח קכ״ד:א׳",
+      "sefaria_ref": "Ba'al Shem Tov, Noach 124:1",
+      "sefaria_url": "https://www.sefaria.org/Ba%27al_Shem_Tov%2C_Noach_124.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "קבלתי מרבותי ומפי ספרים דהתפלה בכל יום צריך כוונה אחרת, וזהו שאמרו בש\"ס (ברכות דכ\"ט ע\"ב) אם יכול לחדש דבר וכו', וראיה מוכרחת לזה, דענין תפלה הוא לברר ניצוצות מרפ\"ח ניצוצות מאנין תבירין, וזהו בסוד העלאת מיין נוקבין למלכות להזדווג אשה בבעלה, והעלאת הניצוצות הוא המחשבה העולה במחשבתו לאדם בשעת תפלתו, והחכם אשר עיניו בראשו יודע מן המחשבות זרות, לברר הפנימיות שבו, שהוא ניצוצות קדושות שנכנסו בתוך הקליפות ונעשו מחשבות זרות, ובדרך משל שאם בא לו הרהורי תאוות נשים הוא מצד חסד כמו שנאמר (בפ' קדושים) אשר יקח את אחותו וגו' חסד הוא, ויבין שאם יש לה לזה תאוה מצד ניצוץ אחד קדוש שיש לו, אם ידבק את עצמו בשורש של זה התענוג, ששם הוא התענוג בלי קצבה וערך, וכן בהרהור עבו\"ז ח\"ו, ושפיכות דמים שהוא קו שמאל, והאריכות בזה הוא סכנה, והמשכיל ידום, והנה עינינו הרואות שזה אי אפשר שיהיה בכל יום הרהור אחד כמו תמול שלשום, ואם כן, גם התפלה...",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "הבעל שם טוב בצוואת הריב״ש מבאר את מאמר הגמרא בברכות לחדש דבר בתפילה בכך שמחשבות האדם והניצוצות המתבררים משתנים בכל יום ואינם כאתמול שלשום.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5675-02-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "הבעל שם טוב מבאר את החידוש בתפילה בכל יום כבירור הניצוצות הקדושים מתוך המחשבות הזרות."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Baal Shem Tov. Lodz, 1938",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001944944",
+      "shared_anchors": [
+        "Berakhot 29b"
+      ],
+      "one_line_note_he": "הבעל שם טוב בצוואת הריב״ש מבאר את מאמר הגמרא בברכות לחדש דבר בתפילה בכך שמחשבות האדם והניצוצות המתבררים משתנים בכל יום ואינם כאתמול שלשום."
+    },
+    {
+      "parallel_id": "par-vaeschanan-5675-02-02",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "יהא מובטח שתפילתו נשמעת",
+      "target_work": {
+        "sefer_he": "מדרש אגדה",
+        "author_he": "מדרש רבה חומש דברים",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות המקרא ואגדתא",
+        "reliability": "primary"
+      },
+      "display_ref_he": "מדרש רבה חומש דברים (קטע ק״ג)",
+      "sefaria_ref": "Otzaria:מדרש רבה חומש דברים#103",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
+      "target_excerpt_he": "כִּי מִי גּוֹי גָדוֹל וגו' (דברים ד, ז), הֲלָכָה אָדָם מִיִּשְׂרָאֵל שֶׁהָיָה קוֹרֵא אֶת שְׁמַע מַהוּ שֶׁיְהֵא לוֹ מֻתָּר לְהַמְתִּין אַחַר קְרִיאַת שְׁמַע וְאַחַר כָּךְ יִתְפַּלֵּל, כָּךְ שָׁנוּ חֲכָמִים, שְׁלשָׁה תְּכִיפוֹת הֵן, תֵּכֶף לִסְמִיכָה שְׁחִיטָה, תֵּכֶף לִנְטִילַת יָדַיִם בְּרָכָה, תֵּכֶף לִגְאֻלָּה תְּפִלָּה, וּמִי שֶׁהוּא עוֹשֶׂה כֵן מַהוּ מַתַּן שְׂכָרוֹ, אָמַר רַבָּה בַּר אַבָּהוּ, אִם סָמַךְ וְשָׁחַט יְהֵא מֻבְטָח שֶׁקָּרְבָּנוֹ נִתְקַבֵּל. וְאִם נָטַל יָדָיו וּבֵרַךְ מִיָּד, יְהֵא מֻבְטָח שֶׁלֹא יְהֵא שָׂטָן מְקַטְרֵג בִּסְעוּדָתוֹ. וְאִם קָרָא קְרִיאַת שְׁמַע וְנִתְפַּלֵּל מִיָּד, יְהֵא מֻבְטָח שֶׁתְּפִלָּתוֹ נִשְׁמַעַת.",
+      "relationship_type": "lineage_root",
+      "footnote_he": "מדרש דברים רבה מביא את שלוש התכיפות ואת ההבטחה שהקורא קריאת שמע ומתפלל מיד תפילתו נשמעת, וממנו פותח השם משמואל את מאמרו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5675-02-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "מדרש דברים רבה מביא את לשון המדרש המלאה על שלוש התכיפות ושכר הסמיכה של תפילה לקריאת שמע."
+      },
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%9E%D7%93%D7%A8%D7%A9/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%A8%D7%91%D7%94/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%A8%D7%91%D7%94%20-%20%D7%97%D7%95%D7%9E%D7%A9%20%D7%93%D7%91%D7%A8%D7%99%D7%9D.txt",
+      "source_license_url": "https://github.com/Otzaria/otzaria-library",
+      "source_version_title": "Otzaria Open Jewish Library",
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%9E%D7%93%D7%A8%D7%A9/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%A8%D7%91%D7%94/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%A8%D7%91%D7%94%20-%20%D7%97%D7%95%D7%9E%D7%A9%20%D7%93%D7%91%D7%A8%D7%99%D7%9D.txt",
+      "one_line_note_he": "לשון המדרש רבה בשלוש התכיפות הסומכות שחיטה לסמיכה וברכה לנטילה ותפילה לגאולה"
+    }
+  ],
+  "theme_memberships": []
+}

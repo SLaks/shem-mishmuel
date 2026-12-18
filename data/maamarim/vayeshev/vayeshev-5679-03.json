@@ -457,7 +457,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית רבה פ״ד:י״א",
       "sefaria_ref": "Bereshit Rabbah 84:11",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.11",
@@ -473,13 +473,13 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s16-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8592,
+          "composite_score": 0.8597,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7644,
-            "relevance": 0.9019,
-            "topic_alignment": 0.9983,
+            "relevance": 0.9054,
+            "topic_alignment": 0.9993,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -530,7 +530,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "display_ref_he": "בראשית ל״ז:י׳",
       "sefaria_ref": "Genesis 37:10",
       "sefaria_url": "https://www.sefaria.org/Genesis_37.10",
@@ -627,12 +627,12 @@
         "audit_id": "aud-cit-iv-vayeshev-5679-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7286,
+          "composite_score": 0.7295,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7373,
+            "relevance": 0.7445,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -737,13 +737,13 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s16-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6214,
+          "composite_score": 0.6208,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3931,
-            "relevance": 0.7347,
-            "topic_alignment": 0.6112,
+            "relevance": 0.7284,
+            "topic_alignment": 0.6133,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -887,18 +887,18 @@
         "girsa_variant_note_he": "שאיתא"
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-vayeshev-5679-01-s17-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6882,
+          "composite_score": 0.6895,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6062,
-            "relevance": 0.5367,
+            "relevance": 0.5396,
             "topic_alignment": 0.7128,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -919,12 +919,12 @@
           49
         ]
       ],
+      "angle_id": "ang-753c2beb",
+      "angle_label_he": "כיוון: גלות תלויה באחיזת פגם ודיבורו",
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pesach Haggadah",
-      "source_version_url": "http://www.daat.ac.il/daat/shabat/pesach/hagada-2.htm",
-      "angle_id": "ang-753c2beb",
-      "angle_label_he": "כיוון: גלות תלויה באחיזת פגם ודיבורו"
+      "source_version_url": "http://www.daat.ac.il/daat/shabat/pesach/hagada-2.htm"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s17-03",
@@ -1056,12 +1056,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s17-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6954,
+          "composite_score": 0.6953,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.52,
-            "relevance": 0.8063,
+            "relevance": 0.8051,
             "topic_alignment": 0.6456,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1113,12 +1113,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s17-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7825,
+          "composite_score": 0.7822,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.7066,
+            "relevance": 0.7039,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

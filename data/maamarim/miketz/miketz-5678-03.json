@@ -657,6 +657,64 @@
       }
     },
     {
+      "citation_id": "cit-mem-miketz-5678-03-s01-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1120,
+        "char_end": 1165,
+        "exact_text": "כתבו לכם על קרן השור שאין לכם חלק באלקי ישראל"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ילקוט שמעוני על התורה ע״ז:י׳",
+      "sefaria_ref": "Yalkut Shimoni on Torah 77:10",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_77.10",
+      "canonical_excerpt_he": "...שֶׁהֶחְשִׁיכָה עֵינֵיהֶם שֶׁל יִשְׂרָאֵל בִּגְזֵרוֹת, שֶׁהָיוּ אוֹמְרִים כִּתְבוּ עַל קֶרֶן הַשּׁוֹר שֶׁאֵין לָכֶם חֵלֶק בֶּאֱלֹהֵי יִשְׂרָאֵל. אֵימָה, זוֹ מַלְכוּת רְבִיעִית, (דניאל ז, ז) \"דְּחִילָה וְאֵמְתָנִי וְתַקִּיפָא\". (בראשית טו יג) וַיֹּאמֶר לְאַבְרָם יָדֹעַ תֵּדַע, יָדֹעַ שֶׁאֲנִי מְפַזְרָן, תֵּדַע שֶׁאֲנִי מְכַנְּסָן. יָדוֹעַ שֶׁאֲנִי מְשַׁעְבְּדָן, תֵּדַע שֶׁאֲנִי גּוֹאֲלָן....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-miketz-5678-03-s01-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9216,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.9125,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "AMBIGUOUS_TITLE_MISMATCH"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Torat Emet",
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
+      "quote_spans": [
+        [
+          76,
+          145
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-cue-miketz-5678-03-s02-225",
       "seg_index": 2,
       "source_anchor": {
@@ -965,7 +1023,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4924,
-            "relevance": 0.5981,
+            "relevance": 0.5979,
             "topic_alignment": 0.65,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1017,7 +1075,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4875,
-            "relevance": 0.7861,
+            "relevance": 0.7862,
             "topic_alignment": 0.6202,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

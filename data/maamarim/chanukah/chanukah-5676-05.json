@@ -731,13 +731,13 @@
         "audit_id": "aud-cit-cue-chanukah-5676-05-s02-036",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9497,
+          "composite_score": 0.9496,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9747,
+            "topic_alignment": 0.9735,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1012,8 +1012,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3267,
-            "relevance": 0.4788,
-            "topic_alignment": 0.3376,
+            "relevance": 0.4786,
+            "topic_alignment": 0.3375,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1126,7 +1126,7 @@
           "dimensions": {
             "lexical_fidelity": 0.75,
             "relevance": 1.0,
-            "topic_alignment": 0.8701,
+            "topic_alignment": 0.87,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1288,7 +1288,7 @@
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.82,
         "audit_id": "aud-cit-chanukah-5676-05-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -1312,10 +1312,6 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Mikdash_Melekh%2C_RaMaZ_Commentary_on_Zohar_2.192b.18",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Zholkva, 1864",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990018376830205171/NLI",
       "quote_spans": [
         [
           22,
@@ -1323,7 +1319,11 @@
         ]
       ],
       "angle_id": "ang-185e89b8",
-      "angle_label_he": "כיוון: רמז שלוש קליפות חושך והכנעתן בידי"
+      "angle_label_he": "כיוון: רמז שלוש קליפות חושך והכנעתן בידי",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Zholkva, 1864",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990018376830205171/NLI"
     },
     {
       "citation_id": "cit-mem-chanukah-5676-05-s04-01",
@@ -1541,7 +1541,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7607,
-            "relevance": 0.708,
+            "relevance": 0.7079,
             "topic_alignment": 0.8688,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

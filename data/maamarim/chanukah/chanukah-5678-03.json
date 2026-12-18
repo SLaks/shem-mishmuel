@@ -892,7 +892,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9286,
-            "relevance": 0.9218,
+            "relevance": 0.922,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -944,7 +944,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7807,
-            "relevance": 0.8834,
+            "relevance": 0.8836,
             "topic_alignment": 0.9563,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1045,17 +1045,17 @@
       "verification": {
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-cue-chanukah-5678-03-s02-049",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6037,
+          "composite_score": 0.6035,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3789,
-            "relevance": 0.6681,
-            "topic_alignment": 0.579,
+            "relevance": 0.6675,
+            "topic_alignment": 0.5786,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1067,12 +1067,12 @@
         }
       },
       "source_url": "https://www.sefaria.org/Rashi_on_Genesis_48.22.5",
+      "angle_id": "ang-04befa41",
+      "angle_label_he": "כיוון: ביאור המשל של קשת התפילה בראשית",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Lekach_Tov%2C_Leviticus_9.1.2",
-      "angle_id": "ang-04befa41",
-      "angle_label_he": "כיוון: ביאור המשל של קשת התפילה בראשית"
+      "source_version_url": "https://www.sefaria.org/Midrash_Lekach_Tov%2C_Leviticus_9.1.2"
     },
     {
       "citation_id": "cit-chanukah-5678-03-s02-06",
@@ -1105,8 +1105,8 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8742,
-            "relevance": 0.9027,
-            "topic_alignment": 0.9244,
+            "relevance": 0.9026,
+            "topic_alignment": 0.9245,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1420,7 +1420,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8488,
-            "relevance": 0.9144,
+            "relevance": 0.9145,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1471,8 +1471,8 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.401,
-            "relevance": 0.82,
-            "topic_alignment": 0.8386,
+            "relevance": 0.8197,
+            "topic_alignment": 0.8389,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1591,7 +1591,7 @@
           "dimensions": {
             "lexical_fidelity": 0.4066,
             "relevance": 0.9,
-            "topic_alignment": 0.4229,
+            "topic_alignment": 0.423,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1699,7 +1699,7 @@
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.84,
         "audit_id": "aud-cit-chanukah-5678-03-s04-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -1709,7 +1709,7 @@
           "dimensions": {
             "lexical_fidelity": 0.753,
             "relevance": 0.9,
-            "topic_alignment": 0.8615,
+            "topic_alignment": 0.8611,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1729,12 +1729,12 @@
           134
         ]
       ],
+      "angle_id": "ang-fb1323b8",
+      "angle_label_he": "כיוון: נטילת כוח הקשת ממלכות יון לאחר",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Shimon_Ben_Yochai_15.1",
-      "angle_id": "ang-fb1323b8",
-      "angle_label_he": "כיוון: נטילת כוח הקשת ממלכות יון לאחר"
+      "source_version_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Shimon_Ben_Yochai_15.1"
     },
     {
       "citation_id": "cit-chanukah-5678-03-s05-01",
@@ -1815,9 +1815,9 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.79,
         "audit_id": "aud-cit-cue-chanukah-5678-03-s05-050",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -1839,6 +1839,8 @@
         }
       },
       "source_url": "https://www.sefaria.org/Rashi_on_Genesis_48.22.5",
+      "angle_id": "ang-8a875277",
+      "angle_label_he": "כיוון: ביאור המשל של קשת התפילה בראשית",
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
@@ -1848,9 +1850,7 @@
           95,
           122
         ]
-      ],
-      "angle_id": "ang-8a875277",
-      "angle_label_he": "כיוון: ביאור המשל של קשת התפילה בראשית"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5678-03-s05-03",
@@ -1998,7 +1998,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.7703,
+            "relevance": 0.7704,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

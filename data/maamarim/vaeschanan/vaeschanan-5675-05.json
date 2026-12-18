@@ -1,0 +1,907 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vaeschanan-5675-05",
+  "volume_id": "devarim",
+  "section_id": "vaeschanan",
+  "sequence_in_year": 5,
+  "year": {
+    "hebrew": "תרע\"ה",
+    "numeric": 5675,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vaeschanan",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ה"
+  },
+  "title": {
+    "header_he": "ביאור חטאה בכפלים ולקתה בכפלים ומתנחמת בכפלים",
+    "subtitle_he": "מעושק שמחת הקדושה אל תשובה מאהבה ההופכת זדונות לזכויות",
+    "dibur_hamatchil_he": "בילקוט ישעי' מ' חטאה בכפלים ולקתה בכפלים ומתנחמת בכפלים וכו',"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vaetchanan 3:31-34",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.3.31-34",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vaetchanan 3",
+    "maamar_index_in_chapter": 5,
+    "chapter_maamar_count": 5
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר את מאמר הילקוט על הכפילות בחטאה, ליקויה ונחמתה של ירושלים, ומראה שהחטא והעונש היו העברת השמחה מהקדושה לחיצוניות, והנחמה הכפולה היא פתיחת היכל האהבה להפוך עוונות לזכויות.",
+    "opening_anchor": {
+      "display_ref_he": "תהלים מ״ח:ג׳",
+      "sefaria_ref": "Psalms 48:3",
+      "sefaria_url": "https://www.sefaria.org/Psalms_48.3",
+      "focus_quote_he": "יפה נוף משוש כל הארץ"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מהו עומק הכפילות שבמאמר הילקוט שחטאה ירושלים בכפלים, לקתה בכפלים ומתנחמת בכפלים?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "כפי שהחטא והעונש הכפולים היו גזילת שמחת הקדושה והעברתה לגבול החיצוניות והאויבים, כך הנחמה הכפולה היא תשובה מאהבה שבה העוונות עצמם נהפכים לזכויות ונוספים לגבול הקדושה.",
+      "intellectual_roots": [
+        "תורת סוכטשוב",
+        "תורת פרשיסחא"
+      ]
+    },
+    "avodah_takeaway_he": "לשמור את כח השמחה והאהבה שבלב רק לעבודת הקדושה ולהתעורר לתשובה מאהבה ההופכת את הכישלונות לזכויות."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 3:31",
+      "discourse_role": "opening_quote",
+      "resolves_kushya_ids": [],
+      "source_raw": "בילקוט ישעי' מ' חטאה בכפלים ולקתה בכפלים ומתנחמת בכפלים וכו', נראה לפרש דהנה ירושלים נקראה יפה נוף משוש כל הארץ, ובמדרש שמ\"ר פרשה ל\"ו סי' ב' שלא הי' אחד מישראל מיצר כשהי' בהמ\"ק קיים למה שהי' אדם נכנס לשם מלא עונות והי' מקריב קרבן ומתכפר לו אין שמחה גדולה מזו שהי' יוצא צדיק הוי יפה נוף משוש כל הארץ, ע\"כ, וכמו שפירש כ\"ק אבי אדומו\"ר זצללה\"ה הכתוב תגלנה עצמות דכית, עצמות שטהרת, שטהור מתרגם דכי, עכ\"ד, והוא שמחה של מצוה:",
+      "source_nikud": "בְּיַלְקוּט יְשַׁעְיָ' מ' חָטְאָה בְּכִפְלַיִם וְלָקְתָה בְּכִפְלַיִם וּמִתְנַחֶמֶת בְּכִפְלַיִם וכו', נִרְאֶה לְפָרֵשׁ דְּהִנֵּה יְרוּשָׁלַיִם נִקְרְאָה יְפֵה נוֹף מְשׂוֹשׂ כׇּל הָאָרֶץ, וּבַמִּדְרָשׁ שמ\"ר פָּרָשָׁה ל\"ו סי' ב' שֶׁלֹא הָיָ' אֶחָד מִיִּשְׂרָאֵל מֵיצֵר כְּשֶׁהָיָ' בהמ\"ק קַיָּים לָמָּה שֶׁהָיָ' אָדָם נִכְנָס לְשָׁם מָלֵא עֲוֹנוֹת וְהָיָ' מַקְרִיב קָרְבָּן וּמִתְכַּפֵּר לוֹ אֵין שִׂמְחָה גְדוֹלָה מִזּוֹ שֶׁהָיָ' יוֹצֵא צַדִּיק הֱוֵי יְפֵה נוֹף מְשׂוֹשׂ כׇּל הָאָרֶץ, ע\"כ, וּכְמוֹ שֶׁפֵּירֵשׁ כ\"ק אָבִי אדומו\"ר זצללה\"ה הַכָּתוּב תָּגֵלְנָה עֲצָמוֹת דִּכִּיתָ, עֲצָמוֹת שֶׁטַּהֲרַת, שֶׁטָּהוֹר מְתַרְגֵּם דְּכִי, עכ\"ד, וְהוּא שִׂמְחָה שֶׁל מִצְוָה:",
+      "rashei_tevos": [
+        {
+          "char_start": 56,
+          "char_end": 60,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 120,
+          "char_end": 124,
+          "abbr": "שמ\"ר",
+          "expanded_he": "שמדרש רבה"
+        },
+        {
+          "char_start": 134,
+          "char_end": 137,
+          "abbr": "סי'",
+          "expanded_he": "סימן"
+        },
+        {
+          "char_start": 171,
+          "char_end": 176,
+          "abbr": "בהמ\"ק",
+          "expanded_he": "בית המקדש"
+        },
+        {
+          "char_start": 300,
+          "char_end": 303,
+          "abbr": "ע\"כ",
+          "expanded_he": "עד כאן"
+        },
+        {
+          "char_start": 316,
+          "char_end": 319,
+          "abbr": "כ\"ק",
+          "expanded_he": "כבוד קדושת"
+        },
+        {
+          "char_start": 324,
+          "char_end": 331,
+          "abbr": "אדומו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 332,
+          "char_end": 339,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 394,
+          "char_end": 398,
+          "abbr": "עכ\"ד",
+          "expanded_he": "עד כאן דבריו"
+        }
+      ],
+      "step_he": "מאמר הילקוט על הכפילות ושמחת הטהרה והכפרה בירושלים",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 91,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 111,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 278,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 298,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 3:32",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "אך בפחזותה כתיב (ירמי' י\"א ט\"ו) כי רעתכי אז תעלוזי, והנה שלקחו השמחה של מצה לשמחה של הוללות ורע, וזה חטא בכפלים שלא די שלא היתה להם שמחה מדבר קדושה, אלא עוד שלקחוה לחיצוניות, וכהא שפירש היהודי הקדוש מפרשיסחא הכתוב תחת אשר לא עבדת את ה' אלקיך בשמחה, היינו שהיית עוד בשמחה תמורת שהי' לך עכ\"פ להצטער ולהתעצב על אשר לא עבדת את ה' אלקיך, ולפי דרכנו יש לפרש שהיית בשמחה חיצונית של הוללות בשביל שלא עבדת את ה', ועשקת את השמחה של קדושה לחיצונית:",
+      "source_nikud": "אַךְ בְּפַחֲזוּתָהּ כְּתִיב (יִרְמְיָ' י\"א ט\"ו) כִּי רָעָתֵכִי אָז תַּעֲלוֹזִי, וְהִנֵּה שֶׁלָּקְחוּ הַשִּׂמְחָה שֶׁל מַצָּה לְשִׂמְחָה שֶׁל הוֹלֵלוּת וְרַע, וְזֶה חֵטְא בְּכִפְלַיִם שֶׁלֹא דַּי שֶׁלֹא הַיְּתָה לָהֶם שִׂמְחָה מִדְּבַר קְדוּשָּׁה, אֶלָּא עוֹד שֶׁלְּקָחוּהָ לְחִיצוֹנִיּוּת, וּכְהָא שֶׁפֵּירֵשׁ הַיְּהוּדִי הַקָּדוֹשׁ מִפַּרְשִׁיסְחָא הַכָּתוּב תַּחַת אֲשֶׁר לֹא עָבַדְתָּ אֶת ה' אֱלֹקֶיךָ בְּשִׂמְחָה, הַיְינוּ שֶׁהָיִיתָ עוֹד בְּשִׂמְחָה תְּמוּרַת שֶׁהָיָ' לְךָ עכ\"פ לְהִצְטַעֵר וּלְהִתְעַצֵּב עַל אֲשֶׁר לֹא עָבַדְתָּ אֶת ה' אֱלֹקֶיךָ, וּלְפִי דְּרְכֵּנוּ יֵשׁ לְפָרֵשׁ שֶׁהָיִיתָ בְּשִׂמְחָה חִיצוֹנִית שֶׁל הוֹלֵלוּת בִּשְׁבִיל שֶׁלֹא עָבַדְתָּ אֶת ה', וְעָשַׁקְתָּ אֶת הַשִּׂמְחָה שֶׁל קְדוּשָּׁה לְחִיצוֹנִית:",
+      "rashei_tevos": [
+        {
+          "char_start": 285,
+          "char_end": 289,
+          "abbr": "עכ\"פ",
+          "expanded_he": "על כל פנים"
+        }
+      ],
+      "step_he": "ביאור חטאה בכפלים בעושק שמחת המצווה לשמחה חיצונית של הוללות",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 32,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 50,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 214,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 247,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 315,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 331,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 3:33",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "וכן יש לפרש לקתה בכפלים, היינו דכתיב (איכה ב' י\"ז) וישמח עליך אויב הרים קרן צריך, היינו צרה כפולה שכל מה שהיו האויבים מריעים ומצירים לישראל ניתוספה להאויבים שמחה, כי השמחה של ישראל נהפכה להיות להאויבים, ובכן כל מה שהרעו והתאכזרו ביותר לא נתקררה רוחם עליהם אלא היו להם לשמחה, והיו מהדרים ומשתוקקים שיבוא לידיהם להתאכזר עוד יותר, ושמחת האויבים עליהם היתה קשה עליהם יותר מצרתם, וזהו הרים קרן צריך שקרנות צדיק נהפך לקרן צריך, וכמו שהחטא שלקחו הקדושה להחצוניות, כן הי' העונש בכפלים, שהשמחה וקרן ישראל לא די שנעדרו מהם אלא עוד נתוספו על חשבון הצרים והאויבים:",
+      "source_nikud": "וְכֵן יֵשׁ לְפָרֵשׁ לִקְתָה בְּכִפְלַיִם, הַיְינוּ דִּכְתִיב (אֵיכָה ב' י\"ז) וַיְשַׂמַּח עָלַיִךְ אוֹיֵב הֵרִים קֶרֶן צָרָיִךְ, הַיְינוּ צָרָה כְּפוּלָה שֶׁכׇּל מַה שֶּׁהָיוּ הָאוֹיְבִים מְרִיעִים וּמִצִּירִים לְיִשְׂרָאֵל נִיתְוַסְּפָה לְהָאוֹיְבִים שִׂמְחָה, כִּי הַשִּׂמְחָה שֶׁל יִשְׂרָאֵל נֶהֶפְכָה לִהְיוֹת לְהָאוֹיְבִים, וּבְכֵן כׇּל מַה שֶׁהֵרֵעוּ וְהִתְאַכְזְרוּ בְּיוֹתֵר לֹא נִתְקָרְרָה רוּחָם עֲלֵיהֶם אֶלָּא הָיוּ לָהֶם לְשִׂמְחָה, וְהָיוּ מְהַדְּרִים וּמִשְׁתּוֹקְקִים שֶׁיָּבוֹא לִידֵיהֶם לְהִתְאַכְזֵר עוֹד יוֹתֵר, וְשִׂמְחַת הָאוֹיְבִים עֲלֵיהֶם הַיּתָה קָשֶׁה עֲלֵיהֶם יוֹתֵר מִצָּרָתָם, וְזֶהוּ הֵרִים קֶרֶן צָרָיִךְ שֶׁקַּרְנוֹת צַדִּיק נֶהְפַּךְ לְקֶרֶן צָרָיִךְ, וּכְמוֹ שֶׁהַחֵטְא שֶׁלָּקְחוּ הַקְּדוּשָּׁה לְהַחֲצוֹנִיּוֹת, כֵּן הָיָ' הָעוֹנֶשׁ בְּכִפְלַיִם, שֶׁהַשִּׂמְחָה וְקֶרֶן יִשְׂרָאֵל לֹא דַּי שֶׁנֶּעֶדְרוּ מֵהֶם אֶלָּא עוֹד נִתּוֹסְפוּ עַל חֶשְׁבּוֹן הַצָּרִים וְהָאוֹיְבִים:",
+      "rashei_tevos": [],
+      "step_he": "ביאור לקתה בכפלים במעבר השמחה והקרן אל האויבים המצירים",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 51,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 80,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 380,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 393,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 3:34",
+      "discourse_role": "chasima",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "וכן מתנחמת בכפלים היינו דכתיב ישעי' (מ' ב') כי מלאו צבאה כי נרצה עונה, והיינו שעונות עצמם ישובו להיות לרצון ולריח ניחוח, כאמרם ז\"ל ביומא (פ\"ו:) על תשובה מאהבה זדונות נעשו כזכיות, וכמו שהחטא והעונש הי' שנלקח מהקדושה וניתוסף על גבול הטומאה, הנחמה היא להיפוך שהעונות שהם מצד החיצוניות והטומאה יתוספו על חשבון וגבול הקדושה, והיא הבטחה שיפתח לישראל היכל האהבה, ויהי' שמור לבל ילך ממנו לאהבה חיצונית אלא יתלהב לבם לה' ויעשו תשובה מאהבה שזדונות יעשו להם כזכיות אמן כי\"ר, ב\"ב:",
+      "source_nikud": "וְכֵן מִתְנַחֶמֶת בְּכִפְלַיִם הַיְינוּ דִּכְתִיב יְשַׁעְיָ' (מ' ב') כִּי מִלְּאוּ צְבָאָהּ כִּי נִרְצָה עֲוֺנָהּ, וְהַיְינוּ שֶׁעֲוֹנוֹת עַצְמָם יָשׁוּבוּ לִהְיוֹת לְרָצוֹן וּלְרֵיחַ נִיחוֹחַ, כְּאׇמְרָם ז\"ל בְּיוֹמָא (פ\"ו:) עַל תְּשׁוּבָה מֵאַהֲבָה זְדוֹנוֹת נַעֲשׂוּ כִּזְכִיּוֹת, וּכְמוֹ שֶׁהַחֵטְא וְהָעוֹנֶשׁ הָיָ' שֶׁנִּלְקַח מֵהַקְּדוּשָּׁה וְנִיתּוֹסַף עַל גְּבוּל הַטּוּמְאָה, הַנֶּחָמָה הִיא לְהִיפּוּךְ שֶׁהָעֲוֹנוֹת שֶׁהֵם מִצַּד הַחִיצוֹנִיּוּת וְהַטּוּמְאָה יִתְוַסְּפוּ עַל חֶשְׁבּוֹן וּגְבוּל הַקְּדוּשָּׁה, וְהִיא הַבְטָחָה שֶׁיִּפְתַּח לְיִשְׂרָאֵל הֵיכַל הָאַהֲבָה, וְיִהְיֶ' שָׁמוּר לְבַל יֵלֵךְ מִמֶּנּוּ לְאַהֲבָה חִיצוֹנִית אֶלָּא יִתְלַהֵב לִבָּם לה' וְיַעֲשׂוּ תְּשׁוּבָה מֵאַהֲבָה שֶׁזְּדוֹנוֹת יַּעֲשׂוּ לָהֶם כִּזְכִיּוֹת אָמֵן כי\"ר, ב\"ב:",
+      "rashei_tevos": [
+        {
+          "char_start": 127,
+          "char_end": 130,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 458,
+          "char_end": 462,
+          "abbr": "כי\"ר",
+          "expanded_he": "כן יהי רצון"
+        },
+        {
+          "char_start": 464,
+          "char_end": 467,
+          "abbr": "ב\"ב",
+          "expanded_he": "עבודה זרה"
+        }
+      ],
+      "step_he": "ביאור מתנחמת בכפלים בפתיחת היכל האהבה והפיכת זדונות לזכויות",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 47,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 69,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vaeschanan-5675-05-06",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 91,
+        "char_end": 111,
+        "exact_text": "יפה נוף משוש כל הארץ"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "תהלים מ״ח:ג׳",
+      "sefaria_ref": "Psalms 48:3",
+      "sefaria_url": "https://www.sefaria.org/Psalms_48.3",
+      "canonical_excerpt_he": "יְפֵ֥ה נוֹף֮ מְשׂ֢וֹשׂ כׇּל־הָ֫אָ֥רֶץ הַר־צִ֭יּוֹן יַרְכְּתֵ֣י צָפ֑וֹן קִ֝רְיַ֗ת מֶ֣לֶךְ רָֽב׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5675-05-06",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "extra_anchors": [
+        {
+          "char_start": 278,
+          "char_end": 298,
+          "exact_text": "יפה נוף משוש כל הארץ",
+          "quote_spans": [
+            [
+              0,
+              37
+            ]
+          ]
+        }
+      ],
+      "quote_spans": [
+        [
+          0,
+          37
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-cd905966",
+      "angle_label_he": "שפע ירושלים כמשוש כל הארץ",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Romemot El on Psalms 48:3:1",
+          "display_he": "אלשיך מ״ח:ג׳:א׳",
+          "sefaria_url": "https://www.sefaria.org/Romemot_El_on_Psalms_48.3.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "שפע ירושלים כמשוש כל הארץ",
+          "one_line_note_he": "האלשיך מבאר שמירושלים נשפע שפע רב לכל העולם כולו ולכן נקראה משוש כל הארץ",
+          "excerpt_he": "ופירש ואמר הנה יכה נוף משוש כל הארץ כי מתמציתה היה נשפע בעולם שובע שפע גדול מאד כנמצא ברז\"ל שאלו ידעו האומות מה חסרו לא החריבוה ויהיה נוף כד\"א נופו של אילן והוא כי עיר אלהינו בערך כללות העולם הוא כערך סעיף א' מכללות האילן ואמר הנה יופי של נוף אחד היה משוש כל הארץ כי מתמצית יופי נוף שפע הנוף ההוא מתברכת כל הארץ הוא מיפי"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vaeschanan-5675-05-s01-041",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 120,
+        "char_end": 298,
+        "exact_text": "שמ\"ר פרשה ל\"ו סי' ב' שלא הי' אחד מישראל מיצר כשהי' בהמ\"ק קיים למה שהי' אדם נכנס לשם מלא עונות והי' מקריב קרבן ומתכפר לו אין שמחה גדולה מזו שהי' יוצא צדיק הוי יפה נוף משוש כל הארץ"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות רבה ל״ו:א׳",
+      "sefaria_ref": "Shemot Rabbah 36:1",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_36.1",
+      "canonical_excerpt_he": "...רַעֲנָן, הֲדָא הוּא דִּכְתִיב (תהלים מח, ג): יְפֵה נוֹף מְשׂוֹשׂ כָּל הָאָרֶץ, מַהוּ יְפֵה נוֹף, לָשׁוֹן יְוָנִי קוֹרִין לְכַלָּה נִמְפִּי, מְשׂוֹשׂ כָּל הָאָרֶץ, שֶׁלֹא הָיָה אֶחָד מִיִּשְׂרָאֵל מֵצֵר כְּשֶׁהָיָה בֵּית הַמִּקְדָּשׁ קַיָּם, לָמָּה, שֶׁהָיָה אָדָם נִכְנָס לְשָׁם מָלֵא עֲוֹנוֹת, וְהָיָה מַקְרִיב קָרְבָּן וּמִתְכַּפֵּר לוֹ, אֵין שִׂמְחָה גְדוֹלָה מִזּוֹ שֶׁהָיָה יוֹצֵא צַדִּיק, הֱוֵי: יְפֵה נוֹף מְשׂוֹשׂ כָּל הָאָרֶץ. כְּתִיב בְּצוֹר (יחזקאל כז, ג): צוֹר אַתְּ אָמַרְתְּ אֲנִי כְּלִילַת יֹפִי, אַתְּ אָמַרְתְּ אֲבָל אֲחֵרִים אֵינָם...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Shemot_Rabbah_36.1",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.86,
+        "audit_id": "aud-cit-cue-vaeschanan-5675-05-s01-041",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9189,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.976,
+            "relevance": 0.9,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          166,
+          437
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5675-05-10",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 320,
+        "char_end": 331,
+        "exact_text": "אבי אדומו\"ר"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבני נזר (מסורת בית אבא)",
+      "sefaria_ref": "External:אבני נזר (מסורת בית אבא)",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vaeschanan-5675-05-10",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "unresolved_source_id": "unres-cit-vaeschanan-5675-05-10"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5675-05-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 32,
+        "char_end": 50,
+        "exact_text": "כי רעתכי אז תעלוזי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ירמיהו י״א:ט״ו",
+      "sefaria_ref": "Jeremiah 11:15",
+      "sefaria_url": "https://www.sefaria.org/Jeremiah_11.15",
+      "canonical_excerpt_he": "מֶ֣ה לִידִידִ֞י בְּבֵיתִ֗י עֲשׂוֹתָ֤הּ הַֽמְזִמָּ֙תָה֙ הָרַבִּ֔ים וּבְשַׂר־קֹ֖דֶשׁ יַעַבְר֣וּ מֵעָלָ֑יִךְ כִּ֥י רָעָתֵ֖כִי אָ֥ז תַּעֲלֹֽזִי׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vaeschanan-5675-05-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          106,
+          139
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-7a29ed04",
+      "angle_label_he": "שמחה בעשיית הרע במקום דאגה",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Metzudat David on Jeremiah 11:15:3",
+          "display_he": "מצודת דוד על ירמיהו י״א:ט״ו:ג׳",
+          "sefaria_url": "https://www.sefaria.org/Metzudat_David_on_Jeremiah_11.15.3",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "שמחה בעשיית הרע במקום דאגה",
+          "one_line_note_he": "מצודת דוד מפרש שהנביא מוכיח את ישראל על ששמחו בעת עשיית הרעות במקום לדאוג",
+          "excerpt_he": "כי רעתכי. בעת תעשי הרעות אז תשמחי ולא תדאג עליהם ומה לי א״כ בהקרבנות ולמה תבואו בבה״מ:"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-vaeschanan-5675-05-09",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 214,
+        "char_end": 247,
+        "exact_text": "תחת אשר לא עבדת את ה' אלקיך בשמחה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים כ״ח:מ״ז",
+      "sefaria_ref": "Deuteronomy 28:47",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_28.47",
+      "canonical_excerpt_he": "תַּ֗חַת אֲשֶׁ֤ר לֹא־עָבַ֙דְתָּ֙ אֶת־יְהֹוָ֣ה אֱלֹהֶ֔יךָ בְּשִׂמְחָ֖ה וּבְט֣וּב לֵבָ֑ב מֵרֹ֖ב כֹּֽל׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5675-05-09",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 315,
+          "char_end": 331,
+          "exact_text": "עבדת את ה' אלקיך",
+          "quote_spans": [
+            [
+              20,
+              55
+            ]
+          ]
+        }
+      ],
+      "angle_id": "ang-46c3dcb6",
+      "angle_label_he": "עבודת השם בשמחת עסק התורה",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Siftei Kohen on Torah, Deuteronomy 28:47:1",
+          "display_he": "שפתי כהן על התורה, דברים כ״ח:מ״ז:א׳",
+          "sefaria_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah%2C_Deuteronomy_28.47.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "עבודת השם בשמחת עסק התורה",
+          "one_line_note_he": "שפתי כהן מפרש שעבודת השם בשמחה היא עסק התורה המשמחת את הלב וחמישה חומשי תורה",
+          "excerpt_he": "עוד תחת אשר לא עבדת את ה' בשמחה, היא עסק התורה שנאמר פקודי ה' ישרים משמחי לב, ובשמחה, בחמשה חומשי תורה, ישא ה' עליך גוי מרחוק, לא מקרוב אליך שאתה היית נשמר ממנו אלא מרחוק שבא פתאום עליך, ולא תשמע לשונו כדי שלא תדע למה בא, וכדי שלא תתחנן לו, ועם כל זה לא יעשה לך בגופך שום דבר, אלא ואכל פרי בהמתך. עד השמדך, אי אפשר כמ\"ש"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-vaeschanan-5675-05-03",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 51,
+        "char_end": 80,
+        "exact_text": "וישמח עליך אויב הרים קרן צריך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "איכה ב׳:י״ז",
+      "sefaria_ref": "Lamentations 2:17",
+      "sefaria_url": "https://www.sefaria.org/Lamentations_2.17",
+      "canonical_excerpt_he": "עָשָׂ֨ה יְהֹוָ֜ה אֲשֶׁ֣ר זָמָ֗ם בִּצַּ֤ע אֶמְרָתוֹ֙ אֲשֶׁ֣ר צִוָּ֣ה מִֽימֵי־קֶ֔דֶם הָרַ֖ס וְלֹ֣א חָמָ֑ל וַיְשַׂמַּ֤ח עָלַ֙יִךְ֙ אוֹיֵ֔ב הֵרִ֖ים קֶ֥רֶן צָרָֽיִךְ׃ {ס}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vaeschanan-5675-05-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9332,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.9935,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          104,
+          160
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 380,
+          "char_end": 393,
+          "exact_text": "הרים קרן צריך",
+          "quote_spans": [
+            [
+              136,
+              160
+            ]
+          ]
+        }
+      ],
+      "angle_id": "ang-551861f7",
+      "angle_label_he": "כיוון: ביאור לקתה בכפלים במעבר השמחה והקרן"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5675-05-04",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 47,
+        "char_end": 69,
+        "exact_text": "מלאו צבאה כי נרצה עונה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו מ׳:ב׳",
+      "sefaria_ref": "Isaiah 40:2",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_40.2",
+      "canonical_excerpt_he": "דַּבְּר֞וּ עַל־לֵ֤ב יְרוּשָׁלַ֙͏ִם֙ וְקִרְא֣וּ אֵלֶ֔יהָ כִּ֤י מָֽלְאָה֙ צְבָאָ֔הּ כִּ֥י נִרְצָ֖ה עֲוֺנָ֑הּ כִּ֤י לָֽקְחָה֙ מִיַּ֣ד יְהֹוָ֔ה כִּפְלַ֖יִם בְּכׇל־חַטֹּאתֶֽיהָ׃ {ס}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vaeschanan-5675-05-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.804,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7208,
+            "relevance": 0.7659,
+            "topic_alignment": 0.8022,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          72,
+          106
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-4e9d5671",
+      "angle_label_he": "כיוון: ביאור מתנחמת בכפלים בפתיחת היכל האהבה"
+    },
+    {
+      "citation_id": "cit-mem-vaeschanan-5675-05-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 147,
+        "char_end": 177,
+        "exact_text": "תשובה מאהבה זדונות נעשו כזכיות"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "יומא פ״ו ע״ב",
+      "sefaria_ref": "Yoma 86b:3",
+      "sefaria_url": "https://www.sefaria.org/Yoma_86b.3",
+      "canonical_excerpt_he": "אָמַר רֵישׁ לָקִישׁ: גְּדוֹלָה תְּשׁוּבָה שֶׁזְּדוֹנוֹת נַעֲשׂוֹת לוֹ כִּשְׁגָגוֹת, שֶׁנֶּאֱמַר: ״שׁוּבָה יִשְׂרָאֵל עַד ה׳ אֱלֹהֶיךָ כִּי כָשַׁלְתָּ בַּעֲוֹנֶךָ״, הָא ״עָוֹן״ — מֵזִיד הוּא, וְקָא קָרֵי לֵיהּ מִכְשׁוֹל. אִינִי?! וְהָאָמַר רֵישׁ לָקִישׁ: גְּדוֹלָה תְּשׁוּבָה שֶׁזְּדוֹנוֹת נַעֲשׂוֹת לוֹ כִּזְכִיּוֹת, שֶׁנֶּאֱמַר: ״וּבְשׁוּב רָשָׁע מֵרִשְׁעָתוֹ וְעָשָׂה מִשְׁפָּט וּצְדָקָה עֲלֵיהֶם (חָיֹה) יִחְיֶה״! לָא קַשְׁיָא: כָּאן מֵאַהֲבָה, כָּאן מִיִּרְאָה.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vaeschanan-5675-05-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5597,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.442,
+            "relevance": 0.828,
+            "topic_alignment": 0.2718,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "extra_anchors": [
+        {
+          "char_start": 418,
+          "char_end": 437,
+          "exact_text": "תשובה מאהבה שזדונות"
+        }
+      ],
+      "angle_id": "ang-2ea7f235",
+      "angle_label_he": "הפיכת העבירות עצמן לזכויות",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Rashi on Yoma 86b:3:2",
+          "display_he": "רש\"י על יומא פ״ו ע״ב:ג׳:ב׳",
+          "sefaria_url": "https://www.sefaria.org/Rashi_on_Yoma_86b.3.2",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הפיכת העבירות עצמן לזכויות",
+          "one_line_note_he": "רש״י מבאר שהשב מאהבה זוכה לחיות אף מכוח העבירות עצמן שנהפכו לזכויות",
+          "excerpt_he": "עליהם (חיו) [הוא] יחיה - על כל מה שעשה ואף על העבירות:"
+        }
+      ]
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vaeschanan-5675-05-01",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "חטאה בכפלים ולקתה בכפלים",
+      "target_work": {
+        "sefer_he": "פרי צדיק",
+        "author_he": "רבי צדוק הכהן מלובלין",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצה, ראדזין ולובלין",
+        "court_id": "lublin_kozhnitz",
+        "reliability": "primary"
+      },
+      "display_ref_he": "פרי צדיק, ואתחנן כ׳:א׳",
+      "sefaria_ref": "Peri Tzadik, Vaetchanan 20:1",
+      "sefaria_url": "https://www.sefaria.org/Peri_Tzadik%2C_Vaetchanan_20.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "נחמו נחמו וגו' כי לקחה מיד ה' כפלים בכל חטאתי' ופירש\"י וא\"ת האיך מדתו של הקב\"ה לשלם לאדם כפלים בחטאו מצינו מקרא מלא ושלמתי ראשונה משנה עונם. וצריך להבין מה תירץ בזה שמצינו מקרא מלא הא ע\"ז ג\"כ קשה וכי כך מדתו של הקב\"ה. ונראה דזה קשיא לי' גם להמד' (איכה רבתי סופ\"א) שדרש חטאו בכפלים וכו' ולקו בכפלים וכו' ומתנחמין בכפלים שהוא מדה במדה וזו מדתו של הקב\"ה במדה שאדם מודד מודדין לו (סוטה ח':). אך יש להבין ענין חטאו בכפלים הלא כמה חטאים נמצאו כתובים על הדור של חורבן בית ראשון (כמ\"ש יומא ט':) ומה שייך ע\"ז הלשון בכפלים. ונראה הפירוש שכל חטא הי' בכפל כמו שמצינו כעין זה (שוח\"ט תהלים צ\"ב) כל עסקא דשבת כפול עומרו כפול קרבנו כפול וכו' אזהרותי' כפולות זכור ושמור מזמורו כפול מזמור שיר. וצריך להבין לשון אזהרותי' כפולות זכור ושמור הלא כמה איסורין יש שהן בעשה ול\"ת וכדומה. אך הפי' ע\"פ מ\"ש (זח\"ב קי\"ח ב') קוב\"ה זכור ושכינתא שמור....",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "בפרי צדיק לפרשת ואתחנן מבואר כי כל חטא כפול בשורשו כנגד זכור ושמור שבקודש, ובכך מוסיף זווית משלימה לביאור השם משמואל.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5675-05-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "הפרי צדיק מבאר בפרשת ואתחנן את משמעות הכפילות בחטא ובעונש כמידה כנגד מידה."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001986677",
+      "shared_anchors": [
+        "Isaiah 40:2"
+      ],
+      "guiding_question_he": "כיצד מבאר הפרי צדיק את מהות הכפילות בחטא ובמידה כנגד מידה לעומת גישת השם משמואל?"
+    },
+    {
+      "parallel_id": "par-vaeschanan-5675-05-02",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "חטאה בכפלים",
+      "target_work": {
+        "sefer_he": "ערבי נחל",
+        "author_he": "רבי דוד שלמה אייבשיץ",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "galicia_hungary",
+        "reliability": "primary"
+      },
+      "display_ref_he": "ערבי נחל, נצבים ב׳:ע״ג",
+      "sefaria_ref": "Arvei Nachal, Nitzavim 2:73",
+      "sefaria_url": "https://www.sefaria.org/Arvei_Nachal%2C_Nitzavim_2.73",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "ונקדים עוד מה שפירשתי מאמר רז\"ל (איכה רבה ה, סה) חטאו בכפלים ולקו בכפלים חטאו בכפלים דכתיב (איכה א, יח) חטא חטאה ירושלים ולקו בכפלים כדכתיב (ישעיה מ, ב) כי לקתה מיד ה' כפלים בכל חטאותיה, והקשו המפרשים איך יצוייר חטא בכפלים הלא חטא היינו מי שעובר על מה שכתוב בתורה, ואם יאמר חטאה בכפלים היינו שעשה עבירות פעמים הרבה, מהו אומרו ולקו בכפלים, למה זה נקרא כפלים, הרי ודאי לפי מנין העבירות שעשה ככה הוא העונש. וביארתי דבר זה על פי דברי חובת הלבבות שאמר החכם לתלמידיו אילו לא היה לכם עון הייתי מפחד עליכם במה שהוא יותר חמור מהעון אמרו לו ומהו אמר להם הגאוה והגאון ע\"כ. הנה הסביר להם שלפעמים עבירה שאדם נכשל בה הוא לא יותר טובה מאם עושה מצוה, כי הגאוה הוא חמור יותר מהעון כי הוא נחשב כעובד עבודת גלולים, ולכן האדם אשר לא בא שום עבירה לידו יצוייר לו שעי\"ז יבא התרוממות וגיאות בלבו עבור שאפילו פעם אחד לא עשה עבירה, משא\"כ כשנכשל...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "בערבי נחל מובא יסוד אחר להבנת הכפילות בחטא ובעונש מתוך החשש לגאווה שבאדם, כהקבלה רעיונית למדרש היסודי שבמאמר.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5675-05-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "הערבי נחל מקשה כיצד ייתכנו חטא ועונש בכפליים ומיישב זאת על פי מידת הגאווה."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Arvei_Nachal%2C_Nitzavim_2.73",
+      "shared_anchors": [
+        "Isaiah 40:2"
+      ],
+      "guiding_question_he": "באיזה אופן מתרץ הערבי נחל את הקושיה כיצד מצטייר חטא בכפליים על פי דברי חובת הלבבות?"
+    }
+  ],
+  "theme_memberships": []
+}

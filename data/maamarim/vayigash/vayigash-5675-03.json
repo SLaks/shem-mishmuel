@@ -546,7 +546,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4875,
-            "relevance": 0.7276,
+            "relevance": 0.7277,
             "topic_alignment": 0.6202,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -604,7 +604,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8217,
-            "relevance": 0.8336,
+            "relevance": 0.8335,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -922,6 +922,62 @@
       "angle_label_he": "כיוון: שמירת הברית כהכשרת יוסף לקבלת ברכת"
     },
     {
+      "citation_id": "cit-mem-vayigash-5675-03-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 234,
+        "char_end": 253,
+        "exact_text": "משרע\"ה את ארץ ישראל"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "מדרש אגדה, במדבר כ״א:י״ט:ב׳",
+      "sefaria_ref": "Midrash Aggadah, Numbers 21:19:2",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Aggadah%2C_Numbers_21.19.2",
+      "canonical_excerpt_he": "ד\"א ומשם בארה. כיון שהגיעו ישראל אל הישוב נסתלקה מהם הבאר, ואמרו ישראל שירה עליה, שנאמר אז ישיר ישראל וגו', ולמה לא נזכר שמו של משה רבינו על הבאר, לפי שלקה על ידה, שנשבע הקב\"ה על ידה שלא יכנס משה לארץ התחילו ישראל לומר שבחה של באר:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayigash-5675-03-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.4929,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.4383,
+            "relevance": 0.6328,
+            "topic_alignment": 0.1591,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_topic_alignment"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Aggadah, ed. Buber, Vienna, 1894.",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001323847",
+      "quote_spans": [
+        [
+          128,
+          137
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-vayigash-5675-03-10",
       "seg_index": 2,
       "source_anchor": {
@@ -949,12 +1005,12 @@
         "audit_id": "aud-cit-vayigash-5675-03-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6989,
+          "composite_score": 0.6988,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7517,
-            "relevance": 0.4929,
+            "relevance": 0.4927,
             "topic_alignment": 0.8263,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1018,12 +1074,12 @@
         "audit_id": "aud-cit-vayigash-5675-03-11",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7044,
+          "composite_score": 0.7042,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.4748,
+            "relevance": 0.4745,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

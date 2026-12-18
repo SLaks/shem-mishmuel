@@ -1225,6 +1225,16 @@
             "text": "“"
           },
           {
+            "raw_pos": 485,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 501,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 501,
             "replace_len": 1,
             "text": "."
@@ -1888,8 +1898,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.0,
-            "relevance": 0.3897,
-            "topic_alignment": 0.7014,
+            "relevance": 0.39,
+            "topic_alignment": 0.701,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1942,8 +1952,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.1289,
-            "relevance": 0.8867,
-            "topic_alignment": 0.7038,
+            "relevance": 0.8864,
+            "topic_alignment": 0.7035,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2198,7 +2208,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5166,
-            "relevance": 0.8421,
+            "relevance": 0.8419,
             "topic_alignment": 0.6429,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2255,7 +2265,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5116,
-            "relevance": 0.8893,
+            "relevance": 0.8894,
             "topic_alignment": 0.7851,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2369,7 +2379,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5837,
-            "relevance": 0.8303,
+            "relevance": 0.8305,
             "topic_alignment": 0.6953,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2541,7 +2551,7 @@
           "dimensions": {
             "lexical_fidelity": 0.6566,
             "relevance": 0.9238,
-            "topic_alignment": 0.76,
+            "topic_alignment": 0.7599,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2725,7 +2735,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4937,
-            "relevance": 0.8932,
+            "relevance": 0.8931,
             "topic_alignment": 0.8297,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2840,7 +2850,7 @@
           "dimensions": {
             "lexical_fidelity": 0.8833,
             "relevance": 1.0,
-            "topic_alignment": 0.893,
+            "topic_alignment": 0.8928,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2902,7 +2912,7 @@
           "dimensions": {
             "lexical_fidelity": 0.7687,
             "relevance": 0.8949,
-            "topic_alignment": 0.9141,
+            "topic_alignment": 0.9139,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
@@ -2951,6 +2961,17 @@
             [
               219,
               241
+            ]
+          ]
+        },
+        {
+          "char_start": 485,
+          "char_end": 501,
+          "exact_text": "מתוקן להם לעוה\"ב",
+          "quote_spans": [
+            [
+              227,
+              257
             ]
           ]
         }
@@ -3113,7 +3134,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.465,
-            "relevance": 0.3241,
+            "relevance": 0.3243,
             "topic_alignment": 0.1418,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
@@ -3172,7 +3193,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4444,
-            "relevance": 0.585,
+            "relevance": 0.5852,
             "topic_alignment": 0.2714,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3618,13 +3639,13 @@
         "audit_id": "aud-cit-vayeshev-5676-01-s08-11",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.3835,
+          "composite_score": 0.3839,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2167,
-            "relevance": 0.4031,
-            "topic_alignment": 0.0438,
+            "relevance": 0.4056,
+            "topic_alignment": 0.0441,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3743,7 +3764,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3263,
-            "relevance": 0.6743,
+            "relevance": 0.6741,
             "topic_alignment": 0.2804,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3975,7 +3996,7 @@
           "dimensions": {
             "lexical_fidelity": 0.075,
             "relevance": 0.6005,
-            "topic_alignment": 0.6109,
+            "topic_alignment": 0.6105,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

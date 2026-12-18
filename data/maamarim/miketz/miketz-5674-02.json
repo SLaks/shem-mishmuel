@@ -264,13 +264,13 @@
         "audit_id": "aud-cit-miketz-5674-02-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9412,
+          "composite_score": 0.9411,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.8961,
+            "topic_alignment": 0.896,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -462,13 +462,13 @@
         "audit_id": "aud-cit-mem-miketz-5674-02-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4271,
+          "composite_score": 0.4272,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2167,
             "relevance": 0.201,
-            "topic_alignment": 0.1964,
+            "topic_alignment": 0.1965,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

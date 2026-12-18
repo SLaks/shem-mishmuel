@@ -703,9 +703,9 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-cue-chanukah-5674-03-s02-025",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -715,7 +715,7 @@
           "dimensions": {
             "lexical_fidelity": 0.605,
             "relevance": 0.9,
-            "topic_alignment": 0.7219,
+            "topic_alignment": 0.7211,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -727,10 +727,6 @@
         }
       },
       "source_url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_23b.1",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Vilna Edition",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
       "quote_spans": [
         [
           39,
@@ -738,7 +734,11 @@
         ]
       ],
       "angle_id": "ang-c8f180b1",
-      "angle_label_he": "כיוון: קושית הרגיל בנר וגילוי סוד ההתחדשות"
+      "angle_label_he": "כיוון: קושית הרגיל בנר וגילוי סוד ההתחדשות",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
     },
     {
       "citation_id": "cit-chanukah-5674-03-s02-04",
@@ -880,13 +880,13 @@
         "audit_id": "aud-cit-chanukah-5674-03-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5469,
+          "composite_score": 0.5471,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.6837,
-            "topic_alignment": 0.2697,
+            "relevance": 0.6841,
+            "topic_alignment": 0.2701,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1045,13 +1045,13 @@
         "audit_id": "aud-cit-chanukah-5674-03-s02-13",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5031,
+          "composite_score": 0.503,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
             "relevance": 0.3209,
-            "topic_alignment": 0.2666,
+            "topic_alignment": 0.2665,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1110,8 +1110,8 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4524,
-            "relevance": 0.7177,
-            "topic_alignment": 0.4838,
+            "relevance": 0.7178,
+            "topic_alignment": 0.4837,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

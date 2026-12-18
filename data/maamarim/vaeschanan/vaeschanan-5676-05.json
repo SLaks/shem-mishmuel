@@ -1,0 +1,543 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vaeschanan-5676-05",
+  "volume_id": "devarim",
+  "section_id": "vaeschanan",
+  "sequence_in_year": 5,
+  "year": {
+    "hebrew": "תרע\"ו",
+    "numeric": 5676,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vaeschanan",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תשרע\"ו"
+  },
+  "title": {
+    "header_he": "חטאה בכפלים ולקתה בכפלים ומתנחמת בכפלים",
+    "subtitle_he": "ממיאוס התורה וחכמות חיצוניות אל פתיחת היכל האהבה",
+    "dibur_hamatchil_he": "בילקוט ישעי' מ' חטאה בכפלים ולקתה בכפלים ומתנחמת בכפלים, יש"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vaetchanan 4:29-32",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.4.29-32",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vaetchanan 4",
+    "maamar_index_in_chapter": 5,
+    "chapter_maamar_count": 5
+  },
+  "mavo": {
+    "summary_he": "המאמר מפרש את דברי הילקוט על כפילות החטא העונש והנחמה ומבאר כיצד השבת הניצוצות ופתיחת היכל האהבה מהפכות זדונות לזכויות.",
+    "opening_anchor": {
+      "display_ref_he": "תענית ז׳ ע״ב",
+      "sefaria_ref": "Taanit 7b:10",
+      "sefaria_url": "https://www.sefaria.org/Taanit_7b.10",
+      "focus_quote_he": "בישראל שלא עסקו בתורה נעשה שונאו של"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מהו עניין הכפילות בחטא ישראל בעונש החורבן ובנחמת העתיד?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "השבת ניצוצות הקדושה מן החיצונים מרבה את הדמיון לה׳ ופותחת את היכל האהבה שבה שבים בתשובה מאהבה ונהפכים הזדונות לזכויות.",
+      "intellectual_roots": [
+        "תורת הזוהר",
+        "תורת סוכטשוב"
+      ]
+    },
+    "avodah_takeaway_he": "להתרחק מהעסק בחכמות חיצוניות ולייקר את התורה כדי להרבות קדושה המביאה לתשובה מאהבה."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 4:29",
+      "discourse_role": "opening_quote",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "בילקוט ישעי' מ' חטאה בכפלים ולקתה בכפלים ומתנחמת בכפלים, יש לפרש דהנה כ' על מה אבדה הארץ וכו' על עזבם את תורתי, והוא חטא בפשיטות משום עצלות הטבע, כאמרם ז\"ל תענית (ז:) בעצלתים ימך המקרה, בשביל עצלות שהי' בישראל שלא עסקו בתורה נעשה שונאו של הקב\"ה מך, אך חטא כפול הוא באם היו יגיעים בספרים חיצונים להבין דברי שקריהם ופחזותם, ואפי' לידע דעותיהם ומדותיהם, שזה מורה שלאו משום עצלות הטבע עזבו את התורה, שהרי הם יגעים בספרים חיצונים, אלא שהתורה היתה מאוסה בעיניהם ונקלה היתה בעיניהם לעומת ילדי נכרים ההמה, זהו חטאו בכפלים:",
+      "source_nikud": "בְּיַלְקוּט יְשַׁעְיָ' מ' חָטְאָה בְּכִפְלַיִם וְלָקְתָה בְּכִפְלַיִם וּמִתְנַחֶמֶת בְּכִפְלַיִם, יֵשׁ לְפָרֵשׁ דְּהִנֵּה כ' עַל מָה אָבְדָה הָאָרֶץ וכו' עַל עׇזְבָם אֶת תּוֹרָתִי, וְהוּא חָטָא בִּפְשִׁיטוּת מִשּׁוּם עַצְלוּת הַטֶּבַע, כְּאׇמְרָם ז\"ל תַּעֲנִית (ז:) בַּעֲצַלְתַּיִם יִמַּךְ הַמְּקָרֶה, בִּשְׁבִיל עַצְלוּת שֶׁהָיָ' בְּיִשְׂרָאֵל שֶׁלֹּא עָסְקוּ בַּתּוֹרָה נַעֲשָׂה שׂוֹנְאוֹ שֶׁל הקב\"ה מָךְ, אַךְ חֵטְא כָּפוּל הוּא בְּאִם הָיוּ יְגִיעִים בִּסְּפָרִים חִיצוֹנִים לְהָבִין דִּבְרֵי שִׁקְרֵיהֶם וּפַחֲזוּתָם, וַאֲפִי' לֵידַע דֵּעוֹתֵיהֶם וּמִדּוֹתֵיהֶם, שֶׁזֶּה מוֹרֶה שֶׁלָּאו מִשּׁוּם עַצְלוּת הַטֶּבַע עָזְבוּ אֶת הַתּוֹרָה, שֶׁהֲרֵי הֵם יְגֵעִים בִּסְּפָרִים חִיצוֹנִים, אֶלָּא שֶׁהַתּוֹרָה הָיְתָה מְאוּסָה בְּעֵינֵיהֶם וְנִקְלָה הָיְתָה בְּעֵינֵיהֶם לְעוּמַּת יַלְדֵי נׇכְרִים הָהֵמָּה, זֶהוּ חָטְאוּ בְּכִפְלַיִם:",
+      "rashei_tevos": [
+        {
+          "char_start": 89,
+          "char_end": 93,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 152,
+          "char_end": 155,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 239,
+          "char_end": 244,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 322,
+          "char_end": 327,
+          "abbr": "ואפי'",
+          "expanded_he": "ואפילו"
+        }
+      ],
+      "step_he": "ביאור החטא הכפול בין עצלות בעסק התורה ליגיעה בספרים חיצונים",
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 321,
+            "step_he": "פתיחת דברי הילקוט וחטא עזיבת התורה מחמת עצלות הטבע"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 322,
+            "raw_end": 514,
+            "step_he": "החטא הכפול ביגיעה בספרים חיצונים המוכיחה מיאוס בתורה"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 320,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 4:30",
+      "discourse_role": "development",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "ולקתה בכפלים היינו שלא די שנסתם מהם כל חזון ומלכה ושרי' בגוים אין תורה, ובזוה\"ק ריש ויקרא דבזמן המקדש אפי' חייבין דבהון הוו יודעין גו אתוון, ומשחרב בהמ\"ק נסתם מהם, אלא עונש כפול הוא שנמסרו רזי תורה לחיצונים כבזוה\"ק שמשחרב בהמ\"ק נמסרו רזי תורה לחיצונים, ומובן היות שכל חיות הסט\"א היא מניצוץ אחד קדוש, וממילא כאשר נמסרו להם רזי תורה נתוסף להם כח ועצמה לענות את ישראל יותר ויותר, והוא עונש מדה במדה שלעומת שהם בילדי נכרים ישפיקו הוא חכמות חיצוניות, לעומתם נמסרה חכמת ישראל לחיצונים:",
+      "source_nikud": "וְלָקְתָה בְּכִפְלַיִם הַיְינוּ שֶׁלֹּא דַּי שֶׁנִּסְתַּם מֵהֶם כׇּל חָזוֹן וּמַלְכָּה וְשָׂרֶי' בַגּוֹיִם אֵין תּוֹרָה, ובזוה\"ק רֵישׁ וַיִּקְרָא דְּבִזְמַן הַמִּקְדָּשׁ אֲפִי' חַיָּיבִין דִּבְהוֹן הֲווֹ יוֹדְעִין גּוֹ אַתְוָון, וּמִשֶּׁחָרַב בהמ\"ק נִסְתַּם מֵהֶם, אֶלָּא עוֹנֶשׁ כָּפוּל הוּא שֶׁנִּמְסְרוּ רָזֵי תּוֹרָה לַחִיצוֹנִים כבזוה\"ק שֶׁמִּשֶּׁחָרַב בהמ\"ק נִמְסְרוּ רָזֵי תּוֹרָה לַחִיצוֹנִים, וּמוּבָן הֱיוֹת שֶׁכׇּל חִיּוּת הסט\"א הִיא מִנִּיצוֹץ אֶחָד קָדוֹשׁ, וּמִמֵּילָא כַּאֲשֶׁר נִמְסְרוּ לָהֶם רָזֵי תּוֹרָה נִתּוֹסַף לָהֶם כֹּחַ וְעׇצְמָהּ לְעֲנוֹת אֶת יִשְׂרָאֵל יוֹתֵר וְיוֹתֵר, וְהוּא עוֹנֶשׁ מִדָּה בְּמִדָּה שֶׁלְּעוּמַּת שֶׁהֵם בְּיַלְדֵי נׇכְרִים יַשְׂפִּיקוּ הוּא חׇכְמוֹת חִיצוֹנִיּוֹת, לְעוּמָּתָם נִמְסְרָה חׇכְמַת יִשְׂרָאֵל לַחִיצוֹנִים:",
+      "rashei_tevos": [
+        {
+          "char_start": 72,
+          "char_end": 79,
+          "abbr": "ובזוה\"ק",
+          "expanded_he": "ובזוהר הקדוש"
+        },
+        {
+          "char_start": 102,
+          "char_end": 106,
+          "abbr": "אפי'",
+          "expanded_he": "אפילו"
+        },
+        {
+          "char_start": 148,
+          "char_end": 153,
+          "abbr": "בהמ\"ק",
+          "expanded_he": "בית המקדש"
+        },
+        {
+          "char_start": 207,
+          "char_end": 214,
+          "abbr": "כבזוה\"ק",
+          "expanded_he": "כבזוהר הקדוש"
+        },
+        {
+          "char_start": 222,
+          "char_end": 227,
+          "abbr": "בהמ\"ק",
+          "expanded_he": "בית המקדש"
+        },
+        {
+          "char_start": 273,
+          "char_end": 278,
+          "abbr": "הסט\"א",
+          "expanded_he": "הסטרא אחרא"
+        }
+      ],
+      "step_he": "העונש הכפול בסתימת החזון ובמסירת רזי התורה לחיצונים מידה כנגד מידה",
+      "glosses_he": [
+        {
+          "char_start": 124,
+          "char_end": 139,
+          "phrase_he": "יודעין גו אתוון",
+          "gloss_he": "ביטוי ארמי בזוהר המציין השגה פנימית בסודות אותיות התורה"
+        }
+      ]
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 4:31",
+      "discourse_role": "development",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "ומתנחמת בכפלים שלא די שיחזיר להם את שלהם אלא שכל ניצוץ קדושה שהתגלגל בין החיצונים יוצא מהם לישראל, וכבר אמרנו היות כי תשובה מאהבה זדונות נעשות כזכיות, וידוע שהיכל אהבה נסתם והוא אור שנברא ביום ראשון, שמפני שראה שישתמשו בו רשעים לטנופי דהאי עלמא גנזו לצדיקים לעת\"ל, אבל כשיעביר רוח הטומאה מן הארץ וכל הרשעה כולה כעשן תכלה, שוב יפתח את היכל האהבה, וכל ישראל יעשו תשובה מאהבה, וכל הזדונות שעשו ישראל בכל משך ימי הגלות יעשה מכולם זכיות, ותנחומין האלו מקבילים לעומת העונש שנלקחו רזי תורה מישראל ונתוספו על גבול החיצונים, והיו התנחומין להיפוך שילקחו הזדונות מבין שיני החיצונים ויתוספו על גבול ישראל לזכיות:",
+      "source_nikud": "וּמִתְנַחֶמֶת בְּכִפְלַיִם שֶׁלֹּא דַּי שֶׁיַּחֲזִיר לָהֶם אֶת שֶׁלָּהֶם אֶלָּא שֶׁכׇּל נִיצוֹץ קְדוּשָּׁה שֶׁהִתְגַּלְגֵּל בֵּין הַחִיצוֹנִים יוֹצֵא מֵהֶם לְיִשְׂרָאֵל, וּכְבָר אָמַרְנוּ הֱיוֹת כִּי תְּשׁוּבָה מֵאַהֲבָה זְדוֹנוֹת נַעֲשׂוֹת כִּזְכִיּוֹת, וְיָדוּעַ שֶׁהֵיכָל אַהֲבָה נִסְתַּם וְהוּא אוֹר שֶׁנִּבְרָא בְּיוֹם רִאשׁוֹן, שֶׁמִּפְּנֵי שֶׁרָאָה שֶׁיִּשְׁתַּמְּשׁוּ בּוֹ רְשָׁעִים לְטִנּוּפֵי דְּהַאי עָלְמָא גְּנָזוֹ לַצַּדִּיקִים לעת\"ל, אֲבָל כְּשֶׁיַּעֲבִיר רוּחַ הַטּוּמְאָה מִן הָאָרֶץ וְכָל הָרִשְׁעָה כּוּלָּהּ כְּעָשָׁן תִּכְלֶה, שׁוּב יִפְתַּח אֶת הַיּכַל הָאַהֲבָה, וְכׇל יִשְׂרָאֵל יַעֲשׂוּ תְּשׁוּבָה מֵאַהֲבָה, וְכׇל הַזְּדוֹנוֹת שֶׁעֵשָׂו יִשְׂרָאֵל בְּכׇל מֶשֶׁךְ יְמֵי הַגָּלוּת יַעֲשֶׂה מִכּוּלָּם זְכִיּוֹת, וְתַנְחוּמִין הָאֵלּוּ מַקְבִּילִים לְעוּמַּת הָעוֹנֶשׁ שֶׁנִּלְקְחוּ רָזֵי תּוֹרָה מִיִּשְׂרָאֵל וְנִתּוֹסְפוּ עַל גְּבוּל הַחִיצוֹנִים, וְהָיוּ הַתַּנְחוּמִין לְהִיפּוּךְ שֶׁיִּלָּקְחוּ הַזְּדוֹנוֹת מִבֵּין שִׁינֵּי הַחִיצוֹנִים וַיִּתְוַסְּפוּ עַל גְּבוּל יִשְׂרָאֵל לִזְכִיּוֹת:",
+      "rashei_tevos": [
+        {
+          "char_start": 258,
+          "char_end": 263,
+          "abbr": "לעת\"ל",
+          "expanded_he": "לעתיד לבוא"
+        }
+      ],
+      "step_he": "הנחמה הכפולה בפתיחת היכל האהבה והפיכת הזדונות לזכויות כנגד העונש",
+      "glosses_he": [
+        {
+          "char_start": 228,
+          "char_end": 244,
+          "phrase_he": "לטנופי דהאי עלמא",
+          "gloss_he": "ביטוי ארמי שמשמעותו לטינוף וזוהמה של עולם הזה"
+        }
+      ]
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 4:32",
+      "discourse_role": "chasima",
+      "resolves_kushya_ids": [],
+      "source_raw": "ולפי דרכנו הנ\"ל יש לומר נמי באשר שיתוספו לישראל כל ניצוצות הקדושות שהיו מגולגלין ומפוזרין בכל העולם, זה עצמו יוסיף להם אהבה על אהבה, כי אהבה היא רק דומה בדומה, ע\"כ כל עוד שיתוסף בהם קדושה והי' יותר דומה בדומה, ומזה תסתעף תשובה מאהבה וזדונות יעשו כזכיות אכי\"ר בב\"א:",
+      "source_nikud": "וּלְפִי דְּרְכֵּנוּ הנ\"ל יֵשׁ לוֹמַר נָמֵי בַּאֲשֶׁר שֶׁיִּתְוַסְּפוּ לְיִשְׂרָאֵל כָּל נִּיצוֹצוֹת הַקְּדוֹשׁוֹת שֶׁהָיוּ מְגוּלְגָּלִין וּמְפוּזָּרִין בְּכָל הָעוֹלָם, זֶה עַצְמוֹ יוֹסִיף לָהֶם אַהֲבָה עַל אַהֲבֶהָ, כִּי אַהֲבָה הִיא רַק דּוֹמֶה בְּדוֹמֶה, ע\"כ כׇּל עוֹד שֶׁיִּתְוַסֵּף בָּהֶם קְדוּשָּׁה וְהָיָ' יוֹתֵר דּוֹמֶה בְּדוֹמֶה, וּמִזֶּה תִּסְתַּעֵף תְּשׁוּבָה מֵאַהֲבָה וּזְדוֹנוֹת יַעֲשׂוּ כִּזְכִיּוֹת אכי\"ר בב\"א:",
+      "rashei_tevos": [
+        {
+          "char_start": 11,
+          "char_end": 15,
+          "abbr": "הנ\"ל",
+          "expanded_he": "הנזכר לעיל"
+        },
+        {
+          "char_start": 160,
+          "char_end": 163,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 253,
+          "char_end": 258,
+          "abbr": "אכי\"ר",
+          "expanded_he": "אמן כן יהי רצון"
+        },
+        {
+          "char_start": 259,
+          "char_end": 263,
+          "abbr": "בב\"א",
+          "expanded_he": "במהרה בימינו אמן"
+        }
+      ],
+      "step_he": "ריבוי האהבה מתוך איסוף ניצוצות הקדושה כהגברת דמיון דומה בדומה"
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vaeschanan-5676-05-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 167,
+        "char_end": 247,
+        "exact_text": "בעצלתים ימך המקרה, בשביל עצלות שהי' בישראל שלא עסקו בתורה נעשה שונאו של הקב\"ה מך"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "מגילה י״א ע״א",
+      "sefaria_ref": "Megillah 11a:6",
+      "sefaria_url": "https://www.sefaria.org/Megillah_11a.6",
+      "canonical_excerpt_he": "רַבִּי אֶלְעָזָר פָּתַח לֵהּ פִּתְחָא לְהָא פָּרַשְׁתָּא מֵהָכָא: ״בַּעֲצַלְתַּיִם יִמַּךְ הַמְּקָרֶה וּבְשִׁפְלוּת יָדַיִם יִדְלוֹף הַבָּיִת״, בִּשְׁבִיל עַצְלוּת שֶׁהָיָה לָהֶם לְיִשְׂרָאֵל שֶׁלֹּא עָסְקוּ בַּתּוֹרָה, נַעֲשָׂה שׂוֹנְאוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא מָךְ. וְאֵין ״מָךְ״ אֶלָּא עָנִי, שֶׁנֶּאֱמַר",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5676-05-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6207,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.8817,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.2,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
+        }
+      },
+      "quote_spans": [
+        [
+          66,
+          273
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
+      "angle_id": "ang-1b61d112",
+      "angle_label_he": "עצלות בתורה המחלישה כוח של מעלה",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Chatam Sofer on Torah, Bechukotai 4",
+          "display_he": "חתם סופר על התורה, בחוקותי ד׳",
+          "sefaria_url": "https://www.sefaria.org/Chatam_Sofer_on_Torah%2C_Bechukotai_4",
+          "relationship_tier": "parallel_drasha",
+          "angle_label_he": "עצלות בתורה המחלישה כוח של מעלה",
+          "one_line_note_he": "החתם סופר מבאר שעצלות בלימוד התורה מחלישה כביכול את כוח השם לעומת הצדיקים",
+          "excerpt_he": "*וי\"ל כל המאמר דרך דרוש דלכך השיב לו מגז\"ש דהאי גז\"ש היא מקובלת בפ\"ק דמגילה בעצלתיים ימך המקרה ע\"י עצלות שהתעצלו ללמוד תורה נעשה המקרה היינו הקב\"ה מך שנאמר כי ימוך אחיך וגו' וכיון שמקובלת שם הגז\"ש נקטה נמי כאן והכוונה דנעשה המקרה מך ע\"ד דכתיב יגדל נא כח ד' שהצדיקים מעצימים כח של מעלה שהקב\"ה מתאוה להיטיב אלא שאם אין"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vaeschanan-5676-05-s02-058",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 72,
+        "char_end": 162,
+        "exact_text": "ובזוה\"ק ריש ויקרא דבזמן המקדש אפי' חייבין דבהון הוו יודעין גו אתוון, ומשחרב בהמ\"ק נסתם מהם"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, ויקרא א׳:א׳",
+      "sefaria_ref": "Zohar, Vayikra 1:1",
+      "sefaria_url": "https://www.sefaria.org/Zohar%2C_Vayikra_1.1",
+      "canonical_excerpt_he": "...אֶלְעָזָר פָּתַח, (ישעיהו ז׳:י״א) שְׁאַל לְךָ אוֹת מֵעִם יְיָ' אֱלֹהֶיךָ הַעֲמֵק שְׁאָלָה אוֹ הַגְבֵּהַּ לְמָעְלָה. אִסְתַּכַּלְנָא בְּדָרִין קַדְמָאִין וְדָרִין בַּתְרָאִין, מַה בֵּין דָּרִין קַדְמָאִין לְדָרִין בַּתְרָאִין. דָּרִין קַדְמָאִין הֲווֹ יַדְעִין וּמִסְתַּכְּלִין בְּחָכְמְתָא עִלָּאָה, וְיַדְעִין לְצָרְפָא אַתְוָון דְּאִתְיְהִיבוּ לֵיהּ לְמֹשֶׁה בְּסִינַי, וַאֲפִילּוּ חַיָּיבִין דִּבְהוֹן בְּיִשְׂרָאֵל, הֲווֹ יַדְעִין גּוֹ אַתְוָון חָכְמְתָא עִלָּאָה. וְיַדְעִין גּוֹ אַתְוָון עִלָּאִין, וְגוֹ אַתְוָון תַּתָּאִין, חָכְמְתָא לְאַנְהָגָא עוֹבָדִין בְּהַאי עָלְמָא.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vaeschanan-5676-05-s02-058",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6647,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.495,
+            "relevance": 0.6639,
+            "topic_alignment": 0.6261,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "extra_anchors": [
+        {
+          "char_start": 207,
+          "char_end": 251,
+          "exact_text": "כבזוה\"ק שמשחרב בהמ\"ק נמסרו רזי תורה לחיצונים",
+          "excerpt_he": "רִבִּי אֶלְעָזָר פָּתַח, (ישעיהו ז׳:י״א) שְׁאַל לְךָ אוֹת מֵעִם יְיָ' אֱלֹהֶיךָ הַעֲמֵק שְׁאָלָה אוֹ הַגְבֵּהַּ לְמָעְלָה. אִסְתַּכַּלְנָא בְּדָרִין קַדְמָאִין וְדָרִין בַּתְרָאִין, מַה בֵּין דָּרִין קַדְמָאִין לְדָרִין בַּתְרָאִין. דָּרִין קַדְמָאִין הֲווֹ יַדְעִין וּמִסְתַּכְּלִין בְּחָכְמְתָא עִלָּאָה, וְיַדְעִין לְצָרְפָא אַתְוָון דְּאִתְיְהִיבוּ לֵיהּ לְמֹשֶׁה בְּסִינַי, וַאֲפִילּוּ חַיָּיבִין דִּבְהוֹן בְּיִשְׂרָאֵל, הֲווֹ יַדְעִין גּוֹ אַתְוָון חָכְמְתָא עִלָּאָה. וְיַדְעִין גּוֹ אַתְוָון עִלָּאִין, וְגוֹ אַתְוָון תַּתָּאִין, חָכְמְתָא לְאַנְהָגָא עוֹבָדִין בְּהַאי עָלְמָא."
+        }
+      ],
+      "quote_spans": [
+        [
+          375,
+          451
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+    },
+    {
+      "citation_id": "cit-mem-vaeschanan-5676-05-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 124,
+        "char_end": 149,
+        "exact_text": "מאהבה זדונות נעשות כזכיות"
+      },
+      "category": "bavli",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "יומא פ״ו ע״ב",
+      "sefaria_ref": "Yoma 86b:3",
+      "sefaria_url": "https://www.sefaria.org/Yoma_86b.3",
+      "canonical_excerpt_he": "אָמַר רֵישׁ לָקִישׁ: גְּדוֹלָה תְּשׁוּבָה שֶׁזְּדוֹנוֹת נַעֲשׂוֹת לוֹ כִּשְׁגָגוֹת, שֶׁנֶּאֱמַר: ״שׁוּבָה יִשְׂרָאֵל עַד ה׳ אֱלֹהֶיךָ כִּי כָשַׁלְתָּ בַּעֲוֹנֶךָ״, הָא ״עָוֹן״ — מֵזִיד הוּא, וְקָא קָרֵי לֵיהּ מִכְשׁוֹל. אִינִי?! וְהָאָמַר רֵישׁ לָקִישׁ: גְּדוֹלָה תְּשׁוּבָה שֶׁזְּדוֹנוֹת נַעֲשׂוֹת לוֹ כִּזְכִיּוֹת, שֶׁנֶּאֱמַר: ״וּבְשׁוּב רָשָׁע מֵרִשְׁעָתוֹ וְעָשָׂה מִשְׁפָּט וּצְדָקָה עֲלֵיהֶם (חָיֹה) יִחְיֶה״! לָא קַשְׁיָא: כָּאן מֵאַהֲבָה, כָּאן מִיִּרְאָה.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vaeschanan-5676-05-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8023,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6692,
+            "relevance": 1.0,
+            "topic_alignment": 0.762,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "quote_spans": [
+        [
+          275,
+          315
+        ]
+      ],
+      "angle_id": "ang-70e17765",
+      "angle_label_he": "כיוון: הנחמה הכפולה בפתיחת היכל האהבה והפיכת"
+    },
+    {
+      "citation_id": "cit-mem-vaeschanan-5676-05-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 221,
+        "char_end": 240,
+        "exact_text": "תשובה מאהבה וזדונות"
+      },
+      "category": "bavli",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "יומא פ״ו ע״ב",
+      "sefaria_ref": "Yoma 86b:3",
+      "sefaria_url": "https://www.sefaria.org/Yoma_86b.3",
+      "canonical_excerpt_he": "אָמַר רֵישׁ לָקִישׁ: גְּדוֹלָה תְּשׁוּבָה שֶׁזְּדוֹנוֹת נַעֲשׂוֹת לוֹ כִּשְׁגָגוֹת, שֶׁנֶּאֱמַר: ״שׁוּבָה יִשְׂרָאֵל עַד ה׳ אֱלֹהֶיךָ כִּי כָשַׁלְתָּ בַּעֲוֹנֶךָ״, הָא ״עָוֹן״ — מֵזִיד הוּא, וְקָא קָרֵי לֵיהּ מִכְשׁוֹל. אִינִי?! וְהָאָמַר רֵישׁ לָקִישׁ: גְּדוֹלָה תְּשׁוּבָה שֶׁזְּדוֹנוֹת נַעֲשׂוֹת לוֹ כִּזְכִיּוֹת, שֶׁנֶּאֱמַר: ״וּבְשׁוּב רָשָׁע מֵרִשְׁעָתוֹ וְעָשָׂה מִשְׁפָּט וּצְדָקָה עֲלֵיהֶם (חָיֹה) יִחְיֶה״! לָא קַשְׁיָא: כָּאן מֵאַהֲבָה, כָּאן מִיִּרְאָה.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vaeschanan-5676-05-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7364,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5525,
+            "relevance": 1.0,
+            "topic_alignment": 0.6709,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "angle_id": "ang-c642a4f4",
+      "angle_label_he": "תשובה מיראה לעומת תשובה מאהבה",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Agra DeKala, Bechukotai 8",
+          "display_he": "אגרא דכלה, בחוקותי ח׳",
+          "sefaria_url": "https://www.sefaria.org/Agra_DeKala%2C_Bechukotai_8",
+          "relationship_tier": "parallel_drasha",
+          "angle_label_he": "תשובה מיראה לעומת תשובה מאהבה",
+          "one_line_note_he": "האגרא דכלה מבחין בין תשובה תתאה מיראה לתשובה עילאה מאהבה כרמז בפסוקי התורה",
+          "excerpt_he": "או אז יכנע לבכם הערל ואז וכו' (ויקרא כו מא). לפי פשוטו אין לו ביאור. ונראה לפרש ברמז א\"ו מרמז למלכו\"ת שמים, (כנודע מזהר (ח\"ג כ\"ג ע\"ב) בסוד א\"ו הוד\"ע אליו וכו' (ויקרא ד כג)), תשובה תתאה היא תשובה מיראה, א\"ז מרמז לתשובה עילאה בינה, (א' על ז' בסוד אז ישיר (שמות טו א)) והוא תשובה מאהבה. והנה להכנעת הלב מועילים ב' התשובות"
+        }
+      ]
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vaeschanan-5676-05-01",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "חטאה בכפלים",
+      "target_work": {
+        "sefer_he": "פרשת ואתחנן",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים",
+        "court_id": "sochatchov",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שם משמואל, ואתחנן ג׳:ל״א–ל״ד",
+      "sefaria_ref": "Shem MiShmuel, Vaetchanan 3:31-34",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vaetchanan_3.31-34",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "בילקוט ישעי' מ' חטאה בכפלים ולקתה בכפלים ומתנחמת בכפלים וכו', נראה לפרש דהנה ירושלים נקראה יפה נוף משוש כל הארץ, ובמדרש שמ\"ר פרשה ל\"ו סי' ב' שלא הי' אחד מישראל מיצר כשהי' בהמ\"ק קיים למה שהי' אדם נכנס לשם מלא עונות והי' מקריב קרבן ומתכפר לו אין שמחה גדולה מזו שהי' יוצא צדיק הוי יפה נוף משוש כל הארץ, ע\"כ, וכמו שפירש כ\"ק אבי אדומו\"ר זצללה\"ה הכתוב תגלנה עצמות דכית, עצמות שטהרת, שטהור מתרגם דכי, עכ\"ד, והוא שמחה של מצוה: אך בפחזותה כתיב (ירמי' י\"א ט\"ו) כי רעתכי אז תעלוזי, והנה שלקחו השמחה של מצה לשמחה של הוללות ורע, וזה חטא בכפלים שלא די שלא היתה להם שמחה מדבר קדושה, אלא עוד שלקחוה לחיצוניות, וכהא שפירש היהודי הקדוש מפרשיסחא הכתוב תחת אשר לא עבדת את ה' אלקיך בשמחה, היינו שהיית עוד בשמחה תמורת שהי' לך עכ\"פ להצטער ולהתעצב על אשר לא עבדת את ה' אלקיך, ולפי דרכנו יש לפרש שהיית בשמחה חיצונית של הוללות בשביל שלא עבדת את...",
+      "relationship_type": "self_cross_reference",
+      "footnote_he": "במאמר נוסף בפרשת ואתחנן מבאר השם משמואל את אותו מדרש על חטא כפול בשמחה שנטלוה להוללות, כמקבילה לעצלות בתורה ויגיעה בספרים חיצונים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5676-05-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "שם משמואל מבאר במקום נוסף שחטא כפול הוא נטילת שמחת המצווה והפנייתה לשמחת הוללות וחיצוניות."
+      },
+      "target_maamar_id": "vaeschanan-5675-05",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL01",
+      "guiding_question_he": "כיצד מבאר השם משמואל את החטא הכפול בשמחה של מצוה לעומת החטא הכפול בעסק התורה?"
+    }
+  ],
+  "theme_memberships": []
+}

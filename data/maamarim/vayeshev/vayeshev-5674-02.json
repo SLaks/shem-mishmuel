@@ -702,9 +702,9 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-vayeshev-5674-01-s12-07",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -713,7 +713,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2288,
-            "relevance": 0.3776,
+            "relevance": 0.3774,
             "topic_alignment": 0.2718,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -730,12 +730,12 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Zohar%2C_Tazria_20.87",
+      "angle_id": "ang-ebcd86e8",
+      "angle_label_he": "כיוון: שורש דיבת יוסף בענווה יתירה הפסקת",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-ebcd86e8",
-      "angle_label_he": "כיוון: שורש דיבת יוסף בענווה יתירה הפסקת"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-08",
@@ -768,7 +768,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.52,
-            "relevance": 0.8052,
+            "relevance": 0.8051,
             "topic_alignment": 0.6456,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -953,7 +953,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9072,
-            "relevance": 0.9427,
+            "relevance": 0.9428,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1072,12 +1072,12 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s12-17",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6676,
+          "composite_score": 0.6677,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5033,
-            "relevance": 0.6487,
+            "relevance": 0.6493,
             "topic_alignment": 0.6326,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

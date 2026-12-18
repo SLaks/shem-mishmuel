@@ -1,0 +1,866 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vaeschanan-5677-03",
+  "volume_id": "devarim",
+  "section_id": "vaeschanan",
+  "sequence_in_year": 3,
+  "year": {
+    "hebrew": "תרע\"ז",
+    "numeric": 5677,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vaeschanan",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ז"
+  },
+  "title": {
+    "header_he": "עדיפות הציווי והעול על פני רצון הלב והעריבות",
+    "subtitle_he": "ביאור הפסוק על לבבך וקבלת עול בפרשת ואהבת",
+    "dibur_hamatchil_he": "והיו הדברים האלה אשר אנכי מצוך היום על לבבך, ויש"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vaetchanan 5:25-28",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.5.25-28",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vaetchanan 5",
+    "maamar_index_in_chapter": 3,
+    "chapter_maamar_count": 5
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר את לשון על לבבך בדרך הרבי מקוצק ובהסבר נוסף שהציווי האלוקי צריך לעמוד למעלה מרצון האדם ומעריבות המצוות, ומסביר בכך את קבלת העול שבאמירת ואהבת.",
+    "opening_anchor": {
+      "display_ref_he": "דברים ו׳:ו׳",
+      "sefaria_ref": "Deuteronomy 6:6",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_6.6",
+      "focus_quote_he": "והיו הדברים האלה אשר אנכי מצוך היום על לבבך"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע נאמר והיו הדברים האלה על לבבך ולא בלבבך?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          2
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "מדוע נקראת פרשה ראשונה שבקריאת שמע קבלת עול מלכות שמים אף שנאמר בה ואהבת?",
+        "raised_in_seg": 3,
+        "resolved_in_segs": [
+          3
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "עיקר עבודת המצוות ואפילו עבודת האהבה צריך לנבוע מן הציווי והעול האלוקי העומד למעלה מרצון האדם ומהנאת נפשו.",
+      "intellectual_roots": [
+        "תורת קוצק",
+        "תורת סוכטשוב"
+      ]
+    },
+    "avodah_takeaway_he": "לקיים את המצוות ולעורר אהבת השם מתוך קבלת עול הציווי עצמו, גם בזמנים שהלב סגור ואינו חש התפעלות."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 5:25",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [],
+      "source_raw": "והיו הדברים האלה אשר אנכי מצוך היום על לבבך, ויש להבין שלכאורה יותר יוצדק לשון בלבבך כמ\"ש בפיך ובלבבך לעשותו, וכ\"ק זקיני האדומו\"ר הגדול זצללה\"ה מקאצק הגיד שצריך שיהיו הדברים מונחים כאבן על הלב וכאשר יפתח הלב בזמנים מיוחדים יפלו לתוכו עכדה\"ק, פירוש שהלב ברוב הזמנים הוא סגור והדברים אינם נכנסין לתוך הלב, ומ\"מ אין לאדם לישב אז בטל אלא יעשה את שלו ולא ישגיח על מה שמרגיש שאין הדברים נכנסין לתוך לבו ואינו מתפעל אלא יהיו הדברים מונחים כאבן על לבו מבחוץ ואינו חושש, ואז כאשר תבוא העת שהלב נפתח בזמנים המקודשים וכדומה אז ממילא יפלו הדברים בתוך לבו:",
+      "source_nikud": "וְהָיוּ הַדְּבָרִים הָאֵלֶּה אֲשֶׁר אָנֹכִי מְצַוְּךָ הַיּוֹם עַל לְבָבֶךָ, וְיֵשׁ לְהָבִין שֶׁלִּכְאוֹרָה יוֹתֵר יוּצְדַּק לְשׁוֹן בִּלְבָבְךָ כמ\"ש בְּפִיךָ וּבִלְבָבְךָ לַעֲשׂוֹתוֹ, וכ\"ק זְקֵינִי האדומו\"ר הַגָּדוֹל זצללה\"ה מִקַּאצְק הִגִּיד שֶׁצָּרִיךְ שֶׁיִּהְיוּ הַדְּבָרִים מוּנָּחִים כְּאֶבֶן עַל הַלֵּב וְכַאֲשֶׁר יִפְתַּח הַלֵּב בִּזְמַנִּים מְיוּחָדִים יִפְּלוּ לְתוֹכוֹ עכדה\"ק, פֵּירוּשׁ שֶׁהַלֵּב בְּרוֹב הַזְּמַנִּים הוּא סָגוּר וְהַדְּבָרִים אֵינָם נִכְנָסִין לְתוֹךְ הַלֵּב, ומ\"מ אֵין לְאָדָם לְיָשִׁב אָז בָּטֵל אֶלָּא יַעֲשֶׂה אֶת שֶׁלּוֹ וְלֹא יַשְׁגִּיחַ עַל מַה שֶׁמַּרְגִּישׁ שֶׁאֵין הַדְּבָרִים נִכְנָסִין לְתוֹךְ לִבּוֹ וְאֵינוֹ מִתְפַּעֵל אֶלָּא יִּהְיוּ הַדְּבָרִים מוּנָּחִים כְּאֶבֶן עַל לִבּוֹ מִבַּחוּץ וְאֵינוֹ חוֹשֵׁשׁ, וְאָז כַּאֲשֶׁר תָּבוֹא הָעֵת שֶׁהַלֵּב נִפְתַּח בַּזְּמַנִּים הַמְקוּדָּשִׁים וְכַדּוֹמֶה אָז מִמֵּילָא יִפְּלוּ הַדְּבָרִים בְּתוֹךְ לִבּוֹ:",
+      "rashei_tevos": [
+        {
+          "char_start": 85,
+          "char_end": 89,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתוב"
+        },
+        {
+          "char_start": 110,
+          "char_end": 114,
+          "abbr": "וכ\"ק",
+          "expanded_he": "וכבוד קדושת"
+        },
+        {
+          "char_start": 121,
+          "char_end": 129,
+          "abbr": "האדומו\"ר",
+          "expanded_he": "האדוני מורי ורבי"
+        },
+        {
+          "char_start": 136,
+          "char_end": 143,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 234,
+          "char_end": 240,
+          "abbr": "עכדה\"ק",
+          "expanded_he": "עד כאן דבריו הקדושים"
+        },
+        {
+          "char_start": 304,
+          "char_end": 308,
+          "abbr": "ומ\"מ",
+          "expanded_he": "ומכל מקום"
+        }
+      ],
+      "step_he": "קושיא בלשון על לבבך ודברי הרבי מקוצק בהנחת הדברים",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 43,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 5:26",
+      "discourse_role": "yesod",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "ולי נראה עוד לומר בפירוש הכתוב שהציווי יהי' למעלה מהרצון, היינו אף שהאדם מעצמו רצונו לבחור בהדברים האלה, כי רק זהו דרך החיים והטוב, וכל מי שאינו מוכה בסנורים בוחר בחיים, מ\"מ עוד למעלה מרצון הזה יהי' אצלו הציווי, ויבחר בהדברים מחמת כי כך נצטוה, ולא מפאת שערבים לנפש, והציווי יהי' אצלו יותר נכבד מרצון נפשו, וזהו אשר אנכי מצווך היום על לבבך, היינו למעלה מרצונך, ועל הוא לשון למעלה כלשון ונאום הגבר הוקם על שמואל ב' כ\"ג א', שפירושו למעלה ראש, ולבבך פירושו רצונך כמ\"ש ויהי עם לבב דוד אבי, שפירושו רצונו, וזהו שאמרו ז\"ל מצוות לאו ליהנות ניתנו, ופירש\"י אלא לעול על צואריהם ניתנו, ואף שאין עריבות כעשיית המצוות בכוונה, מ\"מ העריבות זו נמי תהי' מצד שכך נצטוינו להתענג במצוותיו, ואולי יצוייר שלא הי' בה עריבות לא הי' גורע ממנה:",
+      "source_nikud": "וְלִי נִרְאָה עוֹד לוֹמַר בְּפֵּירוּשׁ הַכָּתוּב שֶׁהַצִּיוּוּי יִהְיֶ' לְמַעְלָה מֵהָרָצוֹן, הַיְינוּ אַף שֶׁהָאָדָם מֵעַצְמוֹ רְצוֹנוֹ לִבְחוֹר בְּהַדְּבָרִים הָאֵלֶּה, כִּי רַק זֶהוּ דֶּרֶךְ הַחַיִּים וְהַטּוֹב, וְכָל מִי שֶׁאֵינוֹ מוּכֵּה בְּסַנְוֵרִים בּוֹחֵר בַּחַיִּים, מ\"מ עוֹד לְמַעְלָה מֵרְצוֹן הַזֶּה יְהִי' אֶצְלוֹ הַצִּיוּוּי, וְיִבְחַר בְּהַדְּבָרִים מֵחֲמָת כִּי כָּךְ נִצְטַוָּה, וְלֹא מִפְּאַת שֶׁעֲרֵבִים לַנֶּפֶשׁ, וְהַצִּיוּוּי יִהְיֶ' אֶצְלוֹ יוֹתֵר נִכְבָּד מֵרְצוֹן נַפְשׁוֹ, וְזֶהוּ אֲשֶׁר אָנֹכִי מְצַוְּוךָ הַיּוֹם עַל לְבָבֶךָ, הַיְינוּ לְמַעְלָה מֵרְצוֹנְךָ, וְעַל הוּא לְשׁוֹן לְמַעְלָה כִּלְשׁוֹן וּנְאוּם הַגֶּבֶר הוּקַם עָל שְׁמוּאֵל ב' כ\"ג א', שֶׁפֵּירוּשׁוֹ לְמַעְלָה רֹּאשׁ, וּלְבָבְךָ פֵּירוּשׁוֹ רְצוֹנְךָ כמ\"ש וַיְהִי עִם לְבַב דָּוִד אָבִי, שֶׁפֵּירוּשׁוֹ רְצוֹנוֹ, וְזֶהוּ שֶׁאָמְרוּ ז\"ל מִצְוֹות לָאו לֵיהָנוֹת נִיתְּנוּ, ופירש\"י אֶלָּא לְעוֹל עַל צַוְּארֵיהֶם נִיתְּנוּ, וְאַף שֶׁאֵין עֲרֵיבוֹת כַּעֲשִׂיַּית הַמִּצְווֹת בְּכַוָּונָה, מ\"מ הָעֲרֵיבוֹת זוֹ נָמֵי תִּהְיֶ' מִצַּד שֶׁכָּךְ נִצְטַוִּינוּ לְהִתְעַנֵּג בְּמִצְווֹתָיו, וְאוּלַי יְצוּיַּיר שֶׁלֹּא הָיָ' בָּהּ עֲרֵיבוֹת לֹא הָיָ' גּוֹרֵעַ מִמֶּנָּה:",
+      "rashei_tevos": [
+        {
+          "char_start": 170,
+          "char_end": 173,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 459,
+          "char_end": 463,
+          "abbr": "כמ\"ש",
+          "expanded_he": "לעבודה זרה"
+        },
+        {
+          "char_start": 511,
+          "char_end": 514,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 539,
+          "char_end": 546,
+          "abbr": "ופירש\"י",
+          "expanded_he": "ופירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 612,
+          "char_end": 615,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        }
+      ],
+      "step_he": "ביאור על לבבך שהציווי יעמוד למעלה מן הרצון והעריבות"
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 5:27",
+      "discourse_role": "development",
+      "resolves_kushya_ids": [
+        "k2"
+      ],
+      "source_raw": "ובזה יובן מה שפרשה ראשונה שבק\"ש נקראת קבלת עול מלכות שמים, אף דכתיב בה ואהבת, ואהבה זו היא עריבה ומתיקה שאין עריבות למעלה ממנה ורצונו של האדם בכך, ולמה תקרא עול, אך הטעם משום שגם אהבה זו לא יעורר אותה בקרבו העיקר מצד שהיא עריבה לנפש, אלא העיקר יהי' העול והציווי שכך נצטוינו וכך חובותינו, ואולי יצוייר שלא הי' בה הנאת עצמו כלל נמי לא הי' אצלו שינוי מלעשותה בתכלית השלימות:",
+      "source_nikud": "וּבָזֶה יוּבָן מַה שֶׁפָּרָשָׁה רִאשׁוֹנָה שבק\"ש נִקְרֵאת קַבֶּלֶת עוֹל מִלְּכוּת שֶׁמַּיִם, אַף דִּכְתִיב בָּהּ וְאָהַבְתָּ, וְאַהֲבָה זוֹ הִיא עֲרֵיבָה וּמְתִיקָה שֶׁאֵין עֲרֵיבוֹת לְמַעְלָה מִמֶּנָּה וּרְצוֹנוֹ שֶׁל הָאָדָם בְּכָךְ, וְלָמָּה תִקְרָא עָוֶל, אַךְ הַטַּעַם מִשּׁוּם שֶׁגַּם אַהֲבָה זוֹ לֹא יְעוֹרֵר אוֹתָהּ בְּקִרְבּוֹ הָעִיקָּר מִצַּד שֶׁהִיא עֲרֵיבָה לַנֶּפֶשׁ, אֶלָּא הָעִיקָּר יהֵי' הָעָוֶל וְהַצִּיוּוּי שֶׁכָּךְ נִצְטַוִּינוּ וְכָךְ חוֹבוֹתֵינוּ, וְאוּלַי יְצוּיַּיר שֶׁלֹּא הָיָ' בָּהּ הֲנָאַת עַצְמוֹ כְּלָל נָמֵי לֹא הָיָ' אֶצְלוֹ שִׁינּוּי מִלַּעֲשׂוֹתָהּ בְּתַכְלִית הַשְּׁלֵימוּת:",
+      "rashei_tevos": [
+        {
+          "char_start": 26,
+          "char_end": 31,
+          "abbr": "שבק\"ש",
+          "expanded_he": "שבקריאת שמע"
+        }
+      ],
+      "step_he": "טעם קריאת פרשת ואהבת בשם קבלת עול מלכות שמים"
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 5:28",
+      "discourse_role": "chasima",
+      "resolves_kushya_ids": [],
+      "source_raw": "וכיוצא בו הגיד כ\"ק אבי אדומו\"ר זצללה\"ה בפסוק וילך אברם כאשר דבר אליו ה', היינו אף שנתברך בשביל הליכה זו בברכות רמות ונשאות שאין על עפר משלם ושלא זכה כמוהו שום אדם בעולם, והי' בטבע שתהי' הליכתו בחשק נמרץ בשביל הברכות, וכמה אנשים עוברים בימים ובמדברות ובסכנות דרכים כדי להרויח הון מהבל, מה גם ברכות מאליפות כאלה בזה ובבא, מ\"מ אברם לא זכר בזה כלל ולא עלו על לבו אלא כאשר דבר אליו ה' ודפח\"ח, וכעין זה יש לפרש בכאן:",
+      "source_nikud": "וְכַיּוֹצֵא בּוֹ הִגִּיד כ\"ק אָבִי אדומו\"ר זצללה\"ה בַּפָּסוּק וַיֵּלֶךְ אַבְרָם כַּאֲשֶׁר דִּבֶּר אֵלָיו ה', הַיְינוּ אַף שֶׁנִּתְבָּרֵךְ בִּשְׁבִיל הֲלִיכָה זוֹ בִּבְרָכוֹת רָמוֹת וְנִשָּׂאוֹת שֶׁאֵין עַל עָפָר מְשַׁלֵּם וְשֶׁלֹּא זָכָה כְּמוֹהוּ שׁוּם אָדָם בָּעוֹלָם, וְהָיָ' בְּטֶבַע שֶׁתִּהְיֶ' הֲלִיכָתוֹ בְּחֵשֶׁק נִמְרָץ בִּשְׁבִיל הַבְּרָכוֹת, וְכַמָּה אֲנָשִׁים עוֹבְרִים בַּיָּמִים וּבַמִּדְבָּרוֹת וּבְסַכָּנוֹת דְּרָכִים כְּדֵי לְהַרְוִיחַ הוֹן מֵהָבֶל, מַה גַּם בְּרָכוֹת מַאֲלִיפוֹת כָּאֵלֶּה בָּזֶה וּבַבָּא, מ\"מ אַבְרָם לֹא זָכַר בָּזֶה כְּלָל וְלֹא עָלוּ עַל לִבּוֹ אֶלָּא כַּאֲשֶׁר דִּבֶּר אֵלָיו ה' ודפח\"ח, וּכְעֵין זֶה יֵשׁ לְפָרֵשׁ בְּכָאן:",
+      "rashei_tevos": [
+        {
+          "char_start": 15,
+          "char_end": 18,
+          "abbr": "כ\"ק",
+          "expanded_he": "כבוד קדושת"
+        },
+        {
+          "char_start": 23,
+          "char_end": 30,
+          "abbr": "אדומו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 31,
+          "char_end": 38,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 320,
+          "char_end": 323,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 380,
+          "char_end": 386,
+          "abbr": "ודפח\"ח",
+          "expanded_he": "ודברי פי חכם חן"
+        }
+      ],
+      "step_he": "הקבלה לדברי האבני נזר בהליכת אברהם לשם הציווי לבדו",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 45,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 71,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 363,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 379,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vaeschanan-5677-03-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 43,
+        "exact_text": "והיו הדברים האלה אשר אנכי מצוך היום על לבבך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "דברים ו׳:ו׳",
+      "sefaria_ref": "Deuteronomy 6:6",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_6.6",
+      "canonical_excerpt_he": "וְהָי֞וּ הַדְּבָרִ֣ים הָאֵ֗לֶּה אֲשֶׁ֨ר אָנֹכִ֧י מְצַוְּךָ֛ הַיּ֖וֹם עַל־לְבָבֶֽךָ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vaeschanan-5677-03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9308,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.9125,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-c821dadb",
+      "angle_label_he": "השמת דברי תורה על הלב",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Midrash Tannaim on Deuteronomy 6:6:1",
+          "display_he": "מדרש תנאים על דברים ו׳:ו׳:א׳",
+          "sefaria_url": "https://www.sefaria.org/Midrash_Tannaim_on_Deuteronomy_6.6.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "השמת דברי תורה על הלב",
+          "one_line_note_he": "מדרש תנאים מבאר שהשמת דברי התורה על הלב מביאה להכרת הבורא ולאהבתו",
+          "excerpt_he": "והיו הדברים האלה רבי מאיר אומ' למה נאמ' לפי שנאמ' ואהבת את ה' אלהיך אינו יודע כאיצד אוהבים את המקום ת״ל והיו הדברים האלה על לב' תן דברים אלו על לבך שמתוך כך אתה מכיר את מי שאמר והיה העולם ומדבק בדרכיו:"
+        },
+        {
+          "sefaria_ref": "Midrash Tannaim on Deuteronomy 6:6:4",
+          "display_he": "מדרש תנאים על דברים ו׳:ו׳:ד׳",
+          "sefaria_url": "https://www.sefaria.org/Midrash_Tannaim_on_Deuteronomy_6.6.4",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "התחדשות דברי התורה בכל יום",
+          "one_line_note_he": "מדרש תנאים דורש שאשר אנכי מצוך היום מלמד שיהיו דברי התורה תמיד כחדשים בעיני האדם",
+          "excerpt_he": "אשר אנ' מצ' הי' שלא יהו בעיניך כדיוטגמא ישנה שאין אדם סופנה אלא כדיוטגמא חדשה שהכל רצין לקרותה:"
+        },
+        {
+          "sefaria_ref": "Midrash Tannaim on Deuteronomy 6:6:5",
+          "display_he": "מדרש תנאים על דברים ו׳:ו׳:ה׳",
+          "sefaria_url": "https://www.sefaria.org/Midrash_Tannaim_on_Deuteronomy_6.6.5",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "משמעות הביטוי על לבבך",
+          "one_line_note_he": "מדרש תנאים דורש מלשון על לבבך שעל האדם להשביע את יצרו ולכפות את לבו",
+          "excerpt_he": "על לב' מיכן היה ר' יאשיה אומ' צריך אדם להשביע את יצרו וכן אתה מוצא בכל מקום שהצדיקים משביעין את יצרם באברהם הוא אומ' (בר' י״ד כ״ב) הרימותי ידי אל ה' אל עליון:"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-vaeschanan-5677-03-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 79,
+        "char_end": 108,
+        "exact_text": "בלבבך כמ\"ש בפיך ובלבבך לעשותו"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "דברים ל׳:י״ד",
+      "sefaria_ref": "Deuteronomy 30:14",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_30.14",
+      "canonical_excerpt_he": "כִּֽי־קָר֥וֹב אֵלֶ֛יךָ הַדָּבָ֖ר מְאֹ֑ד בְּפִ֥יךָ וּבִֽלְבָבְךָ֖ לַעֲשֹׂתֽוֹ׃ {ס}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vaeschanan-5677-03-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8674,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8055,
+            "relevance": 0.9,
+            "topic_alignment": 0.8683,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-eb824622",
+      "angle_label_he": "קרבת התורה בפה ובלב בעת טרדה",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Siftei Kohen on Torah, Deuteronomy 30:14:1",
+          "display_he": "שפתי כהן על התורה, דברים ל׳:י״ד:א׳",
+          "sefaria_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah%2C_Deuteronomy_30.14.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "קרבת התורה בפה ובלב בעת טרדה",
+          "one_line_note_he": "שפתי כהן מבאר שהתורה קרובה בפה ובלב גם בשעה שהאדם טרוד בצרכיו הגשמיים",
+          "excerpt_he": "כי קרוב אליך הדבר מאד. אמר להם משה אתם הרחקתם שאי אפשר לעסוק בה אלא ע\"י פלא, לפי שאתם עסוקים בצרכיכם, כנגד זה אמר בפיך, כשיהיה עסק התורה שגור בפיך ואתה מהרהר בה בשעה שאתה עסיק בצרכיך הוה ליה כאלו אתה עוסק בתורה, כמו שארז\"ל בכל דרכיך דעהו. ועל מה שאמרתם שצריך שיהיה האדם כמלאך שיהיו אבריו רוחניים, לזה אמר בלבבך, אינך"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-vaeschanan-5677-03-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 385,
+        "char_end": 409,
+        "exact_text": "ונאום הגבר הוקם על שמואל"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמואל ב כ״ג:א׳",
+      "sefaria_ref": "II Samuel 23:1",
+      "sefaria_url": "https://www.sefaria.org/II_Samuel_23.1",
+      "canonical_excerpt_he": "וְאֵ֛לֶּה דִּבְרֵ֥י דָוִ֖ד הָאַחֲרֹנִ֑ים נְאֻ֧ם דָּוִ֣ד בֶּן־יִשַׁ֗י וּנְאֻ֤ם הַגֶּ֙בֶר֙ הֻ֣קַם עָ֔ל מְשִׁ֙יחַ֙ אֱלֹהֵ֣י יַעֲקֹ֔ב וּנְעִ֖ים זְמִר֥וֹת יִשְׂרָאֵֽל׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vaeschanan-5677-03-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.88,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8288,
+            "relevance": 0.9,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          69,
+          95
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-f6c844b1",
+      "angle_label_he": "כיוון: ביאור על לבבך שהציווי יעמוד למעלה"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5677-03-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 464,
+        "char_end": 483,
+        "exact_text": "ויהי עם לבב דוד אבי"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "מלכים א ח׳:י״ז",
+      "sefaria_ref": "I Kings 8:17",
+      "sefaria_url": "https://www.sefaria.org/I_Kings_8.17",
+      "canonical_excerpt_he": "וַיְהִ֕י עִם־לְבַ֖ב דָּוִ֣ד אָבִ֑י לִבְנ֣וֹת בַּ֔יִת לְשֵׁ֥ם יְהֹוָ֖ה אֱלֹהֵ֥י יִשְׂרָאֵֽל׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vaeschanan-5677-03-06",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-ea345b01",
+      "angle_label_he": "התעוררות לב דוד לבניין הבית",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Abarbanel on I Kings 8:17:1",
+          "display_he": "אברבנאל על מלכים א ח׳:י״ז:א׳",
+          "sefaria_url": "https://www.sefaria.org/Abarbanel_on_I_Kings_8.17.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "התעוררות לב דוד לבניין הבית",
+          "one_line_note_he": "האברבנאל מבאר מעלת התעוררות דוד מעצמו ומלבו לבנות בית לשם וכוונתו הרצויה",
+          "excerpt_he": "וזכר שהיה דוד סבת הדבר כלו, לפי שהוא התעורר בבנין הבית, וכאלו היה הש\"י אושפיזו ושוכן בביתו, אחרי אשר מעצמו ומלבו התעורר לבנות בית לשם ה' אלקי ישראל, רוצה לומר שכוון בזה לעבודת השם המיוחד וגם כן לשלמות ישראל ותועלתם, ושהש\"י השיבו שכוונתו היתה רצויה ושכרו יהיה הרבה מאוד, לפי שהתעורר לזה מעצמו ולא העירו נביא ולא אדם אחר"
+        },
+        {
+          "sefaria_ref": "Malbim on I Kings 8:17:1",
+          "display_he": "מלבי\"ם על מלכים א ח׳:י״ז:א׳",
+          "sefaria_url": "https://www.sefaria.org/Malbim_on_I_Kings_8.17.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "עבודה לשם השם בלא פנייה",
+          "one_line_note_he": "המלבים מבאר שבניין הבית נצרך להיות לשם השם לבד בלא מחשבת תועלת חיצונית",
+          "excerpt_he": "ויהי עם לבב דוד אבי לבנות בית לשם ה' אלהי ישראל, כבר בארתי למעלה (סימן ד') שתנאי העקרי בבנין הבית היה שיבנהו לשם ה' לבד בלא שום פניה חצונית ושזה היה נמנע בימי דוד, כיון שהיה לו מלחמות רבות, וה' הבטיח אותו שע\"י בנין הבית ימצא מנוחה מן האויבים, וא\"כ בהכרח היה עולה במחשבתו התועלת שישיג מן הבנין, וקשה שיבנהו לשם ה', הגם"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vaeschanan-5677-03-s02-074",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 539,
+        "char_end": 572,
+        "exact_text": "ופירש\"י אלא לעול על צואריהם ניתנו"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רשי על ראש השנה כח עמוד א",
+      "sefaria_ref": "External:רשי על ראש השנה כח עמוד א",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vaeschanan-5677-03-s02-074",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vaeschanan-5677-03-s02-074",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
+      "citation_id": "cit-vaeschanan-5677-03-08",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 32,
+        "char_end": 57,
+        "exact_text": "נקראת קבלת עול מלכות שמים"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "עקידת יצחק צ׳:א׳:ה׳",
+      "sefaria_ref": "Akeidat Yitzchak 90:1:5",
+      "sefaria_url": "https://www.sefaria.org/Akeidat_Yitzchak_90.1.5",
+      "canonical_excerpt_he": "א מה טעם שתהיה פרשת שמע ישראל נקראת פעמים שלש בכל יום ולמה אמר שהיא קבלת עול מלכות שמים יותר מפרשת אנכי יי' אלהיך וטעם ברוך שם כבוד מלכותו לעולם ועד אז\"ל שאמרו יעקב ולא משה ושעל כן נימריה בחשאי (פסחים נ\"ו.). ב אומרו ואהבת את יי' אלהיך בכל לבבך וגו'. שהרי נתבאר בפרק שני מהמאמר הח' מס' המדות שהאהבה השלמה לא תמצא כי אם",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vaeschanan-5677-03-08",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9174,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8833,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          68,
+          87
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Akeidat Yitzchak, Pressburg 1849",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002034858",
+      "angle_id": "ang-fb00b830",
+      "angle_label_he": "כיוון: טעם קריאת פרשת ואהבת בשם קבלת"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5677-03-09",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 19,
+        "char_end": 30,
+        "exact_text": "אבי אדומו\"ר"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבני נזר (מסורת בית אבא)",
+      "sefaria_ref": "External:אבני נזר (מסורת בית אבא)",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vaeschanan-5677-03-09",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "unresolved_source_id": "unres-cit-vaeschanan-5677-03-09"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5677-03-04",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 45,
+        "char_end": 71,
+        "exact_text": "וילך אברם כאשר דבר אליו ה'"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית י״ב:ד׳",
+      "sefaria_ref": "Genesis 12:4",
+      "sefaria_url": "https://www.sefaria.org/Genesis_12.4",
+      "canonical_excerpt_he": "וַיֵּ֣לֶךְ אַבְרָ֗ם כַּאֲשֶׁ֨ר דִּבֶּ֤ר אֵלָיו֙ יְהֹוָ֔ה וַיֵּ֥לֶךְ אִתּ֖וֹ ל֑וֹט וְאַבְרָ֗ם בֶּן־חָמֵ֤שׁ שָׁנִים֙ וְשִׁבְעִ֣ים שָׁנָ֔ה בְּצֵאת֖וֹ מֵחָרָֽן׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vaeschanan-5677-03-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          0,
+          56
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 363,
+          "char_end": 379,
+          "exact_text": "כאשר דבר אליו ה'",
+          "quote_spans": [
+            [
+              20,
+              56
+            ]
+          ]
+        }
+      ],
+      "angle_id": "ang-eb744a00",
+      "angle_label_he": "הליכת אברהם לשם מצווה בלבד",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Alshekh on Torah, Genesis 12:4:1",
+          "display_he": "אלשיך על התורה, בראשית י״ב:ד׳:א׳",
+          "sefaria_url": "https://www.sefaria.org/Alshekh_on_Torah%2C_Genesis_12.4.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הליכת אברהם לשם מצווה בלבד",
+          "one_line_note_he": "האלשיך מבאר שאברהם הלך אך ורק מפני דיבור השם ולא מתוך ציפייה לקבלת הברכות והפרס",
+          "excerpt_he": "וילך אברם כו'. הנה היה אפשר להעלות על לב איש. כי חמדת הסבות האמורות. נגע על לבו וילך. לכך אמר כי לא לבו הלך לקראת קבלת פרס. כי גם מה שוילך אברם. לא היה רק כאשר דבר אליו במה שדברו ה'. ולא פנה אל רהבים גדולות. או יאמר כי כאשר צוה לו ה'. שלא יעשה עיקר מאביו להביאו ולבא הוא סמוך אליו. כי אם יעשה עיקר מעצמו כי הוא העיקר לפי"
+        },
+        {
+          "sefaria_ref": "Siftei Kohen on Torah, Genesis 12:4:1",
+          "display_he": "שפתי כהן על התורה, בראשית י״ב:ד׳:א׳",
+          "sefaria_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah%2C_Genesis_12.4.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "זריזות אברהם לקיים דבר השם",
+          "one_line_note_he": "השפתי כהן מבאר שאברהם הלך מיד תיכף לדיבור השם להודיע את גודל זריזותו",
+          "excerpt_he": "וילך אברם כאשר דבר אליו ה'. להגיד זריזותו שלא המתין עד שימצא שיירא או מי שיורהו בדרך או עד. שימכור חפציו ויקנה מה שהוא צריך, בפרט אם יש לו אנשים שהולכים בחברתו שצריך להכין לכל אחד ואחד די ספוקו ולהכין להם צדה לדרך, לז\"א וילך כאשר דבר אליו ה' תיכף לדבור הלך מיד להודיעך זרוזו ובטחונו בה', ושמא תאמר שהלך הוא לבדו או הוא"
+        }
+      ]
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vaeschanan-5677-03-01",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "והיו הדברים האלה על לבבך",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "gur",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שפת אמת, דברים, ואתחנן י״ג:ג׳",
+      "sefaria_ref": "Sefat Emet, Deuteronomy, Vaetchanan 13:3",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Deuteronomy%2C_Vaetchanan_13.3",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "בפ' ואהבת את ה\"א וכו' והיו הדברים האלה. פי' בספרי וברש\"י. מהו האהבה והיו הדברים שמתוך כך אתה מכיר כו'. פי' שאהבה זו היא התורה והקב\"ה נתן בכל נפש מישראל הדברים האלה כדכתי' א\"ה האלה דיבר ה' א\"כ קהלכם ק\"ג ולא יסף פי' חז\"ל ולא פסק שלעולם יכול כל איש ישראל למצוא בלבו דברי תורה כמ\"ש יגעתי ומצאתי תאמין. והוא אש האהבה דכתי' עלי' מים רבים לא יוכלו לכבות א\"ה. כדאיתא עבירה מכבה מצוה ואינה מכבה תורה [וכן דרשו חז\"ל בפסוק הבן יקיר כו' מדי דברי בו די דיבורי שנתתי בו כו'] וכתי' כה דברי כאש נאום ה'. וזהו העדות ע\"י התורה שנתן לנו הקב\"ה שאוהב אותנו כמ\"ש ע\"ז הבוחר בע\"י באהבה. ובכח זה יכולין למצוא האהבה בלב להש\"י. כי אהבה זו אינה תלוי' בדבר כמ\"ש לא מרובכם כו' חשק ה' כו' כי מאהבת ה' אתכם כו'. פי' שהיא אהבה שאינה תלוי' בדבר רק כי חלק ה' עמו. ומצינו בשעת החטא כתי' נתנה עלי בקולה ע\"כ שנאתי'. שהשנאה הוא רק ע\"י סיבה. ובטל דבר בטל...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "השפת אמת מבאר שהדברים האלה הם אש אהבת התורה הנטועה בכל נפש מישראל ואינה תלויה בדבר, ומשלים בכך את דברי השם משמואל על הנחת הדברים על הלב.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5677-03-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "השפת אמת מבאר שהתורה היא אש האהבה שנתן השם בכל נפש ויכול כל יהודי למוצאה בלבו."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "shared_anchors": [
+        "Deuteronomy 6:6"
+      ],
+      "one_line_note_he": "השפת אמת מבאר שהדברים האלה הם אש אהבת התורה הנטועה בכל נפש מישראל ואינה תלויה בדבר, ומשלים בכך את דברי השם משמואל על הנחת הדברים על הלב."
+    },
+    {
+      "parallel_id": "par-vaeschanan-5677-03-02",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "על לבבך ובלבבך",
+      "target_work": {
+        "sefer_he": "חובות הלבבות",
+        "author_he": "ספרי המחשבה והחסידות",
+        "intellectual_stream": "mussar_machshavah",
+        "stream_label_he": "מוסר ומחשבה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "חובות הלבבות, שער ראשון - שער ייחוד, הקדמה י״א",
+      "sefaria_ref": "Duties of the Heart, First Treatise on Unity, Introduction 11",
+      "sefaria_url": "https://www.sefaria.org/Duties_of_the_Heart,_First_Treatise_on_Unity,_Introduction_11",
+      "source_provider": "sefaria",
+      "source_license": "CC0",
+      "target_excerpt_he": "וְכָל זֶה לְהַזְהִיר עַל מָה שֶׁהִקְדִּים בְּמַאֲמַר וְהָיוּ הַדְּבָרִים הָאֵלֶּה אֲשֶׁר אָנֹכִי מְצַוְּךָ הַיּוֹם עַל-לְבָבֶךָ שֶׁתִּהְיֶה רְגִילוּת לְשׁוֹנוֹ בָּהֶם תָּמִיד מְבִיאָה לִידֵי זִכְרוֹן הַלֵּב וְלֹא יִפְנֶה לְבָבוֹ מִזְּכֹר הָאֱלֹהִים תָּמִיד. וְזֶה דּוֹמֶה לְמַה שֶׁאָמַר דָּוִד הַמֶּלֶךְ ע״ה (תהלים טז) שִׁוִּיתִי ה׳ לְנֶגְדִּי תָמִיד וְאָמַר הַכָּתוּב (דברים ל) כִּי קָרוֹב אֵלֶיךָ הַדָּבָר מְאֹד בְּפִיךָ וּבִלְבָבְךָ לַעֲשֹׂתוֹ.",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "בחובות הלבבות מובאים שני הפסוקים יחדיו להורות כי התמדת הדיבור מביאה להפנמת זכרון ה׳ בלב תמיד.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5677-03-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 3,
+          "total": 8
+        },
+        "blind_target_thesis_he": "חובות הלבבות מבאר שרגילות הלשון בדברי התורה מביאה לזכרון הלב בדומה לפסוק בפיך ובלבבך."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
+      "shared_anchors": [
+        "Deuteronomy 30:14",
+        "Deuteronomy 6:6"
+      ],
+      "one_line_note_he": "הקישור שבין והיו הדברים על לבבך לבין בפיך ובלבבך דרך רגילות הלשון המביאה לזכרון הלב"
+    }
+  ],
+  "theme_memberships": []
+}

@@ -675,9 +675,9 @@
         ]
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-chanukah-5676-01-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -701,10 +701,6 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_23b.1",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Vilna Edition",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
       "quote_spans": [
         [
           34,
@@ -712,7 +708,11 @@
         ]
       ],
       "angle_id": "ang-c8f180b1",
-      "angle_label_he": "כיוון: קושית הרגיל בנר וגילוי סוד ההתחדשות"
+      "angle_label_he": "כיוון: קושית הרגיל בנר וגילוי סוד ההתחדשות",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
     },
     {
       "citation_id": "cit-vag-chanukah-5676-01-02-025",
@@ -943,7 +943,7 @@
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.84,
         "audit_id": "aud-cit-chanukah-5676-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -967,10 +967,6 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving,_Al_HaNissim",
-      "source_license": "CC-BY",
-      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_version_title": "The Metsudah siddur, 1981",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
       "quote_spans": [
         [
           66,
@@ -978,7 +974,11 @@
         ]
       ],
       "angle_id": "ang-291b388d",
-      "angle_label_he": "כיוון: מלחמת היוונים בצירוף הדיבור והמעשה"
+      "angle_label_he": "כיוון: מלחמת היוונים בצירוף הדיבור והמעשה",
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "The Metsudah siddur, 1981",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002211687"
     },
     {
       "citation_id": "cit-chanukah-5676-01-s04-03",
@@ -1011,7 +1011,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.8769,
+            "relevance": 0.877,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1171,12 +1171,12 @@
         "audit_id": "aud-cit-chanukah-5676-01-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6813,
+          "composite_score": 0.6814,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.5209,
+            "relevance": 0.5211,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

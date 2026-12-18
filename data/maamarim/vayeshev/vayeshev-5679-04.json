@@ -402,7 +402,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית רבה פ״ד:י״ד",
       "sefaria_ref": "Bereshit Rabbah 84:14",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.14",
@@ -468,7 +468,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "display_ref_he": "בראשית ל״ז:ט״ו",
       "sefaria_ref": "Genesis 37:15",
       "sefaria_url": "https://www.sefaria.org/Genesis_37.15",
@@ -828,7 +828,7 @@
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.88,
         "audit_id": "aud-cit-vayeshev-5679-01-s18-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -852,10 +852,6 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Zohar,_Vayera_1.14",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
       "quote_spans": [
         [
           7,
@@ -863,7 +859,11 @@
         ]
       ],
       "angle_id": "ang-1f616981",
-      "angle_label_he": "כיוון: שליחות שלושת המלאכים ליוסף כהכללת שלוש"
+      "angle_label_he": "כיוון: שליחות שלושת המלאכים ליוסף כהכללת שלוש",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s18-07",

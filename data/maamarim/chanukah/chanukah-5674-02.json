@@ -629,13 +629,13 @@
         "audit_id": "aud-cit-chanukah-5674-02-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6439,
+          "composite_score": 0.6437,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.6504,
-            "topic_alignment": 0.7494,
+            "relevance": 0.6492,
+            "topic_alignment": 0.7486,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -684,9 +684,9 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-vag-chanukah-5674-02-02-018",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -696,7 +696,7 @@
           "dimensions": {
             "lexical_fidelity": 0.5115,
             "relevance": 0.9,
-            "topic_alignment": 0.7012,
+            "topic_alignment": 0.7013,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -719,10 +719,6 @@
         }
       ],
       "source_url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_21b.6",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_21b.6",
       "motif_id": "motif-yoma-6b-la-tmah-09ddaf",
       "collective_witnesses": [
         {
@@ -738,7 +734,11 @@
         }
       ],
       "angle_id": "ang-eabad282",
-      "angle_label_he": "כיוון: יישוב קושית הנס בכוונת יון לטמא"
+      "angle_label_he": "כיוון: יישוב קושית הנס בכוונת יון לטמא",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_21b.6"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s02-03",
@@ -1003,8 +1003,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.6875,
-            "topic_alignment": 0.389,
+            "relevance": 0.6874,
+            "topic_alignment": 0.3889,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1060,7 +1060,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5304,
-            "relevance": 0.791,
+            "relevance": 0.7911,
             "topic_alignment": 0.6537,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1223,9 +1223,9 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.76,
         "audit_id": "aud-cit-chanukah-5674-02-s02-12",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -1235,7 +1235,7 @@
           "dimensions": {
             "lexical_fidelity": 0.5877,
             "relevance": 0.9,
-            "topic_alignment": 0.8285,
+            "topic_alignment": 0.8286,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1255,12 +1255,12 @@
           50
         ]
       ],
+      "angle_id": "ang-2097db4a",
+      "angle_label_he": "כיוון: יישוב קושית הנס בכוונת יון לטמא",
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Otzar Midrashim, New York, 1915",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001175329",
-      "angle_id": "ang-2097db4a",
-      "angle_label_he": "כיוון: יישוב קושית הנס בכוונת יון לטמא"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001175329"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s02-13",
@@ -1345,13 +1345,13 @@
         "audit_id": "aud-cit-chanukah-5674-02-s02-14",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4849,
+          "composite_score": 0.4847,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.26,
-            "relevance": 0.4855,
-            "topic_alignment": 0.2378,
+            "relevance": 0.4842,
+            "topic_alignment": 0.2377,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1453,13 +1453,13 @@
         "audit_id": "aud-cit-chanukah-5674-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6439,
+          "composite_score": 0.6437,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.6504,
-            "topic_alignment": 0.7494,
+            "relevance": 0.6492,
+            "topic_alignment": 0.7486,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1661,12 +1661,12 @@
         "audit_id": "aud-cit-chanukah-5674-02-s03-08",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8095,
+          "composite_score": 0.8098,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.6433,
+            "relevance": 0.6439,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1836,13 +1836,13 @@
         "audit_id": "aud-cit-chanukah-5674-02-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6212,
+          "composite_score": 0.6211,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3931,
-            "relevance": 0.7658,
-            "topic_alignment": 0.5689,
+            "relevance": 0.7657,
+            "topic_alignment": 0.5688,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1949,7 +1949,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.9214,
+            "relevance": 0.9215,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2002,12 +2002,12 @@
         "audit_id": "aud-cit-chanukah-5674-02-s04-08",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8204,
+          "composite_score": 0.8203,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.7523,
+            "relevance": 0.7522,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

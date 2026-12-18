@@ -2082,7 +2082,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.765,
+            "relevance": 0.7651,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.25,
@@ -2133,12 +2133,12 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8767,
+          "composite_score": 0.8766,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8217,
-            "relevance": 0.9015,
+            "relevance": 0.9013,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2286,16 +2286,16 @@
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-vayeshev-5680-01-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7329,
+          "composite_score": 0.7331,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6976,
-            "relevance": 0.5905,
+            "relevance": 0.5909,
             "topic_alignment": 0.7841,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2316,12 +2316,12 @@
           49
         ]
       ],
+      "angle_id": "ang-753c2beb",
+      "angle_label_he": "כיוון: גלות תלויה באחיזת פגם ודיבורו",
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pesach Haggadah",
-      "source_version_url": "http://www.daat.ac.il/daat/shabat/pesach/hagada-2.htm",
-      "angle_id": "ang-753c2beb",
-      "angle_label_he": "כיוון: גלות תלויה באחיזת פגם ודיבורו"
+      "source_version_url": "http://www.daat.ac.il/daat/shabat/pesach/hagada-2.htm"
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s03-03",
@@ -2354,7 +2354,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5295,
-            "relevance": 0.701,
+            "relevance": 0.7011,
             "topic_alignment": 0.653,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2590,12 +2590,12 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s03-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5073,
+          "composite_score": 0.5072,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4444,
-            "relevance": 0.729,
+            "relevance": 0.7286,
             "topic_alignment": 0.1642,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2710,7 +2710,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7418,
-            "relevance": 0.9455,
+            "relevance": 0.9453,
             "topic_alignment": 0.8186,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -2769,7 +2769,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8333,
-            "relevance": 0.8668,
+            "relevance": 0.8669,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2815,13 +2815,13 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4109,
+          "composite_score": 0.4111,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2167,
-            "relevance": 0.1904,
-            "topic_alignment": 0.1624,
+            "relevance": 0.191,
+            "topic_alignment": 0.1628,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3147,7 +3147,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.0848,
-            "relevance": 0.0464,
+            "relevance": 0.0462,
             "topic_alignment": 0.2775,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3276,13 +3276,13 @@
         "audit_id": "aud-cit-cue-vayeshev-5680-01-s05-323",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6381,
+          "composite_score": 0.6376,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4453,
-            "relevance": 0.6761,
-            "topic_alignment": 0.622,
+            "relevance": 0.6727,
+            "topic_alignment": 0.6209,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3336,12 +3336,12 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s05-09",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6965,
+          "composite_score": 0.6964,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.565,
-            "relevance": 0.678,
+            "relevance": 0.6776,
             "topic_alignment": 0.6807,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3444,13 +3444,13 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s05-11",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.3884,
+          "composite_score": 0.3886,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2167,
-            "relevance": 0.1904,
-            "topic_alignment": 0.1115,
+            "relevance": 0.191,
+            "topic_alignment": 0.1118,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3658,12 +3658,12 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s06-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7367,
+          "composite_score": 0.7364,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5775,
-            "relevance": 0.8818,
+            "relevance": 0.8793,
             "topic_alignment": 0.6905,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3717,7 +3717,7 @@
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.1231,
+            "topic_alignment": 0.123,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3759,9 +3759,9 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.78,
         "audit_id": "aud-cit-cue-vayeshev-5680-01-s06-148",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -3783,10 +3783,6 @@
         }
       },
       "source_url": "https://www.sefaria.org/Shemot_Rabbah_1.6",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
       "quote_spans": [
         [
           25,
@@ -3798,7 +3794,11 @@
         ]
       ],
       "angle_id": "ang-98205816",
-      "angle_label_he": "כיוון: שלושת החשדות נחשבו לפי מדרגתם כפגם"
+      "angle_label_he": "כיוון: שלושת החשדות נחשבו לפי מדרגתם כפגם",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s06-11",
@@ -3991,12 +3991,12 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6688,
+          "composite_score": 0.6691,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.4942,
+            "relevance": 0.4948,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4053,7 +4053,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.8234,
+            "relevance": 0.8233,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4136,7 +4136,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.6806,
-            "relevance": 0.7933,
+            "relevance": 0.7934,
             "topic_alignment": 0.7709,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4271,7 +4271,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.8301,
+            "relevance": 0.8302,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4328,7 +4328,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.442,
-            "relevance": 0.8567,
+            "relevance": 0.8568,
             "topic_alignment": 0.2548,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4374,12 +4374,12 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s09-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8344,
+          "composite_score": 0.8343,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.7691,
+            "relevance": 0.7688,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4708,7 +4708,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.7013,
+            "relevance": 0.7014,
             "topic_alignment": 0.5469,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4827,12 +4827,12 @@
         "audit_id": "aud-cit-mem-vayeshev-5680-01-s10-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8047,
+          "composite_score": 0.8046,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.7723,
+            "relevance": 0.7716,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5082,12 +5082,12 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s11-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8114,
+          "composite_score": 0.8113,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.727,
-            "relevance": 0.7991,
+            "relevance": 0.7989,
             "topic_alignment": 0.8071,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5420,13 +5420,13 @@
         "audit_id": "aud-cit-sham-vayeshev-5680-01-s12-400",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6825,
+          "composite_score": 0.6826,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5115,
-            "relevance": 0.7,
-            "topic_alignment": 0.6864,
+            "relevance": 0.7004,
+            "topic_alignment": 0.6866,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -5602,7 +5602,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6098,
-            "relevance": 0.8638,
+            "relevance": 0.8634,
             "topic_alignment": 0.7156,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
@@ -5655,12 +5655,12 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s13-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7491,
+          "composite_score": 0.749,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5985,
-            "relevance": 0.8861,
+            "relevance": 0.8858,
             "topic_alignment": 0.7068,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5765,7 +5765,7 @@
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-vayeshev-5680-01-s14-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -5774,7 +5774,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.5478,
+            "relevance": 0.5477,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5795,12 +5795,12 @@
           25
         ]
       ],
+      "angle_id": "ang-07e2f1d6",
+      "angle_label_he": "כיוון: השבת מתקנת גם את שלושת מעשי",
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Torat Emet 357",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
-      "angle_id": "ang-07e2f1d6",
-      "angle_label_he": "כיוון: השבת מתקנת גם את שלושת מעשי"
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
     }
   ],
   "parallels": [

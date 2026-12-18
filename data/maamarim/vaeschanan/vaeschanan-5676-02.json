@@ -1,0 +1,1172 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vaeschanan-5676-02",
+  "volume_id": "devarim",
+  "section_id": "vaeschanan",
+  "sequence_in_year": 2,
+  "year": {
+    "hebrew": "תרע\"ו",
+    "numeric": 5676,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vaeschanan",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תשרע\"ו"
+  },
+  "title": {
+    "header_he": "תפילה הנענית טרם יקראו כדי להקדים את המקטרגים",
+    "subtitle_he": "אהבת ה׳ במענה קודם הדיבור ומידה כנגד מידה",
+    "dibur_hamatchil_he": "במדרש (פ\"ב סי' יוד) שיש תפילה שעד שלא יתפלל אותה"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vaetchanan 4:9-12",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.4.9-12",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vaetchanan 4",
+    "maamar_index_in_chapter": 2,
+    "chapter_maamar_count": 5
+  },
+  "mavo": {
+    "summary_he": "המאמר מיישב מדוע עונה הקב״ה טרם יקראו אף שהוא מתאווה לתפילתן של ישראל ומבאר שהדבר נובע מאהבתו להקדים את המקטרגים.",
+    "opening_anchor": {
+      "display_ref_he": "דברים רבה ב׳:י״ז",
+      "sefaria_ref": "Devarim Rabbah 2:17",
+      "sefaria_url": "https://www.sefaria.org/Devarim_Rabbah_2.17",
+      "focus_quote_he": "שעד שלא יתפלל אותה מפיו, הקב\"ה יענה"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע עונה הקב״ה לתפילה עוד קודם שתצא מפי האדם אף שהוא מתאווה לתפילתן של ישראל?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          2
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "כיצד מתיישבת הסתירה בפסוק בין טרם יקראו ואני אענה לבין עוד הם מדברים ואני אשמע?",
+        "raised_in_seg": 3,
+        "resolved_in_segs": [
+          3
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "אין המקטרגים יודעים מחשבות הלב ולכן הקב״ה מקדים לענות טרם הוצאת התפילה בפה כדי שלא יוכלו לעכבה במידת המשפט.",
+      "intellectual_roots": [
+        "תורת סוכטשוב",
+        "תורת הזוהר"
+      ]
+    },
+    "avodah_takeaway_he": "לרדוף אחר כוונת התורה ורצון ה׳ גם במה שלא נצטווה בפירוש ובכך לעורר מענה אלוקי טרם קריאה."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 4:9",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [],
+      "source_raw": "במדרש (פ\"ב סי' יוד) שיש תפילה שעד שלא יתפלל אותה מפיו, הקב\"ה יענה שנאמר והי' טרם יקראו ואני אענה, ויש להבין מהו התועלת, והלוא הקב\"ה מתאוה לתפילתן של ישראל, ובזוה\"ק דבלעם הי' דומה למצורע עני הדופק על הדלת, שאומר בעה\"ב מהרו ותנו לו שלא יכנס ויטנף את הפלטרין, והקב\"ה משהה לצדיקים מפני שמתאוה לשמוע תפילתן, ובמדרש שמטעם זה נתעקרו האמהות, וא\"כ לכאורה מה שעונה טרם יקראו נראה כמיעוט אהבה בישראל ח\"ו:",
+      "source_nikud": "בַּמִּדְרָשׁ (פ\"ב סי' יוֹד) שֶׁיֵּשׁ תְּפִילָּה שֶׁעַד שֶׁלֹא יִתְפַּלֵּל אוֹתָהּ מִפִּיו, הקב\"ה יַעֲנֶה שֶׁנֶּאֱמַר וְהָיָ' טֶרֶם יִקְרָאוּ וַאֲנִי אֶעֱנֶה, וְיֵשׁ לְהָבִין מַהוּ הַתּוֹעֶלֶת, וְהַלּוּא הקב\"ה מִתְאַוֶּה לִתְפִילָּתָן שֶׁל יִשְׂרָאֵל, ובזוה\"ק דְּבִלְעָם הָיָ' דּוֹמֶה לִמְצוֹרָע עָנִי הַדּוֹפֵק עַל הַדֶּלֶת, שֶׁאוֹמֵר בעה\"ב מַהֲרוּ וּתְנוּ לוֹ שֶׁלֹא יִכָּנֵס וִיטַנֵּף אֶת הַפַּלְטֵרִין, והקב\"ה מַשְׁהֶה לַצַּדִּיקִים מִפְּנֵי שֶׁמִּתְאַוֶּה לִשְׁמוֹעַ תְּפִילָּתָן, וּבַמִּדְרָשׁ שֶׁמִּטַּעַם זֶה נִתְעַקְּרוּ הָאִמָּהוֹת, וא\"כ לִכְאוֹרָה מַה שֶׁעוֹנֶה טֶרֶם יִקְרָאוּ נִרְאֶה כְּמִיעוּט אַהֲבָה בְּיִשְׂרָאֵל ח\"ו:",
+      "rashei_tevos": [
+        {
+          "char_start": 7,
+          "char_end": 10,
+          "abbr": "פ\"ב",
+          "expanded_he": "פרק ב׳"
+        },
+        {
+          "char_start": 11,
+          "char_end": 14,
+          "abbr": "סי'",
+          "expanded_he": "סימן"
+        },
+        {
+          "char_start": 55,
+          "char_end": 60,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 126,
+          "char_end": 131,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 156,
+          "char_end": 163,
+          "abbr": "ובזוה\"ק",
+          "expanded_he": "ובזוהר הקדוש"
+        },
+        {
+          "char_start": 211,
+          "char_end": 216,
+          "abbr": "בעה\"ב",
+          "expanded_he": "בעל הבית"
+        },
+        {
+          "char_start": 257,
+          "char_end": 263,
+          "abbr": "והקב\"ה",
+          "expanded_he": "והקדוש ברוך הוא"
+        },
+        {
+          "char_start": 334,
+          "char_end": 338,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        },
+        {
+          "char_start": 389,
+          "char_end": 392,
+          "abbr": "ח\"ו",
+          "expanded_he": "חס ושלום"
+        }
+      ],
+      "step_he": "תמיהה במענה טרם יקראו לעומת תאוות ה׳ לשמוע תפילת צדיקים",
+      "glosses_he": [
+        {
+          "char_start": 248,
+          "char_end": 255,
+          "phrase_he": "הפלטרין",
+          "gloss_he": "מילה שאולה מיוונית ורומית שפירושה ארמון המלך או חצר המלכות"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 24,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 65,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 77,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 96,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 4:10",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "ונראה דהנה ידוע שאין מי שיודע מחשבות אלא הקב\"ה לבדו, ובזוה\"ק שאפי' מלאכי השרת אינם יודעים מחשבות בני אדם, ובודאי שק\"ו למקטריגים דאינה יודעים מה שבלב אדם, וא\"כ אדם שנותן דעתו להתפלל לפני הקב\"ה, טרם מוציא הדברים מפיו עדיין אין המקטריגים יודעין לקטרג, אלא אחר שהוציא התפילה מפיו ונתודע להם מה בקשתו, אז מחפשין אחר חטא בדומה המסוגל למנוע בקשתו של זה, ובאשר הקב\"ה אוהב משפט, ובמדת המשפט אין הדין נותן לדחות את המקטריגים בגילא דחטתא, אבל בכל זה מחמת אהבת השי\"ת לעמו, עשה עצה לזה והיינו לענות לאיש הנותן דעתו להתפלל לפניו טרם יוציא התפילה בעוד לא נודע להמקטריגים לקטרג, ואח\"כ הרי כבר נעשה מעשה ואפי' יקטרגו אינם פועלים כלום, והוא כענין שכתב כי כתב אשר נכתב בשם המלך וגו' אין להשיב, ואפי' שגגה היוצאת מלפני השליט אי אפשר לחזור, מה גם בדיני נפשות שמחזירין לזכות ואין מחזירין לחובה:",
+      "source_nikud": "וְנִרְאֶה דְּהִנֵּה יָדוּעַ שֶׁאֵין מִי שֶׁיּוֹדֵעַ מַחֲשָׁבוֹת אֶלָּא הקב\"ה לְבַדּוֹ, ובזוה\"ק שֶׁאֲפִי' מַלְאֲכֵי הַשָּׁרֵת אֵינָם יוֹדְעִים מַחְשְׁבוֹת בְּנֵי אָדָם, וּבְוַדַּאי שק\"ו לַמְקַטְרִיגִים דְּאֵינָהּ יוֹדְעִים מַה שֶׁבַּלֵּב אָדָם, וא\"כ אָדָם שֶׁנּוֹתֵן דַּעְתּוֹ לְהִתְפַּלֵּל לִפְנֵי הקב\"ה, טֶרֶם מוֹצִיא הַדְּבָרִים מִפִּיו עֲדַיִין אֵין הַמְקַטְרִיגִים יוֹדְעִין לְקַטְרֵג, אֶלָּא אַחַר שֶׁהוֹצִיא הַתְּפִילָּה מִפִּיו וְנִתְוַדַּע לָהֶם מַה בַּקָּשָׁתוֹ, אָז מְחַפְּשִׂין אַחַר חֵטְא בְּדוֹמֶה הַמְסוּגָּל לִמְנוֹעַ בַּקָּשָׁתוֹ שֶׁל זֶה, וּבַאֲשֶׁר הקב\"ה אוֹהֵב מִשְּׁפָּט, וּבְמִדַּת הַמִּשְׁפָּט אֵין הַדִּין נוֹתֵן לְדֹחוֹת אֶת הַמְקַטְרִיגִים בְּגִילָא דְּחִטְּתָא, אֲבָל בְכׇל זֶה מֵחֲמַת אַהֲבַת השי\"ת לְעַמּוֹ, עָשָׂה עֵצָה לָזֶה וְהַיְינוּ לַעֲנוֹת לְאִישׁ הַנּוֹתֵן דַּעְתּוֹ לְהִתְפַּלֵּל לְפָנָיו טֶרֶם יוֹצִיא הַתְּפִילָּה בְּעוֹד לֹא נוֹדַע לְהַמַּקְטָרִיגִים לְקַטְרֵג, ואח\"כ הֲרֵי כְּבָר נַעֲשָׂה מֵעֲשֶׂה וַאֲפִי' יְקַטְרְגוּ אֵינָם פּוֹעֲלִים כְּלוּם, וְהוּא כָּעִנְיָן שֶׁכָּתַב כִּי כְתָב אֲשֶׁר נִכְתָּב בְּשֵׁם הַמֶּלֶךְ וגו' אֵין לְהָשִׁיב, וַאֲפִי' שְׁגָגָה הַיּוֹצֵאת מִלִּפְנֵי הַשַּׁלִּיט אִי אֶפְשָׁר לַחֲזוֹר, מַה גַּם בְּדִינֵי נְפָשׁוֹת שֶׁמַּחֲזִירִין לִזְכוּת וְאֵין מֵחֲזִירִין לְחוֹבָה:",
+      "rashei_tevos": [
+        {
+          "char_start": 41,
+          "char_end": 46,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 53,
+          "char_end": 60,
+          "abbr": "ובזוה\"ק",
+          "expanded_he": "ובזוהר הקדוש"
+        },
+        {
+          "char_start": 61,
+          "char_end": 66,
+          "abbr": "שאפי'",
+          "expanded_he": "שאפילו"
+        },
+        {
+          "char_start": 113,
+          "char_end": 117,
+          "abbr": "שק\"ו",
+          "expanded_he": "שקל וחומר"
+        },
+        {
+          "char_start": 154,
+          "char_end": 158,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        },
+        {
+          "char_start": 186,
+          "char_end": 191,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 353,
+          "char_end": 358,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 449,
+          "char_end": 454,
+          "abbr": "השי\"ת",
+          "expanded_he": "השם יתברך"
+        },
+        {
+          "char_start": 563,
+          "char_end": 568,
+          "abbr": "ואח\"כ",
+          "expanded_he": "ואחר כך"
+        },
+        {
+          "char_start": 587,
+          "char_end": 592,
+          "abbr": "ואפי'",
+          "expanded_he": "ואפילו"
+        },
+        {
+          "char_start": 659,
+          "char_end": 663,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 675,
+          "char_end": 680,
+          "abbr": "ואפי'",
+          "expanded_he": "ואפילו"
+        }
+      ],
+      "step_he": "מענה קודם הוצאת התפילה בפה כדי שלא יבחינו המקטרגים במחשבה",
+      "glosses_he": [
+        {
+          "char_start": 415,
+          "char_end": 426,
+          "phrase_he": "בגילא דחטתא",
+          "gloss_he": "ביטוי ארמי תלמודי שמשמעותו בקש של חיטה כלומר בתירוץ דחוק ובלתי מספיק"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 634,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 673,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      },
+      "typos": [
+        {
+          "char_start": 128,
+          "char_end": 133,
+          "original_he": "דאינה",
+          "suggested_he": "דאינם",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בתיבת דאינם המתייחסת למקטריגים בלשון רבים",
+          "detection_source": "sefaria_berel",
+          "suggested_nikud": "דְּאֵינָם"
+        }
+      ]
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 4:11",
+      "discourse_role": "diyuk",
+      "resolves_kushya_ids": [
+        "k2"
+      ],
+      "source_raw": "ובזה יש לפרש הכתוב והי' טרם יקראו ואני אענה עוד הם מדברים ואני אשמע, דלכאורה סותר רישא לסיפא וסיפא לרישא, דברישא אומר טרם יקראו, ובסיפא רק בשעה שמדברים, ולהנ\"ל יש לפרש שסיפא דקרא הוא נתינת טעם לרישא דקרא, והיינו דהא ואני אשמע לאו אקול תפילה לבד קאי, אלא על כל השקליא וטריא בקשת המתפלל, וטענת המקטריגים, וכמו דיין השומע את דברי שני הצדדין, וכך שיעור הכתוב טרם יקראו ואני אענה, ואל תתמה שזה מורה מיעוט אהבה כנ\"ל, שאין הדבר כן, אלא מחמת כי עוד הם מדברים ואני אשמע, ע\"כ הנני ממהר לענות טרם יקראו:",
+      "source_nikud": "וּבָּזֶה יֵשׁ לְפָרֵשׁ הַכָּתוּב וְהָיָ' טֶרֶם יִקְרָאוּ וַאֲנִי אֶעֱנֶה עוֹד הֵם מְדַבְּרִים וַאֲנִי אֶשְׁמָע, דְּלִכְאוֹרָה סוֹתֵר רֵישָׁא לְסֵיפָא וְסֵיפָא לְרֵישָׁא, דִּבְרֵישָׁא אוֹמֵר טֶרֶם יִקְרָאוּ, וּבְסֵיפָא רַק בְּשָׁעָה שֶׁמְּדַבְּרִים, ולהנ\"ל יֵשׁ לְפָרֵשׁ שֶׁסֵּיפָא דִּקְרָא הוּא נֹתֶינֶת טַעַם לְרֵישָׁא דִּקְרָא, וְהַיְינוּ דְּהָא וַאֲנִי אֶשְׁמָע לָאו אַקּוֹל תְּפִילָּה לְבַד קָאֵי, אֶלָּא עַל כׇּל הַשִּׁקְלָיָא וְטַרְיָא בַּקָּשַׁת הַמִּתְפַּלֵּל, וְטַעֲנַת הַמְקַטְרִיגִים, וּכְּמוֹ דְּיָיִן הַשּׁוֹמֵעַ אֶת דִּבְרֵי שְּׁנֵי הַצְּדָדִין, וְכָךְ שִׁיעוּר הַכָּתוּב טֶרֶם יִקְרָאוּ וַאֲנִי אֶעֱנֶה, וְאַל תִּתְמַהּ שֶׁזֶּה מוֹרֶה מִיעוּט אַהֲבָה כנ\"ל, שֶׁאֵין הַדָּבָר כֵּן, אֶלָּא מֵחֲמָת כִּי עוֹד הֵם מְדַבְּרִים וַאֲנִי אֶשְׁמָע, ע\"כ הִנְנִי מְמַהֵר לַעֲנוֹת טֶרֶם יִקְרָאוּ:",
+      "rashei_tevos": [
+        {
+          "char_start": 153,
+          "char_end": 159,
+          "abbr": "ולהנ\"ל",
+          "expanded_he": "ולהנזכר לעיל"
+        },
+        {
+          "char_start": 405,
+          "char_end": 409,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        },
+        {
+          "char_start": 462,
+          "char_end": 465,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        }
+      ],
+      "step_he": "יישוב הסתירה בפסוק ששמיעת הדיון והקטרוג היא טעם הקדמת המענה",
+      "glosses_he": [
+        {
+          "char_start": 260,
+          "char_end": 272,
+          "phrase_he": "השקליא וטריא",
+          "gloss_he": "ביטוי ארמי שמשמעותו משא ומתן או דיון הלכתי ומשפטי בין צדדים"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 24,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 67,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 355,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 374,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 4:12",
+      "discourse_role": "avodah_application",
+      "resolves_kushya_ids": [],
+      "source_raw": "ונראה שגם מדה לענות בקשת המבקש טרם נקרא, מעוררין ישראל במה שרודפין אחר כוונת התורה, ואפי' מה שלא נאמר בפירוש, אלא שיורדין לסוף הכוונה, וכמ\"ש הרמב\"ן ריש פ' קדושים שיכולין להיות נבל ברשות התורה, היפוך מבלעם הרשע שאמר לא אוכל לעבור את פי ה', ופירש כ\"ק אבי אדומו\"ר זצללה\"ה היינו מה שיצא מפורש מפי ה', ולא מה שנראה שהוא רצון ה', שהרי כבר ראה שאין רצון השי\"ת שיקלל את ישראל, אבל באשר בשני' לא נאמר לו בפירוש הי' מהדר למצוא עילה לקלל, עכ\"ד, אבל ישראל מהדרין לעשות רצון השי\"ת אף מה שלא נאמר להם בפירוש, וכמ\"ש תהלים (מ' ט') לעשות רצונך אלקי חפצתי, היינו רצון לבד אף בלתי ציווי, בזה מעוררין ישראל גם למעלה להתנהג עמהם מדה במדה ולעשות בקשתם עוד טרם יקראו בפירוש בפיהם:",
+      "source_nikud": "וְנִרְאֶה שֶׁגַּם מִדָּה לַעֲנוֹת בַּקָּשַׁת הַמְבַקֵּשׁ טֶרֶם נִקְרָא, מְעוֹרְרִין יִשְׂרָאֵל בַּמֶּה שֶׁרוֹדְפִין אַחַר כַּוָּונַת הַתּוֹרָה, וַאֲפִי' מַה שֶׁלֹא נֶאֱמַר בְּפֵירוּשׁ, אֶלָּא שֶׁיּוֹרְדִין לְסוֹף הַכַּוָּונָה, וכמ\"ש הרמב\"ן רֵישׁ פ' קְדוֹשִׁים שֶׁיְּכוֹלִין לִהְיוֹת נָבָל בִּרְשׁוּת הַתּוֹרָה, הִיפּוּךְ מִבִּלְעָם הָרָשָׁע שֶׁאֹמֵר לֹא אוּכַל לַעֲבוֹר אֶת פִּי ה', וּפֵירֵשׁ כ\"ק אָבִי אדומו\"ר זצללה\"ה הַיְינוּ מַה שֶׁיָּצָא מְפוֹרָשׁ מִפִּי ה', וְלֹא מַה שֶׁנִּרְאֶה שֶׁהוּא רְצוֹן ה', שֶׁהֲרֵי כְּבָר רָאָה שֶׁאֵין רְצוֹן השי\"ת שֶׁיְּקַלֵּל אֶת יִשְׂרָאֵל, אֲבָל בַּאֲשֶׁר בְּשֵׁנִי' לֹא נֶאֱמַר לוֹ בְּפֵירוּשׁ הָיָ' מְהַדֵּר לִמְצוֹא עִילָּה לְקַלֵּל, עכ\"ד, אֲבָל יִשְׂרָאֵל מְהַדְּרִין לַעֲשׂוֹת רְצוֹן השי\"ת אַף מַה שֶׁלֹא נֶאֱמַר לָהֶם בְּפֵירוּשׁ, וכמ\"ש תְּהִלִּים (מ' ט') לַעֲשׂוֹת רְצוֹנְךָ אֱלֹקַי חָפָצְתִּי, הַיְינוּ רָצוֹן לְבַד אַף בִּלְתִּי צִיוּוּי, בָּזֶה מְעוֹרְרִין יִשְׂרָאֵל גַּם לְמַעְלָה לְהִתְנַהֵג עִמָּהֶם מִדָּה בְּמִדָּה וְלַעֲשׂוֹת בִּקַּשְׁתֶּם עוֹד טֶרֶם יִקְרָאוּ בְּפֵירוּשׁ בְּפִיהֶם:",
+      "rashei_tevos": [
+        {
+          "char_start": 84,
+          "char_end": 89,
+          "abbr": "ואפי'",
+          "expanded_he": "ואפילו"
+        },
+        {
+          "char_start": 135,
+          "char_end": 140,
+          "abbr": "וכמ\"ש",
+          "expanded_he": "וכמו שכתב"
+        },
+        {
+          "char_start": 141,
+          "char_end": 147,
+          "abbr": "הרמב\"ן",
+          "expanded_he": "הרמב\"ן (רבי משה בן נחמן)"
+        },
+        {
+          "char_start": 152,
+          "char_end": 154,
+          "abbr": "פ'",
+          "expanded_he": "פרשת"
+        },
+        {
+          "char_start": 245,
+          "char_end": 248,
+          "abbr": "כ\"ק",
+          "expanded_he": "כבוד קדושת"
+        },
+        {
+          "char_start": 253,
+          "char_end": 260,
+          "abbr": "אדומו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 261,
+          "char_end": 268,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 347,
+          "char_end": 352,
+          "abbr": "השי\"ת",
+          "expanded_he": "השם יתברך"
+        },
+        {
+          "char_start": 428,
+          "char_end": 432,
+          "abbr": "עכ\"ד",
+          "expanded_he": "עד כאן דבריו"
+        },
+        {
+          "char_start": 462,
+          "char_end": 467,
+          "abbr": "השי\"ת",
+          "expanded_he": "השם יתברך"
+        },
+        {
+          "char_start": 495,
+          "char_end": 500,
+          "abbr": "וכמ\"ש",
+          "expanded_he": "עבודה זרה"
+        }
+      ],
+      "step_he": "עירור הנהגה זו על ידי רדיפת כוונת התורה בלא ציווי מפורש",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 515,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 537,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vaeschanan-5676-02-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 24,
+        "char_end": 65,
+        "exact_text": "תפילה שעד שלא יתפלל אותה מפיו, הקב\"ה יענה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "דברים רבה ב׳:י״ז",
+      "sefaria_ref": "Devarim Rabbah 2:17",
+      "sefaria_url": "https://www.sefaria.org/Devarim_Rabbah_2.17",
+      "canonical_excerpt_he": "...וַיְהִי יוֹנָה בִּמְעֵי הַדָּג וגו', וְאַחַר כָּךְ (יונה ב, ב): וַיִּתְפַּלֵּל יוֹנָה אֶל ה' אֱלֹהָיו מִמְּעֵי הַדָּגָה. וְיֵשׁ תְּפִלָּה שֶׁנַּעֲנֵית לְיוֹם אֶחָד, מִמִּי אַתְּ לָמֵד, מֵאֵלִיָּהוּ, דִּכְתִיב (מלכים א יח, לו): וַיִּגַּשׁ אֵלִיָּהוּ הַנָּבִיא וַיֹּאמַר וגו'. וְיֵשׁ תְּפִלָּה שֶׁנַּעֲנֵית לְעוֹנָה, מִמִּי אַתְּ לָמֵד, מִדָּוִד, דִּכְתִיב (תהלים סט, יד): וַאֲנִי תְפִלָּתִי לְךָ ה' עֵת רָצוֹן. וְיֵשׁ תְּפִלָּה שֶׁעַד שֶׁלֹא יִתְפַּלֵּל אוֹתָהּ מִפִּיו, הַקָּדוֹשׁ בָּרוּךְ הוּא יַעֲנֶה, שֶׁנֶּאֱמַר (ישעיה סה, כד):...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5676-02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          420,
+          505
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html",
+      "angle_id": "ang-a6a632e0",
+      "angle_label_he": "מענה התפילה לפי זמנה",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Perush Maharzu on Devarim Rabbah 2:17:8",
+          "display_he": "פירוש מהרז״ו על דברים רבה ב׳:י״ז:ח׳",
+          "sefaria_url": "https://www.sefaria.org/Perush_Maharzu_on_Devarim_Rabbah_2.17.8",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מענה התפילה לפי זמנה",
+          "one_line_note_he": "מהרזו מבאר שהפסוק טרם יקראו משלים את הלימוד שכל תפילה נענית לפי עתה וזמנה",
+          "excerpt_he": "והיה טרם יקראו. וזהו בכל קראנו אליו כל תפלה כפי זמנה כנ\"ל:"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Devarim Rabbah 2:17:1",
+          "display_he": "עץ יוסף על דברים רבה ב׳:י״ז:א׳",
+          "sefaria_url": "https://www.sefaria.org/Etz_Yosef_on_Devarim_Rabbah_2.17.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "זמני היענות התפילה בכל קריאה",
+          "one_line_note_he": "עץ יוסף מבאר שהבדלי זמני היענות התפילה במדרש כלולים בהבטחה בכל קראנו אליו",
+          "excerpt_he": "יש תפלה שנענית למ' יום כו' לעונה. וזהו בכל קראינו אליו יהיה איך שיהיה או לזמן רב או לזמן מועט או מיד:"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-vaeschanan-5676-02-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 72,
+        "char_end": 96,
+        "exact_text": "והי' טרם יקראו ואני אענה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ישעיהו ס״ה:כ״ד",
+      "sefaria_ref": "Isaiah 65:24",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_65.24",
+      "canonical_excerpt_he": "וְהָיָ֥ה טֶרֶם־יִקְרָ֖אוּ וַאֲנִ֣י אֶעֱנֶ֑ה ע֛וֹד הֵ֥ם מְדַבְּרִ֖ים וַאֲנִ֥י אֶשְׁמָֽע׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5676-02-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-c5bbd408",
+      "angle_label_he": "פירוש מילת טרם בקבלת התפילה",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Ibn Ezra on Isaiah 65:24:1",
+          "display_he": "אבן עזרא על ישעיהו ס״ה:כ״ד:א׳",
+          "sefaria_url": "https://www.sefaria.org/Ibn_Ezra_on_Isaiah_65.24.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "פירוש מילת טרם בקבלת התפילה",
+          "one_line_note_he": "האבן עזרא מפרש שטרם פירושו עוד כלומר בעודם קוראים יענה להם ויתן שאלתם",
+          "excerpt_he": "והיה טרם יקראו. לפי דעתי כי טרם כמו עוד, ואם בא בתוספת בי\"ת כמו קוד', והטעם כל אשר ישאלו ממני אתן להם:"
+        },
+        {
+          "sefaria_ref": "Malbim on Isaiah 65:24:1",
+          "display_he": "מלבי\"ם על ישעיהו ס״ה:כ״ד:א׳",
+          "sefaria_url": "https://www.sefaria.org/Malbim_on_Isaiah_65.24.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מענה השם טרם קריאת התפילה",
+          "one_line_note_he": "המלבים מבאר שהקדוש ברוך הוא ממלא חפץ לבב ישראל עוד טרם יזעקו ויקראו אליו בתפילה",
+          "excerpt_he": "והיה טרם יקראו ואני אענה, ולא יצטרכו לזעוק כלל, ולא זאת כי גם עוד (טרם) הם מדברים את צרכיהם בינם לבין עצמם, ואני אשמע ואמלא חפץ לבבם, עד שלא אמתין על הקריאה כלל, זאת שנית כי לא ישמע קול צעקה יען שלא יהיה מזיק בעולם כלל כי אף החיות הטורפות לא יזיקו וכ\"ש בני אדם, וז\"ש"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vaeschanan-5676-02-s01-044",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 164,
+        "char_end": 301,
+        "exact_text": "דבלעם הי' דומה למצורע עני הדופק על הדלת, שאומר בעה\"ב מהרו ותנו לו שלא יכנס ויטנף את הפלטרין, והקב\"ה משהה לצדיקים מפני שמתאוה לשמוע תפילתן"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "זוהר הקדוש פרשת בלק",
+      "sefaria_ref": "External:זוהר הקדוש פרשת בלק",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vaeschanan-5676-02-s01-044",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vaeschanan-5676-02-s01-044",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
+      "citation_id": "cit-cue-vaeschanan-5676-02-s01-045",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 303,
+        "char_end": 332,
+        "exact_text": "ובמדרש שמטעם זה נתעקרו האמהות"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית רבה מ״ה:ד׳",
+      "sefaria_ref": "Bereshit Rabbah 45:4",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_45.4",
+      "canonical_excerpt_he": "...כַּמָּה צַעַר וְכַמָּה יְגִיעַ עַד שֶׁלֹא יַעֲלוּ. וְלָמָּה נִתְעַקְּרוּ הָאִמָּהוֹת, רַבִּי לֵוִי מִשֵּׁם רַבִּי שִׁילָא דִּכְפַר תְּמַרְתָּא וְרַבִּי חֶלְבּוֹ בְּשֵׁם רַבִּי יוֹחָנָן שֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא מִתְאַוֶּה לִתְפִלָּתָן וּמִתְאַוֶּה לְשִׂיחָתָן, שֶׁנֶּאֱמַר (שיר השירים ב, יד): יוֹנָתִי בְּחַגְוֵי הַסֶּלַע, יוֹנָתִי בְּחַגְוֵי, לָמָּה עִקַּרְתִּי אֶתְכֶם, בִּשְׁבִיל (שיר השירים ב, יד): הַרְאִינִי אֶת מַרְאַיִךְ הַשְׁמִיעִנִי אֶת קוֹלֵךְ. רַבִּי עֲזַרְיָה מִשּׁוּם רַבִּי יוֹחָנָן בַּר פַּפָּא כְּדֵי שֶׁיִּהְיוּ מִתְרַפְּקוֹת עַל בַּעֲלֵיהֶן בְּנוֹיָן....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vaeschanan-5676-02-s01-045",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8234,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7275,
+            "relevance": 0.9,
+            "topic_alignment": 0.8075,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          63,
+          87
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-cue-vaeschanan-5676-02-s02-046",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 53,
+        "char_end": 104,
+        "exact_text": "ובזוה\"ק שאפי' מלאכי השרת אינם יודעים מחשבות בני אדם"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש",
+      "sefaria_ref": "External:זוהר הקדוש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vaeschanan-5676-02-s02-046",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vaeschanan-5676-02-s02-046",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
+      "citation_id": "cit-vaeschanan-5676-02-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 634,
+        "char_end": 673,
+        "exact_text": "כי כתב אשר נכתב בשם המלך וגו' אין להשיב"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "אסתר ח׳:ח׳",
+      "sefaria_ref": "Esther 8:8",
+      "sefaria_url": "https://www.sefaria.org/Esther_8.8",
+      "canonical_excerpt_he": "וְ֠אַתֶּ֠ם כִּתְב֨וּ עַל־הַיְּהוּדִ֜ים כַּטּ֤וֹב בְּעֵֽינֵיכֶם֙ בְּשֵׁ֣ם הַמֶּ֔לֶךְ וְחִתְמ֖וּ בְּטַבַּ֣עַת הַמֶּ֑לֶךְ כִּֽי־כְתָ֞ב אֲשֶׁר־נִכְתָּ֣ב בְּשֵׁם־הַמֶּ֗לֶךְ וְנַחְתּ֛וֹם בְּטַבַּ֥עַת הַמֶּ֖לֶךְ אֵ֥ין לְהָשִֽׁיב׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5676-02-05",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7373,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6042,
+            "relevance": 0.7583,
+            "topic_alignment": 0.7113,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "quote_spans": [
+        [
+          125,
+          167
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-f7dda57c",
+      "angle_label_he": "כיוון: מענה קודם הוצאת התפילה בפה כדי"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5676-02-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 19,
+        "char_end": 67,
+        "exact_text": "והי' טרם יקראו ואני אענה עוד הם מדברים ואני אשמע"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו ס״ה:כ״ד",
+      "sefaria_ref": "Isaiah 65:24",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_65.24",
+      "canonical_excerpt_he": "וְהָיָ֥ה טֶרֶם־יִקְרָ֖אוּ וַאֲנִ֣י אֶעֱנֶ֑ה ע֛וֹד הֵ֥ם מְדַבְּרִ֖ים וַאֲנִ֥י אֶשְׁמָֽע׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vaeschanan-5676-02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 355,
+          "char_end": 374,
+          "exact_text": "טרם יקראו ואני אענה"
+        }
+      ],
+      "angle_id": "ang-df4edd55",
+      "angle_label_he": "יישוב לשון טרם מול עוד מדברים",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Ibn Ezra on Isaiah 65:24:1",
+          "display_he": "אבן עזרא על ישעיהו ס״ה:כ״ד:א׳",
+          "sefaria_url": "https://www.sefaria.org/Ibn_Ezra_on_Isaiah_65.24.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "יישוב לשון טרם מול עוד מדברים",
+          "one_line_note_he": "האבן עזרא מיישב את כפל הפסוק ומבאר שפירוש טרם כאן הוא כמו עוד ולא קודם",
+          "excerpt_he": "והיה טרם יקראו. לפי דעתי כי טרם כמו עוד, ואם בא בתוספת בי\"ת כמו קוד', והטעם כל אשר ישאלו ממני אתן להם:"
+        },
+        {
+          "sefaria_ref": "Malbim on Isaiah 65:24:1",
+          "display_he": "מלבי\"ם על ישעיהו ס״ה:כ״ד:א׳",
+          "sefaria_url": "https://www.sefaria.org/Malbim_on_Isaiah_65.24.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מענה טרם קריאה ושמיעת הדיבור",
+          "one_line_note_he": "המלבים מבאר שעוד הם מדברים עוסק בשיחת צרכיהם בינם לעצמם והשם ממלא חפצם טרם שיקראו",
+          "excerpt_he": "והיה טרם יקראו ואני אענה, ולא יצטרכו לזעוק כלל, ולא זאת כי גם עוד (טרם) הם מדברים את צרכיהם בינם לבין עצמם, ואני אשמע ואמלא חפץ לבבם, עד שלא אמתין על הקריאה כלל, זאת שנית כי לא ישמע קול צעקה יען שלא יהיה מזיק בעולם כלל כי אף החיות הטורפות לא יזיקו וכ\"ש בני אדם, וז\"ש"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vaeschanan-5676-02-s04-047",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 135,
+        "char_end": 191,
+        "exact_text": "וכמ\"ש הרמב\"ן ריש פ' קדושים שיכולין להיות נבל ברשות התורה"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב\"ן על ויקרא י״ט:ב׳:ב׳",
+      "sefaria_ref": "Ramban on Leviticus 19:2:2",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Leviticus_19.2.2",
+      "canonical_excerpt_he": "...בַּתַּלְמוּד שֶׁבְּעָלֶיהָ נִקְרָאִים \"פְּרוּשִׁים\". וְהָעִנְיָן כִּי הַתּוֹרָה הִזְהִירָה בָּעֲרָיוֹת וּבַמַּאֲכָלִים הָאֲסוּרִים, וְהִתִּירָה הַבִּיאָה אִישׁ בְּאִשְׁתּוֹ וַאֲכִילַת הַבָּשָׂר וְהַיַּיִן. א\"כ יִמְצָא בַּעַל הַתַּאֲוָה מָקוֹם לִהְיוֹת שָׁטוּף בְּזִמַּת אִשְׁתּוֹ אוֹ נָשָׁיו הָרַבּוֹת, וְלִהְיוֹת בְּסֹבְאֵי יָיִן בְּזֹלֲלֵי בָשָׂר לָמוֹ, וִידַבֵּר כִּרְצוֹנוֹ בְּכָל הַנְּבָלוֹת, שֶׁלֹּא הֻזְכַּר אִסּוּר זֶה בַּתּוֹרָה, וְהִנֵּה יִהְיֶה נָבָל בִּרְשׁוּת הַתּוֹרָה....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vaeschanan-5676-02-s04-047",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8108,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7051,
+            "relevance": 0.9,
+            "topic_alignment": 0.79,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          459,
+          485
+        ]
+      ],
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5676-02-06",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 249,
+        "char_end": 260,
+        "exact_text": "אבי אדומו\"ר"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבני נזר (מסורת בית אבא)",
+      "sefaria_ref": "External:אבני נזר (מסורת בית אבא)",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vaeschanan-5676-02-06",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "unresolved_source_id": "unres-cit-vaeschanan-5676-02-06"
+    },
+    {
+      "citation_id": "cit-mem-vaeschanan-5676-02-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 515,
+        "char_end": 537,
+        "exact_text": "לעשות רצונך אלקי חפצתי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים מ׳:ט׳",
+      "sefaria_ref": "Psalms 40:9",
+      "sefaria_url": "https://www.sefaria.org/Psalms_40.9",
+      "canonical_excerpt_he": "לַ֥עֲשׂוֹת־רְצוֹנְךָ֣ אֱלֹהַ֣י חָפָ֑צְתִּי וְ֝ת֥וֹרָתְךָ֗ בְּת֣וֹךְ מֵעָֽי׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vaeschanan-5676-02-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-23accaec",
+      "angle_label_he": "חפץ הלב וכוונה לרצון השם",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Romemot El on Psalms 40:9:1",
+          "display_he": "רוממות אל על תהילים מ׳:ט׳:א׳",
+          "sefaria_url": "https://www.sefaria.org/Romemot_El_on_Psalms_40.9.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "חפץ הלב וכוונה לרצון השם",
+          "one_line_note_he": "רוממות אל מבאר שעיקר כוונת דוד היתה חפץ הלב הפנימי לעשות רצון השם ולא מעשה חיצוני",
+          "excerpt_he": "ולא שעשיתי בשביל כך כדי שיתקיימו בי דברי מעלתי הכתובים עלי בתורה כי אם שלעשות רצונך אלהי חפצתי שהוא לינקם ממחרף אלהים חיים וזו היתה כוונתי חפצתי בשיתי נפשי בכפי לינקם ולהלחם עמו היה בלבי חפץ וכוונה לעשות רצונך ומה שאמרתי שבאתי במגלת ספר הוא כי תורתך שבה ידך בעורף אויביו שכתוב עלי בתורתך היתה בתוך מעי לבל ירותחו מיראה"
+        }
+      ]
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vaeschanan-5676-02-01",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "והיה טרם יקראו ואני אענה",
+      "target_work": {
+        "sefer_he": "אהל יעקב",
+        "author_he": "המגיד מדובנא",
+        "intellectual_stream": "mussar_machshavah",
+        "stream_label_he": "מוסר ומחשבה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "אהל יעקב, ואתחנן ו׳:ג׳",
+      "sefaria_ref": "Ohel Ya'akov on Torah, Vaetchanan 6:3",
+      "sefaria_url": "https://www.sefaria.org/Ohel_Ya%27akov_on_Torah%2C_Vaetchanan_6.3",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "אמנם פשר הדברים נראה לדעתי כי שניהם אמת, כי יש אדם שנענה תיכף ומיד, ויש שלא ישיג מענה רק אחר ימים כבירים והסיבה בזה מבוארת מאד במאמר זה עצמו, והיה טרם יקראו ואני אענה עוד הם מדברים ואני אשמע, אשר אין באור כלל למאמר עוד כו'. אבל הרצון בזה כי הנה ידענו אשר הקדוש ב\"ה מתאוה לתפלתן של צדיקים לכן לא נענים עד שיתפללו. אמנם דע כי מדת הצדיקים שהם קוראים להקב\"ה על כל מחסוריהם ואין להם דרך אחר להבטיח נפשם להשיג גם דבר קל מן הקלים אם לא ע\"י התפלה, לא כן ההמוניים סומכים את עצמם על עסקיהם ובוטחים על עמל כפיהם ומשתדלים בהשגת מחסוריהם בכל התחבולות אשר תמצא ידם ומה להם להתפלל בלתי בראותו כי כלתה אליו הרעה ותקצר נפשו בעמל הטבע אז יצעק ויתפלל, ישלח משמים ויושיעני כמאמר צרות רבות סבבונו אז קראנוך ה' אלהינו.",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "בעל אהל יעקב דן באותה תמיהה ממש בפרשת ואתחנן, ומבאר שהצדיק פונה אל ה׳ בכל צרכיו ולא רק בשעת הדחק, בניגוד להמוני הסומך על השתדלות הטבע.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5676-02-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 5,
+          "pedagogical_value": 3,
+          "total": 10
+        },
+        "blind_target_thesis_he": "אהל יעקב מיישב את הסתירה בין טרם יקראו לבין התאוה לתפילת צדיקים בחילוק סוגי המתפללים."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Jerusalem, 2009",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990026960150205171/NLI",
+      "guiding_question_he": "כיצד מיישב בעל אהל יעקב את הסתירה בין מענה טרם הקריאה לבין תאוות ה׳ לתפילתן של צדיקים?"
+    },
+    {
+      "parallel_id": "par-vaeschanan-5676-02-02",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "טרם מוציא הדברים מפיו",
+      "target_work": {
+        "sefer_he": "מי השילוח",
+        "author_he": "רבי מרדכי יוסף ליינר מאיזביצה",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצה, ראדזין ולובלין",
+        "court_id": "izbica",
+        "reliability": "primary"
+      },
+      "display_ref_he": "מי השלוח, חלק א, ספר ויקרא, ויקרא ב׳",
+      "sefaria_ref": "Mei HaShiloach, Volume I, Leviticus, Vayikra 2",
+      "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach%2C_Volume_I%2C_Leviticus%2C_Vayikra_2",
+      "source_provider": "sefaria",
+      "source_license": "CC0",
+      "target_excerpt_he": "...כִּי קְרִיאָה הַיְינוּ תְּשׁוּקָה וְצִיפּוּי, וְהוּא אָמְרוֹ \"טֶרֶם יִקְרָאוּ וַאֲנִי אֶעֱנֶה\" הַיְינוּ טֶרֶם שֶׁיָּבֹא בְּלֵב הַמְיַחֵל לַה' שׁוּם חֵשֶׁק לְדַבֵּר, אָז עוֹנֶה אוֹתוֹ הַשֵּׁם יִתְבָּרַךְ וְהוּא שֶׁמְּבַעֵר מִלִּבּוֹ כָּל חֶמְדּוֹת וְכָל מִינֵי חֲשָׁקוֹת לְשׁוּם דָּבָר שֶׁבָּעוֹלָם, וְעַל יְדֵי זֶה יֵעָשֶׂה מָקוֹם בְּלֵב הָאָדָם שֶׁיּוּכַל לְצַפּוֹת וּלְקַוּוֹת לִרְצוֹן הַשֵּׁם יִתְבָּרַךְ, וְאַחַר כָּךְ יוּכַל לְקַבֵּל בְּלִבּוֹ תְּשׁוּקָה וְקִוּוּי בִּלְתִּי לַה' לְבַדּוֹ. וְאָז \"עוֹד הֵם מְדַבְּרִים וַאֲנִי אֶשְׁמָע\". וְזֶה הָעִנְיָן הָיָה כָּאן כְּשֶׁנִּגְמַר הַמִּשְׁכָּן וּכְתִיב \"וְלֹא יָכֹל מֹשֶׁה לָבוֹא אֶל אֹהֶל מוֹעֵד\", אָז חָשַׁב מֹשֶׁה בְּדַעְתּוֹ שֶׁעַד עַתָּה הָיָה הָעֵסֶק שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא עִם יִשְׂרָאֵל בְּדִבְרֵי תּוֹרָה, וְאָז הָיָה הוּא הַנִּבְחָר לְקַבֵּל...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "במי השילוח מתבאר המענה שקודם לדיבור כזיכוך פנימי של הלב, שבו ה׳ מבער חמדות זרות כדי לפנות מקום לתשוקה וציפייה טהורה לרצונו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5676-02-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "מי השילוח מבאר שטרם יקראו הוא ביעור חמדות הלב כדי להכין מקום לתשוקה לה׳ לבדו."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
+      "shared_anchors": [
+        "Isaiah 65:24"
+      ],
+      "guiding_question_he": "איזו פעולה פנימית בלב האדם קודמת לדיבור לפי ביאור מי השילוח בפסוק טרם יקראו?"
+    },
+    {
+      "parallel_id": "par-vaeschanan-5676-02-03",
+      "tier": "iyun",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "עוד הם מדברים ואני אשמע",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "gur",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שפת אמת, ויקרא, פסח כ״ג:י״ג",
+      "sefaria_ref": "Sefat Emet, Leviticus, Passover 23:13",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Leviticus%2C_Passover_23.13",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "במד' מה תצעק אלי הה\"ד טרם יקראו ואני כו' הם מדברים ואני כו' ב\"פ ואני כו' כל שמכוון לבו לתפלה אני שומע לו בעוה\"ז וכן לעתיד לבוא כו' ע\"ש. הענין הוא דכ' מן המצר קראתי כו' ענני במרחב. כי כל צרה הבאה לישראל היא הכנה לישועה כמ\"ש בערב ילין בכי בעוד שלא נתברר עיקר המכוון ונק' בערב מלשון תערובות. ולבוקר שנתגלה המכוון רנה. וזה מתקיים בוודאי אפילו כשאין זכאין מ\"מ לעתיד לבוא יתגלה הישועה שהי' מכוון ע\"ז הצרה. אכן מי שזוכה גם בעוה\"ז זוכה ורואה הישועה. וכן הי' ביצ\"מ וקי\"ס שנתהפך להם הבכי' לשמחה. יקראו ואני אענה היא הקריאה בצרה. הם מדברים ואני אשמע הוא הדיבור בשמחה וישוב הדעת. וזה הי' השירה. וז\"ש במד' שבנ\"י מתגאין בירושתן הקל קול יעקב. וכ' א' חסר וא' מלא. שהם ב' הקולות בישראל. בערב בכי ולבוקר רנה:",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "השפת אמת מיישב את כפל הלשונות בפסוק כשתי מדרגות בתפילה: קריאה מתוך צרה ומצר לעומת דיבור בשמחה וביישוב הדעת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5676-02-03",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "השפת אמת מחלק בין קריאה בצרה שבה הישועה מוכנה לבין דיבור בשמחה וישוב הדעת בשירה."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "shared_anchors": [
+        "Isaiah 65:24"
+      ],
+      "guiding_question_he": "כיצד מבחין השפת אמת בין לשון הקריאה שברישא לבין לשון הדיבור שבסיפא של הפסוק?"
+    }
+  ],
+  "theme_memberships": []
+}

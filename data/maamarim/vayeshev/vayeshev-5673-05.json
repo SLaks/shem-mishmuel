@@ -261,16 +261,6 @@
             "text": "."
           },
           {
-            "raw_pos": 898,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 927,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 968,
             "replace_len": 0,
             "text": "”"
@@ -660,8 +650,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.1444,
-            "relevance": 0.2105,
-            "topic_alignment": 0.2511,
+            "relevance": 0.2104,
+            "topic_alignment": 0.2512,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -720,7 +710,7 @@
           "dimensions": {
             "lexical_fidelity": 0.5398,
             "relevance": 0.9,
-            "topic_alignment": 0.8458,
+            "topic_alignment": 0.8457,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -950,7 +940,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.8275,
+            "relevance": 0.8278,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1041,75 +1031,8 @@
         "char_end": 955,
         "exact_text": "כי גם במלכותו נולד רש במלכותו של יוסף נולד רשתו של פוטיפר"
       },
-      "category": "midrash_aggadah",
-      "citation_mode": "composite_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "ילקוט שמעוני על נ\"ך תתקע״א:י״ג",
-      "sefaria_ref": "Yalkut Shimoni on Nach 971:13",
-      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_971.13",
-      "canonical_excerpt_he": "דבר אחר כי מבית הסורים יצא למלוך זה יוסף. כי גם במלכותו נולד רש במלכותו של יוסף נולד (רשתו) [רישו] של פוטיפר:",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5673-01-s19-10",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8981,
-          "weakest_dimension": "relevance",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.95,
-            "relevance": 0.8483,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Yalkut Shimoni on Nach",
-      "source_version_url": "http://www.tsel.org/torah/yalkutsh/",
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5673-01-s19-11",
-          "sefaria_ref": "Ecclesiastes 4:14",
-          "display_he": "קהלת ד׳:י״ד",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-e1f53ca9",
-      "angle_label_he": "כיוון: גילוי דעתו של יוסף שטעה לחשוב",
-      "source_url": "https://www.sefaria.org/Ecclesiastes_4.14",
-      "quote_spans": [
-        [
-          42,
-          108
-        ]
-      ]
-    },
-    {
-      "citation_id": "cit-vayeshev-5673-01-s19-11",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 898,
-        "char_end": 927,
-        "exact_text": "כי גם במלכותו נולד רש במלכותו"
-      },
       "category": "tanach",
-      "citation_mode": "direct_quote",
+      "citation_mode": "composite_quote",
       "usage_role": "kushya_target",
       "display_ref_he": "קהלת ד׳:י״ד",
       "sefaria_ref": "Ecclesiastes 4:14",
@@ -1121,26 +1044,26 @@
       },
       "verification": {
         "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5673-01-s19-11",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5673-01-s19-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9112,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "composite_score": 0.6204,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.8833,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.4451,
+            "relevance": 0.6167,
+            "topic_alignment": 0.4705,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
@@ -1148,17 +1071,9 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayeshev-5673-01-s19-10",
-          "sefaria_ref": "Yalkut Shimoni on Nach 971:13",
-          "display_he": "ילקוט שמעוני על נ\"ך תתקע״א:י״ג",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-a4b0442a",
-      "angle_label_he": "כיוון: גילוי דעתו של יוסף שטעה לחשוב"
+      "angle_id": "ang-e1f53ca9",
+      "angle_label_he": "כיוון: גילוי דעתו של יוסף שטעה לחשוב",
+      "source_url": "https://www.sefaria.org/Ecclesiastes_4.14"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s19-12",
@@ -1312,13 +1227,13 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s19-14",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5856,
+          "composite_score": 0.5855,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.6716,
-            "topic_alignment": 0.348,
+            "relevance": 0.6715,
+            "topic_alignment": 0.3478,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1369,7 +1284,7 @@
           "dimensions": {
             "lexical_fidelity": 0.6743,
             "relevance": 0.9167,
-            "topic_alignment": 0.8717,
+            "topic_alignment": 0.8716,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1670,12 +1585,12 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s20-07",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7771,
+          "composite_score": 0.777,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.68,
-            "relevance": 0.7328,
+            "relevance": 0.7322,
             "topic_alignment": 0.7704,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

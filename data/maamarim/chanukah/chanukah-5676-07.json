@@ -1018,12 +1018,12 @@
         "audit_id": "aud-cit-chanukah-5676-07-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4321,
+          "composite_score": 0.4319,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2167,
-            "relevance": 0.3563,
+            "relevance": 0.3549,
             "topic_alignment": 0.1664,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1187,9 +1187,9 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-cue-chanukah-5676-07-s02-038",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -1198,8 +1198,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.64,
-            "topic_alignment": 0.0744,
+            "relevance": 0.6399,
+            "topic_alignment": 0.0743,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1217,12 +1217,12 @@
           66
         ]
       ],
+      "angle_id": "ang-25467537",
+      "angle_label_he": "כיוון: מקור מצוות העין והפה בחנוכה בתיקון",
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "angle_id": "ang-25467537",
-      "angle_label_he": "כיוון: מקור מצוות העין והפה בחנוכה בתיקון"
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
     },
     {
       "citation_id": "cit-mem-chanukah-5676-07-s02-01",
@@ -1307,8 +1307,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2867,
-            "relevance": 0.358,
-            "topic_alignment": 0.2026,
+            "relevance": 0.3578,
+            "topic_alignment": 0.2025,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1367,7 +1367,7 @@
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.2613,
+            "topic_alignment": 0.2615,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

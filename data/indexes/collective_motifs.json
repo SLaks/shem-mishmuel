@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-18T00:35:12+00:00",
+  "generated_at": "2026-12-18T06:03:49+00:00",
   "summary": {
-    "total_motifs": 32,
+    "total_motifs": 33,
     "multi_occurrence_motifs": 5,
-    "total_occurrences": 38,
-    "total_witnesses": 66
+    "total_occurrences": 39,
+    "total_witnesses": 68
   },
   "motifs": [
     {
@@ -135,12 +135,12 @@
         {
           "sefaria_ref": "Keli Chemdah on Torah, Korach 4:13",
           "display_ref_he": "כלי חמדה על התורה ד׳:י״ג",
-          "work_he": "כלי חמדה על התורה",
+          "work_he": "כלי חמדה על התורה ד׳:י״ג",
           "relation_to_primary": "echoes_earlier",
           "is_primary": false,
           "note_he": "מביא שיוסף סבר שיש להם דין בני נח להחמיר ומפרכסת אסורה להם",
           "source_provider": "sefaria",
-          "canonical_excerpt_he": "...מותרת להם ולא שייך אלא התיקון דלהוציא מידי אבמה\"ח. וקשה לפמ\"ש התוס' דאם אין התיקון מיד ל\"ח תיקון כיון דקלקולו יתר על תיקונו. והנה הפר\"ד כתב דלכן הי' אומר יוסף על השבטים שאכלו אבר מן החי משום שאכלו מפרכסת ויוסף הי' ס\"ל דיש להם דין ב\"נ להחמיר ומפרכסת אסור להם וא\"כ לדעת יוסף אין בשחיטה שום תיקון וא\"כ אמאי הוצרך לשחוט מע\"ש וע\"כ דיוסף ס\"ל מקלקל בחבורה חייב, וא\"כ לדידי' אפילו בשנים שעשו הוי חילול שבת ומעתה א\"ש מאד דברי המדרש דלפי שיוסף הי' שומר שבת קודם שניתנה...",
+          "canonical_excerpt_he": "",
           "era_year": 1926,
           "stream": "kabbalah_rishonim",
           "source_url": "https://www.sefaria.org/Keli_Chemdah_on_Torah%2C_Korach_4.13",
@@ -680,7 +680,7 @@
         {
           "sefaria_ref": "Ta'alumot Chokhmah on Ecclesiastes 8:9:1",
           "display_ref_he": "תעלומות חכמה ח׳:ט׳:א׳",
-          "work_he": "תעלומות חכמה על קהלת",
+          "work_he": "תעלומות חכמה",
           "relation_to_primary": "echoes_earlier",
           "is_primary": false,
           "note_he": "מביא פירוש האריזל שהשליטה של אדם בליעל באדם הקדוש היא לרע להרשע",
@@ -1293,6 +1293,60 @@
       ],
       "base_locus_ref": "Genesis 44:2",
       "base_locus_he": "בראשית מ״ד:ב׳"
+    },
+    {
+      "motif_id": "motif-midrash-tehillim-1-ytrn-abd-44e9c6",
+      "title_he": "כדאיתא בספה\"ק יתרון העובד עם הידיעה",
+      "cue_family": "mefarshim",
+      "witnesses": [
+        {
+          "sefaria_ref": "Eretz Chemdah, Nitzavim 2:1",
+          "display_ref_he": "ארץ חמדה ב׳:א׳",
+          "work_he": "ארץ חמדה",
+          "relation_to_primary": "originator",
+          "is_primary": true,
+          "note_he": "מבאר בפסוק דע את אלהי אביך ועבדהו בשם שות פנים מאירות את יתרון העבודה מתוך ידיעה על פני עבודה בקבלה בלבד",
+          "source_provider": "sefaria",
+          "canonical_excerpt_he": "...קודש פ' עקב. ועתה ישראל מה ה' אלהיך שואל מעמך כי אם ליראה את ה' אלהיך ללכת בכל דרכיו ולאהבה אותו וגו' פתח ביראה וסיים באהבה. ונראה דהנה יש חלוק בין העובד ה' מעצמותו שהוא בעצמו עמד על החקירה עד שהבין גדולת ה' ונוראותיו ובין העובד כמצות אנשים מלומדה עפ\"י הקבלה, דהעובד מצד חקירתו הוא עובד מאהבה, ועיקר אהבה שייך גם בבני אדם המכירים זה את זה, משא\"כ אם אינו מכירו לא שייך אהבה, וגם בין עובד מאהבה לעובד מיראה יש חלוק דהעובד מיראה אינו מתאמץ לעבוד יותר מן המוטל עליו בחובה כי אין בידו לעשות כ\"א ההתחייבות מצד יראת העונש, אבל זה העובד מאהבה מוסיף והולך ומקיים אף עשה שאין בה חובת גברא כי כל ישעו",
+          "era_year": 1890,
+          "stream": "kabbalah_rishonim",
+          "source_url": "https://www.sefaria.org/Eretz_Chemdah%2C_Nitzavim_2.1",
+          "sefaria_url": "https://www.sefaria.org/Eretz_Chemdah%2C_Nitzavim_2.1",
+          "source_license": "See Sefaria Source Edition",
+          "source_license_url": "https://www.sefaria.org/terms",
+          "source_version_title": "Sefaria Digital Library"
+        },
+        {
+          "sefaria_ref": "Sha'arei HaYichud VeEmunah, Preface 15",
+          "display_ref_he": "שערי היחוד ואמונה ט״ו",
+          "work_he": "שערי היחוד ואמונה",
+          "relation_to_primary": "independent",
+          "is_primary": false,
+          "note_he": "מבאר בפסוק דע את אלקי אביך ועבדהו את חובת הידיעה בעבודה על פי הזוהר והמקובלים",
+          "source_provider": "sefaria",
+          "canonical_excerpt_he": "...אחידין בשמיה ממש ואתאחדן בגופא דמלכא ואינון אחידין ביה ממש כאשר תמצא לשונות אלו בזוהר הקדוש בכמה מקומות אשר רבו מלספור ולכן קדמה שמע לואהבת דהיינו שעל ידי התבוננות באחד יגיע לואהבתהגה\"ה והנה הגם שיכול העובד לעבוד עבודתו על פי בחינת אמונה ולדבקה בו על ידי אהבה ויראה טבעית והיא גם כן נקראת עבודה תמה וכמבואר בספר הקדוש ליקוטי אמרים של אדונינו מורינו ורבינו נשמתו עדן עם כל זה יש יתרון מעלת העבודה באהבה ויראה הבאה על ידי התבונה והדעת ביחודו יתברך על העבודה על...",
+          "era_year": 1812,
+          "stream": "classic_chassidus",
+          "source_url": "https://www.sefaria.org/Sha%27arei_HaYichud_VeEmunah%2C_Preface_15",
+          "sefaria_url": "https://www.sefaria.org/Sha%27arei_HaYichud_VeEmunah%2C_Preface_15"
+        }
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vaeschanan-5676-03",
+          "section_id": "vaeschanan",
+          "section_title_he": "פרשת ואתחנן",
+          "year_he": "תרע\"ו",
+          "year_numeric": 5676,
+          "maamar_header_he": "שני טעמי השבת בין מעשה בראשית ליציאת מצרים",
+          "seg_index": 5,
+          "citation_id": "cit-vag-vaeschanan-5676-03-05-005",
+          "cue_he": "יתרון העובד עם הידיעה",
+          "anchor_exact_he": "יתרון העובד עם הידיעה"
+        }
+      ],
+      "base_locus_ref": "Midrash Tehillim 119:6",
+      "base_locus_he": "מדרש תהלים קי״ט:ו׳"
     },
     {
       "motif_id": "motif-zohar-vayeshev-1-1-prshhv-f6bc6f",

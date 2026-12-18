@@ -1258,13 +1258,13 @@
         "audit_id": "aud-cit-chanukah-5680-01-s03-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5224,
+          "composite_score": 0.5223,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2866,
-            "relevance": 0.4915,
-            "topic_alignment": 0.4127,
+            "relevance": 0.4912,
+            "topic_alignment": 0.4126,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1378,7 +1378,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5172,
-            "relevance": 0.6902,
+            "relevance": 0.6903,
             "topic_alignment": 0.8129,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
@@ -1744,7 +1744,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5571,
-            "relevance": 0.8769,
+            "relevance": 0.877,
             "topic_alignment": 0.6745,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1792,9 +1792,9 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-cue-chanukah-5680-01-s04-060",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -1906,13 +1906,13 @@
         "audit_id": "aud-cit-chanukah-5680-01-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5014,
+          "composite_score": 0.4998,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3475,
-            "relevance": 0.2269,
-            "topic_alignment": 0.6569,
+            "relevance": 0.2236,
+            "topic_alignment": 0.6564,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1975,7 +1975,7 @@
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.8,
         "audit_id": "aud-cit-chanukah-5680-01-s05-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -2005,12 +2005,12 @@
           19
         ]
       ],
+      "angle_id": "ang-a484d851",
+      "angle_label_he": "כיוון: התכללות כל שמונת ימי חנוכה ביום",
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Mivchar Hapeninim, London 1859",
-      "source_version_url": "https://beta.nli.org.il/he/books/NNL_ALEPH001866572/NLI",
-      "angle_id": "ang-a484d851",
-      "angle_label_he": "כיוון: התכללות כל שמונת ימי חנוכה ביום"
+      "source_version_url": "https://beta.nli.org.il/he/books/NNL_ALEPH001866572/NLI"
     },
     {
       "citation_id": "cit-mem-chanukah-5680-01-s06-01",
@@ -2045,7 +2045,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7409,
+            "relevance": 0.7411,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

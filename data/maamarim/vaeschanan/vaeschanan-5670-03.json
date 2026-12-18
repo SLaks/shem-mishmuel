@@ -1,0 +1,927 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vaeschanan-5670-03",
+  "volume_id": "devarim",
+  "section_id": "vaeschanan",
+  "sequence_in_year": 3,
+  "year": {
+    "hebrew": "תר\"ע",
+    "numeric": 5670,
+    "historical_era": "pre_wwi_sochatchov",
+    "era_label_he": "לפני מלה\"ע א׳ – סוכטשוב (תר\"ע–תרע\"ד)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vaeschanan",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תר\"ע"
+  },
+  "title": {
+    "header_he": "חשש המיתה במתן תורה ותנאי התעוררות טל התחיה",
+    "subtitle_he": "תלות הנס בתשוקה ראשונית ובמסירות נפש שלא על מנת לקבל נס",
+    "dibur_hamatchil_he": "היום הזה ראינו כי ידבר אלקים את האדם וחי ועתה"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vaetchanan 1:13-15",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.1.13-15",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vaetchanan 1",
+    "maamar_index_in_chapter": 3,
+    "chapter_maamar_count": 6
+  },
+  "mavo": {
+    "summary_he": "המאמר מיישב בשני דרכים מדוע חששו ישראל למות במתן תורה מיד לאחר שראו שאפשר לשמוע את דבר השם ולחיות.",
+    "opening_anchor": {
+      "display_ref_he": "דברים ה׳:כ״א–כ״ב",
+      "sefaria_ref": "Deuteronomy 5:21-22",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_5.21-22",
+      "focus_quote_he": "היום הזה ראינו כי ידבר אלקים את האדם וחי ועתה למה נמות וגו'"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "לאחר שראו ישראל במעמד הר סיני כי ידבר אלקים את האדם וחי מדוע חששו שמעתה ימותו אם יוסיפו לשמוע?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          2,
+          3
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "השפע הניסי וטל התחיה במתן תורה היו תלויים בתשוקה ראשונית עזה ובמסירות נפש מוחלטת ללא ציפיה לנס.",
+      "intellectual_roots": [
+        "תלמוד בבלי",
+        "רש״י"
+      ]
+    },
+    "avodah_takeaway_he": "לשמור על רעננות והתלהבות בעבודת השם שלא תיעשה כהרגל ולמסור נפש למצוות ללא תנאי וציפיה לתמורה."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 1:13",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [],
+      "source_raw": "היום הזה ראינו כי ידבר אלקים את האדם וחי ועתה למה נמות וגו' אם יוספים אנחנו וגו', והקושיא מבוארת אחר שראו שידבר אלקים את האדם וחי האיך אמרו למה נמות:",
+      "source_nikud": "הַיּוֹם הַזֶּה רָאִינוּ כִּי יְדַבֵּר אֱלֹקִים אֶת הָאָדָם וָחָי וְעַתָּה לָמָּה נָמוּת וגו' אִם יוֹסְפִים אֲנַחְנוּ וגו', וְהַקּוּשְׁיָא מְבוֹאֶרֶת אַחַר שֶׁרָאוּ שֶׁיְּדַבֵּר אֱלֹקִים אֶת הָאָדָם וָחָי הַאֵיךְ אָמְרוּ לָמָּה נָמוּת:",
+      "rashei_tevos": [
+        {
+          "char_start": 55,
+          "char_end": 59,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 76,
+          "char_end": 80,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        }
+      ],
+      "step_he": "הצגת הסתירה בדברי ישראל בין ראיית החיות בדיבור לבין חשש המיתה",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 75,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 1:14",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "ויובן במאמר הש\"ס שבת (פ\"ח:) כל דיבור ודיבור שיצא מפי הקב\"ה יצתה נשמתן של ישראל שנאמר נפשי יצאה בדברו ומאחר שמדיבור ראשון יצתה נשמתן דיבור שני האיך קיבלו, הוריד טל שעתיד להחיות בו מתים והחי' אותן, והנה ידוע שכל מה שנותנין מן השמים הוא ע\"י התעוררות התחתונים כמו שפרש\"י בראשית (ב' ה') ואדם אין לעבוד את האדמה ואין מכיר בטובתן של גשמים וכשבא אדם וידע שהם צורך לעולם התפלל עליהם וירדו וכו' וא\"כ י\"ל שישראל במעשיהם ותשוקתם העצומה שהשתוקקו לקראת הדיבור. אף שידעו שבזה תצא נשמתם, הוא הוא שעורר את הטל של תחי', וע\"כ שפטו בדעתם שאם ישמיעם את כל התורה כולה בענין הזה, שוב לא תהי' להם כל כך השתוקקות, כי אין חוזק כחסידות בתחילתו, והי' חביב עליהם הדיבור מאד ואח\"כ יהי' אצלם כמו הרגל ולא יהי' כל כך בחיות ותשוקה עצומה, ואז לא יהי' להם במה לעורר את הטל של תחי', ושוב יתקיים בהם נפשי יצאה בדברו, ולא יהי' להם טל של תחי' להחיות בהם:",
+      "source_nikud": "וְיוּבַן בְּמַאֲמַר הש\"ס שַׁבָּת (פ\"ח:) כׇּל דִּיבּוּר וְדִיבּוּר שֶׁיָּצָא מִפִּי הקב\"ה יָצְתָה נִשְׁמָתָן שֶׁל יִשְׂרָאֵל שֶׁנֶּאֱמַר נַפְשִׁי יָצְאָה בְדַבְּרוֹ וּמֵאַחַר שֶׁמִּדִּיבּוּר רִאשׁוֹן יָצְתָה נִשְׁמָתָן דִּיבּוּר שֵׁנִי הַאֵיךְ קִיבְּלוּ, הוֹרִיד טַל שֶׁעָתִיד לְהַחִיּוּת בּוֹ מֵתִים וְהֶחְיָ' אוֹתָן, וְהִנֵּה יָדוּעַ שֶׁכׇּל מַה שֶׁנּוֹתְנִין מִן הַשָּׁמַיִם הוּא ע\"י הִתְעוֹרְרוּת הַתַּחְתּוֹנִים כְּמוֹ שפרש\"י בְּרֵאשִׁית (ב' ה') וְאָדָם אַיִן לַעֲבוֹד אֶת הָאֲדָמָה וְאֵין מַכִּיר בְּטוֹבָתָן שֶׁל גְּשָׁמִים וּכְשֶׁבָּא אָדָם וְיָדַע שֶׁהֵם צוֹרֶךְ לָעוֹלָם הִתְפַּלֵּל עֲלֵיהֶם וְיֵּרְדוּ וכו' וא\"כ י\"ל שֶׁיִּשְׂרָאֵל בְּמַעֲשֵׂיהֶם וּתְשׁוּקָתָם הָעֲצוּמָה שֶׁהִשְׁתּוֹקְקוּ לִקְרַאת הַדִּיבּוּר. אַף שֶׁיֵּדְעוּ שֶׁבָּזֶה תֵּצֵא נִשְׁמָתָם, הוּא הוּא שֶׁעוֹרֵר אֶת הַטַּל שֶׁל תְּחַיֶּ', וע\"כ שִׁפְטוּ בְּדַעְתָּם שֶׁאִם יַשְׁמִיעֵם אֵת כׇּל הַתּוֹרָה כּוּלָּהּ בָּעִנְיָן הַזֶּה, שׁוּב לֹא תְּהִי' לָהֶם כׇּל כָּךְ הִשְׁתּוֹקְקוּת, כִּי אַיִן חוֹזֶק כַּחֲסִידוּת בִּתְחִילָּתוֹ, וְהָיָ' חָבִיב עֲלֵיהֶם הַדִּיבּוּר מְאֹד ואח\"כ יִהְיֶ' אֶצְלָם כְּמוֹ הָרֶגֶל וְלֹא יִהְיֶ' כׇּל כָּךְ בְּחִיּוּת וּתְשׁוּקָה עֲצוּמָה, וְאָז לֹא יְהִי' לָהֶם בַּמֶּה לְעוֹרֵר אֶת הַטַּל שֶׁל תְּחַיֶּ', וְשׁוּב יִתְקַיֵּים בָּהֶם נַפְשִׁי יָצְאָה בְדַבְּרוֹ, וְלֹא יְהִי' לָהֶם טַל שֶׁל תְּחַיֶּ' לְהַחִיּוּת בָּהֶם:",
+      "rashei_tevos": [
+        {
+          "char_start": 12,
+          "char_end": 16,
+          "abbr": "הש\"ס",
+          "expanded_he": "הששה סדרים (התלמוד)"
+        },
+        {
+          "char_start": 53,
+          "char_end": 58,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 234,
+          "char_end": 237,
+          "abbr": "ע\"י",
+          "expanded_he": "על ידי"
+        },
+        {
+          "char_start": 260,
+          "char_end": 266,
+          "abbr": "שפרש\"י",
+          "expanded_he": "שפירש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 380,
+          "char_end": 384,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 385,
+          "char_end": 389,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        },
+        {
+          "char_start": 390,
+          "char_end": 393,
+          "abbr": "י\"ל",
+          "expanded_he": "יש לומר"
+        },
+        {
+          "char_start": 502,
+          "char_end": 506,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 645,
+          "char_end": 650,
+          "abbr": "ואח\"כ",
+          "expanded_he": "ואחר כך"
+        }
+      ],
+      "step_he": "תירוץ ראשון שהתחיה תלויה בתשוקה הראשונית העלולה להיחלש מחמת הרגל",
+      "glosses_he": [
+        {
+          "char_start": 238,
+          "char_end": 255,
+          "phrase_he": "התעוררות התחתונים",
+          "gloss_he": "מושג קבלי של פעולה ומאמץ מצד האדם המעוררים שפע והנהגה מלמעלה"
+        }
+      ],
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 195,
+            "step_he": "מאמר הש״ס ביציאת נשמת ישראל בכל דיבור ותחייתם בטל"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 196,
+            "raw_end": 501,
+            "step_he": "הצורך בהתעוררות התחתונים ושתשוקת ישראל היא שעוררה את טל התחיה"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 502,
+            "raw_end": 815,
+            "step_he": "חשש ישראל שמתוך הרגל תיחלש התשוקה ולא יתעורר שוב טל התחיה"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 28,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 69,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 194,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 267,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 310,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 500,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 1:15",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "או יש לומר בפשיטות עפ\"י מאמר חכז\"ל כל המוסר עצמו על קידוש השם ע\"מ לעשות לו נס אין עושין לו נס, והנה במה שנעשה להם נס והוריד להם טל של תחי' הי' מחמת שמסרו נפשם שלא ע\"מ לעשות להם נס, אבל עתה שראו כי ידבר אלקים את האדם וחי, שוב יש לחוש שימסרו נפשם ע\"מ לעשות להם נס ושוב לא יעשה להם נס:",
+      "source_nikud": "אוֹ יֵשׁ לוֹמַר בִּפְשִׁיטוּת עפ\"י מַאֲמַר חכז\"ל כׇּל הַמּוֹסֵר עַצְמוֹ עַל קִידוּשׁ הַשֵּׁם ע\"מ לַעֲשׂוֹת לוֹ נֵס אַיִן עוֹשִׂין לוֹ נֵס, וְהֵנָּה בְּמַה שֶׁנַּעֲשָׂה לָהֶם נָס וְהוֹרִיד לָהֶם טַל שֶׁל תְּחַיֶּ' הָיָ' מֵחֲמַת שֶׁמָּסְרוּ נַפְשָׁם שֶׁלֹּא ע\"מ לְעֲשׂוֹת לָהֶם נָס, אֲבָל עַתָּה שֶׁרָאוּ כִּי יְדַבֵּר אֱלֹקִים אֶת הָאָדָם וָחָי, שׁוּב יֵשׁ לָחוּשׁ שֶׁיִּמְסְרוּ נַפְשָׁם ע\"מ לְעֲשׂוֹת לָהֶם נָס וְשׁוּב לֹא יֵעָשֶׂה לָהֶם נָס:",
+      "rashei_tevos": [
+        {
+          "char_start": 19,
+          "char_end": 23,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 29,
+          "char_end": 34,
+          "abbr": "חכז\"ל",
+          "expanded_he": "חכמינו זכרונם לברכה"
+        },
+        {
+          "char_start": 62,
+          "char_end": 65,
+          "abbr": "ע\"מ",
+          "expanded_he": "כמו שכתוב"
+        },
+        {
+          "char_start": 163,
+          "char_end": 166,
+          "abbr": "ע\"מ",
+          "expanded_he": "דאי אפשר"
+        },
+        {
+          "char_start": 245,
+          "char_end": 248,
+          "abbr": "ע\"מ",
+          "expanded_he": "את עצמו"
+        }
+      ],
+      "step_he": "תירוץ שני מחשש למסירות נפש על מנת שייעשה להם נס",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 66,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 93,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 194,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 219,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vaeschanan-5670-03-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 75,
+        "exact_text": "היום הזה ראינו כי ידבר אלקים את האדם וחי ועתה למה נמות וגו' אם יוספים אנחנו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "דברים ה׳:כ״א–כ״ב",
+      "sefaria_ref": "Deuteronomy 5:21-22",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_5.21-22",
+      "canonical_excerpt_he": "וַתֹּאמְר֗וּ הֵ֣ן הֶרְאָ֜נוּ יְהֹוָ֤ה אֱלֹהֵ֙ינוּ֙ אֶת־כְּבֹד֣וֹ וְאֶת־גׇּדְל֔וֹ וְאֶת־קֹל֥וֹ שָׁמַ֖עְנוּ מִתּ֣וֹךְ הָאֵ֑שׁ הַיּ֤וֹם הַזֶּה֙ רָאִ֔ינוּ כִּֽי־יְדַבֵּ֧ר אֱלֹהִ֛ים אֶת־הָֽאָדָ֖ם וָחָֽי׃ וְעַתָּה֙ לָ֣מָּה נָמ֔וּת כִּ֣י תֹֽאכְלֵ֔נוּ הָאֵ֥שׁ הַגְּדֹלָ֖ה הַזֹּ֑את אִם־יֹסְפִ֣ים ׀ אֲנַ֗חְנוּ לִ֠שְׁמֹ֠עַ אֶת־ק֨וֹל יְהֹוָ֧ה אֱלֹהֵ֛ינוּ ע֖וֹד וָמָֽתְנוּ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vaeschanan-5670-03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9198,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8822,
+            "relevance": 0.9221,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          124,
+          224
+        ],
+        [
+          273,
+          299
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-77e21e42",
+      "angle_label_he": "יישוב הסתירה ומדרגות האדם",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Aderet Eliyahu, Deuteronomy 5:21:1",
+          "display_he": "אדרת אליהו, דברים ה׳:כ״א:א׳",
+          "sefaria_url": "https://www.sefaria.org/Aderet_Eliyahu%2C_Deuteronomy_5.21.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "יישוב הסתירה ומדרגות האדם",
+          "one_line_note_he": "הגר״א מתרץ את הסתירה בין וחי ללמה נמות באמצעות חמש מדרגות בשמות האדם",
+          "excerpt_he": "היום הזה ראינו כי ידבר אלהים את האדם וחי. ואח״כ אמר כי מי כל בשר וגו' כמנו ויחי. והוא תמוה בתחילה אמרו והסכימו. היום הזה ראינו וגו' את האדם וחי. ואח״כ אמרו כי מי וגו'. אבל נראה שיש ה' מדריגות באדם אדם. בן אדם. איש. גבר. אנוש. והחשוב שבמעלות הוא אדם ע״כ אמרו היום הזה ראינו כי ידבר אלהים את האדם וחי. שבמדרגת האדם יכול"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-vaeschanan-5670-03-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 28,
+        "char_end": 69,
+        "exact_text": "כל דיבור ודיבור שיצא מפי הקב\"ה יצתה נשמתן"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת פ״ח ע״ב",
+      "sefaria_ref": "Shabbat 88b:6",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_88b.6",
+      "canonical_excerpt_he": "וְאָמַר רַבִּי יְהוֹשֻׁעַ בֶּן לֵוִי: כׇּל דִּיבּוּר וְדִיבּוּר שֶׁיָּצָא מִפִּי הַקָּדוֹשׁ בָּרוּךְ הוּא יָצְתָה נִשְׁמָתָן שֶׁל יִשְׂרָאֵל, שֶׁנֶּאֱמַר: ״נַפְשִׁי יָצְאָה בְדַבְּרוֹ״. וּמֵאַחַר שֶׁמִּדִּיבּוּר רִאשׁוֹן יָצְתָה נִשְׁמָתָן, דִּיבּוּר שֵׁנִי הֵיאַךְ קִיבְּלוּ? — הוֹרִיד טַל שֶׁעָתִיד לְהַחֲיוֹת בּוֹ מֵתִים וְהֶחְיָה אוֹתָם, שֶׁנֶּאֱמַר: ״גֶּש",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vaeschanan-5670-03-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          38,
+          124
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
+      "angle_id": "ang-7285c53d",
+      "angle_label_he": "כיוון: תירוץ ראשון שהתחיה תלויה בתשוקה הראשונית"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5670-03-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 267,
+        "char_end": 310,
+        "exact_text": "בראשית (ב' ה') ואדם אין לעבוד את האדמה ואין"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ב׳:ה׳",
+      "sefaria_ref": "Genesis 2:5",
+      "sefaria_url": "https://www.sefaria.org/Genesis_2.5",
+      "canonical_excerpt_he": "וְכֹ֣ל ׀ שִׂ֣יחַ הַשָּׂדֶ֗ה טֶ֚רֶם יִֽהְיֶ֣ה בָאָ֔רֶץ וְכׇל־עֵ֥שֶׂב הַשָּׂדֶ֖ה טֶ֣רֶם יִצְמָ֑ח כִּי֩ לֹ֨א הִמְטִ֜יר יְהֹוָ֤ה אֱלֹהִים֙ עַל־הָאָ֔רֶץ וְאָדָ֣ם אַ֔יִן לַֽעֲבֹ֖ד אֶת־הָֽאֲדָמָֽה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5670-03-07",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7196,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5733,
+            "relevance": 0.7562,
+            "topic_alignment": 0.6872,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_url": "https://www.sefaria.org/Genesis_2.5",
+      "quote_spans": [
+        [
+          148,
+          189
+        ]
+      ],
+      "angle_id": "ang-ecd54942",
+      "angle_label_he": "התעוררות התחתונים להורדת שפע המטר",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Alshekh on Torah, Genesis 2:5:2",
+          "display_he": "אלשיך על התורה, בראשית ב׳:ה׳:ב׳",
+          "sefaria_url": "https://www.sefaria.org/Alshekh_on_Torah%2C_Genesis_2.5.2",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "התעוררות התחתונים להורדת שפע המטר",
+          "one_line_note_he": "האלשיך מבאר בבריאת המטר שהשפע העליון יורד רק בחיבור עם התעוררות המים התחתונים",
+          "excerpt_he": "והנה על ענין צורך המטר. היה אפשר לומר כמ\"ש במדרש פרקי ר\"א (פרק ה') כי מימי המטר היורדים למטה הם מים זכרים. כמימי זרע היורה כחץ. ומים שמתחת לארץ הם מים נקבות. ואין העליונים יורדים טפח. שאין תהום עולה טפחיים ומתחברים. וע\"י כן הארץ הולידה והצמחה והוציאה תולדות. וע\"כ עמדו בשלישי על פתח הקרקע ולא הוציאה תולדותיה. עד ימטר על"
+        },
+        {
+          "sefaria_ref": "Alshekh on Torah, Genesis 2:5:4",
+          "display_he": "אלשיך על התורה, בראשית ב׳:ה׳:ד׳",
+          "sefaria_url": "https://www.sefaria.org/Alshekh_on_Torah%2C_Genesis_2.5.4",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "האדם כחלתו של עולם",
+          "one_line_note_he": "האלשיך מבאר שהעולם המתין לאדם שהוא חלתו של עולם כדי להפריש קודש להשם ולהתיר השפע",
+          "excerpt_he": "לכן הנכון הוא בשתי הנחות נלמדות מתוך דברי רז\"ל. והוא א' כי הנה אמרו כי אדם היה חלתו של עולם. והיה הענין כי כאשר אין העיסה ניתרת ליאכל עד הסיר חלתה ממנה קדש לה' כן לא יתהנה דבר מהעולם עד הפריש מכל חלקיו קדש קצת לה' וזה מיסוד העפר מן המיטב ממקום כפרתו אשר נגד שער השמים וכן בכל יסוד מהארבעה. ועוד הנחה שנית הלא היא כי לא"
+        },
+        {
+          "sefaria_ref": "Tiferet Yehonatan on Torah, Genesis 2:5:1",
+          "display_he": "תפארת יהונתן על תורה ב׳:ה׳:א׳",
+          "sefaria_url": "https://www.sefaria.org/Tiferet_Yehonatan_on_Torah%2C_Genesis_2.5.1",
+          "relationship_tier": "parallel_drasha",
+          "angle_label_he": "הורדת שפע על ידי התעוררות מלמטה",
+          "one_line_note_he": "תפארת יהונתן מבאר שהקדוש ברוך הוא מוריד גשמים בעקבות שירת התחתונים והתעוררותם",
+          "excerpt_he": "וכל שיח השדה טרם יהיה בארץ וכל עשב השדה טרם יצמח כי לא המטיר ה' אלקים על הארץ ואדם אין לעבוד את האדמה ואד יעלה מן הארץ והשקה את כל פני האדמה. הצמחים כשהם מתגדלים אומרים שירה כדכתיב ועמקים יעטפו בר יתרועעו אף ישירו וכשאומרים שירה הקב\"ה מוריד גשמים. ולכך כשאמר משה האזינו השמים ותשמע הארץ והיו הם דוממים משירה אמר יערוף"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-vaeschanan-5670-03-08",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 66,
+        "char_end": 93,
+        "exact_text": "לעשות לו נס אין עושין לו נס"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "חידושי הרד״ל על שמות רבה ט׳:א׳:ד׳",
+      "sefaria_ref": "Chidushei HaRadal on Shemot Rabbah 9:1:4",
+      "sefaria_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Shemot_Rabbah_9.1.4",
+      "canonical_excerpt_he": "...ששגרו כו' נטלו אותו סימן כו'. אפשר סימן זה היה שפסוקים אלו נשגרו בפיהם ברוה\"ק נפלו לתוך פיהן (ואפשר היה זה דאקריינהו פסוקי אלו בחלמייהו או השכימו ונפלו לתוך פיהם דאמרינן בברכות ה\"ז נבואה קטנה) או מה ששמעו גבריאל עונה אחריהן נטלו לסימן (וע' יד\"מ שכתב שהיה ליל פסח וכ\"ה לקמן ס\"פ י\"ח. אבל בשה\"ר פ\"ז אמרו שהיה ביוהכ\"פ) וכאן משמע שירדו בסימן הבטחה שינצלו. אבל בשה\"ר שם אמרו שהקב\"ה השיב להן ע\"י יחזקאל שלא יתקיים עליהם ואמרו המוסר עצמו ע\"מ לעשות לו נס אין עושין לו נס (ועי' בב\"ר פנ\"ו ובספרי האזינו ס\"פ ש\"ו) ובפסחים (קי\"ח.) איתא ג\"כ שחמ\"ו אמרו פסוקים אלו בירידתן ע\"ש:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5670-03-08",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          437,
+          464
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Shemot_Rabbah_9.1.4",
+      "angle_id": "ang-d0e75b05",
+      "angle_label_he": "כיוון: תירוץ שני מחשש למסירות נפש"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5670-03-10",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 194,
+        "char_end": 219,
+        "exact_text": "כי ידבר אלקים את האדם וחי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים ה׳:כ״א",
+      "sefaria_ref": "Deuteronomy 5:21",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_5.21",
+      "canonical_excerpt_he": "וַתֹּאמְר֗וּ הֵ֣ן הֶרְאָ֜נוּ יְהֹוָ֤ה אֱלֹהֵ֙ינוּ֙ אֶת־כְּבֹד֣וֹ וְאֶת־גׇּדְל֔וֹ וְאֶת־קֹל֥וֹ שָׁמַ֖עְנוּ מִתּ֣וֹךְ הָאֵ֑שׁ הַיּ֤וֹם הַזֶּה֙ רָאִ֔ינוּ כִּֽי־יְדַבֵּ֧ר אֱלֹהִ֛ים אֶת־הָֽאָדָ֖ם וָחָֽי׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5670-03-10",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          151,
+          197
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-74096181",
+      "angle_label_he": "חיות בפעם ראשונה ולא להמשך",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Siftei Kohen on Torah, Deuteronomy 5:21:1",
+          "display_he": "שפתי כהן על התורה, דברים ה׳:כ״א:א׳",
+          "sefaria_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah%2C_Deuteronomy_5.21.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "חיות בפעם ראשונה ולא להמשך",
+          "one_line_note_he": "השפתי כהן מבאר שההצלה מן הדיבור היתה חד פעמית לפעם הראשונה ואינה מובטחת להבא",
+          "excerpt_he": "ותאמרו הן הראנו ה' אלהינו את כבודו וגו' היום הזה ראינו כי ידבר אלהים, היא הבינה כמו שאומר אחר כך השמע עם קול אלהים חיים כמונו ויחי, אמרו כיון שקדם בידיעתו ית' שעתידין לחטוא כמו שאמר מתוך החושך כאילו חטאו והיה מן הראוי שנמות ואנו רואין שדבר עמנו ולא מתנו לפי שהוא פעם ראשונה אבל אם יוספים אנחנו לשמוע ומתנו לזה קרב אתה"
+        },
+        {
+          "sefaria_ref": "Haamek Davar on Deuteronomy 5:21:1",
+          "display_he": "העמק דבר על דברים ה׳:כ״א:א׳",
+          "sefaria_url": "https://www.sefaria.org/Haamek_Davar_on_Deuteronomy_5.21.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "פלא דיבור השם עם האדם",
+          "one_line_note_he": "העמק דבר מבאר שמתן תורה הוכיח את האפשרות המופלאה לדביקות האל האינסופי באדם הקרוץ מחומר",
+          "excerpt_he": "הן הראנו וגו׳ היום הזה ראינו וגו׳. באשר תכלית דבר נפלא הלז שיהיו הכל זוכים לנבואה היה בשביל שיראו ויאמינו שני דברים הנראים לנמנע בשכל שיראו שהיו שניהם גם יחד אמתים. היינו אם כח אלהים הוא בלי תכלית וגבול מן הנמנע שיהיה דבק עם האדם נוצר מאדמה. וא״כ או שיש גבול ח״ו למעלה או שזה שקר שהקב״ה מנבא את האדם. אבל חקירה זו אינו"
+        },
+        {
+          "sefaria_ref": "Malbim on Deuteronomy 5:21:1",
+          "display_he": "מלבי\"ם על דברים ה׳:כ״א:א׳",
+          "sefaria_url": "https://www.sefaria.org/Malbim_on_Deuteronomy_5.21.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "נס מעמד הר סיני וטל תחיה",
+          "one_line_note_he": "המלבי״ם מבאר שמעמד הר סיני והורדת טל של תחיה היו נסים שאין לסמוך עליהם תמיד",
+          "excerpt_he": "ותאמרו, ר\"ל כי באשר ידוע שהשי\"ת לא יעשה נסים לבטלה אם לא לצורך גדול, ומעמד זה שזכו הכל לנבואה אף שלא היו מוכנים אליה הוא נס גדול כבריאת יש מאין כמ\"ש בפ' יתרו, וכן מה שלא נשרפו מן האש הגדול הבוער היה מעשה נסים, ובאמת אמרו חז\"ל שעל כל דבור ודבור יצאה נשמתן רק שהקב\"ה הזיל טל של תחיה, ר\"ל שלפי הטבע היה ראוי שתצא נשמתם"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-vaeschanan-5670-03-11",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 267,
+        "char_end": 281,
+        "exact_text": "לא יעשה להם נס"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "ריטב\"א על תענית י״ב ע״ב:ח׳",
+      "sefaria_ref": "Ritva on Taanit 12b:8",
+      "sefaria_url": "https://www.sefaria.org/Ritva_on_Taanit_12b.8",
+      "canonical_excerpt_he": "...שיענו כמו שעושין על שאר צרות כדאי׳ בש״ס והנכון כי אע״פ שירדו להם גשמים בניסן וזרעו וקצרו עדיין תועלת ע״י נס עד ניסן כמו שהי׳ בימי יואל אבל מניסן ואילך לא והנכון כי אחר זמן זה ודאי יצאתה זמנה של רביעה כדאי׳ בש״ס לומר שלפי טבע ונוהג שבעולם אינו זמן גשמי׳ וגם בירידתם אין תועל׳ ואבד החריש והזריעה ואין ראוי לחרוש ולזרוע אבל מ״מ ע״י הצלח׳ מן השמי׳ היה אפש׳ שיזרעו עדיין ויהיה להם חריש וקציר וזה עד ניסן וכמו שהיה בימי יואל שירדו להם בניסן גשמים וזרעו וקצרו כדאי׳ בפ״ק וכיון שאין התועלת בא בגשמים אלא ע״י אחר אין לגזור תעניות עליהם על הצבור שלא יעשה להם נס ופיגא...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5670-03-11",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          543,
+          554
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ritva_on_Taanit_12b.8",
+      "angle_id": "ang-1c82f01b",
+      "angle_label_he": "כיוון: תירוץ שני מחשש למסירות נפש"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vaeschanan-5670-03-01",
+      "tier": "iyun",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "שלא על מנת לעשות להם נס",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "gur",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שפת אמת, במדבר, שבועות ד׳:י״א",
+      "sefaria_ref": "Sefat Emet, Numbers, Shavuot 4:11",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Numbers%2C_Shavuot_4.11",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "היום הזה ראינו כו' ידבר אלקים כו' וחי ועתה למה נמות. וקשה לאו רישא סיפא. אכן פרשנו כי כ\"ז שהי' השמיעה בכח מסירת נפש שלא הבינו שיוכלו לשמוע להשאר בחיים בכח זה יכלו לשמוע הדברות. וכאשר ראו כי ידבר כו' וחי שוב חששו שלא יוכלו להתקיים עוד בחיים:",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "השפת אמת מביא יסוד מקביל ממש, שכל קיומם בשמיעת הדיברות היה רק מכח מסירות נפש בלא ציפיה להישאר בחיים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5670-03-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 5,
+          "pedagogical_value": 3,
+          "total": 10
+        },
+        "blind_target_thesis_he": "השפת אמת מיישב את אותה סתירה שרק בכוח מסירות נפש בלי ביטחון בחיים יכלו לשמוע."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "shared_anchors": [
+        "Deuteronomy 5:21",
+        "Deuteronomy 5:21-22"
+      ],
+      "guiding_question_he": "כיצד מסביר השפת אמת שהידיעה שיוכלו לחיות בדיבור היא עצמה שגרמה לחשש המיתה?"
+    },
+    {
+      "parallel_id": "par-vaeschanan-5670-03-02",
+      "tier": "ayen_od",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "כל דיבור ודיבור יצתה נשמתן",
+      "target_work": {
+        "sefer_he": "תפארת ישראל",
+        "author_he": "מהר\"ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "תורת המהר\"ל מפראג",
+        "reliability": "primary"
+      },
+      "display_ref_he": "תפארת ישראל ל״א:י׳",
+      "sefaria_ref": "Tiferet Yisrael 31:10",
+      "sefaria_url": "https://www.sefaria.org/Tiferet_Yisrael_31.10",
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "target_excerpt_he": "ועוד שם אמר* (שבת פח:), כל דבור ודבור שיצא מפי הקב\"ה יצאת נשמתן של ישראל, שנאמר (שיה\"ש ה, ו) \"נפשי יצאה בדברו\". ומאחר שבדבור ראשון יצאת נשמתן, דבור שני האיך קבלו. הוריד טל שעתיד הקב\"ה להחיות בו מתים, והחיה אותם, שנאמר (תהלים סח, י) \"גשם נדבות תניף אלהים נחלתך ונלאה אתה כוננתה\", עד כאן. ביארו בזה, כי איך אפשר שיהיו ישראל מתחברים אל הדבור של הקב\"ה. כי במדרגת מציאות השם יתברך, אין נמצא שום מציאות כלל. ולפיכך אי אפשר לומר שיהיה שום מציאות נמצא קיים עמו יתברך, ואיך יהיה נמצא הדבור פנים אל פנים. וכי יש שתוף חס ושלום עם הסבה הראשונה. ואל יקשה לך כי היה מדבר עם משה פנים אל פנים (דברים לד, י). זהו ענין אחר, כי מה שהיה מדבר עם פנים אל פנים, לא היה כמו הדבור לישראל. כי הדבור למשה נאמר (שמות כה, כב) \"ונועדתי לך\", ולא לאחרים אתך. ולא היה זה שתוף, כי לא היה לשתוף הזה מציאות הפעל הגמור, דהיינו שיהיה נמצא בגלוי. אבל הדבור...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "בתפארת ישראל מבאר המהר״ל את הגמרא בשבת מצד ביטול מציאות הנבראים מול הסיבה הראשונה, ולא רק מצד התשוקה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5670-03-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "המהרל מבאר את מאמר יציאת הנשמה וטל התחייה בכך שאין מציאות נברא עומדת מול דיבור השם."
+      },
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Tiferet Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2010",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002042478/NLI",
+      "shared_anchors": [
+        "Shabbat 88b",
+        "Shabbat 88b:6"
+      ],
+      "one_line_note_he": "בתפארת ישראל מבאר המהר״ל את הגמרא בשבת מצד ביטול מציאות הנבראים מול הסיבה הראשונה, ולא רק מצד התשוקה"
+    },
+    {
+      "parallel_id": "par-vaeschanan-5670-03-03",
+      "tier": "ayen_od",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "נפשי יצאה בדברו",
+      "target_work": {
+        "sefer_he": "רסיסי לילה",
+        "author_he": "רבי צדוק הכהן מלובלין",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצה, ראדזין ולובלין",
+        "court_id": "lublin_kozhnitz",
+        "reliability": "primary"
+      },
+      "display_ref_he": "רסיסי לילה נ״ו:ג׳",
+      "sefaria_ref": "Resisei Layla 56:3",
+      "sefaria_url": "https://www.sefaria.org/Resisei_Layla_56.3",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "ונאמר כי לא יראני האדם וחי דבהרגשת אמיתותו יתברך מיעוט חיות הנפש שהוא חלק אלוה ממעל מסתלקת ומתכללת במקורה כמו אור נר באבוקה הסמוך לו כידוע. וכן במתן תורה בדבור אחד שזכה לראיה באספקלריא המאירה כמשה רבינו ע\"ה כי היו רואים את הקולות דהיה אצלם הראיה והשמיעה הכל אחד כמו שהם מיוחדים במקורם ומה שהיה נשמע היה נראה גם כן. וכן השגה דשם הוי\"ה שהוא נראה בעולם הזה רק בכתב היה אז נשמע ומושג האמיתות לגמרי ועל ידי זה יצאה נשמתם (שבת פח:). אף על פי שבאמת באור פני מלך חיים על ידי שדבקים באלהים חיים אבל אין זה חיות העולם הזה בלבוש גופני דעולם הזה רק כטעם (תענית ה:) יעקב אבינו ע\"ה לא מת אף דקברו קבריא. רק כל חיותו בעולם הזה כפי מדתו בהכרת אמיתותו יתברך לא היתה חיות דעולם הזה כלל.",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "ברסיסי לילה מבאר רבי צדוק הכהן מלובלין כי בהרגשת אמיתתו יתברך מתכללת הנפש במקורה ואינה מתקיימת בלבוש חיות גופנית רגילה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5670-03-03",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "רסיסי לילה מבאר שיציאת נשמת ישראל במתן תורה נבעה מהשגת אמיתות השם המתעלה מחיות העולם."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Resisei_Layla_56.3",
+      "shared_anchors": [
+        "Shabbat 88b"
+      ],
+      "one_line_note_he": "ברסיסי לילה מבאר רבי צדוק הכהן מלובלין כי בהרגשת אמיתתו יתברך מתכללת הנפש במקורה ואינה מתקיימת בלבוש חיות גופנית"
+    },
+    {
+      "parallel_id": "par-vaeschanan-5670-03-04",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "היום הזה ראינו כי ידבר אלקים",
+      "target_work": {
+        "sefer_he": "קדושת לוי",
+        "author_he": "רבי לוי יצחק מברדיטשוב",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "besht_maggid",
+        "reliability": "primary"
+      },
+      "display_ref_he": "קדושת לוי, דברים, ואתחנן כ״ה",
+      "sefaria_ref": "Kedushat Levi, Deuteronomy, Vaetchanan 25",
+      "sefaria_url": "https://www.sefaria.org/Kedushat_Levi%2C_Deuteronomy%2C_Vaetchanan_25",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "ותאמרו הן הראנו כו' היום הזה ראינו כי ידבר אלהים את האדם וחי ועתה למה נמות כו' (דברים ה, כ-כא). הקושיא מבוארת, דהלא מתחילה אמרו שראו כי ידבר אלהים את האדם וחי, ואחר כך אמרו שחשו אם ישמעו הקול ימותו. והנראה, דמבואר בזוהר הקדוש בפרשת פנחס שרבי פנחס בן יאיר אמר שאומות העולם אין הגוף מנענע עצמו באומרו דבר כי אין בו רוח חי כו' של קדושה, מה שאין כן בישראל באומרו דבר קדושה מתעורר בו רוח חיים רוח טהרה וקדושה שיש בו. משום הכי בהזכירו דבר קדושה אזי רוח טהרה וקדושה תנועע בו בדבק עצמו בשורשו עיין שם. וגלל כן אם היה השם יתברך מדבר עם אומות העולם עכו''ם היו סובלים הדיבור בלי שום פחד דהם כעצים ואבנים שאין בהם שום נקודה של קדושה שיפול עליהם פחד מדברי אלהים חיים. מה שאין כן בדברו עם ישראל מאז התחיל לדבר עמם אז נתעורר בקרבם התלהבות של אש בוער מהקדושה שיש בם ואז מרוב התלהבות חשו שלא תצא נשמתן. והנה תוספות כתבו על הא דהקשו...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "הקדושת לוי שואל אותה קושיא על סתירת הפסוקים ומבאר עפ״י הזוהר שהקדושה שבישראל מעוררת בהם התלהבות בוערת המביאה לחשש יציאת הנפש.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5670-03-04",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "הקדושת לוי מקשה אותה קושיה ומבאר שישראל נפעלים מרוח הקדושה שבהם ודבקים בשורשם."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Kedushat Levi - Munkatch 1939",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001224946",
+      "shared_anchors": [
+        "Deuteronomy 5:21",
+        "Deuteronomy 5:21-22"
+      ],
+      "one_line_note_he": "יישוב הסתירה בקדושת לוי מצד התעוררות האש הפנימית שבישראל בשמיעת דבר קדושה"
+    },
+    {
+      "parallel_id": "par-vaeschanan-5670-03-05",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "אם יוספים אנחנו לשמוע ומתנו",
+      "target_work": {
+        "sefer_he": "נועם אלימלך",
+        "author_he": "רבי אלימלך מליז'ענסק",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "galicia_hungary",
+        "reliability": "primary"
+      },
+      "display_ref_he": "נועם אלימלך, ספר דברים, ואתחנן ד׳:א׳",
+      "sefaria_ref": "Noam Elimelekh, Sefer Devarim, Vaetchanan 4:1",
+      "sefaria_url": "https://www.sefaria.org/Noam_Elimelekh%2C_Sefer_Devarim%2C_Vaetchanan_4.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "היום הזה ראינו כי ידבר אלקים את האדם וחי, ואח\"ז כתיב \"אם יוספים אנחנו לשמוע כו' עוד ומתנו\". הנה השני כתובים הם מכחישים וסותרים זה את זה לכאורה, שהם בעצמם אמרו \"כי ידבר אלהים את האדם וחי\", והדר אמר \"אם יוספים כו' ומתנו\". ונקדים לפרש פסוק בתהילים \"אני אמרתי אלקים אתם ובני עליון כולכם אכן כאדם תמותון\". דהנה כתבנו פעמים רבות דהצדיק נקרא \"איש אלקים\", כמ\"ש \"משה איש אלקים\", מפני שהצדיק הוא בעל הדינים והם בידו לכל אשר יחפוץ יטנו להכניעם ולהמתיק אותם, והצדיק הוא הדיין, כי הדיינים נקראים אלקים, וכאשר ידין ויגזור למטה כן יקום, כי כשיש דין למטה אין דין למעלה, ולכן ע\"י זה יכול לבטל כל הדינים מישראל וכל הגזירות, ולכן נקרא הצדיק איש אלקים פירוש בעל אלקים. וזהו דאמרינן בגמרא \"הקב\"ה גוזר והצדיק מבטל שנאמר (איוב כב, כח) ותגזור אומר ויקם\", והנה לכאורה האיך מוכח מזה שהצדיק יבטל הדינים והגזירות שהקב\"ה גוזר, והלא משמעות הפסוק הוא...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "הנועם אלימלך עומד אף הוא על הסתירה הגלויה בין שני הפסוקים ומקדים לבארה מתוך כוחו של הצדיק הנקרא איש אלקים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5670-03-05",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "הנועם אלימלך עומד על אותה סתירה בפסוקים ומקדים ליישבה ביסוד הצדיק הממתיק את הדינים."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Noam Elimelech, Lvov, 1788",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%A0%D7%95%D7%A2%D7%9D_%D7%90%D7%9C%D7%99%D7%9E%D7%9C%D7%9A",
+      "shared_anchors": [
+        "Deuteronomy 5:21",
+        "Deuteronomy 5:21-22"
+      ],
+      "one_line_note_he": "יישוב סתירת הכתובים בנועם אלימלך באמצעות בחינת הצדיק הממתיק את הדינים"
+    }
+  ],
+  "theme_memberships": []
+}

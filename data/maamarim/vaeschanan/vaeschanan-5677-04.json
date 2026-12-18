@@ -1,0 +1,611 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vaeschanan-5677-04",
+  "volume_id": "devarim",
+  "section_id": "vaeschanan",
+  "sequence_in_year": 4,
+  "year": {
+    "hebrew": "תרע\"ז",
+    "numeric": 5677,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vaeschanan",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ז"
+  },
+  "title": {
+    "header_he": "התעלות הלב לקראת הדיבור כהכשר לקבלת הנחמה בכפליים",
+    "subtitle_he": "מדרגת ויקרא מול ויקר בנחמת ירושלים",
+    "dibur_hamatchil_he": "דברו על לב ירושלים וקראו אלי', יש לפרש עפ\"י מה"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vaetchanan 5:29",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.5.29",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vaetchanan 5",
+    "maamar_index_in_chapter": 4,
+    "chapter_maamar_count": 5
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר את הציווי וקראו אליה בנחמת ירושלים על פי הבחנת האבני נזר בין ויקרא לוויקר, ומסביר את כפל הנחמה כהכשר הלב לקבלת הנחמה וגוף הנחמה עצמה.",
+    "opening_anchor": {
+      "display_ref_he": "ישעיהו מ׳:ב׳",
+      "sefaria_ref": "Isaiah 40:2",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_40.2",
+      "focus_quote_he": "דברו על לב ירושלים"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מה פשר לשון וקראו אליה בדברי הנחמה לירושלים, ומדוע נאמרה הנחמה בכפליים?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          1
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "קבלת דברי הנחמה בגלות מחייבת תחילה קריאה המעוררת ומרוממת את הלב האטום לקראת הדיבור, וזהו עומק הנחמה בכפליים.",
+      "intellectual_roots": [
+        "תורת סוכטשוב",
+        "תורת הזוהר"
+      ]
+    },
+    "avodah_takeaway_he": "להתעורר ולהתרומם מאטימות הגלות לקראת דברי התורה והנחמה כדי להיות כלי ראוי לקבלתם."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 5:29",
+      "discourse_role": "yesod",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "דברו על לב ירושלים וקראו אלי', יש לפרש עפ\"י מה שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה בהפרש שבין ויקרא אל משה לויקר אל בלעם, שויקרא פירושו להתקרב הלום, ויקר הוא שהדיבור בא אליו, והיינו שמרע\"ה נתעלה לקראת הדיבור, אבל בלעם נשאר בטינופו כמקודם ולא נתעלה כלל, וכמשל הזוה\"ק במצורע הדופק על הפתח שמושיטין לו מבוקשו לחוץ, והנה ישראל בגלות אטומי לב עד שאין בכחם לשמוע דברי נחמה כמ\"ש ולא שמעו אל משה מקוצר רוח ומעבודה קשה ועי' רמב\"ן שמה, ע\"ז נאמר וקראו אלי' שהפירוש שיתקרבו הלום למעלה ממצבם כדי שיהי' בכחם לקבל הנחמה, וזהו עיקר הציווי לנביאים נחמו נחמו עמי, היינו שיאמרו הנחמות בכח עצום עד שיחדרו ללבות ישראל שיתעוררו ויתקרבו הלום לקראת הדיבור, וי\"ל שזהו שאמרו ז\"ל מתנחמת בכפליים היינו גוף הנחמה וההכשר לקבל הנחמה:",
+      "source_nikud": "דַּבְּרוּ עַל לֵב יְרוּשָׁלַיִם וְקִרְאוּ אֵלֶי', יֵשׁ לְפָרֵשׁ עפ\"י מַה שֶׁהִגִּיד כ\"ק אָבִי אדומו\"ר זצללה\"ה בַּהֶפְרֵשׁ שֶׁבֵּין וְיִּקְרָא אֶל מֹשֶׁה לְוַיִּקָּר אֶל בִּלְעָם, שֶׁוַּיִּקְרָא פֵּירוּשׁוֹ לְהִתְקָרֵב הֲלוֹם, וַיִּקָּר הוּא שֶׁהַדִּיבּוּר בָּא אֵלָיו, וְהַיְינוּ שמרע\"ה נִתְעַלָּה לִקְרַאת הַדִּיבּוּר, אֲבָל בִּלְעָם נִשְׁאַר בְּטִינּוּפוֹ כִּמְקוּדָּם וְלֹא נִתְעַלָּה כְּלָל, וְכִמְשַׁל הזוה\"ק בִּמְצוֹרָע הַדּוֹפֵק עַל הַפֶּתַח שֶׁמּוֹשִׁיטִין לוֹ מְבוּקָּשׁוֹ לַחוּץ, וְהִנֵּה יִשְׂרָאֵל בַּגָּלוּת אֲטוּמֵי לֵב עַד שֶׁאֵין בְּכֹחָם לִשְׁמוֹעַ דְּבְרֵי נֶחָמָה כמ\"ש וְלֹא שָׁמְעוּ אֶל מֹשֶׁה מִקּוֹצֶר רוּחַ וּמֵעֲבוֹדָה קָשָׁה ועי' רמב\"ן שָׁמָּה, ע\"ז נֶּאֱמַר וְקִרְאוּ אֵלִיָּ' שֶׁהַפֵּירוּשׁ שֶׁיִּתְקָרְבוּ הֲלוֹם לְמַעְלָה מִמַּצָּבָם כְּדֵי שֶׁיִּהְיֶ' בְּכֹחָם לְקַבֵּל הַנֶּחָמָה, וְזֶהוּ עִיקַּר הַצִּיוּוּי לַנְּבִיאִים נַחֲמוּ נַחֲמוּ עַמִּי, הַיְינוּ שֶׁיֹּאמְרוּ הַנֶּחָמוֹת בְּכֹחַ עָצוּם עַד שֶׁיַּחְדְּרוּ לְלַבּוֹת יִשְׂרָאֵל שֶׁיִּתְעוֹרְרוּ וְיִתְקָרְבוּ הֲלוֹם לִקְרַאת הַדִּיבּוּר, וי\"ל שֶׁזֶּהוּ שֶׁאָמְרוּ ז\"ל מִתְנַחֶמֶת בְּכִפְלַיִים הַיְינוּ גּוּף הַנֶּחָמָה וְהַהֶכְשֵׁר לְקַבֵּל הַנֶּחָמָה:",
+      "rashei_tevos": [
+        {
+          "char_start": 39,
+          "char_end": 43,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 53,
+          "char_end": 56,
+          "abbr": "כ\"ק",
+          "expanded_he": "כבוד קדושת"
+        },
+        {
+          "char_start": 61,
+          "char_end": 68,
+          "abbr": "אדומו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 69,
+          "char_end": 76,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 176,
+          "char_end": 182,
+          "abbr": "שמרע\"ה",
+          "expanded_he": "שמשה רבינו עליו השלום"
+        },
+        {
+          "char_start": 253,
+          "char_end": 259,
+          "abbr": "הזוה\"ק",
+          "expanded_he": "הזוהר הקדוש"
+        },
+        {
+          "char_start": 361,
+          "char_end": 365,
+          "abbr": "כמ\"ש",
+          "expanded_he": "וריש לקיש"
+        },
+        {
+          "char_start": 404,
+          "char_end": 408,
+          "abbr": "ועי'",
+          "expanded_he": "ועיין"
+        },
+        {
+          "char_start": 409,
+          "char_end": 414,
+          "abbr": "רמב\"ן",
+          "expanded_he": "רבי משה בן נחמן (הרמב\"ן)"
+        },
+        {
+          "char_start": 420,
+          "char_end": 423,
+          "abbr": "ע\"ז",
+          "expanded_he": "לעבודה זרה"
+        },
+        {
+          "char_start": 627,
+          "char_end": 631,
+          "abbr": "וי\"ל",
+          "expanded_he": "ויש לומר"
+        },
+        {
+          "char_start": 643,
+          "char_end": 646,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        }
+      ],
+      "step_he": "התעלות ישראל לקראת הדיבור כהכשר לקבלת הנחמה בכפליים",
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 305,
+            "step_he": "הבחנת האבני נזר בין ויקרא להתעלות לבין ויקר בבלעם"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 306,
+            "raw_end": 696,
+            "step_he": "פירוש וקראו אליה וכפל הנחמה כהכשר הלב האטום בגלות"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 29,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 304,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 366,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 403,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 525,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 538,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vaeschanan-5677-04-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 29,
+        "exact_text": "דברו על לב ירושלים וקראו אלי'"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "ישעיהו מ׳:ב׳",
+      "sefaria_ref": "Isaiah 40:2",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_40.2",
+      "canonical_excerpt_he": "דַּבְּר֞וּ עַל־לֵ֤ב יְרוּשָׁלַ֙͏ִם֙ וְקִרְא֣וּ אֵלֶ֔יהָ כִּ֤י מָֽלְאָה֙ צְבָאָ֔הּ כִּ֥י נִרְצָ֖ה עֲוֺנָ֑הּ כִּ֤י לָֽקְחָה֙ מִיַּ֣ד יְהֹוָ֔ה כִּפְלַ֖יִם בְּכׇל־חַטֹּאתֶֽיהָ׃ {ס}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vaeschanan-5677-04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7466,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6075,
+            "relevance": 0.8215,
+            "topic_alignment": 0.7139,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "quote_spans": [
+        [
+          0,
+          55
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-6d90e798",
+      "angle_label_he": "כיוון: התעלות ישראל לקראת הדיבור כהכשר לקבלת"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5677-04-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 57,
+        "char_end": 68,
+        "exact_text": "אבי אדומו\"ר"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבני נזר (מסורת בית אבא)",
+      "sefaria_ref": "External:אבני נזר (מסורת בית אבא)",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vaeschanan-5677-04-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "unresolved_source_id": "unres-cit-vaeschanan-5677-04-04"
+    },
+    {
+      "citation_id": "cit-cue-vaeschanan-5677-04-s01-075",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 253,
+        "char_end": 304,
+        "exact_text": "הזוה\"ק במצורע הדופק על הפתח שמושיטין לו מבוקשו לחוץ"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש פרשת מצורע",
+      "sefaria_ref": "External:זוהר הקדוש פרשת מצורע",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vaeschanan-5677-04-s01-075",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vaeschanan-5677-04-s01-075",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
+      "citation_id": "cit-vaeschanan-5677-04-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 366,
+        "char_end": 408,
+        "exact_text": "ולא שמעו אל משה מקוצר רוח ומעבודה קשה ועי'"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שמות ו׳:ט׳",
+      "sefaria_ref": "Exodus 6:9",
+      "sefaria_url": "https://www.sefaria.org/Exodus_6.9",
+      "canonical_excerpt_he": "וַיְדַבֵּ֥ר מֹשֶׁ֛ה כֵּ֖ן אֶל־בְּנֵ֣י יִשְׂרָאֵ֑ל וְלֹ֤א שָֽׁמְעוּ֙ אֶל־מֹשֶׁ֔ה מִקֹּ֣צֶר ר֔וּחַ וּמֵעֲבֹדָ֖ה קָשָֽׁה׃ {פ}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-vaeschanan-5677-04-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8996,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8687,
+            "relevance": 0.8996,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          50,
+          117
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-d2e37272",
+      "angle_label_he": "קוצר רוח וחוסר חזון בגלות",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Chibbah Yeteirah on Torah, Exodus 6:9:1",
+          "display_he": "קונטרס חיבה יתירה ו׳:ט׳:א׳",
+          "sefaria_url": "https://www.sefaria.org/Chibbah_Yeteirah_on_Torah%2C_Exodus_6.9.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "קוצר רוח וחוסר חזון בגלות",
+          "one_line_note_he": "קונטרס חיבה יתירה מבאר שקוצר רוח הוא חוסר יכולת לשמוע את חזון הגאולה מתוך צרת ההווה",
+          "excerpt_he": "מקצר רוח ומעבדה קשה. משה אמר להם והוצאתי וגו' והצלתי וגו' וגאלתי וגו' כנגד צרתם בהוה אבל גם ולקחתי אתכם לי לעם וגו' והבאתי אתכם אל הארץ וגו' שדיבר על החזון לעתיד, ולכן ולא שמעו אל משה מקצר רוח שהיו חסרי חזון, כמו במיכה (ב) הקצר רוח ה' האם אלה מעלליו בלבד להענישם הלא דברי ייטיבו בעתיד עם הישר הולך, ואינו קוצר נפש שפרושו"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vaeschanan-5677-04-s01-076",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 409,
+        "char_end": 418,
+        "exact_text": "רמב\"ן שמה"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "פירוש הרמבן על התורה",
+      "sefaria_ref": "External:פירוש הרמבן על התורה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vaeschanan-5677-04-s01-076",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vaeschanan-5677-04-s01-076",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
+      "citation_id": "cit-mem-vaeschanan-5677-04-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 525,
+        "char_end": 538,
+        "exact_text": "נחמו נחמו עמי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו מ׳:א׳",
+      "sefaria_ref": "Isaiah 40:1",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_40.1",
+      "canonical_excerpt_he": "נַחֲמ֥וּ נַחֲמ֖וּ עַמִּ֑י יֹאמַ֖ר אֱלֹהֵיכֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vaeschanan-5677-04-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-e77ee908",
+      "angle_label_he": "כיוון: התעלות ישראל לקראת הדיבור כהכשר לקבלת"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vaeschanan-5677-04-01",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "דברו על לב ירושלים",
+      "target_work": {
+        "sefer_he": "אגרא דכלה",
+        "author_he": "רבי צבי אלימלך שפירא מדינוב",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "galicia_hungary",
+        "reliability": "primary"
+      },
+      "display_ref_he": "אגרא דכלה, בשלח נ׳",
+      "sefaria_ref": "Agra DeKala, Beshalach 50",
+      "sefaria_url": "https://www.sefaria.org/Agra_DeKala%2C_Beshalach_50",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...כביכול \"כרחל לפני גוזזיה נאלמה (ישעיה נג ז), סוד נאלמתי דומיה (תהלים לט ג), על כן אין חזון נפרץ ומופסקת הנבואה, והדברים הסתומים בלב אינם יוצאים אל הדיבור, להיות \"דבר י\"י יקר (שמואל א' ג א), \"דבר אל בני ישראל. ובמהרה בימינו לעתיד ושפכתי רוחי על כל בשר ונבאו בניכם ובנותיכם (יואל ג א), כי אז ימשך מהל\"ב אל \"הדבר, ואז \"רחל תקבל תנחומין. וזהו \"דברו על \"לב ירושלים, כי בזמן הגלות קול ברמה נשמע רחל מבכה וכו' (ירמיה לא יד), קול בלא דיבור, מה שאין כן בעת \"דברו על \"לב \"ירושלים היינו בחינת \"רחל, \"דבר \"לב בגימטריא רחל כנ\"ל ונקראת \"ירושלים. וכן היה בגלות מצרים (שמות ב כג) ויאנחו בני ישראל מן העבודה, ויזעקו (בלא דיבור, כי זעקה וצעקה בלי דיבור רק בקול), ותעל שועתם אל האלקים מן העבודה, שהיה חשוב לפני הש\"י כאילו היה שועה בדבור, שידע הש\"י שהוא מחמת הגלות וכובד העבודה סוד נאלמתי דומיה, הנה גם כאן כשיצאו ממצרים ועדיין לא נפטרו...",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "באגרא דכלה מבואר שבזמן הגלות הדברים סתומים בלב בלי דיבור, ורק בקיום דברו על לב ירושלים נפתח החיבור מן הלב אל הדיבור ומתקבלת הנחמה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5677-04-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "האגרא דכלה מבאר שבגלות הלב סתום ללא דיבור כבמצרים ולעתיד ייפתח הדיבור ותתנחם רחל."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Agra DeKala, Brooklyn, N.Y., 1993",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001250814/NLI",
+      "shared_anchors": [
+        "Isaiah 40:2"
+      ],
+      "one_line_note_he": "באגרא דכלה מבואר שבזמן הגלות הדברים סתומים בלב בלי דיבור, ורק בקיום דברו על לב ירושלים נפתח החיבור מן הלב אל הדיבור ומתקבלת הנחמה."
+    },
+    {
+      "parallel_id": "par-vaeschanan-5677-04-02",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "הנחמה בכפליים",
+      "target_work": {
+        "sefer_he": "נצח ישראל",
+        "author_he": "מהר\"ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "תורת המהר\"ל מפראג",
+        "reliability": "primary"
+      },
+      "display_ref_he": "נצח ישראל מ״ט:ז׳",
+      "sefaria_ref": "Netzach Yisrael 49:7",
+      "sefaria_url": "https://www.sefaria.org/Netzach_Yisrael_49.7",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "ובמדרש, חטאה בכפלים \"חטא חטאה ירושלים\" (איכה א, ח), ולקו בכפלים \"כי לקחה מיד ה' כפלים בכל חטאותיה\" (ישעיה מ, ב), ומתנחמים בכפלים \"נחמו נחמו עמי\" (ישעיה מ, א). וביאור זה - כפל חטא של ישראל, כי לפי מעלת צורתן האלקית, אין ראוי שיהיה בישראל חטא. כי האומות שחוטאים מפני שעצמן הם בעלי חומר, לכך לא נחשב החטא שלהם בכפל, כמו החטא של ישראל שנחשב חטאם בכפל, כי הכפל מורה על הצורה. כי אצל האומות הצורה בטילה אצל החומר, ולכך אין להם מדריגה שניה, רק מדריגה חמרית בלבד. אבל ישראל בעצמם יש להם מעלת הצורה, ולכך חטאם בכפל מצד הצורה, שהיא שנית על מדריגת החומר. ולקו בכפלים, פירוש, כשם שחטא שלהם אינו לפי מעלת צורתם הנבדלת, שאין ראוי שיהיה בהם חטא לפי מעלתם הנבדלת, ולכך לקו בכפלים, שכל מכות היה שלא בטבע, כי היו מכות מופלאות ומבדלות גם כן, כפי מדריגת הצורה. וכן מתנחמים בנחמות כפולים. והם נחמות שהם שלא בטבע, וכולם הם נחמות אלקיים...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "המהר״ל בנצח ישראל מבאר שהכפילות בחטא ובנחמה נובעת ממעלת צורתם הנבדלת של ישראל, ולכן נחמתם היא נחמה אלוקית שלמעלה מן הטבע.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5677-04-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "המהרל מבאר שהחטא הלקייה והנחמה בכפליים נובעים ממעלת הצורה האלוקית של ישראל מעל החומר."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Netzach Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001741131/NLI",
+      "shared_anchors": [
+        "Isaiah 40:2"
+      ],
+      "one_line_note_he": "המהר״ל בנצח ישראל מבאר שהכפילות בחטא ובנחמה נובעת ממעלת צורתם הנבדלת של ישראל, ולכן נחמתם היא נחמה אלוקית שלמעלה מן"
+    }
+  ],
+  "theme_memberships": []
+}

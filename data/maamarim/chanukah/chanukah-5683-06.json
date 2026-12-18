@@ -943,8 +943,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4604,
-            "relevance": 0.9154,
-            "topic_alignment": 0.6417,
+            "relevance": 0.9156,
+            "topic_alignment": 0.6416,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -993,7 +993,7 @@
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.82,
         "audit_id": "aud-cit-chanukah-5683-06-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -1017,10 +1017,6 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Mikdash_Melekh%2C_RaMaZ_Commentary_on_Zohar_2.192b.18",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Zholkva, 1864",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990018376830205171/NLI",
       "quote_spans": [
         [
           22,
@@ -1028,7 +1024,11 @@
         ]
       ],
       "angle_id": "ang-21fdef3a",
-      "angle_label_he": "כיוון: שלוש הקליפות הכלולות ביוון לפי ראשי"
+      "angle_label_he": "כיוון: שלוש הקליפות הכלולות ביוון לפי ראשי",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Zholkva, 1864",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990018376830205171/NLI"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s02-04",
@@ -1114,13 +1114,13 @@
         "audit_id": "aud-cit-chanukah-5683-06-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4325,
+          "composite_score": 0.4326,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.425,
-            "relevance": 0.4457,
-            "topic_alignment": 0.1735,
+            "relevance": 0.4458,
+            "topic_alignment": 0.1737,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
@@ -1327,13 +1327,13 @@
         "audit_id": "aud-cit-chanukah-5683-06-s02-09",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5468,
+          "composite_score": 0.5465,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3263,
-            "relevance": 0.5873,
-            "topic_alignment": 0.3429,
+            "relevance": 0.5851,
+            "topic_alignment": 0.343,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1384,7 +1384,7 @@
           "dimensions": {
             "lexical_fidelity": 0.3458,
             "relevance": 0.6078,
-            "topic_alignment": 0.4142,
+            "topic_alignment": 0.414,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1482,9 +1482,9 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-cue-chanukah-5683-06-s03-086",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -1493,8 +1493,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.6107,
-            "topic_alignment": 0.2889,
+            "relevance": 0.6111,
+            "topic_alignment": 0.2888,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1592,9 +1592,9 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-cue-chanukah-5683-06-s03-087",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -1616,10 +1616,6 @@
         }
       },
       "source_url": "https://www.sefaria.org/Rashi_on_Exodus_17.8.1",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "quote_spans": [
         [
           583,
@@ -1627,7 +1623,11 @@
         ]
       ],
       "angle_id": "ang-2929aa79",
-      "angle_label_he": "כיוון: הכללת כל מלכות בקליפות קודמותיה וביאור"
+      "angle_label_he": "כיוון: הכללת כל מלכות בקליפות קודמותיה וביאור",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s03-06",
@@ -1774,7 +1774,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6704,
-            "relevance": 0.8563,
+            "relevance": 0.8564,
             "topic_alignment": 0.7629,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1830,13 +1830,13 @@
         "audit_id": "aud-cit-chanukah-5683-06-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6387,
+          "composite_score": 0.6386,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4775,
-            "relevance": 0.6279,
-            "topic_alignment": 0.4811,
+            "relevance": 0.6275,
+            "topic_alignment": 0.4812,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2006,7 +2006,7 @@
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.86,
         "audit_id": "aud-cit-cue-chanukah-5683-06-s04-089",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -2028,10 +2028,6 @@
         }
       },
       "source_url": "https://www.sefaria.org/Bava_Kamma_17a.10",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "quote_spans": [
         [
           38,
@@ -2039,7 +2035,11 @@
         ]
       ],
       "angle_id": "ang-043e4be2",
-      "angle_label_he": "כיוון: שלוש מידות הקדושה דוד יוסף ויעקב"
+      "angle_label_he": "כיוון: שלוש מידות הקדושה דוד יוסף ויעקב",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s04-08",
@@ -2231,7 +2231,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7976,
-            "relevance": 0.8472,
+            "relevance": 0.8474,
             "topic_alignment": 0.8621,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2345,8 +2345,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2385,
-            "relevance": 0.3971,
-            "topic_alignment": 0.3666,
+            "relevance": 0.3972,
+            "topic_alignment": 0.3667,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2568,7 +2568,7 @@
           "dimensions": {
             "lexical_fidelity": 0.6773,
             "relevance": 1.0,
-            "topic_alignment": 0.8151,
+            "topic_alignment": 0.8153,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

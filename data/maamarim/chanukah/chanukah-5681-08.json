@@ -645,7 +645,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.748,
-            "relevance": 0.7763,
+            "relevance": 0.7759,
             "topic_alignment": 0.8234,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -707,7 +707,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7117,
+            "relevance": 0.7119,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1144,7 +1144,7 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "שו\"ת הרשב\"א/ד/קפז",
+      "display_ref_he": "שו\"ת הרשב\"א חלק ד׳ סימן קפ״ז",
       "sefaria_ref": "JewishBooks:שו\"ת הרשב\"א/ד/קפז#4",
       "sefaria_url": "",
       "canonical_excerpt_he": "לא יסור שבט מיהודה לעד, כי לבסוף יבא שילה, שהוא מזרעו, ותשוב אליו הממלכה. והטענה בזה, לפי שכל השבטים היה להם מלך או שופט (סוכה כח), ואין אחד מכולם שלא היתה לו שררת מלכות או שופט. אבל מפני שאינה נחלה להם, כשסרה, סרה לעולם.",
@@ -1153,19 +1153,19 @@
         "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-chanukah-5681-08-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5432,
+          "composite_score": 0.5431,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4557,
-            "relevance": 0.6598,
-            "topic_alignment": 0.2648,
+            "relevance": 0.6595,
+            "topic_alignment": 0.2647,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1179,10 +1179,6 @@
       "source_text_available": true,
       "source_provider": "jewishbooks",
       "source_url": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%A9%D7%95%22%D7%AA_%D7%94%D7%A8%D7%A9%D7%91%22%D7%90/%D7%93/%D7%A7%D7%A4%D7%96",
-      "source_license": "JewishBooks Personal / Non-Commercial Study",
-      "source_license_url": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%90%D7%95%D7%A6%D7%A8:%D7%90%D7%95%D7%93%D7%95%D7%AA",
-      "source_version_title": "אוצר הספרים היהודי השיתופי (wiki.jewishbooks.org.il)",
-      "source_version_url": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%A9%D7%95%22%D7%AA_%D7%94%D7%A8%D7%A9%D7%91%22%D7%90/%D7%93/%D7%A7%D7%A4%D7%96",
       "quote_spans": [
         [
           3,
@@ -1190,7 +1186,11 @@
         ]
       ],
       "angle_id": "ang-cd774e98",
-      "angle_label_he": "כיוון: יישוב קושיית הרמב\"ן על מלכות החשמונאים"
+      "angle_label_he": "כיוון: יישוב קושיית הרמב\"ן על מלכות החשמונאים",
+      "source_license": "JewishBooks Personal / Non-Commercial Study",
+      "source_license_url": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%90%D7%95%D7%A6%D7%A8:%D7%90%D7%95%D7%93%D7%95%D7%AA",
+      "source_version_title": "אוצר הספרים היהודי השיתופי (wiki.jewishbooks.org.il)",
+      "source_version_url": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%A9%D7%95%22%D7%AA_%D7%94%D7%A8%D7%A9%D7%91%22%D7%90/%D7%93/%D7%A7%D7%A4%D7%96"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s03-03",

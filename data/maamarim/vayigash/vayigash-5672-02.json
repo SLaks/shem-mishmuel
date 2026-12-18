@@ -253,6 +253,16 @@
             "text": "."
           },
           {
+            "raw_pos": 981,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 991,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 1188,
             "replace_len": 1,
             "text": "."
@@ -477,6 +487,64 @@
       ],
       "angle_id": "ang-88134501",
       "angle_label_he": "כיוון: ביטול המחיצה בשבת ופרידה מן המלאכים"
+    },
+    {
+      "citation_id": "cit-mem-vayigash-5672-02-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 974,
+        "char_end": 991,
+        "exact_text": "בתדב\"א ימים יוצרו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ילקוט שמעוני על נ\"ך תתפ״ח:ו׳",
+      "sefaria_ref": "Yalkut Shimoni on Nach 888:6",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_888.6",
+      "canonical_excerpt_he": "ימים יוצרו ולו אחד בהם, רבי אליעזר אומר יומו של סיסרא, יומו של סנחריב, יומו של גוג ומגוג, ר' יהושע אומר שס\"ה ימים הם וליחידו של עולם אחד מהם, ר' לוי אמר זה יום הכפורים הכזה יהיה צום אבחרהו יום ענות אדם נפשו, ר' יצחק אמר זה יום השבת שנאמר זכור את יום השבת לקדשו, כיצד אדם עושה מלאכה כל ששה ונח בשביעי מתרצה עם בניו ועם בני ביתו (פא) ואעפ\"כ שאתם עושים מלאכה כל ששה יום שבת יעשה כלו תורה, מכאן אמרו ישכים אדם (וישב) ביום השבת וילך לבית הכנסת ולבית המדרש שנאמר לך אכול בשמחה לחמך....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayigash-5672-02-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5715,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.2859,
+            "topic_alignment": 0.7145,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Yalkut Shimoni on Nach",
+      "source_version_url": "http://www.tsel.org/torah/yalkutsh/",
+      "quote_spans": [
+        [
+          0,
+          10
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5672-02-04",

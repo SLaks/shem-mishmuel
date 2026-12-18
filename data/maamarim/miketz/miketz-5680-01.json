@@ -875,7 +875,21 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "קְלִיפּוֹת"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 1224,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1238,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 9,
@@ -1514,7 +1528,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.7832,
+            "relevance": 0.783,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1656,7 +1670,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7159,
-            "relevance": 0.8353,
+            "relevance": 0.8351,
             "topic_alignment": 0.7984,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1841,12 +1855,12 @@
         "audit_id": "aud-cit-miketz-5680-01-14",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7239,
+          "composite_score": 0.724,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6521,
-            "relevance": 0.6054,
+            "relevance": 0.6058,
             "topic_alignment": 0.7486,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2080,13 +2094,13 @@
         "audit_id": "aud-cit-mem-miketz-5680-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7528,
+          "composite_score": 0.7527,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5525,
             "relevance": 1.0,
-            "topic_alignment": 0.8503,
+            "topic_alignment": 0.8501,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2325,7 +2339,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7531,
-            "relevance": 0.927,
+            "relevance": 0.9271,
             "topic_alignment": 0.8274,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2611,7 +2625,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7681,
-            "relevance": 0.9229,
+            "relevance": 0.9226,
             "topic_alignment": 0.8391,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2790,7 +2804,7 @@
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9861,
+            "topic_alignment": 0.9862,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3178,13 +3192,13 @@
         "audit_id": "aud-cit-cue-miketz-5680-01-s11-263",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4862,
+          "composite_score": 0.486,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3263,
-            "relevance": 0.5871,
-            "topic_alignment": 0.1923,
+            "relevance": 0.585,
+            "topic_alignment": 0.1924,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3300,7 +3314,7 @@
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.0544,
+            "topic_alignment": 0.0545,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3456,7 +3470,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5775,
-            "relevance": 0.6619,
+            "relevance": 0.6618,
             "topic_alignment": 0.6905,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

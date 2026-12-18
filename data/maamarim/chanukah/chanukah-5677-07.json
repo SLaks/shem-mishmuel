@@ -763,13 +763,13 @@
         "audit_id": "aud-cit-chanukah-5677-06-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6321,
+          "composite_score": 0.6318,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.7193,
-            "topic_alignment": 0.5306,
+            "relevance": 0.7178,
+            "topic_alignment": 0.5298,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -814,12 +814,12 @@
         "audit_id": "aud-cit-chanukah-5677-06-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5893,
+          "composite_score": 0.589,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.3373,
+            "relevance": 0.3367,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1034,9 +1034,9 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-cue-chanukah-5677-07-s03-043",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -1045,8 +1045,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3505,
-            "relevance": 0.5212,
-            "topic_alignment": 0.4466,
+            "relevance": 0.5214,
+            "topic_alignment": 0.4458,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.5,

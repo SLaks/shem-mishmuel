@@ -402,12 +402,12 @@
         "audit_id": "aud-cit-chanukah-5673-03-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7141,
+          "composite_score": 0.7143,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5775,
-            "relevance": 0.6888,
+            "relevance": 0.69,
             "topic_alignment": 0.6905,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -624,12 +624,12 @@
         "audit_id": "aud-cit-chanukah-5673-03-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.718,
+          "composite_score": 0.7193,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6435,
-            "relevance": 0.5835,
+            "relevance": 0.5862,
             "topic_alignment": 0.7419,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -652,6 +652,56 @@
       ],
       "angle_id": "ang-eff24bf4",
       "angle_label_he": "כיוון: העלאת מדת השכחה לקדושה ושילובה"
+    },
+    {
+      "citation_id": "cit-mem-chanukah-5673-03-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 791,
+        "char_end": 820,
+        "exact_text": "צווחין אף עקתין בטלין ושביתין"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "סידור ספרד י״ד",
+      "sefaria_ref": "Siddur Sefard, Shabbat Evening Meal, Atkinu Seudata 14",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Sefard%2C_Shabbat_Evening_Meal%2C_Atkinu_Seudata_14",
+      "canonical_excerpt_he": "צְוָחִין אַף עַקְתִין. בְּטֵלִין וּשְׁבִיתִין. בְּרַם אַנְפִּין חַדְתִּין. וְרוּחִין עִם נַפְשִׁין:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-chanukah-5673-03-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "The Metsudah siddur, 1981",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002211687"
     },
     {
       "citation_id": "cit-chanukah-5673-03-s02-07",

@@ -155,10 +155,10 @@
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
       "usage_role": "opening_catalyst",
-      "display_ref_he": "מדרש תנחומא (בובר), שופטים ז׳:ב׳",
-      "sefaria_ref": "Midrash Tanchuma Buber, Shoftim 7:2",
-      "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Shoftim_7.2",
-      "canonical_excerpt_he": "היה רבן יוחנן בן זכאי אומר וקרבתי אליכם למשפט [והייתי עד ממהר במכשפים ובמנאפים ובנשבעים לשקר ובעושקי שכר שכיר אלמנה ויתום ומטי גר] (מלאכי ג ה), אוי לנו מיום הדין, אוי לנו מום התוכחה, הקיש הכתוב מטי דין, לכל עבירות החמורות, לפיכך הזהיר הקב\"ה לט תאה. אמר ר' חמא בר אושעיא אדם חש בעינו, נותן ממון הרבה לרופא ספק מתרפא ספק א",
+      "display_ref_he": "מדרש אגדה, ויקרא ה׳:א׳:ז׳",
+      "sefaria_ref": "Midrash Aggadah, Leviticus 5:1:7",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Aggadah,_Leviticus_5.1.7",
+      "canonical_excerpt_he": "...הגדול, אמרה אם היא אמת מה שאת אומרת ימותו בני כולם, וכן היה באותו היום מתו כולם, הוליכו אותם לבית הקברות, והיה על החכמים יום מהומה וחשוכה לפי שנפלו עשרה אבירי חכמים אחר כך הביאו האשה לבית, והביאו אותו הלחם שלשה אותה האשה כדי להברות את האבל, פתח ר' עקיבא ואמר ברוך דיין אמת שופט בצדק ואמת, ובירך על הלחם ובצע, והנה השני דינרי דהב יצאו, אמר ר' עקיבא מהו זה, מיד ענתה אם הבנים בלב נשבר והומה, אדוני ה הזהב היה סיבת מיתת בני, וסיפרה לו כל המעשה, ענה רבי עקיבא ואמר וי לנו מיום הדין, ומה זאת שלא נשבעה אלא באמת אירע לה זה, הנשבע לשקר על אחת כמה וכמה, לפיכך אמר נפש...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -166,19 +166,19 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5671-03-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7799,
+          "composite_score": 0.5757,
           "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 0.58,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.53,
+            "relevance": 0.3307,
+            "topic_alignment": 0.6534,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -193,16 +193,16 @@
       },
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Midrash Tanchuma -- Torat Emet",
-      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
+      "source_version_title": "Midrash Aggadah, ed. Buber, Vienna, 1894.",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001323847",
+      "angle_id": "ang-9cb04674",
+      "angle_label_he": "כיוון: ביאור תוכחת יוסף ויום הדין כגילוי",
       "quote_spans": [
         [
-          144,
-          181
+          467,
+          480
         ]
-      ],
-      "angle_id": "ang-9cb04674",
-      "angle_label_he": "כיוון: ביאור תוכחת יוסף ויום הדין כגילוי"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5671-03-05",
@@ -232,12 +232,12 @@
         "audit_id": "aud-cit-vayigash-5671-03-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8811,
+          "composite_score": 0.8812,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8572,
-            "relevance": 0.8537,
+            "relevance": 0.8539,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

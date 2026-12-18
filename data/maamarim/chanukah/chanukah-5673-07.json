@@ -492,7 +492,7 @@
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9467,
+            "topic_alignment": 0.9465,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -718,18 +718,18 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-cue-chanukah-5673-07-s02-014",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6218,
+          "composite_score": 0.6217,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5529,
-            "relevance": 0.875,
+            "relevance": 0.8745,
             "topic_alignment": 0.35,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -892,7 +892,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7398,
-            "relevance": 0.8826,
+            "relevance": 0.8827,
             "topic_alignment": 0.817,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

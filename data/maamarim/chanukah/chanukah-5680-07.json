@@ -1089,7 +1089,7 @@
           "dimensions": {
             "lexical_fidelity": 0.6773,
             "relevance": 1.0,
-            "topic_alignment": 0.9932,
+            "topic_alignment": 0.9933,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1149,8 +1149,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.414,
-            "relevance": 0.6849,
-            "topic_alignment": 0.2796,
+            "relevance": 0.685,
+            "topic_alignment": 0.2795,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1375,13 +1375,13 @@
         "audit_id": "aud-cit-chanukah-5680-05-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.3498,
+          "composite_score": 0.3499,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.273,
             "relevance": 0.0,
-            "topic_alignment": 0.2716,
+            "topic_alignment": 0.2735,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1588,9 +1588,9 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-chanukah-5680-05-s03-07",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -1599,7 +1599,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6098,
-            "relevance": 0.8958,
+            "relevance": 0.8957,
             "topic_alignment": 0.7156,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1614,10 +1614,6 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Mikdash_Melekh%2C_RaMaZ_Commentary_on_Zohar_2.192b.18",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Zholkva, 1864",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990018376830205171/NLI",
       "quote_spans": [
         [
           22,
@@ -1625,7 +1621,11 @@
         ]
       ],
       "angle_id": "ang-185e89b8",
-      "angle_label_he": "כיוון: רמז שלוש קליפות חושך והכנעתן בידי"
+      "angle_label_he": "כיוון: רמז שלוש קליפות חושך והכנעתן בידי",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Zholkva, 1864",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990018376830205171/NLI"
     },
     {
       "citation_id": "cit-cue-chanukah-5680-07-s03-066",
@@ -2007,7 +2007,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5473,
-            "relevance": 0.6228,
+            "relevance": 0.6227,
             "topic_alignment": 0.6669,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2403,12 +2403,12 @@
         "audit_id": "aud-cit-chanukah-5680-05-s04-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7071,
+          "composite_score": 0.707,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5626,
-            "relevance": 0.6886,
+            "relevance": 0.6885,
             "topic_alignment": 0.6937,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2558,7 +2558,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.442,
-            "relevance": 0.7635,
+            "relevance": 0.7634,
             "topic_alignment": 0.35,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

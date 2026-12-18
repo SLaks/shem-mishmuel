@@ -508,7 +508,7 @@
           "dimensions": {
             "lexical_fidelity": 0.8572,
             "relevance": 0.8967,
-            "topic_alignment": 0.9716,
+            "topic_alignment": 0.9714,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
@@ -901,7 +901,7 @@
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "פנים יפות בראשית",
+      "display_ref_he": "פנים יפות על בראשית פרשת וישב",
       "sefaria_ref": "Otzaria:פנים יפות בראשית#401",
       "sefaria_url": "",
       "canonical_excerpt_he": "ושמעתי מאא\"ז ז\"ל דהיינו דכתיב בתר הכי וישמע ראובן ויצילהו מידם ע\"ד שאחז\"ל גבי חילפא ור' יוחנן בתענית דף כ\"א ר' יוחנן שמע ואילפא לא שמע אמר ר' יוחנן מדא לא שמעי ואי לפא לא שמע ש\"מ לדידי קיימא שעתא י\"ל דראובן שמע זה הבת קול והם לא שמעו לכך אמר ראובן דש\"מ שעליו להצילו לכך ויצילהו מידם.",
@@ -910,9 +910,9 @@
         "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-vayeshev-5671-01-s06-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -921,8 +921,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5989,
-            "relevance": 0.8758,
-            "topic_alignment": 0.8142,
+            "relevance": 0.8757,
+            "topic_alignment": 0.8144,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.5,
@@ -961,12 +961,12 @@
           282
         ]
       ],
+      "angle_id": "ang-0fa37915",
+      "angle_label_he": "כיוון: ביאור הצלת יוסף על ידי ראובן",
       "source_license": "CC BY-SA 4.0",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Otzaria Library (via Dicta Library)",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%AA%D7%A0%D7%9A/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%A4%D7%A0%D7%99%D7%9D%20%D7%99%D7%A4%D7%95%D7%AA%20%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA.txt",
-      "angle_id": "ang-0fa37915",
-      "angle_label_he": "כיוון: ביאור הצלת יוסף על ידי ראובן"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%AA%D7%A0%D7%9A/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%A4%D7%A0%D7%99%D7%9D%20%D7%99%D7%A4%D7%95%D7%AA%20%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA.txt"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s06-06",
@@ -1020,7 +1020,7 @@
         {
           "citation_id": "cit-vayeshev-5671-01-s06-05",
           "sefaria_ref": "Otzaria:פנים יפות בראשית#401",
-          "display_he": "פנים יפות בראשית",
+          "display_he": "פנים יפות על בראשית פרשת וישב",
           "source_text_available": true,
           "source_provider": "otzaria"
         }
@@ -1060,13 +1060,13 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8724,
+          "composite_score": 0.8723,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8076,
             "relevance": 0.9,
-            "topic_alignment": 0.9112,
+            "topic_alignment": 0.9102,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1137,7 +1137,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6433,
-            "relevance": 0.7173,
+            "relevance": 0.7174,
             "topic_alignment": 0.7418,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

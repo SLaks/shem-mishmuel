@@ -406,7 +406,7 @@
           "dimensions": {
             "lexical_fidelity": 0.8667,
             "relevance": 0.9,
-            "topic_alignment": 0.9949,
+            "topic_alignment": 0.9945,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -457,12 +457,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s24-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7166,
+          "composite_score": 0.7165,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5484,
-            "relevance": 0.8505,
+            "relevance": 0.8494,
             "topic_alignment": 0.6678,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -508,12 +508,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s24-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7287,
+          "composite_score": 0.7286,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6648,
+            "relevance": 0.6643,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -553,15 +553,15 @@
       "display_ref_he": "פסיקתא רבתי כ״ב:א׳",
       "sefaria_ref": "Pesikta Rabbati 22:1",
       "sefaria_url": "https://www.sefaria.org/Pesikta_Rabbati_22.1",
-      "canonical_excerpt_he": "...תנחום בי רבי חייא רבי מני בשם רבי יוסי בר זבידא מייתי לה הכי נואף אשה חסר לב (שם ו' ל\"ב) הא כל המקבל עליו שררה בשביל ליהנות ממנה אינו אלא כנואף הזה שהוא נהנה מגופה של אשה משחית נפשו הוא יעשנה (שם) [משחית נפשו] כמשה שאמר ועתה אם תשא חטאתם (שמות ל\"ב ל\"א) כיהושע שאמר בי ה' (יהושע ז' ח') בי ולא בהן כדוד שאמר ה' אלקים תהי נא ידך בי ובבית אבי ובעמך לא למגפה (דהי\"א כ\"א י\"ז) [הוא יעשנה] אמר רבי אבהו אני נקראתי קדוש ואתה נקראת קדוש הא אם אין בך כל המדות שיש בי לא תקבל עליך שררה: [ד\"א לא תשא וגו'] א\"ר ביבי אם בשבועת שוא הכתוב מדבר והלא כבר נאמר לא תשבעו בשמי לשקר...",
+      "canonical_excerpt_he": "...תנחום בי רבי חייא רבי מני בשם רבי יוסי בר זבידא מייתי לה הכי נואף אשה חסר לב (שם ו' ל\"ב) הא כל המקבל עליו שררה בשביל ליהנות ממנה אינו אלא כנואף הזה שהוא נהנה מגופה של אשה משחית נפשו הוא יעשנה (שם) [משחית נפשו] כמשה שאמר ועתה אם תשא חטאתם (שמות ל\"ב ל\"א) כיהושע שאמר בי ה' (יהושע ז' ח') בי ולא בהן כדוד שאמר ה' אלקים תהי נא ידך בי ובבית אבי ובעמך לא למגפה (דהי\"א כ\"א י\"ז) [הוא יעשנה] אמר רבי אבהו אני נקראתי קדוש ואתה נקראת קדוש הא אם אין בך כל המדות שיש בי לא תקבל עליך שררה:...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.77,
         "audit_id": "aud-cit-vayeshev-5679-01-s24-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -571,7 +571,7 @@
           "dimensions": {
             "lexical_fidelity": 0.6388,
             "relevance": 0.9,
-            "topic_alignment": 0.7522,
+            "topic_alignment": 0.7523,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -585,6 +585,8 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Pesikta_Rabbati_22.1",
+      "angle_id": "ang-34bff4fe",
+      "angle_label_he": "כיוון: יוסף התייפה כדי להתקרב לפרעה ולקיים",
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "OYW",
@@ -594,9 +596,7 @@
           64,
           79
         ]
-      ],
-      "angle_id": "ang-34bff4fe",
-      "angle_label_he": "כיוון: יוסף התייפה כדי להתקרב לפרעה ולקיים"
+      ]
     }
   ],
   "parallels": [

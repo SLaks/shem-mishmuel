@@ -963,12 +963,12 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4153,
+          "composite_score": 0.4152,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2775,
-            "relevance": 0.0887,
+            "relevance": 0.0886,
             "topic_alignment": 0.5291,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1136,7 +1136,7 @@
           "dimensions": {
             "lexical_fidelity": 0.0,
             "relevance": 0.0,
-            "topic_alignment": 0.1714,
+            "topic_alignment": 0.1713,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1245,7 +1245,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5599,
-            "relevance": 0.633,
+            "relevance": 0.6329,
             "topic_alignment": 0.6767,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1371,7 +1371,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6433,
-            "relevance": 0.6109,
+            "relevance": 0.611,
             "topic_alignment": 0.7418,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1606,12 +1606,12 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.436,
+          "composite_score": 0.4359,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2167,
-            "relevance": 0.4587,
+            "relevance": 0.4585,
             "topic_alignment": 0.1481,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1663,13 +1663,13 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s04-04",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5609,
+          "composite_score": 0.5608,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3263,
             "relevance": 0.5295,
-            "topic_alignment": 0.5718,
+            "topic_alignment": 0.571,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1764,7 +1764,7 @@
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "שאגת אריה",
+      "display_ref_he": "שו\"ת שאגת אריה סימן נ״ג",
       "sefaria_ref": "Otzaria:שאגת אריה#847",
       "sefaria_url": "",
       "canonical_excerpt_he": "אלא וודאי ש\"מ דכל היכא דמולו קודם זמנו לא קיים כלל מצות מילה אלא ה\"ל כאלו נכרת הגיד ואין לו ערלה בזמנו ואלו היכא שמולין אותו אחר זמנו נהי דלא קיים מצות מילה בזמנה מצות מילה מיהא קיים הילכך מאחרינן ליה ולא מקדמינן ליה דבזה מקיים מיהת מצות מילה ובזה לא עשה ולא מידי וכיון דהכי הוא דדבר ברור הוי דאם מל קודם זמנו לאו כלום הוא ע\"כ הא דכ' הרא\"ש בשם הר\"ש בפר\"א דמילה במולהו בתוך זמנו א\"צ להטיף ממנו דם ברית בזמנו לאו משום דבדיעבד ש\"ד אלא משום דס\"ל דה\"ל מעוות שא\"י לתקן בהטפת דם ברית ודלא כהש\"ך ושאר האחרונים שאכתוב לקמן שהבינו דאם אמר' דא\"צ להטיף דם ברית ע\"כ יצא ידי חובתו בדיעבד דליתא",
@@ -1773,19 +1773,19 @@
         "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-vayeshev-5675-03-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6073,
+          "composite_score": 0.6072,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4031,
-            "relevance": 0.6221,
-            "topic_alignment": 0.568,
+            "relevance": 0.622,
+            "topic_alignment": 0.5678,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1805,12 +1805,12 @@
           548
         ]
       ],
+      "angle_id": "ang-bb0d3528",
+      "angle_label_he": "כיוון: יישוב קושיית השאגת אריה שאין לדחות",
       "source_license": "CC BY-SA 4.0",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Otzaria Library (via Dicta Library)",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A9%D7%95%D7%AA/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%A9%D7%90%D7%92%D7%AA%20%D7%90%D7%A8%D7%99%D7%94.txt",
-      "angle_id": "ang-bb0d3528",
-      "angle_label_he": "כיוון: יישוב קושיית השאגת אריה שאין לדחות"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A9%D7%95%D7%AA/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%A9%D7%90%D7%92%D7%AA%20%D7%90%D7%A8%D7%99%D7%94.txt"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s06-02",
@@ -2093,8 +2093,8 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4557,
-            "relevance": 0.7034,
-            "topic_alignment": 0.5306,
+            "relevance": 0.703,
+            "topic_alignment": 0.5302,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

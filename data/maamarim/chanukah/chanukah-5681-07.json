@@ -481,13 +481,13 @@
         "audit_id": "aud-cit-chanukah-5681-07-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5292,
+          "composite_score": 0.5291,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.5257,
-            "topic_alignment": 0.3066,
+            "relevance": 0.5254,
+            "topic_alignment": 0.3065,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -546,7 +546,7 @@
           "dimensions": {
             "lexical_fidelity": 0.5529,
             "relevance": 0.9,
-            "topic_alignment": 0.6973,
+            "topic_alignment": 0.6967,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -634,9 +634,9 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-chanukah-5681-07-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
@@ -645,7 +645,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7935,
-            "relevance": 0.913,
+            "relevance": 0.9131,
             "topic_alignment": 0.8589,
             "surrounding_context": 0.9,
             "work_authority_match": 0.25,
@@ -715,7 +715,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.8804,
+            "relevance": 0.8807,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -764,7 +764,7 @@
       "display_ref_he": "מדרש רבה על ויקהל",
       "sefaria_ref": "Wikisource:מדרש רבה על ויקהל#15",
       "sefaria_url": "",
-      "canonical_excerpt_he": "...לה' ראשית תבואתה\" \"זָהָב וָכֶסֶף\" זו כנסת ישראל שנא' (תהלים סח, יד): \"כנפי יונה נחפה בכסף\" \"וּנְחֹשֶׁת\" זו א\"י שנאמר (דברים ח, ט): \"ומהרריה תחצב נחשת\" \"תְכֵלֶת\" זו כנסת ישראל שנאמר (במדבר טו, לח): \"ונתנו על ציצית הכנף פתיל תכלת\" \"וְאַרְגָּמָן וְתוֹלַעַת שָׁנִי\" זו כנסת ישראל שנאמר (ישעיה מא, יד): \"אל תיראי תולעת יעקב\" וכן (שיר ד, ג): \"כחוט השני שפתותיך\" ואומר (תהלים סח, כח): \"שרי יהודה רגמתם\" דבר אחר: \"זָהָב\" זה אברהם שנבחן בכבשן האש כזהב \"וָכֶסֶף\" זה יצחק שנצרף ככסף ע\"ג המזבח \"וּנְחֹשֶׁת\" זה יעקב שנאמר (בראשית לב, כז): \"נחשתי ויברכני ה' בגללך\":",
+      "canonical_excerpt_he": "...לה' ראשית תבואתה\" \"זָהָב וָכֶסֶף\" זו כנסת ישראל שנא' (תהלים סח, יד): \"כנפי יונה נחפה בכסף\" \"וּנְחֹשֶׁת\" זו א\"י שנאמר (דברים ח, ט): \"ומהרריה תחצב נחשת\" \"תְכֵלֶת\" זו כנסת ישראל שנאמר (במדבר טו, לח): \"ונתנו על ציצית הכנף פתיל תכלת\" \"וְאַרְגָּמָן וְתוֹלַעַת שָׁנִי\" זו כנסת ישראל שנאמר (ישעיה מא, יד): \"אל תיראי תולעת יעקב\" וכן (שיר ד, ג): \"כחוט השני שפתותיך\" ואומר (תהלים סח, כח): \"שרי יהודה רגמתם\" דבר אחר: \"זָהָב\" זה אברהם שנבחן בכבשן האש כזהב \"וָכֶסֶף\" זה יצחק שנצרף ככסף ע\"ג המזבח \"וּנְחֹשֶׁת\" זה יעקב שנאמר (בראשית לב, כז): \"נחשתי ויברכני ה' בגללך\": מפרשים: יפה תואר | מהרז\"ו | מתנות כהונה | רד\"ל | רש\"י == פרשה נ == שמות רבה פרשה נ פיסקא: א ב ג ד...",
       "source_text_available": true,
       "source_provider": "wikisource_he",
       "diyuk_check": {
@@ -772,19 +772,19 @@
         "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-cue-chanukah-5681-07-s02-079",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5021,
+          "composite_score": 0.528,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3471,
-            "relevance": 0.7011,
-            "topic_alignment": 0.1958,
+            "relevance": 0.701,
+            "topic_alignment": 0.2547,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

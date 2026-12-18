@@ -558,19 +558,19 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
+        "confidence": 0.75,
         "audit_id": "aud-cit-chanukah-5680-06-s10-05",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4785,
+          "composite_score": 0.4811,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.204,
-            "topic_alignment": 0.479,
+            "relevance": 0.2094,
+            "topic_alignment": 0.4801,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -586,10 +586,6 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Mishneh_Torah,_Substituted_Offerings_4.13",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Torat Emet 363",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
       "quote_spans": [
         [
           91,
@@ -597,7 +593,11 @@
         ]
       ],
       "angle_id": "ang-e64131df",
-      "angle_label_he": "כיוון: הבדל מלאכים עושי דברו מישראל היורדים"
+      "angle_label_he": "כיוון: הבדל מלאכים עושי דברו מישראל היורדים",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Torat Emet 363",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s10-07",

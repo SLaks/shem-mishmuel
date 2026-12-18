@@ -462,7 +462,21 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "לְקִידּוּשׁ"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 777,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 796,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     }
   ],
   "citations": [
@@ -499,7 +513,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.6977,
+            "relevance": 0.6978,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -788,7 +802,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6059,
-            "relevance": 0.8948,
+            "relevance": 0.8949,
             "topic_alignment": 0.7126,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1028,7 +1042,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.7252,
+            "relevance": 0.7255,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

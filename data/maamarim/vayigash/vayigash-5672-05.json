@@ -403,13 +403,13 @@
         "audit_id": "aud-cit-vayigash-5672-05-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9488,
+          "composite_score": 0.9487,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9645,
+            "topic_alignment": 0.964,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -831,13 +831,13 @@
         "audit_id": "aud-cit-vag-vayigash-5672-05-02-005",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6147,
+          "composite_score": 0.6146,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.414,
-            "relevance": 0.7584,
-            "topic_alignment": 0.4287,
+            "relevance": 0.7581,
+            "topic_alignment": 0.428,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

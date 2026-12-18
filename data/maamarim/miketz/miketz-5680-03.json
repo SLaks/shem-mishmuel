@@ -646,6 +646,73 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-cue-miketz-5680-03-s01-266",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 15,
+        "char_end": 241,
+        "exact_text": "שהחשמונאים עברו על צוואת הזקן לא יסור שבט מיהודה והיו נוטלים מלכות לעצמם, וע\"כ הגיע להם עונש שעם כל גבורתם והצלחתם נפלו כולם בחרב אויביהם והגיע העונש לפי שאמרו ז\"ל כל מאן דאמר מבית חשמונאי קאתינא עבדא הוא שנכרתו כולם בענין הזה"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "רמב\"ן על בראשית מ״ט:י׳:א׳",
+      "sefaria_ref": "Ramban on Genesis 49:10:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
+      "canonical_excerpt_he": "...חַשְׁמוֹנַאי הַזָּקֵן הַחֲסִידִים הַמּוֹלְכִים זֶה אַחַר זֶה, עִם כָּל גְּבוּרָתָם וְהַצְלָחָתָם, נָפְלוּ בְּיַד אוֹיְבֵיהֶם בַּחֶרֶב, וְהִגִּיעַ הָעֹנֶשׁ בַּסּוֹף לְמָה שֶׁאָמְרוּ רז\"ל (בבא בתרא ג א): \"כָּל מַאן דְּאָמַר מִבֵּית חַשְׁמוֹנַאי קָאָתֵינָא עַבְדָּא הוּא\", שֶׁנִּכְרְתוּ כֻּלָּם בֶּעָוֹן הַזֶּה. וְאַף עַל פִּי שֶׁהָיָה בְּזֶרַע שִׁמְעוֹן עֹנֶשׁ מִן הַצַּדּוּקִים, אֲבָל כָּל זֶרַע מַתִּתְיָה חַשְׁמוֹנַאי הַצַּדִּיק לֹא אָבְדוּ אֶלָּא בַּעֲבוּר זֶה שֶׁמָּלְכוּ וְלֹא הָיוּ מִזֶּרַע יְהוּדָה וּמִבֵּית דָּוִד, וְהֵסִירוּ הַשֵּׁבֶט וְהַמְּחוֹקֵק...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5680-03-s01-266",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7412,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.7612,
+            "relevance": 0.909,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.5,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "CLAUSE_CROSSING_SPAN"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chain_children": [
+        {
+          "citation_id": "cit-mem-miketz-5680-03-s01-01",
+          "sefaria_ref": "Genesis 49:10",
+          "display_he": "בראשית מ״ט:י׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          69,
+          310
+        ]
+      ],
+      "angle_id": "ang-2c0697cc",
+      "angle_label_he": "כיוון: הצגת דברי הרמב״ן בעונש בית חשמונאי"
+    },
+    {
       "citation_id": "cit-mem-miketz-5680-03-s01-01",
       "seg_index": 1,
       "source_anchor": {
@@ -727,71 +794,62 @@
       ]
     },
     {
-      "citation_id": "cit-cue-miketz-5680-03-s01-266",
+      "citation_id": "cit-cue-miketz-5680-03-s01-267",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 15,
-        "char_end": 241,
-        "exact_text": "שהחשמונאים עברו על צוואת הזקן לא יסור שבט מיהודה והיו נוטלים מלכות לעצמם, וע\"כ הגיע להם עונש שעם כל גבורתם והצלחתם נפלו כולם בחרב אויביהם והגיע העונש לפי שאמרו ז\"ל כל מאן דאמר מבית חשמונאי קאתינא עבדא הוא שנכרתו כולם בענין הזה"
+        "char_start": 249,
+        "char_end": 387,
+        "exact_text": "ירושלמי דאמר אין מושחים מלכים כהנים על שם לא יסור שבט מיהודה ועוד משום למען יאריך ימים על ממלכתו מה כתיב בתרי' לא יהי' לכהנים הלוים עכתו\"ד"
       },
-      "category": "rishonim",
+      "category": "yerushalmi",
       "citation_mode": "paraphrase",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "רמב\"ן על בראשית מ״ט:י׳:א׳",
-      "sefaria_ref": "Ramban on Genesis 49:10:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
-      "canonical_excerpt_he": "...חַשְׁמוֹנַאי הַזָּקֵן הַחֲסִידִים הַמּוֹלְכִים זֶה אַחַר זֶה, עִם כָּל גְּבוּרָתָם וְהַצְלָחָתָם, נָפְלוּ בְּיַד אוֹיְבֵיהֶם בַּחֶרֶב, וְהִגִּיעַ הָעֹנֶשׁ בַּסּוֹף לְמָה שֶׁאָמְרוּ רז\"ל (בבא בתרא ג א): \"כָּל מַאן דְּאָמַר מִבֵּית חַשְׁמוֹנַאי קָאָתֵינָא עַבְדָּא הוּא\", שֶׁנִּכְרְתוּ כֻּלָּם בֶּעָוֹן הַזֶּה. וְאַף עַל פִּי שֶׁהָיָה בְּזֶרַע שִׁמְעוֹן עֹנֶשׁ מִן הַצַּדּוּקִים, אֲבָל כָּל זֶרַע מַתִּתְיָה חַשְׁמוֹנַאי הַצַּדִּיק לֹא אָבְדוּ אֶלָּא בַּעֲבוּר זֶה שֶׁמָּלְכוּ וְלֹא הָיוּ מִזֶּרַע יְהוּדָה וּמִבֵּית דָּוִד, וְהֵסִירוּ הַשֵּׁבֶט וְהַמְּחוֹקֵק...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
+      "usage_role": "kushya_target",
+      "display_ref_he": "תלמוד ירושלמי",
+      "sefaria_ref": "External:תלמוד ירושלמי",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-miketz-5680-03-s01-267",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-miketz-5680-03-s01-266",
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-miketz-5680-03-s01-267",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7412,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "escalate",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7612,
-            "relevance": 0.9091,
-            "topic_alignment": 1.0,
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.5,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "CLAUSE_CROSSING_SPAN"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_license": "CC-BY",
-      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
       "chain_children": [
         {
-          "citation_id": "cit-mem-miketz-5680-03-s01-01",
-          "sefaria_ref": "Genesis 49:10",
-          "display_he": "בראשית מ״ט:י׳",
+          "citation_id": "cit-miketz-5680-03-05",
+          "sefaria_ref": "Deuteronomy 17:20",
+          "display_he": "דברים י״ז:כ׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "quote_spans": [
-        [
-          69,
-          310
-        ]
-      ],
-      "angle_id": "ang-2c0697cc",
-      "angle_label_he": "כיוון: הצגת דברי הרמב״ן בעונש בית חשמונאי"
+      ]
     },
     {
       "citation_id": "cit-miketz-5680-03-05",
@@ -860,64 +918,6 @@
       ],
       "angle_id": "ang-c1d0915f",
       "angle_label_he": "כיוון: הצגת דברי הרמב״ן בעונש בית חשמונאי"
-    },
-    {
-      "citation_id": "cit-cue-miketz-5680-03-s01-267",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 249,
-        "char_end": 387,
-        "exact_text": "ירושלמי דאמר אין מושחים מלכים כהנים על שם לא יסור שבט מיהודה ועוד משום למען יאריך ימים על ממלכתו מה כתיב בתרי' לא יהי' לכהנים הלוים עכתו\"ד"
-      },
-      "category": "yerushalmi",
-      "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
-      "display_ref_he": "תלמוד ירושלמי",
-      "sefaria_ref": "External:תלמוד ירושלמי",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-miketz-5680-03-s01-267",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-cue-miketz-5680-03-s01-267",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
-            "topic_alignment": 0.74,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
-          },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-miketz-5680-03-05",
-          "sefaria_ref": "Deuteronomy 17:20",
-          "display_he": "דברים י״ז:כ׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
     },
     {
       "citation_id": "cit-miketz-5680-03-08",
@@ -1049,6 +1049,88 @@
       ]
     },
     {
+      "citation_id": "cit-cue-miketz-5680-03-s02-270",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 370,
+        "char_end": 442,
+        "exact_text": "כמ\"ש בזוה\"ק, וזה שבירושלמי אין מושחין מלכים כהנים ע\"ש לא יסור שבט מיהודה"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב\"ן על בראשית מ״ט:י׳:א׳",
+      "sefaria_ref": "Ramban on Genesis 49:10:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
+      "canonical_excerpt_he": "...כֵּן שֶׁהָיָה עֲלֵיהֶם חֵטְא בְּמַלְכוּתָם מִפְּנֵי שֶׁהָיוּ כֹּהֲנִים, וְנִצְטַוּוּ: \"תִּשְׁמְרוּ אֶת כְּהֻנַּתְכֶם לְכָל דְּבַר הַמִּזְבֵּחַ וּלְמִבֵּית לַפָּרֹכֶת וַעֲבַדְתֶּם עֲבֹדַת מַתָּנָה אֶתֵּן אֶת כְּהֻנַּתְכֶם\" (במדבר יח ז), וְלֹא הָיָה לָהֶם לִמְלֹךְ, רַק לַעֲבֹד אֶת עֲבֹדַת ה'. וְרָאִיתִי בַּיְּרוּשַׁלְמִי בְּמַסֶּכֶת הוֹרָיוֹת (ירושלמי הוריות פרק ג הלכה ב): אֵין מוֹשְׁחִין מְלָכִים כֹּהֲנִים. אָמַר רַבִּי יְהוּדָה עַנְתּוֹרְיָא עַל שֵׁם \"לֹא יָסוּר שֵׁבֶט מִיהוּדָה\"....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5680-03-s02-270",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5991,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.7552,
+            "relevance": 0.9,
+            "topic_alignment": 0.8763,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.22,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
+        }
+      },
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "angle_id": "ang-168d0e19",
+      "angle_label_he": "כיוון: הבחנה בין מלכות יהודה שבגלוי לכהונה",
+      "extra_anchors": [
+        {
+          "char_start": 467,
+          "char_end": 566,
+          "exact_text": "כתב שמכ\"ש שאר השבטים שאין בהם ענין משיחה לעולם, ורבותא אשמעינן בכהנים אעפ\"י שהם בעצמם ראויין למשיחה",
+          "excerpt_he": "...וּבָנָיו בְּקֶרֶב יִשְׂרָאֵל\", מָה כְּתִיב בָּתְרֵהּ \"לֹא יִהְיֶה לַכֹּהֲנִים הַלְוִיִּם\". הִנֵּה שָׁנוּ בְּכָאן שֶׁאֵין מוֹשְׁחִין מְלָכִים מִן הַכֹּהֲנִים בְּנֵי אַהֲרֹן. וּפֵרֵשׁ תְּחִלָּה שֶׁהוּא לִכְבוֹד יְהוּדָה, שֶׁאֵין הַשְּׂרָרָה סָרָה מִן הַשֵּׁבֶט הַהוּא. וּלְפִיכָךְ אַף עַל פִּי שֶׁיִּשְׂרָאֵל מְקִימִים עֲלֵיהֶם מֶלֶךְ מִשְּׁאָר הַשְּׁבָטִים כְּפִי צֹרֶךְ הַשָּׁעָה, אֵין מוֹשְׁחִים אוֹתָן, שֶׁלֹּא יִהְיֶה עֲלֵיהֶם הוֹד מַלְכוּת, אֶלָּא כְּמוֹ שׁוֹפְטִים וְשׁוֹטְרִים יִהְיוּ...."
+        }
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-cue-miketz-5680-03-s02-268",
+          "sefaria_ref": "Perush Maharzu on Vayikra Rabbah 2:1:2",
+          "display_he": "פירוש מהרז״ו על ויקרא רבה ב׳:א׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-miketz-5680-03-09",
+          "sefaria_ref": "Genesis 49:10",
+          "display_he": "בראשית מ״ט:י׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          377,
+          487
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-cue-miketz-5680-03-s02-268",
       "seg_index": 2,
       "source_anchor": {
@@ -1113,88 +1195,6 @@
         [
           149,
           160
-        ]
-      ]
-    },
-    {
-      "citation_id": "cit-cue-miketz-5680-03-s02-270",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 370,
-        "char_end": 442,
-        "exact_text": "כמ\"ש בזוה\"ק, וזה שבירושלמי אין מושחין מלכים כהנים ע\"ש לא יסור שבט מיהודה"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על בראשית מ״ט:י׳:א׳",
-      "sefaria_ref": "Ramban on Genesis 49:10:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
-      "canonical_excerpt_he": "...כֵּן שֶׁהָיָה עֲלֵיהֶם חֵטְא בְּמַלְכוּתָם מִפְּנֵי שֶׁהָיוּ כֹּהֲנִים, וְנִצְטַוּוּ: \"תִּשְׁמְרוּ אֶת כְּהֻנַּתְכֶם לְכָל דְּבַר הַמִּזְבֵּחַ וּלְמִבֵּית לַפָּרֹכֶת וַעֲבַדְתֶּם עֲבֹדַת מַתָּנָה אֶתֵּן אֶת כְּהֻנַּתְכֶם\" (במדבר יח ז), וְלֹא הָיָה לָהֶם לִמְלֹךְ, רַק לַעֲבֹד אֶת עֲבֹדַת ה'. וְרָאִיתִי בַּיְּרוּשַׁלְמִי בְּמַסֶּכֶת הוֹרָיוֹת (ירושלמי הוריות פרק ג הלכה ב): אֵין מוֹשְׁחִין מְלָכִים כֹּהֲנִים. אָמַר רַבִּי יְהוּדָה עַנְתּוֹרְיָא עַל שֵׁם \"לֹא יָסוּר שֵׁבֶט מִיהוּדָה\"....",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-miketz-5680-03-s02-270",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5991,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.7552,
-            "relevance": 0.9,
-            "topic_alignment": 0.8758,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.22,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "EXPLICIT_WORK_MISMATCH"
-          ],
-          "recommended_action": "re_retrieve_with_context_constraint"
-        }
-      },
-      "source_license": "CC-BY",
-      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "angle_id": "ang-168d0e19",
-      "angle_label_he": "כיוון: הבחנה בין מלכות יהודה שבגלוי לכהונה",
-      "extra_anchors": [
-        {
-          "char_start": 467,
-          "char_end": 566,
-          "exact_text": "כתב שמכ\"ש שאר השבטים שאין בהם ענין משיחה לעולם, ורבותא אשמעינן בכהנים אעפ\"י שהם בעצמם ראויין למשיחה",
-          "excerpt_he": "...וּבָנָיו בְּקֶרֶב יִשְׂרָאֵל\", מָה כְּתִיב בָּתְרֵהּ \"לֹא יִהְיֶה לַכֹּהֲנִים הַלְוִיִּם\". הִנֵּה שָׁנוּ בְּכָאן שֶׁאֵין מוֹשְׁחִין מְלָכִים מִן הַכֹּהֲנִים בְּנֵי אַהֲרֹן. וּפֵרֵשׁ תְּחִלָּה שֶׁהוּא לִכְבוֹד יְהוּדָה, שֶׁאֵין הַשְּׂרָרָה סָרָה מִן הַשֵּׁבֶט הַהוּא. וּלְפִיכָךְ אַף עַל פִּי שֶׁיִּשְׂרָאֵל מְקִימִים עֲלֵיהֶם מֶלֶךְ מִשְּׁאָר הַשְּׁבָטִים כְּפִי צֹרֶךְ הַשָּׁעָה, אֵין מוֹשְׁחִים אוֹתָן, שֶׁלֹּא יִהְיֶה עֲלֵיהֶם הוֹד מַלְכוּת, אֶלָּא כְּמוֹ שׁוֹפְטִים וְשׁוֹטְרִים יִהְיוּ...."
-        }
-      ],
-      "chain_children": [
-        {
-          "citation_id": "cit-cue-miketz-5680-03-s02-268",
-          "sefaria_ref": "Perush Maharzu on Vayikra Rabbah 2:1:2",
-          "display_he": "פירוש מהרז״ו על ויקרא רבה ב׳:א׳:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-miketz-5680-03-09",
-          "sefaria_ref": "Genesis 49:10",
-          "display_he": "בראשית מ״ט:י׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          377,
-          487
         ]
       ]
     },
@@ -1410,7 +1410,7 @@
           "dimensions": {
             "lexical_fidelity": 0.6079,
             "relevance": 0.9,
-            "topic_alignment": 0.7518,
+            "topic_alignment": 0.7513,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

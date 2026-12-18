@@ -1,0 +1,1074 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vaeschanan-5670-02",
+  "volume_id": "devarim",
+  "section_id": "vaeschanan",
+  "sequence_in_year": 2,
+  "year": {
+    "hebrew": "תר\"ע",
+    "numeric": 5670,
+    "historical_era": "pre_wwi_sochatchov",
+    "era_label_he": "לפני מלה\"ע א׳ – סוכטשוב (תר\"ע–תרע\"ד)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vaeschanan",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תר\"ע"
+  },
+  "title": {
+    "header_he": "חטא עונש ונחמה בכפלים וגילוי השכר על ימי הגלות",
+    "subtitle_he": "התייחסות התוצאות אל השורש בחטא בפורענות ובנחמת העתיד",
+    "dibur_hamatchil_he": "בילקוט ישעי' מ' חטאו בכפלים שנא' חטא חטאה ירושלים לקתה"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vaetchanan 1:8-12",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.1.8-12",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vaetchanan 1",
+    "maamar_index_in_chapter": 2,
+    "chapter_maamar_count": 6
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר את מאמר חז״ל שחטאו לקו והתנחמו בכפלים על פי יסוד ההשתלשלות שבין מעשה לשורשו ועתידו.",
+    "opening_anchor": {
+      "display_ref_he": "ישעיהו מ׳:א׳",
+      "sefaria_ref": "Isaiah 40:1",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_40.1",
+      "focus_quote_he": "נחמו נחמו עמי יאמר אלקיכם ע\"כ"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מהו עומק הכפילות שבחטא בעונש ובנחמה של ישראל?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "כוחו של מעשה נקבע גם לפי מה שנולד ממנו ולכן שלמות העבודה לעתיד מוכיחה שביטול התורה בגלות היה מחמת אונס ומצמיחה שכר כפול.",
+      "intellectual_roots": [
+        "תוספות",
+        "רמב״ם",
+        "רמ״ע מפאנו"
+      ]
+    },
+    "avodah_takeaway_he": "לקטוע רצף של עבירות באמצעות תשובה מיידית ולשמור בלב רצון פנימי שלם לעבודת השם אף בזמן טרדות ומניעות."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 1:8",
+      "discourse_role": "opening_quote",
+      "resolves_kushya_ids": [],
+      "source_raw": "בילקוט ישעי' מ' חטאו בכפלים שנא' חטא חטאה ירושלים לקתה בכפליים שנא' כי לקחה מיד ה' כפלים ככל חטאתי' והתנחמו בכפלים שנא' נחמו נחמו עמי יאמר אלקיכם ע\"כ:",
+      "source_nikud": "בְּיַלְקוּט יְשַׁעְיָ' מ' חָטְאוּ בְּכִפְלַיִם שנא' חֵטְא חָטְאָה יְרוּשָׁלַיִם לִקְתָה בְּכִפְלַיִים שנא' כִּי לָקְחָה מִיַּד ה' כִּפְלַיִם כְּכׇל חַטֹּאתֶי' וְהִתְנַחֲמוּ בְּכִפְלַיִם שנא' נַחֲמוּ נַחֲמוּ עַמִּי יֹאמַר אֱלֹקֵיכֶם ע\"כ:",
+      "rashei_tevos": [
+        {
+          "char_start": 28,
+          "char_end": 32,
+          "abbr": "שנא'",
+          "expanded_he": "שנאמר"
+        },
+        {
+          "char_start": 63,
+          "char_end": 67,
+          "abbr": "שנא'",
+          "expanded_he": "שנאמר"
+        },
+        {
+          "char_start": 115,
+          "char_end": 119,
+          "abbr": "שנא'",
+          "expanded_he": "שנאמר"
+        },
+        {
+          "char_start": 146,
+          "char_end": 149,
+          "abbr": "ע\"כ",
+          "expanded_he": "עד כאן"
+        }
+      ],
+      "step_he": "הבאת מאמר הילקוט על חטא עונש ונחמה בכפלים בירושלים",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 16,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 145,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 1:9",
+      "discourse_role": "yesod",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "הפי' הנה מצוה גוררת מצוה ועבירה גוררת עבירה, ובכן כל העבירות שעושה שהן נגררין אחר העבירה הראשונה כולן הן בעבירה הראשונה בכח, אך אם אדם עושה תשובה אף שאח\"כ חוזר לסורו, מ\"מ שוב אין מתייחסת העבירה שלאחרי' להעבירה הקודמת, וידועין דברי התוס' חגיגה (ד'.) ד\"ה לא דעד כאן לא חשבי' העומד לשחרור כמאן דשחרר רק אם נשתחרר לבסוף, אבל אם מת ולא נשתחרר לבסוף לא חשבינן לי' בתחילה כמאן דמשוחרר אף שהי' עומד להשתחרר, כמו כן נאמר דעד כאן לא חשבינן לה לעבירה הראשונה כמאן דעשה גם השני', רק באם עשה השני' אח\"כ, אבל באם עשה תשובה בינתיים, לא חשבי' לי' בעת העבירה הראשונה שעשה גם השני' שהרי שוב איננו עומד לכך מחמת עבירה גוררת עבירה, כי התשובה שעשה בנתים סילקה את עבירה הראשונה מגרור עוד עבירות, אך מאחר שישראל לא עשו תשובה בינתיים והגיע חטא בחטא ועון בעון, שוב מתייחסות כל העבירות שעשו אח\"כ לעבירה הראשונה באשר שאז הי' עומדין לכך:",
+      "source_nikud": "הפי' הִנֵּה מִצְוָה גּוֹרֶרֶת מִצְוָה וַעֲבֵירָה גוֹרֶרֶת עֲבֵירָה, וּבְכֵן כׇּל הָעֲבֵירוֹת שֶׁעוֹשֶׂה שֶׁהֵן נִגְרָרִין אַחַר הָעֲבֵירָה הָרִאשׁוֹנָה כּוּלָּן הֵן בַּעֲבֵירָה הָרִאשׁוֹנָה בְּכֹחַ, אַךְ אִם אָדָם עוֹשָׂה תְשׁוּבָה אַף שאח\"כ חוֹזֵר לְסוּרוֹ, מ\"מ שׁוּב אֵין מִתְיַיחֶסֶת הָעֲבֵירָה שֶׁלְּאַחֲרֶי' לְהַעֲבִירָהּ הַקּוֹדֶמֶת, וִידּוּעִין דִּבְרֵי התוס' חֲגִיגָה (ד'.) ד\"ה לֹא דְּעַד כָּאן לָא חֲשַׁבְיָ' הָעוֹמֵד לְשִׁחְרוּר כְּמַאן דְּשִׁחְרֵר רַק אִם נִשְׁתַּחְרֵר לְבַסּוֹף, אֲבָל אִם מֵת וְלֹא נִשְׁתַּחְרֵר לְבַסּוֹף לָא חָשְׁבִינַן לֵי' בַּתְּחִילָּה כְּמַאן דִּמְשׁוּחְרָר אַף שֶׁהָיָ' עוֹמֵד לְהִשְׁתַּחְרֵר, כְּמוֹ כֵן נֹאמַר דְּעַד כָּאן לָא חָשְׁבִינַן לָהּ לַעֲבֵירָה הָרִאשׁוֹנָה כְּמַאן דְּעָשָׂה גַם הַשְּׁנִיָּ', רַק בְּאִם עָשָׂה הַשְּׁנִיָּ' אח\"כ, אֲבָל בְּאִם עָשָׂה תְשׁוּבָה בֵּינְתַיִים, לֹא חֲשַׁבְיָ' לִי' בְעַת הָעֲבֵירָה הָרִאשׁוֹנָה שֶׁעָשָׂה גַם הַשֵּׁנִי' שֶׁהֲרֵי שׁוּב אֵינֶנּוּ עוֹמֵד לְכָךְ מֵחֲמַת עֲבֵירָה גוֹרֶרֶת עֲבֵירָה, כִּי הַתְּשׁוּבָה שֶׁעֹשֶׂה בֵּנְתַיִם סִילְּקָה אֶת עֲבֵירָה הָרִאשׁוֹנָה מִגְּרוֹר עוֹד עֲבֵירוֹת, אַךְ מֵאַחַר שֶׁיִּשְׂרָאֵל לֹא עָשׂוּ תְּשׁוּבָה בֵּינְתַיִים וְהִגִּיעַ חֵטְא בְּחֵטְא וְעָוֹן בְּעָוֹן, שׁוּב מִתְיַיחֲסוֹת כׇּל הָעֲבֵירוֹת שֶׁעָשׂוּ אח\"כ לַעֲבֵירָה הָרִאשׁוֹנָה בְּאֲשֶׁר שֶׁאָז הָיָ' עוֹמְדִין לְכָךְ:",
+      "rashei_tevos": [
+        {
+          "char_start": 0,
+          "char_end": 4,
+          "abbr": "הפי'",
+          "expanded_he": "הפירוש"
+        },
+        {
+          "char_start": 149,
+          "char_end": 154,
+          "abbr": "שאח\"כ",
+          "expanded_he": "שאחר כך"
+        },
+        {
+          "char_start": 167,
+          "char_end": 170,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 231,
+          "char_end": 236,
+          "abbr": "התוס'",
+          "expanded_he": "התוספות"
+        },
+        {
+          "char_start": 249,
+          "char_end": 252,
+          "abbr": "ד\"ה",
+          "expanded_he": "דיבור המתחיל"
+        },
+        {
+          "char_start": 485,
+          "char_end": 489,
+          "abbr": "אח\"כ",
+          "expanded_he": "אחר כך"
+        },
+        {
+          "char_start": 765,
+          "char_end": 769,
+          "abbr": "אח\"כ",
+          "expanded_he": "אחר כך"
+        }
+      ],
+      "step_he": "יסוד עבירה גוררת עבירה על פי תוספות חגיגה בדין עומד לשחרור",
+      "glosses_he": [
+        {
+          "char_start": 286,
+          "char_end": 296,
+          "phrase_he": "כמאן דשחרר",
+          "gloss_he": "ביטוי תלמודי שפירושו כאילו כבר שוחרר בפועל"
+        }
+      ]
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 1:10",
+      "discourse_role": "development",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "וזה הפי' חטא בכפלים, שמלת חטא הוא מקור, להורות שמחמת מקור המשחת באו אח\"כ חטאים אחרים, והכל מתייחס לחטא הראשון, וע\"ז בא העונש בכפלים, שמלבד כל הצרות רבות ורעות שבאו עליהם, עוד זאת הגדיל שלרגלי הצרות לא היו יכולין לעסוק בעבודת ד' בתורה ותפלה כדי לזכות על ידם לחיי עוה\"ב, ונמצא שאבדו שני העולמות, כמ\"ש הרמב\"ם ז\"ל בפ\"ט מה' תשובה שזה תכלית הנקמה שנקמו מהרשעים שיכלו ימיהם בבהלה ובפחד ולא יהי' להם לב פנוי ולא גוף שלם לעשות המצוות, ובזמן שאדם טרוד בעוה\"ז בחולי ובמלחמה וברעבון אינו מתעסק לא בחכמה ולא במצוות שבהן זוכין לחיי עוה\"ב, וכאשר החטא שאח\"כ נכלל בהחטא הקדום והוא אחד שהיא כפליים, כמו כן העונש הוא אחת שהן שתים, כי הכל נכלל בעונש הקדום:",
+      "source_nikud": "וְזֶה הפי' חָטָא בְּכִפְלַיִם, שֶׁמִּלַּת חֵטְא הוּא מָקוֹר, לְהוֹרוֹת שֶׁמֵּחֲמַת מְקוֹר הַמֻּשְׁחָת בָּאוּ אח\"כ חֲטָאִים אֲחֵרִים, וְהַכֹּל מִתְיַיחֵס לַחֵטְא הָרִאשׁוֹן, וע\"ז בָּא הָעוֹנֶשׁ בְּכִפְלַיִם, שֶׁמִּלְּבַד כׇּל הַצָּרוֹת רַבּוֹת וְרָעוֹת שֶׁבָּאוּ עֲלֵיהֶם, עוֹד זֹאת הִגְדִּיל שֶׁלְּרַגְלֵי הַצָּרוֹת לֹא הָיוּ יְכוֹלִין לַעֲסוֹק בַּעֲבוֹדַת ד' בַּתּוֹרָה וּתְפִלָּה כְּדֵי לִזְכּוֹת עַל יָדָם לְחַיֵּי עוה\"ב, וְנִמְצָא שֶׁאָבְדוּ שְׁנֵי הָעוֹלָמוֹת, כמ\"ש הרמב\"ם ז\"ל בפ\"ט מה' תְּשׁוּבָה שֶׁזֶּה תַּכְלִית הַנְּקָמָה שֶׁנָּקְמוּ מֵהָרְשָׁעִים שֶׁיִּכְלוּ יְמֵיהֶם בְּבֶהָלָה וּבְפַחַד וְלֹא יְהִי' לָהֶם לֵב פָּנוּי וְלֹא גּוּף שָׁלֵם לַעֲשׂוֹת הַמִּצְוֹות, וּבִזְמַן שֶׁאָדָם טָרוּד בעוה\"ז בְּחוֹלִי וּבְמִלְחָמָה וּבִרְעָבוֹן אֵינוֹ מִתְעַסֵּק לֹא בְּחׇכְמָה וְלֹא בְּמַצִּוות שֶׁבָּהֶן זוֹכִין לְחַיֵּי עוה\"ב, וְכַאֲשֶׁר הַחֵטְא שאח\"כ נִכְלַל בְּהַחֵטְא הַקָּדוּם וְהוּא אֶחָד שֶׁהִיא כִּפְלַיִים, כְּמוֹ כֵּן הָעוֹנַשׁ הוּא אַחַת שֶׁהֵן שְׁתַּיִם, כִּי הַכֹּל נִכְלָל בָּעוֹנֶשׁ הַקָּדוּם:",
+      "rashei_tevos": [
+        {
+          "char_start": 4,
+          "char_end": 8,
+          "abbr": "הפי'",
+          "expanded_he": "הפירוש"
+        },
+        {
+          "char_start": 68,
+          "char_end": 72,
+          "abbr": "אח\"כ",
+          "expanded_he": "אחר כך"
+        },
+        {
+          "char_start": 111,
+          "char_end": 115,
+          "abbr": "וע\"ז",
+          "expanded_he": "כמו שכתוב"
+        },
+        {
+          "char_start": 262,
+          "char_end": 267,
+          "abbr": "עוה\"ב",
+          "expanded_he": "עולם הבא"
+        },
+        {
+          "char_start": 294,
+          "char_end": 298,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתב"
+        },
+        {
+          "char_start": 299,
+          "char_end": 305,
+          "abbr": "הרמב\"ם",
+          "expanded_he": "הרמב\"ם (רבי משה בן מימון)"
+        },
+        {
+          "char_start": 306,
+          "char_end": 309,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 310,
+          "char_end": 314,
+          "abbr": "בפ\"ט",
+          "expanded_he": "בפרק ט׳"
+        },
+        {
+          "char_start": 315,
+          "char_end": 318,
+          "abbr": "מה'",
+          "expanded_he": "מהלכות"
+        },
+        {
+          "char_start": 442,
+          "char_end": 448,
+          "abbr": "בעוה\"ז",
+          "expanded_he": "בעולם הזה"
+        },
+        {
+          "char_start": 518,
+          "char_end": 523,
+          "abbr": "עוה\"ב",
+          "expanded_he": "עולם הבא"
+        },
+        {
+          "char_start": 536,
+          "char_end": 541,
+          "abbr": "שאח\"כ",
+          "expanded_he": "שאחר כך"
+        }
+      ],
+      "step_he": "ביאור העונש הכפול שאבדון מנוחת העולם הזה מנע גם חיי עולם הבא"
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 1:11",
+      "discourse_role": "development",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "וזהו נחמה בכפלים כי לבד מה שאז תרבה הטובה והשלום והשלוה והדעה והחכמה והאמת שנא' כי מלאה הארץ דעה את ה', ונאמר ולא ילמדו איש את אחיו ואיש את רעהו, ונא' והסירותי את לב האבן ויזכו אז בזה ובבא, נוסף לזה יחשוב להם השי\"ת כאלו בכל ימי הגלות היו עוסקים בתורה ומצוות, כמ\"ש הרמ\"ע מפאנו ז\"ל במאמר חיקור הדין חלק א' פרק א' שזה הפי' שמחנו כימות עינתנו שהתפלל מרע\"ה כלומר שתתן לנו שכר גם על הימים שבטלנו בהם המצוות מחמת אונס ותחשוב כאלו שמחנו בשמחה של מצוה גם באותן הימים אשר עברו עלינו הצרות והעינויים שמנעו אותנו מלעסוק במצוות ולשמור התורה כראוי כיון שהביטול הי' מחמת אונס ע\"ד שאחז\"ל חישב לעשות מצוה ונאנס ולא עשאה מעלה עה\"כ כאילו עשאה:",
+      "source_nikud": "וְזֶהוּ נֶחָמָה בְּכִפְלַיִם כִּי לְבַד מַה שֶׁאָז תַּרְבֶּה הַטּוֹבָה וְהַשָּׁלוֹם וְהַשַּׁלְוָה וְהַדֵּעָה וְהַחָכְמָה וְהָאֱמֶת שנא' כִּי מָלְאָה הָאָרֶץ דֵּעָה אֶת ה', וְנֶאֱמַר וְלֹא יְלַמְּדוּ אִישׁ אֶת אָחִיו וְאִישׁ אֶת רֵעֵהוּ, וְנָא' וַהֲסִירוֹתִי אֶת לֵב הָאֶבֶן וְיִזְכּוּ אָז בָּזֶה וּבַבָּא, נוֹסָף לָזֶה יַחֲשׁוֹב לָהֶם השי\"ת כְּאִלּוּ בְּכׇל יְמֵי הַגָּלוּת הָיוּ עוֹסְקִים בְּתּוֹרָה וּמִצְוֹות, כמ\"ש הרמ\"ע מַפָּאֵנוּ ז\"ל בְּמַאֲמַר חִיקּוּר הַדִּין חֵלֶק א' פֶּרֶק א' שֶׁזֶּה הפי' שַׂמְּחֵנוּ כִּימוֹת עִינִּתָנוּ שֶׁהִתְפַּלֵּל מרע\"ה כְּלוֹמַר שֶׁתִּתֵּן לָנוּ שָׂכָר גַּם עַל הַיָּמִים שֶׁבָּטַלְנוּ בָּהֶם הַמִּצְוֹות מֵחֲמַת אוֹנֶס וְתַחְשׁוֹב כְּאִלּוּ שַׂמְּחֵנוּ בְּשִׂמְחָה שֶׁל מִצְוָה גַּם בְּאוֹתָן הַיָּמִים אֲשֶׁר עָבְרוּ עָלֵינוּ הַצָּרוֹת וְהָעִינּוּיִים שֶׁמְּנָעוֹ אוֹתָנוּ מִלַּעֲסוֹק בְּמִצְווֹת וְלִשְׁמוֹר הַתּוֹרָה כְּרָאוּי כֵּיוָן שֶׁהַבִּיטּוּל הָיָ' מֵחֲמַת אוֹנֶס ע\"ד שאחז\"ל חִישֵּׁב לַעֲשׂוֹת מִצְוָה וְנֶאֱנַס וְלֹא עֲשָׂאָהּ מַעֲלֶה עה\"כ כְּאִילּוּ עֲשָׂאָהּ:",
+      "rashei_tevos": [
+        {
+          "char_start": 75,
+          "char_end": 79,
+          "abbr": "שנא'",
+          "expanded_he": "שנאמר"
+        },
+        {
+          "char_start": 209,
+          "char_end": 214,
+          "abbr": "השי\"ת",
+          "expanded_he": "השם יתברך"
+        },
+        {
+          "char_start": 259,
+          "char_end": 263,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתב"
+        },
+        {
+          "char_start": 264,
+          "char_end": 269,
+          "abbr": "הרמ\"ע",
+          "expanded_he": "הרמ\"ע מפאנו (רבי מנחם עזריה)"
+        },
+        {
+          "char_start": 276,
+          "char_end": 279,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 315,
+          "char_end": 319,
+          "abbr": "הפי'",
+          "expanded_he": "הפירוש"
+        },
+        {
+          "char_start": 346,
+          "char_end": 351,
+          "abbr": "מרע\"ה",
+          "expanded_he": "משה רבינו עליו השלום"
+        },
+        {
+          "char_start": 561,
+          "char_end": 564,
+          "abbr": "ע\"ד",
+          "expanded_he": "על דרך"
+        },
+        {
+          "char_start": 565,
+          "char_end": 571,
+          "abbr": "שאחז\"ל",
+          "expanded_he": "שאמרו חכמינו זכרונם לברכה"
+        },
+        {
+          "char_start": 608,
+          "char_end": 612,
+          "abbr": "עה\"כ",
+          "expanded_he": "עליו הכתוב"
+        }
+      ],
+      "step_he": "ביאור הנחמה הכפולה בקבלת שכר על ימי הגלות כחישב לעשות מצוה ונאנס",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 80,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 102,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 151,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 170,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      },
+      "typos": [
+        {
+          "char_start": 332,
+          "char_end": 338,
+          "original_he": "עינתנו",
+          "suggested_he": "עניתנו",
+          "kind": "ocr_letter_swap",
+          "note_he": "שיכול אותיות בציטוט הפסוק שמחנו כימות עניתנו",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "עִנִּיתָנוּ"
+        }
+      ]
+    },
+    {
+      "seg_index": 5,
+      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 1:12",
+      "discourse_role": "chasima",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "והנה כי כן כאשר ראינו שאז כשימלא הארץ דיעה ולא יהיו מניעות אז תהי' עבודת ישראל בתכלית השלימות, מכח זה יצמח גם השכר עבור כל הימים שהיו לנו מניעות מלעסוק בתורה ומצוות כאילו עסקנו בהם, שהרי נראה בחוש שכל מה שלא עסקנו בהם הי' רק מצד המניעות, והראי' מלימות המשיח שלא יהיו בהם מניעות תהי' העבודה מישראל בתכלית השלימות, ושפיר הוי בגלות כענין חישב לעשות מצוה ונאנס כו', וזהו הנחמה בכפליים שמנחמה האחת תצמח חברתה, כעין שהי' בהחטא ובהעונש שהי' בכפליים כנ\"ל:",
+      "source_nikud": "וְהִנֵּה כִּי כֵן כְּאֲשֶׁר רָאִינוּ שֶׁאָז כְּשֶׁיְּמַלֵּא הָאָרֶץ דֵּיעָה וְלֹא יִהְיוּ מְנִיעוֹת אָז תִּהְיֶ' עֲבוֹדַת יִשְׂרָאֵל בְּתַכְלִית הַשְּׁלֵימוּת, מִכֹּחַ זֶה יִצְמַח גַּם הַשָּׂכָר עֲבוּר כׇּל הַיָּמִים שֶׁהָיוּ לָנוּ מְנִיעוֹת מִלַּעֲסוֹק בְּתּוֹרָה וּמִצְוֹות כְּאִילּוּ עִסַּקְנוּ בָּהֶם, שֶׁהֲרֵי נִרְאֶה בְּחוּשׁ שֶׁכׇּל מַה שֶּׁלֹּא עָסַקְנוּ בָּהֶם הָיָ' רַק מִצַּד הַמְּנִיעוֹת, וְהָרְאָיָ' מִלִּימוֹת הַמָּשִׁיחַ שֶׁלֹּא יִהְיוּ בָּהֶם מְנִיעוֹת תִּהְיֶ' הָעֲבוֹדָה מִיִּשְׂרָאֵל בְּתַכְלִית הַשְּׁלֵימוּת, וְשַׁפִּיר הָוֵי בַּגָּלוּת כְּעִנְיַן חִישֵּׁב לַעֲשׂוֹת מִצְוָה וְנֶאֱנַס כו', וְזֶהוּ הַנֶּחָמָה בְּכִפְלַיִים שֶׁמִּנֶּחָמָה הָאַחַת תִּצְמַח חֲבֶרְתָּהּ, כְּעֵין שֶׁהָיָ' בְּהַחֵטְא וּבְהָעוֹנֶשׁ שֶׁהָיָ' בְּכִפְלַיִים כנ\"ל:",
+      "rashei_tevos": [
+        {
+          "char_start": 357,
+          "char_end": 360,
+          "abbr": "כו'",
+          "expanded_he": "כולי"
+        },
+        {
+          "char_start": 442,
+          "char_end": 446,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        }
+      ],
+      "step_he": "חתימה שהשלימות לעתיד לבוא מוכיחה שהעיכוב בגלות היה אונס ומצמיחה כפל נחמה"
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vaeschanan-5670-02-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 16,
+        "char_end": 145,
+        "exact_text": "חטאו בכפלים שנא' חטא חטאה ירושלים לקתה בכפליים שנא' כי לקחה מיד ה' כפלים ככל חטאתי' והתנחמו בכפלים שנא' נחמו נחמו עמי יאמר אלקיכם"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "ילקוט שמעוני על נ\"ך תמ״ב:ד׳–תמ״ז:ג׳",
+      "sefaria_ref": "Yalkut Shimoni on Nach 442:4-447:3",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_442.4-447.3",
+      "canonical_excerpt_he": "...ומתנחמים באש ואנכי אהיה לה נאם ה' חומת אש סביב. חטאו בכפלים חטא חטאה ירושלים, ולקו בכפלים כי לקתה מיד ה' כפלים בכל חטאתיה, ומתנחמים בכפלים נחמו נחמו עמי. רבי ברכיה בשם רבי לוי אמר משל למה הדבר דומה למלך שהיה לאו כרם. מסרו לאריסו וכד הוה עביד חמר טב הוה אמר מה ביש חמרא דאריסי. א\"ל האריס אדוני המלך כד הוה טב דידך כד הוה ביש דידי בין טב בין ביש דידך הוא. כך בתחלה אמר הקב\"ה למשה ועתה לכה ואשלחך אל פרעה והוצא את עמי בני ישראל, וכיון שעשו אותו מעשה מה כתיב תמן לך רד כי שחת עמך, אמר משה לפני הקב\"ה רבש\"ע כד אינון חטאין דידי וכד אינון זכאין דידך אלא בין זכאין...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vaeschanan-5670-02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7742,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6251,
+            "relevance": 0.761,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-vaeschanan-5670-02-04",
+          "sefaria_ref": "Isaiah 40:1",
+          "display_he": "ישעיהו מ׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          51,
+          155
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Yalkut Shimoni on Nach",
+      "source_version_url": "http://www.tsel.org/torah/yalkutsh/",
+      "angle_id": "ang-9be15b53",
+      "angle_label_he": "כיוון: הבאת מאמר הילקוט על חטא עונש"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5670-02-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 120,
+        "char_end": 145,
+        "exact_text": "נחמו נחמו עמי יאמר אלקיכם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו מ׳:א׳",
+      "sefaria_ref": "Isaiah 40:1",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_40.1",
+      "canonical_excerpt_he": "נַחֲמ֥וּ נַחֲמ֖וּ עַמִּ֑י יֹאמַ֖ר אֱלֹהֵיכֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vaeschanan-5670-02-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "cited_via": [
+        {
+          "citation_id": "cit-vaeschanan-5670-02-01",
+          "sefaria_ref": "Yalkut Shimoni on Nach 442:4-447:3",
+          "display_he": "ילקוט שמעוני על נ\"ך תמ״ב:ד׳–תמ״ז:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-6db5979d",
+      "angle_label_he": "כפל נחמו וזכות יצחק בגאולה",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Chomat Anakh on Isaiah 40:1:1",
+          "display_he": "חומת אנך על ישעיהו מ׳:א׳:א׳",
+          "sefaria_url": "https://www.sefaria.org/Chomat_Anakh_on_Isaiah_40.1.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "כפל נחמו וזכות יצחק בגאולה",
+          "one_line_note_he": "חומת אנך דורש שכפל נחמו נחמו בגימטריא יצחק שבזכותו תהיה הגאולה העתידה",
+          "excerpt_he": "נחמו נחמו עמי. אפשר נחמו נחמו גימטריא יצחק. כי יצחק אבינו ע\"ה תמיד היה לנו למגן וצינה בגאולת מצרים נתן אות ש' שבשמו ישחק ולקח צדי\"ק ובזכותו גם כן גאולה העתידה וגם ליום הדין כמ\"ש בשבת:"
+        },
+        {
+          "sefaria_ref": "Malbim on Isaiah 40:1:1",
+          "display_he": "מלבי\"ם על ישעיהו מ׳:א׳:א׳",
+          "sefaria_url": "https://www.sefaria.org/Malbim_on_Isaiah_40.1.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "טעם הכפילות בלשון נחמו נחמו",
+          "one_line_note_he": "המלבים מבאר שכפילות הנחמה מורה שהגאולה תבוא בין בזכות קודם הזמן ובין בזמן הקבוע",
+          "excerpt_he": "נחמו נחמו, אתם הנביאים נחמו את עמי, ויען שהגאולה תבוא או קודם הזמן מצד הזכות, או אם יקבלו ענשם, או עכ\"פ גם אם לא יזכו, יגאלנו בזמן הקבוע לכן אמר נחמה כפולה:"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-vaeschanan-5670-02-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 5,
+        "char_end": 43,
+        "exact_text": "הנה מצוה גוררת מצוה ועבירה גוררת עבירה"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פרקי אבות ד׳:ב׳",
+      "sefaria_ref": "Pirkei Avot 4:2",
+      "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_4.2",
+      "canonical_excerpt_he": "בֶּן עַזַּאי אוֹמֵר, הֱוֵי רָץ לְמִצְוָה קַלָּה כְבַחֲמוּרָה, וּבוֹרֵחַ מִן הָעֲבֵרָה. שֶׁמִּצְוָה גּוֹרֶרֶת מִצְוָה, וַעֲבֵרָה גוֹרֶרֶת עֲבֵרָה. שֶׁשְּׂכַר מִצְוָה, מִצְוָה. וּשְׂכַר עֲבֵרָה, עֲבֵרָה:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5670-02-05",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9241,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.93,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 357",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "source_url": "https://www.sefaria.org/Pirkei_Avot_4.2",
+      "extra_anchors": [
+        {
+          "char_start": 593,
+          "char_end": 610,
+          "exact_text": "עבירה גוררת עבירה",
+          "quote_spans": [
+            [
+              118,
+              144
+            ]
+          ]
+        }
+      ],
+      "quote_spans": [
+        [
+          87,
+          144
+        ]
+      ],
+      "angle_id": "ang-3ee2362e",
+      "angle_label_he": "אופן גרירת העבירה על ידי הטבע",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Ikar Tosafot Yom Tov on Pirkei Avot 4:2:2",
+          "display_he": "עיקר תוספות יום טוב ד׳:ב׳:ב׳",
+          "sefaria_url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Pirkei_Avot_4.2.2",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "אופן גרירת העבירה על ידי הטבע",
+          "one_line_note_he": "עיקר תוספות יום טוב מבאר שעבירה גוררת עבירה בכך שהשם מניח האדם לטבעו הרע",
+          "excerpt_he": "עֲבֵרָה. שֶׁהַשֵּׁם יִתְבָּרַךְ מַנִּיחוֹ בְּיַד טִבְעוֹ הָרַע. אֲבָל לֹא שֶׁיְּסַיְּעֵהוּ מִן הַשָּׁמַיִם כְּמוֹ שֶׁכָּתַב הָרַב בִּשְׂכַר מִצְוָה, דְּהָא אָמְרִינַן [יוֹמָא לח] הַבָּא לִטָּהֵר מְסַיְּעִין לוֹ, הַבָּא לִטָּמֵא פּוֹתְחִין לוֹ. רַבֵּנוּ יוֹנָה: (עיקר תוי\"ט)."
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vaeschanan-5670-02-s02-004",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 231,
+        "char_end": 242,
+        "exact_text": "התוס' חגיגה"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "תוספות חגיגה",
+      "sefaria_ref": "External:תוספות חגיגה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vaeschanan-5670-02-s02-004",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vaeschanan-5670-02-s02-004",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
+      "citation_id": "cit-cue-vaeschanan-5670-02-s03-005",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 294,
+        "char_end": 424,
+        "exact_text": "כמ\"ש הרמב\"ם ז\"ל בפ\"ט מה' תשובה שזה תכלית הנקמה שנקמו מהרשעים שיכלו ימיהם בבהלה ובפחד ולא יהי' להם לב פנוי ולא גוף שלם לעשות המצוות"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב\"ם, הלכות תשובה ט׳:א׳",
+      "sefaria_ref": "Mishneh Torah, Repentance 9:1",
+      "sefaria_url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_9.1",
+      "canonical_excerpt_he": "...מַעֲשֶׂה וְחֶשְׁבּוֹן וְדַעַת וְחָכְמָה בִּשְׁאוֹל\". וְאִם עֲזַבְתֶּם אֶת ה' וּשְׁגִיתֶם בְּמַאֲכָל וּבְמִשְׁתֶּה וּזְנוּת וְדוֹמֶה לָהֶם מֵבִיא עֲלֵיכֶם כָּל הַקְּלָלוֹת הָאֵלּוּ וּמֵסִיר כָּל הַבְּרָכוֹת עַד שֶׁיִּכְלוּ יְמֵיכֶם בְּבֶהָלָה וָפַחַד וְלֹא יִהְיֶה לָכֶם לֵב פָּנוּי וְלֹא גּוּף שָׁלֵם לַעֲשׂוֹת הַמִּצְוֹת כְּדֵי שֶׁתֹּאבְדוּ מֵחַיֵּי הָעוֹלָם הַבָּא וְנִמְצָא שֶׁאִבַּדְתֶּם שְׁנֵי עוֹלָמוֹת....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vaeschanan-5670-02-s03-005",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7511,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5811,
+            "relevance": 0.885,
+            "topic_alignment": 0.825,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "quote_spans": [
+        [
+          213,
+          324
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 363",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5670-02-08",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 56,
+        "char_end": 176,
+        "exact_text": "והדעה והחכמה והאמת שנא' כי מלאה הארץ דעה את ה', ונאמר ולא ילמדו איש את אחיו ואיש את רעהו, ונא' והסירותי את לב האבן ויזכו"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב\"ם, הלכות תשובה ט׳:ב׳",
+      "sefaria_ref": "Mishneh Torah, Repentance 9:2",
+      "sefaria_url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_9.2",
+      "canonical_excerpt_he": "...כַּהֹגֶן. וְיִמְצְאוּ לָהֶם מַרְגּוֹעַ וְיִרְבּוּ בְּחָכְמָה כְּדֵי שֶׁיִּזְכּוּ לְחַיֵּי הָעוֹלָם הַבָּא. לְפִי שֶׁבְּאוֹתָן הַיָּמִים תִּרְבֶּה הַדֵּעָה וְהַחָכְמָה וְהָאֱמֶת שֶׁנֶּאֱמַר (ישעיה יא ט) \"כִּי מָלְאָה הָאָרֶץ דֵּעָה אֶת ה'\". וְנֶאֱמַר (ירמיה לא לג) \"וְלֹא יְלַמְּדוּ אִישׁ אֶת אָחִיו וְאִישׁ אֶת רֵעֵהוּ\". וְנֶאֱמַר (יחזקאל לו כו) \"וַהֲסִרֹתִי אֶת לֵב הָאֶבֶן מִבְּשַׂרְכֶם\". מִפְּנֵי שֶׁאוֹתוֹ הַמֶּלֶךְ שֶׁיַּעֲמֹד מִזֶּרַע דָּוִד בַּעַל חָכְמָה יִהְיֶה יֶתֶר מִשְּׁלֹמֹה. וְנָבִיא גָּדוֹל הוּא קָרוֹב לְמשֶׁה רַבֵּנוּ....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5670-02-08",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6028,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.7807,
+            "relevance": 0.9217,
+            "topic_alignment": 0.8489,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.22,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-vaeschanan-5670-02-09",
+          "sefaria_ref": "Isaiah 11:9",
+          "display_he": "ישעיהו י״א:ט׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-vaeschanan-5670-02-s04-01",
+          "sefaria_ref": "Ezekiel 36:26",
+          "display_he": "יחזקאל ל״ו:כ״ו",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 363",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "quote_spans": [
+        [
+          149,
+          377
+        ]
+      ],
+      "angle_id": "ang-1f6669cd",
+      "angle_label_he": "כיוון: ביאור הנחמה הכפולה בקבלת שכר"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5670-02-09",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 80,
+        "char_end": 102,
+        "exact_text": "כי מלאה הארץ דעה את ה'"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו י״א:ט׳",
+      "sefaria_ref": "Isaiah 11:9",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_11.9",
+      "canonical_excerpt_he": "לֹא־יָרֵ֥עוּ וְלֹֽא־יַשְׁחִ֖יתוּ בְּכׇל־הַ֣ר קׇדְשִׁ֑י כִּֽי־מָלְאָ֣ה הָאָ֗רֶץ דֵּעָה֙ אֶת־יְהֹוָ֔ה כַּמַּ֖יִם לַיָּ֥ם מְכַסִּֽים׃ {ס}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5670-02-09",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "cited_via": [
+        {
+          "citation_id": "cit-vaeschanan-5670-02-08",
+          "sefaria_ref": "Mishneh Torah, Repentance 9:2",
+          "display_he": "רמב\"ם, הלכות תשובה ט׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          55,
+          99
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-af364d2e",
+      "angle_label_he": "שלום העולם בזכות ידיעת השם",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Chomat Anakh on Isaiah 11:9:1",
+          "display_he": "חומת אנך על ישעיהו י״א:ט׳:א׳",
+          "sefaria_url": "https://www.sefaria.org/Chomat_Anakh_on_Isaiah_11.9.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "שלום העולם בזכות ידיעת השם",
+          "one_line_note_he": "חומת אנך מבאר שהשלום והסרת המקטרגים לעתיד לבוא נובעים ממילוי הארץ בדעת התורה",
+          "excerpt_he": "ולא ירעו ולא ישחיתו. אפשר לא ירעו המקטרגים וסטרא אוחרא למעלה ולכן לא ישחיתו אומות העולם למטה. ונתן טעם כי מלאה הארץ דעה ואמרו רז\"ל פ\"ק דבתרא אין פורענות בא לעולם אלא בשביל עמי הארץ ואתיא כי הא דאמרו בתנא דבי אליהו דכל הצרות לכלל ופרט הן בעון ביטול תורה כמ\"ש בפשע יעקב כל זאת. וא\"ש מ\"ש אין פורענות בא אלא בשביל עמי הארץ."
+        },
+        {
+          "sefaria_ref": "Chomat Anakh on Isaiah 11:9:2",
+          "display_he": "חומת אנך על ישעיהו י״א:ט׳:ב׳",
+          "sefaria_url": "https://www.sefaria.org/Chomat_Anakh_on_Isaiah_11.9.2",
+          "relationship_tier": "parallel_drasha",
+          "angle_label_he": "מדרגות ידיעת התורה לעתיד לבוא",
+          "one_line_note_he": "החידא מבאר שלעתיד לבוא יזכו כולם לידיעת התורה ומי שטרח בגלות יזכה לפנימיותה",
+          "excerpt_he": "כמים לים מכסים. פירשו הראשונים דבים יש מקומות עמוקים ויש שאינם עמוקים ובחינות בחינות יש והים מכסה הכל ונראה שהכל שוה. כן לעת\"ל הת\"ח שעסקו בתורה בגלות וטרחו מאד יזכו לתורה הפנימית רזין עילאין. ואשר לא טרח בתורה בגלות יהיה להם ידיעה בתורה בפשטיה ורמזיה ויהיו ת\"ח אבל לא יגיעו למדרגת הת\"ח שבגלות טרחו מאד בתורה. אך דרך כלל"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-iv-vaeschanan-5670-02-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 151,
+        "char_end": 170,
+        "exact_text": "והסירותי את לב האבן"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "יחזקאל ל״ו:כ״ו",
+      "sefaria_ref": "Ezekiel 36:26",
+      "sefaria_url": "https://www.sefaria.org/Ezekiel_36.26",
+      "canonical_excerpt_he": "וְנָתַתִּ֤י לָכֶם֙ לֵ֣ב חָדָ֔שׁ וְר֥וּחַ חֲדָשָׁ֖ה אֶתֵּ֣ן בְּקִרְבְּכֶ֑ם וַהֲסִ֨רֹתִ֜י אֶת־לֵ֤ב הָאֶ֙בֶן֙ מִבְּשַׂרְכֶ֔ם וְנָתַתִּ֥י לָכֶ֖ם לֵ֥ב בָּשָֽׂר׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-iv-vaeschanan-5670-02-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vaeschanan-5670-02-08",
+          "sefaria_ref": "Mishneh Torah, Repentance 9:2",
+          "display_he": "רמב\"ם, הלכות תשובה ט׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          74,
+          106
+        ]
+      ],
+      "angle_id": "ang-4aaca1ef",
+      "angle_label_he": "הסרת לב האבן וממשלת השכל",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Abarbanel on Ezekiel 36:26:1",
+          "display_he": "אברבנאל על יחזקאל ל״ו:כ״ו:א׳",
+          "sefaria_url": "https://www.sefaria.org/Abarbanel_on_Ezekiel_36.26.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הסרת לב האבן וממשלת השכל",
+          "one_line_note_he": "אברבנאל מבאר שהסרת לב האבן לעתיד לבוא רומזת לביטול היצר הרע ושעבוד הלב לשכל",
+          "excerpt_he": "ואמר שכדי שלא ישובו לחטוא עוד יתן לב חדש ורוח חדשה בקרבם והוא רמז ליושר התאוות וממשלת השכל, ועל ביטול היצר הרע אמר והסירותי את לב האבן מבשרכם ונתתי לכם לב בשר רוצה לומר נכנע ומשועבד לשכל לא קשה כאבן ואין הכוונה בייעוד הזה שיבטל הבחירה והאפשרות ויהיו בני אדם מוכרחים במעשיהם אלא שיעשה הקדוש ברוך הוא לעיניהם כל כך מהאותות"
+        },
+        {
+          "sefaria_ref": "Radak on Ezekiel 36:26:1",
+          "display_he": "רד\"ק על יחזקאל ל״ו:כ״ו:א׳",
+          "sefaria_url": "https://www.sefaria.org/Radak_on_Ezekiel_36.26.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הסרת לב האבן ונתינת לב שומע",
+          "one_line_note_he": "הרדק מבאר שלעתיד לבוא יוסר הלב הקשה ויינתן לישראל לב שומע לקבל דברי השם באהבה",
+          "excerpt_he": "ונתתי לכם לב חדש ורוח חדשה אתן בקרבכם. החדוש הוא שיהיה להם לב שומע ורוח נכונה לקבל דברי האל יתברך באהבה וכן ת\"י לב דחיל ורוח דחילא וכן לב האבן תרגם ליבא רשיעא דהוא תקיף כאבנא:"
+        },
+        {
+          "sefaria_ref": "Malbim on Ezekiel 36:26:1",
+          "display_he": "מלבי\"ם על יחזקאל ל״ו:כ״ו:א׳",
+          "sefaria_url": "https://www.sefaria.org/Malbim_on_Ezekiel_36.26.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "תיקון הלב והרוח לעתיד לבוא",
+          "one_line_note_he": "המלבי״ם מבאר שבהסרת לב האבן יתוקנו הלב והרוח כך שינטו רק אל הטוב",
+          "excerpt_he": "ונתתי לכם לב חדש, שעד עתה היו הסבות אל החטא, הלב והרוח, הלב מצייר כח המושל שנוטה אל התאוה, והרוח מצייר הציורים הרעים שמעלה ציורים אל הלב לרוע, ועי\"ז הלב מושל וגומר הרע, ואני אתן לכם לב חדש שיהיה נוטה רק אל הטוב וכן הציורים שיעלו ברוח יהיו רק טובים, וכן עד עתה היה הלב קשה מלקבל המוסר והתוכחה כמו האבן שקשה לחקוק בו אסיר"
+        }
+      ]
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vaeschanan-5670-02-01",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "חטאו בכפלים לקתה בכפלים והתנחמו בכפלים",
+      "target_work": {
+        "sefer_he": "נצח ישראל",
+        "author_he": "מהר\"ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "תורת המהר\"ל מפראג",
+        "reliability": "primary"
+      },
+      "display_ref_he": "נצח ישראל מ״ט:ז׳",
+      "sefaria_ref": "Netzach Yisrael 49:7",
+      "sefaria_url": "https://www.sefaria.org/Netzach_Yisrael_49.7",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "ובמדרש, חטאה בכפלים \"חטא חטאה ירושלים\" (איכה א, ח), ולקו בכפלים \"כי לקחה מיד ה' כפלים בכל חטאותיה\" (ישעיה מ, ב), ומתנחמים בכפלים \"נחמו נחמו עמי\" (ישעיה מ, א). וביאור זה - כפל חטא של ישראל, כי לפי מעלת צורתן האלקית, אין ראוי שיהיה בישראל חטא. כי האומות שחוטאים מפני שעצמן הם בעלי חומר, לכך לא נחשב החטא שלהם בכפל, כמו החטא של ישראל שנחשב חטאם בכפל, כי הכפל מורה על הצורה. כי אצל האומות הצורה בטילה אצל החומר, ולכך אין להם מדריגה שניה, רק מדריגה חמרית בלבד. אבל ישראל בעצמם יש להם מעלת הצורה, ולכך חטאם בכפל מצד הצורה, שהיא שנית על מדריגת החומר. ולקו בכפלים, פירוש, כשם שחטא שלהם אינו לפי מעלת צורתם הנבדלת, שאין ראוי שיהיה בהם חטא לפי מעלתם הנבדלת, ולכך לקו בכפלים, שכל מכות היה שלא בטבע, כי היו מכות מופלאות ומבדלות גם כן, כפי מדריגת הצורה. וכן מתנחמים בנחמות כפולים. והם נחמות שהם שלא בטבע, וכולם הם נחמות אלקיים...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "בנצח ישראל מבאר המהר״ל כי כפל החטא והעונש והנחמה נובע ממעלת הצורה הנבדלת של ישראל מעל החומר, מה שמעמיד את המאמר בזווית מהותית המקבילה לביאור השם משמואל מצד גרירת המעשה והאונס.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5670-02-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "המהרל מבאר שהחטא העונש והנחמה בישראל הם בכפליים מפני שיש להם מדרגה שנייה של צורה אלוקית."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Netzach Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001741131/NLI",
+      "shared_anchors": [
+        "Isaiah 40:1"
+      ],
+      "guiding_question_he": "כיצד מבאר המהר״ל את הכפל בחטא בעונש ובנחמה מצד מעלת הצורה שבישראל?"
+    },
+    {
+      "parallel_id": "par-vaeschanan-5670-02-02",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "חטאו בכפלים ולקו בכפלים",
+      "target_work": {
+        "sefer_he": "ערבי נחל",
+        "author_he": "רבי דוד שלמה אייבשיץ",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "galicia_hungary",
+        "reliability": "primary"
+      },
+      "display_ref_he": "ערבי נחל, נצבים ב׳:ע״ג",
+      "sefaria_ref": "Arvei Nachal, Nitzavim 2:73",
+      "sefaria_url": "https://www.sefaria.org/Arvei_Nachal%2C_Nitzavim_2.73",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "ונקדים עוד מה שפירשתי מאמר רז\"ל (איכה רבה ה, סה) חטאו בכפלים ולקו בכפלים חטאו בכפלים דכתיב (איכה א, יח) חטא חטאה ירושלים ולקו בכפלים כדכתיב (ישעיה מ, ב) כי לקתה מיד ה' כפלים בכל חטאותיה, והקשו המפרשים איך יצוייר חטא בכפלים הלא חטא היינו מי שעובר על מה שכתוב בתורה, ואם יאמר חטאה בכפלים היינו שעשה עבירות פעמים הרבה, מהו אומרו ולקו בכפלים, למה זה נקרא כפלים, הרי ודאי לפי מנין העבירות שעשה ככה הוא העונש. וביארתי דבר זה על פי דברי חובת הלבבות שאמר החכם לתלמידיו אילו לא היה לכם עון הייתי מפחד עליכם במה שהוא יותר חמור מהעון אמרו לו ומהו אמר להם הגאוה והגאון ע\"כ. הנה הסביר להם שלפעמים עבירה שאדם נכשל בה הוא לא יותר טובה מאם עושה מצוה, כי הגאוה הוא חמור יותר מהעון כי הוא נחשב כעובד עבודת גלולים, ולכן האדם אשר לא בא שום עבירה לידו יצוייר לו שעי\"ז יבא התרוממות וגיאות בלבו עבור שאפילו פעם אחד לא עשה עבירה, משא\"כ כשנכשל...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "הערבי נחל מעורר את עצם השאלה היאך שייך כפל בחטא ובעונש מעבר למנין העבירות, ומבאר על פי חובת הלבבות את ההשלכה הפנימית של הכשלון ביחס לגאוה, כזווית נוספת להבנת המדרש.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vaeschanan-5670-02-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "הערבי נחל מקשה כיצד ייתכן חטא ועונש בכפליים ומבאר זאת על פי חומרת הגאווה שבחובות הלבבות."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Arvei_Nachal%2C_Nitzavim_2.73",
+      "guiding_question_he": "כיצד מתרץ הערבי נחל את קושיית המפרשים על הגדרת החטא והעונש בכפלים?"
+    }
+  ],
+  "theme_memberships": []
+}
