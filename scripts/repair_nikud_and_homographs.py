@@ -28,6 +28,7 @@ from smlib.hebrew_norm import (
     STOPWORDS_HE,
     expand_search_abbreviations,
     fold_final_letters,
+    is_phonologically_impossible_nikud,
     is_valid_proclitic_prefix,
     matches_with_proclitics,
     norm_quotes,
@@ -37,7 +38,7 @@ from smlib.hebrew_norm import (
     strip_proclitic_prefix,
     strip_proclitics,
 )
-from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
+from smlib.hebrew_text import DIACRITICS_RE, canonicalize_pointed_hebrew_key, strip_diacritics
 from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite, safe_slug
 from smlib.logging_utils import get_logger
 
@@ -1277,23 +1278,58 @@ def _cached_rabbinic_rules(resolved_path: str) -> tuple[dict[str, Any], ...]:
     return tuple(load_rabbinic_nikud_rules(Path(resolved_path)))
 
 
-def _load_learned_nikud_state(
+_LEARNED_NIKUD_CACHE: dict[
+    tuple[str, int, int],
+    tuple[list[dict[str, Any]], set[str], dict[str, dict[str, Any]], dict[str, str]],
+] = {}
+
+
+def _load_learned_nikud_full(
     learning_path: Path | None = None,
-) -> tuple[list[dict[str, Any]], set[str]]:
+) -> tuple[list[dict[str, Any]], set[str], dict[str, dict[str, Any]], dict[str, str]]:
     lp = Path(learning_path) if learning_path is not None else DEFAULT_LEARNING_PATH
     if not lp.exists():
-        return [], set()
+        return [], set(), {}, {}
+    try:
+        st = lp.stat()
+        ck = (str(lp.resolve()), int(st.st_mtime_ns), int(st.st_size))
+    except OSError:
+        return [], set(), {}, {}
+    cached = _LEARNED_NIKUD_CACHE.get(ck)
+    if cached is not None:
+        return cached
     try:
         store = AdaptiveLearningStore.load(lp)
     except Exception as exc:
         log.debug("Could not load nikud adaptive learning state from %s: %s", lp, exc)
-        return [], set()
+        return [], set(), {}, {}
     bigrams: list[dict[str, Any]] = []
     for pay in store.get_active_payloads("nikud", "learned_bigram_overrides").values():
         if pay.get("core_cons") and pay.get("target_pointed"):
             if strip_diacritics(str(pay["target_pointed"])) == str(pay["core_cons"]):
                 bigrams.append(pay)
+    malformed: dict[str, dict[str, Any]] = {}
+    for pay in store.get_active_payloads("nikud", "learned_malformed_repairs").values():
+        bad_p = canonicalize_pointed_hebrew_key(str(pay.get("bad_pointed") or "").strip())
+        good_p = canonicalize_pointed_hebrew_key(str(pay.get("good_pointed") or "").strip())
+        if bad_p and good_p and strip_diacritics(bad_p) == strip_diacritics(good_p):
+            malformed[bad_p] = pay
+    canonicals: dict[str, str] = {}
+    for pay in store.get_active_payloads("nikud", "learned_unigram_canonicals").values():
+        cons = str(pay.get("core_cons") or "").strip()
+        tgt = canonicalize_pointed_hebrew_key(str(pay.get("target_pointed") or "").strip())
+        if cons and tgt and strip_diacritics(tgt) == cons:
+            canonicals[cons] = tgt
     suppressed = store.get_active_set("nikud", "suppressed_morph_rules")
+    res = (bigrams, suppressed, malformed, canonicals)
+    _LEARNED_NIKUD_CACHE[ck] = res
+    return res
+
+
+def _load_learned_nikud_state(
+    learning_path: Path | None = None,
+) -> tuple[list[dict[str, Any]], set[str]]:
+    bigrams, suppressed, _malformed, _canonicals = _load_learned_nikud_full(learning_path)
     return bigrams, suppressed
 
 
@@ -1422,13 +1458,22 @@ def apply_collocation_guardrails(
     *,
     rules: list[dict[str, Any]] | None = None,
     learned_bigrams: list[dict[str, Any]] | None = None,
+    learned_malformed: dict[str, dict[str, Any]] | None = None,
+    learned_canonicals: dict[str, str] | None = None,
+    learning_path: Path | None = None,
 ) -> None:
-    """Layer 3: structural normalizations, declarative `rabbinic_nikud_rules.json`, and learned bigrams."""
+    """Layer 3: universal phonological laws, declarative rules, and adaptive nikud learning."""
     stripped = [na.strip_nikud(w).strip(na.PUNCT_TRIM) for w in raw_words]
     n = len(raw_words)
     active_rules = list(rules) if rules is not None else list(_cached_rabbinic_rules(str(RABBINIC_RULES_PATH)))
-    if learned_bigrams is None:
-        learned_bigrams, _ = _load_learned_nikud_state()
+    if learned_bigrams is None or learned_malformed is None or learned_canonicals is None:
+        l_bg, _l_sup, l_mal, l_can = _load_learned_nikud_full(learning_path)
+        if learned_bigrams is None:
+            learned_bigrams = l_bg
+        if learned_malformed is None:
+            learned_malformed = l_mal
+        if learned_canonicals is None:
+            learned_canonicals = l_can
 
     rules_by_stem: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in active_rules:
@@ -1588,17 +1633,70 @@ def apply_collocation_guardrails(
             if applied_rule:
                 continue
 
+        _PROTECTED_OVERLAY_TAGS = {"sefaria_overlay", "shingle_overlay", "canonical_repeat_overlay"}
+
+        # Adaptive learned malformed repairs (exact garbled/impossible pointed -> canonical pointed)
+        if layer_tags[i] not in _PROTECTED_OVERLAY_TAGS and learned_malformed:
+            _cl, ch_core, _ct = strip_outer_punct(choices[i])
+            ch_key = canonicalize_pointed_hebrew_key(ch_core)
+            mal_pay = learned_malformed.get(ch_key)
+            if mal_pay is not None:
+                proj = na.project_nikud_onto_raw(rtok, str(mal_pay["good_pointed"]))
+                if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
+                    choices[i] = proj
+                    layer_tags[i] = "colloc_learned_malformed"
+                    continue
+
+        # Structural 6: Universal Hebrew phonological impossibility guard (word-agnostic)
+        if layer_tags[i] not in _PROTECTED_OVERLAY_TAGS:
+            _cl, ch_core, _ct = strip_outer_punct(choices[i])
+            nxt_c = stripped[i + 1] if i + 1 < n else ""
+            phon_defect = is_phonologically_impossible_nikud(ch_core, nxt_c)
+            if phon_defect:
+                repaired_core: str | None = None
+                if phon_defect == "mah_segol_before_non_guttural":
+                    repaired_core = "מַה"
+                elif phon_defect == "kamah_segol":
+                    repaired_core = "כַּמָּה"
+                elif phon_defect == "post_she_heh_shva":
+                    repaired_core = ch_core.replace("ה\u05b0יו", "ה\u05b8יו", 1)
+                elif w in learned_canonicals:
+                    repaired_core = learned_canonicals[w]
+                else:
+                    # Prefer first Dicta option that does not violate phonological grammar
+                    for opt in opts:
+                        opt_clean = na.clean_dicta_option(opt).strip(na.PUNCT_TRIM)
+                        if (
+                            opt_clean
+                            and strip_diacritics(opt_clean) == w
+                            and not is_phonologically_impossible_nikud(opt_clean, nxt_c)
+                        ):
+                            repaired_core = opt_clean
+                            break
+                if repaired_core:
+                    proj = na.project_nikud_onto_raw(rtok, repaired_core)
+                    if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
+                        choices[i] = proj
+                        layer_tags[i] = f"colloc_phonological_{phon_defect}"
+                        continue
+
         # Adaptive learned bigram overrides (nikud pipeline in AdaptiveLearningStore)
         if layer_tags[i] != "sefaria_overlay" and w in bigrams_by_cons:
             for bg in bigrams_by_cons[w]:
                 direction = bg.get("direction")
                 nbr_c = str(bg.get("neighbor_cons") or bg.get("neighbor_stem") or "")
                 tgt_p = str(bg.get("target_pointed") or "")
+                use_proc = bool(bg.get("match_proclitics", False))
                 if not nbr_c or not tgt_p:
                     continue
-                hit_nbr = (direction == "next" and i + 1 < n and norm_quotes(stripped[i + 1]) == nbr_c) or (
-                    direction == "prev" and i >= 1 and norm_quotes(stripped[i - 1]) == nbr_c
-                )
+                if direction == "next" and i + 1 < n:
+                    nxt_norm = norm_quotes(stripped[i + 1])
+                    hit_nbr = matches_with_proclitics(nxt_norm, [nbr_c]) if use_proc else (nxt_norm == nbr_c)
+                elif direction == "prev" and i >= 1:
+                    prv_norm = norm_quotes(stripped[i - 1])
+                    hit_nbr = matches_with_proclitics(prv_norm, [nbr_c]) if use_proc else (prv_norm == nbr_c)
+                else:
+                    hit_nbr = False
                 if hit_nbr:
                     proj = na.project_nikud_onto_raw(rtok, tgt_p)
                     if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):

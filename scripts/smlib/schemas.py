@@ -49,6 +49,7 @@ __all__ = [
     "ZoneCompatibilityOutcome",
     "RerankSliceKey",
     "CoreCitationOutcome",
+    "NikudRepairFeedback",
     "GirsaResolution",
     "RangePlanTarget",
     "RangePlan",
@@ -892,6 +893,22 @@ def load_range_plan(run_dir: Path) -> RangePlan:
     if not isinstance(raw, dict):
         raise ValueError(f"Invalid range_plan.json in {run_dir}: expected JSON object")
     return RangePlan.model_validate(raw)
+
+
+class NikudRepairFeedback(_StrictSchemaModel):
+    """Typed nikud repair feedback record for `AdaptiveLearningStore` (`nikud` pipeline)."""
+
+    source_id: str = Field(default="user_report", min_length=1)
+    bad_pointed: str = ""
+    good_pointed: str = ""
+    direction: Literal["", "prev", "next"] = ""
+    core_cons: str = ""
+    neighbor_cons: str = ""
+    target_pointed: str = ""
+    match_proclitics: bool = False
+    allow_proclitics: bool = False
+    example: str = ""
+    pin: bool | None = None
 
 
 def resolve_run_scope(run_dir: Path, maamarim_dir: Path) -> RunScope:

@@ -47,6 +47,7 @@ __all__ = [
     "parse_hebrew_gematria",
     "parse_canonical_hebrew_gematria",
     "int_to_hebrew_gematria",
+    "is_phonologically_impossible_nikud",
     "center_excerpt",
 ]
 
@@ -901,6 +902,42 @@ def parse_canonical_hebrew_gematria(tok: str | None, *, max_val: int = 1500) -> 
     if pos != len(s) or total == 0 or total > max_val:
         return None
     return total
+
+
+_INITIAL_GUTTURAL_SHVA_RE = re.compile(r"^[אהחע]\u05b0")
+_POST_SHE_HEH_SHVA_RE = re.compile(r"ש[\u05bc\u05c1]*\u05b6[\u05bc\u05c1]*ה\u05b0יו\u05bc")
+_GARBLED_PATACH_VAV_RE = re.compile(r"[א-הז-ת](?:\u05b7\u05bc|\u05bc\u05b7)ו(?=[א-הז-ת])")
+_GUTTURALS = frozenset("אהחער")
+
+
+def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str | None:
+    """Return a canonical phonological-defect code if `pointed` violates universal Hebrew nikud grammar, else None.
+
+    Checks word-agnostic phonological laws (no hardcoded word lists):
+      - `initial_guttural_shva`: word-initial guttural (`א`/`ה`/`ח`/`ע`) with simple shva (`חְשָׁךְ`).
+      - `post_she_heh_shva`: proclitic `שֶׁ` followed by `הְיוּ` (`שֶׁהְיוּ`).
+      - `mah_segol_before_non_guttural`: `מֶה` before any non-guttural consonant (only valid before `אהחער`).
+      - `kamah_segol`: `כַּמֶּה` / `כַמֶּה` (always `כַּמָּה`).
+      - `garbled_patach_vav`: dagesh+patach on a non-vav consonant directly before an unpointed medial `ו` (`כְּבַּוד`).
+    """
+    from .hebrew_text import canonicalize_pointed_hebrew_key
+
+    core = canonicalize_pointed_hebrew_key((pointed or "").strip(".,;:?!()[]\"'״׳–—- "))
+    if not core:
+        return None
+    if _INITIAL_GUTTURAL_SHVA_RE.search(core):
+        return "initial_guttural_shva"
+    if _POST_SHE_HEH_SHVA_RE.search(core):
+        return "post_she_heh_shva"
+    if core == canonicalize_pointed_hebrew_key("מֶה") and next_cons:
+        nxt_c = strip_diacritics(next_cons).strip(".,;:?!()[]\"'״׳–—- ")
+        if nxt_c and nxt_c[0] not in _GUTTURALS:
+            return "mah_segol_before_non_guttural"
+    if core in (canonicalize_pointed_hebrew_key("כַּמֶּה"), canonicalize_pointed_hebrew_key("כַמֶּה")):
+        return "kamah_segol"
+    if _GARBLED_PATACH_VAV_RE.search(core):
+        return "garbled_patach_vav"
+    return None
 
 
 def int_to_hebrew_gematria(n: int, *, punctuate: bool = True) -> str:

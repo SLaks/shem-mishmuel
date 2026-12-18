@@ -34,7 +34,14 @@ from smlib.citation_graph import is_clean_angle_label_he
 from smlib.citation_matcher import close_citation_spans, is_quote_only_parallel
 from smlib.citation_scorer import check_status_lattice
 from smlib.editorial_sync import verify_segment_editorial_parity
-from smlib.hebrew_norm import expand_search_abbreviations, fold_final_letters, norm_search_text, skeleton_vav_yod
+from smlib.hebrew_norm import (
+    expand_search_abbreviations,
+    fold_final_letters,
+    is_phonologically_impossible_nikud,
+    norm_search_text,
+    skeleton_vav_yod,
+)
+from smlib.hebrew_text import canonicalize_pointed_hebrew_key
 from smlib.io import atomic_write_json, fast_loads, open_readonly_or_empty_sqlite
 from smlib.logging_utils import record_pipeline_issue
 from smlib.obligation_ledger import audit_maamar_obligations, load_authority_index
@@ -552,6 +559,7 @@ def audit_corpus_process(
     shards_dir: Path,
     db_path: Path,
     run_dir: Path | None = None,
+    learning_path: Path | None = None,
 ) -> dict[str, Any]:
     """Run a 10-point systemic health audit across shards (or `--run-dir`) and `sefaria.sqlite`."""
     shard_paths = sorted(shards_dir.rglob("*.json"))
@@ -580,13 +588,18 @@ def audit_corpus_process(
         r"(?:י\u05b4ח\u05b0?י\u05b6'\s+או\u05b9?תו\u05b9|ה\u05b2ד\u05b8ח\u05b8ה\s+א\u05b6ת|נ\u05b5ר\u05b0ד|"
         r"ל\u05b9א\s+נ\u05b9אמ\u05b7ר|ת\u05bcו\u05b9א\u05b4ר|ה\u05b8א\u05b1ד\u05b9ם|מ\u05b4י\u05bc\u05b8ד\u05b8ן|"
         r"וכו'\s+ו\u05b7י\u05bc|ב\u05bc\u05b0ש\u05c1\u05b7ב\u05bc\u05b8ת\s+ב\u05bc\u05b8ר\u05b0כו\u05bc|"
-        r"מ\u05b4כ\u05bc\u05b4ל\u05bc\u05b8ה|א\u05b5ינו\u05b9\s+מ\u05b7נ\u05bc\u05b4יח\u05b7|א\u05b7ח\u05b7ר\s+ה\u05b4ת\u05b0ו\u05b7ד\u05bc\u05b0עו\u05bc|"
-        r"כ\u05bc?\u05b0ח\u05b7ו\u05b9ת|מ\u05b4ט\u05bc?\u05b8ע\u05b7ם|כ\u05bc?\u05b7מ\u05bc?\u05b6ה|מ\u05b6ה\s+ש\u05c1|"
-        r"מ\u05b5או\u05bcמ\u05b8ה|כ\u05bc?\u05b0ב\u05bc?\u05b7וד|מ\u05b5עו\u05b9ל\u05b4ם|ש\u05c1\u05b6ה\u05b0יו\u05bc|"
-        r"ח\u05b0ש\u05c1\u05b8ך\u05b0|מ\u05b4ת\u05bc?\u05b9נ\u05b6ת|כ\u05bc?\u05b0ט\u05b8ב\u05b7ע|"
-        r"ל\u05b0פ\u05b8נ\u05b7י\s+ר\u05b6ג\u05b7ע|מ\u05b7ת\u05bc?\u05b0נ\u05b7ת\s+ש\u05c1\u05b6מ\u05bc?\u05b8י\u05b4ם|"
-        r"פ\u05bc?\u05b8ש\u05c1ו\u05bcט\s+ה\u05b2מו\u05b9נ\u05b5י|ש\u05c1\u05b6ק\u05bc?\u05b7נ\u05b0או\u05b9)"
+        r"מ\u05b4כ\u05bc\u05b4ל\u05bc\u05b8ה|א\u05b5ינו\u05b9\s+מ\u05b7נ\u05bc\u05b4יח\u05b7|א\u05b7ח\u05b7ר\s+ה\u05b4ת\u05b0ו\u05b7ד\u05bc\u05b0עו\u05bc)"
     )
+    learned_malformed_bad: set[str] = set()
+    eff_lp = DEFAULT_LEARNING_PATH if learning_path is None else learning_path
+    if eff_lp.exists():
+        l_store = AdaptiveLearningStore.load(eff_lp)
+        if not l_store.degraded:
+            learned_malformed_bad = {
+                canonicalize_pointed_hebrew_key(str(p.get("bad_pointed") or "").strip())
+                for p in l_store.get_active_payloads("nikud", "learned_malformed_repairs").values()
+                if p.get("bad_pointed")
+            }
 
     with open_readonly_or_empty_sqlite(db_path) as sconn:
         cols = {str(r[1]) for r in sconn.execute("PRAGMA table_info(segments)").fetchall()}
@@ -651,7 +664,14 @@ def audit_corpus_process(
             si = int(seg.get("seg_index") or 0)
             raw = str(seg.get("source_raw") or "")
             nk = str(seg.get("source_nikud") or "")
-            if nikud_trap_re.search(nk):
+            nk_toks = [canonicalize_pointed_hebrew_key(t.strip(".,;:?!()[]\"'״׳–—- ")) for t in nk.split()]
+            has_phon_or_mal = any(
+                (t in learned_malformed_bad)
+                or bool(is_phonologically_impossible_nikud(t, nk_toks[ti + 1] if ti + 1 < len(nk_toks) else ""))
+                for ti, t in enumerate(nk_toks)
+                if t
+            )
+            if nikud_trap_re.search(nk) or has_phon_or_mal:
                 metrics["syntactic_nikud_traps"] += 1
             sc = by_seg.get(si, [])
             seen_conc: set[str] = set()

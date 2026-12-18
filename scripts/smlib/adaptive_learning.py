@@ -26,27 +26,29 @@ if __package__ in (None, ""):
     _SCRIPTS_DIR = Path(__file__).resolve().parents[1]
     if str(_SCRIPTS_DIR) not in sys.path:
         sys.path.insert(0, str(_SCRIPTS_DIR))
-    from collections.abc import Mapping, Sequence
+    from collections.abc import Collection, Mapping, Sequence
     from smlib.blind import coerce_verdict
     from smlib.hebrew_norm import STOPWORDS_HE, norm_quotes
-    from smlib.hebrew_text import strip_diacritics
-    from smlib.io import atomic_write_json, file_lock
+    from smlib.hebrew_text import canonicalize_pointed_hebrew_key, strip_diacritics
+    from smlib.io import atomic_write_json, fast_loads, file_lock
     from smlib.logging_utils import get_logger
     from smlib.schemas import (
         CoreCitationOutcome,
+        NikudRepairFeedback,
         TypoBlindVerdict,
         TypoTriageVerdict,
         ZoneCompatibilityOutcome,
     )
 else:
-    from collections.abc import Mapping, Sequence
+    from collections.abc import Collection, Mapping, Sequence
     from .blind import coerce_verdict
     from .hebrew_norm import STOPWORDS_HE, norm_quotes
-    from .hebrew_text import strip_diacritics
-    from .io import atomic_write_json, file_lock
+    from .hebrew_text import canonicalize_pointed_hebrew_key, strip_diacritics
+    from .io import atomic_write_json, fast_loads, file_lock
     from .logging_utils import get_logger
     from .schemas import (
         CoreCitationOutcome,
+        NikudRepairFeedback,
         TypoBlindVerdict,
         TypoTriageVerdict,
         ZoneCompatibilityOutcome,
@@ -63,6 +65,8 @@ __all__ = [
     "resolve_learning_path",
     "record_typo_run_feedback",
     "sync_contextual_overrides_to_learning",
+    "record_nikud_repair_feedback",
+    "mine_corpus_nikud_consensus",
 ]
 
 
@@ -164,6 +168,8 @@ PIPELINE_POLICIES: dict[str, dict[str, RulePolicy]] = {
     },
     "nikud": {
         "learned_bigram_overrides": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.95),
+        "learned_malformed_repairs": RulePolicy("accept", min_count=1, min_distinct_sources=1, min_rate=1.0),
+        "learned_unigram_canonicals": RulePolicy("accept", min_count=8, min_distinct_sources=4, min_rate=0.94),
         "suppressed_morph_rules": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.85),
     },
     "obligation_ledger": {
@@ -1268,10 +1274,195 @@ def sync_contextual_overrides_to_learning(
     return {"processed": processed, "promoted": promoted, "skipped_mismatch": skipped_mismatch}
 
 
+def record_nikud_repair_feedback(
+    store: AdaptiveLearningStore,
+    *,
+    repairs: Sequence[NikudRepairFeedback],
+    run_id: str,
+    pin_user_reports: bool = True,
+) -> dict[str, int]:
+    """Feed typed, consonant-locked nikud repairs into `AdaptiveLearningStore` (`nikud` pipeline)."""
+    recorded = 0
+    pinned = 0
+    skipped = 0
+    for item in repairs:
+        src_id = item.source_id
+        should_pin = pin_user_reports if item.pin is None else item.pin
+        bad_p = canonicalize_pointed_hebrew_key(item.bad_pointed.strip())
+        good_p = canonicalize_pointed_hebrew_key(item.good_pointed.strip())
+        if bad_p and good_p:
+            cons = strip_diacritics(good_p)
+            if not cons or strip_diacritics(bad_p) != cons or bad_p == good_p:
+                skipped += 1
+                continue
+            key = f"{bad_p}=>{good_p}"
+            payload = {
+                "bad_pointed": bad_p,
+                "good_pointed": good_p,
+                "core_cons": cons,
+                "allow_proclitics": item.allow_proclitics,
+            }
+            store.record_observation(
+                "nikud",
+                "learned_malformed_repairs",
+                key,
+                outcome="accept",
+                source_id=src_id,
+                run_id=run_id,
+                example=item.example or f"{bad_p} -> {good_p}",
+                payload=payload,
+            )
+            if should_pin:
+                store.pin("nikud", "learned_malformed_repairs", key, payload=payload)
+                pinned += 1
+            recorded += 1
+            continue
+
+        direction = item.direction
+        core_cons = item.core_cons.strip()
+        nbr_cons = item.neighbor_cons.strip()
+        tgt_p = canonicalize_pointed_hebrew_key(item.target_pointed.strip())
+        if direction in ("prev", "next") and core_cons and nbr_cons and tgt_p:
+            if strip_diacritics(tgt_p) != core_cons:
+                skipped += 1
+                continue
+            key = f"{direction}:{core_cons}:{nbr_cons}->{tgt_p}"
+            payload = {
+                "direction": direction,
+                "core_cons": core_cons,
+                "neighbor_cons": nbr_cons,
+                "target_pointed": tgt_p,
+                "match_proclitics": item.match_proclitics,
+            }
+            store.record_observation(
+                "nikud",
+                "learned_bigram_overrides",
+                key,
+                outcome="accept",
+                source_id=src_id,
+                run_id=run_id,
+                example=item.example or f"{nbr_cons} | {tgt_p}",
+                payload=payload,
+            )
+            if should_pin:
+                store.pin("nikud", "learned_bigram_overrides", key, payload=payload)
+                pinned += 1
+            recorded += 1
+        else:
+            skipped += 1
+    return {"recorded": recorded, "pinned": pinned, "skipped": skipped}
+
+
+def mine_corpus_nikud_consensus(
+    shards_dir: Path,
+    store: AdaptiveLearningStore,
+    *,
+    excluded_stems: Collection[str],
+    run_id: str = "corpus_nikud_consensus",
+) -> dict[str, int]:
+    """Mine high-dominance non-homograph unigram canonicals and impossible-nikud repairs from corpus shards."""
+    from .hebrew_norm import is_phonologically_impossible_nikud
+
+    if store.has_applied_run("nikud", run_id):
+        return {"canon_promoted": 0, "malformed_promoted": 0, "skipped_already_applied": 1}
+
+    excl = {strip_diacritics(s) for s in excluded_stems if s}
+    form_mids: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+    form_counts: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    impossible_seen: dict[str, set[str]] = defaultdict(set)
+
+    for sp in sorted(Path(shards_dir).rglob("*.json")):
+        try:
+            doc = fast_loads(sp.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            log.warning("Skipping unreadable shard %s during nikud consensus mining: %s", sp, exc)
+            continue
+        mid = str(doc.get("maamar_id") or sp.stem)
+        for seg in doc.get("segments") or []:
+            nk = str(seg.get("source_nikud") or "")
+            if not nk:
+                continue
+            toks = [canonicalize_pointed_hebrew_key(t.strip(".,;:?!()[]\"'״׳–—- ")) for t in nk.split()]
+            for idx, tok in enumerate(toks):
+                if not tok or '"' in tok or "'" in tok:
+                    continue
+                cons = strip_diacritics(tok)
+                if len(cons) < 3 or not re.fullmatch(r"[א-ת]+", cons):
+                    continue
+                if tok == cons:
+                    continue
+                nxt = toks[idx + 1] if idx + 1 < len(toks) else ""
+                if is_phonologically_impossible_nikud(tok, nxt):
+                    impossible_seen[tok].add(mid)
+                form_mids[cons][tok].add(mid)
+                form_counts[cons][tok] += 1
+
+    canon_promoted = 0
+    malformed_promoted = 0
+    for cons, buckets in sorted(form_counts.items()):
+        if cons in excl:
+            continue
+        total = sum(buckets.values())
+        if total < 8:
+            continue
+        best_form, best_cnt = max(buckets.items(), key=lambda kv: kv[1])
+        if is_phonologically_impossible_nikud(best_form):
+            continue
+        mids = sorted(form_mids[cons][best_form])
+        if best_cnt / total >= 0.94 and len(mids) >= 4:
+            key = f"{cons}=>{best_form}"
+            payload = {"core_cons": cons, "target_pointed": best_form, "dominance": round(best_cnt / total, 4)}
+            for m_id in mids[:12]:
+                prev_st, new_st = store.record_observation(
+                    "nikud",
+                    "learned_unigram_canonicals",
+                    key,
+                    outcome="accept",
+                    source_id=m_id,
+                    run_id=run_id,
+                    example=f"{cons} -> {best_form} ({best_cnt}/{total})",
+                    payload=payload,
+                )
+                if prev_st != "promoted" and new_st == "promoted":
+                    canon_promoted += 1
+
+        if best_cnt >= 5 and len(mids) >= 3:
+            for bad_form in sorted(buckets.keys()):
+                if bad_form != best_form and bad_form in impossible_seen:
+                    m_key = f"{bad_form}=>{best_form}"
+                    m_pay = {
+                        "bad_pointed": bad_form,
+                        "good_pointed": best_form,
+                        "core_cons": cons,
+                        "allow_proclitics": False,
+                    }
+                    for b_mid in sorted(impossible_seen[bad_form]):
+                        prev_st, new_st = store.record_observation(
+                            "nikud",
+                            "learned_malformed_repairs",
+                            m_key,
+                            outcome="accept",
+                            source_id=b_mid,
+                            run_id=run_id,
+                            example=f"{bad_form} -> {best_form}",
+                            payload=m_pay,
+                        )
+                        if prev_st != "promoted" and new_st == "promoted":
+                            malformed_promoted += 1
+
+    store.mark_run_applied("nikud", run_id)
+    return {"canon_promoted": canon_promoted, "malformed_promoted": malformed_promoted}
+
+
 def _main() -> int:
     ap = argparse.ArgumentParser(description="Adaptive Learning Store CLI")
     ap.add_argument(
         "--sync-nikud-overrides", action="store_true", help="Sync contextual nikud overrides to bigram rules"
+    )
+    ap.add_argument(
+        "--mine-nikud-consensus",
+        action="store_true",
+        help="Mine corpus-wide non-homograph unigram canonicals and impossible-nikud repairs",
     )
     ap.add_argument("--learning-path", default=str(DEFAULT_LEARNING_PATH))
     args = ap.parse_args()
@@ -1285,6 +1476,22 @@ def _main() -> int:
             ),
         )
         print("Synced nikud contextual overrides:", res)
+        return 0
+    if args.mine_nikud_consensus:
+        rules_path = ROOT / "local_db" / "rabbinic_nikud_rules.json"
+        excl_stems: set[str] = set()
+        if rules_path.exists():
+            rdoc = fast_loads(rules_path.read_text(encoding="utf-8"))
+            excl_stems = {str(r.get("stem") or "") for r in rdoc.get("rules") or [] if r.get("stem")}
+        res = AdaptiveLearningStore.locked_update(
+            Path(args.learning_path),
+            lambda store: mine_corpus_nikud_consensus(
+                ROOT / "data" / "maamarim",
+                store,
+                excluded_stems=excl_stems,
+            ),
+        )
+        print("Mined corpus nikud consensus:", res)
         return 0
     ap.print_help()
     return 1

@@ -23,7 +23,6 @@ if str(SCRIPTS_DIR) not in sys.path:
 from smlib import citation_matcher as cm
 from smlib import citation_scorer as cs
 from smlib import hebrew_norm as hn
-from smlib.hebrew_text import strip_diacritics
 
 
 class TestVayigash26SystemicFixes(unittest.TestCase):
@@ -200,34 +199,95 @@ class TestVayigash26SystemicFixes(unittest.TestCase):
                 scored = cs.score_citation(cit, seg_raw, {"citations": [cit]}, ctx, sqlite_conn=rconn)
             self.assertIn("SUPERCOMMENTARY_OVER_BASE", scored["action_flags"])
 
-    def test_rabbinic_nikud_rules_consonant_lock(self) -> None:
-        rules_path = ROOT / "local_db" / "rabbinic_nikud_rules.json"
-        doc = json.loads(rules_path.read_text(encoding="utf-8"))
-        rule_ids = {r["rule_id"] for r in doc["rules"]}
-        for expected in (
-            "colloc_kochos_defective",
-            "colloc_mitaam_patach",
-            "colloc_hamoni_adj",
-            "colloc_meolam_kamatz",
-            "colloc_shehayu_kamatz",
-            "colloc_kinu_trans",
-            "colloc_matnas_shamayim",
-            "colloc_kavod_garbled",
-            "colloc_matnas_construct",
-            "colloc_mah_before_shin",
-            "colloc_chashach_guttural",
-            "colloc_kamah_kamatz",
-            "colloc_lifnei_rega",
-            "colloc_keteva_segol",
-            "colloc_meumah_shva",
-        ):
-            self.assertIn(expected, rule_ids)
-        for rule in doc["rules"]:
-            self.assertEqual(
-                strip_diacritics(rule["target_pointed"]),
-                rule["stem"],
-                f"Consonant lock broken on rule {rule['rule_id']}",
+    def test_universal_phonological_impossibility_laws(self) -> None:
+        self.assertEqual(hn.is_phonologically_impossible_nikud("חְשָׁךְ"), "initial_guttural_shva")
+        self.assertEqual(hn.is_phonologically_impossible_nikud("עְבוֹדָה"), "initial_guttural_shva")
+        self.assertEqual(hn.is_phonologically_impossible_nikud("שֶׁהְיוּ"), "post_she_heh_shva")
+        self.assertEqual(hn.is_phonologically_impossible_nikud("מֶה", "שעשו"), "mah_segol_before_non_guttural")
+        self.assertEqual(hn.is_phonologically_impossible_nikud("מֶה", "כתב"), "mah_segol_before_non_guttural")
+        # Valid מֶה before guttural must NOT be flagged
+        self.assertIsNone(hn.is_phonologically_impossible_nikud("מֶה", "עשה"))
+        self.assertIsNone(hn.is_phonologically_impossible_nikud("מֶה", "אמר"))
+        self.assertEqual(hn.is_phonologically_impossible_nikud("כַּמֶּה"), "kamah_segol")
+        self.assertEqual(hn.is_phonologically_impossible_nikud("כְּבַּוד"), "garbled_patach_vav")
+        self.assertIsNone(hn.is_phonologically_impossible_nikud("כָּבוֹד"))
+        # Valid ktiv-male doubled-vav & infinitive forms must NOT be falsely flagged
+        self.assertIsNone(hn.is_phonologically_impossible_nikud("בְּוַודַּאי"))
+        self.assertIsNone(hn.is_phonologically_impossible_nikud("לְהִתְוַודֵּעַ"))
+        self.assertIsNone(hn.is_phonologically_impossible_nikud("מִצְוַות"))
+        self.assertIsNone(hn.is_phonologically_impossible_nikud("שֶׁהְיוֹת"))
+
+    def test_adaptive_nikud_learning_and_generalized_guardrails(self) -> None:
+        import tempfile
+
+        import repair_nikud_and_homographs as rnh
+        from smlib.adaptive_learning import (
+            AdaptiveLearningStore,
+            mine_corpus_nikud_consensus,
+            record_nikud_repair_feedback,
+        )
+        from smlib.schemas import NikudRepairFeedback
+
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            lp = td_p / "pipeline_learning.json"
+            shards_dir = td_p / "maamarim"
+            shards_dir.mkdir()
+
+            # Create 5 synthetic shards where `חשך` is overwhelmingly `חָשַׁךְ` (9/10) with 1 impossible `חְשָׁךְ`
+            for i in range(5):
+                nk_text = "חָשַׁךְ חָשַׁךְ" if i < 4 else "חָשַׁךְ חְשָׁךְ"
+                (shards_dir / f"m-{i}.json").write_text(
+                    json.dumps({"maamar_id": f"m-{i}", "segments": [{"seg_index": 1, "source_nikud": nk_text}]}),
+                    encoding="utf-8",
+                )
+
+            store = AdaptiveLearningStore.load(lp)
+            mined = mine_corpus_nikud_consensus(shards_dir, store, excluded_stems=set(), run_id="test_mine")
+            self.assertGreaterEqual(mined["malformed_promoted"], 1)
+
+            fb = record_nikud_repair_feedback(
+                store,
+                repairs=[
+                    NikudRepairFeedback(bad_pointed="כְּחַוֹת", good_pointed="כֹּחוֹת", source_id="vayigash-5678-01"),
+                    NikudRepairFeedback(
+                        direction="prev",
+                        core_cons="המוני",
+                        neighbor_cons="פשוט",
+                        target_pointed="הֲמוֹנִי",
+                        match_proclitics=True,
+                        source_id="vayigash-5678-01",
+                    ),
+                    # Consonant-lock mismatch must be rejected
+                    NikudRepairFeedback(bad_pointed="כְּחַוֹת", good_pointed="כּוֹחוֹת", source_id="bad"),
+                ],
+                run_id="test_fb",
             )
+            self.assertEqual(fb["recorded"], 2)
+            self.assertEqual(fb["skipped"], 1)
+            store.save()
+
+            # Verify apply_collocation_guardrails fixes ALL 5 classes with rules=[] (zero word-specific rules!)
+            raw_words = ["מה", "שעשו", "כמה", "שהיו", "חשך", "כחות", "פשוט", "המוני"]
+            choices = ["מֶה", "שֶׁעָשׂוּ", "כַּמֶּה", "שֶׁהְיוּ", "חְשָׁךְ", "כְּחַוֹת", "פָּשׁוּט", "הֲמוֹנֵי"]
+            all_opts = [[c] for c in choices]
+            layer_tags = ["dicta"] * len(raw_words)
+            rnh.apply_collocation_guardrails(
+                raw_words,
+                all_opts,
+                choices,
+                layer_tags,
+                rules=[],
+                learning_path=lp,
+            )
+            from smlib.hebrew_text import canonicalize_pointed_hebrew_key
+
+            self.assertEqual(canonicalize_pointed_hebrew_key(choices[0]), canonicalize_pointed_hebrew_key("מַה"))
+            self.assertEqual(canonicalize_pointed_hebrew_key(choices[2]), canonicalize_pointed_hebrew_key("כַּמָּה"))
+            self.assertEqual(canonicalize_pointed_hebrew_key(choices[3]), canonicalize_pointed_hebrew_key("שֶׁהָיוּ"))
+            self.assertEqual(canonicalize_pointed_hebrew_key(choices[4]), canonicalize_pointed_hebrew_key("חָשַׁךְ"))
+            self.assertEqual(canonicalize_pointed_hebrew_key(choices[5]), canonicalize_pointed_hebrew_key("כֹּחוֹת"))
+            self.assertEqual(canonicalize_pointed_hebrew_key(choices[7]), canonicalize_pointed_hebrew_key("הֲמוֹנִי"))
 
 
 if __name__ == "__main__":
