@@ -93,24 +93,38 @@
   position: absolute;
   left: 0;
   right: 0;
-  padding: 2px var(--s2) 2px 0;
+  padding: 3px var(--s2) 3px 6px;
   font-family: var(--font-ui);
   font-size: 12px;
+  font-weight: 600;
   line-height: 1.4;
-  color: var(--ink-2);
+  color: var(--btn-ink);
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  box-shadow: var(--btn-shadow);
   display: flex;
   align-items: center;
   gap: 5px;
   cursor: pointer;
   border-radius: var(--r1);
-  transition: background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+  transition: background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
 }
 
 .d2-em-item:hover,
 .d2-em-item.is-hover,
 .d2-em-item.is-active {
-  background: var(--slate-wash);
-  color: var(--slate);
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+}
+
+.d2-em-item:hover .d2-em-sig,
+.d2-em-item.is-hover .d2-em-sig,
+.d2-em-item.is-active .d2-em-sig,
+.d2-em-item:hover .sm-seal,
+.d2-em-item.is-hover .sm-seal,
+.d2-em-item.is-active .sm-seal {
+  color: var(--btn-primary-ink);
 }
 
 .d2-em-sig {

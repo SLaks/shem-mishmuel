@@ -140,14 +140,20 @@
   }
   .d1-shoulder-toggle {
     margin-top: var(--s2);
-    border: none;
-    background: transparent;
-    color: var(--slate);
+    border: 1px solid var(--btn-border);
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    border-radius: var(--r1);
+    box-shadow: var(--btn-shadow);
     font-family: var(--font-ui);
     font-size: var(--fs-micro);
     font-weight: 600;
-    padding: 0;
+    padding: 4px 10px;
     cursor: pointer;
+  }
+  .d1-shoulder-toggle:hover {
+    background: var(--btn-bg-hover);
+    border-color: var(--btn-border-hover);
   }
 }
 

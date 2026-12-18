@@ -138,21 +138,22 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  border: 1px solid var(--rule-1);
-  background: transparent;
-  color: var(--ink-3);
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-ink);
   border-radius: var(--r1, 3px);
-  padding: 2px 8px;
+  padding: 4px 10px;
   font-family: var(--font-ui);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  box-shadow: var(--btn-shadow);
   cursor: pointer;
 }
 
 .rtPopoverReportBtn:hover {
-  background: var(--paper-2);
-  border-color: var(--rule-2);
-  color: var(--ink-1);
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-border-hover);
+  color: var(--btn-ink);
 }
 
 .previewPopover {

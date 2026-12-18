@@ -511,6 +511,12 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
       prov === "sefaria"
         ? dict.openFullChapterSefaria.replace(/\s*↗$/, "")
         : dict.openSourceOnProvider(providerLabelUi(uiLang, prov)).replace(/\s*↗$/, "");
+    const extShortLabel =
+      prov === "sefaria"
+        ? dict.slipOpenSefariaShort
+        : dict.slipOpenSourceShort(providerLabelUi(uiLang, prov));
+    const allCitations = currentMaamar?.citations ?? [];
+    const currentCitIdx = allCitations.findIndex((item) => item.citation_id === c.citation_id);
 
     const auditId = c.verification?.audit_id ?? "";
     const audit = auditId !== "" ? auditsById[auditId] : undefined;
@@ -568,51 +574,6 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
           </div>
 
           <div className={styles["headerActions"] ?? ""}>
-            {overlapIds.length > 1 && overlapIdx >= 0 && (
-              <>
-                <button
-                  type="button"
-                  className={styles["headerBtn"] ?? ""}
-                  title={dict.slipPrevOverlap}
-                  aria-label={dict.slipPrevOverlap}
-                  onClick={() => { stepOverlapCitation(-1); }}
-                >
-                  <ChevronStartIcon size={14} />
-                </button>
-                <span className={styles["overlapCounter"] ?? ""} dir="ltr">
-                  {String(overlapIdx + 1)}/{String(overlapIds.length)}
-                </span>
-                <button
-                  type="button"
-                  className={styles["headerBtn"] ?? ""}
-                  title={dict.slipNextOverlap}
-                  aria-label={dict.slipNextOverlap}
-                  onClick={() => { stepOverlapCitation(1); }}
-                >
-                  <ChevronEndIcon size={14} />
-                </button>
-              </>
-            )}
-
-            <button
-              type="button"
-              className={styles["headerBtn"] ?? ""}
-              title={dict.prevCitTitle}
-              aria-label={dict.prevCitTitle}
-              onClick={() => actions.stepCitationInDrawer?.(-1)}
-            >
-              <ChevronStartIcon size={15} />
-            </button>
-            <button
-              type="button"
-              className={styles["headerBtn"] ?? ""}
-              title={dict.nextCitTitle}
-              aria-label={dict.nextCitTitle}
-              onClick={() => actions.stepCitationInDrawer?.(1)}
-            >
-              <ChevronEndIcon size={15} />
-            </button>
-
             {primaryUrl !== "" && (
               <a
                 className={styles["headerBtn"] ?? ""}
@@ -622,7 +583,8 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                 title={extTooltip}
                 aria-label={extTooltip}
               >
-                <ExternalLinkIcon size={15} />
+                <span>{extShortLabel}</span>
+                <ExternalLinkIcon size={14} />
               </a>
             )}
 
@@ -633,10 +595,38 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
               aria-label={dict.closeAria}
               onClick={() => actions.closeDrawerByNav?.()}
             >
-              <CloseIcon size={15} />
+              <CloseIcon size={14} />
             </button>
           </div>
         </div>
+
+        {overlapIds.length > 1 && overlapIdx >= 0 && (
+          <div className={styles["overlapBar"] ?? ""} dir={dir}>
+            <span>{dict.slipOverlapLabel(overlapIdx + 1, overlapIds.length)}</span>
+            <div className={styles["overlapBarActions"] ?? ""}>
+              <button
+                type="button"
+                className={styles["navBtn"] ?? ""}
+                title={dict.slipPrevOverlap}
+                aria-label={dict.slipPrevOverlap}
+                onClick={() => { stepOverlapCitation(-1); }}
+              >
+                <ChevronStartIcon size={14} />
+                <span>{dict.slipPrevBtn}</span>
+              </button>
+              <button
+                type="button"
+                className={styles["navBtn"] ?? ""}
+                title={dict.slipNextOverlap}
+                aria-label={dict.slipNextOverlap}
+                onClick={() => { stepOverlapCitation(1); }}
+              >
+                <span>{dict.slipNextBtn}</span>
+                <ChevronEndIcon size={14} />
+              </button>
+            </div>
+          </div>
+        )}
 
         <div className={styles["scrollArea"] ?? ""} data-slip-scroll="1">
           <div className={styles["layerOne"] ?? ""} dir="rtl">
@@ -680,6 +670,38 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                 )}
               </>
             )}
+          </div>
+
+          <div
+            className={styles["tabBar"] ?? ""}
+            role="tablist"
+            aria-label={dict.drawerAria}
+            dir={dir}
+            onKeyDown={handleTabListKeyDown}
+          >
+            {tabs.map((t) => {
+              const selected = activeCitTab === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  className={`${styles["tabBtn"] ?? ""}${selected ? ` ${styles["active"] ?? ""}` : ""}`}
+                  onClick={() => {
+                    setTabState((prev) => ({
+                      key: activeKey,
+                      citTab: prev.key === activeKey && prev.citTab === t.id ? null : t.id,
+                      parTab: null,
+                      srTab: null,
+                      expanded: prev.key === activeKey && prev.expanded,
+                    }));
+                  }}
+                >
+                  {t.label}
+                </button>
+              );
+            })}
           </div>
 
           {activeCitTab !== null && (
@@ -1085,36 +1107,32 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
           )}
         </div>
 
-        <div
-          className={styles["footer"] ?? ""}
-          role="tablist"
-          aria-label={dict.drawerAria}
-          dir={dir}
-          onKeyDown={handleTabListKeyDown}
-        >
-          {tabs.map((t) => {
-            const selected = activeCitTab === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                className={`${styles["tabBtn"] ?? ""}${selected ? ` ${styles["active"] ?? ""}` : ""}`}
-                onClick={() => {
-                  setTabState((prev) => ({
-                    key: activeKey,
-                    citTab: prev.key === activeKey && prev.citTab === t.id ? null : t.id,
-                    parTab: null,
-                    srTab: null,
-                    expanded: prev.key === activeKey && prev.expanded,
-                  }));
-                }}
-              >
-                {t.label}
-              </button>
-            );
-          })}
+        <div className={styles["navFooter"] ?? ""} dir={dir}>
+          <button
+            type="button"
+            className={styles["navBtn"] ?? ""}
+            title={dict.prevCitTitle}
+            aria-label={dict.prevCitTitle}
+            onClick={() => actions.stepCitationInDrawer?.(-1)}
+          >
+            <ChevronStartIcon size={14} />
+            <span>{dict.slipPrevBtn}</span>
+          </button>
+          {currentCitIdx >= 0 && allCitations.length > 0 && (
+            <span className={styles["navCounter"] ?? ""}>
+              {dict.slipCitCounter(currentCitIdx + 1, allCitations.length)}
+            </span>
+          )}
+          <button
+            type="button"
+            className={styles["navBtn"] ?? ""}
+            title={dict.nextCitTitle}
+            aria-label={dict.nextCitTitle}
+            onClick={() => actions.stepCitationInDrawer?.(1)}
+          >
+            <span>{dict.slipNextBtn}</span>
+            <ChevronEndIcon size={14} />
+          </button>
         </div>
       </>
     );
@@ -1164,7 +1182,8 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                 title={dict.openSeferInSefaria(seferUi).replace(/\s*↗$/, "")}
                 aria-label={dict.openSeferInSefaria(seferUi).replace(/\s*↗$/, "")}
               >
-                <ExternalLinkIcon size={15} />
+                <span>{dict.slipOpenSefariaShort}</span>
+                <ExternalLinkIcon size={14} />
               </a>
             )}
             <button
@@ -1194,6 +1213,43 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                 </a>
               </div>
             )}
+          </div>
+
+          <div
+            className={styles["tabBar"] ?? ""}
+            role="tablist"
+            aria-label={dict.drawerAria}
+            dir={dir}
+            onKeyDown={handleTabListKeyDown}
+          >
+            {(
+              [
+                ["biur", dict.slipTabBiur],
+                ["verify", dict.slipTabVerification],
+              ] as const
+            ).map(([id, label]) => {
+              const selected = activeParTab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  className={`${styles["tabBtn"] ?? ""}${selected ? ` ${styles["active"] ?? ""}` : ""}`}
+                  onClick={() => {
+                    setTabState((prev) => ({
+                      key: activeKey,
+                      citTab: null,
+                      parTab: prev.key === activeKey && prev.parTab === id ? null : id,
+                      srTab: null,
+                      expanded: false,
+                    }));
+                  }}
+                >
+                  {label}
+                </button>
+              );
+            })}
           </div>
 
           {activeParTab !== null && (
@@ -1247,43 +1303,6 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             </div>
           )}
         </div>
-
-        <div
-          className={styles["footer"] ?? ""}
-          role="tablist"
-          aria-label={dict.drawerAria}
-          dir={dir}
-          onKeyDown={handleTabListKeyDown}
-        >
-          {(
-            [
-              ["biur", dict.slipTabBiur],
-              ["verify", dict.slipTabVerification],
-            ] as const
-          ).map(([id, label]) => {
-            const selected = activeParTab === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                className={`${styles["tabBtn"] ?? ""}${selected ? ` ${styles["active"] ?? ""}` : ""}`}
-                onClick={() => {
-                  setTabState((prev) => ({
-                    key: activeKey,
-                    citTab: null,
-                    parTab: prev.key === activeKey && prev.parTab === id ? null : id,
-                    srTab: null,
-                    expanded: false,
-                  }));
-                }}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
       </>
     );
   };
@@ -1334,7 +1353,8 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                 title={dict.selfRefOpenSefaria.replace(/\s*↗$/, "")}
                 aria-label={dict.selfRefOpenSefaria.replace(/\s*↗$/, "")}
               >
-                <ExternalLinkIcon size={15} />
+                <span>{dict.slipOpenSefariaShort}</span>
+                <ExternalLinkIcon size={14} />
               </a>
             )}
             <button
@@ -1361,6 +1381,31 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                 </a>
               </div>
             )}
+          </div>
+
+          <div
+            className={styles["tabBar"] ?? ""}
+            role="tablist"
+            aria-label={dict.drawerAria}
+            dir={dir}
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeSrTab === "context"}
+              className={`${styles["tabBtn"] ?? ""}${activeSrTab === "context" ? ` ${styles["active"] ?? ""}` : ""}`}
+              onClick={() => {
+                setTabState((prev) => ({
+                  key: activeKey,
+                  citTab: null,
+                  parTab: null,
+                  srTab: prev.key === activeKey && prev.srTab === "context" ? null : "context",
+                  expanded: false,
+                }));
+              }}
+            >
+              {dict.slipTabContext}
+            </button>
           </div>
 
           {activeSrTab === "context" && (
@@ -1397,31 +1442,6 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
               </div>
             </div>
           )}
-        </div>
-
-        <div
-          className={styles["footer"] ?? ""}
-          role="tablist"
-          aria-label={dict.drawerAria}
-          dir={dir}
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeSrTab === "context"}
-            className={`${styles["tabBtn"] ?? ""}${activeSrTab === "context" ? ` ${styles["active"] ?? ""}` : ""}`}
-            onClick={() => {
-              setTabState((prev) => ({
-                key: activeKey,
-                citTab: null,
-                parTab: null,
-                srTab: prev.key === activeKey && prev.srTab === "context" ? null : "context",
-                expanded: false,
-              }));
-            }}
-          >
-            {dict.slipTabContext}
-          </button>
         </div>
       </>
     );

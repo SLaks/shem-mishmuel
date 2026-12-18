@@ -396,6 +396,12 @@ export interface UiStrings {
   readonly slipFullAuditLink: string;
   readonly slipPrevOverlap: string;
   readonly slipNextOverlap: string;
+  readonly slipPrevBtn: string;
+  readonly slipNextBtn: string;
+  readonly slipCitCounter: (cur: number, total: number) => string;
+  readonly slipOverlapLabel: (cur: number, total: number) => string;
+  readonly slipOpenSefariaShort: string;
+  readonly slipOpenSourceShort: (prov: string) => string;
   readonly prefsLanguageLabel: string;
   readonly prefsTextLabel: string;
   readonly prefsScaleLabel: string;
@@ -800,6 +806,12 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     slipFullAuditLink: "דו״ח אימות מלא",
     slipPrevOverlap: "מובאה קודמת בטווח",
     slipNextOverlap: "מובאה הבאה בטווח",
+    slipPrevBtn: "הקודם",
+    slipNextBtn: "הבא",
+    slipCitCounter: (cur, total) => `מובאה ${String(cur)} מתוך ${String(total)}`,
+    slipOverlapLabel: (cur, total) => `מובאה ${String(cur)} מתוך ${String(total)} במילים אלו`,
+    slipOpenSefariaShort: "ספריא",
+    slipOpenSourceShort: (prov) => prov,
     prefsLanguageLabel: "שפת ממשק",
     prefsTextLabel: "טקסט המקור",
     prefsScaleLabel: "גודל גופן",
@@ -1214,6 +1226,12 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     slipFullAuditLink: "Full Audit Receipt",
     slipPrevOverlap: "Previous citation in span",
     slipNextOverlap: "Next citation in span",
+    slipPrevBtn: "Prev",
+    slipNextBtn: "Next",
+    slipCitCounter: (cur, total) => `Citation ${String(cur)} of ${String(total)}`,
+    slipOverlapLabel: (cur, total) => `Source ${String(cur)} of ${String(total)} on this phrase`,
+    slipOpenSefariaShort: "Sefaria",
+    slipOpenSourceShort: (prov) => prov,
     prefsLanguageLabel: "Interface Language",
     prefsTextLabel: "Source Text",
     prefsScaleLabel: "Font Size",

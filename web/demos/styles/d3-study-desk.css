@@ -33,12 +33,15 @@
   justify-content: space-between;
   gap: var(--s2);
   width: 100%;
-  border: none;
-  border-inline-start: 2px solid transparent;
-  background: transparent;
-  color: var(--ink-2);
+  margin-bottom: 4px;
+  border: 1px solid var(--btn-border);
+  border-radius: var(--r1);
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  box-shadow: var(--btn-shadow);
   font-family: var(--font-ui);
   font-size: var(--fs-micro);
+  font-weight: 600;
   text-align: start;
   padding: 5px var(--s2);
   cursor: pointer;
@@ -46,15 +49,16 @@
 }
 
 .d3-outline-btn:hover {
-  color: var(--ink-1);
-  background: var(--paper-2);
+  color: var(--btn-ink);
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-border-hover);
 }
 
 .d3-outline-btn.active {
-  color: var(--slate);
+  color: var(--btn-primary-ink);
   font-weight: 600;
-  border-inline-start-color: var(--slate);
-  background: var(--slate-wash);
+  border-color: var(--btn-primary-bg);
+  background: var(--btn-primary-bg);
 }
 
 .d3-center {
@@ -227,21 +231,24 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--s2);
-  padding: 5px 8px;
+  padding: 6px 10px;
   border-radius: var(--r1);
-  background: transparent;
-  border: none;
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  box-shadow: var(--btn-shadow);
   font-family: var(--font-ui);
   font-size: var(--fs-micro);
-  color: var(--ink-2);
+  font-weight: 600;
+  color: var(--btn-ink);
   cursor: pointer;
   text-align: start;
   width: 100%;
 }
 
 .d3-cit-row:hover {
-  background: var(--slate-wash);
-  color: var(--slate);
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-border-hover);
+  color: var(--btn-ink);
 }
 
 @media (max-width: 1080px) {

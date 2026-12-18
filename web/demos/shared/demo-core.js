@@ -437,7 +437,7 @@ export function createSlipController(hostEl, options = {}) {
             title: "פתח במקור",
             "aria-label": "פתח במקור",
           },
-          [createExternalIcon(14)],
+          [el("span", null, "מקור"), createExternalIcon(14)],
         ),
       );
     }
@@ -452,7 +452,7 @@ export function createSlipController(hostEl, options = {}) {
             "aria-label": "הצמד להשוואה",
             onClick: () => onPinBeside(cit),
           },
-          ["◫"],
+          ["◫ הצמד"],
         ),
       );
     }
@@ -485,7 +485,6 @@ export function createSlipController(hostEl, options = {}) {
     scroll.appendChild(l1);
 
     const l2Container = el("div", { class: "demo-slip-l2", hidden: "" });
-    scroll.appendChild(l2Container);
 
     const tabs = [];
     if ((cit.expounding_sources || []).length > 0) {
@@ -499,6 +498,8 @@ export function createSlipController(hostEl, options = {}) {
 
     let activeTab = null;
     const footer = el("div", { class: "demo-slip-footer", role: "tablist" });
+    scroll.appendChild(footer);
+    scroll.appendChild(l2Container);
 
     const renderL2 = (tabId) => {
       l2Container.textContent = "";
@@ -593,7 +594,7 @@ export function createSlipController(hostEl, options = {}) {
         "aria-label": refUi,
         onClick: (e) => e.stopPropagation(),
       },
-      [head, scroll, footer],
+      [head, scroll],
     );
     hostEl.appendChild(slip);
     currentSlip = slip;

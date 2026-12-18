@@ -12,9 +12,10 @@
 
 ### 1. Unified Two-Ink Design Language & Nikud-Safe Inline Grammar
 
-1. **Three Paper Surfaces & Two Functional Inks** ([web/styles.css](../../web/styles.css), [index.html](../../index.html)):
-   - Defines explicit tonal surfaces (`--paper-0`, `--paper-1`, `--paper-2`), four ink levels (`--ink-1`..`--ink-4`), hairline rules (`--rule-1`, `--rule-2`), and semantic inks: Prussian Slate (`--slate`) for cited/parallel links and Rubric Oxblood (`--rubric`) exclusively for diplomatic typo notes, alongside forest Seal Green (`--seal`) for verification status.
-   - Paper presets are calibrated for Linen (`#F7F4EE`, default), Sepia (`#F1E7D4`), and Ink (`#141312`), with `Frank Ruhl Libre` defaulted for Makor text.
+1. **Three High-Contrast Paper Surfaces, Tactile Button System & Two Functional Inks** ([web/styles.css](../../web/styles.css), [index.html](../../index.html)):
+   - Defines explicit high-contrast tonal surfaces (`--paper-0`, `--paper-1`, `--paper-2`), four ink levels (`--ink-1`..`--ink-4`, all `>= 6.1:1` across Linen, Sepia, and Ink), hairline rules (`--rule-1`, `--rule-2`), and semantic inks: Prussian Slate (`--slate`) for cited/parallel links and Rubric Oxblood (`--rubric`) exclusively for diplomatic typo notes, alongside forest Seal Green (`--seal`) for verification status.
+   - Paper presets are calibrated for Linen (`#F7F4EE`, default, `--ink-1: #141210`, `--slate: #153159`, `--rubric: #851F0D`), Sepia (`#F1E7D4`, `--ink-1: #1F170F`, `--slate: #18365C`, `--rubric: #7F210E`), and Ink (`#141312`, `--ink-1: #F4EFE6`, `--slate: #AAC6EE`, `--rubric: #F09C84`), with `Frank Ruhl Libre` defaulted for Makor text.
+   - Defines shared tactile button tokens (`--btn-bg`, `--btn-bg-hover`, `--btn-border`, `--btn-border-hover`, `--btn-ink`, `--btn-shadow`, `--btn-primary-bg`, `--btn-primary-ink`, `--btn-seal-bg`, `--btn-seal-ink`) applied uniformly across `.main-tab`, `.icon-btn`, `.trust-pill`, `.mobile-bar-btn`, `.lang-btn`, `.axis-tab`, `.study-mode-btn`, `.subtle-btn`, `.subtab-btn`, `.pill-filter`, `.iyun-filter-btn`, `.mini-pill`, `.learned-toggle-btn`, `.seg-tool-btn` (resting opacity raised to `0.85`), `.mavo-anchor-btn`, `.locus-chip`, `.return-trail-btn`, `.seg-highlight-del`, `.prefs-opt-btn`, `.mistake-cat-pill`, `.kinyan-reveal-btn`, and `.rtPopoverReportBtn` so no interactive button appears as loose unbordered text.
    - Retires all 10 `--stream-*` rainbow pill colors and decorative double card borders (`.sefer-sheet::before` removed).
 2. **Unified 1.5px Monoline Iconography & 4-State Verification Seal** ([Icons.tsx](../../web/src/components/common/Icons.tsx), [sealStatus.ts](../../web/src/utils/sealStatus.ts)):
    - Replaces Unicode dingbats and emoji prefixes (`🖨`, `✓`, `⤢`, `↩`, `📋`, `🖍`, `📝`, `🔖`, `⬇`, `⬆`, `📥`, `🚩`, `🗑`, `○`) across TopBar, ToC, segment gutter tools, selection toolbar, study controls, print modal, and mistake modal with crisp `20x20` (`stroke-width: 1.5`) monoline SVG icons.
@@ -31,10 +32,12 @@
 
 1. **Viewport-Anchored Layer-1 Purity** ([CitationSlip.tsx](../../web/src/components/reader/CitationSlip.tsx), [popoverStore.ts](../../web/src/reader/popoverStore.ts)):
    - Uses `getClientRects()` (`getLastLineAnchorRect`) so `#citation-slip` (`<= 544px` wide) anchors directly below the last line of the clicked origin span (flipping above only when bottom clearance is insufficient) with its notched pointer aligned horizontally to the span.
-   - Layer 1 displays strictly the source header (with `VerificationSeal`), prev/next citation controls (plus overlap-range switcher when multiple citations cover overlapping words), external source link, close button, and the source excerpt (`HighlightedExcerpt` with `quote_spans` + `diyuk_span`).
+   - Layer 1 displays strictly the source reference header (with `VerificationSeal`, a single labeled external source button such as `ספריא`, and a bordered Close button) and the high-contrast (`--ink-1`) source excerpt (`HighlightedExcerpt` with `quote_spans` + `diyuk_span`) plus a bordered `המשך`/`פחות` expand button when truncated.
+   - When multiple citations overlap the same phrase, renders a dedicated tinted `.overlapBar` strip below the header with labeled `הקודם`/`הבא` buttons and counter (`מובאה X מתוך Y במילים אלו`).
+   - Separates maamar-level citation stepping into a dedicated bottom `.navFooter` strip with labeled `הקודם`/`הבא` buttons and position readout (`מובאה X מתוך Y`).
    - On viewports under `720px`, renders as a touch swipe-down bottom sheet (`attachBottomSheetSwipe` bound to `[data-slip-header="1"]`).
 2. **Progressive Layer-2 Disclosure Tabs**:
-   - Moves Classical Witnesses (`עדים`), Expounding Sources (`מפרשים`), In-Maamar Parallels (`מקבילות`), Cross-Year Shem MiShmuel Occurrences (`בשם משמואל`), Unavailable Catalog Search Links & Leads (`חיפוש`), and Verification / Chain / Quote-in-SM / Source License / Report Mistake (`אימות`) into accessible WAI-ARIA `role="tablist"` tabs along the slip footer.
+   - Places tactile, bordered WAI-ARIA `role="tablist"` buttons (`עדים`, `מפרשים`, `מקבילות`, `בשם משמואל`, `חיפוש`, `אימות`, `ביאור`, `הקשר ואימות`) directly **above** the expanding Layer-2 `role="tabpanel"` so content always opens immediately beneath the clicked button.
    - Preserves `#source-drawer` exclusively for full Blind Audit reports (`?audit=...`) including side-by-side desktop docking (`#btn-drawer-dock`).
 
 ### 3. Interactive D1–D3 Layout Prototypes (`web/demos/`)
