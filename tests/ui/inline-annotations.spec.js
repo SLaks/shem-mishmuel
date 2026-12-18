@@ -57,14 +57,6 @@ test.describe("Inline Annotations: Rashei Tevos, Term Glosses & Hover Previews",
 
     await page.keyboard.press("Escape");
     await expect(tooltip).toBeHidden();
-
-    // Clicking gloss chip under "ביאור מונחים:" syncs back to the inline phrase in viewport
-    const glossChip = seg2.getByText(
-      `שאין סומא מוליד סומא — ${glossText}`
-    );
-    await expect(glossChip).toBeVisible();
-    await glossChip.click();
-    await expect(inlineGloss).toBeInViewport();
   });
 
   test("clicking an abbreviation nested inside a citation link opens tooltip without opening citation drawer", async ({
@@ -152,9 +144,13 @@ test.describe("Inline Annotations: Rashei Tevos, Term Glosses & Hover Previews",
       () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
     );
 
-    // Non-quiet resting underline color is non-transparent
-    const restingColor = await typoEl.evaluate((el) => getComputedStyle(el).textDecorationColor);
-    expect(restingColor).not.toBe("rgba(0, 0, 0, 0)");
+    // Rubric degree indicator (::after "°") renders cleanly at rest (without cutting underlines)
+    const afterBefore = await typoEl.evaluate((el) => {
+      const cs = getComputedStyle(el, "::after");
+      return { content: cs.content, display: cs.display };
+    });
+    expect(afterBefore.content).toContain("°");
+    expect(afterBefore.display).not.toBe("none");
 
     // Clicking opens unified tooltip with both typo correction and enclosing term gloss
     await typoEl.click();
@@ -186,15 +182,15 @@ test.describe("Inline Annotations: Rashei Tevos, Term Glosses & Hover Previews",
     const seg3Reloaded = page.getByRole("region", { name: "אות ג׳" });
     await expect(seg3Reloaded.getByText("[צ״ל חִיצוֹנִים]")).toBeVisible();
 
-    // Toggling nikud off strips pointing inside inline [צ״ל] bracket too
+    // Toggling nikud off via Display Prefs strips pointing inside inline [צ״ל] bracket too
+    const prefsBtn = page.getByRole("button", { name: /הגדרות תצוגה/ });
+    await prefsBtn.click();
     await page.getByRole("button", { name: "ניקוד", exact: true }).click();
     await expect(seg3Reloaded.getByText("[צ״ל חיצונים]")).toBeVisible();
     await page.getByRole("button", { name: "ניקוד", exact: true }).click();
     await expect(seg3Reloaded.getByText("[צ״ל חִיצוֹנִים]")).toBeVisible();
 
-    // Turn off inline brackets & turn on Quiet Markup to verify resting underline hides cleanly
-    await page.getByRole("button", { name: /הגדרות תצוגה/ }).click();
-    await expect(prefsDialog).toBeVisible();
+    // Turn off inline brackets & turn on Quiet Markup to verify resting ::after hides cleanly
     await prefsDialog
       .getByRole("checkbox", { name: "הצגת תיקוני דפוס [צ״ל] בגוף הטקסט" })
       .uncheck();
@@ -204,8 +200,10 @@ test.describe("Inline Annotations: Rashei Tevos, Term Glosses & Hover Previews",
 
     const quietEl = seg3Reloaded.getByText(/^חוּצּוּנִים/);
     await expect
-      .poll(() => quietEl.evaluate((el) => getComputedStyle(el).textDecorationColor))
-      .toBe("rgba(0, 0, 0, 0)");
+      .poll(() =>
+        quietEl.evaluate((el) => getComputedStyle(el, "::after").display)
+      )
+      .toBe("none");
 
     // Nested typo inside an explicit citation link opens typo tooltip instead of footnote drawer
     await page.goto("/maamar/vayeshev-5672-01");

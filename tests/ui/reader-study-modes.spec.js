@@ -56,10 +56,12 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     await waitForReaderReady(page, firstMaamar.title.header_he);
 
     const seg2 = page.getByRole("region", { name: "אות ב׳" });
+    const prefsBtn = page.getByRole("button", { name: /הגדרות תצוגה/ });
     const nikudBtn = page.getByRole("button", { name: "ניקוד" });
     const punctBtn = page.getByRole("button", { name: "פיסוק" });
 
-    // Default ON / ON: has nikud and sub-segments
+    // Default ON / ON: open Display Prefs, has nikud and sub-segments
+    await prefsBtn.click();
     await expect(nikudBtn).toHaveAttribute("aria-pressed", "true");
     await expect(punctBtn).toHaveAttribute("aria-pressed", "true");
     await expect(seg2.locator(".sub-segment-block")).toHaveCount(3);
@@ -84,19 +86,22 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     // Reload preserves OFF / OFF
     await page.reload();
     await waitForReaderReady(page, firstMaamar.title.header_he);
+    await prefsBtn.click();
     await expect(nikudBtn).toHaveAttribute("aria-pressed", "false");
     await expect(punctBtn).toHaveAttribute("aria-pressed", "false");
     await expect(seg2.locator(".sub-segment-block")).toHaveCount(0);
+    await page.keyboard.press("Escape");
 
     // Keyboard shortcuts N and P restore ON / ON
     await page.keyboard.press("n");
-    await expect(nikudBtn).toHaveAttribute("aria-pressed", "true");
     const mergedWithNikud = await seg2.locator("p").first().innerText();
     expect(HAS_NIKUD_RE.test(mergedWithNikud)).toBe(true);
 
     await page.keyboard.press("p");
-    await expect(punctBtn).toHaveAttribute("aria-pressed", "true");
     await expect(seg2.locator(".sub-segment-block")).toHaveCount(3);
+    await prefsBtn.click();
+    await expect(nikudBtn).toHaveAttribute("aria-pressed", "true");
+    await expect(punctBtn).toHaveAttribute("aria-pressed", "true");
   });
 
   test("switches between Elucidated, Pure, and Kinyan study modes with progressive reveals", async ({
@@ -111,9 +116,9 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     const seg2Step = richMaamar.segments[1].step_he;
     const seg3Step = richMaamar.segments[2].editorial.sub_segments[0].step_he;
 
-    // Elucidated: marginal step_he & glosses strip visible
+    // Elucidated: marginal step_he & inline term-gloss spans visible
     await expect(seg2.getByText(seg2Step)).toBeVisible();
-    await expect(seg2.getByText("ביאור מונחים:")).toBeVisible();
+    await expect(seg2.locator(".term-gloss").first()).toBeVisible();
 
     // Switch to Pure mode
     await page.getByRole("link", { name: "מקור בלבד" }).click();
@@ -190,12 +195,12 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     const learnedBtn = miniOutline.getByRole("button", { name: "סמן כנלמד" });
     await learnedBtn.click();
     await expect(
-      miniOutline.getByRole("button", { name: "✓ נלמד" })
+      miniOutline.getByRole("button", { name: "נלמד" })
     ).toHaveAttribute("aria-pressed", "true");
     await expect(
       page
         .getByRole("complementary", { name: "תוכן העניינים" })
-        .getByTitle("✓ נלמד")
+        .getByTitle("נלמד")
     ).toBeVisible();
 
     await page.reload();
@@ -203,7 +208,7 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     await expect(
       page
         .getByRole("navigation", { name: "ניווט במאמר" })
-        .getByRole("button", { name: "✓ נלמד" })
+        .getByRole("button", { name: "נלמד" })
     ).toHaveAttribute("aria-pressed", "true");
 
     // Mini-outline pills scroll/click cleanly
@@ -237,7 +242,7 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     await page
       .getByRole("main")
       .getByRole("article")
-      .getByRole("link", { name: /✨/ })
+      .locator('a[href*="/themes/"]')
       .first()
       .click();
     await expect(page).toHaveURL(new RegExp(`/themes/${firstThemeId}$`));

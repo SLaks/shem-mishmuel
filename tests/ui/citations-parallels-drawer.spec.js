@@ -21,7 +21,9 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await waitForReaderReady(page, firstMaamar.title.header_he);
 
     const seg2 = page.getByRole("region", { name: "אות ב׳" });
-    await seg2.getByRole("link", { name: "1", exact: true }).click();
+    const supLink = seg2.getByRole("link", { name: "1", exact: true });
+    await supLink.scrollIntoViewIfNeeded();
+    await supLink.click();
     await expect(page).toHaveURL(/footnote=1/);
 
     const drawer = page.getByRole("dialog", { name: /עיין בפנים: בראשית ב׳:א׳/ });
@@ -30,17 +32,26 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
       drawer.getByText(firstMaamar.citations[0].canonical_excerpt_he)
     ).toBeVisible();
     await expect(
+      drawer.getByRole("link", { name: "פתח את הפרק המלא בספריא" })
+    ).toHaveAttribute("target", "_blank");
+    const supBox = await supLink.boundingBox();
+    const slipBox = await drawer.boundingBox();
+    if (supBox && slipBox) {
+      expect(slipBox.y).toBeGreaterThanOrEqual(supBox.y + supBox.height - 8);
+    }
+
+    // Layer 2: Verification & Attribution metadata lives inside tabs, keeping Layer 1 pure
+    await expect(drawer.getByText(/לשון הציטוט בשם משמואל/)).toBeHidden();
+    await drawer.getByRole("tab", { name: "אימות" }).click();
+    await expect(
       drawer.getByText(/לשון הציטוט בשם משמואל/)
     ).toBeVisible();
     await expect(
       drawer.getByText(/דיוק מילולי: ”ויכלו מלשון התכללות“/)
     ).toBeVisible();
-    await expect(
-      drawer.getByRole("link", { name: "פתח את הפרק המלא בספריא ↗" })
-    ).toHaveAttribute("target", "_blank");
     await expect(drawer.getByText("מקור ורישיון:")).toBeVisible();
     await expect(
-      drawer.getByText(/קבלה מאת סוכן האימות חסר-ההקשר/)
+      drawer.getByText(/אומת בהשוואה מילולית|אומת ע״י בודק עיוור/)
     ).toBeVisible();
 
     const activeDrawer = page.getByRole("dialog", { name: /עיין בפנים:/ });
@@ -99,10 +110,11 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
 
     const drawer = page.getByRole("dialog", { name: /עיין בפנים:/ });
     await expect(drawer).toBeVisible({ timeout: 15_000 });
-    await expect(drawer.getByText("אוצריא").first()).toBeVisible();
     await expect(
-      drawer.getByRole("link", { name: "פתח את המקור ב-אוצריא ↗" })
+      drawer.getByRole("link", { name: "פתח את המקור ב-אוצריא" })
     ).toBeVisible();
+    await drawer.getByRole("tab", { name: "אימות" }).click();
+    await expect(drawer.getByText("אוצריא").first()).toBeVisible();
     await expect(drawer.getByText("מקור ורישיון:")).toBeVisible();
   });
 
@@ -113,7 +125,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await waitForReaderReady(page, firstMaamar.title.header_he);
 
     const hearot = page.getByRole("region", { name: "הערות ומראי מקומות" });
-    await expect(hearot.getByText("○ טקסט אינו זמין").first()).toBeVisible();
+    await expect(hearot.getByText("טקסט אינו זמין").first()).toBeVisible();
 
     const maharalIdx =
       firstMaamar.citations.findIndex(
@@ -129,12 +141,9 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     });
     await expect(drawer).toBeVisible({ timeout: 15_000 });
     await expect(
-      drawer.getByText("טקסט המקור המלא אינו זמין כעת")
+      drawer.getByText("טקסט המקור אינו זמין במהדורה דיגיטלית.")
     ).toBeVisible();
-    await expect(drawer.getByText(/ההקשר בשם משמואל/)).toBeVisible();
-    await expect(
-      drawer.getByText("פרטי זיהוי וקיטלוג של המקור החסר")
-    ).toBeVisible();
+    await drawer.getByRole("tab", { name: "חיפוש" }).click();
     await expect(drawer.getByText("מזהה לתיקון (Catalog ID):")).toBeVisible();
     await expect(drawer.getByText("מאגרים שנבדקו אוטומטית:")).toBeVisible();
     await expect(
@@ -176,11 +185,12 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
       name: new RegExp(`עיין בפנים: ${childCit.display_ref_he}`),
     });
     await expect(childDrawer).toBeVisible();
+    await childDrawer.getByRole("tab", { name: "אימות" }).click();
     await expect(childDrawer.getByText("מובא דרך:")).toBeVisible();
 
     // Click interactive cited_via chip -> jumps to intermediary citation footnote
     await childDrawer
-      .getByRole("link", { name: new RegExp(viaEntry.display_he) })
+      .getByRole("link", { name: viaEntry.display_he, exact: true })
       .click();
     await expect(page).toHaveURL(new RegExp(`footnote=${parentIdx}`));
 
@@ -188,6 +198,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
       name: new RegExp(`עיין בפנים: ${parentCit.display_ref_he}`),
     });
     await expect(parentDrawer).toBeVisible();
+    await parentDrawer.getByRole("tab", { name: "אימות" }).click();
     await expect(parentDrawer.getByText("מקורות פנימיים בקישור זה:")).toBeVisible();
     await expect(
       parentDrawer.getByRole("link", { name: childCit.display_ref_he })
@@ -203,6 +214,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await waitForReaderReady(page, vagueMaamar.title.header_he);
     const vagueDrawer = page.getByRole("dialog", { name: /עיין בפנים:/ });
     await expect(vagueDrawer).toBeVisible();
+    await vagueDrawer.getByRole("tab", { name: "אימות" }).click();
     await expect(vagueDrawer.getByText("זיהוי המקור:")).toBeVisible();
     await expect(
       vagueDrawer.getByText(vagueCit.attribution_note_he)
@@ -243,8 +255,8 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await allFilter.click();
     await expect(iyunim.getByText(reishitChochmahCardText)).toBeVisible();
 
-    // Open Blind Audit Drawer -> prev/next citation arrows hidden
-    await iyunim.getByRole("link", { name: /✓ דו״ח משגיח עיוור/ }).first().click();
+    // Open Blind Audit Drawer -> prev/next citation arrows hidden & supports side-by-side docking
+    await iyunim.getByRole("link", { name: /דו״ח משגיח עיוור/ }).first().click();
     const auditDrawer = page.getByRole("dialog", {
       name: "דו״ח אימות עיוור (Context-Free Mashgiach)",
     });
@@ -257,10 +269,25 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
       auditDrawer.getByRole("button", { name: "מראה מקום קודם" })
     ).toBeHidden();
     await expect(auditDrawer.getByText("ניקוד המשגיח העיוור:")).toBeVisible();
+
+    const dockBtn = auditDrawer.getByRole("button", { name: "הצמד חלונית לצד הדף" });
+    await dockBtn.click();
+    await expect(dockBtn).toHaveAttribute("aria-pressed", "true");
+
+    // Clicking a reader control while docked does NOT dismiss the audit drawer
+    await page.keyboard.press("n");
+    await expect(auditDrawer).toBeVisible();
+
+    // Docked state persists across reload
+    await page.reload();
+    await waitForReaderReady(page, richMaamar.title.header_he);
+    await expect(auditDrawer).toBeVisible();
+    await expect(dockBtn).toHaveAttribute("aria-pressed", "true");
+    await dockBtn.click();
     await auditDrawer.getByRole("button", { name: "סגור" }).click();
     await expect(auditDrawer).toBeHidden();
 
-    // Open Tier 2 Ayen Od pill -> Parallel drawer with citation arrows hidden
+    // Open Tier 2 Ayen Od link -> Parallel slip with citation arrows hidden
     const seg7 = page.getByRole("region", { name: "אות ז׳" });
     await seg7.getByRole("link", { name: /שם משמואל, משפטים/ }).click();
     const parDrawer = page.getByRole("dialog", {
@@ -273,7 +300,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     ).toBeHidden();
     await parDrawer.getByRole("button", { name: "סגור" }).click();
 
-    // Open verified citation drawer in אות ב׳ and dock side-by-side on desktop (1440x900)
+    // Open verified citation slip in אות ב׳
     const seg2VerifiedIdx =
       richMaamar.citations.findIndex(
         (c) => c.seg_index === 2 && c.source_text_available !== false
@@ -288,22 +315,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     const citDrawer = page.getByRole("dialog", { name: /עיין בפנים:/ });
     await expect(citDrawer).toBeVisible();
 
-    const dockBtn = citDrawer.getByRole("button", { name: "הצמד חלונית לצד הדף" });
-    await dockBtn.click();
-    await expect(dockBtn).toHaveAttribute("aria-pressed", "true");
-
-    // Clicking a reader control while docked does NOT dismiss the drawer
-    await page.getByRole("button", { name: "ניקוד" }).click();
-    await expect(citDrawer).toBeVisible();
-
-    // Docked state persists across reload
-    await page.reload();
-    await waitForReaderReady(page, richMaamar.title.header_he);
-    await expect(citDrawer).toBeVisible();
-    await expect(dockBtn).toHaveAttribute("aria-pressed", "true");
-
     // Internal cross-sefer navigation inside Iyunim
-    await dockBtn.click();
     await citDrawer.getByRole("button", { name: "סגור" }).click();
     await iyunim
       .getByRole("link", { name: "פתח מאמר זה בשם משמואל ←" })
@@ -509,29 +521,26 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
 
     const drawer = page.getByRole("dialog", { name: /עיין בפנים:/ });
     await expect(drawer).toBeVisible({ timeout: 15_000 });
-    await expect(drawer.getByText(/בספרים · \d+ מקורות/)).toBeVisible();
-    await expect(drawer.getByText(/מקורות נוספים בספרים \(\d+\)/)).toBeVisible();
+    await drawer.getByRole("tab", { name: /עדים \(\d+\)/ }).click();
 
     const firstSummary = drawer.getByText("הצג לשון המקור").first();
     await expect(firstSummary).toBeVisible();
     await firstSummary.click();
     await expect(drawer.locator("details[open]").first()).toBeVisible();
 
-    await expect(drawer.getByText(/מופיע גם בשם משמואל \(\d+\)/)).toBeVisible();
-    const crossYearLink = drawer.getByRole("link", { name: /חנוכה.*תרע"ג/ }).first();
-    await expect(crossYearLink).toBeVisible();
-
-    // Dock drawer so header controls are unobstructed, then switch interface to EN mode
-    await drawer.getByRole("button", { name: "הצמד חלונית לצד הדף" }).click();
-    await page.getByRole("button", { name: "EN", exact: true }).click();
+    // Switch interface to EN mode in-place -> Hebrew witness refs stay dir="rtl"
+    await page.keyboard.press("l");
     const enDialog = page.getByRole("dialog");
-    await expect(enDialog.getByText(/Additional Classical Sources \(\d+\)/)).toBeVisible();
+    await expect(enDialog.getByRole("tab", { name: /Witnesses \(\d+\)/ })).toBeVisible();
     const heRefEl = enDialog.getByText(ch5672.citations[colIdx - 1].collective_witnesses[0].display_ref_he).first();
     await expect(heRefEl).toHaveAttribute("dir", "rtl");
 
-    // Click cross-year link -> navigates cleanly to chanukah-5673-04
-    await page.getByRole("button", { name: "עב", exact: true }).click();
-    await drawer.getByRole("link", { name: /חנוכה.*תרע"ג/ }).first().click();
+    // Switch back to Hebrew and test In Shem MiShmuel cross-year motif link -> chanukah-5673-04
+    await page.keyboard.press("l");
+    await drawer.getByRole("tab", { name: /בשם משמואל \(\d+\)/ }).click();
+    const crossYearLink = drawer.locator('a[href*="chanukah-5673-04"]').first();
+    await expect(crossYearLink).toBeVisible();
+    await crossYearLink.click();
     await expect(page).toHaveURL(/\/maamar\/chanukah-5673-04/);
     await waitForReaderReady(page);
   });

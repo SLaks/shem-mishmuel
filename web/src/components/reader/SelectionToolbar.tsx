@@ -5,6 +5,7 @@ import {
   usePopoverSelector,
 } from "../../reader/popoverStore.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
+import { CopyIcon, FlagIcon, HighlightIcon } from "../common/Icons.tsx";
 import styles from "./SelectionToolbar.module.css";
 
 export const SelectionToolbar = memo(function SelectionToolbar(): ReactNode {
@@ -44,6 +45,7 @@ export const SelectionToolbar = memo(function SelectionToolbar(): ReactNode {
               hideSelectionToolbar();
             }}
           >
+            <CopyIcon size={14} />
             {dict.copyWithCitBtn}
           </button>
           <button
@@ -57,6 +59,7 @@ export const SelectionToolbar = memo(function SelectionToolbar(): ReactNode {
               hideSelectionToolbar();
             }}
           >
+            <HighlightIcon size={14} />
             {dict.highlightBtn}
           </button>
           <button
@@ -73,6 +76,7 @@ export const SelectionToolbar = memo(function SelectionToolbar(): ReactNode {
               hideSelectionToolbar();
             }}
           >
+            <FlagIcon size={14} />
             {dict.reportMistakeSelBtn}
           </button>
         </>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>שם משמואל — מהדורת עיון אינטראקטיבית | וישב וחנוכה</title>
   <meta name="description" content="מהדורת עיון מנוקדת, מבוארת ומקושרת לספר שם משמואל — רבי שמואל בורנשטיין מסוכטשוב." />
-  <meta name="theme-color" id="meta-theme-color" content="#f6f1e7" />
+  <meta name="theme-color" id="meta-theme-color" content="#F7F4EE" />
   <meta name="color-scheme" content="light dark" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -29,7 +29,7 @@
         document.documentElement.setAttribute("data-theme", theme);
         var meta = document.getElementById("meta-theme-color");
         if (meta) {
-          meta.setAttribute("content", theme === "dark" ? "#1b1916" : theme === "sepia" ? "#f2e7d3" : "#f6f1e7");
+          meta.setAttribute("content", theme === "dark" ? "#141312" : theme === "sepia" ? "#F1E7D4" : "#F7F4EE");
         }
         var scale = parseFloat(localStorage.getItem("sm_font_scale"));
         if (!isNaN(scale) && scale >= 0.82 && scale <= 1.35) {
@@ -38,6 +38,8 @@
         var fontFam = localStorage.getItem("sm_font_family");
         if (fontFam === "sbl" || fontFam === "david" || fontFam === "frank") {
           document.documentElement.setAttribute("data-font", fontFam);
+        } else {
+          document.documentElement.setAttribute("data-font", "frank");
         }
         var density = localStorage.getItem("sm_density");
         if (density === "compact" || density === "standard" || density === "spacious") {

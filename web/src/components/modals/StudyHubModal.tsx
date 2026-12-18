@@ -16,6 +16,7 @@ import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { bumpStudyRevision, getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { StudyHubTab } from "../../types/corpus.ts";
 import { intToGematria } from "../../utils/format.ts";
+import { CheckIcon, DownloadIcon, UploadIcon } from "../common/Icons.tsx";
 
 export function StudyHubModal(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
@@ -199,8 +200,9 @@ export function StudyHubModal(): ReactNode {
                 if (!entry) return null;
                 return (
                   <a key={id} className="search-result-card" href={makeUrl(id)} data-study-jump="1">
-                    <div className="search-result-meta" dir="rtl">
-                      ✓ {entry.header_he}
+                    <div className="search-result-meta" dir="rtl" style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
+                      <CheckIcon size={13} />
+                      {entry.header_he}
                     </div>
                   </a>
                 );
@@ -213,9 +215,11 @@ export function StudyHubModal(): ReactNode {
           <div style={{ display: "flex", flexDirection: "column", gap: "0.7rem" }} dir={dir}>
             <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
               <button type="button" id="btn-export-study" className="subtle-btn" onClick={handleExport}>
+                <DownloadIcon size={14} />
                 {dict.exportJsonBtn}
               </button>
               <label className="subtle-btn" style={{ cursor: "pointer" }}>
+                <UploadIcon size={14} />
                 {dict.importJsonBtn}
                 <input
                   type="file"
@@ -236,6 +240,8 @@ export function StudyHubModal(): ReactNode {
                 void handleCacheOffline();
               }}
             >
+              <DownloadIcon size={14} />
+              {" "}
               {dict.cacheOfflineBtn}
             </button>
             <div id="offline-cache-status" className="toc-meta-mini">

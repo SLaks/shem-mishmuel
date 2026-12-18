@@ -2,33 +2,34 @@
   position: fixed;
   z-index: 80;
   max-width: min(360px, calc(100vw - 24px));
-  background: var(--ink-primary);
-  color: var(--bg-sheet);
+  background: var(--paper-1);
+  color: var(--ink-1);
+  border: 1px solid var(--rule-2);
   font-family: var(--font-ui);
-  font-size: 0.82rem;
-  font-weight: 500;
-  padding: 0.35rem 0.65rem;
-  border-radius: 6px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-  line-height: 1.45;
+  font-size: var(--fs-micro, 0.8125rem);
+  font-weight: 400;
+  padding: var(--s2, 8px) var(--s3, 12px);
+  border-radius: var(--r2, 6px);
+  box-shadow: var(--e1);
+  line-height: 1.5;
   pointer-events: none;
   unicode-bidi: plaintext;
 }
 
 .rtPopover.isGloss {
-  padding: 0.45rem 0.72rem;
-  border-inline-start: 3px solid var(--popover-accent-gloss);
+  padding: var(--s2, 8px) var(--s3, 12px);
+  border-inline-start: 2px solid var(--slate);
 }
 
 .rtPopover.isTypo {
-  padding: 0.45rem 0.72rem;
-  border-inline-start: 3px solid var(--popover-accent-typo);
+  padding: var(--s2, 8px) var(--s3, 12px);
+  border-inline-start: 2px solid var(--rubric);
 }
 
 .rtPopoverRow {
   display: flex;
   flex-direction: column;
-  gap: 0.12rem;
+  gap: 2px;
 }
 
 .rtPopoverTypoRow {
@@ -43,77 +44,82 @@
   flex-direction: row;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.35rem;
+  gap: 6px;
 }
 
 .rtPopover.isCombined .rtPopoverRtRow {
-  padding-bottom: 0.32rem;
-  margin-bottom: 0.32rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--bg-sheet) 22%, transparent);
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--rule-1);
 }
 
 .rtPopover.isCombined .rtPopoverTypoRow + .rtPopoverRtRow,
 .rtPopover.isCombined .rtPopoverTypoRow + .rtPopoverGlossRow {
-  padding-top: 0.32rem;
-  margin-top: 0.32rem;
-  border-top: 1px solid color-mix(in srgb, var(--bg-sheet) 22%, transparent);
+  padding-top: 6px;
+  margin-top: 6px;
+  border-top: 1px solid var(--rule-1);
 }
 
 .rtPopoverTypoHeader {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.35rem;
+  gap: 6px;
 }
 
 .rtPopoverTypoTag {
   font-family: var(--font-ui);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--popover-accent-typo);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--rubric);
   flex-shrink: 0;
 }
 
 .rtPopoverTypoSugg {
   font-family: var(--font-makor);
-  font-size: 0.96rem;
+  font-size: 1rem;
   font-weight: 700;
-  line-height: 1.3;
+  color: var(--ink-1);
+  line-height: 1.35;
 }
 
 .rtPopoverTypoNote {
   font-family: var(--font-biur);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 400;
-  line-height: 1.45;
-  opacity: 0.94;
+  color: var(--ink-2);
+  line-height: 1.5;
 }
 
 .rtPopoverTag {
   font-family: var(--font-ui);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--popover-accent-rt);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-3);
   flex-shrink: 0;
 }
 
 .rtPopoverRtText {
+  font-family: var(--font-makor);
+  font-size: 0.95rem;
   font-weight: 600;
+  color: var(--ink-1);
 }
 
 .rtPopoverGlossPhrase {
   font-family: var(--font-makor);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  color: var(--popover-accent-gloss);
-  line-height: 1.3;
+  color: var(--slate);
+  line-height: 1.35;
 }
 
 .rtPopoverGlossText {
   font-family: var(--font-biur);
-  font-size: 0.88rem;
+  font-size: 0.94rem;
   font-weight: 400;
-  line-height: 1.48;
+  color: var(--ink-2);
+  line-height: 1.55;
 }
 
 .rtPopover.isPinned {
@@ -123,50 +129,61 @@
 .rtPopoverActions {
   display: flex;
   justify-content: flex-end;
-  margin-top: 0.42rem;
-  padding-top: 0.36rem;
-  border-top: 1px solid color-mix(in srgb, var(--bg-sheet) 22%, transparent);
+  margin-top: var(--s2, 8px);
+  padding-top: 6px;
+  border-top: 1px solid var(--rule-1);
 }
 
 .rtPopoverReportBtn {
-  border: 1px solid color-mix(in srgb, var(--bg-sheet) 35%, transparent);
-  background: color-mix(in srgb, var(--bg-sheet) 12%, transparent);
-  color: var(--bg-sheet);
-  border-radius: 5px;
-  padding: 0.16rem 0.48rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--rule-1);
+  background: transparent;
+  color: var(--ink-3);
+  border-radius: var(--r1, 3px);
+  padding: 2px 8px;
   font-family: var(--font-ui);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .rtPopoverReportBtn:hover {
-  background: color-mix(in srgb, var(--bg-sheet) 22%, transparent);
+  background: var(--paper-2);
+  border-color: var(--rule-2);
+  color: var(--ink-1);
 }
 
 .previewPopover {
   position: fixed;
   z-index: 98;
-  max-width: min(360px, calc(100vw - 1.5rem));
-  background: var(--bg-sheet);
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  box-shadow: var(--shadow-drawer);
-  padding: 0.65rem 0.8rem;
+  max-width: min(380px, calc(100vw - 24px));
+  background: var(--paper-1);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r2, 6px);
+  box-shadow: var(--e1);
+  padding: var(--s3, 12px) var(--s4, 16px);
   pointer-events: none;
-  font-size: 0.84rem;
+  font-size: var(--fs-ui, 0.9375rem);
 }
 
 .previewPopoverTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-makor);
+  font-size: var(--fs-ui, 0.9375rem);
   font-weight: 700;
-  color: var(--brand-navy);
-  margin-bottom: 0.25rem;
+  color: var(--ink-1);
+  margin-bottom: 4px;
 }
 
 .previewPopoverBody {
   font-family: var(--font-makor);
-  color: var(--ink-secondary);
-  line-height: 1.55;
+  font-size: 1rem;
+  color: var(--ink-2);
+  line-height: 1.65;
   display: -webkit-box;
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;

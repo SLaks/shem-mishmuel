@@ -2,6 +2,7 @@ import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Highlight, SegmentNote } from "../../../study-store.js";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import type { UiLang } from "../../types/corpus.ts";
+import { CloseIcon, NoteIcon } from "../common/Icons.tsx";
 
 export interface SegmentNotesProps {
   readonly segIndex: number;
@@ -117,17 +118,18 @@ export const SegmentNotes = memo(function SegmentNotes({
               className="seg-highlight-chip"
             >
               “{h.text}”
-              <button
+                <button
                 type="button"
                 className="seg-highlight-del"
                 data-del-highlight-seg={segIndex}
                 data-highlight-text={h.text}
                 title={dict.deleteBtn}
+                aria-label={dict.deleteBtn}
                 onClick={() => {
                   onRemoveHighlight(segIndex, h.text);
                 }}
               >
-                ✕
+                <CloseIcon size={12} />
               </button>
             </span>
           ))}
@@ -141,7 +143,10 @@ export const SegmentNotes = memo(function SegmentNotes({
           dir={dir}
         >
           <div className="seg-personal-note-header" dir={dir}>
-            <span>📝 {dict.personalNoteTitle}</span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
+              <NoteIcon size={14} />
+              {dict.personalNoteTitle}
+            </span>
             {!isNoteOpen && note !== null && (
               <button
                 type="button"

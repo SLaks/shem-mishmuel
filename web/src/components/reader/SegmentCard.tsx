@@ -17,6 +17,13 @@ import type {
   UiLang,
 } from "../../types/corpus.ts";
 import { intToGematria } from "../../utils/format.ts";
+import {
+  BookmarkIcon,
+  CopyIcon,
+  ExternalLinkIcon,
+  FlagIcon,
+  NoteIcon,
+} from "../common/Icons.tsx";
 import { LabeledHebrewCard } from "../common/LabeledHebrewCard.tsx";
 import { SegmentMakor } from "./SegmentMakor.tsx";
 import { SegmentNotes } from "./SegmentNotes.tsx";
@@ -229,7 +236,7 @@ export const SegmentCard = memo(function SegmentCard({
               aria-label={dict.bookmarkBtn}
               onClick={() => { onToggleBookmark(sIdx); }}
             >
-              🔖
+              <BookmarkIcon size={15} />
             </button>
             <button
               type="button"
@@ -239,7 +246,7 @@ export const SegmentCard = memo(function SegmentCard({
               aria-label={dict.personalNoteBtn}
               onClick={() => { onToggleNoteOpen(sIdx); }}
             >
-              📝
+              <NoteIcon size={15} />
             </button>
             <button
               type="button"
@@ -250,7 +257,7 @@ export const SegmentCard = memo(function SegmentCard({
               onClick={() => { onCopySeg(segment.source_nikud ?? segment.source_raw, sIdx); }
               }
             >
-              📋
+              <CopyIcon size={15} />
             </button>
             <button
               type="button"
@@ -260,7 +267,7 @@ export const SegmentCard = memo(function SegmentCard({
               aria-label={dict.reportMistakeSegBtn}
               onClick={() => { onReportSeg(sIdx); }}
             >
-              🚩
+              <FlagIcon size={15} />
             </button>
           </div>
 
@@ -268,13 +275,14 @@ export const SegmentCard = memo(function SegmentCard({
             <a
               className="ext-link no-print"
               dir={dir}
-              style={{ fontSize: "0.7rem" }}
+              style={{ fontSize: "var(--fs-micro)" }}
               href={`https://www.sefaria.org/${sefariaSegSlug}`}
               target="_blank"
               rel="noopener noreferrer"
               title={dict.sefariaSegTitle}
             >
-              {dict.sefariaSegLink}
+              {dict.sefariaSegLink.replace(/\s*↗$/, "")}
+              <ExternalLinkIcon size={12} />
             </a>
           )}
         </div>
@@ -308,35 +316,12 @@ export const SegmentCard = memo(function SegmentCard({
         passageSection
       )}
 
-      {!isYearHdr && opened && glosses.length > 0 && (
-        <div className="seg-glosses-strip" dir="rtl">
-          <span className="seg-glosses-label" dir={dir}>
-            {dict.glossesStripLabel}
-          </span>
-          {glosses.map((g, idx) => (
-            <span
-              key={`${String(sIdx)}-g-${String(idx)}`}
-              className="seg-gloss-chip"
-              tabIndex={0}
-              data-gloss-id={`s${String(sIdx)}-g${String(idx)}`}
-            >
-              <strong>{g.phrase_he}</strong> — {g.gloss_he}
-            </span>
-          ))}
-        </div>
-      )}
-
       {!isYearHdr && !opened && hasRevealableNotes && (
         <div className="no-print" dir={dir} style={{ marginTop: "0.45rem" }}>
           <button
             type="button"
             className="subtle-btn"
             dir={dir}
-            style={
-              studyMode === "kinyan"
-                ? undefined
-                : { fontSize: "0.72rem", padding: "0.2rem 0.55rem" }
-            }
             data-reveal={`seg-${String(sIdx)}`}
             onClick={() => { onRevealSeg(sIdx); }}
           >
@@ -350,31 +335,32 @@ export const SegmentCard = memo(function SegmentCard({
           <span className="ayen-od-label" dir={dir}>
             {dict.ayenOdLabel}
           </span>
-          <div className="ayen-od-pills">
-            {tier2Pars.map((p) => {
+          <div className="ayen-od-links">
+            {tier2Pars.map((p, idx) => {
               const pRefUi = formatRefUi(p.sefaria_ref, p.display_ref_he);
-              const streamKey =
-                p.target_work.intellectual_stream ?? "kabbalah_rishonim";
               const slbl = streamLabelUi(uiLang, p.target_work);
               const tip =
                 p.one_line_note_he !== undefined && p.one_line_note_he !== ""
                   ? `${slbl}: ${p.one_line_note_he}`
                   : slbl;
               return (
-                <a
-                  key={p.parallel_id}
-                  className={`ayen-od-pill stream-${streamKey}`}
-                  href={buildParallelHref(p)}
-                  data-par-id={p.parallel_id}
-                  title={tip}
-                  dir={dir}
-                >
-                  <span
-                    className={`ayen-od-dot stream-${streamKey}`}
-                    aria-hidden="true"
-                  />
-                  <bdi dir="rtl">{pRefUi}</bdi>
-                </a>
+                <span key={p.parallel_id} className="ayen-od-entry">
+                  {idx > 0 && (
+                    <span className="ayen-od-sep" aria-hidden="true">
+                      {" · "}
+                    </span>
+                  )}
+                  <a
+                    className="ayen-od-link"
+                    href={buildParallelHref(p)}
+                    data-par-id={p.parallel_id}
+                    title={tip}
+                    dir={dir}
+                  >
+                    <span className="ayen-od-stream">{slbl} ·</span>{" "}
+                    <bdi dir="rtl">{pRefUi}</bdi>
+                  </a>
+                </span>
               );
             })}
           </div>

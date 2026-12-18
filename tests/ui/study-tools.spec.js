@@ -23,7 +23,7 @@ test.describe("Active Study Tools: Bookmarks, Notes, Highlights, Attribution Cop
     await waitForReaderReady(page, firstMaamar.title.header_he);
 
     const seg2 = page.getByRole("region", { name: "אות ב׳" });
-    const bmBtn = seg2.getByRole("button", { name: "🔖 סימניה" });
+    const bmBtn = seg2.getByRole("button", { name: "סימניה" });
     await expect(bmBtn).toHaveAttribute("aria-pressed", "false");
 
     await bmBtn.click();
@@ -32,7 +32,7 @@ test.describe("Active Study Tools: Bookmarks, Notes, Highlights, Attribution Cop
     await expect(
       page
         .getByRole("complementary", { name: "תוכן העניינים" })
-        .getByTitle("🔖 סימניה")
+        .getByTitle("סימניה")
     ).toBeVisible();
 
     await page.reload();
@@ -60,8 +60,8 @@ test.describe("Active Study Tools: Bookmarks, Notes, Highlights, Attribution Cop
     await expect(page).toHaveURL(new RegExp(`/maamar/${FIRST_MAAMAR_ID}/2$`));
 
     // Toggle bookmark off
-    await seg2.getByRole("button", { name: "🔖 סימניה" }).click();
-    await expect(seg2.getByRole("button", { name: "🔖 סימניה" })).toHaveAttribute(
+    await seg2.getByRole("button", { name: "סימניה" }).click();
+    await expect(seg2.getByRole("button", { name: "סימניה" })).toHaveAttribute(
       "aria-pressed",
       "false"
     );
@@ -75,7 +75,7 @@ test.describe("Active Study Tools: Bookmarks, Notes, Highlights, Attribution Cop
     await waitForReaderReady(page, firstMaamar.title.header_he);
 
     const seg2 = page.getByRole("region", { name: "אות ב׳" });
-    await seg2.getByRole("button", { name: "📝 הערה" }).click();
+    await seg2.getByRole("button", { name: "הערה" }).click();
 
     const textarea = seg2.getByPlaceholder(/כתוב כאן חידוש/);
     await expect(textarea).toBeVisible();
@@ -125,7 +125,7 @@ test.describe("Active Study Tools: Bookmarks, Notes, Highlights, Attribution Cop
     await waitForReaderReady(page, firstMaamar.title.header_he);
 
     const seg2 = page.getByRole("region", { name: "אות ב׳" });
-    await seg2.getByRole("button", { name: "📋 העתק עם מקור" }).click();
+    await seg2.getByRole("button", { name: "העתק עם מקור" }).click();
     await expect(page.getByRole("status")).toContainText(
       "הועתק ללוח עם מראה מקום"
     );
@@ -172,8 +172,8 @@ test.describe("Active Study Tools: Bookmarks, Notes, Highlights, Attribution Cop
       .click();
 
     const seg2 = page.getByRole("region", { name: "אות ב׳" });
-    await seg2.getByRole("button", { name: "🔖 סימניה" }).click();
-    await seg2.getByRole("button", { name: "📝 הערה" }).click();
+    await seg2.getByRole("button", { name: "סימניה" }).click();
+    await seg2.getByRole("button", { name: "הערה" }).click();
     await seg2.getByPlaceholder(/כתוב כאן חידוש/).fill("גיבוי הערה לבדיקה");
     await seg2.getByRole("button", { name: "שמור" }).click();
 
@@ -193,7 +193,7 @@ test.describe("Active Study Tools: Bookmarks, Notes, Highlights, Attribution Cop
     // Export JSON backup
     await hub.getByRole("tab", { name: "גיבוי ואופליין" }).click();
     const downloadPromise = page.waitForEvent("download");
-    await hub.getByRole("button", { name: "⬇ ייצוא JSON" }).click();
+    await hub.getByRole("button", { name: "ייצוא JSON" }).click();
     const download = await downloadPromise;
 
     const exportPath = path.join(testInfo.outputDir, "study-backup.json");
@@ -225,13 +225,13 @@ test.describe("Active Study Tools: Bookmarks, Notes, Highlights, Attribution Cop
     const cleanHub = cleanPage.getByRole("dialog", { name: /הלימוד שלי/ });
     await cleanHub.getByRole("tab", { name: "גיבוי ואופליין" }).click();
 
-    await cleanHub.getByLabel("⬆ ייבוא JSON").setInputFiles(exportPath);
+    await cleanHub.getByLabel("ייבוא JSON").setInputFiles(exportPath);
     await expect(cleanPage.getByRole("status")).toContainText("✓");
 
     // Invalid JSON file produces graceful toast error without crashing
     const badPath = path.join(testInfo.outputDir, "bad-backup.json");
     fs.writeFileSync(badPath, "{invalid-json", "utf-8");
-    await cleanHub.getByLabel("⬆ ייבוא JSON").setInputFiles(badPath);
+    await cleanHub.getByLabel("ייבוא JSON").setInputFiles(badPath);
     await expect(cleanPage.getByRole("status")).toContainText("Invalid JSON");
 
     await cleanHub.getByRole("button", { name: "סגור" }).click();
@@ -241,12 +241,12 @@ test.describe("Active Study Tools: Bookmarks, Notes, Highlights, Attribution Cop
     await expect(
       cleanPage
         .getByRole("navigation", { name: "ניווט במאמר" })
-        .getByRole("button", { name: "✓ נלמד" })
+        .getByRole("button", { name: "נלמד" })
     ).toHaveAttribute("aria-pressed", "true");
     await expect(
       cleanPage
         .getByRole("region", { name: "אות ב׳" })
-        .getByRole("button", { name: "🔖 סימניה" })
+        .getByRole("button", { name: "סימניה" })
     ).toHaveAttribute("aria-pressed", "true");
     await expect(
       cleanPage

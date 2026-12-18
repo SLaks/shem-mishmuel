@@ -2,6 +2,7 @@ import { memo, type ReactNode } from "react";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { StudyMode } from "../../types/corpus.ts";
+import { FocusIcon, PrintIcon } from "../common/Icons.tsx";
 
 interface ModeSpec {
   readonly mode: StudyMode;
@@ -81,6 +82,7 @@ export const StudyControlsBar = memo(function StudyControlsBar(): ReactNode {
           dir={dir}
           onClick={() => actions.toggleFocusMode?.()}
         >
+          <FocusIcon size={14} />
           {dict.focusBtn}
         </button>
         <button
@@ -88,6 +90,7 @@ export const StudyControlsBar = memo(function StudyControlsBar(): ReactNode {
           id="btn-open-shortcuts"
           className="subtle-btn desktop-only-btn"
           title={dict.shortcutsBtnTitle}
+          aria-label={dict.shortcutsBtnTitle}
           dir={dir}
           onClick={() => actions.openShortcutsModal?.()}
         >
@@ -101,6 +104,7 @@ export const StudyControlsBar = memo(function StudyControlsBar(): ReactNode {
           dir={dir}
           onClick={() => actions.openPrintModal?.()}
         >
+          <PrintIcon size={14} />
           {dict.printBtn}
         </button>
       </div>

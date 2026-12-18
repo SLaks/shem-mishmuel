@@ -274,7 +274,7 @@ const DEFAULT_SNAPSHOT: AppBridgeSnapshot = {
   showNikud: true,
   showPunct: true,
   fontScale: 1.0,
-  fontFamily: "sbl",
+  fontFamily: "frank",
   density: "standard",
   inlineRt: false,
   inlineTypos: false,

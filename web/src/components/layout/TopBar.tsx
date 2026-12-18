@@ -1,22 +1,26 @@
 import { memo, type ReactNode } from "react";
+import { getMistakeCount } from "../../../mistake-store.js";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { ActiveView } from "../../types/corpus.ts";
-import { getMistakeCount } from "../../../mistake-store.js";
+import {
+  BookmarkIcon,
+  DisplayPrefsIcon,
+  FlagIcon,
+  SearchIcon,
+  TocIcon,
+  VerificationSeal,
+} from "../common/Icons.tsx";
 
 interface MainTabSpec {
   readonly view: ActiveView;
-  readonly icon: string;
   readonly fullLabel: string;
   readonly shortLabel: string;
 }
 
 export const TopBar = memo(function TopBar(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
-  const theme = useAppSelector((s) => s.theme);
   const activeView = useAppSelector((s) => s.activeView);
-  const showNikud = useAppSelector((s) => s.showNikud);
-  const showPunct = useAppSelector((s) => s.showPunct);
   const isDisplayPrefsOpen = useAppSelector((s) => s.isDisplayPrefsOpen);
   const isMobileControlsOpen = useAppSelector((s) => s.isMobileControlsOpen);
   const isMobileTocOpen = useAppSelector((s) => s.isMobileTocOpen);
@@ -45,37 +49,25 @@ export const TopBar = memo(function TopBar(): ReactNode {
   const tabs: readonly MainTabSpec[] = [
     {
       view: "reader",
-      icon: "📖",
       fullLabel: dict.tabReader,
       shortLabel: dict.tabReaderShort,
     },
     {
       view: "topics",
-      icon: "🧭",
       fullLabel: dict.tabTopics,
       shortLabel: dict.tabTopicsShort,
     },
     {
       view: "sources",
-      icon: "📜",
       fullLabel: dict.tabSources,
       shortLabel: dict.tabSourcesShort,
     },
     {
       view: "themes",
-      icon: "✨",
       fullLabel: dict.tabThemes,
       shortLabel: dict.tabThemesShort,
     },
   ];
-
-  const themeIcon = theme === "dark" ? "☀" : theme === "sepia" ? "◐" : "☾";
-  const themeLabel =
-    theme === "dark"
-      ? dict.themeLightShort
-      : theme === "sepia"
-        ? dict.themeSepiaShort
-        : dict.themeDarkShort;
 
   return (
     <div className="top-bar-inner">
@@ -91,22 +83,7 @@ export const TopBar = memo(function TopBar(): ReactNode {
           dir={dir}
           onClick={() => actions.toggleMobileToc?.()}
         >
-          <svg
-            className="btn-svg-icon"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
+          <TocIcon size={18} className="btn-svg-icon" />
           <span className="mobile-btn-label" dir={dir}>
             {dict.mobileTocShort}
           </span>
@@ -144,28 +121,7 @@ export const TopBar = memo(function TopBar(): ReactNode {
         dir={dir}
         onClick={() => actions.toggleMobileControls?.()}
       >
-        <svg
-          className="btn-svg-icon"
-          width="17"
-          height="17"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <line x1="4" y1="21" x2="4" y2="14" />
-          <line x1="4" y1="10" x2="4" y2="3" />
-          <line x1="12" y1="21" x2="12" y2="12" />
-          <line x1="12" y1="8" x2="12" y2="3" />
-          <line x1="20" y1="21" x2="20" y2="16" />
-          <line x1="20" y1="12" x2="20" y2="3" />
-          <line x1="1" y1="14" x2="7" y2="14" />
-          <line x1="9" y1="8" x2="15" y2="8" />
-          <line x1="17" y1="16" x2="23" y2="16" />
-        </svg>
+        <DisplayPrefsIcon size={16} className="btn-svg-icon" />
         <span className="mobile-btn-label" dir={dir}>
           {dict.mobileDisplayShort}
         </span>
@@ -184,9 +140,6 @@ export const TopBar = memo(function TopBar(): ReactNode {
               title={tab.fullLabel}
               dir={dir}
             >
-              <span className="tab-icon" aria-hidden="true">
-                {tab.icon}
-              </span>
               <span className="tab-label-full" dir={dir}>
                 {tab.fullLabel}
               </span>
@@ -212,7 +165,7 @@ export const TopBar = memo(function TopBar(): ReactNode {
           dir={dir}
           onClick={() => actions.openSearchModal?.()}
         >
-          {"🔍 "}
+          <SearchIcon size={17} />
           <span className="btn-label-inline" dir={dir}>
             {dict.searchBtnShort}
           </span>
@@ -227,7 +180,7 @@ export const TopBar = memo(function TopBar(): ReactNode {
           dir={dir}
           onClick={() => actions.openStudyHubModal?.()}
         >
-          {"🔖 "}
+          <BookmarkIcon size={17} />
           <span className="btn-label-inline" dir={dir}>
             {dict.studyHubBtnShort}
           </span>
@@ -242,7 +195,7 @@ export const TopBar = memo(function TopBar(): ReactNode {
           dir={dir}
           onClick={() => actions.openMistakeReportFromTopbar?.()}
         >
-          {"🚩 "}
+          <FlagIcon size={17} />
           <span className="btn-label-inline mobile-only-label" dir={dir}>
             {dict.mistakesBtnShort}
           </span>
@@ -255,107 +208,10 @@ export const TopBar = memo(function TopBar(): ReactNode {
           </span>
         </button>
 
-        <a
-          id="btn-audit-modal"
-          className="trust-pill"
-          href={provenanceHref}
-          title={dict.auditBtnTitle}
-          dir={dir}
-        >
-          <span className="trust-dot" aria-hidden="true" />
-          <span id="trust-pill-text" dir={dir}>
-            {trustText}
-          </span>
-        </a>
-
-        <div
-          className="lang-segmented"
-          id="lang-switcher"
-          role="group"
-          aria-label={dict.langSwitchTitle}
-        >
-          <button
-            type="button"
-            className={`lang-btn${uiLang === "he" ? " active" : ""}`}
-            data-lang="he"
-            dir="rtl"
-            aria-pressed={uiLang === "he"}
-            title="תוויות ממשק בעברית (L)"
-            onClick={() => actions.setUiLanguage?.("he")}
-          >
-            עב
-          </button>
-          <button
-            type="button"
-            className={`lang-btn${uiLang === "en" ? " active" : ""}`}
-            data-lang="en"
-            dir="ltr"
-            aria-pressed={uiLang === "en"}
-            title="English UI Labels (L)"
-            onClick={() => actions.setUiLanguage?.("en")}
-          >
-            EN
-          </button>
-        </div>
-
-        <button
-          type="button"
-          id="btn-toggle-nikud"
-          className={`icon-btn${showNikud ? " active" : ""}`}
-          aria-pressed={showNikud}
-          title={dict.nikudBtnTitle}
-          dir={dir}
-          onClick={() => actions.toggleNikud?.()}
-        >
-          {dict.nikudBtn}
-        </button>
-
-        <button
-          type="button"
-          id="btn-toggle-punct"
-          className={`icon-btn${showPunct ? " active" : ""}`}
-          aria-pressed={showPunct}
-          title={dict.punctBtnTitle}
-          dir={dir}
-          onClick={() => actions.togglePunct?.()}
-        >
-          {dict.punctBtn}
-        </button>
-
-        <div
-          className="font-controls"
-          role="group"
-          aria-label={dict.fontSizeAria}
-          dir={dir}
-        >
-          <button
-            type="button"
-            id="btn-font-dec"
-            className="icon-btn"
-            title={dict.fontDecTitle}
-            aria-label={dict.fontDecTitle}
-            dir={dir}
-            onClick={() => actions.stepFontScale?.(-0.08)}
-          >
-            {dict.fontDec}
-          </button>
-          <button
-            type="button"
-            id="btn-font-inc"
-            className="icon-btn"
-            title={dict.fontIncTitle}
-            aria-label={dict.fontIncTitle}
-            dir={dir}
-            onClick={() => actions.stepFontScale?.(0.08)}
-          >
-            {dict.fontInc}
-          </button>
-        </div>
-
         <button
           type="button"
           id="btn-display-prefs"
-          className="icon-btn"
+          className={`icon-btn${isDisplayPrefsOpen ? " active" : ""}`}
           aria-expanded={isDisplayPrefsOpen}
           aria-controls="display-prefs-popover"
           title={dict.displayPrefsTitle}
@@ -366,29 +222,24 @@ export const TopBar = memo(function TopBar(): ReactNode {
             actions.toggleDisplayPrefs?.();
           }}
         >
-          ⚙
+          <DisplayPrefsIcon size={17} />
+          <span className="mobile-only-label" dir={dir}>
+            {dict.mobileDisplayShort}
+          </span>
         </button>
 
-        <button
-          type="button"
-          id="btn-theme-toggle"
-          className="icon-btn"
-          title={dict.themeBtnTitle}
-          aria-label={dict.themeBtnTitle}
+        <a
+          id="btn-audit-modal"
+          className="trust-pill"
+          href={provenanceHref}
+          title={dict.auditBtnTitle}
           dir={dir}
-          onClick={() => actions.cycleTheme?.()}
         >
-          <span id="theme-toggle-icon" aria-hidden="true">
-            {themeIcon}
+          <VerificationSeal status="blind" size={14} />
+          <span id="trust-pill-text" dir={dir}>
+            {trustText}
           </span>
-          <span
-            id="theme-toggle-label"
-            className="mobile-only-label"
-            dir={dir}
-          >
-            {themeLabel}
-          </span>
-        </button>
+        </a>
       </div>
     </div>
   );

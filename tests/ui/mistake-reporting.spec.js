@@ -131,10 +131,11 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
     await expect(page.getByRole("status")).toContainText("הדיווח נשמר (סה״כ 2)");
     await modal.getByRole("button", { name: "סגור" }).click();
 
-    // 3. Report from Citation drawer (?footnote=1 -> citation category)
+    // 3. Report from Citation Slip (?footnote=1 -> Verification tab -> citation category)
     await seg2.getByRole("link", { name: "1", exact: true }).click();
     const drawer = page.getByRole("dialog", { name: /עיין בפנים/ });
     await expect(drawer).toBeVisible();
+    await drawer.getByRole("tab", { name: "אימות" }).click();
     await drawer.getByRole("button", { name: /דווח על שגיאה/ }).click();
 
     await expect(modal).toBeVisible();
@@ -168,7 +169,7 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
 
     // Export JSON and import into a clean context
     const downloadPromise = page.waitForEvent("download");
-    await modal.getByRole("button", { name: "⬇ הורד JSON" }).click();
+    await modal.getByRole("button", { name: "הורד JSON" }).click();
     const download = await downloadPromise;
     const exportPath = path.join(testInfo.outputDir, "mistakes-export.json");
     await download.saveAs(exportPath);
@@ -177,12 +178,12 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
     expect(exported.count).toBe(3);
 
     // Clear all two-step inline confirmation (cancel then confirm)
-    await modal.getByRole("button", { name: "🗑 נקה הכל" }).click();
+    await modal.getByRole("button", { name: "נקה הכל" }).click();
     await expect(modal.getByText("למחוק את כל 3 הדיווחים השמורים?")).toBeVisible();
     await modal.getByRole("button", { name: "ביטול" }).click();
     await expect(modal.getByText("ציטוט לא מדויק")).toBeVisible();
 
-    await modal.getByRole("button", { name: "🗑 נקה הכל" }).click();
+    await modal.getByRole("button", { name: "נקה הכל" }).click();
     await modal.getByRole("button", { name: "אשר מחיקה" }).click();
     await expect(page.getByRole("status")).toContainText("רשימת השגיאות נוקתה");
     await expect(modal.getByText(/אין עדיין שגיאות שמורות/)).toBeVisible();
@@ -204,7 +205,7 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
     await expect(cleanModal).toBeVisible();
     await cleanModal.getByRole("tab", { name: /רשימת שגיאות/ }).click();
 
-    await cleanModal.getByLabel("⬆ ייבוא JSON").setInputFiles(exportPath);
+    await cleanModal.getByLabel("ייבוא JSON").setInputFiles(exportPath);
     await expect(cleanPage.getByRole("status")).toContainText("יובאו 3 דיווחים");
     await expect(
       cleanModal.getByRole("tab", { name: "רשימת שגיאות (3)" })
@@ -212,7 +213,7 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
 
     const badPath = path.join(testInfo.outputDir, "bad-mistakes.json");
     fs.writeFileSync(badPath, "{invalid-json", "utf-8");
-    await cleanModal.getByLabel("⬆ ייבוא JSON").setInputFiles(badPath);
+    await cleanModal.getByLabel("ייבוא JSON").setInputFiles(badPath);
     await expect(cleanPage.getByRole("status")).toContainText("Invalid JSON");
 
     await cleanContext.close();

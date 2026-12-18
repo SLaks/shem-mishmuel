@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
+import { PrintIcon } from "../common/Icons.tsx";
 
 export function PrintModal(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
@@ -97,6 +98,8 @@ export function PrintModal(): ReactNode {
         </label>
       </div>
       <button type="button" id="btn-confirm-print" className="kinyan-reveal-btn" onClick={handlePrint}>
+        <PrintIcon size={14} />
+        {" "}
         {dict.printDoBtn}
       </button>
     </>

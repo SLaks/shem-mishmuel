@@ -3,6 +3,7 @@ import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { usePopoverSelector } from "../../reader/popoverStore.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import { HighlightedExcerpt } from "../common/HighlightedExcerpt.tsx";
+import { FlagIcon, VerificationSeal } from "../common/Icons.tsx";
 import styles from "./InlinePopover.module.css";
 
 export const InlinePopover = memo(function InlinePopover(): ReactNode {
@@ -49,7 +50,10 @@ export const InlinePopover = memo(function InlinePopover(): ReactNode {
         {preview.visible && (
           <>
             <div className={styles["previewPopoverTitle"] ?? ""} dir={dir}>
-              {preview.title}
+              {preview.kind === "citation" && (
+                <VerificationSeal status={preview.sealStatus} size={13} />
+              )}
+              <span>{preview.title}</span>
             </div>
             <div className={styles["previewPopoverBody"] ?? ""} dir="rtl">
               {preview.kind === "citation" ? (
@@ -130,6 +134,7 @@ export const InlinePopover = memo(function InlinePopover(): ReactNode {
                       actions.reportMistakeFromPopover?.();
                     }}
                   >
+                    <FlagIcon size={12} />
                     {dict.reportMistakeItemBtn}
                   </button>
                 </div>

@@ -37,10 +37,13 @@ import {
 import type { NumberedCitation } from "../../reader/makorSegments.ts";
 import {
   getAnchorRect,
+  getLastLineAnchorRect,
   hidePreviewPopover,
   hideRtPopover,
   isRtPopoverPinned,
   pulseGlossGroup,
+  setSlipAnchorEl,
+  setSlipOverlapCitIds,
   showInlinePopover,
   showPreviewPopover,
 } from "../../reader/popoverStore.ts";
@@ -67,8 +70,15 @@ import {
   safeHttpUrl,
 } from "../../utils/format.ts";
 import { ChainChips } from "../common/ChainChips.tsx";
+import {
+  CloseIcon,
+  ReturnTrailIcon,
+  VerificationSeal,
+} from "../common/Icons.tsx";
+import { getCitationSealStatus } from "../../utils/sealStatus.ts";
 import { LabeledHebrewCard } from "../common/LabeledHebrewCard.tsx";
 import { SourceLicenseBar } from "../common/SourceLicenseBar.tsx";
+import { CitationSlip } from "./CitationSlip.tsx";
 import { InlinePopover } from "./InlinePopover.tsx";
 import { MiniOutline } from "./MiniOutline.tsx";
 import { SegmentCard } from "./SegmentCard.tsx";
@@ -321,7 +331,9 @@ const HearotSection = memo(function HearotSection({
                     className="badge-unconfirmed"
                     dir={dir}
                     title={dict.badgeUnconfirmedTitle}
+                    style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}
                   >
+                    <VerificationSeal status="unavailable" size={13} />
                     {dict.badgeUnconfirmed}
                   </span>
                 ) : (
@@ -331,7 +343,7 @@ const HearotSection = memo(function HearotSection({
                       dir="ltr"
                       title={dict.badgeVerifiedTitle}
                     >
-                      ✓
+                      <VerificationSeal status={getCitationSealStatus(c)} size={13} />
                     </span>
                     {prov !== "sefaria" && (
                       <span className="heara-provider-tag" dir={dir}>
@@ -408,9 +420,10 @@ const HearotSection = memo(function HearotSection({
                     className={`diyuk-badge${c.diyuk_check.diyuk_phrase_in_sefaria === true ? " is-verified" : ""}`}
                     dir="rtl"
                   >
-                    {c.diyuk_check.diyuk_phrase_in_sefaria === true
-                      ? "✓ "
-                      : "⚠ "}
+                    <VerificationSeal
+                      status={c.diyuk_check.diyuk_phrase_in_sefaria === true ? "deterministic" : "unconfirmed"}
+                      size={12}
+                    />
                     {dict.verbalDiyukBadge(
                       c.diyuk_check.diyuk_phrase_he ?? "",
                     )}
@@ -854,7 +867,7 @@ const RelatedThemesSection = memo(function RelatedThemesSection({
             }
             data-open-theme={fullT.theme_id}
           >
-            <strong>✨ {fullT.title_he}</strong>
+            <strong>{fullT.title_he}</strong>
             <div
               style={{
                 color: "var(--ink-muted)",
@@ -1243,15 +1256,19 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
           )
             ? cit.diyuk_check?.diyuk_span
             : null;
-          const r = citTarget.getBoundingClientRect();
+          const r = getLastLineAnchorRect(citTarget);
+          const estH = 135;
+          const placeAbove = window.innerHeight - r.bottom < estH + 16 && r.top > estH + 64;
+          const top = placeAbove ? Math.max(56, r.top - estH - 6) : Math.min(window.innerHeight - estH - 12, r.bottom + 6);
           showPreviewPopover({
             visible: true,
             title: refUi,
             left: Math.round(
-              Math.max(12, Math.min(window.innerWidth - 372, r.left)),
+              Math.max(12, Math.min(window.innerWidth - 392, r.left)),
             ),
-            top: Math.round(Math.max(66, r.top - 105)),
+            top: Math.round(top),
             kind: "citation",
+            sealStatus: getCitationSealStatus(cit),
             unavailableText: isSourceTextUnavailable(cit)
               ? getUiStrings(uiLang).hearaUnavailableHint
               : null,
@@ -1292,15 +1309,19 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
             "";
           const snippet =
             rawEx.length > 260 ? `${rawEx.slice(0, 260)}…` : rawEx;
-          const r = srTarget.getBoundingClientRect();
+          const r = getLastLineAnchorRect(srTarget);
+          const estH = 135;
+          const placeAbove = window.innerHeight - r.bottom < estH + 16 && r.top > estH + 64;
+          const top = placeAbove ? Math.max(56, r.top - estH - 6) : Math.min(window.innerHeight - estH - 12, r.bottom + 6);
           showPreviewPopover({
             visible: true,
             title: popTitle,
             left: Math.round(
-              Math.max(12, Math.min(window.innerWidth - 372, r.left)),
+              Math.max(12, Math.min(window.innerWidth - 392, r.left)),
             ),
-            top: Math.round(Math.max(66, r.top - 105)),
+            top: Math.round(top),
             kind: "selfref",
+            sealStatus: "blind",
             unavailableText: null,
             rawExcerpt: "",
             quoteSpans: null,
@@ -1442,6 +1463,27 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
           pin: true,
           point: { x: e.clientX, y: e.clientY },
         });
+        return;
+      }
+
+      const citTarget = targetEl.closest<HTMLElement>(
+        ".cit-phrase[data-cit-id], .cit-sup[data-cit-id], .heara-item[data-cit-id]",
+      );
+      if (citTarget !== null) {
+        hidePreview();
+        setSlipAnchorEl(citTarget);
+        const ids = (citTarget.dataset["citIds"] ?? "").split(" ").filter(Boolean);
+        setSlipOverlapCitIds(ids);
+        return;
+      }
+
+      const parTarget = targetEl.closest<HTMLElement>(
+        ".ayen-od-link[data-par-id], .self-ref-link[data-selfref-id]",
+      );
+      if (parTarget !== null) {
+        hidePreview();
+        setSlipAnchorEl(parTarget);
+        setSlipOverlapCitIds([]);
         return;
       }
 
@@ -1628,7 +1670,8 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
       <>
         {lastTrail !== undefined && (
           <div className="return-trail-bar no-print" dir={dir}>
-            <span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
+              <ReturnTrailIcon size={14} />
               {dict.returnToLabel}{" "}
               <a
                 href={
@@ -1655,7 +1698,7 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
               aria-label={dict.cancelBtn}
               onClick={() => actions.clearReturnTrail?.()}
             >
-              ✕
+              <CloseIcon size={14} />
             </button>
           </div>
         )}
@@ -1703,6 +1746,12 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
           revealedKey={revealedKey}
           actions={actions}
         />
+
+        {m.mavo !== undefined && (
+          <div className="mavo-fleuron" aria-hidden="true">
+            · · ·
+          </div>
+        )}
 
         {isKinyan && (
           <div className="kinyan-toolbar-strip no-print" dir={dir}>
@@ -1837,6 +1886,8 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
           uiLang={uiLang}
           actions={actions}
         />
+
+        <CitationSlip />
       </>
     );
   };

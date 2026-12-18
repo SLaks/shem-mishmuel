@@ -23,6 +23,7 @@ import {
   useAppSelector,
 } from "../../state/appBridge.ts";
 import type { MistakeModalTab } from "../../types/corpus.ts";
+import { CopyIcon, DownloadIcon, TrashIcon, UploadIcon } from "../common/Icons.tsx";
 
 function buildMetaParts(loc: Partial<MistakeLocation>): string[] {
   const parts: string[] = [];
@@ -174,6 +175,7 @@ export function MistakeModal(): ReactNode {
               {dict.mistakesTabReport}
             </button>
             <label className="subtle-btn" style={{ cursor: "pointer" }}>
+              <UploadIcon size={14} />
               {dict.mistakeImportJsonBtn}
               <input
                 type="file"
@@ -240,15 +242,19 @@ export function MistakeModal(): ReactNode {
       <>
         <div className="mistake-export-bar" dir={dir}>
           <button type="button" id="btn-copy-mistakes-prompt" className="kinyan-reveal-btn" onClick={handleCopyPrompt}>
+            <CopyIcon size={14} />
+            {" "}
             {dict.mistakeCopyPromptBtn(visibleMistakes.length)}
           </button>
           <button type="button" id="btn-copy-mistakes-json" className="subtle-btn" onClick={handleCopyJson}>
             {dict.mistakeCopyJsonBtn}
           </button>
           <button type="button" id="btn-export-mistakes-json" className="subtle-btn" onClick={handleExportJson}>
+            <DownloadIcon size={14} />
             {dict.mistakeExportJsonBtn}
           </button>
           <label className="subtle-btn" style={{ cursor: "pointer" }}>
+            <UploadIcon size={14} />
             {dict.mistakeImportJsonBtn}
             <input
               type="file"
@@ -268,6 +274,7 @@ export function MistakeModal(): ReactNode {
               actions.setMistakeConfirmClear?.(true);
             }}
           >
+            <TrashIcon size={14} />
             {dict.mistakeClearAllBtn}
           </button>
         </div>

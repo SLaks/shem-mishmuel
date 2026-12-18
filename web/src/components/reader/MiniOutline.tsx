@@ -3,6 +3,7 @@ import { isMaamarLearned } from "../../../study-store.js";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import { intToGematria } from "../../utils/format.ts";
+import { CheckIcon } from "../common/Icons.tsx";
 
 export const MiniOutline = memo(function MiniOutline(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
@@ -119,7 +120,14 @@ export const MiniOutline = memo(function MiniOutline(): ReactNode {
           aria-pressed={learned}
           onClick={() => actions.toggleLearned?.(currentMaamar.maamar_id)}
         >
-          {learned ? dict.learnedBadge : dict.markLearned}
+          {learned ? (
+            <>
+              <CheckIcon size={13} />
+              {dict.learnedBadge}
+            </>
+          ) : (
+            dict.markLearned
+          )}
         </button>
       </div>
     </div>

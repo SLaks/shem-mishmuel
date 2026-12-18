@@ -10,6 +10,10 @@ test.describe("Bilingual Localization (עב | EN) & BiDi Isolation", () => {
     await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
     await waitForReaderReady(page, firstMaamar.title.header_he);
 
+    const prefsBtn = page.getByRole("button", {
+      name: /הגדרות תצוגה|Display, Typeface/,
+    });
+    await prefsBtn.click();
     const enBtn = page.getByRole("button", { name: "EN", exact: true });
     const heBtn = page.getByRole("button", { name: "עב", exact: true });
     await expect(heBtn).toHaveAttribute("aria-pressed", "true");
@@ -19,6 +23,7 @@ test.describe("Bilingual Localization (עב | EN) & BiDi Isolation", () => {
     await expect(enBtn).toHaveAttribute("aria-pressed", "true");
     await expect(heBtn).toHaveAttribute("aria-pressed", "false");
     await expect(page).toHaveTitle(/Shem MiShmuel$/);
+    await page.keyboard.press("Escape");
 
     const nav = page.getByRole("navigation", { name: "Primary navigation" });
     await expect(nav.getByRole("link", { name: /Sefer Reader/ })).toBeVisible();
@@ -78,18 +83,21 @@ test.describe("Bilingual Localization (עב | EN) & BiDi Isolation", () => {
     await page.reload();
     await waitForReaderReady(page, firstMaamar.title.header_he);
     await expect(
-      page.getByRole("button", { name: "EN", exact: true })
-    ).toHaveAttribute("aria-pressed", "true");
-    await expect(
       page.getByRole("link", { name: "Study Edition" })
     ).toBeVisible();
+    await prefsBtn.click();
+    await expect(
+      page.getByRole("button", { name: "EN", exact: true })
+    ).toHaveAttribute("aria-pressed", "true");
+    await page.keyboard.press("Escape");
 
     // Toggle back to Hebrew via L shortcut
     await page.keyboard.press("l");
-    await expect(heBtn).toHaveAttribute("aria-pressed", "true");
     await expect(
       page.getByRole("link", { name: "מהדורת עיון", exact: true })
     ).toBeVisible();
+    await prefsBtn.click();
+    await expect(heBtn).toHaveAttribute("aria-pressed", "true");
   });
 
   test("re-renders open drawers, Study Hub modal, and Display Prefs popover in-place when switching language", async ({

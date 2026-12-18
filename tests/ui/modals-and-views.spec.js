@@ -102,7 +102,7 @@ test.describe("Modals, Keyboard Shortcuts & Secondary Index Views", () => {
     await printModal
       .getByRole("checkbox", { name: "פריסה בשני טורים (צורת דף)" })
       .check();
-    await printModal.getByRole("button", { name: "🖨 הדפס עכשיו" }).click();
+    await printModal.getByRole("button", { name: "הדפס עכשיו" }).click();
     await expect(printModal).toBeHidden();
     await expect
       .poll(() => page.evaluate(() => window.__printCount))
@@ -129,6 +129,8 @@ test.describe("Modals, Keyboard Shortcuts & Secondary Index Views", () => {
     const themeBefore = await metaTheme.getAttribute("content");
     await tocSearch.type("tnpl", { delay: 10 });
     await expect(metaTheme).toHaveAttribute("content", themeBefore);
+    await tocSearch.fill("");
+    await page.getByRole("button", { name: /הגדרות תצוגה/ }).click();
     await expect(
       page.getByRole("button", { name: "EN", exact: true })
     ).toHaveAttribute("aria-pressed", "false");
@@ -136,7 +138,6 @@ test.describe("Modals, Keyboard Shortcuts & Secondary Index Views", () => {
       "aria-pressed",
       "true"
     );
-    await tocSearch.fill("");
     await page.keyboard.press("Escape");
   });
 

@@ -25,6 +25,7 @@ import type {
   TocEntry,
   UiLang,
 } from "../../types/corpus.ts";
+import { BookmarkIcon, CheckIcon, CloseIcon } from "../common/Icons.tsx";
 
 const MOBILE_BREAKPOINT = 980;
 
@@ -113,12 +114,12 @@ const TocMaamarLink = memo(function TocMaamarLink({
           <span className="toc-status-badges">
             {learned && (
               <span className="toc-learned-mark" title={dict.learnedBadge}>
-                ✓
+                <CheckIcon size={12} />
               </span>
             )}
             {bookmarked && (
               <span className="toc-bookmark-mark" title={dict.bookmarkBtn}>
-                🔖
+                <BookmarkIcon size={12} />
               </span>
             )}
           </span>
@@ -698,7 +699,7 @@ export const TocSidebar = memo(function TocSidebar(): ReactNode {
             aria-label={dict.closeAria}
             onClick={() => actions.closeMobileToc?.({ restoreFocus: true })}
           >
-            ✕
+            <CloseIcon size={16} />
           </button>
         </div>
 

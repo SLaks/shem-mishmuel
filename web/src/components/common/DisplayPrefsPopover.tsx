@@ -3,12 +3,16 @@ import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { Density, FontFamily, Theme } from "../../types/corpus.ts";
 import styles from "./DisplayPrefsPopover.module.css";
+import { HalfMoonIcon, MoonIcon, SunIcon } from "./Icons.tsx";
 
 export const DisplayPrefsPopover = memo(function DisplayPrefsPopover(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const isDisplayPrefsOpen = useAppSelector((s) => s.isDisplayPrefsOpen);
   const curTheme = useAppSelector((s) => s.theme);
   const fontFamily = useAppSelector((s) => s.fontFamily);
+  const fontScale = useAppSelector((s) => s.fontScale);
+  const showNikud = useAppSelector((s) => s.showNikud);
+  const showPunct = useAppSelector((s) => s.showPunct);
   const density = useAppSelector((s) => s.density);
   const inlineRt = useAppSelector((s) => s.inlineRt);
   const inlineTypos = useAppSelector((s) => s.inlineTypos);
@@ -25,9 +29,9 @@ export const DisplayPrefsPopover = memo(function DisplayPrefsPopover(): ReactNod
   ];
 
   const fonts: readonly (readonly [FontFamily, string])[] = [
+    ["frank", "Frank Ruhl"],
     ["sbl", "SBL Hebrew"],
     ["david", "David Libre"],
-    ["frank", "Frank Ruhl"],
   ];
 
   const densities: readonly (readonly [Density, string])[] = [
@@ -38,8 +42,22 @@ export const DisplayPrefsPopover = memo(function DisplayPrefsPopover(): ReactNod
 
   const popoverClass = styles["popover"] ?? "";
   const groupLabelClass = styles["groupLabel"] ?? "";
+  const groupHeaderRowClass = styles["groupHeaderRow"] ?? "";
   const segmentedClass = styles["segmented"] ?? "";
+  const segmentedTwoClass = styles["segmentedTwo"] ?? "";
+  const scaleRowClass = styles["scaleRow"] ?? "";
+  const scaleReadoutClass = styles["scaleReadout"] ?? "";
   const toggleRowClass = styles["toggleRow"] ?? "";
+  const dividerClass = styles["divider"] ?? "";
+
+  const themeIcon =
+    curTheme === "dark" ? (
+      <SunIcon size={14} />
+    ) : curTheme === "sepia" ? (
+      <HalfMoonIcon size={14} />
+    ) : (
+      <MoonIcon size={14} />
+    );
 
   return (
     <div
@@ -52,7 +70,22 @@ export const DisplayPrefsPopover = memo(function DisplayPrefsPopover(): ReactNod
       }}
     >
       <div dir={dir}>
-        <div className={groupLabelClass}>{dict.prefsThemeLabel}</div>
+        <div className={groupHeaderRowClass}>
+          <div className={groupLabelClass}>{dict.prefsThemeLabel}</div>
+          <button
+            type="button"
+            id="btn-theme-toggle"
+            className="icon-btn"
+            title={dict.themeBtnTitle}
+            aria-label={dict.themeBtnTitle}
+            dir={dir}
+            onClick={() => actions.cycleTheme?.()}
+          >
+            <span id="theme-toggle-icon" aria-hidden="true">
+              {themeIcon}
+            </span>
+          </button>
+        </div>
         <div className={segmentedClass}>
           {themes.map(([key, label]) => (
             <button
@@ -92,6 +125,65 @@ export const DisplayPrefsPopover = memo(function DisplayPrefsPopover(): ReactNod
       </div>
 
       <div dir={dir}>
+        <div className={groupLabelClass}>{dict.prefsScaleLabel}</div>
+        <div className={scaleRowClass} role="group" aria-label={dict.fontSizeAria}>
+          <button
+            type="button"
+            id="btn-font-dec"
+            className="prefs-opt-btn"
+            title={dict.fontDecTitle}
+            aria-label={dict.fontDecTitle}
+            dir={dir}
+            onClick={() => actions.stepFontScale?.(-0.08)}
+          >
+            {dict.fontDec}
+          </button>
+          <span className={scaleReadoutClass} dir="ltr">
+            {String(Math.round(fontScale * 100))}%
+          </span>
+          <button
+            type="button"
+            id="btn-font-inc"
+            className="prefs-opt-btn"
+            title={dict.fontIncTitle}
+            aria-label={dict.fontIncTitle}
+            dir={dir}
+            onClick={() => actions.stepFontScale?.(0.08)}
+          >
+            {dict.fontInc}
+          </button>
+        </div>
+      </div>
+
+      <div dir={dir}>
+        <div className={groupLabelClass}>{dict.prefsTextLabel}</div>
+        <div className={segmentedTwoClass}>
+          <button
+            type="button"
+            id="btn-toggle-nikud"
+            className={`prefs-opt-btn${showNikud ? " active" : ""}`}
+            aria-pressed={showNikud}
+            title={dict.nikudBtnTitle}
+            dir={dir}
+            onClick={() => actions.toggleNikud?.()}
+          >
+            {dict.nikudBtn}
+          </button>
+          <button
+            type="button"
+            id="btn-toggle-punct"
+            className={`prefs-opt-btn${showPunct ? " active" : ""}`}
+            aria-pressed={showPunct}
+            title={dict.punctBtnTitle}
+            dir={dir}
+            onClick={() => actions.togglePunct?.()}
+          >
+            {dict.punctBtn}
+          </button>
+        </div>
+      </div>
+
+      <div dir={dir}>
         <div className={groupLabelClass}>{dict.prefsDensityLabel}</div>
         <div className={segmentedClass}>
           {densities.map(([key, label]) => (
@@ -110,6 +202,41 @@ export const DisplayPrefsPopover = memo(function DisplayPrefsPopover(): ReactNod
           ))}
         </div>
       </div>
+
+      <div dir={dir}>
+        <div className={groupLabelClass}>{dict.prefsLanguageLabel}</div>
+        <div
+          className={segmentedTwoClass}
+          id="lang-switcher"
+          role="group"
+          aria-label={dict.langSwitchTitle}
+        >
+          <button
+            type="button"
+            className={`prefs-opt-btn lang-btn${uiLang === "he" ? " active" : ""}`}
+            data-lang="he"
+            dir="rtl"
+            aria-pressed={uiLang === "he"}
+            title="תוויות ממשק בעברית (L)"
+            onClick={() => actions.setUiLanguage?.("he")}
+          >
+            עב
+          </button>
+          <button
+            type="button"
+            className={`prefs-opt-btn lang-btn${uiLang === "en" ? " active" : ""}`}
+            data-lang="en"
+            dir="ltr"
+            aria-pressed={uiLang === "en"}
+            title="English UI Labels (L)"
+            onClick={() => actions.setUiLanguage?.("en")}
+          >
+            EN
+          </button>
+        </div>
+      </div>
+
+      <div className={dividerClass} />
 
       <label className={toggleRowClass} dir={dir}>
         <span>{dict.prefsInlineRt}</span>

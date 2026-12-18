@@ -28,6 +28,12 @@ import {
   inferAuditSectionFromId,
   resolveCitationParam,
 } from "../ui-helpers.js";
+import {
+  ChevronEndIcon,
+  ChevronStartIcon,
+  CloseIcon,
+  PinBesideIcon,
+} from "./components/common/Icons.tsx";
 import { DisplayPrefsPopover } from "./components/common/DisplayPrefsPopover.tsx";
 import { ToastBanner } from "./components/common/ToastBanner.tsx";
 import { SourceDrawerRoot } from "./components/drawer/SourceDrawerRoot.tsx";
@@ -126,9 +132,9 @@ const MOBILE_BREAKPOINT = 980;
 const DESKTOP_DOCK_BREAKPOINT = 1280;
 
 const THEME_COLORS: Readonly<Record<Theme, string>> = {
-  light: "#f6f1e7",
-  sepia: "#f2e7d3",
-  dark: "#1b1916",
+  light: "#F7F4EE",
+  sepia: "#F1E7D4",
+  dark: "#141312",
 };
 
 function readSavedLang(): UiLang {
@@ -441,7 +447,7 @@ export function App(): ReactNode {
       showNikud: readSavedBool("sm_show_nikud", true),
       showPunct: readSavedBool("sm_show_punct", true),
       fontScale: readSavedFontScale(),
-      fontFamily: readSavedEnum("sm_font_family", ["sbl", "david", "frank"], "sbl"),
+      fontFamily: readSavedEnum("sm_font_family", ["sbl", "david", "frank"], "frank"),
       density: readSavedEnum(
         "sm_density",
         ["compact", "standard", "spacious"],
@@ -876,7 +882,15 @@ export function App(): ReactNode {
 
     const toggleDisplayPrefs = (): void => {
       st.isDisplayPrefsOpen = !st.isDisplayPrefsOpen;
-      patchAppBridgeSnapshot({ isDisplayPrefsOpen: st.isDisplayPrefsOpen });
+      if (st.isDisplayPrefsOpen && st.isMobileControlsOpen) {
+        st.isMobileControlsOpen = false;
+        patchAppBridgeSnapshot({
+          isDisplayPrefsOpen: true,
+          isMobileControlsOpen: false,
+        });
+      } else {
+        patchAppBridgeSnapshot({ isDisplayPrefsOpen: st.isDisplayPrefsOpen });
+      }
     };
 
     const scheduleSearchUrlSync = (): void => {
@@ -2784,6 +2798,17 @@ export function App(): ReactNode {
       ) {
         closeMobileControls();
       }
+      if (
+        (st.activeDrawerCit !== null ||
+          st.activeDrawerParallel !== null ||
+          st.activeDrawerSelfRef !== null) &&
+        st.activeModalType === null &&
+        target?.closest(
+          "#citation-slip, .cit-phrase, .cit-sup, .heara-item, .ayen-od-link, .self-ref-link, #modal-card, #modal-backdrop, #display-prefs-popover, #btn-display-prefs",
+        ) === null
+      ) {
+        closeDrawerByNav();
+      }
     };
     document.addEventListener("click", onDocClick);
 
@@ -3136,11 +3161,7 @@ export function App(): ReactNode {
   // Derive shell overlay/dock/a11y flags cleanly
   const { isMobileViewport, isDesktopDockViewport } = viewportFlags;
 
-  const drawerOpen =
-    cit !== null || par !== null || auditId !== null || sr !== null;
-  const isCitationDrawer = cit !== null;
-  const isDrawerUnavailable =
-    cit !== null && isSourceTextUnavailable(cit);
+  const drawerOpen = auditId !== null;
   const drawerDocked =
     drawerOpen &&
     isDrawerDockedPref &&
@@ -3191,9 +3212,7 @@ export function App(): ReactNode {
   let drawerTitle = "עיין בפנים";
   if (cit !== null) {
     const refUi = formatRefUi(cit.sefaria_ref, cit.display_ref_he);
-    drawerTitle = isDrawerUnavailable
-      ? dict.drawerUnavailTitle(refUi)
-      : dict.drawerCitTitle(refUi);
+    drawerTitle = dict.drawerCitTitle(refUi);
   } else if (par !== null) {
     drawerTitle = dict.drawerParTitle(seferTitleUi(par.target_work.sefer_he));
   } else if (auditId !== null) {
@@ -3305,7 +3324,7 @@ export function App(): ReactNode {
       <aside
         id="source-drawer"
         ref={drawerRef}
-        className={`source-drawer no-print${drawerOpen ? "" : " hidden"}${isDrawerUnavailable ? " is-unavailable" : ""}`}
+        className={`source-drawer no-print${drawerOpen ? "" : " hidden"}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-title"
@@ -3320,24 +3339,24 @@ export function App(): ReactNode {
             <button
               type="button"
               id="btn-drawer-prev-cit"
-              className={`icon-btn${isCitationDrawer ? "" : " hidden"}`}
+              className="icon-btn hidden"
               title={dict.prevCitTitle}
               aria-label={dict.prevCitTitle}
               dir={dir}
               onClick={() => actions.stepCitationInDrawer?.(-1)}
             >
-              ‹
+              <ChevronStartIcon size={16} />
             </button>
             <button
               type="button"
               id="btn-drawer-next-cit"
-              className={`icon-btn${isCitationDrawer ? "" : " hidden"}`}
+              className="icon-btn hidden"
               title={dict.nextCitTitle}
               aria-label={dict.nextCitTitle}
               dir={dir}
               onClick={() => actions.stepCitationInDrawer?.(1)}
             >
-              ›
+              <ChevronEndIcon size={16} />
             </button>
             <button
               type="button"
@@ -3349,7 +3368,7 @@ export function App(): ReactNode {
               dir={dir}
               onClick={() => actions.toggleDrawerDock?.()}
             >
-              📌
+              <PinBesideIcon size={16} />
             </button>
             <button
               type="button"
@@ -3359,7 +3378,7 @@ export function App(): ReactNode {
               dir={dir}
               onClick={() => actions.closeDrawerByNav?.()}
             >
-              ✕
+              <CloseIcon size={16} />
             </button>
           </div>
         </div>
@@ -3408,7 +3427,7 @@ export function App(): ReactNode {
               dir={dir}
               onClick={() => actions.closeActiveModal?.()}
             >
-              ✕
+              <CloseIcon size={16} />
             </button>
           </div>
           <div

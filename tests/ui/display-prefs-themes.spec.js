@@ -11,35 +11,39 @@ test.describe("Themes, Display Preferences, Font Scaling & Focus Mode", () => {
     await waitForReaderReady(page, firstMaamar.title.header_he);
 
     const metaTheme = page.locator('meta[name="theme-color"]');
-    const themeBtn = page.getByRole("button", { name: "מצב בהיר / ספיה / כהה (T)" });
+    const prefsBtn = page.getByRole("button", {
+      name: "הגדרות תצוגה, גופן, ר״ת ושוליים",
+    });
+    const themeBtn = page.getByRole("button", { name: "החלף ערכת צבעים (T)" });
     const getBodyBg = () =>
       page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
-    await expect(metaTheme).toHaveAttribute("content", "#f6f1e7");
+    await expect(metaTheme).toHaveAttribute("content", "#F7F4EE");
     const lightBg = await getBodyBg();
 
-    // Click -> Sepia
+    // Open Display Prefs and click -> Sepia
+    await prefsBtn.click();
     await themeBtn.click();
-    await expect(metaTheme).toHaveAttribute("content", "#f2e7d3");
+    await expect(metaTheme).toHaveAttribute("content", "#F1E7D4");
     const sepiaBg = await getBodyBg();
     expect(sepiaBg).not.toBe(lightBg);
 
     // Reload preserves Sepia
     await page.reload();
     await waitForReaderReady(page, firstMaamar.title.header_he);
-    await expect(metaTheme).toHaveAttribute("content", "#f2e7d3");
+    await expect(metaTheme).toHaveAttribute("content", "#F1E7D4");
     expect(await getBodyBg()).toBe(sepiaBg);
 
     // T key -> Dark
     await page.keyboard.press("t");
-    await expect(metaTheme).toHaveAttribute("content", "#1b1916");
+    await expect(metaTheme).toHaveAttribute("content", "#141312");
     const darkBg = await getBodyBg();
     expect(darkBg).not.toBe(sepiaBg);
     expect(darkBg).not.toBe(lightBg);
 
     // T key -> Light
     await page.keyboard.press("t");
-    await expect(metaTheme).toHaveAttribute("content", "#f6f1e7");
+    await expect(metaTheme).toHaveAttribute("content", "#F7F4EE");
     expect(await getBodyBg()).toBe(lightBg);
   });
 
@@ -68,7 +72,7 @@ test.describe("Themes, Display Preferences, Font Scaling & Focus Mode", () => {
     await expect(sepiaOpt).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
       "content",
-      "#f2e7d3"
+      "#F1E7D4"
     );
 
     // 2. Makor typeface buttons -> verify computed fontFamily
@@ -105,22 +109,18 @@ test.describe("Themes, Display Preferences, Font Scaling & Focus Mode", () => {
     await inlineCheckbox.check();
     await expect(inlineExp).toBeVisible();
 
-    // 5. Quiet Markup toggle (removes resting underline color on abbreviations)
+    // 5. Quiet Markup toggle (suppresses resting ::after marks & highlights hover-only)
     const abbrSpan = seg2.getByText(/^כמ"ש/).first();
     const decoBefore = await abbrSpan.evaluate(
-      (el) => getComputedStyle(el).textDecorationColor
+      (el) => getComputedStyle(el).textDecorationLine
     );
-    expect(decoBefore).not.toBe("rgba(0, 0, 0, 0)");
+    expect(decoBefore).toBe("none");
 
     const quietCheckbox = prefsDialog.getByRole("checkbox", {
       name: /מצב דף חלק/,
     });
     await quietCheckbox.check();
-    await expect
-      .poll(() =>
-        abbrSpan.evaluate((el) => getComputedStyle(el).textDecorationColor)
-      )
-      .toBe("rgba(0, 0, 0, 0)");
+    await expect(page.locator("html")).toHaveAttribute("data-quiet-markup", "true");
 
     // Close on Escape
     await page.keyboard.press("Escape");
@@ -131,11 +131,7 @@ test.describe("Themes, Display Preferences, Font Scaling & Focus Mode", () => {
     await page.reload();
     await waitForReaderReady(page, firstMaamar.title.header_he);
     await expect(inlineExp).toBeVisible();
-    await expect
-      .poll(() =>
-        abbrSpan.evaluate((el) => getComputedStyle(el).textDecorationColor)
-      )
-      .toBe("rgba(0, 0, 0, 0)");
+    await expect(page.locator("html")).toHaveAttribute("data-quiet-markup", "true");
     expect(
       await passage.evaluate((el) => getComputedStyle(el).fontFamily)
     ).toContain("Frank Ruhl Libre");
@@ -177,6 +173,10 @@ test.describe("Themes, Display Preferences, Font Scaling & Focus Mode", () => {
       passage.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
 
     const initialSize = await getFontSize();
+    const prefsBtn = page.getByRole("button", {
+      name: "הגדרות תצוגה, גופן, ר״ת ושוליים",
+    });
+    await prefsBtn.click();
     const incBtn = page.getByRole("button", { name: "הגדל גופן" });
     const decBtn = page.getByRole("button", { name: "הקטן גופן" });
 
@@ -190,7 +190,8 @@ test.describe("Themes, Display Preferences, Font Scaling & Focus Mode", () => {
     await waitForReaderReady(page, firstMaamar.title.header_he);
     expect(await getFontSize()).toBeCloseTo(largerSize, 1);
 
-    // Clamp upper bound
+    // Re-open prefs to clamp upper & lower bounds
+    await prefsBtn.click();
     for (let i = 0; i < 8; i++) await incBtn.click();
     const maxClamped = await getFontSize();
     await incBtn.click();
@@ -202,6 +203,7 @@ test.describe("Themes, Display Preferences, Font Scaling & Focus Mode", () => {
     expect(minClamped).toBeLessThan(initialSize);
     await decBtn.click();
     expect(await getFontSize()).toBeCloseTo(minClamped, 1);
+    await page.keyboard.press("Escape");
 
     // Focus Mode hides ToC on desktop, persists across reload, and toggles back via F
     const toc = page.getByRole("complementary", { name: "תוכן העניינים" });

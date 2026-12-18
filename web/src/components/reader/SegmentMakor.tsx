@@ -5,6 +5,7 @@ import {
   type NumberedCitation,
 } from "../../reader/makorSegments.ts";
 import type { Segment, SelfRef, TocEntry } from "../../types/corpus.ts";
+import { ReturnTrailIcon } from "../common/Icons.tsx";
 
 export interface SegmentMakorProps {
   readonly segment: Segment;
@@ -148,7 +149,7 @@ function renderMakorNode(node: MakorNode): ReactNode {
           {node.children.map(renderMakorNode)}
           {node.showBadge && (
             <span className="self-ref-inline-badge" aria-hidden="true">
-              ↩
+              <ReturnTrailIcon size={12} />
             </span>
           )}
         </a>

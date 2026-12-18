@@ -89,30 +89,36 @@ test.describe("Responsive Mobile & Tablet Layout + Touch Gestures", () => {
     const controlsBtn = page.getByRole("button", {
       name: "אפשרויות תצוגה, שפה ואימות",
     });
+    const prefsBtn = page.getByRole("button", {
+      name: "הגדרות תצוגה, גופן, ר״ת ושוליים",
+    });
     const nikudBtn = page.getByRole("button", { name: "ניקוד" });
+    await expect(prefsBtn).toBeHidden();
     await expect(nikudBtn).toBeHidden();
 
     await controlsBtn.click();
     await expect(controlsBtn).toHaveAttribute("aria-expanded", "true");
+    await expect(prefsBtn).toBeVisible();
+    await prefsBtn.click();
     await expect(nikudBtn).toBeVisible();
 
     await page.keyboard.press("Escape");
     await expect(controlsBtn).toHaveAttribute("aria-expanded", "false");
     await expect(nikudBtn).toBeHidden();
 
-    // Open citation drawer on mobile bottom sheet & dismiss via touch swipe down
+    // Open citation slip on mobile bottom sheet & dismiss via touch swipe down
     await page
       .getByRole("region", { name: "אות ב׳" })
       .getByRole("link", { name: "1", exact: true })
       .click();
-    const drawer = page.getByRole("dialog", { name: /עיין בפנים: בראשית ב׳:א׳/ });
-    await expect(drawer).toBeVisible();
+    const slip = page.getByRole("dialog", { name: /עיין בפנים: בראשית ב׳:א׳/ });
+    await expect(slip).toBeVisible();
     await expect(page).toHaveURL(/footnote=1/);
 
-    const drawerHeading = drawer.getByRole("heading", { level: 3 });
-    await swipeDownFromLocator(page, drawerHeading, 240);
+    const slipDragHandle = slip.locator('[data-slip-header="1"]').first();
+    await swipeDownFromLocator(page, slipDragHandle, 240);
 
-    await expect(drawer).toBeHidden({ timeout: 5000 });
+    await expect(slip).toBeHidden({ timeout: 5000 });
     await expect(page).not.toHaveURL(/footnote=/);
   });
 });

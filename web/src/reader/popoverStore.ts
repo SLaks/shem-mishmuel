@@ -7,6 +7,7 @@
 
 import { useSyncExternalStore } from "react";
 import { cssEscapeId } from "../utils/format.ts";
+import type { SealStatus } from "../components/common/Icons.tsx";
 
 export interface InlinePopoverMeta {
   readonly segIndex: number | null;
@@ -42,6 +43,7 @@ export interface PreviewPopoverSnapshot {
   readonly left: number;
   readonly top: number;
   readonly kind: "citation" | "selfref";
+  readonly sealStatus: SealStatus;
   readonly unavailableText: string | null;
   readonly rawExcerpt: string;
   readonly quoteSpans: unknown;
@@ -78,6 +80,7 @@ const DEFAULT_PREVIEW: PreviewPopoverSnapshot = {
   left: 0,
   top: 0,
   kind: "citation",
+  sealStatus: "blind",
   unavailableText: null,
   rawExcerpt: "",
   quoteSpans: null,
@@ -107,6 +110,32 @@ let activeGlossId: string | null = null;
 let activeTypoId: string | null = null;
 let glossPulseId: string | null = null;
 let glossPulseTimer: ReturnType<typeof setTimeout> | null = null;
+let slipAnchorEl: HTMLElement | null = null;
+let slipOverlapCitIds: readonly string[] = [];
+
+export function setSlipAnchorEl(el: HTMLElement | null): void {
+  slipAnchorEl = el;
+}
+
+export function getSlipAnchorEl(): HTMLElement | null {
+  return slipAnchorEl;
+}
+
+export function setSlipOverlapCitIds(ids: readonly string[]): void {
+  slipOverlapCitIds = ids;
+}
+
+export function getSlipOverlapCitIds(): readonly string[] {
+  return slipOverlapCitIds;
+}
+
+export function getLastLineAnchorRect(el: Element): DOMRect {
+  const rects = Array.from(el.getClientRects()).filter(
+    (r) => r.width > 0 || r.height > 0,
+  );
+  if (rects.length === 0) return el.getBoundingClientRect();
+  return rects[rects.length - 1] ?? el.getBoundingClientRect();
+}
 
 const listeners = new Set<() => void>();
 
