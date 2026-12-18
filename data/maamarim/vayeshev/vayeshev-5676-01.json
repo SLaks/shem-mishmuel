@@ -2523,9 +2523,9 @@
       "citation_id": "cit-vayeshev-5676-01-s06-02",
       "seg_index": 6,
       "source_anchor": {
-        "char_start": 42,
+        "char_start": 47,
         "char_end": 73,
-        "exact_text": "שהי' שלם בגופו ובממונו ובתלמודו"
+        "exact_text": "שלם בגופו ובממונו ובתלמודו"
       },
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
@@ -2545,13 +2545,13 @@
         "audit_id": "aud-cit-vayeshev-5676-01-s06-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7869,
+          "composite_score": 0.866,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6566,
-            "relevance": 0.9238,
-            "topic_alignment": 0.7599,
+            "lexical_fidelity": 0.7823,
+            "relevance": 1.0,
+            "topic_alignment": 0.8502,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2559,7 +2559,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",

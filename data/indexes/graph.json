@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-18T13:21:03.443346+00:00",
+  "generated_at": "2026-12-18T14:15:57.148381+00:00",
   "stats": {
     "maamarim_indexed": 286,
     "kushya_clusters": 60,
     "mashal_clusters": 9,
-    "lineage_triads_count": 46,
+    "lineage_triads_count": 45,
     "rare_pair_bridges_count": 50,
     "halacha_bridges_count": 90,
     "beit_abba_echoes_count": 53,
-    "citation_expounder_graph_count": 2178
+    "citation_expounder_graph_count": 2179
   },
   "kushya_matrix": [
     {
@@ -4962,48 +4962,6 @@
       ]
     },
     {
-      "triad_id": "trd-miketz-5677-06-e4e9346467",
-      "maamar_id": "miketz-5677-06",
-      "title_he": "תיקון מידת העוז בקדושה ושמירת נר חנוכה בחול ובשבת",
-      "parsha_id": "miketz",
-      "year_he": "תרע\"ז",
-      "root_nodes": [
-        {
-          "parallel_id": "par-miketz-5677-06-02",
-          "source_text_available": true,
-          "target_sefer_he": "תלמוד בבלי   שבת",
-          "author_he": "חכמי התלמוד הבבלי",
-          "intellectual_stream": "kabbalah_rishonim",
-          "sefaria_ref": "Otzaria:תלמוד בבלי   שבת#673",
-          "display_ref_he": "תלמוד בבלי שבת",
-          "relationship_type": "lineage_root",
-          "seg_index": 1,
-          "one_line_note_he": "לשון רש״י ותוספות בשבת בדיוק בדעת רב הונא בין חול לשבת"
-        }
-      ],
-      "avnei_nezer_nodes": [
-        {
-          "parallel_id": "par-miketz-5677-06-01",
-          "source_text_available": true,
-          "target_sefer_he": "אבני נזר",
-          "author_he": "אבני נזר אורח חיים",
-          "intellectual_stream": "sochatchov_avnei_nezer",
-          "sefaria_ref": "Otzaria:אבני נזר אורח חיים#4522",
-          "display_ref_he": "אבני נזר אורח חיים",
-          "relationship_type": "halachic_bridge",
-          "seg_index": 1,
-          "one_line_note_he": "האבני נזר מבאר שדין כבתה אין זקוק לה בחנוכה תלוי בכך שההדלקה עצמה כבר כוללת בכחה את כל שיעור ההארה, שלא כבמקדש."
-        }
-      ],
-      "synthesis_summary_he": "מידת העוז של יוון הוכנסה לקדושה כדי שיתגבר האדם בעבודת השם, אך בחול עלמא דפרודא היא זקוקה לשמירת נר חנוכה מפני הסתעפות גסות רוח, מה שאין כן בשבת המבטלת את הקליפות.",
-      "shared_anchors": [
-        "External:עבודת ישראל",
-        "Tosafot on Shabbat 21a:12:1",
-        "Pesachim 112a:8",
-        "Shabbat 21b:10"
-      ]
-    },
-    {
       "triad_id": "trd-miketz-5679-01-792d4fc29f",
       "maamar_id": "miketz-5679-01",
       "title_he": "בחינת יוסף כקדושת שבת הנעלמת מול השבטים כקדושת יום טוב",
@@ -5665,7 +5623,7 @@
           "author_he": "רבי מנחם מנדל מוויטבסק",
           "intellectual_stream": "classic_chassidus",
           "sefaria_ref": "Otzaria:פרי הארץ#404",
-          "display_ref_he": "פרי הארץ (קטע ת״ד)",
+          "display_ref_he": "פרי הארץ",
           "relationship_type": "complementary_angle",
           "seg_index": 1,
           "one_line_note_he": "ביאור הפרי הארץ במדרש הכפליים מצד מעלת העוני והאמונה הפשוטה המביאה לעושר הדעת"
@@ -6333,7 +6291,7 @@
           "author_he": "הגדה של פסח (אבני נזר)/נרצה/חד גדיא",
           "intellectual_stream": "sochatchov_avnei_nezer",
           "sefaria_ref": "JewishBooks:הגדה של פסח (אבני נזר)/נרצה/חד גדיא#2",
-          "display_ref_he": "הגדה של פסח (אבני נזר)/נרצה/חד גדיא (קטע ב׳)",
+          "display_ref_he": "הגדה של פסח (אבני נזר)/נרצה/חד גדיא",
           "relationship_type": "parallel_synthesis",
           "seg_index": 1,
           "one_line_note_he": "האבני נזר מפרש שבהיאחזות השבטים בארץ מצרים כלה מהם הרעב הרוחני והגשמי בזכות נחלתם."
@@ -11126,35 +11084,6 @@
       ]
     },
     {
-      "bridge_id": "hlb-external-1f3678c520",
-      "halacha_ref": "External:תלמוד בבלי מגילה",
-      "halacha_display_he": "תלמוד בבלי מגילה",
-      "halacha_work_he": "תלמוד בבלי מגילה",
-      "halacha_stream": "lomdus_halacha",
-      "occurrences": [
-        {
-          "maamar_id": "miketz-5677-03",
-          "title_he": "פתילות ושמנים הכשרים בחנוכה והבדל נרות המנורה מנרות חנוכה",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ז",
-          "seg_index": 1,
-          "source_type": "citation",
-          "synthesis_excerpt_he": "בואו שהי' פירוש שהם עצמם מוגבהים וכבש\"ס מגילה הוא אינו שש אבל אחרים משיש, דייקא נמי דכתיב כן ישיש ולא כן ישוש, א\"כ כל תעודתם היא לעתיד, וע\"כ כאשר אמרו מה שהציבור מחסרים אנו משלימים, לא מלאו את תעודתם, שתעודתם היא לפתוח",
-          "citation_id": "cit-cue-miketz-5677-03-s01-196"
-        },
-        {
-          "maamar_id": "vayigash-5678-01",
-          "title_he": "עבודת ההסתר של יוסף והתגלות הלב של יהודה בזמנים מתחלפים",
-          "parsha_id": "vayigash",
-          "year_he": "תרע\"ח",
-          "seg_index": 4,
-          "source_type": "citation",
-          "synthesis_excerpt_he": "מתנה בגדים ללבוש, וגם יש להבין דברי הש\"ס מגילה (ט\"ז.) לכולם נתן לאיש חליפות שמלות ולבנימין נתן חמש חליפות שמלות אפשר דבר שנצטער בו אותו צדיק [פירש\"י לעבד נמכר יוסף ע\"י קנאת אחיו] יכשל בו זרעו דאמר ר\"ח בר גוריא אמר רב",
-          "citation_id": "cit-cue-vayigash-5678-01-s04-485"
-        }
-      ]
-    },
-    {
       "bridge_id": "hlb-external-6bfdc2873a",
       "halacha_ref": "External:תלמוד ירושלמי",
       "halacha_display_he": "תלמוד ירושלמי",
@@ -12254,6 +12183,25 @@
       ]
     },
     {
+      "bridge_id": "hlb-external-1f3678c520",
+      "halacha_ref": "External:תלמוד בבלי מגילה",
+      "halacha_display_he": "תלמוד בבלי מגילה",
+      "halacha_work_he": "תלמוד בבלי מגילה",
+      "halacha_stream": "lomdus_halacha",
+      "occurrences": [
+        {
+          "maamar_id": "miketz-5677-03",
+          "title_he": "פתילות ושמנים הכשרים בחנוכה והבדל נרות המנורה מנרות חנוכה",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ז",
+          "seg_index": 1,
+          "source_type": "citation",
+          "synthesis_excerpt_he": "בואו שהי' פירוש שהם עצמם מוגבהים וכבש\"ס מגילה הוא אינו שש אבל אחרים משיש, דייקא נמי דכתיב כן ישיש ולא כן ישוש, א\"כ כל תעודתם היא לעתיד, וע\"כ כאשר אמרו מה שהציבור מחסרים אנו משלימים, לא מלאו את תעודתם, שתעודתם היא לפתוח",
+          "citation_id": "cit-cue-miketz-5677-03-s01-196"
+        }
+      ]
+    },
+    {
       "bridge_id": "hlb-external-3ec0a64de5",
       "halacha_ref": "External:תלמוד בבלי מסכת מגילה",
       "halacha_display_he": "תלמוד בבלי מסכת מגילה",
@@ -12269,25 +12217,6 @@
           "source_type": "citation",
           "synthesis_excerpt_he": "תורה עכ\"ד, ולפי דרכנו יובן עפ\"י דברי הש\"ס מגילה שהשיבה אביגיל לדוד עדיין לא יצא טבעך בעולם ואין על נבל דין מורד במלכות, כן נמי אף לפי שיטתם לא הי' ליוסף דין מיתה עפ\"י דין תורה אלא שרצו לדונו עפ\"י הוראת שעה:",
           "citation_id": "cit-cue-miketz-5674-01-s09-118"
-        }
-      ]
-    },
-    {
-      "bridge_id": "hlb-external-bee77e8230",
-      "halacha_ref": "External:תלמוד בבלי מסכת סוטה",
-      "halacha_display_he": "תלמוד בבלי מסכת סוטה",
-      "halacha_work_he": "תלמוד בבלי מסכת סוטה",
-      "halacha_stream": "lomdus_halacha",
-      "occurrences": [
-        {
-          "maamar_id": "vayigash-5678-01",
-          "title_he": "עבודת ההסתר של יוסף והתגלות הלב של יהודה בזמנים מתחלפים",
-          "parsha_id": "vayigash",
-          "year_he": "תרע\"ח",
-          "seg_index": 5,
-          "source_type": "citation",
-          "synthesis_excerpt_he": "ונראה דהנה בש\"ס סוטה (יו\"ד:) ויכר יהודה ויאמר צדקה ממני היינו דא\"ר חנן בר ביזנא א\"ר שמעון חסידא יוסף שקידש שם שמים בסתר זכה והוסיפו לו אות אחת משמו של הקב\"ה דכתיב עדות ביהוסף שמו, יהודה שקידש שם שמים בפרהסיא זכה ונקרא",
-          "citation_id": "cit-cue-vayigash-5678-01-s05-487"
         }
       ]
     },
@@ -12383,6 +12312,25 @@
           "source_type": "citation",
           "synthesis_excerpt_he": "המשכיל בעת ההיא ידום כי עת רעה הוא, ובש\"ס סנהדרין (צ\"ג.) בחנני' מישאל ועזרי' להיכא אזלו [פירש\"י כשיצאו מן הכבשן דתו לא מדכר להו בכולהו כתיבי] אמר רב בעין הרע מתו עיי\"ש, והטעם משום שאז הי' בגלות בבל קליפה קשה מאד והי'",
           "citation_id": "cit-cue-vayigash-5678-01-s07-491"
+        }
+      ]
+    },
+    {
+      "bridge_id": "hlb-external-53df03bd30",
+      "halacha_ref": "External:תלמוד בבלי סנהדרין עד עמוד ב",
+      "halacha_display_he": "תלמוד בבלי סנהדרין עד עמוד ב",
+      "halacha_work_he": "תלמוד בבלי סנהדרין עד עמוד ב",
+      "halacha_stream": "lomdus_halacha",
+      "occurrences": [
+        {
+          "maamar_id": "vaeschanan-5675-01",
+          "title_he": "תפילת המוח והלב בלחש ובקול ומעלת לשון ואתחנן",
+          "parsha_id": "vaeschanan",
+          "year_he": "תרע\"ה",
+          "seg_index": 8,
+          "source_type": "citation",
+          "synthesis_excerpt_he": "דהודה לה שתפילה כזו בלחש, דוגמא לדבר בש\"ס סנהדרין (ע\"ד:) מדאמר לו לך לשלום אלמא הודה לו עיי\"ש, ע\"כ שפיר דייקינן מעובדא דחנה דתפילה הסדורה כנ\"ל היא בלחש, אלא שבציבור הש\"ץ חוזר התפילה בקול דתרוייהו צריכי כנ\"ל:",
+          "citation_id": "cit-cue-vaeschanan-5675-01-s08-023"
         }
       ]
     }
@@ -17361,6 +17309,27 @@
               "one_line_note_he": "כיוון: השלמת כל ארבע הגזירות ביעקב"
             }
           ]
+        }
+      ]
+    },
+    {
+      "base_ref": "Bava Metzia 84a:8",
+      "display_he": "בבא מציעא פ״ד ע״א",
+      "angles": [
+        {
+          "angle_id": "ang-bm-84a-8",
+          "angle_label_he": "זיו יופיו של יעקב מעין אדם הראשון",
+          "sm_occurrences": [
+            {
+              "maamar_id": "vayigash-5672-03",
+              "seg_index": 1,
+              "citation_id": "cit-vayigash-5672-03-s01-bm84a",
+              "title_he": "בהלת השבטים מבקיעת אור יוסף והדמיון ליום הדין",
+              "parsha_id": "vayigash",
+              "year_he": "תרע\"ב"
+            }
+          ],
+          "external_expounders": []
         }
       ]
     },
@@ -31271,6 +31240,27 @@
               "one_line_note_he": "כיוון: התעוררות לדורות לנפש המתיאשת כשהיא מיצרה"
             }
           ]
+        }
+      ]
+    },
+    {
+      "base_ref": "Ecclesiastes 8:1",
+      "display_he": "קהלת ח׳:א׳",
+      "angles": [
+        {
+          "angle_id": "ang-eccl-8-1",
+          "angle_label_he": "הארת פני החכם והסתרת אור יוסף",
+          "sm_occurrences": [
+            {
+              "maamar_id": "vayigash-5672-03",
+              "seg_index": 1,
+              "citation_id": "cit-vayigash-5672-03-s01-eccl8",
+              "title_he": "בהלת השבטים מבקיעת אור יוסף והדמיון ליום הדין",
+              "parsha_id": "vayigash",
+              "year_he": "תרע\"ב"
+            }
+          ],
+          "external_expounders": []
         }
       ]
     },
@@ -50737,27 +50727,6 @@
       ]
     },
     {
-      "base_ref": "Ibn Ezra on Proverbs 21:2:2",
-      "display_he": "אבן עזרא על משלי כ״א:ב׳:ב׳",
-      "angles": [
-        {
-          "angle_id": "ang-503b5dea",
-          "angle_label_he": "כיוון: שורש מחלוקת יוסף והשבטים",
-          "sm_occurrences": [
-            {
-              "maamar_id": "vayigash-5678-01",
-              "seg_index": 6,
-              "citation_id": "cit-vayigash-5678-01-36",
-              "title_he": "עבודת ההסתר של יוסף והתגלות הלב של יהודה בזמנים מתחלפים",
-              "parsha_id": "vayigash",
-              "year_he": "תרע\"ח"
-            }
-          ],
-          "external_expounders": []
-        }
-      ]
-    },
-    {
       "base_ref": "Isaiah 10:17",
       "display_he": "ישעיהו י׳:י״ז",
       "angles": [
@@ -69460,6 +69429,21 @@
               "one_line_note_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
             }
           ]
+        },
+        {
+          "angle_id": "ang-503b5dea",
+          "angle_label_he": "כיוון: שורש מחלוקת יוסף והשבטים",
+          "sm_occurrences": [
+            {
+              "maamar_id": "vayigash-5678-01",
+              "seg_index": 6,
+              "citation_id": "cit-vayigash-5678-01-36",
+              "title_he": "עבודת ההסתר של יוסף והתגלות הלב של יהודה בזמנים מתחלפים",
+              "parsha_id": "vayigash",
+              "year_he": "תרע\"ח"
+            }
+          ],
+          "external_expounders": []
         }
       ]
     },
@@ -92490,6 +92474,27 @@
       ]
     },
     {
+      "base_ref": "Sotah 10b:9",
+      "display_he": "סוטה י׳ ע״ב",
+      "angles": [
+        {
+          "angle_id": "ang-3fddc416",
+          "angle_label_he": "כיוון: הקבלת יוסף ושור לסור מרע ויהודה",
+          "sm_occurrences": [
+            {
+              "maamar_id": "vayigash-5678-01",
+              "seg_index": 5,
+              "citation_id": "cit-vayigash-5678-01-28",
+              "title_he": "עבודת ההסתר של יוסף והתגלות הלב של יהודה בזמנים מתחלפים",
+              "parsha_id": "vayigash",
+              "year_he": "תרע\"ח"
+            }
+          ],
+          "external_expounders": []
+        }
+      ]
+    },
+    {
       "base_ref": "Sotah 11a:1",
       "display_he": "סוטה י״א ע״א",
       "angles": [
@@ -92689,14 +92694,6 @@
               "title_he": "התנצחות השור והארי וביאור עתיד המלוכה והאחדות בישראל",
               "parsha_id": "vayigash",
               "year_he": "תרע\"ה"
-            },
-            {
-              "maamar_id": "vayigash-5678-01",
-              "seg_index": 5,
-              "citation_id": "cit-vayigash-5678-01-28",
-              "title_he": "עבודת ההסתר של יוסף והתגלות הלב של יהודה בזמנים מתחלפים",
-              "parsha_id": "vayigash",
-              "year_he": "תרע\"ח"
             },
             {
               "maamar_id": "vayigash-5681-02",
@@ -94005,27 +94002,6 @@
               "title_he": "עצת השבטים במכירת יוסף ובנייתה בימות המשיח",
               "parsha_id": "miketz",
               "year_he": "תרע\"ג"
-            }
-          ],
-          "external_expounders": []
-        }
-      ]
-    },
-    {
-      "base_ref": "Tanna DeBei Eliyahu Zuta, Additions to Seder Eliyahu Zuta, Pirkei DeRabbi Eliezer 2",
-      "display_he": "תנא דבי אליהו זוטא ב׳",
-      "angles": [
-        {
-          "angle_id": "ang-d10f0e0e",
-          "angle_label_he": "כיוון: הופעת משיח בן דוד בגילוי",
-          "sm_occurrences": [
-            {
-              "maamar_id": "vayigash-5678-01",
-              "seg_index": 10,
-              "citation_id": "cit-vayigash-5678-01-42",
-              "title_he": "עבודת ההסתר של יוסף והתגלות הלב של יהודה בזמנים מתחלפים",
-              "parsha_id": "vayigash",
-              "year_he": "תרע\"ח"
             }
           ],
           "external_expounders": []

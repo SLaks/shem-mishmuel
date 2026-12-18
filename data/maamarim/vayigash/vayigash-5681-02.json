@@ -234,37 +234,27 @@
             "text": "”"
           },
           {
-            "raw_pos": 104,
-            "replace_len": 0,
-            "text": "’"
-          },
-          {
             "raw_pos": 128,
             "replace_len": 0,
-            "text": "‘"
+            "text": "“"
           },
           {
             "raw_pos": 149,
             "replace_len": 0,
-            "text": "’"
+            "text": "”"
           },
           {
             "raw_pos": 173,
             "replace_len": 0,
-            "text": "‘"
+            "text": "“"
           },
           {
             "raw_pos": 189,
             "replace_len": 0,
-            "text": "’"
+            "text": "”"
           },
           {
             "raw_pos": 227,
-            "replace_len": 0,
-            "text": "‘"
-          },
-          {
-            "raw_pos": 296,
             "replace_len": 0,
             "text": "“"
           },
@@ -730,7 +720,7 @@
           "dimensions": {
             "lexical_fidelity": 0.8875,
             "relevance": 0.9534,
-            "topic_alignment": 0.8937,
+            "topic_alignment": 0.8938,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -835,12 +825,12 @@
       "extra_anchors": [
         {
           "char_start": 89,
-          "char_end": 296,
-          "exact_text": "מסיים בה שנאמר ארכיב אפרים יחרוש יהודה] בקוצר זה יוסף שנאמר והנה אנחנו מאלמים אלומים ודורך ענבים זה יהודה שנא' כי דרכתי לי יהודה קשת במושך הזרע זה יוסף שמשך זרעו של אביו והורידו למצרים כדכתיב בחבלי אדם אמשכם",
+          "char_end": 127,
+          "exact_text": "מסיים בה שנאמר ארכיב אפרים יחרוש יהודה",
           "quote_spans": [
             [
               264,
-              523
+              304
             ]
           ]
         }
@@ -862,8 +852,8 @@
       "seg_index": 1,
       "source_anchor": {
         "char_start": 104,
-        "char_end": 128,
-        "exact_text": "ארכיב אפרים יחרוש יהודה]"
+        "char_end": 127,
+        "exact_text": "ארכיב אפרים יחרוש יהודה"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -885,8 +875,8 @@
         "audit_id": "aud-cit-iv-vayigash-5681-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -894,7 +884,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -906,12 +896,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "quote_spans": [
-        [
-          98,
-          141
-        ]
-      ],
       "angle_id": "ang-b8f59127",
       "angle_label_he": "תפקיד אפרים ויהודה בעבודת ה׳",
       "expounding_sources": [
@@ -924,6 +908,12 @@
           "one_line_note_he": "מצודת דוד מפרש את הפסוק בהושע על עול התורה של אפרים ועסק המצוות של יהודה.",
           "excerpt_he": "ארכיב אפרים. לכן הרכבתי עול התורה על אפרים וגם יהודה יחרוש ר״ל יעסוק במצות:"
         }
+      ],
+      "quote_spans": [
+        [
+          98,
+          141
+        ]
       ]
     },
     {
@@ -1012,12 +1002,12 @@
         "audit_id": "aud-cit-vayigash-5681-02-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8088,
+          "composite_score": 0.8087,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.73,
-            "relevance": 0.7626,
+            "relevance": 0.762,
             "topic_alignment": 0.8094,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1573,7 +1563,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6004,
-            "relevance": 0.8773,
+            "relevance": 0.8775,
             "topic_alignment": 0.7083,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2162,7 +2152,7 @@
         "intellectual_stream": "izhbitz_radzin_lublin",
         "stream_label_he": "איזביצה, ראדזין ולובלין"
       },
-      "display_ref_he": "ספר עבודת ישראל - מסכת אבות - מהמגיד מקאזניץ (קטע קפ״ב)",
+      "display_ref_he": "ספר עבודת ישראל - מסכת אבות - מהמגיד מקאזניץ",
       "sefaria_ref": "Otzaria:ספר עבודת ישראל - מסכת אבות - מהמגיד מקאזניץ#182",
       "sefaria_url": "",
       "source_provider": "otzaria",

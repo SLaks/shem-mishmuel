@@ -151,16 +151,6 @@
             "raw_pos": 65,
             "replace_len": 0,
             "text": "“"
-          },
-          {
-            "raw_pos": 77,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 96,
-            "replace_len": 0,
-            "text": "“"
           }
         ]
       }
@@ -321,31 +311,7 @@
           "phrase_he": "השקליא וטריא",
           "gloss_he": "ביטוי ארמי שמשמעותו משא ומתן או דיון הלכתי ומשפטי בין צדדים"
         }
-      ],
-      "editorial": {
-        "punct_edits": [
-          {
-            "raw_pos": 24,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 67,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 355,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 374,
-            "replace_len": 0,
-            "text": "“"
-          }
-        ]
-      }
+      ]
     },
     {
       "seg_index": 4,
@@ -522,9 +488,9 @@
       "citation_id": "cit-vaeschanan-5676-02-03",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 72,
+        "char_start": 77,
         "char_end": 96,
-        "exact_text": "והי' טרם יקראו ואני אענה"
+        "exact_text": "טרם יקראו ואני אענה"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -546,21 +512,23 @@
         "audit_id": "aud-cit-vaeschanan-5676-02-03",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
+          "composite_score": 0.7871,
           "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 0.53,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "source_license": "CC-BY-SA",
@@ -808,9 +776,9 @@
       "citation_id": "cit-vaeschanan-5676-02-01",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 19,
+        "char_start": 24,
         "char_end": 67,
-        "exact_text": "והי' טרם יקראו ואני אענה עוד הם מדברים ואני אשמע"
+        "exact_text": "טרם יקראו ואני אענה עוד הם מדברים ואני אשמע"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -832,21 +800,23 @@
         "audit_id": "aud-cit-vaeschanan-5676-02-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
+          "composite_score": 0.7871,
           "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 0.53,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "source_license": "CC-BY-SA",

@@ -1,18 +1,32 @@
 {
   "schema_version": "1.0.0",
-  "total_audits": 6789,
+  "total_audits": 6791,
   "shards": {
-    "chanukah": 1844,
-    "global": 1230,
-    "miketz": 840,
+    "chanukah": 1785,
+    "global": 1191,
+    "mem-chanukah": 59,
+    "mem-miketz": 168,
+    "mem-vaeschanan": 39,
+    "mem-vayeshev": 35,
+    "mem-vayigash": 135,
+    "miketz": 672,
+    "sham-vayeshev": 1,
+    "sham-vayigash": 1,
     "vaeschanan": 383,
-    "vayeshev": 1382,
-    "vayigash": 1110
+    "vayeshev": 1346,
+    "vayigash": 976
   },
   "files": [
     "data/audits/chanukah.json",
     "data/audits/global.json",
+    "data/audits/mem-chanukah.json",
+    "data/audits/mem-miketz.json",
+    "data/audits/mem-vaeschanan.json",
+    "data/audits/mem-vayeshev.json",
+    "data/audits/mem-vayigash.json",
     "data/audits/miketz.json",
+    "data/audits/sham-vayeshev.json",
+    "data/audits/sham-vayigash.json",
     "data/audits/vaeschanan.json",
     "data/audits/vayeshev.json",
     "data/audits/vayigash.json"

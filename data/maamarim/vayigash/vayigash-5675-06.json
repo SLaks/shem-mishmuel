@@ -449,9 +449,9 @@
       "citation_id": "cit-cue-vayigash-5675-06-s01-454",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 345,
+        "char_start": 355,
         "char_end": 367,
-        "exact_text": "שמות שהי' צדיקים כיעקב"
+        "exact_text": "צדיקים כיעקב"
       },
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
@@ -474,13 +474,13 @@
         "audit_id": "aud-cit-cue-vayigash-5675-06-s01-454",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7621,
+          "composite_score": 0.8563,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6188,
-            "relevance": 0.9,
-            "topic_alignment": 0.7227,
+            "lexical_fidelity": 0.765,
+            "relevance": 1.0,
+            "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -488,7 +488,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -643,7 +643,7 @@
         "intellectual_stream": "sochatchov_avnei_nezer",
         "stream_label_he": "בית אבא – אבני נזר / סוכטשוב"
       },
-      "display_ref_he": "הגדה של פסח (אבני נזר)/נרצה/חד גדיא (קטע ב׳)",
+      "display_ref_he": "הגדה של פסח (אבני נזר)/נרצה/חד גדיא",
       "sefaria_ref": "JewishBooks:הגדה של פסח (אבני נזר)/נרצה/חד גדיא#2",
       "sefaria_url": "",
       "source_provider": "otzaria",

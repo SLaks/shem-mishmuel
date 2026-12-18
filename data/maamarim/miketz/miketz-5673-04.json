@@ -1546,8 +1546,8 @@
       "seg_index": 6,
       "source_anchor": {
         "char_start": 890,
-        "char_end": 902,
-        "exact_text": "בזוה\"ק (קפ\"ד"
+        "char_end": 896,
+        "exact_text": "בזוה\"ק"
       },
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
@@ -1570,13 +1570,13 @@
         "audit_id": "aud-cit-cue-miketz-5673-04-s06-101",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5716,
+          "composite_score": 0.6105,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6773,
-            "relevance": 0.8275,
-            "topic_alignment": 0.7683,
+            "lexical_fidelity": 0.765,
+            "relevance": 1.0,
+            "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.25,
             "span_boundary_integrity": 1.0,

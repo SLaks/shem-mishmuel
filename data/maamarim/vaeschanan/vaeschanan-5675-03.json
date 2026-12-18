@@ -926,7 +926,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 467,
+            "raw_pos": 460,
             "replace_len": 0,
             "text": "“"
           },
@@ -3013,8 +3013,8 @@
       "seg_index": 7,
       "source_anchor": {
         "char_start": 419,
-        "char_end": 467,
-        "exact_text": "ופתאום יבוא אל היכלו האדון אשר אתם מבקשים (מלאכי"
+        "char_end": 460,
+        "exact_text": "ופתאום יבוא אל היכלו האדון אשר אתם מבקשים"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -3036,16 +3036,16 @@
         "audit_id": "aud-cit-vaeschanan-5675-03-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9257,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9417,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -3053,18 +3053,18 @@
           "recommended_action": "none"
         }
       },
-      "quote_spans": [
-        [
-          56,
-          128
-        ]
-      ],
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-b4bb8d52",
-      "angle_label_he": "כיוון: מחשבת משה להשלים בעצמו שיעור הזיכוך"
+      "angle_label_he": "כיוון: מחשבת משה להשלים בעצמו שיעור הזיכוך",
+      "quote_spans": [
+        [
+          56,
+          128
+        ]
+      ]
     },
     {
       "citation_id": "cit-mem-vaeschanan-5675-03-s07-01",

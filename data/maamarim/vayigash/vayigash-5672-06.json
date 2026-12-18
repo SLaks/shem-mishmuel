@@ -200,16 +200,6 @@
             "raw_pos": 75,
             "replace_len": 0,
             "text": "“"
-          },
-          {
-            "raw_pos": 516,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 531,
-            "replace_len": 0,
-            "text": "“"
           }
         ]
       }
@@ -480,9 +470,9 @@
       "citation_id": "cit-iv-vayigash-5672-06-s01-01",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 516,
+        "char_start": 522,
         "char_end": 531,
-        "exact_text": "לאלקי אביו יצחק"
+        "exact_text": "אביו יצחק"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -504,16 +494,16 @@
         "audit_id": "aud-cit-iv-vayigash-5672-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.825,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -650,7 +640,7 @@
         "intellectual_stream": "izhbitz_radzin_lublin",
         "stream_label_he": "איזביצה, ראדזין ולובלין"
       },
-      "display_ref_he": "ספר עבודת ישראל מהמגיד מקאזניץ (קטע ר״מ)",
+      "display_ref_he": "ספר עבודת ישראל מהמגיד מקאזניץ",
       "sefaria_ref": "Otzaria:ספר עבודת ישראל מהמגיד מקאזניץ#240",
       "sefaria_url": "",
       "source_provider": "otzaria",

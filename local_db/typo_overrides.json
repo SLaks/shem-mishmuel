@@ -2820,11 +2820,11 @@
       "char_start": 1029,
       "char_end": 1032,
       "original_he": "מלו",
-      "suggested_he": "משלו",
-      "kind": "missing_or_extra_letter",
-      "note_he": "חסרון אות שי״ן בתיבת משלו",
-      "detection_source": "sefaria_berel",
-      "suggested_nikud": "מִשֶּׁלּוֹ"
+      "suggested_he": "ממנו",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בתיבת ממנו (יותר לפנימיותו של אדם ממנו לעצמו)",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "מִמֶּנּוּ"
     },
     "vayigash-5678-01:7:347:352:כתיבי": {
       "char_start": 347,
@@ -2945,6 +2945,16 @@
       "note_he": "נשמטה האות ויו מסיומת תיבת בשלימות",
       "detection_source": "sefaria_berel",
       "suggested_nikud": "בִּשְׁלֵימוּת"
+    },
+    "vayigash-5672-03:1:144:148:תואר": {
+      "char_start": 144,
+      "char_end": 148,
+      "original_he": "תואר",
+      "suggested_he": "תאיר",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בציטוט הפסוק בקהלת חכמת אדם תאיר פניו",
+      "detection_source": "citation_compare",
+      "suggested_nikud": "תָּאִיר"
     }
   }
 }

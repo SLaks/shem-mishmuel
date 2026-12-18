@@ -138,16 +138,6 @@
             "text": "“"
           },
           {
-            "raw_pos": 332,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 344,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 385,
             "replace_len": 1,
             "text": "."
@@ -450,9 +440,9 @@
       "citation_id": "cit-iv-chanukah-5673-11-s01-01",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 324,
+        "char_start": 332,
         "char_end": 344,
-        "exact_text": "בהעלותך בנרות המנורה"
+        "exact_text": "בנרות המנורה"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -474,8 +464,8 @@
         "audit_id": "aud-cit-iv-chanukah-5673-11-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7914,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.725,
+          "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.65,
@@ -483,12 +473,14 @@
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.53,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "source_license": "CC-BY-SA",

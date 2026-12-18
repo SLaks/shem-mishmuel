@@ -549,16 +549,6 @@
             "text": ":"
           },
           {
-            "raw_pos": 1005,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 1076,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 1076,
             "replace_len": 1,
             "text": "."
@@ -2906,9 +2896,9 @@
       "citation_id": "cit-vayeshev-5677-01-s03-06",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 482,
+        "char_start": 486,
         "char_end": 564,
-        "exact_text": "נשא תמן תנינן חכם קודם למלך מת חכם אין לנו כיוצא בו, מלך שמת כל ישראל ראוים למלכות"
+        "exact_text": "תמן תנינן חכם קודם למלך מת חכם אין לנו כיוצא בו, מלך שמת כל ישראל ראוים למלכות"
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
@@ -2928,16 +2918,16 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s03-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8321,
+          "composite_score": 0.8541,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7321,
-            "relevance": 0.9269,
-            "topic_alignment": 0.8434,
+            "lexical_fidelity": 0.7885,
+            "relevance": 0.9216,
+            "topic_alignment": 0.855,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -3416,9 +3406,9 @@
       "citation_id": "cit-vayeshev-5677-01-s04-12",
       "seg_index": 4,
       "source_anchor": {
-        "char_start": 1000,
+        "char_start": 1005,
         "char_end": 1076,
-        "exact_text": "והי' ביום ההוא שורש ישי אשר עומד לנס עמים אליו גוים ידרושו והיתה מנוחתו כבוד"
+        "exact_text": "ביום ההוא שורש ישי אשר עומד לנס עמים אליו גוים ידרושו והיתה מנוחתו כבוד"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -3438,21 +3428,23 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s04-12",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
+          "composite_score": 0.7871,
           "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 0.53,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "source_provider": "sefaria",

@@ -1709,8 +1709,8 @@
       "seg_index": 4,
       "source_anchor": {
         "char_start": 70,
-        "char_end": 94,
-        "exact_text": "דהנה בזוה\"ק ח\"ג (דף וא\"ו"
+        "char_end": 85,
+        "exact_text": "דהנה בזוה\"ק ח\"ג"
       },
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
@@ -1732,13 +1732,13 @@
         "audit_id": "aud-cit-cue-vayigash-5672-01-s04-368",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5868,
+          "composite_score": 0.6354,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6579,
-            "relevance": 0.9,
-            "topic_alignment": 0.7532,
+            "lexical_fidelity": 0.8348,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.25,
             "span_boundary_integrity": 1.0,
@@ -1769,14 +1769,14 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Davar_BeItto_1.4",
+      "angle_id": "ang-924ac5de",
+      "angle_label_he": "כיוון: תפקיד משיח בן יוסף ומשיח בן",
       "quote_spans": [
         [
           63,
           74
         ]
-      ],
-      "angle_id": "ang-924ac5de",
-      "angle_label_he": "כיוון: תפקיד משיח בן יוסף ומשיח בן"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5672-01-s04-01",
@@ -2370,7 +2370,7 @@
         "intellectual_stream": "kotzk_gur_peshischa",
         "stream_label_he": "בית קוצק, פשיסחא וגור"
       },
-      "display_ref_he": "אמת ואמונה (קטע ק״ג)",
+      "display_ref_he": "אמת ואמונה",
       "sefaria_ref": "Otzaria:אמת ואמונה#103",
       "sefaria_url": "",
       "source_provider": "otzaria",

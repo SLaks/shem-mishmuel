@@ -2302,8 +2302,8 @@
       "seg_index": 3,
       "source_anchor": {
         "char_start": 1329,
-        "char_end": 1339,
-        "exact_text": "הזוה\"ק (קפ"
+        "char_end": 1335,
+        "exact_text": "הזוה\"ק"
       },
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
@@ -2326,13 +2326,13 @@
         "audit_id": "aud-cit-cue-vayigash-5674-01-s03-411",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5732,
+          "composite_score": 0.6105,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6773,
-            "relevance": 0.8418,
-            "topic_alignment": 0.7683,
+            "lexical_fidelity": 0.765,
+            "relevance": 1.0,
+            "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.25,
             "span_boundary_integrity": 1.0,
@@ -4041,47 +4041,6 @@
         "Genesis 44:18"
       ],
       "guiding_question_he": "האם השינוי בהתנהגות יהודה נבע מהבחנה בין עונש גניבת הגביע לבין עון מכירת יוסף?"
-    },
-    {
-      "parallel_id": "par-vayigash-5674-01-09",
-      "tier": "ayen_od",
-      "seg_index": 7,
-      "dibur_hamatchil_he": "המלכים נועדו עברו יחדיו",
-      "target_work": {
-        "sefer_he": "בראשית רבה",
-        "author_he": "רבותינו המפרשים וחז\"ל",
-        "intellectual_stream": "parshanut_aggadah",
-        "stream_label_he": "פרשנות המקרא ואגדתא",
-        "reliability": "primary"
-      },
-      "display_ref_he": "בראשית רבה צ״ג:ב׳",
-      "sefaria_ref": "Bereshit Rabbah 93:2",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.2",
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "target_excerpt_he": "כִּי הִנֵּה הַמְּלָכִים נוֹעֲדוּ עָבְרוּ יַחְדָּו (תהלים מח, ה), כִּי הִנֵּה הַמְּלָכִים, זֶה יְהוּדָה וְיוֹסֵף. עָבְרוּ יַחְדָּו, זֶה נִתְמַלֵּא עֶבְרָה עַל זֶה וְזֶה נִתְמַלֵּא עֶבְרָה עַל זֶה. (תהלים מח, ו): הֵמָּה רָאוּ כֵּן תָּמָהוּ, (בראשית מג, לג): וַיִּתְמְהוּ הָאֲנָשִׁים אִישׁ אֶל רֵעֵהוּ, (תהלים מח, ו): נִבְהֲלוּ נֶחְפָּזוּ, (בראשית מה, ג): וְלֹא יָכְלוּ אֶחָיו וגו', (תהלים שם, ז): רְעָדָה אֲחָזָתַם שָׁם, אֵלּוּ הַשְּׁבָטִים, אָמְרוּ מְלָכִים מִדַּיְינִים אֵלּוּ עִם אֵלּוּ אָנוּ מָה אִכְפַּת לָנוּ, יָאֵי לְמֶלֶךְ מִדַּיֵּן עִם מֶלֶךְ. וַיִּגַשׁ אֵלָיו יְהוּדָה (איוב מא, ח): אֶחָד בְּאֶחָד יִגַּשׁוּ, זֶה יְהוּדָה וְיוֹסֵף, (איוב מא, ח): וְרוּחַ לֹא יָבֹא בֵינֵיהֶם, אֵלּוּ הַשְּׁבָטִים, אָמְרוּ מְלָכִים מִדַּיְנִים אֵלּוּ עִם אֵלּוּ אָנוּ מָה אִכְפַּת לָנוּ.",
-      "relationship_type": "lineage_root",
-      "footnote_he": "בראשית רבה מביא את פסוקי תהלים ואיוב על שתי המלכויות המתמלאות עברה זו על זו בעת גישת יהודה.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-vayigash-5674-01-09",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 2,
-          "pedagogical_value": 2,
-          "total": 6
-        },
-        "blind_target_thesis_he": "מתאר את מדרש המריבה בין המלכים יהודה ויוסף ואת תגובת השבטים הנבהלים מהתנגשותם."
-      },
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "shared_anchors": [
-        "Genesis 44:18",
-        "Psalms 48",
-        "Psalms 48:5"
-      ],
-      "one_line_note_he": "לשון המדרש בעימות המלכים יהודה ויוסף ומיצוי הדין ביניהם"
     }
   ],
   "theme_memberships": [],

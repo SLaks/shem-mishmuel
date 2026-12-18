@@ -377,7 +377,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 133,
+            "raw_pos": 127,
             "replace_len": 0,
             "text": "“"
           },
@@ -648,7 +648,7 @@
       "discourse_role": "development",
       "resolves_kushya_ids": [],
       "source_raw": "ויש לומר שזה עצמו הוא כפרה על חטאו מאחר שחטאו הביאו שיהי' בכחו להתבטל כ\"כ ושלא תהי' נחשבת מציאותו מציאות בעיני עצמו, שזה אחת מהמעלות הגדולות, כאמרם ז\"ל מה שעשאה חכמה עטרה לראשה עשאה ענוה עקב לסולייתה, והוא היפוך מהסט\"א וכחות חיצונים שכל ענינם הוא גסות הרוח וישות בעיני עצמם, וע\"כ זה שנתבטל בעיני עצמו הרי דוחה את כחות החיצונים המתהוים מכח החטא, וע\"כ חטאתו תכופר:",
-      "source_nikud": "וְיֵשׁ לוֹמַר שֶׁזֶּה עַצְמוֹ הוּא כְּפָּרָה עַל חֶטְאוֹ מֵאַחַר שֶׁחָטְאוּ הֵבִיאוּ שֶׁיִּהְיֶ' בְּכֹחוֹ לְהִתְבַּטֵּל כ\"כ וְשֶׁלֹּא תִּהְיֶ' נֶחְשֶׁבֶת מְצִיאוּתוֹ מְצִיאוּת בְּעֵינֵי עַצְמוֹ, שֶׁזֶּה אַחַת מֵהַמַּעֲלוֹת הַגְּדוֹלוֹת, כְּאׇמְרָם ז\"ל מַה שֶׁעֲשָׂאָהּ חָכְמָה עֲטָרָה לְרֹאשָׁהּ עֲשָׂאָהּ עֲנָוָה עֵקֶב לְסוּלְיָיתָהּ, וְהוּא הִיפּוּךְ מהסט\"א וְכֹחוֹת חִיצוֹנִים שֶׁכׇּל עִנְיָנָם הוּא גַּסּוּת הָרוּחַ וְיֵשׁוּת בְּעֵינֵי עַצְמָם, וע\"כ זֶה שֶׁנִּתְבַּטֵּל בְּעֵינֵי עַצְמוֹ הֲרֵי דּוֹחֶה אֶת כֹּחוֹת הַחִיצוֹנִים הַמִּתְהַוִּים מִכֹּחַ הַחֵטְא, וע\"כ חַטָּאתוֹ תְּכוּפָּר:",
+      "source_nikud": "וְיֵשׁ לוֹמַר שֶׁזֶּה עַצְמוֹ הוּא כְּפָּרָה עַל חֶטְאוֹ מֵאַחַר שֶׁחָטְאוּ הֵבִיאוּ שֶׁיִּהְיֶ' בְּכֹחוֹ לְהִתְבַּטֵּל כ\"כ וְשֶׁלֹּא תִּהְיֶ' נֶחְשֶׁבֶת מְצִיאוּתוֹ מְצִיאוּת בְּעֵינֵי עַצְמוֹ, שֶׁזֶּה אַחַת מֵהַמַּעֲלוֹת הַגְּדוֹלוֹת, כְּאׇמְרָם ז\"ל מַה שֶׁעֲשָׂאָהּ חָכְמָה עֲטָרָה לְרֹאשָׁהּ עֲשָׂאָהּ עֲנָוָה עֵקֶב לְסוּלְיָיתָהּ, וְהוּא הִיפּוּךְ מהסט\"א וְכֹּחוֹת חִיצוֹנִים שֶׁכׇּל עִנְיָנָם הוּא גַּסּוּת הָרוּחַ וְיֵשׁוּת בְּעֵינֵי עַצְמָם, וע\"כ זֶה שֶׁנִּתְבַּטֵּל בְּעֵינֵי עַצְמוֹ הֲרֵי דּוֹחֶה אֶת כֹּחוֹת הַחִיצוֹנִים הַמִּתְהַוִּים מִכֹּחַ הַחֵטְא, וע\"כ חַטָּאתוֹ תְּכוּפָּר:",
       "rashei_tevos": [
         {
           "char_start": 70,
@@ -825,7 +825,21 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "וְהַיְינוּ"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 850,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 871,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 12,
@@ -2340,8 +2354,8 @@
       "seg_index": 4,
       "source_anchor": {
         "char_start": 49,
-        "char_end": 133,
-        "exact_text": "דע כי כל זרעו של הבל כולם נתחייבו מיתה ולכן הרגו קין להבל, ואמנם משה הרג המצרי [שהוא"
+        "char_end": 127,
+        "exact_text": "דע כי כל זרעו של הבל כולם נתחייבו מיתה ולכן הרגו קין להבל, ואמנם משה הרג המצרי"
       },
       "category": "zohar_kabbalah",
       "citation_mode": "direct_quote",
@@ -2363,16 +2377,16 @@
         "audit_id": "aud-cit-vaeschanan-5680-01-10",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8663,
+          "composite_score": 0.8907,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7883,
+            "lexical_fidelity": 0.8459,
             "relevance": 1.0,
-            "topic_alignment": 0.8549,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.92
           },
@@ -2380,12 +2394,6 @@
           "recommended_action": "none"
         }
       },
-      "quote_spans": [
-        [
-          3,
-          81
-        ]
-      ],
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Shenei Luchot HaBrit, based on Amsterdam, 1698 ed. Part III",
@@ -2402,6 +2410,12 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-cue-vaeschanan-5680-01-s04-092"
         }
+      ],
+      "quote_spans": [
+        [
+          3,
+          81
+        ]
       ]
     },
     {
@@ -3406,9 +3420,9 @@
       "citation_id": "cit-vaeschanan-5680-01-18",
       "seg_index": 16,
       "source_anchor": {
-        "char_start": 99,
+        "char_start": 103,
         "char_end": 141,
-        "exact_text": "הי' באומות ואיוב שמו ולא בא לפני הקב\"ה אלא"
+        "exact_text": "באומות ואיוב שמו ולא בא לפני הקב\"ה אלא"
       },
       "category": "bavli",
       "citation_mode": "direct_quote",
@@ -3430,8 +3444,8 @@
         "audit_id": "aud-cit-vaeschanan-5680-01-18",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9174,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.9112,
+          "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8833,
@@ -3439,7 +3453,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -3455,7 +3469,7 @@
       "angle_label_he": "כיוון: היעדר מידת הביטול באומות העולם",
       "quote_spans": [
         [
-          18,
+          24,
           75
         ],
         [
