@@ -47,7 +47,6 @@ def finalize_shard(
     lic_resolver: slr.SourceLicenseResolver,
     ctx: CitationCorpusContext,
     close_spans: bool = True,
-    force_editorial_sync: bool = False,
     create_editorial_if_missing: bool = False,
     re_score: bool = False,
 ) -> dict[str, bool]:
@@ -59,11 +58,7 @@ def finalize_shard(
         lic_resolver=lic_resolver,
         close_spans=close_spans,
     )
-    ch_ed = (
-        sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing)
-        if (ch_chain or force_editorial_sync or create_editorial_if_missing)
-        else False
-    )
+    ch_ed = sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing)
     ch.annotate_shard_citations(doc)
     has_cits = bool(doc.get("citations"))
     did_score = False

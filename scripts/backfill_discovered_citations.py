@@ -394,7 +394,6 @@ def backfill_shard_citations(
         lic_resolver=lic_resolver,
         ctx=ctx,
         close_spans=close_spans,
-        force_editorial_sync=bool(ch_bridge or ch_mem),
         create_editorial_if_missing=False,
         re_score=bool(ch_bridge or ch_mem or re_score),
     )

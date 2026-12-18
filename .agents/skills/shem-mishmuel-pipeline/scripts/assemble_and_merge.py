@@ -1773,7 +1773,6 @@ def upgrade_and_rebuild_global_indexes(
                     lic_resolver=lic_resolver,
                     ctx=score_ctx,
                     close_spans=True,
-                    force_editorial_sync=True,
                     create_editorial_if_missing=True,
                     re_score=(mid in shards_needing_score),
                 )

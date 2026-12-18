@@ -445,7 +445,6 @@ class TestGeneralizedBackfillAndBoundaries(unittest.TestCase):
                     lic_resolver=lic,
                     ctx=ctx,
                     close_spans=True,
-                    force_editorial_sync=False,
                     create_editorial_if_missing=False,
                     re_score=False,
                 )
@@ -457,12 +456,44 @@ class TestGeneralizedBackfillAndBoundaries(unittest.TestCase):
                     lic_resolver=lic,
                     ctx=ctx,
                     close_spans=True,
-                    force_editorial_sync=False,
                     create_editorial_if_missing=False,
                     re_score=False,
                 )
                 self.assertTrue(r1["changed"])
                 self.assertFalse(r2["changed"])
+
+                doc["segments"][0]["editorial"] = {
+                    "punct_edits": [
+                        {"raw_pos": 0, "replace_len": 0, "text": "”"},
+                        {"raw_pos": 5, "replace_len": 0, "text": "“"},
+                    ]
+                }
+                r3 = sf.finalize_shard(
+                    doc,
+                    sqlite_cur=sconn.cursor(),
+                    sqlite_conn=sconn,
+                    audits_by_id=audits_by_id,
+                    lic_resolver=lic,
+                    ctx=ctx,
+                    close_spans=True,
+                    create_editorial_if_missing=False,
+                    re_score=False,
+                )
+                self.assertFalse(r3["chains_changed"])
+                self.assertTrue(r3["editorial_changed"])
+                self.assertTrue(r3["changed"])
+                r4 = sf.finalize_shard(
+                    doc,
+                    sqlite_cur=sconn.cursor(),
+                    sqlite_conn=sconn,
+                    audits_by_id=audits_by_id,
+                    lic_resolver=lic,
+                    ctx=ctx,
+                    close_spans=True,
+                    create_editorial_if_missing=False,
+                    re_score=False,
+                )
+                self.assertFalse(r4["changed"])
 
                 res_bf1 = bdc.backfill_shard_citations(
                     doc,
