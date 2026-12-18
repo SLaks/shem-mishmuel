@@ -28,7 +28,7 @@ if __package__ in (None, ""):
         sys.path.insert(0, str(_SCRIPTS_DIR))
     from collections.abc import Collection, Mapping, Sequence
     from smlib.blind import coerce_verdict
-    from smlib.hebrew_norm import STOPWORDS_HE, norm_quotes
+    from smlib.hebrew_norm import STOPWORDS_HE, is_phonologically_impossible_nikud, norm_quotes
     from smlib.hebrew_text import canonicalize_pointed_hebrew_key, strip_diacritics
     from smlib.io import atomic_write_json, fast_loads, file_lock
     from smlib.logging_utils import get_logger
@@ -42,7 +42,7 @@ if __package__ in (None, ""):
 else:
     from collections.abc import Collection, Mapping, Sequence
     from .blind import coerce_verdict
-    from .hebrew_norm import STOPWORDS_HE, norm_quotes
+    from .hebrew_norm import STOPWORDS_HE, is_phonologically_impossible_nikud, norm_quotes
     from .hebrew_text import canonicalize_pointed_hebrew_key, strip_diacritics
     from .io import atomic_write_json, fast_loads, file_lock
     from .logging_utils import get_logger
@@ -1361,8 +1361,6 @@ def mine_corpus_nikud_consensus(
     run_id: str = "corpus_nikud_consensus",
 ) -> dict[str, int]:
     """Mine high-dominance non-homograph unigram canonicals and impossible-nikud repairs from corpus shards."""
-    from .hebrew_norm import is_phonologically_impossible_nikud
-
     if store.has_applied_run("nikud", run_id):
         return {"canon_promoted": 0, "malformed_promoted": 0, "skipped_already_applied": 1}
 
