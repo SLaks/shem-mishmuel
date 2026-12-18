@@ -562,7 +562,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5680-02-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -592,9 +592,7 @@
           65,
           108
         ]
-      ],
-      "angle_id": "ang-8d55d26f",
-      "angle_label_he": "כיוון: ביאור אחיזת יון בפנימיות והתפשטות אור"
+      ]
     },
     {
       "citation_id": "cit-cue-chanukah-5680-02-s02-061",
@@ -623,7 +621,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5680-02-s02-061",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8903,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -659,9 +657,7 @@
           187,
           318
         ]
-      ],
-      "angle_id": "ang-526b54ff",
-      "angle_label_he": "כיוון: ביאור אחיזת יון בפנימיות והתפשטות אור"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-02-s02-03",
@@ -688,7 +684,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-02-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8117,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -722,14 +718,14 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-930e3f00",
-      "angle_label_he": "כיוון: ביאור אחיזת יון בפנימיות והתפשטות אור",
       "quote_spans": [
         [
           9,
           154
         ]
-      ]
+      ],
+      "angle_id": "ang-930e3f00",
+      "angle_label_he": "ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s02-04",
@@ -756,7 +752,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-02-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5677,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -785,8 +781,8 @@
           527
         ]
       ],
-      "angle_id": "ang-f3591c50",
-      "angle_label_he": "כיוון: ישועת השמונה שלמעלה מהטבע"
+      "angle_id": "ang-549c8258",
+      "angle_label_he": "ישועת השמונה שלמעלה מהטבע מתפשטת ברשות הרבים ומסמאת"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s02-05",
@@ -806,7 +802,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בש״מ הגרסה היא 'שאין לכם חלק באלקי ישראל', ואילו בויקרא רבה בספריא הגרסה היא 'שאין לישראל חלק באלהי ישראל'."
+        "girsa_variant_note_he": "בש״מ הגרסה היא 'שאין לכם חלק באלקי ישראל', ואילו בויקרא רבה בנוסח המקור הגרסה היא 'שאין לישראל חלק באלהי ישראל'."
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -814,22 +810,24 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5680-02-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9225,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7116,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.9187,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_provider": "sefaria",
@@ -844,7 +842,7 @@
         ]
       ],
       "angle_id": "ang-c6443724",
-      "angle_label_he": "כיוון: ביאור המושג חוקי רצונך והמלחמה"
+      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s02-08",
@@ -871,13 +869,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-02-s02-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -885,8 +883,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -910,8 +910,8 @@
           382
         ]
       ],
-      "angle_id": "ang-d9c3b568",
-      "angle_label_he": "כיוון: ביאור אחיזת יון בפנימיות והתפשטות אור"
+      "angle_id": "ang-3e53b9ab",
+      "angle_label_he": "ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s02-07",
@@ -938,13 +938,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5680-02-s02-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -998,7 +998,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5680-02-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9241,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1033,14 +1033,14 @@
           ]
         }
       ],
-      "angle_id": "ang-2c929e02",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר",
       "quote_spans": [
         [
           173,
           252
         ]
-      ]
+      ],
+      "angle_id": "ang-2c929e02",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s02-12",
@@ -1067,7 +1067,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-02-s02-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5351,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1096,8 +1096,8 @@
           117
         ]
       ],
-      "angle_id": "ang-7df84623",
-      "angle_label_he": "כיוון: יישוב קושית הנס בכוונת יון לטמא"
+      "angle_id": "ang-e26dfbaa",
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s02-13",
@@ -1124,7 +1124,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5680-02-s02-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1154,7 +1154,7 @@
         ]
       ],
       "angle_id": "ang-c9b6ed4e",
-      "angle_label_he": "כיוון: הכנעת תרמוד שיא החיצוניות בכוח אור"
+      "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s02-14",
@@ -1181,7 +1181,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5680-02-s02-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8234,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1211,7 +1211,7 @@
         ]
       ],
       "angle_id": "ang-6161461f",
-      "angle_label_he": "כיוון: ביאור אחיזת יון בפנימיות והתפשטות אור"
+      "angle_label_he": "ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s02-16",
@@ -1238,7 +1238,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5680-02-s02-16",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1276,8 +1276,8 @@
           169
         ]
       ],
-      "angle_id": "ang-b5257ed8",
-      "angle_label_he": "כיוון: הכנעת תרמוד שיא החיצוניות בכוח אור"
+      "angle_id": "ang-451b4aab",
+      "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s02-15",
@@ -1304,7 +1304,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-02-s02-15",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.819,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1343,7 +1343,7 @@
         ]
       ],
       "angle_id": "ang-2c443aea",
-      "angle_label_he": "כיוון: ביאור אחיזת יון בפנימיות והתפשטות אור"
+      "angle_label_he": "ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s02-17",
@@ -1370,7 +1370,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-02-s02-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8843,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1403,8 +1403,6 @@
           177
         ]
       ],
-      "angle_id": "ang-792524be",
-      "angle_label_he": "כיוון: ביאור אחיזת יון בפנימיות והתפשטות אור",
       "chain_children": [
         {
           "citation_id": "cit-iv-chanukah-5680-02-s02-01",
@@ -1413,7 +1411,9 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "angle_id": "ang-792524be",
+      "angle_label_he": "ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות"
     },
     {
       "citation_id": "cit-iv-chanukah-5680-02-s02-01",
@@ -1442,7 +1442,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-iv-chanukah-5680-02-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1474,7 +1474,7 @@
         }
       ],
       "angle_id": "ang-4c73a2e9",
-      "angle_label_he": "כיוון: ביאור אחיזת יון בפנימיות והתפשטות אור"
+      "angle_label_he": "ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s03-01",
@@ -1502,7 +1502,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5680-02-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6847,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
@@ -1526,9 +1526,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-77e4bcd7",
-      "angle_label_he": "כיוון: ביאור ההבחנה בין הלל על הצלה"
+      "source_version_url": "https://www.sefaria.org"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s03-02",
@@ -1555,13 +1553,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5680-02-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1576,8 +1574,6 @@
         }
       },
       "source_provider": "unavailable",
-      "angle_id": "ang-263a1712",
-      "angle_label_he": "כיוון: ביאור ההבחנה בין הלל על הצלה",
       "quoted_in_witnesses": [
         {
           "sefaria_ref": "Abarbanel on II Samuel 22:4:1",
@@ -1614,7 +1610,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-02-s03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8874,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1636,9 +1632,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
-      "angle_id": "ang-233ebd19",
-      "angle_label_he": "כיוון: ביאור ההבחנה בין הלל על הצלה"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
     }
   ],
   "parallels": [
@@ -1733,7 +1727,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_80.1-3",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...לומר הטעם דהמלחמה ימים רבים מקמי חנוכה הי' עד שהוציאו אותם מכל הארץ, ולא הי' ביום מיוחד, ע\"כ לא קבעו למשתה ושמחה ביום מיוחד, אלא קבעו ע\"ש נס הנרות שהי' ביום מיוחד: ונראה לומר היות שלשה מצות בחנוכה, נרות, והלל, והודאה, והנה בהודאה לא נזכר נס הנרות אלא והדליקו נרות בחצרות קדשיך ולא נזכר שהי' בנס, ועוד דסתם הלשון איננו משמע על נרות המנורה שהוא בפנים אלא בחצרות, ומשמע שהדליקו בחצרות קבל עם לשמחה כענין שהדליקו לשמחת בית השואבה, ע\"כ מצד הסברא יש לומר דשלשה מצות בשביל שלשה דברים נתקנו דמצות הנרות ע\"ש נס המנורה, והלל ע\"ש הגאולה ממלכי יון...",
+      "target_excerpt_he": "...הנרות אלא והדליקו נרות בחצרות קדשיך ולא נזכר שהי' בנס, ועוד דסתם הלשון איננו משמע על נרות המנורה שהוא בפנים אלא בחצרות, ומשמע שהדליקו בחצרות קבל עם לשמחה כענין שהדליקו לשמחת בית השואבה, ע\"כ מצד הסברא יש לומר דשלשה מצות בשביל שלשה דברים נתקנו דמצות הנרות ע\"ש נס המנורה, והלל ע\"ש הגאולה ממלכי יון כאמרם ז\"ל וכשיגאלו והיו אומרים אותו על גאולתם, ונסתייעו דברנו מדברי הפסיקתא וז\"ל ולמה מדליק נרות בחנוכה אלא בשעה שנצחו בניו של חשמונאי וכו' נכנסו לבהמ\"ק וכו' והדליקו בתוכם נרות, ולמה קורין את ההלל וגו' ואין קורין אלא על מפלתה של מלכות וכו' אבל במלכות יון שכילה אותה הקב\"ה התחילו נותנים שבח והימינון ואומר לשעבר היינו עבדים לפרעה עבדים ליון ועכשיו עבדיו של הקב\"ה אנו הללו עבדי ה' עכ\"ל, הרי מפורש שהנרות ע\"ש הדלקה, והלל ע\"ש הגאולה, והודאה יש לומר דהיא על ניצוח המלחמה בדרך נס ופלא, כי...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשני המאמרים שואל השם משמואל על נוסח ההודאה והדליקו נרות בחצרות קדשך, שהרי המנורה הודלקה בפנים בהיכל ולא בחצרות. במאמר תרפ\"ד הוא מפרש את הלשון כפשוטה על הדלקת נרות שמחה בחצרות בפומבי בדומה לשמחת בית השואבה, ואילו כאן הוא דורש זאת כסמל רוחני להתפשטות הקדושה מן הפנימיות החוצה מעבר לגבולה הקודם.",
       "verification": {

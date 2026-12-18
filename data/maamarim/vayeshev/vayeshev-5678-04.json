@@ -433,7 +433,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s28-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.952,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
@@ -461,9 +461,7 @@
           0,
           114
         ]
-      ],
-      "angle_id": "ang-c443ae91",
-      "angle_label_he": "כיוון: בקשת תמר לערבון והתנצצות רוח הקודש"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s28-02",
@@ -490,13 +488,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s28-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8434,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8433,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7439,
-            "relevance": 0.8517,
+            "relevance": 0.8507,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -542,9 +540,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-b778cae8",
-      "angle_label_he": "כיוון: בקשת תמר לערבון והתנצצות רוח הקודש"
+      ]
     },
     {
       "citation_id": "cit-iv-vayeshev-5678-04-s01-01",
@@ -573,7 +569,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-vayeshev-5678-04-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -609,9 +605,7 @@
           0,
           34
         ]
-      ],
-      "angle_id": "ang-cc50be85",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      ]
     },
     {
       "citation_id": "cit-iv-vayeshev-5678-04-s01-02",
@@ -640,13 +634,13 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-vayeshev-5678-04-s01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -654,8 +648,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -677,8 +673,8 @@
           39
         ]
       ],
-      "angle_id": "ang-f5af762d",
-      "angle_label_he": "כיוון: בקשת תמר לערבון והתנצצות רוח הקודש"
+      "angle_id": "ang-de431d68",
+      "angle_label_he": "בקשת תמר לערבון והתנצצות רוח הקודש בה על המלכות והסנהדרין"
     },
     {
       "citation_id": "cit-iv-vayeshev-5678-04-s01-03",
@@ -707,13 +703,13 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-vayeshev-5678-04-s01-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -721,8 +717,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -737,9 +735,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-13028ccb",
-      "angle_label_he": "כיוון: בקשת תמר לערבון והתנצצות רוח הקודש"
+      ]
     },
     {
       "citation_id": "cit-iv-vayeshev-5678-04-s01-04",
@@ -768,7 +764,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-vayeshev-5678-04-s01-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -798,9 +794,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-6fb54500",
-      "angle_label_he": "כיוון: בקשת תמר לערבון והתנצצות רוח הקודש"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s29-01",
@@ -833,7 +827,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5678-01-s29-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6376,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -863,9 +857,7 @@
           17,
           51
         ]
-      ],
-      "angle_id": "ang-488b31c1",
-      "angle_label_he": "כיוון: יסוד האבני נזר שעבירה לשמה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s29-02",
@@ -892,13 +884,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vayeshev-5678-01-s29-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -942,13 +934,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s29-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7767,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7759,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6784,
-            "relevance": 0.7368,
+            "relevance": 0.7302,
             "topic_alignment": 0.7692,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -970,9 +962,7 @@
           12,
           148
         ]
-      ],
-      "angle_id": "ang-947b77a1",
-      "angle_label_he": "כיוון: יסוד האבני נזר שעבירה לשמה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s30-01",
@@ -999,7 +989,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s30-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1028,8 +1018,8 @@
           122
         ]
       ],
-      "angle_id": "ang-91be1db7",
-      "angle_label_he": "כיוון: קטרוג הערלה ופירוד ישראל ותיקון"
+      "angle_id": "ang-628d5433",
+      "angle_label_he": "הורדת יהודה מגדולתו משום ששתיקתו נחשבה פגם במדת המלוכה"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s30-03",
@@ -1056,13 +1046,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s30-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8726,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8728,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8217,
-            "relevance": 0.867,
+            "relevance": 0.8685,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1084,9 +1074,7 @@
           110,
           165
         ]
-      ],
-      "angle_id": "ang-fda01a52",
-      "angle_label_he": "כיוון: שמירת כוונת תמר באמצעות ציור"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s30-04",
@@ -1113,13 +1101,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s30-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6561,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6564,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5091,
-            "relevance": 0.5223,
+            "relevance": 0.525,
             "topic_alignment": 0.6371,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1141,9 +1129,7 @@
           70,
           209
         ]
-      ],
-      "angle_id": "ang-95450236",
-      "angle_label_he": "כיוון: שמירת כוונת תמר באמצעות ציור"
+      ]
     }
   ],
   "parallels": [
@@ -1164,7 +1150,7 @@
       "sefaria_url": "https://www.sefaria.org/Chidushei_Agadot_on_Horayot_10b.16",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "תמר זינתה כו'. שלשם שמים נתכוונה להעמיד תולדות מזרע של יעקב מ\"מ דרך זנות היה זה שעשתה עצמה מופקרת לחמיה שהרי ידעה אבל יהודה לאו דרך זנות בא עליה לפי מה שהיה סבור שאין זו כלתו כמ\"ש הרמב\"ם פ\"א דהלכות אישות דקודם מתן תורה היה אדם פוגע אשה בשוק כו' ובועל אותה על אם הדרך כו' עכ\"ל והוא בעצמו מעשה יהודה ועוד שאמרו בסוטה שנתנה עיניה לדבריה ואמרה גיורת אני פנויה אני יתומה אני טהורה אני ומיהו לש\"ש נתכוונה אבל זמרי ודאי זינה שבא על בת אל נכר שהוזהר על כך לאחר מ\"ת דקנאין פוגעין בו וע\"כ נקט זמרי זינה ולא נקט כזבי בת צור זינתה כדנקט תמר שהיא ודאי...",
+      "target_excerpt_he": "תמר זינתה כו'. שלשם שמים נתכוונה להעמיד תולדות מזרע של יעקב מ\"מ דרך זנות היה זה שעשתה עצמה מופקרת לחמיה שהרי ידעה אבל יהודה לאו דרך זנות בא עליה לפי מה שהיה סבור שאין זו כלתו כמ\"ש הרמב\"ם פ\"א דהלכות אישות דקודם מתן תורה היה אדם פוגע אשה בשוק כו' ובועל אותה על אם הדרך כו' עכ\"ל והוא בעצמו מעשה יהודה ועוד שאמרו בסוטה שנתנה עיניה לדבריה ואמרה גיורת אני פנויה אני יתומה אני טהורה אני ומיהו לש\"ש נתכוונה אבל זמרי ודאי זינה שבא על בת אל נכר שהוזהר על כך לאחר מ\"ת דקנאין פוגעין בו וע\"כ נקט זמרי זינה ולא נקט כזבי בת צור זינתה כדנקט תמר שהיא ודאי לא הוזהרה על כך ולא נפלו הרבבות מישראל רק בעון זמרי שהיה ישראל:",
       "relationship_type": "dialectical_contrast",
       "footnote_he": "המהר״ל בחידושי אגדות להוריות מבאר שהשוואת הלשון תמר זינתה וזימרי זינה באה משום שבמעשה תמר לא עשה יהודה בדרך זנות ותמר עצמה נכנסה לגדר זה אף שלשם שמים כוונה, ואילו במעשה זמרי פעל זמרי עצמו בזנות גמורה. בניגוד חד לזה, בעל האבני נזר המובא בשם משמואל מדייק מן השוויון הלשוני שגם תחילת כוונת זמרי הייתה עבירה לשמה, אלא שבעבירה לשמה נדרשת טהרה עד קצה אחרון ומשלא נשמר נלכד בפח.",
       "verification": {

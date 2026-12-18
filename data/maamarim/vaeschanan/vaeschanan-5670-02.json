@@ -423,12 +423,12 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5670-02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7742,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7752,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6251,
+            "lexical_fidelity": 0.6271,
             "relevance": 0.761,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
@@ -459,9 +459,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Yalkut Shimoni on Nach",
-      "source_version_url": "http://www.tsel.org/torah/yalkutsh/",
-      "angle_id": "ang-9be15b53",
-      "angle_label_he": "כיוון: הבאת מאמר הילקוט על חטא עונש"
+      "source_version_url": "http://www.tsel.org/torah/yalkutsh/"
     },
     {
       "citation_id": "cit-vaeschanan-5670-02-04",
@@ -490,7 +488,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5670-02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -522,7 +520,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-6db5979d",
-      "angle_label_he": "כפל נחמו וזכות יצחק בגאולה",
+      "angle_label_he": "הבאת דברי הילקוט על חטא לקיה ונחמה בכפליים",
       "expounding_sources": [
         {
           "sefaria_ref": "Chomat Anakh on Isaiah 40:1:1",
@@ -571,7 +569,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5670-02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9241,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -614,7 +612,7 @@
         ]
       ],
       "angle_id": "ang-3ee2362e",
-      "angle_label_he": "אופן גרירת העבירה על ידי הטבע",
+      "angle_label_he": "יסוד עבירה גוררת עבירה על פי תוספות חגיגה בדין עומד לשחרור",
       "expounding_sources": [
         {
           "sefaria_ref": "Ikar Tosafot Yom Tov on Pirkei Avot 4:2:2",
@@ -655,13 +653,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5670-02-s02-004",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -703,7 +701,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vaeschanan-5670-02-s03-005",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7945,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -730,9 +728,7 @@
           213,
           324
         ]
-      ],
-      "angle_id": "ang-db1e23bb",
-      "angle_label_he": "כיוון: ביאור העונש הכפול שאבדון מנוחת העולם"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5670-02-09",
@@ -761,7 +757,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5670-02-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -798,8 +794,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-af364d2e",
-      "angle_label_he": "שלום העולם בזכות ידיעת השם",
+      "angle_id": "ang-70bba91d",
+      "angle_label_he": "ביטול מדת הטרף לעתיד על ידי הדעת וחיבור המוח והלב",
       "expounding_sources": [
         {
           "sefaria_ref": "Chomat Anakh on Isaiah 11:9:1",
@@ -848,13 +844,13 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-vaeschanan-5670-02-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -862,8 +858,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -885,8 +883,8 @@
           106
         ]
       ],
-      "angle_id": "ang-4aaca1ef",
-      "angle_label_he": "הסרת לב האבן וממשלת השכל",
+      "angle_id": "ang-f65b0c37",
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
       "expounding_sources": [
         {
           "sefaria_ref": "Abarbanel on Ezekiel 36:26:1",
@@ -944,7 +942,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5670-02-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6028,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -989,9 +987,7 @@
           149,
           377
         ]
-      ],
-      "angle_id": "ang-1f6669cd",
-      "angle_label_he": "כיוון: ביאור הנחמה הכפולה בקבלת שכר"
+      ]
     }
   ],
   "parallels": [
@@ -1012,7 +1008,7 @@
       "sefaria_url": "https://www.sefaria.org/Netzach_Yisrael_49.7",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "ובמדרש, חטאה בכפלים \"חטא חטאה ירושלים\" (איכה א, ח), ולקו בכפלים \"כי לקחה מיד ה' כפלים בכל חטאותיה\" (ישעיה מ, ב), ומתנחמים בכפלים \"נחמו נחמו עמי\" (ישעיה מ, א). וביאור זה - כפל חטא של ישראל, כי לפי מעלת צורתן האלקית, אין ראוי שיהיה בישראל חטא. כי האומות שחוטאים מפני שעצמן הם בעלי חומר, לכך לא נחשב החטא שלהם בכפל, כמו החטא של ישראל שנחשב חטאם בכפל, כי הכפל מורה על הצורה. כי אצל האומות הצורה בטילה אצל החומר, ולכך אין להם מדריגה שניה, רק מדריגה חמרית בלבד. אבל ישראל בעצמם יש להם מעלת הצורה, ולכך חטאם בכפל מצד הצורה, שהיא שנית על מדריגת החומר. ולקו בכפלים, פירוש, כשם שחטא שלהם אינו לפי מעלת צורתם הנבדלת, שאין ראוי שיהיה בהם חטא לפי מעלתם הנבדלת, ולכך לקו בכפלים, שכל מכות היה שלא בטבע, כי היו מכות מופלאות ומבדלות גם כן, כפי מדריגת הצורה. וכן מתנחמים בנחמות כפולים. והם נחמות שהם שלא בטבע, וכולם הם נחמות אלקיים...",
+      "target_excerpt_he": "...וביאור זה - כפל חטא של ישראל, כי לפי מעלת צורתן האלקית, אין ראוי שיהיה בישראל חטא. כי האומות שחוטאים מפני שעצמן הם בעלי חומר, לכך לא נחשב החטא שלהם בכפל, כמו החטא של ישראל שנחשב חטאם בכפל, כי הכפל מורה על הצורה. כי אצל האומות הצורה בטילה אצל החומר, ולכך אין להם מדריגה שניה, רק מדריגה חמרית בלבד. אבל ישראל בעצמם יש להם מעלת הצורה, ולכך חטאם בכפל מצד הצורה, שהיא שנית על מדריגת החומר. ולקו בכפלים, פירוש, כשם שחטא שלהם אינו לפי מעלת צורתם הנבדלת, שאין ראוי שיהיה בהם חטא לפי מעלתם הנבדלת, ולכך לקו בכפלים, שכל מכות היה שלא בטבע, כי היו מכות מופלאות ומבדלות גם כן, כפי מדריגת הצורה. וכן מתנחמים בנחמות כפולים. והם נחמות שהם שלא בטבע, וכולם הם נחמות אלקיים שראויים אל מעלת הצורה, והם נקראים 'נחמות כפלים'....",
       "relationship_type": "complementary_angle",
       "footnote_he": "בנצח ישראל מבאר המהר״ל כי כפל החטא והעונש והנחמה נובע ממעלת הצורה הנבדלת של ישראל מעל החומר, מה שמעמיד את המאמר בזווית מהותית המקבילה לביאור השם משמואל מצד גרירת המעשה והאונס.",
       "verification": {

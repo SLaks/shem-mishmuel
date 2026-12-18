@@ -345,7 +345,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5672-04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -398,7 +398,7 @@
         ]
       ],
       "angle_id": "ang-ba854c2c",
-      "angle_label_he": "זירוז העליה לארץ ותכלית שליחות יוסף",
+      "angle_label_he": "דיון בדברי הרבי מרוזין והצבת יוסף במקום שר מצרים",
       "expounding_sources": [
         {
           "sefaria_ref": "Abarbanel on Torah, Genesis 45:9",
@@ -456,7 +456,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5672-04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -485,7 +485,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-8a18dd34",
-      "angle_label_he": "כיוון: דיון בדברי הרבי מרוזין והצבת יוסף"
+      "angle_label_he": "דיון בדברי הרבי מרוזין והצבת יוסף במקום שר מצרים"
     },
     {
       "citation_id": "cit-mem-vayigash-5672-04-s02-01",
@@ -514,13 +514,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5672-04-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8836,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7347,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -528,8 +528,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -537,7 +539,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     }
   ],
   "parallels": [
@@ -589,7 +591,7 @@
         "court_id": "kotzk",
         "reliability": "oral_tradition"
       },
-      "display_ref_he": "אמת ואמונה",
+      "display_ref_he": "אמת ואמונה, שסב",
       "sefaria_ref": "Otzaria:אמת ואמונה#117",
       "sefaria_url": "",
       "source_provider": "otzaria",

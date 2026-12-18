@@ -3098,7 +3098,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -3120,9 +3120,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-46e1ce20",
-      "angle_label_he": "כיוון: פתיחה בפירש״י על אריכות ישיבת יעקב"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s02-02",
@@ -3150,7 +3148,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5678-01-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9257,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3172,9 +3170,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
-      "angle_id": "ang-306a61a2",
-      "angle_label_he": "כיוון: פתיחה בפירש״י על אריכות ישיבת יעקב"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s04-01",
@@ -3206,14 +3202,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8529,
-          "weakest_dimension": "lexical_fidelity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.906,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7922,
-            "relevance": 0.8403,
-            "topic_alignment": 0.8579,
+            "lexical_fidelity": 0.884,
+            "relevance": 0.9017,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3234,9 +3230,7 @@
           435,
           505
         ]
-      ],
-      "angle_id": "ang-b84131e7",
-      "angle_label_he": "כיוון: קושיא מדוע נתבע יעקב"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s04-02",
@@ -3263,7 +3257,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7567,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -3291,9 +3285,7 @@
           20,
           56
         ]
-      ],
-      "angle_id": "ang-1a271d27",
-      "angle_label_he": "כיוון: קושיא מדוע נתבע יעקב"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s04-03",
@@ -3320,7 +3312,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s04-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7193,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -3352,9 +3344,7 @@
           398,
           443
         ]
-      ],
-      "angle_id": "ang-ed804960",
-      "angle_label_he": "כיוון: קושיא מדוע נתבע יעקב"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s05-01",
@@ -3387,13 +3377,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5678-01-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5614,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6669,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.2224,
-            "relevance": 0.7696,
+            "lexical_fidelity": 0.4071,
+            "relevance": 0.8934,
             "topic_alignment": 0.8321,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3424,9 +3414,7 @@
           436,
           562
         ]
-      ],
-      "angle_id": "ang-8e548349",
-      "angle_label_he": "כיוון: תמיהה על השימוש בלשון רוגזו"
+      ]
     },
     {
       "citation_id": "cit-iv-vayeshev-5678-01-s05-01",
@@ -3455,7 +3443,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-vayeshev-5678-01-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -3487,7 +3475,7 @@
         }
       ],
       "angle_id": "ang-46943888",
-      "angle_label_he": "כיוון: הקבלת צרות יעקב לארבע המלכויות וזיהוי"
+      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s06-01",
@@ -3519,7 +3507,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7631,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -3563,9 +3551,7 @@
           242,
           558
         ]
-      ],
-      "angle_id": "ang-87eb05a9",
-      "angle_label_he": "כיוון: קושיות על המדרש שיוסף הלך להשלים"
+      ]
     },
     {
       "citation_id": "cit-iv-vayeshev-5678-01-s06-01",
@@ -3594,7 +3580,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vayeshev-5678-01-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3632,7 +3618,7 @@
         ]
       ],
       "angle_id": "ang-e82b3021",
-      "angle_label_he": "כיוון: שאלת העצה העמוקה והצורך בשני הכשרי"
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s06-02",
@@ -3659,13 +3645,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s06-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3673,8 +3659,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -3776,8 +3764,8 @@
           120
         ]
       ],
-      "angle_id": "ang-47fda1c8",
-      "angle_label_he": "כיוון: השלמת כל ארבע הגזירות ביעקב"
+      "angle_id": "ang-94983920",
+      "angle_label_he": "ישוב קושית המהר\"ל בגבורות ה׳ על זיקת מכירת יוסף למצרים"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s06-06",
@@ -3804,13 +3792,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vayeshev-5678-01-s06-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3853,7 +3841,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s07-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9071,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3883,7 +3871,7 @@
         ]
       ],
       "angle_id": "ang-98a0a64d",
-      "angle_label_he": "כיוון: חלוקת עץ החיים ועץ הדעת ליעקב"
+      "angle_label_he": "חלוקת עץ החיים ועץ הדעת ליעקב בעשה טוב ולעשו בסור מרע"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s07-02",
@@ -3910,7 +3898,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s07-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.473,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -3938,9 +3926,7 @@
           0,
           29
         ]
-      ],
-      "angle_id": "ang-49eac7a9",
-      "angle_label_he": "כיוון: חלוקת עץ החיים ועץ הדעת ליעקב"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s08-01",
@@ -3967,14 +3953,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s08-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7959,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8692,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7173,
-            "relevance": 0.7671,
-            "topic_alignment": 0.7995,
+            "lexical_fidelity": 0.825,
+            "relevance": 0.8768,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -3991,7 +3977,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "angle_id": "ang-489fcc23",
-      "angle_label_he": "כיוון: ישיבת יעקב י״ד שנה בבית עבר"
+      "angle_label_he": "ישיבת יעקב י״ד שנה בבית עבר ללימוד מסכת סור מרע"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s08-02",
@@ -4019,7 +4005,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5678-01-s08-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9112,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -4047,9 +4033,7 @@
           28,
           129
         ]
-      ],
-      "angle_id": "ang-da2f4d52",
-      "angle_label_he": "כיוון: ישיבת יעקב י״ד שנה בבית עבר"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s08-03",
@@ -4076,7 +4060,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s08-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -4105,8 +4089,8 @@
           26
         ]
       ],
-      "angle_id": "ang-9883ada6",
-      "angle_label_he": "כיוון: השלמת כל ארבע הגזירות ביעקב"
+      "angle_id": "ang-c6284bb4",
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s09-01",
@@ -4133,7 +4117,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s09-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.749,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -4162,8 +4146,8 @@
           103
         ]
       ],
-      "angle_id": "ang-47fda1c8",
-      "angle_label_he": "כיוון: השלמת כל ארבע הגזירות ביעקב"
+      "angle_id": "ang-94983920",
+      "angle_label_he": "ישוב קושית המהר\"ל בגבורות ה׳ על זיקת מכירת יוסף למצרים"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s09-02",
@@ -4190,13 +4174,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s09-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5706,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.579,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3994,
-            "relevance": 0.6857,
+            "lexical_fidelity": 0.4307,
+            "relevance": 0.7197,
             "topic_alignment": 0.3339,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4222,9 +4206,7 @@
           487,
           502
         ]
-      ],
-      "angle_id": "ang-a608aa49",
-      "angle_label_he": "כיוון: הקבלת ארבע גזירות בין הבתרים למירוק"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s09-03",
@@ -4251,13 +4233,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vayeshev-5678-01-s09-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4300,13 +4282,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s09-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4314,8 +4296,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -4324,7 +4308,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-36ed6615",
-      "angle_label_he": "כיוון: בירור חלקי הקדושה מצריך ניקיון"
+      "angle_label_he": "הקבלת ארבע גזירות בין הבתרים למירוק עץ החיים ועץ הדעת"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s09-06",
@@ -4351,7 +4335,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s09-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8792,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
@@ -4380,8 +4364,8 @@
           119
         ]
       ],
-      "angle_id": "ang-710b7ef3",
-      "angle_label_he": "כיוון: פירוש משנת ספר יצירה בעין ורוגז"
+      "angle_id": "ang-c9d7724a",
+      "angle_label_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s09-07",
@@ -4408,7 +4392,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s09-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -4438,7 +4422,7 @@
         ]
       ],
       "angle_id": "ang-d2e37272",
-      "angle_label_he": "כיוון: התעלות ישראל לקראת הדיבור כהכשר"
+      "angle_label_he": "התעלות ישראל לקראת הדיבור כהכשר לקבלת הנחמה בכפליים"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-01",
@@ -4465,7 +4449,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s11-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.806,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -4495,9 +4479,7 @@
           316,
           351
         ]
-      ],
-      "angle_id": "ang-2bd00df2",
-      "angle_label_he": "כיוון: השלמת כל ארבע הגזירות ביעקב"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-02",
@@ -4524,7 +4506,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s11-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -4549,14 +4531,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-47fda1c8",
-      "angle_label_he": "כיוון: השלמת כל ארבע הגזירות ביעקב",
       "quote_spans": [
         [
           69,
           91
         ]
-      ]
+      ],
+      "angle_id": "ang-94983920",
+      "angle_label_he": "ישוב קושית המהר\"ל בגבורות ה׳ על זיקת מכירת יוסף למצרים"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-03",
@@ -4583,7 +4565,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s11-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -4612,8 +4594,8 @@
           81
         ]
       ],
-      "angle_id": "ang-e0261be8",
-      "angle_label_he": "כיוון: השלמת כל ארבע הגזירות ביעקב"
+      "angle_id": "ang-56e7740c",
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-04",
@@ -4640,7 +4622,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s11-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4592,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -4664,7 +4646,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
       "angle_id": "ang-45066be0",
-      "angle_label_he": "כיוון: השלמת כל ארבע הגזירות ביעקב"
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-05",
@@ -4691,7 +4673,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s11-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -4715,7 +4697,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-6538b7ab",
-      "angle_label_he": "כיוון: השלמת כל ארבע הגזירות ביעקב"
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-06",
@@ -4742,13 +4724,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s11-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4756,8 +4738,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -4771,8 +4755,8 @@
           26
         ]
       ],
-      "angle_id": "ang-9883ada6",
-      "angle_label_he": "כיוון: השלמת כל ארבע הגזירות ביעקב"
+      "angle_id": "ang-c6284bb4",
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s12-01",
@@ -4799,7 +4783,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s12-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5294,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -4827,9 +4811,7 @@
           59,
           112
         ]
-      ],
-      "angle_id": "ang-1dd5b459",
-      "angle_label_he": "כיוון: יוסף כממלא מקום עשו בקדושה ובזכייתו"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s12-02",
@@ -4856,7 +4838,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s12-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7631,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -4881,7 +4863,7 @@
       "source_version_url": "https://beta.nli.org.il/he/books/NNL_ALEPH002042999/NLI",
       "quote_spans": [
         [
-          65,
+          60,
           101
         ]
       ],
@@ -4897,9 +4879,7 @@
             ]
           ]
         }
-      ],
-      "angle_id": "ang-e907a893",
-      "angle_label_he": "כיוון: יוסף כממלא מקום עשו בקדושה ובזכייתו"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s12-03",
@@ -4926,13 +4906,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s12-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8836,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7347,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4940,8 +4920,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -4950,7 +4932,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s12-04",
@@ -4977,13 +4959,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s12-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4991,8 +4973,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -5001,7 +4985,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-bdecbe80",
-      "angle_label_he": "כיוון: כוחו של יוסף להתגבר על הטבע"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s12-05",
@@ -5028,7 +5012,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s12-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -5056,9 +5040,7 @@
           200,
           228
         ]
-      ],
-      "angle_id": "ang-e6f05a7d",
-      "angle_label_he": "כיוון: יוסף כממלא מקום עשו בקדושה ובזכייתו"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s13-02",
@@ -5085,7 +5067,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s13-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6155,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -5116,8 +5098,8 @@
           44
         ]
       ],
-      "angle_id": "ang-66ea44cc",
-      "angle_label_he": "כיוון: עיבור נשמת יצחק ביוסף כבעל מדת"
+      "angle_id": "ang-a706bb10",
+      "angle_label_he": "תמיהת חוסר האמונה של יעקב וביאור מדרגת יוסף הצדיק"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s13-03",
@@ -5144,13 +5126,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s13-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5494,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5956,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3211,
-            "relevance": 0.5452,
+            "lexical_fidelity": 0.3944,
+            "relevance": 0.6314,
             "topic_alignment": 0.4542,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5171,12 +5153,10 @@
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
       "quote_spans": [
         [
-          256,
+          250,
           269
         ]
-      ],
-      "angle_id": "ang-9f51465e",
-      "angle_label_he": "כיוון: עיבור נשמת יצחק ביוסף כבעל מדת"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s13-04",
@@ -5203,7 +5183,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s13-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9056,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -5231,9 +5211,7 @@
           64,
           93
         ]
-      ],
-      "angle_id": "ang-f3dda49f",
-      "angle_label_he": "כיוון: עיבור נשמת יצחק ביוסף כבעל מדת"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s14-01",
@@ -5260,7 +5238,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s14-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -5290,7 +5268,7 @@
           "exact_text": "שלמד משם ועבר",
           "quote_spans": [
             [
-              99,
+              95,
               125
             ]
           ]
@@ -5312,7 +5290,7 @@
           "exact_text": "שלמד משם ועבר",
           "quote_spans": [
             [
-              99,
+              95,
               125
             ]
           ]
@@ -5340,7 +5318,7 @@
         ]
       ],
       "angle_id": "ang-3013b646",
-      "angle_label_he": "כיוון: מסירת לימוד י״ד השנים בבית עבר"
+      "angle_label_he": "מסירת לימוד י״ד השנים בבית עבר בייחוד ליוסף לבדו"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s14-02",
@@ -5367,7 +5345,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s14-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -5395,9 +5373,7 @@
           296,
           358
         ]
-      ],
-      "angle_id": "ang-b32e046a",
-      "angle_label_he": "כיוון: מסירת לימוד י״ד השנים בבית עבר"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s14-03",
@@ -5424,7 +5400,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s14-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9305,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -5450,9 +5426,7 @@
           488,
           521
         ]
-      ],
-      "angle_id": "ang-7c05593b",
-      "angle_label_he": "כיוון: מסירת לימוד י״ד השנים בבית עבר"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s14-04",
@@ -5479,7 +5453,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s14-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.868,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -5507,9 +5481,7 @@
           66,
           90
         ]
-      ],
-      "angle_id": "ang-53182adb",
-      "angle_label_he": "כיוון: מסירת לימוד י״ד השנים בבית עבר"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s14-05",
@@ -5536,7 +5508,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s14-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -5565,8 +5537,8 @@
           29
         ]
       ],
-      "angle_id": "ang-7e7e2edb",
-      "angle_label_he": "כיוון: מסירת לימוד י״ד השנים בבית עבר"
+      "angle_id": "ang-462e9c8e",
+      "angle_label_he": "מסירת לימוד י״ד השנים בבית עבר בייחוד ליוסף לבדו"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s14-06",
@@ -5593,7 +5565,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s14-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5948,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -5619,7 +5591,7 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-87097c27",
-      "angle_label_he": "כיוון: מסירת לימוד י״ד השנים בבית עבר"
+      "angle_label_he": "מסירת לימוד י״ד השנים בבית עבר בייחוד ליוסף לבדו"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s14-07",
@@ -5646,7 +5618,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s14-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -5674,9 +5646,7 @@
           429,
           482
         ]
-      ],
-      "angle_id": "ang-ef4d6db8",
-      "angle_label_he": "כיוון: מסירת לימוד י״ד השנים בבית עבר"
+      ]
     },
     {
       "citation_id": "cit-mem-vayeshev-5678-01-s15-01",
@@ -5705,13 +5675,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayeshev-5678-01-s15-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5719,8 +5689,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -5733,8 +5705,8 @@
           26
         ]
       ],
-      "angle_id": "ang-9883ada6",
-      "angle_label_he": "כיוון: השלמת כל ארבע הגזירות ביעקב"
+      "angle_id": "ang-c6284bb4",
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s15-01",
@@ -5761,7 +5733,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s15-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7655,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -5793,9 +5765,7 @@
           232,
           315
         ]
-      ],
-      "angle_id": "ang-288bc5eb",
-      "angle_label_he": "כיוון: טעם מחשבת יעקב שהשלים תיקונו והגיע"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s15-03",
@@ -5823,7 +5793,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5678-01-s15-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8431,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -5860,9 +5830,7 @@
           12,
           180
         ]
-      ],
-      "angle_id": "ang-0058b82b",
-      "angle_label_he": "כיוון: טעם מחשבת יעקב שהשלים תיקונו והגיע"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s15-02",
@@ -5889,7 +5857,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s15-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -5929,7 +5897,7 @@
         }
       ],
       "angle_id": "ang-bf104e81",
-      "angle_label_he": "כיוון: תמיהת הגמרא והמדרש מדוע נענש יעקב"
+      "angle_label_he": "תמיהת הגמרא והמדרש מדוע נענש יעקב על שביקש שלווה"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s15-04",
@@ -5956,7 +5924,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s15-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -5986,7 +5954,7 @@
         ]
       ],
       "angle_id": "ang-13048bf3",
-      "angle_label_he": "כיוון: טעם העלם יוסף מאביו על פי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s15-05",
@@ -6013,7 +5981,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s15-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -6042,8 +6010,8 @@
           79
         ]
       ],
-      "angle_id": "ang-93d009c8",
-      "angle_label_he": "כיוון: תמיהת האחים על חלום מלכות יוסף"
+      "angle_id": "ang-c83fb3f6",
+      "angle_label_he": "טעם מחשבת יעקב שהשלים תיקונו והגיע עת ישיבת השלוה"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s16-01",
@@ -6070,7 +6038,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s16-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -6094,7 +6062,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-a15be90a",
-      "angle_label_he": "כיוון: שלוות יעקב כעולם הבא ותפיסת חז״ל"
+      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s16-02",
@@ -6121,13 +6089,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s16-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6135,8 +6103,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -6150,8 +6120,8 @@
           120
         ]
       ],
-      "angle_id": "ang-47fda1c8",
-      "angle_label_he": "כיוון: השלמת כל ארבע הגזירות ביעקב"
+      "angle_id": "ang-94983920",
+      "angle_label_he": "ישוב קושית המהר\"ל בגבורות ה׳ על זיקת מכירת יוסף למצרים"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s16-03",
@@ -6183,7 +6153,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s16-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7905,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -6213,7 +6183,7 @@
         ]
       ],
       "angle_id": "ang-d2751e0b",
-      "angle_label_he": "כיוון: יישוב לשון המדרש והסבר תפקידו"
+      "angle_label_he": "יישוב לשון המדרש והסבר תפקידו של יעקב בירידה למצרים"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s16-04",
@@ -6240,7 +6210,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s16-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7886,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
@@ -6269,8 +6239,8 @@
           119
         ]
       ],
-      "angle_id": "ang-710b7ef3",
-      "angle_label_he": "כיוון: פירוש משנת ספר יצירה בעין ורוגז"
+      "angle_id": "ang-c9d7724a",
+      "angle_label_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-01",
@@ -6297,7 +6267,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s17-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4724,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -6341,8 +6311,8 @@
           323
         ]
       ],
-      "angle_id": "ang-d245707b",
-      "angle_label_he": "כיוון: זימון ניסיון יוסף על ידי מלאך"
+      "angle_id": "ang-1e7835de",
+      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-02",
@@ -6369,13 +6339,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s17-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8836,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7347,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6383,8 +6353,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -6393,7 +6365,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-04",
@@ -6420,7 +6392,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s17-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -6450,7 +6422,7 @@
         ]
       ],
       "angle_id": "ang-1248b8ae",
-      "angle_label_he": "כיוון: הבדל אש יעקב שלהבה של יוסף"
+      "angle_label_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-05",
@@ -6477,7 +6449,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5678-01-s17-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7503,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -6505,9 +6477,7 @@
           315,
           380
         ]
-      ],
-      "angle_id": "ang-20f36b4f",
-      "angle_label_he": "כיוון: זימון ניסיון יוסף על ידי מלאך"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-07",
@@ -6534,7 +6504,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s17-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8646,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
@@ -6564,7 +6534,7 @@
         ]
       ],
       "angle_id": "ang-8574125c",
-      "angle_label_he": "כיוון: שלוות יעקב כעולם הבא ותפיסת חז״ל"
+      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-08",
@@ -6591,13 +6561,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s17-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7404,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.694,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7845,
+            "relevance": 0.55,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6605,8 +6575,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -6621,7 +6593,7 @@
         ]
       ],
       "angle_id": "ang-71fa6f61",
-      "angle_label_he": "כיוון: זימון ניסיון יוסף על ידי מלאך"
+      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-09",
@@ -6648,13 +6620,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s17-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6662,8 +6634,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -6672,7 +6646,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-bdecbe80",
-      "angle_label_he": "כיוון: כוחו של יוסף להתגבר על הטבע"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-10",
@@ -6700,14 +6674,14 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5678-01-s17-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5993,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6191,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5482,
-            "relevance": 0.6584,
-            "topic_alignment": 0.6676,
+            "lexical_fidelity": 0.6038,
+            "relevance": 0.7261,
+            "topic_alignment": 0.711,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
@@ -6732,7 +6706,7 @@
         ]
       ],
       "angle_id": "ang-f5601f3a",
-      "angle_label_he": "כיוון: זימון ניסיון יוסף על ידי מלאך"
+      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-11",
@@ -6760,14 +6734,14 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5678-01-s17-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6102,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6308,
           "weakest_dimension": "work_authority_match",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.521,
-            "relevance": 0.8014,
-            "topic_alignment": 0.6464,
+            "lexical_fidelity": 0.5758,
+            "relevance": 0.8771,
+            "topic_alignment": 0.6891,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
@@ -6800,7 +6774,7 @@
         ]
       ],
       "angle_id": "ang-4fab4d19",
-      "angle_label_he": "כיוון: זימון ניסיון יוסף על ידי מלאך"
+      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s18-01",
@@ -6827,7 +6801,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s18-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -6913,8 +6887,8 @@
           91
         ]
       ],
-      "angle_id": "ang-47fda1c8",
-      "angle_label_he": "כיוון: השלמת כל ארבע הגזירות ביעקב"
+      "angle_id": "ang-94983920",
+      "angle_label_he": "ישוב קושית המהר\"ל בגבורות ה׳ על זיקת מכירת יוסף למצרים"
     },
     {
       "citation_id": "cit-mem-vayeshev-5678-01-s18-01",
@@ -6943,7 +6917,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayeshev-5678-01-s18-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7482,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -6972,7 +6946,7 @@
         ]
       ],
       "angle_id": "ang-13048bf3",
-      "angle_label_he": "כיוון: טעם העלם יוסף מאביו על פי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s18-05",
@@ -7004,7 +6978,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s18-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8043,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -7033,8 +7007,8 @@
           558
         ]
       ],
-      "angle_id": "ang-fc2385d1",
-      "angle_label_he": "כיוון: שליחת יוסף לשכם לחיזוק ליבו"
+      "angle_id": "ang-5f67d3fb",
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s18-06",
@@ -7061,7 +7035,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s18-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -7091,7 +7065,7 @@
         ]
       ],
       "angle_id": "ang-efc1c296",
-      "angle_label_he": "כיוון: יישוב המדרש שהשעבוד והעינוי הם תשלומין"
+      "angle_label_he": "יישוב המדרש שהשעבוד והעינוי הם תשלומין עבור קלקול עשו"
     },
     {
       "citation_id": "cit-cue-vayeshev-5678-01-s19-314",
@@ -7120,13 +7094,13 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayeshev-5678-01-s19-314",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5536,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5593,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3471,
-            "relevance": 0.4822,
+            "lexical_fidelity": 0.357,
+            "relevance": 0.4892,
             "topic_alignment": 0.44,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -7147,9 +7121,7 @@
           66,
           96
         ]
-      ],
-      "angle_id": "ang-56b504be",
-      "angle_label_he": "כיוון: יישוב משל המרגלית בחול שהרי"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s19-02",
@@ -7176,13 +7148,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s19-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -7190,8 +7162,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -7204,9 +7178,7 @@
           72,
           100
         ]
-      ],
-      "angle_id": "ang-cc0f8bf6",
-      "angle_label_he": "כיוון: יישוב משל המרגלית בחול שהרי"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s19-03",
@@ -7233,7 +7205,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s19-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8096,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -7261,9 +7233,7 @@
           221,
           315
         ]
-      ],
-      "angle_id": "ang-58d53c4a",
-      "angle_label_he": "כיוון: יישוב משל המרגלית בחול שהרי"
+      ]
     }
   ],
   "parallels": [
@@ -7285,7 +7255,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_7.4",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "וברש\"י ממדרש תנחומא משל למרגליות שנפלה בין החול וכו'. וקשה בשלמא בדורות שמנח עד אברהם שייך כן. שצריך הכתוב לייחסן שמהם בא אברהם. אבל היחוס של אלופי עשו הם אחר שכבר נולד יעקב ולמה מייחסן הכתוב. אך הפי' כנ\"ל שיעקב בא אל השלימות על ידיהם. ומקודם כתיב אלה המלכים כו'. ואח\"כ וישב יעקב. כי באמת אין לסט\"א כח רק מצד זה שע\"י שיגבור הצדיק נגדם יעלה בתוספות מעלה. וז\"ש ולאום מלאום יאמץ. כי מאין לעשו כח והתאמצות. רק מצד זה שע\"י כחו יתוקן צד הקדושה ביותר תוקף ועוז. לכן מיעקב יש התאמצות כח גם לעשו. והבן. אך בעת שליטת סט\"א אין זה ניכר. וכמ\"ש במד'...",
+      "target_excerpt_he": "וברש\"י ממדרש תנחומא משל למרגליות שנפלה בין החול וכו'. וקשה בשלמא בדורות שמנח עד אברהם שייך כן. שצריך הכתוב לייחסן שמהם בא אברהם. אבל היחוס של אלופי עשו הם אחר שכבר נולד יעקב ולמה מייחסן הכתוב. אך הפי' כנ\"ל שיעקב בא אל השלימות על ידיהם. ומקודם כתיב אלה המלכים כו'. ואח\"כ וישב יעקב. כי באמת אין לסט\"א כח רק מצד זה שע\"י שיגבור הצדיק נגדם יעלה בתוספות מעלה. וז\"ש ולאום מלאום יאמץ. כי מאין לעשו כח והתאמצות. רק מצד זה שע\"י כחו יתוקן צד הקדושה ביותר תוקף ועוז. לכן מיעקב יש התאמצות כח גם לעשו. והבן. אך בעת שליטת סט\"א אין זה ניכר. וכמ\"ש במד' שהקש מתפאר עצמו בשבילי נזרע השדה. וכשנתברר האמת ונגמר החטה בשלימות. אז נשאר הקש לפני רוח. ובאמת הקש הוא שומר אל החטה רק שכל זה נתברר אחר הדישה וגמר החיטים בשלימות כנ\"ל:",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השפת אמת מקשה בדיוק את תמיהת מאמרנו על משל המרגלית בחול ברש״י: בשלמא מנח עד אברהם נולד אברהם מהם, אבל אלופי עשו נולדו אחר יעקב ואיך הם סיבה לישיבתו. השפת אמת משיב שכל כוח הסטרא אחרא אינו אלא כדי שעל ידי ההתגברות עליו יעלה הצדיק בתוספת עוז, ואילו השם משמואל ממחיש סיבתיות זו בעובדה שמרידת עשו בתפקיד סור מרע היא שחייבה את יעקב ויוסף לקחת תפקיד זה על שכמם ולעמוד בכל מאורעותיהם.",
       "verification": {
@@ -7322,7 +7292,7 @@
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Vayeshev_1.1",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...ובזה יהיה נשלם גזרת כי גר יהיה זרעך וגו'. וגזרת ועבדום ועינו אותם חשב בדעתו שכבר קיבל הוא עליו בעד כל כלל זרעו כמו שאמר ללבן עבדתיך ארבע עשרה שנה וגו'. וגם העינוי סבל כש\"נ הייתי ביום אכלני חורב וקרח בלילה וע\"י הגירות יהיה שלימות הבירור בעד כלל נפשות צאצאיו לדורות אפילו אשר בשם יעקב יכונה כנ\"ל. וע\"ז נאמר אלה תולדות יעקב יוסף וגו' וכמו שאמרו קפץ עליו רוגזו של יוסף. היינו שהראו לו שיש עוד בירורים בזרעו מה שצריך עוד לתיקון כענין הוצאת דבה של יוסף וגם ענין מכירת יוסף כידוע. ואח\"כ נא' וישראל אהב את יוסף מכל בניו כי בן זקונים הוא לו. והיינו...",
+      "target_excerpt_he": "...והיינו ע\"י בארץ מגורי אביו שיקבל על עצמו בחי' גירות ובזה יהיה נשלם גזרת כי גר יהיה זרעך וגו'. וגזרת ועבדום ועינו אותם חשב בדעתו שכבר קיבל הוא עליו בעד כל כלל זרעו כמו שאמר ללבן עבדתיך ארבע עשרה שנה וגו'. וגם העינוי סבל כש\"נ הייתי ביום אכלני חורב וקרח בלילה וע\"י הגירות יהיה שלימות הבירור בעד כלל נפשות צאצאיו לדורות אפילו אשר בשם יעקב יכונה כנ\"ל. וע\"ז נאמר אלה תולדות יעקב יוסף וגו' וכמו שאמרו קפץ עליו רוגזו של יוסף. היינו שהראו לו שיש עוד בירורים בזרעו מה שצריך עוד לתיקון כענין הוצאת דבה של יוסף וגם ענין מכירת יוסף כידוע. ואח\"כ נא' וישראל אהב את יוסף מכל בניו כי בן זקונים הוא לו. והיינו שחשב יעקב אע\"ה שע\"י בחי' ישראל דהיינו ע\"י כח התורה יהיה עכ\"פ בזה שלימות הבירור שע\"ז יורה שם ישראל כנ\"ל....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "הפרי צדיק מפרש אף הוא שיעקב ביקש לשבת בשלווה כי סבר שכבר סבל בעצמו את גזירות גר ועבדום ועינוי בבית לבן במשך ארבע עשרה שנה ובכאב חורב וקרח, וקפץ עליו רוגזו של יוסף להראות לו שעדיין נותרו בירורים לזרעו. השם משמואל מחבר זאת ליסוד שני העצים: כיוון שנפלו על שכם יעקב גם גזירות עשו של סור מרע, עברו יוסף ובניו לתקנם בגלות מצרים ויעקב נדרש ללוותם בראשית הדרך.",
       "verification": {
@@ -7359,7 +7329,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Shemot_6.12-13",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...נגזרו בין הבתרים, א' גר יהי' זרעך, היינו שלא להיות להם מושב קבוע אלא פעם פה ופעם פה, וזה נתקיים תיכף משנולד יצחק אף שעדיין הי' בארץ ישראל וכה נמשך ק\"ץ שנה עד ירידת יעקב אבינו למצרים, ב' בארץ לא להם היינו אף שלא הי' חסר להם מאומה וישבו בכבידו של עולם כל ימי יעקב במצרים, מ\"מ נחשב לגזירה באשר היו בארץ לא להם וכמו שהגיד כ\"ק אבי אדמו\"ר זצללה\"ה הפי' בארץ לא להם היינו שאינה שייכת להם ואינה לפי מהותם, כמי שאמרו ז\"ל קומי לך רעיתי יפתי ולכי לך מה לך עושה כאן במקום טמאים, וכה נמשך כל ימי היותם במצרים בני חורין, ג' גזירת ועבדום, ד' גזירת וענו...",
+      "target_excerpt_he": "...מבאי מצרים ולא מיורדי מצרים, והטעם יש לומר עפי\"מ שאמרנו כבר שארבע גזירות נגזרו בין הבתרים, א' גר יהי' זרעך, היינו שלא להיות להם מושב קבוע אלא פעם פה ופעם פה, וזה נתקיים תיכף משנולד יצחק אף שעדיין הי' בארץ ישראל וכה נמשך ק\"ץ שנה עד ירידת יעקב אבינו למצרים, ב' בארץ לא להם היינו אף שלא הי' חסר להם מאומה וישבו בכבידו של עולם כל ימי יעקב במצרים, מ\"מ נחשב לגזירה באשר היו בארץ לא להם וכמו שהגיד כ\"ק אבי אדמו\"ר זצללה\"ה הפי' בארץ לא להם היינו שאינה שייכת להם ואינה לפי מהותם, כמי שאמרו ז\"ל קומי לך רעיתי יפתי ולכי לך מה לך עושה כאן במקום טמאים, וכה נמשך כל ימי היותם במצרים בני חורין, ג' גזירת ועבדום, ד' גזירת וענו אותם, והנה גזירה השני' היא בארץ לא להם שייך רק במי שטעם טעם ארץ הקדושה ובא אח\"כ לארץ טמאה ערות הארץ זה מרגיש הגזירה ונחשב אצלו לגלות אף שיושב בכבודו של עולם, אבל מי שלא...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בפרשת שמות פרק ו חוזר השם משמואל אל חלוקת ארבע הגזירות שבברית בין הבתרים ואל חידוש אביו האבני נזר שגזירת בארץ לא להם פירושה אדמה טמאה שאינה שייכת למהותם. בעוד ששם הוא עוקב אחר מועדי ההתגשמות ההיסטוריים של כל גזירה מגלות יצחק ועד שיעבוד מצרים, כאן הוא מבחין בין זוג הגזירות שנועדו ליעקב כעץ החיים לבין עבדות ועינוי שנוספו כמירוק ותשלומין לחלקו של עשו.",
       "verification": {

@@ -535,7 +535,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5673-01-s19-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9348,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -559,7 +559,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-6a70c6b9",
-      "angle_label_he": "כיוון: תמיהת המפרשים על עונש יוסף וביאור"
+      "angle_label_he": "תמיהת המפרשים על עונש יוסף וביאור הזוהר בשכחה וזכירה"
     },
     {
       "citation_id": "cit-cue-vayeshev-5673-05-s01-105",
@@ -588,7 +588,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayeshev-5673-05-s01-105",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -617,7 +617,7 @@
         ]
       ],
       "angle_id": "ang-dd4df115",
-      "angle_label_he": "כיוון: תמיהה על פניית יוסף לשר המשקים"
+      "angle_label_he": "תמיהה על פניית יוסף לשר המשקים ובירור חלקי הקדושה מפוטיפר"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s19-03",
@@ -644,7 +644,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s19-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4047,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -676,7 +676,7 @@
         ]
       ],
       "angle_id": "ang-bbd418f7",
-      "angle_label_he": "כיוון: תמיהה על פניית יוסף לשר המשקים"
+      "angle_label_he": "תמיהה על פניית יוסף לשר המשקים ובירור חלקי הקדושה מפוטיפר"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s19-04",
@@ -703,7 +703,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5673-01-s19-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7313,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -740,9 +740,7 @@
           156,
           166
         ]
-      ],
-      "angle_id": "ang-2732f9d4",
-      "angle_label_he": "כיוון: תמיהה על פניית יוסף לשר המשקים"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s19-05",
@@ -769,13 +767,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5673-01-s19-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8836,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7347,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -783,8 +781,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -793,7 +793,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s19-06",
@@ -820,7 +820,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5673-01-s19-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -850,7 +850,7 @@
         ]
       ],
       "angle_id": "ang-7e75d559",
-      "angle_label_he": "כיוון: תמיהה על פניית יוסף לשר המשקים"
+      "angle_label_he": "תמיהה על פניית יוסף לשר המשקים ובירור חלקי הקדושה מפוטיפר"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s19-07",
@@ -877,7 +877,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s19-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -907,7 +907,7 @@
         ]
       ],
       "angle_id": "ang-c8eaffcd",
-      "angle_label_he": "כיוון: הורדת האדם ממדרגותיו הגבוהות כתנאי הכרחי"
+      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s19-08",
@@ -934,7 +934,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5673-01-s19-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.846,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -963,8 +963,8 @@
           153
         ]
       ],
-      "angle_id": "ang-6cd98e89",
-      "angle_label_he": "כיוון: תמיהה על פניית יוסף לשר המשקים"
+      "angle_id": "ang-d75350dc",
+      "angle_label_he": "תמיהה על פניית יוסף לשר המשקים ובירור חלקי הקדושה מפוטיפר"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s19-09",
@@ -991,7 +991,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s19-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7943,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1019,9 +1019,7 @@
           348,
           393
         ]
-      ],
-      "angle_id": "ang-d9a3c395",
-      "angle_label_he": "כיוון: תמיהה על פניית יוסף לשר המשקים"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s19-10",
@@ -1048,7 +1046,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5673-01-s19-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6204,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1071,9 +1069,9 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-a4b0442a",
-      "angle_label_he": "כיוון: גילוי דעתו של יוסף שטעה לחשוב",
-      "source_url": "https://www.sefaria.org/Ecclesiastes_4.14"
+      "source_url": "https://www.sefaria.org/Ecclesiastes_4.14",
+      "angle_id": "ang-564db9b4",
+      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s19-12",
@@ -1100,7 +1098,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s19-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9257,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1138,8 +1136,8 @@
           375
         ]
       ],
-      "angle_id": "ang-3a948970",
-      "angle_label_he": "כיוון: גילוי דעתו של יוסף שטעה לחשוב"
+      "angle_id": "ang-bf5ede0e",
+      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s19-13",
@@ -1166,7 +1164,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s19-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9153,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1199,7 +1197,7 @@
         }
       ],
       "angle_id": "ang-f2a6855e",
-      "angle_label_he": "כיוון: יישום היסוד"
+      "angle_label_he": "יישום היסוד להוצאת נשמת אסנת מבית פוטיפר בעת בריחת יוסף"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s19-14",
@@ -1226,7 +1224,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s19-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5855,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1250,7 +1248,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-2b510649",
-      "angle_label_he": "כיוון: יישוב כוונת יוסף לברר שר המשקים"
+      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s20-01",
@@ -1277,7 +1275,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s20-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.805,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1323,7 +1321,7 @@
         ]
       ],
       "angle_id": "ang-6b6230f1",
-      "angle_label_he": "כיוון: יישוב כוונת יוסף לברר שר המשקים"
+      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s20-02",
@@ -1350,7 +1348,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5673-01-s20-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1389,7 +1387,7 @@
         ]
       ],
       "angle_id": "ang-76326eb1",
-      "angle_label_he": "כיוון: יישוב כוונת יוסף לברר שר המשקים"
+      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s20-03",
@@ -1416,7 +1414,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5673-01-s20-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1448,8 +1446,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-80cba082",
-      "angle_label_he": "כיוון: יישוב כוונת יוסף לברר שר המשקים"
+      "angle_id": "ang-881e5bd5",
+      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s20-04",
@@ -1476,7 +1474,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5673-01-s20-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8674,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1504,9 +1502,7 @@
           105,
           152
         ]
-      ],
-      "angle_id": "ang-c70334e4",
-      "angle_label_he": "כיוון: יישוב כוונת יוסף לברר שר המשקים"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s20-05",
@@ -1533,7 +1529,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s20-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8674,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1557,7 +1553,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-2b510649",
-      "angle_label_he": "כיוון: יישוב כוונת יוסף לברר שר המשקים"
+      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s20-07",
@@ -1584,13 +1580,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s20-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.777,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7809,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.68,
-            "relevance": 0.7322,
+            "relevance": 0.7651,
             "topic_alignment": 0.7704,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1599,7 +1595,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1608,7 +1604,7 @@
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
       "angle_id": "ang-ef138997",
-      "angle_label_he": "כיוון: יישוב כוונת יוסף לברר שר המשקים"
+      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s20-08",
@@ -1635,7 +1631,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s20-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5841,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -1673,7 +1669,7 @@
         }
       ],
       "angle_id": "ang-eb8fef6b",
-      "angle_label_he": "כיוון: הופעת שני"
+      "angle_label_he": "הופעת שני הכוחות בשמירת הברית והוצאת הניצוצות מבית פוטיפר"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s20-10",
@@ -1700,7 +1696,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5673-01-s20-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1724,7 +1720,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-f2a6855e",
-      "angle_label_he": "כיוון: יישום היסוד"
+      "angle_label_he": "יישום היסוד להוצאת נשמת אסנת מבית פוטיפר בעת בריחת יוסף"
     }
   ],
   "parallels": [
@@ -1746,7 +1742,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_3.13-16",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...בין הראש והגוף כן בהמ\"ק ממוצע בין העולם העליון להתחתון עכ\"ד, ויש להוסיף ביאור עפימ\"ש בלקוטי התורה מהאר\"י פ' וישב כי יש ג' ענינים בצואר והם נרמזים בשר המשקים ושר האופים ושר הטבחים, הקנה, והוושט, והוורידין, והנה כמו בגשמיות כן ברוחניות הקנה מוציא קול בתורה ובתפלה, והוושט הוא המאכל כשהוא בקדושה לברר את חלקי הקדושה שהוא במאכל, והוורידין הם המוליכין את בירור הדם מהלב להמוח, כן ברוחניות את רעותא דליבא שעולה מהלב להמוח: ובדוגמא זו הוא בהמ\"ק התפילה כי כל התפילות אפי' מסוף העולם עולין דרך בית קה\"ק כאמרם ז\"ל יכוין את לבו נגד בית קה\"ק, ושיר שעל...",
+      "target_excerpt_he": "במדרש ויפול על צוארי בנימין אחיו ויבך אמר רבי אלעזר בן פדת יוסף ראה ברוח הקודש ששני מקדשות עתידין לבנות בחלקו של בנימין ועתידין ליחרב וכו', ואיתא במפרשים שבהמ\"ק נקרא צואר כמ\"ש כמגדל דוד צוארך, וצוארך כמגדל השן, והטעם שנקרא בהמ\"ק צואר הגיד כ\"ק אבי אדומו\"ר זצללה\"ה כי כמו צואר הוא ממוצע בין הראש והגוף כן בהמ\"ק ממוצע בין העולם העליון להתחתון עכ\"ד, ויש להוסיף ביאור עפימ\"ש בלקוטי התורה מהאר\"י פ' וישב כי יש ג' ענינים בצואר והם נרמזים בשר המשקים ושר האופים ושר הטבחים, הקנה, והוושט, והוורידין, והנה כמו בגשמיות כן ברוחניות הקנה מוציא קול בתורה ובתפלה, והוושט הוא המאכל כשהוא בקדושה לברר את חלקי הקדושה שהוא במאכל, והוורידין הם המוליכין את בירור הדם מהלב להמוח, כן ברוחניות את רעותא דליבא שעולה מהלב להמוח:...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר ויגש מביא השם משמואל מכתבי האר\"י כי שר הטבחים, שר המשקים ושר האופים מכוונים כנגד הוורידים, הקנה והוושט המבררים את המזון והרוח ומעלים את הדם אל המוח. הקדמה קבלית זו מבהירה את דרכו של יוסף בסוגייתנו: פנייתו לשר המשקים לא היתה הסרת בטחון חלילה, אלא עבודת בירור של חלקי הקדושה מתוך שרי פרעה כסדר המדרגות.",
       "verification": {

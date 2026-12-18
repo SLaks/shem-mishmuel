@@ -326,7 +326,7 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "...נָא אֶת בִּנְךָ, אֶשָׁמַע",
-        "girsa_variant_note_he": "שינויי לשון קלים ('אשמע ליך', 'למוד הקב״ה', 'אוהבי' לעומת 'אשמע לך', 'למוד הוא הקב״ה', 'אהובי'), וסיום הטענה השנייה ('ושמא יגלה... וימצא אותי טמא') נקטע בסוף הקטע שבספריא.",
+        "girsa_variant_note_he": "שינויי לשון קלים ('אשמע ליך', 'למוד הקב״ה', 'אוהבי' לעומת 'אשמע לך', 'למוד הוא הקב״ה', 'אהובי'), וסיום הטענה השנייה ('ושמא יגלה... וימצא אותי טמא') נקטע בסוף הקטע בנוסח המקור.",
         "diyuk_span": [
           3,
           28
@@ -338,22 +338,24 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5671-01-s09-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9128,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7126,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8495,
             "relevance": 1.0,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_provider": "sefaria",
@@ -376,9 +378,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-9e8a1f83",
-      "angle_label_he": "כיוון: שילוב המיאון העצמי של יוסף"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s09-02",
@@ -410,7 +410,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s09-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7491,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -461,8 +461,8 @@
           24
         ]
       ],
-      "angle_id": "ang-3b0d6390",
-      "angle_label_he": "כיוון: יוסף מיאן בעצם נפשו בלי טענה"
+      "angle_id": "ang-96abf5c4",
+      "angle_label_he": "יוסף מיאן בעצם נפשו בלי טענה והוריש כוח זה לישראל"
     },
     {
       "citation_id": "cit-iv-vayeshev-5671-06-s01-01",
@@ -491,7 +491,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-vayeshev-5671-06-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7829,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -528,8 +528,8 @@
           32
         ]
       ],
-      "angle_id": "ang-b4479133",
-      "angle_label_he": "כיוון: שילוב המיאון העצמי של יוסף"
+      "angle_id": "ang-c1fbfc4f",
+      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה"
     },
     {
       "citation_id": "cit-cue-vayeshev-5671-06-s01-096",
@@ -559,13 +559,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayeshev-5671-06-s01-096",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -619,7 +619,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s09-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8478,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -657,9 +657,7 @@
           106,
           158
         ]
-      ],
-      "angle_id": "ang-5b807b5a",
-      "angle_label_he": "כיוון: שילוב המיאון העצמי של יוסף"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s09-05",
@@ -680,7 +678,7 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
         "diyuk_phrase_he": "עיקר הסגולה באהבה שבתורה",
-        "girsa_variant_note_he": "ברמב\"ם בספריא הגירסא 'גדולה מכל זאת' (ולא 'מזאת'), 'מחשבת עריות' (ולא 'מחשבות העריות'), 'בלב פנוי' (ולא 'הפנוי'), ו'ירוך'",
+        "girsa_variant_note_he": "ברמב\"ם בנוסח המקור הגירסא 'גדולה מכל זאת' (ולא 'מזאת'), 'מחשבת עריות' (ולא 'מחשבות העריות'), 'בלב פנוי' (ולא 'הפנוי'), ו'ירוך'",
         "diyuk_span": [
           505,
           536
@@ -692,22 +690,24 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5671-01-s09-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7247,
-          "weakest_dimension": "lexical_fidelity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6487,
+          "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5114,
-            "relevance": 0.933,
+            "lexical_fidelity": 0.5334,
+            "relevance": 0.9563,
             "topic_alignment": 0.8506,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_provider": "sefaria",
@@ -729,9 +729,7 @@
           215,
           537
         ]
-      ],
-      "angle_id": "ang-0baee02f",
-      "angle_label_he": "כיוון: שילוב המיאון העצמי של יוסף"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s09-06",
@@ -758,7 +756,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5671-01-s09-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -791,7 +789,7 @@
         }
       ],
       "angle_id": "ang-aaf1f750",
-      "angle_label_he": "כיוון: שילוב המיאון העצמי של יוסף"
+      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה"
     }
   ],
   "parallels": [
@@ -813,7 +811,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_7.7",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "במדרש וימאן ויאמר כו'. דרכו של הקב\"ה לבחור מאוהבי בית אבא לעולה כו'. קשה שהמדרש מחפש טעמים רחוקים כאלה על אשר מיאן לחטוא. רק באמת תגבורת הצדיקים על היצה\"ר כענין בטל רצונך. וכאשר חכמים הגידו אשר יאמר האדם אפשי בבשר חזיר ומה אעשה ואבי שבשמים גזר עלי. אבל להיות ממאן בדבר עבירה הוא תימה. ולכן אומר שיוסף מצא לו עצה איך לגרש כל התאוה עד שמיאן בה. מצד שחשב הרי הוא מוכן ודאי למסור נפשו בעבור הקב\"ה. שכן כל איש ישראל מוכן למסור נפשו בג' עבירות שמחוייבין למות עליהם. והלא אם יצוה הבורא שיעלהו לעולה היה מרוצה וא\"כ איך ישמע לעצת היצה\"ר בדבר באין...",
+      "target_excerpt_he": "במדרש וימאן ויאמר כו'. דרכו של הקב\"ה לבחור מאוהבי בית אבא לעולה כו'. קשה שהמדרש מחפש טעמים רחוקים כאלה על אשר מיאן לחטוא. רק באמת תגבורת הצדיקים על היצה\"ר כענין בטל רצונך. וכאשר חכמים הגידו אשר יאמר האדם אפשי בבשר חזיר ומה אעשה ואבי שבשמים גזר עלי. אבל להיות ממאן בדבר עבירה הוא תימה. ולכן אומר שיוסף מצא לו עצה איך לגרש כל התאוה עד שמיאן בה. מצד שחשב הרי הוא מוכן ודאי למסור נפשו בעבור הקב\"ה. שכן כל איש ישראל מוכן למסור נפשו בג' עבירות שמחוייבין למות עליהם. והלא אם יצוה הבורא שיעלהו לעולה היה מרוצה וא\"כ איך ישמע לעצת היצה\"ר בדבר באין בו סכנת נפשות. ואמת כי חשבון זה מסייע לכל איש ישראל להצילו מדבר עבירה. בהזכרו אשר הוא מוכן למסור נפשו בעבור ציווי הבורא:",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "שני המקורות עומדים על משמעותו הפנימית של מדרש זה במאבקו של יוסף. השם משמואל מבחין בין עצם המיאון המוחלט מנקודת הנפש לבין המתקת כח האהבה באהבת הקדושה, ואילו השפת אמת מתרץ מדוע טען יוסף טענות רחוקות אלו ומסביר שבאמצעות העמדת נכונותו למסור נפשו כעולה לה' גירש מתוכו את כל התאווה עד שמיאן בה מעיקרא.",
       "verification": {
@@ -850,7 +848,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_2.15",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "וימאן ויאמר אל אשת אדוניו, תיבת וימאן היא בשלשלת ובפסיק כדי להפרידו מתיבות ויאמר אל אשת אדוניו, וזה להורות שמיאן לא מצד הטענות אלא שמיאן בפשיטות בלי שום טעם ובלי שום התחכמות, והא שהציע לפני' טענות לא צריך לזה אלא להרגיע אותה, וזה לימוד גדול לכל איש ואיש בהגיע שום מעשה אשר בלתי ראוי תחת ידו לא ידחה הדבר בטענות שכליות שהשכל איננו בהיר תמיד ומאיר לנגד עיניו והרי השוחד יעור, ואין לך שוחד גדול מיצה\"ר שהוא מחליק הדבר בעיניו ועושה מעבירה מצוה, וכמה שאמרנו כמה פעמים שזה רמזו בש\"ס כת\"ת נדמה לו, והרי ביוסף היא ראתה באיצטרלוגין שלה ומסתמא גם...",
+      "target_excerpt_he": "וימאן ויאמר אל אשת אדוניו, תיבת וימאן היא בשלשלת ובפסיק כדי להפרידו מתיבות ויאמר אל אשת אדוניו, וזה להורות שמיאן לא מצד הטענות אלא שמיאן בפשיטות בלי שום טעם ובלי שום התחכמות, והא שהציע לפני' טענות לא צריך לזה אלא להרגיע אותה, וזה לימוד גדול לכל איש ואיש בהגיע שום מעשה אשר בלתי ראוי תחת ידו לא ידחה הדבר בטענות שכליות שהשכל איננו בהיר תמיד ומאיר לנגד עיניו והרי השוחד יעור, ואין לך שוחד גדול מיצה\"ר שהוא מחליק הדבר בעיניו ועושה מעבירה מצוה, וכמה שאמרנו כמה פעמים שזה רמזו בש\"ס כת\"ת נדמה לו, והרי ביוסף היא ראתה באיצטרלוגין שלה ומסתמא גם יוסף ראה והיצה\"ר בודאי הראה לו לעשות מעבירה מצוה ואם המיאן הי' ע\"י טענות שכליות הי' מקום ליצה\"ר למשכו ברשתו, אבל המיאן הי' מצד עצם נפשו בלי שום טענות והתחכמות, וזה לימוד לדורות, ויש לומר עוד שיוסף הביא זה המדה בכל ישראל כי כל ישראל נקראו בני...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "כאן משלב השם משמואל את מיאונו התקיף של יוסף עם המתקת כח האהבה באהבת השם ובתורתו. בפרשת וישב תרע\"ב מברר המחבר שלב יסודי זה מתוך טעמי המקרא של התיבה וימאן בשלשלת ובפסיק, ומלמד שיוסף מיאן תחילה בפשיטות בלא שום משא ומתן שכלי העלול להסתנוור מן השוחד, וטענותיו לא באו אלא להרגיע את האשה.",
       "verification": {

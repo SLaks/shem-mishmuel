@@ -277,7 +277,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5680-03-s01-539",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8929,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -324,7 +324,7 @@
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
-          12,
+          7,
           53
         ],
         [
@@ -333,7 +333,7 @@
         ]
       ],
       "angle_id": "ang-692080de",
-      "angle_label_he": "עימות יהודה ויוסף כשני מלכים",
+      "angle_label_he": "ביאור המדרש שהתאחדות ישראל נפעלת ממלכות שמים ולא מהתעוררות",
       "expounding_sources": [
         {
           "sefaria_ref": "Ba'al HaTurim on Genesis 44:18:1",
@@ -382,7 +382,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-vayigash-5680-03-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9153,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -414,7 +414,7 @@
         }
       ],
       "angle_id": "ang-b1ce83a8",
-      "angle_label_he": "דרשת המדרש על יהודה ויוסף",
+      "angle_label_he": "תמיהת המדרש על כעס יוסף כלפי יהודה בעת פיוסו על בנימין",
       "expounding_sources": [
         {
           "sefaria_ref": "Yismach Moshe, Vayigash 3:1",
@@ -454,13 +454,13 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vayigash-5680-03-s01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -468,8 +468,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -492,7 +494,7 @@
         ]
       ],
       "angle_id": "ang-9476a170",
-      "angle_label_he": "שוויון המלכות של יהודה ויוסף",
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "expounding_sources": [
         {
           "sefaria_ref": "Kitzur Ba'al HaTurim on Genesis 44:18:2",
@@ -541,13 +543,13 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vayigash-5680-03-s01-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -555,8 +557,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -573,7 +577,7 @@
         }
       ],
       "angle_id": "ang-7dc288a1",
-      "angle_label_he": "כיוון: ביאור המדרש שהתאחדות ישראל"
+      "angle_label_he": "ביאור המדרש שהתאחדות ישראל נפעלת ממלכות שמים ולא מהתעוררות"
     },
     {
       "citation_id": "cit-cue-vayigash-5680-03-s01-540",
@@ -603,13 +607,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5680-03-s01-540",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -651,14 +655,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5680-03-s01-541",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7567,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.728,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6188,
-            "relevance": 0.8532,
-            "topic_alignment": 0.7227,
+            "lexical_fidelity": 0.5785,
+            "relevance": 0.8029,
+            "topic_alignment": 0.6912,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -689,7 +693,7 @@
         ]
       ],
       "angle_id": "ang-9a77d250",
-      "angle_label_he": "התקרבות המלכים יהודה ויוסף במדרש",
+      "angle_label_he": "ביאור המדרש שהתאחדות ישראל נפעלת ממלכות שמים ולא מהתעוררות",
       "expounding_sources": [
         {
           "sefaria_ref": "Maor VaShemesh, Vayigash 1",
@@ -729,7 +733,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5680-03-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -761,7 +765,7 @@
         }
       ],
       "angle_id": "ang-feded6c7",
-      "angle_label_he": "כיוון: תפקיד משיח בן יוסף ומשיח בן"
+      "angle_label_he": "תפקיד משיח בן יוסף ומשיח בן דוד בשני שלבי הגאולה"
     },
     {
       "citation_id": "cit-vayigash-5680-03-04",
@@ -790,13 +794,13 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5680-03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -804,16 +808,18 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-281b9573",
-      "angle_label_he": "צניעות בתולה ואיש לא ידעה",
+      "angle_id": "ang-14da21eb",
+      "angle_label_he": "התגלות הנקודה הפנימית שבלב כל ישראל באמצעות כח המלכות",
       "expounding_sources": [
         {
           "sefaria_ref": "Toledot Yitzchak on Torah, Genesis 24:16:1",
@@ -859,7 +865,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5680-03-s02-542",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5912,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -884,7 +890,6 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-c149e00c",
-      "angle_label_he": "קירוב הדעות והלבבות בויגש",
       "expounding_sources": [
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:4:1",
@@ -896,7 +901,8 @@
           "excerpt_he": "כתיב מים עמוקים כו'. מפרש לשון ויגש שעמד על דעתו של יוסף ודבק בה. וזה יתואר בקורבה כאילו הדעות והלבבות קרובים זא\"ז. ומייתי קרא מים עמוקים וגו' שענינו שעצה שבלב זה תושג לזולתו בחכמה כדמפרש ואזיל לבאר עמוק כו' כמו שמי הבור ידלו ע\"י קשר חבל בחבל כן ע\"י חיבור הטענות והשאלות משיג האדם מה שבלבו של חבירו. וכענין יהודה שעם"
         }
       ],
-      "source_url": "https://www.sefaria.org/Proverbs_20.5"
+      "source_url": "https://www.sefaria.org/Proverbs_20.5",
+      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה"
     }
   ],
   "parallels": [
@@ -916,7 +922,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_15.3",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "במדרש אחד באחד יגשו כו'. כי יהודה ויוסף אינם אנשים פרטיים אבל כל אחד הוא כלל המאחד נפשות בני ישראל. ולכן בהתיחדם כאחד נעשה כל תיקון הצריך כמ\"ש בזוה\"ק ויגש אליו תקרובתא דעלמא בעלמא. וביאור ב' מיני האחדות עפ\"י מ\"ש בזוה\"ק תרומה כגוונא דמתיחדין לעילא כו' קוב\"ה לא יתיב על כורסיא עד דאתעבידת ברזא דאחד. דיש יחוד בשורש הנשמות למעלה וכמו כן בנפשות בנ\"י למטה. ויוסף הוא אחד לעילא ויהודה לתתא. לכן איתא שיהי' משיח בן יוסף ובן דוד יהי' לבסוף. כי יהי' גאולה מקודם בשורש למעלה. ואח\"כ יגאלו נפשות וגופות למטה. ובאמת ב' אלו האחדות שייך בכל איש ישראל והוא רמז תפילין של יד לשעבד כחות הגוף וזהו בחי' יהודה. ותש\"ר בחי' הנשמה זהו כחו של יוסף. ולכן דרשו במדרש על יהודה דולה מים מבורות עמוקים ע\"י חבל בחבל משיחה במשיחה. שאחדות שבעוה\"ז צריך עצות ויגיעות רבות עד שיכולין לקשר הכל בשורש האחדות. ובאמת כל השבטים היו הכנה לדורות עבור בני ישראל...",
+      "target_excerpt_he": "במדרש אחד באחד יגשו כו'. כי יהודה ויוסף אינם אנשים פרטיים אבל כל אחד הוא כלל המאחד נפשות בני ישראל. ולכן בהתיחדם כאחד נעשה כל תיקון הצריך כמ\"ש בזוה\"ק ויגש אליו תקרובתא דעלמא בעלמא. וביאור ב' מיני האחדות עפ\"י מ\"ש בזוה\"ק תרומה כגוונא דמתיחדין לעילא כו' קוב\"ה לא יתיב על כורסיא עד דאתעבידת ברזא דאחד. דיש יחוד בשורש הנשמות למעלה וכמו כן בנפשות בנ\"י למטה. ויוסף הוא אחד לעילא ויהודה לתתא. לכן איתא שיהי' משיח בן יוסף ובן דוד יהי' לבסוף. כי יהי' גאולה מקודם בשורש למעלה. ואח\"כ יגאלו נפשות וגופות למטה. ובאמת ב' אלו האחדות שייך בכל איש ישראל והוא רמז תפילין של יד לשעבד כחות הגוף וזהו בחי' יהודה. ותש\"ר בחי' הנשמה זהו כחו של יוסף. ולכן דרשו במדרש על יהודה דולה מים מבורות עמוקים ע\"י חבל בחבל משיחה במשיחה. שאחדות שבעוה\"ז צריך עצות ויגיעות רבות עד שיכולין לקשר הכל בשורש האחדות....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "הקבלה מובהקת ליסוד המאמר שיהודה ויוסף מייצגים את כלל נשמות ישראל.",
       "verification": {
@@ -939,7 +945,7 @@
       "parallel_id": "par-vayigash-5680-03-02",
       "tier": "iyun",
       "seg_index": 1,
-      "dibur_hamatchil_he": "במדרש כי הנה המלכים נועדו עברו יחדיו, כי הנה המלכים",
+      "dibur_hamatchil_he": "במדרש כי הנה המלכים נועדו עברו יחדיו",
       "target_work": {
         "sefer_he": "פרי צדיק",
         "author_he": "רבי צדוק הכהן מלובלין",
@@ -951,7 +957,7 @@
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik%2C_Vayigash_4.1",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "ויגש אליו יהודה במד\"ר אחד באחד יגשו זה יהודה ויוסף ורוח לא יבא ביניהם אלו השבטים לכאורה מה ענין פסוק זה המדבר בלויתן לענין השבטים. אמנם כי בזה גילה המדרש שעיקר שלימות הישועה נגמר דייקא ע\"י שנתאחד יהודה עם יוסף ולא ע\"י שום שבט אחר. ובזה דייקא נגמר כלל קדושת ישראל שהם נקראים ע\"ש יוסף שארית יוסף (כמ\"ש ב\"ר פע\"א) וע\"ש יהודה יהודי אנא (כמ\"ש שם פ' צח) כי ע\"י שניהם ביחד נשלם קדושת ישראל לקיום עולם. כי בחי' יוסף להיות יראת ה' על פניו תמיד שיהיה נשמר מכל נדנוד דבר רע ח\"ו כמ\"ש בו את האלהים אני ירא וזהו בחי' צדיק. אבל אין בזה קיום להכלל מפני שאין רוב צבור יכולים לעמוד בו זולת כשיצטרף לזה בחי' יהודה שאמרו (סוטה לו:) שנקרא כולו על שמו של הקב\"ה. והיינו שנמצא בו כל שם הוי\"ה וגם אות דל\"ת שעל ידה נשלם ה' אחרונה בחי' התגלות. מלכות שמים. כמ\"ש בזוה\"ק ה' דלת הוית דהיינו ע\"י שהאדם בדלות ושפלות להכיר דלית ליה מגרמיה כלום. כי כל...",
+      "target_excerpt_he": "...ובחי' יהודה היא עדמש\"נ הן יראת אדני היא חכמה היינו שגם היראה היא בידי שמים. ואיתא (קה\"ר פ' ט) עיר קטנה זה מצרים ואנשים בה מעט אלו אחי יוסף כו' ובא אליה מלך גדול וסבב אותה זה יוסף כו' ומצא בה איש מסכן חכם זה יהודה וכו' ואדם לא זכר וגו' אמר הקב\"ה אתון לא אדכרתוניה אנא מדכר ליה ואת יהודה שלח לפניו וגו'. והוא לרמז דברינו שא' מלך גדול זה יוסף כי מי שיש בו הכח ממשלה להתגבר על יצרו להיות סר מכל רע רק ביראת ה' כל היום נקרא מלך גדול. ובנה עליה מצודים גדולים היינו שבענין זה היה לו טענה על אחיו שאינם בשלימות כמותו. וע\"ז הביא את דבתם רעה אל אביהם ומה גם כשראה עתה שעשו שלא כשורה במה שמכרו אותו. ומצא בה איש מסכן זה יהודה היינו בחי' הדלות והשפלות בעצמו לידע בנפשו שהכל הוא מהש\"י....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "התאמה רעיונית לשייכות המיוחדת של איחוד יהודה ויוסף לשלימות הגאולה.",
       "verification": {
@@ -974,7 +980,7 @@
       "parallel_id": "par-vayigash-5680-03-03",
       "tier": "iyun",
       "seg_index": 1,
-      "dibur_hamatchil_he": "במדרש כי הנה המלכים נועדו עברו יחדיו, כי הנה המלכים",
+      "dibur_hamatchil_he": "נועדו עברו יחדיו, כי הנה המלכים זה",
       "target_work": {
         "sefer_he": "פרשת ויגש",
         "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
@@ -986,7 +992,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_3.1-11",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...ליוסף דבר על דבר עד שעמד על לבו, ע\"כ, והנה לפי\"ז הפי' בלב איש זה יוסף ואיש תבונות ידלנה זה יהודה, אך בזוה\"ק (ר\"א:) מים עמוקים עצה בלב איש דא יהודה וכו' ואיש תבונות ידלנה זה יוסף, ונראה לפרש דמר אמר חדא ומר אמר חדא ולא פליגי ושניהם צודקים, דהנה במדרש לעיל מיני' כי הנה המלכים נועדו עברו יחדיו כי הנה המלכים זה יהודה ויוסף, ויש לדקדק שמשמע שבשביל שהי' מלכים הי' ההגשה, והלא אף בלתי היותם מלכים נמי, ובמדרש הנה ימים באים נאום ה' ונגש חורש בקוצר חורש זה יהודה [ובילקוט מסיים בה שנאמר ארכיב אפרים יחרוש יהודה], בקוצר זה יוסף והנה אנחנו מאלמים אלומים, ויש להבין הענין מהו שזה נקרא חורש וזה קוצר, וכ\"ק אבי אדומו\"ר זצל\"ה הגיד עפ\"י מאמר הש\"ס מ\"ק מה דרכו של חורש לרפויי ארעא שלעומתו בנפש האדם לרפות ולרכך את קשיות לבו והוא כענין שאמר הכתוב והסירותי את לב האבן מבשרכם ונתתי לכם לב בשר, וכמו שריפוי הארץ הוא צורך שתוכל לקבל לתוכה...",
+      "target_excerpt_he": "...חוזק כדכתיב ותשב באיתן קשתו, אבל הלב הוא מתפעל ומקבל שינוי, ובמדרש קהלת סוף פרשה א' מינה והולך שינויי הלב עד ששים לפי גירסא דווקני שם עיי\"ש, והיינו שידוע שמספר ששים בדברי חכמז\"ל הוא מספר הריבוי, כי ששה הוא ששה קצוות ועשרה הוא מספר הכלל כמו שכתב מהר\"ל ז\"ל בכמה מקומות, אבל קלקלתו זו תקנתו שהוא מתפעל ונכנע ועושה תשובה ואינו עומד בדבר רע, וזהו מדתו של יהודה שכתוב בו וירד יהודה מאת אחיו שפירשו ז\"ל שירד ממעלתו שנלקח יוסף שהוא צדיק יסוד עולם המשפיע עליו, וזה תקנתו שנכנע יהודה במעשה תמר, והנה המוח והלב צריכין זה לזה המוח צריך ללב לקבל ממנו טבע הכנעה במקום שצריך להיות נכנע להש\"י או למי שגדול ממנו ולהתפעל ולעשות תשובה אם אירע קלקול על ידו ולהיות מודה על האמת, והלב צריך למוח לקבל ממנו טבע החיזוק שלא ירך לבבו ולא יתפעל ויתבייש מפני המלעיגים עליו, וכל הרוחות שבעולם לא יזיזנו...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "מאמר מקביל בספר המיישב את הסתירה בין המדרש והזוהר שבסוף המאמר.",
       "verification": {
@@ -1010,7 +1016,7 @@
       "parallel_id": "par-vayigash-5680-03-05",
       "tier": "ayen_od",
       "seg_index": 1,
-      "dibur_hamatchil_he": "במדרש כי הנה המלכים נועדו עברו יחדיו, כי הנה המלכים",
+      "dibur_hamatchil_he": "הנה המלכים זה יהודה ויוסף וכו' רעדה",
       "target_work": {
         "sefer_he": "נצח ישראל",
         "author_he": "מהר\"ל מפראג",
@@ -1022,7 +1028,7 @@
       "sefaria_url": "https://www.sefaria.org/Netzach_Yisrael_37.3",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...כנגד י\"ב מזלות, וכנגד י\"ב חדשי השנה. ויש באדם שני אברים, והם מלכים על כל האברים, והם הראש והלב. כי מלכות יהודה נגד הראש, וכדכתיב (ר' שופטים א, ב) \"יהודה יעלה בראש\". ויוסף תמיד הוא באמצע, כנגד הלב. [שכן] תמצא בנשיאים, נשיא אפרים באמצע, דומה ללב שהוא באמצע האדם. וידוע כי הנשמה הנבדלת היא במוח, והנשמה היא אלקית יותר מן הלב. וכן הוא מלכות יהודה, כאשר המלכות הוא כראוי, אז מקבלים כבוד ה', ואין כאן רק מלכות בית דוד. ולפיכך ראוי כי יהיה מלך אחד לכל י\"ב שבטים, שהם י\"ב אברי האדם. אבל כאשר אינם זוכים, אינם מקבלים לגמרי כבוד השם, ואין להם מעלה זאת כאשר ראוי, ואז נחלק המלכות. ורוב האברים נמשכים אל הלב, שהוא עיקר, ומעוט אל הראש, כאשר הוא בחסרון. לכך לא היה ליהודא רק שבט יהודא ובנימין, שהם האברים הקרובים ביותר לקבל כבוד השם, כאשר המקדש בחלקם. אבל שאר האברים, שהם השבטים, לא היו נמשכים אחריהם, כאשר לא היו ישראל במדריגה הזאת*...",
+      "target_excerpt_he": "...ויש באדם שני אברים, והם מלכים על כל האברים, והם הראש והלב. כי מלכות יהודה נגד הראש, וכדכתיב (ר' שופטים א, ב) \"יהודה יעלה בראש\". ויוסף תמיד הוא באמצע, כנגד הלב. [שכן] תמצא בנשיאים, נשיא אפרים באמצע, דומה ללב שהוא באמצע האדם. וידוע כי הנשמה הנבדלת היא במוח, והנשמה היא אלקית יותר מן הלב. וכן הוא מלכות יהודה, כאשר המלכות הוא כראוי, אז מקבלים כבוד ה', ואין כאן רק מלכות בית דוד. ולפיכך ראוי כי יהיה מלך אחד לכל י\"ב שבטים, שהם י\"ב אברי האדם. אבל כאשר אינם זוכים, אינם מקבלים לגמרי כבוד השם, ואין להם מעלה זאת כאשר ראוי, ואז נחלק המלכות. ורוב האברים נמשכים אל הלב, שהוא עיקר, ומעוט אל הראש, כאשר הוא בחסרון. לכך לא היה ליהודא רק שבט יהודא ובנימין, שהם האברים הקרובים ביותר לקבל כבוד השם, כאשר המקדש בחלקם....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "יסוד המהר״ל המבאר את מלכות יהודה ויוסף כראש ולב של הכלל.",
       "verification": {
@@ -1045,7 +1051,7 @@
       "parallel_id": "par-vayigash-5680-03-07",
       "tier": "ayen_od",
       "seg_index": 1,
-      "dibur_hamatchil_he": "במדרש כי הנה המלכים נועדו עברו יחדיו, כי הנה המלכים",
+      "dibur_hamatchil_he": "ויוסף וכו' רעדה אחזתם שם אלו השבטים",
       "target_work": {
         "sefer_he": "תורה אור",
         "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",

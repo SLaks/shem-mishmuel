@@ -372,7 +372,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-vayigash-5673-03-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -404,7 +404,7 @@
         }
       ],
       "angle_id": "ang-562fb8af",
-      "angle_label_he": "כינוי בית המקדש בשם צוואר",
+      "angle_label_he": "פתרון בכיו של יוסף כראיית נבואה ופועל דמיוני לגאולה עתידה",
       "expounding_sources": [
         {
           "sefaria_ref": "Bartenura on Torah, Genesis 45:14:1",
@@ -444,7 +444,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5673-03-s01-397",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9351,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
@@ -482,7 +482,7 @@
         ]
       ],
       "angle_id": "ang-acd6c397",
-      "angle_label_he": "הבכי על חורבן המקדשות בלשון צוואר",
+      "angle_label_he": "הצגת דמיון המקדש לצואר ושלושת כליו בעבודת האדם",
       "expounding_sources": [
         {
           "sefaria_ref": "Rashi on Bereshit Rabbah 93:12:1",
@@ -541,12 +541,12 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-vayigash-5673-03-01-007",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8207,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8229,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7007,
+            "lexical_fidelity": 0.7051,
             "relevance": 0.9,
             "topic_alignment": 0.9226,
             "surrounding_context": 0.9,
@@ -597,7 +597,7 @@
         },
         {
           "sefaria_ref": "Otzaria:מדרש רבה שיר השירים רבה#553",
-          "display_ref_he": "מדרש רבה שיר השירים רבה (קטע תקנ״ג)",
+          "display_ref_he": "מדרש רבה שיר השירים רבה",
           "relation_to_primary": "originator",
           "source_provider": "otzaria",
           "era_year": 1650,
@@ -615,9 +615,7 @@
           473,
           488
         ]
-      ],
-      "angle_id": "ang-1c9900c4",
-      "angle_label_he": "כיוון: הצגת דמיון המקדש לצואר ושלושת כליו"
+      ]
     },
     {
       "citation_id": "cit-vag-vayigash-5673-03-01-008",
@@ -647,7 +645,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-vayigash-5673-03-01-008",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6119,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -670,8 +668,6 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Shaar HaPesukim",
       "source_version_url": "http://www.hebrew.grimoar.cz/vital/saar_ha-pasukim.htm",
-      "angle_id": "ang-3884bab2",
-      "angle_label_he": "כיוון: הצגת דמיון המקדש לצואר ושלושת כליו",
       "quote_spans": [
         [
           112,
@@ -681,7 +677,9 @@
           156,
           166
         ]
-      ]
+      ],
+      "angle_id": "ang-3884bab2",
+      "angle_label_he": "הכנעת שלושת שרי פרעה וסיבת הפגם הכפול של שר המשקים"
     },
     {
       "citation_id": "cit-vayigash-5673-03-05",
@@ -710,7 +708,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5673-03-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8408,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -737,9 +735,7 @@
           290,
           323
         ]
-      ],
-      "angle_id": "ang-0923a6ff",
-      "angle_label_he": "כיוון: הקבלת שלושת כלי הצואר לתפילה"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5673-03-07",
@@ -768,7 +764,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5673-03-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6102,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -799,9 +795,7 @@
           362,
           376
         ]
-      ],
-      "angle_id": "ang-f5240cc5",
-      "angle_label_he": "כיוון: השלכת מדרגת הממוצע לשבת בזמן בתפילותיה"
+      ]
     }
   ],
   "parallels": [
@@ -844,7 +838,7 @@
       "parallel_id": "par-vayigash-5673-03-02",
       "tier": "iyun",
       "seg_index": 1,
-      "dibur_hamatchil_he": "במדרש ויפול על צוארי בנימין אחיו ויבך אמר רבי אלעזר",
+      "dibur_hamatchil_he": "במדרש ויפול על צוארי בנימין אחיו ויבך",
       "target_work": {
         "sefer_he": "פרי צדיק",
         "author_he": "רבי צדוק הכהן מלובלין",
@@ -856,7 +850,7 @@
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik%2C_Vayigash_16.1",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "ויפל על צוארי בניסן אחיו ויבך ובנימן בכה על צואריו. הנה המזבח נקרא זאב הטורף שכן קראתו לוקוס (סוף סוכה) והוא ע\"ש אכילת הקרבנות של הבהמות כדי לברר כל מיני אכילות של נפש הבהמית ועבור זה נקרא בנימין זאב יטרף שע\"כ בנוי בחלקו המזבח בבית עולמים כמ\"ש (זבחים נד:) ע\"פ מצאנוה בשדה יער. וע\"ז יש לרמז מש\"נ ויפול על צוארי בנימין אחיו ויבך וגו' ופירש\"י (מגמ' מגילה טז:) בכה על שני מקדשים שעתידין להיות בחלקו של בנימין ובנימין בכה על צואריו על משכן שילה כו' כי עיקר רמז הצואר הוא על קדושת האכילה והוא ענין המקדש שהיה בו המזבח המברר האכילות (וכשנ\"ת מקץ מא' ו) והנה בפר' מקץ דכתיב וירא יוסף אתם את בנימין וגו' כתיב וימהר יוסף כי נכמרו רחמיו אל אחיו ויבקש לבכות וגו' ואמרנו דהיינו מפני שראה את בנימין אתם בבחינתם על ענין פלגש בגבעה שחלילה יהיה נחסר שבטו על פגם הברית. אמנם לאחר שנתועדו השבטים ביחד ונתגלו זה לזה קדושת כל א' אז נא' ויפול...",
+      "target_excerpt_he": "ויפל על צוארי בניסן אחיו ויבך ובנימן בכה על צואריו. הנה המזבח נקרא זאב הטורף שכן קראתו לוקוס (סוף סוכה) והוא ע\"ש אכילת הקרבנות של הבהמות כדי לברר כל מיני אכילות של נפש הבהמית ועבור זה נקרא בנימין זאב יטרף שע\"כ בנוי בחלקו המזבח בבית עולמים כמ\"ש (זבחים נד:) ע\"פ מצאנוה בשדה יער. וע\"ז יש לרמז מש\"נ ויפול על צוארי בנימין אחיו ויבך וגו' ופירש\"י (מגמ' מגילה טז:) בכה על שני מקדשים שעתידין להיות בחלקו של בנימין ובנימין בכה על צואריו על משכן שילה כו' כי עיקר רמז הצואר הוא על קדושת האכילה והוא ענין המקדש שהיה בו המזבח המברר האכילות (וכשנ\"ת מקץ מא' ו) והנה בפר' מקץ דכתיב וירא יוסף אתם את בנימין וגו' כתיב וימהר יוסף כי נכמרו רחמיו אל אחיו ויבקש לבכות וגו' ואמרנו דהיינו מפני שראה את בנימין אתם בבחינתם על ענין פלגש בגבעה שחלילה יהיה נחסר שבטו על פגם הברית....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "ביאור הקרבנות ובירור האכילה בבנימין",
       "verification": {
@@ -879,7 +873,7 @@
       "parallel_id": "par-vayigash-5673-03-04",
       "tier": "ayen_od",
       "seg_index": 1,
-      "dibur_hamatchil_he": "במדרש ויפול על צוארי בנימין אחיו ויבך אמר רבי אלעזר",
+      "dibur_hamatchil_he": "בנימין אחיו ויבך אמר רבי אלעזר בן",
       "target_work": {
         "sefer_he": "בית יעקב",
         "author_he": "רבי יעקב ליינר מאיזביצא",
@@ -891,7 +885,7 @@
       "sefaria_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah%2C_Bereshit_29.2",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "וזהו דאיתא בבראשית רבה (פ\"ג) א\"ר שמואל בר נחמן מלמד שנתעטף בה הקב\"ה כשלמה והבהיק זיו הדרו מסוף העולם ועד סופו וכו' ר' ברכיה בשם ר' יצחק אמר ממקום בית המקדש נבראת האורה. הנה מקום המקדש מורה שהכל יוכל להתחבר להש\"י, כי בית המקדש נקרא צואר, כדאיתא בזוה\"ק (ויגש רט:) צוארך דא בית מקדש דלתתא דאיהו קאים בתקינו דשפירו כדקדלא לגופא, והצואר הוא המחבר בין הראש והגוף. ומזה נתעורר בהאדם התשוקה שיכסוף לאור ה', וההתעוררות הוא בזה האופן שיולד בלב האדם צעקה גדולה, איך ובמה אוכל להתקרב לאור ה' כי נורא הוא. וזהו מה שאמר שמשם נבראת האורה, היינו היראה שמופיע ממקום המקדש. ומאן דאמר שנתעטף בשלמה שכולה אור ומזה נתהווה האור, הכוונה בזה הוא, כי מזה האופן תבא לאדם האור, כאשר יתעורר וירעיש בלבו לאמר, היתכן שאנכי נפרד ח\"ו מהש\"י אשר הוא המחבר והמאחד את כל העולם כלו אצלו. וזהו האור מה שהשם ית' מאיר זאת להאדם ונותן בלבו התקיפות כי לא יכול...",
+      "target_excerpt_he": "...הנה מקום המקדש מורה שהכל יוכל להתחבר להש\"י, כי בית המקדש נקרא צואר, כדאיתא בזוה\"ק (ויגש רט:) צוארך דא בית מקדש דלתתא דאיהו קאים בתקינו דשפירו כדקדלא לגופא, והצואר הוא המחבר בין הראש והגוף. ומזה נתעורר בהאדם התשוקה שיכסוף לאור ה', וההתעוררות הוא בזה האופן שיולד בלב האדם צעקה גדולה, איך ובמה אוכל להתקרב לאור ה' כי נורא הוא. וזהו מה שאמר שמשם נבראת האורה, היינו היראה שמופיע ממקום המקדש. ומאן דאמר שנתעטף בשלמה שכולה אור ומזה נתהווה האור, הכוונה בזה הוא, כי מזה האופן תבא לאדם האור, כאשר יתעורר וירעיש בלבו לאמר, היתכן שאנכי נפרד ח\"ו מהש\"י אשר הוא המחבר והמאחד את כל העולם כלו אצלו. וזהו האור מה שהשם ית' מאיר זאת להאדם ונותן בלבו התקיפות כי לא יכול להפרד ממנו בשום צד וכל ההסתר הוא כאין:",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בית המקדש נקרא צוואר כי הוא המחבר בין הראש והגוף וממנו נבראה האורה בעולם.",
       "verification": {

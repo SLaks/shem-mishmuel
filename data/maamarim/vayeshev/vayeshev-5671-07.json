@@ -327,14 +327,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s10-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9325,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9301,
             "relevance": 0.9514,
-            "topic_alignment": 0.9584,
+            "topic_alignment": 0.9575,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -393,7 +393,7 @@
         ]
       ],
       "angle_id": "ang-2a7bcee4",
-      "angle_label_he": "כיוון: כוחו של יוסף להתגבר על הטבע"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s10-04",
@@ -420,7 +420,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5671-01-s10-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -471,8 +471,8 @@
           27
         ]
       ],
-      "angle_id": "ang-204b8075",
-      "angle_label_he": "כיוון: כוחו של יוסף להתגבר על הטבע"
+      "angle_id": "ang-f7bfb547",
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s10-06",
@@ -499,13 +499,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5671-01-s10-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -513,8 +513,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -522,8 +524,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-00a87e54",
-      "angle_label_he": "כיוון: חריזת מילה וקריעת ים סוף",
       "extra_anchors": [
         {
           "char_start": 684,
@@ -539,7 +539,9 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "angle_id": "ang-00a87e54",
+      "angle_label_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע"
     },
     {
       "citation_id": "cit-iv-vayeshev-5671-07-s01-01",
@@ -568,13 +570,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-vayeshev-5671-07-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -582,8 +584,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -600,7 +604,7 @@
         }
       ],
       "angle_id": "ang-bdecbe80",
-      "angle_label_he": "כיוון: כוחו של יוסף להתגבר על הטבע"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s10-02",
@@ -627,13 +631,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s10-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.854,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7995,
-            "relevance": 0.8145,
+            "relevance": 0.8146,
             "topic_alignment": 0.8636,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -655,9 +659,7 @@
           220,
           375
         ]
-      ],
-      "angle_id": "ang-a1c4a6a0",
-      "angle_label_he": "כיוון: קפיצת יוסף למעלה מהטבע בכח זרע"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s10-05",
@@ -684,7 +686,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5671-01-s10-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.923,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -706,9 +708,7 @@
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
-      "angle_id": "ang-1e389208",
-      "angle_label_he": "כיוון: קפיצת יוסף למעלה מהטבע בכח זרע"
+      "source_version_url": "https://www.sefaria.org/"
     }
   ],
   "parallels": [
@@ -730,7 +730,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_11.16-21",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...שהוא יהי' בן משק ביתך להאיר באמצעותו להשבטים: והנה ביוסף כתיב וינס ויצא החוצה וכלשון דכתיב באברהם אבינו ויוצא אותו החוצה שדרשו שהגביהו למעלה מכיפת הרקיע ועשה אותו למעלה מסדר הטבע, וזה עצמו הי' ביוסף שבמדרש שמטרונה שאלה את ר' יוסי אמרה לו אפשר יוסף בן שבע עשרה שנה והי' עומד בכל חומאו והי' עושה את הדבר הזה, והיינו שהיא שאלה שאין זה בכח הטבע, אבל התירוץ הוא שהוגבה למעלה מכח הטבע, וזהו שבמדרש קפץ בזכות אבות המד\"א ויוצא אותו החוצה, והפירוש שזה שהי' לו כח מלמעלה מן הטבע הי' לו בזכות אבות: ומעתה י\"ל דמאחר שיש בו כח למעלה מהטבע שוב אין טבע...",
+      "target_excerpt_he": "...והנה ביוסף כתיב וינס ויצא החוצה וכלשון דכתיב באברהם אבינו ויוצא אותו החוצה שדרשו שהגביהו למעלה מכיפת הרקיע ועשה אותו למעלה מסדר הטבע, וזה עצמו הי' ביוסף שבמדרש שמטרונה שאלה את ר' יוסי אמרה לו אפשר יוסף בן שבע עשרה שנה והי' עומד בכל חומאו והי' עושה את הדבר הזה, והיינו שהיא שאלה שאין זה בכח הטבע, אבל התירוץ הוא שהוגבה למעלה מכח הטבע, וזהו שבמדרש קפץ בזכות אבות המד\"א ויוצא אותו החוצה, והפירוש שזה שהי' לו כח מלמעלה מן הטבע הי' לו בזכות אבות: ומעתה י\"ל דמאחר שיש בו כח למעלה מהטבע שוב אין טבע ריחוק המקום מפסיק בעדו, ואחת הוא לו אם יעקב הי' נקבר אצלו במצרים או נקבר בא\"י, ומעתה מובן התירוץ של הזוה\"ק דמאחר שהובטח שלא ישתצון זרעו ולא יהי' בבחי' כנס\"י, אז יוסף דאחיד בשמיא וארעא יהי' לאמצעי בינם ובין יעקב ואחת הוא אם נקבר הכא או התם, דלגבי יוסף אין ריחוק המקום מילתא כלל:...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "המאמר פותח בדברי המדרש המקשרים את יציאת יוסף החוצה לברית בין הבתרים ומרמז מיד לשאלת המטרונה על גבורת יוסף בגיל שבע עשרה. בפרשת ויגש חוזר השם משמואל במפורש אל שאלה זו ומבאר כי תמיהת המטרונה נבעה ממבט טבעי בלבד, בעוד תשובת המדרש היא שמכח הוצאת אברהם למעלה מן הכוכבים זכה יוסף לעמידה שלמעלה מסדר הטבע.",
       "verification": {

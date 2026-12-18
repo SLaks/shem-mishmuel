@@ -866,7 +866,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5676-03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9285,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -895,7 +895,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-7ad1eaec",
-      "angle_label_he": "משמעות מנוחת השבת בבריאת העולם",
+      "angle_label_he": "פתיחת השאלה בשינוי טעם אזהרת השבת בין יתרו לואתחנן",
       "expounding_sources": [
         {
           "sefaria_ref": "Ralbag Beur HaMilot on Torah, Exodus 20:11:1",
@@ -944,7 +944,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vaeschanan-5676-03-s02-048",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6408,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -973,17 +973,8 @@
           "display_he": "שמות כ׳:ב׳",
           "source_text_available": true,
           "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-vaeschanan-5676-03-10",
-          "sefaria_ref": "Jerusalem Talmud Berakhot 1:5:3",
-          "display_he": "ירושלמי ברכות א׳:ה׳:ג׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-686fd7f1",
-      "angle_label_he": "כיוון: הקושיא מדברי הכוזרי מדוע מייחד טעם"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5676-03-02",
@@ -1012,13 +1003,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5676-03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1026,16 +1017,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-af3efc42",
-      "angle_label_he": "כיוון: יסוד השארת הרשימו בלב ישראל מדיבורי",
       "cited_via": [
         {
           "citation_id": "cit-cue-vaeschanan-5676-03-s02-048",
@@ -1044,7 +1035,9 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "angle_id": "ang-86763033",
+      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך"
     },
     {
       "citation_id": "cit-vaeschanan-5676-03-10",
@@ -1073,7 +1066,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5676-03-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8351,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1100,18 +1093,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_1.5.3",
-      "angle_id": "ang-6717f5c0",
-      "angle_label_he": "כיוון: הקושיא מדברי הכוזרי מדוע מייחד טעם",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vaeschanan-5676-03-s02-048",
-          "sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 32:9:1-5",
-          "display_he": "צרור המור על התורה, דברים ל״ב:ט׳:א׳–ה׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
+      "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_1.5.3"
     },
     {
       "citation_id": "cit-vaeschanan-5676-03-03",
@@ -1140,7 +1122,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5676-03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1182,7 +1164,7 @@
         ]
       ],
       "angle_id": "ang-f5f64d30",
-      "angle_label_he": "כוח הבורא בקיום צבא השמים",
+      "angle_label_he": "מחלוקת הרבי מפרשיסחא והאדמו״ר מקאצק במקור ההתעוררות לעבודת",
       "expounding_sources": [
         {
           "sefaria_ref": "Metzudat David on Isaiah 40:26:3",
@@ -1222,7 +1204,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-vaeschanan-5676-03-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1254,7 +1236,7 @@
         }
       ],
       "angle_id": "ang-5c63e59c",
-      "angle_label_he": "צימאון הנפש להיראות פני אלקים",
+      "angle_label_he": "מחלוקת הרבי מפרשיסחא והאדמו״ר מקאצק במקור ההתעוררות לעבודת",
       "expounding_sources": [
         {
           "sefaria_ref": "Romemot El on Psalms 42:3:1",
@@ -1294,7 +1276,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5676-03-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9139,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1326,7 +1308,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Foundations_of_the_Torah_2.2",
       "angle_id": "ang-599ff712",
-      "angle_label_he": "התעוררות לאהבה ויראה מהתבוננות בבריאה",
+      "angle_label_he": "מחלוקת הרבי מפרשיסחא והאדמו״ר מקאצק במקור ההתעוררות לעבודת",
       "expounding_sources": [
         {
           "sefaria_ref": "Hegyonei Uziel, Gate VII 1:11",
@@ -1375,7 +1357,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5676-03-16",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9241,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1402,9 +1384,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "OYW",
-      "source_version_url": "http://mobile.tora.ws/",
-      "angle_id": "ang-c66ec4e1",
-      "angle_label_he": "כיוון: העלייה ההדרגתית מראיית האותות לידיעת ה׳"
+      "source_version_url": "http://mobile.tora.ws/"
     },
     {
       "citation_id": "cit-vag-vaeschanan-5676-03-05-005",
@@ -1434,7 +1414,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-vaeschanan-5676-03-05-005",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6384,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
@@ -1472,9 +1452,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Eretz_Chemdah%2C_Nitzavim_2.1",
-      "angle_id": "ang-87472757",
-      "angle_label_he": "כיוון: העלייה ההדרגתית מראיית האותות לידיעת ה׳"
+      "source_version_url": "https://www.sefaria.org/Eretz_Chemdah%2C_Nitzavim_2.1"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-03-s07-01",
@@ -1503,13 +1481,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5676-03-s07-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1517,8 +1495,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
@@ -1532,7 +1512,7 @@
         ]
       ],
       "angle_id": "ang-04446fd0",
-      "angle_label_he": "מקור הדין שמצוות בטלות לעתיד",
+      "angle_label_he": "ביאור דעת הסוברים מצוות בטלות לעתיד לבוא כהתעלות לעבודת",
       "expounding_sources": [
         {
           "sefaria_ref": "Tosafot on Niddah 61b:3:4",
@@ -1573,13 +1553,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5676-03-s07-049",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1622,13 +1602,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5676-03-s07-050",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1670,7 +1650,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5676-03-19",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8717,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1699,7 +1679,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-a4252dc8",
-      "angle_label_he": "תכלית החוקים להשגת יראת השם",
+      "angle_label_he": "ביאור דעת הסוברים מצוות בטלות לעתיד לבוא כהתעלות לעבודת",
       "expounding_sources": [
         {
           "sefaria_ref": "Ralbag Beur HaMilot on Torah, Deuteronomy 6:24:1",
@@ -1748,10 +1728,10 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5676-03-s07-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6857,
           "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
             "relevance": 0.5303,
@@ -1762,7 +1742,9 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
           "recommended_action": "blind_review_relevance"
         }
       },
@@ -1770,8 +1752,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_1.5.3",
-      "angle_id": "ang-2248c2ea",
-      "angle_label_he": "כיוון: ביאור דעת הסוברים מצוות בטלות לעתיד",
       "quote_spans": [
         [
           448,
@@ -1806,7 +1786,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5676-03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1835,17 +1815,8 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-570e3fc6",
-      "angle_label_he": "משמעות מנוחת השבת בבריאת העולם",
+      "angle_label_he": "מדרגת ישראל בסיני שראו בעיניהם את עניין השבת ממעשה בראשית",
       "expounding_sources": [
-        {
-          "sefaria_ref": "Ralbag Beur HaMilot on Torah, Exodus 20:11:1",
-          "display_he": "רלב\"ג ביאור המלות על התורה, שמות כ׳:י״א:א׳",
-          "sefaria_url": "https://www.sefaria.org/Ralbag_Beur_HaMilot_on_Torah%2C_Exodus_20.11.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "משמעות מנוחת השבת בבריאת העולם",
-          "one_line_note_he": "הרלב״ג מבאר שוינח ביום השביעי מורה על המשכת סדר הטבע לאחר חידוש ששת הימים",
-          "excerpt_he": "וינח ביום השביעי. ר\"ל שלא חדש בו דבר ע\"ד מופת על האופן שעשה בששת ימי בריאת העולם אבל נמשך המציאו' על ענינו לפי הטבע שהטביעו עליו בעת הבראו ולזה פירשו רז\"ל וינח פועל יוצא והרצון בו שהניח לעולמו:"
-        },
         {
           "sefaria_ref": "Toledot Yitzchak on Torah, Exodus 20:11:1",
           "display_he": "תולדות יצחק על התורה כ׳:י״א:א׳",
@@ -1884,13 +1855,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5676-03-s09-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.952,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7769,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1898,8 +1869,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1911,9 +1884,7 @@
           63,
           78
         ]
-      ],
-      "angle_id": "ang-954c0e6e",
-      "angle_label_he": "כיוון: מדרגת ישראל בסיני שראו בעיניהם"
+      ]
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-03-s10-052",
@@ -1943,13 +1914,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5676-03-s10-052",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1991,7 +1962,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5676-03-s10-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8739,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2020,7 +1991,7 @@
         ]
       ],
       "angle_id": "ang-bff6fd8d",
-      "angle_label_he": "כיוון: החילוק בין דיבור אנוכי לבין"
+      "angle_label_he": "החילוק בין דיבור אנוכי לבין עדות השבת השייכת ליודעי הבריאה"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-03-s10-053",
@@ -2050,13 +2021,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5676-03-s10-053",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2098,7 +2069,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5676-03-20",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7634,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2118,7 +2089,7 @@
       },
       "quote_spans": [
         [
-          92,
+          86,
           129
         ]
       ],
@@ -2126,8 +2097,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-e400c8db",
-      "angle_label_he": "כיוון: החילוק בין דיבור אנוכי לבין"
+      "angle_id": "ang-9840edbf",
+      "angle_label_he": "החילוק בין דיבור אנוכי לבין עדות השבת השייכת ליודעי הבריאה"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-03-s10-02",
@@ -2156,7 +2127,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5676-03-s10-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2183,9 +2154,7 @@
           448,
           473
         ]
-      ],
-      "angle_id": "ang-5cd8725d",
-      "angle_label_he": "כיוון: החילוק בין דיבור אנוכי לבין"
+      ]
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-03-s10-03",
@@ -2214,13 +2183,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5676-03-s10-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2228,16 +2197,18 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-af3efc42",
-      "angle_label_he": "כיוון: יסוד השארת הרשימו בלב ישראל מדיבורי"
+      "angle_id": "ang-86763033",
+      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך"
     },
     {
       "citation_id": "cit-vaeschanan-5676-03-fts14",
@@ -2264,7 +2235,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5676-03-fts14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5411,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -2289,8 +2260,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_1.5.3",
-      "angle_id": "ang-a240bab5",
-      "angle_label_he": "כיוון: הסיבה להחלפת טעם השבת בלוחות השניים",
       "quote_spans": [
         [
           448,
@@ -2317,7 +2286,7 @@
       "sefaria_url": "https://www.sefaria.org/Torat_HaOlah,_Part_Three_50.8",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...בראו כרצונו ושכל המודה ביציאת מצרים על כרחו צריך להודות בענין הבריאה כמו שנתבאר בדברי מפרשי התורה ובפרט בדברי הרמב\"ן ז\"ל (שמות כ ב) ושלזאת הסבה אמר בענין השבת בדברות הראשונות (שמות כ יא) כי ששת ימים עשה השם את השמים וגו' ובאחרונות אמרה טעם השבת (דברים ה טו) וזכרת כי עבד היית בארץ מצרים, והוא דבר מבואר, על כן צותה התורה להקריב קרבן מוסף של פסח, שבעה ימים דבר יום ביומו כי על ידי יציאת מצרים המורה עליו יום טוב של פסח, הוסר כל הטענות שבעה שטענו הכופרים, על שבעה ימי בראשית ולכן באו אלו המוספים שבעה יום, להורות על כל תשובות הטענות והסרותיהן, ותוספת השגה שהשיגו ישראל אז בענין היציאה, אשר קרבנות מוספים מורים עליהם, והיה ביום ראשון יום טוב וביום השביעי יום טוב, כי באלו שני ימים יצאו ישראל ממצרים, וטבעו מצרים בים, והוא היתה עיקר היציאה, ולכן היו יום טוב להודות ולהלל ולעשות זכר לנפלאותיו, להיות הדבר לזכרון בין עינינו,...",
+      "target_excerpt_he": "אמנם, בהיות ענין יציאת מצרים מורה על יכולת השם יתעלה לעשות בעולמו כרצונו ושהוא בראו כרצונו ושכל המודה ביציאת מצרים על כרחו צריך להודות בענין הבריאה כמו שנתבאר בדברי מפרשי התורה ובפרט בדברי הרמב\"ן ז\"ל (שמות כ ב) ושלזאת הסבה אמר בענין השבת בדברות הראשונות (שמות כ יא) כי ששת ימים עשה השם את השמים וגו' ובאחרונות אמרה טעם השבת (דברים ה טו) וזכרת כי עבד היית בארץ מצרים, והוא דבר מבואר, על כן צותה התורה להקריב קרבן מוסף של פסח, שבעה ימים דבר יום ביומו כי על ידי יציאת מצרים המורה עליו יום טוב של פסח, הוסר כל הטענות שבעה שטענו הכופרים, על שבעה ימי בראשית ולכן באו אלו המוספים שבעה יום, להורות על כל תשובות הטענות והסרותיהן, ותוספת השגה שהשיגו ישראל אז בענין היציאה, אשר קרבנות מוספים מורים עליהם, והיה ביום ראשון יום טוב וביום השביעי יום טוב, כי באלו שני ימים יצאו ישראל ממצרים,...",
       "relationship_type": "complementary_angle",
       "footnote_he": "בתורת העולה מבואר כי יציאת מצרים מסירה את כפירת הטוענים על ימי בראשית, ולכן נאמר טעם השבת פעם בבריאה ופעם ביציאת מצרים.",
       "verification": {
@@ -2466,7 +2435,7 @@
       "parallel_id": "par-vaeschanan-5676-03-05",
       "tier": "ayen_od",
       "seg_index": 7,
-      "dibur_hamatchil_he": "מצות בטילות לעתיד לבוא",
+      "dibur_hamatchil_he": "ויש לומר שזהו דעת האומרים מצות בטילות",
       "target_work": {
         "sefer_he": "דובר צדק",
         "author_he": "רבי צדוק הכהן מלובלין",

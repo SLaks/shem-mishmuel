@@ -304,13 +304,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5672-01-s15-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8478,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7252,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.75,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.825,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -318,8 +318,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -346,8 +348,8 @@
           46
         ]
       ],
-      "angle_id": "ang-3b0d6390",
-      "angle_label_he": "כיוון: יוסף מיאן בעצם נפשו בלי טענה"
+      "angle_id": "ang-96abf5c4",
+      "angle_label_he": "יוסף מיאן בעצם נפשו בלי טענה והוריש כוח זה לישראל"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s15-03",
@@ -374,13 +376,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5672-01-s15-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -388,8 +390,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -403,8 +407,8 @@
           94
         ]
       ],
-      "angle_id": "ang-114a44a2",
-      "angle_label_he": "כיוון: יוסף מיאן בעצם נפשו בלי טענה"
+      "angle_id": "ang-5314ae1f",
+      "angle_label_he": "יוסף מיאן בעצם נפשו בלי טענה והוריש כוח זה לישראל"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s15-05",
@@ -431,7 +435,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5672-01-s15-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4606,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -463,7 +467,7 @@
         ]
       ],
       "angle_id": "ang-080938ff",
-      "angle_label_he": "כיוון: יוסף מיאן בעצם נפשו בלי טענה"
+      "angle_label_he": "יוסף מיאן בעצם נפשו בלי טענה והוריש כוח זה לישראל"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s15-06",
@@ -490,7 +494,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5672-01-s15-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5458,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -515,12 +519,12 @@
       "source_version_url": "https://www.sefaria.org/",
       "quote_spans": [
         [
-          14,
+          8,
           35
         ]
       ],
       "angle_id": "ang-7357f42f",
-      "angle_label_he": "כיוון: יוסף מיאן בעצם נפשו בלי טענה"
+      "angle_label_he": "יוסף מיאן בעצם נפשו בלי טענה והוריש כוח זה לישראל"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s15-08",
@@ -547,7 +551,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5672-01-s15-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -577,7 +581,7 @@
         ]
       ],
       "angle_id": "ang-63861c63",
-      "angle_label_he": "כיוון: הבדל עבודת יוסף כשבת הדוחה רע"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
     }
   ],
   "parallels": [
@@ -599,7 +603,7 @@
       "sefaria_url": "https://www.sefaria.org/Agra_DeKala,_Chukat_50",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...מאן (במדבר כ כא). ב' במסורה. דין. וביוסף וימאן ויאמר אל אשת אדוניו הן אדני כו' (בראשית לט ח). וכתבנו שם פירש וימאן ויאמר, הוא על דרך מה שאמר שלמה (משלי א י) בני אם יפתוך חטאים אל תאבה אם יאמרו וכו', ופירש בו הרב אלשיך אשר קודם הטענה שתטעון נגד החטאים, על כל פנים אל תאבה מבלי טעם, כי אם תתחיל המיאון שלך בנתינת הטעם, יבואו להתווכח עמך ולסתור טענותיך, ופן תפול במכמרתם. על כן עשה זאת איפה בני והנצל, שיהיה לך להקדמה שאינך רוצה לעשות זאת בשום אופן ומבלי נתינת טעם. וז\"ש ביוסף וימא\"ן מבלי טעם, זאת ההקדמה, ואחר כך ויאמר אל אשת וכו', על כן יש...",
+      "target_excerpt_he": "...ב' במסורה. דין. וביוסף וימאן ויאמר אל אשת אדוניו הן אדני כו' (בראשית לט ח). וכתבנו שם פירש וימאן ויאמר, הוא על דרך מה שאמר שלמה (משלי א י) בני אם יפתוך חטאים אל תאבה אם יאמרו וכו', ופירש בו הרב אלשיך אשר קודם הטענה שתטעון נגד החטאים, על כל פנים אל תאבה מבלי טעם, כי אם תתחיל המיאון שלך בנתינת הטעם, יבואו להתווכח עמך ולסתור טענותיך, ופן תפול במכמרתם. על כן עשה זאת איפה בני והנצל, שיהיה לך להקדמה שאינך רוצה לעשות זאת בשום אופן ומבלי נתינת טעם. וז\"ש ביוסף וימא\"ן מבלי טעם, זאת ההקדמה, ואחר כך ויאמר אל אשת וכו', על כן יש פסיק מפסיק בין וימאן לויאמר, שהוימאן הוא מבלי נתינת טעם. והנה נמסר במסרה גם בכאן וימא\"ן גם כן במפסיק, שהמיאון היה בלי נתינת טעם, דבשלמא סיחון היה מתיירא פן בעברם דרך עליו, יקחו ארצו מידו כי לא נצטוו עליו....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השם משמואל מפרש שהשלשלת והפסיק בתיבת וימאן מורים שיוסף סירב מעצם נפשו בפשיטות בלא נימוקים שכליים, ורק אחר כך הציע טענות כדי להרגיעה. באותה מגמה מפרש האגרא דכלה בשם הרב אלשיך על פסוק זה שעל האדם להקדים סירוב מוחלט בלא נתינת טעם, כי המתווכח עם היצר בטענות שכל נלכד בסתירותיו, ולכן הקדים יוסף וימאן בלא טעם ורק לבסוף ויאמר.",
       "verification": {

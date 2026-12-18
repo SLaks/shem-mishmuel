@@ -285,7 +285,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5677-03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9308,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -308,7 +308,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-c821dadb",
-      "angle_label_he": "השמת דברי תורה על הלב",
+      "angle_label_he": "קושיא בלשון על לבבך ודברי הרבי מקוצק בהנחת הדברים",
       "expounding_sources": [
         {
           "sefaria_ref": "Midrash Tannaim on Deuteronomy 6:6:1",
@@ -366,14 +366,14 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5677-03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8674,
-          "weakest_dimension": "lexical_fidelity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9305,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8055,
-            "relevance": 0.9,
-            "topic_alignment": 0.8683,
+            "lexical_fidelity": 0.975,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -389,7 +389,6 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-eb824622",
-      "angle_label_he": "קרבת התורה בפה ובלב בעת טרדה",
       "expounding_sources": [
         {
           "sefaria_ref": "Siftei Kohen on Torah, Deuteronomy 30:14:1",
@@ -400,7 +399,8 @@
           "one_line_note_he": "שפתי כהן מבאר שהתורה קרובה בפה ובלב גם בשעה שהאדם טרוד בצרכיו הגשמיים",
           "excerpt_he": "כי קרוב אליך הדבר מאד. אמר להם משה אתם הרחקתם שאי אפשר לעסוק בה אלא ע\"י פלא, לפי שאתם עסוקים בצרכיכם, כנגד זה אמר בפיך, כשיהיה עסק התורה שגור בפיך ואתה מהרהר בה בשעה שאתה עסיק בצרכיך הוה ליה כאלו אתה עוסק בתורה, כמו שארז\"ל בכל דרכיך דעהו. ועל מה שאמרתם שצריך שיהיה האדם כמלאך שיהיו אבריו רוחניים, לזה אמר בלבבך, אינך"
         }
-      ]
+      ],
+      "angle_label_he": "קושיא בלשון על לבבך ודברי הרבי מקוצק בהנחת הדברים"
     },
     {
       "citation_id": "cit-vaeschanan-5677-03-03",
@@ -429,7 +429,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5677-03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.88,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -457,8 +457,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-f6c844b1",
-      "angle_label_he": "כיוון: רצון השבטים להטות פועל חלום יוסף"
+      "angle_id": "ang-a0001f77",
+      "angle_label_he": "רצון השבטים להטות פועל חלום יוסף ממלוכה לממשלה תחת יהודה"
     },
     {
       "citation_id": "cit-vaeschanan-5677-03-06",
@@ -487,7 +487,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5677-03-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -510,7 +510,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-ea345b01",
-      "angle_label_he": "התעוררות לב דוד לבניין הבית",
+      "angle_label_he": "ביאור על לבבך שהציווי יעמוד למעלה מן הרצון והעריבות",
       "expounding_sources": [
         {
           "sefaria_ref": "Abarbanel on I Kings 8:17:1",
@@ -560,13 +560,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5677-03-s02-074",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -608,7 +608,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5677-03-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -635,9 +635,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Akeidat Yitzchak, Pressburg 1849",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002034858",
-      "angle_id": "ang-fb00b830",
-      "angle_label_he": "כיוון: טעם קריאת פרשת ואהבת בשם"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002034858"
     },
     {
       "citation_id": "cit-vaeschanan-5677-03-09",
@@ -666,13 +664,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vaeschanan-5677-03-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -715,7 +713,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5677-03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -757,7 +755,7 @@
         }
       ],
       "angle_id": "ang-eb744a00",
-      "angle_label_he": "הליכת אברהם לשם מצווה בלבד",
+      "angle_label_he": "הקבלה לדברי האבני נזר בהליכת אברהם לשם הציווי לבדו",
       "expounding_sources": [
         {
           "sefaria_ref": "Alshekh on Torah, Genesis 12:4:1",
@@ -799,7 +797,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Deuteronomy%2C_Vaetchanan_13.3",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "בפ' ואהבת את ה\"א וכו' והיו הדברים האלה. פי' בספרי וברש\"י. מהו האהבה והיו הדברים שמתוך כך אתה מכיר כו'. פי' שאהבה זו היא התורה והקב\"ה נתן בכל נפש מישראל הדברים האלה כדכתי' א\"ה האלה דיבר ה' א\"כ קהלכם ק\"ג ולא יסף פי' חז\"ל ולא פסק שלעולם יכול כל איש ישראל למצוא בלבו דברי תורה כמ\"ש יגעתי ומצאתי תאמין. והוא אש האהבה דכתי' עלי' מים רבים לא יוכלו לכבות א\"ה. כדאיתא עבירה מכבה מצוה ואינה מכבה תורה [וכן דרשו חז\"ל בפסוק הבן יקיר כו' מדי דברי בו די דיבורי שנתתי בו כו'] וכתי' כה דברי כאש נאום ה'. וזהו העדות ע\"י התורה שנתן לנו הקב\"ה שאוהב אותנו כמ\"ש ע\"ז הבוחר בע\"י באהבה. ובכח זה יכולין למצוא האהבה בלב להש\"י. כי אהבה זו אינה תלוי' בדבר כמ\"ש לא מרובכם כו' חשק ה' כו' כי מאהבת ה' אתכם כו'. פי' שהיא אהבה שאינה תלוי' בדבר רק כי חלק ה' עמו. ומצינו בשעת החטא כתי' נתנה עלי בקולה ע\"כ שנאתי'. שהשנאה הוא רק ע\"י סיבה. ובטל דבר בטל...",
+      "target_excerpt_he": "בפ' ואהבת את ה\"א וכו' והיו הדברים האלה. פי' בספרי וברש\"י. מהו האהבה והיו הדברים שמתוך כך אתה מכיר כו'. פי' שאהבה זו היא התורה והקב\"ה נתן בכל נפש מישראל הדברים האלה כדכתי' א\"ה האלה דיבר ה' א\"כ קהלכם ק\"ג ולא יסף פי' חז\"ל ולא פסק שלעולם יכול כל איש ישראל למצוא בלבו דברי תורה כמ\"ש יגעתי ומצאתי תאמין. והוא אש האהבה דכתי' עלי' מים רבים לא יוכלו לכבות א\"ה. כדאיתא עבירה מכבה מצוה ואינה מכבה תורה [וכן דרשו חז\"ל בפסוק הבן יקיר כו' מדי דברי בו די דיבורי שנתתי בו כו'] וכתי' כה דברי כאש נאום ה'. וזהו העדות ע\"י התורה שנתן לנו הקב\"ה שאוהב אותנו כמ\"ש ע\"ז הבוחר בע\"י באהבה. ובכח זה יכולין למצוא האהבה בלב להש\"י. כי אהבה זו אינה תלוי' בדבר כמ\"ש לא מרובכם כו' חשק ה' כו' כי מאהבת ה' אתכם כו'. פי' שהיא אהבה שאינה תלוי' בדבר רק כי חלק ה' עמו. ומצינו בשעת החטא כתי' נתנה עלי בקולה ע\"כ שנאתי'....",
       "relationship_type": "complementary_angle",
       "footnote_he": "השפת אמת מבאר שהדברים האלה הם אש אהבת התורה הנטועה בכל נפש מישראל ואינה תלויה בדבר, ומשלים בכך את דברי השם משמואל על הנחת הדברים על הלב.",
       "verification": {

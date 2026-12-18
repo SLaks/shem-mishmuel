@@ -479,7 +479,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5673-05-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -516,9 +516,7 @@
           250,
           324
         ]
-      ],
-      "angle_id": "ang-97354ec3",
-      "angle_label_he": "כיוון: לקיחת כוח העזות של מלכות יוון"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5673-05-s02-02",
@@ -545,13 +543,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-05-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4726,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.297,
-            "relevance": 0.5914,
+            "relevance": 0.5913,
             "topic_alignment": 0.1699,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -575,7 +573,7 @@
         ]
       ],
       "angle_id": "ang-e480394c",
-      "angle_label_he": "כיוון: לקיחת כוח העזות של מלכות יוון"
+      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים"
     },
     {
       "citation_id": "cit-chanukah-5673-05-s02-03",
@@ -602,7 +600,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5673-05-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -630,9 +628,7 @@
           29,
           48
         ]
-      ],
-      "angle_id": "ang-44c489a1",
-      "angle_label_he": "כיוון: לקיחת כוח העזות של מלכות יוון"
+      ]
     },
     {
       "citation_id": "cit-vag-chanukah-5673-05-02-015",
@@ -660,14 +656,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-chanukah-5673-05-02-015",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6589,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4286,
-            "relevance": 0.8272,
-            "topic_alignment": 0.7465,
+            "relevance": 0.8271,
+            "topic_alignment": 0.7463,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -688,9 +684,7 @@
           48,
           72
         ]
-      ],
-      "angle_id": "ang-e0ee1c67",
-      "angle_label_he": "כיוון: לקיחת כוח העזות של מלכות יוון"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5673-05-s02-04",
@@ -717,7 +711,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-05-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -746,8 +740,8 @@
           61
         ]
       ],
-      "angle_id": "ang-bfced737",
-      "angle_label_he": "כיוון: לקיחת כוח העזות של מלכות יוון"
+      "angle_id": "ang-3ce4071d",
+      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים"
     },
     {
       "citation_id": "cit-chanukah-5673-05-s02-05",
@@ -774,13 +768,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5673-05-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -788,8 +782,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -803,8 +799,8 @@
           96
         ]
       ],
-      "angle_id": "ang-1a4e33f1",
-      "angle_label_he": "כיוון: לקיחת כוח העזות של מלכות יוון"
+      "angle_id": "ang-86724436",
+      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים"
     },
     {
       "citation_id": "cit-chanukah-5673-05-s02-06",
@@ -831,7 +827,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-05-s02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7296,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -861,7 +857,7 @@
         ]
       ],
       "angle_id": "ang-83b3317d",
-      "angle_label_he": "כיוון: לקיחת כוח העזות של מלכות יוון"
+      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים"
     },
     {
       "citation_id": "cit-chanukah-5673-05-s03-01",
@@ -888,13 +884,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-05-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7274,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6537,
+            "relevance": 0.6538,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -917,8 +913,8 @@
           189
         ]
       ],
-      "angle_id": "ang-af831e82",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר"
+      "angle_id": "ang-ee980c11",
+      "angle_label_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון"
     },
     {
       "citation_id": "cit-chanukah-5673-05-s03-02",
@@ -945,7 +941,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5673-05-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -975,7 +971,7 @@
         ]
       ],
       "angle_id": "ang-e0db386a",
-      "angle_label_he": "כיוון: תנאי הלשמה והביטול בנטילת העזות ובדיני"
+      "angle_label_he": "תנאי הלשמה והביטול בנטילת העזות ובדיני איסור הנאה ואבוקה"
     },
     {
       "citation_id": "cit-chanukah-5673-05-s03-03",
@@ -1002,14 +998,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-05-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6889,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4783,
             "relevance": 0.9,
-            "topic_alignment": 0.6793,
+            "topic_alignment": 0.6788,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1030,9 +1026,7 @@
           324,
           367
         ]
-      ],
-      "angle_id": "ang-98a2ffaa",
-      "angle_label_he": "כיוון: תנאי הלשמה והביטול בנטילת העזות ובדיני"
+      ]
     },
     {
       "citation_id": "cit-mem-chanukah-5673-06-s03-01",
@@ -1061,13 +1055,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5673-06-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7337,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6949,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.7078,
+            "relevance": 0.55,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1075,8 +1069,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
@@ -1089,8 +1085,8 @@
           276
         ]
       ],
-      "angle_id": "ang-f9a3915e",
-      "angle_label_he": "כיוון: תנאי הלשמה והביטול בנטילת העזות ובדיני"
+      "angle_id": "ang-34f9d60a",
+      "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך"
     },
     {
       "citation_id": "cit-chanukah-5673-05-s03-06",
@@ -1117,14 +1113,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-05-s03-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5682,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5804,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3181,
-            "relevance": 0.5847,
-            "topic_alignment": 0.6606,
+            "lexical_fidelity": 0.3354,
+            "relevance": 0.6156,
+            "topic_alignment": 0.6605,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1139,9 +1135,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Ner Mitzvah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2012",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002302983/NLI",
-      "angle_id": "ang-ca654392",
-      "angle_label_he": "כיוון: תנאי הלשמה והביטול בנטילת העזות ובדיני"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002302983/NLI"
     },
     {
       "citation_id": "cit-mem-chanukah-5673-06-s03-02",
@@ -1170,7 +1164,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5673-06-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5823,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -1193,7 +1187,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
       "angle_id": "ang-c93a9f2c",
-      "angle_label_he": "כיוון: ייחוד חושך יוון הממשי וזכיית ישראל"
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
     }
   ],
   "parallels": [
@@ -1251,7 +1245,7 @@
       "sefaria_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_I_31",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "והנה דניאל שראה החיה (-השניה-) [השלישית] שהיא נמר, ונבוכדנצר ראה אותה נחושת (דניאל ב, לט), הכל הוא ענין אחד, כי נאמר על העז פנים - כמו שהוא נמר שהוא עז- \"ומצחך נחושה\" (ישעיה מח, ד). ויראה כי בשביל כך היה לנמר שראה דניאל ד' גדפין של עוף (דניאל ז, ו), שבשביל שהיו עזים, הלכו לכבוש את כל העולם. כי מי שאינו עז, יש בו כובד הטבע, ומבקש ההנחה, ואינו מבקש התנועה. אבל מי שהוא עז, הוא כמו אש, כמו שאמר[נו] למעלה, כי העז הוא כמו אש, אשר אין לו ההנחה כלל. ולכך היה מלכות הזה משוטט בכל העולם. ולפיכך אלכסנדר, שהוא עיקר במלכות (-רביעית-) [שלישית], הלך...",
+      "target_excerpt_he": "והנה דניאל שראה החיה (-השניה-) [השלישית] שהיא נמר, ונבוכדנצר ראה אותה נחושת (דניאל ב, לט), הכל הוא ענין אחד, כי נאמר על העז פנים - כמו שהוא נמר שהוא עז- \"ומצחך נחושה\" (ישעיה מח, ד). ויראה כי בשביל כך היה לנמר שראה דניאל ד' גדפין של עוף (דניאל ז, ו), שבשביל שהיו עזים, הלכו לכבוש את כל העולם. כי מי שאינו עז, יש בו כובד הטבע, ומבקש ההנחה, ואינו מבקש התנועה. אבל מי שהוא עז, הוא כמו אש, כמו שאמר[נו] למעלה, כי העז הוא כמו אש, אשר אין לו ההנחה כלל. ולכך היה מלכות הזה משוטט בכל העולם. ולפיכך אלכסנדר, שהוא עיקר במלכות (-רביעית-) [שלישית], הלך לכבוש כל העולם, כמו שידוע שהלך לכבוש את כל העולם, מה שלא עשה שום מלך. וזה שראה על הנמר הזה ד' גדפין (דניאל ז, ו), שיהיה פורח כמו עוף לכל ד' רוחות העולם....",
       "relationship_type": "lineage_root",
       "footnote_he": "המהרל בספר נר מצוה מבאר שמלכות יוון שנמשלה לנמר עז בדניאל ונחושת בחלום נבוכדנצר מורה על עזות פנים כנגד מצחך נחושה, וטבע העז שהוא דומה לאש שאין לו מנוחה אלא תנועה מתמדת לכבוש את העולם. דבריו משלימים את שורש מאמרנו, לפיו דווקא אש העזות הבלתי נחה של יוון נשאבה בקדושת החשמונאים לרפואה מן המכה עצמה.",
       "verification": {
@@ -1323,7 +1317,7 @@
       "sefaria_url": "https://www.sefaria.org/Tosafot_on_Yoma_82a.13.1",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...ועוד פשיטא דלא היה חפץ להורגה כי היה בורח על נפשו ואדרבה היה צריך שתטמינהו שלא ימצאוהו הרודפים והיא שידלתו בדברים עד שבא עליה כדי להתיש כחו כמו שמוכיח בענין אלא יש לומר משום דקאמרינן לעיל מינה גדולה עבירה לשמה ממצוה שלא לשמה דכתיב מנשים באהל תבורך מאן נינהו מנשים באהל שרה רבקה רחל ולאה פי' שהאמהות נתכוונו להבנות מבעליהן ופריך אמאי הכתוב משבחה טפי מנשים באהל והא קא מיתהניא מעבירה ומשני לא הוה לה הנאה כולי האי דצערה היה גדול מהנאתה דטובתן של רשעים רעה היא אצל צדיקים ואף על גב דבפרק מצות חליצה (יבמות דף קג.) פריך נמי הכי אף על פי שאין...",
+      "target_excerpt_he": "...ערוה אע\"ג דאמרינן פרק המניח (ב\"ק דף לב.) ונכרתו הנפשות העושות הנאה לתרוייהו אית להו מכל מקום בלא הנאה נמי מיחייבא כגון שלא כדרכה אע\"ג דמיקרי עינוי ועוד דאי אפשר שלא תיהנה קצת ועוד אם נתכוונה להציל עצמה במה הכתוב משבחה והלא לצורך עצמה עשתה ועוד פשיטא דלא היה חפץ להורגה כי היה בורח על נפשו ואדרבה היה צריך שתטמינהו שלא ימצאוהו הרודפים והיא שידלתו בדברים עד שבא עליה כדי להתיש כחו כמו שמוכיח בענין אלא יש לומר משום דקאמרינן לעיל מינה גדולה עבירה לשמה ממצוה שלא לשמה דכתיב מנשים באהל תבורך מאן נינהו מנשים באהל שרה רבקה רחל ולאה פי' שהאמהות נתכוונו להבנות מבעליהן ופריך אמאי הכתוב משבחה טפי מנשים באהל והא קא מיתהניא מעבירה ומשני לא הוה לה הנאה כולי האי דצערה היה גדול מהנאתה דטובתן של רשעים רעה היא אצל צדיקים ואף על גב דבפרק מצות חליצה (יבמות דף קג.) פריך נמי הכי אף על פי שאין...",
       "relationship_type": "halachic_bridge",
       "footnote_he": "בתוספות יומא מבואר תירוץ הגמרא שצערה של יעל היה גדול מהנאתה ולכן נחשב מעשה לעבירה לשמה גמורה. דיוק הלכתי זה הוא יסוד הוכחת המאמר שמידה מפוקפקת כשרה בקדושה רק כשאין בה שום נגיעת הנאה עצמית.",
       "verification": {

@@ -907,7 +907,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-05-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7332,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -936,8 +936,8 @@
           141
         ]
       ],
-      "angle_id": "ang-2abc75f5",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר"
+      "angle_id": "ang-b3b68a9d",
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-01",
@@ -964,13 +964,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5679-05-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1020,14 +1020,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-05-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7172,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7582,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5833,
-            "relevance": 0.6871,
-            "topic_alignment": 0.695,
+            "lexical_fidelity": 0.6447,
+            "relevance": 0.7418,
+            "topic_alignment": 0.7429,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1062,8 +1062,8 @@
           445
         ]
       ],
-      "angle_id": "ang-49f5ccb8",
-      "angle_label_he": "כיוון: שאלת נס השמן ושליטת היוונים"
+      "angle_id": "ang-628baeec",
+      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-04",
@@ -1090,7 +1090,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-05-s03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4044,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1122,7 +1122,7 @@
         ]
       ],
       "angle_id": "ang-7282b47d",
-      "angle_label_he": "כיוון: קטרוג הערלה ופירוד ישראל ותיקון"
+      "angle_label_he": "קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-06",
@@ -1150,7 +1150,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-05-s03-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1173,8 +1173,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-779f8ea3",
-      "angle_label_he": "כיוון: קטרוג הערלה ופירוד ישראל ותיקון"
+      "angle_id": "ang-6512cbfb",
+      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל"
     },
     {
       "citation_id": "cit-cue-chanukah-5679-05-s03-055",
@@ -1203,7 +1203,7 @@
         "confidence": 0.8,
         "audit_id": "aud-cit-cue-chanukah-5679-05-s03-055",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8031,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1228,8 +1228,6 @@
           147
         ]
       ],
-      "angle_id": "ang-f16d7488",
-      "angle_label_he": "כיוון: קטרוג הערלה ופירוד ישראל ותיקון",
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
@@ -1260,7 +1258,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-05-s03-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.739,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1289,8 +1287,8 @@
           105
         ]
       ],
-      "angle_id": "ang-8c890b8f",
-      "angle_label_he": "כיוון: קטרוג הערלה ופירוד ישראל ותיקון"
+      "angle_id": "ang-c2c85fc0",
+      "angle_label_he": "קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-09",
@@ -1317,13 +1315,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5679-05-s03-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1378,7 +1376,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-05-s03-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8296,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1417,7 +1415,7 @@
         ]
       ],
       "angle_id": "ang-4f20b42f",
-      "angle_label_he": "כיוון: הקבלת נרות חנוכה והלל לתיקון המוח"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-12",
@@ -1437,7 +1435,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בספריא הנוסח בפסוק הוא 'בימים ההמה ... דרכים' במקום 'בימים ההם ... דורכים'."
+        "girsa_variant_note_he": "בנוסח המקרא הנוסח בפסוק הוא 'בימים ההמה ... דרכים' במקום 'בימים ההם ... דורכים'."
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1445,7 +1443,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-05-s03-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.676,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
@@ -1486,7 +1484,7 @@
         ]
       ],
       "angle_id": "ang-e393a32a",
-      "angle_label_he": "כיוון: קטרוג הערלה ופירוד ישראל ותיקון"
+      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-14",
@@ -1513,13 +1511,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-05-s03-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1527,8 +1525,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1542,8 +1542,8 @@
           37
         ]
       ],
-      "angle_id": "ang-cd905966",
-      "angle_label_he": "כיוון: הקשת גניבת השכל האלוקי בחילול התורה"
+      "angle_id": "ang-fd91c456",
+      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-15",
@@ -1570,7 +1570,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-chanukah-5679-05-s03-15",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1602,7 +1602,7 @@
         ]
       ],
       "angle_id": "ang-aaf033b3",
-      "angle_label_he": "כיוון: קטרוג הערלה ופירוד ישראל ותיקון"
+      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-17",
@@ -1629,7 +1629,7 @@
         "confidence": 0.93,
         "audit_id": "aud-cit-chanukah-5679-05-s03-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1656,12 +1656,12 @@
           82
         ]
       ],
-      "angle_id": "ang-35cac022",
-      "angle_label_he": "כיוון: מאיבוד האחדות על ידי פגם",
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Daat Siddur Ashkenaz",
-      "source_version_url": "http://www.daat.ac.il/daat/sidurim/tohen3.htm"
+      "source_version_url": "http://www.daat.ac.il/daat/sidurim/tohen3.htm",
+      "angle_id": "ang-343af236",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-18",
@@ -1688,7 +1688,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-05-s03-18",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7596,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1718,7 +1718,7 @@
         ]
       ],
       "angle_id": "ang-adaf6a29",
-      "angle_label_he": "כיוון: קטרוג הערלה ופירוד ישראל ותיקון"
+      "angle_label_he": "קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-19",
@@ -1745,7 +1745,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-05-s03-19",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1774,8 +1774,8 @@
           122
         ]
       ],
-      "angle_id": "ang-91be1db7",
-      "angle_label_he": "כיוון: קטרוג הערלה ופירוד ישראל ותיקון"
+      "angle_id": "ang-628d5433",
+      "angle_label_he": "הורדת יהודה מגדולתו משום ששתיקתו נחשבה פגם במדת המלוכה"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-20",
@@ -1802,7 +1802,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-05-s03-20",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8106,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1831,9 +1831,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-9c871816",
-      "angle_label_he": "כיוון: קטרוג הערלה ופירוד ישראל ותיקון"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-21",
@@ -1861,7 +1859,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-05-s03-21",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1900,7 +1898,7 @@
         ]
       ],
       "angle_id": "ang-44b206a9",
-      "angle_label_he": "כיוון: דיוק במילת עד בברכת יהודה"
+      "angle_label_he": "דיוק במילת עד בברכת יהודה על גבול מעלתו העצמית"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-22",
@@ -1927,12 +1925,12 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-05-s03-22",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7487,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7331,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5668,
+            "lexical_fidelity": 0.5352,
             "relevance": 0.9,
             "topic_alignment": 0.8571,
             "surrounding_context": 0.9,
@@ -1957,7 +1955,7 @@
         ]
       ],
       "angle_id": "ang-6ea34f54",
-      "angle_label_he": "כיוון: קטרוג הערלה ופירוד ישראל ותיקון"
+      "angle_label_he": "קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s04-01",
@@ -1984,13 +1982,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5679-05-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1998,17 +1996,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-f1618f49",
-      "angle_label_he": "כיוון: יישוב הקושיה שהנס בנרות מורה"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s04-02",
@@ -2035,7 +2033,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-05-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7753,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2063,9 +2061,7 @@
           209,
           232
         ]
-      ],
-      "angle_id": "ang-a9c1e125",
-      "angle_label_he": "כיוון: יישוב הקושיה שהנס בנרות מורה"
+      ]
     }
   ],
   "parallels": [
@@ -2087,7 +2083,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_4.1-7",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "שנת תרע\"ג. מקץ ושבת חנוכה יש להבין שלא מצינו חטא בימי חשמונאים ומדוע עמדה עליהם מלכות יון הרשעה, ובב\"ח איתא שהי' מפני התרשלות בעבודה, וגם זה טעמא בעי מדוע באמת התרשלו אחרי שהי' עדה קדושה חסידים פרושים צדיקים אחר שמעון הצדיק שהי' נסים נגלים במקדש וישראל נרצים להשי\"ת, מאין באה שהכלל ישראל נתרשלו בעבודה, אך בזוה\"ק ח\"ב (רנ\"ח.) דשלטנא דילי' לא הוה כבית ראשון דהוה בי' שלמא תדיר בגין דמלכא דשלמא דילי' תדיר הוה בגוי' וע\"ד הוה בשלם, בית שני לא הוי בי' שלם הכי בגין דערלה קטרוגא בי' תדיר וע\"ד הוו כהנא זמינין בגוי' לקטרגא בהאי ערלה ולהו אצטריך...",
+      "target_excerpt_he": "שנת תרע\"ג. מקץ ושבת חנוכה יש להבין שלא מצינו חטא בימי חשמונאים ומדוע עמדה עליהם מלכות יון הרשעה, ובב\"ח איתא שהי' מפני התרשלות בעבודה, וגם זה טעמא בעי מדוע באמת התרשלו אחרי שהי' עדה קדושה חסידים פרושים צדיקים אחר שמעון הצדיק שהי' נסים נגלים במקדש וישראל נרצים להשי\"ת, מאין באה שהכלל ישראל נתרשלו בעבודה, אך בזוה\"ק ח\"ב (רנ\"ח.) דשלטנא דילי' לא הוה כבית ראשון דהוה בי' שלמא תדיר בגין דמלכא דשלמא דילי' תדיר הוה בגוי' וע\"ד הוה בשלם, בית שני לא הוי בי' שלם הכי בגין דערלה קטרוגא בי' תדיר וע\"ד הוו כהנא זמינין בגוי' לקטרגא בהאי ערלה ולהו אצטריך מלה לקטרגא בהדה ולאגנא על בית שני עכ\"ל, הנה מבואר בזוהר טעם דלא הוה שלם בבית שני [בודאי כוונתו על שנאת חנם שהי' שם] בגין דערלה קטרוגא בי' תדיר, ולזה הי' צריכין שהכהנים יקטרגו בהאי ערלה ובודאי הכוונה על החשמונאים בימי יוונים שהישועה הי' ע\"י...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר בפרשת מקץ בשנת תרעג מביא השם משמואל את אותו תמהון על דברי הב״ח לאחר דורו של שמעון הצדיק, ומצטט במלואו את לשון הזוהר הקדוש בחלק ב דף רנח עמוד א שבית שני לא היה בו שלום תדיר כבית ראשון מפני שקטרוג הערלה היה מצוי בו תמיד ועל כן נזדמנו בו כוהנים לקטרג נגדה. מקור זה משלים את דברי מאמרנו שפגם הערלה גרם לפירוד ושהכוהנים בני אהרן אוהב השלום תיקנוהו.",
       "verification": {

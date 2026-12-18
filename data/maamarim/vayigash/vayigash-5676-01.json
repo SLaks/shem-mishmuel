@@ -945,7 +945,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5676-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8192,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -974,7 +974,7 @@
         ]
       ],
       "angle_id": "ang-1f8a60f4",
-      "angle_label_he": "כיוון: יישוב דברי הזוהר בעניין עצת יוסף"
+      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה"
     },
     {
       "citation_id": "cit-cue-vayigash-5676-01-s02-455",
@@ -1003,7 +1003,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5676-01-s02-455",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8612,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1030,9 +1030,7 @@
           513,
           565
         ]
-      ],
-      "angle_id": "ang-cc747e63",
-      "angle_label_he": "כיוון: הצגת דברי הזוהר ותמיהת אריכות צער"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5676-01-04",
@@ -1061,13 +1059,13 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5676-01-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1075,8 +1073,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1090,7 +1090,7 @@
         ]
       ],
       "angle_id": "ang-6ea01e28",
-      "angle_label_he": "כפילות דברי יהודה מה נצטדק",
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "expounding_sources": [
         {
           "sefaria_ref": "Alshekh on Torah, Genesis 44:18:2",
@@ -1130,13 +1130,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5676-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
-          "weakest_dimension": "lexical_fidelity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7409,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1145,9 +1145,10 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "AMBIGUOUS_TITLE_MISMATCH"
           ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1159,9 +1160,7 @@
           224,
           234
         ]
-      ],
-      "angle_id": "ang-7c90ee79",
-      "angle_label_he": "כיוון: חלוקת חטא המכירה לעיוות הדין שבשכל"
+      ]
     },
     {
       "citation_id": "cit-cue-vayigash-5676-01-s03-458",
@@ -1190,7 +1189,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5676-01-s03-458",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8402,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1224,9 +1223,7 @@
           0,
           207
         ]
-      ],
-      "angle_id": "ang-438390b8",
-      "angle_label_he": "כיוון: חלוקת חטא המכירה לעיוות הדין שבשכל"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5676-01-06",
@@ -1255,7 +1252,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5676-01-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1293,7 +1290,7 @@
         ]
       ],
       "angle_id": "ang-9b286cac",
-      "angle_label_he": "מידה כנגד מידה בעונש האחים",
+      "angle_label_he": "חלוקת חטא המכירה לעיוות הדין שבשכל ואכזריות שבמידות הלב",
       "expounding_sources": [
         {
           "sefaria_ref": "Rashbam on Genesis 42:21:1",
@@ -1351,13 +1348,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5676-01-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.952,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7769,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1365,8 +1362,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1378,9 +1377,7 @@
           176,
           187
         ]
-      ],
-      "angle_id": "ang-0d35c516",
-      "angle_label_he": "כיוון: בירור שתשובת האחים ואף טענת ראובן"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5676-01-08",
@@ -1409,7 +1406,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5676-01-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8354,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -1440,7 +1437,7 @@
         ]
       ],
       "angle_id": "ang-7e6d5614",
-      "angle_label_he": "הבחנה בין הודאת האחים לדברי ראובן",
+      "angle_label_he": "בירור שתשובת האחים ואף טענת ראובן נסובו רק על האכזריות",
       "expounding_sources": [
         {
           "sefaria_ref": "Toledot Yitzchak on Torah, Genesis 42:22:1",
@@ -1480,7 +1477,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5676-01-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8721,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1502,12 +1499,10 @@
       "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
       "quote_spans": [
         [
-          147,
+          142,
           306
         ]
-      ],
-      "angle_id": "ang-2ff069a4",
-      "angle_label_he": "כיוון: בירור שתשובת האחים ואף טענת ראובן"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5676-01-02",
@@ -1536,7 +1531,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5676-01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.912,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1564,8 +1559,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-e886ec48",
-      "angle_label_he": "זיהוי האחד ומציאת הכסף באמתחת",
+      "angle_id": "ang-a00be9dd",
+      "angle_label_he": "יישוב תמיהת האחים במציאת הכסף בהבחנה בין שני החטאים",
       "expounding_sources": [
         {
           "sefaria_ref": "Hadar Zekenim on Torah, Genesis 42:27:1",
@@ -1605,7 +1600,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5676-01-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9186,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1628,7 +1623,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-5f9b7da0",
-      "angle_label_he": "יראת האחים מחמת עוון המכירה",
+      "angle_label_he": "יישוב תמיהת האחים במציאת הכסף בהבחנה בין שני החטאים",
       "expounding_sources": [
         {
           "sefaria_ref": "Siftei Kohen on Torah, Genesis 43:18:1",
@@ -1651,7 +1646,7 @@
       ],
       "quote_spans": [
         [
-          77,
+          73,
           263
         ]
       ]
@@ -1683,13 +1678,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5676-01-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8993,
-          "weakest_dimension": "lexical_fidelity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8709,
-            "relevance": 0.9407,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1715,7 +1710,7 @@
         }
       ],
       "angle_id": "ang-59768bba",
-      "angle_label_he": "חרדת האחים ודבריהם מה זאת עשה",
+      "angle_label_he": "יישוב תמיהת האחים במציאת הכסף בהבחנה בין שני החטאים",
       "expounding_sources": [
         {
           "sefaria_ref": "Gur Aryeh on Bereishit 42:28:2",
@@ -1764,13 +1759,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5676-01-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1778,8 +1773,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1802,7 +1799,7 @@
         ]
       ],
       "angle_id": "ang-0a236cf6",
-      "angle_label_he": "פשר תמיהת מה זאת עשה",
+      "angle_label_he": "תמיהת האחים על הכסף השב ודין שגגת תלמיד",
       "expounding_sources": [
         {
           "sefaria_ref": "Rashbam on Genesis 42:28:1",
@@ -1860,13 +1857,13 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5676-01-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1874,8 +1871,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1883,17 +1882,8 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-b2e17073",
-      "angle_label_he": "טענת האחים במעשה הגביע",
+      "angle_label_he": "דיוק בלשון מציאה בפרשת הגביע כרמז להכרת עיוות הדין",
       "expounding_sources": [
-        {
-          "sefaria_ref": "Alshekh on Torah, Genesis 44:18:2",
-          "display_he": "אלשיך על התורה, בראשית מ״ד:י״ח:ב׳",
-          "sefaria_url": "https://www.sefaria.org/Alshekh_on_Torah%2C_Genesis_44.18.2",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "טענת האחים במעשה הגביע",
-          "one_line_note_he": "האלשיך מפרש את כפל לשון האחים מה נאמר ומה נצטדק מול האשמת נטילת גביע הניחוש.",
-          "excerpt_he": "וע\"פ דרכנו נשית לב אל כפל מאמרם. מה נאמר מה נדבר מה נצטדק. אך הנה יוסף אמר אליהם מה המעשה הזה אשר עשיתם לומר הנה ידעתי כי לא על שווי כסף הגביע לגנוב היתה הכוונה כי הלא השבתם כסף הנמצא באמתחותיכם אך אין ספק כי על סגולת הניחוש שבו חמדתם אותו. ומה המעשה הזה בלי דעת כי הלא ידעתם כי נחש ינחש איש אשר כמוני בחכמה אך לא אתם"
-        },
         {
           "sefaria_ref": "Rabbeinu Chananel on Genesis 44:16:1",
           "display_he": "רבינו חננאל על בראשית מ״ד:ט״ז:א׳",
@@ -1948,7 +1938,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vayigash-5676-01-s07-459",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6948,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1969,9 +1959,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-996e7b56",
-      "angle_label_he": "כיוון: ביאור מדוע תשובת הלב אינה מועילה"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-vayigash-5676-01-30",
@@ -2000,7 +1988,7 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vayigash-5676-01-30",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2023,7 +2011,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-297dfd1c",
-      "angle_label_he": "כיוון: דברי המדרש וביאור תיקון הלב והשכל"
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף"
     },
     {
       "citation_id": "cit-mem-vayigash-5676-01-s07-01",
@@ -2052,7 +2040,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5676-01-s07-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2081,7 +2069,7 @@
         ]
       ],
       "angle_id": "ang-70d19657",
-      "angle_label_he": "התשובה מתוך הבנת הלב",
+      "angle_label_he": "ביאור מדוע תשובת הלב אינה מועילה לתקן פגם שבמוח",
       "expounding_sources": [
         {
           "sefaria_ref": "Metzudat David on Isaiah 6:10:3",
@@ -2121,7 +2109,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5676-01-s08-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2148,9 +2136,7 @@
           224,
           234
         ]
-      ],
-      "angle_id": "ang-3f559f77",
-      "angle_label_he": "כיוון: עיכוב התוודעות יוסף כפועל דמיוני לעתיד"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5676-01-17",
@@ -2179,7 +2165,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5676-01-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6826,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2212,12 +2198,10 @@
       "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
       "quote_spans": [
         [
-          261,
+          256,
           289
         ]
-      ],
-      "angle_id": "ang-7d80678f",
-      "angle_label_he": "כיוון: כפרת פגם המוח על ידי"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5676-01-18",
@@ -2246,13 +2230,13 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5676-01-18",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2260,8 +2244,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2292,12 +2278,11 @@
       ],
       "quote_spans": [
         [
-          6,
+          0,
           37
         ]
       ],
       "angle_id": "ang-17ffb27c",
-      "angle_label_he": "משמעות מילת כי בפסוק הערבות",
       "expounding_sources": [
         {
           "sefaria_ref": "Alshekh on Torah, Genesis 44:32:1",
@@ -2317,7 +2302,8 @@
           "one_line_note_he": "התפארת יהונתן מפרש את משמעות ערבות יהודה בשמירת בנימין מטומאת מצרים.",
           "excerpt_he": "כי עבדך ערב את הנער מעם אבי לאמר אם לא אביאנו אליך וחטאתי לאבי כל הימים. הנה באמת יש להבין מה היה ערבות של יהודה כי לולא זאת בלא\"ה היו מתים ברעב וא\"כ אין ערבות שלו כלום אבל העיקר שהיה יעקב מתירא כי כאשר יהיה בנימין נשקע במצרים יבוא לידי עבירות זנות וכדומה כי היא ערות הארץ אבות הטומאה וזה מיתה נצחיית ולא חש על מיתה"
         }
-      ]
+      ],
+      "angle_label_he": "כפרת פגם המוח על ידי מסירות יהודה לכיבוד אביו"
     },
     {
       "citation_id": "cit-cue-vayigash-5676-01-s09-460",
@@ -2346,7 +2332,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5676-01-s09-460",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7908,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2367,9 +2353,7 @@
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
-      "angle_id": "ang-737c7114",
-      "angle_label_he": "כיוון: כפרת פגם המוח על ידי"
+      "source_version_url": "https://www.sefaria.org/"
     },
     {
       "citation_id": "cit-vayigash-5676-01-20",
@@ -2398,7 +2382,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5676-01-20",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7914,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2425,9 +2409,7 @@
           504,
           523
         ]
-      ],
-      "angle_id": "ang-02955702",
-      "angle_label_he": "כיוון: כפרת פגם המוח על ידי"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5676-01-s09-01",
@@ -2456,13 +2438,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5676-01-s09-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7409,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2470,8 +2452,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2483,9 +2467,7 @@
           224,
           234
         ]
-      ],
-      "angle_id": "ang-0958e838",
-      "angle_label_he": "כיוון: כפרת פגם המוח על ידי"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5676-01-21",
@@ -2514,7 +2496,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5676-01-21",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9167,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2537,7 +2519,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-b5c65b72",
-      "angle_label_he": "טעם העדפת יהודה עבדות על חזרה",
+      "angle_label_he": "כפרת פגם המוח על ידי מסירות יהודה לכיבוד אביו",
       "expounding_sources": [
         {
           "sefaria_ref": "Ramban on Genesis 44:34:1",
@@ -2595,7 +2577,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5676-01-s09-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2624,7 +2606,7 @@
         ]
       ],
       "angle_id": "ang-5d659455",
-      "angle_label_he": "כיוון: הכפיה השמימית בפי יוסף להתוודע בלא"
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
     },
     {
       "citation_id": "cit-vayigash-5676-01-23",
@@ -2653,7 +2635,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5676-01-23",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8614,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2677,12 +2659,12 @@
       "source_version_url": "https://www.sefaria.org/Midrash_BeChiddush_on_Pesach_Haggadah,_Magid,_First_Half_of_Hallel_4.2",
       "quote_spans": [
         [
-          177,
+          174,
           223
         ]
       ],
       "angle_id": "ang-1a5f95e0",
-      "angle_label_he": "מעלת הענוה לגבי החכמה",
+      "angle_label_he": "קישור הכנעת יהודה לפני יוסף להולדת הענווה מן החכמה",
       "expounding_sources": [
         {
           "sefaria_ref": "Megalleh Amukkot on Parashat VaEtchanan 179:1",
@@ -2722,7 +2704,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5676-01-27",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2771,9 +2753,7 @@
           43,
           77
         ]
-      ],
-      "angle_id": "ang-6ebf7f1a",
-      "angle_label_he": "כיוון: הסבר לשון הזוהר שיוסף דלה"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5676-01-01",
@@ -2802,7 +2782,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5676-01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7901,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -2843,7 +2823,7 @@
         }
       ],
       "angle_id": "ang-c149e00c",
-      "angle_label_he": "דליית העצה הטמונה בלב החכם",
+      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה",
       "expounding_sources": [
         {
           "sefaria_ref": "Immanuel of Rome on Proverbs 20:5:3",
@@ -2892,7 +2872,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5676-01-s12-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6305,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
@@ -2918,12 +2898,10 @@
       "source_version_url": "http://www.toratemetfreeware.com/online/d_root__106_kblh.html",
       "quote_spans": [
         [
-          285,
+          281,
           300
         ]
-      ],
-      "angle_id": "ang-710d6e96",
-      "angle_label_he": "כיוון: היקש לתיקון השבת והבטחת השמים לזכך"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5676-01-29",
@@ -2952,7 +2930,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5676-01-29",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9247,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2974,9 +2952,7 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Shaar HaKavanot",
       "source_version_url": "http://www.hebrew.grimoar.cz/vital/saar_ha-kavanot.htm",
-      "attribution_note_he": "הזמר שייסד האר״י ז״ל מובא במפורש בשער הכוונות בדרושי קידוש ליל שבת.",
-      "angle_id": "ang-e6210707",
-      "angle_label_he": "כיוון: היקש לתיקון השבת והבטחת השמים לזכך"
+      "attribution_note_he": "הזמר שייסד האר״י ז״ל מובא במפורש בשער הכוונות בדרושי קידוש ליל שבת."
     }
   ],
   "parallels": [
@@ -2996,7 +2972,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_3.1-11",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...בלב איש זה יוסף ואיש תבונות ידלנה זה יהודה, אך בזוה\"ק (ר\"א:) מים עמוקים עצה בלב איש דא יהודה וכו' ואיש תבונות ידלנה זה יוסף, ונראה לפרש דמר אמר חדא ומר אמר חדא ולא פליגי ושניהם צודקים, דהנה במדרש לעיל מיני' כי הנה המלכים נועדו עברו יחדיו כי הנה המלכים זה יהודה ויוסף, ויש לדקדק שמשמע שבשביל שהי' מלכים הי' ההגשה, והלא אף בלתי היותם מלכים נמי, ובמדרש הנה ימים באים נאום ה' ונגש חורש בקוצר חורש זה יהודה [ובילקוט מסיים בה שנאמר ארכיב אפרים יחרוש יהודה], בקוצר זה יוסף והנה אנחנו מאלמים אלומים, ויש להבין הענין מהו שזה נקרא חורש וזה קוצר, וכ\"ק אבי אדומו\"ר זצל\"ה הגיד עפ\"י מאמר הש\"ס מ\"ק מה דרכו של חורש לרפויי ארעא שלעומתו בנפש האדם לרפות ולרכך את קשיות לבו והוא כענין שאמר הכתוב והסירותי את לב האבן מבשרכם ונתתי לכם לב בשר, וכמו שריפוי הארץ הוא צורך שתוכל לקבל לתוכה את גרעוני הזריעה, כן בנפש ריפוי וריכוך קשיות הלב הוא...",
+      "target_excerpt_he": "שנת תרע\"ג במדרש כתיב מים עמוקים עצה בלב איש וגו' לבאר עמוקה מלאה צונן וכו' התחילו הכל דולין הימנה ושותין כך לא זז יהודה משיב ליוסף דבר על דבר עד שעמד על לבו, ע\"כ, והנה לפי\"ז הפי' בלב איש זה יוסף ואיש תבונות ידלנה זה יהודה, אך בזוה\"ק (ר\"א:) מים עמוקים עצה בלב איש דא יהודה וכו' ואיש תבונות ידלנה זה יוסף, ונראה לפרש דמר אמר חדא ומר אמר חדא ולא פליגי ושניהם צודקים, דהנה במדרש לעיל מיני' כי הנה המלכים נועדו עברו יחדיו כי הנה המלכים זה יהודה ויוסף, ויש לדקדק שמשמע שבשביל שהי' מלכים הי' ההגשה, והלא אף בלתי היותם מלכים נמי, ובמדרש הנה ימים באים נאום ה' ונגש חורש בקוצר חורש זה יהודה [ובילקוט מסיים בה שנאמר ארכיב אפרים יחרוש יהודה], בקוצר זה יוסף והנה אנחנו מאלמים אלומים, ויש להבין הענין מהו שזה נקרא חורש וזה קוצר, וכ\"ק אבי אדומו\"ר זצל\"ה הגיד עפ\"י מאמר הש\"ס מ\"ק מה דרכו של חורש...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "יישוב קודם של המחבר למחלוקת הזוהר והמדרש בפסוק מים עמוקים עצה בלב איש הנרמז בפתיחת המאמר.",
       "verification": {
@@ -3020,7 +2996,7 @@
       "parallel_id": "par-vayigash-5676-01-02",
       "tier": "iyun",
       "seg_index": 11,
-      "dibur_hamatchil_he": "בזוה\"ק (ר\"א:) מים עמוקים בלב איש זה יהודה ואיש תבונות",
+      "dibur_hamatchil_he": "ולפי האמור יובן דברי הזוה\"ק מים עמוקים",
       "target_work": {
         "sefer_he": "שפת אמת",
         "author_he": "רבי יהודה אריה ליב אלתר מגור",
@@ -3069,7 +3045,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_1.5-6",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...שנאמר מחשבה שלא חשבה בעבירה כו' שזכה עבור זה לעניני עוה\"ז, משמע שגם עבודה במחשבה איננו נחשב לעבודה שהיא במצפון, ובאמת המחשבה נקראת רק לבוש הנפש, ונראה שזוכין לעוה\"ב רק ברגשי הנפש שהנפש נתרגש בעשיית המצות ובלימוד התורה, וזהו העבודה שהיא במצפון הלב ובשבילה זוכין לחהעוה\"ב, אבל כל עוד שהנפש איננה נרגשת אף שלומד ומתפלל כל היום, כל עוד שהוא ברוח קר עדיין הוא מבחוץ, והבן זה שהוא עיקר גדול בדרכי העבודה: ויצא לבם ויחרדו איש אל אחיו לאמר מה זאת עשה אלקים לנו, הלא כבר אמרו אבל אשמים אנחנו והתודו על מכירת יוסף שבשביל זה באה עליהם הצרה הזאת, ומה זה שחזרו ותמהו מה זאת וגו' הלא ידוע הי' להם בשביל מה, וכ\"ק אבי אדמו\"ר זצללה\"ה הכ\"מ אמר בזה דבר נחמד, דהנה השבטים חשבו את יוסף לרודף כמבואר בספרים, ולפי טעותם דין אמת דנו אותו, אך באשר עוותו את הדין בשוגג נדונו במדה כנגד מדה שגם עליהם נעשה עיוות הדין, ע\"כ במה שאמר להם מרגלים אתם...",
+      "target_excerpt_he": "...עשה אלקים לנו, הלא כבר אמרו אבל אשמים אנחנו והתודו על מכירת יוסף שבשביל זה באה עליהם הצרה הזאת, ומה זה שחזרו ותמהו מה זאת וגו' הלא ידוע הי' להם בשביל מה, וכ\"ק אבי אדמו\"ר זצללה\"ה הכ\"מ אמר בזה דבר נחמד, דהנה השבטים חשבו את יוסף לרודף כמבואר בספרים, ולפי טעותם דין אמת דנו אותו, אך באשר עוותו את הדין בשוגג נדונו במדה כנגד מדה שגם עליהם נעשה עיוות הדין, ע\"כ במה שאמר להם מרגלים אתם חשבו שאדון הארץ יש לו באמת טעות בהם וחשבם באמת למרגלים, וכמו שהם עוותו הדין בשוגג, כן העונש שמעוות עליהם את הדין בשוגג, אבל כאשר ראו את הכסף השב באמתחותיהם שזה בלתי אפשר כי אם במזיד לעשות להם עלילה, לזה תמהו שאין זה מדה כנגד מדה שהם עוותו הדין בשוגג ועליהם מעוותין הדין במזיד, ע\"כ לא ידעו מדוע באה עליהם עונש כזה ע\"כ ודפח\"ח, ויש להוסיף בה דברים דהוינו טעמא שבא עליהם עונש זה משום דשגגת תלמיד עולה...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בפרשת מקץ מבאר השם משמואל בשם אביו שהאחים דנו את יוסף כרודף לפי טעותם ולכן נענשו מידה כנגד מידה בעיוות דין.",
       "verification": {

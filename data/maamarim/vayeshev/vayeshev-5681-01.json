@@ -2045,13 +2045,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2059,8 +2059,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -2069,7 +2071,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-bf104e81",
-      "angle_label_he": "כיוון: תמיהת הגמרא והמדרש מדוע נענש יעקב"
+      "angle_label_he": "תמיהת הגמרא והמדרש מדוע נענש יעקב על שביקש שלווה"
     },
     {
       "citation_id": "cit-cue-vayeshev-5681-01-s02-153",
@@ -2098,7 +2100,7 @@
         "confidence": 0.75,
         "audit_id": "aud-cit-cue-vayeshev-5681-01-s02-153",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5175,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -2120,9 +2122,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Midrash Tanchuma -- Torat Emet",
-      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
-      "angle_id": "ang-29dbf481",
-      "angle_label_he": "כיוון: התמיהה מדוע סיבב השם"
+      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html"
     },
     {
       "citation_id": "cit-iv-vayeshev-5681-01-s02-01",
@@ -2151,7 +2151,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-vayeshev-5681-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2189,7 +2189,7 @@
         ]
       ],
       "angle_id": "ang-635f3ecf",
-      "angle_label_he": "כיוון: התמיהה מדוע סיבב השם"
+      "angle_label_he": "התמיהה מדוע סיבב השם את גלות מצרים על ידי חטאיהם"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s02-03",
@@ -2216,7 +2216,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5681-01-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2255,7 +2255,7 @@
         ]
       ],
       "angle_id": "ang-141df03d",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s02-04",
@@ -2282,7 +2282,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5681-01-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7815,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2321,7 +2321,7 @@
         ]
       ],
       "angle_id": "ang-141d435b",
-      "angle_label_he": "כיוון: הסבר השתלשלות פגם הדיבור והכוונה הטמונה"
+      "angle_label_he": "התמיהה מדוע סיבב השם את גלות מצרים על ידי חטאיהם"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s02-05",
@@ -2348,13 +2348,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2362,8 +2362,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -2387,7 +2389,7 @@
         ]
       ],
       "angle_id": "ang-13048bf3",
-      "angle_label_he": "כיוון: טעם העלם יוסף מאביו על פי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s02-06",
@@ -2414,7 +2416,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8425,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2452,7 +2454,7 @@
         ]
       ],
       "angle_id": "ang-e5bc8344",
-      "angle_label_he": "כיוון: השתלשלות מכירת יוסף מחוסר זהירות השבטים"
+      "angle_label_he": "התמיהה מדוע סיבב השם את גלות מצרים על ידי חטאיהם"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s02-07",
@@ -2479,13 +2481,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s02-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2493,8 +2495,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -2508,8 +2512,8 @@
           83
         ]
       ],
-      "angle_id": "ang-4a9b19e0",
-      "angle_label_he": "כיוון: סיבת אי בחירת מלך מזרע יוסף"
+      "angle_id": "ang-02781246",
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
     },
     {
       "citation_id": "cit-mem-vayeshev-5681-01-s02-01",
@@ -2538,7 +2542,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayeshev-5681-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.868,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2567,7 +2571,7 @@
         ]
       ],
       "angle_id": "ang-50f1e078",
-      "angle_label_he": "כיוון: התמיהה מדוע סיבב השם"
+      "angle_label_he": "התמיהה מדוע סיבב השם את גלות מצרים על ידי חטאיהם"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s03-01",
@@ -2594,7 +2598,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayeshev-5681-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7868,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
@@ -2619,14 +2623,14 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pesach Haggadah",
       "source_version_url": "http://www.daat.ac.il/daat/shabat/pesach/hagada-2.htm",
-      "angle_id": "ang-753c2beb",
-      "angle_label_he": "כיוון: גלות תלויה באחיזת פגם ודיבורו",
       "quote_spans": [
         [
           0,
           49
         ]
-      ]
+      ],
+      "angle_id": "ang-753c2beb",
+      "angle_label_he": "גלות תלויה באחיזת פגם ודיבורו של יעקב אירע באונס עליון"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s03-02",
@@ -2653,13 +2657,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9183,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9287,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9718,
-            "relevance": 0.9,
+            "lexical_fidelity": 1.0,
+            "relevance": 0.9536,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2691,8 +2695,8 @@
           451
         ]
       ],
-      "angle_id": "ang-3dd071cb",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_id": "ang-3022e6e2",
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-iv-vayeshev-5681-01-s03-01",
@@ -2721,13 +2725,13 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vayeshev-5681-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2735,8 +2739,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2753,7 +2759,7 @@
         }
       ],
       "angle_id": "ang-22f8febc",
-      "angle_label_he": "כיוון: גלות תלויה באחיזת פגם ודיבורו"
+      "angle_label_he": "גלות תלויה באחיזת פגם ודיבורו של יעקב אירע באונס עליון"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s03-03",
@@ -2780,7 +2786,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2810,7 +2816,7 @@
         ]
       ],
       "angle_id": "ang-7e392080",
-      "angle_label_he": "כיוון: תיקון שלוש העבירות על ידי"
+      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s03-04",
@@ -2837,13 +2843,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5681-01-s03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2851,8 +2857,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -2860,8 +2868,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-751d7d3c",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_id": "ang-67cc90e7",
+      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s03-05",
@@ -2888,7 +2896,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s03-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7484,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2918,7 +2926,7 @@
         ]
       ],
       "angle_id": "ang-f6e49fff",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s03-06",
@@ -2945,13 +2953,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayeshev-5681-01-s03-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2959,8 +2967,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_text_available": true,
@@ -2977,7 +2987,7 @@
         ]
       ],
       "angle_id": "ang-43531e6c",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-iv-vayeshev-5681-01-s04-01",
@@ -3006,7 +3016,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vayeshev-5681-01-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3043,8 +3053,8 @@
           42
         ]
       ],
-      "angle_id": "ang-9e63a1c9",
-      "angle_label_he": "כיוון: הסבר הקשר שבין פגם הדיבור לאיבוד"
+      "angle_id": "ang-d737193f",
+      "angle_label_he": "הסבר הקשר שבין פגם הדיבור לאיבוד שלטון האדם ונפילה לשעבוד"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s04-01",
@@ -3072,7 +3082,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5681-01-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9159,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3111,7 +3121,7 @@
         ]
       ],
       "angle_id": "ang-14f29d48",
-      "angle_label_he": "כיוון: הסבר הקשר שבין פגם הדיבור לאיבוד"
+      "angle_label_he": "הסבר הקשר שבין פגם הדיבור לאיבוד שלטון האדם ונפילה לשעבוד"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s04-02",
@@ -3138,7 +3148,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayeshev-5681-01-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3179,7 +3189,7 @@
         ]
       ],
       "angle_id": "ang-1fd21319",
-      "angle_label_he": "כיוון: הסבר הקשר שבין פגם הדיבור לאיבוד"
+      "angle_label_he": "הסבר הקשר שבין פגם הדיבור לאיבוד שלטון האדם ונפילה לשעבוד"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s04-03",
@@ -3206,7 +3216,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s04-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7914,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -3239,7 +3249,7 @@
         }
       ],
       "angle_id": "ang-a1d21ad4",
-      "angle_label_he": "כיוון: מקור מצוות העין והפה בחנוכה בתיקון"
+      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s04-04",
@@ -3266,13 +3276,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vayeshev-5681-01-s04-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3316,14 +3326,14 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5681-01-s04-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8533,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8636,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7875,
+            "lexical_fidelity": 0.8057,
             "relevance": 0.8662,
-            "topic_alignment": 0.8542,
+            "topic_alignment": 0.8684,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3344,9 +3354,7 @@
           66,
           118
         ]
-      ],
-      "angle_id": "ang-0ec49cc8",
-      "angle_label_he": "כיוון: הסבר הקשר שבין פגם הדיבור לאיבוד"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s04-06",
@@ -3373,7 +3381,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s04-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3402,8 +3410,8 @@
           137
         ]
       ],
-      "angle_id": "ang-3cf0003d",
-      "angle_label_he": "כיוון: מעלת יהודה שדאג לצורך גבוה ולא"
+      "angle_id": "ang-30f37c01",
+      "angle_label_he": "מעלת יהודה שדאג לצורך גבוה ולא לתיקונו ובזה האיר המשיח"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s04-07",
@@ -3431,7 +3439,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5681-01-s04-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7453,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -3460,8 +3468,8 @@
           179
         ]
       ],
-      "angle_id": "ang-bd45a817",
-      "angle_label_he": "כיוון: מאמר הזוהר על כוח צלם אלוקים"
+      "angle_id": "ang-10aaed11",
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s04-09",
@@ -3488,13 +3496,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s04-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5608,
-          "weakest_dimension": "topic_alignment",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5535,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.36,
-            "relevance": 0.5969,
+            "lexical_fidelity": 0.3395,
+            "relevance": 0.5854,
             "topic_alignment": 0.3481,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3503,7 +3511,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
@@ -3511,8 +3519,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-a3aaded2",
-      "angle_label_he": "כיוון: הסבר הקשר שבין פגם הדיבור לאיבוד",
       "extra_anchors": [
         {
           "char_start": 1257,
@@ -3525,7 +3531,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "angle_id": "ang-a3aaded2",
+      "angle_label_he": "הסבר הקשר שבין פגם הדיבור לאיבוד שלטון האדם ונפילה לשעבוד"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s05-01",
@@ -3552,7 +3560,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3582,7 +3590,7 @@
         ]
       ],
       "angle_id": "ang-14f29d48",
-      "angle_label_he": "כיוון: הסבר הקשר שבין פגם הדיבור לאיבוד"
+      "angle_label_he": "הסבר הקשר שבין פגם הדיבור לאיבוד שלטון האדם ונפילה לשעבוד"
     },
     {
       "citation_id": "cit-mem-vayeshev-5681-01-s05-01",
@@ -3611,7 +3619,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayeshev-5681-01-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3635,12 +3643,12 @@
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001987091/NLI",
       "quote_spans": [
         [
-          30,
+          27,
           46
         ]
       ],
       "angle_id": "ang-1fd21319",
-      "angle_label_he": "כיוון: הסבר הקשר שבין פגם הדיבור לאיבוד"
+      "angle_label_he": "הסבר הקשר שבין פגם הדיבור לאיבוד שלטון האדם ונפילה לשעבוד"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s06-01",
@@ -3667,13 +3675,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5681-01-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3681,8 +3689,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -3695,9 +3705,7 @@
           94,
           124
         ]
-      ],
-      "angle_id": "ang-5aeb4970",
-      "angle_label_he": "כיוון: קדושת דיבורו העליונה של יעקב נבעה"
+      ]
     },
     {
       "citation_id": "cit-vag-vayeshev-5681-01-08-086",
@@ -3725,13 +3733,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vag-vayeshev-5681-01-08-086",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3774,7 +3782,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s09-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8088,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3817,7 +3825,7 @@
         ]
       ],
       "angle_id": "ang-23042715",
-      "angle_label_he": "כיוון: קשר הלשון והברית לגלות כחשיפת הנעלם"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s10-01",
@@ -3844,13 +3852,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5681-01-s10-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3858,8 +3866,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -3874,7 +3884,7 @@
         ]
       ],
       "angle_id": "ang-ef310173",
-      "angle_label_he": "כיוון: גלות מצרים כללה את ארבע"
+      "angle_label_he": "גלות מצרים כללה את ארבע המלכויות וארבעת שורשי החטאים"
     },
     {
       "citation_id": "cit-cue-vayeshev-5681-01-s10-154",
@@ -3904,7 +3914,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayeshev-5681-01-s10-154",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5923,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -3936,7 +3946,7 @@
         ]
       ],
       "angle_id": "ang-8d3f35df",
-      "angle_label_he": "כיוון: לפיכך דלטורין בישראל הביאו שעבוד פרך"
+      "angle_label_he": "לפיכך דלטורין בישראל הביאו שעבוד פרך כי נשמתם העליונה"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s10-03",
@@ -3963,7 +3973,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s10-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8234,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3987,7 +3997,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-3ee90da2",
-      "angle_label_he": "כיוון: קיום מעשי האדם תלוי בכוח הנשמה"
+      "angle_label_he": "קיום מעשי האדם תלוי בכוח הנשמה ובביטול למידת יוסף החיה"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s11-01",
@@ -4014,13 +4024,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s11-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9174,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7492,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.8833,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4028,8 +4038,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -4044,7 +4056,7 @@
         ]
       ],
       "angle_id": "ang-47d856e3",
-      "angle_label_he": "כיוון: הסבר השתלשלות פגם הדיבור והכוונה הטמונה"
+      "angle_label_he": "הסבר השתלשלות פגם הדיבור והכוונה הטמונה במעשי הנערות"
     },
     {
       "citation_id": "cit-vag-vayeshev-5681-01-11-090",
@@ -4074,7 +4086,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-vayeshev-5681-01-11-090",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6269,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -4106,9 +4118,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-da414a4e",
-      "angle_label_he": "כיוון: הסבר השתלשלות פגם הדיבור והכוונה הטמונה"
+      ]
     },
     {
       "citation_id": "cit-vag-vayeshev-5681-01-11-087",
@@ -4136,7 +4146,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-vayeshev-5681-01-11-087",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5864,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -4173,9 +4183,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-d68e3683",
-      "angle_label_he": "כיוון: הסבר השתלשלות פגם הדיבור והכוונה הטמונה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s11-03",
@@ -4202,7 +4210,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s11-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7346,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -4245,7 +4253,7 @@
         ]
       ],
       "angle_id": "ang-23042715",
-      "angle_label_he": "כיוון: קשר הלשון והברית לגלות כחשיפת הנעלם"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s11-08",
@@ -4272,7 +4280,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s11-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8295,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
@@ -4326,7 +4334,7 @@
         ]
       ],
       "angle_id": "ang-13048bf3",
-      "angle_label_he": "כיוון: טעם העלם יוסף מאביו על פי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s11-05",
@@ -4353,7 +4361,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s11-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7057,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -4383,7 +4391,7 @@
         ]
       ],
       "angle_id": "ang-93412fa3",
-      "angle_label_he": "כיוון: בירור דיבת יוסף ומירוקו בעונש המאסר"
+      "angle_label_he": "כנגד אדום נזדמן ליוסף שמץ לשון הרע באי הוכחת אחיו"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s11-06",
@@ -4410,13 +4418,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s11-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7409,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4424,8 +4432,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -4434,7 +4444,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s11-09",
@@ -4461,8 +4471,8 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s11-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6034,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6096,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -4471,7 +4481,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -4486,8 +4496,14 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "quote_spans": [
+        [
+          0,
+          90
+        ]
+      ],
       "angle_id": "ang-141d435b",
-      "angle_label_he": "כיוון: הסבר השתלשלות פגם הדיבור והכוונה הטמונה"
+      "angle_label_he": "התמיהה מדוע סיבב השם את גלות מצרים על ידי חטאיהם"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s11-10",
@@ -4514,7 +4530,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s11-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8214,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -4543,8 +4559,6 @@
           82
         ]
       ],
-      "angle_id": "ang-e3b6f5a1",
-      "angle_label_he": "כיוון: מעשי הנערות של יוסף נראו כפגם",
       "extra_anchors": [
         {
           "char_start": 1753,
@@ -4557,7 +4571,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "angle_id": "ang-e3b6f5a1",
+      "angle_label_he": "שלושת מעשי הנערות ביוסף היו שמץ שלוש העבירות בהשגחה עליונה"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s11-11",
@@ -4584,7 +4600,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s11-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9241,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -4613,8 +4629,8 @@
           160
         ]
       ],
-      "angle_id": "ang-3187e5c6",
-      "angle_label_he": "כיוון: מעשי הנערות של יוסף נראו כפגם"
+      "angle_id": "ang-a05193a5",
+      "angle_label_he": "הסבר השתלשלות פגם הדיבור והכוונה הטמונה במעשי הנערות"
     },
     {
       "citation_id": "cit-iv-vayeshev-5681-01-s11-01",
@@ -4643,13 +4659,13 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-vayeshev-5681-01-s11-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4657,8 +4673,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -4675,7 +4693,7 @@
         }
       ],
       "angle_id": "ang-acd68e8f",
-      "angle_label_he": "כיוון: הסבר השתלשלות פגם הדיבור והכוונה הטמונה"
+      "angle_label_he": "הסבר השתלשלות פגם הדיבור והכוונה הטמונה במעשי הנערות"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s11-13",
@@ -4695,7 +4713,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בשם משמואל ״לקבלי׳״ לעומת ״לקבלא״ בספריא, והטווח בספריא מכסה את המקור אך קטע התצוגה מסתיים אחר תיבת ״בעציבו״."
+        "girsa_variant_note_he": "בשם משמואל ״לקבלי׳״ לעומת ״לקבלא״ בנוסח המקור, והטווח בנוסח המקור מכסה את המקור אך קטע התצוגה מסתיים אחר תיבת ״בעציבו״."
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -4703,22 +4721,24 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5681-01-s11-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8555,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6764,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7834,
-            "relevance": 0.8863,
+            "lexical_fidelity": 0.7707,
+            "relevance": 0.8841,
             "topic_alignment": 0.9435,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_provider": "sefaria",
@@ -4736,7 +4756,7 @@
         }
       ],
       "angle_id": "ang-6c4efe81",
-      "angle_label_he": "כיוון: הסבר השתלשלות פגם הדיבור והכוונה הטמונה"
+      "angle_label_he": "הסבר השתלשלות פגם הדיבור והכוונה הטמונה במעשי הנערות"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s11-14",
@@ -4763,7 +4783,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s11-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -4792,8 +4812,8 @@
           504
         ]
       ],
-      "angle_id": "ang-395ed00f",
-      "angle_label_he": "כיוון: יוסף תיקן במצרים את ארבעת הפגמים"
+      "angle_id": "ang-3ee9cad7",
+      "angle_label_he": "יוסף תיקן במצרים את ארבעת הפגמים עבורו ועבור כלל ישראל"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s12-01",
@@ -4820,7 +4840,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5681-01-s12-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7016,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -4850,7 +4870,7 @@
         ]
       ],
       "angle_id": "ang-02464f86",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s12-02",
@@ -4877,7 +4897,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s12-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7294,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -4907,7 +4927,7 @@
         ]
       ],
       "angle_id": "ang-23042715",
-      "angle_label_he": "כיוון: קשר הלשון והברית לגלות כחשיפת הנעלם"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s12-03",
@@ -4934,7 +4954,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s12-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5538,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -4964,7 +4984,7 @@
         ]
       ],
       "angle_id": "ang-141df03d",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s12-04",
@@ -4991,7 +5011,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s12-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7892,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -5045,7 +5065,7 @@
         }
       ],
       "angle_id": "ang-e5bc8344",
-      "angle_label_he": "כיוון: השתלשלות מכירת יוסף מחוסר זהירות השבטים"
+      "angle_label_he": "התמיהה מדוע סיבב השם את גלות מצרים על ידי חטאיהם"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s12-05",
@@ -5072,13 +5092,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vayeshev-5681-01-s12-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5121,7 +5141,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5681-01-s12-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7967,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
@@ -5150,8 +5170,8 @@
           220
         ]
       ],
-      "angle_id": "ang-b466d20b",
-      "angle_label_he": "כיוון: יוסף תיקן במצרים את ארבעת הפגמים"
+      "angle_id": "ang-7d540369",
+      "angle_label_he": "יוסף תיקן במצרים את ארבעת הפגמים עבורו ועבור כלל ישראל"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s12-09",
@@ -5178,13 +5198,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s12-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7409,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5192,8 +5212,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -5202,7 +5224,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s13-01",
@@ -5229,7 +5251,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s13-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4344,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -5261,7 +5283,7 @@
         ]
       ],
       "angle_id": "ang-23042715",
-      "angle_label_he": "כיוון: קשר הלשון והברית לגלות כחשיפת הנעלם"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s13-02",
@@ -5288,13 +5310,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s13-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5302,8 +5324,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -5317,8 +5341,8 @@
           91
         ]
       ],
-      "angle_id": "ang-47fda1c8",
-      "angle_label_he": "כיוון: השלמת כל ארבע הגזירות ביעקב"
+      "angle_id": "ang-94983920",
+      "angle_label_he": "ישוב קושית המהר\"ל בגבורות ה׳ על זיקת מכירת יוסף למצרים"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s13-03",
@@ -5345,7 +5369,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s13-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8563,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -5370,12 +5394,10 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
-          35,
+          27,
           65
         ]
-      ],
-      "angle_id": "ang-bf2980dc",
-      "angle_label_he": "כיוון: כלל יסודי שמידת החטא שנזדמן לכל"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s13-04",
@@ -5402,7 +5424,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s13-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -5430,9 +5452,7 @@
           88,
           156
         ]
-      ],
-      "angle_id": "ang-392c4d26",
-      "angle_label_he": "כיוון: כלל יסודי שמידת החטא שנזדמן לכל"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s14-01",
@@ -5459,7 +5479,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s14-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -5487,9 +5507,7 @@
           85,
           134
         ]
-      ],
-      "angle_id": "ang-15b28e8b",
-      "angle_label_he": "כיוון: חיבור העולמות בשבת מתקן"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s14-02",
@@ -5516,7 +5534,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5681-01-s14-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -5540,7 +5558,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-5ccbde34",
-      "angle_label_he": "כיוון: הקבלת בגדי לבן בשבת לכתונת פסים"
+      "angle_label_he": "הקבלת בגדי לבן בשבת לכתונת פסים ברחמים בלא עצב"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s14-03",
@@ -5567,7 +5585,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s14-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.886,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -5599,7 +5617,7 @@
         ]
       ],
       "angle_id": "ang-10e2662c",
-      "angle_label_he": "כיוון: חיבור העולמות בשבת מתקן"
+      "angle_label_he": "חיבור העולמות בשבת מתקן את קדושת הדיבור ומבטל את שליטת"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s14-05",
@@ -5626,7 +5644,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5681-01-s14-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8056,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -5660,9 +5678,7 @@
           327,
           378
         ]
-      ],
-      "angle_id": "ang-1feb419e",
-      "angle_label_he": "כיוון: חיבור העולמות בשבת מתקן"
+      ]
     }
   ],
   "parallels": [
@@ -5684,7 +5700,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Mishpatim_12.6-14",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...בכפלים: והנה בס' הגבורות להמהר\"ל פ\"ט הביא דעת הי\"א שחטא הגלות הי' בחטא השבטים במכירת יוסף, והוא ז\"ל הקשה עליהם שהרי גזירת בין הבתרים קדומה, וכל ענין המכירה היתה סיבה כדי שתתקיים הגזירה, וכבמדרש יישלחהו מעמק חברון מעצה העמוקה של אותו צדיק הקבור בחברון, ועוד במדרש ראוי הי' יעק\"א לירד בשלשלאות של ברזל למצרים כו', ועוד אמרו משל לפרה שהי' מושכין אותה למקולין ולא היתה נמשכת משכו את בנה לפני' והיא הולכת אחריו בע\"כ שלא בטובתה, וע\"כ הוא מדחה דעת הי\"א בשתי ידים, אך בזוהר חדש פ' וישב מפורש דגלות מצרים היא בשביל חטא מכירת יוסף: ונראה לפרש שיהיו...",
+      "target_excerpt_he": "...והנה בס' הגבורות להמהר\"ל פ\"ט הביא דעת הי\"א שחטא הגלות הי' בחטא השבטים במכירת יוסף, והוא ז\"ל הקשה עליהם שהרי גזירת בין הבתרים קדומה, וכל ענין המכירה היתה סיבה כדי שתתקיים הגזירה, וכבמדרש יישלחהו מעמק חברון מעצה העמוקה של אותו צדיק הקבור בחברון, ועוד במדרש ראוי הי' יעק\"א לירד בשלשלאות של ברזל למצרים כו', ועוד אמרו משל לפרה שהי' מושכין אותה למקולין ולא היתה נמשכת משכו את בנה לפני' והיא הולכת אחריו בע\"כ שלא בטובתה, וע\"כ הוא מדחה דעת הי\"א בשתי ידים, אך בזוהר חדש פ' וישב מפורש דגלות מצרים היא בשביל חטא מכירת יוסף:...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "כאן פותח המחבר בשאלה מדוע סיבב הקב״ה את גלות מצרים בתחבולה דרך מכירת יוסף והפך לב השבטים. בפרשת משפטים תר\"פ מביא המחבר במפורש את מחלוקת המהר״ל בגבורות ה׳ והזוהר החדש בשאלה האם הגלות היא פועל יוצא מגזירת בין הבתרים או עונש על חטא המכירה, ומשלים את הראייה כאן שמכל מקום נזדקקה ההשגחה לנקודת פגם זעירה שבאמצעותה יחול השעבוד בפועל.",
       "verification": {

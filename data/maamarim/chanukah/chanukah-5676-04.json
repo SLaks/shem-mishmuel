@@ -455,7 +455,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5676-04-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.755,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -478,8 +478,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-84ea2384",
-      "angle_label_he": "כיוון: הבחנת מזוזה בימין"
+      "angle_id": "ang-a96a7174",
+      "angle_label_he": "טעם קביעת המזוזה בימין דרך ביאתו כנגד ימין השכינה המקרבת"
     },
     {
       "citation_id": "cit-chanukah-5676-04-s02-02",
@@ -506,7 +506,7 @@
         "confidence": 0.82,
         "audit_id": "aud-cit-chanukah-5676-04-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8215,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -533,8 +533,6 @@
           57
         ]
       ],
-      "angle_id": "ang-0a3802f1",
-      "angle_label_he": "כיוון: חיבור ההשגה השכלית והאמונה התמימה הנרמז",
       "source_license": "CC BY-SA 4.0",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "ספר העיטור חלק ב · למברג (לבוב) · 1860 · Dicta Library (ספריית דיקטה)",
@@ -565,7 +563,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5676-04-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.923,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -594,8 +592,8 @@
           158
         ]
       ],
-      "angle_id": "ang-02a97c31",
-      "angle_label_he": "כיוון: חיבור ההשגה השכלית והאמונה התמימה הנרמז"
+      "angle_id": "ang-b5ef2d34",
+      "angle_label_he": "חיבור ההשגה השכלית והאמונה התמימה הנרמז בלבן ובתכלת"
     },
     {
       "citation_id": "cit-chanukah-5676-04-s02-04",
@@ -622,13 +620,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5676-04-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -636,8 +634,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -650,9 +650,7 @@
           265,
           285
         ]
-      ],
-      "angle_id": "ang-de9911d8",
-      "angle_label_he": "כיוון: חיבור ההשגה השכלית והאמונה התמימה הנרמז"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5676-04-s02-05",
@@ -679,7 +677,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5676-04-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9348,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -703,7 +701,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
       "angle_id": "ang-9bcfc6f6",
-      "angle_label_he": "כיוון: חיבור ההשגה השכלית והאמונה התמימה הנרמז"
+      "angle_label_he": "חיבור ההשגה השכלית והאמונה התמימה הנרמז בלבן ובתכלת"
     },
     {
       "citation_id": "cit-chanukah-5676-04-s03-01",
@@ -730,7 +728,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-chanukah-5676-04-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7834,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -760,9 +758,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Shaarei Orah, grimoar",
-      "source_version_url": "http://www.hebrew.grimoar.cz/gikatalia/saare_ora.htm",
-      "angle_id": "ang-c7ff4169",
-      "angle_label_he": "כיוון: המזוזה כאמונה ונר חנוכה כשכל"
+      "source_version_url": "http://www.hebrew.grimoar.cz/gikatalia/saare_ora.htm"
     },
     {
       "citation_id": "cit-cue-chanukah-5676-04-s03-035",
@@ -791,7 +787,7 @@
         "confidence": 0.75,
         "audit_id": "aud-cit-cue-chanukah-5676-04-s03-035",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6584,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "review",
@@ -810,8 +806,6 @@
         }
       },
       "source_url": "https://www.sefaria.org/Ramban_on_Exodus_6.3.2",
-      "angle_id": "ang-2de792f7",
-      "angle_label_he": "כיוון: המזוזה כאמונה ונר חנוכה כשכל",
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
@@ -842,7 +836,7 @@
         "confidence": 0.93,
         "audit_id": "aud-cit-chanukah-5676-04-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9321,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -869,8 +863,6 @@
           57
         ]
       ],
-      "angle_id": "ang-44f04a3f",
-      "angle_label_he": "כיוון: המזוזה כאמונה ונר חנוכה כשכל",
       "source_license": "CC BY-SA 4.0",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "ספר העיטור חלק ב · למברג (לבוב) · 1860 · Dicta Library (ספריית דיקטה)",
@@ -969,7 +961,7 @@
       "sefaria_url": "https://www.sefaria.org/Ben_Ish_Hai%2C_Halachot_1st_Year%2C_Chanukah_4.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...האדם הנכנס ולובש ציצית שהוא טלית קטן שעליו וראשי תבות שלהם צמ\"ח ציצית מזוזה חנוכה, ובזכות זה יבא משיח צדקינו צמ\"ח שמו (זכריה ו, יב), ויתקיים פתחו שערים ויבא גוי צדיק (ישעיה כו, ב) כי ימין ושמאל תפרוצי(ישעיה נד, ג), וכשיניח החנוכה על מזוזת הפתח בשמאל יניח בלילה הראשונה את הנר בקצה השני של מנורת החנוכה שהוא הרחוק מן הפתח, ובליל שני יניח נר השני בצידו שיהיה קרוב לפתח יותר מן הראשון, ובו מתחיל להדליק עד שנמצא בליל שמיני אותו נר הנוסף יהיה סמוך לפתח ממש, ובו מתחיל להדליק כדי שיפנה לצד ימין בהדלקה בכל לילה, אבל אם אין מזוזה בימין דאז מניח...",
+      "target_excerpt_he": "מצוה להניחה בטפח הסמוך לפתח אפילו בזמן הזה שמדליקין בפנים, ואם אין מזוזה בימין יניחה בימין, ואם יש מזוזה יניחנה בשמאל הנכנס, והרי שלשה מצוות ביחד כי האדם הנכנס ולובש ציצית שהוא טלית קטן שעליו וראשי תבות שלהם צמ\"ח ציצית מזוזה חנוכה, ובזכות זה יבא משיח צדקינו צמ\"ח שמו (זכריה ו, יב), ויתקיים פתחו שערים ויבא גוי צדיק (ישעיה כו, ב) כי ימין ושמאל תפרוצי(ישעיה נד, ג), וכשיניח החנוכה על מזוזת הפתח בשמאל יניח בלילה הראשונה את הנר בקצה השני של מנורת החנוכה שהוא הרחוק מן הפתח, ובליל שני יניח נר השני בצידו שיהיה קרוב לפתח יותר מן הראשון, ובו מתחיל להדליק עד שנמצא בליל שמיני אותו נר הנוסף יהיה סמוך לפתח ממש, ובו מתחיל להדליק כדי שיפנה לצד ימין בהדלקה בכל לילה, אבל אם אין מזוזה בימין דאז מניח החנוכה בימין יעשה להפך דמניח בליל ראשון הנר קרוב לפתח, ובליל שני מניחו בצידו וכן על זה הדרך...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "הבן איש חי (ד׳:א׳) עוסק אף הוא בנוסח בעל העיטור של אדם הלבוש טלית מצויצת בין המזוזה בימין לנר חנוכה בשמאל, ודורש זאת לראשי תיבות צמ״ח של גאולה ולסדר ההדלקה לימין הפתח; ואילו השם משמואל מסביר מדוע דווקא הציצית היא הממוצע הנפשי המחבר בין אמונת המזוזה לאור השכל שבחנוכה.",
       "verification": {
@@ -1006,7 +998,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_77",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...מזוזה בימין דרך ביאתו לבית שזה ימין השכינה שבפתח הבית: אבל נ\"ח שהכוונה להאיר את רה\"ר לדחות את כחות החיצונים שברה\"ר ולזה נצרך שמאל דוחה, והוא שמאל השכינה שבפתח הבית, אבל לענין בעה\"ב העומד בפנים הוא להיפוך נ\"ח מימין ומזוזה לשמאל, כי בחינת נ\"ח שיתפשט אור האלקי לרה\"ר וכל התפשטות הוא בכח ימין, וכוונת המזוזה להעלות הכל לשורשו לשם השם, וכל ענין העלות לשורשו הוא מתיחס לשמאל כידוע בדברי חכמי האמת והנה ידוע שכמו בכלל כן בכל אדם בפרט כי האדם עולם קטן ויש בו לעומת כחות הקדושות גם כחות חיצונים, ובחנוכה הזמן להאיר גם אלו הכחות, וזהו על פתח ביתו...",
+      "target_excerpt_he": "...אבל נ\"ח שהכוונה להאיר את רה\"ר לדחות את כחות החיצונים שברה\"ר ולזה נצרך שמאל דוחה, והוא שמאל השכינה שבפתח הבית, אבל לענין בעה\"ב העומד בפנים הוא להיפוך נ\"ח מימין ומזוזה לשמאל, כי בחינת נ\"ח שיתפשט אור האלקי לרה\"ר וכל התפשטות הוא בכח ימין, וכוונת המזוזה להעלות הכל לשורשו לשם השם, וכל ענין העלות לשורשו הוא מתיחס לשמאל כידוע בדברי חכמי האמת והנה ידוע שכמו בכלל כן בכל אדם בפרט כי האדם עולם קטן ויש בו לעומת כחות הקדושות גם כחות חיצונים, ובחנוכה הזמן להאיר גם אלו הכחות, וזהו על פתח ביתו מבחוץ:",
       "relationship_type": "self_cross_reference",
       "footnote_he": "שם משמואל (חנוכה תרפ\"ג) משלים את תמונת הפתח כשעומדים מבית פנימה: אז נר חנוכה הוא בימין המפיץ את האור האלוקי כלפי רשות הרבים, והמזוזה היא בשמאל המעלה הכל אל שם ה׳, כשעבודת חנוכה היא להאיר גם את הכוחות החיצוניים שבאדם.",
       "verification": {

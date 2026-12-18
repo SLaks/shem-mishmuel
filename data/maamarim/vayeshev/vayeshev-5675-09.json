@@ -499,7 +499,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בשם משמואל 'משם ר' לוי' (בספריא: 'משום רבי לוי אמר'), כתיב 'יושבים/נכנסין' לעומת 'יושבין/נכנסים', והפסוק בסוף ('אלקים נצב בעדת אל') קטוע בספריא ב'(תהלים פב,...'."
+        "girsa_variant_note_he": "בשם משמואל 'משם ר' לוי' (בנוסח המקור: 'משום רבי לוי אמר'), כתיב 'יושבים/נכנסין' לעומת 'יושבין/נכנסים', והפסוק בסוף ('אלקים נצב בעדת אל') קטוע בנוסח המקור ב'(תהלים פב,...'."
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -507,24 +507,25 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-03-s08-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7733,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6762,
+          "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.8708,
-            "relevance": 0.9465,
+            "lexical_fidelity": 0.8338,
+            "relevance": 0.9174,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 0.53,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "LITURGY_VARIANT_CONFLICT",
             "DANGLING_PREFIX_TAIL"
           ],
-          "recommended_action": "blind_review_span_boundary_integrity"
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_provider": "sefaria",
@@ -547,9 +548,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-b084e812",
-      "angle_label_he": "כיוון: ישיבה מבטאת השגת התכלית ועמידה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s08-02",
@@ -576,7 +575,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-03-s08-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -609,7 +608,7 @@
         }
       ],
       "angle_id": "ang-7029f0ec",
-      "angle_label_he": "כיוון: ישיבה מבטאת השגת התכלית ועמידה"
+      "angle_label_he": "ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s08-03",
@@ -636,7 +635,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-03-s08-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7871,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -669,9 +668,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-ea0a4d7c",
-      "angle_label_he": "כיוון: שאלת הקשר בין מילה לדיינים המקיימים"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s08-04",
@@ -699,13 +696,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-03-s08-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7633,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7635,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6236,
-            "relevance": 0.8865,
+            "relevance": 0.8883,
             "topic_alignment": 0.7264,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -750,9 +747,7 @@
           492,
           559
         ]
-      ],
-      "angle_id": "ang-dabea8b6",
-      "angle_label_he": "כיוון: ישיבה מבטאת השגת התכלית ועמידה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s08-05",
@@ -779,7 +774,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-03-s08-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -816,9 +811,7 @@
           0,
           26
         ]
-      ],
-      "angle_id": "ang-889fac83",
-      "angle_label_he": "כיוון: ישיבה מבטאת השגת התכלית ועמידה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s08-06",
@@ -845,13 +838,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-03-s08-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -859,8 +852,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -878,7 +873,7 @@
         }
       ],
       "angle_id": "ang-362414c3",
-      "angle_label_he": "כיוון: ישיבה מבטאת השגת התכלית ועמידה"
+      "angle_label_he": "ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s08-07",
@@ -905,13 +900,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-03-s08-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -919,8 +914,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -942,9 +939,7 @@
           0,
           21
         ]
-      ],
-      "angle_id": "ang-3a87507f",
-      "angle_label_he": "כיוון: ישיבה מבטאת השגת התכלית ועמידה"
+      ]
     },
     {
       "citation_id": "cit-cue-vayeshev-5675-09-s01-122",
@@ -974,13 +969,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayeshev-5675-09-s01-122",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1020,13 +1015,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-03-s08-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8827,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8828,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.823,
-            "relevance": 0.9478,
+            "relevance": 0.9483,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1057,9 +1052,7 @@
           160,
           237
         ]
-      ],
-      "angle_id": "ang-b5b0e7ad",
-      "angle_label_he": "כיוון: ישיבה מבטאת השגת התכלית ועמידה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s08-10",
@@ -1087,7 +1080,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-03-s08-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1118,9 +1111,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-2d1d84bc",
-      "angle_label_he": "כיוון: ישיבה מבטאת השגת התכלית ועמידה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s09-01",
@@ -1147,14 +1138,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-03-s09-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7661,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.766,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5989,
             "relevance": 0.9,
-            "topic_alignment": 0.8743,
+            "topic_alignment": 0.8727,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1195,7 +1186,7 @@
           "excerpt_he": "...המגפה אשר יגוף ה' את כל העמים אשר צבאו על ירושלים המק בשרו והוא עומד על רגליו ועיניו תמקנה בחוריהן ולשונו תמק בפיהם כך נעשה לחזקיהו מלך יהודה ולדורו כיצד שנאמר (ישעיה לז) ויצא מלאך ה' ויך במחנה אשור מאה ושמונים וחמשה אלף וגו' וקבע להם נחמה שהיא מדה טובה בעולם שנאמר (ישעיה מ) נחמו נחמו עמי יאמר אלקיכם וגו'. משלו משל למה\"ד למלך בשר ודם שכעס על אשתו והיה לו ממנה בן כמו שנים עשר חודש ובכל יום מכניסין אותו לפניו והיה מגפפו ומחבקו ומנשקו ואוחזו בשתי ידיו ומושיבו בין ברכיו ואומר לו אלמלא רחמי שרבים עליך כבר הוצאתי את אמך מתוך ביתי כך אמר הקדוש ברוך הוא לישראל שנאמר (הושע ו) מה אעשה לך אפרים מה אעשה לך יהודה וגו' ואומר (הושע יא) לא אעשה חרון אפי לא...",
           "quote_spans": [
             [
-              540,
+              536,
               554
             ]
           ]
@@ -1206,9 +1197,7 @@
           413,
           433
         ]
-      ],
-      "angle_id": "ang-d5c71deb",
-      "angle_label_he": "כיוון: המצווה וקבלת עול מלכות שמים הן"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s09-04",
@@ -1235,7 +1224,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-03-s09-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1259,7 +1248,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-334c3cca",
-      "angle_label_he": "כיוון: המצווה וקבלת עול מלכות שמים הן"
+      "angle_label_he": "המצווה וקבלת עול מלכות שמים הן עצמן התכלית והמנוחה"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s09-05",
@@ -1286,13 +1275,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-03-s09-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1300,17 +1289,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-ea0a4d7c",
-      "angle_label_he": "כיוון: שאלת הקשר בין מילה לדיינים המקיימים"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     }
   ],
   "parallels": [
@@ -1332,7 +1321,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Passover_3.2",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "במ\"ר אז ישיר הה\"ד נכון כסאך מאז אמר ר\"ב בשם ר' אבהו אעפ\"י שמעולם אתה לא נתיישב כסאך ולא נודעת בעולמך עד שאמרו בניך שירה לכך נאמר נכון כסאך מאז משל למלך כו' מה בין המלך לאגוסטוס אלא המלך עומד על הלוח ואגוסטוס יושב כך אמרו ישראל וגו' אלא כביכול עומד שנא' עמד וימודד ארץ אבל משעמדת בים ואמרנו שירה לפניך באז נתישבה מלכותך וכסאך נכון הוי נכון כסאך מאז באז ישיר, ונראה לפרש עפ\"י מאמר כ\"ק אאמו\"ר זצללה\"ה בפי' דברי המ\"ר פי' פתחה בחכמה מיום שברא הקב\"ה את העולם ועד שעמדו ישראל על הים לא מצינו אדם שאמר שירה לקב\"ה אלא ישראל, ואמר הוא ז\"ל שכל הנסים...",
+      "target_excerpt_he": "...כסאך ולא נודעת בעולמך עד שאמרו בניך שירה לכך נאמר נכון כסאך מאז משל למלך כו' מה בין המלך לאגוסטוס אלא המלך עומד על הלוח ואגוסטוס יושב כך אמרו ישראל וגו' אלא כביכול עומד שנא' עמד וימודד ארץ אבל משעמדת בים ואמרנו שירה לפניך באז נתישבה מלכותך וכסאך נכון הוי נכון כסאך מאז באז ישיר, ונראה לפרש עפ\"י מאמר כ\"ק אאמו\"ר זצללה\"ה בפי' דברי המ\"ר פי' פתחה בחכמה מיום שברא הקב\"ה את העולם ועד שעמדו ישראל על הים לא מצינו אדם שאמר שירה לקב\"ה אלא ישראל, ואמר הוא ז\"ל שכל הנסים שהיו עד הנה, כגון אברהם מכבשן האש הי' לצורך הצלתו וכדומה שלא הי' ניצול אם לא נעשה הנס, אבל בים הי' יכולים להנצל אף בלעדי הליכתם אל הים, ובתוס' שבאותו רוח שנכנסו יצאו ולא עברו לרוחב והנס נעשה רק בשביל שיהי' דביקות ישראל בהשי\"ת בלי לבוש הטבע כי כל הנבראים דבקים בהשי\"ת באמצעות ההשפעה מהשי\"ת אליהם, ואם ההשפעה היא בדרך...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמרנו ישיבתם של ישראל בעת קריאת שמע לעומת עמידת השכינה מבטאת שקבלת עול מלכות שמים היא עצמה המנוחה והתכלית ולא רק הכנה לשכר. במאמר פסח והגדה מפרש השם משמואל בדרך מקבילה את משל המלך העומד והמלך היושב על נכון כסאך מאז: שעד מתן שירה הייתה ההנהגה בבחינת עמידה, ורק משקבלו ישראל את מלכותו התיישבה המלכות ונעשתה מנוחה שלמה.",
       "verification": {

@@ -485,7 +485,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-chanukah-5673-06-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9471,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
@@ -515,9 +515,7 @@
           218,
           320
         ]
-      ],
-      "angle_id": "ang-c43d18f6",
-      "angle_label_he": "כיוון: דקדוק מזבח חדש וביאור"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5673-06-s02-02",
@@ -549,7 +547,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-06-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -578,8 +576,8 @@
           31
         ]
       ],
-      "angle_id": "ang-4aaca1ef",
-      "angle_label_he": "כיוון: דברי המדרש וביאור תיקון הלב והשכל"
+      "angle_id": "ang-f65b0c37",
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s02-03",
@@ -606,13 +604,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5673-06-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -620,8 +618,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -637,7 +637,7 @@
         }
       ],
       "angle_id": "ang-fd3c2f0c",
-      "angle_label_he": "כיוון: דקדוק מזבח חדש וביאור"
+      "angle_label_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s02-06",
@@ -664,7 +664,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5673-06-s02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -694,7 +694,7 @@
         ]
       ],
       "angle_id": "ang-0f93e315",
-      "angle_label_he": "כיוון: דקדוק מזבח חדש וביאור"
+      "angle_label_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות"
     },
     {
       "citation_id": "cit-cue-chanukah-5673-07-s02-014",
@@ -723,7 +723,7 @@
         "confidence": 0.75,
         "audit_id": "aud-cit-cue-chanukah-5673-07-s02-014",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6217,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -749,7 +749,7 @@
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
       "angle_id": "ang-9fbd70ad",
-      "angle_label_he": "כיוון: דקדוק מזבח חדש וביאור"
+      "angle_label_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s02-09",
@@ -776,7 +776,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5673-06-s02-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7328,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -799,8 +799,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01636.html",
-      "angle_id": "ang-47f110f4",
-      "angle_label_he": "כיוון: דקדוק מזבח חדש וביאור"
+      "angle_id": "ang-e6063a68",
+      "angle_label_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s03-01",
@@ -828,7 +828,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5673-06-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9071,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -856,9 +856,7 @@
           63,
           139
         ]
-      ],
-      "angle_id": "ang-88c44cc8",
-      "angle_label_he": "כיוון: ביטול הקנאה והשעיר כעולת רצון"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5673-06-s03-02",
@@ -886,7 +884,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5673-06-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8283,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -918,9 +916,7 @@
           537,
           557
         ]
-      ],
-      "angle_id": "ang-0baf559a",
-      "angle_label_he": "כיוון: ביטול הקנאה והשעיר כעולת רצון"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5673-06-s03-03",
@@ -947,7 +943,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-chanukah-5673-06-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -977,9 +973,7 @@
           288,
           320
         ]
-      ],
-      "angle_id": "ang-339e49f3",
-      "angle_label_he": "כיוון: ביטול הקנאה והשעיר כעולת רצון"
+      ]
     }
   ],
   "parallels": [
@@ -1001,7 +995,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Noach_3.11",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...אפרים לא יקנא את יהודה ויהודה לא יקנא את אפרים אז תהי' מעלת כנסת ישראל בשלימות ויתקיים בישראל לא יוסיף לבוא בך עוד ערל וטמא, וע\"כ לא יהי' צורך עוד לשעיר החטאת לענין זה אלא לתוספות התאחדות כל רצונות ישראל שמצד מעלתם שכל איש ואיש בפ\"ע הוא עולם מלא וכשם שאין פרצופיהן שוות כך אין דעתן שוות, ואז ע\"י השעיר יתאחדו כל הרצונות בתוספות יחוד, וזהו מזבח חדש בציון שמזבח הוא התאחדות כנסת ישראל כדכתיב ויקח אליהו שתים עשרה אבנים למספר שבטי בני יעקב וכמ\"ש בזוה\"ק (סו:) ואז יתחדש התאחדות חדש חזק מאוד אשר לא תמוט לעולם, ושעיר עזים נעשה ברצון להתאחדות גם...",
+      "target_excerpt_he": "...טומאה בפועל טומאה שאין בה ידיעה לא בתחילה ולא בסוף חטא שאינו מכיר בו אלא ה\"י, וע\"ז בא שעיר החטאת להרחיק את כח הרע הזה מהמקדש ומכפר על טומאת מקדש וקדשיו שאין בו ידיעה וכו' והנה זה מתמיד עד לעתיד דכתיב וסרה קנאת אפרים וצוררי יהודה יכרתו אפרים לא יקנא את יהודה ויהודה לא יקנא את אפרים אז תהי' מעלת כנסת ישראל בשלימות ויתקיים בישראל לא יוסיף לבוא בך עוד ערל וטמא, וע\"כ לא יהי' צורך עוד לשעיר החטאת לענין זה אלא לתוספות התאחדות כל רצונות ישראל שמצד מעלתם שכל איש ואיש בפ\"ע הוא עולם מלא וכשם שאין פרצופיהן שוות כך אין דעתן שוות, ואז ע\"י השעיר יתאחדו כל הרצונות בתוספות יחוד, וזהו מזבח חדש בציון שמזבח הוא התאחדות כנסת ישראל כדכתיב ויקח אליהו שתים עשרה אבנים למספר שבטי בני יעקב וכמ\"ש בזוה\"ק (סו:) ואז יתחדש התאחדות חדש חזק מאוד אשר לא תמוט לעולם, ושעיר עזים נעשה ברצון להתאחדות גם...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשם משמואל פרשת נח מבאר על אותו פיוט עצמו שמזבח מסמל את התאחדות כנסת ישראל כשתיים עשרה אבני אליהו, ובימות המשיח כשיבטל אפרים לא יקנא את יהודה לא יהא צורך בשעיר החטאת לשם כפרה, אלא להתאחדות כל הרצונות בתוספת ייחוד בלתי מתמוטטת. דבריו משלימים ומעמיקים את המעבר מתיקון חלודת הפירוד לאבן ועץ אחד.",
       "verification": {

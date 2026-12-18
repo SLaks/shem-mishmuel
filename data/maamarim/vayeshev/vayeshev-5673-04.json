@@ -807,13 +807,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5673-01-s16-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -821,8 +821,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -837,7 +839,7 @@
         ]
       ],
       "angle_id": "ang-e82b3021",
-      "angle_label_he": "כיוון: שאלת העצה העמוקה והצורך בשני הכשרי"
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-02",
@@ -869,7 +871,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s16-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.952,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
@@ -908,7 +910,7 @@
         ]
       ],
       "angle_id": "ang-ea7a3699",
-      "angle_label_he": "כיוון: שליחת יוסף לשכם לחיזוק ליבו"
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-03",
@@ -935,7 +937,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s16-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -973,8 +975,8 @@
           68
         ]
       ],
-      "angle_id": "ang-47fda1c8",
-      "angle_label_he": "כיוון: השלמת כל ארבע הגזירות ביעקב"
+      "angle_id": "ang-94983920",
+      "angle_label_he": "ישוב קושית המהר\"ל בגבורות ה׳ על זיקת מכירת יוסף למצרים"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-05",
@@ -1001,13 +1003,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s16-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1015,8 +1017,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1025,7 +1029,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-12484f2f",
-      "angle_label_he": "כיוון: שאלת העצה העמוקה והצורך בשני הכשרי"
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-06",
@@ -1052,13 +1056,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s16-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9085,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9174,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8998,
-            "relevance": 0.957,
+            "lexical_fidelity": 0.9436,
+            "relevance": 0.9795,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1074,9 +1078,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-53e69e95",
-      "angle_label_he": "כיוון: שאלת העצה העמוקה והצורך בשני הכשרי"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-07",
@@ -1103,7 +1105,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5673-01-s16-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1127,7 +1129,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-645ab41f",
-      "angle_label_he": "כיוון: בירור שיירי זוהמת יון על ידי"
+      "angle_label_he": "בירור שיירי זוהמת יון על ידי גיור האדומים ומשל צירוף הכסף"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-08",
@@ -1154,7 +1156,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5673-01-s16-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1178,7 +1180,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-0524933a",
-      "angle_label_he": "כיוון: שאלת העצה העמוקה והצורך בשני הכשרי"
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-09",
@@ -1205,7 +1207,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5673-01-s16-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7505,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1239,7 +1241,7 @@
         ]
       ],
       "angle_id": "ang-cede54be",
-      "angle_label_he": "כיוון: שאלת העצה העמוקה והצורך בשני הכשרי"
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-10",
@@ -1266,13 +1268,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s16-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8434,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8438,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.774,
-            "relevance": 0.8466,
+            "relevance": 0.8498,
             "topic_alignment": 0.8437,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1295,8 +1297,8 @@
           168
         ]
       ],
-      "angle_id": "ang-b56d0e50",
-      "angle_label_he": "כיוון: שאלת העצה העמוקה והצורך בשני הכשרי"
+      "angle_id": "ang-23cb437e",
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-11",
@@ -1323,13 +1325,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s16-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8545,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7905,
-            "relevance": 0.8614,
+            "relevance": 0.862,
             "topic_alignment": 0.8566,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1347,7 +1349,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-e49f60ae",
-      "angle_label_he": "כיוון: שאלת העצה העמוקה והצורך בשני הכשרי"
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s17-03",
@@ -1374,13 +1376,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5673-01-s17-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9217,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9216,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9549,
-            "relevance": 0.9495,
+            "relevance": 0.9487,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1402,9 +1404,7 @@
           184,
           384
         ]
-      ],
-      "angle_id": "ang-0040cd1e",
-      "angle_label_he": "כיוון: שעבוד מלכיות כהגעלה מכשיר הלב"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s17-04",
@@ -1431,13 +1431,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s17-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8965,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8959,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8565,
-            "relevance": 0.9241,
+            "relevance": 0.9193,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1472,7 +1472,7 @@
           "exact_text": "אמר הקב\"ה במה אתה רוצה שירדו בניך בגיהנם או במלכיות אברהם בירר לו את המלכיות",
           "quote_spans": [
             [
-              181,
+              177,
               333
             ]
           ]
@@ -1500,8 +1500,8 @@
           31
         ]
       ],
-      "angle_id": "ang-afbc1e75",
-      "angle_label_he": "כיוון: שעבוד מלכיות כהגעלה מכשיר הלב"
+      "angle_id": "ang-3f39ca2e",
+      "angle_label_he": "שעבוד מלכיות כהגעלה מכשיר הלב לקבלת ליבון אש התורה"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s17-06",
@@ -1528,13 +1528,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5673-01-s17-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.912,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7473,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.87,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1542,8 +1542,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1557,8 +1559,8 @@
           132
         ]
       ],
-      "angle_id": "ang-ac26e06d",
-      "angle_label_he": "כיוון: שעבוד מלכיות כהגעלה מכשיר הלב"
+      "angle_id": "ang-9d8e9880",
+      "angle_label_he": "שעבוד מלכיות כהגעלה מכשיר הלב לקבלת ליבון אש התורה"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s17-08",
@@ -1585,14 +1587,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s17-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.4557,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.4552,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.7046,
-            "topic_alignment": 0.0924,
+            "relevance": 0.693,
+            "topic_alignment": 0.0944,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1613,9 +1615,7 @@
           88,
           107
         ]
-      ],
-      "angle_id": "ang-0f8c2312",
-      "angle_label_he": "כיוון: שעבוד מלכיות כהגעלה מכשיר הלב"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s18-01",
@@ -1642,13 +1642,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s18-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.713,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7129,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.535,
-            "relevance": 0.8841,
+            "relevance": 0.8831,
             "topic_alignment": 0.6573,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1683,9 +1683,7 @@
           361,
           375
         ]
-      ],
-      "angle_id": "ang-19064911",
-      "angle_label_he": "כיוון: עומק עצת אברהם שהמלכיות יעוררו לתורה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s18-02",
@@ -1712,13 +1710,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s18-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1726,8 +1724,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1745,7 +1745,7 @@
         }
       ],
       "angle_id": "ang-12484f2f",
-      "angle_label_he": "כיוון: שאלת העצה העמוקה והצורך בשני הכשרי"
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
     },
     {
       "citation_id": "cit-vag-vayeshev-5673-04-03-071",
@@ -1775,14 +1775,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-vayeshev-5673-04-03-071",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.767,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7674,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5979,
             "relevance": 0.9,
-            "topic_alignment": 0.8894,
+            "topic_alignment": 0.8939,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1804,9 +1804,7 @@
           490,
           497
         ]
-      ],
-      "angle_id": "ang-3b4f7885",
-      "angle_label_he": "כיוון: עומק עצת אברהם שהמלכיות יעוררו לתורה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s18-03",
@@ -1833,7 +1831,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s18-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1861,9 +1859,7 @@
           57,
           79
         ]
-      ],
-      "angle_id": "ang-8edf1f05",
-      "angle_label_he": "כיוון: עומק עצת אברהם שהמלכיות יעוררו לתורה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s18-04",
@@ -1890,14 +1886,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s18-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6065,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6066,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
             "relevance": 0.9,
-            "topic_alignment": 0.3348,
+            "topic_alignment": 0.335,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1918,9 +1914,7 @@
           59,
           100
         ]
-      ],
-      "angle_id": "ang-27faee05",
-      "angle_label_he": "כיוון: עומק עצת אברהם שהמלכיות יעוררו לתורה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s18-05",
@@ -1947,7 +1941,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s18-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8779,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1975,9 +1969,7 @@
           137,
           166
         ]
-      ],
-      "angle_id": "ang-d3829770",
-      "angle_label_he": "כיוון: עומק עצת אברהם שהמלכיות יעוררו לתורה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s18-07",
@@ -2004,14 +1996,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5673-01-s18-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9311,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9305,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.954,
             "relevance": 1.0,
-            "topic_alignment": 0.8881,
+            "topic_alignment": 0.8867,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2032,9 +2024,7 @@
           111,
           169
         ]
-      ],
-      "angle_id": "ang-a5f6086f",
-      "angle_label_he": "כיוון: עומק עצת אברהם שהמלכיות יעוררו לתורה"
+      ]
     }
   ],
   "parallels": [
@@ -2056,7 +2046,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Purim_3.1-6",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...ששלחה לו להסיר שקו מעליו, דהנה איתא בספה\"ק דשק מספר ד' מאות והוא לעומת כח ד' מאות איש שבאו עם עשו נגד יעקב, והפירוש אצלי שהוא תשובה רבה מעומקא דליבא כעין תשובת ישראל אחר חטא העגל שהי' חירות ממלאך המות ומשעבוד מלכיות, והם קבלו על עצמם מרצונם להיות דייש למלאך המות ולמלכיות, והכל הי' ניחא להם למען יתפרד מאתם החטא והפסולת, הא למה זה דומה לאדם שעומד לו עלוקה למצוץ את דמו הרע ואינו משגיח אם יש לו צער מזה כלל, כן הוא הענין שק שהוא מקבל נזיפה בעצמו וברצונו שכחות הרעות של ד' מאות איש הנ\"ל ישלטו בו למען ימציצו ממנו את חלקי הרע והפסולת שבו,...",
+      "target_excerpt_he": "...מעומקא דליבא כעין תשובת ישראל אחר חטא העגל שהי' חירות ממלאך המות ומשעבוד מלכיות, והם קבלו על עצמם מרצונם להיות דייש למלאך המות ולמלכיות, והכל הי' ניחא להם למען יתפרד מאתם החטא והפסולת, הא למה זה דומה לאדם שעומד לו עלוקה למצוץ את דמו הרע ואינו משגיח אם יש לו צער מזה כלל, כן הוא הענין שק שהוא מקבל נזיפה בעצמו וברצונו שכחות הרעות של ד' מאות איש הנ\"ל ישלטו בו למען ימציצו ממנו את חלקי הרע והפסולת שבו, וע\"כ אינו נוהג אלא בבני אדם גדולים, שלאו כל אדם בכחו לעשות כן, ואם איננו אדם גדול ובטהרת הכוונה לגמרי יכולים ח\"ו להתדבק בו כחות הרעות שלא יתפרדו ממנו, והנה כמו בהעמדת עלוקה שהמשלנו אי אפשר שהעלוקה לא תמצוץ עם דם הרע גם צחצוחי דם הטוב, כן הוא בענין שליטת כחות החיצונים על האדם ר\"ל, הגם שמוצצין את הפסולת בלתו אפשר שלא ימצצו גם צחצוחי חלקי טוב, אבל מאן דאיהו בעקא לא אשגח מידי,...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר פורים מבאר הרבי כי הכוחות החיצוניים שבמלכויות מושכים ומוצצים מתוך האדם את חלקי הפסולת והדם הרע כעלוקה המטהרת את הגוף, אף שיש בזה צער חיצוני. דברים אלו משלימים את יסוד סוגייתנו הממשיל את שעבוד מלכיות להגעלה המפרידה את אחיזת הרע החיצוני שבנפש כדי להכשיר את הלב להתעורר לתשוקת התורה הפועלת כליבון.",
       "verification": {
@@ -2092,7 +2082,7 @@
       "sefaria_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_15.8.1",
       "source_provider": "sefaria",
       "source_license": "CC0",
-      "target_excerpt_he": "בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה. רז״ל אָמְרוּ (נְדָרִים לב) בַּעֲבוּר שֶׁאָמַר אַבְרָם ״בַּמָּה אֵדַע״ נֶעֱנַשׁ בְּ״יָדֹעַ תֵּדַע״, וְהַשֵּׂכֶל יְמָאֵן לְקַבֵּל דְּרוּשׁ זֶה שֶׁיִּסְבְּלוּ בָּנָיו עֹנֶשׁ גָּדוֹל כָּזֶה בַּעֲבוּר הָאוֹת שֶׁשָּׁאַל אַבְרָם, וְאַבְרָם עַצְמוֹ לֹא קִבֵּל שׁוּם עֹנֶשׁ וְשִׁנֵּי בָנָיו תִּקְהֶינָה. עַל כֵּן לִבִּי אוֹמֵר וְגוֹמֵר שֶׁגָּלוּת מִצְרַיִם הָיוּ לוֹ סִבּוֹת אֲחֵרוֹת וְנֶחְלְקוּ בּוֹ רז״ל, וְתִמְצָא כָּל הַדֵּעוֹת בַּמַהֲרִי״א כִּי יָדוֹ קִבְּצָם, הֵן קָצְרָה אֹרֶךְ הַיְרִיעָה הָאַחַת מֵהַעֲלוֹת...",
+      "target_excerpt_he": "בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה. רז״ל אָמְרוּ (נְדָרִים לב) בַּעֲבוּר שֶׁאָמַר אַבְרָם ״בַּמָּה אֵדַע״ נֶעֱנַשׁ בְּ״יָדֹעַ תֵּדַע״, וְהַשֵּׂכֶל יְמָאֵן לְקַבֵּל דְּרוּשׁ זֶה שֶׁיִּסְבְּלוּ בָּנָיו עֹנֶשׁ גָּדוֹל כָּזֶה בַּעֲבוּר הָאוֹת שֶׁשָּׁאַל אַבְרָם, וְאַבְרָם עַצְמוֹ לֹא קִבֵּל שׁוּם עֹנֶשׁ וְשִׁנֵּי בָנָיו תִּקְהֶינָה. עַל כֵּן לִבִּי אוֹמֵר וְגוֹמֵר שֶׁגָּלוּת מִצְרַיִם הָיוּ לוֹ סִבּוֹת אֲחֵרוֹת וְנֶחְלְקוּ בּוֹ רז״ל, וְתִמְצָא כָּל הַדֵּעוֹת בַּמַהֲרִי״א כִּי יָדוֹ קִבְּצָם, הֵן קָצְרָה אֹרֶךְ הַיְרִיעָה הָאַחַת מֵהַעֲלוֹת עָלֶיהָ כָּל הַדֵּעוֹת הָהֵם. אַךְ שֶׁבַּעַל מִדְרָשׁ זֶה קָשֶׁה לוֹ: יִהְיֶה הַטַּעַם אֶל הַגָּלוּת מַה שֶּׁיִּהְיֶה, לָמָּה זֶה הִגִּיד הַקָּדוֹשׁ בָּרוּךְ הוּא בְּשׂוֹרָה רָעָה זוֹ לְאַבְרָם לְצַעֲרוֹ בְּחִנָּם?...",
       "relationship_type": "complementary_angle",
       "footnote_he": "הכלי יקר תמה על מאמר חז\"ל שאברהם אבינו נענש בגלות בניו על שאלת במה אדע, ודוחה את הטעם כפשוטו מחמת חוסר היחס שבין שאלה קלה זו לעונש כה חמור. בעל השם משמואל מיישב קושי זה מן היסוד: חטא אברהם אכן היה קל וקלוש מאד ודי היה לו בתיקון קל של הגעלה בלבד, ולא כעונש גרידא נגזר השעבוד אלא כעצה עמוקה להצלת הדורות הירודים.",
       "verification": {
@@ -2128,7 +2118,7 @@
       "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis_15.13.2",
       "source_provider": "sefaria",
       "source_license": "CC0",
-      "target_excerpt_he": "...כַּוָּנַת הַכָּתוּב הוּא עַל זֶה הַדֶּרֶךְ, טַעַם שֶׁכָּפַל לוֹמַר יָדֹעַ תֵּדַע לְשָׁלֹשׁ סִבּוֹת. הָא׳ עַל דֶּרֶךְ אָמְרָם זִכְרוֹנָם לִבְרָכָה (נדרים לב.) וְזֶה לְשׁוֹנָם: יָרְדוּ אֲבוֹתֵינוּ לְמִצְרַיִם בִּשְׁבִיל דָּבָר קַל שֶׁאָמַר ״בַּמָּה אֵדַע״, וְהוּא אָמְרוֹ ״יָדֹעַ״, לְצַד שֶׁאַתָּה חָפֵץ לָדַעַת, ״תֵּדַע כִּי גֵר״ וְגוֹ׳. ב׳, לֶהֱיוֹת שֶׁאָמַר ה׳ בָּעִנְיָן שְׁנֵי דְּבָרִים, אַחַת פּוּרְעָנִיּוֹת וְאַחַת הֲטָבָה, כְּאָמְרוֹ ״וְאַחֲרֵי כֵן״ וְגוֹ׳, לָזֶה אָמַר יְדִיעָה שְׁתֵּי פְּעָמִים. ג׳ עַל דֶּרֶךְ אָמְרָם זִכְרוֹנָם...",
+      "target_excerpt_he": "...הָא׳ עַל דֶּרֶךְ אָמְרָם זִכְרוֹנָם לִבְרָכָה (נדרים לב.) וְזֶה לְשׁוֹנָם: יָרְדוּ אֲבוֹתֵינוּ לְמִצְרַיִם בִּשְׁבִיל דָּבָר קַל שֶׁאָמַר ״בַּמָּה אֵדַע״, וְהוּא אָמְרוֹ ״יָדֹעַ״, לְצַד שֶׁאַתָּה חָפֵץ לָדַעַת, ״תֵּדַע כִּי גֵר״ וְגוֹ׳. ב׳, לֶהֱיוֹת שֶׁאָמַר ה׳ בָּעִנְיָן שְׁנֵי דְּבָרִים, אַחַת פּוּרְעָנִיּוֹת וְאַחַת הֲטָבָה, כְּאָמְרוֹ ״וְאַחֲרֵי כֵן״ וְגוֹ׳, לָזֶה אָמַר יְדִיעָה שְׁתֵּי פְּעָמִים. ג׳ עַל דֶּרֶךְ אָמְרָם זִכְרוֹנָם לִבְרָכָה (ברכות יח:) בַּפָּסוּק (דברים לד:ד) ״זֹאת הָאָרֶץ אֲשֶׁר נִשְׁבַּעְתִּי וְגוֹ׳ לֵאמֹר״ וְגוֹ׳, שֶׁאָמַר לוֹ ה׳, לֵךְ אֱמוֹר לְאַבְרָהָם וְגוֹ׳ שְׁבוּעָה שֶׁנִּשְׁבַּעְתִּי וְכוּ׳, עַד כָּאן. וְהוּא אָמְרוֹ שְׁתֵּי יְדִיעוֹת:...",
       "relationship_type": "complementary_angle",
       "footnote_he": "האור החיים עומד על כך שחז\"ל עצמם כינו את שאלת במה אדע בשם דבר קל, ומפרש את הכפילות ידוע תדע כמכוונת הן לפורעניות והן להטבה שלאחריהן. דיוקו בדקות החטא משלים את ביאור השם משמואל שחטא קלוש כזה אינו מצריך ליבון אלא הגעלה בלבד.",
       "verification": {

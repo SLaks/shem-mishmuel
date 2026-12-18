@@ -762,7 +762,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-vayigash-5672-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7871,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -796,7 +796,7 @@
         }
       ],
       "angle_id": "ang-c149e00c",
-      "angle_label_he": "הוצאת החכמה הטמונה בלב איש",
+      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה",
       "expounding_sources": [
         {
           "sefaria_ref": "Immanuel of Rome on Proverbs 20:5:1",
@@ -854,7 +854,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5672-01-s02-353",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9193,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -886,7 +886,7 @@
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "angle_id": "ang-e08bdb87",
-      "angle_label_he": "פירוש עד שעמד על לבו",
+      "angle_label_he": "השוואת מהות יוסף בסתר ומהות יהודה בהתגלות מתוך קידוש השם",
       "expounding_sources": [
         {
           "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 93:4:4",
@@ -935,7 +935,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5672-01-s02-354",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9335,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -981,14 +981,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "angle_id": "ang-3fddc416",
-      "angle_label_he": "כיוון: הקבלת יוסף ושור לסור מרע ויהודה",
       "quote_spans": [
         [
           64,
           289
         ]
-      ]
+      ],
+      "angle_id": "ang-3fddc416",
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
     },
     {
       "citation_id": "cit-mem-vayigash-5672-01-s02-03",
@@ -1017,7 +1017,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5672-01-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1046,7 +1046,6 @@
         ]
       ],
       "angle_id": "ang-54ad6a2d",
-      "angle_label_he": "פשט הכתוב לא ידע אתו",
       "expounding_sources": [
         {
           "sefaria_ref": "Rashbam on Genesis 39:6:3",
@@ -1075,7 +1074,8 @@
           "one_line_note_he": "דעת זקנים משווה את הזכרת הלחם בבראשית ל\"ט:ו לפסוקים הסמוכים בפרשה ובפרשת מקץ",
           "excerpt_he": "כי אם הלחם אשר הוא אוכל וגו'. בפרשת ויהי מקץ כי לא יוכלון המצרים לאכול וגו' ולקמן כשאמר ולא חשך ממני מאומה כי אם אותך וגו' לא חשש להזכיר הלחם:"
         }
-      ]
+      ],
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
     },
     {
       "citation_id": "cit-cue-vayigash-5672-01-s02-358",
@@ -1104,7 +1104,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5672-01-s02-358",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.584,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -1134,8 +1134,8 @@
           103
         ]
       ],
-      "angle_id": "ang-726c8e8b",
-      "angle_label_he": "כיוון: השוואת מהות יוסף בסתר ומהות יהודה"
+      "angle_id": "ang-7f94a895",
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
     },
     {
       "citation_id": "cit-cue-vayigash-5672-01-s02-359",
@@ -1164,7 +1164,7 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5672-01-s02-359",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3401,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -1189,7 +1189,7 @@
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
       "angle_id": "ang-812036c1",
-      "angle_label_he": "כיוון: השוואת מהות יוסף בסתר ומהות יהודה"
+      "angle_label_he": "השוואת מהות יוסף בסתר ומהות יהודה בהתגלות מתוך קידוש השם"
     },
     {
       "citation_id": "cit-mem-vayigash-5672-01-s02-01",
@@ -1218,13 +1218,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5672-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8836,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7347,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1232,8 +1232,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1241,7 +1243,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-mem-vayigash-5672-01-s02-02",
@@ -1270,7 +1272,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5672-01-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1293,7 +1295,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-747eef25",
-      "angle_label_he": "כיוון: השוואת מהות יוסף בסתר ומהות יהודה"
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
     },
     {
       "citation_id": "cit-cue-vayigash-5672-01-s02-360",
@@ -1323,13 +1325,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5672-01-s02-360",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1372,12 +1374,12 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vayigash-5672-01-s03-361",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.923,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9225,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -1401,7 +1403,7 @@
         ]
       ],
       "angle_id": "ang-8a146df7",
-      "angle_label_he": "כיוון: הכוח הרוחני של ההסתר בהמשכה מלמעלה"
+      "angle_label_he": "הכוח הרוחני של ההסתר בהמשכה מלמעלה מול ההתגלות בהעלאה"
     },
     {
       "citation_id": "cit-cue-vayigash-5672-01-s03-362",
@@ -1431,13 +1433,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5672-01-s03-362",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1480,13 +1482,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5672-01-s03-363",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1528,13 +1530,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-vayigash-5672-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7566,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.699,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6275,
-            "relevance": 0.8105,
+            "relevance": 0.55,
             "topic_alignment": 0.7294,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1542,8 +1544,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1557,7 +1561,7 @@
         ]
       ],
       "angle_id": "ang-9bbecc70",
-      "angle_label_he": "הסתרת מחשבת עשו בלבו",
+      "angle_label_he": "הכוח הרוחני של ההסתר בהמשכה מלמעלה מול ההתגלות בהעלאה",
       "expounding_sources": [
         {
           "sefaria_ref": "Ibn Ezra on Genesis 27:41:2",
@@ -1615,7 +1619,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5672-01-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.724,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1644,7 +1648,7 @@
         ]
       ],
       "angle_id": "ang-810211c6",
-      "angle_label_he": "כיוון: מדרגת יוסף ככולל האורות וישראל והצורך"
+      "angle_label_he": "מדרגת יוסף ככולל האורות וישראל והצורך במירוק של ארבע צרות"
     },
     {
       "citation_id": "cit-vayigash-5672-01-10",
@@ -1673,7 +1677,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5672-01-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7586,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1700,9 +1704,7 @@
           51,
           71
         ]
-      ],
-      "angle_id": "ang-a46fd221",
-      "angle_label_he": "כיוון: תפקיד משיח בן יוסף ומשיח בן"
+      ]
     },
     {
       "citation_id": "cit-cue-vayigash-5672-01-s04-368",
@@ -1731,12 +1733,12 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5672-01-s04-368",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6354,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.659,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.8348,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -1769,8 +1771,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Davar_BeItto_1.4",
-      "angle_id": "ang-924ac5de",
-      "angle_label_he": "כיוון: תפקיד משיח בן יוסף ומשיח בן",
       "quote_spans": [
         [
           63,
@@ -1805,13 +1805,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5672-01-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8039,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "lexical_fidelity": 0.8768,
+            "relevance": 0.6824,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1834,8 +1834,6 @@
           "exact_text": "תוסיף קום בתולת ישראל"
         }
       ],
-      "angle_id": "ang-feded6c7",
-      "angle_label_he": "כיוון: תפקיד משיח בן יוסף ומשיח בן",
       "cited_via": [
         {
           "citation_id": "cit-mem-vayigash-5672-01-s04-02",
@@ -1844,7 +1842,9 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "angle_id": "ang-feded6c7",
+      "angle_label_he": "תפקיד משיח בן יוסף ומשיח בן דוד בשני שלבי הגאולה"
     },
     {
       "citation_id": "cit-mem-vayigash-5672-01-s04-02",
@@ -1873,14 +1873,14 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5672-01-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9088,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8699,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8636,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.8117,
+            "relevance": 0.8917,
+            "topic_alignment": 0.8731,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1895,8 +1895,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-64aa2dca",
-      "angle_label_he": "כיוון: תפקיד משיח בן יוסף ומשיח בן",
       "chain_children": [
         {
           "citation_id": "cit-mem-vayigash-5672-01-s04-01",
@@ -1940,7 +1938,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5672-01-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1975,9 +1973,7 @@
             ]
           ]
         }
-      ],
-      "angle_id": "ang-f7bcb10b",
-      "angle_label_he": "כיוון: תפקיד משיח בן יוסף ומשיח בן"
+      ]
     },
     {
       "citation_id": "cit-cue-vayigash-5672-01-s05-371",
@@ -2006,7 +2002,7 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5672-01-s05-371",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3198,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -2029,9 +2025,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-06d40086",
-      "angle_label_he": "כיוון: השתקפות שני שלבי ההמשכה וההתעוררות בסדר"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-mem-vayigash-5672-01-s05-01",
@@ -2060,7 +2054,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5672-01-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2087,9 +2081,7 @@
           102,
           139
         ]
-      ],
-      "angle_id": "ang-cf9a7458",
-      "angle_label_he": "כיוון: השתקפות שני שלבי ההמשכה וההתעוררות בסדר"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5672-01-s05-02",
@@ -2118,13 +2110,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5672-01-s05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7364,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6829,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5525,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.6709,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2132,16 +2124,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
-      "angle_id": "ang-d98c5923",
-      "angle_label_he": "כיוון: השתקפות שני שלבי ההמשכה וההתעוררות בסדר"
+      "source_version_url": "https://www.sefaria.org/"
     },
     {
       "citation_id": "cit-vayigash-5672-01-13",
@@ -2170,7 +2162,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5672-01-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2191,9 +2183,7 @@
       "source_license": "CC-BY",
       "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_version_title": "The Metsudah siddur, 1981",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
-      "angle_id": "ang-367fe889",
-      "angle_label_he": "כיוון: השתקפות שני שלבי ההמשכה וההתעוררות בסדר"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002211687"
     },
     {
       "citation_id": "cit-vayigash-5672-01-14",
@@ -2222,7 +2212,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5672-01-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2249,9 +2239,7 @@
           204,
           289
         ]
-      ],
-      "angle_id": "ang-cc90b64e",
-      "angle_label_he": "כיוון: חתימת פשר המשל במדרש ואיחוד שתי"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5672-01-s06-01",
@@ -2280,7 +2268,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5672-01-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2307,19 +2295,6 @@
           108,
           175
         ]
-      ],
-      "angle_id": "ang-14976fda",
-      "angle_label_he": "חיבור הלבבות ומשל הבאר העמוקה",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:4:1",
-          "display_he": "עץ יוסף על בראשית רבה צ״ג:ד׳:א׳",
-          "sefaria_url": "https://www.sefaria.org/Etz_Yosef_on_Bereishit_Rabbah_93.4.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "חיבור הלבבות ומשל הבאר העמוקה",
-          "one_line_note_he": "עץ יוסף מפרש שדבקות יהודה בדעת יוסף וחיבור הדעות נמשלו לדליית מים מבאר עמוקה.",
-          "excerpt_he": "כתיב מים עמוקים כו'. מפרש לשון ויגש שעמד על דעתו של יוסף ודבק בה. וזה יתואר בקורבה כאילו הדעות והלבבות קרובים זא\"ז. ומייתי קרא מים עמוקים וגו' שענינו שעצה שבלב זה תושג לזולתו בחכמה כדמפרש ואזיל לבאר עמוק כו' כמו שמי הבור ידלו ע\"י קשר חבל בחבל כן ע\"י חיבור הטענות והשאלות משיג האדם מה שבלבו של חבירו. וכענין יהודה שעם"
-        }
       ]
     }
   ],
@@ -2363,14 +2338,14 @@
       "parallel_id": "par-vayigash-5672-01-02",
       "tier": "ayen_od",
       "seg_index": 6,
-      "dibur_hamatchil_he": "במד\"ר כתיב מים עמוקים עצה בלב איש וגו', ",
+      "dibur_hamatchil_he": "ולפי הדברים האלה יובנו דברי המדרש הנצב",
       "target_work": {
         "sefer_he": "אמת ואמונה",
         "author_he": "רבי מנחם מנדל מקוצק (ליקוטי אמרות)",
         "intellectual_stream": "kotzk_gur_peshischa",
         "stream_label_he": "בית קוצק, פשיסחא וגור"
       },
-      "display_ref_he": "אמת ואמונה",
+      "display_ref_he": "אמת ואמונה, שכח",
       "sefaria_ref": "Otzaria:אמת ואמונה#103",
       "sefaria_url": "",
       "source_provider": "otzaria",
@@ -2398,7 +2373,7 @@
       "parallel_id": "par-vayigash-5672-01-03",
       "tier": "ayen_od",
       "seg_index": 2,
-      "dibur_hamatchil_he": "במד\"ר כתיב מים עמוקים עצה בלב איש וגו', ",
+      "dibur_hamatchil_he": "במד\"ר כתיב מים עמוקים עצה בלב איש",
       "target_work": {
         "sefer_he": "עין יעקב",
         "author_he": "חז\"ל",

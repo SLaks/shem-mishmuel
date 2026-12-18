@@ -1235,7 +1235,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-iv-vayigash-5679-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1267,7 +1267,7 @@
         }
       ],
       "angle_id": "ang-b1ce83a8",
-      "angle_label_he": "פגישת יהודה ויוסף כמלכים הנועדים",
+      "angle_label_he": "תמיהת המדרש על כעס יוסף כלפי יהודה בעת פיוסו על בנימין",
       "expounding_sources": [
         {
           "sefaria_ref": "Yismach Moshe, Vayigash 3:1",
@@ -1314,7 +1314,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5679-01-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9269,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1352,7 +1352,7 @@
         ]
       ],
       "angle_id": "ang-3bd879ac",
-      "angle_label_he": "עימות יהודה ויוסף כשני מלכים",
+      "angle_label_he": "תמיהת המדרש על כעס יוסף כלפי יהודה בעת פיוסו על בנימין",
       "expounding_sources": [
         {
           "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 93:2:3",
@@ -1380,7 +1380,7 @@
           "exact_text": "וזה נתמלא עברה",
           "quote_spans": [
             [
-              162,
+              158,
               186
             ]
           ]
@@ -1414,7 +1414,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5679-01-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6027,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -1439,8 +1439,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-7361cf61",
-      "angle_label_he": "כיוון: תמיהת המדרש על כעס יוסף כלפי",
       "extra_anchors": [
         {
           "char_start": 261,
@@ -1488,7 +1486,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-vayigash-5679-01-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1517,7 +1515,7 @@
         ]
       ],
       "angle_id": "ang-5d659455",
-      "angle_label_he": "כיוון: הכפיה השמימית בפי יוסף להתוודע בלא"
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
     },
     {
       "citation_id": "cit-vayigash-5679-01-08",
@@ -1546,13 +1544,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5679-01-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1560,8 +1558,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
@@ -1570,12 +1570,12 @@
       "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
       "quote_spans": [
         [
-          535,
+          528,
           552
         ]
       ],
       "angle_id": "ang-1896a723",
-      "angle_label_he": "ויגש יהודה כי הנה המלכים",
+      "angle_label_he": "תמיהת המדרש על כעס יוסף כלפי יהודה בעת פיוסו על בנימין",
       "expounding_sources": [
         {
           "sefaria_ref": "Ba'al HaTurim on Genesis 44:18:1",
@@ -1624,7 +1624,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5679-01-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1666,7 +1666,7 @@
         ]
       ],
       "angle_id": "ang-5d659455",
-      "angle_label_he": "סיבת חוסר איפוק יוסף בפניהם",
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
       "expounding_sources": [
         {
           "sefaria_ref": "HaKtav VeHaKabalah, Genesis 45:1:1",
@@ -1715,7 +1715,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5679-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8009,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1737,8 +1737,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01642.html",
-      "angle_id": "ang-1d50f2df",
-      "angle_label_he": "כיוון: קושיות על רצון יוסף להתאפק ועל",
       "quote_spans": [
         [
           238,
@@ -1774,13 +1772,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5679-01-s03-510",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1831,7 +1829,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5679-01-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8823,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1863,14 +1861,14 @@
           "unresolved_source_id": "unres-043d5d2706"
         }
       ],
-      "angle_id": "ang-4605afa2",
-      "angle_label_he": "כיוון: טעם התאפקות יוסף מול צער יעקב",
       "quote_spans": [
         [
           252,
           382
         ]
-      ]
+      ],
+      "angle_id": "ang-4605afa2",
+      "angle_label_he": "קושיות על רצון יוסף להתאפק ועל המשך צער אביו ואחיו"
     },
     {
       "citation_id": "cit-vayigash-5679-01-13",
@@ -1899,7 +1897,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5679-01-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5205,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1920,9 +1918,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "angle_id": "ang-03e22c12",
-      "angle_label_he": "כיוון: קושיות על רצון יוסף להתאפק ועל"
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
     },
     {
       "citation_id": "cit-mem-vayigash-5679-01-s04-01",
@@ -1951,7 +1947,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5679-01-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1979,8 +1975,8 @@
           155
         ]
       ],
-      "angle_id": "ang-042aa8b8",
-      "angle_label_he": "שמחת הסעודה הכנה ופיוס האחים",
+      "angle_id": "ang-9e7c8cd7",
+      "angle_label_he": "שלמות סעודת יוסף כפועל דמיוני לקיבוץ גלויות בכוח הצוואר",
       "expounding_sources": [
         {
           "sefaria_ref": "Harchev Davar on Genesis 43:34",
@@ -2025,13 +2021,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5679-01-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2039,8 +2035,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
@@ -2049,7 +2047,7 @@
       "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
-          20,
+          12,
           63
         ]
       ],
@@ -2064,7 +2062,7 @@
         }
       ],
       "angle_id": "ang-3473042c",
-      "angle_label_he": "סדר המונעים את השראת השכינה",
+      "angle_label_he": "טעם העלם יוסף מאביו על פי דברי הכלי יקר ביצחק",
       "expounding_sources": [
         {
           "sefaria_ref": "Ben Yehoyada on Pesachim 117a:5",
@@ -2123,13 +2121,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5679-01-s05-511",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2181,7 +2179,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5679-01-16",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9109,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2208,9 +2206,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Torat Emet",
-      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
-      "angle_id": "ang-0d4e30a8",
-      "angle_label_he": "כיוון: טעם העלם יוסף מאביו על פי"
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html"
     },
     {
       "citation_id": "cit-vayigash-5679-01-17",
@@ -2239,36 +2235,38 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5679-01-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8046,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7208,
-            "relevance": 0.7716,
-            "topic_alignment": 0.8022,
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-13048bf3",
-      "angle_label_he": "כיוון: טעם העלם יוסף מאביו על פי",
       "quote_spans": [
         [
           199,
           234
         ]
-      ]
+      ],
+      "angle_id": "ang-13048bf3",
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayigash-5679-01-19",
@@ -2297,7 +2295,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5679-01-19",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8351,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2324,9 +2322,7 @@
           51,
           60
         ]
-      ],
-      "angle_id": "ang-66ceba50",
-      "angle_label_he": "כיוון: טעם העלם יוסף מאביו על פי"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5679-01-20",
@@ -2355,7 +2351,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5679-01-20",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2383,8 +2379,8 @@
           451
         ]
       ],
-      "angle_id": "ang-3a948970",
-      "angle_label_he": "חטא זכרתני ותוספת שתי שנים",
+      "angle_id": "ang-bf5ede0e",
+      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
       "expounding_sources": [
         {
           "sefaria_ref": "Perush Maharzu on Bereshit Rabbah 89:2:5",
@@ -2433,14 +2429,14 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5679-01-22",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7385,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.695,
+            "relevance": 0.617,
+            "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -2448,7 +2444,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2465,7 +2461,7 @@
         }
       ],
       "angle_id": "ang-feded6c7",
-      "angle_label_he": "כיוון: תפקיד משיח בן יוסף ומשיח בן"
+      "angle_label_he": "תפקיד משיח בן יוסף ומשיח בן דוד בשני שלבי הגאולה"
     },
     {
       "citation_id": "cit-cue-vayigash-5679-01-s07-513",
@@ -2494,14 +2490,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5679-01-s07-513",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6526,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6299,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4976,
-            "relevance": 0.548,
-            "topic_alignment": 0.6281,
+            "lexical_fidelity": 0.4642,
+            "relevance": 0.5149,
+            "topic_alignment": 0.6022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2525,8 +2521,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-67af0b3e",
-      "angle_label_he": "כיוון: משמעות התוודעות יוסף כתבנית רוחנית לגאולה",
       "quote_spans": [
         [
           0,
@@ -2561,13 +2555,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5679-01-s08-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7914,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7038,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2575,8 +2569,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
@@ -2590,7 +2586,7 @@
         ]
       ],
       "angle_id": "ang-ae29dfa8",
-      "angle_label_he": "כיוון: עבודת משיח בן יוסף וגאולת פורים"
+      "angle_label_he": "עבודת משיח בן יוסף וגאולת פורים בכוח נסתר מול הרע"
     },
     {
       "citation_id": "cit-vayigash-5679-01-05",
@@ -2619,7 +2615,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5679-01-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2646,9 +2642,7 @@
           0,
           27
         ]
-      ],
-      "angle_id": "ang-448804d8",
-      "angle_label_he": "כיוון: סתירת פסוקי ישעיהו בין גאולת חסד"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5679-01-23",
@@ -2677,7 +2671,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-vayigash-5679-01-23",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2706,7 +2700,7 @@
         ]
       ],
       "angle_id": "ang-8e328e55",
-      "angle_label_he": "עיכוב המשפט והצדקה בגאולה",
+      "angle_label_he": "סתירת פסוקי ישעיהו בין גאולת חסד חינם לגאולה בזכות תשובה",
       "expounding_sources": [
         {
           "sefaria_ref": "Metzudat David on Isaiah 59:14:1",
@@ -2746,7 +2740,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5679-01-24",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2769,7 +2763,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-6b76736e",
-      "angle_label_he": "העדר איש זכאי ומפגיע לגאולה",
+      "angle_label_he": "סתירת פסוקי ישעיהו בין גאולת חסד חינם לגאולה בזכות תשובה",
       "expounding_sources": [
         {
           "sefaria_ref": "Metzudat David on Isaiah 59:16:1",
@@ -2818,7 +2812,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5679-01-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7832,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2841,7 +2835,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-7f3b99cc",
-      "angle_label_he": "גאולת ציון במשפט ובצדקה",
+      "angle_label_he": "סתירת פסוקי ישעיהו בין גאולת חסד חינם לגאולה בזכות תשובה",
       "expounding_sources": [
         {
           "sefaria_ref": "Chomat Anakh on Isaiah 1:27:1",
@@ -2882,7 +2876,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5679-01-s08-514",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6206,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
@@ -2905,9 +2899,7 @@
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
-      "angle_id": "ang-714a56ca",
-      "angle_label_he": "כיוון: סתירת פסוקי ישעיהו בין גאולת חסד"
+      "source_version_url": "https://www.sefaria.org/"
     },
     {
       "citation_id": "cit-vayigash-5679-01-29",
@@ -2936,7 +2928,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5679-01-29",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2968,7 +2960,7 @@
         }
       ],
       "angle_id": "ang-e549c21b",
-      "angle_label_he": "פירוש שאלת יוסף העודנו חי",
+      "angle_label_he": "ביאור סעודת השבת והגביע כהכשרת האחים להשראת רוח הקודש",
       "expounding_sources": [
         {
           "sefaria_ref": "Alshekh on Torah, Genesis 43:27:1",
@@ -3017,7 +3009,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5679-01-s11-515",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6321,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -3056,8 +3048,8 @@
           177
         ]
       ],
-      "angle_id": "ang-2709c7f0",
-      "angle_label_he": "כיוון: ביאור סעודת השבת והגביע כהכשרת האחים"
+      "angle_id": "ang-7da88112",
+      "angle_label_he": "ביאור סעודת השבת והגביע כהכשרת האחים להשראת רוח הקודש"
     },
     {
       "citation_id": "cit-cue-vayigash-5679-01-s11-516",
@@ -3087,7 +3079,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vayigash-5679-01-s11-516",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.923,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3114,9 +3106,7 @@
           196,
           216
         ]
-      ],
-      "angle_id": "ang-d3134e22",
-      "angle_label_he": "כיוון: ביאור סעודת השבת והגביע כהכשרת האחים"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5679-01-30",
@@ -3145,7 +3135,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5679-01-30",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7856,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -3174,7 +3164,7 @@
         ]
       ],
       "angle_id": "ang-5dc0f05b",
-      "angle_label_he": "ביאור סעודת הצהרים בבית יוסף",
+      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק",
       "expounding_sources": [
         {
           "sefaria_ref": "Toledot Yitzchak on Torah, Genesis 43:16:1",
@@ -3223,7 +3213,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5679-01-s11-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3251,18 +3241,9 @@
           155
         ]
       ],
-      "angle_id": "ang-042aa8b8",
-      "angle_label_he": "טעם הסעודה והשתייה אצל יוסף",
+      "angle_id": "ang-9e7c8cd7",
+      "angle_label_he": "שלמות סעודת יוסף כפועל דמיוני לקיבוץ גלויות בכוח הצוואר",
       "expounding_sources": [
-        {
-          "sefaria_ref": "Harchev Davar on Genesis 43:34",
-          "display_he": "הרחב דבר על בראשית מ״ג:ל״ד",
-          "sefaria_url": "https://www.sefaria.org/Harchev_Davar_on_Genesis_43.34",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "טעם הסעודה והשתייה אצל יוסף",
-          "one_line_note_he": "הרחב דבר מבאר שטעם הסעודה והשתייה בבית יוסף היה כהודאה להשם על שניצולו מחשד הריגול.",
-          "excerpt_he": "וישתו וגו׳. נראה לומר באשר היו חייבים להודות לה׳ שמלטם מן החשד של מרגלים. והרי השלטון ידע והכיר כי כנים המה. ופייסם הרבה על החשד. וכמו שהיה בבהמ״ק נהוג להביא תודה ובשעת אכילת התודה לפרסם את הנס ולספרו כדכתיב לך אזבח זבח תודה ובשם ה׳ אקרא. וכמש״כ בספר ויקרא ז׳ י״ג. כך היה הנהוג בעוד שלא היה זה הקרבן. או במקום שא״א להביא"
-        },
         {
           "sefaria_ref": "Kitzur Ba'al HaTurim on Genesis 43:34:1",
           "display_he": "קיצור בעל הטורים על בראשית מ״ג:ל״ד:א׳",
@@ -3310,7 +3291,7 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5679-01-s11-517",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3168,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -3335,7 +3316,7 @@
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
       "angle_id": "ang-812036c1",
-      "angle_label_he": "כיוון: השוואת מהות יוסף בסתר ומהות יהודה"
+      "angle_label_he": "השוואת מהות יוסף בסתר ומהות יהודה בהתגלות מתוך קידוש השם"
     },
     {
       "citation_id": "cit-cue-vayigash-5679-01-s11-518",
@@ -3364,14 +3345,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5679-01-s11-518",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.792,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8267,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6718,
+            "lexical_fidelity": 0.7332,
             "relevance": 0.9,
-            "topic_alignment": 0.764,
+            "topic_alignment": 0.8119,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3379,7 +3360,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "chain_children": [
@@ -3395,14 +3376,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-1bc96eba",
-      "angle_label_he": "כיוון: רצון יוסף להאריך במירוק עד",
       "quote_spans": [
         [
           40,
           67
         ]
-      ]
+      ],
+      "angle_id": "ang-1bc96eba",
+      "angle_label_he": "רצון יוסף להאריך במירוק עד התכלית וטעם גלגול הרוגי מלכות"
     },
     {
       "citation_id": "cit-iv-vayigash-5679-01-s11-02",
@@ -3431,7 +3412,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vayigash-5679-01-s11-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7871,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -3465,7 +3446,7 @@
         }
       ],
       "angle_id": "ang-17617c97",
-      "angle_label_he": "מדרש הפסוק על יעקב והשבטים",
+      "angle_label_he": "רצון יוסף להאריך במירוק עד התכלית וטעם גלגול הרוגי מלכות",
       "expounding_sources": [
         {
           "sefaria_ref": "Chelkat Mechokek on Job 4:11:1",
@@ -3505,7 +3486,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5679-01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -3528,7 +3509,6 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-06925e3e",
-      "angle_label_he": "אי יכולת הכובש נבואתו מלהתאפק",
       "expounding_sources": [
         {
           "sefaria_ref": "Metzudat David on Jeremiah 20:9:1",
@@ -3548,7 +3528,8 @@
           "one_line_note_he": "מצודת דוד מפרש שהנביא נלאה לשאת את הנבואה ולא יכול להתאפק מלהשמיעה.",
           "excerpt_he": "ונלאיתי. נעשיתי נלאה ועיף לסבול בי הנבואה ולא יכולתי להתאפק לבלי לאמרה:"
         }
-      ]
+      ],
+      "angle_label_he": "הכפיה השמימית בפי יוסף להתוודע בלא מגע יד אדם"
     },
     {
       "citation_id": "cit-iv-vayigash-5679-01-s12-01",
@@ -3577,7 +3558,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-vayigash-5679-01-s12-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7069,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -3599,8 +3580,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-5d659455",
-      "angle_label_he": "כיוון: הכפיה השמימית בפי יוסף להתוודע בלא",
       "extra_anchors": [
         {
           "char_start": 475,
@@ -3613,7 +3592,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "angle_id": "ang-5d659455",
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
     },
     {
       "citation_id": "cit-mem-vayigash-5679-01-s13-01",
@@ -3642,7 +3623,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5679-01-s13-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7309,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -3669,9 +3650,7 @@
           105,
           123
         ]
-      ],
-      "angle_id": "ang-2f4e508e",
-      "angle_label_he": "כיוון: יישוב כעס יוסף על יהודה שדחק"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5679-01-s13-02",
@@ -3700,7 +3679,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5679-01-s13-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5279,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -3724,9 +3703,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-65588bb1",
-      "angle_label_he": "כיוון: יישוב כעס יוסף על יהודה שדחק"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     }
   ],
   "parallels": [
@@ -3746,7 +3723,7 @@
       "sefaria_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_3.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "במדרש רבה (ב\"ר צ\"ג ב') כי הנה המלכים נועדו עברו יחדיו (תהלים מח ה), כי הנה המלכים זה יהודה ויוסף, עברו יחדיו זה נתמלא עברה על זה וזה נתמלא עברה על זה, המה ראו כן תמהו ויתמהו האנשים וגו' (בראשית מג לג), נבהלו נחפזו ולא יכלו אחיו וגו' (בראשית מה ג), רעדה אחזתם אלו השבטים, אמרו מלכים מדיינים אלו עם אלו, אנו מה איכפת לנו יאי למלך מדיין עם מלך, עד כאן. ובזוהר (ח\"א כ\"ו ע\"א) כי הנה המלכים נועדו זה יהודה ויוסף, דהא יוסף אזדבן בגיני דיהודה, והשתא אתערב בבנימין ודחיל דלא יתאבד, לכך ויגש אליו יהודה (בראשית מד יח), עד כאן. ועיין בנזר הקודש שם שהפליא לעשות. וגם אני הקטן אענה חלקי על פי מ\"ש (בפרשת וישב) בפסוק (בראשית לז ב) אלה תולדות יעקב יוסף, דהתחלת נפילה של עשו הוא על ידי יוסף, ולכך לעתיד יקדים משיח בן יוסף, עיין שם. והנה לא יאה ליהודה המלוכה לבד מתחילתו, משום שאינו יכול לנצח עשו הרשע, וליוסף לא ניתנה המלוכה לקיום...",
+      "target_excerpt_he": "...ובזוהר (ח\"א כ\"ו ע\"א) כי הנה המלכים נועדו זה יהודה ויוסף, דהא יוסף אזדבן בגיני דיהודה, והשתא אתערב בבנימין ודחיל דלא יתאבד, לכך ויגש אליו יהודה (בראשית מד יח), עד כאן. ועיין בנזר הקודש שם שהפליא לעשות. וגם אני הקטן אענה חלקי על פי מ\"ש (בפרשת וישב) בפסוק (בראשית לז ב) אלה תולדות יעקב יוסף, דהתחלת נפילה של עשו הוא על ידי יוסף, ולכך לעתיד יקדים משיח בן יוסף, עיין שם. והנה לא יאה ליהודה המלוכה לבד מתחילתו, משום שאינו יכול לנצח עשו הרשע, וליוסף לא ניתנה המלוכה לקיום עלמין, לפי שמכל מקום נצמח על ידו חטא הוצאת דבה. ונראה שלכך הורידוהו אחיו מגדולתו, כמבואר ברש\"י בפסוק (בראשית לח א) וירד יהודה (ד\"ה ויהי), והיינו שאמרו על ידי שיעצת למכירה, ומכח זה יש צער לאבינו, לכך אינך כדאי למלוכה, שאינך יכול להגין עלינו מפני עשו שיש בידו זכות כיבוד אב כנ\"ל....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "המחבר מביא את מדרש המלכים נועדו והזוהר על עברת יוסף ויהודה בעניין בנימין.",
       "verification": {
@@ -3782,7 +3759,7 @@
       "sefaria_url": "https://www.sefaria.org/Netzach_Yisrael_39.4",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "ובפרק חלק (סנהדרין צח.), אם ראית דור שצרות רבות באות עליו כנהר, חכה לו, שנאמר (ישעיה נט, יט) \"כי יבא כנהר צר רוח ה' נוססה בו\", וכתיב (שם שם כ) \"ובא לציון גואל\". ואמר רבי יוחנן, אין בן דוד בא אלא בדור שכולו זכאי, או בדור שכולו חייב. בדור שכולו זכאי, דכתיב (ישעיה ס, כא) \"ועמך כלם צדיקים לעולם ירשו ארץ\". בדור שכולו חייב, דכתיב (ישעיה נט, טז) \"וירא כי אין איש וישתומם כי אין מפגיע\". אם ראית דור שפוחת והולך, חכה לו, שנאמר (ר' ש\"ב כב, כח) \"ואתה עם עני תושיע ועינים רמות תשפיל\", עד כאן. וביאור ענין זה, שהדור שיבוא בו משיח יהיה לדור ההוא התנגדות, לפי שיש בהם התחלה מה למדריגה האלקית. ודבר זה נרמז במה שנאמר \"כי יבא כנהר צר\". כבר התבאר בכמה מקומות מאוד כי הנהר תמיד הוא בא על ענין חמרי, והארכנו בזה. ולכך אמר \"כי יבא כנהר צר\", \"כי יבא כנהר צר\" בכח גשמי, מפני כי \"רוח ה' נוססה בו\" במלך המשיח, ולכך יבוא הצר כמו נהר, ודבר זה...",
+      "target_excerpt_he": "ובפרק חלק (סנהדרין צח.), אם ראית דור שצרות רבות באות עליו כנהר, חכה לו, שנאמר (ישעיה נט, יט) \"כי יבא כנהר צר רוח ה' נוססה בו\", וכתיב (שם שם כ) \"ובא לציון גואל\". ואמר רבי יוחנן, אין בן דוד בא אלא בדור שכולו זכאי, או בדור שכולו חייב. בדור שכולו זכאי, דכתיב (ישעיה ס, כא) \"ועמך כלם צדיקים לעולם ירשו ארץ\". בדור שכולו חייב, דכתיב (ישעיה נט, טז) \"וירא כי אין איש וישתומם כי אין מפגיע\". אם ראית דור שפוחת והולך, חכה לו, שנאמר (ר' ש\"ב כב, כח) \"ואתה עם עני תושיע ועינים רמות תשפיל\", עד כאן. וביאור ענין זה, שהדור שיבוא בו משיח יהיה לדור ההוא התנגדות, לפי שיש בהם התחלה מה למדריגה האלקית. ודבר זה נרמז במה שנאמר \"כי יבא כנהר צר\". כבר התבאר בכמה מקומות מאוד כי הנהר תמיד הוא בא על ענין חמרי, והארכנו בזה....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בנצח ישראל מפרש המהר״ל את הפסוק בישעיהו על הופעת הרוח האלוקית דווקא מתוך ניגוד חמרי כנהר צר, במקביל ליסוד ההתעוררות שמים בלי זכות אדם.",
       "verification": {

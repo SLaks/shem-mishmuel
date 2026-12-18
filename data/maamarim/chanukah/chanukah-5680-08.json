@@ -1375,13 +1375,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5680-06-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1439,13 +1439,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5680-06-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1453,8 +1453,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1479,7 +1481,7 @@
         ]
       ],
       "angle_id": "ang-046be1f8",
-      "angle_label_he": "כיוון: מחיצת ראש עשו בראש חודש טבת"
+      "angle_label_he": "מחיצת ראש עשו בראש חודש טבת בכוח הקפיצה לשורש הנשמות"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s02-01",
@@ -1506,13 +1508,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5680-06-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1580,7 +1582,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5680-08-s02-067",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7962,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1602,8 +1604,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-eb966f4c",
-      "angle_label_he": "כיוון: דברי אביו על ראש חודש טבת",
       "quote_spans": [
         [
           173,
@@ -1637,13 +1637,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vag-chanukah-5680-06-03-040",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1693,7 +1693,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5680-06-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1723,7 +1723,7 @@
         ]
       ],
       "angle_id": "ang-eaf30b57",
-      "angle_label_he": "כיוון: יישוב קושית הנס בכוונת יון לטמא"
+      "angle_label_he": "ביאור צרת הכניסה להיכל כסילוק חיות הלב ושפיכות דמים"
     },
     {
       "citation_id": "cit-cue-chanukah-5680-08-s03-068",
@@ -1752,7 +1752,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5680-08-s03-068",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5177,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1779,9 +1779,7 @@
           244,
           288
         ]
-      ],
-      "angle_id": "ang-0a21a40e",
-      "angle_label_he": "כיוון: ביאור צרת הכניסה להיכל כסילוק"
+      ]
     },
     {
       "citation_id": "cit-mem-chanukah-5680-08-s03-01",
@@ -1810,7 +1808,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5680-08-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.604,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1832,14 +1830,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-2c929e02",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר",
       "quote_spans": [
         [
           173,
           212
         ]
-      ]
+      ],
+      "angle_id": "ang-2c929e02",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s03-04",
@@ -1866,13 +1864,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5680-06-s03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1880,8 +1878,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1890,7 +1890,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-51f64317",
-      "angle_label_he": "כיוון: הקבלת נרות חנוכה והלל לתיקון המוח"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-cue-chanukah-5680-08-s03-069",
@@ -1920,13 +1920,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-chanukah-5680-08-s03-069",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1966,7 +1966,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-06-s03-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6132,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -1996,7 +1996,7 @@
         ]
       ],
       "angle_id": "ang-1a03ecb7",
-      "angle_label_he": "כיוון: רמז שלוש קליפות חושך והכנעתן בידי"
+      "angle_label_he": "ביאור צרת הכניסה להיכל כסילוק חיות הלב ושפיכות דמים"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s03-07",
@@ -2023,14 +2023,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-06-s03-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7579,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8079,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6188,
-            "relevance": 0.8638,
-            "topic_alignment": 0.7227,
+            "lexical_fidelity": 0.7,
+            "relevance": 0.9,
+            "topic_alignment": 0.786,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2038,7 +2038,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -2053,7 +2053,7 @@
         ]
       ],
       "angle_id": "ang-86256220",
-      "angle_label_he": "כיוון: ביאור צרת הכניסה להיכל כסילוק"
+      "angle_label_he": "ביאור צרת הכניסה להיכל כסילוק חיות הלב ושפיכות דמים"
     },
     {
       "citation_id": "cit-cue-chanukah-5680-08-s03-070",
@@ -2082,7 +2082,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5680-08-s03-070",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2110,8 +2110,8 @@
           223
         ]
       ],
-      "angle_id": "ang-35199f27",
-      "angle_label_he": "כיוון: יישוב קושית הנס בכוונת יון לטמא"
+      "angle_id": "ang-63726c89",
+      "angle_label_he": "הקבלת שלוש המלכויות לשלוש עבירות חמורות וייחוס יוון לפירוד"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s04-01",
@@ -2138,7 +2138,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-chanukah-5680-06-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8604,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -2192,9 +2192,7 @@
           123,
           205
         ]
-      ],
-      "angle_id": "ang-4beb4e34",
-      "angle_label_he": "כיוון: פגם הברית שהעניק ליוונים כוח קיבוץ"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s04-02",
@@ -2221,7 +2219,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-06-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2260,8 +2258,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-779f8ea3",
-      "angle_label_he": "כיוון: קטרוג הערלה ופירוד ישראל ותיקון"
+      "angle_id": "ang-6512cbfb",
+      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s04-03",
@@ -2288,7 +2286,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-06-s04-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4329,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -2312,7 +2310,7 @@
       "source_version_title": "Vilna Edition",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
       "angle_id": "ang-90aa3825",
-      "angle_label_he": "כיוון: מאיבוד האחדות על ידי פגם"
+      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה"
     },
     {
       "citation_id": "cit-cue-chanukah-5680-08-s04-037",
@@ -2342,13 +2340,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-chanukah-5680-08-s04-037",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2389,7 +2387,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5680-06-s04-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6673,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
@@ -2433,14 +2431,14 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-4f20b42f",
-      "angle_label_he": "כיוון: הקבלת נרות חנוכה והלל לתיקון המוח",
       "quote_spans": [
         [
           71,
           402
         ]
-      ]
+      ],
+      "angle_id": "ang-4f20b42f",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s04-07",
@@ -2468,7 +2466,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5680-06-s04-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9114,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2493,19 +2491,19 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
+          "citation_id": "cit-chanukah-5680-06-s04-06",
+          "sefaria_ref": "Esther Rabbah 1:10",
+          "display_he": "אסתר רבה א׳:י׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
           "citation_id": "cit-chanukah-5680-06-s04-05",
           "sefaria_ref": "External:אבני נזר",
           "display_he": "אבני נזר",
           "source_text_available": false,
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-chanukah-5680-06-s04-05"
-        },
-        {
-          "citation_id": "cit-chanukah-5680-06-s04-06",
-          "sefaria_ref": "Esther Rabbah 1:10",
-          "display_he": "אסתר רבה א׳:י׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
         }
       ],
       "quote_spans": [
@@ -2515,7 +2513,7 @@
         ]
       ],
       "angle_id": "ang-e393a32a",
-      "angle_label_he": "כיוון: קטרוג הערלה ופירוד ישראל ותיקון"
+      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s04-08",
@@ -2542,7 +2540,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-06-s04-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2581,8 +2579,8 @@
           37
         ]
       ],
-      "angle_id": "ang-cd905966",
-      "angle_label_he": "כיוון: הקשת גניבת השכל האלוקי בחילול התורה"
+      "angle_id": "ang-fd91c456",
+      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s04-05",
@@ -2609,13 +2607,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5680-06-s04-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2681,7 +2679,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-chanukah-5680-06-s04-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2713,7 +2711,7 @@
         ]
       ],
       "angle_id": "ang-aaf033b3",
-      "angle_label_he": "כיוון: קטרוג הערלה ופירוד ישראל ותיקון"
+      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s05-02",
@@ -2740,7 +2738,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-06-s05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6466,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
@@ -2768,9 +2766,7 @@
           52,
           92
         ]
-      ],
-      "angle_id": "ang-7e0f2fe5",
-      "angle_label_he": "כיוון: שני פגמי יוון במוח ובלב כביאור"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s05-03",
@@ -2797,7 +2793,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-06-s05-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7291,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2825,9 +2821,7 @@
           14,
           32
         ]
-      ],
-      "angle_id": "ang-630c1fce",
-      "angle_label_he": "כיוון: שני פגמי יוון במוח ובלב כביאור"
+      ]
     },
     {
       "citation_id": "cit-cue-chanukah-5680-08-s05-038",
@@ -2857,13 +2851,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-chanukah-5680-08-s05-038",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2905,13 +2899,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5680-08-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2919,22 +2913,24 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-2c929e02",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר",
       "quote_spans": [
         [
           270,
           309
         ]
-      ]
+      ],
+      "angle_id": "ang-2c929e02",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s06-01",
@@ -2961,13 +2957,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-06-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2975,8 +2971,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -2990,8 +2988,8 @@
           231
         ]
       ],
-      "angle_id": "ang-e6148bda",
-      "angle_label_he": "כיוון: יישוב קושית הנס בכוונת יון לטמא"
+      "angle_id": "ang-3b6f74c5",
+      "angle_label_he": "הפוך נס חנוכה ותקנותיו לזיכוך המוח וטהרת הלב עם התעוררות"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s06-02",
@@ -3019,7 +3017,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5680-06-s06-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7852,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -3042,8 +3040,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-34a00ae6",
-      "angle_label_he": "כיוון: הפוך נס חנוכה ותקנותיו לזיכוך המוח"
+      "angle_id": "ang-79e192ad",
+      "angle_label_he": "הפוך נס חנוכה ותקנותיו לזיכוך המוח וטהרת הלב עם התעוררות"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s06-03",
@@ -3070,7 +3068,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-06-s06-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.487,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -3100,7 +3098,7 @@
         ]
       ],
       "angle_id": "ang-cc50be85",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s06-04",
@@ -3127,7 +3125,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-06-s06-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9216,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3168,9 +3166,7 @@
           64,
           151
         ]
-      ],
-      "angle_id": "ang-5f43724a",
-      "angle_label_he": "כיוון: הפוך נס חנוכה ותקנותיו לזיכוך המוח"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s06-06",
@@ -3198,7 +3194,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5680-06-s06-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3227,8 +3223,8 @@
           107
         ]
       ],
-      "angle_id": "ang-0ea505e6",
-      "angle_label_he": "כיוון: פירוש שמן זית זך לפי בית"
+      "angle_id": "ang-a0ce7bbc",
+      "angle_label_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s06-07",
@@ -3255,7 +3251,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5680-06-s06-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3278,8 +3274,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-0e7dcd48",
-      "angle_label_he": "כיוון: הבחנה בין עת שליטת הרע לעת"
+      "angle_id": "ang-7b5270dc",
+      "angle_label_he": "הפוך נס חנוכה ותקנותיו לזיכוך המוח וטהרת הלב עם התעוררות"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s08-02",
@@ -3306,13 +3302,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5680-06-s08-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3320,8 +3316,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -3346,7 +3344,7 @@
         ]
       ],
       "angle_id": "ang-046be1f8",
-      "angle_label_he": "כיוון: מחיצת ראש עשו בראש חודש טבת"
+      "angle_label_he": "מחיצת ראש עשו בראש חודש טבת בכוח הקפיצה לשורש הנשמות"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s08-01",
@@ -3373,13 +3371,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5680-06-s08-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3431,7 +3429,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5680-06-s08-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8489,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3461,7 +3459,7 @@
         ]
       ],
       "angle_id": "ang-ea08c55a",
-      "angle_label_he": "כיוון: ביאור מחיצת ראש עשו בחודשי החורף"
+      "angle_label_he": "ביאור מחיצת ראש עשו בחודשי החורף באמצעות הארת מוח ולב"
     },
     {
       "citation_id": "cit-cue-chanukah-5680-08-s08-071",
@@ -3490,12 +3488,12 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5680-08-s08-071",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9294,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9263,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9675,
+            "lexical_fidelity": 0.9458,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -3517,9 +3515,7 @@
           469,
           573
         ]
-      ],
-      "angle_id": "ang-67b293fc",
-      "angle_label_he": "כיוון: ביאור מחיצת ראש עשו בחודשי החורף"
+      ]
     },
     {
       "citation_id": "cit-cue-chanukah-5680-08-s08-039",
@@ -3548,14 +3544,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5680-08-s08-039",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6264,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7038,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4794,
-            "relevance": 0.8507,
-            "topic_alignment": 0.3908,
+            "lexical_fidelity": 0.5175,
+            "relevance": 0.8896,
+            "topic_alignment": 0.6437,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3563,7 +3559,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "chain_children": [
@@ -3584,9 +3580,7 @@
           42,
           50
         ]
-      ],
-      "angle_id": "ang-76938cbe",
-      "angle_label_he": "כיוון: ביאור מחיצת ראש עשו בחודשי החורף"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s08-07",
@@ -3613,7 +3607,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5680-06-s08-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -3646,7 +3640,7 @@
         }
       ],
       "angle_id": "ang-f82d94e2",
-      "angle_label_he": "כיוון: ביאור מחיצת ראש עשו בחודשי החורף"
+      "angle_label_he": "ביאור מחיצת ראש עשו בחודשי החורף באמצעות הארת מוח ולב"
     },
     {
       "citation_id": "cit-cue-chanukah-5680-08-s08-040",
@@ -3676,13 +3670,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-chanukah-5680-08-s08-040",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3722,7 +3716,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5680-06-s08-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -3754,8 +3748,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-6a4b934a",
-      "angle_label_he": "כיוון: יסוד הדעת בהתחברות המוח והלב ובסוד"
+      "angle_id": "ang-e59ae7fe",
+      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s08-09",
@@ -3782,7 +3776,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-06-s08-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6679,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -3821,9 +3815,7 @@
           64,
           90
         ]
-      ],
-      "angle_id": "ang-95b9f633",
-      "angle_label_he": "כיוון: ביאור מחיצת ראש עשו בחודשי החורף"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s08-11",
@@ -3850,7 +3842,7 @@
         "confidence": 0.77,
         "audit_id": "aud-cit-chanukah-5680-06-s08-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7722,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -3874,9 +3866,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pri Etz Chaim",
-      "source_version_url": "http://www.hebrew.grimoar.cz/vital/pri_ec_chajim.htm",
-      "angle_id": "ang-e11a984c",
-      "angle_label_he": "כיוון: ביאור מחיצת ראש עשו בחודשי החורף"
+      "source_version_url": "http://www.hebrew.grimoar.cz/vital/pri_ec_chajim.htm"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s08-12",
@@ -3903,13 +3893,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-06-s08-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3917,8 +3907,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -3933,7 +3925,7 @@
         ]
       ],
       "angle_id": "ang-42710e7b",
-      "angle_label_he": "כיוון: הכנעת כוח הפירוד של עשו בראשיתו"
+      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s09-01",
@@ -3960,7 +3952,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-06-s09-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4986,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -3990,9 +3982,7 @@
           55,
           76
         ]
-      ],
-      "angle_id": "ang-bb0e8069",
-      "angle_label_he": "כיוון: מחיצת ראש מלכות אדום לדורות מכוח"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s09-02",
@@ -4020,7 +4010,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5680-06-s09-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7852,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -4044,7 +4034,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-08caa309",
-      "angle_label_he": "כיוון: מחיצת ראש מלכות אדום לדורות מכוח"
+      "angle_label_he": "מחיצת ראש מלכות אדום לדורות מכוח הקדמת ניצחון חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s09-03",
@@ -4071,7 +4061,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5680-06-s09-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7023,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -4095,7 +4085,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-c4df5b6f",
-      "angle_label_he": "כיוון: מחיצת ראש מלכות אדום לדורות מכוח"
+      "angle_label_he": "מחיצת ראש מלכות אדום לדורות מכוח הקדמת ניצחון חנוכה"
     }
   ],
   "parallels": [
@@ -4117,7 +4107,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_14.4-5",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "כ\"ק אבי אדמו\"ר זצללה\"ה הגיד שהכתוב מחצת ראש מבית רשע רמז לר\"ח טבת שהוא מירחין דעשו, ושנים או שלשה ימים הראשונים נבלעים בימי חנוכה עכ\"ד, ונראה להוסיף בה דברים, כי איתא בספרים שלעתיד ישחט הקב\"ה את שר של עשו שהוא ס\"ם, ושני אותיות הראשונות שלו יתבטלו ושני אותיות האחרונות יוכללו בקדושה, והיינו שהשם שלו הוא מלמטה למעלה, ושני' אותיות האחרונות שבו הוא שורשו בקדושה, ע\"כ ראשות ימי טבת שהוא שורשו והתחלתו יש לכללו בקדושת ימי חנוכה, ואף שזה יהי' רק לעתיד שימתק שורשו והתחלתו, יש לומר שנצוח את היוונים שבימים ההם מסייע לזה להוציא ממנו את הימים האלו...",
+      "target_excerpt_he": "כ\"ק אבי אדמו\"ר זצללה\"ה הגיד שהכתוב מחצת ראש מבית רשע רמז לר\"ח טבת שהוא מירחין דעשו, ושנים או שלשה ימים הראשונים נבלעים בימי חנוכה עכ\"ד, ונראה להוסיף בה דברים, כי איתא בספרים שלעתיד ישחט הקב\"ה את שר של עשו שהוא ס\"ם, ושני אותיות הראשונות שלו יתבטלו ושני אותיות האחרונות יוכללו בקדושה, והיינו שהשם שלו הוא מלמטה למעלה, ושני' אותיות האחרונות שבו הוא שורשו בקדושה, ע\"כ ראשות ימי טבת שהוא שורשו והתחלתו יש לכללו בקדושת ימי חנוכה, ואף שזה יהי' רק לעתיד שימתק שורשו והתחלתו, יש לומר שנצוח את היוונים שבימים ההם מסייע לזה להוציא ממנו את הימים האלו הרומזים לשורשו והתחלתו, והיינו שישראל בימי יוונים הי' עשוקים ומצוקים עד מאד, עד שהתפרץ מקרב לבם כח ועוז למעלה מטבע אנושי לעמוד איזה אנשים נגד חיל כבד מאד, אך הדחקות שהי' כ\"כ גדול מאד הוא שעבר כל חוק וגבול, והוא כדמיון קשת דכל כמה שהוא מושכו...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "שתי הדרשות פותחות באותה שמועה בשם האבני נזר כי הפסוק מחצת ראש מבית רשע רומז לימי ראש חודש טבת, ראשית ירחי עשו, הנבלעים ומתעלים בימי חנוכה. בחנוכה תרע\"ג מפתח השם משמואל את הדברים על פי סוד התיקון העתידי של שר עשו ושאיבת אותיותיו האחרונות לקדושה תוך היכללות ראשית טבת בחנוכה; ואילו כאן מוסבר העניין בעבודת הפנימיות של מוח ולב, שמידת יעקב איש תם משלימה את טהרת הלב וזיכוך השכל, ובכוח זה נמחץ ראש עשו והמלכות ניטלת מן הרומיים לדורות.",
       "verification": {
@@ -4155,7 +4145,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_33.3",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "בחנוכה יורד קדושה וטהרה לישראל. והיונים טמאו השמנים וממילא פרחה הקדושה כמ\"ש באו בה פריצים וחללוה. כי הטהרה הכנה אל הקדושה. להשכיחם תורתך בחי' הנפש שהיא מקבל הקדושה. ולהעבירם מעל חוקי רצונך הם המצות שמטהרים הגוף להיות כלי מוכן כמ\"ש לב טהור כו' ורוח נכון חדש כו'. כי הגוף צריך טהרה. ונקראו חוקי רצונך שאצל הגוף נקראו חקים. אבל הנפש הוא בשורש המצות והתורה. וכשהקב\"ה עמד לנו. יורד טהרה אל הגוף וקדושה אל הנפש. זה הלל והודאה. כמ\"ש במקום אחר נקמת את נקמתם. כמו שהם הכניסו טומאה במקום הקדוש. כן נקם הקב\"ה ומסר טמאים ביד טהורים. ולכן בימים האלו...",
+      "target_excerpt_he": "בחנוכה יורד קדושה וטהרה לישראל. והיונים טמאו השמנים וממילא פרחה הקדושה כמ\"ש באו בה פריצים וחללוה. כי הטהרה הכנה אל הקדושה. להשכיחם תורתך בחי' הנפש שהיא מקבל הקדושה. ולהעבירם מעל חוקי רצונך הם המצות שמטהרים הגוף להיות כלי מוכן כמ\"ש לב טהור כו' ורוח נכון חדש כו'. כי הגוף צריך טהרה. ונקראו חוקי רצונך שאצל הגוף נקראו חקים. אבל הנפש הוא בשורש המצות והתורה. וכשהקב\"ה עמד לנו. יורד טהרה אל הגוף וקדושה אל הנפש. זה הלל והודאה. כמ\"ש במקום אחר נקמת את נקמתם. כמו שהם הכניסו טומאה במקום הקדוש. כן נקם הקב\"ה ומסר טמאים ביד טהורים. ולכן בימים האלו יכולין לטהר עצמינו אפילו במקומות הטמאים בחוץ לארץ:",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "שניהם רואים בכניסת היוונים להיכל ובטומאת השמנים פגיעה כפולה של סילוק הקדושה כתוצאה מהחדרת טומאה. השפת אמת מבאר כי הטומאה שהכניסו בהשמנים גרמה שממילא פרחה הקדושה מן ההיכל, שהרי הטהרה היא הכנה לקדושה, ובניצחון חנוכה יורדים מחדש טהרה אל הגוף וקדושה אל הנפש. ברוח זו מבאר השם משמואל על פי דברי האריז\"ל כי כניסת הטומאה להיכל גורמת להסתלקות הנשמה הקדושה כעין מיתה ופגם בלב, וטומאת השמנים היא טמטום השכל שבמוח, ועל ידי הניצחון מאירים מחדש המוח והלב בטהרה ובהתלהבות קודש.",
       "verification": {

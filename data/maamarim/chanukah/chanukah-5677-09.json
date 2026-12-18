@@ -429,7 +429,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בשם משמואל: 'העכו\"ם שיהיו כזבין', ובספריא: 'הנכרים להיות כזבים (נדה פ\"ד דף לד.)' וכן 'שהיה מונח'."
+        "girsa_variant_note_he": "בשם משמואל: 'העכו\"ם שיהיו כזבין', ובנוסח המקור: 'הנכרים להיות כזבים (נדה פ\"ד דף לד.)' וכן 'שהיה מונח'."
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -437,22 +437,24 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5677-08-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8024,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6465,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7235,
-            "relevance": 0.7767,
+            "relevance": 0.7786,
             "topic_alignment": 0.825,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_provider": "sefaria",
@@ -461,7 +463,7 @@
       "source_version_title": "Vilna Edition",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
       "angle_id": "ang-2d83c0bb",
-      "angle_label_he": "כיוון: קושיה מתוספות במגילה ותירוצה מכוח"
+      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-02",
@@ -481,7 +483,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בשם משמואל: האיך, גבי הא לא גזרו חכמים; בספריא: היאך, לגבי הא לא גזרו חכמים טומאה."
+        "girsa_variant_note_he": "בשם משמואל: האיך, גבי הא לא גזרו חכמים; בנוסח המקור: היאך, לגבי הא לא גזרו חכמים טומאה."
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -489,22 +491,24 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5677-08-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8682,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6919,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.8058,
-            "relevance": 0.8559,
+            "lexical_fidelity": 0.838,
+            "relevance": 0.8905,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_provider": "sefaria",
@@ -528,9 +532,7 @@
           "char_end": 1357,
           "exact_text": "והא דמגילה"
         }
-      ],
-      "angle_id": "ang-9d2850bd",
-      "angle_label_he": "כיוון: קושיה מתוספות במגילה ותירוצה מכוח"
+      ]
     },
     {
       "citation_id": "cit-cue-chanukah-5677-09-s02-044",
@@ -559,13 +561,13 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5677-09-s02-044",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7881,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7883,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6713,
-            "relevance": 0.8688,
+            "relevance": 0.8705,
             "topic_alignment": 0.7636,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -597,7 +599,7 @@
         ]
       ],
       "angle_id": "ang-2ca69701",
-      "angle_label_he": "כיוון: קושיה מתוספות במגילה ותירוצה מכוח"
+      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-05",
@@ -625,9 +627,9 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5677-08-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9112,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9174,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8833,
@@ -635,7 +637,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -657,8 +659,14 @@
           "source_provider": "sefaria"
         }
       ],
+      "quote_spans": [
+        [
+          0,
+          78
+        ]
+      ],
       "angle_id": "ang-36946113",
-      "angle_label_he": "כיוון: קושיה מתוספות במגילה ותירוצה מכוח"
+      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-06",
@@ -685,13 +693,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-08-s02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.81,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8099,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7007,
-            "relevance": 0.9412,
+            "relevance": 0.9398,
             "topic_alignment": 0.7865,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -713,9 +721,7 @@
           82,
           129
         ]
-      ],
-      "angle_id": "ang-d892460f",
-      "angle_label_he": "כיוון: קושיה מתוספות במגילה ותירוצה מכוח"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-07",
@@ -742,13 +748,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-08-s02-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7888,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.789,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.6817,
-            "relevance": 0.8249,
+            "relevance": 0.8268,
             "topic_alignment": 0.7717,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -771,8 +777,8 @@
           200
         ]
       ],
-      "angle_id": "ang-c7de78c4",
-      "angle_label_he": "כיוון: קושיה מתוספות במגילה ותירוצה מכוח"
+      "angle_id": "ang-42044a4a",
+      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-08",
@@ -799,14 +805,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-08-s02-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8305,
-          "weakest_dimension": "lexical_fidelity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.74,
-            "relevance": 0.9,
-            "topic_alignment": 0.8172,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -829,7 +835,7 @@
         ]
       ],
       "angle_id": "ang-df310f08",
-      "angle_label_he": "כיוון: קושיה מתוספות במגילה ותירוצה מכוח"
+      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-10",
@@ -856,13 +862,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-08-s02-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8173,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8176,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7404,
-            "relevance": 0.7852,
+            "relevance": 0.7877,
             "topic_alignment": 0.8175,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -886,7 +892,7 @@
         ]
       ],
       "angle_id": "ang-d7a39f35",
-      "angle_label_he": "כיוון: קושיה מתוספות במגילה ותירוצה מכוח"
+      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-11",
@@ -913,7 +919,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-08-s02-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8925,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -945,9 +951,7 @@
           103,
           253
         ]
-      ],
-      "angle_id": "ang-7b201f8d",
-      "angle_label_he": "כיוון: קושיה מתוספות במגילה ותירוצה מכוח"
+      ]
     }
   ],
   "parallels": [

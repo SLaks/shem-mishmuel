@@ -402,7 +402,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5674-01-s12-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -456,7 +456,7 @@
         ]
       ],
       "angle_id": "ang-13048bf3",
-      "angle_label_he": "כיוון: טעם העלם יוסף מאביו על פי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-02",
@@ -483,13 +483,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s12-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7409,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -497,8 +497,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -507,7 +509,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-03",
@@ -534,7 +536,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s12-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3179,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -566,7 +568,7 @@
         ]
       ],
       "angle_id": "ang-e3b6f5a1",
-      "angle_label_he": "כיוון: מעשי הנערות של יוסף נראו כפגם"
+      "angle_label_he": "שלושת מעשי הנערות ביוסף היו שמץ שלוש העבירות בהשגחה עליונה"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-05",
@@ -593,7 +595,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5674-01-s12-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8497,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -623,7 +625,7 @@
         ]
       ],
       "angle_id": "ang-93412fa3",
-      "angle_label_he": "כיוון: בירור דיבת יוסף ומירוקו בעונש המאסר"
+      "angle_label_he": "כנגד אדום נזדמן ליוסף שמץ לשון הרע באי הוכחת אחיו"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-06",
@@ -650,13 +652,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s12-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -664,8 +666,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -679,8 +683,8 @@
           83
         ]
       ],
-      "angle_id": "ang-4a9b19e0",
-      "angle_label_he": "כיוון: סיבת אי בחירת מלך מזרע יוסף"
+      "angle_id": "ang-02781246",
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-07",
@@ -707,7 +711,7 @@
         "confidence": 0.75,
         "audit_id": "aud-cit-vayeshev-5674-01-s12-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4677,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -730,12 +734,12 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Zohar%2C_Tazria_20.87",
-      "angle_id": "ang-ebcd86e8",
-      "angle_label_he": "כיוון: שורש דיבת יוסף בענווה יתירה",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
+      "angle_id": "ang-ebcd86e8",
+      "angle_label_he": "שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-08",
@@ -762,7 +766,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5674-01-s12-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6953,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -792,7 +796,7 @@
         ]
       ],
       "angle_id": "ang-f6e49fff",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-10",
@@ -819,7 +823,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s12-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6614,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -851,7 +855,7 @@
         ]
       ],
       "angle_id": "ang-07caa4ca",
-      "angle_label_he": "כיוון: שורש דיבת יוסף בענווה יתירה"
+      "angle_label_he": "שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-13",
@@ -878,7 +882,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s12-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6183,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -919,7 +923,7 @@
         ]
       ],
       "angle_id": "ang-167914be",
-      "angle_label_he": "כיוון: שורש דיבת יוסף בענווה יתירה"
+      "angle_label_he": "שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-14",
@@ -947,7 +951,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5674-01-s12-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9141,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -984,9 +988,7 @@
           281,
           500
         ]
-      ],
-      "angle_id": "ang-4767868e",
-      "angle_label_he": "כיוון: שורש דיבת יוסף בענווה יתירה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-16",
@@ -1013,7 +1015,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s12-16",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8065,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1042,8 +1044,8 @@
           155
         ]
       ],
-      "angle_id": "ang-485e8d96",
-      "angle_label_he": "כיוון: התעוררות הדין על דיבת יוסף"
+      "angle_id": "ang-e203c553",
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-17",
@@ -1071,7 +1073,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5674-01-s12-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6677,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1100,8 +1102,8 @@
           102
         ]
       ],
-      "angle_id": "ang-c0cf6f27",
-      "angle_label_he": "כיוון: שליחת יוסף לשכם לחיזוק ליבו"
+      "angle_id": "ang-9d10dd63",
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
     }
   ],
   "parallels": [
@@ -1160,7 +1162,7 @@
       "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayeshev_5",
       "source_provider": "sefaria",
       "source_license": "CC0",
-      "target_excerpt_he": "לְכוּ וְנִמְכְּרֶנּוּ לַיִּשְׁמְעֵאלִים. לֶהֱיוֹת כִּי הַשְּׁבָטִים דָּנוּ אוֹתוֹ תְּחִילָּה לְמִיתָה מֵחֲמַת שֶׁהֵבִיא אֶת דִּבָּתָם רָעָה אֶל אֲבִיהֶם וְהַחֵטְא הַזֶּה הָיָה נֶחְשָׁב בְּעֵינֵיהֶם לְחֵטְא בְּשׁוֹרֶשׁ חַיָּיו חָלִילָה, כִּי הָיָה מַפְרִיד בֵּינָם לְבֵין אֲבִיהֶם וְהָיָה נִרְאֶה בְּעֵינָם כְּמַפְרִיד הַיִּחוּד שֶׁל הקב\"ה עִם כְּנֶסֶת יִשְׂרָאֵל, כִּי יַעֲקֹב הָיָה אָז הַצַּדִּיק יְסוֹד עוֹלָם שֶׁהָעוֹלָם נִשְׁעָן עָלָיו, וְהָיָה בִּמְקוֹם הַש\"י בָּעוה\"ז וְהֵם הָיוּ כָּל יִשְׂרָאֵל, כִּי בְּתֵיבַת אֶחָד שֶׁבִּשְׁמַע...",
+      "target_excerpt_he": "לֶהֱיוֹת כִּי הַשְּׁבָטִים דָּנוּ אוֹתוֹ תְּחִילָּה לְמִיתָה מֵחֲמַת שֶׁהֵבִיא אֶת דִּבָּתָם רָעָה אֶל אֲבִיהֶם וְהַחֵטְא הַזֶּה הָיָה נֶחְשָׁב בְּעֵינֵיהֶם לְחֵטְא בְּשׁוֹרֶשׁ חַיָּיו חָלִילָה, כִּי הָיָה מַפְרִיד בֵּינָם לְבֵין אֲבִיהֶם וְהָיָה נִרְאֶה בְּעֵינָם כְּמַפְרִיד הַיִּחוּד שֶׁל הקב\"ה עִם כְּנֶסֶת יִשְׂרָאֵל, כִּי יַעֲקֹב הָיָה אָז הַצַּדִּיק יְסוֹד עוֹלָם שֶׁהָעוֹלָם נִשְׁעָן עָלָיו, וְהָיָה בִּמְקוֹם הַש\"י בָּעוה\"ז וְהֵם הָיוּ כָּל יִשְׂרָאֵל, כִּי בְּתֵיבַת אֶחָד שֶׁבִּשְׁמַע יִשְׂרָאֵל הָיוּ כּוּלָּם נִכְלָלִים, כִּי א' הוּא נֶגֶד יַעֲקֹב, וְהַח' נֶגֶד ח' בְּנֵי הַגְּבִירוֹת, וְד' נֶגֶד ד' בְּנֵי הַשְּׁפָחוֹת, וּכְפִי דַּעְתָּם הָיָה רְצוֹנוֹ לְהַפְרִיד הַיִּחוּד הַלָּזֶה, רַק יְהוּדָא אָמַר בְּחָכְמָתוֹ שֶׁאֵין הַמִּשְׁפָּט מְבוֹרָר כָּךְ כִּי אוּלַי...",
       "relationship_type": "complementary_angle",
       "footnote_he": "בעל מי השילוח מבאר כי השבטים ראו בהבאת הדיבה אל אביהם חטא בשורש חייו של יוסף, המפריד כביכול בין יעקב הצדיק יסוד עולם לבין כנסת ישראל. הדבר משלים להפליא את תמיהת השם משמואל על שנאת הגוף את הראש: דווקא משום שיוסף הוא צינור ההשפעה של אחיו, הפסקת הצינור בדיבור פגום הצטיירה אצלם כפירוד שורשי והולידה את השנאה.",
       "verification": {
@@ -1197,7 +1199,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_8.1-13",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...והוא עפי\"מ שפירשנו כבר דבאמת נדמה לו ליוסף שאחיו עברו על השלשה דברים, והי' מצוה עליו להוכיחם באשר הוא צדיק הדור וכבש\"ס יומא בכ\"ג אי איכא דאית בי' מילתא מידע ידע ומהדר לי' בתשובה, אבל לא הרהיב עוז בנפשו להוכיח את אתיו הגדולים, קדושי עליון כמותם, ובאם הי' מוכיחם הי' אחת משתי אלה, או שהיו מראין לו שאין הדבר כמו שחשב הוא לקיים והייתם נקיים מה' ומישראל, או באם הי' הצדק אתו והי' פגם קצת היו חוזרים בהם שצדיקים לבם ברשותם, א\"כ במה שלא הוכיחם במקום שראוי להוכיח ולדבר נחשב השתיקה כפגם הדיבור כבזוה\"ק פ' תזריע, ומזה בא להא דויבא יוסף את דבתם רעה...",
+      "target_excerpt_he": "...לשיטתו שלא הי' מוציא בעצמו חטא הוצאת דבה, והוא עפי\"מ שפירשנו כבר דבאמת נדמה לו ליוסף שאחיו עברו על השלשה דברים, והי' מצוה עליו להוכיחם באשר הוא צדיק הדור וכבש\"ס יומא בכ\"ג אי איכא דאית בי' מילתא מידע ידע ומהדר לי' בתשובה, אבל לא הרהיב עוז בנפשו להוכיח את אתיו הגדולים, קדושי עליון כמותם, ובאם הי' מוכיחם הי' אחת משתי אלה, או שהיו מראין לו שאין הדבר כמו שחשב הוא לקיים והייתם נקיים מה' ומישראל, או באם הי' הצדק אתו והי' פגם קצת היו חוזרים בהם שצדיקים לבם ברשותם, א\"כ במה שלא הוכיחם במקום שראוי להוכיח ולדבר נחשב השתיקה כפגם הדיבור כבזוה\"ק פ' תזריע, ומזה בא להא דויבא יוסף את דבתם רעה אל אביהם, אף שכוונתו הי' לטובה כדי שאביהם יישירם מ\"מ אחר שבאמת הי' צריך להוכיחם ולא הי' נצרך לכל זה, נחשב לו לחטא, אבל יוסף לשיטתו שלא הי' ראוי לו להרהיב עוז בנפשו ולהוכיחם, שוב אין עליו שום חטא...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר מקץ מרחיב השם משמואל יסוד זה ממש ומבאר על פי הגמרא ביומא והזוהר בפרשת תזריע כי בהיות יוסף צדיק הדור היה מצווה להוכיח את אחיו, ואם לא הרהיב עוז מחמת גדולתם נחשבה שתיקתו לפגם הדיבור. שם גם מבואר כי תוכחה הדדית היתה מבררת את האמת או מביאה לתשובתם ומונעת את הדיבה ואת המשך הנפילה.",
       "verification": {

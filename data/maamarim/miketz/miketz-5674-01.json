@@ -1495,7 +1495,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5674-01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6227,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1520,7 +1520,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-4c393989",
-      "angle_label_he": "כיוון: שנת תרע\"א מקץ ושבת חנוכה"
+      "angle_label_he": "מקץ ושבת חנוכה"
     },
     {
       "citation_id": "cit-miketz-5674-01-03",
@@ -1549,13 +1549,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5674-01-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1563,16 +1563,18 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-d17f23e8",
-      "angle_label_he": "כיוון: פתיחת הקושיות בעונש השנתיים ומעבר"
+      "angle_id": "ang-41823400",
+      "angle_label_he": "הצגת קושיות המדרש מדוע נענש יוסף בשנתיים ומה הייתה דעתו"
     },
     {
       "citation_id": "cit-mem-miketz-5674-01-s02-01",
@@ -1601,14 +1603,14 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5674-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7913,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6225,
             "relevance": 1.0,
-            "topic_alignment": 0.8951,
+            "topic_alignment": 0.895,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1628,9 +1630,7 @@
           63,
           155
         ]
-      ],
-      "angle_id": "ang-b8831553",
-      "angle_label_he": "כיוון: פתיחת הקושיות בעונש השנתיים ומעבר"
+      ]
     },
     {
       "citation_id": "cit-miketz-5674-01-04",
@@ -1659,13 +1659,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5674-01-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8448,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.8171,
+            "relevance": 0.8172,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1687,8 +1687,8 @@
           279
         ]
       ],
-      "angle_id": "ang-748ef06b",
-      "angle_label_he": "כיוון: נר חנוכה בשמאל כדחיית קליפת הגאוה"
+      "angle_id": "ang-63d582da",
+      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה"
     },
     {
       "citation_id": "cit-cue-miketz-5674-01-s02-108",
@@ -1718,7 +1718,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-miketz-5674-01-s02-108",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8068,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1745,9 +1745,7 @@
           344,
           368
         ]
-      ],
-      "angle_id": "ang-7f5b87f5",
-      "angle_label_he": "כיוון: פתיחת הקושיות בעונש השנתיים ומעבר"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5674-01-s03-109",
@@ -1776,14 +1774,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5674-01-s03-109",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9479,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9549,
+            "topic_alignment": 0.9547,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1833,7 +1831,7 @@
         ]
       ],
       "angle_id": "ang-bd814a0e",
-      "angle_label_he": "כיוון: ביסוס שני סוגי השמירה וההתרחבות מתוך"
+      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג"
     },
     {
       "citation_id": "cit-miketz-5674-01-08",
@@ -1862,7 +1860,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5674-01-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1894,7 +1892,7 @@
         }
       ],
       "angle_id": "ang-5d3aecaa",
-      "angle_label_he": "כיוון: ביסוס שני סוגי השמירה וההתרחבות מתוך"
+      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג"
     },
     {
       "citation_id": "cit-mem-miketz-5674-01-s03-01",
@@ -1923,7 +1921,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5674-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1952,7 +1950,7 @@
         ]
       ],
       "angle_id": "ang-47c8d439",
-      "angle_label_he": "כיוון: ביסוס שני סוגי השמירה וההתרחבות מתוך"
+      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג"
     },
     {
       "citation_id": "cit-miketz-5674-01-10",
@@ -1981,7 +1979,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5674-01-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2004,7 +2002,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-c94eb135",
-      "angle_label_he": "כיוון: הבחנה בין עת שליטת הרע לעת"
+      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג"
     },
     {
       "citation_id": "cit-cue-miketz-5674-01-s03-111",
@@ -2033,7 +2031,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5674-01-s03-111",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7716,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2062,7 +2060,7 @@
         ]
       ],
       "angle_id": "ang-6edf7f55",
-      "angle_label_he": "כיוון: ביסוס שני סוגי השמירה וההתרחבות מתוך"
+      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג"
     },
     {
       "citation_id": "cit-cue-miketz-5674-01-s04-114",
@@ -2092,13 +2090,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5674-01-s04-114",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2140,7 +2138,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5674-01-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2161,9 +2159,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-55518625",
-      "angle_label_he": "כיוון: קושיית קיום מצוות ההתרחבות בהיעדר השמירה"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-cue-miketz-5674-01-s05-115",
@@ -2192,7 +2188,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5674-01-s05-115",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.912,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2219,9 +2215,7 @@
           69,
           115
         ]
-      ],
-      "angle_id": "ang-bf9cd67a",
-      "angle_label_he": "כיוון: קושיית קיום מצוות ההתרחבות בהיעדר השמירה"
+      ]
     },
     {
       "citation_id": "cit-iv-miketz-5674-01-s06-01",
@@ -2250,7 +2244,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-miketz-5674-01-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2273,7 +2267,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-4ce31b32",
-      "angle_label_he": "כיוון: המשל והדוגמה מההבדל בין תפקיד השופטים"
+      "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל"
     },
     {
       "citation_id": "cit-miketz-5674-01-20",
@@ -2302,13 +2296,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5674-01-20",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7932,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7906,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.6827,
-            "relevance": 0.8576,
+            "relevance": 0.835,
             "topic_alignment": 0.7725,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2334,14 +2328,14 @@
           "unresolved_source_id": "unres-cit-cue-miketz-5674-01-s06-116"
         }
       ],
-      "angle_id": "ang-3da61374",
-      "angle_label_he": "כיוון: המשל והדוגמה מההבדל בין תפקיד השופטים",
       "quote_spans": [
         [
           393,
           432
         ]
-      ]
+      ],
+      "angle_id": "ang-3da61374",
+      "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל"
     },
     {
       "citation_id": "cit-cue-miketz-5674-01-s06-116",
@@ -2371,13 +2365,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5674-01-s06-116",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2428,7 +2422,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-miketz-5674-01-22",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2451,7 +2445,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-ef43e053",
-      "angle_label_he": "כיוון: הבחנת מזוזה בימין"
+      "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל"
     },
     {
       "citation_id": "cit-cue-miketz-5674-01-s08-117",
@@ -2481,13 +2475,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5674-01-s08-117",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2529,13 +2523,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5674-01-s08-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.754,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7005,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5525,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.8642,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2543,8 +2537,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC0",
@@ -2552,7 +2548,7 @@
       "source_version_title": "Sefaria Vocalized Edition",
       "source_version_url": "https://www.sefaria.org/",
       "angle_id": "ang-0ad57626",
-      "angle_label_he": "כיוון: היות השבת למעלה מהזמן כפתח מיוחד"
+      "angle_label_he": "יתרון חכם מנביא כמקור לנצחיות מצות זקנים בסוד מספר שמונה"
     },
     {
       "citation_id": "cit-miketz-5674-01-31",
@@ -2581,7 +2577,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5674-01-31",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2604,7 +2600,7 @@
       "source_version_title": "The Metsudah siddur, 1981",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
       "angle_id": "ang-214f3ee3",
-      "angle_label_he": "כיוון: האחדות השווה של זכור ושמור בדיבור"
+      "angle_label_he": "האחדות השווה של זכור ושמור בדיבור אחד בשבת קודש"
     },
     {
       "citation_id": "cit-miketz-5674-01-33",
@@ -2633,14 +2629,14 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5674-01-33",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7888,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7929,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6025,
+            "lexical_fidelity": 0.6108,
             "relevance": 1.0,
-            "topic_alignment": 0.975,
+            "topic_alignment": 0.9751,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2655,8 +2651,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Toledot_Yitzchak_on_Torah,_Exodus_28.17.1",
-      "angle_id": "ang-7991db64",
-      "angle_label_he": "כיוון: ניתוח טעות האחים שראו ביוסף",
       "quote_spans": [
         [
           405,
@@ -2691,7 +2685,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5674-01-s09-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2719,8 +2713,8 @@
           88
         ]
       ],
-      "angle_id": "ang-d6759e6b",
-      "angle_label_he": "כיוון: תמיהת האחים על חלום מלכות יוסף"
+      "angle_id": "ang-76a93dee",
+      "angle_label_he": "ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך"
     },
     {
       "citation_id": "cit-miketz-5674-01-41",
@@ -2749,7 +2743,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5674-01-41",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7295,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "escalate",
@@ -2775,12 +2769,10 @@
       "source_version_url": "https://www.sefaria.org/Abarbanel_on_Torah,_Genesis_41.33.1",
       "quote_spans": [
         [
-          63,
+          59,
           74
         ]
-      ],
-      "angle_id": "ang-656d94c9",
-      "angle_label_he": "כיוון: ניתוח טעות האחים שראו ביוסף"
+      ]
     },
     {
       "citation_id": "cit-miketz-5674-01-43",
@@ -2809,13 +2801,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5674-01-43",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.895,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8572,
-            "relevance": 0.9087,
+            "relevance": 0.9086,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2837,8 +2829,8 @@
           194
         ]
       ],
-      "angle_id": "ang-33106346",
-      "angle_label_he": "כיוון: מקבילות גזרות יוון לנפש רוח ונשמה"
+      "angle_id": "ang-2489404d",
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
     },
     {
       "citation_id": "cit-mem-miketz-5674-01-s09-01",
@@ -2867,13 +2859,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5674-01-s09-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2881,8 +2873,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2891,12 +2885,12 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
-          43,
+          37,
           88
         ]
       ],
-      "angle_id": "ang-86d8dd93",
-      "angle_label_he": "כיוון: ניתוח טעות האחים שראו ביוסף"
+      "angle_id": "ang-f6672050",
+      "angle_label_he": "ניתוח טעות האחים שראו ביוסף מידת שופט בלבד ולא מלוכה"
     },
     {
       "citation_id": "cit-cue-miketz-5674-01-s09-118",
@@ -2926,13 +2920,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5674-01-s09-118",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2990,13 +2984,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5674-01-45",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5726,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7123,
-            "relevance": 0.9552,
+            "relevance": 0.9551,
             "topic_alignment": 0.7956,
             "surrounding_context": 0.9,
             "work_authority_match": 0.2,
@@ -3033,8 +3027,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-e366320a",
-      "angle_label_he": "כיוון: ניתוח טעות האחים שראו ביוסף",
       "quote_spans": [
         [
           384,
@@ -3073,7 +3065,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5674-01-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3093,7 +3085,7 @@
       },
       "quote_spans": [
         [
-          102,
+          96,
           126
         ]
       ],
@@ -3118,8 +3110,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-67519058",
-      "angle_label_he": "כיוון: ניתוח טעות האחים שראו ביוסף"
+      "angle_id": "ang-108e755a",
+      "angle_label_he": "ניתוח טעות האחים שראו ביוסף מידת שופט בלבד ולא מלוכה"
     },
     {
       "citation_id": "cit-miketz-5674-01-48",
@@ -3148,13 +3140,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5674-01-48",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7761,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6625,
-            "relevance": 0.8084,
+            "relevance": 0.8083,
             "topic_alignment": 0.7568,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3179,8 +3171,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-1ae94c00",
-      "angle_label_he": "כיוון: התגלמות שתי הבחינות ביוסף בעמידה בניסיון",
       "quote_spans": [
         [
           156,
@@ -3215,13 +3205,13 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5674-01-47",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6657,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4875,
-            "relevance": 0.762,
+            "relevance": 0.7624,
             "topic_alignment": 0.6202,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3245,9 +3235,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-69056672",
-      "angle_label_he": "כיוון: התגלמות שתי הבחינות ביוסף בעמידה בניסיון"
+      ]
     },
     {
       "citation_id": "cit-miketz-5674-01-51",
@@ -3276,7 +3264,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5674-01-51",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8836,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3297,9 +3285,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
-      "angle_id": "ang-d28c935b",
-      "angle_label_he": "כיוון: התגלמות שתי הבחינות ביוסף בעמידה בניסיון"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
     },
     {
       "citation_id": "cit-miketz-5674-01-52",
@@ -3328,7 +3314,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5674-01-52",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8845,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3355,9 +3341,7 @@
           13,
           78
         ]
-      ],
-      "angle_id": "ang-416f71a2",
-      "angle_label_he": "כיוון: התגלמות שתי הבחינות ביוסף בעמידה בניסיון"
+      ]
     }
   ],
   "parallels": [

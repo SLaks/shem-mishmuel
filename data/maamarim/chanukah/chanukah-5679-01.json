@@ -601,7 +601,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6397,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -624,8 +624,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "angle_id": "ang-09572925",
-      "angle_label_he": "כיוון: תירוץ קושיית טומאה דחויה בציבור מכוח"
+      "angle_id": "ang-270bf9ef",
+      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
     },
     {
       "citation_id": "cit-chanukah-5679-01-s02-02",
@@ -652,13 +652,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-01-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8023,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8238,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.656,
-            "relevance": 0.9181,
+            "lexical_fidelity": 0.6915,
+            "relevance": 0.9519,
             "topic_alignment": 0.9396,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -667,7 +667,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -684,9 +684,7 @@
           428,
           479
         ]
-      ],
-      "angle_id": "ang-3c777e11",
-      "angle_label_he": "כיוון: שני סוגי חושך וייחוד אור יום"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-01-s02-03",
@@ -714,7 +712,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-01-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8519,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -752,8 +750,8 @@
           267
         ]
       ],
-      "angle_id": "ang-d7e7eac8",
-      "angle_label_he": "כיוון: ייחוד חושך יוון הממשי וזכיית ישראל"
+      "angle_id": "ang-1017becb",
+      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
     },
     {
       "citation_id": "cit-iv-chanukah-5679-01-s02-01",
@@ -782,7 +780,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-chanukah-5679-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8254,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -817,12 +815,12 @@
       ],
       "quote_spans": [
         [
-          76,
+          66,
           119
         ]
       ],
-      "angle_id": "ang-3eaf8b81",
-      "angle_label_he": "כיוון: שני סוגי חושך וייחוד אור יום"
+      "angle_id": "ang-80d20a19",
+      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
     },
     {
       "citation_id": "cit-chanukah-5679-01-s02-05",
@@ -849,13 +847,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-01-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.88,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7414,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.8288,
-            "relevance": 0.9,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -863,8 +861,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -879,7 +879,7 @@
           "exact_text": "שלא קמו איש מתחתיו",
           "quote_spans": [
             [
-              37,
+              31,
               64
             ]
           ]
@@ -891,8 +891,8 @@
           30
         ]
       ],
-      "angle_id": "ang-9fa3e92b",
-      "angle_label_he": "כיוון: היפוך חשכת יון לאור לישראל"
+      "angle_id": "ang-5f9d715f",
+      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
     },
     {
       "citation_id": "cit-chanukah-5679-01-s02-07",
@@ -919,13 +919,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-01-s02-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7871,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7345,
           "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -934,6 +934,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "TRUNCATED_QUOTE_EDGE"
           ],
           "recommended_action": "snap_or_trim_anchor_span"
@@ -945,7 +946,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-197c2eaa",
-      "angle_label_he": "כיוון: שני סוגי חושך וייחוד אור יום"
+      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
     },
     {
       "citation_id": "cit-chanukah-5679-01-s02-08",
@@ -972,7 +973,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-01-s02-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6989,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1026,9 +1027,7 @@
           359,
           398
         ]
-      ],
-      "angle_id": "ang-824caf5d",
-      "angle_label_he": "כיוון: שני סוגי חושך וייחוד אור יום"
+      ]
     },
     {
       "citation_id": "cit-iv-chanukah-5679-01-s02-02",
@@ -1057,13 +1056,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-chanukah-5679-01-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1071,8 +1070,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1095,7 +1096,7 @@
         ]
       ],
       "angle_id": "ang-0cd29d4e",
-      "angle_label_he": "כיוון: נר חנוכה בשמאל כדחיית קליפת הגאוה"
+      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה"
     },
     {
       "citation_id": "cit-mem-chanukah-5679-01-s03-01",
@@ -1124,13 +1125,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5679-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1138,16 +1139,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-e46276d6",
-      "angle_label_he": "כיוון: התגלות האור הגנוז ברוחניות בעת ניצחון",
       "quote_spans": [
         [
           270,
@@ -1180,7 +1181,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.531,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -1208,9 +1209,7 @@
           51,
           77
         ]
-      ],
-      "angle_id": "ang-f6091e30",
-      "angle_label_he": "כיוון: התגלות האור הגנוז ברוחניות בעת ניצחון"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-01-s03-02",
@@ -1237,7 +1236,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-01-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1265,9 +1264,7 @@
           177,
           216
         ]
-      ],
-      "angle_id": "ang-ee6531f8",
-      "angle_label_he": "כיוון: התגלות האור הגנוז ברוחניות בעת ניצחון"
+      ]
     },
     {
       "citation_id": "cit-cue-chanukah-5679-01-s04-051",
@@ -1296,14 +1293,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5679-01-s04-051",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8347,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8541,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7533,
-            "relevance": 0.8722,
-            "topic_alignment": 0.8276,
+            "lexical_fidelity": 0.784,
+            "relevance": 0.8894,
+            "topic_alignment": 0.8515,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1323,9 +1320,7 @@
           118,
           496
         ]
-      ],
-      "angle_id": "ang-af9c411b",
-      "angle_label_he": "כיוון: בירור גדרי טומאה דחויה בציבור שהטומאה"
+      ]
     },
     {
       "citation_id": "cit-cue-chanukah-5679-01-s04-030",
@@ -1354,13 +1349,13 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5679-01-s04-030",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5867,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5986,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4209,
-            "relevance": 0.7622,
+            "lexical_fidelity": 0.453,
+            "relevance": 0.8247,
             "topic_alignment": 0.3432,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1381,9 +1376,7 @@
           76,
           93
         ]
-      ],
-      "angle_id": "ang-e658ddf4",
-      "angle_label_he": "כיוון: בירור גדרי טומאה דחויה בציבור שהטומאה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-01-s04-03",
@@ -1410,13 +1403,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5679-01-s04-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1424,8 +1417,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1438,9 +1433,7 @@
           84,
           133
         ]
-      ],
-      "angle_id": "ang-eaf30b57",
-      "angle_label_he": "כיוון: יישוב קושית הנס בכוונת יון לטמא"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-01-s05-01",
@@ -1467,7 +1460,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-01-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6397,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1489,9 +1482,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "angle_id": "ang-9b988fe1",
-      "angle_label_he": "כיוון: יישוב נס הפך שדווקא בחנוכה נדרש"
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
     },
     {
       "citation_id": "cit-chanukah-5679-01-s06-01",
@@ -1518,7 +1509,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-01-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8567,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1550,9 +1541,7 @@
           146,
           165
         ]
-      ],
-      "angle_id": "ang-b3084cb9",
-      "angle_label_he": "כיוון: טעם הדלקת הנרות מבחוץ על בסיס"
+      ]
     }
   ],
   "parallels": [
@@ -1574,7 +1563,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_19",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...מאד שהטומאה בורחת מפניו בהכרח, וכענין טבע הנר שמעט אור ידחה רב חושך, כן הי' אז שחושך היוונים [כענין שאמרו ז\"ל וחושך זה מלכות יון שהחשיכה עיניהם של ישראל בגזירותיהם] נדחה מפני אור הקדושה: והנה ענין טומאה דחוי' בציבור שמחמת חביבת הציבור סובל הקדושה גם את הטומאה שנדבק בהם, וע\"כ בש\"ס פסחים (פ\"ד.) פסח הבא בטומאה למ\"ד שפסח פסול לית בי' משום שבירת עצם משום דכתיב בו בכשר ולא בפסול האי נמי פסול הוא, הרי דאף דנתקבל מ\"מ עדיין מקרי פסול, וע\"כ אם הי' אז מדליקין שמן טמא מפני שטומאה דחוי' בציבור הי' נחשב שטומאה איננה בורחת מפני הקדושה אלא שנתקבל...",
+      "target_excerpt_he": "והנה ענין טומאה דחוי' בציבור שמחמת חביבת הציבור סובל הקדושה גם את הטומאה שנדבק בהם, וע\"כ בש\"ס פסחים (פ\"ד.) פסח הבא בטומאה למ\"ד שפסח פסול לית בי' משום שבירת עצם משום דכתיב בו בכשר ולא בפסול האי נמי פסול הוא, הרי דאף דנתקבל מ\"מ עדיין מקרי פסול, וע\"כ אם הי' אז מדליקין שמן טמא מפני שטומאה דחוי' בציבור הי' נחשב שטומאה איננה בורחת מפני הקדושה אלא שנתקבל מחמת חביבת הציבור, הי' זה היפוך הניצוח שנצחו את היוונים, ע\"כ נעשה הנס שלא הוצרכו לדין טומאה דחוי' בציבור, וזה נשאר לדורות בימים ההם בזמן הזה בכל איש פרטי הבא לטהר הטומאה שעליו נדחה מפני הקדושה, כי תיכף כשבא לטהר שורה עליו קדושה עליונה והטומאה בורחת, וזה ענין שמדליקין הנרות על פתח ביתו מבחוץ להבריח את כחות החיצונים שמשכנם ברה\"ר עלמא דפרודא, והיינו טעמא דפתילות ושמנים שאין מדליקין בהם בשבת מדליקין בהם בחנוכה, ודורשי רשימות אמרו...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמרנו מוכיח השם משמואל על פי רש״י בכתוב אכלתי יערי עם דבשי שטומאה דחויה בציבור אינה מעקרת את מציאות הטומאה אלא מתקבלת עמה מפני חיבת הציבור. בחנוכה תרע\"ד מוסיף השם משמואל ראיה הלכתית מן הגמרא בפסחים דף פד עמוד א שפסח הבא בטומאה נחשב עדיין כפסול לעניין שאין בו משום שבירת עצם, ומכאן שנדרש בחנוכה נס מיוחד לבטל את הטומאה לחלוטין כמאן דליתא.",
       "verification": {
@@ -1612,7 +1601,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_29.3",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "איתא ברוקח כי הל\"ו נרות דחנוכה מול הל\"ו שעות שהאיר אור הגנוז בששת ימי בראשית ע\"ש. א\"כ נראה שנר חנוכה הוא מאור הגנוז והוא מאיר בתוך החושך הגדול זהו שרמזו שמאיר מסוף העולם ועד סופו שאין העלם וסתר עומד נגד זה האור כי העולם נק' הטבע שהוא מעלים ומסתיר האור. אבל אור הראשון הי' מאיר בכל אלה ההסתרות וגנזו לצדיקים. וע\"ז כתיב זרח בחושך אור לישרים. וכ' העם ההולכים בחושך ראו אור גדול. ואותו הדור בימי יון הרשעה הלכו בחושך כמ\"ש חז\"ל וחושך זה יון שהחשיכו עיניהם של ישראל ומ\"מ אותו הדור מסרו נפשם והלכו בעבודת השי\"ת גם תוך החושך. לכן זכו שהאיר להם...",
+      "target_excerpt_he": "איתא ברוקח כי הל\"ו נרות דחנוכה מול הל\"ו שעות שהאיר אור הגנוז בששת ימי בראשית ע\"ש. א\"כ נראה שנר חנוכה הוא מאור הגנוז והוא מאיר בתוך החושך הגדול זהו שרמזו שמאיר מסוף העולם ועד סופו שאין העלם וסתר עומד נגד זה האור כי העולם נק' הטבע שהוא מעלים ומסתיר האור. אבל אור הראשון הי' מאיר בכל אלה ההסתרות וגנזו לצדיקים. וע\"ז כתיב זרח בחושך אור לישרים. וכ' העם ההולכים בחושך ראו אור גדול. ואותו הדור בימי יון הרשעה הלכו בחושך כמ\"ש חז\"ל וחושך זה יון שהחשיכו עיניהם של ישראל ומ\"מ אותו הדור מסרו נפשם והלכו בעבודת השי\"ת גם תוך החושך. לכן זכו שהאיר להם מאור הגנוז ונשאר הארה מזה האור לימים השפלים בכל שנה ושנה. וכל עובד ה' צריך לשמוח בימים הללו שיש בהם הארה מאור הגנוז בעבודת השי\"ת שכן עיקר כוונת הרשעים הי' להשכיחנו תורת ה' וחוקיו ונרות חנוכה מביאים. זכירה:",
       "relationship_type": "complementary_angle",
       "footnote_he": "השפת אמת מזהה את נרות חנוכה עם ל״ו שעות האור הגנוז של ששת ימי בראשית, שטבעו להאיר בתוך החושך ולהתגלות בעבודת מסירות הנפש בתוך הסתר הטבע של יוון. השם משמואל מפליג ומבאר שאותו אור של יום ראשון אינו רק מאיר בתוך החשכה אלא יש בו כוח מיוחד לדחות החושך והטומאה מכל וכל ולבטלם כמאן דליתא, ועל כן לא הספיק דין טומאה דחויה.",
       "verification": {

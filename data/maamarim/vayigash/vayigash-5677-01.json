@@ -1610,13 +1610,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5677-01-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1624,8 +1624,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "quote_spans": [
@@ -1637,9 +1639,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-24d220ea",
-      "angle_label_he": "כיוון: הקדמת המדרש המשווה את פניית יהודה"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-iv-vayigash-5677-01-s02-01",
@@ -1668,7 +1668,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-vayigash-5677-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7871,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -1702,36 +1702,7 @@
         }
       ],
       "angle_id": "ang-c149e00c",
-      "angle_label_he": "הוצאת עצה עמוקה מלב החכם",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Immanuel of Rome on Proverbs 20:5:2",
-          "display_he": "עמנואל הרומי על משלי כ׳:ה׳:ב׳",
-          "sefaria_url": "https://www.sefaria.org/Immanuel_of_Rome_on_Proverbs_20.5.2",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "הוצאת עצה עמוקה מלב החכם",
-          "one_line_note_he": "עמנואל הרומי מפרש שכשם שמים בבור עמוק נדלים רק בתחבולה כך עצה בלב החכם דורשת העמקה.",
-          "excerpt_he": "או יאמר לפי פשוטו כי החכמה שתהיה בקצת אנשים אשר בה יתנו עצות נאותות לעצמם ולזולתם היא בלבם לדמיון המים העומדים בבור עמוק לא יוכל האדם עליהם רק בתחבולה לדלות אותם עם הדלי ובענין אחר לא יוכל עליהם. וכן העצה היא חרותה בלבות החכמים ומי שירצה להשתמש בה לצורך עצמו או לצורך זולתו יעמיק מחשבתו ובשכלו שהוא דליו ידלה אותה ויועיל"
-        },
-        {
-          "sefaria_ref": "Immanuel of Rome on Proverbs 20:5:3",
-          "display_he": "עמנואל הרומי על משלי כ׳:ה׳:ג׳",
-          "sefaria_url": "https://www.sefaria.org/Immanuel_of_Rome_on_Proverbs_20.5.3",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "דליית העצה העמוקה מלב החכם",
-          "one_line_note_he": "עמנואל הרומי מפרש במשלי שעצת החכם עמוקה כמים ואיש התבונה יודע לשאול ולדלות ממנה.",
-          "excerpt_he": "או יאמר כי העצה היא בלב החכם כמים העמוקים והוא מוכן בחכמתו ליתן עצה למי שישאלנה ממנו ואם יצטרך לעצה אדם חכם שהוא ראוי להקרא איש תבונה הוא ילך וידלה העצה מלב החכם והענין שהוא ישאל עצה מן החכם ויקבל עצתו ולא יעשה כמעשה הכסיל שלא ישאל עצה על מעשיו וכבר אמרו החכמים הדעתן שבאנשים צריך לעצה. ואפשר שקרא איש תבונה בעל חכמת"
-        },
-        {
-          "sefaria_ref": "Rav Peninim on Proverbs 20:5:1",
-          "display_he": "רב פנינים על משלי כ׳:ה׳:א׳",
-          "sefaria_url": "https://www.sefaria.org/Rav_Peninim_on_Proverbs_20.5.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "קשירת דברים לדלות עצה מלב",
-          "one_line_note_he": "הרב פנינים מבאר את הפסוק מים עמוקים עצה בלב איש שאיש תבונה קושר דבר בדבר עד שדולה פנימיות עצתו של רעהו.",
-          "excerpt_he": "הנה בהתיעץ איש עצת דבר על הנוגע אליו ויצפון הדבר בלבו לבל יודע הנה הן אמת שכמים עמוקים עצה בלב איש בלתי מושגת לזולת אמנם איש תבונה בהתחברו עמו ידלנה מרור לבו בהמשיך דברים עמו יקשר דבר בדבר עד ידלה פנימיות עצתו ויצר לו בהגלותה:"
-        }
-      ]
+      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-01-s02-465",
@@ -1760,13 +1731,13 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5677-01-s02-465",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8956,
-          "weakest_dimension": "lexical_fidelity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9039,
+          "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8687,
-            "relevance": 0.919,
+            "lexical_fidelity": 0.8893,
+            "relevance": 0.9309,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1792,7 +1763,7 @@
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "angle_id": "ang-b9f669e2",
-      "angle_label_he": "השגת עומק דעת יוסף",
+      "angle_label_he": "הקדמת המדרש המשווה את פניית יהודה ליוסף לדליית מים מבאר",
       "expounding_sources": [
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:4:1",
@@ -1832,7 +1803,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5677-01-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9198,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1856,12 +1827,12 @@
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
-          37,
+          32,
           109
         ]
       ],
       "angle_id": "ang-0c92acec",
-      "angle_label_he": "התוודעות יוסף והערכת צדקות אחיו",
+      "angle_label_he": "הקושיא מדוע נדרשה עמקות מיוחדת ביוסף ומה עניין המים",
       "expounding_sources": [
         {
           "sefaria_ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayeshev, Miketz, Vayigash, Torah Ohr 45",
@@ -1901,7 +1872,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5677-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7392,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1928,9 +1899,7 @@
           148,
           175
         ]
-      ],
-      "angle_id": "ang-6c4563fe",
-      "angle_label_he": "כיוון: הקושיא מדוע נדרשה עמקות מיוחדת ביוסף"
+      ]
     },
     {
       "citation_id": "cit-cue-vayigash-5677-01-s04-466",
@@ -1960,13 +1929,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5677-01-s04-466",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1979,16 +1948,7 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-cue-vayigash-5677-01-s04-467",
-          "sefaria_ref": "Yalkut Shimoni on Torah 524",
-          "display_he": "ילקוט שמעוני על התורה תקכ״ד",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
+      }
     },
     {
       "citation_id": "cit-iv-vayigash-5677-01-s04-01",
@@ -2017,7 +1977,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-iv-vayigash-5677-01-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2055,7 +2015,7 @@
         ]
       ],
       "angle_id": "ang-28ac1b9d",
-      "angle_label_he": "כהונת אלעזר ואיתמר במקום נדב ואביהוא",
+      "angle_label_he": "הבאת ביאור הישמח משה בהבדל שבין צדיקי בתי גואי לבתי בראי",
       "expounding_sources": [
         {
           "sefaria_ref": "Siftei Kohen on Torah, Numbers 3:4:1",
@@ -2113,7 +2073,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5677-01-s04-467",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7831,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2145,7 +2105,7 @@
       "source_version_title": "Torat Emet",
       "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
       "angle_id": "ang-9b404d49",
-      "angle_label_he": "דברי נדב ואביהוא אחרי משה ואהרן",
+      "angle_label_he": "הבאת ביאור הישמח משה בהבדל שבין צדיקי בתי גואי לבתי בראי",
       "expounding_sources": [
         {
           "sefaria_ref": "Kli Yakar on Leviticus 16:4:2",
@@ -2155,16 +2115,6 @@
           "angle_label_he": "דברי נדב ואביהוא אחרי משה ואהרן",
           "one_line_note_he": "הכלי יקר מביא ומפרש את אותו מדרש ילקוט על אמירת נדב ואביהוא מתי ימותו שני זקנים הללו.",
           "excerpt_he": "דָּבָר אַחֵר לְכָךְ פֵּרַט אֵלּוּ אַרְבָּעָה בְּגָדִים, כְּנֶגֶד הַדְּבָרִים שֶׁנִּכְשְׁלוּ בָּהֶם בְּנֵי אַהֲרֹן. וְהִנֵּה הַכְּתֹנֶת וְאַבְנֵט הוּא עַל דֶּרֶךְ שֶׁמַּסִּיק בַּיַּלְקוּט (שמיני תק כד) שֶׁהָיוּ בְּנֵי אַהֲרֹן מְהַלְּכִים אַחַר מֹשֶׁה וְאַהֲרֹן וְאָמְרוּ: מָתַי יָמוּתוּ שְׁנֵי זְקֵנִים הַלָּלוּ וְאָנוּ"
-        }
-      ],
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayigash-5677-01-s04-466",
-          "sefaria_ref": "External:ישמח משה",
-          "display_he": "ישמח משה",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-8d3395f62f"
         }
       ],
       "quote_spans": [
@@ -2201,7 +2151,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5677-01-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9015,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2230,7 +2180,7 @@
         ]
       ],
       "angle_id": "ang-0ad95275",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-mem-vayigash-5677-01-s04-01",
@@ -2259,7 +2209,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5677-01-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2282,7 +2232,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-aaf1f750",
-      "angle_label_he": "כיוון: שילוב המיאון העצמי של יוסף"
+      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה"
     },
     {
       "citation_id": "cit-vayigash-5677-01-07",
@@ -2311,7 +2261,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5677-01-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8572,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2333,8 +2283,6 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Midrash Tanchuma -- Torat Emet",
       "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
-      "angle_id": "ang-89d8a651",
-      "angle_label_he": "כיוון: ביאור סברת נדב ואביהוא שטובת דור",
       "quote_spans": [
         [
           492,
@@ -2369,7 +2317,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5677-01-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.868,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2402,7 +2350,7 @@
         ]
       ],
       "angle_id": "ang-58dcc7dc",
-      "angle_label_he": "דרשת במכובדי בפירוש רש״י",
+      "angle_label_he": "הסתרת נדב ואביהוא בבתי בראי וטעם הימנעות משה מן האמת שבו",
       "expounding_sources": [
         {
           "sefaria_ref": "Maskil LeDavid, Leviticus 10:3:1",
@@ -2451,7 +2399,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5677-01-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7115,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
@@ -2476,7 +2424,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
       "angle_id": "ang-46bd48c2",
-      "angle_label_he": "כיוון: הסתרת נדב ואביהוא בבתי בראי וטעם"
+      "angle_label_he": "הסתרת נדב ואביהוא בבתי בראי וטעם הימנעות משה מן האמת שבו"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-01-s08-468",
@@ -2506,13 +2454,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5677-01-s08-468",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2554,7 +2502,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5677-01-s10-469",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7621,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2582,8 +2530,8 @@
           103
         ]
       ],
-      "angle_id": "ang-0d0038be",
-      "angle_label_he": "התחדשות הופעתו החיצונית של יוסף",
+      "angle_id": "ang-76002ab0",
+      "angle_label_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה",
       "expounding_sources": [
         {
           "sefaria_ref": "Divrei David on Rashi, Genesis 39:6:1",
@@ -2641,7 +2589,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5677-01-s10-470",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6611,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -2672,7 +2620,7 @@
         ]
       ],
       "angle_id": "ang-dcfb7437",
-      "angle_label_he": "כיוון: הקבלה בין שתי הנהגות אלו להסתר"
+      "angle_label_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה"
     },
     {
       "citation_id": "cit-vayigash-5677-01-10",
@@ -2701,7 +2649,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5677-01-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9247,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2725,7 +2673,7 @@
       "source_version_url": "http://www.hebrew.grimoar.cz/vital/saar_ha-kavanot.htm",
       "attribution_note_he": "לשון הזמר שייסד האר״י ז״ל מובא במפורש בשער הכוונות בדרושי קידוש ליל שבת.",
       "angle_id": "ang-cf90e812",
-      "angle_label_he": "כיוון: הבחנה בין שבת העליונה והנעלמת ליום"
+      "angle_label_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-01-s12-471",
@@ -2754,7 +2702,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5677-01-s12-471",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.792,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2783,7 +2731,7 @@
         ]
       ],
       "angle_id": "ang-ee3aa221",
-      "angle_label_he": "עמידת יהודה על לב יוסף",
+      "angle_label_he": "יישוב משל הבאר העמוקה והצוננת ביוסף מצד ישוב הדעת והקרירות",
       "expounding_sources": [
         {
           "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 93:4:4",
@@ -2793,15 +2741,6 @@
           "angle_label_he": "עמידת יהודה על לב יוסף",
           "one_line_note_he": "מתנות כהונה מפרש את סיום המדרש שיהודה הגיע לעצמות לבו של יוסף וריכך את קשיותו.",
           "excerpt_he": "עד שעמד על לבו. שנצחו ורכך את לבבו מקשיותו וזהו ויגש אליו יהודה כלומר אל עצמותו ולבו נגש גם יכול לו:"
-        },
-        {
-          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:4:1",
-          "display_he": "עץ יוסף על בראשית רבה צ״ג:ד׳:א׳",
-          "sefaria_url": "https://www.sefaria.org/Etz_Yosef_on_Bereishit_Rabbah_93.4.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "משל הבאר העמוקה ליוסף",
-          "one_line_note_he": "עץ יוסף מפרש שיהודה דלה את עצת לבו העמוקה של יוסף כדליית מים מבור עמוק בחיבור טענות.",
-          "excerpt_he": "כתיב מים עמוקים כו'. מפרש לשון ויגש שעמד על דעתו של יוסף ודבק בה. וזה יתואר בקורבה כאילו הדעות והלבבות קרובים זא\"ז. ומייתי קרא מים עמוקים וגו' שענינו שעצה שבלב זה תושג לזולתו בחכמה כדמפרש ואזיל לבאר עמוק כו' כמו שמי הבור ידלו ע\"י קשר חבל בחבל כן ע\"י חיבור הטענות והשאלות משיג האדם מה שבלבו של חבירו. וכענין יהודה שעם"
         }
       ],
       "extra_anchors": [
@@ -2845,7 +2784,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5677-01-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8384,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2868,7 +2807,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-63861c63",
-      "angle_label_he": "יחס האחים לשני חלומות יוסף",
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
       "expounding_sources": [
         {
           "sefaria_ref": "Aderet Eliyahu (Rabbi Yosef Chaim), Vayeshev 3",
@@ -2886,7 +2825,7 @@
           76
         ],
         [
-          122,
+          112,
           151
         ]
       ]
@@ -2918,13 +2857,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5677-01-s13-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2932,8 +2871,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2946,8 +2887,8 @@
           56
         ]
       ],
-      "angle_id": "ang-d6759e6b",
-      "angle_label_he": "כיוון: תמיהת האחים על חלום מלכות יוסף"
+      "angle_id": "ang-76a93dee",
+      "angle_label_he": "ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך"
     },
     {
       "citation_id": "cit-vayigash-5677-01-13",
@@ -2976,7 +2917,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5677-01-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7428,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2998,14 +2939,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-395ed00f",
-      "angle_label_he": "כיוון: יוסף תיקן במצרים את ארבעת הפגמים",
       "quote_spans": [
         [
           475,
           550
         ]
-      ]
+      ],
+      "angle_id": "ang-3ee9cad7",
+      "angle_label_he": "יוסף תיקן במצרים את ארבעת הפגמים עבורו ועבור כלל ישראל"
     },
     {
       "citation_id": "cit-vayigash-5677-01-15",
@@ -3034,7 +2975,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5677-01-15",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8895,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3057,7 +2998,6 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-25a2deb1",
-      "angle_label_he": "בכי על חורבן המקדשות בצווארים",
       "expounding_sources": [
         {
           "sefaria_ref": "Gur Aryeh on Bereishit 45:14:1",
@@ -3086,7 +3026,8 @@
           "one_line_note_he": "המפרש מברר כיצד למד רש\"י מהפסוק שיוסף בכה על חורבן שני המקדשים",
           "excerpt_he": "ויפל וכו׳ שני מקדשות וכו׳ לאו מל׳ רבים דצוארי נפ״ל כמ״ש הרא״ם מל׳ המדרש שכבר הק׳ הנח״י ממ״ש רש״י גופיה בפ״ק דמגילה דל״ג לשון זה וכי כמה צוארים הי״ל וכו׳ שכן דרך הכתוב בל׳ צואר כמו על חלקת צואריו אלא נ״ל דע״כ ליכא למימר שלשאר אחיו נשק ולבנימין לא נשק דאטו יציבא בארעא וכו׳ אלא ע״כ כי כתיב בתר הכי וינשק לכל אחיו גם בנימין"
         }
-      ]
+      ],
+      "angle_label_he": "מידת בנימין האמצעית כצוואר המקשר בין ראש יוסף לגוף של אחיו"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-01-s14-472",
@@ -3115,7 +3056,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5677-01-s14-472",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6382,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -3142,9 +3083,7 @@
           71,
           100
         ]
-      ],
-      "angle_id": "ang-3785dd47",
-      "angle_label_he": "כיוון: מידת בנימין האמצעית כצוואר המקשר בין"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5677-01-s14-01",
@@ -3173,7 +3112,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5677-01-s14-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6996,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
@@ -3213,8 +3152,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-309515a1",
-      "angle_label_he": "תוכחת יוסף ובהלת האחים",
+      "angle_id": "ang-b258c97a",
+      "angle_label_he": "התפרצות אור פני יוסף שהיה עצור והתדהמת השבטים מטעותם",
       "expounding_sources": [
         {
           "sefaria_ref": "Beit HaLevi on Torah, Vayigash 6",
@@ -3254,7 +3193,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5677-01-s14-473",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7328,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -3290,9 +3229,7 @@
           105,
           120
         ]
-      ],
-      "angle_id": "ang-4585c0ac",
-      "angle_label_he": "כיוון: מידת בנימין האמצעית כצוואר המקשר בין"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5677-01-s16-01",
@@ -3321,7 +3258,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5677-01-s16-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3350,7 +3287,7 @@
         ]
       ],
       "angle_id": "ang-9476a170",
-      "angle_label_he": "כיוון: קושיות בהגשת יהודה ועיכוב הכרת החטא"
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-01-s16-474",
@@ -3379,7 +3316,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5677-01-s16-474",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3402,7 +3339,7 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-78cb9f2e",
-      "angle_label_he": "ביאור מיעוט ״אליו״ ברש״י",
+      "angle_label_he": "דיוק תיבת אליו ומיזוג מעלות המוח והלב בין מלכות יוסף לדוד",
       "expounding_sources": [
         {
           "sefaria_ref": "Divrei David on Rashi, Leviticus 1:1:5",
@@ -3466,7 +3403,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5677-01-18",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9219,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -3487,9 +3424,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-d57f34fe",
-      "angle_label_he": "כיוון: דיוק תיבת אליו ומיזוג מעלות המוח"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-vayigash-5677-01-01",
@@ -3518,7 +3453,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5677-01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -3541,7 +3476,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-4959f3c4",
-      "angle_label_he": "דליית העצה מלב החכמים לזולתם",
+      "angle_label_he": "השלמת פירוש המדרש בהתכללות כל השבטים ויניקתם זה מזה אחר",
       "expounding_sources": [
         {
           "sefaria_ref": "Immanuel of Rome on Proverbs 20:5:2",
@@ -3599,13 +3534,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5677-01-s17-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3613,8 +3548,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
@@ -3626,28 +3563,6 @@
           336,
           362
         ]
-      ],
-      "angle_id": "ang-9679c535",
-      "angle_label_he": "גישת יהודה אל לב יוסף במדרש",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 93:4:4",
-          "display_he": "מתנות כהונה על בראשית רבה צ״ג:ד׳:ד׳",
-          "sefaria_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bereshit_Rabbah_93.4.4",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "גישת יהודה אל לב יוסף במדרש",
-          "one_line_note_he": "מפרש את לשון המדרש עד שעמד על לבו שיהודה נגש אל עצמותו ולבו של יוסף.",
-          "excerpt_he": "עד שעמד על לבו. שנצחו ורכך את לבבו מקשיותו וזהו ויגש אליו יהודה כלומר אל עצמותו ולבו נגש גם יכול לו:"
-        },
-        {
-          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:4:1",
-          "display_he": "עץ יוסף על בראשית רבה צ״ג:ד׳:א׳",
-          "sefaria_url": "https://www.sefaria.org/Etz_Yosef_on_Bereishit_Rabbah_93.4.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "התדבקות דעת יהודה בדעת יוסף",
-          "one_line_note_he": "עץ יוסף מבאר שהגשת יהודה משמעה התקרבות הדעות והלבבות להשיג את עצת יוסף.",
-          "excerpt_he": "כתיב מים עמוקים כו'. מפרש לשון ויגש שעמד על דעתו של יוסף ודבק בה. וזה יתואר בקורבה כאילו הדעות והלבבות קרובים זא\"ז. ומייתי קרא מים עמוקים וגו' שענינו שעצה שבלב זה תושג לזולתו בחכמה כדמפרש ואזיל לבאר עמוק כו' כמו שמי הבור ידלו ע\"י קשר חבל בחבל כן ע\"י חיבור הטענות והשאלות משיג האדם מה שבלבו של חבירו. וכענין יהודה שעם"
-        }
       ]
     },
     {
@@ -3677,7 +3592,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5677-01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.569,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -3704,9 +3619,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Sefer Yetzirah, Warsaw 1884",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001310968",
-      "angle_id": "ang-633ce860",
-      "angle_label_he": "כיוון: סיום בהתעוררות לאחד בשבת זו"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001310968"
     }
   ],
   "parallels": [
@@ -3726,7 +3639,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_3.1-11",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...עמוקה מלאה צונן וכו' התחילו הכל דולין הימנה ושותין כך לא זז יהודה משיב ליוסף דבר על דבר עד שעמד על לבו, ע\"כ, והנה לפי\"ז הפי' בלב איש זה יוסף ואיש תבונות ידלנה זה יהודה, אך בזוה\"ק (ר\"א:) מים עמוקים עצה בלב איש דא יהודה וכו' ואיש תבונות ידלנה זה יוסף, ונראה לפרש דמר אמר חדא ומר אמר חדא ולא פליגי ושניהם צודקים, דהנה במדרש לעיל מיני' כי הנה המלכים נועדו עברו יחדיו כי הנה המלכים זה יהודה ויוסף, ויש לדקדק שמשמע שבשביל שהי' מלכים הי' ההגשה, והלא אף בלתי היותם מלכים נמי, ובמדרש הנה ימים באים נאום ה' ונגש חורש בקוצר חורש זה יהודה [ובילקוט מסיים בה שנאמר ארכיב אפרים יחרוש יהודה], בקוצר זה יוסף והנה אנחנו מאלמים אלומים, ויש להבין הענין מהו שזה נקרא חורש וזה קוצר, וכ\"ק אבי אדומו\"ר זצל\"ה הגיד עפ\"י מאמר הש\"ס מ\"ק מה דרכו של חורש לרפויי ארעא שלעומתו בנפש האדם לרפות ולרכך את קשיות לבו והוא כענין שאמר הכתוב והסירותי את לב...",
+      "target_excerpt_he": "שנת תרע\"ג במדרש כתיב מים עמוקים עצה בלב איש וגו' לבאר עמוקה מלאה צונן וכו' התחילו הכל דולין הימנה ושותין כך לא זז יהודה משיב ליוסף דבר על דבר עד שעמד על לבו, ע\"כ, והנה לפי\"ז הפי' בלב איש זה יוסף ואיש תבונות ידלנה זה יהודה, אך בזוה\"ק (ר\"א:) מים עמוקים עצה בלב איש דא יהודה וכו' ואיש תבונות ידלנה זה יוסף, ונראה לפרש דמר אמר חדא ומר אמר חדא ולא פליגי ושניהם צודקים, דהנה במדרש לעיל מיני' כי הנה המלכים נועדו עברו יחדיו כי הנה המלכים זה יהודה ויוסף, ויש לדקדק שמשמע שבשביל שהי' מלכים הי' ההגשה, והלא אף בלתי היותם מלכים נמי, ובמדרש הנה ימים באים נאום ה' ונגש חורש בקוצר חורש זה יהודה [ובילקוט מסיים בה שנאמר ארכיב אפרים יחרוש יהודה], בקוצר זה יוסף והנה אנחנו מאלמים אלומים, ויש להבין הענין מהו שזה נקרא חורש וזה קוצר, וכ\"ק אבי אדומו\"ר זצל\"ה הגיד עפ\"י מאמר הש\"ס מ\"ק מה דרכו של חורש...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "דן באותו מדרש של באר עמוקה מליאה צונן בין יוסף ליהודה ומביא את שיטת הזוהר",
       "verification": {
@@ -3750,7 +3663,7 @@
       "parallel_id": "par-vayigash-5677-01-02",
       "tier": "iyun",
       "seg_index": 2,
-      "dibur_hamatchil_he": "ויגש אליו יהודה, כדי להבין ענין הפרשה יש להקדים דברי",
+      "dibur_hamatchil_he": "ויגש אליו יהודה, כדי להבין ענין הפרשה",
       "target_work": {
         "sefer_he": "שפת אמת",
         "author_he": "רבי יהודה אריה ליב אלתר מגור",
@@ -3785,14 +3698,14 @@
       "parallel_id": "par-vayigash-5677-01-05",
       "tier": "ayen_od",
       "seg_index": 2,
-      "dibur_hamatchil_he": "ויגש אליו יהודה, כדי להבין ענין הפרשה יש להקדים דברי",
+      "dibur_hamatchil_he": "להבין ענין הפרשה יש להקדים דברי המדרש",
       "target_work": {
         "sefer_he": "פרי הארץ",
         "author_he": "רבי מנחם מנדל מוויטבסק",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד"
       },
-      "display_ref_he": "פרי הארץ",
+      "display_ref_he": "פרי הארץ, פרשה זו",
       "sefaria_ref": "Otzaria:פרי הארץ#141",
       "sefaria_url": "",
       "source_provider": "otzaria",

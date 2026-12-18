@@ -660,7 +660,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5683-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6401,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
@@ -692,7 +692,7 @@
         ]
       ],
       "angle_id": "ang-d31eba4a",
-      "angle_label_he": "כיוון: שבעת הרועים כהשפעת האמונה וביטול שבע"
+      "angle_label_he": "שבעת הרועים כהשפעת האמונה וביטול שבע המידות בהקבלה למנורה"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s02-03",
@@ -719,13 +719,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5683-01-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -733,8 +733,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -743,7 +745,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-3d63faa5",
-      "angle_label_he": "כיוון: שבעת הרועים כהשפעת האמונה וביטול שבע"
+      "angle_label_he": "שבעת הרועים כהשפעת האמונה וביטול שבע המידות בהקבלה למנורה"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s02-04",
@@ -770,7 +772,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5683-01-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8957,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
@@ -800,7 +802,7 @@
         ]
       ],
       "angle_id": "ang-af5c8bc9",
-      "angle_label_he": "כיוון: שבעת הרועים כהשפעת האמונה וביטול שבע"
+      "angle_label_he": "שבעת הרועים כהשפעת האמונה וביטול שבע המידות בהקבלה למנורה"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s02-05",
@@ -827,13 +829,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5683-01-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -841,8 +843,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -851,7 +855,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-50bb49d7",
-      "angle_label_he": "כיוון: שבעת הרועים כהשפעת האמונה וביטול שבע"
+      "angle_label_he": "שבעת הרועים כהשפעת האמונה וביטול שבע המידות בהקבלה למנורה"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s02-06",
@@ -879,8 +883,8 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5683-01-s02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6637,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6699,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
@@ -889,7 +893,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -904,8 +908,12 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-29e459e0",
-      "angle_label_he": "כיוון: שבעת הרועים כהשפעת האמונה וביטול שבע"
+      "quote_spans": [
+        [
+          0,
+          68
+        ]
+      ]
     },
     {
       "citation_id": "cit-chanukah-5683-01-s03-01",
@@ -932,7 +940,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5683-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -955,8 +963,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-73e278dc",
-      "angle_label_he": "כיוון: שמונת הנסיכים כהגבהת הלב וממשלת השכל"
+      "angle_id": "ang-13ef9202",
+      "angle_label_he": "שמונת הנסיכים כהגבהת הלב וממשלת השכל למעלה משבע המידות"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s03-02",
@@ -983,7 +991,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5683-01-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5645,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -1011,9 +1019,7 @@
           19,
           158
         ]
-      ],
-      "angle_id": "ang-05e6c604",
-      "angle_label_he": "כיוון: שמונת הנסיכים כהגבהת הלב וממשלת השכל"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5683-01-s03-03",
@@ -1040,7 +1046,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5683-01-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1068,9 +1074,7 @@
           22,
           98
         ]
-      ],
-      "angle_id": "ang-a0dc1377",
-      "angle_label_he": "כיוון: שמונת הנסיכים כהגבהת הלב וממשלת השכל"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5683-01-s04-01",
@@ -1097,7 +1101,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5683-01-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7246,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1126,8 +1130,8 @@
           141
         ]
       ],
-      "angle_id": "ang-2abc75f5",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר"
+      "angle_id": "ang-b3b68a9d",
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s04-04",
@@ -1155,7 +1159,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5683-01-s04-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1185,7 +1189,7 @@
         ]
       ],
       "angle_id": "ang-d5af981a",
-      "angle_label_he": "כיוון: שבעת נרות המנורה כהכנעה וביטול שבע"
+      "angle_label_he": "שבעת נרות המנורה כהכנעה וביטול שבע המידות במקדש לשם חכמה"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s04-05",
@@ -1212,7 +1216,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5683-01-s04-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4256,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1242,9 +1246,7 @@
           222,
           238
         ]
-      ],
-      "angle_id": "ang-66ad35ae",
-      "angle_label_he": "כיוון: שבעת נרות המנורה כהכנעה וביטול שבע"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5683-01-s05-01",
@@ -1271,7 +1273,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5683-01-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4134,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1301,7 +1303,7 @@
         ]
       ],
       "angle_id": "ang-e480394c",
-      "angle_label_he": "כיוון: לקיחת כוח העזות של מלכות יוון"
+      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s05-02",
@@ -1328,12 +1330,12 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5683-01-s05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.4401,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.4505,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3413,
+            "lexical_fidelity": 0.4141,
             "relevance": 0.5142,
             "topic_alignment": 0.1024,
             "surrounding_context": 0.9,
@@ -1372,8 +1374,8 @@
           48
         ]
       ],
-      "angle_id": "ang-af831e82",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר"
+      "angle_id": "ang-ee980c11",
+      "angle_label_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s05-04",
@@ -1400,7 +1402,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5683-01-s05-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.742,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1428,9 +1430,7 @@
           121,
           155
         ]
-      ],
-      "angle_id": "ang-6cbf0ac0",
-      "angle_label_he": "כיוון: שמונת נרות חנוכה כהפיכת עזות יוון"
+      ]
     }
   ],
   "parallels": [
@@ -1488,7 +1488,7 @@
       "sefaria_url": "https://www.sefaria.org/Likkutei_Torah%2C_Beha%27alotcha_6.1",
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
-      "target_excerpt_he": "ראיתי והנה מנורת זהב כולה וגולה על ראשה ושבעה נרותיה עליה כו׳. הנה נרות נק׳ נשמות כמ״ש נר ה׳ נשמת אדם, ושבעה נרותיה הם נשמות השבעה רועים שהם המשפיעים אלקות לכללות נשמות ישראל כי הנה לית מחשבה תפיסא ביה אלא ע״י השבעה רועים כמ״ש במ״א. (ועיין מענין שבעה רועים ברבות נשא) (ר״פ י״ד) שהביאו מפסוק והקמנו עליו שבעה רועים (במיכה סי׳ ה׳ ד׳) ובשה״ש רבה ס״פ אם חומה היא ובמדרש (איכה ס״ו ג׳) בפסוק פרש רשת לרגלי ושם משמע דקאי על לע״ל. וכ״ה פ״ה דסוכה (דנ״ב ע״ב) וע״ש בפרש״י מ״ש כמדומה לי כו׳ והוא מפורש בשה״ש רבה שם. ויש להעיר לזה מענין מ״ש ע״פ והניף...",
+      "target_excerpt_he": "ראיתי והנה מנורת זהב כולה וגולה על ראשה ושבעה נרותיה עליה כו׳. הנה נרות נק׳ נשמות כמ״ש נר ה׳ נשמת אדם, ושבעה נרותיה הם נשמות השבעה רועים שהם המשפיעים אלקות לכללות נשמות ישראל כי הנה לית מחשבה תפיסא ביה אלא ע״י השבעה רועים כמ״ש במ״א. (ועיין מענין שבעה רועים ברבות נשא) (ר״פ י״ד) שהביאו מפסוק והקמנו עליו שבעה רועים (במיכה סי׳ ה׳ ד׳) ובשה״ש רבה ס״פ אם חומה היא ובמדרש (איכה ס״ו ג׳) בפסוק פרש רשת לרגלי ושם משמע דקאי על לע״ל. וכ״ה פ״ה דסוכה (דנ״ב ע״ב) וע״ש בפרש״י מ״ש כמדומה לי כו׳ והוא מפורש בשה״ש רבה שם....",
       "relationship_type": "lineage_root",
       "footnote_he": "בעל התניא בלקוטי תורה מייסד ששבעת נרות המנורה הם נשמות שבעת הרועים הממשיכים אלקות לכלל נשמות ישראל כי אין השגה אלא על ידם. השם משמואל משלים זאת במאמרנו: המנורה ושבעת נרותיה מקבילים לשבעת הרועים כמשפיעי אמונה וביטול שבע המידות, ודווקא מתוך ביטול זה כאפס זוכים ישראל להשפעת החכמה האלקית של המנורה.",
       "verification": {
@@ -1524,7 +1524,7 @@
       "sefaria_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_I_31",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "והנה דניאל שראה החיה (-השניה-) [השלישית] שהיא נמר, ונבוכדנצר ראה אותה נחושת (דניאל ב, לט), הכל הוא ענין אחד, כי נאמר על העז פנים - כמו שהוא נמר שהוא עז- \"ומצחך נחושה\" (ישעיה מח, ד). ויראה כי בשביל כך היה לנמר שראה דניאל ד' גדפין של עוף (דניאל ז, ו), שבשביל שהיו עזים, הלכו לכבוש את כל העולם. כי מי שאינו עז, יש בו כובד הטבע, ומבקש ההנחה, ואינו מבקש התנועה. אבל מי שהוא עז, הוא כמו אש, כמו שאמר[נו] למעלה, כי העז הוא כמו אש, אשר אין לו ההנחה כלל. ולכך היה מלכות הזה משוטט בכל העולם. ולפיכך אלכסנדר, שהוא עיקר במלכות (-רביעית-) [שלישית], הלך...",
+      "target_excerpt_he": "...ויראה כי בשביל כך היה לנמר שראה דניאל ד' גדפין של עוף (דניאל ז, ו), שבשביל שהיו עזים, הלכו לכבוש את כל העולם. כי מי שאינו עז, יש בו כובד הטבע, ומבקש ההנחה, ואינו מבקש התנועה. אבל מי שהוא עז, הוא כמו אש, כמו שאמר[נו] למעלה, כי העז הוא כמו אש, אשר אין לו ההנחה כלל. ולכך היה מלכות הזה משוטט בכל העולם. ולפיכך אלכסנדר, שהוא עיקר במלכות (-רביעית-) [שלישית], הלך לכבוש כל העולם, כמו שידוע שהלך לכבוש את כל העולם, מה שלא עשה שום מלך. וזה שראה על הנמר הזה ד' גדפין (דניאל ז, ו), שיהיה פורח כמו עוף לכל ד' רוחות העולם. וכל זה בשביל שהיו עזים, וזה דרך העז בשביל כח עזותו ותוקפו שהוא רוצה להיות גובר על שכנגדו, עד שהוא כובש אותו, ובכח עזותו הולך בכל העולם לגמור עזותו.",
       "relationship_type": "lineage_root",
       "footnote_he": "המהרל בנר מצוה מבאר את סמל הנמר בחזון דניאל על יון מתוך תכונת העזות הדומה לאש שאין בה כובד הטבע ונחה כלל אלא תנועה וכיבוש תמידי. השם משמואל מסביר כיצד מדה זו עצמה שנוצחה אצל יוון נתהפכה בקדושת ישראל לבחינת הוי עז כנמר ולממשלת שמונת הנסיכים שלמעלה מן הטבע.",
       "verification": {
@@ -1597,7 +1597,7 @@
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_7.1",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...למאור התורה נתגלה אז בימי גזירת יון שהיה לבטלם מתורה ומצות. והיה לבם נשבר מאד מזה שנראה שמן השמים מעכבין מפני שאין התורה ומצות שלהם מקובל בעיניו ית' והוא דומה כשופך קיתון על פניו (בסוכה). ועי\"ז נתמרמרו וגדלה התשוקה בלבם לעסוק בתורה בסתר. וגם אותם שלא יכלו להצניע א\"ע ולעסוק בתורה עוד יותר גדלה הצעקה והתשוקה בלבם לזכות למאור התורה ועי\"ז זכו לנס שנזדמן להם השפודין של ברזל לעשות המנורה שהיא הכלי קיבול למאור שבעת הנרות. שהיא כגד הרצון שבלב שעי\"ז נעשה כלי להיות נשפע בו מאור התורה. וי\"ל שמתורץ בזה קושית הב\"י למה עושין ח' ימי חנוכה כי הנם...",
+      "target_excerpt_he": "...ועי\"ז נתמרמרו וגדלה התשוקה בלבם לעסוק בתורה בסתר. וגם אותם שלא יכלו להצניע א\"ע ולעסוק בתורה עוד יותר גדלה הצעקה והתשוקה בלבם לזכות למאור התורה ועי\"ז זכו לנס שנזדמן להם השפודין של ברזל לעשות המנורה שהיא הכלי קיבול למאור שבעת הנרות. שהיא כגד הרצון שבלב שעי\"ז נעשה כלי להיות נשפע בו מאור התורה. וי\"ל שמתורץ בזה קושית הב\"י למה עושין ח' ימי חנוכה כי הנם מהשמן היה רק על ז' ימים. די\"ל כי נס יום הראשון היה שמצאו השפודין של ברזל כנראה מהפסיקתא שזה היה עיקר הנס והיינו מה שמצאו הכלי להדליק בו האור ואח\"כ מדליקין ז' ימים נגד הנם של מציאת השמן להיות התפשטות עצם הארת חכמת התורה בז' המדות הק' כנז'. ואיתא (שבת יג:) מי כתב מגלת תענית אמרו חנניה בן חזקיה וסיעתו שהיו מחבבין את הצרות ולכאורה הו\"ל לומר שהיו מחבבין את הניסים ומה להם להצרות....",
       "relationship_type": "complementary_angle",
       "footnote_he": "הפרי צדיק קושר את הארת שבעת נרות המנורה כמאור התורה להתמרמרות והתשוקה שנולדו בלב ישראל מן השברון מול גזירות יון עד שזכו לשפודי הברזל ככלי קיבול, תפיסה המשלימה את הגדרת השם משמואל כי קבלת חכמת המנורה תלויה במידת ההכנעה והביטול.",
       "verification": {

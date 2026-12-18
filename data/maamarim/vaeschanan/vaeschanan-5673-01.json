@@ -459,7 +459,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5673-01-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8354,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -490,7 +490,7 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-20da2306",
-      "angle_label_he": "בקשת מתנת חנם בתפילת צדיק לעצמו",
+      "angle_label_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים",
       "expounding_sources": [
         {
           "sefaria_ref": "Gur Aryeh on Devarim 3:23:2",
@@ -531,13 +531,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5673-01-s02-013",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -579,7 +579,7 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vaeschanan-5673-01-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -606,9 +606,7 @@
           66,
           98
         ]
-      ],
-      "angle_id": "ang-897a1c7c",
-      "angle_label_he": "כיוון: קושיות על רש״י ועל דברי הרבי"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5673-01-02",
@@ -637,7 +635,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5673-01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -658,9 +656,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-fcf22914",
-      "angle_label_he": "כיוון: קושיות על רש״י ועל דברי הרבי"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-iv-vaeschanan-5673-01-s02-01",
@@ -689,7 +685,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-vaeschanan-5673-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -725,9 +721,7 @@
           0,
           43
         ]
-      ],
-      "angle_id": "ang-673fc0e2",
-      "angle_label_he": "כיוון: קושיות על רש״י ועל דברי הרבי"
+      ]
     },
     {
       "citation_id": "cit-cue-vaeschanan-5673-01-s02-014",
@@ -756,7 +750,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vaeschanan-5673-01-s02-014",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7916,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -792,9 +786,7 @@
           0,
           38
         ]
-      ],
-      "angle_id": "ang-8fb648c4",
-      "angle_label_he": "כיוון: קושיות על רש״י ועל דברי הרבי"
+      ]
     },
     {
       "citation_id": "cit-cue-vaeschanan-5673-01-s03-015",
@@ -824,7 +816,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vaeschanan-5673-01-s03-015",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7532,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -845,9 +837,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "OYW (segmentation according to Warsaw 1880)",
-      "source_version_url": "http://mobile.tora.ws/",
-      "angle_id": "ang-7aa7247c",
-      "angle_label_he": "כיוון: יישוב שתליית הצדיקים היא בכוונתם הזכה"
+      "source_version_url": "http://mobile.tora.ws/"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5673-01-s03-016",
@@ -877,7 +867,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vaeschanan-5673-01-s03-016",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7173,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -898,9 +888,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-92a6b395",
-      "angle_label_he": "כיוון: יישוב שתליית הצדיקים היא בכוונתם הזכה"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-vaeschanan-5673-01-fts04",
@@ -927,7 +915,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5673-01-fts04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9071,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -955,9 +943,7 @@
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
-      "angle_id": "ang-e98248ad",
-      "angle_label_he": "כיוון: יישוב שתליית הצדיקים היא בכוונתם הזכה"
+      "source_version_url": "https://www.sefaria.org/"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5673-01-s03-017",
@@ -986,13 +972,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5673-01-s03-017",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6148,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5533,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.9225,
-            "relevance": 0.9,
+            "lexical_fidelity": 1.0,
+            "relevance": 0.28,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.2,
@@ -1001,6 +987,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "MISSING_RARE_IDF",
             "EXPLICIT_WORK_MISMATCH"
           ],
           "recommended_action": "re_retrieve_with_context_constraint"
@@ -1009,9 +996,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Otzar Midrashim, New York, 1915",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001175329",
-      "angle_id": "ang-2a8bdc37",
-      "angle_label_he": "כיוון: יישוב שתליית הצדיקים היא בכוונתם הזכה"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001175329"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5673-01-s03-018",
@@ -1040,7 +1025,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vaeschanan-5673-01-s03-018",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8354,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -1069,9 +1054,7 @@
           77,
           140
         ]
-      ],
-      "angle_id": "ang-d845b613",
-      "angle_label_he": "כיוון: יישוב שתליית הצדיקים היא בכוונתם הזכה"
+      ]
     }
   ],
   "parallels": [

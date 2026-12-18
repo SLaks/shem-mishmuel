@@ -282,7 +282,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5670-06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6376,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -313,7 +313,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
       "angle_id": "ang-e7296423",
-      "angle_label_he": "מעלת יום הכיפורים ולוחות שניים",
+      "angle_label_he": "ביאור מעלת ט״ו באב ויוהכ״פ מתוך ריחוק וקליטת האהבה בכלי",
       "expounding_sources": [
         {
           "sefaria_ref": "Sod Yesharim, Yom Kippur 48:1",
@@ -354,13 +354,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5670-06-s01-010",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -403,13 +403,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5670-06-s01-011",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -452,7 +452,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vaeschanan-5670-06-s01-012",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5387,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -473,9 +473,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Perush_Maharzu_on_Devarim_Rabbah_8.5.1",
-      "angle_id": "ang-1865936a",
-      "angle_label_he": "כיוון: ביאור מעלת ט״ו באב ויוהכ״פ מתוך"
+      "source_version_url": "https://www.sefaria.org/Perush_Maharzu_on_Devarim_Rabbah_8.5.1"
     }
   ],
   "parallels": [
@@ -572,7 +570,7 @@
       "sefaria_url": "https://www.sefaria.org/Sod_Yesharim%2C_Yom_Kippur_48.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "איתא בגמ' (תענית לא ב\"ב קכא) לא היו ימים טובים לישראל כט\"ו באב וכיום הכפורים בשלמא יוה\"כ משום דאית ביה סליחה ומחילה יום שנתנו בו לוחות האחרונות וכו'. לא אמרו ז\"ל לא היו ימים טובים כיום שנתנו בו לוחות הראשונות אלא יום שנתנו בו לוחות האחרונות כי מלת יום טוב שייך דוקא לומר על יום שנתנו בו לוחות האחרונות והוא כי הפירוש ממלת יום טוב הוא כדכתיב מקראי קדש היינו שישראל בעבודתם קוראין את הקדושה וקובעין אותה אצלם כדאיתא בזוה\"ק (אמור צג.) את פניך ה' אבקש אילין זמנייא וחגייא דכלהו זמין להון לאתר דאקרי קדש וכו' בגין כך כתיב מקראי קדש זמינין אינון לההוא אתר דאקרי קדש לאתעטרא ביה ולאשתאבא ביה בגין דיתקדשון כלהון כחדא וכו' היינו שישראל בעבודתם מזמנים וממשיכים את הקדושה העליונה שהוא קדש בעצם כמבואר (שם) בזוה\"ק קדש מלה בגרמיה ושארא מיניה אתיין וכו' היינו שישראל מתפשטים זאת הקדושה שהוא קדש בעצם על שאר הזמנים כי כל המועדים הם...",
+      "target_excerpt_he": "...האחרונות כי מלת יום טוב שייך דוקא לומר על יום שנתנו בו לוחות האחרונות והוא כי הפירוש ממלת יום טוב הוא כדכתיב מקראי קדש היינו שישראל בעבודתם קוראין את הקדושה וקובעין אותה אצלם כדאיתא בזוה\"ק (אמור צג.) את פניך ה' אבקש אילין זמנייא וחגייא דכלהו זמין להון לאתר דאקרי קדש וכו' בגין כך כתיב מקראי קדש זמינין אינון לההוא אתר דאקרי קדש לאתעטרא ביה ולאשתאבא ביה בגין דיתקדשון כלהון כחדא וכו' היינו שישראל בעבודתם מזמנים וממשיכים את הקדושה העליונה שהוא קדש בעצם כמבואר (שם) בזוה\"ק קדש מלה בגרמיה ושארא מיניה אתיין וכו' היינו שישראל מתפשטים זאת הקדושה שהוא קדש בעצם על שאר הזמנים כי כל המועדים הם שישראל מקדשי להו ע\"י פעולת עבודתם אכן אחר כל עבודת ישראל שמקדשי להזמנים אזי איזה קדושה המה מכירין באותן הזמנים והחגים הוי אומר אותה הקדושה בעצמה שהוא קדש בעצם דקבוע וקיימא מצדו ית' הנקרא קדושת...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בסוד ישרים מבאר שגדר יום טוב שייך דווקא ללוחות אחרונות שבאו אחר הריחוק ושבהם ישראל קובעים וממשיכים את הקדושה העליונה אצלם.",
       "verification": {

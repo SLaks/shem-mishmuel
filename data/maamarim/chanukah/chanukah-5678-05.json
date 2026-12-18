@@ -437,7 +437,7 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "ניתנה לכתוב",
-        "girsa_variant_note_he": "בשם משמואל: 'אמר רב אסי' (וכן 'קאמרינן'), ובגמרא שבספריא הנוסח: 'אמר רבי אסי' ('קא אמרינן').",
+        "girsa_variant_note_he": "בשם משמואל: 'אמר רב אסי' (וכן 'קאמרינן'), ובגמרא בנוסח המקור הנוסח: 'אמר רבי אסי' ('קא אמרינן').",
         "diyuk_span": [
           425,
           444
@@ -449,7 +449,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5678-05-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7088,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
@@ -479,9 +479,7 @@
           273,
           459
         ]
-      ],
-      "angle_id": "ang-e6f642f5",
-      "angle_label_he": "כיוון: השוואת אסתר וחנוכה כסוף הניסים בניתנו"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5678-05-s03-01",
@@ -509,7 +507,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5678-05-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8227,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -537,9 +535,7 @@
           353,
           426
         ]
-      ],
-      "angle_id": "ang-1f4c1a57",
-      "angle_label_he": "כיוון: הכללת כל המצוות ביראה ואהבה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5678-05-s04-01",
@@ -566,12 +562,12 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5678-05-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8898,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
+            "lexical_fidelity": 0.825,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -591,12 +587,10 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
-          113,
+          106,
           165
         ]
-      ],
-      "angle_id": "ang-8f8ebe30",
-      "angle_label_he": "כיוון: תיקון פגמי הלב והעיניים מכל השנה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5678-05-s05-01",
@@ -623,14 +617,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5678-05-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7839,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7834,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6574,
+            "lexical_fidelity": 0.6566,
             "relevance": 0.9,
-            "topic_alignment": 0.7528,
+            "topic_alignment": 0.7521,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -646,8 +640,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-94d810c8",
-      "angle_label_he": "כיוון: הצורך בקבלת התורה ברצון המקבל",
       "quote_spans": [
         [
           296,
@@ -680,7 +672,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5678-05-s05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -702,9 +694,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Vilna Edition",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
-      "angle_id": "ang-f2099472",
-      "angle_label_he": "כיוון: הצורך בקבלת התורה ברצון המקבל"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
     }
   ],
   "parallels": [
@@ -726,7 +716,7 @@
       "sefaria_url": "https://www.sefaria.org/Divrei_Soferim_38.5",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...החידושין שמחדשין חכמי ישראל, וזהו חזרת קבלת התורה בימי אחשורש דהדר קבלוה מאהבה כמה שכתוב בשבת (פ\"ח.), והיינו על תורה שבע״‎פ דעל זה היה תחלת כפיית הר כגיגית כמה שכתוב [בתנחומא נח], ואסתר סוף כל הניסים כמה שכתוב ביומא (כ\"ט.) היא מדרגה אחרונה שבמדריגות הניסים, שבכל דבר יש י' מדריגות כמה שכתוב בקדושין [מ\"ט ב'] בכל דבר י' קבין ע\"ש, ומדריגה אחרונה הם הנסים נסתרים שהשם יתברך עושה עמנו בכל יום שאינו בהתגלות בשידור הטבע, רק גם הנהגה טבעית הכל הוא מהשם יתברך המסבב סיבות בהסתר והעלם להיות לטובת ישראל שעל זה אומרים על נסיך שבכל יום כידוע, וכן נס...",
+      "target_excerpt_he": "...אגרי' אז נסתלקה גם כן הנבואה כי הוצרך להעלים הבהירות גם כן, אבל עוד ידו נטוי' בהסתר פנים לזכות לאור גדול יותר על ידי שאשים דברי בפיך שכל חכמת חכמי תורה שבע״פ הוא דברי אלקים חיים ית\"ש, וכמה שכתוב בבבא בתרא (י\"ב.) דאתאמרא הלכה למשה מסיני כותי', וכל מה שתלמיד ותיק עתיד לחדש נאמרה למשה מסיני (ויקרא רבה פכ\"ב) וע\"כ חכם עדיף מנביא (בבא בתרא שם) דאף שהוא בהעלם הוא משיג יותר וזוכה לנטוע שמים וליסד ארץ כמה שכתוב בזוהר (חלק א' ה'.) דעל ידי חידושי דאורייתא נבראו שמים וארץ חדשים, וזהו רק בתורה שבע״פ שבה הם החידושין שמחדשין חכמי ישראל, וזהו חזרת קבלת התורה בימי אחשורש דהדר קבלוה מאהבה כמה שכתוב בשבת (פ\"ח.), והיינו על תורה שבע״פ דעל זה היה תחלת כפיית הר כגיגית כמה שכתוב [בתנחומא נח], ואסתר סוף כל הניסים כמה שכתוב ביומא (כ\"ט.) היא מדרגה אחרונה שבמדריגות הניסים, שבכל דבר יש י' מדריגות...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "שני המחברים קושרים את סוגיית אסתר סוף כל הניסים ביומא עם מאמר שבת דף פח עמוד א על הדר קבלוה בימי אחשורוש לאחר כפיית ההר כגיגית. אלא שבעוד דברי סופרים רואה בחזרה מאהבה של פורים עצמו את קבלת תורה שבעל פה וחידושי חכמים לפי שעליה נכפה ההר, מחלק השם משמואל בין תורה שבכתב שנסתיימה בפורים לבין תורה שבעל פה שנשלמה בקבלת הלב והעין של מצוות חנוכה.",
       "verification": {
@@ -835,7 +825,7 @@
       "sefaria_url": "https://www.sefaria.org/Tzofnat_Paneach%2C_Terumah_13.18",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...רסב:), והוא מהשמאל, לכך יום טוב גימטריא ס\"ג עם יו\"ד אותיות. ובחינת מילה, כי ע' אורות חסדים גימטריא מ\"ל ממתיק ע' אורות גבורות, כנודע ומבואר בכתבים. והכוונה, דאמרו בש\"ס בשבת פרק ט' (פח.) ויתיצבו בתחתית ההר (שמות יט, יז), מלמד שכפה עליהם הר כגיגית וכו', מכאן מודעא רבא לאורייתא, אמר רב אף על פי כן הדר קבלוהו בימי אחשורוש שנאמר (אסתר ט, כז) קימו וקבלו היהודים, קימו מה שקבלו כבר וכו', יעו\"ש. הרי שמצאו חסד בתוך הדין של המן, שעל ידי זה קבלו את התורה ברצון על ידי אהבת הנס כפירוש רש\"י שם (ד\"ה בימי), ונמתק הדין מהגבורות על ידי החסדים ונעשה באמת...",
+      "target_excerpt_he": "ולדברינו הנ\"ל אתי שפיר, דנודע כי התורה נק' ימין, כמו שאמר הכתוב (דברים לג, ב) מימינו אש דת למו, גם אורה היא בחינת חסד כנ\"ל. ואורות י\"ט הוא מן בינה אשר דינין מתערין מינה (זח\"ג רסב:), והוא מהשמאל, לכך יום טוב גימטריא ס\"ג עם יו\"ד אותיות. ובחינת מילה, כי ע' אורות חסדים גימטריא מ\"ל ממתיק ע' אורות גבורות, כנודע ומבואר בכתבים. והכוונה, דאמרו בש\"ס בשבת פרק ט' (פח.) ויתיצבו בתחתית ההר (שמות יט, יז), מלמד שכפה עליהם הר כגיגית וכו', מכאן מודעא רבא לאורייתא, אמר רב אף על פי כן הדר קבלוהו בימי אחשורוש שנאמר (אסתר ט, כז) קימו וקבלו היהודים, קימו מה שקבלו כבר וכו', יעו\"ש. הרי שמצאו חסד בתוך הדין של המן, שעל ידי זה קבלו את התורה ברצון על ידי אהבת הנס כפירוש רש\"י שם (ד\"ה בימי), ונמתק הדין מהגבורות על ידי החסדים ונעשה באמת חסד.",
       "relationship_type": "complementary_angle",
       "footnote_he": "בעל הצפנת פענח מדייק גם הוא בפירוש רש״י שקבלוה מאהבת הנס, ומבאר שמצאו חסד פנימי בתוך הדין של גזירת המן ועל ידי כך נמתקו הגבורות והתעורר הרצון לקבלת התורה. בחינה זו משלימה את דברי השם משמואל על תיקון צד המקבל והפיכת היראה והאונס לקבלה שלמה באהבה.",
       "verification": {

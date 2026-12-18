@@ -1139,7 +1139,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5675-01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1190,7 +1190,7 @@
         }
       ],
       "angle_id": "ang-10c8d4a7",
-      "angle_label_he": "ביטול הקנאה בין אפרים ליהודה",
+      "angle_label_he": "מדרש תנחומא על תמיהת המלאכים בהתנצחות יהודה ויוסף כשור",
       "expounding_sources": [
         {
           "sefaria_ref": "Metzudat David on Isaiah 11:13:1",
@@ -1239,7 +1239,7 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5675-01-s02-429",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9156,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1271,7 +1271,7 @@
       "source_version_title": "Midrash Tanchuma -- Torat Emet",
       "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
       "angle_id": "ang-c23fea16",
-      "angle_label_he": "שורש הפירוד והקנאה בין יוסף ליהודה",
+      "angle_label_he": "מדרש תנחומא על תמיהת המלאכים בהתנצחות יהודה ויוסף כשור",
       "expounding_sources": [
         {
           "sefaria_ref": "Beit Yaakov on Torah, Vayeshev 17:3",
@@ -1311,13 +1311,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5675-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1325,8 +1325,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1362,9 +1364,7 @@
           0,
           29
         ]
-      ],
-      "angle_id": "ang-4d6f4bdf",
-      "angle_label_he": "כיוון: קושיות על רצון המלאכים"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5675-01-s03-02",
@@ -1393,13 +1393,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5675-01-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1407,8 +1407,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1420,9 +1422,7 @@
           0,
           29
         ]
-      ],
-      "angle_id": "ang-8547b578",
-      "angle_label_he": "כיוון: קושיות על רצון המלאכים"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5675-01-03",
@@ -1451,7 +1451,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5675-01-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7346,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1480,7 +1480,7 @@
         ]
       ],
       "angle_id": "ang-acc01cdc",
-      "angle_label_he": "ימין חסד ושמאל דין במרכבה",
+      "angle_label_he": "יסוד מידות ימין ושמאל במרכבה ומעלת הרחמים על הדין",
       "expounding_sources": [
         {
           "sefaria_ref": "Malbim on Ezekiel 1:10:1",
@@ -1520,7 +1520,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5675-01-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8654,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1549,7 +1549,7 @@
         ]
       ],
       "angle_id": "ang-59f27724",
-      "angle_label_he": "שיתוף מידת הרחמים במידת הדין",
+      "angle_label_he": "יסוד מידות ימין ושמאל במרכבה ומעלת הרחמים על הדין",
       "expounding_sources": [
         {
           "sefaria_ref": "Rosh David, Bereshit 25",
@@ -1607,7 +1607,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5675-01-16",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1634,9 +1634,7 @@
           429,
           520
         ]
-      ],
-      "angle_id": "ang-7e021f8e",
-      "angle_label_he": "כיוון: הקבלת יוסף ושור לסור מרע ויהודה"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5675-01-17",
@@ -1665,7 +1663,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5675-01-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1693,8 +1691,8 @@
           109
         ]
       ],
-      "angle_id": "ang-7064486c",
-      "angle_label_he": "כיוון: הקבלת יוסף ושור לסור מרע ויהודה"
+      "angle_id": "ang-48cc583b",
+      "angle_label_he": "הקבלת יוסף ושור לסור מרע ויהודה וארי לעשה טוב"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-01-s05-430",
@@ -1723,7 +1721,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5675-01-s05-430",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8944,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1752,7 +1750,7 @@
         ]
       ],
       "angle_id": "ang-3fddc416",
-      "angle_label_he": "עמידת יוסף וקידוש השם",
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
       "expounding_sources": [
         {
           "sefaria_ref": "Chanukat HaTorah 41:1",
@@ -1792,13 +1790,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5675-01-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7409,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1806,16 +1804,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
-      "angle_id": "ang-c59ce8f7",
-      "angle_label_he": "כיוון: עליונות הארי והחסד על השור והדין",
       "quote_spans": [
         [
           135,
@@ -1851,13 +1849,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-vayigash-5675-01-07-013",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1909,7 +1907,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5675-01-20",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9137,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1947,7 +1945,7 @@
         ]
       ],
       "angle_id": "ang-03dc4e11",
-      "angle_label_he": "הכללת כל השבטים בברכת יהודה",
+      "angle_label_he": "התאחדות המידות בישראל לעתיד וטעם מלכות בית דוד",
       "expounding_sources": [
         {
           "sefaria_ref": "Divrei David on Rashi, Genesis 49:28:1",
@@ -1996,13 +1994,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-iv-vayigash-5675-01-s07-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2010,8 +2008,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2033,8 +2033,8 @@
           158
         ]
       ],
-      "angle_id": "ang-5451f162",
-      "angle_label_he": "אחדות וכללות כל שבטי ישראל",
+      "angle_id": "ang-f331cd73",
+      "angle_label_he": "התאחדות המידות בישראל לעתיד וטעם מלכות בית דוד",
       "expounding_sources": [
         {
           "sefaria_ref": "Alshekh on Torah, Genesis 49:28:1",
@@ -2074,7 +2074,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5675-01-s07-432",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8946,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2097,7 +2097,7 @@
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01636.html",
       "angle_id": "ang-f49d2db2",
-      "angle_label_he": "השבת המלוכה והגדולה ליהודה",
+      "angle_label_he": "התאחדות המידות בישראל לעתיד וטעם מלכות בית דוד",
       "expounding_sources": [
         {
           "sefaria_ref": "Agra DeKala, Nasso 30",
@@ -2143,7 +2143,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5675-01-21",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8935,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2166,7 +2166,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-c907ebbf",
-      "angle_label_he": "מלכות יהודה ובית דוד מול יוסף",
+      "angle_label_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל",
       "expounding_sources": [
         {
           "sefaria_ref": "Be'er Mayim Chaim, Genesis 38:1:1",
@@ -2212,7 +2212,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5675-01-s07-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2264,8 +2264,8 @@
           46
         ]
       ],
-      "angle_id": "ang-3b6e5b19",
-      "angle_label_he": "איחוד יהודה ויוסף לגוי אחד",
+      "angle_id": "ang-ec5956e8",
+      "angle_label_he": "טעם הבאת בנימין קודם בוא יעקב לשם התבטלות והתאחדות השבטים",
       "expounding_sources": [
         {
           "sefaria_ref": "Metzudat David on Ezekiel 37:22:1",
@@ -2284,15 +2284,6 @@
           "angle_label_he": "מלוכת יהודה ויוסף לעתיד לבוא",
           "one_line_note_he": "המלבי״ם מפרש ביחזקאל את אחדות הממלכה תחת מלך אחד והקשר בין משיח בן יוסף ליהודה.",
           "excerpt_he": "ועשיתי אותם בעת שהיו בארץ יהיו גוי אחד, ויהיה מלך אחד על כולם שתחלה ימלוך משיח בן יוסף על כולם, כמ\"ש ונתתי אותם עליו את עץ יהודה, ולא יהיו עוד כי תחלה היו לשני גוים ע\"י שעשרת השבטים עבדו עכו\"ם ועזבו את מקדש ה', זה לא יהיה עוד כי כולם יעבדו את ה' וגם תחלה היו לשני ממלכות ע\"י חילוק המלכות בין בימי איש בושת בין בימי ירבעם"
-        },
-        {
-          "sefaria_ref": "Ahavat Yehonatan, Haftarah of Vayigash 7",
-          "display_he": "אהבת יהונתן ז׳",
-          "sefaria_url": "https://www.sefaria.org/Ahavat_Yehonatan%2C_Haftarah_of_Vayigash_7",
-          "relationship_tier": "parallel_drasha",
-          "angle_label_he": "איחוד ישראל לממלכה אחת לעתיד",
-          "one_line_note_he": "אהבת יהונתן מבאר שלעתיד יתאחדו כל ישראל למשפחה אחת ולממלכה אחת בלי פירוד.",
-          "excerpt_he": "ולא יהיה עוד לשני משפחות. נראה דמבאר הנביא כי לא יהיה עוד לשני משפחות מפני דבזמן הגולה וקודם לכן היו משפחות משפחות כהנים לוים וישראלים ולעתיד מצינו שייעד הנביא שיהיו כולן כהנים כמו דכתיב ואתם תהיו לי ממלכת כהנים וגוי קדוש ולא יהיו אלא משפחה אחת וז\"ש ולא יחצו עוד לשתי ממלכות שיהיו גוי א' ומלך א' וכאן הותר השאלה שאמרו לו"
         }
       ]
     },
@@ -2323,7 +2314,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5675-01-23",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8003,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2354,9 +2345,7 @@
           494,
           509
         ]
-      ],
-      "angle_id": "ang-13fe3783",
-      "angle_label_he": "כיוון: התאחדות המידות בישראל לעתיד וטעם"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5675-01-25",
@@ -2385,7 +2374,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5675-01-25",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2414,7 +2403,7 @@
         ]
       ],
       "angle_id": "ang-ebe5e0cf",
-      "angle_label_he": "כיוון: התאחדות המידות בישראל לעתיד וטעם"
+      "angle_label_he": "התאחדות המידות בישראל לעתיד וטעם מלכות בית דוד"
     },
     {
       "citation_id": "cit-vayigash-5675-01-27",
@@ -2443,7 +2432,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5675-01-27",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2466,7 +2455,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-44b206a9",
-      "angle_label_he": "המשמעות השלטונית של שבט מיהודה",
+      "angle_label_he": "דיוק במילת עד בברכת יהודה על גבול מעלתו העצמית",
       "expounding_sources": [
         {
           "sefaria_ref": "Ralbag Beur HaMilot on Torah, Genesis 49:10:1",
@@ -2509,7 +2498,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.659,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2533,8 +2522,6 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "St.Petersburg, 1883",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001124682",
-      "angle_id": "ang-915f7c55",
-      "angle_label_he": "כיוון: דיוק במילת עד בברכת יהודה",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -2567,7 +2554,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5675-01-29",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4782,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -2591,8 +2578,6 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Midrash Aggadah, ed. Buber, Vienna, 1894.",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001323847",
-      "angle_id": "ang-72114b81",
-      "angle_label_he": "כיוון: דיוק במילת עד בברכת יהודה",
       "quote_spans": [
         [
           30,
@@ -2627,13 +2612,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5675-01-32",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7914,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7038,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2641,8 +2626,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
@@ -2656,7 +2643,7 @@
         ]
       ],
       "angle_id": "ang-ae29dfa8",
-      "angle_label_he": "כיוון: עבודת משיח בן יוסף וגאולת פורים"
+      "angle_label_he": "עבודת משיח בן יוסף וגאולת פורים בכוח נסתר מול הרע"
     },
     {
       "citation_id": "cit-vag-vayigash-5675-01-09-001",
@@ -2685,13 +2672,13 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-vag-vayigash-5675-01-09-001",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.4792,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.4962,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.221,
-            "relevance": 0.3899,
+            "lexical_fidelity": 0.2456,
+            "relevance": 0.4322,
             "topic_alignment": 0.7027,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2722,9 +2709,7 @@
           "sefaria_url": "https://www.sefaria.org/Sha%27ar_Ma%27amarei_Rashbi%2C_Parashat_Tetzei_1",
           "note_he": "שער מאמרי רשב״י לפרשת תצא על הריגת משיח בן יוסף"
         }
-      ],
-      "angle_id": "ang-3c64392f",
-      "angle_label_he": "כיוון: ביעור הרע בידי משיח בן יוסף"
+      ]
     },
     {
       "citation_id": "cit-vag-vayigash-5675-01-10-001",
@@ -2753,7 +2738,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-vag-vayigash-5675-01-10-001",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4178,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -2790,9 +2775,7 @@
           "sefaria_url": "https://www.sefaria.org/Zohar%2C_Vayigash_2.13",
           "note_he": "הזוהר בפרשת ויגש מבאר את התאחדות יהודה ויוסף והכנתם לאחדות הגאולה"
         }
-      ],
-      "angle_id": "ang-c58d41be",
-      "angle_label_he": "כיוון: הגלות כפירוד יהודה ויוסף"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5675-01-s10-01",
@@ -2821,7 +2804,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5675-01-s10-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2850,7 +2833,7 @@
         ]
       ],
       "angle_id": "ang-5d659455",
-      "angle_label_he": "הוצאת הנכרים קודם התוודעות יוסף לאחיו",
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
       "expounding_sources": [
         {
           "sefaria_ref": "HaKtav VeHaKabalah, Genesis 45:1:1",
@@ -2890,7 +2873,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5675-01-s10-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5654,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -2921,17 +2904,8 @@
         ]
       ],
       "angle_id": "ang-7961d86a",
-      "angle_label_he": "אחדות יהודה ויוסף לעתיד לבוא",
+      "angle_label_he": "הגלות כפירוד יהודה ויוסף והתאחדות הלבבות כעצה לגאולה",
       "expounding_sources": [
-        {
-          "sefaria_ref": "Metzudat David on Ezekiel 37:22:1",
-          "display_he": "מצודת דוד על יחזקאל ל״ז:כ״ב:א׳",
-          "sefaria_url": "https://www.sefaria.org/Metzudat_David_on_Ezekiel_37.22.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "אחדות יהודה ויוסף לעתיד לבוא",
-          "one_line_note_he": "מצודת דוד מבאר כי לעתיד יאוחדו יהודה ועשרת השבטים לגוי אחד בלי פירוד.",
-          "excerpt_he": "לגוי אחד בארץ. כשיהיו בארץ וחוזר ומפרש בהרי ישראל שם אעשם לגוי אחד ולא יהיו עוד חלוקים לשנים להיות יהודה עם לבד ועשרת השבטים עם לבד:"
-        },
         {
           "sefaria_ref": "Ahavat Yehonatan, Haftarah of Vayigash 7",
           "display_he": "אהבת יהונתן ז׳",
@@ -2940,15 +2914,6 @@
           "angle_label_he": "אחדות ישראל לעתיד מול הגלות",
           "one_line_note_he": "האהבת יהונתן מבאר שבזמן הגלות יש פירוד משפחות וממלכות ולעתיד יתאחדו ישראל להיות גוי אחד.",
           "excerpt_he": "ולא יהיה עוד לשני משפחות. נראה דמבאר הנביא כי לא יהיה עוד לשני משפחות מפני דבזמן הגולה וקודם לכן היו משפחות משפחות כהנים לוים וישראלים ולעתיד מצינו שייעד הנביא שיהיו כולן כהנים כמו דכתיב ואתם תהיו לי ממלכת כהנים וגוי קדוש ולא יהיו אלא משפחה אחת וז\"ש ולא יחצו עוד לשתי ממלכות שיהיו גוי א' ומלך א' וכאן הותר השאלה שאמרו לו"
-        },
-        {
-          "sefaria_ref": "Malbim on Ezekiel 37:22:1",
-          "display_he": "מלבי\"ם על יחזקאל ל״ז:כ״ב:א׳",
-          "sefaria_url": "https://www.sefaria.org/Malbim_on_Ezekiel_37.22.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "איחוד יהודה ויוסף לעתיד לבוא",
-          "one_line_note_he": "המלבי\"ם מבאר שלעתיד יתאחדו עץ יוסף ועץ יהודה לגוי אחד וממלכה אחת בעבודת ה'.",
-          "excerpt_he": "ועשיתי אותם בעת שהיו בארץ יהיו גוי אחד, ויהיה מלך אחד על כולם שתחלה ימלוך משיח בן יוסף על כולם, כמ\"ש ונתתי אותם עליו את עץ יהודה, ולא יהיו עוד כי תחלה היו לשני גוים ע\"י שעשרת השבטים עבדו עכו\"ם ועזבו את מקדש ה', זה לא יהיה עוד כי כולם יעבדו את ה' וגם תחלה היו לשני ממלכות ע\"י חילוק המלכות בין בימי איש בושת בין בימי ירבעם"
         }
       ]
     },
@@ -2979,7 +2944,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5675-01-s10-437",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8333,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
@@ -3001,8 +2966,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-566e404d",
-      "angle_label_he": "כיוון: הגלות כפירוד יהודה ויוסף",
       "quote_spans": [
         [
           240,
@@ -3037,13 +3000,13 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-mem-vayigash-5675-01-s10-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3057,8 +3020,6 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "angle_id": "ang-829ef416",
-      "angle_label_he": "כיוון: הגלות כפירוד יהודה ויוסף והתאחדות הלבבות",
       "quoted_in_witnesses": [
         {
           "sefaria_ref": "Rabbeinu Bahya, Bamidbar 30:3:3",
@@ -3097,7 +3058,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vayigash-5675-01-s10-438",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9058,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3119,8 +3080,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Ketubot_111a.6.2",
-      "angle_id": "ang-7d35fed5",
-      "angle_label_he": "כיוון: הגלות כפירוד יהודה ויוסף",
       "quote_spans": [
         [
           57,
@@ -3155,7 +3114,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-cue-vayigash-5675-01-s11-442",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -3178,7 +3137,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-863778f8",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-01-s11-443",
@@ -3207,7 +3166,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-cue-vayigash-5675-01-s11-443",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7924,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -3259,12 +3218,10 @@
           101
         ],
         [
-          299,
+          294,
           314
         ]
-      ],
-      "angle_id": "ang-01fb94c2",
-      "angle_label_he": "כיוון: יישוב המדרש בהשראת מלאכי השלום לאיחוד"
+      ]
     },
     {
       "citation_id": "cit-cue-vayigash-5675-01-s11-441",
@@ -3293,7 +3250,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5675-01-s11-441",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8829,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3320,19 +3277,6 @@
           62,
           237
         ]
-      ],
-      "angle_id": "ang-23dba369",
-      "angle_label_he": "מחלוקת והתכללות מדות יהודה ויוסף",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Beit Yaakov on Torah, Vayeshev 17:3",
-          "display_he": "בית יעקב על התורה, וישב י״ז:ג׳",
-          "sefaria_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah%2C_Vayeshev_17.3",
-          "relationship_tier": "parallel_drasha",
-          "angle_label_he": "מחלוקת והתכללות מדות יהודה ויוסף",
-          "one_line_note_he": "הבית יעקב מביא את התנחומא בפרשת ויגש ומבאר את עומק הפירוד בין מדת יהודה למדת יוסף עד ביאת המשיח.",
-          "excerpt_he": "ובזו הפרשה מתחיל הפירוד שנתהוה בין בני ישראל, יוסף מקנא את יהודה ויהודה מכר את יוסף, וכדאיתא בתנחומא (ויגש) שהקנאה ביניהם עד שיבא משיח. יהודה אומר שאין צורך כלל למדת יוסף, ויוסף מקנא את יהודה. ואלו השני שבטים הם כלל כל ישראל, יש מישראל שנראה להם מדת יוסף הצדיק ויש שנראה להם מדת יהודה. ויעקב אבינו עליו השלום אהב את יוסף"
-        }
       ]
     },
     {
@@ -3362,7 +3306,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5675-01-s11-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7914,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -3384,14 +3328,14 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
-      "angle_id": "ang-b30cd7e8",
-      "angle_label_he": "כיוון: יישוב המדרש בהשראת מלאכי השלום לאיחוד",
       "quote_spans": [
         [
           135,
           160
         ]
-      ]
+      ],
+      "angle_id": "ang-b30cd7e8",
+      "angle_label_he": "יישוב המדרש בהשראת מלאכי השלום לאיחוד הלבבות והגאולה"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-01-s11-02",
@@ -3420,7 +3364,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5675-01-s11-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7135,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
@@ -3447,9 +3391,7 @@
           240,
           254
         ]
-      ],
-      "angle_id": "ang-5a408681",
-      "angle_label_he": "כיוון: יישוב המדרש בהשראת מלאכי השלום לאיחוד"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5675-01-35",
@@ -3478,7 +3420,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5675-01-35",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3505,29 +3447,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-058d42a9",
-      "angle_label_he": "ביטול הקנאה בין אפרים ליהודה",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Metzudat David on Isaiah 11:13:1",
-          "display_he": "מצודת דוד על ישעיהו י״א:י״ג:א׳",
-          "sefaria_url": "https://www.sefaria.org/Metzudat_David_on_Isaiah_11.13.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "ביטול הקנאה בין אפרים ליהודה",
-          "one_line_note_he": "מצודת דוד מבאר שבימות המשיח תיפסק קנאת אפרים במלכות יהודה לעומת פירוד הממלכה בעבר.",
-          "excerpt_he": "וסרה קנאת אפרים. לא יתקנאו ביהודה על כי יהיה המשיח ממשפחתם לא כמו שהיה לשעבר בעת נחלק המלכות בימי ירבעם:"
-        },
-        {
-          "sefaria_ref": "Metzudat David on Isaiah 11:13:4",
-          "display_he": "מצודת דוד על ישעיהו י״א:י״ג:ד׳",
-          "sefaria_url": "https://www.sefaria.org/Metzudat_David_on_Isaiah_11.13.4",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "שלום אפרים ויהודה והמשיחים",
-          "one_line_note_he": "מצודת דוד מפרש את הפסוק בישעיהו על השלום העתיד בין משיח בן יוסף למשיח בן דוד בלא קנאה.",
-          "excerpt_he": "אפרים וכו׳. ר״ל משיח בן יוסף הבא מאפרים ומשיח בן דוד לא יתקנאו זה בזה ולא יצורו זה לזה:"
-        }
-      ]
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vayigash-5675-01-36",
@@ -3556,7 +3476,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5675-01-36",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7284,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -3583,9 +3503,7 @@
           67,
           77
         ]
-      ],
-      "angle_id": "ang-97c660d7",
-      "angle_label_he": "כיוון: עבודת השבת באיחוד זכור ושמור בסיוע"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5675-01-s12-01",
@@ -3614,7 +3532,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5675-01-s12-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3641,9 +3559,7 @@
           91,
           139
         ]
-      ],
-      "angle_id": "ang-5392ec35",
-      "angle_label_he": "כיוון: עבודת השבת באיחוד זכור ושמור בסיוע"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5675-01-37",
@@ -3672,14 +3588,14 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5675-01-37",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6007,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6338,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7858,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.8529,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3702,9 +3618,7 @@
           150,
           169
         ]
-      ],
-      "angle_id": "ang-6206c178",
-      "angle_label_he": "כיוון: עבודת השבת באיחוד זכור ושמור בסיוע"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5675-01-38",
@@ -3733,7 +3647,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5675-01-38",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9332,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3762,7 +3676,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-5d659455",
-      "angle_label_he": "כיוון: הכפיה השמימית בפי יוסף להתוודע בלא"
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
     }
   ],
   "parallels": [
@@ -3770,7 +3684,7 @@
       "parallel_id": "par-vayigash-5675-01-01",
       "tier": "iyun",
       "seg_index": 4,
-      "dibur_hamatchil_he": "במדר\"ת ויגש אליו יהודה זש\"ה וסרה קנאת אפרים וגו' אמר",
+      "dibur_hamatchil_he": "דהנה במרכבת יחזקאל פני ארי' אל הימין",
       "target_work": {
         "sefer_he": "פרשת וישלח",
         "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
@@ -3805,7 +3719,7 @@
       "parallel_id": "par-vayigash-5675-01-02",
       "tier": "iyun",
       "seg_index": 7,
-      "dibur_hamatchil_he": "במדר\"ת ויגש אליו יהודה זש\"ה וסרה קנאת אפרים וגו' אמר",
+      "dibur_hamatchil_he": "אך הנה ידוע מ\"ש האר\"י ז\"ל שלעתיד",
       "target_work": {
         "sefer_he": "פרשת ויגש",
         "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
@@ -3817,7 +3731,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_3.1-11",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...ושותין כך לא זז יהודה משיב ליוסף דבר על דבר עד שעמד על לבו, ע\"כ, והנה לפי\"ז הפי' בלב איש זה יוסף ואיש תבונות ידלנה זה יהודה, אך בזוה\"ק (ר\"א:) מים עמוקים עצה בלב איש דא יהודה וכו' ואיש תבונות ידלנה זה יוסף, ונראה לפרש דמר אמר חדא ומר אמר חדא ולא פליגי ושניהם צודקים, דהנה במדרש לעיל מיני' כי הנה המלכים נועדו עברו יחדיו כי הנה המלכים זה יהודה ויוסף, ויש לדקדק שמשמע שבשביל שהי' מלכים הי' ההגשה, והלא אף בלתי היותם מלכים נמי, ובמדרש הנה ימים באים נאום ה' ונגש חורש בקוצר חורש זה יהודה [ובילקוט מסיים בה שנאמר ארכיב אפרים יחרוש יהודה], בקוצר זה יוסף והנה אנחנו מאלמים אלומים, ויש להבין הענין מהו שזה נקרא חורש וזה קוצר, וכ\"ק אבי אדומו\"ר זצל\"ה הגיד עפ\"י מאמר הש\"ס מ\"ק מה דרכו של חורש לרפויי ארעא שלעומתו בנפש האדם לרפות ולרכך את קשיות לבו והוא כענין שאמר הכתוב והסירותי את לב האבן מבשרכם ונתתי לכם לב בשר, וכמו שריפוי הארץ...",
+      "target_excerpt_he": "ובזה יש לפרש דברי המדרש ליש אובד מבלי טרף זה יהודה שמסר עצמו על בנימי', אמר שמא ימחול לי הקב\"ה על אותו עון שהטעיתי את אבא ואמרתי לו אני מביאו לך, ואינו מובן הלשון שהטעיתי את אבא מה הטעה הי' שם, אך בילקוט הגירסא שאמרתי לאבא טרף טורף יוסף, וכן הוא במדרש מפורש לקמן שיהודה אמר ליעקב טרף טורף יוסף כי יוסף אמר ליהודה מפני מה לא עשית כן את אחיך כשמכרת אותו לישמעאלים בעשרים כסף וציערת את אביך הזקן ואמרת לו טרף טורף יוסף, וגירסת הילקוט אתי שפיר טפי, אך לפי גירסא זו יש להבין מה הוא הלשון שמא ימחול לי הקב\"ה והמת\"כ עמד בזה ולפי דרכנו יתפרש בטוב, דהנה יהודה חשב שלו נאה ולא יאה למסור עצמו לעבד עולם בעד כלל ישראל ולפרוע את השט\"ח של ועבדום וענו אותם בעד כולם, באשר הוא מלך ולבו לב העם, ובודאי שאם יהי' הוא הפורע את השט\"ח יבוא הענין בטוב ביתר שאת כי מלך קודם לכ\"ג, שהוא צדיק הדור ובאשר...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "דרוש נוסף בפרשת ויגש הממשיך לבאר את עומק הדיון והגישה בין יהודה ליוסף.",
       "verification": {
@@ -3876,7 +3790,7 @@
       "parallel_id": "par-vayigash-5675-01-06",
       "tier": "ayen_od",
       "seg_index": 12,
-      "dibur_hamatchil_he": "במדר\"ת ויגש אליו יהודה זש\"ה וסרה קנאת אפרים וגו' אמר",
+      "dibur_hamatchil_he": "האדם הוא עולם קטן ובשבת מאירים בו",
       "target_work": {
         "sefer_he": "שפת אמת",
         "author_he": "רבי יהודה אריה ליב אלתר מגור",
@@ -4047,7 +3961,7 @@
       "sefaria_url": "https://www.sefaria.org/Divrei_Soferim_23.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "כאשר האדם גודר עצמו באיזה דבר להתגבר נגד יצרו בכל כחו, הוא גודר בכחו זה כל הנפשות מאומה הישראלית שבכל הדורות באותו דבר, וכדרך שאמרו [בוי\"ר פל\"ב] ובשיר השירים רבה [על פסוק גן נעול] שרה ירדה למצרים וגדרה עצמה מן הערוה וכל הנשים נגדרו בזכותה ויוסף ירד למצרים וגדר עצמו מן הערוה ונגדרו כל הזכרים בזכותו, ואם בשרה יש לומר לפי שכל ישראל מזרעה וצאצאיתא ביוסף לא שייך זה, וע\"כ לפי שכל ישראל קומה א' ובשלימות האחד נשלם כל הקומה, ואמר ירדו למצרים היינו דנכנסו לנסיון דשם ערות הארץ מקום תוקף הקליפה דעריות, והגדרת עורה דשם היינו חסרת כל תוקף כח אותה קליפה ועל ידי זה נגדרו הכל, ולפי שבתאוה זו אין דומה יצרו של איש ליצרו של אשה (כמה שכתוב כתובות ס\"ד:) הוצרכו בזה ביחוד הגדרה על ידי אשה בפני עצמה, ולפי שכללות הקומה אינו אלא על ידי האיש שהאשה טפלה לו וכלולה בו, בזה שהוצרכו להגדרת אשה בפני עצמו אי אפשר אלא על ידי אחת מהאמהות שהם...",
+      "target_excerpt_he": "...נעול] שרה ירדה למצרים וגדרה עצמה מן הערוה וכל הנשים נגדרו בזכותה ויוסף ירד למצרים וגדר עצמו מן הערוה ונגדרו כל הזכרים בזכותו, ואם בשרה יש לומר לפי שכל ישראל מזרעה וצאצאיתא ביוסף לא שייך זה, וע\"כ לפי שכל ישראל קומה א' ובשלימות האחד נשלם כל הקומה, ואמר ירדו למצרים היינו דנכנסו לנסיון דשם ערות הארץ מקום תוקף הקליפה דעריות, והגדרת עורה דשם היינו חסרת כל תוקף כח אותה קליפה ועל ידי זה נגדרו הכל, ולפי שבתאוה זו אין דומה יצרו של איש ליצרו של אשה (כמה שכתוב כתובות ס\"ד:) הוצרכו בזה ביחוד הגדרה על ידי אשה בפני עצמה, ולפי שכללות הקומה אינו אלא על ידי האיש שהאשה טפלה לו וכלולה בו, בזה שהוצרכו להגדרת אשה בפני עצמו אי אפשר אלא על ידי אחת מהאמהות שהם כלולים בה מצד שיוצאים ממנה, ולא מצד שכוללת הקומה שזה לא שייך כלל באשה דהיא רק נטפלת לאישה, ובכל דור ודור יש כמה וכמה נפשות מישראל...",
       "relationship_type": "complementary_angle",
       "footnote_he": "הדברי סופרים מסביר שגדרו של יוסף הצדיק נגד הערווה חיזק את כל נפשות ישראל מפאת היותם קומה רוחנית אחת.",
       "verification": {

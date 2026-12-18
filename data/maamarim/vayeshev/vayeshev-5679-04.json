@@ -417,7 +417,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5679-01-s18-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9302,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -454,9 +454,7 @@
           0,
           188
         ]
-      ],
-      "angle_id": "ang-9eb1317c",
-      "angle_label_he": "כיוון: שליחות שלושת המלאכים ליוסף כהכללת שלוש"
+      ]
     },
     {
       "citation_id": "cit-iv-vayeshev-5679-04-s01-01",
@@ -485,7 +483,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-vayeshev-5679-04-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -516,8 +514,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-c21c76c7",
-      "angle_label_he": "כיוון: חידוש שלשון ולא עמד שוללת גם"
+      "angle_id": "ang-c5c82729",
+      "angle_label_he": "חידוש שלשון ולא עמד שוללת גם נוכחות מלאכים הנקראים עומדים"
     },
     {
       "citation_id": "cit-mem-vayeshev-5679-04-s01-01",
@@ -546,13 +544,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayeshev-5679-04-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8836,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7347,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -560,8 +558,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -569,7 +569,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s18-03",
@@ -596,13 +596,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5679-01-s18-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9032,
-          "weakest_dimension": "lexical_fidelity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9189,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.875,
-            "relevance": 0.9036,
+            "lexical_fidelity": 0.9333,
+            "relevance": 0.9518,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -624,9 +624,7 @@
           357,
           512
         ]
-      ],
-      "angle_id": "ang-d3c195c3",
-      "angle_label_he": "כיוון: שליחות שלושת המלאכים ליוסף כהכללת שלוש"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s18-04",
@@ -653,13 +651,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5679-01-s18-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8609,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.795,
-            "relevance": 0.8945,
+            "relevance": 0.8947,
             "topic_alignment": 0.8601,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -683,7 +681,7 @@
         ]
       ],
       "angle_id": "ang-de8a42fd",
-      "angle_label_he": "כיוון: שליחות שלושת המלאכים ליוסף כהכללת שלוש"
+      "angle_label_he": "שליחות שלושת המלאכים ליוסף כהכללת שלוש המידות לשמירתו"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s18-05",
@@ -710,7 +708,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5679-01-s18-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8598,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -741,9 +739,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-b8374f0f",
-      "angle_label_he": "כיוון: שליחות שלושת המלאכים ליוסף כהכללת שלוש"
+      ]
     },
     {
       "citation_id": "cit-iv-vayeshev-5679-04-s01-02",
@@ -772,7 +768,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-vayeshev-5679-04-s01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -804,7 +800,7 @@
         }
       ],
       "angle_id": "ang-2b510649",
-      "angle_label_he": "כיוון: יישוב כוונת יוסף לברר שר המשקים"
+      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s18-06",
@@ -831,7 +827,7 @@
         "confidence": 0.88,
         "audit_id": "aud-cit-vayeshev-5679-01-s18-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8787,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -858,8 +854,6 @@
           149
         ]
       ],
-      "angle_id": "ang-1f616981",
-      "angle_label_he": "כיוון: שליחות שלושת המלאכים ליוסף כהכללת שלוש",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
@@ -890,13 +884,13 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayeshev-5679-01-s18-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.3584,
-          "weakest_dimension": "lexical_fidelity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.3595,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.0702,
-            "relevance": 0.072,
+            "lexical_fidelity": 0.0728,
+            "relevance": 0.0722,
             "topic_alignment": 0.3226,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -908,7 +902,7 @@
             "LEXICAL_COLLAPSE",
             "MISSING_RARE_IDF"
           ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_text_available": true,
@@ -927,9 +921,7 @@
           317,
           410
         ]
-      ],
-      "angle_id": "ang-d5031f19",
-      "angle_label_he": "כיוון: שליחות שלושת המלאכים ליוסף כהכללת שלוש"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s18-08",
@@ -956,13 +948,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5679-01-s18-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7946,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6399,
-            "relevance": 0.873,
+            "relevance": 0.8731,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -979,8 +971,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-b1943f99",
-      "angle_label_he": "כיוון: שליחות שלושת המלאכים ליוסף כהכללת שלוש",
       "quote_spans": [
         [
           367,

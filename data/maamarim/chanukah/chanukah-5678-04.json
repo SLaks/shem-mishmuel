@@ -993,7 +993,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5678-04-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8607,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1021,9 +1021,7 @@
           50,
           115
         ]
-      ],
-      "angle_id": "ang-07689544",
-      "angle_label_he": "כיוון: שאלה מאין בא חטא גזירת יון"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5678-04-s02-02",
@@ -1050,7 +1048,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5678-04-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8915,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1078,9 +1076,7 @@
           456,
           470
         ]
-      ],
-      "angle_id": "ang-43175918",
-      "angle_label_he": "כיוון: שאלה מאין בא חטא גזירת יון"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5678-04-s02-03",
@@ -1108,7 +1104,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5678-04-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8154,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1145,9 +1141,7 @@
           224,
           326
         ]
-      ],
-      "angle_id": "ang-0015a2d9",
-      "angle_label_he": "כיוון: שאלה מאין בא חטא גזירת יון"
+      ]
     },
     {
       "citation_id": "cit-iv-chanukah-5678-04-s02-01",
@@ -1176,7 +1170,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-chanukah-5678-04-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1206,9 +1200,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-4b2afb93",
-      "angle_label_he": "כיוון: שאלה מאין בא חטא גזירת יון"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5678-04-s03-01",
@@ -1235,7 +1227,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5678-04-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9048,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1280,14 +1272,12 @@
           "exact_text": "הזה להיות יושב ועושה מרזיחין",
           "quote_spans": [
             [
-              235,
+              231,
               264
             ]
           ]
         }
-      ],
-      "angle_id": "ang-8dd0c227",
-      "angle_label_he": "כיוון: הקשת גניבת השכל האלוקי בחילול התורה"
+      ]
     },
     {
       "citation_id": "cit-iv-chanukah-5678-04-s03-01",
@@ -1316,7 +1306,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-chanukah-5678-04-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1352,9 +1342,7 @@
           0,
           82
         ]
-      ],
-      "angle_id": "ang-236dd01f",
-      "angle_label_he": "כיוון: הקשת גניבת השכל האלוקי בחילול התורה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5678-04-s03-02",
@@ -1381,13 +1369,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5678-04-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1395,8 +1383,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1410,8 +1400,8 @@
           37
         ]
       ],
-      "angle_id": "ang-cd905966",
-      "angle_label_he": "כיוון: הקשת גניבת השכל האלוקי בחילול התורה"
+      "angle_id": "ang-fd91c456",
+      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל"
     },
     {
       "citation_id": "cit-chanukah-5678-04-s04-01",
@@ -1439,7 +1429,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5678-04-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8904,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
@@ -1482,7 +1472,7 @@
         ]
       ],
       "angle_id": "ang-e1eb4499",
-      "angle_label_he": "כיוון: יישום היסוד לנר חנוכה כבדיקת הלב"
+      "angle_label_he": "יישום היסוד לנר חנוכה כבדיקת הלב והתחזקות למרות העדר הרגש"
     },
     {
       "citation_id": "cit-chanukah-5678-04-s04-02",
@@ -1509,7 +1499,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5678-04-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7412,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1533,7 +1523,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-1a8d7b14",
-      "angle_label_he": "כיוון: עלבון התורה בימי מלאכי כחילול שהעניק"
+      "angle_label_he": "עלבון התורה בימי מלאכי כחילול שהעניק את השכל לחכמי יון"
     },
     {
       "citation_id": "cit-chanukah-5678-04-s04-04",
@@ -1560,7 +1550,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5678-04-s04-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9295,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1589,8 +1579,8 @@
           161
         ]
       ],
-      "angle_id": "ang-5ff2eab8",
-      "angle_label_he": "כיוון: עלבון התורה בימי מלאכי כחילול שהעניק"
+      "angle_id": "ang-278e667d",
+      "angle_label_he": "עלבון התורה בימי מלאכי כחילול שהעניק את השכל לחכמי יון"
     },
     {
       "citation_id": "cit-chanukah-5678-04-s04-05",
@@ -1618,7 +1608,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5678-04-s04-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4775,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1650,7 +1640,7 @@
         ]
       ],
       "angle_id": "ang-3d84dfc0",
-      "angle_label_he": "כיוון: עלבון התורה בימי מלאכי כחילול שהעניק"
+      "angle_label_he": "עלבון התורה בימי מלאכי כחילול שהעניק את השכל לחכמי יון"
     },
     {
       "citation_id": "cit-chanukah-5678-04-s05-01",
@@ -1677,13 +1667,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5678-04-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1691,8 +1681,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1706,8 +1698,8 @@
           23
         ]
       ],
-      "angle_id": "ang-f074c0ac",
-      "angle_label_he": "כיוון: כוח יון לפרוץ לגבול הקדושה ולטמא"
+      "angle_id": "ang-89abe61e",
+      "angle_label_he": "כוח יון לפרוץ לגבול הקדושה ולטמא השמנים בהיכל בשל לקיחת"
     },
     {
       "citation_id": "cit-cue-chanukah-5678-04-s05-029",
@@ -1737,7 +1729,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5678-04-s05-029",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6661,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
@@ -1775,9 +1767,7 @@
           371,
           528
         ]
-      ],
-      "angle_id": "ang-df555235",
-      "angle_label_he": "כיוון: כוח יון לפרוץ לגבול הקדושה ולטמא"
+      ]
     },
     {
       "citation_id": "cit-iv-chanukah-5678-04-s05-01",
@@ -1806,7 +1796,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-chanukah-5678-04-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7705,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -1840,7 +1830,7 @@
         }
       ],
       "angle_id": "ang-10d1f703",
-      "angle_label_he": "כיוון: כוח יון לפרוץ לגבול הקדושה ולטמא"
+      "angle_label_he": "כוח יון לפרוץ לגבול הקדושה ולטמא השמנים בהיכל בשל לקיחת"
     },
     {
       "citation_id": "cit-chanukah-5678-04-s05-03",
@@ -1867,7 +1857,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5678-04-s05-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1895,9 +1885,7 @@
           155,
           190
         ]
-      ],
-      "angle_id": "ang-0d55e653",
-      "angle_label_he": "כיוון: כוח יון לפרוץ לגבול הקדושה ולטמא"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5678-04-s06-01",
@@ -1925,7 +1913,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5678-04-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7854,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1953,9 +1941,7 @@
           31,
           80
         ]
-      ],
-      "angle_id": "ang-46f0f67a",
-      "angle_label_he": "כיוון: טעם הנחת הנר ברשות הרבים מבחוץ"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5678-04-s07-01",
@@ -1982,7 +1968,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5678-04-s07-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7449,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2005,8 +1991,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-84ea2384",
-      "angle_label_he": "כיוון: הבחנת מזוזה בימין"
+      "angle_id": "ang-a96a7174",
+      "angle_label_he": "טעם קביעת המזוזה בימין דרך ביאתו כנגד ימין השכינה המקרבת"
     },
     {
       "citation_id": "cit-chanukah-5678-04-s07-02",
@@ -2034,7 +2020,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5678-04-s07-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2058,7 +2044,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-b6572b63",
-      "angle_label_he": "כיוון: הבחנת מזוזה בימין"
+      "angle_label_he": "הבחנת מזוזה בימין השומרת הבית לעומת נר חנוכה בשמאל הפורץ"
     },
     {
       "citation_id": "cit-chanukah-5678-04-s07-03",
@@ -2085,7 +2071,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5678-04-s07-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2109,7 +2095,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-ef43e053",
-      "angle_label_he": "כיוון: הבחנת מזוזה בימין"
+      "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל"
     },
     {
       "citation_id": "cit-chanukah-5678-04-s07-04",
@@ -2136,7 +2122,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5678-04-s07-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2164,9 +2150,7 @@
           0,
           57
         ]
-      ],
-      "angle_id": "ang-584f45cf",
-      "angle_label_he": "כיוון: הבחנת מזוזה בימין"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5678-04-s08-01",
@@ -2193,7 +2177,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5678-04-s08-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.725,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2234,9 +2218,7 @@
           111,
           155
         ]
-      ],
-      "angle_id": "ang-b61550bb",
-      "angle_label_he": "כיוון: מדרגת השמירה על פתח הלב מול"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5678-04-s08-03",
@@ -2263,7 +2245,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5678-04-s08-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2287,7 +2269,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-08e960cb",
-      "angle_label_he": "כיוון: מדרגת השמירה על פתח הלב מול"
+      "angle_label_he": "מדרגת השמירה על פתח הלב מול התגברות אור הנשמה המזכך הרע"
     },
     {
       "citation_id": "cit-chanukah-5678-04-s08-04",
@@ -2315,13 +2297,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5678-04-s08-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2329,17 +2311,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-0666314e",
-      "angle_label_he": "כיוון: מדרגת השמירה על פתח הלב מול"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-chanukah-5678-04-s08-05",
@@ -2367,13 +2349,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5678-04-s08-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7516,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.713,
           "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7223,
-            "relevance": 0.6327,
+            "relevance": 0.55,
             "topic_alignment": 0.8034,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2381,7 +2363,9 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
           "recommended_action": "blind_review_relevance"
         }
       },
@@ -2391,7 +2375,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-fd3c2f0c",
-      "angle_label_he": "כיוון: דקדוק מזבח חדש וביאור"
+      "angle_label_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות"
     }
   ],
   "parallels": [
@@ -2413,7 +2397,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_54",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...כמו שהגדנו בשם כ\"ק אבי אדומו\"ר זצללה\"ה בדברי המדרש אסתר תנו ימים כנגד ימים, שכך היא המדה כשישראל פוגמים ח\"ו בדבר, נטלו האומות את האור שבדבר הזה לחיצוניות, ובכח החכמה שהי' בהם שלטו על ישראל, וכאשר גברו מלכות בית חשמונאי ונצחום הוציאו את בלעם מתוך פיהם ושוב לא עמדו עוד מהיוונים פילסופים וחכמים כמו מקדם וכל החכמות והנשמות הקדושות שהי' מובלע בהיוונים שבו לישראל, וזכו ישראל לנובלות חכמה שלמעלה זו תורה, ומאז והלאה נתרבה ונתפשט לימוד תורה שבע\"פ והישיבות בישראל, וגזירות ב\"ד של החשמונאים וי\"ח דבר התחילו אז בימי יוסי בן יועזר ואינך שהיו בימים...",
+      "target_excerpt_he": "...האפיקורסות בישראל ואז הי' כח צדוק ובייתוס שכפרו בתורה שבע\"פ, והנה תורה שבכתב היא סתומה וחתומה כתובה על גשם הקלף ותורה שבע\"פ היא החכמה והפנימית של תורה שבכתב [וידוע שה' בחכמה יסד ארץ והבן] ובאשר פגמו במדת החכמה נטלו היוונים את החכמה מישראל לחכמת חיצוניות, כמו שהגדנו בשם כ\"ק אבי אדומו\"ר זצללה\"ה בדברי המדרש אסתר תנו ימים כנגד ימים, שכך היא המדה כשישראל פוגמים ח\"ו בדבר, נטלו האומות את האור שבדבר הזה לחיצוניות, ובכח החכמה שהי' בהם שלטו על ישראל, וכאשר גברו מלכות בית חשמונאי ונצחום הוציאו את בלעם מתוך פיהם ושוב לא עמדו עוד מהיוונים פילסופים וחכמים כמו מקדם וכל החכמות והנשמות הקדושות שהי' מובלע בהיוונים שבו לישראל, וזכו ישראל לנובלות חכמה שלמעלה זו תורה, ומאז והלאה נתרבה ונתפשט לימוד תורה שבע\"פ והישיבות בישראל, וגזירות ב\"ד של החשמונאים וי\"ח דבר התחילו אז בימי יוסי בן יועזר...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשני המקומות מביא השם משמואל את ביאור אביו האבני נזר למדרש אסתר תנו ימים כנגד ימים, שכל פגם בקדושה אצל ישראל מוסר את אור אותה בחינה לידי האומות. בחנוכה תרע\"ט משלים הרבי את המהלך שמכוח הניצוח הוציאו החשמונאים את בלעם מפי היוונים, פסקה חכמת הפילוסופים שלהם, וכל החכמות שבו והצמיחו את פריחת התורה שבעל פה והישיבות בישראל.",
       "verification": {

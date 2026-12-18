@@ -357,7 +357,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5675-04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -379,14 +379,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-ea9feeb3",
-      "angle_label_he": "כיוון: תירוץ קושיית טומאה דחויה בציבור מכוח",
       "quote_spans": [
         [
           70,
           119
         ]
-      ]
+      ],
+      "angle_id": "ang-84d86aff",
+      "angle_label_he": "קישור אכילת שלמים לכלל ישראל והקושי בבני נח הנפרדים"
     },
     {
       "citation_id": "cit-vayigash-5675-04-05",
@@ -415,7 +415,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5675-04-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7501,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -451,9 +451,7 @@
           224,
           236
         ]
-      ],
-      "angle_id": "ang-13c0bd15",
-      "angle_label_he": "כיוון: קישור אכילת שלמים לכלל ישראל והקושי"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5675-04-06",
@@ -482,13 +480,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5675-04-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -496,8 +494,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "Public Domain",
@@ -518,9 +518,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-77a66bc9",
-      "angle_label_he": "כיוון: קישור אכילת שלמים לכלל ישראל והקושי"
+      ]
     },
     {
       "citation_id": "cit-cue-vayigash-5675-04-s02-447",
@@ -550,13 +548,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5675-04-s02-447",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -598,7 +596,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5675-04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.466,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -623,7 +621,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
       "angle_id": "ang-b2032a8d",
-      "angle_label_he": "דברי השבטים ליעקב בפסחים נ\"ו",
+      "angle_label_he": "דברי הרבי מאלכסנדר על אמירת ברוך שם ביעקב ולא במשה",
       "expounding_sources": [
         {
           "sefaria_ref": "Agra DeKala, Matot 6",
@@ -663,7 +661,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5675-04-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5301,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -694,7 +692,7 @@
         ]
       ],
       "angle_id": "ang-0ceeb169",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-04-s03-448",
@@ -723,7 +721,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5675-04-s03-448",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5603,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -750,9 +748,7 @@
           380,
           415
         ]
-      ],
-      "angle_id": "ang-a671be86",
-      "angle_label_he": "כיוון: התאחדות שבעים נפש בהתגלות הכבוד ותירוץ"
+      ]
     },
     {
       "citation_id": "cit-cue-vayigash-5675-04-s03-449",
@@ -781,7 +777,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5675-04-s03-449",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7338,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -810,7 +806,7 @@
         ]
       ],
       "angle_id": "ang-e6bade11",
-      "angle_label_he": "ביטול במציאות בעת גילוי השכינה",
+      "angle_label_he": "התאחדות שבעים נפש בהתגלות הכבוד ותירוץ ההוכחה ממעמד סיני",
       "expounding_sources": [
         {
           "sefaria_ref": "Tanya, Part I; Likkutei Amarim 36:6",
@@ -882,7 +878,7 @@
       "sefaria_url": "https://www.sefaria.org/Chidushei_Agadot_on_Pesachim_56a.4",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "פתח הנראה לפי סוגיא דשמעתין כי יעקב אמרו כששמע שהיו בניו מזכירים שם שמים כשאמרו שמע ישראל ה' וגו' וכמ\"ש ביומא כשהזכיר כה\"ג השם ביוה\"כ היו עונין אחריו בשכמל\"ו ותניא ר' אומר כי שם ה' אקרא וגו' אבל משה לא אמרו דהיינו בפ' שמע ישראל ה' וגו' שנכתבה בתורה מפני שלא אמרו כדרך הקורא ק\"ש כמקבל עליו מלכות שמים אלא בדרך לימוד לישראל כתבה וע\"כ לא שייך ביה לענות אחריו בשכמל\"ו ולזה אמר אנן נמי בקורא ק\"ש לקבל עליו עול מלכות שמים היה לנו לומר ג\"כ בשכמל\"ו כמ\"ש יעקב בקבלת בניו עול מלכות שמים עליהם וכדכתיב כי שם ה' אקרא וגו' כמ\"ש ביומא אבל משום דלא אמריה משה בתורה היה גנאי להוסיף על דברי משה ולהפסיק בקול רם בשכמל\"ו בין ה' אחד לואהבת ומשום דאמרו יעקב בקבלת מלכות שמים נימריה מיהת בחשאי ומסיק דהיכא דאיכא למיחש לתרעומת המינין התקינו שלא ניחוש אל מה שלא אמרו ונמריה בקול רם כמו שאמרוהו בני יעקב. זהו הנראה לפי סוגיין דשמעתין ולפי...",
+      "target_excerpt_he": "פתח הנראה לפי סוגיא דשמעתין כי יעקב אמרו כששמע שהיו בניו מזכירים שם שמים כשאמרו שמע ישראל ה' וגו' וכמ\"ש ביומא כשהזכיר כה\"ג השם ביוה\"כ היו עונין אחריו בשכמל\"ו ותניא ר' אומר כי שם ה' אקרא וגו' אבל משה לא אמרו דהיינו בפ' שמע ישראל ה' וגו' שנכתבה בתורה מפני שלא אמרו כדרך הקורא ק\"ש כמקבל עליו מלכות שמים אלא בדרך לימוד לישראל כתבה וע\"כ לא שייך ביה לענות אחריו בשכמל\"ו ולזה אמר אנן נמי בקורא ק\"ש לקבל עליו עול מלכות שמים היה לנו לומר ג\"כ בשכמל\"ו כמ\"ש יעקב בקבלת בניו עול מלכות שמים עליהם וכדכתיב כי שם ה' אקרא וגו' כמ\"ש ביומא אבל משום דלא אמריה משה בתורה היה גנאי להוסיף על דברי משה ולהפסיק בקול רם בשכמל\"ו בין ה' אחד לואהבת ומשום דאמרו יעקב בקבלת מלכות שמים נימריה מיהת בחשאי ומסיק דהיכא דאיכא למיחש לתרעומת המינין התקינו שלא ניחוש אל מה שלא אמרו ונמריה בקול רם כמו שאמרוהו בני יעקב....",
       "relationship_type": "dialectical_contrast",
       "footnote_he": "בניגוד לביאור מידת הגילוי שבשבעים נפש, המהר״ל מפרש שיעקב אמר שבח זה בעת קבלת מלכות שמים ואילו משה כתבו בתורה בדרך לימוד.",
       "verification": {

@@ -681,7 +681,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s20-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -706,12 +706,12 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
-          80,
+          75,
           114
         ]
       ],
-      "angle_id": "ang-93d009c8",
-      "angle_label_he": "כיוון: תמיהת האחים על חלום מלכות יוסף"
+      "angle_id": "ang-c83fb3f6",
+      "angle_label_he": "טעם מחשבת יעקב שהשלים תיקונו והגיע עת ישיבת השלוה"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s20-02",
@@ -738,13 +738,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s20-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6105,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6104,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.8187,
-            "relevance": 0.9177,
+            "relevance": 0.9175,
             "topic_alignment": 0.8786,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
@@ -770,7 +770,7 @@
         ]
       ],
       "angle_id": "ang-abe6aad1",
-      "angle_label_he": "כיוון: קושית רש״י כיצד כתונת הפסים גרמה"
+      "angle_label_he": "קושית רש״י כיצד כתונת הפסים גרמה לפרטי ארבע צרות יוסף"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s20-03",
@@ -797,13 +797,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s20-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8348,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8347,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7456,
-            "relevance": 0.9096,
+            "relevance": 0.9094,
             "topic_alignment": 0.8216,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -825,9 +825,7 @@
           124,
           306
         ]
-      ],
-      "angle_id": "ang-9cd70060",
-      "angle_label_he": "כיוון: קושית רש״י כיצד כתונת הפסים גרמה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s21-01",
@@ -854,13 +852,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s21-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5717,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5716,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4775,
-            "relevance": 0.6909,
+            "relevance": 0.6904,
             "topic_alignment": 0.3097,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -882,9 +880,7 @@
           102,
           135
         ]
-      ],
-      "angle_id": "ang-3429de30",
-      "angle_label_he": "כיוון: מדרגת יוסף ככולל האורות וישראל והצורך"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s21-02",
@@ -911,13 +907,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s21-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8836,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7347,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -925,8 +921,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -935,7 +933,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s21-04",
@@ -962,7 +960,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5678-01-s21-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6851,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
@@ -990,9 +988,7 @@
           67,
           86
         ]
-      ],
-      "angle_id": "ang-1031831b",
-      "angle_label_he": "כיוון: מדרגת יוסף ככולל האורות וישראל והצורך"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s21-07",
@@ -1019,7 +1015,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s21-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1047,9 +1043,7 @@
           106,
           150
         ]
-      ],
-      "angle_id": "ang-0133b50e",
-      "angle_label_he": "כיוון: מדרגת יוסף ככולל האורות וישראל והצורך"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s21-08",
@@ -1076,13 +1070,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s21-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1090,8 +1084,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1100,7 +1096,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-bdecbe80",
-      "angle_label_he": "כיוון: כוחו של יוסף להתגבר על הטבע"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s21-09",
@@ -1127,14 +1123,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s21-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5775,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5773,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4417,
-            "relevance": 0.5437,
-            "topic_alignment": 0.3736,
+            "relevance": 0.5422,
+            "topic_alignment": 0.3734,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1152,12 +1148,12 @@
       "source_version_url": "http://www.toratemetfreeware.com/online/d_root__106_kblh.html",
       "quote_spans": [
         [
-          73,
+          66,
           89
         ]
       ],
       "angle_id": "ang-810211c6",
-      "angle_label_he": "כיוון: מדרגת יוסף ככולל האורות וישראל והצורך"
+      "angle_label_he": "מדרגת יוסף ככולל האורות וישראל והצורך במירוק של ארבע צרות"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s22-01",
@@ -1184,7 +1180,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s22-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1212,9 +1208,7 @@
           259,
           313
         ]
-      ],
-      "angle_id": "ang-d65bd53c",
-      "angle_label_he": "כיוון: רמז אותיות פסים לארבע המלכויות בבל"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s22-02",
@@ -1241,7 +1235,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s22-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1269,9 +1263,7 @@
           172,
           199
         ]
-      ],
-      "angle_id": "ang-76b97307",
-      "angle_label_he": "כיוון: רמז אותיות פסים לארבע המלכויות בבל"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s22-03",
@@ -1298,13 +1290,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s22-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1312,8 +1304,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1321,8 +1315,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-13a9d354",
-      "angle_label_he": "כיוון: רמז אותיות פסים לארבע המלכויות בבל"
+      "angle_id": "ang-007a1cc0",
+      "angle_label_he": "רמז אותיות פסים לארבע המלכויות בבל פרס יון ואדום"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s22-04",
@@ -1349,13 +1343,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s22-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1363,8 +1357,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1373,7 +1369,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-6702cc53",
-      "angle_label_he": "כיוון: רמז אותיות פסים לארבע המלכויות בבל"
+      "angle_label_he": "רמז אותיות פסים לארבע המלכויות בבל פרס יון ואדום"
     },
     {
       "citation_id": "cit-iv-vayeshev-5678-02-s03-01",
@@ -1402,13 +1398,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-iv-vayeshev-5678-02-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7318,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6914,
+            "relevance": 0.6916,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1429,9 +1425,7 @@
           86,
           102
         ]
-      ],
-      "angle_id": "ang-ab9e0018",
-      "angle_label_he": "כיוון: רמז אותיות פסים לארבע המלכויות בבל"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s22-05",
@@ -1458,12 +1452,12 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s22-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8713,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8766,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7717,
+            "lexical_fidelity": 0.7823,
             "relevance": 1.0,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
@@ -1486,9 +1480,7 @@
           172,
           188
         ]
-      ],
-      "angle_id": "ang-3db00006",
-      "angle_label_he": "כיוון: רמז אותיות פסים לארבע המלכויות בבל"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s22-06",
@@ -1515,14 +1507,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s22-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5957,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5956,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.7812,
-            "topic_alignment": 0.3733,
+            "relevance": 0.7814,
+            "topic_alignment": 0.3732,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1545,7 +1537,7 @@
         ]
       ],
       "angle_id": "ang-abe6aad1",
-      "angle_label_he": "כיוון: קושית רש״י כיצד כתונת הפסים גרמה"
+      "angle_label_he": "קושית רש״י כיצד כתונת הפסים גרמה לפרטי ארבע צרות יוסף"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s22-07",
@@ -1572,13 +1564,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s22-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1586,17 +1578,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-d3743bb1",
-      "angle_label_he": "כיוון: רמז אותיות פסים לארבע המלכויות בבל"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s23-01",
@@ -1623,13 +1615,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s23-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8639,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8638,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8125,
-            "relevance": 0.8361,
+            "relevance": 0.8351,
             "topic_alignment": 0.8738,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1660,9 +1652,7 @@
           0,
           135
         ]
-      ],
-      "angle_id": "ang-ef419019",
-      "angle_label_he": "כיוון: יישוב הקושיא שהכתונת סימנה את מינוי"
+      ]
     },
     {
       "citation_id": "cit-iv-vayeshev-5678-02-s04-01",
@@ -1691,13 +1681,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-iv-vayeshev-5678-02-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1705,8 +1695,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1727,9 +1719,7 @@
           0,
           33
         ]
-      ],
-      "angle_id": "ang-42340035",
-      "angle_label_he": "כיוון: יישוב הקושיא שהכתונת סימנה את מינוי"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s23-02",
@@ -1756,13 +1746,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5678-01-s23-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8836,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7347,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1770,8 +1760,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1780,7 +1772,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-cue-vayeshev-5678-02-s05-315",
@@ -1809,10 +1801,10 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayeshev-5678-02-s05-315",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
@@ -1823,8 +1815,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "AMBIGUOUS_TITLE_MISMATCH"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "chain_children": [
@@ -1852,9 +1846,7 @@
           83,
           239
         ]
-      ],
-      "angle_id": "ang-2589d28a",
-      "angle_label_he": "כיוון: הקבלת בגדי לבן בשבת לכתונת פסים"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s24-02",
@@ -1881,7 +1873,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5678-01-s24-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1914,7 +1906,7 @@
         }
       ],
       "angle_id": "ang-5ccbde34",
-      "angle_label_he": "כיוון: הקבלת בגדי לבן בשבת לכתונת פסים"
+      "angle_label_he": "הקבלת בגדי לבן בשבת לכתונת פסים ברחמים בלא עצב"
     },
     {
       "citation_id": "cit-mem-vayeshev-5678-02-s05-01",
@@ -1943,7 +1935,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayeshev-5678-02-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1974,8 +1966,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-95d24224",
-      "angle_label_he": "כיוון: הקבלת בגדי לבן בשבת לכתונת פסים",
       "quote_spans": [
         [
           182,
@@ -2009,7 +1999,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-vayeshev-5678-01-24-076",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.767,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2037,9 +2027,7 @@
           167,
           179
         ]
-      ],
-      "angle_id": "ang-082d62da",
-      "angle_label_he": "כיוון: הקבלת בגדי לבן בשבת לכתונת פסים"
+      ]
     }
   ],
   "parallels": [
@@ -2097,7 +2085,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_5.11-15",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...על סילוק הממוצע: ויש לומר דהא דיעקאע\"ה עשה ליוסף כתונת פסים הי' מורה שיוסף הי' הממוצע בין יעקב להשבטים כידוע ליודעים שהשבטים בכנסת ישראל ודיבוקם ביעקב הוא באמצעות צדיק יסוד עולם מדתו של יוסף, וכן נמי שבת הוא הממוצע בין עוה\"ז דהיינו ששת ימי המעשה לעוה\"ב ששבת הוא בעוה\"ז והוא מעין עוה\"ב ויוסף הוא שבת, ע\"כ עשה לו כתונת פסים מורה על מדתו: והנה ישראל נקראו עברים ע\"ש עברו ים וכבר אמרנו שישראל קנו אז מדריגה למעלה מן הטבע כי אין מטבע בע\"ח שביבשה לחיות בים, ונראה עוד לומר דבעת קריעת ים סוף הי' הים אמצעי בין הטבע למה שלמעלה מן הטבע, וע\"כ הי'...",
+      "target_excerpt_he": "...ויש לומר דהא דיעקאע\"ה עשה ליוסף כתונת פסים הי' מורה שיוסף הי' הממוצע בין יעקב להשבטים כידוע ליודעים שהשבטים בכנסת ישראל ודיבוקם ביעקב הוא באמצעות צדיק יסוד עולם מדתו של יוסף, וכן נמי שבת הוא הממוצע בין עוה\"ז דהיינו ששת ימי המעשה לעוה\"ב ששבת הוא בעוה\"ז והוא מעין עוה\"ב ויוסף הוא שבת, ע\"כ עשה לו כתונת פסים מורה על מדתו:...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בפרשת וישב פרק ה מבאר השם משמואל שיעקב עשה את כתונת הפסים ליוסף כדי לסמן שהוא הממוצע המדביק את השבטים ליעקב כמו שבת הממוצעת בין העולם הזה לעולם הבא. כאן הוא משלים את הצד השני של היותו כנישו דכל נהורין: דווקא מפני שמידתו כוללת את כלל ישראל וצריכה להיות כלי לכל האורות, הצריכה הכתונת הציורית ארבעה ניסיונות ומירוקים כנגד ארבע גלויות בטרם תאיר כרחמי שבת.",
       "verification": {
@@ -2134,7 +2122,7 @@
       "sefaria_url": "https://www.sefaria.org/Radak_on_Genesis_37.3.2",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...מֵעִנְיַן ״פַּס יְדֵהּ״ (דניאל ה:ה), וְהָיְתָה הַכְּתֹנֶת עֲשׂוּיָה פַּס אֶחָד מִצֶּבַע אֶחָד וּפַס אֶחָד מִצֶּבַע אַחֵר, כְּמוֹ כְּלֵי מִילָת שֶׁעֲשׂוּיִם פַּסִּים פַּסִּים, וְהָיְתָה הַכְּתֹנֶת נָאָה וְזֶה הָיָה גוֹרֵם לוֹ שֶׁיִּשְׂנְאוּ אוֹתוֹ מִלְּבַד שֶׁהָיָה מְדַבֵּר עֲלֵיהֶם רַע אֶל אָבִיהֶם. וְאָמְרוּ רַבּוֹתֵינוּ זִכְרוֹנָם לִבְרָכָה (שבת י:): לְעוֹלָם אַל יַטִּיל אָדָם קִנְאָה בֵּין הַבָּנִים שֶׁבִּשְׁבִיל חֲמֵשֶׁת סְלָעִים מִילָת שֶׁהוֹסִיף יַעֲקֹב לְיוֹסֵף עַל בָּנָיו נִתְקַנְּאוּ בּוֹ אֶחָיו וְיָרְדוּ אֲבוֹתֵינוּ...",
+      "target_excerpt_he": "פַּסִּים. מֵעִנְיַן ״פַּס יְדֵהּ״ (דניאל ה:ה), וְהָיְתָה הַכְּתֹנֶת עֲשׂוּיָה פַּס אֶחָד מִצֶּבַע אֶחָד וּפַס אֶחָד מִצֶּבַע אַחֵר, כְּמוֹ כְּלֵי מִילָת שֶׁעֲשׂוּיִם פַּסִּים פַּסִּים, וְהָיְתָה הַכְּתֹנֶת נָאָה וְזֶה הָיָה גוֹרֵם לוֹ שֶׁיִּשְׂנְאוּ אוֹתוֹ מִלְּבַד שֶׁהָיָה מְדַבֵּר עֲלֵיהֶם רַע אֶל אָבִיהֶם. וְאָמְרוּ רַבּוֹתֵינוּ זִכְרוֹנָם לִבְרָכָה (שבת י:): לְעוֹלָם אַל יַטִּיל אָדָם קִנְאָה בֵּין הַבָּנִים שֶׁבִּשְׁבִיל חֲמֵשֶׁת סְלָעִים מִילָת שֶׁהוֹסִיף יַעֲקֹב לְיוֹסֵף עַל בָּנָיו נִתְקַנְּאוּ בּוֹ אֶחָיו וְיָרְדוּ אֲבוֹתֵינוּ לְמִצְרַיִם.",
       "relationship_type": "complementary_angle",
       "footnote_he": "הרד״ק מפרש שכתונת פסים הייתה עשויה פסים פסים בצבעים שונים ככלי מילת ומצרף לכך את המימרא על סלעי המילת ואת פס ידה שבדניאל. פירוש מוחשי זה של ריבוי הגוונים והקישור לספר דניאל מניח תשתית לביאור השם משמואל מדוע מסמנת כתונת מרובת גוונים זו את מירוק יוסף כנגד מלכויות בבל פרס יון ואדום.",
       "verification": {

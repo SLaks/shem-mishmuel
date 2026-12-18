@@ -343,7 +343,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5681-03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.952,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
@@ -395,8 +395,8 @@
           72
         ]
       ],
-      "angle_id": "ang-66ea44cc",
-      "angle_label_he": "פירוש ויפג לבו בבשורת יוסף",
+      "angle_id": "ang-a706bb10",
+      "angle_label_he": "תמיהת חוסר האמונה של יעקב וביאור מדרגת יוסף הצדיק",
       "expounding_sources": [
         {
           "sefaria_ref": "Radak on Genesis 45:26:2",
@@ -454,7 +454,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5681-03-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9126,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -483,7 +483,7 @@
         ]
       ],
       "angle_id": "ang-b6ba1845",
-      "angle_label_he": "סימן העגלות והעגלה הערופה",
+      "angle_label_he": "יישוב הכפילות והחלוקה מחמת הספק בהשראת רוח הקודש על יעקב",
       "expounding_sources": [
         {
           "sefaria_ref": "Da'at Zekenim on Genesis 45:27:1",
@@ -541,7 +541,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5681-03-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8572,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -568,9 +568,7 @@
           73,
           93
         ]
-      ],
-      "angle_id": "ang-2f332475",
-      "angle_label_he": "כיוון: הפלא שיוסף מלך במצרים ונותר מרכבה"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5681-03-09",
@@ -599,7 +597,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5681-03-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8936,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -626,9 +624,7 @@
           513,
           556
         ]
-      ],
-      "angle_id": "ang-9f44e691",
-      "angle_label_he": "כיוון: הפלא שיוסף מלך במצרים ונותר מרכבה"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5681-03-02",
@@ -662,7 +658,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5681-03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -704,17 +700,8 @@
         ]
       ],
       "angle_id": "ang-b6ba1845",
-      "angle_label_he": "רמז העגלות ששלח יוסף ליעקב",
+      "angle_label_he": "יישוב הכפילות והחלוקה מחמת הספק בהשראת רוח הקודש על יעקב",
       "expounding_sources": [
-        {
-          "sefaria_ref": "Da'at Zekenim on Genesis 45:27:1",
-          "display_he": "דעת זקנים על בראשית מ״ה:כ״ז:א׳",
-          "sefaria_url": "https://www.sefaria.org/Da%27at_Zekenim_on_Genesis_45.27.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "רמז העגלות ששלח יוסף ליעקב",
-          "one_line_note_he": "הדעת זקנים מבאר את דברי רשי שפרשת עגלה ערופה שלמדו קשורה למצוות הלוויה בעת פרידתם.",
-          "excerpt_he": "וידברו אליו את כל דברי יוסף. פירש\"י סימן מסר להם כשפירש ממנו היה עוסק בפרשת עגלה ערופה. וצריך פי' לפי' והכי רוצה לומר כי כשפירש מאביו היה מלוה אותו כדכתי' וישלחהו שהוא לשון לויה כמו וישלחו דכתיב גבי אברהם דמתרגמינן ואלויאו. ואמר לו יוסף חזור בך ואמר לו יעקב בני גדולה לויה שעליה נתוספה פרשה אחת בתורה דכתיב ידינו לא שפכה"
-        },
         {
           "sefaria_ref": "Minchat Ani on Torah, Vayigash 7",
           "display_he": "מנחת עני על התורה ז׳",
@@ -723,15 +710,6 @@
           "angle_label_he": "טעם ורמז העגלות ששלח יוסף",
           "one_line_note_he": "מבאר שהעגלות ששלח יוסף היו סימן מפרשת עגלה ערופה להוכיח לאביו שעדיין הוא עומד בצדקו.",
           "excerpt_he": "אכן ידע יוסף שגם אם יאמין אביו כי הוא מושל במצרים דהוי מלתא דעבידא לאגלויי אולי לא יאמין שעומד בצדקו שיאמר איך תבחנו דברים המסורים ללבו של אדם ביוסף שלא ראיתם אותו רק איזה ימים לזה צו יוסף לאחיו אם לא יאמין זה תאמרו אליו הלא כשפירשתי ממך בפרשת עגלה ערופה הייתי עוסק ולמדתני שהגורם הרעה לחבירו הוא חוטא וזה יהי לך לראי'"
-        },
-        {
-          "sefaria_ref": "Yismach Moshe, Vayigash 16:1",
-          "display_he": "ישמח משה, ויגש ט״ז:א׳",
-          "sefaria_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_16.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "הרמז הפנימי בסימן העגלות",
-          "one_line_note_he": "הישמח משה מעמיק בטעם הסמלי והסודי של שליחת העגלות וסימן עגלה ערופה שגרמו לתחיית רוח יעקב.",
-          "excerpt_he": "וירא את העגלות אשר שלח יוסף לשאת אותו, (עיין רש\"י [ד\"ה את] שנתן להם סימן שהיה עוסק בפרשת עגלה ערופה כשפירש ממנו), ותחי רוח יעקב אביהם (בראשית מה כז). להבין זה מה טעם שלח זה דוקא לסימן, ומה טעם על ידי זה ותחי רוח יעקב, ועיין בלקוטי תורה מהאר\"י זצוק\"ל בפרשת שופטים מ\"ש בזה על פי סוד. וגם אני השפל אענה חלקי, בהקדים לבאר"
         }
       ]
     },
@@ -767,7 +745,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5681-03-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8354,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -796,9 +774,7 @@
           62,
           74
         ]
-      ],
-      "angle_id": "ang-9cfc7e04",
-      "angle_label_he": "כיוון: סוד גלגל העגלות והשפלות שיוסף נטל"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5681-03-s02-01",
@@ -827,7 +803,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5681-03-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9198,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -851,12 +827,12 @@
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "quote_spans": [
         [
-          183,
+          178,
           281
         ]
       ],
-      "angle_id": "ang-9c2db6a7",
-      "angle_label_he": "כיוון: קושית הקדמת השבת למילה והמשלתה"
+      "angle_id": "ang-a4df5e2b",
+      "angle_label_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית"
     }
   ],
   "parallels": [

@@ -422,7 +422,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5678-02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.952,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
@@ -446,12 +446,12 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
-          51,
+          43,
           132
         ]
       ],
       "angle_id": "ang-7e67ee0c",
-      "angle_label_he": "כיוון: ביאור חריש וקציר במידות יהודה ויוסף"
+      "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע"
     },
     {
       "citation_id": "cit-iv-miketz-5678-02-s01-02",
@@ -480,7 +480,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-miketz-5678-02-s01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7462,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -507,9 +507,7 @@
           16,
           40
         ]
-      ],
-      "angle_id": "ang-928a8f0d",
-      "angle_label_he": "כיוון: קושיית חסרון לשון השובע בפתרון החלום"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5678-02-s01-219",
@@ -538,7 +536,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5678-02-s01-219",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7845,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -572,9 +570,7 @@
           28,
           96
         ]
-      ],
-      "angle_id": "ang-116d4f47",
-      "angle_label_he": "כיוון: קושיית חסרון לשון השובע בפתרון החלום"
+      ]
     },
     {
       "citation_id": "cit-iv-miketz-5678-02-s01-01",
@@ -603,13 +599,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-iv-miketz-5678-02-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7914,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7038,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -617,8 +613,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -639,9 +637,7 @@
           166,
           186
         ]
-      ],
-      "angle_id": "ang-4fe3e74d",
-      "angle_label_he": "כיוון: קושיית חסרון לשון השובע בפתרון החלום"
+      ]
     },
     {
       "citation_id": "cit-miketz-5678-02-13",
@@ -670,7 +666,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5678-02-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -698,8 +694,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-827ea07c",
-      "angle_label_he": "כיוון: ביאור חריש וקציר במידות יהודה ויוסף"
+      "angle_id": "ang-4f92b688",
+      "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע"
     },
     {
       "citation_id": "cit-miketz-5678-02-14",
@@ -728,12 +724,12 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5678-02-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8685,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8616,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7712,
+            "lexical_fidelity": 0.7571,
             "relevance": 1.0,
             "topic_alignment": 0.9376,
             "surrounding_context": 0.9,
@@ -765,8 +761,8 @@
           328
         ]
       ],
-      "angle_id": "ang-3210c86d",
-      "angle_label_he": "כיוון: ביאור משל דריכת הענבים"
+      "angle_id": "ang-de2ce791",
+      "angle_label_he": "ביאור משל דריכת הענבים והקשת במדת התלהבות לב יהודה"
     },
     {
       "citation_id": "cit-iv-miketz-5678-02-s02-01",
@@ -795,7 +791,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-miketz-5678-02-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -833,7 +829,7 @@
         ]
       ],
       "angle_id": "ang-c5ccf652",
-      "angle_label_he": "כיוון: דברי המדרש וביאור תיקון הלב והשכל"
+      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים"
     },
     {
       "citation_id": "cit-mem-miketz-5678-02-s02-01",
@@ -862,7 +858,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5678-02-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -891,7 +887,7 @@
         ]
       ],
       "angle_id": "ang-1df8d15a",
-      "angle_label_he": "כיוון: דברי המדרש וביאור תיקון הלב והשכל"
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף"
     },
     {
       "citation_id": "cit-miketz-5678-02-15",
@@ -920,7 +916,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5678-02-15",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -948,8 +944,8 @@
           154
         ]
       ],
-      "angle_id": "ang-4aaca1ef",
-      "angle_label_he": "כיוון: דברי המדרש וביאור תיקון הלב והשכל"
+      "angle_id": "ang-f65b0c37",
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף"
     },
     {
       "citation_id": "cit-mem-miketz-5678-02-s02-02",
@@ -978,13 +974,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5678-02-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -992,8 +988,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1005,9 +1003,7 @@
           44,
           75
         ]
-      ],
-      "angle_id": "ang-93532ca9",
-      "angle_label_he": "כיוון: התאמת נרות הלל והודאה לתיקון הנשמה"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5678-02-s02-03",
@@ -1036,7 +1032,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5678-02-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1059,7 +1055,7 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-054c3af5",
-      "angle_label_he": "כיוון: תקנת נרות הלל והודאה כנגד"
+      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף"
     },
     {
       "citation_id": "cit-miketz-5678-02-17",
@@ -1088,13 +1084,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-miketz-5678-02-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1137,7 +1133,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5678-02-s02-220",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9101,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1179,7 +1175,7 @@
         ]
       ],
       "angle_id": "ang-98498f81",
-      "angle_label_he": "כיוון: ביאור חריש וקציר במידות יהודה ויוסף"
+      "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע"
     },
     {
       "citation_id": "cit-iv-miketz-5678-02-s02-02",
@@ -1208,7 +1204,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-miketz-5678-02-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1246,7 +1242,7 @@
         ]
       ],
       "angle_id": "ang-cc9779a1",
-      "angle_label_he": "כיוון: ביאור חריש וקציר במידות יהודה ויוסף"
+      "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע"
     }
   ],
   "parallels": [

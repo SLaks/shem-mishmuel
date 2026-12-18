@@ -728,7 +728,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5671-01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6227,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -753,7 +753,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-4c393989",
-      "angle_label_he": "כיוון: שנת תרע\"א מקץ ושבת חנוכה"
+      "angle_label_he": "מקץ ושבת חנוכה"
     },
     {
       "citation_id": "cit-miketz-5671-01-04",
@@ -782,13 +782,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5671-01-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8581,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7965,
-            "relevance": 0.8638,
+            "relevance": 0.8639,
             "topic_alignment": 0.8613,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -818,9 +818,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-e19f96b9",
-      "angle_label_he": "כיוון: קושיא על לשון המדרש בעצת השבטים"
+      ]
     },
     {
       "citation_id": "cit-iv-miketz-5671-01-s02-01",
@@ -849,7 +847,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-miketz-5671-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -881,7 +879,7 @@
         }
       ],
       "angle_id": "ang-62e9cdf9",
-      "angle_label_he": "כיוון: קושיא על לשון המדרש בעצת השבטים"
+      "angle_label_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-ps19",
@@ -910,13 +908,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-miketz-5671-01-s03-ps19",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -924,8 +922,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -933,7 +933,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-90f83775",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-mem-miketz-5671-01-s03-01",
@@ -962,7 +962,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5671-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9257,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -990,8 +990,8 @@
           312
         ]
       ],
-      "angle_id": "ang-3a9c8d91",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_id": "ang-52ed10eb",
+      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן"
     },
     {
       "citation_id": "cit-miketz-5671-01-09",
@@ -1020,7 +1020,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5671-01-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9332,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1049,7 +1049,7 @@
       "source_version_title": "Torat Emet 357",
       "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
       "angle_id": "ang-55db89c1",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-isa65",
@@ -1078,13 +1078,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-miketz-5671-01-s03-isa65",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5773,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.2982,
+            "relevance": 0.2983,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1107,9 +1107,7 @@
           17,
           40
         ]
-      ],
-      "angle_id": "ang-67d86814",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      ]
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-song8",
@@ -1138,7 +1136,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-miketz-5671-01-s03-song8",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1167,7 +1165,7 @@
         ]
       ],
       "angle_id": "ang-cc50be85",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-chag5",
@@ -1196,7 +1194,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-miketz-5671-01-s03-chag5",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7914,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1225,7 +1223,7 @@
         ]
       ],
       "angle_id": "ang-0ad95275",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-yd",
@@ -1254,7 +1252,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-miketz-5671-01-s03-yd",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7751,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1290,9 +1288,7 @@
           99,
           112
         ]
-      ],
-      "angle_id": "ang-cabb49ac",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      ]
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-job25a",
@@ -1321,7 +1317,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-miketz-5671-01-s03-job25a",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1360,7 +1356,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-863778f8",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-ym",
@@ -1389,7 +1385,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-miketz-5671-01-s03-ym",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7059,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
@@ -1415,12 +1411,10 @@
       "source_version_url": "https://www.sefaria.org/Yismach_Moshe%2C_Achrei_Mot_2.1",
       "quote_spans": [
         [
-          65,
+          62,
           174
         ]
-      ],
-      "angle_id": "ang-f01290a2",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      ]
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-tz",
@@ -1449,13 +1443,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-miketz-5671-01-s03-tz",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.4019,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.4075,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.2332,
-            "relevance": 0.3775,
+            "lexical_fidelity": 0.245,
+            "relevance": 0.4111,
             "topic_alignment": 0.0871,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1463,18 +1457,14 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Tikkunei Zohar - Vocalized",
-      "source_version_url": "https://www.toratemetfreeware.com/online/f_01153_all.html",
-      "angle_id": "ang-c72eacd0",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_01153_all.html"
     },
     {
       "citation_id": "cit-cue-miketz-5671-01-s03-048",
@@ -1503,14 +1493,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5671-01-s03-048",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7771,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.643,
-            "relevance": 0.8488,
-            "topic_alignment": 0.8217,
+            "relevance": 0.8486,
+            "topic_alignment": 0.8216,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1534,8 +1524,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-094f4675",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב",
       "quote_spans": [
         [
           436,
@@ -1570,7 +1558,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-miketz-5671-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1608,7 +1596,7 @@
         ]
       ],
       "angle_id": "ang-7c4a1121",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-prov21",
@@ -1637,7 +1625,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-miketz-5671-01-s03-prov21",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.88,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1659,8 +1647,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-e18b3778",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_id": "ang-be93071f",
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-miketz-5671-01-12",
@@ -1689,7 +1677,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5671-01-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1718,7 +1706,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-0ceeb169",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-rashi",
@@ -1747,13 +1735,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-miketz-5671-01-s03-rashi",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1761,8 +1749,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "Public Domain",
@@ -1776,7 +1766,7 @@
         ]
       ],
       "angle_id": "ang-a8c23ab8",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-1chr4",
@@ -1805,13 +1795,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-miketz-5671-01-s03-1chr4",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1819,8 +1809,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1834,7 +1826,7 @@
         ]
       ],
       "angle_id": "ang-ad8a49df",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-cue-miketz-5671-01-s04-049",
@@ -1863,7 +1855,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5671-01-s04-049",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1919,9 +1911,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-2edd0034",
-      "angle_label_he": "כיוון: יישוב עונש השנתיים הנוספות ליוסף"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
     },
     {
       "citation_id": "cit-miketz-5671-01-02",
@@ -1950,7 +1940,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5671-01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2001,7 +1991,7 @@
         ]
       ],
       "angle_id": "ang-685da689",
-      "angle_label_he": "כיוון: יישוב עונש השנתיים הנוספות ליוסף"
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
     },
     {
       "citation_id": "cit-miketz-5671-01-s04-gen40",
@@ -2030,13 +2020,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-miketz-5671-01-s04-gen40",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7852,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6975,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2044,8 +2034,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "cited_via": [
@@ -2062,7 +2054,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-40863fc8",
-      "angle_label_he": "כיוון: יישוב עונש השנתיים הנוספות ליוסף"
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
     },
     {
       "citation_id": "cit-mem-miketz-5671-01-s04-01",
@@ -2091,14 +2083,14 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5671-01-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.522,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.6867,
-            "topic_alignment": 0.2125,
+            "relevance": 0.6865,
+            "topic_alignment": 0.2126,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2120,7 +2112,7 @@
         ]
       ],
       "angle_id": "ang-e82e16e3",
-      "angle_label_he": "כיוון: טעם שוני נר שבת המשכין שלום"
+      "angle_label_he": "טעם שוני נר שבת המשכין שלום מנר חנוכה המעורר מריבה"
     },
     {
       "citation_id": "cit-miketz-5671-01-s04-ps50",
@@ -2154,7 +2146,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-miketz-5671-01-s04-ps50",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2176,8 +2168,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-3ae482ee",
-      "angle_label_he": "כיוון: יישוב עונש השנתיים הנוספות ליוסף"
+      "angle_id": "ang-2651dd2a",
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
     }
   ],
   "parallels": [
@@ -2237,7 +2229,7 @@
       "sefaria_url": "https://www.sefaria.org/Ba%27al_Shem_Tov%2C_Miketz_2.1",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "במדרש (רבתי פרשה פ\"ט סי' ג') אשרי הגבר אשר שם ה' מבטחו (תהלים מ') זה יוסף וכו', אמר אדוני אבי זקיני זללה\"ה על פסוק (ירמיה י\"ז) ברוך הגבר אשר יבטח בה' והיה ה' מבטחו, וזה תוכן דבריו, כי יש בוטח ומבטיח ומובטח, בוטח היינו אותו אדם שהוא בוטח, ומבטיח היינו אותו שהוא מבטיח, ומובטח היינו אותו עילה שעל ידה הוא בטוח לבא לאותו הדבר, והוא דרך משל, השם יתברך הוא המבטיח לאדם שיתן לו כל צרכו ודי מחסורו כשילך בדרכיו, והאדם הוא הבוטח בזה, ומובטח היינו שאף שהוא בוטח שהשם יתברך יזמין לו בוודאי פרנסתו, מכל מקום צריך עילה לזה, שיהיה הסיבה מאת השם יתברך, שעל ידה יתפרנס, או שהוא משא ומתן או שאר דבר, ואדם כזה עדיין לא הגיע לאמונה העקריית, כי העיקר להאמין בה' שהוא לבדו הוא ואין בלתו, ושאינו צריך לשום עילה וסיבה, שעל ידה ימשוך לו פרנסתו, כי הוא, יתברך שמו עילת כל העילות וסיבת כל הסיבות, ואפילו כשלא יעשה שום עילה ומשא ומתן ושום הכנה...",
+      "target_excerpt_he": "במדרש (רבתי פרשה פ\"ט סי' ג') אשרי הגבר אשר שם ה' מבטחו (תהלים מ') זה יוסף וכו', אמר אדוני אבי זקיני זללה\"ה על פסוק (ירמיה י\"ז) ברוך הגבר אשר יבטח בה' והיה ה' מבטחו, וזה תוכן דבריו, כי יש בוטח ומבטיח ומובטח, בוטח היינו אותו אדם שהוא בוטח, ומבטיח היינו אותו שהוא מבטיח, ומובטח היינו אותו עילה שעל ידה הוא בטוח לבא לאותו הדבר, והוא דרך משל, השם יתברך הוא המבטיח לאדם שיתן לו כל צרכו ודי מחסורו כשילך בדרכיו, והאדם הוא הבוטח בזה, ומובטח היינו שאף שהוא בוטח שהשם יתברך יזמין לו בוודאי פרנסתו, מכל מקום צריך עילה לזה, שיהיה הסיבה מאת השם יתברך, שעל ידה יתפרנס, או שהוא משא ומתן או שאר דבר, ואדם כזה עדיין לא הגיע לאמונה העקריית, כי העיקר להאמין בה' שהוא לבדו הוא ואין בלתו, ושאינו צריך לשום עילה וסיבה, שעל ידה ימשוך לו פרנסתו, כי הוא, יתברך שמו עילת כל העילות וסיבת כל הסיבות, ואפילו...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "תורת הבעל שם טוב מבחינה בין בוטח ומובטח ומבארת כי האמונה העיקרית אינה נזקקת לשום עילה וסיבה טבעית.",
       "verification": {
@@ -2359,7 +2351,7 @@
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_89.2",
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
-      "target_excerpt_he": "וַיְהִי מִקֵּץ שְׁנָתַיִם יָמִים, (משלי יד, כג): בְּכָל עֶצֶב יִהְיֶה מוֹתָר וּדְבַר שְׂפָתַיִם אַךְ לְמַחְסוֹר, אָמַר רַבִּי שִׁמְעוֹן בַּר אַבָּא כְּגוֹן בֵּין שׁוֹתֶה חַמִּין לְשׁוֹתֶה צוֹנֵן. וּדְבַר שְׂפָתַיִם אַךְ לְמַחְסוֹר, מְלַקֵּט עֲצָמוֹת אֶחָד בְּצִיפּוֹרִין וְאִית דְּאָמְרֵי רַבִּי שִׁמְעוֹן בַּר אַבָּא הֲוָה וּבְשָׁעָה שֶׁהָיָה רוֹאֶה עֲצָמוֹת שְׁחוֹרוֹת הָיָה אוֹמֵר אֵלּוּ שֶׁל שׁוֹתֵי מַיִם. אֲדֻמּוֹת, אוֹמֵר אֵלּוּ שֶׁל שׁוֹתֵי יַיִן. לְבָנוֹת, אֵלּוּ שֶׁל שׁוֹתֵי מַיִם חַמִּין. דָּבָר אַחֵר, בְּכָל עֶצֶב יִהְיֶה מוֹתָר, כָּל דָּבָר שֶׁנִּצְטַעֵר יוֹסֵף עִם אֲדוֹנָתוֹ הָיָה לוֹ יִתְרוֹן מִמֶּנָּה, לָמָּה שֶׁנָּטַל אֶת בִּתָּה. וּדְבַר שְׂפָתַיִם אַךְ לְמַחְסוֹר, עַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים (בראשית מ, יד): זְכַרְתַּנִּי וְהִזְכַּרְתַּנִּי, נִתּוֹסַף לוֹ שְׁתֵּי שָׁנִים,...",
+      "target_excerpt_he": "...אֲדֻמּוֹת, אוֹמֵר אֵלּוּ שֶׁל שׁוֹתֵי יַיִן. לְבָנוֹת, אֵלּוּ שֶׁל שׁוֹתֵי מַיִם חַמִּין. דָּבָר אַחֵר, בְּכָל עֶצֶב יִהְיֶה מוֹתָר, כָּל דָּבָר שֶׁנִּצְטַעֵר יוֹסֵף עִם אֲדוֹנָתוֹ הָיָה לוֹ יִתְרוֹן מִמֶּנָּה, לָמָּה שֶׁנָּטַל אֶת בִּתָּה. וּדְבַר שְׂפָתַיִם אַךְ לְמַחְסוֹר, עַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים (בראשית מ, יד): זְכַרְתַּנִּי וְהִזְכַּרְתַּנִּי, נִתּוֹסַף לוֹ שְׁתֵּי שָׁנִים, שֶׁנֶּאֱמַר: וַיְהִי מִקֵּץ וגו'.",
       "relationship_type": "lineage_root",
       "footnote_he": "המדרש דורש את הפסוק במשלי על דיבורו של יוסף אל שר המשקים שגרם לתוספת שתי שנות מאסר.",
       "verification": {
@@ -2439,7 +2431,7 @@
       "sefaria_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_41.1.1",
       "source_provider": "sefaria",
       "source_license": "CC0",
-      "target_excerpt_he": "וַיְהִי מִקֵּץ שְׁנָתַיִם יָמִים. לְפִי שֶׁלֹּא פֹּרַשׁ בַּמִּקְרָא מָתַי הִתְחִילוּ שְׁתֵּי שָׁנִים אֵלּוּ, עַל כֵּן אָמְרוּ רז״ל (בראשית רבה פ״ט ב) שֶׁשְּׁתֵּי שָׁנִים אֵלּוּ הֻזְקַק לִהְיוֹת אָסוּר בְּבֵית הַסֹּהַר יוֹתֵר מִן הַנִּגְזָר עָלָיו, מִפְּנֵי שֶׁתָּלָה בִּטְחוֹנוֹ בְּשַׂר הַמַּשְׁקִים, שֶׁנֶּאֱמַר (תהלים מ, ה) ״אַשְׁרֵי הַגֶּבֶר אֲשֶׁר שָׂם ה׳ מִבְטַחוֹ וְלֹא פָנָה אֶל רְהָבִים״, אֵלּוּ הַמִּצְרִים שֶׁנִּקְרְאוּ ״רַהַב״. וְיֵשׁ לְהַקְשׁוֹת, מַה זֶּה שֶׁאָמַר ״אֲשֶׁר שָׂם ה׳ מִבְטַחוֹ״? הֲוָה לֵיהּ לְמֵימַר ״אֲשֶׁר שָׂם בַּה׳ מִבְטַחוֹ״, כְּמוֹ שֶׁכָּתוּב (ירמיה י״ז, ז) ״בָּרוּךְ הַגֶּבֶר אֲשֶׁר יִבְטַח בַּה׳ וְהָיָה ה׳ מִבְטַחוֹ״. וּמִלְּבַד הַכֶּפֶל שֶׁבְּפָסוּק זֶה, צָרִיךְ הַלָּשׁוֹן גַּם כֵּן תִּקּוּן בְּמַה שֶּׁכָּתוּב ״וְהָיָה ה׳ מִבְטַחוֹ״. וְעוֹד קָשֶׁה, לָמָּה קָרָא לַמִּצְרִים...",
+      "target_excerpt_he": "וַיְהִי מִקֵּץ שְׁנָתַיִם יָמִים. לְפִי שֶׁלֹּא פֹּרַשׁ בַּמִּקְרָא מָתַי הִתְחִילוּ שְׁתֵּי שָׁנִים אֵלּוּ, עַל כֵּן אָמְרוּ רז״ל (בראשית רבה פ״ט ב) שֶׁשְּׁתֵּי שָׁנִים אֵלּוּ הֻזְקַק לִהְיוֹת אָסוּר בְּבֵית הַסֹּהַר יוֹתֵר מִן הַנִּגְזָר עָלָיו, מִפְּנֵי שֶׁתָּלָה בִּטְחוֹנוֹ בְּשַׂר הַמַּשְׁקִים, שֶׁנֶּאֱמַר (תהלים מ, ה) ״אַשְׁרֵי הַגֶּבֶר אֲשֶׁר שָׂם ה׳ מִבְטַחוֹ וְלֹא פָנָה אֶל רְהָבִים״, אֵלּוּ הַמִּצְרִים שֶׁנִּקְרְאוּ ״רַהַב״. וְיֵשׁ לְהַקְשׁוֹת, מַה זֶּה שֶׁאָמַר ״אֲשֶׁר שָׂם ה׳ מִבְטַחוֹ״? הֲוָה לֵיהּ לְמֵימַר ״אֲשֶׁר שָׂם בַּה׳ מִבְטַחוֹ״, כְּמוֹ שֶׁכָּתוּב (ירמיה י״ז, ז) ״בָּרוּךְ הַגֶּבֶר אֲשֶׁר יִבְטַח בַּה׳ וְהָיָה ה׳ מִבְטַחוֹ״. וּמִלְּבַד הַכֶּפֶל שֶׁבְּפָסוּק זֶה, צָרִיךְ הַלָּשׁוֹן גַּם כֵּן תִּקּוּן בְּמַה שֶּׁכָּתוּב ״וְהָיָה ה׳ מִבְטַחוֹ״....",
       "relationship_type": "complementary_angle",
       "footnote_he": "הכלי יקר מדייק בלשון שם ה׳ מבטחו שיוסף נדרש לשים את הקב״ה עצמו למבטחו ולא להישען על המצרים.",
       "verification": {

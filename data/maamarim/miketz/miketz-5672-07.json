@@ -244,13 +244,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5672-07-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7409,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -258,8 +258,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -286,7 +288,7 @@
         ]
       ],
       "angle_id": "ang-8f21baf1",
-      "angle_label_he": "כיוון: פירוש חנוך לנער כשמירת התלהבות החינוך"
+      "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף"
     },
     {
       "citation_id": "cit-miketz-5672-07-03",
@@ -315,7 +317,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5672-07-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -337,8 +339,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-cff00528",
-      "angle_label_he": "כיוון: פירוש חנוך לנער כשמירת התלהבות החינוך"
+      "angle_id": "ang-1a5e7d8e",
+      "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף"
     },
     {
       "citation_id": "cit-iv-miketz-5672-07-s02-01",
@@ -367,13 +369,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-iv-miketz-5672-07-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7871,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7345,
           "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -382,6 +384,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "TRUNCATED_QUOTE_EDGE"
           ],
           "recommended_action": "snap_or_trim_anchor_span"
@@ -392,7 +395,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-ff8e8809",
-      "angle_label_he": "כיוון: שמירת הברית כהכשרת יוסף"
+      "angle_label_he": "שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו"
     },
     {
       "citation_id": "cit-miketz-5672-07-09",
@@ -421,7 +424,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5672-07-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -443,14 +446,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "angle_id": "ang-7f1d9c89",
-      "angle_label_he": "כיוון: הרגל של התחדשות ותוספת בכל יום",
       "quote_spans": [
         [
           146,
           195
         ]
-      ]
+      ],
+      "angle_id": "ang-7f1d9c89",
+      "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף"
     }
   ],
   "parallels": [

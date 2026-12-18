@@ -489,7 +489,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayeshev-5675-02-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8285,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -519,9 +519,7 @@
           1,
           35
         ]
-      ],
-      "angle_id": "ang-2340f79f",
-      "angle_label_he": "כיוון: חריזת מילה וקריעת ים סוף"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s03-03",
@@ -548,7 +546,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-02-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.529,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -574,9 +572,9 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_url": "https://www.sefaria.org/Psalms_114.3",
       "angle_id": "ang-00a87e54",
-      "angle_label_he": "כיוון: חריזת מילה וקריעת ים סוף",
-      "source_url": "https://www.sefaria.org/Psalms_114.3"
+      "angle_label_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע"
     },
     {
       "citation_id": "cit-cue-vayeshev-5675-06-s01-118",
@@ -606,13 +604,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayeshev-5675-06-s01-118",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -662,13 +660,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-02-s03-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -676,8 +674,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -701,8 +701,8 @@
           126
         ]
       ],
-      "angle_id": "ang-6245313d",
-      "angle_label_he": "כיוון: חריזת מילה וקריעת ים סוף"
+      "angle_id": "ang-b8b4d858",
+      "angle_label_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s03-07",
@@ -729,7 +729,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-02-s03-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8244,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -768,7 +768,7 @@
         ]
       ],
       "angle_id": "ang-32feaef0",
-      "angle_label_he": "כיוון: חריזת מילה וקריעת ים סוף"
+      "angle_label_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s03-08",
@@ -795,13 +795,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-02-s03-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -809,8 +809,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -828,7 +830,7 @@
         }
       ],
       "angle_id": "ang-39568be9",
-      "angle_label_he": "כיוון: חריזת מילה וקריעת ים סוף"
+      "angle_label_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s04-01",
@@ -855,7 +857,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-02-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -886,7 +888,7 @@
         }
       ],
       "angle_id": "ang-3c7961a5",
-      "angle_label_he": "כיוון: מצוות המילה בשמיני מסוכנת בטבע אך"
+      "angle_label_he": "מצוות המילה בשמיני מסוכנת בטבע אך מגביהה מעליו באמונה"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s04-03",
@@ -913,7 +915,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-02-s04-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9071,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -941,9 +943,7 @@
           78,
           130
         ]
-      ],
-      "angle_id": "ang-ccc8e859",
-      "angle_label_he": "כיוון: מצוות המילה בשמיני מסוכנת בטבע אך"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s04-04",
@@ -970,7 +970,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-02-s04-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1000,7 +1000,7 @@
         ]
       ],
       "angle_id": "ang-9ad9269a",
-      "angle_label_he": "כיוון: מצוות המילה בשמיני מסוכנת בטבע אך"
+      "angle_label_he": "מצוות המילה בשמיני מסוכנת בטבע אך מגביהה מעליו באמונה"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s04-06",
@@ -1027,14 +1027,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-02-s04-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6797,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7177,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4725,
+            "lexical_fidelity": 0.5456,
             "relevance": 0.9,
-            "topic_alignment": 0.6442,
+            "topic_alignment": 0.6656,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1055,9 +1055,7 @@
           165,
           305
         ]
-      ],
-      "angle_id": "ang-cd7c27b8",
-      "angle_label_he": "כיוון: מצוות המילה בשמיני מסוכנת בטבע אך"
+      ]
     },
     {
       "citation_id": "cit-cue-vayeshev-5675-06-s03-119",
@@ -1086,13 +1084,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-cue-vayeshev-5675-06-s03-119",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8376,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8713,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7146,
-            "relevance": 0.9526,
+            "lexical_fidelity": 0.7717,
+            "relevance": 1.0,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1109,8 +1107,6 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH003874699/NLI",
-      "angle_id": "ang-ed32a593",
-      "angle_label_he": "כיוון: המילה מצילה מגיהנם משום שגיהנם",
       "quote_spans": [
         [
           92,
@@ -1137,7 +1133,7 @@
       "sefaria_url": "https://www.sefaria.org/Tiferet_Yisrael_2.8",
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
-      "target_excerpt_he": "...לאדם עד שיהיה בלתי טבעי. שכאשר עושה המצוה, הוא צירוף אל אדם מן הטבע, וזה אשר חפץ השם יתברך במילה. ואם היה נברא מהול, לא היה צירוף אל האדם. כי היו כל בני אדם כך, שהטבע היא אחת לכל בני אדם, ולא היה זה צירוף, שאין הצירוף רק בדבר שאינו טבעי, שהצירוף הוא הוצאה מן הטבע. וזהו הצירוף כמו שיתבאר. וכן כל המצות שנתן השם יתברך הם צירוף לאדם, שיהיה האדם פעולותיו ומעשיו הוצאה מן הטבעי, ולא יהיו המעשים* של אדם שוים עם הבעלי חיים הטבעיים. כי מצד הטבע נחשב ונראה האדם כבהמה שהיא טבעית. ואין כל אדם ראוי למעלה זאת, כי אם העם אשר בחר בהם השם יתברך. ודבר...",
+      "target_excerpt_he": "...רק שנתן השם יתברך המילה לאדם, שיהיה צירוף לאדם עד שיהיה בלתי טבעי. שכאשר עושה המצוה, הוא צירוף אל אדם מן הטבע, וזה אשר חפץ השם יתברך במילה. ואם היה נברא מהול, לא היה צירוף אל האדם. כי היו כל בני אדם כך, שהטבע היא אחת לכל בני אדם, ולא היה זה צירוף, שאין הצירוף רק בדבר שאינו טבעי, שהצירוף הוא הוצאה מן הטבע. וזהו הצירוף כמו שיתבאר. וכן כל המצות שנתן השם יתברך הם צירוף לאדם, שיהיה האדם פעולותיו ומעשיו הוצאה מן הטבעי, ולא יהיו המעשים* של אדם שוים עם הבעלי חיים הטבעיים. כי מצד הטבע נחשב ונראה האדם כבהמה שהיא טבעית. ואין כל אדם ראוי למעלה זאת, כי אם העם אשר בחר בהם השם יתברך. ודבר זה עוד יתבאר.",
       "relationship_type": "lineage_root",
       "footnote_he": "המהר\"ל בספר תפארת ישראל מגדיר את מצוות המילה ואת המצוות כולן כצירוף והוצאה של האדם מן הטבע הגופני, ומסביר מדוע לא נברא האדם מהול כדי שהמצווה תפעל יציאה ממשית מחוקי הטבע. השם משמואל ממשיך קו זה ומביא ראיה מן המציאות שאף שהמילה מסוכנת לכאורה בדרך הטבע כמאמר כי עליך הורגנו כל היום, מכל מקום המילה אינה מזיקה מפני שישראל עולים על ידה למדרגה שלמעלה מן הטבע.",
       "verification": {
@@ -1174,7 +1170,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vaera_4.7",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "יש להתבונן שמצות מילה ניתן לאברהם אבינו ע\"ה בשם אל ש', וי\"ל הטעם בפשיטות לפי מה דאיתא בספה\"ק בטעם מצות מילה, שביום השמיני אחר דאיתישב בי' חילא דהאי עלמא שורה קדושה עליונה על כל נפש מישראל, ושמיני רומז למה שעל הטבע, כי הטבע היא שבעה, ובכל מה שבטבע אין צורך לסלק הערלה, אך למה שלמעלה מהטבע צריך לסלק הערלה לבל יהי' לה אחיזה במה שלמעלה מהטבע ותתחזק ותתקף עוד יותר, והנה שם אל ש' פרשו בו שאמר לעולמו די, והיינו שלא אז לבד בפעם אחת רק בכל עת הוא אומר די לבל תתפשט הקדושה יותר לבל יאחזו בה החיצונים, ועיין בספר עבודת ישראל פ' וארא, וע\"כ בשם הזה...",
+      "target_excerpt_he": "יש להתבונן שמצות מילה ניתן לאברהם אבינו ע\"ה בשם אל ש', וי\"ל הטעם בפשיטות לפי מה דאיתא בספה\"ק בטעם מצות מילה, שביום השמיני אחר דאיתישב בי' חילא דהאי עלמא שורה קדושה עליונה על כל נפש מישראל, ושמיני רומז למה שעל הטבע, כי הטבע היא שבעה, ובכל מה שבטבע אין צורך לסלק הערלה, אך למה שלמעלה מהטבע צריך לסלק הערלה לבל יהי' לה אחיזה במה שלמעלה מהטבע ותתחזק ותתקף עוד יותר, והנה שם אל ש' פרשו בו שאמר לעולמו די, והיינו שלא אז לבד בפעם אחת רק בכל עת הוא אומר די לבל תתפשט הקדושה יותר לבל יאחזו בה החיצונים, ועיין בספר עבודת ישראל פ' וארא, וע\"כ בשם הזה השומר שלא תתפשט הקדושה למקומות שאינם ראויים, צוה על המילה, ובזה תוכחות מגולה ללב איש שידקדק במעשיו שהקלקול לא על עצמו לבד יצא, אלא על הקדושה שבו ושם ה' הנקרא על כל איש מישראל, לבל יצא ויתפשט לחוץ ע\"י מעשים שאינם ראויים רח\"ל:",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר פרשת וארא מפרש המחבר גם את זמן המילה ביום השמיני בהנגדה אל שבעת ימי הטבע, שבענייני הטבע אין צורך בהסרת הערלה ורק לצורך השראת הקדושה העליונה שמעל הטבע נדרש סילוקה. ביאור זה משלים את דברינו כאן שמכוח עלייתם של ישראל למעלה מן הטבע באמצעות המילה אין להם שייכות לפסולת הטבע של הגיהנם.",
       "verification": {

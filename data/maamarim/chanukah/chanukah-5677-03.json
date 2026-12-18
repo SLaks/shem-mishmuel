@@ -600,13 +600,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5677-03-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9102,
-          "weakest_dimension": "lexical_fidelity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9336,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.865,
-            "relevance": 0.9128,
+            "lexical_fidelity": 0.9105,
+            "relevance": 0.9521,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -637,9 +637,7 @@
           257,
           402
         ]
-      ],
-      "angle_id": "ang-27501bf4",
-      "angle_label_he": "כיוון: השוואת נרות המקדש לחיפוש ירושלים כמבחן"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5677-03-s02-02",
@@ -666,13 +664,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-03-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7914,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7038,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -680,8 +678,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -718,7 +718,7 @@
         ]
       ],
       "angle_id": "ang-2146b441",
-      "angle_label_he": "כיוון: יישוב הפסיקתא הקוראת לחיפוש ירושלים"
+      "angle_label_he": "יישוב הפסיקתא הקוראת לחיפוש ירושלים בנרות לעתיד בשם חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5677-03-s02-03",
@@ -745,7 +745,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5677-03-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.821,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -770,16 +770,14 @@
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01636.html",
       "quote_spans": [
         [
-          323,
+          313,
           341
         ],
         [
           384,
           491
         ]
-      ],
-      "angle_id": "ang-d1e69b22",
-      "angle_label_he": "כיוון: השוואת נרות המקדש לחיפוש ירושלים כמבחן"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5677-03-s02-04",
@@ -806,7 +804,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-03-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7293,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -836,7 +834,7 @@
         ]
       ],
       "angle_id": "ang-f15096bc",
-      "angle_label_he": "כיוון: ביאור מחלוקת בית שמאי ובית הלל"
+      "angle_label_he": "ביאור מחלוקת בית שמאי ובית הלל בהסרת קליפת הגסות היוונית"
     },
     {
       "citation_id": "cit-cue-chanukah-5677-03-s02-023",
@@ -865,7 +863,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5677-03-s02-023",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7446,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -892,9 +890,7 @@
           136,
           190
         ]
-      ],
-      "angle_id": "ang-3c085d84",
-      "angle_label_he": "כיוון: השוואת נרות המקדש לחיפוש ירושלים כמבחן"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5677-03-s02-05",
@@ -921,7 +917,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5677-03-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -945,7 +941,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-4ffedaee",
-      "angle_label_he": "כיוון: השוואת נרות המקדש לחיפוש ירושלים כמבחן"
+      "angle_label_he": "השוואת נרות המקדש לחיפוש ירושלים כמבחן להתלהבות פנימיות"
     },
     {
       "citation_id": "cit-cue-chanukah-5677-03-s02-024",
@@ -975,7 +971,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-chanukah-5677-03-s02-024",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -998,9 +994,7 @@
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
-      "angle_id": "ang-0bf9a532",
-      "angle_label_he": "כיוון: השוואת נרות המקדש לחיפוש ירושלים כמבחן"
+      "source_version_url": "https://www.sefaria.org/"
     },
     {
       "citation_id": "cit-chanukah-5677-03-s02-07",
@@ -1028,7 +1022,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5677-03-s02-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7276,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1071,7 +1065,7 @@
         ]
       ],
       "angle_id": "ang-8401d1e8",
-      "angle_label_he": "כיוון: השוואת נרות המקדש לחיפוש ירושלים כמבחן"
+      "angle_label_he": "השוואת נרות המקדש לחיפוש ירושלים כמבחן להתלהבות פנימיות"
     },
     {
       "citation_id": "cit-chanukah-5677-03-s02-09",
@@ -1098,7 +1092,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-03-s02-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8234,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1122,7 +1116,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-0d189da9",
-      "angle_label_he": "כיוון: השוואת נרות המקדש לחיפוש ירושלים כמבחן"
+      "angle_label_he": "השוואת נרות המקדש לחיפוש ירושלים כמבחן להתלהבות פנימיות"
     },
     {
       "citation_id": "cit-cue-chanukah-5677-03-s02-025",
@@ -1152,13 +1146,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-chanukah-5677-03-s02-025",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1198,13 +1192,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-03-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5493,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5609,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3043,
-            "relevance": 0.5355,
+            "lexical_fidelity": 0.3221,
+            "relevance": 0.5592,
             "topic_alignment": 0.5908,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1220,9 +1214,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Tur Orach Chaim, Vilna, 1923",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001935970",
-      "angle_id": "ang-6f1725bb",
-      "angle_label_he": "כיוון: יישום היסוד לנר חנוכה כבדיקת הלב"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001935970"
     },
     {
       "citation_id": "cit-chanukah-5677-03-s03-02",
@@ -1249,7 +1241,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-03-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8562,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1279,7 +1271,7 @@
           "exact_text": "מה בצע כי שמרנו משמרתו",
           "quote_spans": [
             [
-              43,
+              37,
               84
             ]
           ]
@@ -1308,7 +1300,7 @@
         }
       ],
       "angle_id": "ang-e1eb4499",
-      "angle_label_he": "כיוון: יישום היסוד לנר חנוכה כבדיקת הלב"
+      "angle_label_he": "יישום היסוד לנר חנוכה כבדיקת הלב והתחזקות למרות העדר הרגש"
     },
     {
       "citation_id": "cit-chanukah-5677-03-s03-05",
@@ -1335,7 +1327,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-03-s03-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7057,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1373,12 +1365,10 @@
       ],
       "quote_spans": [
         [
-          55,
+          49,
           77
         ]
-      ],
-      "angle_id": "ang-0f6e169c",
-      "angle_label_he": "כיוון: יישום היסוד לנר חנוכה כבדיקת הלב"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5677-03-s03-07",
@@ -1405,7 +1395,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-03-s03-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1427,9 +1417,7 @@
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
-      "angle_id": "ang-f56fb65d",
-      "angle_label_he": "כיוון: יישום היסוד לנר חנוכה כבדיקת הלב"
+      "source_version_url": "https://www.sefaria.org/"
     },
     {
       "citation_id": "cit-chanukah-5677-03-s03-09",
@@ -1456,13 +1444,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5677-03-s03-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.923,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7548,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.9225,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1470,8 +1458,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1485,8 +1475,8 @@
           31
         ]
       ],
-      "angle_id": "ang-68c4ccd8",
-      "angle_label_he": "כיוון: יישום היסוד לנר חנוכה כבדיקת הלב"
+      "angle_id": "ang-029c8157",
+      "angle_label_he": "יישום היסוד לנר חנוכה כבדיקת הלב והתחזקות למרות העדר הרגש"
     },
     {
       "citation_id": "cit-chanukah-5677-03-s03-10",
@@ -1513,7 +1503,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-03-s03-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8572,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1543,7 +1533,7 @@
         ]
       ],
       "angle_id": "ang-f0e75571",
-      "angle_label_he": "כיוון: הפיכת חושך יוון לאש ישראל הדוחה"
+      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה"
     },
     {
       "citation_id": "cit-chanukah-5677-03-s03-12",
@@ -1570,7 +1560,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-03-s03-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7341,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1600,7 +1590,7 @@
         ]
       ],
       "angle_id": "ang-2146b441",
-      "angle_label_he": "כיוון: יישוב הפסיקתא הקוראת לחיפוש ירושלים"
+      "angle_label_he": "יישוב הפסיקתא הקוראת לחיפוש ירושלים בנרות לעתיד בשם חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5677-03-s03-13",
@@ -1627,7 +1617,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-03-s03-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7358,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1650,8 +1640,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Sekhel_Tov%2C_Shemot_12.20.50",
-      "angle_id": "ang-d7b9c0ae",
-      "angle_label_he": "כיוון: יישום היסוד לנר חנוכה כבדיקת הלב",
       "quote_spans": [
         [
           68,
@@ -1716,7 +1704,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_2.8",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...הסתכלות שצריך לכל אדם כמ\"ש הסתכל בשלשה דברים כו'. כי מאחר שהי' הנס בנרות הוא להאיר למי שחשכו עיניו מראות. ובגמ' אור הנר יפה לבדיקה חיפוש מנרות דכתיב חופש כל חדרי בטן כו' ע\"ש פ\"ק דפסחים. פי' חופש חדרי בטן שהנקודה חיות שיש מהשי\"ת בכל נפש כדכ' ויפח כו' מחפשת בחורין וסדקין בנפש האדם אולי ימצא מקום ראוי להתפשט ולהאיר. ממש כאור הנר שמחפש שמן שבפתילה. ובמדרש [בפסיקתא] מפרש מלשון חירות כמו לחפשי ישלחנו. שהנקודה הנ\"ל הנק' נר ה' מגרש ההסתר. אשר אף אם האדם נשתעבד ליצה\"ר ואינו מרגיש האמת. יוכל להסתכל בעזרת נר ה' שהוא המצות שנק' נרות. וגם הביטול...",
+      "target_excerpt_he": "...כי מאחר שהי' הנס בנרות הוא להאיר למי שחשכו עיניו מראות. ובגמ' אור הנר יפה לבדיקה חיפוש מנרות דכתיב חופש כל חדרי בטן כו' ע\"ש פ\"ק דפסחים. פי' חופש חדרי בטן שהנקודה חיות שיש מהשי\"ת בכל נפש כדכ' ויפח כו' מחפשת בחורין וסדקין בנפש האדם אולי ימצא מקום ראוי להתפשט ולהאיר. ממש כאור הנר שמחפש שמן שבפתילה. ובמדרש [בפסיקתא] מפרש מלשון חירות כמו לחפשי ישלחנו. שהנקודה הנ\"ל הנק' נר ה' מגרש ההסתר. אשר אף אם האדם נשתעבד ליצה\"ר ואינו מרגיש האמת. יוכל להסתכל בעזרת נר ה' שהוא המצות שנק' נרות. וגם הביטול לעיקר החיות נשמת ה' כנ\"ל. ובגמ' נר חנוכה משמאל מזוזה בימין כו'. כי מזוזה למען ירבו הוא התדבקות בשורש כנ\"ל עולם שכולו ארוך. ונר חנוכה אף למי שאין לו התדבקות ושרוי בחושך. מ\"מ הנר חנוכה מאיר לו כמ\"ש משמאלה עושר וכבוד אף למי שאינו עוסק לשמה....",
       "relationship_type": "lineage_root",
       "footnote_he": "שני המאורות לבית קוצק וגור מדמים את נר החנוכה לבדיקת חמץ לאור הנר במסכת פסחים בחיפוש חדרי בטן ובחורין וסדקין של הנפש, אף שכל צד מאיר את הכיוון ההפוך של המבחן: השפת אמת מפרש שהנקודה הפנימית שבאדם היא עצמה נר ה׳ המגרש את ההסתר ומחפש מקום ראוי בנפש גם כשאינו מרגיש אמת, ואילו השם משמואל רואה בנר החנוכה אור המסיר את החושך המסתיר כדי שיתברר לאדם אם פנימיות לבו מתלהבת או שנטמאה וזקוקה לרפואת תורה ותפילה.",
       "verification": {
@@ -1753,7 +1741,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_70.4-6",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...שיהי' בכל יום ויום כחדשים, ואז נקרא שאיננו סר מהחינוך שכמו אתמול כך היום בחיות והתלהבות חדש, וזהו שתקנו חנוכה היינו להתעורר בחיות חדש להיות מוסיף והולך, ובודאי כמו שהוא מוסיף והולך כך באותה מדה הוא מכיר ומבין ביותר את גודל חובת לבבו כנ\"ל: ולפי האמור יובן דלעתיד כתיב ונקוטתם בפניכם, היינו שיתביישו בעיניהם דלעומת גודל המעלה שיהי' להם אז יוגדל אצלם ההכרה והידיעה את גודל חובתם אשר לא מלאו עד הנה, וזהו אחפש את ירושלים בנרות דאפי' עון זוטא נמי משתכח וכבש\"ס ריש פסחים, וזה יהי' חנוכה להיות תמיד הולך מדרגא לדרגא שבכל עת יכירו וידעו עוד יותר...",
+      "target_excerpt_he": "בפסיקתא דחנוכה לעתיד יהי' מה שכתוב אחפש את ירושלים בנרות, ונראה לפרש דהנה היוונים החשיכו עיניהם של ישראל בגזירתם, ובודאי כחם בגשמיות הי' מפני שהכניסו החושך ברוחניות בלבב ישראל, וענין חושך זה הי' לבלי יכיר את מעמדו ומצבו וכמה הוא רחוק מפרעון חובת נפשו, וחושך הוא היפוך בוקר שכתב הא\"ע שהוא לשון ביקור שמבקר ומבדיל את הצורות, ויובן ביותר לפמ\"ש הב\"ח שחטא ישראל הי' שהי' עבודתם בעצלתים ובקרירת רוח, וידוע שזה אי אפשר אם האדם יודע ומרגיש את תעודתו וחובת נפשו, וע\"כ מחמת חטא זה המשיכו עליהם את חושך היוונים והחשיכו עיניהם עוד יותר עד שהי' מדמים בנפשם שיצאו ידי חובתם בתוספת מרובה כמו שידוע שכל אדם שהוא שפל יותר מדמה בנפשו שהוא עושה צדקות ומעש\"ט עוד יותר מחובתו, ולהיפוך איש צדיק באמת הוא יודע שלעומת חובת נפשו עדיין עומד מבחוץ, ומשרע\"ה עם כל הגדולות והנפלאות אמר אתה החילות להראות את...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשני המקומות מפרש השם משמואל את נבואת צפניה ואת סוגיית אור הנר יפה לבדיקה כבחינת תודעה עצמית של הלב למרגלות הגאולה. במאמר האחר לחנוכה ההליכה מדרגה לדרגה באור החנוכה מגדילה אצל האדם את ההכרה בעוון דק שלא הרגיש בו קודם, ואילו כאן לפני הופעת שמש צדקה ומרפא משמש אור הנר המועט כלי הבחנה להסיר את החושך החיצוני ולגלות לאדם אם לבו מתלהב לה׳.",
       "verification": {
@@ -1790,7 +1778,7 @@
       "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_719.4",
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
-      "target_excerpt_he": "...אֻמּוֹת שֶׁנֶּאֱמַר (מלכים א ה, א) \"וּשְׁלֹמֹה הָיָה מוֹשֵׁל בְּכָל הַמַּמְלָכוֹת\". אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא, בָּעוֹלָם הַזֶּה אַף עַל פִּי שֶׁהָיָה בַּמִּשְׁכָּן אוֹרָה, לִכְבוֹדִי הַנֵּרוֹת הָיוּ דּוֹלְקִים לְתוֹכוֹ, אַף לֶעָתִיד לָבֹא אַף עַל פִּי שֶׁאֲנִי מְמַלֵּא יְרוּשָׁלַיִם מִכְּבוֹדִי, שֶׁנֶּאֱמַר \"קוּמִי אוֹרִי כִּי בָא אוֹרֵךְ\" וְגוֹ', אֲנִי מַדְלִיק לְתוֹכָהּ נֵרוֹת, שֶׁנֶּאֱמַר (צפניה א, יב) \"וְהָיָה בַּעֵת הַהִיא אֲחַפֵּשׂ אֶת יְרוּשָׁלַיִם בַּנֵּרוֹת\", וּכְתִיב (משלי ו, כג) \"כִּי נֵר מִצְוָה וְתוֹרָה אוֹר\",...",
+      "target_excerpt_he": "...הַקָּדוֹשׁ בָּרוּךְ הוּא, בָּעוֹלָם הַזֶּה אַף עַל פִּי שֶׁהָיָה בַּמִּשְׁכָּן אוֹרָה, לִכְבוֹדִי הַנֵּרוֹת הָיוּ דּוֹלְקִים לְתוֹכוֹ, אַף לֶעָתִיד לָבֹא אַף עַל פִּי שֶׁאֲנִי מְמַלֵּא יְרוּשָׁלַיִם מִכְּבוֹדִי, שֶׁנֶּאֱמַר \"קוּמִי אוֹרִי כִּי בָא אוֹרֵךְ\" וְגוֹ', אֲנִי מַדְלִיק לְתוֹכָהּ נֵרוֹת, שֶׁנֶּאֱמַר (צפניה א, יב) \"וְהָיָה בַּעֵת הַהִיא אֲחַפֵּשׂ אֶת יְרוּשָׁלַיִם בַּנֵּרוֹת\", וּכְתִיב (משלי ו, כג) \"כִּי נֵר מִצְוָה וְתוֹרָה אוֹר\", נֵרוֹת שֶׁל בָּשָׂר וָדָם שֶׁל חֶרֶס אוֹ שֶׁל נְחֹשֶׁת הַכֹּל לְפִי כְּבוֹדוֹ שֶׁל אָדָם, וּכְבוֹד הַשַּׁבָּת נֵרוֹתֶיהָ הֵן כְּבוֹדָהּ, אִם שְׁמַרְתֶּם נֵרוֹת שֶׁל שַׁבָּת אֲנִי מַרְאֶה לָכֶם נֵרוֹת שֶׁל צִיּוֹן, שֶׁנֶּאֱמַר \"בָּעֵת הַהִיא נְאֻם ה' אֲחַפֵּשׂ אֶת יְרוּשָׁלַיִם בַּנֵּרוֹת\", וְאֵינִי מַצְרִיךְ לָכֶם לִרְאוֹת בְּאוֹרָהּ...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "במדרש שבילקוט שמעוני מובאת ההקבלה שפירש השם משמואל בפסיקתא בין הדלקת הנרות במשכן ובמקדש לבין הנבואה אחפש את ירושלים בנרות לעתיד לבוא, שעליה בנה השם משמואל את הביאור בדבר צורך הבדיקה קודם האור הגדול.",
       "verification": {

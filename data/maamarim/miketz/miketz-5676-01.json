@@ -1245,7 +1245,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5676-01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6227,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1270,7 +1270,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-4c393989",
-      "angle_label_he": "כיוון: שנת תרע\"א מקץ ושבת חנוכה"
+      "angle_label_he": "מקץ ושבת חנוכה"
     },
     {
       "citation_id": "cit-miketz-5676-01-02",
@@ -1299,13 +1299,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5676-01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1313,16 +1313,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-f17cdab6",
-      "angle_label_he": "כיוון: דיוק במספר שתי שנות המאסר ובלשון"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s02-146",
@@ -1356,7 +1356,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5676-01-s02-146",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7151,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1383,9 +1383,7 @@
           26,
           106
         ]
-      ],
-      "angle_id": "ang-de3362ac",
-      "angle_label_he": "כיוון: דיוק במספר שתי שנות המאסר ובלשון"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s02-147",
@@ -1419,7 +1417,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5676-01-s02-147",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8214,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1446,9 +1444,7 @@
           445,
           522
         ]
-      ],
-      "angle_id": "ang-9d73b908",
-      "angle_label_he": "כיוון: דיוק במספר שתי שנות המאסר ובלשון"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s02-148",
@@ -1477,7 +1473,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5676-01-s02-148",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.814,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1504,9 +1500,7 @@
           327,
           343
         ]
-      ],
-      "angle_id": "ang-bdb1a021",
-      "angle_label_he": "כיוון: דיוק במספר שתי שנות המאסר ובלשון"
+      ]
     },
     {
       "citation_id": "cit-miketz-5676-01-06",
@@ -1535,7 +1529,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5676-01-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9175,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1562,9 +1556,7 @@
           50,
           142
         ]
-      ],
-      "angle_id": "ang-53b778dc",
-      "angle_label_he": "כיוון: ביאור מדת הזכירה כנגד גזירת השכחה"
+      ]
     },
     {
       "citation_id": "cit-iv-miketz-5676-01-s03-01",
@@ -1593,7 +1585,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-miketz-5676-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1616,7 +1608,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-08530647",
-      "angle_label_he": "כיוון: ביאור מדת הזכירה כנגד גזירת השכחה"
+      "angle_label_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה"
     },
     {
       "citation_id": "cit-miketz-5676-01-10",
@@ -1645,7 +1637,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5676-01-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6279,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -1677,7 +1669,7 @@
         ]
       ],
       "angle_id": "ang-31cb5e67",
-      "angle_label_he": "כיוון: ביאור מדת הזכירה כנגד גזירת השכחה"
+      "angle_label_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה"
     },
     {
       "citation_id": "cit-miketz-5676-01-11",
@@ -1706,14 +1698,14 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-miketz-5676-01-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7867,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.6976,
+            "relevance": 0.7299,
+            "topic_alignment": 0.7841,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1735,7 +1727,7 @@
         ]
       ],
       "angle_id": "ang-da0027a8",
-      "angle_label_he": "כיוון: ביאור מדת הזכירה כנגד גזירת השכחה"
+      "angle_label_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה"
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s03-149",
@@ -1765,13 +1757,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5676-01-s03-149",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1814,13 +1806,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5676-01-s03-150",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1862,7 +1854,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5676-01-15",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8845,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1889,9 +1881,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pirke DeRabbi Eliezer, Sefaria Vocalized Edition",
-      "source_version_url": "http://sefaria.org.il",
-      "angle_id": "ang-89de6cdc",
-      "angle_label_he": "כיוון: התקררות העבודה כסיבת הגזירה וטובתה לעורר"
+      "source_version_url": "http://sefaria.org.il"
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s04-152",
@@ -1920,7 +1910,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5676-01-s04-152",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5737,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -1955,7 +1945,7 @@
         ]
       ],
       "angle_id": "ang-3c5fdc7f",
-      "angle_label_he": "כיוון: התקררות העבודה כסיבת הגזירה וטובתה לעורר"
+      "angle_label_he": "התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות"
     },
     {
       "citation_id": "cit-miketz-5676-01-17",
@@ -1984,7 +1974,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5676-01-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7871,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -2018,7 +2008,7 @@
         }
       ],
       "angle_id": "ang-6b03f8a2",
-      "angle_label_he": "כיוון: התקררות העבודה כסיבת הגזירה וטובתה לעורר"
+      "angle_label_he": "התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות"
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s04-153",
@@ -2047,7 +2037,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5676-01-s04-153",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8167,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2083,9 +2073,7 @@
           76,
           138
         ]
-      ],
-      "angle_id": "ang-75768f5b",
-      "angle_label_he": "כיוון: התקררות העבודה כסיבת הגזירה וטובתה לעורר"
+      ]
     },
     {
       "citation_id": "cit-miketz-5676-01-18",
@@ -2114,7 +2102,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5676-01-18",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2137,7 +2125,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-152a6624",
-      "angle_label_he": "כיוון: ייחוד גאולת יוון בהקמת הטוב תחילה"
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
     },
     {
       "citation_id": "cit-miketz-5676-01-20",
@@ -2166,7 +2154,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5676-01-20",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8119,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2202,9 +2190,7 @@
           0,
           32
         ]
-      ],
-      "angle_id": "ang-585f43d2",
-      "angle_label_he": "כיוון: יישוב לשון כשעמדה מלכות יון משום"
+      ]
     },
     {
       "citation_id": "cit-miketz-5676-01-21",
@@ -2233,7 +2219,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-miketz-5676-01-21",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8254,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -2271,9 +2257,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-1b2105bc",
-      "angle_label_he": "כיוון: יישוב לשון כשעמדה מלכות יון משום"
+      ]
     },
     {
       "citation_id": "cit-miketz-5676-01-24",
@@ -2302,13 +2286,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5676-01-24",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7773,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7065,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6625,
-            "relevance": 0.819,
+            "relevance": 0.55,
             "topic_alignment": 0.7568,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2316,8 +2300,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2331,7 +2317,7 @@
           "exact_text": "שלא תזכרנה הראשונות ולא תעלינה על",
           "quote_spans": [
             [
-              69,
+              65,
               95
             ]
           ]
@@ -2342,9 +2328,7 @@
           76,
           95
         ]
-      ],
-      "angle_id": "ang-88043157",
-      "angle_label_he": "כיוון: העלאת מדת השכחה לקדושה ושילובה"
+      ]
     },
     {
       "citation_id": "cit-iv-miketz-5676-01-s06-01",
@@ -2373,7 +2357,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-miketz-5676-01-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2395,8 +2379,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-cd4e8413",
-      "angle_label_he": "כיוון: העלאת מדת השכחה לקדושה ושילובה"
+      "angle_id": "ang-ee98fdc1",
+      "angle_label_he": "העלאת מדת השכחה לקדושה ושילובה עם הזכירה בשבת ובחנוכה"
     },
     {
       "citation_id": "cit-mem-miketz-5676-01-s06-01",
@@ -2425,7 +2409,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5676-01-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7988,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
@@ -2452,7 +2436,7 @@
         ]
       ],
       "angle_id": "ang-eff24bf4",
-      "angle_label_he": "כיוון: יישוב יחס שמור שבלב וזכור שבמוח"
+      "angle_label_he": "יישוב יחס שמור שבלב וזכור שבמוח בליל שבת וביום השבת"
     },
     {
       "citation_id": "cit-mem-miketz-5676-01-s07-01",
@@ -2481,7 +2465,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5676-01-s07-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2518,9 +2502,7 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-cue-miketz-5676-01-s07-154"
         }
-      ],
-      "angle_id": "ang-bdfde73a",
-      "angle_label_he": "כיוון: קשר שבת לחנוכה על פי המהר״ל"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s07-154",
@@ -2550,13 +2532,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5676-01-s07-154",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2607,7 +2589,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5676-01-s08-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2629,14 +2611,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-a8f009b8",
-      "angle_label_he": "כיוון: מהות יוסף כהתחדשות מתמדת בחיות הקדושה",
       "quote_spans": [
         [
           43,
           73
         ]
-      ]
+      ],
+      "angle_id": "ang-edfb8d8e",
+      "angle_label_he": "מהות יוסף כהתחדשות מתמדת בחיות הקדושה בדומה לנר חנוכה"
     },
     {
       "citation_id": "cit-miketz-5676-01-36",
@@ -2665,13 +2647,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5676-01-36",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2679,23 +2661,25 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-16aada8d",
-      "angle_label_he": "כיוון: שתי הבחינות בשם יוסף ובשמות בניו",
       "extra_anchors": [
         {
           "char_start": 190,
           "char_end": 208,
           "exact_text": "אסף אלקים את חרפתי"
         }
-      ]
+      ],
+      "angle_id": "ang-16aada8d",
+      "angle_label_he": "שתי הבחינות בשם יוסף ובשמות בניו מנשה ואפרים"
     },
     {
       "citation_id": "cit-miketz-5676-01-37",
@@ -2724,12 +2708,12 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5676-01-37",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
+            "lexical_fidelity": 0.8833,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -2751,9 +2735,7 @@
           0,
           42
         ]
-      ],
-      "angle_id": "ang-48e723f5",
-      "angle_label_he": "כיוון: שתי הבחינות בשם יוסף ובשמות בניו"
+      ]
     },
     {
       "citation_id": "cit-miketz-5676-01-38",
@@ -2782,7 +2764,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5676-01-38",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.779,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2812,7 +2794,7 @@
         }
       ],
       "angle_id": "ang-1f3e2116",
-      "angle_label_he": "כיוון: שתי הבחינות בשם יוסף ובשמות בניו"
+      "angle_label_he": "שתי הבחינות בשם יוסף ובשמות בניו מנשה ואפרים"
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s10-158",
@@ -2841,7 +2823,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5676-01-s10-158",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6096,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -2870,7 +2852,7 @@
         ]
       ],
       "angle_id": "ang-2b58476d",
-      "angle_label_he": "כיוון: פשר שתי השנים בדחיית כוח השכחה"
+      "angle_label_he": "פשר שתי השנים בדחיית כוח השכחה והשבת הקדושה ככפליים"
     },
     {
       "citation_id": "cit-mem-miketz-5676-01-s10-01",
@@ -2899,7 +2881,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5676-01-s10-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8572,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2923,12 +2905,12 @@
       "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
-          41,
+          36,
           68
         ]
       ],
       "angle_id": "ang-9fbf4ba8",
-      "angle_label_he": "כיוון: ביאור אחדות שנות השבע כאיסוף"
+      "angle_label_he": "ביאור אחדות שנות השבע כאיסוף הניצוצות מול פירוד הרעב"
     },
     {
       "citation_id": "cit-mem-miketz-5676-01-s11-01",
@@ -2957,7 +2939,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5676-01-s11-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2978,9 +2960,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-a041cc4e",
-      "angle_label_he": "כיוון: פתרון קושיית שתי השנים ודברי הזוהר"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s11-159",
@@ -3009,7 +2989,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5676-01-s11-159",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6956,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
@@ -3036,9 +3016,7 @@
           327,
           343
         ]
-      ],
-      "angle_id": "ang-e1a367b7",
-      "angle_label_he": "כיוון: פתרון קושיית שתי השנים ודברי הזוהר"
+      ]
     }
   ],
   "parallels": [
@@ -3060,7 +3038,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_13.3",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...החושך יש לו זמן וקצבה ואין בו תוספות אבל בחי' האור מתחדש בכל יום ולא שייך בזה זמן כי הברכה היא למעלה מהזמן. רק בעת שיש שליטת סט\"א ויצה\"ר מתכסה האור. ובזוה\"ק ע\"פ ולא זכר שר המשקים את יוסף וישכחהו. מפרש כי החושך הוא השכחה. והאור הוא הזכירה. וע\"י שאמר יוסף כי אם זכרתני. והרשע אינו בר זכירה. לכך ניטל בחי' זכירה מיוסף וקם החושך ונתכסה האור ע\"ש. ולהבין הענין עפ\"י מ\"ש וירא אלקים כו' האור כי טוב ויבדל אמרו חז\"ל ראה שאין רשעים כדאי וגנזו לצדיקים. פי' שזה עצמו קיום האור ע\"י שנסתר מן הרשעים. ואמרו חז\"ל בנר מערבי עדות הוא לבאי עולם שהשכינה שורה בישראל. ויש להבין שנס זה הי' מבפנים מה עדות הוא. והענין הוא כי זה העדות שע\"י שנבדלו בני ישראל משאר אומות עכו\"ם יז) זכו להמשיך אור עליון ביניהם והקב\"ה שורה בישראל וממילא מאירין לכל העולם. וכענין זה שמעתי מפי מו\"ז ז\"ל עמ\"ש חז\"ל בחלוני ביהמ\"ק רחבים מבפנים כו'. להודיע שמשם אורה יוצאת...",
+      "target_excerpt_he": "...כי החושך יש לו זמן וקצבה ואין בו תוספות אבל בחי' האור מתחדש בכל יום ולא שייך בזה זמן כי הברכה היא למעלה מהזמן. רק בעת שיש שליטת סט\"א ויצה\"ר מתכסה האור. ובזוה\"ק ע\"פ ולא זכר שר המשקים את יוסף וישכחהו. מפרש כי החושך הוא השכחה. והאור הוא הזכירה. וע\"י שאמר יוסף כי אם זכרתני. והרשע אינו בר זכירה. לכך ניטל בחי' זכירה מיוסף וקם החושך ונתכסה האור ע\"ש. ולהבין הענין עפ\"י מ\"ש וירא אלקים כו' האור כי טוב ויבדל אמרו חז\"ל ראה שאין רשעים כדאי וגנזו לצדיקים. פי' שזה עצמו קיום האור ע\"י שנסתר מן הרשעים. ואמרו חז\"ל בנר מערבי עדות הוא לבאי עולם שהשכינה שורה בישראל. ויש להבין שנס זה הי' מבפנים מה עדות הוא. והענין הוא כי זה העדות שע\"י שנבדלו בני ישראל משאר אומות עכו\"ם יז) זכו להמשיך אור עליון ביניהם והקב\"ה שורה בישראל וממילא מאירין לכל העולם....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בשפת אמת מבואר שהאור הוא הזכירה המתחדשת תמיד למעלה מן הזמן, ואילו החושך הוא השכחה שפקדה את יוסף כשנשען על זכירת הרשע.",
       "verification": {
@@ -3099,7 +3077,7 @@
       "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis_41.1.3",
       "source_provider": "sefaria",
       "source_license": "CC0",
-      "target_excerpt_he": "...הָיָה לוֹ לָצֵאת, כְּאָמְרָם זִכְרוֹנָם לִבְרָכָה (בראשית רבה פט:ב) וְזֶה לְשׁוֹנָם: בִּשְׁבִיל שֶׁאָמַר ״כִּי אִם זְכַרְתַּנִי וְהִזְכַּרְתַּנִי״ נִתּוֹסְפוּ שְׁתֵּי שָׁנִים״, הֲרֵי שֶׁהוֹסִיפוּ לוֹ שְׁתֵּי שָׁנִים בְּצַעַר. וְתִמְצָא שֶׁאָמְרוּ זִכְרוֹנָם לִבְרָכָה (בראשית רבה פט:ב): ״וַיְהִי מִקֵּץ״ – ״קֵץ שָׂם לַחֹשֶׁךְ״. וּלְפִי זֶה יְכַוֵּן עַל זֶה הַדֶּרֶךְ: ״וַיְהִי״ מִסִּבַּת ״קֵץ״ שֶׁהוּא יֵצֶר הָרַע שֶׁנִּקְרָא ״קֵץ כָּל בָּשָׂר״, וְהוּא סִבָּה לְצַעֲרוֹ שֶׁל צַדִּיק שְׁנָתַיִם יָמִים. וּבָזֶה הִרְוַחְנוּ גַּם כֵּן תְּחִלַּת זֶה הַחֶשְׁבּוֹן שֶׁל שְׁנָתַיִם שֶׁהוּא לַחֲלוֹמוֹ שֶׁל שַׂר הַמַּשְׁקִים שֶׁהָיָה זְמַן זְכִירַת יוֹסֵף לְטוֹבָה. וְטַעַם שְׁתֵּי שָׁנִים בִּשְׁבִיל שֶׁאָמַר ״זְכַרְתַּנִי וְהִזְכַּרְתַּנִי״, כְּנֶגֶד כָּל זְכִירָה מָנַע ה׳ זִכְרוֹנוֹ בְּרֹאשׁ הַשָּׁנָה שֶׁהוּא זְמַן...",
+      "target_excerpt_he": "...וּבָזֶה הִרְוַחְנוּ גַּם כֵּן תְּחִלַּת זֶה הַחֶשְׁבּוֹן שֶׁל שְׁנָתַיִם שֶׁהוּא לַחֲלוֹמוֹ שֶׁל שַׂר הַמַּשְׁקִים שֶׁהָיָה זְמַן זְכִירַת יוֹסֵף לְטוֹבָה. וְטַעַם שְׁתֵּי שָׁנִים בִּשְׁבִיל שֶׁאָמַר ״זְכַרְתַּנִי וְהִזְכַּרְתַּנִי״, כְּנֶגֶד כָּל זְכִירָה מָנַע ה׳ זִכְרוֹנוֹ בְּרֹאשׁ הַשָּׁנָה שֶׁהוּא זְמַן הַזִּכָּרוֹן.",
       "relationship_type": "complementary_angle",
       "footnote_he": "בעל אור החיים מפרש שהעונש הוא מידה כנגד מידה של מניעת הזיכרון לשתי שנים בראש השנה כנגד כפל לשון זכרתני והזכרתני.",
       "verification": {
@@ -3140,7 +3118,7 @@
       "sefaria_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Genesis_6.11.10",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "ג או יאמר ותשחת הארץ לפני האלהים ותמלא הארץ חמס. על דרך שכתבנו במקום אחר בביאור דברי מאמר חז\"ל (בראשית רבה ל\"א, א') על פסוק (יחזקאל ז', י\"א) החמס קם לְמַטֵה רֶשַע וזה לשונם: החמס קם, ח\"ו אינו קם, ואם קם, למטה רשע לחיובו של רשע ופירש רש\"י שם, והאי למטה דרש כמו להטות כלומר להטותו ברשעתו. והוא תמוה שמחלק את הפסוק לשנים לעשותו בקושיא ותירוץ, ולבסוף לא נשתנה מדברי הפסוק, והנראה בזה על פי מאמר הגמרא (קידושין ל\"ט:) כל העושה מצוה אחת מטיבין לו ונוחל את הארץ וכו' ורמינהו אלו דברים שאדם אוכל פירותיהן בעולם הזה והקרן קיימת לעולם הבא וכו', ופירש רש\"י ומשמע דהני הוא דאוכל פירות והקרן קיימת אבל מצוה אחרת לא, ואנן תנן סתם כל העושה מצוה אחת מטיבין לו ונוחל את הארץ. אמר ר' יהודה הכי קאמר כל העושה מצוה אחת יתירה על זכויותיו. ומקשה מכלל דהנך (פירוש אלו דברים שאוכל פירותיהן וכו') אפילו בחדא נמי ופירש רש\"י בתמיה והא רובא עוונות...",
+      "target_excerpt_he": "...ממדת פורענות, מכל שכן בעבירה שלא יכריע עבירה אחת או שתים להקרא רשע על ידי זה, ולכן תמהו חז\"ל החמס קם ח\"ו שהחמס לבד יהיה קם שיהיה בזה נקרא רשע ואם הכתוב מיירי כשעבירת החמס הוא יותר על מחצה עוונותיו יקשה למה נקט דוקא חמס והלא בכל עבירות שבתורה כן הוא כשאחת יתירה על הרוב שם רשע יקרא לו, ויוכרח לתרץ כתירוץ הגמרא כשהוא על המשקל השוה במחצה זכויות ומחצה עוונות, והחמס הוא מהמחצה עבירות אז יכריע את הכף להיות נקרא רשע גמור ולדון אותו על רשעו, וזה אמרם ח\"ו שיהיה הוא לבדו קם להיות בו די שידון על ידו בבחינת הרשע ובודאי אינו קם ואם קם הוא רק למטה רשע להטותו לרשע, שיטה ויכריע עוון הזה להקרא רשע על ידו אף במחצה עוונות לבד ולהיות נידון בדיני הרשע כי גדלה עוונו במה שהרע לשמים ולבריות, ואוי לרשע רע כי גמול ידיו יעשה לו, וזה מאמר הכתוב ותשחת הארץ לפני האלהים פירוש שהארץ נשחתה בכל שאר...",
       "relationship_type": "complementary_angle",
       "footnote_he": "בספר באר מים חיים נדרש המדרש על כוחם של רשעים שאינו מתקיים מצד עצמו אלא להטותם ולגמור את חיובם.",
       "verification": {

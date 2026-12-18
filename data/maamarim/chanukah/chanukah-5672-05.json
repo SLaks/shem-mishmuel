@@ -720,7 +720,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-05-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8395,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -776,9 +776,7 @@
           459,
           554
         ]
-      ],
-      "angle_id": "ang-cad371fe",
-      "angle_label_he": "כיוון: ביאור מחלוקת בית שמאי ובית הלל"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-05-s02-02",
@@ -805,7 +803,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-05-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -833,9 +831,7 @@
           180,
           268
         ]
-      ],
-      "angle_id": "ang-24e86a46",
-      "angle_label_he": "כיוון: ביאור מחלוקת בית שמאי ובית הלל"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-05-s02-03",
@@ -862,13 +858,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-05-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5612,
-          "weakest_dimension": "topic_alignment",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5325,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3458,
-            "relevance": 0.6979,
+            "lexical_fidelity": 0.3263,
+            "relevance": 0.4993,
             "topic_alignment": 0.3338,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -877,7 +873,7 @@
             "chronological_plausibility": 0.92
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
@@ -890,9 +886,7 @@
           74,
           121
         ]
-      ],
-      "angle_id": "ang-f12e5f93",
-      "angle_label_he": "כיוון: ביאור מחלוקת בית שמאי ובית הלל"
+      ]
     },
     {
       "citation_id": "cit-cue-chanukah-5672-05-s02-009",
@@ -922,13 +916,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-chanukah-5672-05-s02-009",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -977,7 +971,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5672-05-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1011,7 +1005,7 @@
         }
       ],
       "angle_id": "ang-cb02ecfd",
-      "angle_label_he": "כיוון: ביאור מחלוקת בית שמאי ובית הלל"
+      "angle_label_he": "ביאור מחלוקת בית שמאי ובית הלל בהסרת קליפת הגסות היוונית"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s02-05",
@@ -1038,13 +1032,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-05-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7241,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7583,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5481,
-            "relevance": 0.8693,
+            "lexical_fidelity": 0.6102,
+            "relevance": 0.9,
             "topic_alignment": 0.7269,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1066,9 +1060,7 @@
           453,
           492
         ]
-      ],
-      "angle_id": "ang-44a761e1",
-      "angle_label_he": "כיוון: ביאור מחלוקת בית שמאי ובית הלל"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-05-s02-06",
@@ -1095,13 +1087,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5672-05-s02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1109,8 +1101,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1125,7 +1119,7 @@
         ]
       ],
       "angle_id": "ang-aca92f98",
-      "angle_label_he": "כיוון: ביאור מחלוקת בית שמאי ובית הלל"
+      "angle_label_he": "ביאור מחלוקת בית שמאי ובית הלל בהסרת קליפת הגסות היוונית"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s02-09",
@@ -1153,7 +1147,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5672-05-s02-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1177,7 +1171,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-f15096bc",
-      "angle_label_he": "כיוון: ביאור מחלוקת בית שמאי ובית הלל"
+      "angle_label_he": "ביאור מחלוקת בית שמאי ובית הלל בהסרת קליפת הגסות היוונית"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s03-01",
@@ -1204,13 +1198,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-05-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1218,8 +1212,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1234,7 +1230,7 @@
         ]
       ],
       "angle_id": "ang-2812684d",
-      "angle_label_he": "כיוון: שתי העצות להסרת הגסות ומקומן"
+      "angle_label_he": "שתי העצות להסרת הגסות ומקומן במחלוקת בית שמאי ובית הלל"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s03-02",
@@ -1262,7 +1258,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5672-05-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8612,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1286,7 +1282,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-b770d50d",
-      "angle_label_he": "כיוון: שתי העצות להסרת הגסות ומקומן"
+      "angle_label_he": "שתי העצות להסרת הגסות ומקומן במחלוקת בית שמאי ובית הלל"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s03-03",
@@ -1306,7 +1302,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בשם משמואל נכתב 'אצבעותיך... כננת' ובנוסח המסורה בספריא: 'אצבעתיך... כוננתה'."
+        "girsa_variant_note_he": "בשם משמואל נכתב 'אצבעותיך... כננת' ובנוסח המסורה בנוסח המקרא: 'אצבעתיך... כוננתה'."
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1314,7 +1310,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5672-05-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7044,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
@@ -1340,7 +1336,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-7730a31c",
-      "angle_label_he": "כיוון: שתי העצות להסרת הגסות ומקומן"
+      "angle_label_he": "שתי העצות להסרת הגסות ומקומן במחלוקת בית שמאי ובית הלל"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s03-04",
@@ -1367,7 +1363,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5672-05-s03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8848,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1408,9 +1404,7 @@
           249,
           450
         ]
-      ],
-      "angle_id": "ang-7bc7a958",
-      "angle_label_he": "כיוון: שתי העצות להסרת הגסות ומקומן"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-05-s03-05",
@@ -1437,13 +1431,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5672-05-s03-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1486,7 +1480,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-05-s03-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8412,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1515,8 +1509,8 @@
           208
         ]
       ],
-      "angle_id": "ang-81290564",
-      "angle_label_he": "כיוון: שתי העצות להסרת הגסות ומקומן"
+      "angle_id": "ang-d9d1ef7c",
+      "angle_label_he": "שתי העצות להסרת הגסות ומקומן במחלוקת בית שמאי ובית הלל"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s03-08",
@@ -1543,13 +1537,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-05-s03-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7914,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7038,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1557,8 +1551,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1573,7 +1569,7 @@
         ]
       ],
       "angle_id": "ang-2146b441",
-      "angle_label_he": "כיוון: יישוב הפסיקתא הקוראת לחיפוש ירושלים"
+      "angle_label_he": "יישוב הפסיקתא הקוראת לחיפוש ירושלים בנרות לעתיד בשם חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s04-01",
@@ -1605,7 +1601,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-05-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8478,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1634,8 +1630,8 @@
           107
         ]
       ],
-      "angle_id": "ang-0ea505e6",
-      "angle_label_he": "כיוון: פירוש שמן זית זך לפי בית"
+      "angle_id": "ang-a0ce7bbc",
+      "angle_label_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה"
     }
   ],
   "parallels": [
@@ -1657,7 +1653,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_35",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "שנת תרע\"ז. ליל א' בש\"א יום ראשון מדליק שמונה מכאן ואילך פוחת והולך, ובה\"א יום ראשון מדליק אחת מכאן ואילך מוסיף והולך וכו', טעמא דב\"ש כנגד פרי החג וטעמא דב\"ה דמעלין בקודש ואין מורידין, נראה לפרש דהנה יש לומר שני ענינים במצות נר חנוכה, ענין אחד דבעיקר הנס בנרות המנורה הקשו המפרשים למה הוצרך לנס הלא טומאה דחוי' בציבור, ותירצו שהוא להראות חיבתן של ישראל ושעבודתם נרצה, ומובן דכמים פנים אל פנים וכו' גרם בלב ישראל אהבה עצומה לאביהן שבשמים, וכן בכל שנה ושנה בזמן הזה מתעורר האהבה, וידועין דברי הרמב\"ן בפסוק אם תעירו ואם תעוררו את האהבה עד...",
+      "target_excerpt_he": "שנת תרע\"ז. ליל א' בש\"א יום ראשון מדליק שמונה מכאן ואילך פוחת והולך, ובה\"א יום ראשון מדליק אחת מכאן ואילך מוסיף והולך וכו', טעמא דב\"ש כנגד פרי החג וטעמא דב\"ה דמעלין בקודש ואין מורידין, נראה לפרש דהנה יש לומר שני ענינים במצות נר חנוכה, ענין אחד דבעיקר הנס בנרות המנורה הקשו המפרשים למה הוצרך לנס הלא טומאה דחוי' בציבור, ותירצו שהוא להראות חיבתן של ישראל ושעבודתם נרצה, ומובן דכמים פנים אל פנים וכו' גרם בלב ישראל אהבה עצומה לאביהן שבשמים, וכן בכל שנה ושנה בזמן הזה מתעורר האהבה, וידועין דברי הרמב\"ן בפסוק אם תעירו ואם תעוררו את האהבה עד שתחפץ, היינו כאשר בא בלב האדם אהבה להשי\"ת יניח אותו בחפץ של מצוה עכ\"ד, כי יכול מזה להשתלשל ח\"ו אהבה חיצוניות, וחפץ של מצוה הוא כלי ושמירה שלא תצא לחוץ, ויש לומר שזהו ענין נר חנוכה חפץ של מצוה שיהי' כלי לאהבה, ויש לומר עוד שענין נר חנוכה היות...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר מאוחר יותר משנת תרעז חוזר השם משמואל לאותה מחלוקת בדיוק בטעמי פרי החג ומעלין בקודש, ומבאר שם שהמחלוקת נוגעת ליסוד האהבה שבין ישראל לאביהם שבשמים כמים הפנים לפנים המתגלה בנס הנרות. כאן בשנת תרעב מוארת המחלוקת מצד בירור החכמה ועקירת גסות הרוח היוונית: כנגד פרי החג מבטא הכנעת שבעים אומות וקליפת הגאווה, ואילו מעלין בקודש מורה על התגדלות ההשתוקקות ההולכת וגוברת מתוך הסתכלות ברוממות ה׳.",
       "verification": {
@@ -1694,7 +1690,7 @@
       "sefaria_url": "https://www.sefaria.org/Chatam_Sofer_on_Torah%2C_Vayeshev_69",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "בפרק במה מדליקין ת\"ר בית שמאי אומרים ביום ראשון מדליק שמונה מכאן מאילך פוחת והולך וב\"ה אומרים ביום ראשון מדליק אחד מכאן ואילך מוסיף והולך ואמרו בגמ' לחד מ\"ד לב\"ש הטעם נגד ימים היוצאים ולב\"ה הטעם נגד ימים הנכנסי' ואמרו שם בגמ' על דרגיל בשרגא הו' לי' בנים ת\"ח כי הדלקת מנורה גורם הצלחה בתורה, הן לחדודי כפתור ופרח ציצים ופרחים לתורה, הן לאוקמא גרסא לזכרון, ועל זה מרמז \"משוקדים\" והנה לעת זקנה מוסיף והולך השכל בישישים חכמה ואורך ימים תבונה, ובהיפוך כי גרסא דינוקתא אדם זוכר והזקנה משכח וע\"כ ב\"ש דהי' מחדד טפי ולא צריך להדליק כ\"א להוסיף זכרון...",
+      "target_excerpt_he": "בפרק במה מדליקין ת\"ר בית שמאי אומרים ביום ראשון מדליק שמונה מכאן מאילך פוחת והולך וב\"ה אומרים ביום ראשון מדליק אחד מכאן ואילך מוסיף והולך ואמרו בגמ' לחד מ\"ד לב\"ש הטעם נגד ימים היוצאים ולב\"ה הטעם נגד ימים הנכנסי' ואמרו שם בגמ' על דרגיל בשרגא הו' לי' בנים ת\"ח כי הדלקת מנורה גורם הצלחה בתורה, הן לחדודי כפתור ופרח ציצים ופרחים לתורה, הן לאוקמא גרסא לזכרון, ועל זה מרמז \"משוקדים\" והנה לעת זקנה מוסיף והולך השכל בישישים חכמה ואורך ימים תבונה, ובהיפוך כי גרסא דינוקתא אדם זוכר והזקנה משכח וע\"כ ב\"ש דהי' מחדד טפי ולא צריך להדליק כ\"א להוסיף זכרון והוא פוחת לעת זקנה ע\"כ פוחת והולך וב\"ה הדליקו להוסיף חידוד ע\"כ מוסיף והולך:",
       "relationship_type": "complementary_angle",
       "footnote_he": "החתם סופר מקשר אף הוא את מחלוקת בית שמאי ובית הלל במסכת שבת לענין כוח השכל והתורה, אלא שהוא נדרש לטעם ימים היוצאים וימים הנכנסים וגמרא דרגיל בשרגא הוי ליה בנים תלמידי חכמים: לדעתו המחלוקת מבטאת שתי דרכים בחידוד השכל ושמירת הזכרון מימי הנעורים אל הזקנה, בהשלמה לביאור השם משמואל על תיקון חכמת האדם והתרוממותו בעבודת הבורא.",
       "verification": {

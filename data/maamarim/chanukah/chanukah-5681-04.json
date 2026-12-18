@@ -599,7 +599,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5681-04-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.718,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -621,9 +621,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-339bcb31",
-      "angle_label_he": "כיוון: קושיא מדוע לשון קבעום נאמר דווקא"
+      "source_version_url": "https://www.sefaria.org"
     },
     {
       "citation_id": "cit-chanukah-5681-04-s03-01",
@@ -643,7 +641,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בשמ״ש 'בגזירותיהם' ובמדרש בספריא 'בגזרותיהן', וכן הדרשה על 'חשיכה נופלת עליו' אינה מופיעה בקטע זה של בראשית רבה ב, ד."
+        "girsa_variant_note_he": "בשמ״ש 'בגזירותיהם' ובמדרש בנוסח המקור 'בגזרותיהן', וכן הדרשה על 'חשיכה נופלת עליו' אינה מופיעה בקטע זה של בראשית רבה ב, ד."
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -651,22 +649,24 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5681-04-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7199,
-          "weakest_dimension": "lexical_fidelity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6208,
+          "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5606,
-            "relevance": 0.7391,
+            "relevance": 0.7392,
             "topic_alignment": 0.7812,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_provider": "sefaria",
@@ -683,8 +683,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-a235ebc0",
-      "angle_label_he": "כיוון: יישוב קושית הנס בכוונת יון לטמא"
+      "angle_id": "ang-564bd1de",
+      "angle_label_he": "יתרון חכמת יוון בטבע והצורך בשבירתה בכוח שמעל הטבע"
     },
     {
       "citation_id": "cit-iv-chanukah-5681-04-s03-01",
@@ -713,7 +713,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-chanukah-5681-04-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -750,8 +750,8 @@
           119
         ]
       ],
-      "angle_id": "ang-3eaf8b81",
-      "angle_label_he": "כיוון: שני סוגי חושך וייחוד אור יום"
+      "angle_id": "ang-80d20a19",
+      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
     },
     {
       "citation_id": "cit-chanukah-5681-04-s03-03",
@@ -778,7 +778,7 @@
         "confidence": 0.75,
         "audit_id": "aud-cit-chanukah-5681-04-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6866,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -805,12 +805,12 @@
           29
         ]
       ],
-      "angle_id": "ang-185e89b8",
-      "angle_label_he": "כיוון: רמז שלוש קליפות חושך והכנעתן בידי",
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Zholkva, 1864",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990018376830205171/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990018376830205171/NLI",
+      "angle_id": "ang-185e89b8",
+      "angle_label_he": "ביאור מידת יוון כחושך הכולל שלוש קליפות ושלוש עבירות"
     },
     {
       "citation_id": "cit-chanukah-5681-04-s03-04",
@@ -837,13 +837,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5681-04-s03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -886,13 +886,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5681-04-s03-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -935,7 +935,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5681-04-s03-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8228,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -965,7 +965,7 @@
         ]
       ],
       "angle_id": "ang-8a00e937",
-      "angle_label_he": "כיוון: ביאור מידת יוון כחושך הכולל שלוש"
+      "angle_label_he": "ביאור מידת יוון כחושך הכולל שלוש קליפות ושלוש עבירות"
     },
     {
       "citation_id": "cit-chanukah-5681-04-s03-07",
@@ -992,7 +992,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-04-s03-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8561,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1017,12 +1017,12 @@
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
-          83,
+          77,
           111
         ]
       ],
       "angle_id": "ang-7e392080",
-      "angle_label_he": "כיוון: תיקון שלוש העבירות על ידי"
+      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות"
     },
     {
       "citation_id": "cit-chanukah-5681-04-s03-08",
@@ -1049,7 +1049,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-chanukah-5681-04-s03-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1081,7 +1081,7 @@
         ]
       ],
       "angle_id": "ang-aaf033b3",
-      "angle_label_he": "כיוון: קטרוג הערלה ופירוד ישראל ותיקון"
+      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל"
     },
     {
       "citation_id": "cit-chanukah-5681-04-s04-01",
@@ -1108,13 +1108,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5681-04-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1159,13 +1159,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5681-04-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7914,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7038,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1173,8 +1173,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
@@ -1186,9 +1188,7 @@
           140,
           177
         ]
-      ],
-      "angle_id": "ang-f3d13b03",
-      "angle_label_he": "כיוון: נטילת מעלת ההתכללות מיוון ברמז חלקי"
+      ]
     },
     {
       "citation_id": "cit-cue-chanukah-5681-04-s05-076",
@@ -1218,13 +1218,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-chanukah-5681-04-s05-076",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1264,7 +1264,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5681-04-s05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1292,9 +1292,7 @@
           165,
           189
         ]
-      ],
-      "angle_id": "ang-df4d10f5",
-      "angle_label_he": "כיוון: מידת הקיום של יעקב בכסא המשולש"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-04-s05-03",
@@ -1322,7 +1320,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5681-04-s05-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7178,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
@@ -1348,7 +1346,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
       "angle_id": "ang-a25ea80c",
-      "angle_label_he": "כיוון: ביאור שלוש תקנות חנוכה נרות הלל"
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון"
     }
   ],
   "parallels": [
@@ -1370,7 +1368,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_58.9-10",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "קבעום ועשאן ימים טובים בהלל והודאה, נראה מלשון קבעום דאורות שישראל משיגים בחנוכה יש להם קביעות ואינם מסתלקים אחר החנוכה, ואינם כמו שבתות וימים טובים שאין נמשך ההארה מהם אלא תלת יומי אחר שבתא שעדיין נקרא אחר השבת, ולאחר מכאן אין מבדילין, או לכל ששת ימי המעשה, דמינייהו שיתא יומין מתברכין, וביו\"ט נמשך שלשים יום שעד אז נקרא אחר יו\"ט כבש\"ס גיטין, אבל מחנוכה נשאר לעולם, והטעם יש לומר ששבת ויו\"ט שאסור במלאכה אז האדם נגבהה והוא זמן עליית העולמות, ור\"ח נמי אסור קצת במלאכה כמ\"ש התוס' מגילה מדקרי לי' לערב ר\"ח יום המעשה מכלל דר\"ח לאו יום המעשה...",
+      "target_excerpt_he": "קבעום ועשאן ימים טובים בהלל והודאה, נראה מלשון קבעום דאורות שישראל משיגים בחנוכה יש להם קביעות ואינם מסתלקים אחר החנוכה, ואינם כמו שבתות וימים טובים שאין נמשך ההארה מהם אלא תלת יומי אחר שבתא שעדיין נקרא אחר השבת, ולאחר מכאן אין מבדילין, או לכל ששת ימי המעשה, דמינייהו שיתא יומין מתברכין, וביו\"ט נמשך שלשים יום שעד אז נקרא אחר יו\"ט כבש\"ס גיטין, אבל מחנוכה נשאר לעולם, והטעם יש לומר ששבת ויו\"ט שאסור במלאכה אז האדם נגבהה והוא זמן עליית העולמות, ור\"ח נמי אסור קצת במלאכה כמ\"ש התוס' מגילה מדקרי לי' לערב ר\"ח יום המעשה מכלל דר\"ח לאו יום המעשה הוא, וע\"כ ממילא אחר שהאדם שב למלאכתו שוב איננו במקומו הראשון שקיבל שם ההארה, אבל חנוכה שאין בו איסור מלאכה, והאורות יורדין למטה, ע\"כ אינם מסתלקין אחר החנוכה, וזהו לשון קבעום:...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשני המאמרים דורש השם משמואל את הפועל קבעום כמציין קיום נצחי שאינו חולף ואינו מתבטל. בחנוכה תר\"פ מוסבר ההבדל מצד הזמן והעבודה: בעוד הארת שבת ויום טוב האסורים במלאכה עולה ומסתלקת לאחר ימי השביתה, הרי אור חנוכה המותר במלאכה נקבע ונשאר בעולם המעשה לעולם; ואילו במאמרנו מתבאר כוח הקיום משורשו במרכבת האבות, שמידת יעקב השלימה ללא פסולת היא הרגל השלישית המעמידה קביעות בנר המשולש של כלי שמן ואור כנגד גוף נפש ושכל.",
       "verification": {
@@ -1407,7 +1405,7 @@
       "sefaria_url": "https://www.sefaria.org/Ben_Yehoyada_on_Shabbat_21b.4",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וְהוֹדָאָה. מקשים, למה לא קבעום משנה הראשונה? ונראה לי בס\"ד בשנה ראשונה עשו ח' ימים טובים בהכרח מפני הנסים שנעשו בהם בשמן, וכל יום שנעשה בו הנס בשמן מוכרחים לעשותו יום טוב, אך לשנה אחרת ראו חכמי הדור שאותה ההארה שהיתה בשמים למעלה בשנה שעברה שהיה בה הנס חזרה ונתגלית בשנה זו והבינו שבשמים קבעו ימים אלה לאותה ההארה בכל שנה ולכך גם הם עֲשָׂאוּם יָמִים טוֹבִים למטה. ולפי זה מ\"ש 'קְבָעוּם' לא קאי על בית דין שלמטה אלא קאי על השמים ממעל, שהוא כמו ענין הפורים דכתיב בהם (אסתר ט,...",
+      "target_excerpt_he": "...ולפי זה מ\"ש 'קְבָעוּם' לא קאי על בית דין שלמטה אלא קאי על השמים ממעל, שהוא כמו ענין הפורים דכתיב בהם (אסתר ט, כח) וְהַיָּמִים הָאֵלֶּה נִזְכָּרִים וְנַעֲשִׂים, ודרשו רבותינו ז\"ל נִזְכָּרִים למעלה וְנַעֲשִׂים למטה, וכן כאן קְבָעוּם למעלה בגילוי ההארה וַעֲשָׂאוּם למטה ימים טובים בהלל והודאה. ובזה יש להבין נמי כונת השואל מַאי חֲנֻכָּה? דהוה ליה למימר 'חנוך' על שם החנוך של בית המקדש שנתחנך בעבודה ובהדלקת המנורה, ומשני דְּתָנוּ רַבָּנָן וכו' לְשָׁנָה אַחֶרֶת קְבָעוּם למעלה וַעֲשָׂאוּם למטה, ולכן הטילו בה ה\"א בסופה כי זה כלל ידוע כל ה\"א שבסוף תיבה מורה על הרבוי, וכן כאן שנתרבית ההארה שלה שהיא מתגלית בכל שנה ושנה, גם חנוך לשון זכר שאינו מתעבר וחנוכה לשון נקבה שמתעברת ויולדת, כן זו מתעברת ויולדת כי ההארה שלה נולדת כל שנה.",
       "relationship_type": "dialectical_contrast",
       "footnote_he": "שני המפרשים עומדים על הדיוק הלשוני שבין קבעום לבין עשאום ימים טובים בהלל והודאה, אך מסיקים ממנו שתי משמעויות שונות בתכלית. הבן יהוידע מבאר כי המילה קבעום כלל אינה מוסבת על תקנת בית דין שלמטה, אלא על הקביעה השמימית שהחזירה את ההארה בשנה השניה, ורק אחר כך עשאום חכמים למטה ימים טובים; לעומתו משייך השם משמואל את הפועל קבעום להדלקת הנרות שתיקנו החשמונאים למטה, המבטאת את הקביעות והקיום הנצחי של שלמות יעקב בגוף נפש ושכל.",
       "verification": {

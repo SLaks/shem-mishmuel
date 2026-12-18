@@ -273,14 +273,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-07-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6118,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6109,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.39,
-            "relevance": 0.6056,
-            "topic_alignment": 0.6883,
+            "relevance": 0.6024,
+            "topic_alignment": 0.6831,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -302,8 +302,8 @@
           258
         ]
       ],
-      "angle_id": "ang-748ef06b",
-      "angle_label_he": "כיוון: נר חנוכה בשמאל כדחיית קליפת הגאוה"
+      "angle_id": "ang-63d582da",
+      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה"
     },
     {
       "citation_id": "cit-chanukah-5673-07-s02-02",
@@ -330,7 +330,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5673-07-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -354,7 +354,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "angle_id": "ang-dfc84f61",
-      "angle_label_he": "כיוון: נר חנוכה בשמאל כדחיית קליפת הגאוה"
+      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה"
     },
     {
       "citation_id": "cit-chanukah-5673-07-s02-03",
@@ -381,14 +381,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-07-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7477,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8234,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.5985,
-            "relevance": 0.8742,
-            "topic_alignment": 0.7068,
+            "lexical_fidelity": 0.7275,
+            "relevance": 0.9,
+            "topic_alignment": 0.8075,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -396,7 +396,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -410,8 +410,8 @@
           124
         ]
       ],
-      "angle_id": "ang-4ae9d362",
-      "angle_label_he": "כיוון: התעוררות לדורות לנפש המתיאשת כשהיא מיצרה"
+      "angle_id": "ang-07d62edc",
+      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
     },
     {
       "citation_id": "cit-chanukah-5673-07-s02-04",
@@ -438,14 +438,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-07-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6106,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6115,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.414,
-            "relevance": 0.6752,
-            "topic_alignment": 0.4556,
+            "relevance": 0.6829,
+            "topic_alignment": 0.4562,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -468,7 +468,7 @@
         ]
       ],
       "angle_id": "ang-11805a6b",
-      "angle_label_he": "כיוון: נר חנוכה בשמאל כדחיית קליפת הגאוה"
+      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה"
     },
     {
       "citation_id": "cit-cue-chanukah-5673-09-s02-017",
@@ -497,14 +497,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5673-09-s02-017",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6257,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6255,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4305,
-            "relevance": 0.6598,
-            "topic_alignment": 0.5522,
+            "relevance": 0.6583,
+            "topic_alignment": 0.5523,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -534,12 +534,10 @@
           235
         ],
         [
-          365,
+          359,
           398
         ]
-      ],
-      "angle_id": "ang-aa3bb7e9",
-      "angle_label_he": "כיוון: נר חנוכה בשמאל כדחיית קליפת הגאוה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5673-07-s02-06",
@@ -566,13 +564,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5673-07-s02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -580,8 +578,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -600,12 +600,12 @@
       ],
       "quote_spans": [
         [
-          36,
+          29,
           71
         ]
       ],
       "angle_id": "ang-0cd29d4e",
-      "angle_label_he": "כיוון: נר חנוכה בשמאל כדחיית קליפת הגאוה"
+      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה"
     }
   ],
   "parallels": [
@@ -650,7 +650,7 @@
       "parallel_id": "par-chanukah-5673-09-03",
       "tier": "iyun",
       "seg_index": 2,
-      "dibur_hamatchil_he": "מזוזה בימין ונר חנוכה בשמאל",
+      "dibur_hamatchil_he": "מזוזה בימין ונר חנוכה בשמאל, ונראה דהנה",
       "target_work": {
         "sefer_he": "שפת אמת",
         "author_he": "רבי יהודה אריה לייב אלתר מגור",
@@ -701,7 +701,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_5.1-11",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...שאמרו ז\"ל ביתך דרך ביאתך, כי היא שמירת הכניסה ולא היציאה, אך נר חנוכה שהענין פרסומי ניסא והוא התפשטות קדושה אף לרה\"ר עלמא דפרודא, וע\"כ חשבינן מפנים לחוץ, היינו שהקדושה שהיא ברה\"י מתפשטת לרה\"ר, וע\"כ אף נר חנוכה המצוה בימין כי כל פנות שאתה פונה לא יהא אלא לימין, אלא שבמזוזה חשבינן ימין הכניסה ונר חנוכה ימין היציאה שהוא שמאל הכניסה, אך יש להבין א\"כ אף בבית שאין שם מזוזה הי' צריך ליתן נר חנוכה בשמאל שהוא ימין היציאה והרי הדין בבית שאין שם מזוזה נותנין נר חנוכה בימין הכניסה כמבואר בפוסקים: ונראה דהנה בזוה\"ק ח\"א (רל\"ח:) בפסוק לא תירא לביתה...",
+      "target_excerpt_he": "...שאמר לשר המשקין זכרתני והזכרתני, שבודאי לאו בשביל כפל הלשון בעלמא, כי העונש בא בשביל שבטח בשר המשקין ומה נ\"מ אם אמר שתי פעמים זכירה או פעם אחת, גם יש להתבונן בגוף הענין שבין יוסף לאחיו, ונראה להקדים מאמר הש\"ס שבת נר חנוכה משמאל ומזוזה בימין, והענין כי מזוזה היא שמירה לבית שלא יכנסו כחות חיצונים ומזיקים כבמדרש אתה בפנים והקב\"ה שומר אותך מבחוץ, וכל לשון שמירת בית הוא שלא יכנס דבר זר, וע\"כ מצות מזוזה מימין הכניסה ולא מימין היציאה כמו שאמרו ז\"ל ביתך דרך ביאתך, כי היא שמירת הכניסה ולא היציאה, אך נר חנוכה שהענין פרסומי ניסא והוא התפשטות קדושה אף לרה\"ר עלמא דפרודא, וע\"כ חשבינן מפנים לחוץ, היינו שהקדושה שהיא ברה\"י מתפשטת לרה\"ר, וע\"כ אף נר חנוכה המצוה בימין כי כל פנות שאתה פונה לא יהא אלא לימין, אלא שבמזוזה חשבינן ימין הכניסה ונר חנוכה ימין היציאה שהוא שמאל הכניסה, אך יש להבין...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בפרשת מקץ מבאר השם משמואל שמצוות נר חנוכה היא פרסום הנס והתפשטות הקדושה מרשות היחיד אל רשות הרבים, ולכן מודד הוא מצד היציאה מפנים לחוץ שבה שמאל הכניסה היא ימין היציאה. בעוד שמקץ מדגיש את היציאה להאיר עלמא דפרודא, כאן מתמקדת בחינת שמאל דוחה בדחיית חושך הגאווה הבולע את האור.",
       "verification": {

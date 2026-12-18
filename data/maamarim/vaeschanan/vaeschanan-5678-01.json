@@ -563,7 +563,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5678-01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8463,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -617,9 +617,7 @@
           41,
           139
         ]
-      ],
-      "angle_id": "ang-941bc2f3",
-      "angle_label_he": "כיוון: הבאת דברי המדרש שסמיכת גאולה לתפילה"
+      ]
     },
     {
       "citation_id": "cit-mem-vaeschanan-5678-01-s02-01",
@@ -648,13 +646,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5678-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.952,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7769,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -662,8 +660,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
@@ -672,12 +672,10 @@
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html",
       "quote_spans": [
         [
-          67,
+          61,
           82
         ]
-      ],
-      "angle_id": "ang-6ee5a9a4",
-      "angle_label_he": "כיוון: הבאת דברי המדרש שסמיכת גאולה לתפילה"
+      ]
     },
     {
       "citation_id": "cit-cue-vaeschanan-5678-01-s03-077",
@@ -706,7 +704,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vaeschanan-5678-01-s03-077",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7536,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -737,9 +735,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Or_HaChaim_on_Deuteronomy_6.4.1",
-      "angle_id": "ang-49791b97",
-      "angle_label_he": "כיוון: דיוק כפל שם הויה בקריאת שמע"
+      "source_version_url": "https://www.sefaria.org/Or_HaChaim_on_Deuteronomy_6.4.1"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5678-01-s03-078",
@@ -768,7 +764,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vaeschanan-5678-01-s03-078",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8234,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -795,9 +791,7 @@
           0,
           8
         ]
-      ],
-      "angle_id": "ang-bfb4f808",
-      "angle_label_he": "כיוון: דיוק כפל שם הויה בקריאת שמע"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5678-01-02",
@@ -826,7 +820,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5678-01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5796,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -842,6 +836,7 @@
           },
           "action_flags": [
             "MISSING_RARE_IDF",
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "DANGLING_PREFIX_TAIL"
           ],
           "recommended_action": "blind_review_relevance"
@@ -852,7 +847,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-bfc1ad5b",
-      "angle_label_he": "בלעדיות הנהגת ה׳ בשמים ובארץ",
+      "angle_label_he": "הכללת הנפש ביחוד ה׳ וחובת ההתבוננות וההתפעלות בלב",
       "expounding_sources": [
         {
           "sefaria_ref": "Ralbag Beur HaMilot on Torah, Deuteronomy 4:35:1",
@@ -911,7 +906,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vaeschanan-5678-01-s04-079",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4913,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -934,9 +929,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Ohr Hachama, Peremyshl, 1896-1898",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI",
-      "angle_id": "ang-e7f6564f",
-      "angle_label_he": "כיוון: הכללת הנפש ביחוד ה׳"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI"
     },
     {
       "citation_id": "cit-vaeschanan-5678-01-06",
@@ -965,7 +958,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5678-01-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -988,7 +981,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-08e960cb",
-      "angle_label_he": "הכרת הבורא מתוך דברי התורה",
+      "angle_label_he": "מדרגת השמירה על פתח הלב מול התגברות אור הנשמה המזכך הרע",
       "expounding_sources": [
         {
           "sefaria_ref": "Midrash Tannaim on Deuteronomy 6:6:1",
@@ -1028,7 +1021,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5678-01-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5753,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -1059,7 +1052,7 @@
         ]
       ],
       "angle_id": "ang-0ceeb169",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-vaeschanan-5678-01-03",
@@ -1088,7 +1081,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5678-01-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1111,7 +1104,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
       "angle_id": "ang-62295b8c",
-      "angle_label_he": "חידוש בקשות המעורר כוונת הלב",
+      "angle_label_he": "השוואת תפילה סדורה שבלחש לתפילת צרה שבקול וראיה מן הזוהר",
       "expounding_sources": [
         {
           "sefaria_ref": "Shenei Luchot HaBerit, Aseret HaDibrot, Tamid, Ner Mitzva 18",
@@ -1151,7 +1144,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5678-01-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1174,7 +1167,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
       "angle_id": "ang-63e226e9",
-      "angle_label_he": "פינוי הלב וכוונת התחנונים בתפילה",
+      "angle_label_he": "קושיית תפילת קבע והתמיהה כיצד יתפללו רוב העולם בלא חידוש",
       "expounding_sources": [
         {
           "sefaria_ref": "Mishneh Torah, Prayer and the Priestly Blessing 4:16",
@@ -1232,7 +1225,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5678-01-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5908,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1262,9 +1255,7 @@
           42,
           50
         ]
-      ],
-      "angle_id": "ang-a55ad2d0",
-      "angle_label_he": "כיוון: קושיית תפילת קבע והתמיהה כיצד יתפללו"
+      ]
     },
     {
       "citation_id": "cit-mem-vaeschanan-5678-01-s06-02",
@@ -1293,7 +1284,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5678-01-s06-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8354,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -1322,9 +1313,7 @@
           76,
           113
         ]
-      ],
-      "angle_id": "ang-d818d6e5",
-      "angle_label_he": "כיוון: קושיית תפילת קבע והתמיהה כיצד יתפללו"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5678-01-08",
@@ -1353,13 +1342,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5678-01-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1367,8 +1356,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY",
@@ -1377,12 +1368,10 @@
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
       "quote_spans": [
         [
-          5,
+          0,
           39
         ]
-      ],
-      "angle_id": "ang-a49007c6",
-      "angle_label_he": "כיוון: קושיית תפילת קבע והתמיהה כיצד יתפללו"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5678-01-fts08",
@@ -1409,7 +1398,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5678-01-fts08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1439,17 +1428,8 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
       "angle_id": "ang-e4764de8",
-      "angle_label_he": "פינוי הלב ותפילה בתחנונים",
+      "angle_label_he": "חילוק בין ידיעת המוח לרגש הלב המתחדש בכל תפילה",
       "expounding_sources": [
-        {
-          "sefaria_ref": "Mishneh Torah, Prayer and the Priestly Blessing 4:16",
-          "display_he": "רמב\"ם, הלכות תפילה וברכת כהנים ד׳:ט״ז",
-          "sefaria_url": "https://www.sefaria.org/Mishneh_Torah%2C_Prayer_and_the_Priestly_Blessing_4.16",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "פינוי הלב ותפילה בתחנונים",
-          "one_line_note_he": "הרמבם מבאר שהכוונה היא פינוי הלב ועמידה לפני השכינה להתפלל בנחת ובתחנונים",
-          "excerpt_he": "כֵּיצַד הִיא הַכַּוָּנָה. שֶׁיְּפַנֶּה אֶת לִבּוֹ מִכָּל הַמַּחֲשָׁבוֹת וְיִרְאֶה עַצְמוֹ כְּאִלּוּ הוּא עוֹמֵד לִפְנֵי הַשְּׁכִינָה. לְפִיכָךְ צָרִיךְ לֵישֵׁב מְעַט קֹדֶם הַתְּפִלָּה כְּדֵי לְכַוֵּן אֶת לִבּוֹ וְאַחַר כָּךְ יִתְפַּלֵּל בְּנַחַת וּבְתַחֲנוּנִים וְלֹא יַעֲשֶׂה תְּפִלָּתוֹ כְּמִי שֶׁהָיָה נוֹשֵׂא"
-        },
         {
           "sefaria_ref": "Tosafot on Berakhot 29b:7:1",
           "display_he": "תוספות על ברכות כ״ט ע״ב:ז׳:א׳",
@@ -1458,15 +1438,6 @@
           "angle_label_he": "גדר אמירת תחנונים בתפילה שאינה קבע",
           "one_line_note_he": "התוספות בשם רבינו חננאל מבארים שכל היכול להתפלל בלשון תחנונים אין תפילתו נחשבת קבע",
           "excerpt_he": "כל שאינו יכול לומר תחנונים - פי' ר\"ח דאם יכול לומר לשון תחנונים אפי' עליו כמשא הוי תפלה מעליא דלא בעינן אלא לשון תחנונים בלבד:"
-        },
-        {
-          "sefaria_ref": "Arukh HaShulchan, Orach Chaim 107:11",
-          "display_he": "ערוך השולחן, אורח חיים ק״ז:י״א",
-          "sefaria_url": "https://www.sefaria.org/Arukh_HaShulchan,_Orach_Chaim_107.11",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "גדרי חידוש דבר בתפילה",
-          "one_line_note_he": "ערוך השולחן מבאר את שיטות הראשונים בדין חידוש דבר בברכות התפילה",
-          "excerpt_he": "ובענין לחדש דבר בתפילתו, כבר הבאנו מהרמב\"ם דלכתחילה יחדש בכל ברכה, ובדיעבד די בברכה אחת. וכן כתב הטור, רק שכתב דב\"שומע תפילה\" לא מהני החידוש מפני שהיא ברכה כללית, ויכול לשאול כל מה שירצה, ולא מיחזי חידושא כל כך, עיין שם. וכל הפוסקים לא הביאו זה. והרא\"ש ז\"ל הקשה: מה שייך שאין יכול לחדש דבר? מי הוא אשר לא יכול לחדש דבר?"
         }
       ]
     },
@@ -1497,7 +1468,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5678-01-s08-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7921,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -1539,9 +1510,7 @@
           161,
           222
         ]
-      ],
-      "angle_id": "ang-6706a57b",
-      "angle_label_he": "כיוון: יישוב המדרש שהסומך תפילתו"
+      ]
     },
     {
       "citation_id": "cit-mem-vaeschanan-5678-01-s09-01",
@@ -1570,7 +1539,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5678-01-s09-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1597,9 +1566,7 @@
           59,
           92
         ]
-      ],
-      "angle_id": "ang-5e3d9015",
-      "angle_label_he": "כיוון: טעם נוסף שברכת הגאולה"
+      ]
     }
   ],
   "parallels": [
@@ -1661,7 +1628,7 @@
       "sefaria_url": "https://www.sefaria.org/Ba%27al_Shem_Tov%2C_Noach_124.1",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "קבלתי מרבותי ומפי ספרים דהתפלה בכל יום צריך כוונה אחרת, וזהו שאמרו בש\"ס (ברכות דכ\"ט ע\"ב) אם יכול לחדש דבר וכו', וראיה מוכרחת לזה, דענין תפלה הוא לברר ניצוצות מרפ\"ח ניצוצות מאנין תבירין, וזהו בסוד העלאת מיין נוקבין למלכות להזדווג אשה בבעלה, והעלאת הניצוצות הוא המחשבה העולה במחשבתו לאדם בשעת תפלתו, והחכם אשר עיניו בראשו יודע מן המחשבות זרות, לברר הפנימיות שבו, שהוא ניצוצות קדושות שנכנסו בתוך הקליפות ונעשו מחשבות זרות, ובדרך משל שאם בא לו הרהורי תאוות נשים הוא מצד חסד כמו שנאמר (בפ' קדושים) אשר יקח את אחותו וגו' חסד הוא, ויבין שאם יש לה לזה תאוה מצד ניצוץ אחד קדוש שיש לו, אם ידבק את עצמו בשורש של זה התענוג, ששם הוא התענוג בלי קצבה וערך, וכן בהרהור עבו\"ז ח\"ו, ושפיכות דמים שהוא קו שמאל, והאריכות בזה הוא סכנה, והמשכיל ידום, והנה עינינו הרואות שזה אי אפשר שיהיה בכל יום הרהור אחד כמו תמול שלשום, ואם כן, גם התפלה...",
+      "target_excerpt_he": "קבלתי מרבותי ומפי ספרים דהתפלה בכל יום צריך כוונה אחרת, וזהו שאמרו בש\"ס (ברכות דכ\"ט ע\"ב) אם יכול לחדש דבר וכו', וראיה מוכרחת לזה, דענין תפלה הוא לברר ניצוצות מרפ\"ח ניצוצות מאנין תבירין, וזהו בסוד העלאת מיין נוקבין למלכות להזדווג אשה בבעלה, והעלאת הניצוצות הוא המחשבה העולה במחשבתו לאדם בשעת תפלתו, והחכם אשר עיניו בראשו יודע מן המחשבות זרות, לברר הפנימיות שבו, שהוא ניצוצות קדושות שנכנסו בתוך הקליפות ונעשו מחשבות זרות, ובדרך משל שאם בא לו הרהורי תאוות נשים הוא מצד חסד כמו שנאמר (בפ' קדושים) אשר יקח את אחותו וגו' חסד הוא, ויבין שאם יש לה לזה תאוה מצד ניצוץ אחד קדוש שיש לו, אם ידבק את עצמו בשורש של זה התענוג, ששם הוא התענוג בלי קצבה וערך, וכן בהרהור עבו\"ז ח\"ו, ושפיכות דמים שהוא קו שמאל, והאריכות בזה הוא סכנה, והמשכיל ידום, והנה עינינו הרואות שזה אי אפשר שיהיה בכל יום הרהור...",
       "relationship_type": "complementary_angle",
       "footnote_he": "בצוואת הריב״ש מבואר שכל תפילה נועדה לברר ניצוצות שונים העולים במחשבת האדם בכל יום, ולכן מוכרח לחדש בה כוונה אחרת ולא לעשותה קבע.",
       "verification": {

@@ -412,7 +412,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-vayigash-5671-02-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -444,7 +444,7 @@
         }
       ],
       "angle_id": "ang-b1ce83a8",
-      "angle_label_he": "כיוון: תמיהת המדרש על כעס יוסף כלפי"
+      "angle_label_he": "תמיהת המדרש על כעס יוסף כלפי יהודה בעת פיוסו על בנימין"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-347",
@@ -473,7 +473,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5671-02-s01-347",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -529,7 +529,7 @@
         ]
       ],
       "angle_id": "ang-c690a11c",
-      "angle_label_he": "השוואת מלכות יהודה למלכות יוסף",
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
       "expounding_sources": [
         {
           "sefaria_ref": "Ba'al HaTurim on Genesis 44:18:1",
@@ -578,7 +578,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-vayigash-5671-02-s01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5842,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -613,12 +613,12 @@
       ],
       "quote_spans": [
         [
-          7,
+          0,
           35
         ]
       ],
       "angle_id": "ang-5d659455",
-      "angle_label_he": "חוסר התאפקות יוסף מתחנוני יהודה",
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
       "expounding_sources": [
         {
           "sefaria_ref": "HaKtav VeHaKabalah, Genesis 45:1:1",
@@ -671,7 +671,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5671-02-s01-338",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8515,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -704,12 +704,12 @@
       "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
       "quote_spans": [
         [
-          334,
+          329,
           467
         ]
       ],
-      "angle_id": "ang-eae10df8",
-      "angle_label_he": "דרשת כי הנה המלכים נועדו",
+      "angle_id": "ang-09584bd6",
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
       "expounding_sources": [
         {
           "sefaria_ref": "Maor VaShemesh, Vayigash 1",
@@ -749,13 +749,13 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5671-02-s01-344",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9064,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9286,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8815,
-            "relevance": 0.908,
+            "lexical_fidelity": 0.9619,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -771,8 +771,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-9c267156",
-      "angle_label_he": "כיוון: בירור כעס יוסף ורצונו להמתין",
       "extra_anchors": [
         {
           "char_start": 1509,
@@ -791,7 +789,9 @@
           184,
           309
         ]
-      ]
+      ],
+      "angle_id": "ang-9c267156",
+      "angle_label_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-340",
@@ -820,7 +820,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5671-02-s01-340",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4442,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -851,7 +851,7 @@
         ]
       ],
       "angle_id": "ang-b7b51e09",
-      "angle_label_he": "כיוון: ישוב קושית המהר\"ל בגבורות ה׳"
+      "angle_label_he": "ישוב קושית המהר\"ל בגבורות ה׳ על זיקת מכירת יוסף למצרים"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-342",
@@ -881,13 +881,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5671-02-s01-342",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -937,13 +937,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5671-02-s01-343",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -985,7 +985,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5671-02-s01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7852,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1008,7 +1008,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-d32376bc",
-      "angle_label_he": "כיוון: הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר"
+      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-346",
@@ -1038,13 +1038,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5671-02-s01-346",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1100,7 +1100,7 @@
       "parallel_id": "par-vayigash-5671-02-05",
       "tier": "ayen_od",
       "seg_index": 1,
-      "dibur_hamatchil_he": "במ\"ר כי הנה המלכים נועדו עברו יחדיו זה נתמלא עברה",
+      "dibur_hamatchil_he": "במ\"ר כי הנה המלכים נועדו עברו יחדיו",
       "target_work": {
         "sefer_he": "ישמח משה",
         "author_he": "רבותינו גדולי החסידות בגליציה ופולין",
@@ -1112,7 +1112,7 @@
       "sefaria_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_3.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "במדרש רבה (ב\"ר צ\"ג ב') כי הנה המלכים נועדו עברו יחדיו (תהלים מח ה), כי הנה המלכים זה יהודה ויוסף, עברו יחדיו זה נתמלא עברה על זה וזה נתמלא עברה על זה, המה ראו כן תמהו ויתמהו האנשים וגו' (בראשית מג לג), נבהלו נחפזו ולא יכלו אחיו וגו' (בראשית מה ג), רעדה אחזתם אלו השבטים, אמרו מלכים מדיינים אלו עם אלו, אנו מה איכפת לנו יאי למלך מדיין עם מלך, עד כאן. ובזוהר (ח\"א כ\"ו ע\"א) כי הנה המלכים נועדו זה יהודה ויוסף, דהא יוסף אזדבן בגיני דיהודה, והשתא אתערב בבנימין ודחיל דלא יתאבד, לכך ויגש אליו יהודה (בראשית מד יח), עד כאן. ועיין בנזר הקודש שם שהפליא לעשות. וגם אני הקטן אענה חלקי על פי מ\"ש (בפרשת וישב) בפסוק (בראשית לז ב) אלה תולדות יעקב יוסף, דהתחלת נפילה של עשו הוא על ידי יוסף, ולכך לעתיד יקדים משיח בן יוסף, עיין שם. והנה לא יאה ליהודה המלוכה לבד מתחילתו, משום שאינו יכול לנצח עשו הרשע, וליוסף לא ניתנה המלוכה לקיום...",
+      "target_excerpt_he": "...ונראה שלכך לא קבל יעקב ערבות על בנימין רק מיהודה, לפי שידע גם כן ברוח הקודש שיהודה מצליח למלוכה, ואין עשו נופל אלא ביד בניה של רחל, אף שלא ידע הטעם דהא לא ידע מהמכירה, ויכנוס בעובי הקורה כי עיקר המלוכה תולה במפלת עשו (מגילה ו' ע\"א), כי אמלאה החריבה כתיב (יחזקאל כו ב), ובמלכות בית דוד נאמר (מלכים א' כב מח) אין מלך באדום, וכן נאמר (עובדיה א כא) ועלו מושיעים וגו', אז והיתה לה' המלוכה, וידע יעקב ברוח הקודש שגם יהודה יודע מזה, לכך לקח אותו לערב. והשתא אתי שפיר דנקט הזוהר והשתא אתערב וכו', דמהאי טעמא אתערב, והבן....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "ישמח משה מצרף למדרש המלכים את דברי הזוהר על חשש יהודה מאובדן בנימין.",
       "verification": {
@@ -1149,7 +1149,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_3.2",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "במדרש כתיב מים עמוקים עצה בלב איש וגו' לבאר עמוקה מלאה צונן וכו' התחילו הכל דולין הימנה ושותין כך לא זז יהודה משיב ליוסף דבר על דבר עד שעמד על לבו, ע\"כ, והנה לפי\"ז הפי' בלב איש זה יוסף ואיש תבונות ידלנה זה יהודה, אך בזוה\"ק (ר\"א:) מים עמוקים עצה בלב איש דא יהודה וכו' ואיש תבונות ידלנה זה יוסף, ונראה לפרש דמר אמר חדא ומר אמר חדא ולא פליגי ושניהם צודקים, דהנה במדרש לעיל מיני' כי הנה המלכים נועדו עברו יחדיו כי הנה המלכים זה יהודה ויוסף, ויש לדקדק שמשמע שבשביל שהי' מלכים הי' ההגשה, והלא אף בלתי היותם מלכים נמי, ובמדרש הנה ימים באים נאום ה' ונגש חורש בקוצר חורש זה יהודה [ובילקוט מסיים בה שנאמר ארכיב אפרים יחרוש יהודה], בקוצר זה יוסף והנה אנחנו מאלמים אלומים, ויש להבין הענין מהו שזה נקרא חורש וזה קוצר, וכ\"ק אבי אדומו\"ר זצל\"ה הגיד עפ\"י מאמר הש\"ס מ\"ק מה דרכו של חורש לרפויי ארעא שלעומתו בנפש האדם לרפות ולרכך את קשיות...",
+      "target_excerpt_he": "...עמוקים עצה בלב איש דא יהודה וכו' ואיש תבונות ידלנה זה יוסף, ונראה לפרש דמר אמר חדא ומר אמר חדא ולא פליגי ושניהם צודקים, דהנה במדרש לעיל מיני' כי הנה המלכים נועדו עברו יחדיו כי הנה המלכים זה יהודה ויוסף, ויש לדקדק שמשמע שבשביל שהי' מלכים הי' ההגשה, והלא אף בלתי היותם מלכים נמי, ובמדרש הנה ימים באים נאום ה' ונגש חורש בקוצר חורש זה יהודה [ובילקוט מסיים בה שנאמר ארכיב אפרים יחרוש יהודה], בקוצר זה יוסף והנה אנחנו מאלמים אלומים, ויש להבין הענין מהו שזה נקרא חורש וזה קוצר, וכ\"ק אבי אדומו\"ר זצל\"ה הגיד עפ\"י מאמר הש\"ס מ\"ק מה דרכו של חורש לרפויי ארעא שלעומתו בנפש האדם לרפות ולרכך את קשיות לבו והוא כענין שאמר הכתוב והסירותי את לב האבן מבשרכם ונתתי לכם לב בשר, וכמו שריפוי הארץ הוא צורך שתוכל לקבל לתוכה את גרעוני הזריעה, כן בנפש ריפוי וריכוך קשיות הלב הוא צורך לקבלת הארה אלקית והוא...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר אחר בפרשה מבאר השם משמואל את מדרש המלכים על דרך החורש המרכך את קשיות הלב לפני פעולת הקוצר.",
       "verification": {

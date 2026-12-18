@@ -827,7 +827,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8478,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -879,7 +879,7 @@
         ]
       ],
       "angle_id": "ang-e82b3021",
-      "angle_label_he": "כיוון: שאלת העצה העמוקה והצורך בשני הכשרי"
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-02",
@@ -912,7 +912,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9371,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
@@ -950,8 +950,8 @@
           521
         ]
       ],
-      "angle_id": "ang-fc2385d1",
-      "angle_label_he": "כיוון: שליחת יוסף לשכם לחיזוק ליבו"
+      "angle_id": "ang-5f67d3fb",
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-04",
@@ -978,7 +978,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.591,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -1002,7 +1002,7 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-ea7a3699",
-      "angle_label_he": "כיוון: שליחת יוסף לשכם לחיזוק ליבו"
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-06",
@@ -1029,7 +1029,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1068,7 +1068,7 @@
         ]
       ],
       "angle_id": "ang-38ee5abb",
-      "angle_label_he": "כיוון: שליחת יוסף לשכם לחיזוק ליבו"
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-07",
@@ -1095,13 +1095,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1109,8 +1109,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1147,7 +1149,7 @@
         ]
       ],
       "angle_id": "ang-8574125c",
-      "angle_label_he": "כיוון: שלוות יעקב כעולם הבא ותפיסת חז״ל"
+      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-05",
@@ -1179,14 +1181,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8339,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8596,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7762,
-            "relevance": 0.8082,
-            "topic_alignment": 0.8454,
+            "lexical_fidelity": 0.815,
+            "relevance": 0.8404,
+            "topic_alignment": 0.8757,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -1219,7 +1221,7 @@
         }
       ],
       "angle_id": "ang-aa0a0abd",
-      "angle_label_he": "כיוון: שליחת יוסף לשכם לחיזוק ליבו"
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-08",
@@ -1246,7 +1248,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8305,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1276,7 +1278,7 @@
         ]
       ],
       "angle_id": "ang-93412fa3",
-      "angle_label_he": "כיוון: בירור דיבת יוסף ומירוקו בעונש המאסר"
+      "angle_label_he": "כנגד אדום נזדמן ליוסף שמץ לשון הרע באי הוכחת אחיו"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-09",
@@ -1303,7 +1305,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4525,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1333,7 +1335,7 @@
         ]
       ],
       "angle_id": "ang-114048b8",
-      "angle_label_he": "כיוון: השבטים ויוסף הלכו לשכם להתחזק כנגד"
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-10",
@@ -1361,7 +1363,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6677,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1390,8 +1392,8 @@
           102
         ]
       ],
-      "angle_id": "ang-c0cf6f27",
-      "angle_label_he": "כיוון: שליחת יוסף לשכם לחיזוק ליבו"
+      "angle_id": "ang-9d10dd63",
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-11",
@@ -1418,13 +1420,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6817,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6866,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.468,
-            "relevance": 0.8292,
+            "lexical_fidelity": 0.4811,
+            "relevance": 0.8155,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1441,8 +1443,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Abarbanel_on_Torah%2C_Genesis_33.1.1",
-      "angle_id": "ang-1f9ad52b",
-      "angle_label_he": "כיוון: שליחת יוסף לשכם לחיזוק ליבו",
       "quote_spans": [
         [
           63,
@@ -1475,13 +1475,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7409,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1489,8 +1489,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1499,7 +1501,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-13",
@@ -1526,7 +1528,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1555,8 +1557,8 @@
           504
         ]
       ],
-      "angle_id": "ang-395ed00f",
-      "angle_label_he": "כיוון: יוסף תיקן במצרים את ארבעת הפגמים"
+      "angle_id": "ang-3ee9cad7",
+      "angle_label_he": "יוסף תיקן במצרים את ארבעת הפגמים עבורו ועבור כלל ישראל"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-15",
@@ -1588,7 +1590,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-15",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8478,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1631,7 +1633,7 @@
         ]
       ],
       "angle_id": "ang-93c88924",
-      "angle_label_he": "כיוון: שליחת יוסף לשכם לחיזוק ליבו"
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-17",
@@ -1663,13 +1665,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8478,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7252,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.75,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.825,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1677,8 +1679,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1702,8 +1706,8 @@
           75
         ]
       ],
-      "angle_id": "ang-3077faa0",
-      "angle_label_he": "כיוון: ביאור מעלת שכם הגורמת לפירוד"
+      "angle_id": "ang-42678be3",
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-28",
@@ -1730,13 +1734,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-28",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1795,7 +1799,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-18",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7831,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1828,8 +1832,8 @@
           452
         ]
       ],
-      "angle_id": "ang-3a9f32fd",
-      "angle_label_he": "כיוון: שליחת יוסף לשכם לחיזוק ליבו"
+      "angle_id": "ang-b27b6de2",
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-20",
@@ -1856,7 +1860,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-20",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9072,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1885,8 +1889,8 @@
           319
         ]
       ],
-      "angle_id": "ang-02c7f373",
-      "angle_label_he": "כיוון: שליחת יוסף לשכם לחיזוק ליבו"
+      "angle_id": "ang-0c5007b9",
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-21",
@@ -1913,7 +1917,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-21",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5295,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1943,7 +1947,7 @@
         ]
       ],
       "angle_id": "ang-6637b51a",
-      "angle_label_he": "כיוון: הבחנת קפיצת קין והבל ממעלה למטה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-22",
@@ -1971,7 +1975,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-22",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7651,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2000,8 +2004,8 @@
           145
         ]
       ],
-      "angle_id": "ang-af831e82",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר"
+      "angle_id": "ang-ee980c11",
+      "angle_label_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-24",
@@ -2028,7 +2032,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-24",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3108,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -2053,8 +2057,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-74b02643",
-      "angle_label_he": "כיוון: ביאור מעלת שכם הגורמת לפירוד"
+      "angle_id": "ang-9be4ab75",
+      "angle_label_he": "ביאור מעלת שכם הגורמת לפירוד ולפורעניות בשלשת המאורעות שבה"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-25",
@@ -2086,7 +2090,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-25",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2110,7 +2114,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-4e3d9e99",
-      "angle_label_he": "כיוון: שליחת יוסף לשכם לחיזוק ליבו"
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-26",
@@ -2142,7 +2146,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-26",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9153,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2166,7 +2170,7 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-375faeab",
-      "angle_label_he": "כיוון: הליכת השבטים לשכם היתה תפילה"
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-29",
@@ -2193,7 +2197,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-29",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7179,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2223,7 +2227,7 @@
         ]
       ],
       "angle_id": "ang-b565c58b",
-      "angle_label_he": "כיוון: ביאור רמז המלאך נסעו מזה ונלכה"
+      "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-30",
@@ -2250,7 +2254,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-30",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2280,7 +2284,7 @@
         ]
       ],
       "angle_id": "ang-63861c63",
-      "angle_label_he": "כיוון: הבדל עבודת יוסף כשבת הדוחה רע"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-31",
@@ -2312,7 +2316,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-31",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8478,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2341,8 +2345,8 @@
           88
         ]
       ],
-      "angle_id": "ang-86d8dd93",
-      "angle_label_he": "כיוון: ניתוח טעות האחים שראו ביוסף"
+      "angle_id": "ang-f6672050",
+      "angle_label_he": "ניתוח טעות האחים שראו ביוסף מידת שופט בלבד ולא מלוכה"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-32",
@@ -2369,7 +2373,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-32",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2398,8 +2402,8 @@
           56
         ]
       ],
-      "angle_id": "ang-4f1e94e4",
-      "angle_label_he": "כיוון: שליחת יוסף לשכם לחיזוק ליבו"
+      "angle_id": "ang-3373d1b0",
+      "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s15-01",
@@ -2426,7 +2430,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5674-01-s15-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7837,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2458,8 +2462,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-bd481591",
-      "angle_label_he": "כיוון: סוד השבת ומוסף שבת המעניקים לישראל",
       "quote_spans": [
         [
           0,
@@ -2497,7 +2499,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s15-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8478,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2534,9 +2536,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-efdcf2e2",
-      "angle_label_he": "כיוון: סוד השבת ומוסף שבת המעניקים לישראל"
+      ]
     }
   ],
   "parallels": [
@@ -2558,7 +2558,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayishlach_7.27-29",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...דברי רש\"י בפסוק וישלחהו מעמק חברון מעצה העמוקה של אותו צדיק הקבור בחברון, דהעצה העמוקה של אאע\"ה הי' היות שידוע בטבע אנשים שכל דבר שאדם מורגל בו א\"א שיהי' חביב עליו כ\"כ כמו דבר חדש, מה גם שבאם אדם נולד על ברכי זה הדבר ומורגל בו מתולדתו ולא ידע זולתו א\"א שיהי' חביב כ\"כ על האדם, והנה ישראל מלידה ומבטן ומהריון נולדו ונתגדלו על ברכי הקדושה מה גם זרע האבות שהי' מלאכים רגילין ותדורין אצלו כאנשים, לאט לאט אפשר שיתקרר אצלם האהבה והחביבות לדבר קדושה, ע\"כ הי' עצה עמוקה שלו שירדו לגלות ויתעלם מהם שפע הקדושה, וכאשר יגאלו יהי' הקדושה חביבה עליהם...",
+      "target_excerpt_he": "...עפ\"מ שהגיד כ\"ק אבי אדמו\"ר זצללה\"ה בפי' דברי רש\"י בפסוק וישלחהו מעמק חברון מעצה העמוקה של אותו צדיק הקבור בחברון, דהעצה העמוקה של אאע\"ה הי' היות שידוע בטבע אנשים שכל דבר שאדם מורגל בו א\"א שיהי' חביב עליו כ\"כ כמו דבר חדש, מה גם שבאם אדם נולד על ברכי זה הדבר ומורגל בו מתולדתו ולא ידע זולתו א\"א שיהי' חביב כ\"כ על האדם, והנה ישראל מלידה ומבטן ומהריון נולדו ונתגדלו על ברכי הקדושה מה גם זרע האבות שהי' מלאכים רגילין ותדורין אצלו כאנשים, לאט לאט אפשר שיתקרר אצלם האהבה והחביבות לדבר קדושה, ע\"כ הי' עצה עמוקה שלו שירדו לגלות ויתעלם מהם שפע הקדושה, וכאשר יגאלו יהי' הקדושה חביבה עליהם עד לאחת ודפח\"ח, וכבר הזכרנו זה, והנה ידוע שיעקב אבינו היות דוגמא לכנסת ישראל ומאורעותיו הם דוגמא למאורעות ישראל וגלות יעקב הי' דוגמא לגלות ישראל, וכמו שגלות ישראל הי' כדי כשיגאלו יכירו את יתרון האור...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר וישלח מבאר הרבי כי עצתו העמוקה של אברהם להוריד את ישראל לגלות נבעה מכך שהורגל בקדושה אינו חש את חביבותה עד שהיא נעלמת ומתחדשת מתוך ההסתר. יסוד זה משתלב עם דברי מאמרנו כי שליחת יוסף לעמק חברון ולשכם היתה הכנה לחזק את הלב באומץ הקדושה ובתורה שלמעלה מן הזמן מול הסתר הגלות.",
       "verification": {
@@ -2630,7 +2630,7 @@
       "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_141.3",
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
-      "target_excerpt_he": "...אוֹתְךָ וְהָיִיתָ אוֹמֵר הִנֵּנִי. (בראשית לז יד) לֶךְ נָא רְאֵה מִכָּאן לְתַלְמִיד חָכָם שֶׁלֹּא יֵצֵא יְחִידִי בַּלַּיְלָה וְכוּ' כְּדִכְתִיב (בראשית לב, כה) (בַּ)וַּיִּוָּתֵר יַעֲקֹב לְבַדּוֹ. וַיִּשְׁלָחֵהוּ מֵעֵמֶק חֶבְרוֹן. וַהֲלֹא אֵין חֶבְרוֹן נְתוּנָה אֶלָּא בְּהַר, וְאַתְּ אַמְרְת וַיִּשְׁלָחֵהוּ מֵעֵמֶק חֶבְרוֹן, אֶלָּא הָלַךְ לְהַשְׁלִים עֵצָה עֲמוּקָה שֶׁנָּתַן הַקָּדוֹשׁ בָּרוּךְ הוּא בֵּינוֹ לְבֵין חָבֵר הֲנָאָה שֶׁקָּבוּר שָׁם וַעֲבָדוּם וְעִנּוּ אֹתָם כַּיּוֹצֵא בּוֹ אַתָּה אוֹמֵר \"אֶת מַצֶּבֶת אֲשֶׁר בְּעֵמֶק...",
+      "target_excerpt_he": "...וַיִּשְׁלָחֵהוּ מֵעֵמֶק חֶבְרוֹן. וַהֲלֹא אֵין חֶבְרוֹן נְתוּנָה אֶלָּא בְּהַר, וְאַתְּ אַמְרְת וַיִּשְׁלָחֵהוּ מֵעֵמֶק חֶבְרוֹן, אֶלָּא הָלַךְ לְהַשְׁלִים עֵצָה עֲמוּקָה שֶׁנָּתַן הַקָּדוֹשׁ בָּרוּךְ הוּא בֵּינוֹ לְבֵין חָבֵר הֲנָאָה שֶׁקָּבוּר שָׁם וַעֲבָדוּם וְעִנּוּ אֹתָם כַּיּוֹצֵא בּוֹ אַתָּה אוֹמֵר \"אֶת מַצֶּבֶת אֲשֶׁר בְּעֵמֶק הַמֶּלֶךְ\" בְּעֵצָה עֲמוּקָה שֶׁל מַלְכּוֹ שֶׁל עוֹלָם \"הִנְנִי מֵקִים עָלֶיךָ רָעָה מִבֵּיתֶךָ\".",
       "relationship_type": "lineage_root",
       "footnote_he": "הילקוט שמעוני מביא את נוסח המדרש המלא הלך להשלים עצה עמוקה שנתן הקב\"ה בינו לבין חבר הנאה שקבור שם. לשון זו של השלמת עצה עמוקה היא העומדת ביסוד דיוק הרבי ששליחת יוסף היתה הכשרה אקטיבית לגלות ולא גזירה פסיבית בלבד.",
       "verification": {

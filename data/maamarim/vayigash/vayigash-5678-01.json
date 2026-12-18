@@ -2190,13 +2190,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5678-01-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2204,8 +2204,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "quote_spans": [
@@ -2219,7 +2221,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-b7fdad40",
-      "angle_label_he": "התמודדות יהודה ויוסף כשני מלכים",
+      "angle_label_he": "פתיחת המאמר במדרש על יהודה הדורך ענבים ויוסף המושך זרע",
       "expounding_sources": [
         {
           "sefaria_ref": "Kitzur Ba'al HaTurim on Genesis 44:18:2",
@@ -2268,7 +2270,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5678-01-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2295,19 +2297,6 @@
           0,
           59
         ]
-      ],
-      "angle_id": "ang-ef932516",
-      "angle_label_he": "פגישת דורך ענבים במושך הזרע",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Metzudat David on Amos 9:13:1",
-          "display_he": "מצודת דוד על עמוס ט׳:י״ג:א׳",
-          "sefaria_url": "https://www.sefaria.org/Metzudat_David_on_Amos_9.13.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "פגישת דורך ענבים במושך הזרע",
-          "one_line_note_he": "המצודת דוד מפרש את פשט פגישת החורש בקוצר ודורך הענבים במושך הזרע מרוב שפע התבואה.",
-          "excerpt_he": "ונגש חורש בקוצר. ר״ל הרבה תבואה תצמח ויהיו עוסקים בקצירה עד זמן החרישה והחורש והקוצר יגשו ויפגשו זה בזה וכן יפגוש דורך ענבים במי שמושך ומוליך התבואה לזריעה כי ירבו הענבים ויהיו עוסקים בדריכת הענבים עד הזריעה:"
-        }
       ],
       "extra_anchors": [
         {
@@ -2350,7 +2339,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-15",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.952,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
@@ -2372,8 +2361,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-57261faa",
-      "angle_label_he": "כיוון: פתיחת המאמר במדרש על יהודה הדורך",
       "extra_anchors": [
         {
           "char_start": 140,
@@ -2422,7 +2409,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-16",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2451,7 +2438,7 @@
         ]
       ],
       "angle_id": "ang-dc2f261d",
-      "angle_label_he": "דריכת יהודה כקשת מלחמה",
+      "angle_label_he": "פתיחת המאמר במדרש על יהודה הדורך ענבים ויוסף המושך זרע",
       "expounding_sources": [
         {
           "sefaria_ref": "Abarbanel on Zechariah 9:13:1",
@@ -2491,7 +2478,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5678-01-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2514,7 +2501,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-061061a0",
-      "angle_label_he": "טעם מתנת חליפות השמלות",
+      "angle_label_he": "תמיהה על חליפות השמלות וחשש הקנאה ברמז על מרדכי",
       "expounding_sources": [
         {
           "sefaria_ref": "Hadar Zekenim on Torah, Genesis 45:22:1",
@@ -2572,7 +2559,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-cue-vayigash-5678-01-s04-484",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.88,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2628,7 +2615,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-19",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9237,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2651,7 +2638,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
       "angle_id": "ang-2eb891ef",
-      "angle_label_he": "משמעות נתינת חליפות שמלות לבנימין",
+      "angle_label_he": "תמיהה על חליפות השמלות וחשש הקנאה ברמז על מרדכי",
       "expounding_sources": [
         {
           "sefaria_ref": "Tzror HaMor on Torah, Genesis 43:33:1",
@@ -2700,9 +2687,9 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-20",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -2710,7 +2697,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -2722,14 +2709,14 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Vilna Edition",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
-      "angle_id": "ang-4d76fb64",
-      "angle_label_he": "כיוון: תמיהה על חליפות השמלות וחשש הקנאה",
       "quote_spans": [
         [
           26,
           57
         ]
-      ]
+      ],
+      "angle_id": "ang-4d76fb64",
+      "angle_label_he": "תמיהה על חליפות השמלות וחשש הקנאה ברמז על מרדכי"
     },
     {
       "citation_id": "cit-vayigash-5678-01-21",
@@ -2758,7 +2745,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-21",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9038,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2804,8 +2791,6 @@
           ]
         }
       ],
-      "angle_id": "ang-0862e310",
-      "angle_label_he": "כיוון: תמיהה על חליפות השמלות וחשש הקנאה",
       "chain_children": [
         {
           "citation_id": "cit-vayigash-5678-01-25",
@@ -2814,7 +2799,9 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "angle_id": "ang-0862e310",
+      "angle_label_he": "תמיהה על חליפות השמלות וחשש הקנאה ברמז על מרדכי"
     },
     {
       "citation_id": "cit-vayigash-5678-01-25",
@@ -2843,7 +2830,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-25",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2865,8 +2852,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-0f2a4859",
-      "angle_label_he": "כיוון: תמיהה על חליפות השמלות וחשש הקנאה",
       "cited_via": [
         {
           "citation_id": "cit-vayigash-5678-01-21",
@@ -2881,7 +2866,9 @@
           0,
           77
         ]
-      ]
+      ],
+      "angle_id": "ang-630e03b1",
+      "angle_label_he": "תמיהה על חליפות השמלות וחשש הקנאה ברמז על מרדכי"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s04-486",
@@ -2911,13 +2898,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5678-01-s04-486",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2959,7 +2946,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5678-01-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2996,8 +2983,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-adc262f9",
-      "angle_label_he": "זכות הודאת יהודה צדקה ממני",
+      "angle_id": "ang-c8cc0ae7",
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
       "expounding_sources": [
         {
           "sefaria_ref": "Hadar Zekenim on Torah, Genesis 38:26:1",
@@ -3055,7 +3042,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-28",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8722,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3077,8 +3064,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "angle_id": "ang-3fddc416",
-      "angle_label_he": "כיוון: הקבלת יוסף ושור לסור מרע ויהודה",
       "chain_children": [
         {
           "citation_id": "cit-vayigash-5678-01-09",
@@ -3087,7 +3072,9 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "angle_id": "ang-01a28a44",
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s05-02",
@@ -3116,7 +3103,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5678-01-s05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3145,7 +3132,7 @@
         ]
       ],
       "angle_id": "ang-54ad6a2d",
-      "angle_label_he": "כיוון: השוואת מהות יוסף בסתר ומהות יהודה"
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s05-488",
@@ -3174,7 +3161,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-cue-vayigash-5678-01-s05-488",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4866,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -3203,7 +3190,9 @@
           80,
           103
         ]
-      ]
+      ],
+      "angle_id": "ang-7f94a895",
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s05-489",
@@ -3232,7 +3221,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5678-01-s05-489",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3261,7 +3250,7 @@
         ]
       ],
       "angle_id": "ang-dcfb7437",
-      "angle_label_he": "כיוון: הקבלה בין שתי הנהגות אלו להסתר"
+      "angle_label_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s05-01",
@@ -3290,7 +3279,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5678-01-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3319,7 +3308,7 @@
         ]
       ],
       "angle_id": "ang-1248b8ae",
-      "angle_label_he": "הכנעת יעקב ויהודה לפני השליט",
+      "angle_label_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
       "expounding_sources": [
         {
           "sefaria_ref": "Agra DeKala, Vayishlach 4",
@@ -3359,7 +3348,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-32",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -3382,7 +3371,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-747eef25",
-      "angle_label_he": "כיוון: השוואת מהות יוסף בסתר ומהות יהודה"
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
     },
     {
       "citation_id": "cit-vayigash-5678-01-33",
@@ -3411,7 +3400,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-33",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.923,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3440,7 +3429,7 @@
         ]
       ],
       "angle_id": "ang-0a549a8b",
-      "angle_label_he": "כיוון: יסוד ההבדל בין יוסף הפועל בסתר"
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s05-490",
@@ -3469,7 +3458,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5678-01-s05-490",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.824,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3496,9 +3485,7 @@
           436,
           466
         ]
-      ],
-      "angle_id": "ang-f957e0fc",
-      "angle_label_he": "כיוון: יסוד ההבדל בין יוסף הפועל בסתר"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5678-01-34",
@@ -3527,7 +3514,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-34",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8763,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3558,11 +3545,9 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-0bf440bd",
-      "angle_label_he": "כיוון: שורש מחלוקת יוסף והשבטים",
       "quote_spans": [
         [
-          32,
+          29,
           62
         ]
       ]
@@ -3594,13 +3579,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-35",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8354,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7477,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3609,6 +3594,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "TRUNCATED_QUOTE_EDGE"
           ],
           "recommended_action": "snap_or_trim_anchor_span"
@@ -3634,7 +3620,7 @@
         }
       ],
       "angle_id": "ang-0b87ac2a",
-      "angle_label_he": "התגלות כבוד ישראל לעיני העמים",
+      "angle_label_he": "הסרת התירוצים בראיית פני יוסף והתעוררות לתשובה שלימה",
       "expounding_sources": [
         {
           "sefaria_ref": "Radak on Isaiah 61:9:1",
@@ -3692,32 +3678,30 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5678-01-36",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6464,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "escalate",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8023,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.7208,
+            "relevance": 0.8046,
+            "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.18,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MID_WORD_SLICE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-503b5dea",
-      "angle_label_he": "כיוון: שורש מחלוקת יוסף והשבטים"
+      "angle_id": "ang-be93071f",
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s07-01",
@@ -3746,13 +3730,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5678-01-s07-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3760,8 +3744,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "Public Domain",
@@ -3775,7 +3761,7 @@
         ]
       ],
       "angle_id": "ang-a8c23ab8",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-vayigash-5678-01-11",
@@ -3804,7 +3790,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5678-01-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -3827,7 +3813,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-0de2ea2c",
-      "angle_label_he": "שתיקה ושמירת הלשון בעת שלטון הרשעים",
+      "angle_label_he": "הבחנה בין עת שליטת הרע לעת גילוי הקדושה בפרסום",
       "expounding_sources": [
         {
           "sefaria_ref": "Meiri on Psalms 39:2:1",
@@ -3885,7 +3871,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5678-01-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -3907,8 +3893,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-0e7dcd48",
-      "angle_label_he": "שתיקת המשכיל בעת רעה",
+      "angle_id": "ang-7b5270dc",
+      "angle_label_he": "הפוך נס חנוכה ותקנותיו לזיכוך המוח וטהרת הלב עם התעוררות",
       "expounding_sources": [
         {
           "sefaria_ref": "Radak on Amos 5:13:1",
@@ -3967,13 +3953,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5678-01-s07-491",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4015,7 +4001,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-38",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -4047,7 +4033,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Sanhedrin_93a.6.2",
       "angle_id": "ang-a17859d9",
-      "angle_label_he": "כיוון: הבחנה בין עת שליטת הרע לעת"
+      "angle_label_he": "הבחנה בין עת שליטת הרע לעת גילוי הקדושה בפרסום"
     },
     {
       "citation_id": "cit-vayigash-5678-01-12",
@@ -4076,7 +4062,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5678-01-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -4114,7 +4100,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "angle_id": "ang-7b958ce2",
-      "angle_label_he": "היעלמות חנניה מישאל ועזריה מהממשל",
+      "angle_label_he": "הבחנה בין עת שליטת הרע לעת גילוי הקדושה בפרסום",
       "expounding_sources": [
         {
           "sefaria_ref": "Chidushei Agadot on Sanhedrin 93a:8",
@@ -4154,7 +4140,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5678-01-39",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -4177,7 +4163,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-c94eb135",
-      "angle_label_he": "סוד התפילין בפסוק שם ה'",
+      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג",
       "expounding_sources": [
         {
           "sefaria_ref": "Tiferet Yehonatan on Torah, Deuteronomy 28:10:1",
@@ -4217,7 +4203,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5678-01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -4240,7 +4226,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-b4f2b55d",
-      "angle_label_he": "הצורך בהסתר מפני הבוז ברבים",
+      "angle_label_he": "הבחנה בין עת שליטת הרע לעת גילוי הקדושה בפרסום",
       "expounding_sources": [
         {
           "sefaria_ref": "Metzudat David on Song of Songs 8:1:1",
@@ -4281,13 +4267,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5678-01-s07-492",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4329,14 +4315,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5678-01-s08-493",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7297,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7218,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5668,
+            "lexical_fidelity": 0.5529,
             "relevance": 0.9,
-            "topic_alignment": 0.6821,
+            "topic_alignment": 0.6713,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -4356,9 +4342,7 @@
           530,
           546
         ]
-      ],
-      "angle_id": "ang-418909cb",
-      "angle_label_he": "כיוון: דוגמה מתפילה בלחש מול חזרת השליח"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5678-01-40",
@@ -4387,13 +4371,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-40",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7914,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7038,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4401,8 +4385,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
@@ -4416,7 +4402,7 @@
         ]
       ],
       "angle_id": "ang-ae29dfa8",
-      "angle_label_he": "כיוון: עבודת משיח בן יוסף וגאולת פורים"
+      "angle_label_he": "עבודת משיח בן יוסף וגאולת פורים בכוח נסתר מול הרע"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s09-494",
@@ -4446,7 +4432,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vayigash-5678-01-s09-494",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5162,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -4469,9 +4455,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Ohr Hachama, Peremyshl, 1896-1898",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI",
-      "angle_id": "ang-d4061e5c",
-      "angle_label_he": "כיוון: עבודת משיח בן יוסף וגאולת פורים"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI"
     },
     {
       "citation_id": "cit-iv-vayigash-5678-01-s09-01",
@@ -4500,13 +4484,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-vayigash-5678-01-s09-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.759,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.699,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6275,
-            "relevance": 0.8316,
+            "relevance": 0.55,
             "topic_alignment": 0.7294,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4514,8 +4498,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -4528,8 +4514,8 @@
           136
         ]
       ],
-      "angle_id": "ang-4857e8d8",
-      "angle_label_he": "כיוון: עבודת משיח בן יוסף וגאולת פורים"
+      "angle_id": "ang-9990d5c6",
+      "angle_label_he": "עבודת משיח בן יוסף וגאולת פורים בכוח נסתר מול הרע"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s09-496",
@@ -4558,7 +4544,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5678-01-s09-496",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5575,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -4595,9 +4581,7 @@
           63,
           73
         ]
-      ],
-      "angle_id": "ang-7c0874d1",
-      "angle_label_he": "כיוון: עבודת משיח בן יוסף וגאולת פורים"
+      ]
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s09-495",
@@ -4627,13 +4611,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5678-01-s09-495",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4691,13 +4675,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5678-01-s09-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4705,8 +4689,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "Public Domain",
@@ -4730,7 +4716,7 @@
         }
       ],
       "angle_id": "ang-a8c23ab8",
-      "angle_label_he": "עמידת העם בלוחות השניות",
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
       "expounding_sources": [
         {
           "sefaria_ref": "Maskil LeDavid, Exodus 34:3:1",
@@ -4770,7 +4756,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5678-01-s11-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4514,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -4796,7 +4782,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-62f27c47",
-      "angle_label_he": "כיוון: יישוב חליפות השמלות ובגדי מרדכי כהגנה"
+      "angle_label_he": "יישוב חליפות השמלות ובגדי מרדכי כהגנה נסתרת בעת גלות"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s11-497",
@@ -4825,7 +4811,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5678-01-s11-497",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8234,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -4852,9 +4838,7 @@
           68,
           83
         ]
-      ],
-      "angle_id": "ang-07d23102",
-      "angle_label_he": "כיוון: יישוב חליפות השמלות ובגדי מרדכי כהגנה"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s11-01",
@@ -4883,13 +4867,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5678-01-s11-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4897,8 +4881,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "Public Domain",
@@ -4912,18 +4898,7 @@
         ]
       ],
       "angle_id": "ang-a8c23ab8",
-      "angle_label_he": "נתינת הלוחות השניות בהסתר ובפרטיות",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Maskil LeDavid, Exodus 34:3:1",
-          "display_he": "משכיל לדוד, שמות ל״ד:ג׳:א׳",
-          "sefaria_url": "https://www.sefaria.org/Maskil_LeDavid%2C_Exodus_34.3.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "נתינת הלוחות השניות בהסתר ובפרטיות",
-          "one_line_note_he": "משכיל לדוד מבאר על פי רש\"י שבלוחות השניות נאסרה אפילו עמידת העם בתחתית ההר.",
-          "excerpt_he": "ואיש וכו׳ הראשונות וכו׳ דליכא למימר דלא אתא אלא לאסור שלא יעלו העם לראש ההר שזה כבר אמור וגם איש אל ירא בכל ההר אלא ע״כ יתורא דקרא קמ״ל דאפי׳ במקום המותר להם דהיינו בתחתית ההר ששם עמדו בלוחות הראשונות השתא מיהא יהיה הוא לבדו:"
-        }
-      ]
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s11-03",
@@ -4952,7 +4927,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5678-01-s11-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -4975,7 +4950,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-061061a0",
-      "angle_label_he": "רמז חליפות שמלות ביוסף",
+      "angle_label_he": "תמיהה על חליפות השמלות וחשש הקנאה ברמז על מרדכי",
       "expounding_sources": [
         {
           "sefaria_ref": "Tzror HaMor on Torah, Genesis 43:33:1",
@@ -5031,13 +5006,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5678-01-s11-499",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5079,7 +5054,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-46",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8549,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -5108,7 +5083,7 @@
         ]
       ],
       "angle_id": "ang-c196798f",
-      "angle_label_he": "סוד הכרעת הצדיק בשני כתובים",
+      "angle_label_he": "יישוב חליפות השמלות ובגדי מרדכי כהגנה נסתרת בעת גלות",
       "expounding_sources": [
         {
           "sefaria_ref": "Sha'arei Orah, Second Gate, Ninth Sefirah 105",
@@ -5153,7 +5128,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5678-01-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -5176,7 +5151,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-8eeef073",
-      "angle_label_he": "משמעות ידיעת מרדכי את הגזרה",
+      "angle_label_he": "ביאור שיתוף המן ואחשורוש כנגד פעולת אסתר בסתר ומרדכי בגלוי",
       "expounding_sources": [
         {
           "sefaria_ref": "Menot HaLevi on Esther 4:1:2",
@@ -5221,7 +5196,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-49",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.848,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -5250,7 +5225,7 @@
         ]
       ],
       "angle_id": "ang-b47aeffb",
-      "angle_label_he": "טעם שליחת הבגדים מאסתר למרדכי",
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
       "expounding_sources": [
         {
           "sefaria_ref": "Megillat Setarim on Esther 4:4:1",
@@ -5299,7 +5274,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5678-01-50",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8226,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
@@ -5328,7 +5303,7 @@
         ]
       ],
       "angle_id": "ang-e5380172",
-      "angle_label_he": "כיוון: ביאור סירוב מרדכי ללבוש בגדי אסתר"
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה"
     },
     {
       "citation_id": "cit-vayigash-5678-01-52",
@@ -5357,7 +5332,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-52",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -5386,7 +5361,7 @@
         ]
       ],
       "angle_id": "ang-2c4c3d70",
-      "angle_label_he": "כיוון: ביאור סירוב מרדכי ללבוש בגדי אסתר"
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה"
     },
     {
       "citation_id": "cit-vayigash-5678-01-53",
@@ -5415,7 +5390,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-53",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -5438,7 +5413,7 @@
       "source_version_title": "Vilna Edition",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
       "angle_id": "ang-6031d777",
-      "angle_label_he": "כיוון: ביאור סירוב מרדכי ללבוש בגדי אסתר"
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה"
     },
     {
       "citation_id": "cit-vayigash-5678-01-54",
@@ -5467,13 +5442,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-54",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5481,8 +5456,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "quote_spans": [
@@ -5496,7 +5473,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-60fc04e6",
-      "angle_label_he": "הבנת אסתר את צער מרדכי",
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
       "expounding_sources": [
         {
           "sefaria_ref": "Yesha Elohim on Esther 4:5:1",
@@ -5536,7 +5513,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5678-01-55",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -5565,7 +5542,7 @@
         ]
       ],
       "angle_id": "ang-01c9aeb2",
-      "angle_label_he": "כיוון: ביאור סירוב מרדכי ללבוש בגדי אסתר"
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה"
     },
     {
       "citation_id": "cit-vayigash-5678-01-04",
@@ -5594,7 +5571,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5678-01-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -5616,14 +5593,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-91e09ad0",
-      "angle_label_he": "כיוון: ביאור סירוב מרדכי ללבוש בגדי אסתר",
       "quote_spans": [
         [
           27,
           104
         ]
-      ]
+      ],
+      "angle_id": "ang-91e09ad0",
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s12-01",
@@ -5652,7 +5629,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5678-01-s12-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -5681,7 +5658,7 @@
         ]
       ],
       "angle_id": "ang-7393e208",
-      "angle_label_he": "כיוון: ביאור סירוב מרדכי ללבוש בגדי אסתר"
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה"
     },
     {
       "citation_id": "cit-iv-vayigash-5678-01-s13-03",
@@ -5710,7 +5687,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-vayigash-5678-01-s13-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -5743,12 +5720,12 @@
       ],
       "quote_spans": [
         [
-          6,
+          0,
           40
         ]
       ],
-      "angle_id": "ang-e51572fb",
-      "angle_label_he": "כיוון: טעם עליית יוסף מן הבור ומשל"
+      "angle_id": "ang-7c5ebafd",
+      "angle_label_he": "טעם עליית יוסף מן הבור ומשל הקשת למסירות נפש חנוכה"
     },
     {
       "citation_id": "cit-iv-vayigash-5678-01-s13-02",
@@ -5777,7 +5754,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-iv-vayigash-5678-01-s13-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7914,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -5815,7 +5792,7 @@
         ]
       ],
       "angle_id": "ang-c5ccf652",
-      "angle_label_he": "כיוון: דברי המדרש וביאור תיקון הלב והשכל"
+      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s13-01",
@@ -5844,7 +5821,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5678-01-s13-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8097,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -5867,7 +5844,7 @@
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "angle_id": "ang-12d3e0a8",
-      "angle_label_he": "משל היין במדרש ויגש",
+      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים",
       "expounding_sources": [
         {
           "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 93:5:4",
@@ -5939,30 +5916,30 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5678-01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7505,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5858,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 0.65,
-            "topic_alignment": 0.747,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.4144,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "GENERIC_CUE_OR_GLUE_ANCHOR"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-8c43c176",
-      "angle_label_he": "כיוון: ביאור משל דריכת הענבים"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vayigash-5678-01-58",
@@ -5991,7 +5968,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-58",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -6012,9 +5989,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Vilna Edition",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
-      "angle_id": "ang-7a59a2fc",
-      "angle_label_he": "כיוון: ביאור משל דריכת הענבים"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s13-501",
@@ -6044,13 +6019,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5678-01-s13-501",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6092,7 +6067,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-59",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -6115,7 +6090,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-8514185c",
-      "angle_label_he": "כיוון: ביאור משל דריכת הענבים"
+      "angle_label_he": "ביאור משל דריכת הענבים והקשת במדת התלהבות לב יהודה"
     },
     {
       "citation_id": "cit-vayigash-5678-01-60",
@@ -6144,7 +6119,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-60",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -6171,9 +6146,7 @@
           104,
           173
         ]
-      ],
-      "angle_id": "ang-38da981a",
-      "angle_label_he": "כיוון: ביאור משל דריכת הענבים"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5678-01-61",
@@ -6202,7 +6175,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5678-01-61",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -6224,8 +6197,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-20103900",
-      "angle_label_he": "כיוון: ביאור משל דריכת הענבים",
       "cited_via": [
         {
           "citation_id": "cit-mem-vayigash-5678-01-s13-03",
@@ -6240,7 +6211,9 @@
           70,
           102
         ]
-      ]
+      ],
+      "angle_id": "ang-20103900",
+      "angle_label_he": "ביאור משל דריכת הענבים והקשת במדת התלהבות לב יהודה"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s13-03",
@@ -6269,7 +6242,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5678-01-s13-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.659,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -6295,7 +6268,7 @@
       "source_version_url": "https://www.sefaria.org/Rashi_on_II_Samuel_1.18.2",
       "quote_spans": [
         [
-          20,
+          16,
           132
         ]
       ],
@@ -6309,7 +6282,7 @@
         }
       ],
       "angle_id": "ang-401fb9c9",
-      "angle_label_he": "כיוון: תירוץ הקושיה מפסוק האור לישרים"
+      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה"
     },
     {
       "citation_id": "cit-iv-vayigash-5678-01-s13-01",
@@ -6338,13 +6311,13 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vayigash-5678-01-s13-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6352,8 +6325,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -6361,7 +6336,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-747eef25",
-      "angle_label_he": "כיוון: השוואת מהות יוסף בסתר ומהות יהודה"
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s13-02",
@@ -6390,13 +6365,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5678-01-s13-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7871,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7345,
           "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6405,6 +6380,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "TRUNCATED_QUOTE_EDGE"
           ],
           "recommended_action": "snap_or_trim_anchor_span"
@@ -6415,7 +6391,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-c94eb135",
-      "angle_label_he": "כיוון: הבחנה בין עת שליטת הרע לעת"
+      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג"
     },
     {
       "citation_id": "cit-iv-vayigash-5678-01-s14-01",
@@ -6444,7 +6420,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-iv-vayigash-5678-01-s14-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7914,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -6482,7 +6458,7 @@
         }
       ],
       "angle_id": "ang-c5ccf652",
-      "angle_label_he": "פשוטו של מושך הזרע",
+      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים",
       "expounding_sources": [
         {
           "sefaria_ref": "Metzudat David on Amos 9:13:1",
@@ -6522,7 +6498,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-63",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9241,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -6560,7 +6536,7 @@
         ]
       ],
       "angle_id": "ang-12d3e0a8",
-      "angle_label_he": "כיוון: ביאור משל הזריעה"
+      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים"
     },
     {
       "citation_id": "cit-iv-vayigash-5678-01-s15-01",
@@ -6589,7 +6565,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-vayigash-5678-01-s15-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7871,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -6630,7 +6606,7 @@
         }
       ],
       "angle_id": "ang-c149e00c",
-      "angle_label_he": "דליית העצה העמוקה מלב החכם",
+      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה",
       "expounding_sources": [
         {
           "sefaria_ref": "Immanuel of Rome on Proverbs 20:5:2",
@@ -6679,14 +6655,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5678-01-s15-502",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5314,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5406,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5276,
-            "relevance": 0.6643,
-            "topic_alignment": 0.6515,
+            "lexical_fidelity": 0.555,
+            "relevance": 0.6933,
+            "topic_alignment": 0.6729,
             "surrounding_context": 0.9,
             "work_authority_match": 0.25,
             "span_boundary_integrity": 1.0,
@@ -6701,16 +6677,16 @@
       },
       "chain_children": [
         {
-          "citation_id": "cit-cue-vayigash-5678-01-s15-503",
-          "sefaria_ref": "Zohar, Miketz 11:21",
-          "display_he": "זוהר הקדוש, מקץ י״א:כ״א",
+          "citation_id": "cit-iv-vayigash-5678-01-s15-01",
+          "sefaria_ref": "Proverbs 20:5",
+          "display_he": "משלי כ׳:ה׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         },
         {
-          "citation_id": "cit-iv-vayigash-5678-01-s15-01",
-          "sefaria_ref": "Proverbs 20:5",
-          "display_he": "משלי כ׳:ה׳",
+          "citation_id": "cit-cue-vayigash-5678-01-s15-503",
+          "sefaria_ref": "Zohar, Miketz 11:21",
+          "display_he": "זוהר הקדוש, מקץ י״א:כ״א",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -6726,7 +6702,7 @@
         ]
       ],
       "angle_id": "ang-ac4046db",
-      "angle_label_he": "עמידת יהודה על לב יוסף",
+      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה",
       "expounding_sources": [
         {
           "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 93:4:4",
@@ -6775,7 +6751,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5678-01-s15-503",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5974,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -6837,7 +6813,7 @@
         ]
       ],
       "angle_id": "ang-1f8a60f4",
-      "angle_label_he": "כיוון: יישוב דברי הזוהר בעניין עצת יוסף"
+      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה"
     },
     {
       "citation_id": "cit-vayigash-5678-01-67",
@@ -6866,7 +6842,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5678-01-67",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -6893,9 +6869,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-bf07bde5",
-      "angle_label_he": "כיוון: לימוד אהבת ישראל מהכרת הערך והמקום"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s17-01",
@@ -6924,7 +6898,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5678-01-s17-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -6951,9 +6925,7 @@
           102,
           139
         ]
-      ],
-      "angle_id": "ang-adcbe7d5",
-      "angle_label_he": "כיוון: אחדות מידות יהודה ויוסף בשבת וביתרון"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5678-01-68",
@@ -6982,7 +6954,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-01-68",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9247,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -7004,9 +6976,7 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Shaar HaKavanot",
       "source_version_url": "http://www.hebrew.grimoar.cz/vital/saar_ha-kavanot.htm",
-      "attribution_note_he": "נוסח הזמר שייסד האריז״ל לליל שבת מובא במדויק בשער הכוונות דרושי קידוש ליל שבת.",
-      "angle_id": "ang-2894ac7e",
-      "angle_label_he": "כיוון: אחדות מידות יהודה ויוסף בשבת וביתרון"
+      "attribution_note_he": "נוסח הזמר שייסד האריז״ל לליל שבת מובא במדויק בשער הכוונות דרושי קידוש ליל שבת."
     }
   ],
   "parallels": [
@@ -7069,7 +7039,7 @@
       "sefaria_url": "https://www.sefaria.org/Kedushat_Levi%2C_Genesis%2C_Vayigash_4",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "לכולם נתן לאיש וכו' לבנימין וכו' וחמש חליפות שמלות (בראשית מה, כב). ואמרו רבותינו ז\"ל (מגילה טז.) אפשר דבר שנצטער אותו צדיק יכשל בו זרעו אלא רמז לבנימין שיצא ממנו מרדכי שיצא מלפני אחשורוש בחמשה מלבושים כמו שכתוב (אסתר ח, טו) ומרדכי יצא וכו'. ונראה בסייעתא דשמיא ליתן טעם ושבח לדברי חכמינו ז\"ל דברוח קדשם רמזו לבנימין נס מרדכי כי יוסף ובנימין מאם אחת היו והראה לו שמקרה אחד יקרה לשניהם כמו דיוסף נתעלה על ידי חלום שחלם לפרעה כן מרדכי שיצא מבנימין נתעלה על ידי חלום כמאמר רבותינו בתרגום ובמדרש (אסתר רבה י) דבלילה ההוא נדדה שנת המלך, שחלם לו שהמן רצה להורגו ועל ידי כן נתמלא עליו חמה וצוה אותו להלביש את מרדכי ולהוליכו ברחוב העיר וכמו שיוסף היה אף על פי כן תחת רשות פרעה כפירוש רש\"י בפסוק (בראשית מא, מ) רק הכסא אגדל ממך, כמו כן מרדכי שיצא מבנימין אף על פי שנתעלה היה תחת רשות אחשורוש כמאמר חכמינו ז\"ל (מגילה יד.) הכא...",
+      "target_excerpt_he": "...ונראה בסייעתא דשמיא ליתן טעם ושבח לדברי חכמינו ז\"ל דברוח קדשם רמזו לבנימין נס מרדכי כי יוסף ובנימין מאם אחת היו והראה לו שמקרה אחד יקרה לשניהם כמו דיוסף נתעלה על ידי חלום שחלם לפרעה כן מרדכי שיצא מבנימין נתעלה על ידי חלום כמאמר רבותינו בתרגום ובמדרש (אסתר רבה י) דבלילה ההוא נדדה שנת המלך, שחלם לו שהמן רצה להורגו ועל ידי כן נתמלא עליו חמה וצוה אותו להלביש את מרדכי ולהוליכו ברחוב העיר וכמו שיוסף היה אף על פי כן תחת רשות פרעה כפירוש רש\"י בפסוק (בראשית מא, מ) רק הכסא אגדל ממך, כמו כן מרדכי שיצא מבנימין אף על פי שנתעלה היה תחת רשות אחשורוש כמאמר חכמינו ז\"ל (מגילה יד.) הכא אכתי עבדי אחשורוש אנן עיין שם. זהו כוונת רבותינו ז\"ל שרמז לבנימין במה שנתן חמש חליפות שמלות, שמרדכי שיצא מזרעו שוה לו....",
       "relationship_type": "complementary_angle",
       "footnote_he": "הקדושת לוי משווה בין יוסף ומרדכי בני רחל שעלו לגדולה על ידי חלום המלך אך נותרו כפופים לשלטון זר, ולכן רמז יוסף לבנימין על נס מרדכי.",
       "verification": {

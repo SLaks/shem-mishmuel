@@ -1133,7 +1133,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5681-01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6196,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1158,7 +1158,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-4c393989",
-      "angle_label_he": "כיוון: שנת תרע\"א מקץ ושבת חנוכה"
+      "angle_label_he": "מקץ ושבת חנוכה"
     },
     {
       "citation_id": "cit-miketz-5681-01-04",
@@ -1187,13 +1187,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5681-01-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1201,16 +1201,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-fc7125fd",
-      "angle_label_he": "כיוון: פתיחה במדרש על תוספת השנתיים ליוסף"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-miketz-5681-01-08",
@@ -1239,7 +1239,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5681-01-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8622,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1266,9 +1266,7 @@
           54,
           195
         ]
-      ],
-      "angle_id": "ang-b9a8ef8e",
-      "angle_label_he": "כיוון: פתיחה במדרש על תוספת השנתיים ליוסף"
+      ]
     },
     {
       "citation_id": "cit-miketz-5681-01-09",
@@ -1297,13 +1295,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5681-01-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1311,8 +1309,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
@@ -1321,12 +1321,10 @@
       "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
       "quote_spans": [
         [
-          535,
+          528,
           552
         ]
-      ],
-      "angle_id": "ang-5be76433",
-      "angle_label_he": "כיוון: פתיחה במדרש על תוספת השנתיים ליוסף"
+      ]
     },
     {
       "citation_id": "cit-miketz-5681-01-10",
@@ -1355,7 +1353,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5681-01-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6958,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1381,12 +1379,10 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
-          428,
+          422,
           546
         ]
-      ],
-      "angle_id": "ang-1fedf0e5",
-      "angle_label_he": "כיוון: הגדרת שם יוסף כשילוב כוח האסיפה"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5681-01-s04-274",
@@ -1415,7 +1411,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5681-01-s04-274",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6822,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1442,9 +1438,7 @@
           11,
           36
         ]
-      ],
-      "angle_id": "ang-6b99a582",
-      "angle_label_he": "כיוון: הגנת האסיפה כמחנה קדוש"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5681-01-s04-275",
@@ -1473,7 +1467,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5681-01-s04-275",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8316,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1500,9 +1494,7 @@
           186,
           240
         ]
-      ],
-      "angle_id": "ang-3ef13b8d",
-      "angle_label_he": "כיוון: הגנת האסיפה כמחנה קדוש"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5681-01-s04-02",
@@ -1531,13 +1523,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5681-01-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8836,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7347,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1545,8 +1537,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1554,7 +1548,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-mem-miketz-5681-01-s04-01",
@@ -1583,7 +1577,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5681-01-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7852,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1606,7 +1600,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-4db5a25d",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר"
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
     },
     {
       "citation_id": "cit-miketz-5681-01-17",
@@ -1635,13 +1629,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5681-01-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1649,8 +1643,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1665,7 +1661,7 @@
         }
       ],
       "angle_id": "ang-4db5a25d",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר"
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
     },
     {
       "citation_id": "cit-miketz-5681-01-14",
@@ -1694,7 +1690,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5681-01-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7387,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1730,9 +1726,7 @@
           311,
           326
         ]
-      ],
-      "angle_id": "ang-330831e0",
-      "angle_label_he": "כיוון: הופעת שני"
+      ]
     },
     {
       "citation_id": "cit-iv-miketz-5681-01-s06-01",
@@ -1761,13 +1755,13 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-miketz-5681-01-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1775,8 +1769,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1793,7 +1789,7 @@
         }
       ],
       "angle_id": "ang-bdecbe80",
-      "angle_label_he": "כיוון: כוחו של יוסף להתגבר על הטבע"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
     },
     {
       "citation_id": "cit-iv-miketz-5681-01-s06-03",
@@ -1822,7 +1818,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-miketz-5681-01-s06-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.844,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1844,15 +1840,15 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-f2a6855e",
-      "angle_label_he": "כיוון: יישום היסוד",
       "extra_anchors": [
         {
           "char_start": 337,
           "char_end": 365,
           "exact_text": "אדונתו הי' לו יתרון ממנה למה"
         }
-      ]
+      ],
+      "angle_id": "ang-f2a6855e",
+      "angle_label_he": "יישום היסוד להוצאת נשמת אסנת מבית פוטיפר בעת בריחת יוסף"
     },
     {
       "citation_id": "cit-miketz-5681-01-18",
@@ -1881,7 +1877,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5681-01-18",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8981,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
@@ -1903,15 +1899,15 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Yalkut Shimoni on Nach",
       "source_version_url": "http://www.tsel.org/torah/yalkutsh/",
-      "angle_id": "ang-1d1649d8",
-      "angle_label_he": "כיוון: גילוי דעתו של יוסף שטעה לחשוב",
       "source_url": "https://www.sefaria.org/Ecclesiastes_4.14",
       "quote_spans": [
         [
           42,
           108
         ]
-      ]
+      ],
+      "angle_id": "ang-1d1649d8",
+      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה"
     },
     {
       "citation_id": "cit-vag-miketz-5681-01-07-037",
@@ -1939,13 +1935,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-miketz-5681-01-07-037",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.536,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.531,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3458,
-            "relevance": 0.5618,
+            "lexical_fidelity": 0.3395,
+            "relevance": 0.5263,
             "topic_alignment": 0.3129,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1961,9 +1957,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pri Etz Chaim",
-      "source_version_url": "http://www.hebrew.grimoar.cz/vital/pri_ec_chajim.htm",
-      "angle_id": "ang-6860a5d7",
-      "angle_label_he": "כיוון: המשכת הקדושה למצרים בכלכול הרעב ומילתם"
+      "source_version_url": "http://www.hebrew.grimoar.cz/vital/pri_ec_chajim.htm"
     },
     {
       "citation_id": "cit-miketz-5681-01-22",
@@ -1992,7 +1986,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5681-01-22",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.894,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2016,12 +2010,10 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
-          58,
+          52,
           122
         ]
-      ],
-      "angle_id": "ang-d6ab3146",
-      "angle_label_he": "כיוון: השתקפות אסיפה והוספה בשמות מנשה ואפרים"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5681-01-s08-01",
@@ -2050,7 +2042,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5681-01-s08-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2077,9 +2069,7 @@
           112,
           186
         ]
-      ],
-      "angle_id": "ang-2ae7b3a4",
-      "angle_label_he": "כיוון: השתקפות אסיפה והוספה בשמות מנשה ואפרים"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5681-01-s08-02",
@@ -2108,7 +2098,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5681-01-s08-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2129,9 +2119,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-3631edc8",
-      "angle_label_he": "כיוון: השתקפות אסיפה והוספה בשמות מנשה ואפרים"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-cue-miketz-5681-01-s09-276",
@@ -2160,7 +2148,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5681-01-s09-276",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7851,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2182,9 +2170,9 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-6a4b934a",
-      "angle_label_he": "כיוון: יסוד הדעת בהתחברות המוח והלב ובסוד",
-      "source_url": "https://www.sefaria.org/Genesis_25.25"
+      "source_url": "https://www.sefaria.org/Genesis_25.25",
+      "angle_id": "ang-e59ae7fe",
+      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה"
     },
     {
       "citation_id": "cit-miketz-5681-01-28",
@@ -2213,7 +2201,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5681-01-28",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2236,7 +2224,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-5bc7d4bc",
-      "angle_label_he": "כיוון: ניגוד יוסף לעשו המפוזר והמפורד האוטם"
+      "angle_label_he": "ניגוד יוסף לעשו המפוזר והמפורד האוטם לבו מהארת נשמות"
     },
     {
       "citation_id": "cit-miketz-5681-01-29",
@@ -2265,7 +2253,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5681-01-29",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9148,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2309,8 +2297,8 @@
           355
         ]
       ],
-      "angle_id": "ang-d551adb0",
-      "angle_label_he": "כיוון: יסוד המהר״ל בארבע המלכויות ומעלת יוסף"
+      "angle_id": "ang-77d4805d",
+      "angle_label_he": "כנגד אדום נזדמן ליוסף שמץ לשון הרע באי הוכחת אחיו"
     },
     {
       "citation_id": "cit-iv-miketz-5681-01-s09-01",
@@ -2339,7 +2327,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-miketz-5681-01-s09-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8354,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -2378,8 +2366,8 @@
           29
         ]
       ],
-      "angle_id": "ang-7064486c",
-      "angle_label_he": "כיוון: הקבלת יוסף ושור לסור מרע ויהודה"
+      "angle_id": "ang-48cc583b",
+      "angle_label_he": "הקבלת יוסף ושור לסור מרע ויהודה וארי לעשה טוב"
     },
     {
       "citation_id": "cit-iv-miketz-5681-01-s09-02",
@@ -2408,7 +2396,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-miketz-5681-01-s09-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8166,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
@@ -2439,14 +2427,14 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-23711c6a",
-      "angle_label_he": "כיוון: ניגוד יוסף לעשו המפוזר והמפורד האוטם",
       "quote_spans": [
         [
           0,
           43
         ]
-      ]
+      ],
+      "angle_id": "ang-23711c6a",
+      "angle_label_he": "ניגוד יוסף לעשו המפוזר והמפורד האוטם לבו מהארת נשמות"
     },
     {
       "citation_id": "cit-vag-miketz-5681-01-10-038",
@@ -2474,7 +2462,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-miketz-5681-01-10-038",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7811,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2496,9 +2484,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pri Etz Chaim",
-      "source_version_url": "http://www.hebrew.grimoar.cz/vital/pri_ec_chajim.htm",
-      "angle_id": "ang-b98c6b19",
-      "angle_label_he": "כיוון: המקבילה בין ערב שבת לשבת ובין"
+      "source_version_url": "http://www.hebrew.grimoar.cz/vital/pri_ec_chajim.htm"
     },
     {
       "citation_id": "cit-mem-miketz-5681-01-s11-01",
@@ -2527,13 +2513,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5681-01-s11-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7914,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7038,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2541,16 +2527,18 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
-      "angle_id": "ang-2abc75f5",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר"
+      "angle_id": "ang-b3b68a9d",
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
     },
     {
       "citation_id": "cit-mem-miketz-5681-01-s11-03",
@@ -2579,13 +2567,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5681-01-s11-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2593,8 +2581,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
@@ -2603,12 +2593,12 @@
       "source_version_url": "https://www.sefaria.org",
       "quote_spans": [
         [
-          56,
+          52,
           80
         ]
       ],
       "angle_id": "ang-f0e75571",
-      "angle_label_he": "כיוון: הפיכת חושך יוון לאש ישראל הדוחה"
+      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה"
     },
     {
       "citation_id": "cit-mem-miketz-5681-01-s11-02",
@@ -2637,13 +2627,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5681-01-s11-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2651,8 +2641,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2660,7 +2652,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-4db5a25d",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר"
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
     },
     {
       "citation_id": "cit-cue-miketz-5681-01-s12-278",
@@ -2690,13 +2682,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5681-01-s12-278",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2746,7 +2738,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-miketz-5681-01-12-039",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.738,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2790,7 +2782,7 @@
         ]
       ],
       "angle_id": "ang-3884bab2",
-      "angle_label_he": "כיוון: הצגת דמיון המקדש לצואר ושלושת כליו"
+      "angle_label_he": "הכנעת שלושת שרי פרעה וסיבת הפגם הכפול של שר המשקים"
     },
     {
       "citation_id": "cit-cue-miketz-5681-01-s12-279",
@@ -2820,7 +2812,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-miketz-5681-01-s12-279",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7786,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2841,9 +2833,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Zohar Chadash",
-      "source_version_url": "http://www.toratemetfreeware.com/online/d_root__106_kblh.html",
-      "angle_id": "ang-1ac5a359",
-      "angle_label_he": "כיוון: הכנעת שלושת שרי פרעה וסיבת הפגם"
+      "source_version_url": "http://www.toratemetfreeware.com/online/d_root__106_kblh.html"
     },
     {
       "citation_id": "cit-cue-miketz-5681-01-s12-280",
@@ -2873,13 +2863,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5681-01-s12-280",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2921,7 +2911,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5681-01-s12-283",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5435,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -2958,12 +2948,10 @@
           235
         ],
         [
-          365,
+          359,
           398
         ]
-      ],
-      "angle_id": "ang-2233dd14",
-      "angle_label_he": "כיוון: הכנעת שלושת שרי פרעה וסיבת הפגם"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5681-01-s12-01",
@@ -2992,13 +2980,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5681-01-s12-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3006,8 +2994,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -3016,7 +3006,7 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
-          36,
+          29,
           71
         ]
       ],
@@ -3030,7 +3020,7 @@
         }
       ],
       "angle_id": "ang-0cd29d4e",
-      "angle_label_he": "כיוון: נר חנוכה בשמאל כדחיית קליפת הגאוה"
+      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה"
     }
   ],
   "parallels": [
@@ -3052,7 +3042,7 @@
       "sefaria_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Genesis_41.1.3",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "ואפשר עבור זה סיבב הקב\"ה להיות יוסף עוד בבית האסורים שני שנים יתירים כי כבר היה זמנו לצאת בחלום שר המשקים והאופים אם לא שפנה אל רהבים ושטי כזב לבקש משר המשקים לאמר כי אם זכרתני וגו' ולא שם ה' מבטחו כמאמר חז\"ל (בראשית רבה פ\"ט, ב'). ולכאורה הלא יעקב אבינו הוא אשר עליו נאמר (תהלים קמ\"ו, ה') אשרי שאל יעקב בעזרו שברו על ה' אלהיו וגו' שחזקה בטחונו בה' אלהיו ביותר ויותר וכל מה שלמד יעקב הכל מסר ליוסף כמאמר חז\"ל (שם פ\"ד, ח') ונמצא איך שטה יוסף לשים בטחונו במצרי אשר בבית פרעה. ואמנם הכל מאת ה' נסבה שיהיה שני שנים בבית האסורים נוסף על צרותיו בכדי להמתיק אלו השני מדות חסד וגבורה שיהיו נכללים זה בזה שלא ירד לעולם החסד לבד והדין לבד ושניהם לא טובים הם כי אין העולם יכולין לקבל לא רוב טובה וכו'. ויוסף שהוא היה צדיק יסוד עולם בדורו והוא העמוד שהעולם עומד עליו. כמאמר חז\"ל (חגיגה י\"ב:) על מה העולם עומד על עמוד אחד וצדיק שמו...",
+      "target_excerpt_he": "...ואמנם הכל מאת ה' נסבה שיהיה שני שנים בבית האסורים נוסף על צרותיו בכדי להמתיק אלו השני מדות חסד וגבורה שיהיו נכללים זה בזה שלא ירד לעולם החסד לבד והדין לבד ושניהם לא טובים הם כי אין העולם יכולין לקבל לא רוב טובה וכו'. ויוסף שהוא היה צדיק יסוד עולם בדורו והוא העמוד שהעולם עומד עליו. כמאמר חז\"ל (חגיגה י\"ב:) על מה העולם עומד על עמוד אחד וצדיק שמו וכו', היה מוכרח הוא לקבל יסורים בשני שנים כי המדות רומזים גם כן לשנים שעל כן תשבות הארץ בשנה השביעית כמו ביום השביעי. ובשני שנים הללו נתקיים בו (ישעיה נ\"ג, ד') אכן חליינו הוא נשא ומכאובינו יסבול שסבל יסורים להמתיק המדות הללו שיתכללו זה בזה להתנוצץ מהם אור הרחמים.",
       "relationship_type": "complementary_angle",
       "footnote_he": "הבאר מים חיים מבאר שהעיכוב בבית האסורים נועד לכלול חסד וגבורה יחד ביוסף כצדיק יסוד עולם, בדומה לאיזון שבין אסיפה להוספה.",
       "verification": {
@@ -3093,7 +3083,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_25.3",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "והנה אנחנו מאלמים אלומים בתוך השדה. כבר כתבנו במ\"א כי הוא בירור הנצוצות קדושות שנתערבו והוא מ\"ש במד' כינוסו וכינוס בניו הצילו מיד עשו ואלופיו. ועשו נקרא איש שדה. ורמז במסורה והנה אנחנו מאלמים. והנה אנחנו בקדש כו' אצל מלך אדום. כי הנה עיקר המלאכות הם בשדה חרישה זריעה קצירה בצירה דישה. וזה הרמז בית עשו לקש. דכ' הידים ידי עשו. והקש הוא יד לאוכל שהשפע מתלבש בטבע וגשמיות. ובאמת כל זה הי' אחר חטא הראשון כמ\"ש וקוץ ודרדר תצמיח כו' את עשב השדה. שהמאכל צריך לבוא ע\"י מוץ ותבן. והאדם צריך לברר זה התערובות. וזה הבירור הוא בימי המעשה. ובשבת נאסרו כל אלה המלאכות. ויוסף הוא בחי' שבת כדאיתא במדרשים והוא למעלה מתערובות הנ\"ל. וכמ\"ש בית יעקב אש יוסף להבה כו'. א\"כ אין הקש שולט שם ביעקב ויוסף. ואיתא תולדות יעקב יוסף שהי' דומה ליעקב כו' כי הנה יעקב הוא כלל כל הג' אבות. כי אברהם ויצחק הם כל אחד מדה בפ\"ע אבל יעקב כתיב בי' יושב אהלים...",
+      "target_excerpt_he": "והנה אנחנו מאלמים אלומים בתוך השדה. כבר כתבנו במ\"א כי הוא בירור הנצוצות קדושות שנתערבו והוא מ\"ש במד' כינוסו וכינוס בניו הצילו מיד עשו ואלופיו. ועשו נקרא איש שדה. ורמז במסורה והנה אנחנו מאלמים. והנה אנחנו בקדש כו' אצל מלך אדום. כי הנה עיקר המלאכות הם בשדה חרישה זריעה קצירה בצירה דישה. וזה הרמז בית עשו לקש. דכ' הידים ידי עשו. והקש הוא יד לאוכל שהשפע מתלבש בטבע וגשמיות. ובאמת כל זה הי' אחר חטא הראשון כמ\"ש וקוץ ודרדר תצמיח כו' את עשב השדה. שהמאכל צריך לבוא ע\"י מוץ ותבן. והאדם צריך לברר זה התערובות. וזה הבירור הוא בימי המעשה. ובשבת נאסרו כל אלה המלאכות. ויוסף הוא בחי' שבת כדאיתא במדרשים והוא למעלה מתערובות הנ\"ל. וכמ\"ש בית יעקב אש יוסף להבה כו'. א\"כ אין הקש שולט שם ביעקב ויוסף. ואיתא תולדות יעקב יוסף שהי' דומה ליעקב כו' כי הנה יעקב הוא כלל כל הג' אבות....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השפת אמת מפרש את אלמות יוסף ככינוס הניצוצות הקדושות וכמחיצה המגינה מפני פיזורו של עשו, ממש כיסוד האסיפה שבדברי השם משמואל.",
       "verification": {
@@ -3173,7 +3163,7 @@
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_1.1",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "ויהי מקץ שנתים ימים. במד\"ר ובזוה\"ק פתחו פר' זו בפ' קץ שם לחשך וגו' וא' במד\"ר שכ\"ז שיצר הרע בעולם אופל וצלמות בעולם דכ' אבן אפל וצלמות נעקר יצה\"ר מן העולם אין אופל וצלמות בעולם ד\"א קץ שם לחשך זמן נתן ליוסף כמה שנים יעשה באפלה כו'. הענין שמקודם היה יוסף בבור עשר שנים (כמ\"ש שמו\"ר פ' ז) ובכ\"מ מספר עשר מורה על מספר שלם ע\"ס. והיינו שתיקן בחינתו בכל העשר מדות. ואח\"כ הי' עוד ב' שנים ואמרו בב\"ר ע\"י שאמר לשר המשקים זכרתני והזכרתני נתוסף לו ב' שנים. ובודאי לא בטח יוסף ח\"ו בשר המשקים והרי דרשו אשרי הגבר אשר שם ה' מבטחו זה יוסף. רק מפני שראה ברוה\"ק שישועתו עתידה לבא ע\"י שר המשקים וכמו שהיה באמת בסוף ע\"כ א\"ל כי אם זכרתני וגו'. אך זהו עוד נגיעה לעצמו וזהו בא ע\"י עטיו של נחש שהכניס באדם להרגיש הנאת הגוף וזה נחשב למדרגת יוסף הצדיק לחטא שבאמת לפי מדתו היה לו להניח להש\"י שבודאי יגמור בעדו לטובה בלא השתדלותו ואי' (שבת נה:) ד'...",
+      "target_excerpt_he": "...רק מפני שראה ברוה\"ק שישועתו עתידה לבא ע\"י שר המשקים וכמו שהיה באמת בסוף ע\"כ א\"ל כי אם זכרתני וגו'. אך זהו עוד נגיעה לעצמו וזהו בא ע\"י עטיו של נחש שהכניס באדם להרגיש הנאת הגוף וזה נחשב למדרגת יוסף הצדיק לחטא שבאמת לפי מדתו היה לו להניח להש\"י שבודאי יגמור בעדו לטובה בלא השתדלותו ואי' (שבת נה:) ד' מתו בעטיו של נחש כו' וכולהו גמרא לבר מישי אבי דוד דמפרש ביה קרא דכ' בת נחש וכו' בת מי שמת בעטיו של נחש כו' וקרי ליה נחש והוא עפמ\"ש (מד\"ר ר\"פ תזריע) הן בעוון חוללתי בעוון מלא (כ\"ה גיר' ילקוט תהלים) אפי' אם יהיה חסיד שבחסידים א\"א שלא יהיה לו צד א' מעון כו' וזה עטיו של נחש שהכניס הנחש באדה\"ר שירגיש הנאת עצמו. וע\"כ אחר שבירר יוסף הצדיק א\"ע בכל המדות היה לו עסק עוד לברר א\"ע בענין עטיו של נחש ואחר שבירר א\"ע בב' המדרגות וזכה להיות קץ שם לחשך שנעקר יצה\"ר מלבו....",
       "relationship_type": "complementary_angle",
       "footnote_he": "הפרי צדיק מסביר כי אף שיוסף ידע ברוח הקודש שהישועה תבוא דרך שר המשקים, עדיין נחשב לו הדבר כנגיעה עצמית לפי מדרגתו.",
       "verification": {
@@ -3288,7 +3278,7 @@
         "court_id": "kotzk",
         "reliability": "oral_tradition"
       },
-      "display_ref_he": "אמת ואמונה",
+      "display_ref_he": "אמת ואמונה, שסו",
       "sefaria_ref": "Otzaria:אמת ואמונה#118",
       "sefaria_url": "",
       "source_provider": "otzaria",

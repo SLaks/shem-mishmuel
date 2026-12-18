@@ -605,7 +605,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-02-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9291,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -633,9 +633,7 @@
           66,
           197
         ]
-      ],
-      "angle_id": "ang-f0c84ab4",
-      "angle_label_he": "כיוון: ביאור רבת את ריבם כהתעוררות משמים"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5673-02-s02-02",
@@ -662,13 +660,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-02-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -676,8 +674,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -691,8 +691,8 @@
           38
         ]
       ],
-      "angle_id": "ang-35c17f0a",
-      "angle_label_he": "כיוון: ביאור רבת את ריבם כהתעוררות משמים"
+      "angle_id": "ang-7feb23ef",
+      "angle_label_he": "ביאור רבת את ריבם כהתעוררות משמים שהקימה את ישראל מייאושם"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s02-03",
@@ -719,7 +719,7 @@
         "confidence": 0.78,
         "audit_id": "aud-cit-chanukah-5673-02-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7839,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -746,8 +746,6 @@
           118
         ]
       ],
-      "angle_id": "ang-d160604d",
-      "angle_label_he": "כיוון: ביאור רבת את ריבם כהתעוררות משמים",
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
@@ -772,7 +770,7 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "לשון ועוררתי",
-        "girsa_variant_note_he": "בשם משמואל נוספה תיבת את (ועוררתי את בניך ציון), ובנוסח המקרא שבספריא: ועוררתי בניך ציון.",
+        "girsa_variant_note_he": "בשם משמואל נוספה תיבת את (ועוררתי את בניך ציון), ובנוסח המקרא בנוסח המקרא: ועוררתי בניך ציון.",
         "diyuk_span": [
           63,
           77
@@ -784,7 +782,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5673-02-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7232,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
@@ -814,9 +812,7 @@
           63,
           119
         ]
-      ],
-      "angle_id": "ang-76804d14",
-      "angle_label_he": "כיוון: ביאור רבת את ריבם כהתעוררות משמים"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5673-02-s02-05",
@@ -843,13 +839,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5673-02-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -857,8 +853,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -867,7 +865,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-f1c8d9c0",
-      "angle_label_he": "כיוון: ביאור רבת את ריבם כהתעוררות משמים"
+      "angle_label_he": "ביאור רבת את ריבם כהתעוררות משמים שהקימה את ישראל מייאושם"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s02-06",
@@ -894,7 +892,7 @@
         "confidence": 0.75,
         "audit_id": "aud-cit-chanukah-5673-02-s02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5822,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -918,9 +916,7 @@
       "source_license": "CC BY-SA 4.0 / Public Domain",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Hebrew Wikisource (ויקיטקסט העברי)",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%99%D7%95%D7%A1%D7%99%D7%A4%D7%95%D7%9F/%D7%A7%D7%99%D7%A0%D7%AA_%D7%99%D7%95%D7%A1%D7%A3/%D7%98%D7%A2%D7%9E%D7%99%D7%9D",
-      "angle_id": "ang-d22831db",
-      "angle_label_he": "כיוון: ביאור רבת את ריבם כהתעוררות משמים"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%99%D7%95%D7%A1%D7%99%D7%A4%D7%95%D7%9F/%D7%A7%D7%99%D7%A0%D7%AA_%D7%99%D7%95%D7%A1%D7%A3/%D7%98%D7%A2%D7%9E%D7%99%D7%9D"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-02",
@@ -947,7 +943,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-02-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -975,9 +971,7 @@
           57,
           88
         ]
-      ],
-      "angle_id": "ang-04b86122",
-      "angle_label_he": "כיוון: התעוררות לדורות לנפש המתיאשת כשהיא מיצרה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-03",
@@ -1004,7 +998,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-02-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8214,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1034,7 +1028,7 @@
         ]
       ],
       "angle_id": "ang-f70fc0f1",
-      "angle_label_he": "כיוון: התעוררות לדורות לנפש המתיאשת כשהיא מיצרה"
+      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-04",
@@ -1061,13 +1055,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5673-02-s03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7409,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1075,8 +1069,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1090,8 +1086,8 @@
           59
         ]
       ],
-      "angle_id": "ang-aff053db",
-      "angle_label_he": "כיוון: התעוררות לדורות לנפש המתיאשת כשהיא מיצרה"
+      "angle_id": "ang-09e42d19",
+      "angle_label_he": "עבודת חנוכה להילחם ביצר הרע ולפשפש בעוון קל בכל יום"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-05",
@@ -1118,7 +1114,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5673-02-s03-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8354,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -1150,7 +1146,7 @@
         ]
       ],
       "angle_id": "ang-acdd66f3",
-      "angle_label_he": "כיוון: התעוררות לדורות לנפש המתיאשת כשהיא מיצרה"
+      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-06",
@@ -1177,7 +1173,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-02-s03-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7126,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1206,8 +1202,8 @@
           119
         ]
       ],
-      "angle_id": "ang-51ee91d3",
-      "angle_label_he": "כיוון: התעוררות לדורות לנפש המתיאשת כשהיא מיצרה"
+      "angle_id": "ang-20e080a6",
+      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-07",
@@ -1234,13 +1230,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-02-s03-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1248,8 +1244,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1263,8 +1261,8 @@
           382
         ]
       ],
-      "angle_id": "ang-4ae9d362",
-      "angle_label_he": "כיוון: התעוררות לדורות לנפש המתיאשת כשהיא מיצרה"
+      "angle_id": "ang-07d62edc",
+      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-08",
@@ -1291,7 +1289,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-02-s03-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5022,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1314,8 +1312,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-bab9f175",
-      "angle_label_he": "כיוון: התעוררות לדורות לנפש המתיאשת כשהיא מיצרה"
+      "angle_id": "ang-4991b0c3",
+      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-09",
@@ -1335,7 +1333,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בשם משמואל נוספה המילה 'את' ('ועוררתי את בניך ציון'), ובפסוק שבספריא הנוסח: 'ועוררתי בניך ציון'."
+        "girsa_variant_note_he": "בשם משמואל נוספה המילה 'את' ('ועוררתי את בניך ציון'), ובפסוק בנוסח המקרא הנוסח: 'ועוררתי בניך ציון'."
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1343,7 +1341,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5673-02-s03-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7232,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
@@ -1374,8 +1372,8 @@
           119
         ]
       ],
-      "angle_id": "ang-e51572fb",
-      "angle_label_he": "כיוון: טעם עליית יוסף מן הבור ומשל"
+      "angle_id": "ang-7c5ebafd",
+      "angle_label_he": "טעם עליית יוסף מן הבור ומשל הקשת למסירות נפש חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-10",
@@ -1402,13 +1400,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5673-02-s03-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.4874,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.4737,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.6673,
+            "relevance": 0.55,
             "topic_alignment": 0.1265,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1416,7 +1414,9 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
           "recommended_action": "blind_review_topic_alignment"
         }
       },
@@ -1432,7 +1432,7 @@
         ]
       ],
       "angle_id": "ang-f655da03",
-      "angle_label_he": "כיוון: התעוררות לדורות לנפש המתיאשת כשהיא מיצרה"
+      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s04-01",
@@ -1459,7 +1459,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-02-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8011,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1490,7 +1490,7 @@
         }
       ],
       "angle_id": "ang-c93a9f2c",
-      "angle_label_he": "כיוון: ייחוד חושך יוון הממשי וזכיית ישראל"
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s04-02",
@@ -1517,14 +1517,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-02-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7273,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8946,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.5571,
-            "relevance": 0.9,
-            "topic_alignment": 0.6745,
+            "lexical_fidelity": 0.8348,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1532,7 +1532,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1549,9 +1549,7 @@
           445,
           464
         ]
-      ],
-      "angle_id": "ang-de012fca",
-      "angle_label_he": "כיוון: רמז הלכות פתילות ושמנים בהבדל שבין"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5673-02-s04-03",
@@ -1578,7 +1576,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-02-s04-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1608,7 +1606,7 @@
         ]
       ],
       "angle_id": "ang-1070af95",
-      "angle_label_he": "כיוון: רמז הלכות פתילות ושמנים בהבדל שבין"
+      "angle_label_he": "רמז הלכות פתילות ושמנים בהבדל שבין התעוררות שבת לחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s04-04",
@@ -1635,7 +1633,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5673-02-s04-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7591,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1663,9 +1661,7 @@
           68,
           121
         ]
-      ],
-      "angle_id": "ang-31be37c3",
-      "angle_label_he": "כיוון: רמז הלכות פתילות ושמנים בהבדל שבין"
+      ]
     }
   ],
   "parallels": [
@@ -1724,7 +1720,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_59",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...הענין דנ\"ח קודם לנר של שבת, וגם מנהגינו שהבדלה קודם לנ\"ח, דהנה הלשון רבת את ריבם צריך פירוש, דמריבה איננו מורה על נצחון ודין ברשעים, אלא כענין שכתוב כי יהי' ריב בין אנשים, היינו טו\"ת זה על זה, ועדיין יכול להיות הנצחון לזה כמו לזה, וכבר הגדנו משום שהיוונים החשיכו עיניהם של ישראל ודיכאו לארץ חויתם עד שנעשה נפשם שפלה ונכנעה לסבול את עול גזירותיהם ולא הרהיבו עוז בנפשם לחשוב שיש להם ריב עמם אלא כל תקותם הי' ליהרג על קדושת שמו יתברך, אבל השי\"ת אמץ את רוחם והגביה את נפשם עד שחשבו את עצמם לבעלי ריב עם היוונים, וכענין שהגיד כ\"ק אדמו\"ר הרי\"ם...",
+      "target_excerpt_he": "מוש\"ק ליל ה' הענין דנ\"ח קודם לנר של שבת, וגם מנהגינו שהבדלה קודם לנ\"ח, דהנה הלשון רבת את ריבם צריך פירוש, דמריבה איננו מורה על נצחון ודין ברשעים, אלא כענין שכתוב כי יהי' ריב בין אנשים, היינו טו\"ת זה על זה, ועדיין יכול להיות הנצחון לזה כמו לזה, וכבר הגדנו משום שהיוונים החשיכו עיניהם של ישראל ודיכאו לארץ חויתם עד שנעשה נפשם שפלה ונכנעה לסבול את עול גזירותיהם ולא הרהיבו עוז בנפשם לחשוב שיש להם ריב עמם אלא כל תקותם הי' ליהרג על קדושת שמו יתברך, אבל השי\"ת אמץ את רוחם והגביה את נפשם עד שחשבו את עצמם לבעלי ריב עם היוונים, וכענין שהגיד כ\"ק אדמו\"ר הרי\"ם זצללה\"ה מגור בפסוק והוצאתי אתכם מתחת סבלות מצרים, היינו שלא יוכלו עוד לסבול את גזירות המצריים עד שצעקו אל ה' עכ\"ד, ובאופן זה יתפרש נמי הא דרבת את ריבם, היינו שעשית אותם בעלי ריב ולא כמתייאשים, ואח\"כ דנת את דינם כמו בין שני בעלי...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר חנוכה תר\"פ חוזר השם משמואל אל אותו דיוק עצמו בלשון רבת את ריבם מתוך הפסוק כי יהיה ריב בין אנשים, ומבאר שהיוונים דיכאו את רוח ישראל עד שלא העזו כלל לראות עצמם כבעלי ריב כנגדם, והקב״ה אימץ והגביה את נפשם להלחם. מאמרנו מרחיב הנהגה זו כהבטחה לדורות בכל עת צרה: שגם נפש שבורת לב ומתיאשת זוכה בחנוכה להתעוררות פתאומית מלמעלה אם רק צר לה על מצבה.",
       "verification": {

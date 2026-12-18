@@ -805,7 +805,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-cue-chanukah-5681-03-s02-074",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9202,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -833,9 +833,7 @@
           69,
           191
         ]
-      ],
-      "angle_id": "ang-4cad15c5",
-      "angle_label_he": "כיוון: פירוש כפל הלשון בגזירת יוון להשכיח"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-03-s02-02",
@@ -862,13 +860,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5681-03-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -921,13 +919,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-03-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6569,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7115,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4286,
-            "relevance": 0.7612,
+            "lexical_fidelity": 0.5115,
+            "relevance": 0.8781,
             "topic_alignment": 0.7756,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -953,9 +951,7 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-chanukah-5681-03-s02-02"
         }
-      ],
-      "angle_id": "ang-7d1b4675",
-      "angle_label_he": "כיוון: פירוש כפל הלשון בגזירת יוון להשכיח"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-03-s02-04",
@@ -982,13 +978,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5681-03-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -996,8 +992,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1012,7 +1010,7 @@
         ]
       ],
       "angle_id": "ang-3a53e3c3",
-      "angle_label_he": "כיוון: ביאור חוקי רצונך כרצון הלב המאיר"
+      "angle_label_he": "ביאור חוקי רצונך כרצון הלב המאיר משורש שלמעלה מהשכל"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s02-05",
@@ -1039,13 +1037,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5681-03-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6366,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.616,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.7257,
+            "relevance": 0.55,
             "topic_alignment": 0.5718,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1053,7 +1051,9 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
@@ -1067,9 +1067,7 @@
           303,
           403
         ]
-      ],
-      "angle_id": "ang-1d6dae2b",
-      "angle_label_he": "כיוון: פירוש כפל הלשון בגזירת יוון להשכיח"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-03-s02-06",
@@ -1096,13 +1094,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-03-s02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7085,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5453,
-            "relevance": 0.8222,
+            "relevance": 0.8223,
             "topic_alignment": 0.6653,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1124,9 +1122,7 @@
           430,
           494
         ]
-      ],
-      "angle_id": "ang-f4d27c15",
-      "angle_label_he": "כיוון: פירוש כפל הלשון בגזירת יוון להשכיח"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-03-s02-08",
@@ -1153,7 +1149,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5681-03-s02-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1181,9 +1177,7 @@
           125,
           193
         ]
-      ],
-      "angle_id": "ang-ef88138f",
-      "angle_label_he": "כיוון: פירוש כפל הלשון בגזירת יוון להשכיח"
+      ]
     },
     {
       "citation_id": "cit-cue-chanukah-5681-03-s03-075",
@@ -1213,13 +1207,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-chanukah-5681-03-s03-075",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1260,7 +1254,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5681-03-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5649,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1289,8 +1283,8 @@
           223
         ]
       ],
-      "angle_id": "ang-35199f27",
-      "angle_label_he": "כיוון: יישוב קושית הנס בכוונת יון לטמא"
+      "angle_id": "ang-63726c89",
+      "angle_label_he": "הקבלת שלוש המלכויות לשלוש עבירות חמורות וייחוס יוון לפירוד"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s03-03",
@@ -1317,13 +1311,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5681-03-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1366,7 +1360,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5681-03-s03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1391,12 +1385,10 @@
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
-          83,
+          77,
           111
         ]
-      ],
-      "angle_id": "ang-2132e41a",
-      "angle_label_he": "כיוון: הקבלת שלוש המלכויות לשלוש"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-03-s04-02",
@@ -1423,7 +1415,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5681-03-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1452,8 +1444,8 @@
           117
         ]
       ],
-      "angle_id": "ang-2954eb2c",
-      "angle_label_he": "כיוון: מקור השכחה בריחוק ובפירוד ושמירת התורה"
+      "angle_id": "ang-7bb690f4",
+      "angle_label_he": "מקור השכחה בריחוק ובפירוד ושמירת התורה מתוך דביקות תמידית"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s04-03",
@@ -1480,13 +1472,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5681-03-s04-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1494,8 +1486,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1503,8 +1497,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-3424b8f1",
-      "angle_label_he": "כיוון: מקור השכחה בריחוק ובפירוד ושמירת התורה"
+      "angle_id": "ang-1d595e37",
+      "angle_label_he": "מקור השכחה בריחוק ובפירוד ושמירת התורה מתוך דביקות תמידית"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s04-04",
@@ -1531,7 +1525,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5681-03-s04-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1555,7 +1549,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-74eecec1",
-      "angle_label_he": "כיוון: מקור השכחה בריחוק ובפירוד ושמירת התורה"
+      "angle_label_he": "מקור השכחה בריחוק ובפירוד ושמירת התורה מתוך דביקות תמידית"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s04-05",
@@ -1582,13 +1576,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5681-03-s04-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1596,8 +1590,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1610,9 +1606,7 @@
           135,
           172
         ]
-      ],
-      "angle_id": "ang-af101df1",
-      "angle_label_he": "כיוון: מקור השכחה בריחוק ובפירוד ושמירת התורה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-03-s05-02",
@@ -1639,7 +1633,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-03-s05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.952,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
@@ -1667,9 +1661,7 @@
           63,
           96
         ]
-      ],
-      "angle_id": "ang-d44f2c4c",
-      "angle_label_he": "כיוון: חילוק שתי גזירות יוון בין פירוד"
+      ]
     },
     {
       "citation_id": "cit-mem-chanukah-5681-03-s06-01",
@@ -1698,13 +1690,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5681-03-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1712,16 +1704,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-97818d4c",
-      "angle_label_he": "כיוון: טעם היתר מלאכה בחנוכה כדי להישאר",
       "quote_spans": [
         [
           270,
@@ -1749,7 +1741,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_9",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...בימי מתתיהו וכו' כשעמדה מלכות יון הרשעה על עמך ישראל להשכיחם תורתך ולהעבירם מחקי רצונך, וכ\"ק אבי אדומו\"ר זצללה\"ה דקדק מלשון מחקי שביותר היו היוונים מתנגדים לחקים שהם בלי טעם אלא למעלה מהטעם והרשעים הללו שהי' בהם חכמת הפלסופים וכמ\"ש הרמב\"ן שחשב הוא ותלמידיו הרשעים שכל שאיננו משיג בשכלו איננו אמת ע\"כ הי' מתנגדים ביותר לחקים עכ\"ד, ונראה להוסיף בה דברים ולדקדק עוד מלשון חקי רצונך כאלו החקים תלוים ברצון ולשון להשכיחם תורתך, והיינו דהנה ענין רצון הוא למעלה מהטעם וכמאמר החכם אין טעם לרצון, וכמו שאנו רואין בחוש ברצונו של אדם אף שלפי השכל...",
+      "target_excerpt_he": "...תרע\"ג. ליל א' בימי מתתיהו וכו' כשעמדה מלכות יון הרשעה על עמך ישראל להשכיחם תורתך ולהעבירם מחקי רצונך, וכ\"ק אבי אדומו\"ר זצללה\"ה דקדק מלשון מחקי שביותר היו היוונים מתנגדים לחקים שהם בלי טעם אלא למעלה מהטעם והרשעים הללו שהי' בהם חכמת הפלסופים וכמ\"ש הרמב\"ן שחשב הוא ותלמידיו הרשעים שכל שאיננו משיג בשכלו איננו אמת ע\"כ הי' מתנגדים ביותר לחקים עכ\"ד, ונראה להוסיף בה דברים ולדקדק עוד מלשון חקי רצונך כאלו החקים תלוים ברצון ולשון להשכיחם תורתך, והיינו דהנה ענין רצון הוא למעלה מהטעם וכמאמר החכם אין טעם לרצון, וכמו שאנו רואין בחוש ברצונו של אדם אף שלפי השכל והטעם צריך להיות בהיפוך אלא שהלב רוצה למעלה מהטעם, ואף שהמוח והשכל הם למעלה מהלב, ולמה יהי' הרצון שהוא בלב למעלה מהשכל, אך הענין דהרצון אין מקורו מהלב לבד אלא שמאיר להלב ממקורו של השכל שאף השכל בעצמו אינו מרגיש, וכענין שתוק כך...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "שני המאמרים פותחים בדקדוקו של בעל האבני נזר על הניסוח להשכיחם תורתך ולהעבירם מחוקי רצונך, ומבארים כי היוונים שדבקו בחכמת הפילוסופים הכירו רק במה שמשיג השכל ומרדו בחוקים העל שכליים. בחנוכה תרע\"ג ממשיך השם משמואל לנתח את עצם טבע הרצון ככוח שלמעלה מן הטעם והסיבה; ואילו במאמרנו מתמקד הדגש בתוצאת ההשקפה השכלנית כהטלת פירוד כפול בין ישראל לאביהם שבשמים, הן מצד שכחת התורה ממטה למעלה והן בהפסקת המשכת הרצון העליון ממעלה למטה.",
       "verification": {

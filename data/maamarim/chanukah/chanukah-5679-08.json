@@ -847,7 +847,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5679-08-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9398,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -875,9 +875,7 @@
           69,
           196
         ]
-      ],
-      "angle_id": "ang-096a640e",
-      "angle_label_he": "כיוון: יסוד האבני נזר בחלוקת מצוות חנוכה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-08-s02-03",
@@ -904,7 +902,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-08-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -944,7 +942,7 @@
         ]
       ],
       "angle_id": "ang-e621ad5d",
-      "angle_label_he": "כיוון: חידוש מצוות הנרות וברכת הראייה מכוח"
+      "angle_label_he": "חידוש מצוות הנרות וברכת הראייה מכוח השגת חכמת תורה שבעל פה"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s02-02",
@@ -971,13 +969,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5679-08-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1032,7 +1030,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5679-08-s02-059",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8383,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1070,7 +1068,7 @@
         ]
       ],
       "angle_id": "ang-6dc23fd5",
-      "angle_label_he": "כיוון: נטילת מעלות הראייה וההגדה מיון"
+      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s02-05",
@@ -1097,7 +1095,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-08-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7852,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1130,7 +1128,7 @@
         }
       ],
       "angle_id": "ang-a1d21ad4",
-      "angle_label_he": "כיוון: מקור מצוות העין והפה בחנוכה בתיקון"
+      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s02-06",
@@ -1157,7 +1155,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-08-s02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3177,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -1193,7 +1191,7 @@
         ]
       ],
       "angle_id": "ang-32e56c5e",
-      "angle_label_he": "כיוון: יסוד האבני נזר בחלוקת מצוות חנוכה"
+      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s02-07",
@@ -1220,7 +1218,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-08-s02-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8607,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1250,7 +1248,7 @@
         ]
       ],
       "angle_id": "ang-b585666a",
-      "angle_label_he": "כיוון: יסוד האבני נזר בחלוקת מצוות חנוכה"
+      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s02-08",
@@ -1277,7 +1275,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-08-s02-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.786,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1311,7 +1309,7 @@
         ]
       ],
       "angle_id": "ang-ba493328",
-      "angle_label_he": "כיוון: מקור מצוות העין והפה בחנוכה בתיקון"
+      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s02-09",
@@ -1338,13 +1336,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-08-s02-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5075,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.4779,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.803,
+            "relevance": 0.55,
             "topic_alignment": 0.1487,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1352,7 +1350,9 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
           "recommended_action": "blind_review_topic_alignment"
         }
       },
@@ -1368,7 +1368,7 @@
         ]
       ],
       "angle_id": "ang-101b39c1",
-      "angle_label_he": "כיוון: יסוד האבני נזר בחלוקת מצוות חנוכה"
+      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s02-10",
@@ -1395,7 +1395,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-08-s02-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.41,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1431,7 +1431,7 @@
         ]
       ],
       "angle_id": "ang-cd81f839",
-      "angle_label_he": "כיוון: נטילת מעלות הראייה וההגדה מיון"
+      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת"
     },
     {
       "citation_id": "cit-mem-chanukah-5679-08-s02-01",
@@ -1460,13 +1460,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5679-08-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1474,22 +1474,24 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-2c929e02",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר",
       "quote_spans": [
         [
           270,
           309
         ]
-      ]
+      ],
+      "angle_id": "ang-2c929e02",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s03-01",
@@ -1516,13 +1518,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-08-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5675,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5928,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3471,
-            "relevance": 0.7654,
+            "lexical_fidelity": 0.414,
+            "relevance": 0.9,
             "topic_alignment": 0.3227,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1545,8 +1547,8 @@
           368
         ]
       ],
-      "angle_id": "ang-49f5ccb8",
-      "angle_label_he": "כיוון: שאלת נס השמן ושליטת היוונים"
+      "angle_id": "ang-628baeec",
+      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s03-02",
@@ -1573,7 +1575,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-08-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3943,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1603,9 +1605,7 @@
           166,
           253
         ]
-      ],
-      "angle_id": "ang-18feeb0a",
-      "angle_label_he": "כיוון: הקבלת פגם המוח והלב שבישראל"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-08-s03-03",
@@ -1632,7 +1632,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5679-08-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1654,9 +1654,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-c7e9e655",
-      "angle_label_he": "כיוון: הקבלת פגם המוח והלב שבישראל"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s03-04",
@@ -1683,7 +1681,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-08-s03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5523,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1711,9 +1709,7 @@
           275,
           373
         ]
-      ],
-      "angle_id": "ang-60585538",
-      "angle_label_he": "כיוון: הקבלת פגם המוח והלב שבישראל"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-01",
@@ -1745,7 +1741,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-08-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9216,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1773,9 +1769,7 @@
           54,
           115
         ]
-      ],
-      "angle_id": "ang-3608eed5",
-      "angle_label_he": "כיוון: ביאור המושג חוקי רצונך והמלחמה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-02",
@@ -1802,13 +1796,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5679-08-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1857,7 +1851,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5679-08-s04-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1895,8 +1889,8 @@
           32
         ]
       ],
-      "angle_id": "ang-96eb9fe2",
-      "angle_label_he": "כיוון: הגדרת בזיון המצוה כהפחתתה ממעלת הקדושה"
+      "angle_id": "ang-950502f2",
+      "angle_label_he": "קושיא בעליית יוון ושורש חטא הערלה המפר את אחדות ישראל"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-04",
@@ -1928,7 +1922,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-08-s04-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7548,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1972,9 +1966,7 @@
           346,
           527
         ]
-      ],
-      "angle_id": "ang-1dc334bf",
-      "angle_label_he": "כיוון: ביאור המושג חוקי רצונך והמלחמה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-06",
@@ -2001,13 +1993,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5679-08-s04-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2015,8 +2007,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -2034,7 +2028,7 @@
         }
       ],
       "angle_id": "ang-0e2d3b05",
-      "angle_label_he": "כיוון: ביאור המושג חוקי רצונך והמלחמה"
+      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-07",
@@ -2061,7 +2055,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-08-s04-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.912,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2085,7 +2079,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-a8f24f3b",
-      "angle_label_he": "כיוון: התמעטות המצוות המעשיות לפי"
+      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-08",
@@ -2112,7 +2106,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-08-s04-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8234,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2142,7 +2136,7 @@
         ]
       ],
       "angle_id": "ang-32055112",
-      "angle_label_he": "כיוון: ביאור המושג חוקי רצונך והמלחמה"
+      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-09",
@@ -2169,7 +2163,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-08-s04-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9101,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2199,7 +2193,7 @@
           "exact_text": "שאין להם אלא לב אחד לאביהם שבשמים",
           "quote_spans": [
             [
-              93,
+              88,
               142
             ]
           ]
@@ -2212,7 +2206,7 @@
         ]
       ],
       "angle_id": "ang-fb490b59",
-      "angle_label_he": "כיוון: ביאור המושג חוקי רצונך והמלחמה"
+      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל"
     },
     {
       "citation_id": "cit-mem-chanukah-5679-08-s04-01",
@@ -2241,7 +2235,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5679-08-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7319,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2268,9 +2262,7 @@
           54,
           88
         ]
-      ],
-      "angle_id": "ang-dfab59a9",
-      "angle_label_he": "כיוון: ביאור המושג חוקי רצונך והמלחמה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-11",
@@ -2298,7 +2290,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-08-s04-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9021,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2328,7 +2320,7 @@
         ]
       ],
       "angle_id": "ang-c6443724",
-      "angle_label_he": "כיוון: ביאור המושג חוקי רצונך והמלחמה"
+      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s05-01",
@@ -2355,7 +2347,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-08-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6077,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -2386,7 +2378,7 @@
         }
       ],
       "angle_id": "ang-a1d21ad4",
-      "angle_label_he": "כיוון: מקור מצוות העין והפה בחנוכה בתיקון"
+      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s05-03",
@@ -2413,13 +2405,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-08-s05-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2427,8 +2419,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -2441,9 +2435,7 @@
           69,
           95
         ]
-      ],
-      "angle_id": "ang-a8340844",
-      "angle_label_he": "כיוון: התאמת גזירות היוונים בטומאת השמנים ובגוף"
+      ]
     },
     {
       "citation_id": "cit-mem-chanukah-5679-08-s05-02",
@@ -2472,7 +2464,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5679-08-s05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2499,9 +2491,7 @@
           188,
           227
         ]
-      ],
-      "angle_id": "ang-39ee250b",
-      "angle_label_he": "כיוון: התאמת גזירות היוונים בטומאת השמנים ובגוף"
+      ]
     },
     {
       "citation_id": "cit-mem-chanukah-5679-08-s06-01",
@@ -2530,13 +2520,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5679-08-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2544,16 +2534,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-b4e3d4a7",
-      "angle_label_he": "כיוון: הפרדת מצוות חנוכה לראיית הנרות לשכל",
       "quote_spans": [
         [
           270,
@@ -2586,7 +2576,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-08-s06-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4988,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -2613,7 +2603,7 @@
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
       "quote_spans": [
         [
-          333,
+          326,
           352
         ]
       ],
@@ -2625,9 +2615,7 @@
           "relation_to_primary": "originator",
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-51934984",
-      "angle_label_he": "כיוון: הפרדת מצוות חנוכה לראיית הנרות לשכל"
+      ]
     }
   ],
   "parallels": [
@@ -2686,7 +2674,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_33.3",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "בחנוכה יורד קדושה וטהרה לישראל. והיונים טמאו השמנים וממילא פרחה הקדושה כמ\"ש באו בה פריצים וחללוה. כי הטהרה הכנה אל הקדושה. להשכיחם תורתך בחי' הנפש שהיא מקבל הקדושה. ולהעבירם מעל חוקי רצונך הם המצות שמטהרים הגוף להיות כלי מוכן כמ\"ש לב טהור כו' ורוח נכון חדש כו'. כי הגוף צריך טהרה. ונקראו חוקי רצונך שאצל הגוף נקראו חקים. אבל הנפש הוא בשורש המצות והתורה. וכשהקב\"ה עמד לנו. יורד טהרה אל הגוף וקדושה אל הנפש. זה הלל והודאה. כמ\"ש במקום אחר נקמת את נקמתם. כמו שהם הכניסו טומאה במקום הקדוש. כן נקם הקב\"ה ומסר טמאים ביד טהורים. ולכן בימים האלו...",
+      "target_excerpt_he": "בחנוכה יורד קדושה וטהרה לישראל. והיונים טמאו השמנים וממילא פרחה הקדושה כמ\"ש באו בה פריצים וחללוה. כי הטהרה הכנה אל הקדושה. להשכיחם תורתך בחי' הנפש שהיא מקבל הקדושה. ולהעבירם מעל חוקי רצונך הם המצות שמטהרים הגוף להיות כלי מוכן כמ\"ש לב טהור כו' ורוח נכון חדש כו'. כי הגוף צריך טהרה. ונקראו חוקי רצונך שאצל הגוף נקראו חקים. אבל הנפש הוא בשורש המצות והתורה. וכשהקב\"ה עמד לנו. יורד טהרה אל הגוף וקדושה אל הנפש. זה הלל והודאה. כמ\"ש במקום אחר נקמת את נקמתם. כמו שהם הכניסו טומאה במקום הקדוש. כן נקם הקב\"ה ומסר טמאים ביד טהורים. ולכן בימים האלו יכולין לטהר עצמינו אפילו במקומות הטמאים בחוץ לארץ:",
       "relationship_type": "complementary_angle",
       "footnote_he": "השפת אמת מפרש שהתורה שייכת לנפש ואילו חוקי רצונך הן המצוות המטהרות את הגוף, שכן בעיני הגוף נתפסות המצוות כחוקים סתומים. לעומתו מפרש השם משמואל על פי אביו שההפרדה היא בין חכמת השכל לבין תכונת הלב הפנימי של ישראל, שלפיכך התנגדו פילוסופי יוון במיוחד לחוקים שאינם מושגים בשכל אלא נרגשים בסגולת הלב.",
       "verification": {
@@ -2723,7 +2711,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_8.1-13",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...נראה דזמן חנוכה הוא לעומת יוסף וכמו שכתבנו במאמר הקדום מענין שני סוגי מצות שהתקינו בחנוכה, הדלקת הנרות שאור הוא במוח, והלל והודאה הם בפה ולב, ויש לומר דכמו יוסף שהי' קיום ועמידתן של ישראל כאמרם ז\"ל מי מורידן למצרים יוסף, מי מכלכלם יוסף, הים ואף הירדן לא נקרעו אלא בזכותו של יוסף, כן נמי עיקר הקיום ועמידת ישראל בגלותנו זה הם אורות חנוכה שהוא אור גדול מאד ובימי החול שמותר בעשיית מלאכה בלתי עליות העולמות אלא כמו שהן למטה, זה הוא עמידתנו בשפלותינו, ואף שאנו דומין לימי החול, וכעין שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה הטעם דבפורים מלאכה לא קבילו...",
+      "target_excerpt_he": "...נראה דזמן חנוכה הוא לעומת יוסף וכמו שכתבנו במאמר הקדום מענין שני סוגי מצות שהתקינו בחנוכה, הדלקת הנרות שאור הוא במוח, והלל והודאה הם בפה ולב, ויש לומר דכמו יוסף שהי' קיום ועמידתן של ישראל כאמרם ז\"ל מי מורידן למצרים יוסף, מי מכלכלם יוסף, הים ואף הירדן לא נקרעו אלא בזכותו של יוסף, כן נמי עיקר הקיום ועמידת ישראל בגלותנו זה הם אורות חנוכה שהוא אור גדול מאד ובימי החול שמותר בעשיית מלאכה בלתי עליות העולמות אלא כמו שהן למטה, זה הוא עמידתנו בשפלותינו, ואף שאנו דומין לימי החול, וכעין שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה הטעם דבפורים מלאכה לא קבילו עלייהו, כדי שנזכה לאורות פורים אפי' בשפלותינו, וימים טובים שהם בזמן היתר מלאכה, הם המחזיקים בידינו בגליותינו:",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בפרשת מקץ תרע\"ז מציין השם משמואל במפורש למאמר זה בעניין שני סוגי מצוות חנוכה — הנרות שבמוח וההלל וההודאה שבפה ולב — ומרחיב את ההבנה כיצד בחינת חנוכה מכוונת כנגד מידת יוסף, הממשיך אור גדול לקיום ישראל גם בימי החול המותרים במלאכה ובעומק שפלות הגלות.",
       "verification": {
@@ -2760,7 +2748,7 @@
       "sefaria_url": "https://www.sefaria.org/Rabbeinu_Bahya%2C_Shemot_21.26.1",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "וכי יכה איש את עין עבדו. מצות התורה בעבד כנעני שיצא בשן ועין, והטעם בזה מפני שלא נשתעבדו אלא בשן ועין, שנאמר (בראשית ט) וירא חם אבי כנען את ערות אביו ויגד לשני אחיו בחוץ, ראה בעיניו והגיד בפיו ונתקלל על זה ארור כנען עבד עבדים יהיה לאחיו וכיון שלקו האברים החוטאים נפטר הגוף מעונש עבדות. ואמרו רז\"ל ושחתה עד שיכוין לשחתה אבל נתכוין לרפאותה והשחיתה אין עבד יוצא בה לחרות. וסדור הפרשיות מן וכי יכה איש את עבדו כי התחיל מרציחת העבד שהיא חמורה ואח\"כ כתוב וכי ינצו שבו דין הולדות שהוא קל מזה שלא ידע אדם אם יצליחו, ואח\"כ בדין אברי הישראלים וזהו...",
+      "target_excerpt_he": "וכי יכה איש את עין עבדו. מצות התורה בעבד כנעני שיצא בשן ועין, והטעם בזה מפני שלא נשתעבדו אלא בשן ועין, שנאמר (בראשית ט) וירא חם אבי כנען את ערות אביו ויגד לשני אחיו בחוץ, ראה בעיניו והגיד בפיו ונתקלל על זה ארור כנען עבד עבדים יהיה לאחיו וכיון שלקו האברים החוטאים נפטר הגוף מעונש עבדות. ואמרו רז\"ל ושחתה עד שיכוין לשחתה אבל נתכוין לרפאותה והשחיתה אין עבד יוצא בה לחרות. וסדור הפרשיות מן וכי יכה איש את עבדו כי התחיל מרציחת העבד שהיא חמורה ואח\"כ כתוב וכי ינצו שבו דין הולדות שהוא קל מזה שלא ידע אדם אם יצליחו, ואח\"כ בדין אברי הישראלים וזהו עין תחת עין ואח\"כ בדין אברי עבדים כנעניים שהוא הקל שבכולן ומשם ואילך במשפטי הבהמות ובנזקיהן והכל בסדר נכון ובהשגחה גדולה.",
       "relationship_type": "complementary_angle",
       "footnote_he": "רבנו בחיי על שמות כ״א מסביר ששעבוד העבד הכנעני ויציאתו לחירות בשן ועין נובעים מחטא חם שראה בעיניו והגיד בפיו, והוא מאיר באור משלים את דברי האבני נזר והשם משמואל על אחיזת שם ויפת בכוח הראייה והדיבור לעומת קלקול חם.",
       "verification": {

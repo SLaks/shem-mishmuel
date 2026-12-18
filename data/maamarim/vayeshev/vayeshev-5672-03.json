@@ -304,13 +304,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5672-01-s10-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -318,8 +318,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -334,7 +336,7 @@
         ]
       ],
       "angle_id": "ang-6c0104eb",
-      "angle_label_he": "כיוון: ביאור הצלת יוסף על ידי ראובן"
+      "angle_label_he": "ביאור הצלת יוסף על ידי ראובן מתוך הציות לגזרת שמים"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s10-02",
@@ -361,13 +363,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5672-01-s10-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -375,8 +377,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -385,7 +389,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-269299ef",
-      "angle_label_he": "כיוון: ביאור לשון לכו שעיקרו הסתלקות מהשנאה"
+      "angle_label_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s10-03",
@@ -418,7 +422,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5672-01-s10-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.868,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -450,9 +454,7 @@
           463,
           494
         ]
-      ],
-      "angle_id": "ang-8c089d9d",
-      "angle_label_he": "כיוון: ביאור לשון לכו שעיקרו הסתלקות מהשנאה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s10-04",
@@ -479,7 +481,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5672-01-s10-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8084,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
@@ -501,9 +503,7 @@
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
-      "angle_id": "ang-a4c387fb",
-      "angle_label_he": "כיוון: ביאור לשון לכו שעיקרו הסתלקות מהשנאה"
+      "source_version_url": "https://www.sefaria.org/"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s10-05",
@@ -535,7 +535,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5672-01-s10-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -565,7 +565,7 @@
         ]
       ],
       "angle_id": "ang-93ef84ea",
-      "angle_label_he": "כיוון: ביאור לשון לכו שעיקרו הסתלקות מהשנאה"
+      "angle_label_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s10-06",
@@ -597,7 +597,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5672-01-s10-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -627,7 +627,7 @@
         ]
       ],
       "angle_id": "ang-d5372a48",
-      "angle_label_he": "כיוון: ביאור לשון לכו שעיקרו הסתלקות מהשנאה"
+      "angle_label_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון"
     },
     {
       "citation_id": "cit-vag-vayeshev-5672-01-10-055",
@@ -655,13 +655,13 @@
         "confidence": 0.88,
         "audit_id": "aud-cit-vag-vayeshev-5672-01-10-055",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -676,8 +676,6 @@
         }
       },
       "source_provider": "unavailable",
-      "angle_id": "ang-24c1eaaa",
-      "angle_label_he": "כיוון: ביאור לשון לכו שעיקרו הסתלקות מהשנאה",
       "quoted_in_witnesses": [
         {
           "sefaria_ref": "Or HaChaim on Genesis 37:20:4",
@@ -714,13 +712,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5672-01-s10-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9174,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7492,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.8833,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -728,8 +726,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -748,7 +748,7 @@
         ]
       ],
       "angle_id": "ang-8e2515f0",
-      "angle_label_he": "כיוון: ביאור לשון לכו שעיקרו הסתלקות מהשנאה"
+      "angle_label_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון"
     }
   ],
   "parallels": [
@@ -806,7 +806,7 @@
       "sefaria_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_37.26.2",
       "source_provider": "sefaria",
       "source_license": "CC0",
-      "target_excerpt_he": "...עַל כֵּן נֶאֱמַר ״וּבְטֶרֶם יִקְרַב אֲלֵיהֶם וַיִּתְנַכְּלוּ אֹתוֹ לַהֲמִיתוֹ״ (בראשית לז יח), לְפִי שֶׁהַבָּא לְהָרְגְךָ הַשְׁכֵּם לְהָרְגוֹ, זֶהוּ שֶׁאָמַר: וּבְטֶרֶם יִקְרַב הוּא אֲלֵיהֶם לְהָרְגָם, הִתְנַכְּלוּ לַהֲמִיתוֹ קֹדֶם, וּבְטֶרֶם יִקְרַב הוּא אֲלֵיהֶם. זֶהוּ שֶׁאָמַר ״וְעַתָּה לְכוּ וְנַהַרְגֵהוּ״ (בראשית לז כ), מַהוּ ״וְעַתָּה״? אֶלָּא עַתָּה תֵּכֶף וּמִיָּד, בְּטֶרֶם יִקְרַב הוּא אֵלֵינוּ, וְזֶה פֵּרוּשׁ יָקָר. וּלְמַעְלָה בֵּאַרְנוּ פָּסוּק זֶה בְּדֶרֶךְ אַחֵר בְּפָסוּק ״וַיָּבֵא יוֹסֵף אֶת דִּבָּתָם״ (בראשית לז ב)....",
+      "target_excerpt_he": "...וְעוֹד אָמְרוּ רַבּוֹתֵינוּ זִכְרוֹנָם לִבְרָכָה (דברים רבה ה י) ״לָשׁוֹן הָרָע תְּלָתָא קָטִיל״ כוּ׳. עַל כֵּן נֶאֱמַר ״וּבְטֶרֶם יִקְרַב אֲלֵיהֶם וַיִּתְנַכְּלוּ אֹתוֹ לַהֲמִיתוֹ״ (בראשית לז יח), לְפִי שֶׁהַבָּא לְהָרְגְךָ הַשְׁכֵּם לְהָרְגוֹ, זֶהוּ שֶׁאָמַר: וּבְטֶרֶם יִקְרַב הוּא אֲלֵיהֶם לְהָרְגָם, הִתְנַכְּלוּ לַהֲמִיתוֹ קֹדֶם, וּבְטֶרֶם יִקְרַב הוּא אֲלֵיהֶם. זֶהוּ שֶׁאָמַר ״וְעַתָּה לְכוּ וְנַהַרְגֵהוּ״ (בראשית לז כ), מַהוּ ״וְעַתָּה״? אֶלָּא עַתָּה תֵּכֶף וּמִיָּד, בְּטֶרֶם יִקְרַב הוּא אֵלֵינוּ, וְזֶה פֵּרוּשׁ יָקָר. וּלְמַעְלָה בֵּאַרְנוּ פָּסוּק זֶה בְּדֶרֶךְ אַחֵר בְּפָסוּק ״וַיָּבֵא יוֹסֵף אֶת דִּבָּתָם״ (בראשית לז ב)....",
       "relationship_type": "complementary_angle",
       "footnote_he": "השם משמואל מדקדק בלשון לכו שלא נאמרה כזירוז חיצוני אלא כעקירת עצמם מתוך השנאה קודם שישפטו את יוסף. הכלי יקר פונה אל המילה הסמוכה ועתה ומבאר כי לפי שיטתם חששו שיוסף בא להורגם ולכן אמרו לנהוג בו מיד מדין הבא להורגך השכם להורגו, בטרם יקרב אליהם.",
       "verification": {

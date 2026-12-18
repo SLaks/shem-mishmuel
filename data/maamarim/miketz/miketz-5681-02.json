@@ -568,13 +568,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5681-02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -582,8 +582,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "quote_spans": [
@@ -596,8 +598,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-042aa8b8",
-      "angle_label_he": "כיוון: טעם שתיית היין בסעודת האחים"
+      "angle_id": "ang-9e7c8cd7",
+      "angle_label_he": "שלמות סעודת יוסף כפועל דמיוני לקיבוץ גלויות בכוח הצוואר"
     },
     {
       "citation_id": "cit-miketz-5681-02-03",
@@ -626,7 +628,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5681-02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9388,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -649,7 +651,7 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-f3a2f430",
-      "angle_label_he": "כיוון: טעם שתיית היין בסעודת האחים"
+      "angle_label_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף"
     },
     {
       "citation_id": "cit-vag-miketz-5681-02-01-040",
@@ -679,7 +681,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-miketz-5681-02-01-040",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6809,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -704,7 +706,7 @@
       "collective_witnesses": [
         {
           "sefaria_ref": "Dicta:מגלה עמוקות חלק א#544",
-          "display_ref_he": "מגלה עמוקות חלק א (קטע תקמ״ד)",
+          "display_ref_he": "מגלה עמוקות חלק א",
           "relation_to_primary": "echoes_earlier",
           "source_provider": "dicta_library",
           "era_year": 1650,
@@ -752,12 +754,10 @@
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI",
       "quote_spans": [
         [
-          61,
+          57,
           85
         ]
-      ],
-      "angle_id": "ang-0bdd7888",
-      "angle_label_he": "כיוון: התמיהה בשתיית השבטים"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5681-02-s01-284",
@@ -786,14 +786,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5681-02-s01-284",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7162,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.717,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5932,
-            "relevance": 0.6305,
-            "topic_alignment": 0.7027,
+            "lexical_fidelity": 0.591,
+            "relevance": 0.648,
+            "topic_alignment": 0.701,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -822,9 +822,7 @@
           397,
           578
         ]
-      ],
-      "angle_id": "ang-6e88979c",
-      "angle_label_he": "כיוון: התמיהה בשתיית השבטים"
+      ]
     },
     {
       "citation_id": "cit-miketz-5681-02-04",
@@ -853,7 +851,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5681-02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9095,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -884,8 +882,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-9883ada6",
-      "angle_label_he": "כיוון: השלמת כל ארבע הגזירות ביעקב"
+      "angle_id": "ang-c6284bb4",
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
     },
     {
       "citation_id": "cit-cue-miketz-5681-02-s01-286",
@@ -914,7 +912,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5681-02-s01-286",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8298,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -940,7 +938,7 @@
           "excerpt_he": "...הֱיוֹתָהּ אֲהוּבָה בִּימֵי הָאָבוֹת. וּבְיוֹסֵף דָּרְשׁוּ (ב\"ר צב ד) שֶׁהָיָה מְשַׁמֵּר אֶת הַשַּׁבָּת אֲפִלּוּ בְּמִצְרַיִם, מִפְּנֵי שֶׁהִיא שְׁקוּלָה כְּנֶגֶד כָּל הַמִּצְוֹת, לְפִי שֶׁהִיא עֵדוּת עַל חִדּוּשׁ הָעוֹלָם, וְהָיָה עוֹשֶׂה כֵן לְלַמֵּד אֶת בָּנָיו אֱמוּנַת בְּרִיאַת הָעוֹלָם, לְהוֹצִיא מִלִּבָּם כַּוָּנַת עֲבוֹדָה זָרָה וְדֵעוֹת הַמִּצְרִים, וְזֹאת כַּוָּנָתָם. וְעַל דֶּרֶךְ הַפְּשָׁט נֹאמַר שֶׁיְּהֵא \"מִשְׁמַרְתִּי\" אֱמוּנַת הָאֱלֹהוּת, שֶׁהֶאֱמִין בַּשֵּׁם הַמְּיֻחָד וְשָׁמַר מִשְׁמֶרֶת זוֹ בְּלִבּוֹ, וְחָלַק בָּהּ עַל עוֹבְדֵי הָעֲבוֹדָה זָרָה, וְקָרָא בְּשֵׁם ה' לְהָשִׁיב רַבִּים לַעֲבוֹדָתוֹ....",
           "quote_spans": [
             [
-              170,
+              165,
               361
             ]
           ]
@@ -955,9 +953,7 @@
           250,
           378
         ]
-      ],
-      "angle_id": "ang-b6a66893",
-      "angle_label_he": "כיוון: התמיהה בשתיית השבטים"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5681-02-s02-03",
@@ -986,7 +982,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5681-02-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7207,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1009,7 +1005,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-e997ca35",
-      "angle_label_he": "כיוון: יסוד תלות שמירת השבת בשלמות הבריאה"
+      "angle_label_he": "יסוד תלות שמירת השבת בשלמות הבריאה ובחיבור שנים עשר השבטים"
     },
     {
       "citation_id": "cit-mem-miketz-5681-02-s02-01",
@@ -1038,7 +1034,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5681-02-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1066,8 +1062,8 @@
           26
         ]
       ],
-      "angle_id": "ang-9883ada6",
-      "angle_label_he": "כיוון: השלמת כל ארבע הגזירות ביעקב"
+      "angle_id": "ang-c6284bb4",
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
     },
     {
       "citation_id": "cit-mem-miketz-5681-02-s02-02",
@@ -1096,7 +1092,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5681-02-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8086,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1123,9 +1119,7 @@
           21,
           46
         ]
-      ],
-      "angle_id": "ang-365a73e6",
-      "angle_label_he": "כיוון: יסוד תלות שמירת השבת בשלמות הבריאה"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5681-02-s03-01",
@@ -1154,7 +1148,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5681-02-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1178,12 +1172,12 @@
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "quote_spans": [
         [
-          41,
+          37,
           53
         ]
       ],
       "angle_id": "ang-f3a2f430",
-      "angle_label_he": "כיוון: טעם שתיית היין בסעודת האחים"
+      "angle_label_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף"
     },
     {
       "citation_id": "cit-cue-miketz-5681-02-s03-287",
@@ -1213,13 +1207,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5681-02-s03-287",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1262,13 +1256,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5681-02-s03-288",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1311,7 +1305,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5681-02-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7914,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1338,9 +1332,7 @@
           79,
           102
         ]
-      ],
-      "angle_id": "ang-ca55023d",
-      "angle_label_he": "כיוון: יישוב שתייתם באותו היום מהתאחדות השבטים"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5681-02-s05-289",
@@ -1370,22 +1362,24 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-miketz-5681-02-s05-289",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5338,
           "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
+            "lexical_fidelity": 0.45,
             "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "topic_alignment": 0.1506,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "GENERIC_CUE_OR_GLUE_ANCHOR"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "CC0",
@@ -1397,9 +1391,7 @@
           104,
           123
         ]
-      ],
-      "angle_id": "ang-0129d688",
-      "angle_label_he": "כיוון: ביאור חיוב אמירת על הניסים"
+      ]
     }
   ],
   "parallels": [
@@ -1461,7 +1453,7 @@
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Vayishlach_7.1",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "ויבא יעקב שלם וגו' ויחן את פני העיר. ואי' בב\"ר (פ' עט) נכנס בע\"ש כו' הד\"א ששמר יעקב את השבת כו'. ולמעלה פ' בראשית (פ' יא) אי' ע\"ז אברהם שאין כתוב בו שמירת שבת כו' אבל יעקב שכתוב בו שמירת שבת שנ' ויחן וגו'. והיינו דבאברהם כ' רק ברמז עקב אשר שמע אברהם בקולי וישמור משמרתי וגו' שקיים כה\"ת כולה ושבת בכלל. אבל ביעקב כתוב בו מפורש ויחן וגו' שקבע תחומין והוא כענין אמרם ז\"ל (רות רבה פ\"ה) שאלו היה ראובן יודע שהקב\"ה מכתיב עליו ויצילהו מידם כו' ואלו היה יודע אהרן שהקב\"ה מכתיב עליו כו' ואלו היה יודע בועז שהקב\"ה מכתיב עליו כו' עש\"ב. ובודאי שאין הכונה להתפאר בזה ח\"ו רק מי שנכתב עליו בתורה מפורש הוא לאות שנקנה בו לקיום לעולמי עד מפני שהלב נעשה מזוכך בענין זה. וזה ענין שמירת שבת שנזכר אצל יעקאע\"ה מפורש שהוא שנעשה לבו מזוכך בקדושת שבת והיינו שנקשר בפנימיות מחשבתו בהשי\"ת וזה ענין שמירת שבת. שבני נח נצטוו יום ולילה לא ישבותו כי...",
+      "target_excerpt_he": "...ובודאי שאין הכונה להתפאר בזה ח\"ו רק מי שנכתב עליו בתורה מפורש הוא לאות שנקנה בו לקיום לעולמי עד מפני שהלב נעשה מזוכך בענין זה. וזה ענין שמירת שבת שנזכר אצל יעקאע\"ה מפורש שהוא שנעשה לבו מזוכך בקדושת שבת והיינו שנקשר בפנימיות מחשבתו בהשי\"ת וזה ענין שמירת שבת. שבני נח נצטוו יום ולילה לא ישבותו כי אם הולך בטל הם אוכלים ושותים ופוחזים ועז\"נ אדם לעמל יולד. אמנם גם בישראל נאמר אדם לעמל יולד ויש בהם ב' סוגי אנשים שיש נפשות ששורשם בתולדה להיות עוסקים בכל ימי המעשה בעמל ד\"א עם קביעות עתים לתורה כדרך שא' יפה ת\"ת עם דרך ארץ כו' וכענין מ\"ש (ברכות לה:) הרבה עשו כרשב\"י ולא עלתה בידן וזה נעשה לו בשבת השביתה והנייחא בדברי תורה....",
       "relationship_type": "complementary_angle",
       "footnote_he": "הפרי צדיק מבאר שהכתיבה המפורשת בתורה מורה שלבו של יעקב נעשה מזוכך ונקשר בפנימיות מחשבתו בקדושת השבת.",
       "verification": {

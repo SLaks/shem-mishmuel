@@ -246,7 +246,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5676-04-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -268,14 +268,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-0a236cf6",
-      "angle_label_he": "כיוון: תמיהת האחים על הכסף השב ודין",
       "quote_spans": [
         [
           135,
           170
         ]
-      ]
+      ],
+      "angle_id": "ang-0a236cf6",
+      "angle_label_he": "תמיהת האחים על הכסף השב ודין שגגת תלמיד"
     },
     {
       "citation_id": "cit-miketz-5676-04-02",
@@ -304,7 +304,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5676-04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -332,8 +332,8 @@
           177
         ]
       ],
-      "angle_id": "ang-05565460",
-      "angle_label_he": "כיוון: תמיהת האחים על השבת הכסף"
+      "angle_id": "ang-8f32fc2a",
+      "angle_label_he": "השבטים הפשיטו את שני בגדי יוסף בבת אחת פן יתעוררו רחמיהם"
     },
     {
       "citation_id": "cit-cue-miketz-5676-04-s01-170",
@@ -363,13 +363,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5676-04-s01-170",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -411,13 +411,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5676-04-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -425,8 +425,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -440,7 +442,7 @@
         ]
       ],
       "angle_id": "ang-0a236cf6",
-      "angle_label_he": "כיוון: תמיהת האחים על הכסף השב ודין"
+      "angle_label_he": "תמיהת האחים על הכסף השב ודין שגגת תלמיד"
     }
   ],
   "parallels": [
@@ -462,7 +464,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_1.6",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "ויצא לבם ויחרדו איש אל אחיו לאמר מה זאת עשה אלקים לנו, הלא כבר אמרו אבל אשמים אנחנו והתודו על מכירת יוסף שבשביל זה באה עליהם הצרה הזאת, ומה זה שחזרו ותמהו מה זאת וגו' הלא ידוע הי' להם בשביל מה, וכ\"ק אבי אדמו\"ר זצללה\"ה הכ\"מ אמר בזה דבר נחמד, דהנה השבטים חשבו את יוסף לרודף כמבואר בספרים, ולפי טעותם דין אמת דנו אותו, אך באשר עוותו את הדין בשוגג נדונו במדה כנגד מדה שגם עליהם נעשה עיוות הדין, ע\"כ במה שאמר להם מרגלים אתם חשבו שאדון הארץ יש לו באמת טעות בהם וחשבם באמת למרגלים, וכמו שהם עוותו הדין בשוגג, כן העונש שמעוות עליהם את הדין בשוגג, אבל כאשר ראו את הכסף השב באמתחותיהם שזה בלתי אפשר כי אם במזיד לעשות להם עלילה, לזה תמהו שאין זה מדה כנגד מדה שהם עוותו הדין בשוגג ועליהם מעוותין הדין במזיד, ע\"כ לא ידעו מדוע באה עליהם עונש כזה ע\"כ ודפח\"ח, ויש להוסיף בה דברים דהוינו טעמא שבא עליהם עונש זה משום דשגגת תלמיד עולה...",
+      "target_excerpt_he": "...הצרה הזאת, ומה זה שחזרו ותמהו מה זאת וגו' הלא ידוע הי' להם בשביל מה, וכ\"ק אבי אדמו\"ר זצללה\"ה הכ\"מ אמר בזה דבר נחמד, דהנה השבטים חשבו את יוסף לרודף כמבואר בספרים, ולפי טעותם דין אמת דנו אותו, אך באשר עוותו את הדין בשוגג נדונו במדה כנגד מדה שגם עליהם נעשה עיוות הדין, ע\"כ במה שאמר להם מרגלים אתם חשבו שאדון הארץ יש לו באמת טעות בהם וחשבם באמת למרגלים, וכמו שהם עוותו הדין בשוגג, כן העונש שמעוות עליהם את הדין בשוגג, אבל כאשר ראו את הכסף השב באמתחותיהם שזה בלתי אפשר כי אם במזיד לעשות להם עלילה, לזה תמהו שאין זה מדה כנגד מדה שהם עוותו הדין בשוגג ועליהם מעוותין הדין במזיד, ע\"כ לא ידעו מדוע באה עליהם עונש כזה ע\"כ ודפח\"ח, ויש להוסיף בה דברים דהוינו טעמא שבא עליהם עונש זה משום דשגגת תלמיד עולה זדון, ומי לנו תלמידי חכמים גדולים יותר מהם, אך הם בענותנותן היתירה לא תשבו א\"ע לת\"ח ע\"כ...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר מקץ אחר מביא המחבר בשם אביו האבני נזר כי על עיוות הדין בשוגג נדונו בחשד ריגול בשוגג, אך השבת הכסף נראתה כעלילה במזיד.",
       "verification": {

@@ -422,9 +422,9 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5681-04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9388,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.952,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -432,7 +432,7 @@
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -445,7 +445,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-af9024fe",
-      "angle_label_he": "פשר אמותה הפעם בראיית יוסף",
+      "angle_label_he": "קושיית הזוהר מדוע ביקש יעקב להיקבר בארץ ישראל ולא במצרים",
       "expounding_sources": [
         {
           "sefaria_ref": "Toledot Yitzchak on Torah, Genesis 46:30:1",
@@ -465,6 +465,12 @@
           "one_line_note_he": "השפתי כהן מציע כמה טעמים לרצון יעקב למות מיד לאחר ראיית פני יוסף.",
           "excerpt_he": "ויאמר ישראל אל יוסף אמותה הפעם. יש בו כמה פירושים אמותה הפעם נתאוה למות שלא יראה עוד יגון ואנחה כי רבות אנחותיו. עוד אמותה הפעם פחד שלא ימות מרוב השמחה כמו המעשיות של מס' כתובות (ס\"ב). עוד אמותה הפעם שאני חי שנאמר ותחי רוח יעקב ארגיש במיתה כי קודם הייתי מת. עוד אמותה הפעם קודם בכל עת שהייתי זוכר יוסף הייתי מת עתה שאני"
         }
+      ],
+      "quote_spans": [
+        [
+          35,
+          107
+        ]
       ]
     },
     {
@@ -494,7 +500,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5681-04-s01-559",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4246,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -521,9 +527,7 @@
           287,
           308
         ]
-      ],
-      "angle_id": "ang-7bca9104",
-      "angle_label_he": "כיוון: קושיית הזוהר מדוע ביקש יעקב להיקבר"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5681-04-05",
@@ -552,7 +556,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5681-04-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -579,9 +583,7 @@
           0,
           79
         ]
-      ],
-      "angle_id": "ang-0db9339a",
-      "angle_label_he": "כיוון: מעמדו של יוסף כאמצעי המחבר"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5681-04-s02-01",
@@ -610,7 +612,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5681-04-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.612,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -625,7 +627,8 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "MISSING_RARE_IDF"
+            "MISSING_RARE_IDF",
+            "HIGH_DISPERSION_STOCK_IDIOM"
           ],
           "recommended_action": "blind_review_relevance"
         }
@@ -641,7 +644,7 @@
         ]
       ],
       "angle_id": "ang-4b56b936",
-      "angle_label_he": "אחדות השבטים כגוי אחד בארץ",
+      "angle_label_he": "מעמדו של יוסף כאמצעי המחבר את יעקב והשבטים כשמים וארץ",
       "expounding_sources": [
         {
           "sefaria_ref": "Metzudat David on Ezekiel 37:22:1",
@@ -699,13 +702,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5681-04-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8836,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7347,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -713,8 +716,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -722,7 +727,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "העמדת צדיק אחד יסוד עולם",
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "expounding_sources": [
         {
           "sefaria_ref": "Rav Peninim on Proverbs 10:25:3",
@@ -762,7 +767,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5681-04-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8134,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -789,9 +794,7 @@
           455,
           488
         ]
-      ],
-      "angle_id": "ang-96b66df6",
-      "angle_label_he": "כיוון: מעמדו של יוסף כאמצעי המחבר"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5681-04-s03-02",
@@ -820,7 +823,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5681-04-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -843,7 +846,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-bdecbe80",
-      "angle_label_he": "כיוון: כוחו של יוסף להתגבר על הטבע"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
     },
     {
       "citation_id": "cit-iv-vayigash-5681-04-s03-01",
@@ -872,7 +875,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vayigash-5681-04-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -900,8 +903,6 @@
           27
         ]
       ],
-      "angle_id": "ang-204b8075",
-      "angle_label_he": "כיוון: כוחו של יוסף להתגבר על הטבע",
       "extra_anchors": [
         {
           "char_start": 367,
@@ -914,7 +915,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "angle_id": "ang-f7bfb547",
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
     },
     {
       "citation_id": "cit-vayigash-5681-04-08",
@@ -943,7 +946,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5681-04-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9207,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -972,7 +975,7 @@
         ]
       ],
       "angle_id": "ang-0e0e9bcc",
-      "angle_label_he": "נס עמידת יוסף בניסיונו",
+      "angle_label_he": "כוחו של יוסף להתגבר על הטבע מתוך זכות האבות",
       "expounding_sources": [
         {
           "sefaria_ref": "Esther Rabbah 7:7",
@@ -1012,7 +1015,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5681-04-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.848,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1041,7 +1044,7 @@
         ]
       ],
       "angle_id": "ang-2a7bcee4",
-      "angle_label_he": "כיוון: כוחו של יוסף להתגבר על הטבע"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-04-s04-560",
@@ -1070,7 +1073,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5681-04-s04-560",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5508,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1097,9 +1100,7 @@
           217,
           288
         ]
-      ],
-      "angle_id": "ang-a9004232",
-      "angle_label_he": "כיוון: יישוב קושיית הזוהר שאין מרחק המקום"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5681-04-03",
@@ -1128,9 +1129,9 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5681-04-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9388,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.952,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -1138,7 +1139,7 @@
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -1151,26 +1152,12 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-af9024fe",
-      "angle_label_he": "משמעות אמותה הפעם בהחייאת יעקב",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Toledot Yitzchak on Torah, Genesis 46:30:1",
-          "display_he": "תולדות יצחק על התורה מ״ו:ל׳:א׳",
-          "sefaria_url": "https://www.sefaria.org/Toledot_Yitzchak_on_Torah%2C_Genesis_46.30.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "משמעות אמותה הפעם בהחייאת יעקב",
-          "one_line_note_he": "התולדות יצחק מביא את פירושי רש\"י לביטוי אמותה הפעם ומוסיף שבראיית פני יוסף התנחם ונשלמה רוחו.",
-          "excerpt_he": "אמותה הפעם פרש\"י פשוטו כתרגומו אלו הוה מאות זימנא הדא מתנחם אנא בתר דחזיתינון לאפך ומדרשו סבור הייתי למות ב' מיתות בעולם הזה ובעולם הבא שנסתלקה שכינה ממני והייתי אומר שיתבעני השם מיתתך עכשו שעודך חי לא אמות אלא פעם אחת. והנכון בעיני שאמר אם לא הייתי רואה פניך לא הייתי מת כשאפטר מן העולם לפי שלא הייתי מרגיש המיתה"
-        },
-        {
-          "sefaria_ref": "Siftei Kohen on Torah, Genesis 46:30:1",
-          "display_he": "שפתי כהן על התורה, בראשית מ״ו:ל׳:א׳",
-          "sefaria_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah%2C_Genesis_46.30.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "פירושי אמירת אמותה הפעם ביעקב",
-          "one_line_note_he": "שפתי כהן מביא כמה פירושים מדוע אמר יעקב אמותה הפעם בראותו את יוסף חי.",
-          "excerpt_he": "ויאמר ישראל אל יוסף אמותה הפעם. יש בו כמה פירושים אמותה הפעם נתאוה למות שלא יראה עוד יגון ואנחה כי רבות אנחותיו. עוד אמותה הפעם פחד שלא ימות מרוב השמחה כמו המעשיות של מס' כתובות (ס\"ב). עוד אמותה הפעם שאני חי שנאמר ותחי רוח יעקב ארגיש במיתה כי קודם הייתי מת. עוד אמותה הפעם קודם בכל עת שהייתי זוכר יוסף הייתי מת עתה שאני"
-        }
+      "angle_label_he": "קושיית הזוהר מדוע ביקש יעקב להיקבר בארץ ישראל ולא במצרים",
+      "quote_spans": [
+        [
+          35,
+          107
+        ]
       ]
     },
     {
@@ -1201,13 +1188,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5681-04-s05-561",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1250,13 +1237,13 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5681-04-s06-562",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.4523,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.4697,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.315,
-            "relevance": 0.2083,
+            "lexical_fidelity": 0.3395,
+            "relevance": 0.2382,
             "topic_alignment": 0.2632,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1273,9 +1260,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-fd0e0caa",
-      "angle_label_he": "כיוון: הקשר בין שמירת הברית בערב שבת"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     }
   ],
   "parallels": [

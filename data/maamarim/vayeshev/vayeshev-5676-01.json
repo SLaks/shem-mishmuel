@@ -1763,7 +1763,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9273,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1794,9 +1794,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-520ca024",
-      "angle_label_he": "כיוון: מדרש רבי לוי במשל הנפח והזהבי"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s02-02",
@@ -1823,7 +1821,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8354,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -1864,7 +1862,7 @@
         ]
       ],
       "angle_id": "ang-f2b3c1ad",
-      "angle_label_he": "כיוון: מדרש רבי לוי במשל הנפח והזהבי"
+      "angle_label_he": "מדרש רבי לוי במשל הנפח והזהבי כנגד עשו ואלופיו"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s03-01",
@@ -1892,7 +1890,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3954,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -1916,9 +1914,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-9139f866",
-      "angle_label_he": "כיוון: תמיהה מדוע נמשל יעקב לנפח ויוסף"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s03-02",
@@ -1946,13 +1942,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5676-01-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5173,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5298,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.1289,
-            "relevance": 0.8864,
+            "lexical_fidelity": 0.151,
+            "relevance": 0.9,
             "topic_alignment": 0.7035,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1978,9 +1974,7 @@
           504,
           546
         ]
-      ],
-      "angle_id": "ang-83637802",
-      "angle_label_he": "כיוון: תמיהה מדוע נמשל יעקב לנפח ויוסף"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s03-03",
@@ -2012,13 +2006,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8714,
-          "weakest_dimension": "lexical_fidelity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8217,
-            "relevance": 0.8566,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2040,9 +2034,7 @@
           59,
           112
         ]
-      ],
-      "angle_id": "ang-2687639a",
-      "angle_label_he": "כיוון: תמיהה מדוע נמשל יעקב לנפח ויוסף"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s04-01",
@@ -2063,7 +2055,7 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "אַחָא בְּשָׁעָה שֶׁהַצַּדִּיקִים יוֹשְׁבִים",
-        "girsa_variant_note_he": "בספריא: יושבים בשלוה",
+        "girsa_variant_note_he": "בנוסח המקור: יושבים בשלוה",
         "diyuk_span": [
           150,
           193
@@ -2075,22 +2067,24 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5676-01-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9356,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7177,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.905,
             "relevance": 0.9758,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_provider": "sefaria",
@@ -2116,9 +2110,7 @@
             ]
           ]
         }
-      ],
-      "angle_id": "ang-b38518a5",
-      "angle_label_he": "כיוון: תמיהה על דברי המדרש מה תפיסה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s04-02",
@@ -2145,7 +2137,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5676-01-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2174,8 +2166,8 @@
           141
         ]
       ],
-      "angle_id": "ang-06fbd7b7",
-      "angle_label_he": "כיוון: תמיהה על דברי המדרש מה תפיסה"
+      "angle_id": "ang-88db556d",
+      "angle_label_he": "תמיהה על דברי המדרש מה תפיסה יש בבקשת יעקב לישב בשלווה"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s04-03",
@@ -2202,14 +2194,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s04-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6977,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7834,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5166,
-            "relevance": 0.8419,
-            "topic_alignment": 0.6429,
+            "lexical_fidelity": 0.6566,
+            "relevance": 0.9,
+            "topic_alignment": 0.7521,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2230,9 +2222,7 @@
           506,
           525
         ]
-      ],
-      "angle_id": "ang-bc73b6d1",
-      "angle_label_he": "כיוון: תמיהה על דברי המדרש מה תפיסה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s05-01",
@@ -2259,7 +2249,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5676-01-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7137,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2287,9 +2277,7 @@
           217,
           235
         ]
-      ],
-      "angle_id": "ang-b5992ee7",
-      "angle_label_he": "כיוון: יסוד יעקב ועשו כנשמה וגוף ותפקיד"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s05-02",
@@ -2316,13 +2304,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5676-01-s05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2330,8 +2318,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -2346,7 +2336,7 @@
         ]
       ],
       "angle_id": "ang-e32255f6",
-      "angle_label_he": "כיוון: יסוד יעקב ועשו כנשמה וגוף ותפקיד"
+      "angle_label_he": "יסוד יעקב ועשו כנשמה וגוף ותפקיד דחיית הרע מהחיצוניות"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s05-03",
@@ -2373,7 +2363,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s05-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7342,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2401,9 +2391,7 @@
           52,
           78
         ]
-      ],
-      "angle_id": "ang-04549d2a",
-      "angle_label_he": "כיוון: יסוד יעקב ועשו כנשמה וגוף ותפקיד"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s05-04",
@@ -2430,7 +2418,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s05-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7834,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2460,7 +2448,7 @@
         ]
       ],
       "angle_id": "ang-9e19123d",
-      "angle_label_he": "כיוון: יסוד יעקב ועשו כנשמה וגוף ותפקיד"
+      "angle_label_he": "יסוד יעקב ועשו כנשמה וגוף ותפקיד דחיית הרע מהחיצוניות"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s06-01",
@@ -2487,7 +2475,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5676-01-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2516,8 +2504,8 @@
           26
         ]
       ],
-      "angle_id": "ang-9883ada6",
-      "angle_label_he": "כיוון: השלמת כל ארבע הגזירות ביעקב"
+      "angle_id": "ang-c6284bb4",
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s06-02",
@@ -2544,7 +2532,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s06-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.866,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2567,14 +2555,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-f056761c",
-      "angle_label_he": "כיוון: שלוות יעקב כעולם הבא ותפיסת חז״ל",
       "quote_spans": [
         [
           25,
           41
         ]
-      ]
+      ],
+      "angle_id": "ang-f056761c",
+      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s06-04",
@@ -2601,7 +2589,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s06-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2644,7 +2632,7 @@
         ]
       ],
       "angle_id": "ang-8574125c",
-      "angle_label_he": "כיוון: שלוות יעקב כעולם הבא ותפיסת חז״ל"
+      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s06-06",
@@ -2671,7 +2659,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s06-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8243,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2700,8 +2688,8 @@
           312
         ]
       ],
-      "angle_id": "ang-3a9c8d91",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_id": "ang-52ed10eb",
+      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s06-07",
@@ -2729,7 +2717,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s06-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7094,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2752,8 +2740,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
-      "angle_id": "ang-9aff5552",
-      "angle_label_he": "כיוון: שלוות יעקב כעולם הבא ותפיסת חז״ל",
       "quote_spans": [
         [
           98,
@@ -2763,7 +2749,9 @@
           332,
           385
         ]
-      ]
+      ],
+      "angle_id": "ang-f7d2a399",
+      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s06-08",
@@ -2790,7 +2778,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s06-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2814,7 +2802,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-a15be90a",
-      "angle_label_he": "כיוון: שלוות יעקב כעולם הבא ותפיסת חז״ל"
+      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן"
     },
     {
       "citation_id": "cit-mem-vayeshev-5676-01-s07-01",
@@ -2843,7 +2831,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayeshev-5676-01-s07-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9197,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2872,7 +2860,7 @@
         ]
       ],
       "angle_id": "ang-d2751e0b",
-      "angle_label_he": "כיוון: יישוב לשון המדרש והסבר תפקידו"
+      "angle_label_he": "יישוב לשון המדרש והסבר תפקידו של יעקב בירידה למצרים"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s07-01",
@@ -2905,7 +2893,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5676-01-s07-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6809,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
@@ -2976,14 +2964,14 @@
           ]
         }
       ],
-      "angle_id": "ang-ee9ac597",
-      "angle_label_he": "כיוון: יישוב לשון המדרש והסבר תפקידו",
       "quote_spans": [
         [
           71,
           155
         ]
-      ]
+      ],
+      "angle_id": "ang-ee9ac597",
+      "angle_label_he": "יישוב לשון המדרש והסבר תפקידו של יעקב בירידה למצרים"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s07-03",
@@ -3011,7 +2999,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5676-01-s07-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6051,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -3041,9 +3029,7 @@
           38,
           128
         ]
-      ],
-      "angle_id": "ang-c4d1223f",
-      "angle_label_he": "כיוון: יישוב לשון המדרש והסבר תפקידו"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s07-04",
@@ -3070,7 +3056,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s07-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.923,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3099,8 +3085,8 @@
           136
         ]
       ],
-      "angle_id": "ang-f507eeb1",
-      "angle_label_he": "כיוון: יישוב לשון המדרש והסבר תפקידו"
+      "angle_id": "ang-b1cd4249",
+      "angle_label_he": "יישוב לשון המדרש והסבר תפקידו של יעקב בירידה למצרים"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-01",
@@ -3128,7 +3114,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5676-01-s08-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.396,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -3160,7 +3146,7 @@
         ]
       ],
       "angle_id": "ang-d95159b3",
-      "angle_label_he": "כיוון: הבדל טומאה דחויה מסילוקה הגמור וכח"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-02",
@@ -3187,7 +3173,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s08-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5377,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -3217,7 +3203,7 @@
         ]
       ],
       "angle_id": "ang-1a1b9376",
-      "angle_label_he": "כיוון: הבדל עבודת יוסף כשבת הדוחה רע"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-03",
@@ -3244,7 +3230,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s08-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8563,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3274,7 +3260,7 @@
         ]
       ],
       "angle_id": "ang-ca28970b",
-      "angle_label_he": "כיוון: הבדל עבודת יוסף כשבת הדוחה רע"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-05",
@@ -3301,7 +3287,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5676-01-s08-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3340,7 +3326,7 @@
         ]
       ],
       "angle_id": "ang-6470a19d",
-      "angle_label_he": "כיוון: מדת יוסף דוחה את כוח עשו"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-04",
@@ -3372,7 +3358,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5676-01-s08-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8285,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3415,7 +3401,7 @@
         ]
       ],
       "angle_id": "ang-4b2e31cf",
-      "angle_label_he": "כיוון: הבדל עבודת יוסף כשבת הדוחה רע"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-06",
@@ -3442,13 +3428,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s08-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8572,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7287,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7667,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.838,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3456,8 +3442,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -3472,7 +3460,7 @@
         ]
       ],
       "angle_id": "ang-99e95370",
-      "angle_label_he": "כיוון: בירור חלקי הקדושה מצריך ניקיון"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-07",
@@ -3499,7 +3487,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5676-01-s08-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.659,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -3555,7 +3543,7 @@
         ]
       ],
       "angle_id": "ang-63861c63",
-      "angle_label_he": "כיוון: הבדל עבודת יוסף כשבת הדוחה רע"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-08",
@@ -3582,7 +3570,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayeshev-5676-01-s08-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4731,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -3609,9 +3597,7 @@
       "source_license": "CC BY-SA 4.0 / Public Domain",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Hebrew Wikisource (ויקיטקסט העברי)",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%96%D7%95%D7%94%D7%A8_%D7%97%D7%9C%D7%A7_%D7%9B%D7%92",
-      "angle_id": "ang-43ab1e6a",
-      "angle_label_he": "כיוון: הבדל עבודת יוסף כשבת הדוחה רע"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%96%D7%95%D7%94%D7%A8_%D7%97%D7%9C%D7%A7_%D7%9B%D7%92"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-11",
@@ -3638,7 +3624,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s08-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3839,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -3670,9 +3656,7 @@
           116,
           126
         ]
-      ],
-      "angle_id": "ang-a6cb1385",
-      "angle_label_he": "כיוון: הבדל עבודת יוסף כשבת הדוחה רע"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-12",
@@ -3699,13 +3683,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s08-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6211,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5685,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
@@ -3714,6 +3698,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "EXPLICIT_WORK_MISMATCH"
           ],
           "recommended_action": "re_retrieve_with_context_constraint"
@@ -3729,9 +3714,7 @@
           52,
           82
         ]
-      ],
-      "angle_id": "ang-5d603838",
-      "angle_label_he": "כיוון: הבדל עבודת יוסף כשבת הדוחה רע"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s09-01",
@@ -3758,7 +3741,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s09-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5352,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -3786,9 +3769,7 @@
           78,
           100
         ]
-      ],
-      "angle_id": "ang-6303550f",
-      "angle_label_he": "כיוון: מדת יוסף דוחה את כוח עשו"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s09-02",
@@ -3815,7 +3796,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5676-01-s09-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3845,7 +3826,7 @@
         ]
       ],
       "angle_id": "ang-6470a19d",
-      "angle_label_he": "כיוון: מדת יוסף דוחה את כוח עשו"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s09-03",
@@ -3872,7 +3853,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5676-01-s09-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8214,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3900,9 +3881,7 @@
           61,
           86
         ]
-      ],
-      "angle_id": "ang-ef17c46c",
-      "angle_label_he": "כיוון: מדת יוסף דוחה את כוח עשו"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s09-04",
@@ -3929,7 +3908,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayeshev-5676-01-s09-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3959,9 +3938,7 @@
           212,
           221
         ]
-      ],
-      "angle_id": "ang-ae6a0642",
-      "angle_label_he": "כיוון: מדת יוסף דוחה את כוח עשו"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s10-03",
@@ -3989,7 +3966,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5676-01-s10-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4488,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -4017,9 +3994,7 @@
           70,
           87
         ]
-      ],
-      "angle_id": "ang-21b5f0e0",
-      "angle_label_he": "כיוון: יישוב משל הנפח והזהבי וההבדל בין"
+      ]
     }
   ],
   "parallels": [

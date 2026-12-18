@@ -1077,7 +1077,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-03-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8454,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1111,7 +1111,7 @@
         ]
       ],
       "angle_id": "ang-e5e798a6",
-      "angle_label_he": "כיוון: קושיא מדוע מדמים בית שמאי נר"
+      "angle_label_he": "קושיא מדוע מדמים בית שמאי נר חנוכה לפרי החג הכלין והולכים"
     },
     {
       "citation_id": "cit-chanukah-5679-03-s02-02",
@@ -1138,7 +1138,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-03-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1166,9 +1166,7 @@
           253,
           366
         ]
-      ],
-      "angle_id": "ang-9bb84aca",
-      "angle_label_he": "כיוון: קושיה מדוע נמשלו נרות האורה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-03-s02-04",
@@ -1195,7 +1193,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-03-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1232,9 +1230,7 @@
           62,
           76
         ]
-      ],
-      "angle_id": "ang-1d4319c9",
-      "angle_label_he": "כיוון: קושיה מדוע נמשלו נרות האורה"
+      ]
     },
     {
       "citation_id": "cit-iv-chanukah-5679-03-s02-01",
@@ -1263,13 +1259,13 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-chanukah-5679-03-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1277,8 +1273,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1293,9 +1291,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-68dff8e3",
-      "angle_label_he": "כיוון: קושיה מדוע נמשלו נרות האורה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-03-s03-01",
@@ -1323,7 +1319,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-03-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8416,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1354,9 +1350,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-bc5a77a6",
-      "angle_label_he": "כיוון: מאמר הזוהר והקושיה כיצד שמחת ישראל"
+      ]
     },
     {
       "citation_id": "cit-iv-chanukah-5679-03-s03-01",
@@ -1385,7 +1379,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-chanukah-5679-03-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1417,7 +1411,7 @@
         }
       ],
       "angle_id": "ang-bb8d1c0b",
-      "angle_label_he": "כיוון: תמיהה בפרי החג בין הקרבה לשלום"
+      "angle_label_he": "מאמר הזוהר והקושיה כיצד שמחת ישראל נעשית רעה לאומות"
     },
     {
       "citation_id": "cit-chanukah-5679-03-s04-01",
@@ -1444,7 +1438,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-03-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1472,9 +1466,7 @@
           204,
           236
         ]
-      ],
-      "angle_id": "ang-862467f7",
-      "angle_label_he": "כיוון: חילוק הכוונה והמעשה בקיום המצוות ותיקון"
+      ]
     },
     {
       "citation_id": "cit-vag-chanukah-5679-03-04-024",
@@ -1504,7 +1496,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-chanukah-5679-03-04-024",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7247,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1530,7 +1522,7 @@
       "source_version_url": "https://www.sefaria.org/Chiddushei_HaRa%27ah_on_Berakhot_30b.7",
       "quote_spans": [
         [
-          134,
+          130,
           184
         ]
       ],
@@ -1542,9 +1534,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-bb4febe8",
-      "angle_label_he": "כיוון: חילוק הכוונה והמעשה בקיום המצוות ותיקון"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-03-s04-02",
@@ -1571,7 +1561,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-03-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1596,7 +1586,7 @@
       "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
-          229,
+          222,
           312
         ]
       ],
@@ -1608,9 +1598,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-7b498c67",
-      "angle_label_he": "כיוון: חילוק הכוונה והמעשה בקיום המצוות ותיקון"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-03-s04-04",
@@ -1637,7 +1625,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5679-03-s04-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1667,7 +1655,7 @@
         ]
       ],
       "angle_id": "ang-98a7cb47",
-      "angle_label_he": "כיוון: חילוק הכוונה והמעשה בקיום המצוות ותיקון"
+      "angle_label_he": "חילוק הכוונה והמעשה בקיום המצוות ותיקון עולם הנגלה"
     },
     {
       "citation_id": "cit-chanukah-5679-03-s04-05",
@@ -1694,7 +1682,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5679-03-s04-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9071,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1719,12 +1707,12 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
-          61,
+          55,
           125
         ]
       ],
-      "angle_id": "ang-ccadac99",
-      "angle_label_he": "כיוון: חילוק הכוונה והמעשה בקיום המצוות ותיקון"
+      "angle_id": "ang-6d0f30b3",
+      "angle_label_he": "חילוק הכוונה והמעשה בקיום המצוות ותיקון עולם הנגלה"
     },
     {
       "citation_id": "cit-chanukah-5679-03-s05-01",
@@ -1751,7 +1739,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-03-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8572,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1776,12 +1764,12 @@
       "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
-          229,
+          222,
           312
         ]
       ],
-      "angle_id": "ang-3a9c8d91",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_id": "ang-52ed10eb",
+      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן"
     },
     {
       "citation_id": "cit-chanukah-5679-03-s05-02",
@@ -1808,7 +1796,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-03-s05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7318,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1836,9 +1824,7 @@
           368,
           382
         ]
-      ],
-      "angle_id": "ang-d959913f",
-      "angle_label_he": "כיוון: התמעטות המצוות המעשיות לפי"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-03-s05-03",
@@ -1865,7 +1851,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-03-s05-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.739,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1895,7 +1881,7 @@
         ]
       ],
       "angle_id": "ang-4addfd72",
-      "angle_label_he": "כיוון: התמעטות המצוות המעשיות לפי"
+      "angle_label_he": "התמעטות המצוות המעשיות לפי מדרגת הזדככות העולם עד לעולם"
     },
     {
       "citation_id": "cit-chanukah-5679-03-s05-04",
@@ -1922,13 +1908,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-03-s05-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1936,8 +1922,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1946,7 +1934,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-a8f24f3b",
-      "angle_label_he": "כיוון: התמעטות המצוות המעשיות לפי"
+      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל"
     },
     {
       "citation_id": "cit-chanukah-5679-03-s05-06",
@@ -1973,7 +1961,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-03-s05-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6339,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1995,9 +1983,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html",
-      "angle_id": "ang-5a5b8e7c",
-      "angle_label_he": "כיוון: התמעטות המצוות המעשיות לפי"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html"
     },
     {
       "citation_id": "cit-chanukah-5679-03-s06-01",
@@ -2024,7 +2010,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-03-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5785,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -2052,9 +2038,7 @@
           32,
           49
         ]
-      ],
-      "angle_id": "ang-f9e0f829",
-      "angle_label_he": "כיוון: ריבוי המעשים בסוכות מכוון לתקן גם"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-03-s07-01",
@@ -2081,13 +2065,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5679-03-s07-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2095,8 +2079,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -2109,9 +2095,7 @@
           60,
           86
         ]
-      ],
-      "angle_id": "ang-f70c724a",
-      "angle_label_he": "כיוון: התעלות ימי הסוכות לקראת שמיני"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-03-s07-02",
@@ -2138,13 +2122,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-03-s07-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2152,8 +2136,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -2166,9 +2152,7 @@
           204,
           236
         ]
-      ],
-      "angle_id": "ang-bd64899b",
-      "angle_label_he": "כיוון: התעלות ימי הסוכות לקראת שמיני"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-03-s08-01",
@@ -2195,7 +2179,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-03-s08-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5841,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -2241,9 +2225,7 @@
             ]
           ]
         }
-      ],
-      "angle_id": "ang-ec904d8a",
-      "angle_label_he": "כיוון: התקרבות החיצוניות לפנימיות מחמת שמחת ישראל"
+      ]
     },
     {
       "citation_id": "cit-cue-chanukah-5679-03-s08-032",
@@ -2272,7 +2254,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5679-03-s08-032",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2293,9 +2275,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
-      "angle_id": "ang-d1725431",
-      "angle_label_he": "כיוון: התקרבות החיצוניות לפנימיות מחמת שמחת ישראל"
+      "source_version_url": "http://sefaria.org"
     },
     {
       "citation_id": "cit-cue-chanukah-5679-03-s09-034",
@@ -2324,7 +2304,7 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-chanukah-5679-03-s09-034",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3617,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -2347,9 +2327,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-5ec30163",
-      "angle_label_he": "כיוון: טעמי בית שמאי ובית הלל"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-chanukah-5679-03-s09-02",
@@ -2376,7 +2354,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-03-s09-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5138,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -2406,9 +2384,7 @@
           185,
           212
         ]
-      ],
-      "angle_id": "ang-94000d93",
-      "angle_label_he": "כיוון: טעמי בית שמאי ובית הלל"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-03-s10-01",
@@ -2435,7 +2411,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-03-s10-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7538,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2472,9 +2448,7 @@
           62,
           76
         ]
-      ],
-      "angle_id": "ang-639c62be",
-      "angle_label_he": "כיוון: מחלוקת האם עיקר הנרות לדחות החושך"
+      ]
     },
     {
       "citation_id": "cit-iv-chanukah-5679-03-s10-01",
@@ -2503,13 +2477,13 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-chanukah-5679-03-s10-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2517,8 +2491,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2533,9 +2509,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-0aa30afd",
-      "angle_label_he": "כיוון: מחלוקת האם עיקר הנרות לדחות החושך"
+      ]
     }
   ],
   "parallels": [
@@ -2594,7 +2568,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_35",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "שנת תרע\"ז. ליל א' בש\"א יום ראשון מדליק שמונה מכאן ואילך פוחת והולך, ובה\"א יום ראשון מדליק אחת מכאן ואילך מוסיף והולך וכו', טעמא דב\"ש כנגד פרי החג וטעמא דב\"ה דמעלין בקודש ואין מורידין, נראה לפרש דהנה יש לומר שני ענינים במצות נר חנוכה, ענין אחד דבעיקר הנס בנרות המנורה הקשו המפרשים למה הוצרך לנס הלא טומאה דחוי' בציבור, ותירצו שהוא להראות חיבתן של ישראל ושעבודתם נרצה, ומובן דכמים פנים אל פנים וכו' גרם בלב ישראל אהבה עצומה לאביהן שבשמים, וכן בכל שנה ושנה בזמן הזה מתעורר האהבה, וידועין דברי הרמב\"ן בפסוק אם תעירו ואם תעוררו את האהבה עד...",
+      "target_excerpt_he": "שנת תרע\"ז. ליל א' בש\"א יום ראשון מדליק שמונה מכאן ואילך פוחת והולך, ובה\"א יום ראשון מדליק אחת מכאן ואילך מוסיף והולך וכו', טעמא דב\"ש כנגד פרי החג וטעמא דב\"ה דמעלין בקודש ואין מורידין, נראה לפרש דהנה יש לומר שני ענינים במצות נר חנוכה, ענין אחד דבעיקר הנס בנרות המנורה הקשו המפרשים למה הוצרך לנס הלא טומאה דחוי' בציבור, ותירצו שהוא להראות חיבתן של ישראל ושעבודתם נרצה, ומובן דכמים פנים אל פנים וכו' גרם בלב ישראל אהבה עצומה לאביהן שבשמים, וכן בכל שנה ושנה בזמן הזה מתעורר האהבה, וידועין דברי הרמב\"ן בפסוק אם תעירו ואם תעוררו את האהבה עד שתחפץ, היינו כאשר בא בלב האדם אהבה להשי\"ת יניח אותו בחפץ של מצוה עכ\"ד, כי יכול מזה להשתלשל ח\"ו אהבה חיצוניות, וחפץ של מצוה הוא כלי ושמירה שלא תצא לחוץ, ויש לומר שזהו ענין נר חנוכה חפץ של מצוה שיהי' כלי לאהבה, ויש לומר עוד שענין נר חנוכה היות...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשנת תרעז פותח השם משמואל את ביאור המחלוקת בטעמי פרי החג ומעלין בקודש מתוך ההתעוררות הפנימית של חנוכה: נס המנורה שנועד להראות את חיבתן של ישראל ושעבודתם נרצה עורר בלבם אהבה עצומה כמים הפנים לפנים. כאן בשנת תרעט הוא מעמיק את הדמיון לפרי החג במישור תיקון עולם הנגלה: כשם שבסוכות מתמעט מעשה החיצוניות בהתקדמות לעבר שמיני עצרת, כך בחנוכה מתמעטים הנרות אל השמיני שמעל הטבע.",
       "verification": {
@@ -2632,7 +2606,7 @@
       "sefaria_url": "https://www.sefaria.org/Dover_Tzedek%2C_Kuntres_Dover_Tzedek%2C_Eruvin_4.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...ולכך כמו שהעולם הזה בעל גבול. כך העבירות יש להם גבול מה שאין כן המצוות אין להם גבול ולכך שכר מצוה בהאי עלמא ליכא (כמו שכתוב קידושין ל\"ט ע\"ב) דהאי עלמא בעל גבול ושכר מצוה אין להם גבול. ואיכא למ\"ד בנדה (ס\"א:) מצות אין בטילות לעתיד לבא. ואז\"ל (ברכות ס\"ד:) צדיקים אין להם מנוחה לא בעולם הזה ולא בעולם הבא שנאמר ילכו מחיל אל חיל. דגם שם יש מקום למצות. והיינו כמו שכתוב בספרק קמא דקדושין (מ'.) דמחשבה טובה מצרפה למעשה ואפילו חשב כו' ונאנס מעלה עליו הכתוב. כאלו עשה. אבל מחשבה רעה אין מצרף למעשה שהעבירה היא רק במעשה והיא בעלת גבול דוגמת עולם הזה...",
+      "target_excerpt_he": "...שכל תאותיו ומחשבותיו וכחותיו בפרטי פרטות אין להם שום תשוקה ורצון כל שהוא לעניני זה העולם רק למה שהוא רצון השם יתברך ושקועים בזה לבד כולם אחד לא נעדר. ושיערו חכמים זה ארבעים סאה כי סבה היא המדה היותר גדולה מעבירות כמו שכתוב בסוטה ח' ב' בסאסאה כו' אין לי אלא סאה כו' כי מקום העבירות והחטאים הוא רק בזה העולם כמו שכתוב דלעתיד לבוא ישחט יצר הרע בשילהי סוכה. וא' בבראשית רבה (פי\"א) מי שאין משמר שבת כאן שם משמר ע\"כ. ובפ' עושין פסין (י\"א.) דרשעין אומרין יפה דנת כו' ולכך כמו שהעולם הזה בעל גבול. כך העבירות יש להם גבול מה שאין כן המצוות אין להם גבול ולכך שכר מצוה בהאי עלמא ליכא (כמו שכתוב קידושין ל\"ט ע\"ב) דהאי עלמא בעל גבול ושכר מצוה אין להם גבול. ואיכא למ\"ד בנדה (ס\"א:) מצות אין בטילות לעתיד לבא....",
       "relationship_type": "dialectical_contrast",
       "footnote_he": "בעל דובר צדק מאמץ את הדעה בגמרא נדה שמצוות אינן בטילות לעתיד לבוא מפני שהן חסרות גבול בשונה מן העבירה המוגבלת לעולם הזה, ולכן גם שם יש מקום לעלייה בהן. זאת לעומת הנחת השם משמואל כאן שבעולם הבא המצוות המעשיות בטלות כיוון שכבר תוקנה החיצוניות של עולם העשייה ונעשתה פנימית.",
       "verification": {

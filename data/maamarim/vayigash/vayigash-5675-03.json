@@ -402,7 +402,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5675-03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9388,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -432,7 +432,7 @@
         }
       ],
       "angle_id": "ang-ff8e8809",
-      "angle_label_he": "משמעות הליכת יעקב לראות את יוסף",
+      "angle_label_he": "שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו",
       "expounding_sources": [
         {
           "sefaria_ref": "Sforno on Genesis 45:28:1",
@@ -481,13 +481,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5675-03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -495,23 +495,25 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-66ea44cc",
-      "angle_label_he": "כיוון: עיבור נשמת יצחק ביוסף כבעל מדת",
       "source_url": "https://www.sefaria.org/Genesis_45.26",
       "quote_spans": [
         [
           32,
           65
         ]
-      ]
+      ],
+      "angle_id": "ang-a706bb10",
+      "angle_label_he": "תמיהת חוסר האמונה של יעקב וביאור מדרגת יוסף הצדיק"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-03-s01-01",
@@ -540,7 +542,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5675-03-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6679,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -569,7 +571,7 @@
         ]
       ],
       "angle_id": "ang-70f97190",
-      "angle_label_he": "כיוון: סוד ראיית הצדיק והתנאי להיות כלי"
+      "angle_label_he": "סוד ראיית הצדיק והתנאי להיות כלי ראוי לקבלת הברכה"
     },
     {
       "citation_id": "cit-vayigash-5675-03-03",
@@ -598,7 +600,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5675-03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8687,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -627,7 +629,7 @@
         ]
       ],
       "angle_id": "ang-d310f2d8",
-      "angle_label_he": "משמעות ראיית הארץ לפני המות",
+      "angle_label_he": "סוד ראיית הצדיק והתנאי להיות כלי ראוי לקבלת הברכה",
       "expounding_sources": [
         {
           "sefaria_ref": "Hadar Zekenim on Torah, Deuteronomy 3:25:1",
@@ -668,13 +670,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-vayigash-5675-03-01-016",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -735,7 +737,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5675-03-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8572,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -772,9 +774,7 @@
           420,
           454
         ]
-      ],
-      "angle_id": "ang-84633d0b",
-      "angle_label_he": "כיוון: סוד ראיית הצדיק והתנאי להיות כלי"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5675-03-07",
@@ -803,7 +803,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5675-03-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -831,8 +831,8 @@
           49
         ]
       ],
-      "angle_id": "ang-b2af8061",
-      "angle_label_he": "אבדן השפע והפרנסה בפגם הברית",
+      "angle_id": "ang-a94c5425",
+      "angle_label_he": "שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו",
       "expounding_sources": [
         {
           "sefaria_ref": "Ralbag on Proverbs 6:26:1",
@@ -890,7 +890,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5675-03-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -917,9 +917,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Shaarei Orah, grimoar",
-      "source_version_url": "http://www.hebrew.grimoar.cz/gikatalia/saare_ora.htm",
-      "angle_id": "ang-412421ee",
-      "angle_label_he": "כיוון: שמירת הברית כהכשרת יוסף"
+      "source_version_url": "http://www.hebrew.grimoar.cz/gikatalia/saare_ora.htm"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-03-s02-01",
@@ -948,7 +946,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5675-03-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4929,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -975,9 +973,7 @@
           128,
           137
         ]
-      ],
-      "angle_id": "ang-5cd63bd2",
-      "angle_label_he": "כיוון: שמירת הברית כהכשרת יוסף"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5675-03-10",
@@ -1006,7 +1002,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5675-03-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6988,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
@@ -1046,7 +1042,7 @@
         ]
       ],
       "angle_id": "ang-e565b9c9",
-      "angle_label_he": "כיוון: שמירת הברית כהכשרת יוסף"
+      "angle_label_he": "שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו"
     },
     {
       "citation_id": "cit-vayigash-5675-03-11",
@@ -1075,7 +1071,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5675-03-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7042,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
@@ -1116,7 +1112,7 @@
         }
       ],
       "angle_id": "ang-ff8e8809",
-      "angle_label_he": "תשוקת יעקב לראות את יוסף",
+      "angle_label_he": "שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו",
       "expounding_sources": [
         {
           "sefaria_ref": "Rashbam on Genesis 45:28:2",
@@ -1126,15 +1122,6 @@
           "angle_label_he": "תשוקת יעקב לראות את יוסף",
           "one_line_note_he": "הרשב״ם מפרש כי עיקר שמחת יעקב בבשורה היא עצם חיותו של יוסף ורצונו לראותו.",
           "excerpt_he": "עוד יוסף חי וכי הוא מושל, רב לי במה שהוא עדיין חי אפילו אינו מושל. אלכה ואראנו בטרם אמות וגו'."
-        },
-        {
-          "sefaria_ref": "Da'at Zekenim on Genesis 45:28:1",
-          "display_he": "דעת זקנים על בראשית מ״ה:כ״ח:א׳",
-          "sefaria_url": "https://www.sefaria.org/Da%27at_Zekenim_on_Genesis_45.28.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "משמעות דברי יעקב רב עוד יוסף",
-          "one_line_note_he": "דעת זקנים מציע שיעקב פנה אל רב המביא את העגלות או שאמר די בסיפור גדולתו.",
-          "excerpt_he": "רב עוד יוסף בני חי. פי' יעקב קרא רב למביא העגלות כמו רב החובל ושאל לו עוד יוסף בני חי כי אותך אני מאמין יותר מהם. ד\"א בניו היו מאריכים בדברים ומספרים לו גדולתו של יוסף לכך אמר להם רב לכם לספר בזה אך אמרו אם בני חי באמת ואם אמת אלכה ואראנו וגו':"
         }
       ]
     }
@@ -1156,7 +1143,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayera_1.6-7",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...מהשקיפה ממעון קדשך שגדול כח מתנות עניים שהופך מדת הרוגז לרחמים פי' הדברים הגיד כ\"ק אבי אדומו\"ר זצללה\"ה דענין השקפה שהוא לרעה י\"ל הטעם דגשמיי אינה סובלת הרוחניי כי אם במדה במשקל וכאשר ניתוסף רוחניי יותר מכפי המדה שבכח הגשמיי לקבל, אז הרוחניי מבטל את הגשמיי כענין שבירת הכלים כידוע, וזה שאמרה אשתו של מנוח מות נמות כי אלהים ראינו כי שפטה בעצמה שאיננה ראוי לראיית המלאך עיי\"ש וזה ענין כל השקפה שהוא לרעה דהשקפה הוא חיבור, וכענין שכתוב תוסף רוחם יגועון, חוץ מהשקיפה כו' מתנות עניים כו' דכתיב אני את דכא אשכון ועני באשר יש לו לב נשבר הרי הוא כלי לקבל כח הרוחני והאלקית יותר כי דרכו של הקב\"ה להשתמש בכלים שבורים, ובאמצעות מתנות עניים מתחבר לעני וממילא באמצעות העני יוכל גם הוא לקבל הקדושה עוד יותר, ומאחר שהוא כלי שסובל את הרוחניי ממילא מביא הרוחני כל המיני טובות שבעולם וזה שמהפך מדת הרוגז לרחמים עכ\"ד, והנה הרמב\"ן ז\"ל כתב...",
+      "target_excerpt_he": "...דהשקפה הוא חיבור, וכענין שכתוב תוסף רוחם יגועון, חוץ מהשקיפה כו' מתנות עניים כו' דכתיב אני את דכא אשכון ועני באשר יש לו לב נשבר הרי הוא כלי לקבל כח הרוחני והאלקית יותר כי דרכו של הקב\"ה להשתמש בכלים שבורים, ובאמצעות מתנות עניים מתחבר לעני וממילא באמצעות העני יוכל גם הוא לקבל הקדושה עוד יותר, ומאחר שהוא כלי שסובל את הרוחניי ממילא מביא הרוחני כל המיני טובות שבעולם וזה שמהפך מדת הרוגז לרחמים עכ\"ד, והנה הרמב\"ן ז\"ל כתב כי משפט סדום הי' למעלת א\"י כי היא מכלל נחלת ה' ואינה סובלת אנשי תועבות וכאשר תקיא את הגוי כולו מפני תועבותם הקדימה וקאה את הגוי הזה שהיא רעה מכולם לשמים ולבריות יע\"ש, ולפי זה יובן מה שנאמר כאן השקפה כי מאחר שמלאכי עליון השקיפו על פני סדום ונתחברו עלי' נתגדלה שם הקדושה עוד יותר ומזה עצמו בא החורבן, וזה עצמו שכתב הרמב\"ן שנחלת ה' אינה מקיימת עוברי עבירה דהטעם...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "מבאר בדברי המחבר עצמו את כוח ההשקפה ומתנות עניים בכלים",
       "verification": {
@@ -1179,7 +1166,7 @@
       "parallel_id": "par-vayigash-5675-03-02",
       "tier": "iyun",
       "seg_index": 1,
-      "dibur_hamatchil_he": "רב עוד יוסף בני חי אלכה ואראנו בטרם אמות, הנה",
+      "dibur_hamatchil_he": "רב עוד יוסף בני חי אלכה ואראנו",
       "target_work": {
         "sefer_he": "מגן אבות",
         "author_he": "רבי שלמה זלמן שניאורסון מקאפוסט",
@@ -1191,7 +1178,7 @@
       "sefaria_url": "",
       "source_provider": "otzaria",
       "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
-      "target_excerpt_he": "...התורה כמ\"ש ביום חתונתו זה מ\"ת ונש\"י שקיבלו התורה נק' חתנים. והענין כי הנה יוסף כשנפטר מיעקב כתיב בו יוסף בן י\"ז שנה והוא נער שהי' במדרגת טו\"ב ונער. ואח\"כ כשהי' במצרים והי' לו מס\"נ על שמירת הברית כו' אז אמר יעקב עוד יוסף בני חי וכי הוא מושל בכל ארץ מצרים שנתעלה מבחי' טו\"ב לבחי' ח\"י והגם שבמספר היתרון בח\"י על טו\"ב רק באחד. אבל במעלה ומדרגה ח\"י הוא למעלה באין ערוך על מדרגת טו\"ב. והענין דבחי' טוב זהו בחי' טוב ה' לכל כמשנ\"ת שהו\"ע השפעת חיות אלקות בעולמות הקב\"ה יושב וזן כו' ובטובו מחדש כו' אשר השפעת חיות העולמות נמשך ומתצמצם ע\"י אתוון זעירין כנ\"ל שמצמצמים ומגבילים כו' אבל בחי' ח\"י הוא כמ\"ש (במדבר י\"ד) ואולם חי אני וימלא כבוד ה' את כל הארץ שע\"י בחי' חי נמשך התגלות אלקות בעולמות למטה כמו למעלה ממש שיהי' להקב\"ה דירה בתחתונים שגם השמים וארץ הגשמי' לא יסתירו על אלקות וכמא' נשמת כל חי ופי' בזהר (ח\"ב קל\"ח א') נשמתא דפרחא...",
+      "target_excerpt_he": "...והענין כי הנה יוסף כשנפטר מיעקב כתיב בו יוסף בן י\"ז שנה והוא נער שהי' במדרגת טו\"ב ונער. ואח\"כ כשהי' במצרים והי' לו מס\"נ על שמירת הברית כו' אז אמר יעקב עוד יוסף בני חי וכי הוא מושל בכל ארץ מצרים שנתעלה מבחי' טו\"ב לבחי' ח\"י והגם שבמספר היתרון בח\"י על טו\"ב רק באחד. אבל במעלה ומדרגה ח\"י הוא למעלה באין ערוך על מדרגת טו\"ב. והענין דבחי' טוב זהו בחי' טוב ה' לכל כמשנ\"ת שהו\"ע השפעת חיות אלקות בעולמות הקב\"ה יושב וזן כו' ובטובו מחדש כו' אשר השפעת חיות העולמות נמשך ומתצמצם ע\"י אתוון זעירין כנ\"ל שמצמצמים ומגבילים כו' אבל בחי' ח\"י הוא כמ\"ש (במדבר י\"ד) ואולם חי אני וימלא כבוד ה' את כל הארץ שע\"י בחי' חי נמשך התגלות אלקות בעולמות למטה כמו למעלה ממש שיהי' להקב\"ה דירה בתחתונים שגם השמים וארץ הגשמי' לא יסתירו על אלקות וכמא' נשמת כל חי ופי' בזהר (ח\"ב קל\"ח א') נשמתא דפרחא מההוא חי",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "מאשר את פירוש עוד יוסף בני חי כשמירת הברית במצרים",
       "verification": {

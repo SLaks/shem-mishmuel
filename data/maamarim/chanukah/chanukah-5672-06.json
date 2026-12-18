@@ -470,14 +470,14 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-chanukah-5672-06-s02-012",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8117,
-          "weakest_dimension": "lexical_fidelity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9321,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7101,
-            "relevance": 0.9,
-            "topic_alignment": 0.7939,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -497,9 +497,7 @@
           435,
           444
         ]
-      ],
-      "angle_id": "ang-62d9a83f",
-      "angle_label_he": "כיוון: יחוס ראש חודש טבת לאשר ונס"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-03",
@@ -526,13 +524,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5672-06-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -540,8 +538,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -550,7 +550,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-1b3552a7",
-      "angle_label_he": "כיוון: יחוס ראש חודש טבת לאשר ונס"
+      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-04",
@@ -578,13 +578,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5672-06-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -592,8 +592,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -601,8 +603,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-b99ef193",
-      "angle_label_he": "כיוון: יחוס ראש חודש טבת לאשר ונס"
+      "angle_id": "ang-cf43bca7",
+      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-05",
@@ -629,14 +631,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-06-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7448,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7586,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.613,
-            "relevance": 0.7796,
-            "topic_alignment": 0.7181,
+            "lexical_fidelity": 0.6351,
+            "relevance": 0.7913,
+            "topic_alignment": 0.7354,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -677,9 +679,7 @@
           310,
           453
         ]
-      ],
-      "angle_id": "ang-358ba512",
-      "angle_label_he": "כיוון: יחוס ראש חודש טבת לאשר ונס"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-06",
@@ -706,13 +706,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5672-06-s02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -720,8 +720,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -744,8 +746,8 @@
           178
         ]
       ],
-      "angle_id": "ang-cc7295e4",
-      "angle_label_he": "כיוון: יחוס ראש חודש טבת לאשר ונס"
+      "angle_id": "ang-22b35f03",
+      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-07",
@@ -772,7 +774,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-06-s02-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -811,7 +813,7 @@
         ]
       ],
       "angle_id": "ang-9f83dc69",
-      "angle_label_he": "כיוון: יחוס ראש חודש טבת לאשר ונס"
+      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-08",
@@ -838,13 +840,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5672-06-s02-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7108,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7097,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5355,
-            "relevance": 0.8624,
+            "relevance": 0.853,
             "topic_alignment": 0.6577,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -868,7 +870,7 @@
         ]
       ],
       "angle_id": "ang-18882253",
-      "angle_label_he": "כיוון: יחוס ראש חודש טבת לאשר ונס"
+      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-09",
@@ -895,7 +897,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-06-s02-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8808,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -927,9 +929,7 @@
           190,
           216
         ]
-      ],
-      "angle_id": "ang-d07dd2a2",
-      "angle_label_he": "כיוון: יחוס ראש חודש טבת לאשר ונס"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-06-s03-01",
@@ -956,7 +956,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-06-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -978,9 +978,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-c6d3b82f",
-      "angle_label_he": "כיוון: יישוב העדר סעודה בחנוכה מפני שזכר"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     }
   ],
   "parallels": [
@@ -1038,7 +1036,7 @@
       "sefaria_url": "https://www.sefaria.org/Ben_Porat_Yosef,_Lech_Lecha_22",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "ונ\"ל משום דעל ברכת החלב יהי' איזה תמי', לכך הקדים וברכתי אותה, ובזה לא קשה מידי. דהט\"ז (או\"ח סי' תע\"ר סק\"א) פירש על הקושיא שהקשה בית יוסף (או\"ח שם) למה עושין ח' ימים חנוכה וכו', ותירץ, דאיתא בזוהר (ח\"א פח.) על פסוק (מלכים ב ד, ב) מה יש לכי בבית וגו', שאין הוא ית' נותן ברכה אלא במה שיש כבר בעולם, ואפילו הוא דבר מועט, אז הוא ית' נותן ברכה להרבות המעט, משא\"כ בדבר ריקן אין שייך בו ברכה, כי אם לעשות ברי' חדשה. וא\"כ קשה איך אמר כאן וברכתי' בחלב, מאחר שלא הי' לה כלל אין זה בכלל ברכה, אך א\"א שכבר חזרה לנערותיה, לדם נדותה, וממנה נעכר ונעשה...",
+      "target_excerpt_he": "ונ\"ל משום דעל ברכת החלב יהי' איזה תמי', לכך הקדים וברכתי אותה, ובזה לא קשה מידי. דהט\"ז (או\"ח סי' תע\"ר סק\"א) פירש על הקושיא שהקשה בית יוסף (או\"ח שם) למה עושין ח' ימים חנוכה וכו', ותירץ, דאיתא בזוהר (ח\"א פח.) על פסוק (מלכים ב ד, ב) מה יש לכי בבית וגו', שאין הוא ית' נותן ברכה אלא במה שיש כבר בעולם, ואפילו הוא דבר מועט, אז הוא ית' נותן ברכה להרבות המעט, משא\"כ בדבר ריקן אין שייך בו ברכה, כי אם לעשות ברי' חדשה. וא\"כ קשה איך אמר כאן וברכתי' בחלב, מאחר שלא הי' לה כלל אין זה בכלל ברכה, אך א\"א שכבר חזרה לנערותיה, לדם נדותה, וממנה נעכר ונעשה חלב, ומעתה יש מקום לברכה לחול על המעט להרבה שיהי' כדי להניק את כולם מטעם הנזכר שם.",
       "relationship_type": "complementary_angle",
       "footnote_he": "הבן פורת יוסף מביא את דברי הט״ז והזוהר שהברכה האלוקית בנס חנוכה אינה חלה על דבר ריקן אלא נאחזת במעט קיים כדי להרבותו. רעיון זה מאיר מזוית נוספת את ביאור השם משמואל שפך השמן הוא אחיזה במקור הברכה המזרים שפע לכל פרט, ועל כן די בעשיית זכר והאחזות באותו מקור.",
       "verification": {

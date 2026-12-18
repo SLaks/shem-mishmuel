@@ -472,14 +472,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-09-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5821,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7346,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.414,
+            "lexical_fidelity": 0.57,
             "relevance": 0.9,
-            "topic_alignment": 0.2985,
+            "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -487,7 +487,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
@@ -500,9 +500,7 @@
           323,
           367
         ]
-      ],
-      "angle_id": "ang-2b0bfdda",
-      "angle_label_he": "כיוון: קטרוג הערלה וגזירות יוון כעונש מדה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-09-s02-02",
@@ -529,7 +527,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-09-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9283,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -557,9 +555,7 @@
           58,
           311
         ]
-      ],
-      "angle_id": "ang-ca35f364",
-      "angle_label_he": "כיוון: קטרוג הערלה וגזירות יוון כעונש מדה"
+      ]
     },
     {
       "citation_id": "cit-mem-chanukah-5681-10-s03-01",
@@ -588,13 +584,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5681-10-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -602,16 +598,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-80251e0f",
-      "angle_label_he": "כיוון: תיקון רמ\"ח האיברים ושתי העיניים",
       "quote_spans": [
         [
           270,
@@ -644,7 +640,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-09-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8572,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -666,9 +662,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tosafot_on_Menachot_37a.6.1",
-      "angle_id": "ang-cb844f7d",
-      "angle_label_he": "כיוון: תיקון רמ\"ח האיברים ושתי העיניים"
+      "source_version_url": "https://www.sefaria.org/Tosafot_on_Menachot_37a.6.1"
     },
     {
       "citation_id": "cit-chanukah-5681-09-s03-02",
@@ -688,7 +682,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בש\"מ נאמר 'חטאו בגלגל העין', ובנוסח המדרש בספריא 'לא נתגאו לפני המקום אלא בגלגל העין'."
+        "girsa_variant_note_he": "בש\"מ נאמר 'חטאו בגלגל העין', ובנוסח המדרש בנוסח המקור 'לא נתגאו לפני המקום אלא בגלגל העין'."
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -696,7 +690,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5681-09-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6181,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -720,9 +714,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01636.html",
-      "angle_id": "ang-1c8572b9",
-      "angle_label_he": "כיוון: תיקון רמ\"ח האיברים ושתי העיניים"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01636.html"
     },
     {
       "citation_id": "cit-chanukah-5681-09-s04-02",
@@ -749,7 +741,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5681-09-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3157,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -779,9 +771,7 @@
           18,
           27
         ]
-      ],
-      "angle_id": "ang-58d25e6f",
-      "angle_label_he": "כיוון: זאת חנוכה כחותם היום השמיני למילה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-09-s04-03",
@@ -808,7 +798,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-09-s04-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5356,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -838,7 +828,7 @@
         ]
       ],
       "angle_id": "ang-f50ec3e3",
-      "angle_label_he": "כיוון: זאת חנוכה כחותם היום השמיני למילה"
+      "angle_label_he": "זאת חנוכה כחותם היום השמיני למילה המקיים את האורות לעולם"
     }
   ],
   "parallels": [
@@ -934,7 +924,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_16.3",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...שינוי וע\"כ הנרות לעולם מאירים, אלא האדם צריך להסיר מסך המבדיל כענין שכתוב כי נסך ה' עליכם רוח תרדמה ויעצם את עיניכם וכבמדרש פ' בהעלותך בנרות המנורה, עיי\"ש, וכן נר חנוכה דומיא דמנורה תקנוהו, ובזה יובן הלשון של שמונת ימי חנוכה, דהנה בכל מקום שמצינו מספר שמונה הנה השמיני נחלק משבעה כמו שמיני של מילה שמיני של חג, וכאן אומרים שמונת ימי חנוכה שהוא לשון צירוף כל השמונה יחד כי אין חילוק בין יום השמיני לשאר ימי חנוכה, ולהנ\"ל ניחא שהרי נר הנדלק ביום הראשון נשאר דולק עדיין במרום והנה נקבצו באו כולם יחדיו כל השמונה ימים, ע\"כ נאמר שמונת ימי חנוכה:",
+      "target_excerpt_he": "הנרות הללו קודש הם, ולא נאמר קדושים הם כי קודש הוא מלה בגרמה כבזוה\"ק פ' אמור והיינו מקור הקדושה, וקדושים נאמר ג\"כ על מקבלי הקדושה, ומתקדשים כמו שנאמר קדושים תהיו, והנה מקור הוא עצם הדבר שאינו מקבל שינוי וע\"כ הנרות לעולם מאירים, אלא האדם צריך להסיר מסך המבדיל כענין שכתוב כי נסך ה' עליכם רוח תרדמה ויעצם את עיניכם וכבמדרש פ' בהעלותך בנרות המנורה, עיי\"ש, וכן נר חנוכה דומיא דמנורה תקנוהו, ובזה יובן הלשון של שמונת ימי חנוכה, דהנה בכל מקום שמצינו מספר שמונה הנה השמיני נחלק משבעה כמו שמיני של מילה שמיני של חג, וכאן אומרים שמונת ימי חנוכה שהוא לשון צירוף כל השמונה יחד כי אין חילוק בין יום השמיני לשאר ימי חנוכה, ולהנ\"ל ניחא שהרי נר הנדלק ביום הראשון נשאר דולק עדיין במרום והנה נקבצו באו כולם יחדיו כל השמונה ימים, ע\"כ נאמר שמונת ימי חנוכה:",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בעוד שבמאמרנו מוקבל נס שמונת הימים של חנוכה לשמונת ימי המילה כהגבהה למעלה מטבע שבעת ימי הבריאה וכרצוי קטרוג הערלה, במאמר חנוכה תרע\"ג מדייק המחבר כי בשונה משמיני של מילה ושמיני של חג שבהם השמיני חלוק משבעת הימים, בחנוכה אומרים שמונת ימי חנוכה בצירוף אחד מפני שנרות כל הימים מצטברים ודולקים יחדיו עד היום השמיני.",
       "verification": {

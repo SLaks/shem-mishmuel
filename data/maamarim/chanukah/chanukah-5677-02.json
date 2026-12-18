@@ -621,7 +621,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5677-02-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9287,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -652,7 +652,7 @@
         }
       ],
       "angle_id": "ang-a25ea80c",
-      "angle_label_he": "כיוון: ביאור שלוש תקנות חנוכה נרות הלל"
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון"
     },
     {
       "citation_id": "cit-chanukah-5677-02-s02-02",
@@ -679,13 +679,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5677-02-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -733,7 +733,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-02-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8219,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -824,14 +824,14 @@
           ]
         }
       ],
-      "angle_id": "ang-2c929e02",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר",
       "quote_spans": [
         [
           173,
           252
         ]
-      ]
+      ],
+      "angle_id": "ang-2c929e02",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-vag-chanukah-5677-02-02-030",
@@ -859,13 +859,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vag-chanukah-5677-02-02-030",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -908,14 +908,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-02-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6395,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6766,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4381,
-            "relevance": 0.7162,
-            "topic_alignment": 0.5901,
+            "lexical_fidelity": 0.4902,
+            "relevance": 0.789,
+            "topic_alignment": 0.6224,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -947,7 +947,7 @@
         ]
       ],
       "angle_id": "ang-4c437a86",
-      "angle_label_he": "כיוון: הקבלת נרות חנוכה והלל לתיקון המוח"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5677-02-s02-05",
@@ -975,7 +975,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5677-02-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1008,7 +1008,7 @@
         }
       ],
       "angle_id": "ang-51f64317",
-      "angle_label_he": "כיוון: הקבלת נרות חנוכה והלל לתיקון המוח"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5677-02-s02-07",
@@ -1035,7 +1035,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-02-s02-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7028,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
@@ -1058,15 +1058,15 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-99520d7f",
-      "angle_label_he": "כיוון: הקבלת נרות חנוכה והלל לתיקון המוח",
       "source_url": "https://www.sefaria.org/Jeremiah_4.18",
       "quote_spans": [
         [
           51,
           103
         ]
-      ]
+      ],
+      "angle_id": "ang-99520d7f",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5677-02-s02-09",
@@ -1093,7 +1093,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5677-02-s02-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1136,7 +1136,7 @@
         ]
       ],
       "angle_id": "ang-eccb3cc8",
-      "angle_label_he": "כיוון: הקבלת נרות חנוכה והלל לתיקון המוח"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-mem-chanukah-5677-02-s02-01",
@@ -1165,7 +1165,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5677-02-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7407,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1193,8 +1193,8 @@
           273
         ]
       ],
-      "angle_id": "ang-236d6a57",
-      "angle_label_he": "כיוון: הקבלת נרות חנוכה והלל לתיקון המוח"
+      "angle_id": "ang-e252030e",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5677-02-s02-11",
@@ -1221,13 +1221,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5677-02-s02-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1235,8 +1235,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1250,8 +1252,8 @@
           100
         ]
       ],
-      "angle_id": "ang-faf53438",
-      "angle_label_he": "כיוון: הקבלת נרות חנוכה והלל לתיקון המוח"
+      "angle_id": "ang-558307a3",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5677-02-s02-13",
@@ -1278,7 +1280,7 @@
         "confidence": 0.83,
         "audit_id": "aud-cit-chanukah-5677-02-s02-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8268,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1305,12 +1307,12 @@
           52
         ]
       ],
-      "angle_id": "ang-35cac022",
-      "angle_label_he": "כיוון: מאיבוד האחדות על ידי פגם",
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Daat Siddur Ashkenaz",
-      "source_version_url": "http://www.daat.ac.il/daat/sidurim/tohen3.htm"
+      "source_version_url": "http://www.daat.ac.il/daat/sidurim/tohen3.htm",
+      "angle_id": "ang-343af236",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5677-02-s02-15",
@@ -1337,13 +1339,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5677-02-s02-15",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1395,7 +1397,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-02-s02-16",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1435,7 +1437,7 @@
         ]
       ],
       "angle_id": "ang-4f20b42f",
-      "angle_label_he": "כיוון: הקבלת נרות חנוכה והלל לתיקון המוח"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5677-02-s02-17",
@@ -1462,7 +1464,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-chanukah-5677-02-s02-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1494,7 +1496,7 @@
         ]
       ],
       "angle_id": "ang-925b5366",
-      "angle_label_he": "כיוון: הקבלת נרות חנוכה והלל לתיקון המוח"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5677-02-s02-19",
@@ -1521,7 +1523,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5677-02-s02-19",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1551,7 +1553,7 @@
         ]
       ],
       "angle_id": "ang-bafb5ef8",
-      "angle_label_he": "כיוון: הקבלת נרות חנוכה והלל לתיקון המוח"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5677-02-s02-21",
@@ -1578,13 +1580,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5677-02-s02-21",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1592,8 +1594,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1607,8 +1611,8 @@
           24
         ]
       ],
-      "angle_id": "ang-d22e9d66",
-      "angle_label_he": "כיוון: הקבלת נרות חנוכה והלל לתיקון המוח"
+      "angle_id": "ang-dfd490ef",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5677-02-s02-22",
@@ -1635,13 +1639,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5677-02-s02-22",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1649,8 +1653,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1664,8 +1670,8 @@
           157
         ]
       ],
-      "angle_id": "ang-9e3f8c1d",
-      "angle_label_he": "כיוון: הקבלת נרות חנוכה והלל לתיקון המוח"
+      "angle_id": "ang-10284c66",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5677-02-s02-23",
@@ -1692,7 +1698,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-chanukah-5677-02-s02-23",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1735,9 +1741,7 @@
           74,
           161
         ]
-      ],
-      "angle_id": "ang-ceb096ad",
-      "angle_label_he": "כיוון: הקבלת נרות חנוכה והלל לתיקון המוח"
+      ]
     }
   ],
   "parallels": [
@@ -1759,7 +1763,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_61.1-9",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...מקיימין הכתוב מחצת ראש מבית רשע, עכ\"ד, ויש לבאר הדברים עוד יותר דהנה כבר דקדקנו בלשון הש\"ס כשנכנסו היוונים להיכל טמאו כל השמנים, שלכאורה תיבת כשנכנסו מיותר, ודי הי' לומר שטמאו היוונים כל השמנים שבהיכל, וממילא מובן שנכנסו, דאם לא הי' נכנסים בהיכל לא הי' אפשר להם לטמא כל השמנים שבהיכל: ונראה שבא להגיד שהי' צרה כפולה, הכניסה הי' צרה בפני עצמה, והטומאה הי' צרה בפני עצמה, ויתבאר עפי\"מ שאיתא בזוה\"ק בליקוטי תורה מהאריז\"ל שענין מיתה הוא מחמת שכחות הטומאה באין בהחולה, ונשמה הקדושה אינה יכולה לסבול ומסתלקת עכ\"ד, ואף שבכל מקום הטומאה בורחת מפני...",
+      "target_excerpt_he": "...בהחולה, ונשמה הקדושה אינה יכולה לסבול ומסתלקת עכ\"ד, ואף שבכל מקום הטומאה בורחת מפני הקדושה כמ\"ש מפני שרי גברתי אנכי בורחת, מ\"מ מחמת חטא אדה\"ר ניתן רשות לכחות הטומאה לכנוס בו עוד בו נשמתו והנשמה אינה יכולה לסבול את הטומאה ומסתלקת, והנה ידוע שעיקר חיות האדם הוא בלב וכאשר פוסק הלב לדפוק מחמת סילוק החיות, האדם מת תיכף, ובמדרש שבהמ\"ק נקרא לבן של ישראל וע\"כ נקרא לבנון, ע\"ש הלב, וע\"כ כמו באדם הפרטי כשכחות הטומאה נכנסין ללב נסתלק חיות הלב ועמו נעדר החיות מכל הגוף, כן בכללות אומה הישראלית כשנכנסו היוונים להיכל לא היתה קדושת ההיכל יכולה לסבול ונסתלקת, וזהו ובאו בה פריצים וחללוה, שנסתלק הקדושה מבהמ\"ק שהוא לבן של ישראל ועמה נעדר חיות הקדושה מכל ישראל, וע\"כ אף בלתי טומאת השמנים אלא מחמת כניסתם להיכל לבד הי' צרה גדולה מאד, ויש להוסיף ולומר היות מבואר במהר\"ל ששלש מלכיות בבל מדי יון...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במקבילה שבחנוכה תר\"פ שואל השם משמואל את אותו דקדוק עצמו — מדוע נאמר כשנכנסו להיכל טרם טומאת השמנים — ומסיק שהיו אלו שתי צרות נפרדות כדמות חדירת כוחות חיצוניים אל מקום הקודש, יסוד המסביר כאן מדוע נתקנו כנגדן שתי תקנות נפרדות בנרות ובהלל.",
       "verification": {

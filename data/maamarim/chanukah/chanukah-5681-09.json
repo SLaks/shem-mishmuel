@@ -464,7 +464,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בפסיקתא שבספריא הנוסח 'חנוכת העולם הבא שנאמר אחפש ירושלים בנרות' ללא המילה 'את' (שבש\"ס/בפסוק) ולעומת 'חנוכה לעתיד' בשם משמואל."
+        "girsa_variant_note_he": "בפסיקתא בנוסח המקור הנוסח 'חנוכת העולם הבא שנאמר אחפש ירושלים בנרות' ללא המילה 'את' (שבש\"ס/בפסוק) ולעומת 'חנוכה לעתיד' בשם משמואל."
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -472,7 +472,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5681-08-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6776,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
@@ -511,9 +511,7 @@
           431,
           449
         ]
-      ],
-      "angle_id": "ang-21f53263",
-      "angle_label_he": "כיוון: חושך היונים כהסתרת חובת הנפש מול"
+      ]
     },
     {
       "citation_id": "cit-iv-chanukah-5681-09-s01-01",
@@ -542,13 +540,13 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-chanukah-5681-09-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7914,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7038,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -556,8 +554,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -580,7 +580,7 @@
         ]
       ],
       "angle_id": "ang-2146b441",
-      "angle_label_he": "כיוון: יישוב הפסיקתא הקוראת לחיפוש ירושלים"
+      "angle_label_he": "יישוב הפסיקתא הקוראת לחיפוש ירושלים בנרות לעתיד בשם חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s04-02",
@@ -607,7 +607,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-08-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5499,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -639,7 +639,7 @@
         ]
       ],
       "angle_id": "ang-f037529a",
-      "angle_label_he": "כיוון: חושך היונים כהסתרת חובת הנפש מול"
+      "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s04-03",
@@ -666,7 +666,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-08-s04-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.694,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -694,9 +694,7 @@
           101,
           141
         ]
-      ],
-      "angle_id": "ang-02377e4e",
-      "angle_label_he": "כיוון: חושך היונים כהסתרת חובת הנפש מול"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-08-s04-04",
@@ -723,13 +721,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5681-08-s04-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -772,13 +770,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5681-08-s04-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -786,8 +784,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -802,7 +802,7 @@
         ]
       ],
       "angle_id": "ang-f6eccaa6",
-      "angle_label_he": "כיוון: חושך היונים כהסתרת חובת הנפש מול"
+      "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול"
     },
     {
       "citation_id": "cit-mem-chanukah-5681-09-s01-01",
@@ -831,7 +831,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5681-09-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7997,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
@@ -853,14 +853,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-2c929e02",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר",
       "quote_spans": [
         [
           254,
           309
         ]
-      ]
+      ],
+      "angle_id": "ang-2c929e02",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s04-06",
@@ -887,7 +887,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-08-s04-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5063,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -917,7 +917,7 @@
         ]
       ],
       "angle_id": "ang-cc50be85",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s04-07",
@@ -944,7 +944,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-08-s04-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5752,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -966,9 +966,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "angle_id": "ang-490832d6",
-      "angle_label_he": "כיוון: חושך היונים כהסתרת חובת הנפש מול"
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s05-01",
@@ -995,7 +993,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-08-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1018,8 +1016,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-cff00528",
-      "angle_label_he": "כיוון: פירוש חנוך לנער כשמירת התלהבות החינוך"
+      "angle_id": "ang-1a5e7d8e",
+      "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s05-02",
@@ -1046,7 +1044,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-08-s05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1076,7 +1074,7 @@
         ]
       ],
       "angle_id": "ang-8f21baf1",
-      "angle_label_he": "כיוון: פירוש חנוך לנער כשמירת התלהבות החינוך"
+      "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s06-01",
@@ -1103,7 +1101,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-08-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1133,7 +1131,7 @@
         ]
       ],
       "angle_id": "ang-a57df8a5",
-      "angle_label_he": "כיוון: סגירת המאמר בביאור אחפש את ירושלים"
+      "angle_label_he": "סגירת המאמר בביאור אחפש את ירושלים בנרות והליכה ממדרגה"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s06-02",
@@ -1160,13 +1158,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-08-s06-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7914,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7038,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1174,8 +1172,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1190,7 +1190,7 @@
         ]
       ],
       "angle_id": "ang-2146b441",
-      "angle_label_he": "כיוון: יישוב הפסיקתא הקוראת לחיפוש ירושלים"
+      "angle_label_he": "יישוב הפסיקתא הקוראת לחיפוש ירושלים בנרות לעתיד בשם חנוכה"
     },
     {
       "citation_id": "cit-cue-chanukah-5681-09-s03-044",
@@ -1220,13 +1220,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-chanukah-5681-09-s03-044",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1266,13 +1266,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-08-s06-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.923,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7548,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.9225,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1280,17 +1280,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-6e8a8533",
-      "angle_label_he": "כיוון: סגירת המאמר בביאור אחפש את ירושלים"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     }
   ],
   "parallels": [
@@ -1312,7 +1312,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_44",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...החושך על היונים ולבנ\"י הי' אור במושבותם, וכענין שכתוב כי הנה החושך יכסה ארץ וערפל לאומים ועליך יזרח ה' וכבודו עליך יראה, וכן כתיב בזכרי' ט' ועוררתי בניך ציון על בניך יון ושמתיך כחרב גביר וה' עליהם יראה ויצא כברק חצו ואד' אלקים בשופר יתקע והלך בסערות תימן, ונראה דנרות חנוכה הם פועל דמיוני לזה, וזהו הפירוש קבעום ועשאן ימים טובים בהלל והודאה, וקבעום היינו שבנרות דלמטה נעשה קביעות להאור דלמעלה: והנה עם מה שהיונים החשיכו עיניהם של ישראל גרמו עוד שכל דרך איש הי' ישר בעיניו ולא ראו את מומי ונגעי עצמם, כי כך היא המדה שכל איש שהוא יותר שפל...",
+      "target_excerpt_he": "...והנה עם מה שהיונים החשיכו עיניהם של ישראל גרמו עוד שכל דרך איש הי' ישר בעיניו ולא ראו את מומי ונגעי עצמם, כי כך היא המדה שכל איש שהוא יותר שפל נדמה לו שהוא יוצא ביותר ידי חובתו להשי\"ת וכשנצחום נפקחו עיניהם לראות עד כמה נתרחקו ללכת אורחות עקלקלות, ונתעורר בקרבם רגש אהבה להתחיל מחדש בעבודה, וזהו ענין חנוכה שכל ענין חינוך הוא התחלת הדבר בהתלהבות ורגש, וכך הוא לדורות במצות נ\"ח שאור הנרות מדחה החושך מלב ישראל וכל הרוצה לראות רואה, ומבין על מצבו, עד כמה ירד פלאים, וממילא נתעורר רגש אהבה, וזהו שעשאן ימים טובים בהלל והודאה שהכוונה לא על האמירה לבדה אלא רגש ההלל והודאה ולהתחיל מחדש בהתלהבות יתירה, וזה חנוכה חינוך על לעתיד:...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "שני המאמרים מפרשים את החשכת עיניהם של ישראל כחושך פנימי המשבש את ההכרה העצמית: כאן מוגדר החושך כהסתר המונע מהאדם להכיר את מעמדו וחובתו, ובמאמר חנוכה תרע\"ח מפרט המחבר שגרמו בכך שכל דרך איש היה ישר בעיניו ולא ראו מומי עצמם משום שפלותם, בעוד אור נר חנוכה בא לקבוע אור חדש המגלה גם את הדקויות.",
       "verification": {
@@ -1350,7 +1350,7 @@
       "sefaria_url": "",
       "source_provider": "otzaria",
       "source_license": "See Source Edition",
-      "target_excerpt_he": "וענין חנוכה הוא על שם הכתוב משלי כב, ו חנוך לנער על פי דרכו, דהיינו שבחנוכה מחמת גודל הארה יוכל גם האדם שבמדרגת נער לחנך אותו לעבודת ה' ולהכין נתיבות יושר להלוך בהם ולה' הישועה. כמו שאמרנו לעיל כי עיקר כוונת הדלקה הוא להמשיך האור למטה ולעומדים בחוץ. ורמזו בדבריהם שאמרו עד שתכלה רגל מן השוק ועד כמה אמר רבה בר בר חנה אמר רבי יוחנן עד דכליא ריגלא דתרמודאי עי\"ש פירוש רש\"י. והאר\"י ז\"ל כתב כוונות ושמות על ענין זה עד שתכלה רגל מן השוק, דעתו שהשיעור הוא עד שתכלה הבהירות הנקרא רגל מן השוק הם העולמות עי\"ש. ונראה דהנה במסכת שבת דף לא. איתא שאלת...",
+      "target_excerpt_he": "וענין חנוכה הוא על שם הכתוב משלי כב, ו חנוך לנער על פי דרכו, דהיינו שבחנוכה מחמת גודל הארה יוכל גם האדם שבמדרגת נער לחנך אותו לעבודת ה' ולהכין נתיבות יושר להלוך בהם ולה' הישועה. כמו שאמרנו לעיל כי עיקר כוונת הדלקה הוא להמשיך האור למטה ולעומדים בחוץ. ורמזו בדבריהם שאמרו עד שתכלה רגל מן השוק ועד כמה אמר רבה בר בר חנה אמר רבי יוחנן עד דכליא ריגלא דתרמודאי עי\"ש פירוש רש\"י. והאר\"י ז\"ל כתב כוונות ושמות על ענין זה עד שתכלה רגל מן השוק, דעתו שהשיעור הוא עד שתכלה הבהירות הנקרא רגל מן השוק הם העולמות עי\"ש. ונראה דהנה במסכת שבת דף לא. איתא שאלת אותו בן אדם להלל מפני מה עיניהם של תרמודאין טרוטות, והשיב לו מפני שדרין בין החולות ופירש רש\"י שעיניהם כהות מראות מפני החול שמנשב לעיניהם עי\"ש....",
       "relationship_type": "complementary_angle",
       "footnote_he": "שני המאמרים דורשים את שם חנוכה מפסוק חנוך לנער על פי דרכו. המגיד מקוזניץ מדגיש כי הארת חנוכה רבה כל כך עד שניתן לחנך בה גם את מי שבמדרגת נער ולהמשיך הארה לעומדים בחוץ, ואילו השם משמואל מכוון לחלקו השני של הפסוק גם כי יזקין לא יסור ממנה ומפרש שהתמדת רוח החינוך דורשת הוספה מתמדת וחיות מחודשת לבל תיפול העבודה לשגרת מצות אנשים מלומדה.",
       "verification": {
@@ -1387,7 +1387,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_22.4",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "שם חנוכה על שם חנוך לנער על פי דרכו. וזהו ענין מזוזה מימין ונ\"ח משמאל. ומה שתקנו בהלל והודאה. כי באמת התורה שנתן לנו הקב\"ה משמים היא העיקר ואם היו בני ישראל מחזיקים כראוי בתורת ה' לא היו נמסרין ביד מלכיות כמ\"ש על עזבם את תורתי. כי התורה ניתנה לדור דיעה שהיו בעצמם מוכנים לקבל התורה. ואחר החטא ששלטו בנו ד' מלכיות. מה שהקב\"ה עשה עמנו נסים ונפלאות להאיר לנו מתוך החשיכה. זה חסד לפנים משורת הדין. והוא ממש כמו שמחנכין הנער לידע לילך בדרך הישר אשר הוא מכח חסרון דעת הנער. כמו כן מה שהחשיכו הרשעים עינינו בגלות הוא מצד חסרון הדעת שלנו. זה לא...",
+      "target_excerpt_he": "שם חנוכה על שם חנוך לנער על פי דרכו. וזהו ענין מזוזה מימין ונ\"ח משמאל. ומה שתקנו בהלל והודאה. כי באמת התורה שנתן לנו הקב\"ה משמים היא העיקר ואם היו בני ישראל מחזיקים כראוי בתורת ה' לא היו נמסרין ביד מלכיות כמ\"ש על עזבם את תורתי. כי התורה ניתנה לדור דיעה שהיו בעצמם מוכנים לקבל התורה. ואחר החטא ששלטו בנו ד' מלכיות. מה שהקב\"ה עשה עמנו נסים ונפלאות להאיר לנו מתוך החשיכה. זה חסד לפנים משורת הדין. והוא ממש כמו שמחנכין הנער לידע לילך בדרך הישר אשר הוא מכח חסרון דעת הנער. כמו כן מה שהחשיכו הרשעים עינינו בגלות הוא מצד חסרון הדעת שלנו. זה לא הי' בדין על הקב\"ה שהוא דבר המוטל עלינו. ואף על פי כן הקב\"ה ברוב רחמיו האיר לנו כמ\"ש גם שם ידך תנחני. והוא בחי' נר חנוכה משמאל. וע\"ז צריכין הודאה כמ\"ש גבי לאה שנתנה הודאה שנטלה יותר מחלקה....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השפת אמת מקביל אף הוא את שם חנוכה לחנוך לנער על פי דרכו וקושר זאת לחסרון הדעת שאפשר ליונים להחשיך את עינינו בגלות, כך שנס חנוכה הוא חסד לפנים משורת הדין המחנך אותנו מתוך החשכה. השם משמואל מצרף זווית פעילה של עבודת האדם, שבה אור החינוך מתעורר כהתלהבות ותוספת יומיומית המסלקת את טשטוש הלב.",
       "verification": {
@@ -1423,7 +1423,7 @@
       "sefaria_url": "https://www.sefaria.org/Pesikta_Rabbati_8.1",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...לאור החמה אלא מדליק נרות ומפשפש את החמץ בפסח כך עתיד הקדוש ברוך הוא לעשות אינו מפשפש את ירושלים אלא בנרות לבער משם עבודה זרה ולעקר יצה\"ר לכך נאמר אחפש ירושלים בנרות (ד\"א והיה ביום) אמרו לו ישראל רבונו של עולם אימתי אתה עושה כך אמר להם (מה שעשה) [משאעשה] מה שכתב למעלה והיה (בעת) [ביום] ההיא [נאם ה' קול צעקה וגו'] (צפניה שם י' וי\"א) קול צעקה משער הדגים זו עכו שהיא נתונה בחיקם של דגים ויללה מן המשנה זו לוד שהיתה משנה לירושלים ושבר גדול מהגבעות זו ציפורי שנתונה בגבעות הילילו יושבי המכתש זו טבריה שעמוקה כמכתשת אמר הקב\"ה עשיתי את הדין...",
+      "target_excerpt_he": "...ד\"א והיה בעת ההיא [וגו'] בנרות אתה מחפש ולא לאור הלבנה ולא לאור החמה שאינם מבערים את החמץ בפסח לא לאור הלבנה ולא לאור החמה אלא מדליק נרות ומפשפש את החמץ בפסח כך עתיד הקדוש ברוך הוא לעשות אינו מפשפש את ירושלים אלא בנרות לבער משם עבודה זרה ולעקר יצה\"ר לכך נאמר אחפש ירושלים בנרות (ד\"א והיה ביום) אמרו לו ישראל רבונו של עולם אימתי אתה עושה כך אמר להם (מה שעשה) [משאעשה] מה שכתב למעלה והיה (בעת) [ביום] ההיא [נאם ה' קול צעקה וגו'] (צפניה שם י' וי\"א) קול צעקה משער הדגים זו עכו שהיא נתונה בחיקם של דגים ויללה מן המשנה זו לוד שהיתה משנה לירושלים ושבר גדול מהגבעות זו ציפורי שנתונה בגבעות הילילו יושבי המכתש זו טבריה שעמוקה כמכתשת אמר הקב\"ה עשיתי את הדין בארבע מקומות הללו מה שעשו בהם עכו\"ם באותה שעה אחפש את ירושלים בנרות:...",
       "relationship_type": "lineage_root",
       "footnote_he": "בפסיקתא רבתי נדרש הפסוק אחפש ירושלים בנרות כדרך בדיקת חמץ בנר ולא לאור החמה כדי לבער משם עבודה זרה ולעקר יצר הרע, דרשה שעליה בונה השם משמואל את הבחנת חובת האדם והדקויות הנעלמות מעין שאינה מוארת.",
       "verification": {
@@ -1460,7 +1460,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_3.1-2",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...במעשה מצות ובתורה להתרגל בתורה, ולכאורה כאשר מתרגל נעשה כמצות אנשים מלומדה, וע\"כ שמצות חינוך להתרגל שיהי' מוסיף והולך בכל עת ובכל יום יהי' בעיניו כחדשים וזה חנוך לנער עפ\"י דרכו גם כי יזקין לא יסיר ממנה היינו שלא יסיר מענין חינוך שבכל יום יהי' לו חינוך והתחלה מחדש, וזה ענין חנוכה שאחר שפטרו מעליהם עול היוונים הארורים עשו חינוך והתחלה לעבודת הש\"י וחנכו המנורה והמזבח, וזה מאיר ובא בכל שנה שנתעורר בלב ישראל רצון וחינוך להתחיל מחדש בעבודה, אך באופן זה שיהי' כל יום בעיניו כחדשים ושלא יסיר מהחינוך וזה שאמרו ב\"ה מוסיף והולך בהנרות להורות על...",
+      "target_excerpt_he": "...לנער עפ\"י דרכו גם כי יזקין לא יסיר ממנה היינו שלא יסיר מענין חינוך שבכל יום יהי' לו חינוך והתחלה מחדש, וזה ענין חנוכה שאחר שפטרו מעליהם עול היוונים הארורים עשו חינוך והתחלה לעבודת הש\"י וחנכו המנורה והמזבח, וזה מאיר ובא בכל שנה שנתעורר בלב ישראל רצון וחינוך להתחיל מחדש בעבודה, אך באופן זה שיהי' כל יום בעיניו כחדשים ושלא יסיר מהחינוך וזה שאמרו ב\"ה מוסיף והולך בהנרות להורות על ענין נכבד זה, וע\"כ תמיד חל חנוכה בפרשתו של יוסף שזהו מדתו כשמו יוסף ה' לי בן אחר, וע\"כ הוא נקרא חי שכאשר מוסיף בכל יום הוא חי, וזה שאמר יעקב רב עוד יוסף בני חי שהוא במדריגת חי מוסיף והולך, כי לולא זה אי אפשר הי' להשאר בצדקו במצרים, ואמרו ז\"ל יצרו של אדם מתחדש עליו בכל יום, וע\"כ אם האדם אינו מתחדש בכל יום בחיות חדש רק בקרירת ומצות אנשים מלומדה בודאי היצה\"ר חזק ממנו, אבל כשהוא עושה בחיות חדש אז הקב\"ה...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בפרשת מקץ משלים המחבר את הקו של מאמרנו ומבהיר כי הסכנה של התרגלות ומצות אנשים מלומדה מתרפאת על ידי הלכת בית הלל להוסיף ולהדליק נר בכל יום, המחדשת את התחלת החינוך ומחייבת שיהיו דברי תורה ועבודה כחדשים.",
       "verification": {

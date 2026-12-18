@@ -379,7 +379,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-06-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -419,7 +419,7 @@
         ]
       ],
       "angle_id": "ang-91535965",
-      "angle_label_he": "כיוון: המשכת בנים תלמידי חכמים מהרגל הנר"
+      "angle_label_he": "המשכת בנים תלמידי חכמים מהרגל הנר המחבר את השכל והמעשה"
     },
     {
       "citation_id": "cit-chanukah-5681-06-s02-01",
@@ -446,13 +446,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5681-06-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -475,13 +475,6 @@
           "citation_id": "cit-chanukah-5681-06-s02-02",
           "sefaria_ref": "Shabbat 23b:3",
           "display_he": "שבת כ״ג ע״ב",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-chanukah-5681-06-s02-03",
-          "sefaria_ref": "Psalms 38:4",
-          "display_he": "תהלים ל״ח:ד׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -512,7 +505,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5681-06-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -535,18 +528,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-chanukah-5681-06-s02-01",
-          "sefaria_ref": "External:אבני נזר",
-          "display_he": "אבני נזר",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-chanukah-5681-06-s02-01"
-        }
-      ],
       "angle_id": "ang-22b36856",
-      "angle_label_he": "כיוון: טעם שוני נר שבת המשכין שלום"
+      "angle_label_he": "טעם שוני נר שבת המשכין שלום מנר חנוכה המעורר מריבה"
     },
     {
       "citation_id": "cit-chanukah-5681-06-s02-04",
@@ -573,7 +556,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-06-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7492,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -598,12 +581,10 @@
       "source_version_url": "https://www.sefaria.org",
       "quote_spans": [
         [
-          61,
+          56,
           93
         ]
-      ],
-      "angle_id": "ang-1b11eca2",
-      "angle_label_he": "כיוון: הסבר נר שבת משום שלום ביתו"
+      ]
     },
     {
       "citation_id": "cit-mem-chanukah-5681-06-s03-02",
@@ -632,7 +613,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5681-06-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5609,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -661,9 +642,7 @@
           52,
           92
         ]
-      ],
-      "angle_id": "ang-4b5b36a7",
-      "angle_label_he": "כיוון: הפיכת חושך יוון לאש ישראל הדוחה"
+      ]
     },
     {
       "citation_id": "cit-mem-chanukah-5681-06-s03-01",
@@ -692,7 +671,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5681-06-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7997,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
@@ -714,8 +693,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-dee86afc",
-      "angle_label_he": "כיוון: הפיכת חושך יוון לאש ישראל הדוחה",
       "quote_spans": [
         [
           254,
@@ -748,7 +725,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5681-06-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -771,8 +748,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-c2b2fbe1",
-      "angle_label_he": "כיוון: הפיכת חושך יוון לאש ישראל הדוחה",
       "quote_spans": [
         [
           9,
@@ -805,13 +780,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5681-06-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -819,8 +794,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -829,7 +806,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-4db5a25d",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר"
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5681-06-s03-03",
@@ -856,7 +833,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-06-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5198,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -886,7 +863,7 @@
         ]
       ],
       "angle_id": "ang-f0e75571",
-      "angle_label_he": "כיוון: הפיכת חושך יוון לאש ישראל הדוחה"
+      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה"
     },
     {
       "citation_id": "cit-chanukah-5681-06-s03-04",
@@ -913,7 +890,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-06-s03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5197,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -941,9 +918,7 @@
           211,
           261
         ]
-      ],
-      "angle_id": "ang-c7f5ccfe",
-      "angle_label_he": "כיוון: הפיכת חושך יוון לאש ישראל הדוחה"
+      ]
     },
     {
       "citation_id": "cit-mem-chanukah-5681-06-s04-01",
@@ -972,7 +947,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5681-06-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7364,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1012,9 +987,7 @@
             ]
           ]
         }
-      ],
-      "angle_id": "ang-51070d9a",
-      "angle_label_he": "כיוון: הקבלת נר חנוכה ונר שבת למשיח"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-06-s04-01",
@@ -1041,7 +1014,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5681-06-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1069,9 +1042,7 @@
           0,
           65
         ]
-      ],
-      "angle_id": "ang-8a849316",
-      "angle_label_he": "כיוון: הקבלת נר חנוכה ונר שבת למשיח"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-06-s04-02",
@@ -1098,13 +1069,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-06-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1112,8 +1083,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1126,9 +1099,7 @@
           79,
           103
         ]
-      ],
-      "angle_id": "ang-711c05d3",
-      "angle_label_he": "כיוון: הקבלת נר חנוכה ונר שבת למשיח"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-06-s04-03",
@@ -1155,7 +1126,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-06-s04-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5595,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -1178,8 +1149,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-878264a9",
-      "angle_label_he": "כיוון: הקבלת נר חנוכה ונר שבת למשיח",
       "quote_spans": [
         [
           144,
@@ -1212,7 +1181,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5681-06-s04-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1234,9 +1203,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-c4fa41e7",
-      "angle_label_he": "כיוון: הקבלת נר חנוכה ונר שבת למשיח"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-chanukah-5681-06-s04-05",
@@ -1263,13 +1230,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5681-06-s04-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1307,7 +1274,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_11",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...הגוף ירגיש בקדושת שבת כמו שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה שנר של שבת הוא משום שלום ביתו שהאדם הוא הנשמה והגוף הוא בית הנשמה וכל אחד מושך לזה שהוא ואין שלום ביניהם, ובשבת אפי' הגוף מרגיש ונעשה שלום עכ\"ד, והנה נר חנוכה הוא להאיר את עיני האדם שיהי' ביכולתו להכיר מומי עצמו כעין שכתוב אחפש את ירושלים בנרות דעון זוטא נמי משתכח, וכעין שכתוב שבעה אלה עיני ה' המשוטטים בכל הארץ שזה ענין המנורה המורה על ההשגחה, וכאשר הי' הנס במנורה נתהוה מזה כח השגחה גם באדם עצמו שיכול להשגיח על תעלומות לבו, אך בשבת אין זמן לזה אלא להרגיש מתיקת השבת כדכתיב ומתוק...",
+      "target_excerpt_he": "מוצש\"ק ליל ד' ענין נר של שבת הוא להאיר את עיני השכל עד שאפי' הגוף ירגיש בקדושת שבת כמו שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה שנר של שבת הוא משום שלום ביתו שהאדם הוא הנשמה והגוף הוא בית הנשמה וכל אחד מושך לזה שהוא ואין שלום ביניהם, ובשבת אפי' הגוף מרגיש ונעשה שלום עכ\"ד, והנה נר חנוכה הוא להאיר את עיני האדם שיהי' ביכולתו להכיר מומי עצמו כעין שכתוב אחפש את ירושלים בנרות דעון זוטא נמי משתכח, וכעין שכתוב שבעה אלה עיני ה' המשוטטים בכל הארץ שזה ענין המנורה המורה על ההשגחה, וכאשר הי' הנס במנורה נתהוה מזה כח השגחה גם באדם עצמו שיכול להשגיח על תעלומות לבו, אך בשבת אין זמן לזה אלא להרגיש מתיקת השבת כדכתיב ומתוק האור עד שכל עניני עוה\"ז יהי' כאפס ואין, וכ\"ק אבי אדומו\"ר זצללה\"ה הגיד בשם אדמו\"ר הרי\"מ זצללה\"ה מגור שבשבת צריך להיות כל מלאכתך עשוי' אפי' בעניני שמים נמי עכ\"ד, והיינו מה\"ט שאין...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשני המאמרים מביא המחבר את דברי אביו האבני נזר שנר שבת משום שלום ביתו מכוון לשלום בין הנשמה לגוף שהוא בית הנשמה. אולם בעוד שבחנוכה תרע\"ג מבואר שנר חנוכה נועד להאיר את עיני האדם להכיר את מומי עצמו ותעלומות לבו קודם מתיקת השבת, במאמרנו מתוארת הקדמת נר חנוכה להארה מחוץ לגבול הקדושה ולדחיית החיצונים כשלב הקודם להשראת השלום הפנימי.",
       "verification": {
@@ -1344,7 +1311,7 @@
       "sefaria_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_21",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...למעלה כי יקרא הנשמה 'נר'. וכך העולם כאשר הושלם, וזה היה ביום השבת, שבו הושלם העולם, ואז היה מקבל הצורה, ודבר זה נקרא 'נר'. ודבר זה עושה שלום אל הכל, שכל אחד עומד בשלו, ואינו נכנס בגבולו של אחר, כי זהו ענין הצורה, שהוא שלום אל הכל. ולכך נקרא נר של שבת 'שלום בית', כי נר של שבת הוא דוגמא ודמיון לזה. לכך צריך שיהיה מדליק נר, ולא אבוקה. וזהו טעם הגאונים דאסרי כשהשעוה כרוכה על הפתילה, אף שהוא שפיר נמשך אחר הפתילה, אלא משום דסברי דבעינן למצוה נר של שבת, ואין זה נקרא 'נר', רק 'אבוקה', ולמצות נר שבת אינו יוצא בו. ומכל מקום מדליק בה בשבת, ולא...",
+      "target_excerpt_he": "...ועוד, כי כאשר הושלם העולם, קבל העולם צורה האלקית, כמו שהגוף מן האדם כאשר הושלם, מקבל הנשמה האלקית, שנקראת 'נר', כמו שהתבאר למעלה כי יקרא הנשמה 'נר'. וכך העולם כאשר הושלם, וזה היה ביום השבת, שבו הושלם העולם, ואז היה מקבל הצורה, ודבר זה נקרא 'נר'. ודבר זה עושה שלום אל הכל, שכל אחד עומד בשלו, ואינו נכנס בגבולו של אחר, כי זהו ענין הצורה, שהוא שלום אל הכל. ולכך נקרא נר של שבת 'שלום בית', כי נר של שבת הוא דוגמא ודמיון לזה. לכך צריך שיהיה מדליק נר, ולא אבוקה. וזהו טעם הגאונים דאסרי כשהשעוה כרוכה על הפתילה, אף שהוא שפיר נמשך אחר הפתילה, אלא משום דסברי דבעינן למצוה נר של שבת, ואין זה נקרא 'נר', רק 'אבוקה', ולמצות נר שבת אינו יוצא בו. ומכל מקום מדליק בה בשבת, ולא למצוה, ולא גזרינן שמא יטה.",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השם משמואל מבאר בשם האבני נזר ששלום ביתו של נר שבת הוא פיוס בין הגוף המושך לחומריות לבין הנשמה המושכת לרוחניות. המהרל בספר נר מצוה מעגן יסוד זה בתורת הצורה והחומר: הנשמה היא הצורה המכונה נר, וביום השבת שבו הושלם העולם קיבל העולם את צורתו המקיימת כל פרט בגבולו ועושה שלום בין כל חלקי המציאות.",
       "verification": {

@@ -218,7 +218,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5671-01-s07-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -243,12 +243,10 @@
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "quote_spans": [
         [
-          16,
+          8,
           77
         ]
-      ],
-      "angle_id": "ang-d9967d9d",
-      "angle_label_he": "כיוון: חותם כהן גדול כצינור הרצון המעורר"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5671-01-s07-04",
@@ -275,13 +273,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5671-01-s07-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -289,8 +287,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -299,7 +299,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-f2e6b532",
-      "angle_label_he": "כיוון: חותם כהן גדול כצינור הרצון המעורר"
+      "angle_label_he": "חותם כהן גדול כצינור הרצון המעורר מסירות נפש למעלה מהטעם"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s07-05",
@@ -326,13 +326,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5671-01-s07-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6723,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.672,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.598,
-            "relevance": 0.5064,
+            "relevance": 0.5057,
             "topic_alignment": 0.7064,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -348,9 +348,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Sifsei Chachomim Chumash, Metsudah Publications, 2009",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002691623",
-      "angle_id": "ang-0fae9b40",
-      "angle_label_he": "כיוון: חותם כהן גדול כצינור הרצון המעורר"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002691623"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s07-06",
@@ -377,13 +375,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5671-01-s07-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -420,7 +418,7 @@
       "sefaria_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_11",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "ולא נשאר רק פך אחד קטון, שהיה מונח בחותם של כהן גדול (שבת כא:). כי כהן גדול יש לו קדושה על קדושה, כי כהן גדול נכנס לפני ולפנים לקודש* הקדשים, וזהו* קדושה על קדושה, ומצד זה אין ליונים כח על ההיכל. ובשביל מעלה זאת, שהיא קודש הקדשים, לא היו יכולים לשלוט יון באותו פך קטון שהיה בחותמו ובהסתר של כהן גדול. כי באות הה\"א של הֵיכל, שיש בה הצירי, יש יו\"ד נחה, והיא יו\"ד נעלמת, שנשמע בקריאת הצירי. והוא מורה על מעלה עליונה נסתרת שיש בהיכל, והיא מעלת קודש הקדשים. ובזה לא שלטו היונים, כי היו\"ד שהיא נח נעלם, מורה על קודש הקדשים שהוא נסתר ונעלם בהיכל,...",
+      "target_excerpt_he": "ולא נשאר רק פך אחד קטון, שהיה מונח בחותם של כהן גדול (שבת כא:). כי כהן גדול יש לו קדושה על קדושה, כי כהן גדול נכנס לפני ולפנים לקודש* הקדשים, וזהו* קדושה על קדושה, ומצד זה אין ליונים כח על ההיכל. ובשביל מעלה זאת, שהיא קודש הקדשים, לא היו יכולים לשלוט יון באותו פך קטון שהיה בחותמו ובהסתר של כהן גדול. כי באות הה\"א של הֵיכל, שיש בה הצירי, יש יו\"ד נחה, והיא יו\"ד נעלמת, שנשמע בקריאת הצירי. והוא מורה על מעלה עליונה נסתרת שיש בהיכל, והיא מעלת קודש הקדשים. ובזה לא שלטו היונים, כי היו\"ד שהיא נח נעלם, מורה על קודש הקדשים שהוא נסתר ונעלם בהיכל, ושם לא שלטו על קודש הקדשים, שהוא נסתר. אבל הכהן שולט אף על קודש הקדשים, שהרי כהן גדול נכנס לקודש הקדשים. לכך 'כהן' הוא במספר 'היכל', עם יו\"ד הנעלמת, שהיא כנגד קודש הקדשים. ולפיכך היה נשאר פך קטון מונח בחותמו של כהן גדול, שלא שלטו שם יונים....",
       "relationship_type": "lineage_root",
       "footnote_he": "המהר\"ל בספר נר מצוה מנמק את חסינותו של פך השמן בכך שלכהן הגדול יש קדושה על קדושה מצד קודש הקדשים הנסתר והנעלם בהיכל שאין ליוון שליטה עליו. השם משמואל בונה על שורש זה ומזהה את חותם הכהן הגדול עם הצינור אותיות רצון – המדרגה האלוקית שלמעלה מן השכל והחכמה שבה לא הצליחה טומאת יוון לגעת.",
       "verification": {
@@ -457,7 +455,7 @@
       "sefaria_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Miketz_31.2",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "וכן היה ענין נס חנוכה, שכמו שיוסף הצדיק נעלם ונדמה לעין שח\"ו נתערב בין המצריים ושופע במקום זר, ואח\"כ נתגלה שהוא יוסף הצדיק העומד בצדקו מתחלה ועד סוף. וגם בימי חשמונאי, נדמה לעין שהיונים טמאו כל השמנים, שזה מרמז שח\"ו נשפע אור למקום זר, ואח\"כ נתגברו בית חשמונאי ומצאו פך שמן שהיה מונח בחותמו של כהן גדול ולא נגעו בו היונים, והדליקו נרות בחצרות בית ה'קנטלקמן פרשה זו אות מ ד\"ה וכן היה.. ובכל שנה ושנה בהגיע אלו ימי חנוכה, מתעורר זו ההארה כמו אז, מדמברכינן שהחיינו. אכן החילוק הוא, שאז נתגלה יוסף הצדיק לגמרי, ובנס חנוכה לא היה רק הארה. ולזה...",
+      "target_excerpt_he": "וכן היה ענין נס חנוכה, שכמו שיוסף הצדיק נעלם ונדמה לעין שח\"ו נתערב בין המצריים ושופע במקום זר, ואח\"כ נתגלה שהוא יוסף הצדיק העומד בצדקו מתחלה ועד סוף. וגם בימי חשמונאי, נדמה לעין שהיונים טמאו כל השמנים, שזה מרמז שח\"ו נשפע אור למקום זר, ואח\"כ נתגברו בית חשמונאי ומצאו פך שמן שהיה מונח בחותמו של כהן גדול ולא נגעו בו היונים, והדליקו נרות בחצרות בית ה'קנטלקמן פרשה זו אות מ ד\"ה וכן היה.. ובכל שנה ושנה בהגיע אלו ימי חנוכה, מתעורר זו ההארה כמו אז, מדמברכינן שהחיינו. אכן החילוק הוא, שאז נתגלה יוסף הצדיק לגמרי, ובנס חנוכה לא היה רק הארה. ולזה אמרו בש\"ס (יומא כט.) שנס חנוכה לא ניתן לכתוב, כי ניתן לכתוב מורה על התגלות מפורש וגודל תקיפות....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "הבית יעקב מפרש אף הוא שטומאת השמנים בידי היוונים מסמלת מראית עין של השפעת האור למקום זר, ואילו פך השמן שנשאר בחותמו של כהן גדול מעיד על הנקודה הצדיקית הנשארת שלימה בטהרתה בהעלם, בדומה לעמידת יוסף הצדיק במצרים.",
       "verification": {

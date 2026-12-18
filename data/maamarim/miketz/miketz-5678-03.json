@@ -524,7 +524,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5678-03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9113,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -553,7 +553,7 @@
         ]
       ],
       "angle_id": "ang-91b11169",
-      "angle_label_he": "כיוון: שיוך שלוש הגזירות לדוד יוסף ומשה"
+      "angle_label_he": "שיוך שלוש הגזירות לדוד יוסף ומשה ושורש כוח יון בפירוד"
     },
     {
       "citation_id": "cit-mem-miketz-5678-03-s01-01",
@@ -582,13 +582,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5678-03-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8836,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7347,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -596,8 +596,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -605,7 +607,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-cue-miketz-5678-03-s01-224",
@@ -635,13 +637,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5678-03-s01-224",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -683,7 +685,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5678-03-s01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9216,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -714,7 +716,7 @@
         ]
       ],
       "angle_id": "ang-11b41fa0",
-      "angle_label_he": "כיוון: שיוך שלוש הגזירות לדוד יוסף ומשה"
+      "angle_label_he": "שיוך שלוש הגזירות לדוד יוסף ומשה ושורש כוח יון בפירוד"
     },
     {
       "citation_id": "cit-cue-miketz-5678-03-s02-225",
@@ -744,13 +746,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5678-03-s02-225",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -792,7 +794,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5678-03-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -821,8 +823,8 @@
           "exact_text": "כולם בחכמה עשית"
         }
       ],
-      "angle_id": "ang-d48b576c",
-      "angle_label_he": "כיוון: השפעת חכמת התורה על שבע"
+      "angle_id": "ang-fc248754",
+      "angle_label_he": "השפעת חכמת התורה על שבע המדות ושינוי טבען לעומת חכמת הטבע"
     },
     {
       "citation_id": "cit-miketz-5678-03-10",
@@ -851,7 +853,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5678-03-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -873,14 +875,14 @@
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
       "source_version_url": "https://www.sefaria.org/",
-      "angle_id": "ang-713bb91a",
-      "angle_label_he": "כיוון: הקבלת הודאה הלל ונר חנוכה",
       "quote_spans": [
         [
           448,
           468
         ]
-      ]
+      ],
+      "angle_id": "ang-713bb91a",
+      "angle_label_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד"
     },
     {
       "citation_id": "cit-miketz-5678-03-01",
@@ -909,7 +911,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5678-03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -936,9 +938,7 @@
           170,
           184
         ]
-      ],
-      "angle_id": "ang-6b9549fa",
-      "angle_label_he": "כיוון: הקבלת הודאה הלל ונר חנוכה"
+      ]
     },
     {
       "citation_id": "cit-miketz-5678-03-11",
@@ -967,7 +967,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5678-03-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -990,7 +990,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-215a110e",
-      "angle_label_he": "כיוון: הקבלת הודאה הלל ונר חנוכה"
+      "angle_label_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד"
     },
     {
       "citation_id": "cit-cue-miketz-5678-03-s03-226",
@@ -1019,14 +1019,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5678-03-s03-226",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6516,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6935,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4924,
-            "relevance": 0.5979,
-            "topic_alignment": 0.65,
+            "lexical_fidelity": 0.5563,
+            "relevance": 0.6679,
+            "topic_alignment": 0.6739,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -1042,7 +1042,7 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-d43ef36d",
-      "angle_label_he": "כיוון: הקבלת הודאה הלל ונר חנוכה"
+      "angle_label_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד"
     },
     {
       "citation_id": "cit-mem-miketz-5678-03-s03-01",
@@ -1071,7 +1071,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5678-03-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6685,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1093,8 +1093,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
-      "angle_id": "ang-2abc75f5",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר"
+      "angle_id": "ang-b3b68a9d",
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
     }
   ],
   "parallels": [

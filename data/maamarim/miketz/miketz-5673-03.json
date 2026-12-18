@@ -1096,13 +1096,13 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5673-03-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1110,16 +1110,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-3c63fc1a",
-      "angle_label_he": "כיוון: דיוק האחדות בפרות ובשבלים"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s01-088",
@@ -1149,7 +1149,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-miketz-5673-03-s01-088",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8779,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1171,8 +1171,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-54f37b95",
-      "angle_label_he": "כיוון: דיוק האחדות בפרות ובשבלים",
       "quote_spans": [
         [
           166,
@@ -1207,7 +1205,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5673-03-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1234,9 +1232,7 @@
           138,
           226
         ]
-      ],
-      "angle_id": "ang-dcab3e6f",
-      "angle_label_he": "כיוון: דיוק האחדות בפרות ובשבלים"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s02-089",
@@ -1265,14 +1261,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5673-03-s02-089",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8544,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8217,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7725,
-            "relevance": 0.9473,
-            "topic_alignment": 0.8426,
+            "lexical_fidelity": 0.7333,
+            "relevance": 0.8574,
+            "topic_alignment": 0.812,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1289,12 +1285,10 @@
       "source_version_url": "https://www.sefaria.org/",
       "quote_spans": [
         [
-          395,
+          390,
           511
         ]
-      ],
-      "angle_id": "ang-64119085",
-      "angle_label_he": "כיוון: קושיית כישלון החרטומים בפתרון החלום"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s02-090",
@@ -1323,14 +1317,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5673-03-s02-090",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8367,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8523,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7625,
-            "relevance": 0.8445,
-            "topic_alignment": 0.8347,
+            "lexical_fidelity": 0.7837,
+            "relevance": 0.8761,
+            "topic_alignment": 0.8513,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1350,9 +1344,7 @@
           0,
           217
         ]
-      ],
-      "angle_id": "ang-4f11f1d2",
-      "angle_label_he": "כיוון: קושיית כישלון החרטומים בפתרון החלום"
+      ]
     },
     {
       "citation_id": "cit-miketz-5673-03-01",
@@ -1381,7 +1373,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5673-03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.708,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -1422,7 +1414,7 @@
         }
       ],
       "angle_id": "ang-184591f0",
-      "angle_label_he": "כיוון: יישוב המדרש בכישלון החרטומים מחוסר דעת"
+      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה"
     },
     {
       "citation_id": "cit-iv-miketz-5673-03-s03-01",
@@ -1451,8 +1443,8 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-iv-miketz-5673-03-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7852,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7914,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1461,7 +1453,7 @@
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -1482,14 +1474,14 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-7cf7dddf",
-      "angle_label_he": "כיוון: המדרש על מתנות האומות וחיזוק התמיהה",
       "quote_spans": [
         [
           75,
           97
         ]
-      ]
+      ],
+      "angle_id": "ang-a3a43fe0",
+      "angle_label_he": "המדרש על מתנות האומות וחיזוק התמיהה על טעותם"
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s03-091",
@@ -1518,7 +1510,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5673-03-s03-091",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.952,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
@@ -1543,7 +1535,7 @@
           "exact_text": "בסמוך כל אומה ואומה שעומדת בעולם מעמדת לה חמשה חכמים שישמשו אותה ולא עוד אלא נותן בה הקב\"ה שלשה דברים חכמה בינה וגבורה",
           "quote_spans": [
             [
-              372,
+              364,
               577
             ]
           ]
@@ -1574,9 +1566,7 @@
           186,
           311
         ]
-      ],
-      "angle_id": "ang-6f3841da",
-      "angle_label_he": "כיוון: יסוד ההבדל בין"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s03-092",
@@ -1605,7 +1595,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5673-03-s03-092",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8026,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1632,9 +1622,7 @@
           288,
           376
         ]
-      ],
-      "angle_id": "ang-4488f8ba",
-      "angle_label_he": "כיוון: יסוד ההבדל בין"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s04-093",
@@ -1664,13 +1652,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5673-03-s04-093",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1712,7 +1700,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5673-03-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1734,8 +1722,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html",
-      "angle_id": "ang-9a11bae5",
-      "angle_label_he": "כיוון: שורש הדעת בענווה ובהכרת החיסרון העצמי",
       "quote_spans": [
         [
           316,
@@ -1770,7 +1756,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-miketz-5673-03-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1801,8 +1787,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-68661be6",
-      "angle_label_he": "כיוון: שורש הדעת בענווה ובהכרת החיסרון העצמי"
+      "angle_id": "ang-0c2427aa",
+      "angle_label_he": "שורש הדעת בענווה ובהכרת החיסרון העצמי של ישראל לעומת גדלות"
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s04-094",
@@ -1836,7 +1822,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5673-03-s04-094",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8263,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1876,9 +1862,7 @@
           420,
           508
         ]
-      ],
-      "angle_id": "ang-0729f982",
-      "angle_label_he": "כיוון: שורש הדעת בענווה ובהכרת החיסרון העצמי"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5673-03-s04-02",
@@ -1907,7 +1891,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5673-03-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7606,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1934,9 +1918,7 @@
           144,
           165
         ]
-      ],
-      "angle_id": "ang-533addc0",
-      "angle_label_he": "כיוון: שורש הדעת בענווה ובהכרת החיסרון העצמי"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s04-095",
@@ -1966,13 +1948,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5673-03-s04-095",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2014,7 +1996,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5673-03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8345,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2045,15 +2027,15 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-184591f0",
-      "angle_label_he": "כיוון: יישוב המדרש בכישלון החרטומים מחוסר דעת",
       "extra_anchors": [
         {
           "char_start": 305,
           "char_end": 319,
           "exact_text": "ודעת לנבון נקל"
         }
-      ]
+      ],
+      "angle_id": "ang-184591f0",
+      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה"
     },
     {
       "citation_id": "cit-miketz-5673-03-24",
@@ -2082,7 +2064,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5673-03-24",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2126,8 +2108,6 @@
           129
         ]
       ],
-      "angle_id": "ang-27665550",
-      "angle_label_he": "כיוון: יישוב המדרש בכישלון החרטומים מחוסר דעת",
       "extra_anchors": [
         {
           "char_start": 305,
@@ -2169,8 +2149,8 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-miketz-5673-03-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7852,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7914,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -2179,7 +2159,7 @@
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -2200,14 +2180,14 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-7cf7dddf",
-      "angle_label_he": "כיוון: המדרש על מתנות האומות וחיזוק התמיהה",
       "quote_spans": [
         [
           75,
           97
         ]
-      ]
+      ],
+      "angle_id": "ang-a3a43fe0",
+      "angle_label_he": "המדרש על מתנות האומות וחיזוק התמיהה על טעותם"
     },
     {
       "citation_id": "cit-mem-miketz-5673-03-s05-02",
@@ -2236,7 +2216,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5673-03-s05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2258,8 +2238,6 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Akeidat Yitzchak, Pressburg 1849",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002034858",
-      "angle_id": "ang-aefca138",
-      "angle_label_he": "כיוון: יישוב המדרש בכישלון החרטומים מחוסר דעת",
       "quote_spans": [
         [
           286,
@@ -2294,7 +2272,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5673-03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2335,8 +2313,8 @@
           ]
         }
       ],
-      "angle_id": "ang-16be11d1",
-      "angle_label_he": "כיוון: הגדרת השבת כאות הדעת לישראל"
+      "angle_id": "ang-1027fe27",
+      "angle_label_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע"
     },
     {
       "citation_id": "cit-miketz-5673-03-27",
@@ -2365,7 +2343,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5673-03-27",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2400,7 +2378,7 @@
         }
       ],
       "angle_id": "ang-d2e62325",
-      "angle_label_he": "כיוון: היראה כשורש השמן והחכמה"
+      "angle_label_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול"
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s06-096",
@@ -2429,7 +2407,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5673-03-s06-096",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6676,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
@@ -2453,12 +2431,12 @@
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "quote_spans": [
         [
-          250,
+          244,
           267
         ]
       ],
       "angle_id": "ang-f949aa8a",
-      "angle_label_he": "כיוון: הגדרת השבת כאות הדעת לישראל"
+      "angle_label_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע"
     },
     {
       "citation_id": "cit-miketz-5673-03-28",
@@ -2487,7 +2465,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5673-03-28",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2509,14 +2487,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
-      "angle_id": "ang-e26385d0",
-      "angle_label_he": "כיוון: הגדרת השבת כאות הדעת לישראל",
       "quote_spans": [
         [
           217,
           264
         ]
-      ]
+      ],
+      "angle_id": "ang-e26385d0",
+      "angle_label_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע"
     },
     {
       "citation_id": "cit-vag-miketz-5673-03-06-015",
@@ -2544,7 +2522,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-miketz-5673-03-06-015",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4794,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -2566,9 +2544,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pri Etz Chaim",
-      "source_version_url": "http://www.hebrew.grimoar.cz/vital/pri_ec_chajim.htm",
-      "angle_id": "ang-47f71025",
-      "angle_label_he": "כיוון: הגדרת השבת כאות הדעת לישראל"
+      "source_version_url": "http://www.hebrew.grimoar.cz/vital/pri_ec_chajim.htm"
     },
     {
       "citation_id": "cit-mem-miketz-5673-03-s07-01",
@@ -2602,7 +2578,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5673-03-s07-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2631,7 +2607,7 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s07-097",
@@ -2660,7 +2636,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5673-03-s07-097",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8079,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2687,9 +2663,7 @@
           473,
           561
         ]
-      ],
-      "angle_id": "ang-ab1153c6",
-      "angle_label_he": "כיוון: טומאת השמנים במזיד על ידי היוונים"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5673-03-s07-03",
@@ -2718,7 +2692,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5673-03-s07-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8414,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -2744,12 +2718,10 @@
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002034858",
       "quote_spans": [
         [
-          289,
+          286,
           300
         ]
-      ],
-      "angle_id": "ang-43b902ff",
-      "angle_label_he": "כיוון: טומאת השמנים במזיד על ידי היוונים"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5673-03-s07-02",
@@ -2778,13 +2750,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5673-03-s07-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2792,8 +2764,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2811,7 +2785,7 @@
         }
       ],
       "angle_id": "ang-3c75e769",
-      "angle_label_he": "כיוון: יסוד הדעת בהתחברות המוח והלב ובסוד"
+      "angle_label_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית"
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s07-098",
@@ -2841,13 +2815,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5673-03-s07-098",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2891,7 +2865,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Leviticus%2C_Vayikra_17.3",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...משה מן הצד ע\"ש. היינו שמשה רבינו ע\"ה הגם כי השי\"ת בחר בו מכל הנביאים. הי' בדעתו בכל עת עניו מאד. ועלה על דעתו שמעתה לא יזכה למדריגה זו. ושמא נמצאים בישראל עתה טובים (מהם) [*ממנו] לכן לכל דיבור הי' קריאה ודביקות אליו מחדש מן השמים. לאשר הי' תמיד שפל ביותר. והוא עדות על דביקות אמיתיות כי כל הקרוב יותר אליו ית' מתבטל במאוד. ומשל המד' דעה חסרת יש להבין מ\"מ אטו אין מקח בעולם לבד הדעת. אבל הפי' הוא בכל קנין שנחסר על ידו הדעת אינו קנין כלל. וכמו כן כל קנין שנקנה על ידו הדעת אין בו מחסור. והוא ללמד לכל עובד ה' שמכל מצוה ועבודה צריך לזכות לדביקות. והסימן הוא שנעשה שפל ביותר כנ\"ל. ואמרו חז\"ל סימן דלא ידע כלום שבוחי. הגם שבוודאי יש לו במה לשבוחי נפשי'. אבל הוא סימן שהוא חוסר הדעת. וא\"כ מה קנית. דכתיב אל יתהלל כו' השכל וידוע אותי. שאם יש במעלות אלו החכמה וגבורה ועושר. דעת ודביקות בשורש הדברים. בזאת יתהלל. ולכן משה רבינו...",
+      "target_excerpt_he": "ובמד' ת\"ח שאין בו דעת כו' דעה חסרת מה קנית כו'. ועיין הלשון בתנחומא כי בכל עת ישב לו משה מן הצד ע\"ש. היינו שמשה רבינו ע\"ה הגם כי השי\"ת בחר בו מכל הנביאים. הי' בדעתו בכל עת עניו מאד. ועלה על דעתו שמעתה לא יזכה למדריגה זו. ושמא נמצאים בישראל עתה טובים (מהם) [*ממנו] לכן לכל דיבור הי' קריאה ודביקות אליו מחדש מן השמים. לאשר הי' תמיד שפל ביותר. והוא עדות על דביקות אמיתיות כי כל הקרוב יותר אליו ית' מתבטל במאוד. ומשל המד' דעה חסרת יש להבין מ\"מ אטו אין מקח בעולם לבד הדעת. אבל הפי' הוא בכל קנין שנחסר על ידו הדעת אינו קנין כלל. וכמו כן כל קנין שנקנה על ידו הדעת אין בו מחסור. והוא ללמד לכל עובד ה' שמכל מצוה ועבודה צריך לזכות לדביקות. והסימן הוא שנעשה שפל ביותר כנ\"ל. ואמרו חז\"ל סימן דלא ידע כלום שבוחי. הגם שבוודאי יש לו במה לשבוחי נפשי'. אבל הוא סימן שהוא חוסר הדעת....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בשפת אמת מבואר כי כל הקרוב יותר להשם מתבטל בעיני עצמו כמשה רבינו, וזוהי עדות על דעת אמיתית.",
       "verification": {
@@ -2931,7 +2905,7 @@
       "sefaria_url": "https://www.sefaria.org/Me'or_Einayim,_Miketz_3",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...מסוף כלות ימי השינה שנתעורר האדם משינת הזמן ולומד במוחו שכל ופרעה הוא התגלות חולם הוא לשון בריאות הדר חלים, שנתחזק התגלות הנסים והנה עומד על היאור היא התורה. והנה מן היאור עולות שבע פרות בריאות וטובות כי אדם ובהמה תושיע ה׳ הם בני אדם שערומים בדעת ומשימין עצמם כבהמה כי האדם מגרמיה לית ליה כלום ומה שיש בו איזה דבר טוב ומעלה הוא מן השם הוא זה כי ה׳ יתן חכמה מפיו וגו׳ והנה שבעה מדות הם אהבה לאהוב את השם ויראה לירא מלפניו ותפארת לפאר את השם נצח לנצח את היצר הרע לעולם ירגיז אדם יצר טוב על יצר הרע והוד להודות את השם ויסוד שיהא מקושר אל כל המדות הנ״ל ומלכות הוא ליתן ממשלה ושררות להשם להמליכו על כל העולם לכן נקראו המדות בשם פרות שצריך האדם להשים עצמו כבהמה ותרעינה באחו ומתרגם באחווא כי מה שאדם שונא את חבירו הוא מחמת גדלות ודומה לו שלו ראוי הכבוד והגדולה ומקנא לחבירו אבל אם משים עצמו כבהמה אז הוא אוהב את כל העולם ואין...",
+      "target_excerpt_he": "...והנה מן היאור עולות שבע פרות בריאות וטובות כי אדם ובהמה תושיע ה׳ הם בני אדם שערומים בדעת ומשימין עצמם כבהמה כי האדם מגרמיה לית ליה כלום ומה שיש בו איזה דבר טוב ומעלה הוא מן השם הוא זה כי ה׳ יתן חכמה מפיו וגו׳ והנה שבעה מדות הם אהבה לאהוב את השם ויראה לירא מלפניו ותפארת לפאר את השם נצח לנצח את היצר הרע לעולם ירגיז אדם יצר טוב על יצר הרע והוד להודות את השם ויסוד שיהא מקושר אל כל המדות הנ״ל ומלכות הוא ליתן ממשלה ושררות להשם להמליכו על כל העולם לכן נקראו המדות בשם פרות שצריך האדם להשים עצמו כבהמה ותרעינה באחו ומתרגם באחווא כי מה שאדם שונא את חבירו הוא מחמת גדלות ודומה לו שלו ראוי הכבוד והגדולה ומקנא לחבירו אבל אם משים עצמו כבהמה אז הוא אוהב את כל העולם ואין לו שום שנאה על חבירו:",
       "relationship_type": "complementary_angle",
       "footnote_he": "המאור עינים מפרש את רעיית הפרות באחו כלשון אחווה ואחדות הנקנית מתוך ביטול הגדלות והכרת האפסיות.",
       "verification": {

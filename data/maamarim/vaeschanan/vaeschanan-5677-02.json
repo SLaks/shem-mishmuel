@@ -814,7 +814,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5677-02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -841,9 +841,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html",
-      "angle_id": "ang-b6cace71",
-      "angle_label_he": "כיוון: הבאת המדרש המבטיח שתפלת הסומך גאולה"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html"
     },
     {
       "citation_id": "cit-vaeschanan-5677-02-02",
@@ -872,7 +870,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5677-02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.884,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -907,9 +905,7 @@
           472,
           561
         ]
-      ],
-      "angle_id": "ang-1bf7756f",
-      "angle_label_he": "כיוון: הבאת המדרש המבטיח שתפלת הסומך גאולה"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5677-02-07",
@@ -938,7 +934,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5677-02-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7154,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -965,9 +961,7 @@
           362,
           401
         ]
-      ],
-      "angle_id": "ang-48430937",
-      "angle_label_he": "כיוון: קושיא על לשון סימן במדרש אבא"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5677-02-09",
@@ -996,7 +990,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-vaeschanan-5677-02-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1031,7 +1025,7 @@
         }
       ],
       "angle_id": "ang-98dbb6cc",
-      "angle_label_he": "שמיעת תאוות הלב קודם הדיבור",
+      "angle_label_he": "קושיא על לשון סימן במדרש אבא שאול ועל תכין לבם",
       "expounding_sources": [
         {
           "sefaria_ref": "Radak on Psalms 10:17:1",
@@ -1080,7 +1074,7 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5677-02-s03-068",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3328,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -1105,7 +1099,7 @@
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
       "angle_id": "ang-b29dce85",
-      "angle_label_he": "כיוון: כוונת הלב כמתנת שמים המוכיחה שהתפלה"
+      "angle_label_he": "כוונת הלב כמתנת שמים המוכיחה שהתפלה עתידה להישמע"
     },
     {
       "citation_id": "cit-vaeschanan-5677-02-03",
@@ -1134,13 +1128,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5677-02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1148,8 +1142,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "quote_spans": [
@@ -1163,7 +1159,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-db4d39f3",
-      "angle_label_he": "מתנת השמים למכינים עצמם לקבל",
+      "angle_label_he": "כוונת הלב כמתנת שמים המוכיחה שהתפלה עתידה להישמע",
       "expounding_sources": [
         {
           "sefaria_ref": "Joseph ibn Yahya on Daniel 2:21:1",
@@ -1213,13 +1209,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5677-02-s03-069",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1261,7 +1257,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5677-02-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8836,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1284,7 +1280,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-f1c8d9c0",
-      "angle_label_he": "מתנה מאת השם מעל הטבע",
+      "angle_label_he": "ביאור רבת את ריבם כהתעוררות משמים שהקימה את ישראל מייאושם",
       "expounding_sources": [
         {
           "sefaria_ref": "Romemot El on Psalms 118:23:1",
@@ -1324,7 +1320,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vaeschanan-5677-02-s04-070",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6958,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1351,9 +1347,7 @@
           62,
           70
         ]
-      ],
-      "angle_id": "ang-5324b806",
-      "angle_label_he": "כיוון: קושיא מהירושלמי כיצד קורא קריאת שמע"
+      ]
     },
     {
       "citation_id": "cit-cue-vaeschanan-5677-02-s04-071",
@@ -1382,24 +1376,22 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vaeschanan-5677-02-s04-071",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5228,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6724,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4049,
-            "relevance": 0.4985,
-            "topic_alignment": 0.2734,
+            "lexical_fidelity": 0.5226,
+            "relevance": 0.5969,
+            "topic_alignment": 0.6476,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1411,9 +1403,7 @@
           111,
           138
         ]
-      ],
-      "angle_id": "ang-6b80684d",
-      "angle_label_he": "כיוון: קושיא מהירושלמי כיצד קורא קריאת שמע"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5677-02-12",
@@ -1442,13 +1432,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5677-02-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1456,8 +1446,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1465,7 +1457,6 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-b303d030",
-      "angle_label_he": "מסירות נפש בכל יום",
       "expounding_sources": [
         {
           "sefaria_ref": "Midrash Tannaim on Deuteronomy 6:5:11",
@@ -1505,7 +1496,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5677-02-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1532,9 +1523,7 @@
           59,
           92
         ]
-      ],
-      "angle_id": "ang-64dfea1b",
-      "angle_label_he": "כיוון: ביאור סמיכת גאולה לתפלה"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5677-02-13",
@@ -1563,7 +1552,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-vaeschanan-5677-02-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8549,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1590,9 +1579,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "OYW (segmentation according to Warsaw 1880)",
-      "source_version_url": "http://mobile.tora.ws/",
-      "angle_id": "ang-35d0ed71",
-      "angle_label_he": "כיוון: מאמץ הכוונה בשבת וביאור האבני נזר"
+      "source_version_url": "http://mobile.tora.ws/"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5677-02-s07-072",
@@ -1621,7 +1608,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vaeschanan-5677-02-s07-072",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6594,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1650,7 +1637,7 @@
         ]
       ],
       "angle_id": "ang-b29dce85",
-      "angle_label_he": "כיוון: כוונת הלב כמתנת שמים המוכיחה שהתפלה"
+      "angle_label_he": "כוונת הלב כמתנת שמים המוכיחה שהתפלה עתידה להישמע"
     },
     {
       "citation_id": "cit-vaeschanan-5677-02-15",
@@ -1679,13 +1666,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vaeschanan-5677-02-15",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1729,13 +1716,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5677-02-s08-073",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

@@ -613,7 +613,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5675-01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6227,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -638,7 +638,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-4c393989",
-      "angle_label_he": "כיוון: שנת תרע\"א מקץ ושבת חנוכה"
+      "angle_label_he": "מקץ ושבת חנוכה"
     },
     {
       "citation_id": "cit-miketz-5675-01-03",
@@ -667,14 +667,14 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5675-01-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7745,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7743,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.666,
-            "relevance": 0.7011,
-            "topic_alignment": 0.859,
+            "relevance": 0.6998,
+            "topic_alignment": 0.8582,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -724,9 +724,7 @@
           0,
           227
         ]
-      ],
-      "angle_id": "ang-696e19ba",
-      "angle_label_he": "כיוון: תמיהת המפרשים על עונש יוסף וביאור"
+      ]
     },
     {
       "citation_id": "cit-vag-miketz-5675-01-02-050",
@@ -756,14 +754,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-miketz-5675-01-02-050",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5749,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.718,
             "relevance": 0.9,
-            "topic_alignment": 0.9476,
+            "topic_alignment": 0.947,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -815,8 +813,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-90551000",
-      "angle_label_he": "כיוון: תמיהת המפרשים על עונש יוסף וביאור",
       "quote_spans": [
         [
           25,
@@ -851,14 +847,14 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5675-01-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8179,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8178,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8487,
             "relevance": 1.0,
-            "topic_alignment": 0.9259,
+            "topic_alignment": 0.9251,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
@@ -905,9 +901,7 @@
           340,
           473
         ]
-      ],
-      "angle_id": "ang-d94fe5fc",
-      "angle_label_he": "כיוון: תמיהת המפרשים על עונש יוסף וביאור"
+      ]
     },
     {
       "citation_id": "cit-miketz-5675-01-04",
@@ -936,7 +930,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5675-01-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8354,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -1014,7 +1008,7 @@
         }
       ],
       "angle_id": "ang-685da689",
-      "angle_label_he": "כיוון: יישוב עונש השנתיים הנוספות ליוסף"
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
     },
     {
       "citation_id": "cit-vag-miketz-5675-01-02-017",
@@ -1042,14 +1036,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-miketz-5675-01-02-017",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5438,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5436,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5175,
-            "relevance": 0.839,
-            "topic_alignment": 0.9992,
+            "relevance": 0.8374,
+            "topic_alignment": 0.999,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -1089,9 +1083,7 @@
           139,
           163
         ]
-      ],
-      "angle_id": "ang-aae9c433",
-      "angle_label_he": "כיוון: תמיהת המפרשים על עונש יוסף וביאור"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5675-01-s02-135",
@@ -1120,13 +1112,13 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5675-01-s02-135",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8926,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8577,
-            "relevance": 0.9141,
+            "relevance": 0.9139,
             "topic_alignment": 0.9125,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1150,9 +1142,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-a3880375",
-      "angle_label_he": "כיוון: תמיהת המפרשים על עונש יוסף וביאור"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-mem-miketz-5675-01-s02-01",
@@ -1181,7 +1171,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5675-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7871,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -1215,7 +1205,7 @@
         }
       ],
       "angle_id": "ang-6a70c6b9",
-      "angle_label_he": "כיוון: תמיהת המפרשים על עונש יוסף וביאור"
+      "angle_label_he": "תמיהת המפרשים על עונש יוסף וביאור הזוהר בשכחה וזכירה"
     },
     {
       "citation_id": "cit-cue-miketz-5675-01-s03-136",
@@ -1244,7 +1234,7 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5675-01-s03-136",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3096,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -1268,9 +1258,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-c1f7fc03",
-      "angle_label_he": "כיוון: טעם טומאת מת ישראל"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-miketz-5675-01-11",
@@ -1299,7 +1287,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5675-01-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1328,7 +1316,7 @@
         ]
       ],
       "angle_id": "ang-75c12fa1",
-      "angle_label_he": "כיוון: העונג בקדושת השבת נחשב מעשה וכלי"
+      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות"
     },
     {
       "citation_id": "cit-cue-miketz-5675-01-s04-137",
@@ -1358,13 +1346,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5675-01-s04-137",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1406,14 +1394,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5675-01-s04-138",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6789,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4641,
             "relevance": 0.9,
-            "topic_alignment": 0.6458,
+            "topic_alignment": 0.6456,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1429,7 +1417,7 @@
       "source_version_title": "Sefaria Vocalized Edition",
       "source_version_url": "https://www.sefaria.org/",
       "angle_id": "ang-b2e5cb98",
-      "angle_label_he": "כיוון: בירור דיבת יוסף ומירוקו בעונש המאסר"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
     },
     {
       "citation_id": "cit-cue-miketz-5675-01-s04-139",
@@ -1458,13 +1446,13 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5675-01-s04-139",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.712,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5475,
-            "relevance": 0.8151,
+            "relevance": 0.8153,
             "topic_alignment": 0.667,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1487,7 +1475,7 @@
         ]
       ],
       "angle_id": "ang-14a0f9bb",
-      "angle_label_he": "כיוון: הקושי מדוע לא הודיע יוסף לאביו"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
     },
     {
       "citation_id": "cit-cue-miketz-5675-01-s04-140",
@@ -1517,13 +1505,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5675-01-s04-140",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1566,7 +1554,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5675-01-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6461,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -1604,9 +1592,7 @@
           83,
           135
         ]
-      ],
-      "angle_id": "ang-7fe4cfbd",
-      "angle_label_he": "כיוון: הסתלקות השכינה על ידי"
+      ]
     },
     {
       "citation_id": "cit-miketz-5675-01-16",
@@ -1635,13 +1621,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5675-01-16",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8354,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7477,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1650,6 +1636,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "TRUNCATED_QUOTE_EDGE"
           ],
           "recommended_action": "snap_or_trim_anchor_span"
@@ -1698,8 +1685,8 @@
           ]
         }
       ],
-      "angle_id": "ang-d311e9ee",
-      "angle_label_he": "כיוון: ניסיון יוסף בשלוש"
+      "angle_id": "ang-e95b1c0e",
+      "angle_label_he": "הסתלקות השכינה על ידי ההשתדלות וכניסת כוח השכחה לעומתה"
     },
     {
       "citation_id": "cit-miketz-5675-01-17",
@@ -1728,7 +1715,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5675-01-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.908,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1765,8 +1752,6 @@
           197
         ]
       ],
-      "angle_id": "ang-73c58e88",
-      "angle_label_he": "כיוון: הסתלקות השכינה על ידי",
       "extra_anchors": [
         {
           "char_start": 454,
@@ -1808,7 +1793,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-miketz-5675-01-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1845,8 +1830,8 @@
           121
         ]
       ],
-      "angle_id": "ang-1e8ad98c",
-      "angle_label_he": "כיוון: ניסיון יוסף בשלוש"
+      "angle_id": "ang-e6d6f9e7",
+      "angle_label_he": "הסתלקות השכינה על ידי ההשתדלות וכניסת כוח השכחה לעומתה"
     },
     {
       "citation_id": "cit-mem-miketz-5675-01-s05-01",
@@ -1875,7 +1860,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5675-01-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1898,7 +1883,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-f2e6b532",
-      "angle_label_he": "כיוון: חותם כהן גדול כצינור הרצון המעורר"
+      "angle_label_he": "חותם כהן גדול כצינור הרצון המעורר מסירות נפש למעלה מהטעם"
     },
     {
       "citation_id": "cit-cue-miketz-5675-01-s05-142",
@@ -1927,14 +1912,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5675-01-s05-142",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3458,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.0,
             "relevance": 0.0,
-            "topic_alignment": 0.7254,
+            "topic_alignment": 0.7252,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -1952,8 +1937,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-7da39cc6",
-      "angle_label_he": "כיוון: הסתלקות השכינה על ידי",
       "extra_anchors": [
         {
           "char_start": 891,
@@ -1970,7 +1953,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "angle_id": "ang-7da39cc6",
+      "angle_label_he": "הסתלקות השכינה על ידי ההשתדלות וכניסת כוח השכחה לעומתה"
     },
     {
       "citation_id": "cit-miketz-5675-01-01",
@@ -1999,7 +1984,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5675-01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2028,7 +2013,7 @@
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
       "angle_id": "ang-2b58476d",
-      "angle_label_he": "כיוון: פשר שתי השנים בדחיית כוח השכחה"
+      "angle_label_he": "פשר שתי השנים בדחיית כוח השכחה והשבת הקדושה ככפליים"
     },
     {
       "citation_id": "cit-cue-miketz-5675-01-s06-143",
@@ -2057,13 +2042,13 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5675-01-s06-143",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7231,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.723,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5513,
-            "relevance": 0.8915,
+            "relevance": 0.8912,
             "topic_alignment": 0.67,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2084,9 +2069,7 @@
           476,
           500
         ]
-      ],
-      "angle_id": "ang-1e32f5aa",
-      "angle_label_he": "כיוון: פשר שתי השנים בדחיית כוח השכחה"
+      ]
     },
     {
       "citation_id": "cit-iv-miketz-5675-01-s06-01",
@@ -2115,13 +2098,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-miketz-5675-01-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8113,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8112,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.745,
-            "relevance": 0.7649,
+            "relevance": 0.7648,
             "topic_alignment": 0.8211,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2136,9 +2119,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-767bc4dd",
-      "angle_label_he": "כיוון: פשר שתי השנים בדחיית כוח השכחה"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     }
   ],
   "parallels": [
@@ -2160,7 +2141,7 @@
       "sefaria_url": "https://www.sefaria.org/Ba%27al_Shem_Tov%2C_Miketz_2.1",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "במדרש (רבתי פרשה פ\"ט סי' ג') אשרי הגבר אשר שם ה' מבטחו (תהלים מ') זה יוסף וכו', אמר אדוני אבי זקיני זללה\"ה על פסוק (ירמיה י\"ז) ברוך הגבר אשר יבטח בה' והיה ה' מבטחו, וזה תוכן דבריו, כי יש בוטח ומבטיח ומובטח, בוטח היינו אותו אדם שהוא בוטח, ומבטיח היינו אותו שהוא מבטיח, ומובטח היינו אותו עילה שעל ידה הוא בטוח לבא לאותו הדבר, והוא דרך משל, השם יתברך הוא המבטיח לאדם שיתן לו כל צרכו ודי מחסורו כשילך בדרכיו, והאדם הוא הבוטח בזה, ומובטח היינו שאף שהוא בוטח שהשם יתברך יזמין לו בוודאי פרנסתו, מכל מקום צריך עילה לזה, שיהיה הסיבה מאת השם יתברך, שעל ידה יתפרנס, או שהוא משא ומתן או שאר דבר, ואדם כזה עדיין לא הגיע לאמונה העקריית, כי העיקר להאמין בה' שהוא לבדו הוא ואין בלתו, ושאינו צריך לשום עילה וסיבה, שעל ידה ימשוך לו פרנסתו, כי הוא, יתברך שמו עילת כל העילות וסיבת כל הסיבות, ואפילו כשלא יעשה שום עילה ומשא ומתן ושום הכנה...",
+      "target_excerpt_he": "...אדם שהוא בוטח, ומבטיח היינו אותו שהוא מבטיח, ומובטח היינו אותו עילה שעל ידה הוא בטוח לבא לאותו הדבר, והוא דרך משל, השם יתברך הוא המבטיח לאדם שיתן לו כל צרכו ודי מחסורו כשילך בדרכיו, והאדם הוא הבוטח בזה, ומובטח היינו שאף שהוא בוטח שהשם יתברך יזמין לו בוודאי פרנסתו, מכל מקום צריך עילה לזה, שיהיה הסיבה מאת השם יתברך, שעל ידה יתפרנס, או שהוא משא ומתן או שאר דבר, ואדם כזה עדיין לא הגיע לאמונה העקריית, כי העיקר להאמין בה' שהוא לבדו הוא ואין בלתו, ושאינו צריך לשום עילה וסיבה, שעל ידה ימשוך לו פרנסתו, כי הוא, יתברך שמו עילת כל העילות וסיבת כל הסיבות, ואפילו כשלא יעשה שום עילה ומשא ומתן ושום הכנה לפרנסתו, השם יתברך יכול להזמין לו פרנסתו בחסדו הגדול, וזהו ברוך הגבר אשר יבטח בה' והיה ה' מבטחו, היינו המובטח שלו יהיה גם כן השם יתברך, שרק הוא לבדו הוא, ואין שום דבר שיהיה עילה וסיבה...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בדברי הבעל שם טוב מובחן בין הבוטח המצפה לעילה וסיבה טבעית לבין הביטחון המוחלט בהשם יתברך לבדו בלא צורך בשום הכנה והשתדלות.",
       "verification": {
@@ -2242,7 +2223,7 @@
       "sefaria_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Miketz_11.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...בה זכירה. הענין בזה, שמתחלה נדמה ליוסף הצדיק שעי\"ז שיבקש משר המשקים שיזכרהו לפני פרעה יקרב ישועתו, ואמר, ודאי חלמא דזכירה איהו. אבל איהו טעה בהאי דהא ביה בקב\"ה הוי כלא וע\"ד אתר דהוה ביה נשיו קם קמיה, ולא זכר שר המשקים את יוסף וישכחהו. היינו מאחר שראה שהשי\"ת חפץ להושיעו מעתה, לזה היה לו להשען רק בהשי\"ת לבד, ואם כן הוא כדבריו שהשי\"ת חפץ שהסיבה תהיה ע\"י שר המשקים, אזי בעל כרחו שלא בטובתו יזכירו לפני פרעה אף אם לא יבקש יוסף מאתו. לזה נתעכב עוד שנתים ימים לברר כונתו בזה, עד דתב דרגא לדרגא דאית בה זכירה, שאז נתברר מה שביקש משר המשקים שיזכרהו, ואף שנדחה ישועתו, אבל רק לפי שעה ולא דיחוי עולמית, רק עד עת בא דברו אמרת ה' צרפתהו (תהילים ק״ה:י״ט), שהשי\"ת צירף ובחן ובירר כוונתו שכן היה רצון השי\"תסוזה הפסוק נדרש על יוסף הצדיק בזה העניין, כדאיתא במדרש שכל טוב (בראשית פרק מא), ולמה נתאחר ב' שנים, כנגד ב' זכירות שאמר לשר...",
+      "target_excerpt_he": "...אבל איהו טעה בהאי דהא ביה בקב\"ה הוי כלא וע\"ד אתר דהוה ביה נשיו קם קמיה, ולא זכר שר המשקים את יוסף וישכחהו. היינו מאחר שראה שהשי\"ת חפץ להושיעו מעתה, לזה היה לו להשען רק בהשי\"ת לבד, ואם כן הוא כדבריו שהשי\"ת חפץ שהסיבה תהיה ע\"י שר המשקים, אזי בעל כרחו שלא בטובתו יזכירו לפני פרעה אף אם לא יבקש יוסף מאתו. לזה נתעכב עוד שנתים ימים לברר כונתו בזה, עד דתב דרגא לדרגא דאית בה זכירה, שאז נתברר מה שביקש משר המשקים שיזכרהו, ואף שנדחה ישועתו, אבל רק לפי שעה ולא דיחוי עולמית, רק עד עת בא דברו אמרת ה' צרפתהו (תהילים ק״ה:י״ט), שהשי\"ת צירף ובחן ובירר כוונתו שכן היה רצון השי\"תסוזה הפסוק נדרש על יוסף הצדיק בזה העניין, כדאיתא במדרש שכל טוב (בראשית פרק מא), ולמה נתאחר ב' שנים, כנגד ב' זכירות שאמר לשר המשקים....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "הבית יעקב מפרש כי אף שידע יוסף ששר המשקים הוא הסיבה לישועתו, היה עליו להישען בהשם לבד והסיבה היתה נעשית מעצמה עד שהובררה כוונתו בשתי השנים.",
       "verification": {
@@ -2402,7 +2383,7 @@
         "court_id": "kotzk",
         "reliability": "oral_tradition"
       },
-      "display_ref_he": "אמת ואמונה",
+      "display_ref_he": "אמת ואמונה, שסו",
       "sefaria_ref": "Otzaria:אמת ואמונה#118",
       "sefaria_url": "",
       "source_provider": "otzaria",

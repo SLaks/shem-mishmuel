@@ -321,13 +321,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5673-05-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8354,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7477,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -336,9 +336,10 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "DANGLING_PREFIX_TAIL"
           ],
-          "recommended_action": "blind_review_span_boundary_integrity"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -351,8 +352,8 @@
           164
         ]
       ],
-      "angle_id": "ang-a03a4069",
-      "angle_label_he": "טעם הימנעות יעקב מלנשק את יוסף",
+      "angle_id": "ang-f7776d9b",
+      "angle_label_he": "ביאור קריאת שמע בראיית יוסף מתוך גילוי היחוד השלם לעתיד",
       "expounding_sources": [
         {
           "sefaria_ref": "Harchev Davar on Genesis 46:29",
@@ -401,7 +402,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5673-05-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -430,7 +431,7 @@
         ]
       ],
       "angle_id": "ang-e3c58724",
-      "angle_label_he": "קריאת שמע של יעקב בפגישת יוסף",
+      "angle_label_he": "ביאור קריאת שמע בראיית יוסף מתוך גילוי היחוד השלם לעתיד",
       "expounding_sources": [
         {
           "sefaria_ref": "Ramban on Genesis 46:29:1",
@@ -489,13 +490,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5673-05-s01-402",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -537,13 +538,13 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5673-05-s01-403",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5808,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5902,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3624,
-            "relevance": 0.4193,
+            "lexical_fidelity": 0.3743,
+            "relevance": 0.4491,
             "topic_alignment": 0.7375,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -561,14 +562,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
-      "angle_id": "ang-a6eddef1",
-      "angle_label_he": "כיוון: ביאור קריאת שמע בראיית יוסף מתוך",
       "quote_spans": [
         [
           0,
           171
         ]
-      ]
+      ],
+      "angle_id": "ang-a6eddef1",
+      "angle_label_he": "ביאור קריאת שמע בראיית יוסף מתוך גילוי היחוד השלם לעתיד"
     },
     {
       "citation_id": "cit-cue-vayigash-5673-05-s01-404",
@@ -597,13 +598,13 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5673-05-s01-404",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.733,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7331,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5985,
-            "relevance": 0.7492,
+            "relevance": 0.7496,
             "topic_alignment": 0.7068,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -620,7 +621,7 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-9ccc3fb0",
-      "angle_label_he": "טעם קריאת שמע בפגישת יעקב",
+      "angle_label_he": "ביאור קריאת שמע בראיית יוסף מתוך גילוי היחוד השלם לעתיד",
       "expounding_sources": [
         {
           "sefaria_ref": "Beit Aharon, Teachings on Torah and Holidays, R' Aharon (the Second) of Karlin, Genesis, Vayigash 40",
@@ -660,7 +661,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5673-05-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9191,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -688,8 +689,6 @@
           194
         ]
       ],
-      "angle_id": "ang-86ee25b5",
-      "angle_label_he": "כיוון: ביאור קריאת שמע בראיית יוסף מתוך",
       "extra_anchors": [
         {
           "char_start": 1116,
@@ -731,7 +730,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5673-05-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -773,7 +772,7 @@
         ]
       ],
       "angle_id": "ang-5b68aeb4",
-      "angle_label_he": "הסרת הסתר פנים וראיית מוריך",
+      "angle_label_he": "שאלת חלוקת המלוכה וביאור תפקידי משיח בן יוסף ומשיח בן דוד",
       "expounding_sources": [
         {
           "sefaria_ref": "Metzudat David on Isaiah 30:20:3",
@@ -813,13 +812,13 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5673-05-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6569,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7952,
           "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7517,
-            "relevance": 0.403,
+            "relevance": 0.6991,
             "topic_alignment": 0.8263,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -827,10 +826,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -851,9 +848,7 @@
           536,
           562
         ]
-      ],
-      "angle_id": "ang-ceb3093a",
-      "angle_label_he": "כיוון: ביאור קריאת שמע בראיית יוסף מתוך"
+      ]
     },
     {
       "citation_id": "cit-iv-vayigash-5673-05-s01-01",
@@ -882,13 +877,13 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vayigash-5673-05-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -896,8 +891,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -919,8 +916,8 @@
           47
         ]
       ],
-      "angle_id": "ang-888249d9",
-      "angle_label_he": "יוסף כשטנו של עשו בלידתו",
+      "angle_id": "ang-043847fe",
+      "angle_label_he": "שאלת הצורך בלהבת יוסף להכנעת עשו מעבר לאש של יעקב",
       "expounding_sources": [
         {
           "sefaria_ref": "Radak on Genesis 30:25:1",
@@ -960,7 +957,7 @@
       "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_30.25.1",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...הכתוב (עובדיה א, יח) יעקב לאש ובית יוסף ללהבה, לפי שיוסף יצא מיעקב, והלהב יוצא מן האש (ר' ב\"ק נט ע\"ב). ופירוש זה כי עשו מתנגד ליעקב, ובעבור שיעקב הוא חלק לבד, שהרי יעקב ועשו נולדו בבטן אחד, ויעקב חלק, אין הכח מן יעקב על עשו. אבל כאשר יצא כח יעקב לפעל, שהם הבנים, ובפרט יוסף שהוא נקרא בנו, אז נמצא בפעל ובשלימות. ואין חלק דבר הוא בפעל ובשלימות, ואינו רק בכח, ולפיכך נקרא יעקב \"אש ובית יוסף להבה\", כי האש הוא בכח והלהבה בפעל, וכן אמרו במדרש אש בלא להבה אינו שולט, וכל ענין זה דבר נפלא, כי החלק אינו בפעל ובשלימות – שהרי הוא חלק, וכל דבר שהוא בכח אינו שולט, אבל יצא הכח לפעל על ידי זרעו, שאין לזרעו של יעקב חבור לזרע עשו, ואז \"בית יוסף להבה\", ומכל מקום צריך אל האש שהוא יסוד הלהב, כי יעקב הוא השורש והנושא לכל זה, ודברי חכמה מאוד דברים ברורים. ויש רמז גם כן כי כח עשו הוא כח מאדים, ויוסף מזלו מזל שור, ואמרו כי מאדים הוא...",
+      "target_excerpt_he": "...אבל כאשר יצא כח יעקב לפעל, שהם הבנים, ובפרט יוסף שהוא נקרא בנו, אז נמצא בפעל ובשלימות. ואין חלק דבר הוא בפעל ובשלימות, ואינו רק בכח, ולפיכך נקרא יעקב \"אש ובית יוסף להבה\", כי האש הוא בכח והלהבה בפעל, וכן אמרו במדרש אש בלא להבה אינו שולט, וכל ענין זה דבר נפלא, כי החלק אינו בפעל ובשלימות – שהרי הוא חלק, וכל דבר שהוא בכח אינו שולט, אבל יצא הכח לפעל על ידי זרעו, שאין לזרעו של יעקב חבור לזרע עשו, ואז \"בית יוסף להבה\", ומכל מקום צריך אל האש שהוא יסוד הלהב, כי יעקב הוא השורש והנושא לכל זה, ודברי חכמה מאוד דברים ברורים. ויש רמז גם כן כי כח עשו הוא כח מאדים, ויוסף מזלו מזל שור, ואמרו כי מאדים הוא נופל במזל שור, ושם אין לו כח, ולפיכך יוסף שטנו של עשו, והוא ידוע:",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "ביסוס שיטת המהר״ל מדוע יוסף הוא שטנו של עשו",
       "verification": {
@@ -983,7 +980,7 @@
       "parallel_id": "par-vayigash-5673-05-04",
       "tier": "ayen_od",
       "seg_index": 1,
-      "dibur_hamatchil_he": "וירא אליו ויפול על צואריו ויבך על צואריו עוד, וברש\"י",
+      "dibur_hamatchil_he": "וירא אליו ויפול על צואריו ויבך על",
       "target_work": {
         "sefer_he": "ליקוטי הלכות",
         "author_he": "רבי נתן מברסלב",
@@ -995,7 +992,7 @@
       "sefaria_url": "",
       "source_provider": "otzaria",
       "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
-      "target_excerpt_he": "הָיָה פִּקֵּחַ אֶחָד הֵשִׁיב לוֹ נִיצוֹץ אֶחָד יוֹצֵא מִמַּפּוּחַ שֶׁלְּךָ שֶׁשּוֹרֵף כָּל הַפִּשְׁתָּן כָּךְ וְכוּ', וְהָיָה בֵּית יַעֲקֹב אֵשׁ וּבֵית יוֹסֵף לֶהָבָה וּבֵית עֵשָׂו לְקַשׁ נִיצוֹץ יוֹצֵא מִיּוֹסֵף שֶׁמְּכַלֶּה וְשׂוֹרֵף הַכֹּל. כִּי יַעֲקֹב רָאָה כָּל הָאַלּוּפִים הַכְּתוּבִים לְמַעְלָה תָּמַהּ וְכוּ' מַה כְּתִיב לְמַטָּה אֵלֶּה תֹּלְדוֹת יַעֲקֹב יוֹסֵף וְכוּ' נִיצוֹץ אֶחָד וְכוּ'. וְכֵן פֵּרֵשׁ רַשִׁ\"י בַּפָּסוּק וַיְהִי כַּאֲשֶׁר יָלְדָה רָחֵל אֶת יוֹסֵף וַיֹּאמֶר שַׁלְּחֵנִי וְכוּ', וּפֵרֵשׁ רַשִׁ\"י מִשֶּׁנּוֹלַד שְׂטָנוֹ שֶׁל עֵשָׂו וְכוּ' אֵשׁ בְּלֹא לֶהָבָה אֵינוֹ שׁוֹלֵט וְכוּ', הַיְנוּ כִּי יוֹסֵף הוּא בְּחִינַת הַצַּדִּיק הָאֱמֶת שֶׁיָּכוֹל לְשַׂמֵּחַ אֶת לֵב כָּל אֶחָד מִיִּשְׂרָאֵל וְלַהֲפֹךְ הַיָּגוֹן וַאֲנָחָה לְשִׂמְחָה, שֶׁעַל-יְדֵי זֶה מַלְהִיב אֶת לֵב יִשְׂרָאֵל לַה'...",
+      "target_excerpt_he": "...וְכֵן פֵּרֵשׁ רַשִׁ\"י בַּפָּסוּק וַיְהִי כַּאֲשֶׁר יָלְדָה רָחֵל אֶת יוֹסֵף וַיֹּאמֶר שַׁלְּחֵנִי וְכוּ', וּפֵרֵשׁ רַשִׁ\"י מִשֶּׁנּוֹלַד שְׂטָנוֹ שֶׁל עֵשָׂו וְכוּ' אֵשׁ בְּלֹא לֶהָבָה אֵינוֹ שׁוֹלֵט וְכוּ', הַיְנוּ כִּי יוֹסֵף הוּא בְּחִינַת הַצַּדִּיק הָאֱמֶת שֶׁיָּכוֹל לְשַׂמֵּחַ אֶת לֵב כָּל אֶחָד מִיִּשְׂרָאֵל וְלַהֲפֹךְ הַיָּגוֹן וַאֲנָחָה לְשִׂמְחָה, שֶׁעַל-יְדֵי זֶה מַלְהִיב אֶת לֵב יִשְׂרָאֵל לַה' יִתְבָּרַךְ וּכְמוֹ שֶׁמְּבֹאָר",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "הקבלה חסידית על כוחו של יוסף לשרוף את עשו",
       "verification": {
@@ -1031,7 +1028,7 @@
       "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_46.29.3",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "ואמרו רבותינו ז\"ל שהיה קורא קריאת שמע. והקשו למה יוסף לא קרא קריאת שמע כיון ששעת קריאת שמע היה, שדוחק לומר שהקדים או שאחר כי זריזין מקדימין (פסחים ד.), ושעה אחת לכלם, ועוד מנא לן שקרא קריאת שמע – שמא התפלל, ויש לתרץ כי יוסף קרא קריאת שמע, וקיימא לן כרבי יהודה (ברכות יג.) שבאמצע הפרק מפסיק לשאול מפני היראה, והיינו יראת אביו, ולפיכך היה מפסיק בקריאת שמע, אבל יעקב לא היה מפסיק וקרא קריאת שמע. אמנם יש לדעת ענין קריאת שמע שהיה קורא ובזה יתורץ מה שלא היה קורא יוסף קריאת שמע, לפי שכאשר בא יעקב וראה את יוסף בנו מלך, בא בלבו אהבתו ויראתו של הקב\"ה איך מדותיו הם טובות ושלימות, ומשלם שכר טוב ליראיו. וזהו מדת החסידים אשר יקרה להם טוב מתדבקים אל הקב\"ה על הטובות והאמת שעשה עמהם. וזהו קריאת שמע שבו נזכר ייחוד מלכות שמים (דברים ו, ד) ואהבתו (שם שם ה). וראוי היה לקרות קריאת שמע כאשר בא אליו יוסף אחר הצער הגדול אשר היה לו...",
+      "target_excerpt_he": "ואמרו רבותינו ז\"ל שהיה קורא קריאת שמע. והקשו למה יוסף לא קרא קריאת שמע כיון ששעת קריאת שמע היה, שדוחק לומר שהקדים או שאחר כי זריזין מקדימין (פסחים ד.), ושעה אחת לכלם, ועוד מנא לן שקרא קריאת שמע – שמא התפלל, ויש לתרץ כי יוסף קרא קריאת שמע, וקיימא לן כרבי יהודה (ברכות יג.) שבאמצע הפרק מפסיק לשאול מפני היראה, והיינו יראת אביו, ולפיכך היה מפסיק בקריאת שמע, אבל יעקב לא היה מפסיק וקרא קריאת שמע. אמנם יש לדעת ענין קריאת שמע שהיה קורא ובזה יתורץ מה שלא היה קורא יוסף קריאת שמע, לפי שכאשר בא יעקב וראה את יוסף בנו מלך, בא בלבו אהבתו ויראתו של הקב\"ה איך מדותיו הם טובות ושלימות, ומשלם שכר טוב ליראיו. וזהו מדת החסידים אשר יקרה להם טוב מתדבקים אל הקב\"ה על הטובות והאמת שעשה עמהם. וזהו קריאת שמע שבו נזכר ייחוד מלכות שמים (דברים ו, ד) ואהבתו (שם שם ה)....",
       "relationship_type": "lineage_root",
       "footnote_he": "הגור אריה מבאר שמדת החסידים להתדבק בהשי״ת בעת שמגיעה להם טובה שלימה, ויוסף הפסיק מפני יראת אביו.",
       "verification": {

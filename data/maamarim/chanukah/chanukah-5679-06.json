@@ -841,7 +841,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-06-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8772,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -865,7 +865,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
       "angle_id": "ang-a25ea80c",
-      "angle_label_he": "כיוון: ביאור שלוש תקנות חנוכה נרות הלל"
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-02",
@@ -892,7 +892,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-06-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.612,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -915,8 +915,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ritva_on_Megillah_19a.4",
-      "angle_id": "ang-c415b55c",
-      "angle_label_he": "כיוון: מקבילות גזרות יוון לנפש רוח ונשמה",
       "quote_spans": [
         [
           293,
@@ -949,7 +947,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-06-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4711,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -980,8 +978,8 @@
           77
         ]
       ],
-      "angle_id": "ang-7df84623",
-      "angle_label_he": "כיוון: יישוב קושית הנס בכוונת יון לטמא"
+      "angle_id": "ang-e26dfbaa",
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-07",
@@ -1008,7 +1006,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5679-06-s02-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1030,9 +1028,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-deacecfc",
-      "angle_label_he": "כיוון: מקבילות גזרות יוון לנפש רוח ונשמה"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-mem-chanukah-5679-06-s02-02",
@@ -1061,13 +1057,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5679-06-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1075,8 +1071,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-NC",
@@ -1090,7 +1088,7 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-08",
@@ -1117,7 +1115,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-06-s02-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8351,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1145,9 +1143,7 @@
           62,
           124
         ]
-      ],
-      "angle_id": "ang-b84d9118",
-      "angle_label_he": "כיוון: מקבילות גזרות יוון לנפש רוח ונשמה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-09",
@@ -1174,7 +1170,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-06-s02-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1204,7 +1200,7 @@
         ]
       ],
       "angle_id": "ang-1aaa6db5",
-      "angle_label_he": "כיוון: מקבילות גזרות יוון לנפש רוח ונשמה"
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-10",
@@ -1231,13 +1227,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5679-06-s02-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8836,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7347,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1245,8 +1241,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1255,7 +1253,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-11",
@@ -1282,7 +1280,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-06-s02-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1312,7 +1310,7 @@
         ]
       ],
       "angle_id": "ang-7e75d559",
-      "angle_label_he": "כיוון: תמיהה על פניית יוסף לשר המשקים"
+      "angle_label_he": "תמיהה על פניית יוסף לשר המשקים ובירור חלקי הקדושה מפוטיפר"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-12",
@@ -1339,7 +1337,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5679-06-s02-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1362,8 +1360,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-c534add9",
-      "angle_label_he": "כיוון: מקבילות גזרות יוון לנפש רוח ונשמה"
+      "angle_id": "ang-5ebbbf6a",
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-13",
@@ -1391,7 +1389,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-06-s02-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8112,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1428,9 +1426,7 @@
           215,
           390
         ]
-      ],
-      "angle_id": "ang-e8db55ae",
-      "angle_label_he": "כיוון: מקבילות גזרות יוון לנפש רוח ונשמה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-14",
@@ -1457,7 +1453,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-06-s02-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8298,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1495,8 +1491,8 @@
           142
         ]
       ],
-      "angle_id": "ang-33106346",
-      "angle_label_he": "כיוון: מקבילות גזרות יוון לנפש רוח ונשמה"
+      "angle_id": "ang-2489404d",
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-15",
@@ -1523,7 +1519,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-06-s02-15",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1552,8 +1548,8 @@
           95
         ]
       ],
-      "angle_id": "ang-2818b65c",
-      "angle_label_he": "כיוון: מקבילות גזרות יוון לנפש רוח ונשמה"
+      "angle_id": "ang-6c250294",
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-16",
@@ -1580,13 +1576,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-06-s02-16",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7914,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7038,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1594,8 +1590,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1608,9 +1606,7 @@
           20,
           41
         ]
-      ],
-      "angle_id": "ang-d4e06a20",
-      "angle_label_he": "כיוון: מקבילות גזרות יוון לנפש רוח ונשמה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-17",
@@ -1637,7 +1633,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5679-06-s02-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -1668,9 +1664,7 @@
           459,
           478
         ]
-      ],
-      "angle_id": "ang-e1a6395a",
-      "angle_label_he": "כיוון: מקבילות גזרות יוון לנפש רוח ונשמה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-18",
@@ -1697,7 +1691,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-06-s02-18",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.687,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1725,9 +1719,7 @@
           284,
           325
         ]
-      ],
-      "angle_id": "ang-41342c05",
-      "angle_label_he": "כיוון: מקבילות גזרות יוון לנפש רוח ונשמה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-19",
@@ -1754,7 +1746,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-06-s02-19",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8477,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1782,9 +1774,7 @@
           398,
           489
         ]
-      ],
-      "angle_id": "ang-7a2e7146",
-      "angle_label_he": "כיוון: מקבילות גזרות יוון לנפש רוח ונשמה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-20",
@@ -1812,7 +1802,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-06-s02-20",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9241,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1842,7 +1832,7 @@
         ]
       ],
       "angle_id": "ang-09b124e4",
-      "angle_label_he": "כיוון: מקבילות גזרות יוון לנפש רוח ונשמה"
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
     },
     {
       "citation_id": "cit-cue-chanukah-5679-06-s02-056",
@@ -1871,7 +1861,7 @@
         "confidence": 0.93,
         "audit_id": "aud-cit-cue-chanukah-5679-06-s02-056",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1901,7 +1891,7 @@
         ]
       ],
       "angle_id": "ang-d0dfdda4",
-      "angle_label_he": "כיוון: מקבילות גזרות יוון לנפש רוח ונשמה"
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-01",
@@ -1928,7 +1918,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-06-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.29,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -1960,7 +1950,7 @@
         ]
       ],
       "angle_id": "ang-55596559",
-      "angle_label_he": "כיוון: התאמת נרות הלל והודאה לתיקון הנשמה"
+      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-02",
@@ -1988,7 +1978,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-06-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9112,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2012,7 +2002,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-d0f827bb",
-      "angle_label_he": "כיוון: זריעת האור בתשרי ושמירת הברית עד"
+      "angle_label_he": "זריעת האור בתשרי ושמירת הברית עד הכרתו באורות חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-03",
@@ -2039,7 +2029,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5679-06-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2063,7 +2053,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-a839b325",
-      "angle_label_he": "כיוון: השגת החכמה העליונה בשמן והקבלת חודש"
+      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-04",
@@ -2090,7 +2080,7 @@
         "confidence": 0.75,
         "audit_id": "aud-cit-chanukah-5679-06-s03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.739,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2111,8 +2101,6 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_1.5",
-      "angle_id": "ang-255f7790",
-      "angle_label_he": "כיוון: התאמת נרות הלל והודאה לתיקון הנשמה",
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Sefer HaMitzvot, Warsaw 1883",
@@ -2143,7 +2131,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-06-s03-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.578,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -2173,7 +2161,7 @@
         ]
       ],
       "angle_id": "ang-64d15c1e",
-      "angle_label_he": "כיוון: הבחנת קפיצת קין והבל ממעלה למטה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-06",
@@ -2200,7 +2188,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-06-s03-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.2643,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -2225,9 +2213,7 @@
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
-      "angle_id": "ang-80ded1d4",
-      "angle_label_he": "כיוון: התאמת נרות הלל והודאה לתיקון הנשמה"
+      "source_version_url": "https://www.sefaria.org/"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-08",
@@ -2254,7 +2240,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5679-06-s03-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7799,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
@@ -2294,8 +2280,8 @@
           45
         ]
       ],
-      "angle_id": "ang-6f13d14c",
-      "angle_label_he": "כיוון: התאמת נרות הלל והודאה לתיקון הנשמה"
+      "angle_id": "ang-921f2d78",
+      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-07",
@@ -2322,7 +2308,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-06-s03-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9257,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2363,9 +2349,7 @@
           124,
           145
         ]
-      ],
-      "angle_id": "ang-870aaf80",
-      "angle_label_he": "כיוון: התאמת נרות הלל והודאה לתיקון הנשמה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-09",
@@ -2392,13 +2376,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5679-06-s03-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2442,13 +2426,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5679-06-s03-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2456,8 +2440,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -2466,7 +2452,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-2b510649",
-      "angle_label_he": "כיוון: יישוב כוונת יוסף לברר שר המשקים"
+      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-13",
@@ -2493,7 +2479,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-06-s03-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5052,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -2523,7 +2509,7 @@
         ]
       ],
       "angle_id": "ang-93532ca9",
-      "angle_label_he": "כיוון: התאמת נרות הלל והודאה לתיקון הנשמה"
+      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-14",
@@ -2550,7 +2536,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-06-s03-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2574,7 +2560,7 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-054c3af5",
-      "angle_label_he": "כיוון: תקנת נרות הלל והודאה כנגד"
+      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s04-01",
@@ -2601,13 +2587,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-chanukah-5679-06-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2650,7 +2636,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-06-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7498,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2678,9 +2664,7 @@
           69,
           105
         ]
-      ],
-      "angle_id": "ang-9e972fa7",
-      "angle_label_he": "כיוון: ייחוד הלל חנוכה הצומח מתוך הכנעה"
+      ]
     }
   ],
   "parallels": [
@@ -2739,7 +2723,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_44",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "ליל ב' במדרש בראשית וחושך על פני תהום וחושך זה יון שהחשיכה עיניהם של ישראל בגזירותיהן וכו' ונראה דכשזכו ישראל ונצחום נהפך החושך על היונים ולבנ\"י הי' אור במושבותם, וכענין שכתוב כי הנה החושך יכסה ארץ וערפל לאומים ועליך יזרח ה' וכבודו עליך יראה, וכן כתיב בזכרי' ט' ועוררתי בניך ציון על בניך יון ושמתיך כחרב גביר וה' עליהם יראה ויצא כברק חצו ואד' אלקים בשופר יתקע והלך בסערות תימן, ונראה דנרות חנוכה הם פועל דמיוני לזה, וזהו הפירוש קבעום ועשאן ימים טובים בהלל והודאה, וקבעום היינו שבנרות דלמטה נעשה קביעות להאור דלמעלה: והנה עם מה שהיונים...",
+      "target_excerpt_he": "ליל ב' במדרש בראשית וחושך על פני תהום וחושך זה יון שהחשיכה עיניהם של ישראל בגזירותיהן וכו' ונראה דכשזכו ישראל ונצחום נהפך החושך על היונים ולבנ\"י הי' אור במושבותם, וכענין שכתוב כי הנה החושך יכסה ארץ וערפל לאומים ועליך יזרח ה' וכבודו עליך יראה, וכן כתיב בזכרי' ט' ועוררתי בניך ציון על בניך יון ושמתיך כחרב גביר וה' עליהם יראה ויצא כברק חצו ואד' אלקים בשופר יתקע והלך בסערות תימן, ונראה דנרות חנוכה הם פועל דמיוני לזה, וזהו הפירוש קבעום ועשאן ימים טובים בהלל והודאה, וקבעום היינו שבנרות דלמטה נעשה קביעות להאור דלמעלה:...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשני המאמרים מפרש השם משמואל את התיבה קבעום כרומזת למצוות הנרות שיש בה קביעות שאין לה שינוי. במאמר זה מובא הדבר ליישב על פי הגמרא בראש השנה מדוע חנוכה לא בטלה עם ביטול מגילת תענית ומדוע ההלל וההודאה מתקיימים בזכותה, ואילו במאמר תרע\"ח בחנוכה הוא מטעים שבפעולת הנרות למטה נעשית קביעות קבועה לאור העליון המתגבר על חשכת יוון.",
       "verification": {
@@ -2776,7 +2760,7 @@
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_71.4",
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
-      "target_excerpt_he": "...שֶׁיָּרַד לַגּוֹרֶן נָתַן לוֹ אֶחָד כּוֹר שֶׁל מַעֲשֵׂר וְלֹא הֶחֱזִיק לוֹ טוֹבָה, וְאֶחָד נָתַן לוֹ קֹמֶץ שֶׁל חֻלִּין וְהֶחֱזִיק לוֹ טוֹבָה, אֲמַר לֵיהּ אֲדוֹנִי הַכֹּהֵן אֲנִי נָתַתִּי לְךָ כּוֹר וְזֶה לֹא נָתַן לְךָ אֶלָּא קֹמֶץ וְאַתָּה מַחֲזִיק לוֹ טוֹבָה. אָמַר לֵיהּ אַתְּ מֵחֶלְקִי נָתַתָּ לִי, אֲבָל זֶה נוֹתֵן לִי מִשֶּׁלּוֹ, לְפִיכָךְ אֲנִי מַחֲזִיק לוֹ טוֹבָה. כָּךְ לְפִי שֶׁהָיוּ אִמָּהוֹת סְבוּרוֹת שֶׁזּוֹ מַעֲמֶדֶת שְׁלשָׁה וְזוֹ מַעֲמֶדֶת שְׁלשָׁה, וְכֵיוָן שֶׁיָּלְדָה לֵאָה בֵּן רְבִיעִי, אָמְרָה: הַפַּעַם אוֹדֶה אֶת...",
+      "target_excerpt_he": "...עַל כֵּן קָרָא שְׁמוֹ, בְּכָל מָקוֹם שֶׁנֶּאֱמַר עַל כֵּן מְרֻבֶּה בְּאֻכְלוּסִין. (בראשית כט, לה): וַתַּהַר עוֹד וַתֵּלֶד בֵּן וַתֹּאמֶר הַפַּעַם אוֹדֶה אֶת ה', רַבִּי בֶּרֶכְיָה בְּשֵׁם רַבִּי לֵוִי לְכֹהֵן שֶׁיָּרַד לַגּוֹרֶן נָתַן לוֹ אֶחָד כּוֹר שֶׁל מַעֲשֵׂר וְלֹא הֶחֱזִיק לוֹ טוֹבָה, וְאֶחָד נָתַן לוֹ קֹמֶץ שֶׁל חֻלִּין וְהֶחֱזִיק לוֹ טוֹבָה, אֲמַר לֵיהּ אֲדוֹנִי הַכֹּהֵן אֲנִי נָתַתִּי לְךָ כּוֹר וְזֶה לֹא נָתַן לְךָ אֶלָּא קֹמֶץ וְאַתָּה מַחֲזִיק לוֹ טוֹבָה. אָמַר לֵיהּ אַתְּ מֵחֶלְקִי נָתַתָּ לִי, אֲבָל זֶה נוֹתֵן לִי מִשֶּׁלּוֹ, לְפִיכָךְ אֲנִי מַחֲזִיק לוֹ טוֹבָה. כָּךְ לְפִי שֶׁהָיוּ אִמָּהוֹת סְבוּרוֹת שֶׁזּוֹ מַעֲמֶדֶת שְׁלשָׁה וְזוֹ מַעֲמֶדֶת שְׁלשָׁה, וְכֵיוָן שֶׁיָּלְדָה לֵאָה בֵּן רְבִיעִי, אָמְרָה: הַפַּעַם אוֹדֶה אֶת ה'.",
       "relationship_type": "lineage_root",
       "footnote_he": "בבראשית רבה ע״א:ד׳ מובא משל הכוהן המחזיק טובה למי שנתן לו קומץ חולין משלו יותר ממי שהביא לו כור מעשר, ומכאן דורש המדרש את הודאת לאה בקריאת שם יהודה על שקיבלה בן רביעי יותר מחלקה, יסוד שממנו שאב השם משמואל את טעם ההודאה וההכנעה בחנוכה.",
       "verification": {

@@ -804,7 +804,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5678-02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8564,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
@@ -831,9 +831,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-1298c08b",
-      "angle_label_he": "כיוון: הבאת דברי הילקוט על חטא לקיה"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vaeschanan-5678-02-04",
@@ -862,7 +860,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5678-02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -885,7 +883,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-6db5979d",
-      "angle_label_he": "טעם כפל הלשון נחמו נחמו",
+      "angle_label_he": "הבאת דברי הילקוט על חטא לקיה ונחמה בכפליים",
       "expounding_sources": [
         {
           "sefaria_ref": "Ibn Ezra on Isaiah 40:1:3",
@@ -943,7 +941,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vaeschanan-5678-02-s02-080",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8024,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -970,9 +968,7 @@
           70,
           362
         ]
-      ],
-      "angle_id": "ang-484328cd",
-      "angle_label_he": "כיוון: קושיית המהר״ל כיצד נמצא בישראל חטא"
+      ]
     },
     {
       "citation_id": "cit-cue-vaeschanan-5678-02-s03-081",
@@ -1002,7 +998,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vaeschanan-5678-02-s03-081",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5995,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -1025,9 +1021,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Ohr Hachama, Peremyshl, 1896-1898",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI",
-      "angle_id": "ang-23e6483a",
-      "angle_label_he": "כיוון: יסוד הזוהר והכוזרי שכוחות הטומאה נמשכים"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5678-02-s03-083",
@@ -1057,13 +1051,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5678-02-s03-083",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1105,14 +1099,14 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5678-02-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7504,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7244,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.8118,
-            "relevance": 0.9212,
-            "topic_alignment": 0.8732,
+            "lexical_fidelity": 0.7768,
+            "relevance": 0.7628,
+            "topic_alignment": 0.8459,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.53,
@@ -1130,7 +1124,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-d4749f13",
-      "angle_label_he": "הסתלקות השכינה מחמת חטא",
+      "angle_label_he": "יישוב קושיית המהר״ל שהחטא גורם לסילוק השכינה בהתגלות",
       "expounding_sources": [
         {
           "sefaria_ref": "Ralbag Beur HaMilot on Torah, Deuteronomy 23:15:2",
@@ -1188,13 +1182,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vaeschanan-5678-02-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1237,8 +1231,8 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5678-02-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7871,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8354,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
@@ -1247,7 +1241,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.53,
+            "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -1261,8 +1255,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-2e4da781",
-      "angle_label_he": "כיוון: ביאור הכפליים בחטא ובלקיה כהסתלקות הקדושה",
       "quote_spans": [
         [
           9,
@@ -1297,13 +1289,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-vaeschanan-5678-02-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8836,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7347,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1311,16 +1303,18 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-92617199",
-      "angle_label_he": "כיוון: ביאור הכפליים בחטא ובלקיה כהסתלקות הקדושה"
+      "angle_id": "ang-edd31e22",
+      "angle_label_he": "ביאור הכפליים בחטא ובלקיה כהסתלקות הקדושה והשתאבות כוחות"
     },
     {
       "citation_id": "cit-vaeschanan-5678-02-11",
@@ -1349,13 +1343,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vaeschanan-5678-02-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1399,13 +1393,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5678-02-s10-086",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1447,7 +1441,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5678-02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1470,7 +1464,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-c6c8bc1f",
-      "angle_label_he": "זכות סור מרע ושלילת עבודה זרה",
+      "angle_label_he": "ביאור הנחמה בכפליים מתוך מעלת סור מרע והזכייה לטובה העתידה",
       "expounding_sources": [
         {
           "sefaria_ref": "Ba'al Shem Tov, Rosh Hashana and Yom Kippur 7:4",
@@ -1502,7 +1496,7 @@
       "sefaria_url": "https://www.sefaria.org/Netzach_Yisrael_49.7",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "ובמדרש, חטאה בכפלים \"חטא חטאה ירושלים\" (איכה א, ח), ולקו בכפלים \"כי לקחה מיד ה' כפלים בכל חטאותיה\" (ישעיה מ, ב), ומתנחמים בכפלים \"נחמו נחמו עמי\" (ישעיה מ, א). וביאור זה - כפל חטא של ישראל, כי לפי מעלת צורתן האלקית, אין ראוי שיהיה בישראל חטא. כי האומות שחוטאים מפני שעצמן הם בעלי חומר, לכך לא נחשב החטא שלהם בכפל, כמו החטא של ישראל שנחשב חטאם בכפל, כי הכפל מורה על הצורה. כי אצל האומות הצורה בטילה אצל החומר, ולכך אין להם מדריגה שניה, רק מדריגה חמרית בלבד. אבל ישראל בעצמם יש להם מעלת הצורה, ולכך חטאם בכפל מצד הצורה, שהיא שנית על מדריגת החומר. ולקו בכפלים, פירוש, כשם שחטא שלהם אינו לפי מעלת צורתם הנבדלת, שאין ראוי שיהיה בהם חטא לפי מעלתם הנבדלת, ולכך לקו בכפלים, שכל מכות היה שלא בטבע, כי היו מכות מופלאות ומבדלות גם כן, כפי מדריגת הצורה. וכן מתנחמים בנחמות כפולים. והם נחמות שהם שלא בטבע, וכולם הם נחמות אלקיים...",
+      "target_excerpt_he": "...אבל ישראל בעצמם יש להם מעלת הצורה, ולכך חטאם בכפל מצד הצורה, שהיא שנית על מדריגת החומר. ולקו בכפלים, פירוש, כשם שחטא שלהם אינו לפי מעלת צורתם הנבדלת, שאין ראוי שיהיה בהם חטא לפי מעלתם הנבדלת, ולכך לקו בכפלים, שכל מכות היה שלא בטבע, כי היו מכות מופלאות ומבדלות גם כן, כפי מדריגת הצורה. וכן מתנחמים בנחמות כפולים. והם נחמות שהם שלא בטבע, וכולם הם נחמות אלקיים שראויים אל מעלת הצורה, והם נקראים 'נחמות כפלים'. כי הדבר שהוא לפי הטבע החמרי הוא ענין אחד, ושלא כטבע הוא כפל, לכך היו דוקא הנחמות כפולות.",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בנצח ישראל מבאר המהר״ל בדומה לשם משמואל שחומרת חטא ישראל ולקייתם בכפליים אינן נובעות מחסרון אלא ממעלת צורתם העליונה, ולפיכך גם נחמתם היא כפולה ולמעלה מן הטבע.",
       "verification": {
@@ -1543,7 +1537,7 @@
       "sefaria_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vaetchanan_24.19",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...וכתב על פי הדרוש בפרשת חיי שרה (בפסוק (בראשית כד ג) ואשביעך בה' אלהי השמים וכו'), ועיין שם בארוכה. ובהוספה בפסוק (תהלים לג יא) עצת ה', היינו עצת הרחמים והקדים מדת הרחמים (ב\"ר י\"ב ט\"ו), היינו שמקודם הוא הרחמים, ואחר כך התכלית הוא דין, והוא החסד הגדול שבכל החסדים להעמיד על קו הדין מה שאין בטבעי הנמצאים. וזה הוא כונת הפסוק (ישעיה כח י) קו לקו זעיר שם זעיר שם. והיינו מתחילה עלה במחשבה כמו שפירשתי שם, דהיינו שיברא עולם הבחירה ולא יהיה על מגן, כמו בשאר עולמות שאין בחירה וההכרח לא ישובח, והבן. ועל פי זה (ישעיה מ א) נחמו, במה שנחמו עמי יאמר אלהיכם, דהיינו שגם הדין יסכים אל הנחמה ואין נהמא דכסופא, ושמא תאמר דהא דין א\"א, לזה אמר דברו על לב ירושלים וגו' כי נרצה עונה בתכלית קולע אל השערה ואין ותרנות, ושמא תאמר הא אין מתקיים בדין, לזה אמר כי לקחה מיד ה', ר\"ל מה שלקחה מן הרחמים, היינו רק מה שהוא כפלים בכל חטאתיה, היינו...",
+      "target_excerpt_he": "...והיינו מתחילה עלה במחשבה כמו שפירשתי שם, דהיינו שיברא עולם הבחירה ולא יהיה על מגן, כמו בשאר עולמות שאין בחירה וההכרח לא ישובח, והבן. ועל פי זה (ישעיה מ א) נחמו, במה שנחמו עמי יאמר אלהיכם, דהיינו שגם הדין יסכים אל הנחמה ואין נהמא דכסופא, ושמא תאמר דהא דין א\"א, לזה אמר דברו על לב ירושלים וגו' כי נרצה עונה בתכלית קולע אל השערה ואין ותרנות, ושמא תאמר הא אין מתקיים בדין, לזה אמר כי לקחה מיד ה', ר\"ל מה שלקחה מן הרחמים, היינו רק מה שהוא כפלים בכל חטאתיה, היינו שאין העונש בפעם אחת רק כפלים כעין שפירש הרד\"ק, היינו כפלים הרבה קו לקו, אבל אין ותרנות לכך אין כאן נהמא דכיסופא, לכך על הר גבוה עלי לך וכו' במהרה בימינו אמן.",
       "relationship_type": "complementary_angle",
       "footnote_he": "הישמח משה משלים את היסוד שהיסורים והבחירה בגלות הם המזכים את ישראל בטובה העתידה מצד קו הדין עצמו, עד שגם שם אלקים מסכים אל הנחמה.",
       "verification": {

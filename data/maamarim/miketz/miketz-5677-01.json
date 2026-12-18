@@ -1891,7 +1891,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5677-01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6227,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1916,7 +1916,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-4c393989",
-      "angle_label_he": "כיוון: שנת תרע\"א מקץ ושבת חנוכה"
+      "angle_label_he": "מקץ ושבת חנוכה"
     },
     {
       "citation_id": "cit-miketz-5677-01-02",
@@ -1945,14 +1945,14 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5677-01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9464,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9386,
+            "topic_alignment": 0.9382,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1988,9 +1988,7 @@
           0,
           227
         ]
-      ],
-      "angle_id": "ang-dc82f9fe",
-      "angle_label_he": "כיוון: תמיהות על המדרש בעניין חטא יוסף"
+      ]
     },
     {
       "citation_id": "cit-miketz-5677-01-04",
@@ -2019,7 +2017,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5677-01-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8247,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -2066,9 +2064,7 @@
           340,
           473
         ]
-      ],
-      "angle_id": "ang-24b614f6",
-      "angle_label_he": "כיוון: תמיהות על המדרש בעניין חטא יוסף"
+      ]
     },
     {
       "citation_id": "cit-miketz-5677-01-03",
@@ -2097,7 +2093,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5677-01-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8354,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -2168,7 +2164,7 @@
         }
       ],
       "angle_id": "ang-685da689",
-      "angle_label_he": "כיוון: יישוב עונש השנתיים הנוספות ליוסף"
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s02-172",
@@ -2198,13 +2194,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5677-01-s02-172",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2255,7 +2251,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5677-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2294,7 +2290,7 @@
         }
       ],
       "angle_id": "ang-75c12fa1",
-      "angle_label_he": "כיוון: העונג בקדושת השבת נחשב מעשה וכלי"
+      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות"
     },
     {
       "citation_id": "cit-vag-miketz-5677-01-03-020",
@@ -2322,7 +2318,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-miketz-5677-01-03-020",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7121,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
@@ -2353,9 +2349,7 @@
           613,
           632
         ]
-      ],
-      "angle_id": "ang-2fee2851",
-      "angle_label_he": "כיוון: יוסף הוא בחינת שבת"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s03-174",
@@ -2384,7 +2378,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5677-01-s03-174",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2411,9 +2405,7 @@
           113,
           154
         ]
-      ],
-      "angle_id": "ang-87ea3432",
-      "angle_label_he": "כיוון: יוסף הוא בחינת שבת"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s03-03",
@@ -2442,7 +2434,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5677-01-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2465,7 +2457,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-e997ca35",
-      "angle_label_he": "כיוון: יסוד תלות שמירת השבת בשלמות הבריאה"
+      "angle_label_he": "יסוד תלות שמירת השבת בשלמות הבריאה ובחיבור שנים עשר השבטים"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s03-175",
@@ -2495,13 +2487,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5677-01-s03-175",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2543,13 +2535,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5677-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8215,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8933,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7,
-            "relevance": 0.9387,
+            "lexical_fidelity": 0.8312,
+            "relevance": 1.0,
             "topic_alignment": 0.8853,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2565,8 +2557,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-fafc55ec",
-      "angle_label_he": "כיוון: יוסף הוא בחינת שבת",
       "chain_children": [
         {
           "citation_id": "cit-iv-miketz-5677-01-s03-01",
@@ -2581,7 +2571,9 @@
           236,
           308
         ]
-      ]
+      ],
+      "angle_id": "ang-fafc55ec",
+      "angle_label_he": "יוסף הוא בחינת שבת הכוללת שלמות המוח והלב כזכור ושמור"
     },
     {
       "citation_id": "cit-iv-miketz-5677-01-s03-01",
@@ -2610,7 +2602,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-miketz-5677-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2648,7 +2640,7 @@
         ]
       ],
       "angle_id": "ang-7c4a1121",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s03-02",
@@ -2677,13 +2669,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5677-01-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8836,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7347,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2691,8 +2683,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2700,7 +2694,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-miketz-5677-01-08",
@@ -2729,7 +2723,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5677-01-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2758,7 +2752,7 @@
         ]
       ],
       "angle_id": "ang-75c12fa1",
-      "angle_label_he": "כיוון: העונג בקדושת השבת נחשב מעשה וכלי"
+      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s04-176",
@@ -2788,13 +2782,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5677-01-s04-176",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2836,7 +2830,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5677-01-s04-177",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7757,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2863,9 +2857,7 @@
           431,
           451
         ]
-      ],
-      "angle_id": "ang-46d8f9c4",
-      "angle_label_he": "כיוון: העונג בקדושת השבת נחשב מעשה וכלי"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s05-01",
@@ -2894,7 +2886,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5677-01-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2923,7 +2915,7 @@
         ]
       ],
       "angle_id": "ang-75c12fa1",
-      "angle_label_he": "כיוון: העונג בקדושת השבת נחשב מעשה וכלי"
+      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s06-178",
@@ -2952,7 +2944,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5677-01-s06-178",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7922,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2983,8 +2975,6 @@
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
       "source_version_url": "https://www.sefaria.org/",
-      "angle_id": "ang-13e2b346",
-      "angle_label_he": "כיוון: שאלה מדוע לא הבין יוסף זאת",
       "quote_spans": [
         [
           279,
@@ -3019,13 +3009,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5677-01-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3033,8 +3023,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -3057,7 +3049,7 @@
         }
       ],
       "angle_id": "ang-63861c63",
-      "angle_label_he": "כיוון: הבדל עבודת יוסף כשבת הדוחה רע"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
     },
     {
       "citation_id": "cit-miketz-5677-01-11",
@@ -3086,7 +3078,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5677-01-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3114,8 +3106,8 @@
           28
         ]
       ],
-      "angle_id": "ang-4ea69272",
-      "angle_label_he": "כיוון: שאלה מדוע לא הבין יוסף זאת"
+      "angle_id": "ang-0a4078ab",
+      "angle_label_he": "שאלה מדוע לא הבין יוסף זאת ופקפוק בתחבולתו להביא את בנימין"
     },
     {
       "citation_id": "cit-miketz-5677-01-12",
@@ -3144,13 +3136,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5677-01-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9055,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8588,
-            "relevance": 0.9323,
+            "relevance": 0.9321,
             "topic_alignment": 0.9563,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3166,8 +3158,6 @@
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
       "source_version_url": "https://www.sefaria.org/",
-      "angle_id": "ang-4309dfc9",
-      "angle_label_he": "כיוון: שאלה מדוע לא הבין יוסף זאת",
       "quote_spans": [
         [
           334,
@@ -3202,7 +3192,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5677-01-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3229,9 +3219,7 @@
           228,
           258
         ]
-      ],
-      "angle_id": "ang-e6f39094",
-      "angle_label_he": "כיוון: שאלה מדוע לא הבין יוסף זאת"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s06-179",
@@ -3261,13 +3249,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5677-01-s06-179",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3309,7 +3297,7 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5677-01-s06-180",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3223,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -3332,9 +3320,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-4f19bbcc",
-      "angle_label_he": "כיוון: שאלה מדוע לא הבין יוסף זאת"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-miketz-5677-01-15",
@@ -3363,7 +3349,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5677-01-15",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3391,8 +3377,8 @@
           155
         ]
       ],
-      "angle_id": "ang-042aa8b8",
-      "angle_label_he": "כיוון: טעם שתיית היין בסעודת האחים"
+      "angle_id": "ang-9e7c8cd7",
+      "angle_label_he": "שלמות סעודת יוסף כפועל דמיוני לקיבוץ גלויות בכוח הצוואר"
     },
     {
       "citation_id": "cit-miketz-5677-01-16",
@@ -3421,7 +3407,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5677-01-16",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9118,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -3444,7 +3430,7 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-f3a2f430",
-      "angle_label_he": "כיוון: טעם שתיית היין בסעודת האחים"
+      "angle_label_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s07-181",
@@ -3473,13 +3459,13 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5677-01-s07-181",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7009,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5115,
-            "relevance": 0.8936,
+            "relevance": 0.8937,
             "topic_alignment": 0.639,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3500,9 +3486,7 @@
           208,
           225
         ]
-      ],
-      "angle_id": "ang-28c2abd9",
-      "angle_label_he": "כיוון: טעם שתיית היין בסעודת האחים"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s07-182",
@@ -3532,13 +3516,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5677-01-s07-182",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3580,13 +3564,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5677-01-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7856,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6625,
-            "relevance": 0.8899,
+            "relevance": 0.8895,
             "topic_alignment": 0.7568,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3602,15 +3586,15 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-5dc0f05b",
-      "angle_label_he": "כיוון: רמז חנוכה בתיבות טבח והכן כתיקון",
       "source_url": "https://www.sefaria.org/Genesis_43.16",
       "quote_spans": [
         [
           115,
           141
         ]
-      ]
+      ],
+      "angle_id": "ang-5dc0f05b",
+      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק"
     },
     {
       "citation_id": "cit-miketz-5677-01-19",
@@ -3639,7 +3623,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5677-01-19",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3661,8 +3645,6 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "OYW",
       "source_version_url": "http://mobile.tora.ws/",
-      "angle_id": "ang-09f9e650",
-      "angle_label_he": "כיוון: בחינת השבת של יוסף תלויה באיחודו",
       "quote_spans": [
         [
           414,
@@ -3697,7 +3679,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5677-01-s08-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3750,7 +3732,7 @@
         ]
       ],
       "angle_id": "ang-5dc0f05b",
-      "angle_label_he": "כיוון: רמז חנוכה בתיבות טבח והכן כתיקון"
+      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק"
     },
     {
       "citation_id": "cit-miketz-5677-01-20",
@@ -3779,7 +3761,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5677-01-20",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3807,8 +3789,8 @@
           65
         ]
       ],
-      "angle_id": "ang-efaeb4f8",
-      "angle_label_he": "כיוון: בחינת השבת של יוסף תלויה באיחודו"
+      "angle_id": "ang-b1dc9eda",
+      "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה"
     },
     {
       "citation_id": "cit-vag-miketz-5677-01-08-021",
@@ -3836,13 +3818,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-miketz-5677-01-08-021",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6049,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.7231,
+            "relevance": 0.7232,
             "topic_alignment": 0.7649,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3860,9 +3842,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Sefat emet, Piotrków, 1905-1908",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
-      "angle_id": "ang-f77c0aba",
-      "angle_label_he": "כיוון: בחינת השבת של יוסף תלויה באיחודו"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s08-183",
@@ -3891,14 +3871,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5677-01-s08-183",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.801,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8236,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6877,
+            "lexical_fidelity": 0.7278,
             "relevance": 0.9,
-            "topic_alignment": 0.7764,
+            "topic_alignment": 0.8077,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3934,9 +3914,7 @@
           436,
           545
         ]
-      ],
-      "angle_id": "ang-2a346db2",
-      "angle_label_he": "כיוון: בחינת השבת של יוסף תלויה באיחודו"
+      ]
     },
     {
       "citation_id": "cit-iv-miketz-5677-01-s08-01",
@@ -3965,7 +3943,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-miketz-5677-01-s08-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8187,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -4005,7 +3983,7 @@
         }
       ],
       "angle_id": "ang-06d4f864",
-      "angle_label_he": "כיוון: בחינת השבת של יוסף תלויה באיחודו"
+      "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה"
     },
     {
       "citation_id": "cit-iv-miketz-5677-01-s08-02",
@@ -4034,7 +4012,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-miketz-5677-01-s08-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -4072,7 +4050,7 @@
         ]
       ],
       "angle_id": "ang-7c4a1121",
-      "angle_label_he": "כיוון: החילוק בין עבודת שבת ויום טוב"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s08-184",
@@ -4101,13 +4079,13 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5677-01-s08-184",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8047,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8046,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7103,
-            "relevance": 0.8224,
+            "relevance": 0.822,
             "topic_alignment": 0.794,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4150,7 +4128,7 @@
         ]
       ],
       "angle_id": "ang-11c47bdf",
-      "angle_label_he": "כיוון: בחינת השבת של יוסף תלויה באיחודו"
+      "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה"
     },
     {
       "citation_id": "cit-miketz-5677-01-21",
@@ -4179,7 +4157,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5677-01-21",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8354,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -4212,14 +4190,14 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-fd977c7a",
-      "angle_label_he": "כיוון: בחינת השבת של יוסף תלויה באיחודו",
       "quote_spans": [
         [
           62,
           124
         ]
-      ]
+      ],
+      "angle_id": "ang-fd977c7a",
+      "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה"
     },
     {
       "citation_id": "cit-miketz-5677-01-23",
@@ -4248,7 +4226,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5677-01-23",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -4285,8 +4263,8 @@
           61
         ]
       ],
-      "angle_id": "ang-a1514636",
-      "angle_label_he": "כיוון: בחינת השבת של יוסף תלויה באיחודו"
+      "angle_id": "ang-354324e3",
+      "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s09-02",
@@ -4315,13 +4293,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5677-01-s09-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7409,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4329,8 +4307,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -4344,7 +4324,7 @@
         ]
       ],
       "angle_id": "ang-5dc0f05b",
-      "angle_label_he": "כיוון: רמז חנוכה בתיבות טבח והכן כתיקון"
+      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק"
     },
     {
       "citation_id": "cit-vag-miketz-5677-01-09-022",
@@ -4374,13 +4354,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-miketz-5677-01-09-022",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6201,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.62,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4987,
-            "relevance": 0.8394,
+            "relevance": 0.8393,
             "topic_alignment": 0.7405,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4405,9 +4385,7 @@
           476,
           488
         ]
-      ],
-      "angle_id": "ang-46540389",
-      "angle_label_he": "כיוון: רמז חנוכה בתיבות טבח והכן כתיקון"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s09-01",
@@ -4436,13 +4414,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5677-01-s09-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7996,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7997,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.6945,
+            "relevance": 0.6947,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4458,8 +4436,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-74fdf2e5",
-      "angle_label_he": "כיוון: רמז חנוכה בתיבות טבח והכן כתיקון",
       "quote_spans": [
         [
           254,
@@ -4494,7 +4470,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5677-01-28",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7857,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -4523,9 +4499,7 @@
           30,
           67
         ]
-      ],
-      "angle_id": "ang-917f7117",
-      "angle_label_he": "כיוון: הקדמת איחוד השבטים לפני ירידת יעקב"
+      ]
     },
     {
       "citation_id": "cit-miketz-5677-01-31",
@@ -4554,7 +4528,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5677-01-31",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.868,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -4581,9 +4555,7 @@
           64,
           81
         ]
-      ],
-      "angle_id": "ang-67ca1504",
-      "angle_label_he": "כיוון: הקדמת איחוד השבטים לפני ירידת יעקב"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s10-01",
@@ -4612,13 +4584,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5677-01-s10-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7981,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7127,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.7692,
+            "relevance": 0.55,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4626,8 +4598,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -4635,7 +4609,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-abf7a801",
-      "angle_label_he": "כיוון: הקדמת איחוד השבטים לפני ירידת יעקב"
+      "angle_label_he": "הקדמת איחוד השבטים לפני ירידת יעקב מנעה והמתיקה את שעבוד"
     },
     {
       "citation_id": "cit-miketz-5677-01-33",
@@ -4664,7 +4638,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5677-01-33",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -4686,14 +4660,14 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chiddushei_HaRadal_on_Shir_HaShirim_Rabbah_4.7.1.1",
-      "angle_id": "ang-61c6c886",
-      "angle_label_he": "כיוון: הקדמת איחוד השבטים לפני ירידת יעקב",
       "quote_spans": [
         [
           124,
           152
         ]
-      ]
+      ],
+      "angle_id": "ang-61c6c886",
+      "angle_label_he": "הקדמת איחוד השבטים לפני ירידת יעקב מנעה והמתיקה את שעבוד"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s11-01",
@@ -4722,7 +4696,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5677-01-s11-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -4751,7 +4725,7 @@
         ]
       ],
       "angle_id": "ang-75c12fa1",
-      "angle_label_he": "כיוון: העונג בקדושת השבת נחשב מעשה וכלי"
+      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s11-188",
@@ -4780,14 +4754,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5677-01-s11-188",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6296,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6293,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4375,
-            "relevance": 0.5627,
-            "topic_alignment": 0.6827,
+            "relevance": 0.5592,
+            "topic_alignment": 0.6829,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -4811,7 +4785,7 @@
         ]
       ],
       "angle_id": "ang-93412fa3",
-      "angle_label_he": "כיוון: בירור דיבת יוסף ומירוקו בעונש המאסר"
+      "angle_label_he": "כנגד אדום נזדמן ליוסף שמץ לשון הרע באי הוכחת אחיו"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s11-03",
@@ -4840,7 +4814,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5677-01-s11-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -4868,8 +4842,8 @@
           111
         ]
       ],
-      "angle_id": "ang-4a9b19e0",
-      "angle_label_he": "כיוון: סיבת אי בחירת מלך מזרע יוסף"
+      "angle_id": "ang-02781246",
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s11-04",
@@ -4898,7 +4872,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5677-01-s11-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9007,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -4927,7 +4901,7 @@
         ]
       ],
       "angle_id": "ang-43f27c54",
-      "angle_label_he": "כיוון: סיבת אי בחירת מלך מזרע יוסף"
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s11-189",
@@ -4957,13 +4931,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-miketz-5677-01-s11-189",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5005,13 +4979,13 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5677-01-35",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8354,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7477,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5020,6 +4994,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "TRUNCATED_QUOTE_EDGE"
           ],
           "recommended_action": "snap_or_trim_anchor_span"
@@ -5036,7 +5011,7 @@
         ]
       ],
       "angle_id": "ang-13048bf3",
-      "angle_label_he": "כיוון: טעם העלם יוסף מאביו על פי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s11-05",
@@ -5065,7 +5040,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5677-01-s11-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7633,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
@@ -5095,8 +5070,8 @@
           281
         ]
       ],
-      "angle_id": "ang-9c2db6a7",
-      "angle_label_he": "כיוון: קושית הקדמת השבת למילה והמשלתה"
+      "angle_id": "ang-a4df5e2b",
+      "angle_label_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s11-06",
@@ -5125,13 +5100,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5677-01-s11-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8836,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7347,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5139,8 +5114,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -5148,7 +5125,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s12-190",
@@ -5177,7 +5154,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5677-01-s12-190",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8578,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -5217,9 +5194,7 @@
           524,
           553
         ]
-      ],
-      "angle_id": "ang-f6d422c9",
-      "angle_label_he": "כיוון: כפל הלשון זכרתני והזכרתני פגם במוח"
+      ]
     },
     {
       "citation_id": "cit-miketz-5677-01-38",
@@ -5248,7 +5223,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5677-01-38",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -5270,9 +5245,9 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_url": "https://www.sefaria.org/Genesis_40.23",
       "angle_id": "ang-6a70c6b9",
-      "angle_label_he": "כיוון: תמיהת המפרשים על עונש יוסף וביאור",
-      "source_url": "https://www.sefaria.org/Genesis_40.23"
+      "angle_label_he": "תמיהת המפרשים על עונש יוסף וביאור הזוהר בשכחה וזכירה"
     },
     {
       "citation_id": "cit-miketz-5677-01-40",
@@ -5301,7 +5276,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5677-01-40",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -5323,8 +5298,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Venice 1545",
       "source_version_url": "http://he.wikisource.org/wiki/%D7%A1%D7%A4%D7%A8%D7%90",
-      "angle_id": "ang-b6e7d991",
-      "angle_label_he": "כיוון: כפל הלשון זכרתני והזכרתני פגם במוח",
       "source_url": "https://www.sefaria.org/Sifra,_Bechukotai,_Section_1",
       "quote_spans": [
         [
@@ -5353,7 +5326,7 @@
       "sefaria_url": "https://www.sefaria.org/Ba%27al_Shem_Tov%2C_Miketz_2.1",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "במדרש (רבתי פרשה פ\"ט סי' ג') אשרי הגבר אשר שם ה' מבטחו (תהלים מ') זה יוסף וכו', אמר אדוני אבי זקיני זללה\"ה על פסוק (ירמיה י\"ז) ברוך הגבר אשר יבטח בה' והיה ה' מבטחו, וזה תוכן דבריו, כי יש בוטח ומבטיח ומובטח, בוטח היינו אותו אדם שהוא בוטח, ומבטיח היינו אותו שהוא מבטיח, ומובטח היינו אותו עילה שעל ידה הוא בטוח לבא לאותו הדבר, והוא דרך משל, השם יתברך הוא המבטיח לאדם שיתן לו כל צרכו ודי מחסורו כשילך בדרכיו, והאדם הוא הבוטח בזה, ומובטח היינו שאף שהוא בוטח שהשם יתברך יזמין לו בוודאי פרנסתו, מכל מקום צריך עילה לזה, שיהיה הסיבה מאת השם יתברך, שעל ידה יתפרנס, או שהוא משא ומתן או שאר דבר, ואדם כזה עדיין לא הגיע לאמונה העקריית, כי העיקר להאמין בה' שהוא לבדו הוא ואין בלתו, ושאינו צריך לשום עילה וסיבה, שעל ידה ימשוך לו פרנסתו, כי הוא, יתברך שמו עילת כל העילות וסיבת כל הסיבות, ואפילו כשלא יעשה שום עילה ומשא ומתן ושום הכנה...",
+      "target_excerpt_he": "...אדם שהוא בוטח, ומבטיח היינו אותו שהוא מבטיח, ומובטח היינו אותו עילה שעל ידה הוא בטוח לבא לאותו הדבר, והוא דרך משל, השם יתברך הוא המבטיח לאדם שיתן לו כל צרכו ודי מחסורו כשילך בדרכיו, והאדם הוא הבוטח בזה, ומובטח היינו שאף שהוא בוטח שהשם יתברך יזמין לו בוודאי פרנסתו, מכל מקום צריך עילה לזה, שיהיה הסיבה מאת השם יתברך, שעל ידה יתפרנס, או שהוא משא ומתן או שאר דבר, ואדם כזה עדיין לא הגיע לאמונה העקריית, כי העיקר להאמין בה' שהוא לבדו הוא ואין בלתו, ושאינו צריך לשום עילה וסיבה, שעל ידה ימשוך לו פרנסתו, כי הוא, יתברך שמו עילת כל העילות וסיבת כל הסיבות, ואפילו כשלא יעשה שום עילה ומשא ומתן ושום הכנה לפרנסתו, השם יתברך יכול להזמין לו פרנסתו בחסדו הגדול, וזהו ברוך הגבר אשר יבטח בה' והיה ה' מבטחו, היינו המובטח שלו יהיה גם כן השם יתברך, שרק הוא לבדו הוא, ואין שום דבר שיהיה עילה וסיבה...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "תורת הבעל שם טוב מבחינה בין ביטחון הנשען על עילה וסיבה חיצונית לבין האמונה העיקרית שאין בה צורך בשום הכנה וסיבה אנושית.",
       "verification": {

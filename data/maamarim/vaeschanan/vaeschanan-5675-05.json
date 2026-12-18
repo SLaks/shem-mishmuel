@@ -313,13 +313,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5675-05-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -327,8 +327,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "extra_anchors": [
@@ -354,8 +356,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-cd905966",
-      "angle_label_he": "שפע ירושלים כמשוש כל הארץ",
+      "angle_id": "ang-fd91c456",
+      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל",
       "expounding_sources": [
         {
           "sefaria_ref": "Romemot El on Psalms 48:3:1",
@@ -396,13 +398,13 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vaeschanan-5675-05-s01-041",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9232,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9271,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.907,
+            "relevance": 0.9402,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -423,9 +425,7 @@
           166,
           437
         ]
-      ],
-      "angle_id": "ang-791c0ecd",
-      "angle_label_he": "כיוון: מאמר הילקוט על הכפילות ושמחת הטהרה"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5675-05-10",
@@ -454,13 +454,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vaeschanan-5675-05-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -503,7 +503,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5675-05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -532,7 +532,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-7a29ed04",
-      "angle_label_he": "שמחה בעשיית הרע במקום דאגה",
+      "angle_label_he": "ביאור חטאה בכפלים בעושק שמחת המצווה לשמחה חיצונית",
       "expounding_sources": [
         {
           "sefaria_ref": "Metzudat David on Jeremiah 11:15:3",
@@ -572,22 +572,24 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5675-05-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -601,14 +603,14 @@
           "exact_text": "עבדת את ה' אלקיך",
           "quote_spans": [
             [
-              20,
+              16,
               55
             ]
           ]
         }
       ],
       "angle_id": "ang-46c3dcb6",
-      "angle_label_he": "עבודת השם בשמחת עסק התורה",
+      "angle_label_he": "ביאור חטאה בכפלים בעושק שמחת המצווה לשמחה חיצונית",
       "expounding_sources": [
         {
           "sefaria_ref": "Siftei Kohen on Torah, Deuteronomy 28:47:1",
@@ -619,6 +621,12 @@
           "one_line_note_he": "שפתי כהן מפרש שעבודת השם בשמחה היא עסק התורה המשמחת את הלב וחמישה חומשי תורה",
           "excerpt_he": "עוד תחת אשר לא עבדת את ה' בשמחה, היא עסק התורה שנאמר פקודי ה' ישרים משמחי לב, ובשמחה, בחמשה חומשי תורה, ישא ה' עליך גוי מרחוק, לא מקרוב אליך שאתה היית נשמר ממנו אלא מרחוק שבא פתאום עליך, ולא תשמע לשונו כדי שלא תדע למה בא, וכדי שלא תתחנן לו, ועם כל זה לא יעשה לך בגופך שום דבר, אלא ואכל פרי בהמתך. עד השמדך, אי אפשר כמ\"ש"
         }
+      ],
+      "quote_spans": [
+        [
+          0,
+          68
+        ]
       ]
     },
     {
@@ -648,7 +656,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5675-05-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9332,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -690,7 +698,7 @@
         }
       ],
       "angle_id": "ang-551861f7",
-      "angle_label_he": "כיוון: ביאור לקתה בכפלים במעבר השמחה והקרן"
+      "angle_label_he": "ביאור לקתה בכפלים במעבר השמחה והקרן אל האויבים המצירים"
     },
     {
       "citation_id": "cit-vaeschanan-5675-05-04",
@@ -719,7 +727,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5675-05-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.804,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -748,7 +756,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-4e9d5671",
-      "angle_label_he": "כיוון: ביאור מתנחמת בכפלים בפתיחת היכל האהבה"
+      "angle_label_he": "ביאור מתנחמת בכפלים בפתיחת היכל האהבה והפיכת זדונות"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5675-05-s04-01",
@@ -777,7 +785,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5675-05-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5597,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -809,7 +817,7 @@
         }
       ],
       "angle_id": "ang-2ea7f235",
-      "angle_label_he": "הפיכת העבירות עצמן לזכויות",
+      "angle_label_he": "ביאור מתנחמת בכפלים בפתיחת היכל האהבה והפיכת זדונות",
       "expounding_sources": [
         {
           "sefaria_ref": "Rashi on Yoma 86b:3:2",
@@ -842,7 +850,7 @@
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik%2C_Vaetchanan_20.1",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "נחמו נחמו וגו' כי לקחה מיד ה' כפלים בכל חטאתי' ופירש\"י וא\"ת האיך מדתו של הקב\"ה לשלם לאדם כפלים בחטאו מצינו מקרא מלא ושלמתי ראשונה משנה עונם. וצריך להבין מה תירץ בזה שמצינו מקרא מלא הא ע\"ז ג\"כ קשה וכי כך מדתו של הקב\"ה. ונראה דזה קשיא לי' גם להמד' (איכה רבתי סופ\"א) שדרש חטאו בכפלים וכו' ולקו בכפלים וכו' ומתנחמין בכפלים שהוא מדה במדה וזו מדתו של הקב\"ה במדה שאדם מודד מודדין לו (סוטה ח':). אך יש להבין ענין חטאו בכפלים הלא כמה חטאים נמצאו כתובים על הדור של חורבן בית ראשון (כמ\"ש יומא ט':) ומה שייך ע\"ז הלשון בכפלים. ונראה הפירוש שכל חטא הי' בכפל כמו שמצינו כעין זה (שוח\"ט תהלים צ\"ב) כל עסקא דשבת כפול עומרו כפול קרבנו כפול וכו' אזהרותי' כפולות זכור ושמור מזמורו כפול מזמור שיר. וצריך להבין לשון אזהרותי' כפולות זכור ושמור הלא כמה איסורין יש שהן בעשה ול\"ת וכדומה. אך הפי' ע\"פ מ\"ש (זח\"ב קי\"ח ב') קוב\"ה זכור ושכינתא שמור....",
+      "target_excerpt_he": "...אך יש להבין ענין חטאו בכפלים הלא כמה חטאים נמצאו כתובים על הדור של חורבן בית ראשון (כמ\"ש יומא ט':) ומה שייך ע\"ז הלשון בכפלים. ונראה הפירוש שכל חטא הי' בכפל כמו שמצינו כעין זה (שוח\"ט תהלים צ\"ב) כל עסקא דשבת כפול עומרו כפול קרבנו כפול וכו' אזהרותי' כפולות זכור ושמור מזמורו כפול מזמור שיר. וצריך להבין לשון אזהרותי' כפולות זכור ושמור הלא כמה איסורין יש שהן בעשה ול\"ת וכדומה. אך הפי' ע\"פ מ\"ש (זח\"ב קי\"ח ב') קוב\"ה זכור ושכינתא שמור. ובזוה\"ק (פ' זו רס\"ד א') וא\"ת פקודי אורייתא אן אינון הכא בכללא דא אלא דא איהו זכור ודא איהו שמור וכל פקודי אוריי' בהני כלילן ברזא דזכור וברזא דשמור וכלא איהו חד והיינו תושב\"כ ותושבע\"פ שמרמז לקוב\"ה ושכינתי'. קוב\"ה ו' אות אמת ואמת זו תורה כמ\"ש (ברכות ה':) והיינו שם הוי\"ה רזא דזכור....",
       "relationship_type": "complementary_angle",
       "footnote_he": "בפרי צדיק לפרשת ואתחנן מבואר כי כל חטא כפול בשורשו כנגד זכור ושמור שבקודש, ובכך מוסיף זווית משלימה לביאור השם משמואל.",
       "verification": {

@@ -332,7 +332,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5670-03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9198,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -365,7 +365,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-77e21e42",
-      "angle_label_he": "יישוב הסתירה ומדרגות האדם",
+      "angle_label_he": "הצגת הסתירה בדברי ישראל בין ראיית החיות בדיבור לבין חשש",
       "expounding_sources": [
         {
           "sefaria_ref": "Aderet Eliyahu, Deuteronomy 5:21:1",
@@ -405,7 +405,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5670-03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -432,9 +432,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-7285c53d",
-      "angle_label_he": "כיוון: תירוץ ראשון שהתחיה תלויה בתשוקה"
+      "source_version_url": "https://www.sefaria.org"
     },
     {
       "citation_id": "cit-vaeschanan-5670-03-07",
@@ -463,7 +461,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5670-03-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7196,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -493,7 +491,7 @@
         ]
       ],
       "angle_id": "ang-ecd54942",
-      "angle_label_he": "התעוררות התחתונים להורדת שפע המטר",
+      "angle_label_he": "ביאור סדר התפילה בבריאה וכוח ייחוד השם לסלק המזיקים",
       "expounding_sources": [
         {
           "sefaria_ref": "Alshekh on Torah, Genesis 2:5:2",
@@ -551,7 +549,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5670-03-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8263,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -577,12 +575,10 @@
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "quote_spans": [
         [
-          86,
+          79,
           203
         ]
-      ],
-      "angle_id": "ang-8987278e",
-      "angle_label_he": "כיוון: תירוץ ראשון שהתחיה תלויה בתשוקה"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5670-03-08",
@@ -611,7 +607,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5670-03-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -638,9 +634,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Shemot_Rabbah_9.1.4",
-      "angle_id": "ang-d0e75b05",
-      "angle_label_he": "כיוון: תירוץ שני מחשש למסירות נפש"
+      "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Shemot_Rabbah_9.1.4"
     },
     {
       "citation_id": "cit-vaeschanan-5670-03-10",
@@ -669,13 +663,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5670-03-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -683,8 +677,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "quote_spans": [
@@ -698,7 +694,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-74096181",
-      "angle_label_he": "חיות בפעם ראשונה ולא להמשך",
+      "angle_label_he": "תירוץ שני מחשש למסירות נפש על מנת שייעשה להם נס",
       "expounding_sources": [
         {
           "sefaria_ref": "Siftei Kohen on Torah, Deuteronomy 5:21:1",
@@ -756,7 +752,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5670-03-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -776,16 +772,14 @@
       },
       "quote_spans": [
         [
-          543,
+          539,
           554
         ]
       ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ritva_on_Taanit_12b.8",
-      "angle_id": "ang-1c82f01b",
-      "angle_label_he": "כיוון: תירוץ שני מחשש למסירות נפש"
+      "source_version_url": "https://www.sefaria.org/Ritva_on_Taanit_12b.8"
     }
   ],
   "parallels": [
@@ -928,7 +922,7 @@
       "sefaria_url": "https://www.sefaria.org/Kedushat_Levi%2C_Deuteronomy%2C_Vaetchanan_25",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "ותאמרו הן הראנו כו' היום הזה ראינו כי ידבר אלהים את האדם וחי ועתה למה נמות כו' (דברים ה, כ-כא). הקושיא מבוארת, דהלא מתחילה אמרו שראו כי ידבר אלהים את האדם וחי, ואחר כך אמרו שחשו אם ישמעו הקול ימותו. והנראה, דמבואר בזוהר הקדוש בפרשת פנחס שרבי פנחס בן יאיר אמר שאומות העולם אין הגוף מנענע עצמו באומרו דבר כי אין בו רוח חי כו' של קדושה, מה שאין כן בישראל באומרו דבר קדושה מתעורר בו רוח חיים רוח טהרה וקדושה שיש בו. משום הכי בהזכירו דבר קדושה אזי רוח טהרה וקדושה תנועע בו בדבק עצמו בשורשו עיין שם. וגלל כן אם היה השם יתברך מדבר עם אומות העולם עכו''ם היו סובלים הדיבור בלי שום פחד דהם כעצים ואבנים שאין בהם שום נקודה של קדושה שיפול עליהם פחד מדברי אלהים חיים. מה שאין כן בדברו עם ישראל מאז התחיל לדבר עמם אז נתעורר בקרבם התלהבות של אש בוער מהקדושה שיש בם ואז מרוב התלהבות חשו שלא תצא נשמתן. והנה תוספות כתבו על הא דהקשו...",
+      "target_excerpt_he": "...הקושיא מבוארת, דהלא מתחילה אמרו שראו כי ידבר אלהים את האדם וחי, ואחר כך אמרו שחשו אם ישמעו הקול ימותו. והנראה, דמבואר בזוהר הקדוש בפרשת פנחס שרבי פנחס בן יאיר אמר שאומות העולם אין הגוף מנענע עצמו באומרו דבר כי אין בו רוח חי כו' של קדושה, מה שאין כן בישראל באומרו דבר קדושה מתעורר בו רוח חיים רוח טהרה וקדושה שיש בו. משום הכי בהזכירו דבר קדושה אזי רוח טהרה וקדושה תנועע בו בדבק עצמו בשורשו עיין שם. וגלל כן אם היה השם יתברך מדבר עם אומות העולם עכו''ם היו סובלים הדיבור בלי שום פחד דהם כעצים ואבנים שאין בהם שום נקודה של קדושה שיפול עליהם פחד מדברי אלהים חיים. מה שאין כן בדברו עם ישראל מאז התחיל לדבר עמם אז נתעורר בקרבם התלהבות של אש בוער מהקדושה שיש בם ואז מרוב התלהבות חשו שלא תצא נשמתן....",
       "relationship_type": "complementary_angle",
       "footnote_he": "הקדושת לוי שואל אותה קושיא על סתירת הפסוקים ומבאר עפ״י הזוהר שהקדושה שבישראל מעוררת בהם התלהבות בוערת המביאה לחשש יציאת הנפש.",
       "verification": {

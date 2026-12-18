@@ -324,7 +324,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5672-06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -353,7 +353,7 @@
         ]
       ],
       "angle_id": "ang-429c00bf",
-      "angle_label_he": "קריאת שמע של יעקב ויוסף",
+      "angle_label_he": "קריאת שמע של יעקב כהכנת ראשית הגלות באהבה והמתקת הדינים",
       "expounding_sources": [
         {
           "sefaria_ref": "Gur Aryeh on Bereishit 46:29:3",
@@ -402,7 +402,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5672-06-s01-374",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8876,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -447,7 +447,7 @@
         }
       ],
       "angle_id": "ang-08e9217c",
-      "angle_label_he": "טעם קריאת שמע של יעקב",
+      "angle_label_he": "קריאת שמע של יעקב כהכנת ראשית הגלות באהבה והמתקת הדינים",
       "expounding_sources": [
         {
           "sefaria_ref": "Chatam Sofer on Torah, Vayigash 38",
@@ -493,9 +493,9 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vayigash-5672-06-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -503,7 +503,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -524,14 +524,14 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-6d184ae2",
-      "angle_label_he": "כיוון: קריאת שמע של יעקב",
       "quote_spans": [
         [
           115,
           131
         ]
-      ]
+      ],
+      "angle_id": "ang-82da4e7e",
+      "angle_label_he": "קריאת שמע של יעקב כהכנת ראשית הגלות באהבה והמתקת הדינים"
     },
     {
       "citation_id": "cit-cue-vayigash-5672-06-s02-375",
@@ -560,7 +560,7 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5672-06-s02-375",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8563,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -590,7 +590,7 @@
         }
       ],
       "angle_id": "ang-5886df97",
-      "angle_label_he": "כיוון: הבדלה במוצאי שבת וסעודה"
+      "angle_label_he": "הבדלה במוצאי שבת וסעודה שלישית כהמשכת הדביקות לימי החול"
     }
   ],
   "parallels": [
@@ -633,7 +633,7 @@
       "parallel_id": "par-vayigash-5672-06-03",
       "tier": "iyun",
       "seg_index": 1,
-      "dibur_hamatchil_he": "ברש\"י אבל יעקב לא נפל על צוארי יוסף ולא ",
+      "dibur_hamatchil_he": "ברש\"י אבל יעקב לא נפל על צוארי",
       "target_work": {
         "sefer_he": "עבודת ישראל",
         "author_he": "ספר עבודת ישראל מהמגיד מקאזניץ",
@@ -682,7 +682,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_6.4",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "נודע דברי מהר\"ל ז\"ל בס' גור ארי' על מ\"ש חז\"ל יעקב לא נשקו שקרא את שמע. וביאר כי בעת בוא אל הצדיק איזה אהבה ושמחה מכניסו לשמים לאהבת הבורא. לכן קרא אז בכוונה קריאת שמע. ועפ\"י הפשוט טעם הדבר כי ירא לנפשו שעי\"ז האהבה ישכח ממנו אהבת הבורא לכן הוא מתדבק מקודם בו ית' ועי\"ז נשכח ממנו אהבה הגשמיות. וזה ענין מ\"ש בכל לבבך בב' יצריך והיתכן לאהוב ה' ביצה\"ר. רק שע\"י היצה\"ר מתקשר האדם באהבת הבורא בעבור יראת היצה\"ר. אם אמנם כי הפי' עמוק מזה. אבל ע\"י זה הדרך יוכל אחר כך להפוך גם את כל היצה\"ר לעבודת הבורא כי עי\"ז הדרך נמצא נולד טוב מהיצר. ועי\"ז מתהפך לטוב. וכענין זה אמרו חז\"ל כתיב לה' הארץ וכתיב והארץ נתן לבני אדם כאן קודם ברכה כו' וכי אחר הברכה אינו לה' ח\"ו. אמנם אחר הברכה ניתן לבני אדם שיוכל להיות לה' אף כי הוא לבני אדם. שע\"י הברכה מתקשר המעשה בקדושה. וזה הוא הברכה שאחר האכילה שהוא העיקר [שמפורש בתורה] כמ\"ש חז\"ל כשהוא שבע...",
+      "target_excerpt_he": "נודע דברי מהר\"ל ז\"ל בס' גור ארי' על מ\"ש חז\"ל יעקב לא נשקו שקרא את שמע. וביאר כי בעת בוא אל הצדיק איזה אהבה ושמחה מכניסו לשמים לאהבת הבורא. לכן קרא אז בכוונה קריאת שמע. ועפ\"י הפשוט טעם הדבר כי ירא לנפשו שעי\"ז האהבה ישכח ממנו אהבת הבורא לכן הוא מתדבק מקודם בו ית' ועי\"ז נשכח ממנו אהבה הגשמיות. וזה ענין מ\"ש בכל לבבך בב' יצריך והיתכן לאהוב ה' ביצה\"ר. רק שע\"י היצה\"ר מתקשר האדם באהבת הבורא בעבור יראת היצה\"ר. אם אמנם כי הפי' עמוק מזה. אבל ע\"י זה הדרך יוכל אחר כך להפוך גם את כל היצה\"ר לעבודת הבורא כי עי\"ז הדרך נמצא נולד טוב מהיצר. ועי\"ז מתהפך לטוב. וכענין זה אמרו חז\"ל כתיב לה' הארץ וכתיב והארץ נתן לבני אדם כאן קודם ברכה כו' וכי אחר הברכה אינו לה' ח\"ו. אמנם אחר הברכה ניתן לבני אדם שיוכל להיות לה' אף כי הוא לבני אדם. שע\"י הברכה מתקשר המעשה בקדושה....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השפת אמת מביא את הגור אריה שבתחילת כל אהבה ושמחה יש להידבק תחילה באהבת הבורא, וכמו הברכה המקשרת את המעשה הגשמי בקדושה.",
       "verification": {

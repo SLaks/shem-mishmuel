@@ -1047,13 +1047,13 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-chanukah-5674-09-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7871,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7345,
           "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1062,6 +1062,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "TRUNCATED_QUOTE_EDGE"
           ],
           "recommended_action": "snap_or_trim_anchor_span"
@@ -1081,7 +1082,7 @@
         }
       ],
       "angle_id": "ang-d3f58292",
-      "angle_label_he": "כיוון: פתיחת הפסיקתא בדין שריפת מותר שמן"
+      "angle_label_he": "פתיחת הפסיקתא בדין שריפת מותר שמן שמיני וקיום מצות זקנים"
     },
     {
       "citation_id": "cit-iv-chanukah-5674-09-s01-02",
@@ -1110,7 +1111,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-chanukah-5674-09-s01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8354,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -1148,9 +1149,7 @@
           10,
           38
         ]
-      ],
-      "angle_id": "ang-e325c2b8",
-      "angle_label_he": "כיוון: פתיחת הפסיקתא בדין שריפת מותר שמן"
+      ]
     },
     {
       "citation_id": "cit-iv-chanukah-5674-09-s01-03",
@@ -1179,7 +1178,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-chanukah-5674-09-s01-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7664,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1211,7 +1210,7 @@
         }
       ],
       "angle_id": "ang-80bf22e9",
-      "angle_label_he": "כיוון: פתיחת הפסיקתא בדין שריפת מותר שמן"
+      "angle_label_he": "פתיחת הפסיקתא בדין שריפת מותר שמן שמיני וקיום מצות זקנים"
     },
     {
       "citation_id": "cit-iv-chanukah-5674-09-s01-04",
@@ -1240,8 +1239,8 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-chanukah-5674-09-s01-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.851,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8572,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1250,7 +1249,7 @@
             "topic_alignment": 0.838,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -1271,14 +1270,14 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-912c9467",
-      "angle_label_he": "כיוון: פתיחת הפסיקתא בדין שריפת מותר שמן",
       "quote_spans": [
         [
           100,
           174
         ]
-      ]
+      ],
+      "angle_id": "ang-912c9467",
+      "angle_label_he": "פתיחת הפסיקתא בדין שריפת מותר שמן שמיני וקיום מצות זקנים"
     },
     {
       "citation_id": "cit-chanukah-5674-08-s03-01",
@@ -1306,13 +1305,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5674-08-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9259,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9275,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9179,
-            "relevance": 0.9902,
+            "lexical_fidelity": 0.9294,
+            "relevance": 0.9901,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1358,9 +1357,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-024e2534",
-      "angle_label_he": "כיוון: פתיחת הפסיקתא בדין שריפת מותר שמן"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-08-s04-01",
@@ -1387,13 +1384,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5674-08-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1401,8 +1398,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1416,8 +1415,8 @@
           31
         ]
       ],
-      "angle_id": "ang-d10ec63f",
-      "angle_label_he": "כיוון: לשון זאת ככוח הכללי המקבל והממוצע"
+      "angle_id": "ang-d1f637b6",
+      "angle_label_he": "לשון זאת ככוח הכללי המקבל והממוצע להמשכת השפעת הנשיאים"
     },
     {
       "citation_id": "cit-mem-chanukah-5674-09-s02-01",
@@ -1446,7 +1445,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5674-09-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7914,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1475,7 +1474,7 @@
         ]
       ],
       "angle_id": "ang-b565c58b",
-      "angle_label_he": "כיוון: ביאור רמז המלאך נסעו מזה ונלכה"
+      "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית"
     },
     {
       "citation_id": "cit-chanukah-5674-08-s04-04",
@@ -1502,7 +1501,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5674-08-s04-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1532,7 +1531,7 @@
           "exact_text": "אין נביא רשאי לחדש דבר מעתה",
           "quote_spans": [
             [
-              467,
+              459,
               508
             ]
           ]
@@ -1543,7 +1542,7 @@
           "exact_text": "אין נביא רשאי לחדש דבר מעתה",
           "quote_spans": [
             [
-              467,
+              459,
               508
             ]
           ]
@@ -1555,8 +1554,8 @@
           508
         ]
       ],
-      "angle_id": "ang-b6519d05",
-      "angle_label_he": "כיוון: הקושיות בפסיקתא בשם זאת חנוכה ובתוקף"
+      "angle_id": "ang-fecb6ac8",
+      "angle_label_he": "הקושיות בפסיקתא בשם זאת חנוכה ובתוקף נצחיות תקנת נר חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5674-08-s04-05",
@@ -1583,7 +1582,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-08-s04-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4147,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -1608,8 +1607,8 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Torat Emet 363",
       "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
-      "angle_id": "ang-f5da4ee9",
-      "angle_label_he": "כיוון: הקושיות בפסיקתא בשם זאת חנוכה ובתוקף"
+      "angle_id": "ang-e342de0b",
+      "angle_label_he": "הקושיות בפסיקתא בשם זאת חנוכה ובתוקף נצחיות תקנת נר חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5674-08-s04-09",
@@ -1636,13 +1635,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5674-08-s04-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7987,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7189,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.7209,
+            "relevance": 0.55,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1650,8 +1649,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1675,7 +1676,7 @@
         ]
       ],
       "angle_id": "ang-fde78242",
-      "angle_label_he": "כיוון: הקושיות בפסיקתא בשם זאת חנוכה ובתוקף"
+      "angle_label_he": "הקושיות בפסיקתא בשם זאת חנוכה ובתוקף נצחיות תקנת נר חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5674-08-s04-10",
@@ -1702,12 +1703,12 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-08-s04-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.633,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.632,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7421,
+            "lexical_fidelity": 0.7351,
             "relevance": 1.0,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
@@ -1745,9 +1746,7 @@
           264,
           501
         ]
-      ],
-      "angle_id": "ang-32bb6cb3",
-      "angle_label_he": "כיוון: הקושיות בפסיקתא בשם זאת חנוכה ובתוקף"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-08-s04-11",
@@ -1775,7 +1774,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5674-08-s04-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1800,12 +1799,10 @@
       "source_version_url": "https://www.sefaria.org",
       "quote_spans": [
         [
-          262,
+          254,
           306
         ]
-      ],
-      "angle_id": "ang-c3ca43b9",
-      "angle_label_he": "כיוון: הקושיות בפסיקתא בשם זאת חנוכה ובתוקף"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-08-s05-01",
@@ -1832,7 +1829,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5674-08-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1855,15 +1852,15 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
-      "angle_id": "ang-76824f43",
-      "angle_label_he": "כיוון: יתרון חכם מנביא כמקור",
       "source_url": "https://www.sefaria.org/Bava_Batra_12a.14",
       "quote_spans": [
         [
           17,
           41
         ]
-      ]
+      ],
+      "angle_id": "ang-76824f43",
+      "angle_label_he": "יתרון חכם מנביא כמקור לנצחיות מצות זקנים בסוד מספר שמונה"
     },
     {
       "citation_id": "cit-mem-chanukah-5674-09-s03-01",
@@ -1892,13 +1889,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-chanukah-5674-09-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.743,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6895,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5525,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.7428,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1906,8 +1903,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC0",
@@ -1915,7 +1914,7 @@
       "source_version_title": "Sefaria Vocalized Edition",
       "source_version_url": "https://www.sefaria.org/",
       "angle_id": "ang-0ad57626",
-      "angle_label_he": "כיוון: היות השבת למעלה מהזמן כפתח מיוחד"
+      "angle_label_he": "יתרון חכם מנביא כמקור לנצחיות מצות זקנים בסוד מספר שמונה"
     },
     {
       "citation_id": "cit-chanukah-5674-08-s05-02",
@@ -1942,7 +1941,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-chanukah-5674-08-s05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8897,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1972,9 +1971,7 @@
           290,
           344
         ]
-      ],
-      "angle_id": "ang-71eeaee2",
-      "angle_label_he": "כיוון: יתרון חכם מנביא כמקור"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-08-s06-01",
@@ -2001,7 +1998,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-08-s06-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2025,7 +2022,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-fed5e70e",
-      "angle_label_he": "כיוון: יישוב השם זאת חנוכה כהוראה"
+      "angle_label_he": "יישוב השם זאת חנוכה כהוראה על קדושת שמונת הימים הנצחית"
     },
     {
       "citation_id": "cit-chanukah-5674-08-s06-02",
@@ -2052,7 +2049,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-08-s06-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8674,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2080,9 +2077,7 @@
           100,
           121
         ]
-      ],
-      "angle_id": "ang-53a753aa",
-      "angle_label_he": "כיוון: יישוב השם זאת חנוכה כהוראה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-08-s06-03",
@@ -2109,7 +2104,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-chanukah-5674-08-s06-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.811,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -2141,9 +2136,7 @@
           260,
           298
         ]
-      ],
-      "angle_id": "ang-ccdca5a1",
-      "angle_label_he": "כיוון: יישוב השם זאת חנוכה כהוראה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-08-s06-04",
@@ -2170,7 +2163,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-08-s06-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4443,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -2198,9 +2191,7 @@
           328,
           384
         ]
-      ],
-      "angle_id": "ang-5eb9e1d1",
-      "angle_label_he": "כיוון: יישוב השם זאת חנוכה כהוראה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-08-s07-02",
@@ -2227,7 +2218,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-08-s07-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2255,9 +2246,7 @@
           249,
           277
         ]
-      ],
-      "angle_id": "ang-af65e4ee",
-      "angle_label_he": "כיוון: פתרון הקשר בפסיקתא בין איסור מותר"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-08-s07-03",
@@ -2284,7 +2273,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-chanukah-5674-08-s07-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7219,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
@@ -2316,9 +2305,7 @@
           336,
           365
         ]
-      ],
-      "angle_id": "ang-305ba92f",
-      "angle_label_he": "כיוון: פתרון הקשר בפסיקתא בין איסור מותר"
+      ]
     },
     {
       "citation_id": "cit-iv-chanukah-5674-09-s05-01",
@@ -2347,7 +2334,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-chanukah-5674-09-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8354,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -2376,9 +2363,7 @@
           10,
           38
         ]
-      ],
-      "angle_id": "ang-2dc4d847",
-      "angle_label_he": "כיוון: פתרון הקשר בפסיקתא בין איסור מותר"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-08-s07-08",
@@ -2405,7 +2390,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-08-s07-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8227,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2428,8 +2413,6 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "OYW",
       "source_version_url": "http://mobile.tora.ws/",
-      "angle_id": "ang-9994ce73",
-      "angle_label_he": "כיוון: פתרון הקשר בפסיקתא בין איסור מותר",
       "chain_children": [
         {
           "citation_id": "cit-iv-chanukah-5674-09-s05-02",
@@ -2473,13 +2456,13 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-chanukah-5674-09-s05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2487,8 +2470,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2506,12 +2491,12 @@
       ],
       "quote_spans": [
         [
-          144,
+          140,
           174
         ]
       ],
       "angle_id": "ang-912c9467",
-      "angle_label_he": "כיוון: פתיחת הפסיקתא בדין שריפת מותר שמן"
+      "angle_label_he": "פתיחת הפסיקתא בדין שריפת מותר שמן שמיני וקיום מצות זקנים"
     }
   ],
   "parallels": [
@@ -2570,7 +2555,7 @@
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_24.1",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "בתנחומא ובפסיקתא ע\"פ ביום השמיני נשיא לבני מנשה ילמדנו רבינו נ\"ח שהותיר בה שמן וכו' לא יאמר אדם איני מקיים מצות זקנים כו' א\"ל הקב\"ה כו' כל מה שגוזרים עליכם תהיו מקיימין כו' שאף על דבריהם אני מסכים כו' תדע לך שהרי יעקב כו' וישם את אפרים לפני מנשה כו' וקיים הקב\"ה גזרתו אימתי בקרבנות הנשיאים שהקריב שבט אפרים תחלה כו'. ולהבין סמיכת דבריהם אלו למצות נר חנוכה דוקא י\"ל בזה בהקדם לתרץ קושית הקדושת לוי למה מברכין בחנוכה שעשה נסים כו' ואין מברכין בפסח על נס יצ\"מ. ונראה בזה עפ\"י פשוט דהא מברכין בפסח אשר גאלנו וגאל את אבותינו ממצרים כו' מפני...",
+      "target_excerpt_he": "בתנחומא ובפסיקתא ע\"פ ביום השמיני נשיא לבני מנשה ילמדנו רבינו נ\"ח שהותיר בה שמן וכו' לא יאמר אדם איני מקיים מצות זקנים כו' א\"ל הקב\"ה כו' כל מה שגוזרים עליכם תהיו מקיימין כו' שאף על דבריהם אני מסכים כו' תדע לך שהרי יעקב כו' וישם את אפרים לפני מנשה כו' וקיים הקב\"ה גזרתו אימתי בקרבנות הנשיאים שהקריב שבט אפרים תחלה כו'. ולהבין סמיכת דבריהם אלו למצות נר חנוכה דוקא י\"ל בזה בהקדם לתרץ קושית הקדושת לוי למה מברכין בחנוכה שעשה נסים כו' ואין מברכין בפסח על נס יצ\"מ. ונראה בזה עפ\"י פשוט דהא מברכין בפסח אשר גאלנו וגאל את אבותינו ממצרים כו' מפני שביציאת מצרים אין שייך לברך על הנסים שנעשה אז רק על עיקר הגאולה שהיא נוגע גם לנו עתה....",
       "relationship_type": "complementary_angle",
       "footnote_he": "שניהם פותחים באותו מדרש פסיקתא על היום השמיני נשיא לבני מנשה, שבו נסמכת הלכת מותר השמן ביום השמיני לאזהרת 'לא יאמר אדם איני מקיים מצות זקנים' ולברכת יעקב שהקדים את אפרים למנשה. בעל השם משמואל פותר סמיכות זו בכך ששכל החכם ('זקנים') עדיף מנביא ומשיג מדרגת שמונה הנצחית הדומה לקדושת משה, ואילו הפרי צדיק מתבונן בסמיכות זו דרך ברכת 'שעשה נסים' הייחודית לחנוכה ותקפות מצות זקנים לדורות.",
       "verification": {

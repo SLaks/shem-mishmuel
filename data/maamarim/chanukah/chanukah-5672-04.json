@@ -791,12 +791,12 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5672-04-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9388,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
+            "lexical_fidelity": 0.9417,
             "relevance": 1.0,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
@@ -815,7 +815,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
       "angle_id": "ang-a25ea80c",
-      "angle_label_he": "כיוון: ביאור שלוש תקנות חנוכה נרות הלל"
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון"
     },
     {
       "citation_id": "cit-vag-chanukah-5672-04-02-006",
@@ -850,12 +850,12 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-chanukah-5672-04-02-006",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6724,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6671,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6498,
+            "lexical_fidelity": 0.6128,
             "relevance": 0.9,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
@@ -905,9 +905,7 @@
           124,
           147
         ]
-      ],
-      "angle_id": "ang-bb774ff2",
-      "angle_label_he": "כיוון: הבדל תקנת חנוכה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-04-s02-02",
@@ -935,13 +933,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5672-04-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -949,8 +947,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -965,7 +965,7 @@
         ]
       ],
       "angle_id": "ang-845a99b7",
-      "angle_label_he": "כיוון: הבדל תקנת חנוכה"
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s02-03",
@@ -993,13 +993,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5672-04-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1007,8 +1007,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1017,7 +1019,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-c4216bc1",
-      "angle_label_he": "כיוון: הבדל תקנת חנוכה"
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s02-04",
@@ -1044,7 +1046,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5672-04-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.725,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1074,7 +1076,7 @@
         ]
       ],
       "angle_id": "ang-d5635e2d",
-      "angle_label_he": "כיוון: הבדל תקנת חנוכה"
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s02-05",
@@ -1101,13 +1103,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-04-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7031,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7284,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.68,
-            "relevance": 0.5349,
+            "relevance": 0.5889,
             "topic_alignment": 0.7704,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1159,7 +1161,7 @@
         ]
       ],
       "angle_id": "ang-cdd6e6e9",
-      "angle_label_he": "כיוון: הבדל תקנת חנוכה"
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s02-07",
@@ -1186,13 +1188,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5672-04-s02-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1200,8 +1202,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1215,8 +1219,8 @@
           196
         ]
       ],
-      "angle_id": "ang-964de401",
-      "angle_label_he": "כיוון: הבדל תקנת חנוכה"
+      "angle_id": "ang-3ef5624c",
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s02-10",
@@ -1243,7 +1247,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-04-s02-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7473,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1267,8 +1271,6 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ritva_on_Sukkah_45b.7",
       "source_text_available": true,
-      "angle_id": "ang-bfe7306f",
-      "angle_label_he": "כיוון: הבדל תקנת חנוכה",
       "quote_spans": [
         [
           201,
@@ -1278,7 +1280,9 @@
           416,
           433
         ]
-      ]
+      ],
+      "angle_id": "ang-bfe7306f",
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s02-11",
@@ -1305,7 +1309,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-04-s02-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9249,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1333,9 +1337,7 @@
           84,
           218
         ]
-      ],
-      "angle_id": "ang-3a86451a",
-      "angle_label_he": "כיוון: הבדל תקנת חנוכה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-04-s02-13",
@@ -1362,7 +1364,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-04-s02-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7478,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1392,7 +1394,7 @@
         ]
       ],
       "angle_id": "ang-dcda2dcd",
-      "angle_label_he": "כיוון: הבדל תקנת חנוכה"
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
       "citation_id": "cit-cue-chanukah-5672-04-s02-090",
@@ -1421,7 +1423,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-cue-chanukah-5672-04-s02-090",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.594,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -1442,9 +1444,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ritva_on_Rosh_Hashanah_29b.2",
-      "angle_id": "ang-3194d1ed",
-      "angle_label_he": "כיוון: הבדל תקנת חנוכה"
+      "source_version_url": "https://www.sefaria.org/Ritva_on_Rosh_Hashanah_29b.2"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s02-15",
@@ -1471,7 +1471,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-04-s02-15",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3806,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1507,7 +1507,7 @@
         ]
       ],
       "angle_id": "ang-db1c5ffb",
-      "angle_label_he": "כיוון: הבדל תקנת חנוכה"
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s02-16",
@@ -1534,7 +1534,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-04-s02-16",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7346,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1563,8 +1563,8 @@
           83
         ]
       ],
-      "angle_id": "ang-fb338c4a",
-      "angle_label_he": "כיוון: הבדל תקנת חנוכה"
+      "angle_id": "ang-e9efe11c",
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
       "citation_id": "cit-cue-chanukah-5672-04-s02-005",
@@ -1594,13 +1594,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-chanukah-5672-04-s02-005",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1640,7 +1640,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-04-s02-18",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5362,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -1663,8 +1663,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-d3feb809",
-      "angle_label_he": "כיוון: הבדל תקנת חנוכה"
+      "angle_id": "ang-65c032c0",
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s03-01",
@@ -1691,14 +1691,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-04-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7914,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.825,
+            "lexical_fidelity": 0.65,
             "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1706,7 +1706,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
@@ -1715,7 +1715,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
       "angle_id": "ang-a25ea80c",
-      "angle_label_he": "כיוון: ביאור שלוש תקנות חנוכה נרות הלל"
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s03-03",
@@ -1742,7 +1742,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-04-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7646,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1770,9 +1770,7 @@
           90,
           219
         ]
-      ],
-      "angle_id": "ang-0488f362",
-      "angle_label_he": "כיוון: טעם ההמתנה לשנה אחרת עקב איסור"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-04-s04-01",
@@ -1799,7 +1797,7 @@
         "confidence": 0.75,
         "audit_id": "aud-cit-chanukah-5672-04-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5839,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -1826,13 +1824,6 @@
           "display_he": "בראשית א׳:ד׳",
           "source_text_available": true,
           "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-chanukah-5672-04-s04-04",
-          "sefaria_ref": "Shabbat 21b:11",
-          "display_he": "שבת כ״א ע״ב",
-          "source_text_available": true,
-          "source_provider": "sefaria"
         }
       ],
       "source_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Chanuka_2",
@@ -1849,9 +1840,7 @@
           89,
           98
         ]
-      ],
-      "angle_id": "ang-460ad0cc",
-      "angle_label_he": "כיוון: קבלת האור הגנוז בחנוכה מכח ההלל"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-04-s04-02",
@@ -1878,7 +1867,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-04-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1917,7 +1906,7 @@
         ]
       ],
       "angle_id": "ang-981d86d8",
-      "angle_label_he": "כיוון: קבלת האור הגנוז בחנוכה מכח ההלל"
+      "angle_label_he": "קבלת האור הגנוז בחנוכה מכח ההלל וההודאה בהיעדר קדושת היום"
     },
     {
       "citation_id": "cit-cue-chanukah-5672-04-s04-090",
@@ -1946,13 +1935,13 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-cue-chanukah-5672-04-s04-090",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7211,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5841,
           "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.68,
-            "relevance": 0.5734,
+            "relevance": 0.28,
             "topic_alignment": 0.7704,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1976,9 +1965,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-69c655a2",
-      "angle_label_he": "כיוון: קבלת האור הגנוז בחנוכה מכח ההלל"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s04-04",
@@ -2006,10 +1993,10 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5672-04-s04-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7787,
-          "weakest_dimension": "chain_coherence",
-          "triage_tier": "escalate",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8925,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.825,
             "relevance": 1.0,
@@ -2017,13 +2004,11 @@
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
-            "chain_coherence": 0.55,
+            "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MULTI_PARENT_NO_CONTAINMENT"
-          ],
-          "recommended_action": "repair_chain_links"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -2045,13 +2030,6 @@
       ],
       "cited_via": [
         {
-          "citation_id": "cit-chanukah-5672-04-s04-01",
-          "sefaria_ref": "Chiddushei HaRim on Torah, Chanuka 2",
-          "display_he": "חידושי הרי\"ם על התורה, חנוכה ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
           "citation_id": "cit-cue-chanukah-5672-04-s04-090",
           "sefaria_ref": "Zohar, Emor 22:1",
           "display_he": "זוהר הקדוש, אמור כ״ב:א׳",
@@ -2060,7 +2038,7 @@
         }
       ],
       "angle_id": "ang-a25ea80c",
-      "angle_label_he": "כיוון: ביאור שלוש תקנות חנוכה נרות הלל"
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון"
     },
     {
       "citation_id": "cit-cue-chanukah-5672-04-s04-006",
@@ -2089,7 +2067,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5672-04-s04-006",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7544,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2110,9 +2088,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Vilna Edition",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
-      "angle_id": "ang-9eac11bc",
-      "angle_label_he": "כיוון: קבלת האור הגנוז בחנוכה מכח ההלל"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
     },
     {
       "citation_id": "cit-cue-chanukah-5672-04-s04-007",
@@ -2141,7 +2117,7 @@
         "confidence": 0.75,
         "audit_id": "aud-cit-cue-chanukah-5672-04-s04-007",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5841,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -2163,8 +2139,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-0b55f426",
-      "angle_label_he": "כיוון: קבלת האור הגנוז בחנוכה מכח ההלל",
       "source_url": "https://www.sefaria.org/Zohar,_Ki_Teitzei_4.4"
     },
     {
@@ -2192,7 +2166,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-04-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7289,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2229,9 +2203,7 @@
           401,
           432
         ]
-      ],
-      "angle_id": "ang-bd471854",
-      "angle_label_he": "כיוון: הבדל חנוכת המזבח האסורה במלאכה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-04-s05-02",
@@ -2258,7 +2230,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-04-s05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2289,9 +2261,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-2d1cd3c1",
-      "angle_label_he": "כיוון: הבדל חנוכת המזבח האסורה במלאכה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-04-s05-03",
@@ -2318,7 +2288,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-04-s05-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7172,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2346,9 +2316,7 @@
           162,
           225
         ]
-      ],
-      "angle_id": "ang-0a714488",
-      "angle_label_he": "כיוון: הבדל חנוכת המזבח האסורה במלאכה"
+      ]
     },
     {
       "citation_id": "cit-cue-chanukah-5672-04-s05-008",
@@ -2377,13 +2345,13 @@
         "confidence": 0.75,
         "audit_id": "aud-cit-cue-chanukah-5672-04-s05-008",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6178,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6297,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3713,
-            "relevance": 0.7056,
+            "lexical_fidelity": 0.3872,
+            "relevance": 0.741,
             "topic_alignment": 0.727,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2396,8 +2364,6 @@
         }
       },
       "source_url": "https://www.sefaria.org/Pesikta_Rabbati_2.1",
-      "angle_id": "ang-679a277c",
-      "angle_label_he": "כיוון: הבדל חנוכת המזבח האסורה במלאכה",
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "OYW",
@@ -2423,7 +2389,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_7.20",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "ועשאום ימים טובים בהלל והודאה, ויש להבין כי יו\"ט הוא רק באיסור מלאכה כבש\"ס מגילה מלאכה לא קבילו עלייהו דמעיקרא כתיב יו\"ט ולבסוף משתה ושמחה כתיב יו\"ט לא כתיב עיי\"ש, הרי דיו\"ט הוא רק באיסור מלאכה, ולמה נקראו ימי חנוכה ימים טובים מפני שנוהג בהם הלל והודאה בלי איסור מלאכה, ונראה דהנה בזוה\"ק דביו\"ט מאיר מאור שנברא ביום הראשון הגנוז לצדיקים לעת\"ל, והא דנגנז משום הרשעים שאינן כדאי להשתמש בו, וכבר פרשנו משום שהי' נוטלין אותו לחיצוניות, וע\"כ אינו מאיר אלא ביום שנאסר בו מלאכה, שלעומת השמירה ממלאכה האור ההוא נמי משומר ממגע נכרי, אך בחנוכה שמצוה...",
+      "target_excerpt_he": "ועשאום ימים טובים בהלל והודאה, ויש להבין כי יו\"ט הוא רק באיסור מלאכה כבש\"ס מגילה מלאכה לא קבילו עלייהו דמעיקרא כתיב יו\"ט ולבסוף משתה ושמחה כתיב יו\"ט לא כתיב עיי\"ש, הרי דיו\"ט הוא רק באיסור מלאכה, ולמה נקראו ימי חנוכה ימים טובים מפני שנוהג בהם הלל והודאה בלי איסור מלאכה, ונראה דהנה בזוה\"ק דביו\"ט מאיר מאור שנברא ביום הראשון הגנוז לצדיקים לעת\"ל, והא דנגנז משום הרשעים שאינן כדאי להשתמש בו, וכבר פרשנו משום שהי' נוטלין אותו לחיצוניות, וע\"כ אינו מאיר אלא ביום שנאסר בו מלאכה, שלעומת השמירה ממלאכה האור ההוא נמי משומר ממגע נכרי, אך בחנוכה שמצוה להניחו ברה\"ר להאיר את גבול החיצונים שהוא רה\"ר, וכבר פרשנו שבזה מגרשין את החיצונים אף מגבול רשותם וכענין שבת דכלהו ערקין לנוקבא דתהומא רבא מפחד שלא תאכלם אש הגדולה של קדושת שבת, וכן הוא בחנוכה, וע\"כ בחנוכה אין חשש מגע נכרי ואין לחוש שלא...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "שני המאמרים פותחים בהבנת שם ימים טובים שניתן לחנוכה אף שמותר בהם בעשיית מלאכה, על פי יסוד החידושי הרי\"ם והזוהר שביום טוב מאיר האור שנברא ביום הראשון. במאמרנו מבואר שההלל וההודאה מעוררים הארה זו, ובפרשת מקץ מבואר הטעם שמועיל הדבר בלא איסור מלאכה: שכן בדרך כלל שמירת האור הגנוז ממגע נכרי תלויה בשביתה ממלאכה, ואילו בחנוכה קדושת המצוה עצמה משמרת אותו.",
       "verification": {

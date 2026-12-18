@@ -713,7 +713,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5681-02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9164,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -757,15 +757,15 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-c5ccf652",
-      "angle_label_he": "כיוון: דברי המדרש וביאור תיקון הלב והשכל",
       "source_url": "https://www.sefaria.org/Amos_9.13",
       "quote_spans": [
         [
           0,
           112
         ]
-      ]
+      ],
+      "angle_id": "ang-c5ccf652",
+      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-02-s01-552",
@@ -794,7 +794,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5681-02-s01-552",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8814,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -843,9 +843,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-b80921ba",
-      "angle_label_he": "כיוון: דברי המדרש וביאור תיקון הלב והשכל"
+      ]
     },
     {
       "citation_id": "cit-iv-vayigash-5681-02-s01-01",
@@ -874,9 +872,9 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-vayigash-5681-02-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -884,7 +882,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -896,8 +894,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-b8f59127",
-      "angle_label_he": "תפקיד אפרים ויהודה בעבודת ה׳",
+      "angle_id": "ang-bc301ab6",
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
       "expounding_sources": [
         {
           "sefaria_ref": "Metzudat David on Hosea 10:11:4",
@@ -943,7 +941,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5681-02-s01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -972,7 +970,7 @@
         ]
       ],
       "angle_id": "ang-63861c63",
-      "angle_label_he": "כיוון: הבדל עבודת יוסף כשבת הדוחה רע"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
     },
     {
       "citation_id": "cit-vayigash-5681-02-06",
@@ -1001,7 +999,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5681-02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8087,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1021,7 +1019,7 @@
       },
       "quote_spans": [
         [
-          6,
+          0,
           40
         ]
       ],
@@ -1030,7 +1028,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cd6cfb96",
-      "angle_label_he": "פשט הפסוק דרכתי לי יהודה",
+      "angle_label_he": "ביאור משל דריכת הענבים והקשת במדת התלהבות לב יהודה",
       "expounding_sources": [
         {
           "sefaria_ref": "Abarbanel on Zechariah 9:13:1",
@@ -1070,7 +1068,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5681-02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1099,7 +1097,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
       "angle_id": "ang-1df8d15a",
-      "angle_label_he": "כיוון: דברי המדרש וביאור תיקון הלב והשכל"
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף"
     },
     {
       "citation_id": "cit-vayigash-5681-02-07",
@@ -1128,7 +1126,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5681-02-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1156,8 +1154,8 @@
           154
         ]
       ],
-      "angle_id": "ang-4aaca1ef",
-      "angle_label_he": "כיוון: דברי המדרש וביאור תיקון הלב והשכל"
+      "angle_id": "ang-f65b0c37",
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף"
     },
     {
       "citation_id": "cit-vayigash-5681-02-14",
@@ -1186,7 +1184,7 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vayigash-5681-02-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1209,7 +1207,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-297dfd1c",
-      "angle_label_he": "כיוון: דברי המדרש וביאור תיקון הלב והשכל"
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-02-s01-553",
@@ -1238,7 +1236,7 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5681-02-s01-553",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5898,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -1261,9 +1259,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Abarbanel_on_Judges_17.1.6",
-      "angle_id": "ang-455f3a8e",
-      "angle_label_he": "כיוון: דברי המדרש וביאור תיקון הלב והשכל"
+      "source_version_url": "https://www.sefaria.org/Abarbanel_on_Judges_17.1.6"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-02-s01-554",
@@ -1293,13 +1289,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5681-02-s01-554",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1341,7 +1337,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5681-02-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1377,9 +1373,7 @@
           288,
           318
         ]
-      ],
-      "angle_id": "ang-fcf3e50d",
-      "angle_label_he": "כיוון: ביאור מעלת יהודה המקדש שם שמים"
+      ]
     },
     {
       "citation_id": "cit-iv-vayigash-5681-02-s02-01",
@@ -1408,7 +1402,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-iv-vayigash-5681-02-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7914,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1446,7 +1440,7 @@
         ]
       ],
       "angle_id": "ang-c5ccf652",
-      "angle_label_he": "כיוון: דברי המדרש וביאור תיקון הלב והשכל"
+      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים"
     },
     {
       "citation_id": "cit-vayigash-5681-02-09",
@@ -1475,7 +1469,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5681-02-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8214,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1517,7 +1511,7 @@
         ]
       ],
       "angle_id": "ang-3fddc416",
-      "angle_label_he": "יוסף שקידש שם שמים בסתר",
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
       "expounding_sources": [
         {
           "sefaria_ref": "Chanukat HaTorah 41:1",
@@ -1557,7 +1551,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5681-02-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7491,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1579,8 +1573,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "angle_id": "ang-fc715297",
-      "angle_label_he": "כיוון: ביאור מעלת יהודה המקדש שם שמים",
       "quote_spans": [
         [
           126,
@@ -1615,7 +1607,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5681-02-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1644,7 +1636,7 @@
         ]
       ],
       "angle_id": "ang-12d3e0a8",
-      "angle_label_he": "תיאור השבטים כהרים ונוטפי עסיס",
+      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים",
       "expounding_sources": [
         {
           "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 93:5:4",
@@ -1693,7 +1685,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5681-02-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1721,8 +1713,8 @@
           504
         ]
       ],
-      "angle_id": "ang-395ed00f",
-      "angle_label_he": "תיקון הגלות והגאולה בזכות יוסף",
+      "angle_id": "ang-3ee9cad7",
+      "angle_label_he": "יוסף תיקן במצרים את ארבעת הפגמים עבורו ועבור כלל ישראל",
       "expounding_sources": [
         {
           "sefaria_ref": "Rashi on Bereshit Rabbah 84:5:1",
@@ -1772,13 +1764,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5681-02-s03-555",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1820,7 +1812,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5681-02-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1843,7 +1835,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-54ad6a2d",
-      "angle_label_he": "יופי תוארו של יוסף במצרים",
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
       "expounding_sources": [
         {
           "sefaria_ref": "Harchev Davar on Genesis 39:6",
@@ -1890,13 +1882,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5681-02-s03-557",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1938,7 +1930,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5681-02-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3921,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1964,7 +1956,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-a184dbb9",
-      "angle_label_he": "כיוון: שאלת הצורך בלהבת יוסף להכנעת עשו"
+      "angle_label_he": "שאלת הצורך בלהבת יוסף להכנעת עשו מעבר לאש של יעקב"
     },
     {
       "citation_id": "cit-vayigash-5681-02-12",
@@ -1993,7 +1985,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5681-02-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2017,12 +2009,12 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
-          35,
+          27,
           113
         ]
       ],
       "angle_id": "ang-ff6bfddb",
-      "angle_label_he": "פירוש הפסוק הנה אלהינו זה",
+      "angle_label_he": "הנהגת יוסף בהסתר בגלות כהגנה מחיצונים עד מלחמת עמלק",
       "expounding_sources": [
         {
           "sefaria_ref": "Shadal on Isaiah 25:9:2",
@@ -2062,7 +2054,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5681-02-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9216,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2091,7 +2083,7 @@
         ]
       ],
       "angle_id": "ang-c5ccf652",
-      "angle_label_he": "פשט הפסוק ונגש חורש בקוצר",
+      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים",
       "expounding_sources": [
         {
           "sefaria_ref": "Metzudat David on Amos 9:13:1",
@@ -2145,7 +2137,7 @@
       "parallel_id": "par-vayigash-5681-02-07",
       "tier": "ayen_od",
       "seg_index": 2,
-      "dibur_hamatchil_he": "במדרש הנה ימים באים נאום ה' ונגש חורש בקוצר ודורך",
+      "dibur_hamatchil_he": "ויש לפרש נמי הא דדורך ענבים זה",
       "target_work": {
         "sefer_he": "עבודת ישראל",
         "author_he": "ספר עבודת ישראל - מסכת אבות - מהמגיד מקאזניץ",

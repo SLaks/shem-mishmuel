@@ -473,7 +473,7 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vaeschanan-5676-04-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9501,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
@@ -515,7 +515,7 @@
         ]
       ],
       "angle_id": "ang-f88fe8da",
-      "angle_label_he": "גדר עמידה בקבלת עול מלכות שמים",
+      "angle_label_he": "פתיחת המדרש בקבלת מלכות שמים מעומד והקבלת עומד ומהלך למלאך",
       "expounding_sources": [
         {
           "sefaria_ref": "Etz Yosef on Devarim Rabbah 2:31:3",
@@ -555,13 +555,13 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5676-04-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7871,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7345,
           "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -570,6 +570,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "DANGLING_PREFIX_TAIL"
           ],
           "recommended_action": "blind_review_span_boundary_integrity"
@@ -578,9 +579,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-18381b63",
-      "angle_label_he": "כיוון: פתיחת המדרש בקבלת מלכות שמים מעומד"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vaeschanan-5676-04-01",
@@ -609,7 +608,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5676-04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -638,7 +637,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-c8a17886",
-      "angle_label_he": "הילוך האדם בין המלאכים העומדים",
+      "angle_label_he": "פתיחת המדרש בקבלת מלכות שמים מעומד והקבלת עומד ומהלך למלאך",
       "expounding_sources": [
         {
           "sefaria_ref": "Metzudat David on Zechariah 3:7:5",
@@ -678,13 +677,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vaeschanan-5676-04-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -727,13 +726,13 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vaeschanan-5676-04-s03-054",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6486,
-          "weakest_dimension": "lexical_fidelity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6568,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4529,
-            "relevance": 0.8367,
+            "lexical_fidelity": 0.474,
+            "relevance": 0.8744,
             "topic_alignment": 0.4552,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -742,7 +741,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "quote_spans": [
@@ -754,9 +753,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-de607ae8",
-      "angle_label_he": "כיוון: הגדרת העבודה כעול והסיבה לשמות עומד"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-04-s03-055",
@@ -786,14 +783,14 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vaeschanan-5676-04-s03-055",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6997,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9321,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.5115,
-            "relevance": 0.9,
-            "topic_alignment": 0.639,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -801,15 +798,13 @@
             "chronological_plausibility": 0.95
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
       "source_version_title": "Otzaria Open Jewish Library",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D%20%D7%A9%D7%A1/%D7%A8%D7%A9%D7%99/%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%91%D7%91%D7%9C%D7%99%20-%20%D7%91%D7%A8%D7%9B%D7%95%D7%AA%20-%20%D7%A8%D7%A9%D7%99.txt",
-      "angle_id": "ang-55dac60f",
-      "angle_label_he": "כיוון: הגדרת העבודה כעול והסיבה לשמות עומד"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D%20%D7%A9%D7%A1/%D7%A8%D7%A9%D7%99/%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%91%D7%91%D7%9C%D7%99%20-%20%D7%91%D7%A8%D7%9B%D7%95%D7%AA%20-%20%D7%A8%D7%A9%D7%99.txt"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-04-s04-056",
@@ -838,7 +833,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vaeschanan-5676-04-s04-056",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7975,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -865,9 +860,7 @@
           125,
           323
         ]
-      ],
-      "angle_id": "ang-3e57f863",
-      "angle_label_he": "כיוון: ביאור קבלת עול מלכות שמים ברבי"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5676-04-03",
@@ -896,7 +889,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5676-04-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -925,7 +918,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-bee87ff1",
-      "angle_label_he": "כיוון: שלוש מידות הקדושה דוד יוסף ויעקב"
+      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב"
     },
     {
       "citation_id": "cit-vaeschanan-5676-04-05",
@@ -954,7 +947,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5676-04-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -977,7 +970,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-b8bbef08",
-      "angle_label_he": "טעימת טוב השם מתוך הקושי",
+      "angle_label_he": "יישוב רמז המדרש שמי שכבר טעם מתיקות העבודה עולו הוא בעמידה",
       "expounding_sources": [
         {
           "sefaria_ref": "Romemot El on Psalms 34:9:3",
@@ -1026,7 +1019,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5676-04-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1047,9 +1040,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html",
-      "angle_id": "ang-f7e556ff",
-      "angle_label_he": "כיוון: יישוב רמז המדרש שמי שכבר טעם"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html"
     }
   ],
   "parallels": [
@@ -1111,7 +1102,7 @@
       "sefaria_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah%2C_Vayetzei_20.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...שנמצאים באדם הוא, שאף שלפעמים הם במדרגה תחתונה יכולים לקפוץ ולהתהפך מהיפך להיפך, וכענין דכתיב (ויחי נ) ואתם חשבתם עלי רעה אלהים חשבה לטובה. וכן ע\"י תשובה, שיתחרט האדם וישוב מחטאו לבל ישוב עוד לכסלה, אז זדונות נחשבים לו לזכיות כדאיתא (יומא פו:). ויש עוד ענין קפיצה ודילוג בדברים הטובים מעיקרם כמו במצוה או בעבודת ה', והוא שאף שלעין אדם נראה כי קטן הוא ונעשה בהשתדלות מועט, אבל השי\"ת יכול להגדיל את המצוה והעבודה למרבה ולהגדילה, וכדכתיב (ישעיהו מ״ט:ד׳) אני אמרתי לריק יגעתי וגו' אכן משפטי את ה' ופעולתי את אלהי. אבל לא כן המלאכים, כי אם יחטאו לפי דעתם ויעתקו כחוט השערה מרצון השי\"ת, אזי הם עומדים תמיד בזו המדרגה ואין בכחם לתקן את אשר עותו, ואם הם עומדים בבהירות האור, אזי המה עומדים לעולם בזו המדרגה ואין בכחם להתעלות יותר מזהפאכמו שהובא בתפארת יוסף פרשת במדבר ד\"ה איש על דגלו: והענין בזה כמו שביאר כבוד אזמו\"ר זללה\"ה,...",
+      "target_excerpt_he": "...וכן ע\"י תשובה, שיתחרט האדם וישוב מחטאו לבל ישוב עוד לכסלה, אז זדונות נחשבים לו לזכיות כדאיתא (יומא פו:). ויש עוד ענין קפיצה ודילוג בדברים הטובים מעיקרם כמו במצוה או בעבודת ה', והוא שאף שלעין אדם נראה כי קטן הוא ונעשה בהשתדלות מועט, אבל השי\"ת יכול להגדיל את המצוה והעבודה למרבה ולהגדילה, וכדכתיב (ישעיהו מ״ט:ד׳) אני אמרתי לריק יגעתי וגו' אכן משפטי את ה' ופעולתי את אלהי. אבל לא כן המלאכים, כי אם יחטאו לפי דעתם ויעתקו כחוט השערה מרצון השי\"ת, אזי הם עומדים תמיד בזו המדרגה ואין בכחם לתקן את אשר עותו, ואם הם עומדים בבהירות האור, אזי המה עומדים לעולם בזו המדרגה ואין בכחם להתעלות יותר מזהפאכמו שהובא בתפארת יוסף פרשת במדבר ד\"ה איש על דגלו:...",
       "relationship_type": "complementary_angle",
       "footnote_he": "הבית יעקב מוסיף זווית מקבילה על יתרון האדם שיכול להתהפך ולהתעלות מדרגא לדרגא, בשונה מהמלאך הקבוע במקומו ואינו יכול לעלות.",
       "verification": {
@@ -1150,7 +1141,7 @@
       "sefaria_url": "https://www.sefaria.org/Tur%2C_Orach_Chayim_61",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...ראשיהם וקוראין אותו באימה ביראה ברתת ובזיע אבל הקב\"ה יתברך שמו אומר לישראל קראו ק\"ש פרוטגמא דידי הרי לא הטרחתי עליכם לקרותה לא עומדים ולא פרועי ראש אלא בלכתך בדרך אבל באימה וביראה וברתת ובזיע מיהא צריך יש נוהגין לומר תחלה אמ\"נ וי\"א שמוסיפין אמן אמ\"נ ונותנין טעם לדבריהם שק\"ש יש בה רמ\"ח תיבות כמנין איבריו של אדם אלא שחסר ד' ומכוונים להשלים באלו ד' והרמ\"ה השיב על זה בתשובה וכתב ודאי אם הקדים וסיים הבוחר בעמו ישראל באהבה קודם ש\"צ יכול לענות אמן כשיסיים ש\"צ דלאו עונה אמן אחר ברכותיו הוא אלא אחר ש\"צ והפסקה ליכא דלא גרע משאלת שלום דמפסקינן בין ברכה שנייה לשמע אבל מי שעונה אמן אחר ברכת עצמו בין יחיד בין ציבור הוי טעות ונקרא בור והוי הפסקה בדבר שלא היה לו להפסיק וכל שכן המפסיק באמן אמ\"נ דאיכא תלת דמפסיק בין ברכה לקריאה ועוד דמפיק שם שמים לבטלה ועבר בלא תשא דהזכרת השם הכא לית ליה עניינא דמדכר לה לא להבוחר בעמו ישראל...",
+      "target_excerpt_he": "הלכות קריאת שמע ויקראנה ביראה ובכוונה כתב ר\"ע לשוייה איניש לקריאת שמע בכל זמן דקרי לה כפרוטגמא חדשה פירוש פרוטגמא כתב המלך על בני מדינתו שק\"ש הוא פרוטגמא דהקב\"ה והכי איתא במדרש א\"ר ברכיה מלך בשר ודם משגר פרוטגמא שלו למדינה מה הם עושין כל בני המדינה עומדין על רגליהם ופורעים את ראשיהם וקוראין אותו באימה ביראה ברתת ובזיע אבל הקב\"ה יתברך שמו אומר לישראל קראו ק\"ש פרוטגמא דידי הרי לא הטרחתי עליכם לקרותה לא עומדים ולא פרועי ראש אלא בלכתך בדרך אבל באימה וביראה וברתת ובזיע מיהא צריך יש נוהגין לומר תחלה אמ\"נ וי\"א שמוסיפין אמן אמ\"נ ונותנין טעם לדבריהם שק\"ש יש בה רמ\"ח תיבות כמנין איבריו של אדם אלא שחסר ד' ומכוונים להשלים באלו ד' והרמ\"ה השיב על זה בתשובה וכתב ודאי אם הקדים וסיים הבוחר בעמו ישראל באהבה קודם ש\"צ יכול לענות אמן כשיסיים ש\"צ דלאו עונה אמן אחר ברכותיו הוא אלא אחר ש\"צ...",
       "relationship_type": "halachic_bridge",
       "footnote_he": "הטור מדגיש כי קריאת שמע אינה מצריכה עמידה מצד הטורח אלא אימה ויראה, ומשלים את הצד ההלכתי של דברי המדרש.",
       "verification": {

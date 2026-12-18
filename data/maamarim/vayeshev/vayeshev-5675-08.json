@@ -781,7 +781,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayeshev-5675-08-s02-120",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.784,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -813,9 +813,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
-      "angle_id": "ang-c77547e6",
-      "angle_label_he": "כיוון: שאלת הקשר בין מילה לדיינים המקיימים"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s02-02",
@@ -842,7 +840,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-03-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7871,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -877,7 +875,7 @@
         }
       ],
       "angle_id": "ang-ea0a4d7c",
-      "angle_label_he": "כיוון: שאלת הקשר בין מילה לדיינים המקיימים"
+      "angle_label_he": "שאלת הקשר בין מילה לדיינים המקיימים את העולם במשפט"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s02-03",
@@ -905,7 +903,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-03-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9295,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -933,9 +931,7 @@
           260,
           434
         ]
-      ],
-      "angle_id": "ang-090be81e",
-      "angle_label_he": "כיוון: שאלת הקשר בין מילה לדיינים המקיימים"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s02-04",
@@ -962,7 +958,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-03-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4152,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -992,9 +988,7 @@
           13,
           87
         ]
-      ],
-      "angle_id": "ang-9a76463c",
-      "angle_label_he": "כיוון: שאלת הקשר בין מילה לדיינים המקיימים"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s02-05",
@@ -1021,7 +1015,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-03-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7364,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1049,9 +1043,7 @@
           276,
           287
         ]
-      ],
-      "angle_id": "ang-f8296bf2",
-      "angle_label_he": "כיוון: שאלת הקשר בין מילה לדיינים המקיימים"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s02-06",
@@ -1078,13 +1070,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-03-s02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1092,17 +1084,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-86220c5d",
-      "angle_label_he": "כיוון: שאלת הקשר בין מילה לדיינים המקיימים"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s03-01",
@@ -1129,7 +1121,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-03-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3016,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -1153,9 +1145,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-a7b36a32",
-      "angle_label_he": "כיוון: תפקיד הדיין להגביל מלמטה את כוח"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s03-02",
@@ -1182,7 +1172,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-03-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7914,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1207,12 +1197,12 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
-          66,
+          62,
           105
         ]
       ],
       "angle_id": "ang-bb58ec76",
-      "angle_label_he": "כיוון: תפקיד הדיין להגביל מלמטה את כוח"
+      "angle_label_he": "תפקיד הדיין להגביל מלמטה את כוח החיצונים לצורך העולם בלבד"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s03-03",
@@ -1239,14 +1229,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-03-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6977,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7143,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5599,
-            "relevance": 0.6329,
-            "topic_alignment": 0.6767,
+            "lexical_fidelity": 0.5855,
+            "relevance": 0.652,
+            "topic_alignment": 0.6967,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1276,9 +1266,7 @@
           344,
           476
         ]
-      ],
-      "angle_id": "ang-aaa1653c",
-      "angle_label_he": "כיוון: תפקיד הדיין להגביל מלמטה את כוח"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s03-04",
@@ -1305,13 +1293,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-03-s03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1319,8 +1307,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1336,9 +1326,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-7fc7f96f",
-      "angle_label_he": "כיוון: תפקיד הדיין להגביל מלמטה את כוח"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s03-05",
@@ -1365,7 +1353,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-03-s03-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7308,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
@@ -1402,9 +1390,7 @@
           120,
           154
         ]
-      ],
-      "angle_id": "ang-516c957d",
-      "angle_label_he": "כיוון: תפקיד הדיין להגביל מלמטה את כוח"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s03-06",
@@ -1431,7 +1417,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-03-s03-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1468,9 +1454,7 @@
           45,
           66
         ]
-      ],
-      "angle_id": "ang-bfa1c398",
-      "angle_label_he": "כיוון: תפקיד הדיין להגביל מלמטה את כוח"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s03-07",
@@ -1497,7 +1481,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-03-s03-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1519,9 +1503,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-3c1fee11",
-      "angle_label_he": "כיוון: תפקיד הדיין להגביל מלמטה את כוח"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s03-08",
@@ -1548,7 +1530,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-03-s03-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9216,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1576,9 +1558,7 @@
           265,
           305
         ]
-      ],
-      "angle_id": "ang-5d4a4d92",
-      "angle_label_he": "כיוון: תפקיד הדיין להגביל מלמטה את כוח"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s04-03",
@@ -1605,7 +1585,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-03-s04-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4359,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1633,9 +1613,7 @@
           39,
           104
         ]
-      ],
-      "angle_id": "ang-598ea3fd",
-      "angle_label_he": "כיוון: עד שבעה ימים הערלה נחוצה לאבר"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s04-04",
@@ -1662,7 +1640,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-03-s04-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5608,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -1690,9 +1668,7 @@
           38,
           115
         ]
-      ],
-      "angle_id": "ang-b77cab64",
-      "angle_label_he": "כיוון: עד שבעה ימים הערלה נחוצה לאבר"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s05-01",
@@ -1719,7 +1695,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-03-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6891,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1749,9 +1725,7 @@
           122,
           560
         ]
-      ],
-      "angle_id": "ang-9ee7558b",
-      "angle_label_he": "כיוון: יישוב קושיית השאגת אריה שאין"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s05-02",
@@ -1778,7 +1752,7 @@
         "confidence": 0.75,
         "audit_id": "aud-cit-vayeshev-5675-03-s05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6072,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -1805,8 +1779,6 @@
           548
         ]
       ],
-      "angle_id": "ang-bb0d3528",
-      "angle_label_he": "כיוון: יישוב קושיית השאגת אריה שאין",
       "source_license": "CC BY-SA 4.0",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Otzaria Library (via Dicta Library)",
@@ -1837,13 +1809,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vayeshev-5675-03-s06-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1889,7 +1861,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-vayeshev-5675-08-06-076",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7663,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1931,9 +1903,7 @@
           151,
           160
         ]
-      ],
-      "angle_id": "ang-e2aa6395",
-      "angle_label_he": "כיוון: האבני נזר מתרץ מדוע לא מל"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s06-05",
@@ -1960,7 +1930,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-03-s06-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.725,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1992,8 +1962,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-55a8b593",
-      "angle_label_he": "כיוון: האבני נזר מתרץ מדוע לא מל",
       "quote_spans": [
         [
           80,
@@ -2030,13 +1998,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-03-s07-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2044,8 +2012,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -2058,9 +2028,7 @@
           265,
           305
         ]
-      ],
-      "angle_id": "ang-83cb0706",
-      "angle_label_he": "כיוון: מילת אברהם הייתה הכרעת משפט לקבוע"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s07-02",
@@ -2087,7 +2055,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-03-s07-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6412,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2124,9 +2092,7 @@
           39,
           69
         ]
-      ],
-      "angle_id": "ang-ea379e7d",
-      "angle_label_he": "כיוון: מילת אברהם הייתה הכרעת משפט לקבוע"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s07-03",
@@ -2153,7 +2119,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-03-s07-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2184,9 +2150,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-a7a1cd82",
-      "angle_label_he": "כיוון: מילת אברהם הייתה הכרעת משפט לקבוע"
+      ]
     }
   ],
   "parallels": [
@@ -2208,7 +2172,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Yitro_9.14",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...מונעים בפני', וע\"ז יש משפט אם יש להם עוד שליטה עלי', וזהו שגר צריך שלשה והם ב\"ד שפוסקין שמעתה אין להם עלי' עוד שליטה, ויוצא הגרות לפועל וכחות החיצונים מסתלקין, וכן היא ענין מילה דבמדרש ריש וירא דרשו הא דכתיב אם אמאס משפט עבדי ואמתי בריבם עמדי, על מילת העבדים כי הערלה יש לה שליטה וחפיא על ברית קודש, וכמו למטה כן כביכול למעלה כבזוה\"ק (ח\"ג מ\"ד.) דהא בההיא זימנא דמתכנשא עמא קדישא לאעברא ההוא ערלה מקמי ברית קב\"ה כניש כל פמליא דילי' ואתגלי ודאי לאעברא לההיא ערלה לעילא מקמי ברית קיימא קדישא דהא כל עובדין דישראל עבדין לתתא מתערא עובדא לעילא...",
+      "target_excerpt_he": "...ויוצא הגרות לפועל וכחות החיצונים מסתלקין, וכן היא ענין מילה דבמדרש ריש וירא דרשו הא דכתיב אם אמאס משפט עבדי ואמתי בריבם עמדי, על מילת העבדים כי הערלה יש לה שליטה וחפיא על ברית קודש, וכמו למטה כן כביכול למעלה כבזוה\"ק (ח\"ג מ\"ד.) דהא בההיא זימנא דמתכנשא עמא קדישא לאעברא ההוא ערלה מקמי ברית קב\"ה כניש כל פמליא דילי' ואתגלי ודאי לאעברא לההיא ערלה לעילא מקמי ברית קיימא קדישא דהא כל עובדין דישראל עבדין לתתא מתערא עובדא לעילא עכ\"ל, וע\"כ מילה נתראה משפט כבמדרש הנ\"ל שהמשפט מברר שמעתה אין להערלה עוד שליטה, וע\"כ יתרו שנתגייר במילה וטבילה והרצאת דמים כמשפט כמ\"ש הרמב\"ן בהא דויבוא משה ואהרן וכל זקני ישראל לאכול לחם עם חותן משה לפני האלקים ביום חתונתו כי חתן דמים הוא עכ\"ל, והנה הוא כל צורתו ומהותו במדה\"ד והמשפט כי כקטן שנולד דמי ולולא בירור הדין והמשפט לא הי' נולד, ע\"כ לו נאה ולו יאה...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בסוגייתנו מקשר השם משמואל את דברי הזוהר על התעוררות המילה למעלה אל מלאכת הדיין המכריע מתי פסק הצורך בכוחות החיצונים. במאמר יתרו מפתח המחבר את אותה זיקה עצמה על דרך המשפט בגרות שבית דין פוסק בו שאין לחיצונים עוד שליטה, ומשווה זאת אל דרשת המדרש אם אמאס משפט עבדי על מילת העבדים של אברהם ואל אותו מאמר הזוהר.",
       "verification": {
@@ -2280,7 +2244,7 @@
       "sefaria_url": "https://www.sefaria.org/Akeidat_Yitzchak_43.1.14",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...בצורתו ועליכם אמר לא ידעו ולא יבינו בחשכה יתהלכו ימוטו כל מוסדי ארץ כי יש מהם שלא ידעו שרש הדין ועקרו ואם ידעו זה לא יבינו להוציא דבר מתוך דבר ואפילו בדברים אשר בהם ילמדו ענין מענין בחשכה יתהלכו. ימוטו כל מוסדי ארץ הפך מה שאמר (שבת י'.) כל הדן דין אמת לאמתו נעשה שותף להקב\"ה במעשה שמים וארץ כי באמת על הדין העולם עומד (אבות פ\"א) וכתיב (משלי כ״ט:ד׳) מלך במשפט יעמיד ארץ. ולזה אמר אני אמרתי אלהים אתם ושותפין לי להעמיד העולם ביושר ההנהנה עד שתהיו כלכם בני עליון כענין שנאמר ואתם תהיו לי ממלכת כהנים וגוי קדוש ונאמר על כלל האומה (דברים...",
+      "target_excerpt_he": "...ימוטו כל מוסדי ארץ הפך מה שאמר (שבת י'.) כל הדן דין אמת לאמתו נעשה שותף להקב\"ה במעשה שמים וארץ כי באמת על הדין העולם עומד (אבות פ\"א) וכתיב (משלי כ״ט:ד׳) מלך במשפט יעמיד ארץ. ולזה אמר אני אמרתי אלהים אתם ושותפין לי להעמיד העולם ביושר ההנהנה עד שתהיו כלכם בני עליון כענין שנאמר ואתם תהיו לי ממלכת כהנים וגוי קדוש ונאמר על כלל האומה (דברים י״ד:א׳) בנים אתה לה' אלהיכם וזה יושלם להם על ידי הנהגת הרועים השלמה. אכן כאדם תמותין. ירצה אכן בנטותכם מהכונה כאדם שאין לו שותפות עם העליונים תמותין ולא יהיה לכם יתרון על הב\"ח הבלתי מדברים כי כמות זה כן מות זה בהעדר השלמות. זולתי כי במה שהם אדם ימותו בכבוד על משכבותם והב\"ח ימותו על פני השדה סחוב והשלך....",
       "relationship_type": "complementary_angle",
       "footnote_he": "העקידת יצחק מציג את שותפות הדיין במעשה בראשית כהעמדת העולם ביושר ההנהגה מול סכנת ימוטו כל מוסדי ארץ. תפיסה זו משלימה את הגדרת תפקיד הדיינים בסוגייתנו כהגבלת הכוחות החיצוניים שכל עניינם להשחית ולהחריב את העולם.",
       "verification": {

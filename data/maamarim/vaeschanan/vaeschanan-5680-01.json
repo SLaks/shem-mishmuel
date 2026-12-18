@@ -1992,7 +1992,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5680-01-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9388,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2015,7 +2015,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-0fbbcadb",
-      "angle_label_he": "כיוון: הבאת רש״י והמדרש על הזדרזות משה"
+      "angle_label_he": "הבאת רש״י והמדרש על הזדרזות משה ודוד לקיים מצוות"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-06",
@@ -2044,7 +2044,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5680-01-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.639,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -2075,7 +2075,7 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-e692c151",
-      "angle_label_he": "מקור דין קליטת ערי המקלט",
+      "angle_label_he": "הבאת רש״י והמדרש על הזדרזות משה ודוד לקיים מצוות",
       "expounding_sources": [
         {
           "sefaria_ref": "Mizrachi, Deuteronomy 4:41:2",
@@ -2124,7 +2124,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-vaeschanan-5680-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2162,7 +2162,7 @@
         ]
       ],
       "angle_id": "ang-76cfd89f",
-      "angle_label_he": "אהבת המצוות והרמז בכסף",
+      "angle_label_he": "הבאת רש״י והמדרש על הזדרזות משה ודוד לקיים מצוות",
       "expounding_sources": [
         {
           "sefaria_ref": "Chomat Anakh on Ecclesiastes 5:9:1",
@@ -2202,13 +2202,13 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vaeschanan-5680-01-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7463,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.694,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.835,
+            "relevance": 0.55,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2216,8 +2216,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2239,8 +2241,8 @@
           26
         ]
       ],
-      "angle_id": "ang-91863d54",
-      "angle_label_he": "כיוון: הבאת רש״י והמדרש על הזדרזות משה"
+      "angle_id": "ang-e7934f92",
+      "angle_label_he": "הבאת רש״י והמדרש על הזדרזות משה ודוד לקיים מצוות"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-08",
@@ -2269,7 +2271,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-vaeschanan-5680-01-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9104,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2318,7 +2320,7 @@
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html",
       "angle_id": "ang-b624a623",
-      "angle_label_he": "זירוז משה להפריש ערי מקלט",
+      "angle_label_he": "הבאת רש״י והמדרש על הזדרזות משה ודוד לקיים מצוות",
       "expounding_sources": [
         {
           "sefaria_ref": "Chiddushei HaRadal on Devarim Rabbah 2:26:1",
@@ -2376,8 +2378,8 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5680-01-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8907,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.897,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2386,7 +2388,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.92
           },
@@ -2399,8 +2401,6 @@
       "source_version_title": "Shenei Luchot HaBrit, based on Amsterdam, 1698 ed. Part III",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001881900",
       "attribution_note_he": "דברי האריז״ל מליקוטי תורה פרשת שופטים מובאים כלשונם בשל״ה בית דוד בעניין זרעו של הבל והריגת המצרי",
-      "angle_id": "ang-29bdfb1d",
-      "angle_label_he": "כיוון: דברי האריז״ל בעניין הריגת המצרי והקושיא",
       "cited_via": [
         {
           "citation_id": "cit-cue-vaeschanan-5680-01-s04-092",
@@ -2445,7 +2445,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5680-01-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2473,8 +2473,6 @@
           104
         ]
       ],
-      "angle_id": "ang-23042715",
-      "angle_label_he": "כיוון: קשר הלשון והברית לגלות כחשיפת הנעלם",
       "cited_via": [
         {
           "citation_id": "cit-cue-vaeschanan-5680-01-s04-092",
@@ -2484,7 +2482,9 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-cue-vaeschanan-5680-01-s04-092"
         }
-      ]
+      ],
+      "angle_id": "ang-23042715",
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s04-092",
@@ -2514,13 +2514,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5680-01-s04-092",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2578,7 +2578,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5680-01-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2607,7 +2607,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "angle_id": "ang-b8f88d77",
-      "angle_label_he": "הצדקת הריגת המצרי על פי סנהדרין",
+      "angle_label_he": "דברי האריז״ל בעניין הריגת המצרי והקושיא שהרי כדין הרגו משה",
       "expounding_sources": [
         {
           "sefaria_ref": "Malbim on Exodus 2:12:2",
@@ -2647,14 +2647,14 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5680-01-s04-093",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8607,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.73,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7935,
-            "relevance": 0.9,
-            "topic_alignment": 0.8589,
+            "lexical_fidelity": 0.57,
+            "relevance": 0.8603,
+            "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2662,7 +2662,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2674,9 +2674,7 @@
           218,
           228
         ]
-      ],
-      "angle_id": "ang-958d9477",
-      "angle_label_he": "כיוון: דברי האריז״ל בעניין הריגת המצרי והקושיא"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-29",
@@ -2705,13 +2703,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vaeschanan-5680-01-29",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2754,7 +2752,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5680-01-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8756,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2777,7 +2775,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-2f7e6c08",
-      "angle_label_he": "טעם דין עיר מקלט וגואל הדם",
+      "angle_label_he": "הקושיא מדוע הותר דם הרוצח בשוגג היוצא מחוץ לעיר מקלטו",
       "expounding_sources": [
         {
           "sefaria_ref": "Ralbag Beur HaMilot on Torah, Numbers 35:26:1",
@@ -2835,7 +2833,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5680-01-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2864,7 +2862,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "angle_id": "ang-67fd634a",
-      "angle_label_he": "מחלוקת התנאים ביוצא מעיר מקלט",
+      "angle_label_he": "הקושיא מדוע הותר דם הרוצח בשוגג היוצא מחוץ לעיר מקלטו",
       "expounding_sources": [
         {
           "sefaria_ref": "Meiri on Makkot 12a:7",
@@ -2913,7 +2911,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-vaeschanan-5680-01-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9216,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2940,9 +2938,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-3712e992",
-      "angle_label_he": "כיוון: ראיה מדואג שמי שדמו מותר"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s11-094",
@@ -2972,30 +2968,30 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vaeschanan-5680-01-s11-094",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7175,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.3159,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5775,
-            "relevance": 0.7173,
-            "topic_alignment": 0.6905,
+            "lexical_fidelity": 0.18,
+            "relevance": 0.0,
+            "topic_alignment": 0.0452,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Bereshit_Rabbah_6.9.4",
-      "angle_id": "ang-ec31bb75",
-      "angle_label_he": "כיוון: השוואת עניין התשובה לעיר מקלט כביטול"
+      "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Bereshit_Rabbah_6.9.4"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s11-095",
@@ -3024,7 +3020,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vaeschanan-5680-01-s11-095",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7914,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -3051,9 +3047,7 @@
           334,
           375
         ]
-      ],
-      "angle_id": "ang-6826e5ab",
-      "angle_label_he": "כיוון: השוואת עניין התשובה לעיר מקלט כביטול"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-14",
@@ -3082,7 +3076,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5680-01-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8351,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3109,9 +3103,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "angle_id": "ang-f4191ce0",
-      "angle_label_he": "כיוון: טובת החוטא בקביעת החכמה ומהפך"
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-15",
@@ -3140,7 +3132,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5680-01-15",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3162,8 +3154,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-aa461f5e",
-      "angle_label_he": "כיוון: חטא ישראל בשליטת יוון כהתרשלות בקידוש"
+      "angle_id": "ang-8735aaea",
+      "angle_label_he": "חטא ישראל בשליטת יוון כהתרשלות בקידוש במותר ובנשיאת פנים"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-16",
@@ -3192,13 +3184,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5680-01-16",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3206,8 +3198,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "quote_spans": [
@@ -3220,8 +3214,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-6bac0770",
-      "angle_label_he": "כיוון: קושיית המפרשים על התנחומא שאין תשובה",
       "cited_via": [
         {
           "citation_id": "cit-cue-vaeschanan-5680-01-s14-096",
@@ -3260,7 +3252,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vaeschanan-5680-01-s14-096",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.911,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3300,9 +3292,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-5d72f605",
-      "angle_label_he": "כיוון: קושיית המפרשים על התנחומא שאין תשובה"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-17",
@@ -3336,7 +3326,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5680-01-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8704,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3363,9 +3353,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Torat Emet 363",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
-      "angle_id": "ang-92140d34",
-      "angle_label_he": "כיוון: הבחנה בין סליחה פשוטה"
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s15-097",
@@ -3395,13 +3383,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5680-01-s15-097",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3443,9 +3431,9 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5680-01-18",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9112,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9174,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8833,
@@ -3453,7 +3441,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -3465,8 +3453,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
-      "angle_id": "ang-6e371278",
-      "angle_label_he": "כיוון: היעדר מידת הביטול באומות העולם",
       "quote_spans": [
         [
           24,
@@ -3506,13 +3492,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5680-01-s17-098",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3554,7 +3540,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5680-01-19",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9241,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3581,9 +3567,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-76283ada",
-      "angle_label_he": "כיוון: שורש מידת הביטול בישראל נובע מביטולו"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-01",
@@ -3612,13 +3596,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5680-01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3626,8 +3610,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "quote_spans": [
@@ -3639,9 +3625,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-aa71c8e7",
-      "angle_label_he": "כיוון: שורש מידת הביטול בישראל נובע מביטולו"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-21",
@@ -3670,7 +3654,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5680-01-21",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3697,9 +3681,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-d162ce29",
-      "angle_label_he": "כיוון: דיוק בפסוק כאשר ישא האומן"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-02",
@@ -3728,7 +3710,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5680-01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3751,7 +3733,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-1cae3c31",
-      "angle_label_he": "ביטול הנפש כיונק לפני אמו",
+      "angle_label_he": "דיוק בפסוק כאשר ישא האומן את היונק כרמז להחדרת הביטול",
       "expounding_sources": [
         {
           "sefaria_ref": "Rashi on Psalms 131:2:2",
@@ -3791,7 +3773,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5680-01-23",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3818,9 +3800,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-e9f9edaa",
-      "angle_label_he": "כיוון: ביאור הזוהר שמשה רבנו הוא בעל"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-24",
@@ -3849,7 +3829,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5680-01-24",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7949,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3872,7 +3852,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-037bf6b2",
-      "angle_label_he": "כיוון: בחינת תעלומות חכמה והאין שבענוות הכהנים"
+      "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-25",
@@ -3901,7 +3881,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5680-01-25",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3930,7 +3910,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-23042715",
-      "angle_label_he": "כיוון: קשר הלשון והברית לגלות כחשיפת הנעלם"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vag-vaeschanan-5680-01-20-019",
@@ -3960,7 +3940,7 @@
         "confidence": 0.75,
         "audit_id": "aud-cit-vag-vaeschanan-5680-01-20-019",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.4031,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -3984,9 +3964,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Shaar HaPesukim",
-      "source_version_url": "http://www.hebrew.grimoar.cz/vital/saar_ha-pasukim.htm",
-      "angle_id": "ang-bc7b9b27",
-      "angle_label_he": "כיוון: סיוע כוח משה לגולים ויישוב דברי"
+      "source_version_url": "http://www.hebrew.grimoar.cz/vital/saar_ha-pasukim.htm"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-27",
@@ -4015,7 +3993,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5680-01-27",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -4051,9 +4029,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-08058321",
-      "angle_label_he": "כיוון: יישוב המדרש על שירת משה"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-26",
@@ -4082,7 +4058,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5680-01-26",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8463,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -4120,9 +4096,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html",
-      "angle_id": "ang-eae1353f",
-      "angle_label_he": "כיוון: יישוב המדרש על שירת משה"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s21-099",
@@ -4152,13 +4126,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5680-01-s21-099",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4201,14 +4175,14 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vaeschanan-5680-01-s22-101",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.75,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.714,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6098,
-            "relevance": 0.8401,
-            "topic_alignment": 0.7156,
+            "lexical_fidelity": 0.5775,
+            "relevance": 0.682,
+            "topic_alignment": 0.6977,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -4228,9 +4202,7 @@
           114,
           123
         ]
-      ],
-      "angle_id": "ang-d5586c9e",
-      "angle_label_he": "כיוון: יישוב רש״י והמדרש שבהפרשת הערים הטביע"
+      ]
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s22-102",
@@ -4260,7 +4232,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vaeschanan-5680-01-s22-102",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.643,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -4283,9 +4255,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bamidbar_Rabbah_11.2.2",
-      "angle_id": "ang-092469ce",
-      "angle_label_he": "כיוון: יישוב רש״י והמדרש שבהפרשת הערים הטביע"
+      "source_version_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bamidbar_Rabbah_11.2.2"
     }
   ],
   "parallels": [
@@ -4347,7 +4317,7 @@
       "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef%2C_Nasso_245",
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
-      "target_excerpt_he": "ולתקן זה לבש שמואל חלוקן של ישראל, ור\"ל כמו שכתבנו לעיל, גם שהי' משה רבינו ע\"ה בכל ביתי נאמן (במדבר יב, ז), מכל מקום כשבאו ישראל לידי חטא התאוו תאוה ובקשו עלילה וכו', בא משה לידי חטא ג\"כ שאמר הצאן ובקר ישחט להם, וכתבנו לעיל שזה נמשך לו מצד כי שרש ישראל למשה הוא כמ\"ש (עי' במדבר יא, כא) שש מאות אלף אנכי בקרבו, בחטא ישראל נמשך פגם וחסרון האמנה ובטחון קצת גם למשה, וה\"נ בכל דור ודור ודורשיו, נמצא על ידי חטא ישראל נמשך קצת חטא לשמואל ג\"כ כאלו חטא אותו חטא שחטאו הם, וזה הי' לתכלית שיפשוט לבושו וילבוש לבוש ישראל, דוגמת המשל שלבש השר לבושו של בן מלך בגדי הדיוט כדי שיתחבר עמו להשיבו לאביו המלך, וה\"נ כשבא שמואל לאותו מדריגה הבין שהי' לתכלית זה שישוב בתשובה עם כל מדריג[ו]ת אלו באשר הוא שם, ויהי ה' אלהיו עמו ויעל על ידי אומרו חטאנו עבור כולם. ואתי שפיר שא' שלבש חלוקן של ישראל, על ידי שבא למדה שלהם שנק' לבוש, ואז אמר...",
+      "target_excerpt_he": "ולתקן זה לבש שמואל חלוקן של ישראל, ור\"ל כמו שכתבנו לעיל, גם שהי' משה רבינו ע\"ה בכל ביתי נאמן (במדבר יב, ז), מכל מקום כשבאו ישראל לידי חטא התאוו תאוה ובקשו עלילה וכו', בא משה לידי חטא ג\"כ שאמר הצאן ובקר ישחט להם, וכתבנו לעיל שזה נמשך לו מצד כי שרש ישראל למשה הוא כמ\"ש (עי' במדבר יא, כא) שש מאות אלף אנכי בקרבו, בחטא ישראל נמשך פגם וחסרון האמנה ובטחון קצת גם למשה, וה\"נ בכל דור ודור ודורשיו, נמצא על ידי חטא ישראל נמשך קצת חטא לשמואל ג\"כ כאלו חטא אותו חטא שחטאו הם, וזה הי' לתכלית שיפשוט לבושו וילבוש לבוש ישראל, דוגמת המשל שלבש השר לבושו של בן מלך בגדי הדיוט כדי שיתחבר עמו להשיבו לאביו המלך, וה\"נ כשבא שמואל לאותו מדריגה הבין שהי' לתכלית זה שישוב בתשובה עם כל מדריג[ו]ת אלו באשר הוא שם, ויהי ה' אלהיו עמו ויעל על ידי אומרו חטאנו עבור כולם....",
       "relationship_type": "complementary_angle",
       "footnote_he": "התולדות יעקב יוסף מבאר שמתוך היות משה שורש ישראל יורד הצדיק להתחבר עמם ולהשיבם אל אביהם שבשמים.",
       "verification": {

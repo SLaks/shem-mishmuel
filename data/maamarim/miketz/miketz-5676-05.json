@@ -213,7 +213,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5676-05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -234,9 +234,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-4263fae3",
-      "angle_label_he": "כיוון: ביאור שם יום טוב בחנוכה בלי"
+      "source_version_url": "https://www.sefaria.org"
     },
     {
       "citation_id": "cit-miketz-5676-05-03",
@@ -265,7 +263,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5676-05-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.894,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -292,9 +290,7 @@
           360,
           409
         ]
-      ],
-      "angle_id": "ang-daaa75d1",
-      "angle_label_he": "כיוון: ביאור שם יום טוב בחנוכה בלי"
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5676-05-s01-171",
@@ -324,7 +320,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-miketz-5676-05-s01-171",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6825,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -346,14 +342,14 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-5f72112e",
-      "angle_label_he": "כיוון: ביאור שם יום טוב בחנוכה בלי",
       "quote_spans": [
         [
           323,
           359
         ]
-      ]
+      ],
+      "angle_id": "ang-5f72112e",
+      "angle_label_he": "ביאור שם יום טוב בחנוכה בלי איסור מלאכה מחמת גירוש"
     }
   ],
   "parallels": [
@@ -453,7 +449,7 @@
       "sefaria_url": "https://www.sefaria.org/Derekh_Mitzvotekha,_The_commandment_of_kindling_the_Chanukah_candle_2",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "א) הנה מבואר בפע\"ח בענין ההפרש בין שבת ומועדי ה' לחנוכה ופורים שבשבת ובג' רגלים הוא יחוד זו\"נ פב\"פ דהיינו שעולת עד בחי' כתר שלו ומתייחדת עם הז\"א, אבל בחנוכה ופורים קומתה רק עד בחי' נה\"י כבחול אלא שמקבלת מן ההוד דז\"א בעצמה שלא ע\"י יעקב ואח\"כ מתייחדת עם יעקב, ואמנם ע\"י הדלקת נר חנוכה [אנו] ממשיכים לה הארה מן האורות דיחודים עליונים דפב\"פ ולפי שהמשכה זו באה בהיותה מקבלת בהוד לכן קבעו לומר על הניסים בהודאה כו', ולהבין ולהשכיל בדברי קדשו של האריז\"ל, הנה עיקר ההפרש ע\"פ פשוט בין נס דפסח לנס דחנוכה ופורים שנס דפסח הוא היציאה מעבדות לחירות דהיינו מיסורי הגוף ששיעבדו בהם מצרים בפרך בעבודה קשה משא\"כ נס דחנוכה ופורים הוא שניצולו משכחת הדת שע\"ז לבד היתה עיקר הגזירה כמ\"ש ביקש להשכיחם תורתך כו' וכן בפורים ודתיהם שונות כו' (מג\"א ג' ח') שאם היו ישראל מכניעים לדתם ח\"ו לא היו מבקשים יותר אלא שישראל עם קדושו נתנו נפשם על הדת...",
+      "target_excerpt_he": "א) הנה מבואר בפע\"ח בענין ההפרש בין שבת ומועדי ה' לחנוכה ופורים שבשבת ובג' רגלים הוא יחוד זו\"נ פב\"פ דהיינו שעולת עד בחי' כתר שלו ומתייחדת עם הז\"א, אבל בחנוכה ופורים קומתה רק עד בחי' נה\"י כבחול אלא שמקבלת מן ההוד דז\"א בעצמה שלא ע\"י יעקב ואח\"כ מתייחדת עם יעקב, ואמנם ע\"י הדלקת נר חנוכה [אנו] ממשיכים לה הארה מן האורות דיחודים עליונים דפב\"פ ולפי שהמשכה זו באה בהיותה מקבלת בהוד לכן קבעו לומר על הניסים בהודאה כו', ולהבין ולהשכיל בדברי קדשו של האריז\"ל, הנה עיקר ההפרש ע\"פ פשוט בין נס דפסח לנס דחנוכה ופורים שנס דפסח הוא היציאה מעבדות לחירות דהיינו מיסורי הגוף ששיעבדו בהם מצרים בפרך בעבודה קשה משא\"כ נס דחנוכה ופורים הוא שניצולו משכחת הדת שע\"ז לבד היתה עיקר הגזירה כמ\"ש ביקש להשכיחם תורתך כו' וכן בפורים ודתיהם שונות כו' (מג\"א ג' ח') שאם היו ישראל מכניעים לדתם ח\"ו לא היו מבקשים יותר...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בעל דרך מצותיך מבאר על פי כתבי האריז״ל כי בחנוכה ופורים ממשיכים הארה מן הייחודים העליונים דווקא באמצעות הדלקת הנר ומידת ההודאה.",
       "verification": {

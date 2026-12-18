@@ -751,7 +751,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "פם ים: טעות דפוס, צ\"ל פס ים (ובספריא: פסים פסים)"
+        "girsa_variant_note_he": "פם ים: טעות דפוס, צ\"ל פס ים (ובנוסח המקור: פסים פסים)"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -759,22 +759,24 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-01-s11-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8842,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6879,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8381,
-            "relevance": 0.8711,
-            "topic_alignment": 0.9134,
+            "relevance": 0.872,
+            "topic_alignment": 0.911,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_provider": "sefaria",
@@ -823,9 +825,7 @@
           308,
           558
         ]
-      ],
-      "angle_id": "ang-bb2b2fc4",
-      "angle_label_he": "כיוון: תמיהת המדרש בתליית קריעת הים בשנאה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s11-02",
@@ -853,7 +853,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-01-s11-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.851,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -885,8 +885,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-d1b4be89",
-      "angle_label_he": "כיוון: ראיות ממדרשי נורא עלילה שהכל סובב"
+      "angle_id": "ang-c29c7f8b",
+      "angle_label_he": "ראיות ממדרשי נורא עלילה שהכל סובב בהשגחה לקיים הגזירה"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s11-03",
@@ -913,7 +913,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-01-s11-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -945,8 +945,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-a73fcb0e",
-      "angle_label_he": "כיוון: תמיהת המדרש בתליית קריעת הים בשנאה"
+      "angle_id": "ang-02beefd7",
+      "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת"
     },
     {
       "citation_id": "cit-iv-vayeshev-5675-03-s01-01",
@@ -975,7 +975,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-iv-vayeshev-5675-03-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1012,8 +1012,8 @@
           87
         ]
       ],
-      "angle_id": "ang-29bbee45",
-      "angle_label_he": "כיוון: תמיהת המדרש בתליית קריעת הים בשנאה"
+      "angle_id": "ang-dee9f0a2",
+      "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s11-04",
@@ -1040,7 +1040,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-01-s11-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8023,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1070,7 +1070,7 @@
         ]
       ],
       "angle_id": "ang-07ce1fd2",
-      "angle_label_he": "כיוון: תמיהת המדרש בתליית קריעת הים בשנאה"
+      "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s11-05",
@@ -1097,14 +1097,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-01-s11-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.4701,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.4665,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4417,
-            "relevance": 0.3391,
-            "topic_alignment": 0.1842,
+            "relevance": 0.3171,
+            "topic_alignment": 0.1819,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1129,7 +1129,7 @@
         ]
       ],
       "angle_id": "ang-3051ef10",
-      "angle_label_he": "כיוון: תמיהת המדרש בתליית קריעת הים בשנאה"
+      "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s11-06",
@@ -1156,7 +1156,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-01-s11-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1180,7 +1180,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-88a973ed",
-      "angle_label_he": "כיוון: תמיהת המדרש בתליית קריעת הים בשנאה"
+      "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s12-01",
@@ -1207,7 +1207,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-01-s12-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8214,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1237,7 +1237,7 @@
           "exact_text": "עשה לו כתונת פסים",
           "quote_spans": [
             [
-              80,
+              75,
               114
             ]
           ]
@@ -1248,9 +1248,7 @@
           80,
           114
         ]
-      ],
-      "angle_id": "ang-4ee6e541",
-      "angle_label_he": "כיוון: יוסף והשבת כממוצעים המחברים בין עולם"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s12-02",
@@ -1277,13 +1275,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-01-s12-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7409,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1291,8 +1289,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1301,7 +1301,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s12-03",
@@ -1328,13 +1328,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-01-s12-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7914,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7038,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1342,8 +1342,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1356,9 +1358,7 @@
           229,
           251
         ]
-      ],
-      "angle_id": "ang-ba7ef05a",
-      "angle_label_he": "כיוון: יוסף והשבת כממוצעים המחברים בין עולם"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s13-01",
@@ -1385,7 +1385,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-01-s13-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1413,9 +1413,7 @@
           532,
           550
         ]
-      ],
-      "angle_id": "ang-bb3bd10e",
-      "angle_label_he": "כיוון: היות הים בקריעתו ממוצע בין הטבע"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s14-01",
@@ -1442,13 +1440,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-01-s14-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6794,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6791,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4875,
-            "relevance": 0.8259,
+            "relevance": 0.8233,
             "topic_alignment": 0.6202,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1470,9 +1468,7 @@
           77,
           153
         ]
-      ],
-      "angle_id": "ang-5f9c48ac",
-      "angle_label_he": "כיוון: צורך ההבדלה והריחוק בשבת ובשמש כדי"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s14-02",
@@ -1499,13 +1495,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-01-s14-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1513,8 +1509,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1522,8 +1520,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-3dc26890",
-      "angle_label_he": "כיוון: היראה כשורש השמן והחכמה"
+      "angle_id": "ang-a6333e7a",
+      "angle_label_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול"
     },
     {
       "citation_id": "cit-vag-vayeshev-5675-01-14-067",
@@ -1553,14 +1551,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-vayeshev-5675-01-14-067",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6965,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.725,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5425,
-            "relevance": 0.7332,
-            "topic_alignment": 0.6632,
+            "lexical_fidelity": 0.5837,
+            "relevance": 0.7789,
+            "topic_alignment": 0.6953,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1591,9 +1589,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-9a1dd50e",
-      "angle_label_he": "כיוון: צורך ההבדלה והריחוק בשבת ובשמש כדי"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s14-03",
@@ -1620,13 +1616,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-01-s14-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1634,8 +1630,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1658,8 +1656,8 @@
           44
         ]
       ],
-      "angle_id": "ang-79100947",
-      "angle_label_he": "כיוון: היראה כשורש השמן והחכמה"
+      "angle_id": "ang-f1be8ef7",
+      "angle_label_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s14-04",
@@ -1686,14 +1684,14 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-01-s14-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9174,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6677,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.8833,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.4875,
+            "relevance": 0.7255,
+            "topic_alignment": 0.6202,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1701,7 +1699,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
@@ -1715,8 +1713,8 @@
           166
         ]
       ],
-      "angle_id": "ang-e3f9c1f5",
-      "angle_label_he": "כיוון: צורך ההבדלה והריחוק בשבת ובשמש כדי"
+      "angle_id": "ang-2934fa6d",
+      "angle_label_he": "צורך ההבדלה והריחוק בשבת ובשמש כדי לאפשר קבלת השפע"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s15-01",
@@ -1743,7 +1741,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-01-s15-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7914,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1771,9 +1769,7 @@
           65,
           87
         ]
-      ],
-      "angle_id": "ang-b31dc18a",
-      "angle_label_he": "כיוון: שנאת השבטים כעצת הבדלה הכרחית לקבלתם"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s15-02",
@@ -1800,13 +1796,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-01-s15-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1814,8 +1810,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1828,9 +1826,7 @@
           519,
           548
         ]
-      ],
-      "angle_id": "ang-15adfc06",
-      "angle_label_he": "כיוון: שנאת השבטים כעצת הבדלה הכרחית לקבלתם"
+      ]
     }
   ],
   "parallels": [
@@ -1851,7 +1847,7 @@
       "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem_40.26",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...נתבאר למעלה כי קריעת ים סוף התבקעות המים הטבעים, ולפיכך אמר כי בזכות יוסף נקרע הים, שהיה גובר על טבעו ומבקע יצרו הטבעי, ולפיכך בזכותו נקרע הים. וכמו שהתבאר לעיל אצל אברהם שבקע עצי עולה. וזהו גם כן בשביל עצמות יוסף, שהיה גובר על טבעו על ידי קדושת נפש(-ו-) האלקית שלו, וזה גורם שיבקע הים. והנה זה ראיה על מה שאמרנו למעלה, כי לעולם על ידי מעלה אלקית נבדלת נבקע הים הטבעי. וכבר היה מיוחד בזה יוסף הצדיק, שהיה הקדוש מן הערוה, וכל אשר הוא קדוש מן הערוה יש לו מעלה נבדלת, כמו שהתבאר בפרקים הקודמים, עיין שם, שיוסף היה תחלה מושל על מצרים, ובארנו...",
+      "target_excerpt_he": "ולדעת שמעון איש קטרון, בזכות עצמות יוסף נקרע, דכתיב (בראשית לט, יב) \"וינס החוצה וכו'\". כבר נתבאר למעלה כי קריעת ים סוף התבקעות המים הטבעים, ולפיכך אמר כי בזכות יוסף נקרע הים, שהיה גובר על טבעו ומבקע יצרו הטבעי, ולפיכך בזכותו נקרע הים. וכמו שהתבאר לעיל אצל אברהם שבקע עצי עולה. וזהו גם כן בשביל עצמות יוסף, שהיה גובר על טבעו על ידי קדושת נפש(-ו-) האלקית שלו, וזה גורם שיבקע הים. והנה זה ראיה על מה שאמרנו למעלה, כי לעולם על ידי מעלה אלקית נבדלת נבקע הים הטבעי. וכבר היה מיוחד בזה יוסף הצדיק, שהיה הקדוש מן הערוה, וכל אשר הוא קדוש מן הערוה יש לו מעלה נבדלת, כמו שהתבאר בפרקים הקודמים, עיין שם, שיוסף היה תחלה מושל על מצרים, ובארנו הטעם (למעלה פי\"א) שהמצרים הם נמשלים לחומר, וראוי ליוסף במה שהוא נבדל מן החומר, והיה מעלתו הצורה השלימה, להיות מושל עליהם....",
       "relationship_type": "lineage_root",
       "footnote_he": "המהר\"ל בספר גבורות ה' מייסד כי קריעת הים התרחשה בזכות יוסף מפני שקדושתו והתגברותו על יצרו הטבעי הקנו לו מעלה אלוקית נבדלת שבקעה את המים הטבעיים. השם משמואל בונה על שורש זה ומוסיף כי בקריעת הים נעשה הים גופו אמצעי בין הטבע למה שלמעלה מן הטבע, בדומה למידת יוסף הממוצעת המחברת בין דרגות רחוקות.",
       "verification": {
@@ -1888,7 +1884,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_4.5",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "נראה כי יוסף זכה ע\"י המכירה שנתבזה מהשבטים ויפשיטו כו'. וע\"י שלא הרהר אחר השם ית' והאמין כי הכל לטובה. עי\"ז וינס ויצא החוצה. שהי' לו סיוע שיוכל לבזות עצמו עבור רצון הבורא ית'. ויש ללמוד הרבה ממעשיות הללו שבתורה. איך לקבל כל הנהגות השי\"ת בשמחה ואהבה. כי הוא נורא עלילה כו'. וענין מכירת יוסף נראה כי הי' לפלא בעיני השבטים איך הבדיל יוסף עצמו ואחד עשר כוכבים כו' הלא י\"ב שבטי י\"ה הם. ובאמת אין פתרון לדבר זה. אך השי\"ת מסבב מסיבות שנעשו ב' בניו שבטים מנשה ואפרים. ושבט לוי נמנה בפ\"ע. והכל הי' אז בלי פירוש. ויוסף נתעלה באמת שלא הי' בכלל השבטים...",
+      "target_excerpt_he": "נראה כי יוסף זכה ע\"י המכירה שנתבזה מהשבטים ויפשיטו כו'. וע\"י שלא הרהר אחר השם ית' והאמין כי הכל לטובה. עי\"ז וינס ויצא החוצה. שהי' לו סיוע שיוכל לבזות עצמו עבור רצון הבורא ית'. ויש ללמוד הרבה ממעשיות הללו שבתורה. איך לקבל כל הנהגות השי\"ת בשמחה ואהבה. כי הוא נורא עלילה כו'. וענין מכירת יוסף נראה כי הי' לפלא בעיני השבטים איך הבדיל יוסף עצמו ואחד עשר כוכבים כו' הלא י\"ב שבטי י\"ה הם. ובאמת אין פתרון לדבר זה. אך השי\"ת מסבב מסיבות שנעשו ב' בניו שבטים מנשה ואפרים. ושבט לוי נמנה בפ\"ע. והכל הי' אז בלי פירוש. ויוסף נתעלה באמת שלא הי' בכלל השבטים כמ\"ש נזיר אחיו:",
       "relationship_type": "complementary_angle",
       "footnote_he": "השפת אמת על פרשת וישב מבחין בכך שיוסף הפריש עצמו מכלל השבטים ונתעלה למדרגה ייחודית, וכי בזיון המכירה וקבלת גזירת ההשגחה בשמחה הם שסייעו לו לעמוד בנסיונו במצרים. השם משמואל משלים זאת מן הצד שכנגד: מכיון שיוסף הוא הממוצע שדרכו מתברכים השבטים, נצרכה שנאתם אליו כהבדלה וריחוק בדומה לריחוק השמש מן הארץ, כדי שיוכלו לקבל משפעו בלא להבטל.",
       "verification": {
@@ -1925,7 +1921,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Passover_7.1-3",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...נינהו, אמונה פשוטה שהקב\"ה כל יכול ומשגיח ומעניש ומשכיר ומשדד הטבע, זה הי' להם במסורת האבות ובעיניהם ראו זה במצרים, אלא בקריעת י\"ס נתחדש להם אמונה שכל עניני האדם הדחקות והמניעות רח\"ל אף שהם למירוק, ודיחוי הפסולת מ\"מ עוד יש בהם תועלת עצום ותוספות מרובה, כמו שהי' על הים שלכאורה הי' ללוא צורך, שהרי דרכם לסיני לא הי' דרך הים כלל, ומתחלה הי' סוברים שזה למירוק לשבר אח לבביהם שיזדככו עוד יותר, אבל אח\"כ כשראו את מעלות טובות שהשיגו על הים, עד שכל שמם עברים, ע\"ש עברו ים, וראתה שפחה על הים וכו', מה שאי אפשר הי' להם להשיג אם לא באו להים, בזה קנו...",
+      "target_excerpt_he": "...עכ\"ל, ויש להבין דמאחר דיציאת מצרים קשה מקריעת י\"ס, הי' להם לקנות האמונה ביותר ביציאת מצרים מבי\"ס, ונראה דתרי גווני אמונה נינהו, אמונה פשוטה שהקב\"ה כל יכול ומשגיח ומעניש ומשכיר ומשדד הטבע, זה הי' להם במסורת האבות ובעיניהם ראו זה במצרים, אלא בקריעת י\"ס נתחדש להם אמונה שכל עניני האדם הדחקות והמניעות רח\"ל אף שהם למירוק, ודיחוי הפסולת מ\"מ עוד יש בהם תועלת עצום ותוספות מרובה, כמו שהי' על הים שלכאורה הי' ללוא צורך, שהרי דרכם לסיני לא הי' דרך הים כלל, ומתחלה הי' סוברים שזה למירוק לשבר אח לבביהם שיזדככו עוד יותר, אבל אח\"כ כשראו את מעלות טובות שהשיגו על הים, עד שכל שמם עברים, ע\"ש עברו ים, וראתה שפחה על הים וכו', מה שאי אפשר הי' להם להשיג אם לא באו להים, בזה קנו אמונה שלימה אשר כל ענינם וכל מאורעות שלהם הן לטוב והן למוטב כולם לתועלת עצום להם, ולא לדיחוי רע בלבד וזה לימוד גדול לכל...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמרנו מציין המחבר את דבריו הקודמים כי על הים קנו ישראל מדרגה שמעל הטבע ונעשו עברים על שם שעברו ים. במאמר פסח והגדה מפתח השם משמואל מהלך זה ומבאר כי הדחקות של קריעת ים סוף לא נועדו למרוק ולבירור בלבד, אלא להקנות לישראל אמונה מחודשת ותוספת מעלה אלוקית שלא היו יכולים להשיג בלעדיה.",
       "verification": {

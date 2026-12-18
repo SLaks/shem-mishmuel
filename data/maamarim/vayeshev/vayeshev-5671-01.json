@@ -484,7 +484,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -508,7 +508,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-e997ca35",
-      "angle_label_he": "כיוון: יסוד תלות שמירת השבת בשלמות הבריאה"
+      "angle_label_he": "יסוד תלות שמירת השבת בשלמות הבריאה ובחיבור שנים עשר השבטים"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s02-02",
@@ -535,7 +535,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -565,7 +565,7 @@
         ]
       ],
       "angle_id": "ang-c92a7a05",
-      "angle_label_he": "כיוון: יוסף כבחינת שבת המאחד את השבטים"
+      "angle_label_he": "יוסף כבחינת שבת המאחד את השבטים ואבדן האחדות במכירתו"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s02-03",
@@ -592,7 +592,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7364,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -614,9 +614,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "angle_id": "ang-ab657115",
-      "angle_label_he": "כיוון: יוסף כבחינת שבת המאחד את השבטים"
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s02-05",
@@ -643,13 +641,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vayeshev-5671-01-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -692,7 +690,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7413,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -722,7 +720,7 @@
         ]
       ],
       "angle_id": "ang-13048bf3",
-      "angle_label_he": "כיוון: טעם העלם יוסף מאביו על פי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s02-07",
@@ -749,14 +747,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s02-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.667,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.734,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4798,
-            "relevance": 0.7883,
-            "topic_alignment": 0.5738,
+            "lexical_fidelity": 0.5691,
+            "relevance": 0.8991,
+            "topic_alignment": 0.6839,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -785,8 +783,6 @@
           ]
         }
       ],
-      "angle_id": "ang-7a38d4e8",
-      "angle_label_he": "כיוון: יוסף כבחינת שבת המאחד את השבטים",
       "quote_spans": [
         [
           348,
@@ -821,14 +817,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayeshev-5671-01-s03-292",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.743,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7814,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5931,
-            "relevance": 0.8606,
-            "topic_alignment": 0.7026,
+            "lexical_fidelity": 0.653,
+            "relevance": 0.9,
+            "topic_alignment": 0.7493,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -857,9 +853,7 @@
           64,
           196
         ]
-      ],
-      "angle_id": "ang-dcdd91a4",
-      "angle_label_he": "כיוון: ביאור מעלת שכם הגורמת לפירוד"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s03-01",
@@ -886,7 +880,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5671-01-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6441,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
@@ -949,9 +943,7 @@
           11,
           129
         ]
-      ],
-      "angle_id": "ang-4e778d23",
-      "angle_label_he": "כיוון: ביאור מעלת שכם הגורמת לפירוד"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s03-02",
@@ -978,14 +970,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6963,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6831,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5115,
-            "relevance": 0.8543,
-            "topic_alignment": 0.639,
+            "lexical_fidelity": 0.4964,
+            "relevance": 0.8121,
+            "topic_alignment": 0.6301,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1006,9 +998,7 @@
           67,
           118
         ]
-      ],
-      "angle_id": "ang-3436e29d",
-      "angle_label_he": "כיוון: ביאור מעלת שכם הגורמת לפירוד"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s03-03",
@@ -1035,7 +1025,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.2989,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -1060,8 +1050,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-74b02643",
-      "angle_label_he": "כיוון: ביאור מעלת שכם הגורמת לפירוד"
+      "angle_id": "ang-9be4ab75",
+      "angle_label_he": "ביאור מעלת שכם הגורמת לפירוד ולפורעניות בשלשת המאורעות שבה"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s03-04",
@@ -1088,7 +1078,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.31,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -1119,8 +1109,8 @@
           53
         ]
       ],
-      "angle_id": "ang-8a875277",
-      "angle_label_he": "כיוון: ביאור המשל של קשת התפילה"
+      "angle_id": "ang-5f4b44af",
+      "angle_label_he": "ביאור מעלת שכם הגורמת לפירוד ולפורעניות בשלשת המאורעות שבה"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s03-05",
@@ -1152,7 +1142,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s03-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1174,9 +1164,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-61804c6a",
-      "angle_label_he": "כיוון: ביאור מעלת שכם הגורמת לפירוד"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s03-07",
@@ -1203,13 +1191,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vayeshev-5671-01-s03-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1266,7 +1254,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s03-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8478,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1305,8 +1293,8 @@
           75
         ]
       ],
-      "angle_id": "ang-3077faa0",
-      "angle_label_he": "כיוון: ביאור מעלת שכם הגורמת לפירוד"
+      "angle_id": "ang-42678be3",
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
     }
   ],
   "parallels": [
@@ -1328,7 +1316,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_8.1-13",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...יסבלו בניו כ\"כ שעבוד וימעדו ח\"ו קרסולי זרעו בגלותם, ע\"כ מוכרח הי' יוסף שלא לחוש על צערו של יעקב בלקיחת בנימין ממנו: ולפי האמור יתפרש לנו דעתו של יוסף שעשה השתדלות ע\"י שר המשקים אף שידע מעלתו שהוא בחי' שבת ואינו צריך להשתדלות, והשתדלות לאיש אשר הוא בבחי' שבת נחשב כמעט לחילול שבת, מ\"מ חשב כי בהיותו נפרד מאחיו שאז איננו בבחי' שבת, שוב נצרך להשתדלות וכמ\"ש וברכך ה' בכל אשר תעשה, בכדי שיהי' מקום להברכה והישועה לחול וכמ\"ש לעיל, אך מ\"מ נחשב לו לחטא, שהרי זה עצמו שנפרד מאחיו הי' הוא הגורם ע\"י הוצאת דיבה עליהם, ואלמלא חטא זה הקדום, הי' בבחי'...",
+      "target_excerpt_he": "...אם לקרבנך המציא לך הקב\"ה שנא' וישא אברהם את עיניו וירא והנה איל, למאכלך עאכו\"כ עכ\"ל, הרי שאכילת יצחק הי' גבוה מקרבן, ע\"כ אין תימא אם נאמר שכן הי' לסעודת י\"ב שבטים בסעודת שבת, והנה קרבן אמרו ז\"ל תבוא נפש ותכפר על הנפש, הרי שענין קרבן הוא להשלמת הנפש וע\"כ נמי הא דטבוח טבח הוא השלמת הנפש, והכנה היא במחשבה מדריגת המוח והשכל וא\"כ הצירוף של וטבוח טבח עם והכן הוא השלמת הנפש שהיא הלב ובצירוף המוח, והוא מקביל למדריגת שבת זכור ושמור, וע\"כ נרמז בכאן השמירת שבת של יוסף אחר שהתאחד עם אחיו שהם בבחי' הגוף דהיינו הלב, עם יוסף שהוא בבחי' הראש שהוא השכל כבמדרש סוף פ' ויחי הנ\"ל, וגם לפי הדברים האלה מובן נמי ששמירת שבת זכור ושמור שהוא מקביל למוח ולב יחדיו, הי' רק כשהתאחדו השבטים שהם בחי' הלב ליוסף שהוא בחי' הראש והשכל אז נשלמו ביוסף שתי הבחי' מעין מדריגת שבת, ע\"כ רק אז שמר את השבת ולא...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "כאן מתבאר שיוסף היה בחינת יום השבת ונפש הכוללת את כל השבטים מבלי לבטל את נפרדותם. בשם משמואל לפרשת מקץ מפותח הצד השני של אותה מהות: כל זמן שיוסף היה מאוחד עם אחיו עמד בבחינת שבת ולא נזקק להשתדלות טבעית, ואילו משנפרד מהם בעטיה של הוצאת הדיבה יצא מבחינת שבת ונזקק להשתדלות בדרך הטבע.",
       "verification": {
@@ -1366,7 +1354,7 @@
       "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayeshev_5",
       "source_provider": "sefaria",
       "source_license": "CC0",
-      "target_excerpt_he": "...שֶׁהָעוֹלָם נִשְׁעָן עָלָיו, וְהָיָה בִּמְקוֹם הַש\"י בָּעוה\"ז וְהֵם הָיוּ כָּל יִשְׂרָאֵל, כִּי בְּתֵיבַת אֶחָד שֶׁבִּשְׁמַע יִשְׂרָאֵל הָיוּ כּוּלָּם נִכְלָלִים, כִּי א' הוּא נֶגֶד יַעֲקֹב, וְהַח' נֶגֶד ח' בְּנֵי הַגְּבִירוֹת, וְד' נֶגֶד ד' בְּנֵי הַשְּׁפָחוֹת, וּכְפִי דַּעְתָּם הָיָה רְצוֹנוֹ לְהַפְרִיד הַיִּחוּד הַלָּזֶה, רַק יְהוּדָא אָמַר בְּחָכְמָתוֹ שֶׁאֵין הַמִּשְׁפָּט מְבוֹרָר כָּךְ כִּי אוּלַי הוּא טוֹב וְרַק אָנוּ טוֹעִין בּוֹ, ע\"כ יָעַץ אוֹתָם שֶׁיִּמְכְּרוּ אוֹתוֹ, הַיְינוּ שֶׁאָנוּ לֹא נַעֲשֶׂה לוֹ בְּיָדֵינוּ שׁוּם...",
+      "target_excerpt_he": "לֶהֱיוֹת כִּי הַשְּׁבָטִים דָּנוּ אוֹתוֹ תְּחִילָּה לְמִיתָה מֵחֲמַת שֶׁהֵבִיא אֶת דִּבָּתָם רָעָה אֶל אֲבִיהֶם וְהַחֵטְא הַזֶּה הָיָה נֶחְשָׁב בְּעֵינֵיהֶם לְחֵטְא בְּשׁוֹרֶשׁ חַיָּיו חָלִילָה, כִּי הָיָה מַפְרִיד בֵּינָם לְבֵין אֲבִיהֶם וְהָיָה נִרְאֶה בְּעֵינָם כְּמַפְרִיד הַיִּחוּד שֶׁל הקב\"ה עִם כְּנֶסֶת יִשְׂרָאֵל, כִּי יַעֲקֹב הָיָה אָז הַצַּדִּיק יְסוֹד עוֹלָם שֶׁהָעוֹלָם נִשְׁעָן עָלָיו, וְהָיָה בִּמְקוֹם הַש\"י בָּעוה\"ז וְהֵם הָיוּ כָּל יִשְׂרָאֵל, כִּי בְּתֵיבַת אֶחָד שֶׁבִּשְׁמַע יִשְׂרָאֵל הָיוּ כּוּלָּם נִכְלָלִים, כִּי א' הוּא נֶגֶד יַעֲקֹב, וְהַח' נֶגֶד ח' בְּנֵי הַגְּבִירוֹת, וְד' נֶגֶד ד' בְּנֵי הַשְּׁפָחוֹת, וּכְפִי דַּעְתָּם הָיָה רְצוֹנוֹ לְהַפְרִיד הַיִּחוּד הַלָּזֶה, רַק יְהוּדָא אָמַר בְּחָכְמָתוֹ שֶׁאֵין הַמִּשְׁפָּט מְבוֹרָר כָּךְ כִּי אוּלַי...",
       "relationship_type": "dialectical_contrast",
       "footnote_he": "לדעת השם משמואל נטייתם של השבטים לריחוק ונפרדות הצריכה את כחו המאחד של יוסף כנפש הכוללת, ומכירתו פגעה בכללות זו. לעומת זאת במי השילוח מוצג היפוך מרתק של התמונה: האחים עצמם נכללו יחד בתיבת אחד שבשמע ישראל, ובעיניהם נדמה יוסף כמי שמבקש להפריד ייחוד זה, עד שיהודה יעץ למוכרו מספק שמא הדין עמו.",
       "verification": {

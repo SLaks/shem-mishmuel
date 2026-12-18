@@ -391,14 +391,14 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5674-02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9295,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9292,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9433,
-            "relevance": 0.9338,
-            "topic_alignment": 0.9269,
+            "relevance": 0.9337,
+            "topic_alignment": 0.9241,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -427,9 +427,7 @@
           362,
           531
         ]
-      ],
-      "angle_id": "ang-ddb65427",
-      "angle_label_he": "כיוון: הקבלת יוסף ויהודה לשלש מצות הארץ"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5674-02-05",
@@ -458,7 +456,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5674-02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -490,7 +488,7 @@
         }
       ],
       "angle_id": "ang-e9f04e4f",
-      "angle_label_he": "כיוון: הקבלת יוסף ויהודה לשלש מצות הארץ"
+      "angle_label_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל"
     },
     {
       "citation_id": "cit-vayigash-5674-02-06",
@@ -519,14 +517,14 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5674-02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8032,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.803,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.6836,
-            "relevance": 0.8565,
-            "topic_alignment": 0.8785,
+            "relevance": 0.8552,
+            "topic_alignment": 0.8787,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -541,14 +539,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-fafc55ec",
-      "angle_label_he": "כיוון: יוסף הוא בחינת שבת",
       "quote_spans": [
         [
           236,
           266
         ]
-      ]
+      ],
+      "angle_id": "ang-fafc55ec",
+      "angle_label_he": "יוסף הוא בחינת שבת הכוללת שלמות המוח והלב כזכור ושמור"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-02-s01-420",
@@ -577,22 +575,24 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5674-02-s01-420",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5007,
           "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
+            "lexical_fidelity": 0.45,
             "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "topic_alignment": 0.0756,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "GENERIC_CUE_OR_GLUE_ANCHOR"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -600,7 +600,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Shemot_Rabbah_32.3.2",
       "angle_id": "ang-8dae11b6",
-      "angle_label_he": "כיוון: קושיות בהגשת יהודה ועיכוב הכרת החטא"
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית"
     },
     {
       "citation_id": "cit-vayigash-5674-02-08",
@@ -629,7 +629,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5674-02-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -658,7 +658,7 @@
         ]
       ],
       "angle_id": "ang-2dcb525a",
-      "angle_label_he": "נפילת עשו ביד בני רחל",
+      "angle_label_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל",
       "expounding_sources": [
         {
           "sefaria_ref": "Avodat HaKodesh (Ibn Gabbai) 3:41:7",
@@ -698,7 +698,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5674-02-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -726,8 +726,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-44e4e93d",
-      "angle_label_he": "כיוון: הקבלת יוסף ויהודה לשלש מצות הארץ"
+      "angle_id": "ang-d2c8cbef",
+      "angle_label_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-02-s01-421",
@@ -757,13 +757,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5674-02-s01-421",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -806,13 +806,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5674-02-s01-422",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -854,7 +854,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5674-02-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9332,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -883,7 +883,7 @@
         ]
       ],
       "angle_id": "ang-c907ebbf",
-      "angle_label_he": "כיוון: התאחדות המידות בישראל לעתיד וטעם"
+      "angle_label_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל"
     },
     {
       "citation_id": "cit-vayigash-5674-02-14",
@@ -912,13 +912,13 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5674-02-14",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -926,8 +926,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "quote_spans": [
@@ -940,8 +942,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-99c46b60",
-      "angle_label_he": "ברית שלום ואחדות יהודה ויוסף",
+      "angle_id": "ang-acb41286",
+      "angle_label_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל",
       "expounding_sources": [
         {
           "sefaria_ref": "Abarbanel on Ezekiel 37:26:1",
@@ -990,7 +992,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5674-02-15",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9241,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1017,9 +1019,7 @@
           255,
           281
         ]
-      ],
-      "angle_id": "ang-fe04e12a",
-      "angle_label_he": "כיוון: השגת שלשת מיני"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5674-02-16",
@@ -1048,7 +1048,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5674-02-16",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1071,7 +1071,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-e9f04e4f",
-      "angle_label_he": "תענוג הנשמות והשגת האל",
+      "angle_label_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל",
       "expounding_sources": [
         {
           "sefaria_ref": "Radak on Psalms 36:9:1",
@@ -1134,7 +1134,7 @@
       "parallel_id": "par-vayigash-5674-02-02",
       "tier": "iyun",
       "seg_index": 1,
-      "dibur_hamatchil_he": "בזמירות נוטרי ליום השביעי זכור ושמור להקם שמחם בבנין שלם",
+      "dibur_hamatchil_he": "בזמירות נוטרי ליום השביעי זכור ושמור להקם",
       "target_work": {
         "sefer_he": "שפת אמת",
         "author_he": "רבי יהודה אריה ליב אלתר מגור",
@@ -1146,7 +1146,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_23.3",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "במדרש אחד באחד יגשו ורוח לא יבוא ביניהם יהודה ויוסף כו'. כי יהודה ויוסף הם ב' כוללים של כל השבטים כי השבטים הם ד' דגלים לד' רוחות וי\"ב גבולים. ויהודה כלל הי\"ב כי הוא המלך. ויוסף מעלה כל השבטים למדריגה שלמעלה כי השבטים יש להם שרשים למעלה וכשנעשין אחדות אחד ע\"י יהודה אז מתדבקין בבחי' יוסף ומתעלין לעולם שלמעלה [ע' בס' זהרי חמה פ' ויחי ד' ר\"מ ב'] ויהודה בחי' שמור ויוסף בחי' זכור כי בזוה\"ק איתא כי יוסף בחי' השבת. ובספרים איתא בברכת יהודה אתה יודוך כו' כי הוא בחי' שבת ע\"ש ברקאנטי ורבינו בחיי. ושניהם אמת כי הם בחי' זכור ושמור בדיבור אחד נאמרו. והוא בחי' לחם משנה בשבת. לחם עוני לחם מן הארץ בחי' יהודה. ושמנה לחמו לחם מן השמים בחי' יוסף. דכתיב וישבות ביום השביעי אח\"כ ויברך ויקדש. השביתה הוא הכנת הכלי להיות העולם מוכן לקבל ברכה וקדושה והוא בחי' מנוחה. ובחי' יהודה הודאה הוא במקום שיש מחלוקת. מודים מכלל דפליגי. כי בעוה\"ז...",
+      "target_excerpt_he": "...כי יהודה ויוסף הם ב' כוללים של כל השבטים כי השבטים הם ד' דגלים לד' רוחות וי\"ב גבולים. ויהודה כלל הי\"ב כי הוא המלך. ויוסף מעלה כל השבטים למדריגה שלמעלה כי השבטים יש להם שרשים למעלה וכשנעשין אחדות אחד ע\"י יהודה אז מתדבקין בבחי' יוסף ומתעלין לעולם שלמעלה [ע' בס' זהרי חמה פ' ויחי ד' ר\"מ ב'] ויהודה בחי' שמור ויוסף בחי' זכור כי בזוה\"ק איתא כי יוסף בחי' השבת. ובספרים איתא בברכת יהודה אתה יודוך כו' כי הוא בחי' שבת ע\"ש ברקאנטי ורבינו בחיי. ושניהם אמת כי הם בחי' זכור ושמור בדיבור אחד נאמרו. והוא בחי' לחם משנה בשבת. לחם עוני לחם מן הארץ בחי' יהודה. ושמנה לחמו לחם מן השמים בחי' יוסף. דכתיב וישבות ביום השביעי אח\"כ ויברך ויקדש. השביתה הוא הכנת הכלי להיות העולם מוכן לקבל ברכה וקדושה והוא בחי' מנוחה. ובחי' יהודה הודאה הוא במקום שיש מחלוקת. מודים מכלל דפליגי....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "מקבילה מבית מדרש גור על תפקידי יהודה ויוסף ככוללים את השבטים.",
       "verification": {
@@ -1169,7 +1169,7 @@
       "parallel_id": "par-vayigash-5674-02-05",
       "tier": "ayen_od",
       "seg_index": 2,
-      "dibur_hamatchil_he": "בזמירות נוטרי ליום השביעי זכור ושמור להקם שמחם בבנין שלם",
+      "dibur_hamatchil_he": "שבת זכור ושמור בדבור אחד נאמרו שהוא",
       "target_work": {
         "sefer_he": "מגן אבות",
         "author_he": "רבי שלמה זלמן שניאורסון מקאפוסט",
@@ -1204,7 +1204,7 @@
       "parallel_id": "par-vayigash-5674-02-06",
       "tier": "ayen_od",
       "seg_index": 2,
-      "dibur_hamatchil_he": "בזמירות נוטרי ליום השביעי זכור ושמור להקם שמחם בבנין שלם",
+      "dibur_hamatchil_he": "אחד נאמרו שהוא דוגמת התאחדות יוסף ויהודה",
       "target_work": {
         "sefer_he": "ליקוטי הלכות",
         "author_he": "רבי נתן מברסלב",
@@ -1293,7 +1293,7 @@
       "sefaria_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah%2C_Vayeshev_7.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...ושקט ושאנן ואין מחריד, שיתחברו ויתאחדו יוסף ויהודה ויהיו לעץ אחד, כדכתיב (יחזקאל ל״ז:ט״ז) ואתה בן אדם קח לך עץ אחד וכתוב עליו ליהודה ולבני ישראל חבריו, ולקח עץ אחד וכתוב עליו ליוסף וגו' וקרב אותם אחד אל אחד לך לעץ אחד והיו לאחדים בידך וגו'. אבל בעוה\"ז שפעמים הוא יהודה ראש ההנהגה ופעמים הוא יוסף הצדיק ראש ההנהגה, אין נייחא ושקיטה לאדם שיוכל לפסוק מעבודת השי\"ת מללבן ולברר בירור אחר בירור וצירוף אחר צירוף, ואף בשעה שאדם מבורר לגמרי מצדו אזי נכונו לפניו בירורים מפעולות האומות, להעמיק ולהבין שמשורש אין בפעולותיהן שום רע, מאחר שגם הם נבראו מהשי\"ת, נמצא שמצד התולדה אין בהם רק טובנטעיין כל העניין במי השלוח ח\"א פרשת וישב ד\"ה וישב [א], וד\"ה וזה שנאמר הובאו דבריו לקמן אות יז בהערה קנג שם.. והמדות שבהם משרשם הם ג\"כ טובים, אכן מה שהם הוסיפו והתפשטו את עצמם באלו המדות בשטף הזדון זה הוא רק רע. וכגוונא דעשו, שזה ברור שמצד...",
+      "target_excerpt_he": "...ואתה אל תירא עבדי יעקב ואל תחת ישראל כי הנני מושיעך מרחוק ואת זרעך מארץ שבים ושב יעקב ושקט ושאנן ואין מחריד (ירמיהו מ״ו:כ״ז). הכתוב הזה מדבר בישועה העתידה לבא ב\"ב, שרק אז יתקיים ושב יעקב ושקט ושאנן ואין מחריד, שיתחברו ויתאחדו יוסף ויהודה ויהיו לעץ אחד, כדכתיב (יחזקאל ל״ז:ט״ז) ואתה בן אדם קח לך עץ אחד וכתוב עליו ליהודה ולבני ישראל חבריו, ולקח עץ אחד וכתוב עליו ליוסף וגו' וקרב אותם אחד אל אחד לך לעץ אחד והיו לאחדים בידך וגו'....",
       "relationship_type": "complementary_angle",
       "footnote_he": "הבית יעקב מדייק כי כל עוד הנהגת יוסף ויהודה נפרדות נמשך עמל הבירור, ואיחודם לעץ אחד מביא שקט ושלווה.",
       "verification": {
@@ -1334,7 +1334,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_3.1-11",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...ואיש תבונות ידלנה זה יהודה, אך בזוה\"ק (ר\"א:) מים עמוקים עצה בלב איש דא יהודה וכו' ואיש תבונות ידלנה זה יוסף, ונראה לפרש דמר אמר חדא ומר אמר חדא ולא פליגי ושניהם צודקים, דהנה במדרש לעיל מיני' כי הנה המלכים נועדו עברו יחדיו כי הנה המלכים זה יהודה ויוסף, ויש לדקדק שמשמע שבשביל שהי' מלכים הי' ההגשה, והלא אף בלתי היותם מלכים נמי, ובמדרש הנה ימים באים נאום ה' ונגש חורש בקוצר חורש זה יהודה [ובילקוט מסיים בה שנאמר ארכיב אפרים יחרוש יהודה], בקוצר זה יוסף והנה אנחנו מאלמים אלומים, ויש להבין הענין מהו שזה נקרא חורש וזה קוצר, וכ\"ק אבי אדומו\"ר זצל\"ה הגיד עפ\"י מאמר הש\"ס מ\"ק מה דרכו של חורש לרפויי ארעא שלעומתו בנפש האדם לרפות ולרכך את קשיות לבו והוא כענין שאמר הכתוב והסירותי את לב האבן מבשרכם ונתתי לכם לב בשר, וכמו שריפוי הארץ הוא צורך שתוכל לקבל לתוכה את גרעוני הזריעה, כן בנפש ריפוי וריכוך קשיות הלב הוא צורך לקבלת הארה...",
+      "target_excerpt_he": "...יוסף והנה אנחנו מאלמים אלומים, ויש להבין הענין מהו שזה נקרא חורש וזה קוצר, וכ\"ק אבי אדומו\"ר זצל\"ה הגיד עפ\"י מאמר הש\"ס מ\"ק מה דרכו של חורש לרפויי ארעא שלעומתו בנפש האדם לרפות ולרכך את קשיות לבו והוא כענין שאמר הכתוב והסירותי את לב האבן מבשרכם ונתתי לכם לב בשר, וכמו שריפוי הארץ הוא צורך שתוכל לקבל לתוכה את גרעוני הזריעה, כן בנפש ריפוי וריכוך קשיות הלב הוא צורך לקבלת הארה אלקית והוא לב נשבר ונכנע וזהו מדתו של יהודה ושל דהמע\"ה ודפח\"ח, ובדרך זו יש לפרש גם ענין קוצר עפ\"י מה שביאר כ\"ק אבי אדומו\"ר זצללה\"ה בספרו אגלי טל דענין מלאכת קוצר הוא במה שמפרידו מחומר הארץ דכל המחובר לקרקע הרי הוא כקרקע, ולעומתו יש לומר בנפש דשכל האדם המוטבע ומחובר לחומר האדם נחשב חומר לעומת שכל הנבדל ומופשט מחומר, וא\"כ זה שמבדיל ומפריד שכלו מחומרו עד ששב שכל הנבדל [וענין שכל הנבדל מבואר הרבה בדברי מהר\"ל...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר קודם בפרשת ויגש מבאר המחבר בשם האבני נזר שיהודה כחורש המרכך את קשיות הלב ויוסף כקוצר המקבל את ההארה.",
       "verification": {
@@ -1372,7 +1372,7 @@
       "sefaria_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_38.1.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...לכאן כי לכאורה לא היה לו להפסיק בפרשת יוסף. ומה שנראה לי בזה הוא כי הנה נודע ומבואר בשל\"ה הקדוש אשר הגם שעיקר המלוכה היא ליהודה מלכות בית דוד שנאמר בו (תהלים פ\"ט, ל\"ז) זרעו לעולם יהיה וכסאו כשמש נגדי. מכל מקום התחלת תיקון המלוכה מוכרח להיות מבניה של רחל כמו שאול קודם לדוד ומשיח בן יוסף קודם למשיח בן דוד. (כידוע כוונתו למארי קבלה בסוד (שמות ט\"ז, ה') והיה ביום הששי והכינו וגו' כי יסוד הוא המכין למלכות). ונראה שעל זה רמז הכתוב באמור הקב\"ה ליחזקאל (יחזקאל ל\"ז, ט\"ו-י\"ז) קח לך עץ אחד וכתוב עליו ליהודה ולבני ישראל חבריו וגו' ליוסף עץ אפרים וכל בית ישראל חבריו וקרב אותם אחד אל אחד וגו' והיו לאחדים בידך. כי עץ רומז למלכות על דרך שאמר דניאל (דניאל ד', י\"ז-י\"ט) אילנא די חזית וגו' אנת הוא מלכא וגו'. ועל כן שני המלכים קרב אחד אל אחד והיו לאחדים בידך כי שניהם אחד הם שזה מוכרח להכין להשני, ולבסוף עץ אחד הם שדוד עבדי נשיא...",
+      "target_excerpt_he": "...מכל מקום התחלת תיקון המלוכה מוכרח להיות מבניה של רחל כמו שאול קודם לדוד ומשיח בן יוסף קודם למשיח בן דוד. (כידוע כוונתו למארי קבלה בסוד (שמות ט\"ז, ה') והיה ביום הששי והכינו וגו' כי יסוד הוא המכין למלכות). ונראה שעל זה רמז הכתוב באמור הקב\"ה ליחזקאל (יחזקאל ל\"ז, ט\"ו-י\"ז) קח לך עץ אחד וכתוב עליו ליהודה ולבני ישראל חבריו וגו' ליוסף עץ אפרים וכל בית ישראל חבריו וקרב אותם אחד אל אחד וגו' והיו לאחדים בידך. כי עץ רומז למלכות על דרך שאמר דניאל (דניאל ד', י\"ז-י\"ט) אילנא די חזית וגו' אנת הוא מלכא וגו'. ועל כן שני המלכים קרב אחד אל אחד והיו לאחדים בידך כי שניהם אחד הם שזה מוכרח להכין להשני, ולבסוף עץ אחד הם שדוד עבדי נשיא להם לעולם. ועל כן בתחילת צמיחת מלוכת יוסף בעת בואו למצרים שהוא תחילת מלכותו שנאמר עליו מבית הסורים יצא למלוך....",
       "relationship_type": "lineage_root",
       "footnote_he": "הבאר מים חיים מביא בשם השל״ה כי יסוד הוא ההכנה למלכות, כסוד ערב שבת המכין את אחדות שני העצים.",
       "verification": {

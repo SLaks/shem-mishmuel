@@ -347,7 +347,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5680-02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -376,7 +376,7 @@
         ]
       ],
       "angle_id": "ang-b04f4f77",
-      "angle_label_he": "שליחת יהודה להורות לפניו גושנה",
+      "angle_label_he": "ביטול מדת הטרף לעתיד על ידי הדעת וחיבור המוח והלב",
       "expounding_sources": [
         {
           "sefaria_ref": "Abarbanel on Torah, Genesis 46:28",
@@ -425,7 +425,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5680-02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -448,7 +448,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-91e09ad0",
-      "angle_label_he": "זכות התפילה של משה ושמואל",
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
       "expounding_sources": [
         {
           "sefaria_ref": "Radak on Jeremiah 15:1:1",
@@ -512,7 +512,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-vayigash-5680-02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9269,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -552,9 +552,7 @@
           20,
           109
         ]
-      ],
-      "angle_id": "ang-9eaccce1",
-      "angle_label_he": "כיוון: הצגת שליחת יהודה ויסוד הצורך בכלי"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5680-02-03",
@@ -583,7 +581,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5680-02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -613,7 +611,7 @@
         }
       ],
       "angle_id": "ang-ff8e8809",
-      "angle_label_he": "משמעות רב עוד יוסף בני חי",
+      "angle_label_he": "שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו",
       "expounding_sources": [
         {
           "sefaria_ref": "Rashbam on Genesis 45:28:2",
@@ -663,13 +661,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5680-02-s02-538",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -720,7 +718,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5680-02-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -759,7 +757,7 @@
         }
       ],
       "angle_id": "ang-d310f2d8",
-      "angle_label_he": "ראיית הארץ והמשכת השפע האלהי",
+      "angle_label_he": "סוד ראיית הצדיק והתנאי להיות כלי ראוי לקבלת הברכה",
       "expounding_sources": [
         {
           "sefaria_ref": "Ralbag Beur HaMilot on Torah, Deuteronomy 3:25:1",
@@ -817,13 +815,13 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5680-02-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8463,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8459,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.8306,
+            "relevance": 0.827,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -858,8 +856,8 @@
           60
         ]
       ],
-      "angle_id": "ang-621c8047",
-      "angle_label_he": "כיוון: ביאור ראיית יעקב להמשכת הברכה"
+      "angle_id": "ang-8a7517f9",
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית"
     }
   ],
   "parallels": [
@@ -903,7 +901,7 @@
       "parallel_id": "par-vayigash-5680-02-03",
       "tier": "iyun",
       "seg_index": 1,
-      "dibur_hamatchil_he": "ואת יהודה שלח לפניו אל יוסף וגו' נראה לפרש עפ\"מ",
+      "dibur_hamatchil_he": "ואת יהודה שלח לפניו אל יוסף וגו'",
       "target_work": {
         "sefer_he": "עבודת ישראל",
         "author_he": "המגיד מקוזניץ",

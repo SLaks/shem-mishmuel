@@ -312,7 +312,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s11-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7964,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -341,8 +341,8 @@
           155
         ]
       ],
-      "angle_id": "ang-485e8d96",
-      "angle_label_he": "כיוון: התעוררות הדין על דיבת יוסף"
+      "angle_id": "ang-e203c553",
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s11-02",
@@ -369,13 +369,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s11-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7409,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -383,8 +383,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -393,7 +395,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s11-03",
@@ -421,7 +423,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5671-01-s11-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7546,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -451,7 +453,7 @@
         ]
       ],
       "angle_id": "ang-93412fa3",
-      "angle_label_he": "כיוון: בירור דיבת יוסף ומירוקו בעונש המאסר"
+      "angle_label_he": "כנגד אדום נזדמן ליוסף שמץ לשון הרע באי הוכחת אחיו"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s11-04",
@@ -478,7 +480,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5671-01-s11-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -501,8 +503,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-3ae482ee",
-      "angle_label_he": "כיוון: יישוב עונש השנתיים הנוספות ליוסף"
+      "angle_id": "ang-2651dd2a",
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s11-06",
@@ -529,7 +531,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s11-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5884,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -559,9 +561,7 @@
           255,
           273
         ]
-      ],
-      "angle_id": "ang-3dad656d",
-      "angle_label_he": "כיוון: התעוררות הדין על דיבת יוסף"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s11-07",
@@ -589,13 +589,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5671-01-s11-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8431,
-          "weakest_dimension": "lexical_fidelity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.799,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7905,
-            "relevance": 0.8178,
+            "relevance": 0.7028,
             "topic_alignment": 0.8566,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -613,7 +613,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-5ccbde34",
-      "angle_label_he": "כיוון: הקבלת בגדי לבן בשבת לכתונת פסים"
+      "angle_label_he": "הקבלת בגדי לבן בשבת לכתונת פסים ברחמים בלא עצב"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s11-08",
@@ -640,7 +640,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s11-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7346,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -668,9 +668,7 @@
           140,
           183
         ]
-      ],
-      "angle_id": "ang-d3413415",
-      "angle_label_he": "כיוון: התעוררות הדין על דיבת יוסף"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s11-09",
@@ -697,7 +695,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s11-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -726,8 +724,8 @@
           45
         ]
       ],
-      "angle_id": "ang-d25efc8a",
-      "angle_label_he": "כיוון: התעוררות הדין על דיבת יוסף"
+      "angle_id": "ang-dab62efe",
+      "angle_label_he": "התעוררות הדין על דיבת יוסף בעקבות עלייתו למדרגת צדיק יסוד"
     }
   ],
   "parallels": [
@@ -749,7 +747,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_7.8",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...חכמים הגידו כי הי' גדול מנסיוני האבות ע\"ש. ואח\"כ נתנו אדונו בבית האסירים. ונאמר בזה כי השי\"ת מסבב כשצריך להעניש לצדיק יהי' העונש בשעה אשר זכותו רב מאוד. כאשר מצינו שדן בני ישראל ביום בשעה שעושין מצות ע\"ש במדרש על פסוק ידין לאומים במישרים. עוד נראה כי באמת המאסר הי' עונש על הדיבה כמ\"ש חז\"ל אמנם אחר שבא לנסיון הזה והוצרך להתגבר עצמו מאוד עד שבא ליסוד מעשיו הטובים. והעמיד עצמו למדריגתו הטובה המיוחדת אליו. אז נתעורר ביותר החטא הראשון כמאמר שמדקדק עם הצדיקים כחוט השערה. לכן אז נענש על חטא הקודם. וכן בכל אדם כפי מה שמתקן עצמו צריך אח\"כ...",
+      "target_excerpt_he": "יש להתבונן במה שסיבב הקב\"ה אחר שעמד בנסיון העצום הזה. אשר חכמים הגידו כי הי' גדול מנסיוני האבות ע\"ש. ואח\"כ נתנו אדונו בבית האסירים. ונאמר בזה כי השי\"ת מסבב כשצריך להעניש לצדיק יהי' העונש בשעה אשר זכותו רב מאוד. כאשר מצינו שדן בני ישראל ביום בשעה שעושין מצות ע\"ש במדרש על פסוק ידין לאומים במישרים. עוד נראה כי באמת המאסר הי' עונש על הדיבה כמ\"ש חז\"ל אמנם אחר שבא לנסיון הזה והוצרך להתגבר עצמו מאוד עד שבא ליסוד מעשיו הטובים. והעמיד עצמו למדריגתו הטובה המיוחדת אליו. אז נתעורר ביותר החטא הראשון כמאמר שמדקדק עם הצדיקים כחוט השערה. לכן אז נענש על חטא הקודם. וכן בכל אדם כפי מה שמתקן עצמו צריך אח\"כ לתקן מעשיו הראשונים. ומזה יקח אדם ק\"ו שלא לבוא ח\"ו לידי גבהות בעשות אחת ממצות ה' כראוי רק יפול עליו יותר פחד בהיותו מיישר עצמו לבל יתעורר עליו עונש ממעשיו הקודמים כנ\"ל:",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השם משמואל תמה מדוע נענש יוסף על הוצאת הדיבה רק לאחר שתיקן והעלה את מדת היסוד במאבקו בנסיון, ומבאר כי הדקדוק נגזר מעצם גובה המדרגה החדשה. השפת אמת אומר רעיון תואם ממש בהסבירו שהמאסר אירע משום שבעת ההתגברות הגדולה העמיד יוסף את עצמו למדרגתו המיוחדת, ואז התעורר עליו הדקדוק כחוט השערה על החטא הקודם, וכן מוסיף שהדין מתעורר לצדיק דווקא בשעה שזכותו רבה.",
       "verification": {

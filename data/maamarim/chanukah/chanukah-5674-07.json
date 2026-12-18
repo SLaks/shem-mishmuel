@@ -650,7 +650,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-07-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9305,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -680,7 +680,7 @@
           "exact_text": "לא עשה הבל בעולם אלא עד החנוכה",
           "quote_spans": [
             [
-              433,
+              426,
               455
             ]
           ]
@@ -688,12 +688,12 @@
       ],
       "quote_spans": [
         [
-          433,
+          426,
           455
         ]
       ],
       "angle_id": "ang-90ba4166",
-      "angle_label_he": "כיוון: הבחנת קפיצת קין והבל ממעלה למטה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-03",
@@ -720,7 +720,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5674-07-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -758,12 +758,12 @@
       ],
       "quote_spans": [
         [
-          67,
+          63,
           114
         ]
       ],
-      "angle_id": "ang-d99a4ced",
-      "angle_label_he": "כיוון: הבחנת קפיצת קין והבל ממעלה למטה"
+      "angle_id": "ang-088d75df",
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-04",
@@ -790,7 +790,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-07-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -819,8 +819,8 @@
           26
         ]
       ],
-      "angle_id": "ang-c7905a52",
-      "angle_label_he": "כיוון: הבחנת קפיצת קין והבל ממעלה למטה"
+      "angle_id": "ang-528dc17b",
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-05",
@@ -848,13 +848,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5674-07-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6392,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6393,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6368,
-            "relevance": 0.8375,
+            "relevance": 0.8387,
             "topic_alignment": 0.7367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -878,9 +878,7 @@
           29,
           145
         ]
-      ],
-      "angle_id": "ang-af831e82",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-06",
@@ -907,13 +905,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5674-07-s02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -921,8 +919,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -937,7 +937,7 @@
         ]
       ],
       "angle_id": "ang-64d15c1e",
-      "angle_label_he": "כיוון: הבחנת קפיצת קין והבל ממעלה למטה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-07",
@@ -964,13 +964,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-07-s02-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7755,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7767,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6704,
-            "relevance": 0.7654,
+            "relevance": 0.7756,
             "topic_alignment": 0.7629,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -994,7 +994,7 @@
         ]
       ],
       "angle_id": "ang-4f03646b",
-      "angle_label_he": "כיוון: הבחנת קפיצת קין והבל ממעלה למטה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-09",
@@ -1021,13 +1021,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5674-07-s02-09",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1035,8 +1035,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1051,7 +1053,7 @@
         ]
       ],
       "angle_id": "ang-a7201d3a",
-      "angle_label_he": "כיוון: הבחנת קפיצת קין והבל ממעלה למטה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-11",
@@ -1078,13 +1080,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5674-07-s02-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7413,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7421,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5834,
-            "relevance": 0.8927,
+            "relevance": 0.8997,
             "topic_alignment": 0.6951,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1108,7 +1110,7 @@
         ]
       ],
       "angle_id": "ang-6637b51a",
-      "angle_label_he": "כיוון: הבחנת קפיצת קין והבל ממעלה למטה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-13",
@@ -1128,7 +1130,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בשמ״ש 'אע״ג דלא יכול' ובזוהר בספריא 'אף על גב דלא יכיל', וכן סיום המשפט שאחרי הערת הנ״א נקטע בקטע שבספריא."
+        "girsa_variant_note_he": "בשמ״ש 'אע״ג דלא יכול' ובזוהר בנוסח המקור 'אף על גב דלא יכיל', וכן סיום המשפט שאחרי הערת הנ״א נקטע בקטע בנוסח המקור."
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1136,22 +1138,24 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5674-07-s02-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8007,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.65,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7087,
-            "relevance": 0.7967,
+            "relevance": 0.7986,
             "topic_alignment": 0.7928,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_provider": "sefaria",
@@ -1177,9 +1181,7 @@
           294,
           448
         ]
-      ],
-      "angle_id": "ang-20638180",
-      "angle_label_he": "כיוון: הבחנת קפיצת קין והבל ממעלה למטה"
+      ]
     },
     {
       "citation_id": "cit-iv-chanukah-5674-07-s02-01",
@@ -1208,7 +1210,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-chanukah-5674-07-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7871,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -1242,7 +1244,7 @@
         }
       ],
       "angle_id": "ang-04076049",
-      "angle_label_he": "כיוון: הבחנת קפיצת קין והבל ממעלה למטה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
     },
     {
       "citation_id": "cit-cue-chanukah-5674-07-s02-031",
@@ -1271,14 +1273,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5674-07-s02-031",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7719,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8159,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6477,
-            "relevance": 0.8441,
-            "topic_alignment": 0.7452,
+            "lexical_fidelity": 0.7144,
+            "relevance": 0.8984,
+            "topic_alignment": 0.7972,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1286,7 +1288,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-NC",
@@ -1298,9 +1300,7 @@
           29,
           107
         ]
-      ],
-      "angle_id": "ang-ee77e98e",
-      "angle_label_he": "כיוון: הבחנת קפיצת קין והבל ממעלה למטה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-15",
@@ -1328,13 +1328,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5674-07-s02-15",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.709,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7085,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5618,
-            "relevance": 0.7208,
+            "relevance": 0.716,
             "topic_alignment": 0.6782,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1367,7 +1367,7 @@
         ]
       ],
       "angle_id": "ang-b3086219",
-      "angle_label_he": "כיוון: הבחנת קפיצת קין והבל ממעלה למטה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
     },
     {
       "citation_id": "cit-iv-chanukah-5674-07-s02-02",
@@ -1396,7 +1396,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-chanukah-5674-07-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9112,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1426,9 +1426,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-abd059fc",
-      "angle_label_he": "כיוון: הבחנת קפיצת קין והבל ממעלה למטה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-16",
@@ -1448,7 +1446,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בשם משמואל נרשם בטעות פרשה נ״ז במקום פ״ז, והובא ״וינס ויצא החוצה״ ו״האיך״ לעומת ״ותתפשהו בבגדו וגו׳ ויצא החוצה״ ו״היאך״ בספריא."
+        "girsa_variant_note_he": "בשם משמואל נרשם בטעות פרשה נ״ז במקום פ״ז, והובא ״וינס ויצא החוצה״ ו״האיך״ לעומת ״ותתפשהו בבגדו וגו׳ ויצא החוצה״ ו״היאך״ בנוסח המקור."
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1456,22 +1454,24 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5674-07-s02-16",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8586,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.706,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7856,
-            "relevance": 0.9207,
-            "topic_alignment": 0.8528,
+            "lexical_fidelity": 0.8799,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_provider": "sefaria",
@@ -1502,7 +1502,7 @@
         ]
       ],
       "angle_id": "ang-2a7bcee4",
-      "angle_label_he": "כיוון: כוחו של יוסף להתגבר על הטבע"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
     },
     {
       "citation_id": "cit-iv-chanukah-5674-07-s02-03",
@@ -1531,7 +1531,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-chanukah-5674-07-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1563,7 +1563,7 @@
         }
       ],
       "angle_id": "ang-bdecbe80",
-      "angle_label_he": "כיוון: כוחו של יוסף להתגבר על הטבע"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
     },
     {
       "citation_id": "cit-iv-chanukah-5674-07-s02-04",
@@ -1592,13 +1592,13 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-chanukah-5674-07-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1606,8 +1606,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1629,8 +1631,8 @@
           27
         ]
       ],
-      "angle_id": "ang-204b8075",
-      "angle_label_he": "כיוון: כוחו של יוסף להתגבר על הטבע"
+      "angle_id": "ang-f7bfb547",
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-17",
@@ -1657,7 +1659,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5674-07-s02-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8587,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1685,9 +1687,7 @@
           231,
           375
         ]
-      ],
-      "angle_id": "ang-8e9bf67d",
-      "angle_label_he": "כיוון: הבחנת קפיצת קין והבל ממעלה למטה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-18",
@@ -1714,13 +1714,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5674-07-s02-18",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1728,8 +1728,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1743,8 +1745,8 @@
           89
         ]
       ],
-      "angle_id": "ang-1a4e33f1",
-      "angle_label_he": "כיוון: לקיחת כוח העזות של מלכות יוון"
+      "angle_id": "ang-86724436",
+      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-21",
@@ -1771,14 +1773,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-07-s02-21",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5412,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5454,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.414,
-            "relevance": 0.65,
-            "topic_alignment": 0.2721,
+            "relevance": 0.6551,
+            "topic_alignment": 0.2801,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1795,7 +1797,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-b303d030",
-      "angle_label_he": "כיוון: הבחנת קפיצת קין והבל ממעלה למטה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s03-01",
@@ -1822,7 +1824,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5674-07-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1852,7 +1854,7 @@
         ]
       ],
       "angle_id": "ang-046be1f8",
-      "angle_label_he": "כיוון: מחיצת ראש עשו בראש חודש טבת"
+      "angle_label_he": "מחיצת ראש עשו בראש חודש טבת בכוח הקפיצה לשורש הנשמות"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s03-02",
@@ -1879,14 +1881,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-07-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.4517,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.4524,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.4628,
-            "topic_alignment": 0.1475,
+            "relevance": 0.472,
+            "topic_alignment": 0.1467,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1907,9 +1909,7 @@
           203,
           220
         ]
-      ],
-      "angle_id": "ang-5d502aa3",
-      "angle_label_he": "כיוון: מחיצת ראש עשו בראש חודש טבת"
+      ]
     }
   ],
   "parallels": [
@@ -1931,7 +1931,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_72.6",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...טבת מזלו גדי שטבעו רך וכבמדרש תנחומא פ' נצבים דמפרש שמות מזלות רמז על הנפש קשת על עלייתו מגיהנם כחץ מקשת ונעשה רך כגדי, וכן י\"ל נמי בעוה\"ז שחנוכה מעלה את הנפש מתרדמתה ומתעוררת לעלות כחץ מקשת וכמ\"ש כי דרכת לי יהודה קשת הנאמר על מלחמות יוונים אז נעשה רך כגדי וביד האדם להטות עצמו לטוב למעלה מן הסדר וכטבע גדי שיש בו ענין קפיצה וכענין שפורש בספר חקור דין להרמ\"ע את המשנה הכלב והגדי שקפצו מראש הגג שהם רומזים לקין והבל והם קפצו ממעלה למטה ונפלו ונשברו וכמו שכבר דברנו מזה באריכות, ולעומתם יש קפיצה ממטה למעלה מן הסדר ואפי' אינו כדאי, וע\"ז מורה...",
+      "target_excerpt_he": "חודש טבת מזלו גדי שטבעו רך וכבמדרש תנחומא פ' נצבים דמפרש שמות מזלות רמז על הנפש קשת על עלייתו מגיהנם כחץ מקשת ונעשה רך כגדי, וכן י\"ל נמי בעוה\"ז שחנוכה מעלה את הנפש מתרדמתה ומתעוררת לעלות כחץ מקשת וכמ\"ש כי דרכת לי יהודה קשת הנאמר על מלחמות יוונים אז נעשה רך כגדי וביד האדם להטות עצמו לטוב למעלה מן הסדר וכטבע גדי שיש בו ענין קפיצה וכענין שפורש בספר חקור דין להרמ\"ע את המשנה הכלב והגדי שקפצו מראש הגג שהם רומזים לקין והבל והם קפצו ממעלה למטה ונפלו ונשברו וכמו שכבר דברנו מזה באריכות, ולעומתם יש קפיצה ממטה למעלה מן הסדר ואפי' אינו כדאי, וע\"ז מורה מזל חודש טבת:",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשני המאמרים דן בעל השם משמואל במזלו של טבת שהוא גדי שטבעו הקפיצה, ובמשנת הכלב והגדי שקפצו מראש הגג כרומזת לקין והבל שקפצו ממעלה למטה ונשברו, לעומת כוח הקפיצה של קדושה בחנוכה ממטה למעלה. במאמר תרפ\"א מפרש הרב במפורש את מקור הדברים מספר חקור דין לרמ\"ע מפאנו, ומוסיף את דברי מדרש תנחומא פרשת נצבים המקשרים את כסלו (קשת) אל טבת (גדי), להראות כיצד חנוכה מעיר את הנפש לעלות כחץ מקשת ולהיעשות רכה כגדי למעלה מן הסדר.",
       "verification": {

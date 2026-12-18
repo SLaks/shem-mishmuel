@@ -381,14 +381,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-chanukah-5676-03-02-026-w2",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7249,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5529,
             "relevance": 0.9,
-            "topic_alignment": 0.7049,
+            "topic_alignment": 0.7053,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -428,18 +428,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Petach_Einayim_on_Shabbat_21b.1",
-      "chain_children": [
-        {
-          "citation_id": "cit-chanukah-5676-03-s02-01",
-          "sefaria_ref": "Deuteronomy 20:2-3",
-          "display_he": "דברים כ׳:ב׳–ג׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-66af3ed3",
-      "angle_label_he": "כיוון: קבלת מלכות שמים בקריאת שמע"
+      "source_version_url": "https://www.sefaria.org/Petach_Einayim_on_Shabbat_21b.1"
     },
     {
       "citation_id": "cit-chanukah-5676-03-s02-01",
@@ -466,7 +455,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5676-03-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -495,17 +484,8 @@
           179
         ]
       ],
-      "cited_via": [
-        {
-          "citation_id": "cit-vag-chanukah-5676-03-02-026",
-          "sefaria_ref": "Petach Einayim on Shabbat 21b:1",
-          "display_he": "פתח עינים כ״א ע״ב:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
       "angle_id": "ang-5f7b1e22",
-      "angle_label_he": "כיוון: קבלת מלכות שמים בקריאת שמע"
+      "angle_label_he": "קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות"
     },
     {
       "citation_id": "cit-chanukah-5676-03-s02-02",
@@ -532,7 +512,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5676-03-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9506,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
@@ -569,7 +549,7 @@
         }
       ],
       "angle_id": "ang-dc84a98b",
-      "angle_label_he": "כיוון: קבלת מלכות שמים בקריאת שמע"
+      "angle_label_he": "קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות"
     },
     {
       "citation_id": "cit-chanukah-5676-03-s02-03",
@@ -596,14 +576,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5676-03-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6548,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7377,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4832,
-            "relevance": 0.6631,
-            "topic_alignment": 0.6169,
+            "lexical_fidelity": 0.6098,
+            "relevance": 0.7613,
+            "topic_alignment": 0.7156,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -624,9 +604,7 @@
           167,
           178
         ]
-      ],
-      "angle_id": "ang-2e46f7fb",
-      "angle_label_he": "כיוון: קבלת מלכות שמים בקריאת שמע"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5676-03-s02-04",
@@ -653,7 +631,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5676-03-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -675,9 +653,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-481d3840",
-      "angle_label_he": "כיוון: קבלת מלכות שמים בקריאת שמע"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-chanukah-5676-03-s03-01",
@@ -704,13 +680,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5676-03-s03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7118,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6949,
           "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.5862,
+            "relevance": 0.55,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -718,7 +694,9 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
           "recommended_action": "blind_review_relevance"
         }
       },
@@ -733,8 +711,8 @@
           382
         ]
       ],
-      "angle_id": "ang-4ae9d362",
-      "angle_label_he": "כיוון: התעוררות לדורות לנפש המתיאשת כשהיא מיצרה"
+      "angle_id": "ang-07d62edc",
+      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
     },
     {
       "citation_id": "cit-chanukah-5676-03-s03-02",
@@ -761,7 +739,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5676-03-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8154,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -789,9 +767,7 @@
           186,
           239
         ]
-      ],
-      "angle_id": "ang-52fa5e16",
-      "angle_label_he": "כיוון: מסירות הנפש תחת מלכות שמים כנגד"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5676-03-s03-03",
@@ -818,13 +794,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5676-03-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7359,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.734,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6086,
-            "relevance": 0.7249,
+            "relevance": 0.7087,
             "topic_alignment": 0.7147,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -846,9 +822,7 @@
           68,
           80
         ]
-      ],
-      "angle_id": "ang-bac66224",
-      "angle_label_he": "כיוון: מסירות הנפש תחת מלכות שמים כנגד"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5676-03-s03-04",
@@ -875,14 +849,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5676-03-s03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.3938,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.3942,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.13,
-            "relevance": 0.1566,
-            "topic_alignment": 0.2791,
+            "relevance": 0.1605,
+            "topic_alignment": 0.2784,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -905,9 +879,7 @@
           0,
           32
         ]
-      ],
-      "angle_id": "ang-897bbda6",
-      "angle_label_he": "כיוון: מסירות הנפש תחת מלכות שמים כנגד"
+      ]
     }
   ],
   "parallels": [
@@ -928,7 +900,7 @@
       "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Devarim_20.3.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "אפילו אין בכם אלא זכות קריאת שמע וכו'. דאם לא כן, לא הוי ליה למימר \"שמע ישראל\", רק הוי ליה למכתב 'ודבר אליהם היום אתם קרבים וגו\" (כ\"ה ברא\"ם). וטעם הדבר כי זכות קריאת שמע די להם לנצח, כי האחדות שהם מאמינים בו – שהם מנצחים את כח האומות, לפי שהם דבקים בכח אחד, שהאחד מורה על שאין מבלעדו. ומאחר שאין מבלעדו, נמצא כי הוא גובר על הכל, עד שאין הכל נחשב אצלו, רק כח אחד. וישראל דבקים באחד, לכך הם גוברים על האומות, כמו שהוא יתברך אחד על הכל ומנצח הכל בכח אחדות, וכח אחדות גורם שאין אתו נחשב שום אלקים, כדכתיב (ר' להלן לב, לט) \"ראו כי אני אני הוא...",
+      "target_excerpt_he": "אפילו אין בכם אלא זכות קריאת שמע וכו'. דאם לא כן, לא הוי ליה למימר \"שמע ישראל\", רק הוי ליה למכתב 'ודבר אליהם היום אתם קרבים וגו\" (כ\"ה ברא\"ם). וטעם הדבר כי זכות קריאת שמע די להם לנצח, כי האחדות שהם מאמינים בו – שהם מנצחים את כח האומות, לפי שהם דבקים בכח אחד, שהאחד מורה על שאין מבלעדו. ומאחר שאין מבלעדו, נמצא כי הוא גובר על הכל, עד שאין הכל נחשב אצלו, רק כח אחד. וישראל דבקים באחד, לכך הם גוברים על האומות, כמו שהוא יתברך אחד על הכל ומנצח הכל בכח אחדות, וכח אחדות גורם שאין אתו נחשב שום אלקים, כדכתיב (ר' להלן לב, לט) \"ראו כי אני אני הוא ומבלעדי אין אלקים\":",
       "relationship_type": "lineage_root",
       "footnote_he": "בגור אריה (דברים כ׳:ג׳) מסביר המהר״ל את פירוש רש״י שקריאת שמע לבדה מספיקה לניצוח האויבים משום שהדבקות באחד מעלה את ישראל מעל כל ריבוי כוחות האומות; השם משמואל מרחיב שורש זה אל מלחמת חנוכה, שבה עול מלכות שמים של כ״ה אותיות שמע ישראל מאחד את כלל כוחות האדם מול רעיון הפירוד היווני.",
       "verification": {

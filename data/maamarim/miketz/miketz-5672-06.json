@@ -238,14 +238,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5672-06-s01-073",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3372,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.3144,
+            "topic_alignment": 0.3143,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -262,8 +262,6 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pri Etz Chaim",
       "source_version_url": "http://www.hebrew.grimoar.cz/vital/pri_ec_chajim.htm",
-      "angle_id": "ang-b2c3d277",
-      "angle_label_he": "כיוון: ביאור זאת חנוכה והארת י״ג",
       "attribution_note_he": "מנהג האריז\"ל לקרות בכל יום מימי ניסן בקרבנות הנשיאים וביום י\"ג פרשת זאת חנוכת המזבח מובא בפרי עץ חיים שער חג המצות.",
       "extra_anchors": [
         {
@@ -306,13 +304,13 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5672-06-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7718,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6486,
-            "relevance": 0.8388,
+            "relevance": 0.839,
             "topic_alignment": 0.7459,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -328,15 +326,15 @@
       "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_version_title": "The Metsudah siddur, 1981",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
-      "angle_id": "ang-21e99dd2",
-      "angle_label_he": "כיוון: ביאור זאת חנוכה והארת י״ג",
       "source_url": "https://www.sefaria.org/Siddur_Sefard%2C_Shabbat_Eve_Maariv%2C_Vayechulu_2",
       "quote_spans": [
         [
           48,
           86
         ]
-      ]
+      ],
+      "angle_id": "ang-21e99dd2",
+      "angle_label_he": "ביאור זאת חנוכה והארת י״ג מידות כהתכללות הפרטים לכלל אחד"
     },
     {
       "citation_id": "cit-mem-miketz-5672-06-s01-01",
@@ -365,7 +363,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5672-06-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8239,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -392,9 +390,7 @@
           260,
           298
         ]
-      ],
-      "angle_id": "ang-a74978c3",
-      "angle_label_he": "כיוון: ביאור זאת חנוכה והארת י״ג"
+      ]
     }
   ],
   "parallels": [
@@ -486,7 +482,7 @@
         "court_id": "lublin_kozhnitz",
         "reliability": "primary"
       },
-      "display_ref_he": "ספר עבודת ישראל מהמגיד מקאזניץ",
+      "display_ref_he": "ספר עבודת ישראל מהמגיד מקאזניץ, פרשת נשא נט ביום השמיני נשיא לבני מנשה",
       "sefaria_ref": "Otzaria:ספר עבודת ישראל מהמגיד מקאזניץ#199",
       "sefaria_url": "",
       "source_provider": "otzaria",

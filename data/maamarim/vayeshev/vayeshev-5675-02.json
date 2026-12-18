@@ -520,7 +520,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-01-s07-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.666,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -552,9 +552,7 @@
           396,
           442
         ]
-      ],
-      "angle_id": "ang-62839579",
-      "angle_label_he": "כיוון: קושית הקדמת השבת למילה והמשלתה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s07-02",
@@ -581,7 +579,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-01-s07-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.286,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -605,9 +603,7 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Sifsei Chachomim Chumash, Metsudah Publications, 2009",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002691623",
-      "angle_id": "ang-5fdd7228",
-      "angle_label_he": "כיוון: קושית הקדמת השבת למילה והמשלתה"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002691623"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s07-03",
@@ -634,7 +630,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-01-s07-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -664,7 +660,7 @@
         ]
       ],
       "angle_id": "ang-63861c63",
-      "angle_label_he": "כיוון: הבדל עבודת יוסף כשבת הדוחה רע"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s07-04",
@@ -692,7 +688,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-01-s07-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8628,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -720,9 +716,7 @@
           68,
           149
         ]
-      ],
-      "angle_id": "ang-a569ac1c",
-      "angle_label_he": "כיוון: קושית הקדמת השבת למילה והמשלתה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s07-05",
@@ -749,13 +743,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-01-s07-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -763,8 +757,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -777,9 +773,7 @@
           87,
           120
         ]
-      ],
-      "angle_id": "ang-02c46ddb",
-      "angle_label_he": "כיוון: קושית הקדמת השבת למילה והמשלתה"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s07-06",
@@ -806,7 +800,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-01-s07-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9207,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -831,12 +825,12 @@
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "quote_spans": [
         [
-          196,
+          191,
           302
         ]
       ],
-      "angle_id": "ang-9c2db6a7",
-      "angle_label_he": "כיוון: קושית הקדמת השבת למילה והמשלתה"
+      "angle_id": "ang-a4df5e2b",
+      "angle_label_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s08-01",
@@ -863,13 +857,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-01-s08-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -877,8 +871,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -893,7 +889,7 @@
         ]
       ],
       "angle_id": "ang-f2f5f6eb",
-      "angle_label_he": "כיוון: היות הנימול בעל קיום עצמי"
+      "angle_label_he": "היות הנימול בעל קיום עצמי וקניית קביעות זו מן השבת"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s08-02",
@@ -920,7 +916,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-01-s08-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9054,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -948,9 +944,7 @@
           459,
           560
         ]
-      ],
-      "angle_id": "ang-e86f0ed8",
-      "angle_label_he": "כיוון: היות הנימול בעל קיום עצמי"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s08-03",
@@ -977,14 +971,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-01-s08-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.806,
-          "weakest_dimension": "lexical_fidelity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.931,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6885,
-            "relevance": 0.9,
-            "topic_alignment": 0.8609,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1005,9 +999,7 @@
           199,
           220
         ]
-      ],
-      "angle_id": "ang-95505d59",
-      "angle_label_he": "כיוון: היות הנימול בעל קיום עצמי"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s08-05",
@@ -1034,7 +1026,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-vayeshev-5675-01-s08-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8588,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1059,8 +1051,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-280aa6fc",
-      "angle_label_he": "כיוון: היות הנימול בעל קיום עצמי",
       "quote_spans": [
         [
           194,
@@ -1093,7 +1083,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayeshev-5675-01-s08-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1123,9 +1113,7 @@
           0,
           65
         ]
-      ],
-      "angle_id": "ang-72545005",
-      "angle_label_he": "כיוון: היות הנימול בעל קיום עצמי"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s09-01",
@@ -1152,7 +1140,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-01-s09-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9176,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1180,9 +1168,7 @@
           0,
           144
         ]
-      ],
-      "angle_id": "ang-195f8061",
-      "angle_label_he": "כיוון: הצורך להקדים תשוקה קדושה משבת קודם"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s09-02",
@@ -1209,7 +1195,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-01-s09-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7914,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1233,7 +1219,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-7fa97686",
-      "angle_label_he": "כיוון: הצורך להקדים תשוקה קדושה משבת קודם"
+      "angle_label_he": "הצורך להקדים תשוקה קדושה משבת קודם עקירת התאווה החיצונית"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s10-01",
@@ -1260,13 +1246,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vayeshev-5675-01-s10-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

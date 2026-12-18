@@ -329,14 +329,14 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-10-s05-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5423,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5422,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3369,
-            "relevance": 0.4143,
-            "topic_alignment": 0.4586,
+            "relevance": 0.4137,
+            "topic_alignment": 0.4588,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -377,7 +377,7 @@
         ]
       ],
       "angle_id": "ang-3f194ef4",
-      "angle_label_he": "כיוון: פירוש משנת ספר יצירה בעין ורוגז"
+      "angle_label_he": "פירוש משנת ספר יצירה בעין ורוגז בגדי טבת וכבד בנפש"
     },
     {
       "citation_id": "cit-chanukah-5681-10-s05-02",
@@ -404,7 +404,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5681-10-s05-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.815,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -438,7 +438,7 @@
         ]
       ],
       "angle_id": "ang-23005a55",
-      "angle_label_he": "כיוון: משנת ספר יצירה על אות עין"
+      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו"
     },
     {
       "citation_id": "cit-chanukah-5681-10-s05-03",
@@ -465,13 +465,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5681-10-s05-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8796,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8792,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8571,
-            "relevance": 0.8371,
+            "relevance": 0.8364,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -494,8 +494,8 @@
           119
         ]
       ],
-      "angle_id": "ang-710b7ef3",
-      "angle_label_he": "כיוון: פירוש משנת ספר יצירה בעין ורוגז"
+      "angle_id": "ang-c9d7724a",
+      "angle_label_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת"
     },
     {
       "citation_id": "cit-cue-chanukah-5681-12-s01-082",
@@ -524,14 +524,14 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5681-12-s01-082",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8196,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8194,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7191,
             "relevance": 0.9,
-            "topic_alignment": 0.8113,
+            "topic_alignment": 0.8091,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -560,9 +560,7 @@
           67,
           149
         ]
-      ],
-      "angle_id": "ang-a9cc3e53",
-      "angle_label_he": "כיוון: המלכת אות עין ברוגז ושלטון"
+      ]
     },
     {
       "citation_id": "cit-iv-chanukah-5681-12-s01-01",
@@ -591,7 +589,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-chanukah-5681-12-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8354,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -630,8 +628,8 @@
           127
         ]
       ],
-      "angle_id": "ang-bf8352dd",
-      "angle_label_he": "כיוון: המלכת אות עין ברוגז ושלטון"
+      "angle_id": "ang-0eae16c5",
+      "angle_label_he": "עבודת חנוכה להילחם ביצר הרע ולפשפש בעוון קל בכל יום"
     },
     {
       "citation_id": "cit-vag-chanukah-5681-10-05-044",
@@ -659,14 +657,14 @@
         "confidence": 0.88,
         "audit_id": "aud-cit-vag-chanukah-5681-10-05-044",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5393,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5394,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5631,
             "relevance": 0.9,
-            "topic_alignment": 0.7993,
+            "topic_alignment": 0.8004,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -690,9 +688,7 @@
           48,
           68
         ]
-      ],
-      "angle_id": "ang-e8966d48",
-      "angle_label_he": "כיוון: המלכת אות עין ברוגז ושלטון"
+      ]
     }
   ],
   "parallels": [
@@ -751,7 +747,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_7.4-9",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "בספר יצירה פ\"ה מ\"י המליך אות ע' ברוגז וקשר לו כתר וצרפן זה בזה וצר בהם גדי בעולם וטבת בשנה וכבד בנפש זו\"נ, ונראה דהנה לפי האר\"י ז\"ל חודש טבת הוא עין ימין דז\"א, ויש להקדים מאמר הזוה\"ק אית רוגזא ואית רוגזא אית רוגזא דמתברכא מעילא ותתא ואית רוגזא דאתלטיא מעילא ותתא עכ\"ל, רוגזא דאתלטיא מבואר דהוא כחו של עשו, והנה לפי סדר האר\"י ז\"ל שסידור החדשים על סדר הדגלים חודש טבת הוא מיוחס לשבט דן, והוא מלשון דין ובש\"ס פסחים (ד.) האי דאמר דוני דיני אמר שמע מינה מדן קאתי דכתיב דן ידין עמו וגו', אך בש\"ס מגילה (ט\"ו:) ולרוח משפט זה הדן את יצרו פירש\"י...",
+      "target_excerpt_he": "בספר יצירה פ\"ה מ\"י המליך אות ע' ברוגז וקשר לו כתר וצרפן זה בזה וצר בהם גדי בעולם וטבת בשנה וכבד בנפש זו\"נ, ונראה דהנה לפי האר\"י ז\"ל חודש טבת הוא עין ימין דז\"א, ויש להקדים מאמר הזוה\"ק אית רוגזא ואית רוגזא אית רוגזא דמתברכא מעילא ותתא ואית רוגזא דאתלטיא מעילא ותתא עכ\"ל, רוגזא דאתלטיא מבואר דהוא כחו של עשו, והנה לפי סדר האר\"י ז\"ל שסידור החדשים על סדר הדגלים חודש טבת הוא מיוחס לשבט דן, והוא מלשון דין ובש\"ס פסחים (ד.) האי דאמר דוני דיני אמר שמע מינה מדן קאתי דכתיב דן ידין עמו וגו', אך בש\"ס מגילה (ט\"ו:) ולרוח משפט זה הדן את יצרו פירש\"י כופהו לשוב בתשובה, ונראה דמי שהוא דן את יצרו בזה מסלק מעליו כל הדינים ובמקום שיש דין אין דין דבמקום שיש דין למטה אין דין למעלה, ומהפך מרוגזא דאיתלטיא לרוגזא דמתברכא, ולדעתי זהו ענין חודש טבת דהוא מירחין דעשו ושורה בו דינים ורוגזא, ובמה שאדם דן...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשינוי קל של מוקד הפיתוח דנים שני המאמרים באותו מאמר בספר יצירה על אות עין ברוגז וחודש טבת ובזוהר הקדוש על רוגז המבורך מול רוגז המקולל. בחנוכה תרע\"ב מחבר השם משמואל את טבת כשבט דן המורה על מי שדן את יצרו ועל עין ימין של זעיר אנפין, וכאן מדגיש שמדד טהרתו של הרוגז על יצר הרע הוא שמירת טובת העין.",
       "verification": {
@@ -789,7 +785,7 @@
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_19.1",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "בס' יצירה המליך אות ע' ברוגז כו' וטבת בשנה כ\"ה לגירסת האריז\"ל. ולגירסת הגאונים (בר\"פ ה) בחשבון י\"ב כחות דחשב שחוק עשירי נמצא לטבת אות ע' בשחוק ובודאי דברי שניהם אמת שבכל מחלוקת אלו ואלו דברי אלהים חיים וכבר אמרנו שיש נפשות שאצלם החודש מיוחד לעסק זה ויש נפשות שלהם החודש מיוחד לעסק אחר (ונת' ר\"ח כסלו מא' ז) והנה ענין רוגז לא מיירי מכעס דכאן אמר שהשי\"ת ברא החודש בכח זה ובודאי הוא בקדושה הרוגז להרגיז יצ\"ט על יצה\"ר והוא רוגזא דרבנן דטב איהו. ור\"ח טבת שחל בחנוכה ובר\"ח שורש הקדושה מכל החודש וכמו שאמרנו דלטעם זה נקרא ראש חודש ראש של החודש....",
+      "target_excerpt_he": "בס' יצירה המליך אות ע' ברוגז כו' וטבת בשנה כ\"ה לגירסת האריז\"ל. ולגירסת הגאונים (בר\"פ ה) בחשבון י\"ב כחות דחשב שחוק עשירי נמצא לטבת אות ע' בשחוק ובודאי דברי שניהם אמת שבכל מחלוקת אלו ואלו דברי אלהים חיים וכבר אמרנו שיש נפשות שאצלם החודש מיוחד לעסק זה ויש נפשות שלהם החודש מיוחד לעסק אחר (ונת' ר\"ח כסלו מא' ז) והנה ענין רוגז לא מיירי מכעס דכאן אמר שהשי\"ת ברא החודש בכח זה ובודאי הוא בקדושה הרוגז להרגיז יצ\"ט על יצה\"ר והוא רוגזא דרבנן דטב איהו. ור\"ח טבת שחל בחנוכה ובר\"ח שורש הקדושה מכל החודש וכמו שאמרנו דלטעם זה נקרא ראש חודש ראש של החודש. בודאי עסק חודש זה יש לו שייכות לקדושת חנוכה שהוא לתקן העבר ולהתגבר על היצה\"ר להבא ושניהם ע\"י אור התורה שהוא לכל בשרו מרפא ולהבא אמר (זח\"א רב א) לית לך מלה לתברא יצה\"ר אלא אורייתא. והיינו תושבע\"פ שמופיע בלב ישראל ע\"י נרות חנוכה....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "גם הפרי צדיק עוסק בספר יצירה הממליך את אות עין ברוגז בחודש טבת ומפרש שאין הכוונה לכעס הפסול אלא לכח הקדושה להרגיז יצר טוב על יצר הרע, שהוא רוגזא דרבנן דטב איהו. לעומת הזוהר והתיקון בטובת עין אצל השם משמואל, הפרי צדיק מצרף אף את גירסת הגאונים באות שחוק ומבאר כי לכל נפש דרך המיוחדת לה בהכנעת היצר.",
       "verification": {

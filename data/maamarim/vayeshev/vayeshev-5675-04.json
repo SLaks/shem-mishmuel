@@ -287,13 +287,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5675-01-s16-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8516,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7398,
           "weakest_dimension": "relevance",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.8185,
-            "relevance": 0.7894,
+            "relevance": 0.55,
             "topic_alignment": 0.8784,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -301,8 +301,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -330,7 +332,7 @@
         ]
       ],
       "angle_id": "ang-c8eaffcd",
-      "angle_label_he": "כיוון: הורדת האדם ממדרגותיו הגבוהות כתנאי הכרחי"
+      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s16-02",
@@ -357,7 +359,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-01-s16-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -386,8 +388,8 @@
           208
         ]
       ],
-      "angle_id": "ang-f962b775",
-      "angle_label_he": "כיוון: הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר"
+      "angle_id": "ang-f8111573",
+      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s16-03",
@@ -414,13 +416,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-01-s16-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -428,8 +430,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -438,7 +442,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-d32376bc",
-      "angle_label_he": "כיוון: הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר"
+      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s16-04",
@@ -465,7 +469,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5675-01-s16-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -494,8 +498,8 @@
           106
         ]
       ],
-      "angle_id": "ang-ee5cd802",
-      "angle_label_he": "כיוון: הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר"
+      "angle_id": "ang-433ea20c",
+      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
     },
     {
       "citation_id": "cit-cue-vayeshev-5675-04-s01-115",
@@ -524,7 +528,7 @@
         "confidence": 0.75,
         "audit_id": "aud-cit-cue-vayeshev-5675-04-s01-115",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5847,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -554,9 +558,7 @@
           64,
           75
         ]
-      ],
-      "angle_id": "ang-63dcbc4d",
-      "angle_label_he": "כיוון: הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s16-08",
@@ -588,7 +590,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5675-01-s16-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8478,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -616,9 +618,7 @@
           69,
           103
         ]
-      ],
-      "angle_id": "ang-2d7d134a",
-      "angle_label_he": "כיוון: הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר"
+      ]
     }
   ],
   "parallels": [
@@ -640,7 +640,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_1.8",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "במ\"ר ויהי בעת ההוא מה כתיב למעלה מן הענין והמדינים מכרו אותו ולא הי' צריך קריי' למימר אלא ויוסף הורד מצרימה ומפני מה הסמיך פרשה זו לזו ר' אלעזר ור' יוחנן ר\"א אמר כדי לסמוך ירידה לירידה ר\"י אמר כדי לסמוך הכר להכר, להבין הלימוד מהסמיכות מירידה לירידה, הענין דהנה בכל הנסיונות צריכין מקודם ליקח ממנו המדרגות, וכמו שאמר כ\"ק אאמו\"ר זצוקלל\"ה על אברהם אבינו שאמר עליו הכתוב בעת העקידה וירא את המקום מרחוק, דהיינו שראה את הקב\"ה מרחוק כי נלקח ממנו המדרגות הגבוהות שלו דאל\"כ לא הי' שום נסיון אצלו עכתדה\"ק, וזה הענין גופא הי' אצל יהודה ויוסף דלפי...",
+      "target_excerpt_he": "במ\"ר ויהי בעת ההוא מה כתיב למעלה מן הענין והמדינים מכרו אותו ולא הי' צריך קריי' למימר אלא ויוסף הורד מצרימה ומפני מה הסמיך פרשה זו לזו ר' אלעזר ור' יוחנן ר\"א אמר כדי לסמוך ירידה לירידה ר\"י אמר כדי לסמוך הכר להכר, להבין הלימוד מהסמיכות מירידה לירידה, הענין דהנה בכל הנסיונות צריכין מקודם ליקח ממנו המדרגות, וכמו שאמר כ\"ק אאמו\"ר זצוקלל\"ה על אברהם אבינו שאמר עליו הכתוב בעת העקידה וירא את המקום מרחוק, דהיינו שראה את הקב\"ה מרחוק כי נלקח ממנו המדרגות הגבוהות שלו דאל\"כ לא הי' שום נסיון אצלו עכתדה\"ק, וזה הענין גופא הי' אצל יהודה ויוסף דלפי גדולתם לא הי' שום נסיון אצלם [שגם יהודה הי' לו נסיון במה שהודה וקידש ש\"ש בפרהסיא] וזה הוא שכתוב אצלם ירידה שירדו שניהם ממדריגתם הגבוה:",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמרנו מדייק השם משמואל מהכפילות שנאמר ויוסף הורד מצרימה אחרי שכבר סופרה מכירתו, כי לפני הניסיון הורד יוסף ממדרגת יראתו כדי שיוכל להתקיים בו ניסיון ממשי. במאמר וישב הראשון מביא המחבר בשם אביו האבני נזר את אותו כלל בביאור דברי המקרא וירא את המקום מרחוק אצל אברהם בעקידה, שבכל ניסיון נוטלים מן האדם תחילה את מדרגותיו הגבוהות.",
       "verification": {
@@ -677,7 +677,7 @@
       "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_144.1",
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
-      "target_excerpt_he": "...הַמַּחֲשָׁבֹת\" שְׁבָטִים הָיוּ עֲסוּקִין בִּמְכִירָתוֹ שֶׁל יוֹסֵף, רְאוּבֵן הָיָה עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, וִיהוּדָה יָרַד לִקַּח לוֹ אִשָּׁה וְהַקָּדוֹשׁ בָּרוּךְ הוּא מֵבִיא אוֹרוֹ שֶׁל מֶלֶךְ הַמָּשִׁיחַ \"בְּטֶרֶם תָּחִיל יָלָדָה\" עַד שֶׁלֹּא נוֹלַד מְשַׁעְבֵּד הָרִאשׁוֹן נוֹלַד גּוֹאֵל הָאַחֲרוֹן. וַיְהִי בָּעֵת הַהִוא. מַה כְּתִיב לְמַעְלָה מֵהָעִנְיָן, (בראשית לז, לו) \"וְהַמְּדָנִים מָכְרוּ אֹתוֹ\", לֹא הָיָה צָרִיךְ קְרָא לְמֵימָר אֶלָּא (בראשית לט, א) \"וְיוֹסֵף הוּרַד מִצְרָיְמָה\" רַבִּי יוֹחָנָן אָמַר כְּדֵי...",
+      "target_excerpt_he": "מַה כְּתִיב לְמַעְלָה מֵהָעִנְיָן, (בראשית לז, לו) \"וְהַמְּדָנִים מָכְרוּ אֹתוֹ\", לֹא הָיָה צָרִיךְ קְרָא לְמֵימָר אֶלָּא (בראשית לט, א) \"וְיוֹסֵף הוּרַד מִצְרָיְמָה\" רַבִּי יוֹחָנָן אָמַר כְּדֵי לִסְמֹךְ יְרִידָה לִירִידָה רַבִּי אֶלְעָזָר אוֹמֵר כְּדֵי לִסְמֹךְ מַעֲשֶׂה תָּמָר לְמַעֲשֶׂה אֵשֶׁת פּוֹטִיפַר, מָה זוֹ לְשֵׁם שָׁמַיִם אַף זוֹ לְשֵׁם שָׁמַיִם, דְאָמַר רַבִּי יְהוֹשֻׁעַ בֶּן לֵוִי, רוֹאָה הָיְתָה בְּאִיסְטְרוּלוּגִין שֶׁלָּהּ שֶׁהוּא עָתִיד לְהַעֲמִיד מִמֶּנָּהּ בֵּן וְלֹא הָיְתָה יוֹדַעַת אִם מִמֶּנָּה אִם מִבִּתָּהּ, הֲדָא הוּא דִכְתִיב (ישעיה מז, יג) \"מוֹדִיעִים לֶחֳדָשִׁים מֵאֲשֶׁר יָבֹאוּ עָלָיִךָ\" \"מֵאֲשֶׁר\" וְלֹא כָּל אֲשֶׁר וְדִכְוָתֵהּ \"וְלֹא יִתְבֹּשָׁשׁוּ, וְהַנָּחָשׁ הָיָה עָרוּם\", לֹא הָיָה צָרִיךְ קְרָא לְמֵימָר אֶלָּא (שם ג, כא) \"וַיַּעַשׂ ה'...",
       "relationship_type": "lineage_root",
       "footnote_he": "הילקוט שמעוני מציג את שאלת הסדר המקראי שבין פסוק והמדנים מכרו אותו לבין ויוסף הורד מצרימה, שבעצם מכירה זו סמכה התורה את פרשת יהודה קודם שנסתיים ענין יוסף. השם משמואל נשען על תחושה פרשנית זו בדקדוק הפתיחה החוזרת של ויוסף הורד מצרימה, ומבאר שאין זו רק חזרה לסיפור הקודם אלא ציון של ירידה רוחנית חדשה לקראת הניסיון.",
       "verification": {

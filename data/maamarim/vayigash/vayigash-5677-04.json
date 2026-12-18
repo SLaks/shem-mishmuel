@@ -425,9 +425,9 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vayigash-5677-04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9388,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.952,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -435,7 +435,7 @@
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -448,7 +448,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-af9024fe",
-      "angle_label_he": "טעם אמירת יעקב אמותה הפעם",
+      "angle_label_he": "קושיית הזוהר מדוע ביקש יעקב להיקבר בארץ ישראל ולא במצרים",
       "expounding_sources": [
         {
           "sefaria_ref": "Toledot Yitzchak on Torah, Genesis 46:30:1",
@@ -468,6 +468,12 @@
           "one_line_note_he": "השפתי כהן מביא כמה פירושים מדוע אמר יעקב אמותה הפעם כשראה את יוסף חי.",
           "excerpt_he": "ויאמר ישראל אל יוסף אמותה הפעם. יש בו כמה פירושים אמותה הפעם נתאוה למות שלא יראה עוד יגון ואנחה כי רבות אנחותיו. עוד אמותה הפעם פחד שלא ימות מרוב השמחה כמו המעשיות של מס' כתובות (ס\"ב). עוד אמותה הפעם שאני חי שנאמר ותחי רוח יעקב ארגיש במיתה כי קודם הייתי מת. עוד אמותה הפעם קודם בכל עת שהייתי זוכר יוסף הייתי מת עתה שאני"
         }
+      ],
+      "quote_spans": [
+        [
+          35,
+          107
+        ]
       ]
     },
     {
@@ -497,7 +503,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5677-04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.583,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -522,7 +528,7 @@
       "source_version_title": "Sefer haKuzari - Project Ben-Yehuda",
       "source_version_url": "https://bybe.benyehuda.org/read/7575",
       "angle_id": "ang-cd5740aa",
-      "angle_label_he": "כיוון: הגעת יעקב למדרגת ישראל ועיכוב הסתלקותו"
+      "angle_label_he": "הגעת יעקב למדרגת ישראל ועיכוב הסתלקותו להכנת בניו לגלות"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-04-s01-479",
@@ -552,13 +558,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5677-04-s01-479",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -609,7 +615,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5677-04-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8362,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -656,12 +662,12 @@
       ],
       "quote_spans": [
         [
-          77,
+          71,
           128
         ]
       ],
       "angle_id": "ang-8574125c",
-      "angle_label_he": "משמעות השינוי מיעקב לישראל",
+      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר",
       "expounding_sources": [
         {
           "sefaria_ref": "Tiferet Yehonatan on Torah, Genesis 32:29:1",
@@ -701,7 +707,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5677-04-s01-478",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.674,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -730,7 +736,7 @@
         ]
       ],
       "angle_id": "ang-4883802f",
-      "angle_label_he": "כיוון: הגעת יעקב למדרגת ישראל ועיכוב הסתלקותו"
+      "angle_label_he": "הגעת יעקב למדרגת ישראל ועיכוב הסתלקותו להכנת בניו לגלות"
     },
     {
       "citation_id": "cit-mem-vayigash-5677-04-s01-01",
@@ -759,13 +765,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5677-04-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7115,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6975,
           "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 0.58,
+            "relevance": 0.55,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -774,7 +780,8 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "MISSING_RARE_IDF"
+            "MISSING_RARE_IDF",
+            "HIGH_DISPERSION_STOCK_IDIOM"
           ],
           "recommended_action": "blind_review_relevance"
         }
@@ -782,9 +789,7 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-c776fed9",
-      "angle_label_he": "כיוון: דחיית הכלי יקר והסבר אחוזת גושן"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-04-s02-480",
@@ -814,7 +819,7 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vayigash-5677-04-s02-480",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8037,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -835,9 +840,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Reshit_Chokhmah,_Gate_of_Fear_2.11",
-      "angle_id": "ang-ee20304c",
-      "angle_label_he": "כיוון: תמיהת הזוהר על קבורת יעקב ויישובה"
+      "source_version_url": "https://www.sefaria.org/Reshit_Chokhmah,_Gate_of_Fear_2.11"
     },
     {
       "citation_id": "cit-vayigash-5677-04-04",
@@ -866,7 +869,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5677-04-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8963,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -895,7 +898,7 @@
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
       "angle_id": "ang-1d010441",
-      "angle_label_he": "כיוון: מחלוקת יוסף ואחיו כעימות בין"
+      "angle_label_he": "מחלוקת יוסף ואחיו כעימות בין קדושת שבת לבירור ששת הימים"
     },
     {
       "citation_id": "cit-vayigash-5677-04-05",
@@ -924,7 +927,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5677-04-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -952,8 +955,8 @@
           121
         ]
       ],
-      "angle_id": "ang-8c16bb1f",
-      "angle_label_he": "הבטחת הקיום בירידה למצרים",
+      "angle_id": "ang-8cc13740",
+      "angle_label_he": "תמיהת הזוהר על קבורת יעקב ויישובה בהעמדת יוסף במקומו",
       "expounding_sources": [
         {
           "sefaria_ref": "Alshekh on Torah, Genesis 46:3:1",
@@ -1012,13 +1015,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5677-04-s02-481",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1060,13 +1063,13 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5677-04-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1074,8 +1077,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1088,8 +1093,7 @@
           110
         ]
       ],
-      "angle_id": "ang-21fa1234",
-      "angle_label_he": "ליווי השכינה בירידה ובעלייה",
+      "angle_id": "ang-2c878847",
       "expounding_sources": [
         {
           "sefaria_ref": "Hadar Zekenim on Torah, Genesis 46:4:1",
@@ -1118,7 +1122,8 @@
           "one_line_note_he": "מבאר שהקב״ה ירד ונמנה עם ישראל במצרים ושמר על שלמותם בירידה ובעלייה.",
           "excerpt_he": "אנכי ארד עמך מצרימה ואנכי אעלך גם עלה. ירדו למצרים נמנה הקב\"ה עמהם בעצמו ובכבודו שהרי בפרטן לא תמצא רק ס\"ט וכתיב בשבעים נפש וגו' הרי שנמנה הקב\"ה עמהם והיו שבעים וגם בעלותם עלו ששים רבוא חסר אחד ונמנה הקב\"ה עמהם ועלה והיו שלמים. ד\"א ואנכי אעלך גם עלה. לא תעלה על דעתך שתהיה שם ירוד כי אם גדול ומעולה תהיה שם:"
         }
-      ]
+      ],
+      "angle_label_he": "תמיהת הזוהר על קבורת יעקב ויישובה בהעמדת יוסף במקומו"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-04-s02-482",
@@ -1148,13 +1153,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5677-04-s02-482",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1196,9 +1201,9 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5677-04-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9388,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.952,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -1206,7 +1211,7 @@
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -1219,26 +1224,12 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-af9024fe",
-      "angle_label_he": "פירוש אמותה הפעם במיתת יעקב",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Toledot Yitzchak on Torah, Genesis 46:30:1",
-          "display_he": "תולדות יצחק על התורה מ״ו:ל׳:א׳",
-          "sefaria_url": "https://www.sefaria.org/Toledot_Yitzchak_on_Torah%2C_Genesis_46.30.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "פירוש אמותה הפעם במיתת יעקב",
-          "one_line_note_he": "תולדות יצחק מפרש את הפסוק אמותה הפעם על הסרת חשש שתי המיתות בהשבת השכינה ליעקב.",
-          "excerpt_he": "אמותה הפעם פרש\"י פשוטו כתרגומו אלו הוה מאות זימנא הדא מתנחם אנא בתר דחזיתינון לאפך ומדרשו סבור הייתי למות ב' מיתות בעולם הזה ובעולם הבא שנסתלקה שכינה ממני והייתי אומר שיתבעני השם מיתתך עכשו שעודך חי לא אמות אלא פעם אחת. והנכון בעיני שאמר אם לא הייתי רואה פניך לא הייתי מת כשאפטר מן העולם לפי שלא הייתי מרגיש המיתה"
-        },
-        {
-          "sefaria_ref": "Siftei Kohen on Torah, Genesis 46:30:1",
-          "display_he": "שפתי כהן על התורה, בראשית מ״ו:ל׳:א׳",
-          "sefaria_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah%2C_Genesis_46.30.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "טעמי בקשת יעקב אמותה הפעם",
-          "one_line_note_he": "השפתי כהן מביא פירושים אחדים מדוע הזכיר יעקב מיתה בראיית יוסף ובהם שהחיים חזרו אליו כעת.",
-          "excerpt_he": "ויאמר ישראל אל יוסף אמותה הפעם. יש בו כמה פירושים אמותה הפעם נתאוה למות שלא יראה עוד יגון ואנחה כי רבות אנחותיו. עוד אמותה הפעם פחד שלא ימות מרוב השמחה כמו המעשיות של מס' כתובות (ס\"ב). עוד אמותה הפעם שאני חי שנאמר ותחי רוח יעקב ארגיש במיתה כי קודם הייתי מת. עוד אמותה הפעם קודם בכל עת שהייתי זוכר יוסף הייתי מת עתה שאני"
-        }
+      "angle_label_he": "קושיית הזוהר מדוע ביקש יעקב להיקבר בארץ ישראל ולא במצרים",
+      "quote_spans": [
+        [
+          35,
+          107
+        ]
       ]
     },
     {
@@ -1268,7 +1259,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5677-04-s02-483",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5231,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -1295,9 +1286,7 @@
           397,
           428
         ]
-      ],
-      "angle_id": "ang-a78ab024",
-      "angle_label_he": "כיוון: תמיהת הזוהר על קבורת יעקב ויישובה"
+      ]
     }
   ],
   "parallels": [
@@ -1355,7 +1344,7 @@
       "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem_64.37",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...\"אנכי הולך ערירי\". יצחק אמר (בראשית כז, ז) \"ואברכך לפני מותי\". ביעקב כתיב (בראשית מו, ל) \"אמותה הפעם\". ביאור הדבר הזה, כי בעיני ה' בודאי יקר, אבל מצד שהמיתה טבעית לבני אדם מצד החומר, והצדיקים אינם דוחים הטבע, כי הטבע ראוי להנהגת* העולם, והיא הנהגה של אמת, והצדיקים במה שהם צדיקים חפצים באמת, ואינם חפצים שיצא העולם חוץ מסדר האמת. אבל אצל השם יתברך, שהוא עושה נסים עמהם, הוא קשה. ואם לא היה שהצדיק אינו חפץ בשנוי הסדר, שהמיתה ראוי לפי סדר המציאות, היה השם יתברך מחדש עמהם נפלאות שלא להמית הצדיק. אבל מפני שהצדיק חפץ באמת, לכך המיתה באה, והבן זה. אבל שאר הדברים אין זה בסדר*. כי מה שהשליך נמרוד את אברהם לכבשן האש, לא היה ראוי אברהם שיהיה נהרג מנמרוד, והיה אברהם רוצה שלא ימות ביד נמרוד, ועשה הקב\"ה אל אברהם תשועה כאשר ראוי. אבל בענין הנהגת העולם וענין הטבע, כגון המיתה הטבעית, הצדיקים גוזרים על עצמם כך, כי הוא ראוי לפי...",
+      "target_excerpt_he": "...אברהם אמר (בראשית טו, ב) \"אנכי הולך ערירי\". יצחק אמר (בראשית כז, ז) \"ואברכך לפני מותי\". ביעקב כתיב (בראשית מו, ל) \"אמותה הפעם\". ביאור הדבר הזה, כי בעיני ה' בודאי יקר, אבל מצד שהמיתה טבעית לבני אדם מצד החומר, והצדיקים אינם דוחים הטבע, כי הטבע ראוי להנהגת* העולם, והיא הנהגה של אמת, והצדיקים במה שהם צדיקים חפצים באמת, ואינם חפצים שיצא העולם חוץ מסדר האמת. אבל אצל השם יתברך, שהוא עושה נסים עמהם, הוא קשה. ואם לא היה שהצדיק אינו חפץ בשנוי הסדר, שהמיתה ראוי לפי סדר המציאות, היה השם יתברך מחדש עמהם נפלאות שלא להמית הצדיק. אבל מפני שהצדיק חפץ באמת, לכך המיתה באה, והבן זה. אבל שאר הדברים אין זה בסדר*. כי מה שהשליך נמרוד את אברהם לכבשן האש, לא היה ראוי אברהם שיהיה נהרג מנמרוד, והיה אברהם רוצה שלא ימות ביד נמרוד, ועשה הקב\"ה אל אברהם תשועה כאשר ראוי....",
       "relationship_type": "complementary_angle",
       "footnote_he": "המהר״ל בגבורות ה׳ מבאר שבעת שהצדיק משלים את חובתו בעולם הוא חפץ באמת של הנהגת הבריאה ואינו מבקש לשנות את הטבע.",
       "verification": {

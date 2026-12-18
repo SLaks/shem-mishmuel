@@ -296,13 +296,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5679-01-s19-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8806,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8807,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8182,
-            "relevance": 0.9511,
+            "relevance": 0.9522,
             "topic_alignment": 0.8782,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -340,9 +340,7 @@
           359,
           555
         ]
-      ],
-      "angle_id": "ang-23717597",
-      "angle_label_he": "כיוון: פסק השבטים סילק חיי יוסף"
+      ]
     },
     {
       "citation_id": "cit-iv-vayeshev-5679-05-s01-01",
@@ -371,7 +369,7 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-iv-vayeshev-5679-05-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -402,8 +400,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-1abaa0fd",
-      "angle_label_he": "כיוון: ביאור הצלת יוסף על ידי ראובן"
+      "angle_id": "ang-00c4aaca",
+      "angle_label_he": "ביאור הצלת יוסף על ידי ראובן מתוך הציות לגזרת שמים"
     },
     {
       "citation_id": "cit-iv-vayeshev-5679-05-s01-02",
@@ -432,13 +430,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-iv-vayeshev-5679-05-s01-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -446,8 +444,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -470,7 +470,7 @@
         ]
       ],
       "angle_id": "ang-4cf15f92",
-      "angle_label_he": "כיוון: פסק השבטים סילק חיי יוסף"
+      "angle_label_he": "פסק השבטים סילק חיי יוסף והצלת ראובן השיבה לו חיים"
     },
     {
       "citation_id": "cit-cue-vayeshev-5679-05-s01-320",
@@ -500,13 +500,13 @@
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vayeshev-5679-05-s01-320",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8147,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8155,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7238,
-            "relevance": 0.843,
+            "relevance": 0.8496,
             "topic_alignment": 0.8046,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -528,8 +528,8 @@
           449
         ]
       ],
-      "angle_id": "ang-5c475af3",
-      "angle_label_he": "כיוון: פסק השבטים סילק חיי יוסף"
+      "angle_id": "ang-048e4314",
+      "angle_label_he": "פסק השבטים סילק חיי יוסף והצלת ראובן השיבה לו חיים"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s19-03",
@@ -556,7 +556,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5679-01-s19-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7016,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -588,9 +588,7 @@
           159,
           235
         ]
-      ],
-      "angle_id": "ang-5f440f1c",
-      "angle_label_he": "כיוון: פסק השבטים סילק חיי יוסף"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s19-04",
@@ -610,7 +608,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בשם משמואל נדפס \"ויותר ממה שראוי\", ואילו בנוסח השגות הראב\"ד שבספריא הגירסה היא \"ויותר ממה שראו\" (וכן \"הדעות\" בכתיב חסר)."
+        "girsa_variant_note_he": "בשם משמואל נדפס \"ויותר ממה שראוי\", ואילו בנוסח השגות הראב\"ד בנוסח המקור הגירסה היא \"ויותר ממה שראו\" (וכן \"הדעות\" בכתיב חסר)."
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -618,13 +616,13 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5679-01-s19-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6969,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6968,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8585,
-            "relevance": 0.9481,
+            "relevance": 0.9479,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -648,9 +646,7 @@
           52,
           173
         ]
-      ],
-      "angle_id": "ang-17094788",
-      "angle_label_he": "כיוון: פסק השבטים סילק חיי יוסף"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s20-01",
@@ -677,13 +673,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vayeshev-5679-01-s20-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -722,7 +718,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Bereshit_9",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...ונראה דלוטה בזה טעם פנימי עפ\"מ שהגיד כ\"ק אבי אדמו\"ר זצללה\"ה בענין ערי מקלט של רוצח מחמת שחטא בחיים אבד את חיותו ומש\"ה אין לו דמים ותקנת ערי מקלט היא שעכ\"פ ישיג חיים חדשים באמצעות הלויים שמהותם כשמם דבקים ונלוים לשמים וכל עבודתם היא בשיר ודבקות, והוא באשר נטפל אליהם שואב באמצעותם חיים חדשים, וע\"כ כשיצא מעיר מקלטו שוב אין לו דמים עכ\"ד, וממוצא הדברים ששורש חיים שהי' לו מכבר נסתלק ממנו והוא שצריך לשאוב חיים חדשים משורש אחר וכאלו נעשה ברי' חדשה, ובזה פרשנו דברי הזוה\"ק שבקצת מקומות שלחטא הידוע אינו מועיל תשובה, היינו משום דאמרו ז\"ל שהוא...",
+      "target_excerpt_he": "ונראה דלוטה בזה טעם פנימי עפ\"מ שהגיד כ\"ק אבי אדמו\"ר זצללה\"ה בענין ערי מקלט של רוצח מחמת שחטא בחיים אבד את חיותו ומש\"ה אין לו דמים ותקנת ערי מקלט היא שעכ\"פ ישיג חיים חדשים באמצעות הלויים שמהותם כשמם דבקים ונלוים לשמים וכל עבודתם היא בשיר ודבקות, והוא באשר נטפל אליהם שואב באמצעותם חיים חדשים, וע\"כ כשיצא מעיר מקלטו שוב אין לו דמים עכ\"ד, וממוצא הדברים ששורש חיים שהי' לו מכבר נסתלק ממנו והוא שצריך לשאוב חיים חדשים משורש אחר וכאלו נעשה ברי' חדשה, ובזה פרשנו דברי הזוה\"ק שבקצת מקומות שלחטא הידוע אינו מועיל תשובה, היינו משום דאמרו ז\"ל שהוא כאלו שפך דמים, וא\"כ תשובה בפשיטות שהוא לשוב למקומו הראשון זהו שאין לו, אבל מ\"מ יש לו תקנה להתחיל מחדש כאלו היום נולד, זה ודאי מועיל, ולא גרע מגר שנתגייר שהוא כקטן שנולד דמי, וא\"כ זה שהתחיל מחדש טל תורה מחייהו ושואב חיים חדשים באמצעות התורה,...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בפרשת בראשית תרע\"ט מרחיב המחבר את אותה תורת אביו האבני נזר על ערי המקלט ומוסיף שני בירורים מהותיים: כיוון ששורש חיי הרוצח נסתלק בחטאו ואין לו דמים, השראת הלוויים המקושרים לשורש החיים עושה אותו כבריה חדשה ממש השואבת חיות משורש אחר, ולכן אם יצא מעיר מקלטו שוב אין לו דמים. הבנה זו מטעימה מדוע הצלת ראובן ליוסף כנגד גזר דין השבטים דומה לעיר מקלט הנותנת חיים חדשים.",
       "verification": {
@@ -759,7 +755,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vaetchanan_3.28-30",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...מלהשיג הנדרש להיות עובדי ה' באמת ובתמים, לזה הקדים משרע\"ה ענין ערי מקלט, והוא עפ\"י מה שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה ענין ערי המקלט וכן כל ערי הלוים שקולטין את הרוצח, משום דרוצח שחטא ענשו הוא שניטלת ממנו חיותו ואין לו דם ומ\"מ יש לו תקנה לישב בעיר מקלטו להיות נספח אל הלוים ויהי' לו חיות באמצעות הלוים, כי כל ענין הלוים ועבודתם הוא בחיות והתלהבות ושירה, עכת\"ד, א\"כ במה שהפריש את ערי המקלט הראה אותם לדעת שאפי' מי שאין לו חיות מצד עצמו, עוד לא אבדה תקותו, כי יכול לשאוב חיים חדשים באמצעות זולתו, היינו להיות נספח לחיות זולתו: ודוגמת ערי הלוים...",
+      "target_excerpt_he": "...יציאת מצרים ומ\"ת דכתיב בי' ולמען תהי' יראתו על פניכם לבלתי תחטאו וכל נסי המדבר, מ\"מ לא עצרו כח ונתדלדל ענינם עד שחזרו להיות ממרים כמ\"ש ממרים הייתם עם ה' מיום דעתי אתכם, ק\"ו להבא דור באי הארץ שיחזור ענינם להתנהג ע\"י טבע לחרוש ולזרוע וכדומה, ולא יראו עוד כ\"כ נסים ונפלאות כבימי משה, ויתיאשו בעצמם מלהשיג הנדרש להיות עובדי ה' באמת ובתמים, לזה הקדים משרע\"ה ענין ערי מקלט, והוא עפ\"י מה שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה ענין ערי המקלט וכן כל ערי הלוים שקולטין את הרוצח, משום דרוצח שחטא ענשו הוא שניטלת ממנו חיותו ואין לו דם ומ\"מ יש לו תקנה לישב בעיר מקלטו להיות נספח אל הלוים ויהי' לו חיות באמצעות הלוים, כי כל ענין הלוים ועבודתם הוא בחיות והתלהבות ושירה, עכת\"ד, א\"כ במה שהפריש את ערי המקלט הראה אותם לדעת שאפי' מי שאין לו חיות מצד עצמו, עוד לא אבדה תקותו, כי יכול לשאוב חיים חדשים...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בפרשת ואתחנן משבץ המחבר את תורת האבני נזר על ערי מקלט ושירת הלויים בתוך משמעות ההקדמה של משה רבינו לעבר הירדן: להורות לאדם שגם מי שאיבד את חיותו מצד עצמו עוד לא אבדה תקוותו ויכול לשאוב חיים חדשים בהסתפחותו אל הלויים.",
       "verification": {

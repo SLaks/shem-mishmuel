@@ -212,13 +212,13 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5675-01-s02-032",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6937,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5175,
-            "relevance": 0.8038,
+            "relevance": 0.8033,
             "topic_alignment": 0.6437,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -239,9 +239,7 @@
           113,
           174
         ]
-      ],
-      "angle_id": "ang-0f36e1f5",
-      "angle_label_he": "כיוון: טומאת החכמה הפנימית בהיכל והפיכתה להארה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5675-01-s02-02",
@@ -268,7 +266,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5675-01-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -291,14 +289,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-2c929e02",
-      "angle_label_he": "כיוון: הקבלת אש יעקב ולהבת יוסף לנר",
       "quote_spans": [
         [
           213,
           252
         ]
-      ]
+      ],
+      "angle_id": "ang-2c929e02",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5675-01-s02-03",
@@ -325,7 +323,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5675-01-s02-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8638,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -364,7 +362,7 @@
         ]
       ],
       "angle_id": "ang-ff5edf06",
-      "angle_label_he": "כיוון: טומאת החכמה הפנימית בהיכל והפיכתה להארה"
+      "angle_label_he": "טומאת החכמה הפנימית בהיכל והפיכתה להארה אלקית גם בחיצוניות"
     },
     {
       "citation_id": "cit-iv-chanukah-5675-01-s02-01",
@@ -393,7 +391,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-chanukah-5675-01-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8196,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -423,9 +421,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-8ec8dd6c",
-      "angle_label_he": "כיוון: טומאת החכמה הפנימית בהיכל והפיכתה להארה"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5675-01-s02-04",
@@ -452,10 +448,10 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5675-01-s02-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9056,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.8348,
             "relevance": 1.0,
@@ -466,8 +462,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "AMBIGUOUS_TITLE_MISMATCH"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
@@ -484,9 +482,7 @@
           444,
           468
         ]
-      ],
-      "angle_id": "ang-5cbc1c85",
-      "angle_label_he": "כיוון: טומאת החכמה הפנימית בהיכל והפיכתה להארה"
+      ]
     },
     {
       "citation_id": "cit-vag-chanukah-5675-01-02-024",
@@ -514,14 +510,14 @@
         "confidence": 0.88,
         "audit_id": "aud-cit-vag-chanukah-5675-01-02-024",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.3873,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.13,
             "relevance": 0.2079,
-            "topic_alignment": 0.176,
+            "topic_alignment": 0.1761,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -544,9 +540,7 @@
           10,
           53
         ]
-      ],
-      "angle_id": "ang-57cfb973",
-      "angle_label_he": "כיוון: טומאת החכמה הפנימית בהיכל והפיכתה להארה"
+      ]
     }
   ],
   "parallels": [
@@ -641,7 +635,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_33.3",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "בחנוכה יורד קדושה וטהרה לישראל. והיונים טמאו השמנים וממילא פרחה הקדושה כמ\"ש באו בה פריצים וחללוה. כי הטהרה הכנה אל הקדושה. להשכיחם תורתך בחי' הנפש שהיא מקבל הקדושה. ולהעבירם מעל חוקי רצונך הם המצות שמטהרים הגוף להיות כלי מוכן כמ\"ש לב טהור כו' ורוח נכון חדש כו'. כי הגוף צריך טהרה. ונקראו חוקי רצונך שאצל הגוף נקראו חקים. אבל הנפש הוא בשורש המצות והתורה. וכשהקב\"ה עמד לנו. יורד טהרה אל הגוף וקדושה אל הנפש. זה הלל והודאה. כמ\"ש במקום אחר נקמת את נקמתם. כמו שהם הכניסו טומאה במקום הקדוש. כן נקם הקב\"ה ומסר טמאים ביד טהורים. ולכן בימים האלו...",
+      "target_excerpt_he": "בחנוכה יורד קדושה וטהרה לישראל. והיונים טמאו השמנים וממילא פרחה הקדושה כמ\"ש באו בה פריצים וחללוה. כי הטהרה הכנה אל הקדושה. להשכיחם תורתך בחי' הנפש שהיא מקבל הקדושה. ולהעבירם מעל חוקי רצונך הם המצות שמטהרים הגוף להיות כלי מוכן כמ\"ש לב טהור כו' ורוח נכון חדש כו'. כי הגוף צריך טהרה. ונקראו חוקי רצונך שאצל הגוף נקראו חקים. אבל הנפש הוא בשורש המצות והתורה. וכשהקב\"ה עמד לנו. יורד טהרה אל הגוף וקדושה אל הנפש. זה הלל והודאה. כמ\"ש במקום אחר נקמת את נקמתם. כמו שהם הכניסו טומאה במקום הקדוש. כן נקם הקב\"ה ומסר טמאים ביד טהורים. ולכן בימים האלו יכולין לטהר עצמינו אפילו במקומות הטמאים בחוץ לארץ:",
       "relationship_type": "complementary_angle",
       "footnote_he": "שני הדרושים מתבוננים בכניסת היוונים להיכל וטומאת השמנים כחדירה של זיהום רוחני אל כלי הקדושה והחכמה הפנימית של ישראל ('להשכיחם תורתך ולהעבירם מעל חוקי רצונך'). השפת אמת מחלק בין קדושת הנפש שבתורה לטהרת הגוף שבמצוות ומבאר כי כנגד הטומאה שהכניסו במקום הקדוש הוריד הקדוש ברוך הוא בניצחון ישראל טהרה לגוף וקדושה לנפש; ואילו בעל השם משמואל פורס שלוש מדרגות (חצר, בית, היכל כנגד גוף, נפש, שכל) ומראה שב'נהפוך הוא' נמשך אור החכמה שבהיכל להאיר אף בחצר ומבחוץ.",
       "verification": {
@@ -678,7 +672,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_61.1-9",
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "target_excerpt_he": "...היוונים להחשיך עיניהם של ישראל שהוא במוח ולב כנ\"ל נהפוך הוא ועלו ישראל במדריגה גבוה מאד והאירו עיניהם והשכל נעשה זך ובהיר הוא בשחקים היפוך טמטום וטומאת השמנים שבהיכל כנ\"ל, וטהרת המקדש שהוא רומז לטהרת הלב עד ששב להופיע בו חיות הקודש והתלהבות עבודה ברשפי אש שלהבתי' היפוך כניסת יוונים להיכל, ושני אלו מוזכרים בלשון ואח\"כ באו בניך לדביר ביתך וטהרו את מקדשיך, זה הי' פועל דמיוני לטהרת הלב, והדליקו נרות בחצרות קדשיך, זה שמן זך כתית למאור המנורה, זה פועל דמיוני לטהרת וזיכוך ובהירות השכל, וע\"כ תקנו נמי לדורות נרות חנוכה לעומת השכל, והלל והודאה...",
+      "target_excerpt_he": "...בגשמיות וברוחניות, יא\"כ לעומת שהי' כח היוונים להחשיך עיניהם של ישראל שהוא במוח ולב כנ\"ל נהפוך הוא ועלו ישראל במדריגה גבוה מאד והאירו עיניהם והשכל נעשה זך ובהיר הוא בשחקים היפוך טמטום וטומאת השמנים שבהיכל כנ\"ל, וטהרת המקדש שהוא רומז לטהרת הלב עד ששב להופיע בו חיות הקודש והתלהבות עבודה ברשפי אש שלהבתי' היפוך כניסת יוונים להיכל, ושני אלו מוזכרים בלשון ואח\"כ באו בניך לדביר ביתך וטהרו את מקדשיך, זה הי' פועל דמיוני לטהרת הלב, והדליקו נרות בחצרות קדשיך, זה שמן זך כתית למאור המנורה, זה פועל דמיוני לטהרת וזיכוך ובהירות השכל, וע\"כ תקנו נמי לדורות נרות חנוכה לעומת השכל, והלל והודאה בפה לעומת טהרת הלב, כי לישנא קילמוסא דליבא, וכמו מצות אלו בעשי' גשמית כן לעומתו הוא סיוע ברוחניות, והמשכיל בעת ההוא ישיב את כל אלה אל לבו, ואל יסתפק בגשמיות העשי', כי העשי' בלתי התעוררות הלב ורגש הנפש...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "גם במאמר תר\"פ מפרש בעל השם משמואל את טומאת השמנים שבהיכל כהחשכת השכל והלב בידי חכמת יוון, ואת הישועה כ'נהפוך הוא' המעלה את ישראל למדרגת שכל זך ובהיר. שם הרב מראה כיצד שתי תמורות אלו — טהרת הלב ובהירות השכל — חתומות בלשון התפילה 'באו בניך לדביר ביתך וטהרו את מקדשיך והדליקו נרות בחצרות קדשיך', ומכאן נמשכת גם הארת הנרות בחוץ לדורות.",
       "verification": {

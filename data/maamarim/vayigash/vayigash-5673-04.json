@@ -407,13 +407,13 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5673-04-s01-398",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9287,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9086,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.89,
-            "relevance": 0.9651,
+            "lexical_fidelity": 0.85,
+            "relevance": 0.9621,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -449,7 +449,7 @@
         ]
       ],
       "angle_id": "ang-7a2845fd",
-      "angle_label_he": "סימן העגלות שמסר יוסף ליעקב",
+      "angle_label_he": "קושיא מדוע נדחה סימן עגלה ערופה וסגולת השמחה להחלשת הגלות",
       "expounding_sources": [
         {
           "sefaria_ref": "Rashi on Bereshit Rabbah 94:3:2",
@@ -489,7 +489,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vayigash-5673-04-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -544,7 +544,7 @@
         }
       ],
       "angle_id": "ang-b6ba1845",
-      "angle_label_he": "סימן עגלה ערופה בפרידת יוסף",
+      "angle_label_he": "יישוב הכפילות והחלוקה מחמת הספק בהשראת רוח הקודש על יעקב",
       "expounding_sources": [
         {
           "sefaria_ref": "Da'at Zekenim on Genesis 45:27:1",
@@ -602,7 +602,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5673-04-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6379,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
@@ -627,7 +627,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-ff8e8809",
-      "angle_label_he": "אמונת יעקב למשמע חיי יוסף",
+      "angle_label_he": "שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו",
       "expounding_sources": [
         {
           "sefaria_ref": "Da'at Zekenim on Genesis 45:28:1",
@@ -667,7 +667,7 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5673-04-s01-399",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9115,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -694,9 +694,7 @@
           68,
           179
         ]
-      ],
-      "angle_id": "ang-bdc41a12",
-      "angle_label_he": "כיוון: קושיא מדוע נדחה סימן עגלה ערופה"
+      ]
     },
     {
       "citation_id": "cit-cue-vayigash-5673-04-s01-400",
@@ -726,13 +724,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5673-04-s01-400",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -774,7 +772,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5673-04-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7732,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -799,7 +797,7 @@
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
       "angle_id": "ang-821aac8e",
-      "angle_label_he": "כיוון: ביאור הזוהר והארי"
+      "angle_label_he": "ביאור הזוהר והארי בסיבת מניעת הזכרת עגלה ערופה מפני העצב"
     },
     {
       "citation_id": "cit-vayigash-5673-04-05",
@@ -828,7 +826,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5673-04-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9074,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -859,8 +857,8 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-394424a5",
-      "angle_label_he": "כיוון: ביאור הזוהר והארי"
+      "angle_id": "ang-a596b5d0",
+      "angle_label_he": "ביאור הזוהר והארי בסיבת מניעת הזכרת עגלה ערופה מפני העצב"
     },
     {
       "citation_id": "cit-iv-vayigash-5673-04-s02-01",
@@ -889,13 +887,13 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-iv-vayigash-5673-04-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -903,8 +901,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -922,12 +922,12 @@
       ],
       "quote_spans": [
         [
-          95,
+          89,
           130
         ]
       ],
-      "angle_id": "ang-4324003d",
-      "angle_label_he": "אבלות יעקב והסתרת חיות יוסף",
+      "angle_id": "ang-eab66882",
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
       "expounding_sources": [
         {
           "sefaria_ref": "Da'at Zekenim on Genesis 37:35:2",
@@ -969,13 +969,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vag-vayigash-5673-04-02-009",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1017,13 +1017,13 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5673-04-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1031,8 +1031,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1046,7 +1048,7 @@
         ]
       ],
       "angle_id": "ang-004b68c6",
-      "angle_label_he": "כיוון: הזמנת הפגם ליוסף והשבטים כפתח הכרחי"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayigash-5673-04-07",
@@ -1075,7 +1077,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5673-04-07",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -1104,7 +1106,7 @@
         ]
       ],
       "angle_id": "ang-6a44b563",
-      "angle_label_he": "סיפור עמידת יוסף בניסיון לאביו",
+      "angle_label_he": "הצורך במעט עצב לרפואת הלב מדין שומר לפרי המבטל חיצונים",
       "expounding_sources": [
         {
           "sefaria_ref": "Agra DeKala, Vayigash 33",
@@ -1153,7 +1155,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5673-04-s03-401",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8383,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1178,9 +1180,7 @@
           94,
           134
         ]
-      ],
-      "angle_id": "ang-88456488",
-      "angle_label_he": "כיוון: הצורך במעט עצב לרפואת הלב מדין"
+      ]
     }
   ],
   "parallels": [
@@ -1200,7 +1200,7 @@
       "sefaria_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_16.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "וירא את העגלות אשר שלח יוסף לשאת אותו, (עיין רש\"י [ד\"ה את] שנתן להם סימן שהיה עוסק בפרשת עגלה ערופה כשפירש ממנו), ותחי רוח יעקב אביהם (בראשית מה כז). להבין זה מה טעם שלח זה דוקא לסימן, ומה טעם על ידי זה ותחי רוח יעקב, ועיין בלקוטי תורה מהאר\"י זצוק\"ל בפרשת שופטים מ\"ש בזה על פי סוד. וגם אני השפל אענה חלקי, בהקדים לבאר המדרש (ב\"ר צ\"ד ג') ויאמר ישראל רב עוד יוסף בני חי (בראשית מה כח), רב כחו של יוסף בני שעומד בצדקו, עד כאן. דקשה מנא ידע שעומד בצדקו. ועוד קשה למה אמר כן אחר שראה את העגלות דוקא. ועוד איך נמשך לזה אלכה ואראנו. וגם לבאר הפסוק (בפרשת ויחי, בראשית מח יא) ראה פניך לא פיללתי וגו'. וגם יתיישב הדקדוק של אמירת אחי יוסף עוד יוסף חי וכי הוא מושל בכל ארץ מצרים (בראשית מה כו), דהיה די באמרם יוסף מושל בכל ארץ מצרים, וממילא ידע דהוא חי. ועוד קשה ויפג לבו וגו', וכי נחשדו שבטי ישורון לשקר ולדבר כזב, והא שארית...",
+      "target_excerpt_he": "ועתה נחזור להנ\"ל, הנה לכל מצוה ומצוה יש פירושים רמזים דחכמתא, וגם אני אענה חלקי ברמזי מצות עגלה ערופה, כי הנה בכללות ישראל יש עון מכירת יוסף שהביאו ליעקב כתנתו מגוללה לא נודע מי הכהו, וח\"ו נתעורר אותו החטא, ועל כן נצטוו להביא דוגמת יוסף שנקרא בכור שור (דברים לג יז), ושור בן יומו נקרא שור כדברי ר' אלעאי בב\"ק (דף ס\"ה ע\"ב) פרק מרובה, וכמו שאמרו רז\"ל (תנחומא תשא סי' י\"ט) דעשו העגל על ידי הטס שכתב משה עלי' עלה שור כשהעלה ארונו של יוסף, ועל כן יצא העגל, ועיין בליקוטי תורה להאר\"י ז\"ל פרשת תשא ופרשת שופטים, כי רצו להעלות ליוסף שנקרא שור, שיהיה להם למנהיג, כי אמרו שהיה להם עד עתה שני מנהיגים ארונו של יוסף ומשה, ועכשיו משה לא ידענו מה היה לו (שמות לב א), כי אלו היה מת היה גם כן ארונו הולך לפנינו, ועל כן רצו להעלות ליוסף עצמו שלא יחסרו שני מנהיגים, עד כאן דבריו.",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "שאלה זהה בסימן עגלה ערופה",
       "verification": {
@@ -1223,7 +1223,7 @@
       "parallel_id": "par-vayigash-5673-04-02",
       "tier": "iyun",
       "seg_index": 1,
-      "dibur_hamatchil_he": "במדרש וירא את העגלות וגו' ר' לוי בשם, יוחנן בר",
+      "dibur_hamatchil_he": "במדרש וירא את העגלות וגו' ר' לוי",
       "target_work": {
         "sefer_he": "בית יעקב",
         "author_he": "רבי יעקב ליינר מאיזביצא",
@@ -1258,7 +1258,7 @@
       "parallel_id": "par-vayigash-5673-04-03",
       "tier": "ayen_od",
       "seg_index": 1,
-      "dibur_hamatchil_he": "במדרש וירא את העגלות וגו' ר' לוי בשם, יוחנן בר",
+      "dibur_hamatchil_he": "וגו' ר' לוי בשם, יוחנן בר שאול",
       "target_work": {
         "sefer_he": "בראשית רבה",
         "author_he": "רבותינו המפרשים וחז\"ל",
@@ -1270,7 +1270,7 @@
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
-      "target_excerpt_he": "וַיַּעֲלוּ מִמִּצְרָיִם, וַיַּגִּדוּ לוֹ לֵאמֹר עוֹד יוֹסֵף חַי וַיָּפָג לִבּוֹ (בראשית מה, כה כו), תָּנֵי רַבִּי חִיָּא מַה טִּיבוֹ שֶׁל בַּדָּאי הַזֶּה, אֲפִלּוּ אוֹמֵר דְּבָרִים שֶׁל אֱמֶת אֵין מַאֲמִינִים אוֹתוֹ. (בראשית מה, כז): וַיַּרְא אֶת הָעֲגָלוֹת, אוֹתָן עֲגָלוֹת שֶׁשָּׁלַח פַּרְעֹה לָשֵׂאת אוֹתוֹ, הָיְתָה עֲבוֹדַת כּוֹכָבִים חֲקוּקָה עֲלֵיהֶם עָמַד יְהוּדָה וּשְׂרָפָן, לָמוּד הוּא הַשֵּׁבֶט לִהְיוֹת שׂוֹרֵף עֲבוֹדַת כּוֹכָבִים. רַבִּי לֵוִי בְּשֵׁם רַבִּי יוֹחָנָן בַּר שָׁאוּל אָמַר לָהֶם אִם יַאֲמִין לָכֶם הֲרֵי מוּטָב, וְאִם לָאו אַתֶּם אוֹמְרִים לוֹ בְּשָׁעָה שֶׁפָּרַשְׁתִּי מִמְּךָ לֹא בְּפָרָשַׁת עֶגְלָה עֲרוּפָה הָיִיתִי עוֹסֵק, הֲדָא הוּא דִכְתִיב: וַיַּרְא אֶת הָעֲגָלוֹת וַתְּחִי רוּחַ. (בראשית מה, כח): וַיֹּאמֶר יִשְׂרָאֵל רַב, רַב כֹּחוֹ שֶׁל יוֹסֵף בְּנִי, שֶׁכַּמָּה צָרוֹת...",
+      "target_excerpt_he": "...רַבִּי לֵוִי בְּשֵׁם רַבִּי יוֹחָנָן בַּר שָׁאוּל אָמַר לָהֶם אִם יַאֲמִין לָכֶם הֲרֵי מוּטָב, וְאִם לָאו אַתֶּם אוֹמְרִים לוֹ בְּשָׁעָה שֶׁפָּרַשְׁתִּי מִמְּךָ לֹא בְּפָרָשַׁת עֶגְלָה עֲרוּפָה הָיִיתִי עוֹסֵק, הֲדָא הוּא דִכְתִיב: וַיַּרְא אֶת הָעֲגָלוֹת וַתְּחִי רוּחַ. (בראשית מה, כח): וַיֹּאמֶר יִשְׂרָאֵל רַב, רַב כֹּחוֹ שֶׁל יוֹסֵף בְּנִי, שֶׁכַּמָּה צָרוֹת הִגִּיעוּהוּ וַעֲדַיִן הוּא עוֹמֵד בְּצִדְקוֹ הַרְבֵּה מִמֶּנִּי שֶׁחָטָאתִי שֶׁאָמַרְתִּי (ישעיה מ, כז): נִסְתְּרָה דַּרְכִּי מֵה', וּבָטוּחַ אֲנִי שֶׁיֵּשׁ לִי בְּמָה רַב טוּבְךָ (תהלים לא, כ).",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בראשית רבה מביא שיוסף ציווה להזכיר ליעקב את פרשת עגלה ערופה רק אם לא יאמין להם.",
       "verification": {
@@ -1347,7 +1347,7 @@
       "sefaria_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayigash_9.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...ועוד אמאי לא שאל אותם על זה אחר כך אחר שנגשו אליו, ולא מצינו שהשיבו תשובה על זה, ואי כונת יוסף היה אם לא מת עתה מחמת רוב הצער שבניו כולן בדרך סכנה ובנימין גם כן, כמו שנאמר באמת (בראשית מג יד) ואני כאשר שכולתי שכלתי, זה קשה יותר מן הראשונה דמאי להם לידע דבר זה יותר ממנו. וגם מה דאמר (בראשית מה ט) מהרו ועלו אל אבי, מה זה שמיהר כל כך. והנ\"ל בזה על פי שכתב האלשיך בפסוק (בראשית מה כו) ויגידו לו לאמור כי עוד יוסף חי, על פי שיוכל להיות שתפרח הרוח ברבות השמחה פתאומית, כעובדא דמייתי בגמרא (כתובות דף ס\"ב ע\"ב) עיין עליו. ואם כן יתכן דכבר ידע יוסף שאחיו מתחרטין מאד במכירתו ומבקשין לפדותו בכל ממון שיפסקו כמבואר במדרשי רז\"ל, ואם כן יתכן שגם להם יהיה שמחה גדולה מאד, כי ידעו גם כן שלבו שלם עמהם באהבה גמורה מהבכי, וממה שקרא הוציאו כל איש, כמ\"ש המזרחי על פירוש רש\"י (ד\"ה נבהלו) כי נבהלו מפניו מפני הבושה, עיין שם. והנה שיגיד...",
+      "target_excerpt_he": "...וגם מה דאמר (בראשית מה ט) מהרו ועלו אל אבי, מה זה שמיהר כל כך. והנ\"ל בזה על פי שכתב האלשיך בפסוק (בראשית מה כו) ויגידו לו לאמור כי עוד יוסף חי, על פי שיוכל להיות שתפרח הרוח ברבות השמחה פתאומית, כעובדא דמייתי בגמרא (כתובות דף ס\"ב ע\"ב) עיין עליו. ואם כן יתכן דכבר ידע יוסף שאחיו מתחרטין מאד במכירתו ומבקשין לפדותו בכל ממון שיפסקו כמבואר במדרשי רז\"ל, ואם כן יתכן שגם להם יהיה שמחה גדולה מאד, כי ידעו גם כן שלבו שלם עמהם באהבה גמורה מהבכי, וממה שקרא הוציאו כל איש, כמ\"ש המזרחי על פירוש רש\"י (ד\"ה נבהלו) כי נבהלו מפניו מפני הבושה, עיין שם. והנה שיגיד להם בהדרגה היה בלתי אפשר אז כנאמר (בראשית מה א) ולא יכול יוסף להתאפק. על כן התחכם יוסף תיכף לעורר צער, להקטין השמחה שישוב רוחם והבן....",
       "relationship_type": "complementary_angle",
       "footnote_he": "בישמח משה מביא בשם האלשיך שמשמחה פתאומית עלולה לפרוח הרוח ולכן דאג יוסף לפייס תחילה את לבם.",
       "verification": {
@@ -1387,7 +1387,7 @@
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_95.3",
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
-      "target_excerpt_he": "...לְהַתְקִין לוֹ בֵּית וַעַד שֶׁיְהֵא מוֹרֶה בוֹ דִּבְרֵי תוֹרָה וְשֶׁיִּהְיוּ הַשְּׁבָטִים לוֹמְדִים בּוֹ, תֵּדַע לְךָ שֶׁהוּא כֵּן, כֵּיוָן שֶׁהָלַךְ לוֹ יוֹסֵף מֵאֶצְלוֹ הָיָה יוֹדֵעַ בְּאֵיזֶה פֶּרֶק פֵּרַשׁ מִמֶּנּוּ שֶׁהָיָה מַשְׁנֶה אוֹתוֹ, כֵּיוָן שֶׁבָּאוּ אֲחֵי יוֹסֵף אֶצְלוֹ וְאָמְרוּ לוֹ (בראשית מה, כו): עוֹד יוֹסֵף חַי וַיָּפָג לִבּוֹ, נִזְכַּר בְּאֵיזֶה פֶּרֶק פֵּרַשׁ הֵימֶנוּ, וְאָמַר בְּלִבּוֹ יוֹדֵעַ אֲנִי שֶׁבְּפֶרֶק עֶגְלָה עֲרוּפָה פֵּרַשׁ מִמֶּנִּי יוֹסֵף, אָמַר לָהֶם אִם אַתֶּם יוֹדְעִים בְּאֵיזֶה פֶּרֶק פֵּרַשׁ מִמֶּנִּי אֲנִי מַאֲמִין לָכֶם, אַף יוֹסֵף הָיָה יוֹדֵעַ בְּאֵיזֶה פֶּרֶק פֵּרַשׁ הֵימֶנּוּ, מֶה עָשָׂה יוֹסֵף נָתַן לָהֶם עֲגָלוֹת, שֶׁנֶּאֱמַר (בראשית מה, כא): וַיִּתֵּן לָהֶם יוֹסֵף עֲגָלוֹת עַל פִּי פַרְעֹה, לְלַמֶּדְךָ שֶׁבְּכָל מָקוֹם שֶׁהָיָה יַעֲקֹב יוֹשֵׁב הָיָה עוֹסֵק...",
+      "target_excerpt_he": "...עוֹד יוֹסֵף חַי וַיָּפָג לִבּוֹ, נִזְכַּר בְּאֵיזֶה פֶּרֶק פֵּרַשׁ הֵימֶנוּ, וְאָמַר בְּלִבּוֹ יוֹדֵעַ אֲנִי שֶׁבְּפֶרֶק עֶגְלָה עֲרוּפָה פֵּרַשׁ מִמֶּנִּי יוֹסֵף, אָמַר לָהֶם אִם אַתֶּם יוֹדְעִים בְּאֵיזֶה פֶּרֶק פֵּרַשׁ מִמֶּנִּי אֲנִי מַאֲמִין לָכֶם, אַף יוֹסֵף הָיָה יוֹדֵעַ בְּאֵיזֶה פֶּרֶק פֵּרַשׁ הֵימֶנּוּ, מֶה עָשָׂה יוֹסֵף נָתַן לָהֶם עֲגָלוֹת, שֶׁנֶּאֱמַר (בראשית מה, כא): וַיִּתֵּן לָהֶם יוֹסֵף עֲגָלוֹת עַל פִּי פַרְעֹה, לְלַמֶּדְךָ שֶׁבְּכָל מָקוֹם שֶׁהָיָה יַעֲקֹב יוֹשֵׁב הָיָה עוֹסֵק בַּתּוֹרָה כְּשֵׁם שֶׁהָיוּ אֲבוֹתָיו. וְעַד עַכְשָׁיו לֹא נִתְּנָה תּוֹרָה וּכְתִיב בְּאַבְרָהָם (בראשית כו, ה):...",
       "relationship_type": "lineage_root",
       "footnote_he": "בבראשית רבה פרשה צה מסופר שיעקב עצמו זכר שפירש מיוסף בפרק עגלה ערופה ודרש זאת כסימן.",
       "verification": {

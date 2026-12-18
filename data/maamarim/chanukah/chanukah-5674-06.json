@@ -613,12 +613,12 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-06-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
+            "lexical_fidelity": 0.8833,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -643,7 +643,7 @@
         ]
       ],
       "angle_id": "ang-3f4dbc30",
-      "angle_label_he": "כיוון: תיקון העין והפה בנרות והלל"
+      "angle_label_he": "תיקון העין והפה בנרות והלל על ידי נטילת מעלת יפת מיוון"
     },
     {
       "citation_id": "cit-chanukah-5674-06-s02-02",
@@ -670,7 +670,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-06-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5624,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -698,9 +698,7 @@
           196,
           244
         ]
-      ],
-      "angle_id": "ang-24b9866c",
-      "angle_label_he": "כיוון: קושית לבבכם ביצר הטוב ומהות עול"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-06-s02-05",
@@ -727,7 +725,7 @@
         "confidence": 0.75,
         "audit_id": "aud-cit-chanukah-5674-06-s02-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -754,12 +752,12 @@
           196
         ]
       ],
-      "angle_id": "ang-a583d931",
-      "angle_label_he": "כיוון: קושית לבבכם ביצר הטוב ומהות עול",
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Beeri Edition, Koren, Jerusalem, 2019",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH005271179/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH005271179/NLI",
+      "angle_id": "ang-a583d931",
+      "angle_label_he": "קושית לבבכם ביצר הטוב ומהות עול מלכות שמים בהקדמת נעשה"
     },
     {
       "citation_id": "cit-chanukah-5674-06-s02-06",
@@ -786,13 +784,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-06-s02-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8784,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8527,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8118,
-            "relevance": 0.9104,
+            "lexical_fidelity": 0.7721,
+            "relevance": 0.8578,
             "topic_alignment": 0.9417,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -814,9 +812,7 @@
           153,
           341
         ]
-      ],
-      "angle_id": "ang-9d3e2ea7",
-      "angle_label_he": "כיוון: קושית לבבכם ביצר הטוב ומהות עול"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-06-s03-02",
@@ -843,7 +839,7 @@
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5674-06-s03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -867,7 +863,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-5d8cc612",
-      "angle_label_he": "כיוון: פירוש ולא תתורו כחקירה ואזהרה גם"
+      "angle_label_he": "פירוש ולא תתורו כחקירה ואזהרה גם ביצר הטוב לציית בלי תנאי"
     },
     {
       "citation_id": "cit-chanukah-5674-06-s03-03",
@@ -894,13 +890,13 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-06-s03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.725,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6949,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6334,
+            "relevance": 0.55,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -908,17 +904,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-d15ce427",
-      "angle_label_he": "כיוון: פירוש ולא תתורו כחקירה ואזהרה גם"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-chanukah-5674-06-s04-01",
@@ -945,7 +941,7 @@
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5674-06-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5345,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -973,9 +969,7 @@
           16,
           30
         ]
-      ],
-      "angle_id": "ang-882e7cd6",
-      "angle_label_he": "כיוון: התנגדות חכמי יון לשם אדנות בשמני"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-06-s04-02",
@@ -1002,7 +996,7 @@
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5674-06-s04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8023,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -1038,8 +1032,6 @@
           ]
         }
       ],
-      "angle_id": "ang-5f61581b",
-      "angle_label_he": "כיוון: התנגדות חכמי יון לשם אדנות בשמני",
       "quote_spans": [
         [
           213,
@@ -1138,7 +1130,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefer_HaChinukh_387.1",
       "source_provider": "sefaria",
       "source_license": "CC0",
-      "target_excerpt_he": "...הַלֵּב וּרְאִיַּת הָעֵינַיִם, שֶׁנֶּאֱמַר (במדבר טו לט) וְלֹא תָתֻרוּ אַחֲרֵי לְבַבְכֶם וְאַחֲרֵי עֵינֵיכֶם אֲשֶׁר אַתֶּם זֹנִים אַחֲרֵיהֶם. עִנְיַן לָאו זֶה שֶׁנִּמְנַעְנוּ שֶׁלֹּא נְיַחֵד מַחְשְׁבוֹתֵינוּ לַחְשֹׁב בְּדֵעוֹת שֶׁהֵם הֵפֶךְ הַדַּעַת שֶׁהַתּוֹרָה בְּנוּיָה עָלָיו, לְפִי שֶׁאֶפְשָׁר לָבוֹא מִתּוֹךְ כָּךְ לְמִינוּת, אֲבָל אִם יַעֲלֶה עַל לִבּוֹ רוּחַ לַחְשֹׁב בְּאוֹתָן דֵּעוֹת הָרָעִים יְקַצֵּר מַחֲשַׁבְתּוֹ בָּהֶם, וִישַׁנֶּה לַחְשֹׁב בְּדַרְכֵי הַתּוֹרָה הָאֲמִתִּיִּים וְהַטּוֹבִים, וּכְמוֹ כֵן שֶׁלֹּא יִרְדֹּף הָאָדָם...",
+      "target_excerpt_he": "...עִנְיַן לָאו זֶה שֶׁנִּמְנַעְנוּ שֶׁלֹּא נְיַחֵד מַחְשְׁבוֹתֵינוּ לַחְשֹׁב בְּדֵעוֹת שֶׁהֵם הֵפֶךְ הַדַּעַת שֶׁהַתּוֹרָה בְּנוּיָה עָלָיו, לְפִי שֶׁאֶפְשָׁר לָבוֹא מִתּוֹךְ כָּךְ לְמִינוּת, אֲבָל אִם יַעֲלֶה עַל לִבּוֹ רוּחַ לַחְשֹׁב בְּאוֹתָן דֵּעוֹת הָרָעִים יְקַצֵּר מַחֲשַׁבְתּוֹ בָּהֶם, וִישַׁנֶּה לַחְשֹׁב בְּדַרְכֵי הַתּוֹרָה הָאֲמִתִּיִּים וְהַטּוֹבִים, וּכְמוֹ כֵן שֶׁלֹּא יִרְדֹּף הָאָדָם אַחַר מַרְאֵה עֵינָיו, וּבִכְלַל זֶה שֶׁלֹּא נִרְדֹּף אַחַר תַּאֲווֹת הָעוֹלָם הַזֶּה, כִּי אַחֲרִיתָם רָעָה וּכְדַי בִּזָּיוֹן וָקָצֶף, וְזֶהוּ שֶׁאָמְרוּ זִכְרוֹנָם לִבְרָכָה (ברכות יב, ב) וְלֹא תָתֻרוּ אַחֲרֵי לְבַבְכֶם זוֹ מִינוּת, וְאַחֲרֵי עֵינֵיכֶם זוֹ זְנוּת, שֶׁנֶּאֱמַר (שופטים יד ג) וַיֹּאמֶר שִׁמְשׁוֹן אֶל אָבִיו אוֹתָהּ קַח לִי כִּי הִיא יָשְׁרָה בְעֵינָי.",
       "relationship_type": "halachic_bridge",
       "footnote_he": "ספר החינוך במצווה שפ\"ז מגדיר את הלאו של 'ולא תתורו' לא רק כאיסור תאוות הלב אלא גם כמניעה שכלית מהרהור בדעות זרות ההפוכות מדעת התורה מחשש שיימשך למינות. בעל השם משמואל מוסיף נדבך פנימי באותו כיוון עצמו: האיסור לחקור ולדרוש חל אף על הציווי האלוקי מצד הנטייה לבקש טעם או תועלת שכלית, לעומת תמימות הציות של עול מלכות שמים שהופרה בידי חכמי יוון.",
       "verification": {

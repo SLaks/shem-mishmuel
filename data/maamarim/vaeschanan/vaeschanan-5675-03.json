@@ -1552,7 +1552,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5675-03-13",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9235,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -1595,7 +1595,7 @@
         }
       ],
       "angle_id": "ang-eded3009",
-      "angle_label_he": "טענת משה במידת הרחמים בתנחומא",
+      "angle_label_he": "פתיחת הקושיא במדרש על העברה על משה ושתי השבועות",
       "expounding_sources": [
         {
           "sefaria_ref": "Chomat Anakh on Job 33:29:1",
@@ -1636,13 +1636,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5675-03-s01-031",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1684,7 +1684,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vaeschanan-5675-03-s01-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -1716,7 +1716,6 @@
         }
       ],
       "angle_id": "ang-04076049",
-      "angle_label_he": "השקטת גלי הים במשל הכתוב",
       "expounding_sources": [
         {
           "sefaria_ref": "Meiri on Psalms 89:10:1",
@@ -1736,7 +1735,8 @@
           "one_line_note_he": "האלשיך מבאר שהקדוש ברוך הוא מכניע את זעף גלי הים המתגאים לשטוף את העולם",
           "excerpt_he": "והוא כי הנה אתה מושל בגאות הים הוא שרו של ים שעל כרחו ראה וינוס ויבקע הים לא נאמר אלא ויבקעו המים מלמד שכל מימות שבעולם נבקעו ונתפרסם בכל העולם כי מעשה אלהים הוא שהכניע את השר ומזה הוכר בעולם כי גם בשוא גליו הוא בכל עת שגלי הים בזעף כנודע מרז\"ל לשטוף את העולם והם נוחים בחול שעל שפת הים נודע על ידי מה שמשלת בשרו של ים"
         }
-      ]
+      ],
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-02",
@@ -1765,7 +1765,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5675-03-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8194,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
@@ -1809,7 +1809,7 @@
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
       "angle_id": "ang-bd8bea48",
-      "angle_label_he": "מיתוק הדין והרוגז במידת הרחמים",
+      "angle_label_he": "פתיחת הקושיא במדרש על העברה על משה ושתי השבועות",
       "expounding_sources": [
         {
           "sefaria_ref": "Ketem Paz on Zohar 69a:9",
@@ -1859,13 +1859,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5675-03-s01-032",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1907,7 +1907,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5675-03-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.6674,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "escalate",
@@ -1938,7 +1938,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "angle_id": "ang-8343b113",
-      "angle_label_he": "רצון משה במצוות הארץ עצמן",
+      "angle_label_he": "פתיחת הקושיא במדרש על העברה על משה ושתי השבועות",
       "expounding_sources": [
         {
           "sefaria_ref": "Arvei Nachal, Behar 1:5",
@@ -1987,7 +1987,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5675-03-03",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8993,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2007,7 +2007,7 @@
       },
       "quote_spans": [
         [
-          278,
+          271,
           411
         ]
       ],
@@ -2016,7 +2016,7 @@
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
       "angle_id": "ang-81928f68",
-      "angle_label_he": "מדרגת משה ומניעת כניסתו לארץ",
+      "angle_label_he": "תמיהה מהזוהר מדוע ביקש משה ליכנס לארץ שאינה לפי מדרגתו",
       "expounding_sources": [
         {
           "sefaria_ref": "Mikdash Melekh on Zohar 3:157a:3",
@@ -2056,7 +2056,7 @@
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vaeschanan-5675-03-s02-034",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5552,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
@@ -2083,9 +2083,7 @@
           29,
           47
         ]
-      ],
-      "angle_id": "ang-e73f037a",
-      "angle_label_he": "כיוון: תמיהה מהזוהר מדוע ביקש משה ליכנס"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-04",
@@ -2114,7 +2112,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5675-03-04",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.5566,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
@@ -2139,7 +2137,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "angle_id": "ang-80b6cff4",
-      "angle_label_he": "כוונת משה ושכר המצוות",
+      "angle_label_he": "תמיהה מהזוהר מדוע ביקש משה ליכנס לארץ שאינה לפי מדרגתו",
       "expounding_sources": [
         {
           "sefaria_ref": "Ben Yehoyada on Sotah 14a:7",
@@ -2149,24 +2147,6 @@
           "angle_label_he": "כוונת משה ושכר המצוות",
           "one_line_note_he": "הבן יהוידע מבאר איזה שכר רוחני מבקשים הצדיקים ברצונם לקיים את המצוות התלויות בארץ",
           "excerpt_he": "כְּלוּם אַתָּה מְבַקֵּשׁ אֶלָּא לְקַבֵּל שָׂכָר? מַעֲלֶה אֲנִי עָלֶיךָ כְּאִילּוּ עֲשִׂיתָם! (ישעיה נג, יב). הקשה מהרש\"א והא תנן (משנה אבות א, ג) אל תהיו כעבדים המשמשין את הרב על לקבל פרס? עיין שם. ונראה לי בס\"ד דיש מין שכר אחר אשר יבקשו הצדיקים אותו והוא כי ירצה הצדיק לזכות לאחרים שיהיו כל מצות החלשים שאין להם כח"
-        },
-        {
-          "sefaria_ref": "Arvei Nachal, Behar 1:5",
-          "display_he": "ערבי נחל, בהר א׳:ה׳",
-          "sefaria_url": "https://www.sefaria.org/Arvei_Nachal%2C_Behar_1.5",
-          "relationship_tier": "parallel_drasha",
-          "angle_label_he": "תפילת משה לקיום מצוות הארץ",
-          "one_line_note_he": "ערבי נחל דן במאמר סוטה ותמה כיצד נתפייס משה בקבלת שכר במקום קיום המצוות",
-          "excerpt_he": "ויבואר ג\"כ מאמר חז\"ל (סוטה י\"ד.) כשהיה משה רבינו ע\"ה מתפלל ליכנס לארץ ישראל אמר לו ה' וכי לאכול מפריה אתה צריך הלא אינך רוצה רק לקיים מצות התלויות בארץ אני מעלה עליך שכר אלו קיימתם. וקשה וכי בשביל השכר היה משה רבינו ע\"ה חפץ בקיום המצות, הלא ודאי במצותיו חפץ מאד, אם כן איך נתפייס כשהובטח בהעלאת שכר. גם יש לדקדק לשון"
-        },
-        {
-          "sefaria_ref": "Bat Ayin, Vaetchanan 31",
-          "display_he": "בת עין, ואתחנן ל״א",
-          "sefaria_url": "https://www.sefaria.org/Bat_Ayin%2C_Vaetchanan_31",
-          "relationship_tier": "parallel_drasha",
-          "angle_label_he": "השתוקקות משה למצוות התלויות בארץ",
-          "one_line_note_he": "בת עין מבאר שהשתוקקות משה להיכנס לארץ נבעה מענוותו ורצונו לקיים מצוות התלויות בארץ",
-          "excerpt_he": "והנה עיקר השתוקקות משה רבינו ע\"ה ליכנס לארץ ישראל היה רק לקיים מצות התלויות בארץ (סוטה יד.), והענין הוא כי משה רבינו ע\"ה לא החזיק את עצמו לבחינת ענוה ושפלות כלל כמו שכתוב באור החיים ז\"ל (שמות לד כט) שלכך כתיב ענו חסר יוד (במדבר יב ג) המרמזת על בחינת ענוה ושפלות, והיה משתוקק לקיים רמ\"ח מצות עשה ושס\"ה לא תעשה באתגליא"
         }
       ]
     },
@@ -2197,13 +2177,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vaeschanan-5675-03-34",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2246,13 +2226,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-vaeschanan-5675-03-35",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2296,13 +2276,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5675-03-s03-035",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2344,13 +2324,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5675-03-05",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2358,8 +2338,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "cited_via": [
@@ -2382,7 +2364,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "angle_id": "ang-c09ee10a",
-      "angle_label_he": "ארבעה חלקים ובריתות לכל מצווה",
+      "angle_label_he": "חיזוק הקושיא מהאגלי טל שאברי הנפש נשלמים גם בלימוד המצוות",
       "expounding_sources": [
         {
           "sefaria_ref": "Rashi on Sotah 37a:11:2",
@@ -2431,7 +2413,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5675-03-17",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8392,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -2467,9 +2449,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tosafot_on_Sotah_37b.2.1",
-      "angle_id": "ang-52bef826",
-      "angle_label_he": "כיוון: חיזוק הקושיא מהאגלי טל שאברי הנפש"
+      "source_version_url": "https://www.sefaria.org/Tosafot_on_Sotah_37b.2.1"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-08",
@@ -2498,7 +2478,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5675-03-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2536,7 +2516,7 @@
         }
       ],
       "angle_id": "ang-d6549971",
-      "angle_label_he": "לימוד תורת הקרבנות כקרבן האדם",
+      "angle_label_he": "חיזוק הקושיא מהאגלי טל שאברי הנפש נשלמים גם בלימוד המצוות",
       "expounding_sources": [
         {
           "sefaria_ref": "Bat Ayin, Shmini 44",
@@ -2576,7 +2556,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5675-03-18",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7363,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2612,9 +2592,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-8b9987d7",
-      "angle_label_he": "כיוון: חיזוק הקושיא מהאגלי טל שאברי הנפש"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-19",
@@ -2643,7 +2621,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5675-03-19",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9257,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -2679,9 +2657,7 @@
           50,
           162
         ]
-      ],
-      "angle_id": "ang-f51aa1eb",
-      "angle_label_he": "כיוון: כוונת משה לצורך גבוה והתגשמות האדם"
+      ]
     },
     {
       "citation_id": "cit-iv-vaeschanan-5675-03-s04-01",
@@ -2710,7 +2686,7 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vaeschanan-5675-03-s04-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2742,7 +2718,7 @@
         }
       ],
       "angle_id": "ang-6f6ff4fd",
-      "angle_label_he": "ירידת משה מן ההר אל העם",
+      "angle_label_he": "קיום נצחי בכח מעשי ישראל ושימוש משה במרום בשלוש עשרה מדות",
       "expounding_sources": [
         {
           "sefaria_ref": "Ramban on Exodus 19:14:1",
@@ -2791,7 +2767,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5675-03-21",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7618,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -2818,9 +2794,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "angle_id": "ang-6b71542a",
-      "angle_label_he": "כיוון: כוונת משה לצורך גבוה והתגשמות האדם"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-23",
@@ -2849,13 +2823,13 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5675-03-23",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9089,
-          "weakest_dimension": "topic_alignment",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9035,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.892,
-            "relevance": 0.9171,
+            "lexical_fidelity": 0.8729,
+            "relevance": 0.915,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2885,9 +2859,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-b275614e",
-      "angle_label_he": "כיוון: כוונת משה לצורך גבוה והתגשמות האדם"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-24",
@@ -2916,7 +2888,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5675-03-24",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9278,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
@@ -2948,7 +2920,7 @@
         }
       ],
       "angle_id": "ang-08f9caa4",
-      "angle_label_he": "כיוון: כוונת משה לצורך גבוה והתגשמות האדם"
+      "angle_label_he": "כוונת משה לצורך גבוה והתגשמות האדם והעולם אחר החטא"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-25",
@@ -2977,7 +2949,7 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5675-03-25",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3004,9 +2976,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Midrash Aggadah, ed. Buber, Vienna, 1894.",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001323847",
-      "angle_id": "ang-049ab73c",
-      "angle_label_he": "כיוון: יישוב כניסת משה לעתיד כשתתעלה הארץ"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001323847"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-10",
@@ -3035,9 +3005,9 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5675-03-10",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -3045,7 +3015,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -3057,14 +3027,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-b4bb8d52",
-      "angle_label_he": "כיוון: מחשבת משה להשלים בעצמו שיעור הזיכוך",
       "quote_spans": [
         [
           56,
           128
         ]
-      ]
+      ],
+      "angle_id": "ang-c4df9084",
+      "angle_label_he": "מחשבת משה להשלים בעצמו שיעור הזיכוך ולהחזיר את עץ החיים"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5675-03-s07-01",
@@ -3093,7 +3063,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5675-03-s07-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3120,9 +3090,7 @@
           92,
           120
         ]
-      ],
-      "angle_id": "ang-0ff65eef",
-      "angle_label_he": "כיוון: מחשבת משה להשלים בעצמו שיעור הזיכוך"
+      ]
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-03-s08-036",
@@ -3152,13 +3120,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5675-03-s08-036",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3209,7 +3177,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5675-03-27",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3237,8 +3205,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "angle_id": "ang-c568916d",
-      "angle_label_he": "כיוון: ביאור אבלות משה כששמע שאבדה תקוותו",
       "cited_via": [
         {
           "citation_id": "cit-cue-vaeschanan-5675-03-s08-036",
@@ -3248,7 +3214,9 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-cue-vaeschanan-5675-03-s08-036"
         }
-      ]
+      ],
+      "angle_id": "ang-c568916d",
+      "angle_label_he": "ביאור אבלות משה כששמע שאבדה תקוותו להשלים גמר התיקון בעצמו"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-11",
@@ -3277,7 +3245,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5675-03-11",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3306,7 +3274,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-a12c3832",
-      "angle_label_he": "הנחת ידיים על הראש באבל",
+      "angle_label_he": "ביאור אבלות משה כששמע שאבדה תקוותו להשלים גמר התיקון בעצמו",
       "expounding_sources": [
         {
           "sefaria_ref": "Radak on Jeremiah 2:37:2",
@@ -3355,7 +3323,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5675-03-28",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8549,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3393,7 +3361,7 @@
         }
       ],
       "angle_id": "ang-d45fb4eb",
-      "angle_label_he": "כיוון: טעם העברה על משה מפני שהתיקון"
+      "angle_label_he": "טעם העברה על משה מפני שהתיקון על ידו ימנע זכות מישראל"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-12",
@@ -3422,7 +3390,7 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5675-03-12",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.8251,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
@@ -3460,7 +3428,7 @@
         }
       ],
       "angle_id": "ang-83bcfedf",
-      "angle_label_he": "כיוון: טעם העברה על משה מפני שהתיקון"
+      "angle_label_he": "טעם העברה על משה מפני שהתיקון על ידו ימנע זכות מישראל"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-03-s09-037",
@@ -3490,13 +3458,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5675-03-s09-037",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3538,7 +3506,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5675-03-32",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7619,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -3565,9 +3533,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Midrash Tanchuma -- Torat Emet",
-      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
-      "angle_id": "ang-542b0201",
-      "angle_label_he": "כיוון: קיום נצחי בכח מעשי ישראל ושימוש"
+      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-03-s12-038",
@@ -3597,13 +3563,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5675-03-s12-038",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3645,7 +3611,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5675-03-s12-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9174,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -3682,12 +3648,10 @@
           98
         ],
         [
-          143,
+          136,
           162
         ]
-      ],
-      "angle_id": "ang-a8ad0743",
-      "angle_label_he": "כיוון: קיום נצחי בכח מעשי ישראל ושימוש"
+      ]
     },
     {
       "citation_id": "cit-iv-vaeschanan-5675-03-s12-01",
@@ -3716,13 +3680,13 @@
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vaeschanan-5675-03-s12-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3730,8 +3694,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -3748,7 +3714,7 @@
         }
       ],
       "angle_id": "ang-6f6ff4fd",
-      "angle_label_he": "כיוון: קיום נצחי בכח מעשי ישראל ושימוש"
+      "angle_label_he": "קיום נצחי בכח מעשי ישראל ושימוש משה במרום בשלוש עשרה מדות"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-33",
@@ -3777,12 +3743,12 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5675-03-33",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8872,
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8527,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7975,
+            "lexical_fidelity": 0.7275,
             "relevance": 1.0,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
@@ -3804,9 +3770,7 @@
           187,
           252
         ]
-      ],
-      "angle_id": "ang-4e6b3a74",
-      "angle_label_he": "כיוון: תלות שתי השבועות זו בזו"
+      ]
     }
   ],
   "parallels": [
@@ -3828,7 +3792,7 @@
       "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_II,_Writings,_Psalms_16.1",
       "source_provider": "sefaria",
       "source_license": "CC0",
-      "target_excerpt_he": "...יָאִיר לוֹ הַשי\"ת שֶׁגַּם זֶה חֶלְקוֹ וּכְמוֹ שֶׁכָּתוּב (משלי ט\"ז,א') \"לְאָדָם מַעַרְכֵי לֵב וּמֵה' מַעֲנֵה לָשׁוֹן\", הַיְינוּ שֶׁהָאָדָם צָרִיךְ לְסַדֵּר מַעַרְכֵי לְבָבוֹ וְאִם יְסַדְּרֵם הֵיטֵב אָז \"מֵה' מַעֲנֵה לָשׁוֹן\" שֶׁהַשי\"ת יוֹשִׁיעַ לוֹ שֶׁיֵּצֵא לַפֹּעַל, וַאֲפִילּוּ בְּמָקוֹם שֶׁפָּסַע מִחוּץ לְסִדְרוֹ, גַּם כֵּן יְבָרֵר הַשי\"ת שֶׁמֵּאִתּוֹ הָיְתָה זֹאת. כְּמוֹ שֶׁמָּצִינוּ בְּמֹשֶׁה רַבֵּינוּ שֶׁבִּקֵּשׁ לִכָּנֵס לְאֶרֶץ יִשְׂרָאֵל וְהִתְפַּלֵּל עַל זֶה, וְאַף שֶׁאֶרֶץ יִשְׂרָאֵל לֹא הָיָה שַׁיָּךְ לְחֶלְקוֹ, מִכָּל מָקוֹם לֹא הִפְסִיד וְהִרְוִיחַ בָּזֶה כְּמוֹ שֶׁנִּתְבָּאֵר בְּחֵלֶק רִאשׁוֹן (פרשת ואתחנן) שֶׁהֲרֵי אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא \"שָׂא נָא עֵינֶיךָ וּרְאֵה\" וּבָרְאִיָּה יֵשׁ גַּם כֵּן טוֹבָה וְכִדְאִיתָא בַּזוה\"ק (נח ס\"ט:) \"בְּשׂוֹא גַלָּיו אַתָּה תְשַׁבְּחֵם\" (תהלים...",
+      "target_excerpt_he": "כְּמוֹ שֶׁמָּצִינוּ בְּמֹשֶׁה רַבֵּינוּ שֶׁבִּקֵּשׁ לִכָּנֵס לְאֶרֶץ יִשְׂרָאֵל וְהִתְפַּלֵּל עַל זֶה, וְאַף שֶׁאֶרֶץ יִשְׂרָאֵל לֹא הָיָה שַׁיָּךְ לְחֶלְקוֹ, מִכָּל מָקוֹם לֹא הִפְסִיד וְהִרְוִיחַ בָּזֶה כְּמוֹ שֶׁנִּתְבָּאֵר בְּחֵלֶק רִאשׁוֹן (פרשת ואתחנן) שֶׁהֲרֵי אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא \"שָׂא נָא עֵינֶיךָ וּרְאֵה\" וּבָרְאִיָּה יֵשׁ גַּם כֵּן טוֹבָה וְכִדְאִיתָא בַּזוה\"ק (נח ס\"ט:) \"בְּשׂוֹא גַלָּיו אַתָּה תְשַׁבְּחֵם\" (תהלים פ\"ט,י') מִכָּאן כָּל מַאן דְּכָסִיף לְאִסְתַּכָּלָא וּלְמִנְדַּע אַף עַל גַּב דְּלָא יָכִיל שְׁבָחָא אִיהוּ דִּילֵיהּ וְכֹלָּא מְשַׁבְּחָן לֵיהּ, וְזֶהוּ \"ה' מְנָת חֶלְקִי וְכוֹסִי אַתָּה תּוֹמִיךְ גּוֹרָלִי\", שֶׁהַשי\"ת תּוֹמֵךְ שֶׁלֹּא פָּסַע לְבַר בִּלְתִּי כְּפִי חֶלְקוֹ, כִּי בֶּאֱמֶת הַנְּקוּדָּה בָּאָדָם אַף שֶׁהִיא קְטַנָּה...",
       "relationship_type": "complementary_angle",
       "footnote_he": "במי השילוח מבואר שאף שלא נענה משה ליכנס לארץ, זכה על ידי תפילתו לטובת הראייה של שא נא עיניך וראה.",
       "verification": {

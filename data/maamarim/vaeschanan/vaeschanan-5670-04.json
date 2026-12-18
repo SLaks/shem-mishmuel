@@ -507,13 +507,13 @@
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5670-04-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -521,8 +521,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "quote_spans": [
@@ -536,7 +538,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-a9d40538",
-      "angle_label_he": "ענוות ישראל בהמעטת עצמם",
+      "angle_label_he": "קושיא על פירוש רש״י הנראה כסתירה בין הגדלת עצמם למיעוט",
       "expounding_sources": [
         {
           "sefaria_ref": "Rashi on Deuteronomy 7:7:2",
@@ -594,7 +596,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5670-04-s02-01",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.9341,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
@@ -623,7 +625,7 @@
         ]
       ],
       "angle_id": "ang-20f829e9",
-      "angle_label_he": "סגולת היונה כמשל לדבקות ישראל",
+      "angle_label_he": "תכונות המוח היציב והלב המתפעל והצורך ההדדי ביניהם בישראל",
       "expounding_sources": [
         {
           "sefaria_ref": "Ralbag on Song of Songs 2:14:2",
@@ -685,7 +687,7 @@
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5670-04-06",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7628,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
@@ -715,7 +717,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-2c3c02a3",
-      "angle_label_he": "כיוון: נקודת האמת בפך הכהן הגדול מול"
+      "angle_label_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5670-04-s02-02",
@@ -744,7 +746,7 @@
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5670-04-s02-02",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
+          "scorer_version": "1.3.0",
           "composite_score": 0.7206,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "escalate",
@@ -769,8 +771,6 @@
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
       "attribution_note_he": "כוונת ראשי התיבות היא אמר רבי יוחנן במדרש שמות רבה פרשה כא סימן ה",
-      "angle_id": "ang-59f448b0",
-      "angle_label_he": "כיוון: חילוק בין תקיפות בסור מרע",
       "quote_spans": [
         [
           54,
@@ -806,13 +806,13 @@
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5670-04-s02-008",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7278,
-          "weakest_dimension": "span_boundary_integrity",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
             "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -855,13 +855,13 @@
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5670-04-08",
         "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -869,8 +869,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "quote_spans": [
@@ -884,7 +886,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
       "angle_id": "ang-c38b0af6",
-      "angle_label_he": "קשר הזכירה למעשה ולשמירת השבת",
+      "angle_label_he": "החלת היסוד על בחינות זכור ושמור בשבת בשני הלוחות",
       "expounding_sources": [
         {
           "sefaria_ref": "Akeidat Yitzchak 51:1:6",
@@ -1005,7 +1007,7 @@
       "sefaria_url": "https://www.sefaria.org/Derush_al_HaTorah_8.5",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...במה* שאמר הכתוב \"באו מדבר סיני\", שאין מסוגל לקנין התורה כי אם שיהיה בסגנון המדבר, כדרך שאמרו [ב]פרק כיצד מעברין* (עירובין נד.), אמר רב מתנא, מאי דכתיב (במדבר כא, יח) \"וממדבר מתנה\", אם משים אדם עצמו כמדבר שהכל דשין בו, תלמודו מתקיים בידו. ואם לאו, אין תלמודו מתקיים בידו. רצה בזה, אם האדם עושה עצמו הפקר מתוך שהוא בעל ענוה ביותר, ומפקיר עצמו כמו שהמדבר הפקר, עד שאינו מתיחד ולא נחשב בעיני עצמו לכלום, אזי ראוי ומוכן הוא אל התורה. ובשביל כך גם האומה הישראלית, שהם בעלי ענוה ביותר מכל האומות, כדאיתא [ב]פרק כסוי הדם* (חולין פט.) \"לא מרובכם מכל העמים חשק ה' בכם כי אתם המעט [מכל העמים]\" (דברים ז, ז), אמר הקב\"ה לישראל חושקני בכם שאפילו בשעה שאני משפיע לכם גדולה, אתם ממעטים עצמכם לפני. נתתי גדולה לאברהם וכו'. הרי שבשביל הענוה שבהם חשק בהם יותר מבזולתם, לכך* זכו לתורה. וכן על ההפך אמרו בפרק שני דקדושין* (מט:) סימן לגסות...",
+      "target_excerpt_he": "...ואם לאו, אין תלמודו מתקיים בידו. רצה בזה, אם האדם עושה עצמו הפקר מתוך שהוא בעל ענוה ביותר, ומפקיר עצמו כמו שהמדבר הפקר, עד שאינו מתיחד ולא נחשב בעיני עצמו לכלום, אזי ראוי ומוכן הוא אל התורה. ובשביל כך גם האומה הישראלית, שהם בעלי ענוה ביותר מכל האומות, כדאיתא [ב]פרק כסוי הדם* (חולין פט.) \"לא מרובכם מכל העמים חשק ה' בכם כי אתם המעט [מכל העמים]\" (דברים ז, ז), אמר הקב\"ה לישראל חושקני בכם שאפילו בשעה שאני משפיע לכם גדולה, אתם ממעטים עצמכם לפני. נתתי גדולה לאברהם וכו'. הרי שבשביל הענוה שבהם חשק בהם יותר מבזולתם, לכך* זכו לתורה. וכן על ההפך אמרו בפרק שני דקדושין* (מט:) סימן לגסות הרוח עניות, ופירשו שם עניות של תורה.",
       "relationship_type": "complementary_angle",
       "footnote_he": "המהר״ל מבאר על פי הפסוק לא מרבכם שההכנעה בשעת השפעת הגדולה עושה את האדם כמדבר המוכן לקניין התורה.",
       "verification": {
