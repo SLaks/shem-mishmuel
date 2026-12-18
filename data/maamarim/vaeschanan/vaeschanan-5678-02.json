@@ -930,9 +930,9 @@
       "citation_id": "cit-cue-vaeschanan-5678-02-s02-080",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 18,
+        "char_start": 29,
         "char_end": 265,
-        "exact_text": "המהר\"ל בס' הנצח פ\"ב שיצא לחקור היות המוליד מוליד בדומה לו כי לא יצא חמור מסוס ואדם מבהמה ובהמה מאדם, וא\"כ הי' ראוי ג\"כ משורש צדק ונטע נאמן יהי' תולדותיהן בני אברהם יצחק ויעקב כיוצא בהן ומדבר טוב לא יצא רע, ולכל הפחות אין ראוי שיהי' נמצא בהם ההיפוך"
+        "exact_text": "הנצח פ\"ב שיצא לחקור היות המוליד מוליד בדומה לו כי לא יצא חמור מסוס ואדם מבהמה ובהמה מאדם, וא\"כ הי' ראוי ג\"כ משורש צדק ונטע נאמן יהי' תולדותיהן בני אברהם יצחק ויעקב כיוצא בהן ומדבר טוב לא יצא רע, ולכל הפחות אין ראוי שיהי' נמצא בהם ההיפוך"
       },
       "category": "maharal",
       "citation_mode": "direct_quote",
@@ -954,35 +954,35 @@
         "audit_id": "aud-cit-cue-vaeschanan-5678-02-s02-080",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7055,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "escalate",
+          "composite_score": 0.8024,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6503,
-            "relevance": 0.8343,
+            "lexical_fidelity": 0.6744,
+            "relevance": 0.8889,
             "topic_alignment": 0.9125,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.5,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.92
           },
-          "action_flags": [
-            "CLAUSE_CROSSING_SPAN"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Netzach Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001741131/NLI",
       "quote_spans": [
         [
           70,
           362
         ]
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Netzach Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001741131/NLI"
+      "angle_id": "ang-484328cd",
+      "angle_label_he": "כיוון: קושיית המהר״ל כיצד נמצא בישראל חטא"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5678-02-s03-081",
@@ -1035,7 +1035,9 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Ohr Hachama, Peremyshl, 1896-1898",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI",
+      "angle_id": "ang-23e6483a",
+      "angle_label_he": "כיוון: יסוד הזוהר והכוזרי שכוחות הטומאה נמשכים"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5678-02-s03-083",
@@ -1267,14 +1269,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-2e4da781",
+      "angle_label_he": "כיוון: ביאור הכפליים בחטא ובלקיה כהסתלקות הקדושה",
       "quote_spans": [
         [
           0,
           68
         ]
-      ],
-      "angle_id": "ang-2e4da781",
-      "angle_label_he": "כיוון: ביאור הכפליים בחטא ובלקיה כהסתלקות הקדושה"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5678-02-09",

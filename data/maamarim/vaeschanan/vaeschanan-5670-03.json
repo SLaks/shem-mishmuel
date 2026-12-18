@@ -219,6 +219,16 @@
             "text": "“"
           },
           {
+            "raw_pos": 311,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 379,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 500,
             "replace_len": 1,
             "text": "."
@@ -424,7 +434,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
       "angle_id": "ang-7285c53d",
-      "angle_label_he": "כיוון: תירוץ ראשון שהתחיה תלויה בתשוקה הראשונית"
+      "angle_label_he": "כיוון: תירוץ ראשון שהתחיה תלויה בתשוקה"
     },
     {
       "citation_id": "cit-vaeschanan-5670-03-07",
@@ -513,6 +523,66 @@
           "excerpt_he": "וכל שיח השדה טרם יהיה בארץ וכל עשב השדה טרם יצמח כי לא המטיר ה' אלקים על הארץ ואדם אין לעבוד את האדמה ואד יעלה מן הארץ והשקה את כל פני האדמה. הצמחים כשהם מתגדלים אומרים שירה כדכתיב ועמקים יעטפו בר יתרועעו אף ישירו וכשאומרים שירה הקב\"ה מוריד גשמים. ולכך כשאמר משה האזינו השמים ותשמע הארץ והיו הם דוממים משירה אמר יערוף"
         }
       ]
+    },
+    {
+      "citation_id": "cit-mem-vaeschanan-5670-03-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 311,
+        "char_end": 379,
+        "exact_text": "מכיר בטובתן של גשמים וכשבא אדם וידע שהם צורך לעולם התפלל עליהם וירדו"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על בראשית ב׳:ה׳:ב׳",
+      "sefaria_ref": "Rashi on Genesis 2:5:2",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_2.5.2",
+      "canonical_excerpt_he": "כי לא המטיר. וּמַ\"טַ לֹא הִמְטִיר? לְפִי שֶׁאָדָם אַיִן לַעֲבֹד אֶת הָאֲדָמָה, וְאֵין מַכִּיר בְּטוֹבָתָם שֶׁל גְּשָׁמִים, וּכְשֶׁבָּא אָדָם וְיָדַע שֶׁהֵם צֹרֶךְ לָעוֹלָם, הִתְפַּלֵּל עֲלֵיהֶם וְיָרְדוּ וְצָמְחוּ הָאִילָנוֹת וְהַדְּשָׁאִים:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vaeschanan-5670-03-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8263,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.9364,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "quote_spans": [
+        [
+          86,
+          203
+        ]
+      ],
+      "angle_id": "ang-8987278e",
+      "angle_label_he": "כיוון: תירוץ ראשון שהתחיה תלויה בתשוקה"
     },
     {
       "citation_id": "cit-vaeschanan-5670-03-08",

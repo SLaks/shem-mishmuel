@@ -386,6 +386,67 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-iv-vayigash-5671-02-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 12,
+        "char_end": 35,
+        "exact_text": "המלכים נועדו עברו יחדיו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "תהלים מ״ח:ה׳",
+      "sefaria_ref": "Psalms 48:5",
+      "sefaria_url": "https://www.sefaria.org/Psalms_48.5",
+      "canonical_excerpt_he": "כִּֽי־הִנֵּ֣ה הַ֭מְּלָכִים נ֥וֹעֲד֑וּ עָבְר֥וּ יַחְדָּֽו׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-iv-vayigash-5671-02-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5671-02-s01-347",
+          "sefaria_ref": "Bereshit Rabbah 93:2",
+          "display_he": "בראשית רבה צ״ג:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-b1ce83a8",
+      "angle_label_he": "כיוון: תמיהת המדרש על כעס יוסף כלפי"
+    },
+    {
       "citation_id": "cit-cue-vayigash-5671-02-s01-347",
       "seg_index": 1,
       "source_anchor": {
@@ -467,7 +528,7 @@
           194
         ]
       ],
-      "angle_id": "ang-764806e6",
+      "angle_id": "ang-c690a11c",
       "angle_label_he": "השוואת מלכות יהודה למלכות יוסף",
       "expounding_sources": [
         {
@@ -487,145 +548,6 @@
           "angle_label_he": "כעס והתחברות יהודה ויוסף",
           "one_line_note_he": "כתם פז מביא את מדרש המלכים נועדו ומבארו בזוהר כהתחברות שתי המידות ברצון העליון.",
           "excerpt_he": "רבי יהודה פתח כי הנה המלכים נועדו. הוא משדרז\"ל במדרש רבה כי הנה המלכים זה יהודה ויוסף עברו יחדיו זה נתמלא עברה על זה וזה על זה וכו' אלא שכאן האריך הענין בביאור יותר ומבואר הוא עד\"ה א\"ר יהודה רזא דמהימנותא הכא וכו' יבאר כי בשעת שיופיע הרצון העליון מתחברות ומתקשרות שתי המדות. סוד ועטרת זה לפתוח אוצרו הטו\"ב וזאת ללקט השפע"
-        }
-      ]
-    },
-    {
-      "citation_id": "cit-iv-vayigash-5671-02-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 12,
-        "char_end": 35,
-        "exact_text": "המלכים נועדו עברו יחדיו"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "תהלים מ״ח:ה׳",
-      "sefaria_ref": "Psalms 48:5",
-      "sefaria_url": "https://www.sefaria.org/Psalms_48.5",
-      "canonical_excerpt_he": "כִּֽי־הִנֵּ֣ה הַ֭מְּלָכִים נ֥וֹעֲד֑וּ עָבְר֥וּ יַחְדָּֽו׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-iv-vayigash-5671-02-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayigash-5671-02-s01-347",
-          "sefaria_ref": "Bereshit Rabbah 93:2",
-          "display_he": "בראשית רבה צ״ג:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-b1ce83a8",
-      "angle_label_he": "כיוון: תמיהת המדרש על כעס יוסף כלפי"
-    },
-    {
-      "citation_id": "cit-cue-vayigash-5671-02-s01-338",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 201,
-        "char_end": 276,
-        "exact_text": "שכל הדברים שדיבר יהודה ליוסף עד ולא הי' יכול יוסף להתאפק הי' פיוס ליוסף כו'"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "ילקוט שמעוני על התורה קנ״א:א׳",
-      "sefaria_ref": "Yalkut Shimoni on Torah 151:1",
-      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_151.1",
-      "canonical_excerpt_he": "...מְבַקֵּשׁ. (בראשית מד כ) וַנֹּאמֶר אֶל אֲדֹנִי וְגוֹ'. אֶפְשָׁר אָדָם כִּיהוּדָה מְדַבֵּר דָּבָר שֶׁאֵינוֹ בָּרוּר לוֹ וְאָחִיו מֵת אֶלָּא כָּךְ אָמַר יְהוּדָה, אִם אֲנִי אוֹמֵר לוֹ שֶׁהוּא חַי הוּא אוֹמֵר לִי הֲבִיאֵהוּ אֵלַי כְּדֶרֶךְ שֶׁאָמַר עַל בִּנְיָמִין, לְפִיכָךְ אָמַר וְאָחִיו מֵת. אָמַר רַבִּי חִיָּא בַּר אַבָּא, כָּל הַדְּבָרִים שֶׁאַתָּה קוֹרֵא מְדַבֵּר יְהוּדָה לְיוֹסֵף עַד (בראשית מה, א) \"וְלֹא יָכֹל לְהִתְאַפֵּק\". הָיָה בָּהֶן פִּיּוּס לְיוֹסֵף, פִּיּוּס לְבִנְיָמִין, פִּיּוּס לְאֶחָיו. פִּיּוּס לְיוֹסֵף, רְאוּ הֵיאַךְ נָתַן נַפְשׁוֹ עַל בָּנֶיהָ שֶׁל...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayigash-5671-02-s01-338",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8515,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.7773,
-            "relevance": 0.9,
-            "topic_alignment": 0.8463,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-vayigash-5671-02-s01-02",
-          "sefaria_ref": "Genesis 45:1",
-          "display_he": "בראשית מ״ה:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Torat Emet",
-      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
-      "quote_spans": [
-        [
-          334,
-          467
-        ]
-      ],
-      "angle_id": "ang-09584bd6",
-      "angle_label_he": "דרשת כי הנה המלכים נועדו",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Maor VaShemesh, Vayigash 1",
-          "display_he": "מאור ושמש, ויגש א׳",
-          "sefaria_url": "https://www.sefaria.org/Maor_VaShemesh%2C_Vayigash_1",
-          "relationship_tier": "parallel_drasha",
-          "angle_label_he": "דרשת כי הנה המלכים נועדו",
-          "one_line_note_he": "המאור ושמש דורש את המדרש על כי הנה המלכים נועדו שיהודה ייחד יחודים לקרב דעתו לדעת יוסף.",
-          "excerpt_he": "ויגש אליו יהודה במדרש רבה ויגש אליו יהודה כי הנה המלכים נועדו עברו יחדיו כו' יש לרמז בזה כך דהנה כי ראה יהודה שצריך לקרב עצמו אל האיש הזה וראה שצרתו צרה מאד ע\"כ היה מוכרח ליחד היחודים הצריך לדבר זה לקרב הדיעות ומחשבות יחד וידוע שהשם אהוה הוא שם הדעת שהוא גושפנקא דחתום בי' שמיא וארעא כידוע כמה פעמים בספר מקדש מלך ששם"
         }
       ]
     },
@@ -695,7 +617,7 @@
           35
         ]
       ],
-      "angle_id": "ang-2a6c09de",
+      "angle_id": "ang-5d659455",
       "angle_label_he": "חוסר התאפקות יוסף מתחנוני יהודה",
       "expounding_sources": [
         {
@@ -723,12 +645,90 @@
       ]
     },
     {
+      "citation_id": "cit-cue-vayigash-5671-02-s01-338",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 201,
+        "char_end": 276,
+        "exact_text": "שכל הדברים שדיבר יהודה ליוסף עד ולא הי' יכול יוסף להתאפק הי' פיוס ליוסף כו'"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ילקוט שמעוני על התורה קנ״א:א׳",
+      "sefaria_ref": "Yalkut Shimoni on Torah 151:1",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_151.1",
+      "canonical_excerpt_he": "...מְבַקֵּשׁ. (בראשית מד כ) וַנֹּאמֶר אֶל אֲדֹנִי וְגוֹ'. אֶפְשָׁר אָדָם כִּיהוּדָה מְדַבֵּר דָּבָר שֶׁאֵינוֹ בָּרוּר לוֹ וְאָחִיו מֵת אֶלָּא כָּךְ אָמַר יְהוּדָה, אִם אֲנִי אוֹמֵר לוֹ שֶׁהוּא חַי הוּא אוֹמֵר לִי הֲבִיאֵהוּ אֵלַי כְּדֶרֶךְ שֶׁאָמַר עַל בִּנְיָמִין, לְפִיכָךְ אָמַר וְאָחִיו מֵת. אָמַר רַבִּי חִיָּא בַּר אַבָּא, כָּל הַדְּבָרִים שֶׁאַתָּה קוֹרֵא מְדַבֵּר יְהוּדָה לְיוֹסֵף עַד (בראשית מה, א) \"וְלֹא יָכֹל לְהִתְאַפֵּק\". הָיָה בָּהֶן פִּיּוּס לְיוֹסֵף, פִּיּוּס לְבִנְיָמִין, פִּיּוּס לְאֶחָיו. פִּיּוּס לְיוֹסֵף, רְאוּ הֵיאַךְ נָתַן נַפְשׁוֹ עַל בָּנֶיהָ שֶׁל...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5671-02-s01-338",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8515,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7773,
+            "relevance": 0.9,
+            "topic_alignment": 0.8463,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayigash-5671-02-s01-02",
+          "sefaria_ref": "Genesis 45:1",
+          "display_he": "בראשית מ״ה:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Torat Emet",
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
+      "quote_spans": [
+        [
+          334,
+          467
+        ]
+      ],
+      "angle_id": "ang-eae10df8",
+      "angle_label_he": "דרשת כי הנה המלכים נועדו",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Maor VaShemesh, Vayigash 1",
+          "display_he": "מאור ושמש, ויגש א׳",
+          "sefaria_url": "https://www.sefaria.org/Maor_VaShemesh%2C_Vayigash_1",
+          "relationship_tier": "parallel_drasha",
+          "angle_label_he": "דרשת כי הנה המלכים נועדו",
+          "one_line_note_he": "המאור ושמש דורש את המדרש על כי הנה המלכים נועדו שיהודה ייחד יחודים לקרב דעתו לדעת יוסף.",
+          "excerpt_he": "ויגש אליו יהודה במדרש רבה ויגש אליו יהודה כי הנה המלכים נועדו עברו יחדיו כו' יש לרמז בזה כך דהנה כי ראה יהודה שצריך לקרב עצמו אל האיש הזה וראה שצרתו צרה מאד ע\"כ היה מוכרח ליחד היחודים הצריך לדבר זה לקרב הדיעות ומחשבות יחד וידוע שהשם אהוה הוא שם הדעת שהוא גושפנקא דחתום בי' שמיא וארעא כידוע כמה פעמים בספר מקדש מלך ששם"
+        }
+      ]
+    },
+    {
       "citation_id": "cit-cue-vayigash-5671-02-s01-344",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 697,
+        "char_start": 702,
         "char_end": 775,
-        "exact_text": "וישב פרשה פ\"ד ר' לוי בשם ר' חמא כך הי' יעקב אבינו סבור שתחיית המתים מגעת בימיו"
+        "exact_text": "פרשה פ\"ד ר' לוי בשם ר' חמא כך הי' יעקב אבינו סבור שתחיית המתים מגעת בימיו"
       },
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
@@ -750,13 +750,13 @@
         "audit_id": "aud-cit-cue-vayigash-5671-02-s01-344",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8734,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9064,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8161,
-            "relevance": 0.9,
-            "topic_alignment": 0.8766,
+            "lexical_fidelity": 0.8815,
+            "relevance": 0.908,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -772,7 +772,7 @@
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "angle_id": "ang-9c267156",
-      "angle_label_he": "כיוון: בירור כעס יוסף ורצונו להמתין בהכנעת",
+      "angle_label_he": "כיוון: בירור כעס יוסף ורצונו להמתין",
       "extra_anchors": [
         {
           "char_start": 1509,

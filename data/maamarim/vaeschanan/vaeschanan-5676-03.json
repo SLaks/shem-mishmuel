@@ -835,21 +835,7 @@
           "expanded_he": "הנזכר לעיל"
         }
       ],
-      "step_he": "הסיבה להחלפת טעם השבת בלוחות השניים לאחר הירידה ממדרגת סיני",
-      "editorial": {
-        "punct_edits": [
-          {
-            "raw_pos": 156,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 180,
-            "replace_len": 0,
-            "text": "“"
-          }
-        ]
-      }
+      "step_he": "הסיבה להחלפת טעם השבת בלוחות השניים לאחר הירידה ממדרגת סיני"
     }
   ],
   "citations": [
@@ -932,6 +918,74 @@
       ]
     },
     {
+      "citation_id": "cit-cue-vaeschanan-5676-03-s02-048",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 69,
+        "exact_text": "ונראה דהנה בכוזרי הקשה למה אמר בדיבור אנכי טעם אשר הוצאתיך מארץ מצרים"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "צרור המור על התורה, דברים ל״ב:ט׳:א׳–ה׳",
+      "sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 32:9:1-5",
+      "sefaria_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Deuteronomy_32.9.1-5",
+      "canonical_excerpt_he": "...וכל דברי הנביאים. וכן רמז בזה כל ד' גליות וגאולתם. ותחיית מתי ישראל. ובנין בית המקדש. וכן יש בהתחלת הפרשה ענין בריאת שמים וארץ. וגלות מצרים. וענין מתן תורה. וכל ענייני המדבר. וענין ביאת ארץ כנען. כנגד בריאת העולם אמר האזינו השמים וגו' הצור תמים פעלו. הוא פועל שמים וארץ. זכור ימות עולם. הם ששת ימי בראשית. בינו שנות דור ודור הם דור המבול ודור הפלגה כמו שפירשתי שם. בהנחל עליון גוים זהו חלוק הארץ לשבעים שרים. וכל אלו הדברים היו למספר בני ישראל. כנגד גלות מצרים אמר כי חלק ה' עמו יעקב חבל נחלתו. ששם סבלו חבלים ומכות בכור הברזל במצרים....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vaeschanan-5676-03-s02-048",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6408,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.406,
+            "relevance": 0.6714,
+            "topic_alignment": 0.8363,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Deuteronomy_32.9.1-5",
+      "chain_children": [
+        {
+          "citation_id": "cit-vaeschanan-5676-03-02",
+          "sefaria_ref": "Exodus 20:2",
+          "display_he": "שמות כ׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-vaeschanan-5676-03-10",
+          "sefaria_ref": "Jerusalem Talmud Berakhot 1:5:3",
+          "display_he": "ירושלמי ברכות א׳:ה׳:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-686fd7f1",
+      "angle_label_he": "כיוון: הקושיא מדברי הכוזרי מדוע מייחד טעם"
+    },
+    {
       "citation_id": "cit-vaeschanan-5676-03-02",
       "seg_index": 2,
       "source_anchor": {
@@ -981,7 +1035,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-af3efc42",
-      "angle_label_he": "כיוון: הקושיא מדברי הכוזרי מדוע מייחד טעם",
+      "angle_label_he": "כיוון: יסוד השארת הרשימו בלב ישראל מדיבורי",
       "cited_via": [
         {
           "citation_id": "cit-cue-vaeschanan-5676-03-s02-048",
@@ -1057,78 +1111,6 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
-    },
-    {
-      "citation_id": "cit-cue-vaeschanan-5676-03-s02-048",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 0,
-        "char_end": 240,
-        "exact_text": "ונראה דהנה בכוזרי הקשה למה אמר בדיבור אנכי טעם אשר הוצאתיך מארץ מצרים, ולא אמר אשר בראתי שמים וארץ, יש מאין שהוא רבותא יותר, ותירץ שמחמת בריאת שמים וארץ היו הכל שווים כגרמני ככושי, אלא מחמת יציאת מצרים על כן יחד הקב\"ה שמו על ישראל לבדם עכ\"ד"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
-      "display_ref_he": "צרור המור על התורה, דברים ל״ב:ט׳:א׳–ה׳",
-      "sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 32:9:1-5",
-      "sefaria_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Deuteronomy_32.9.1-5",
-      "canonical_excerpt_he": "...וכל דברי הנביאים. וכן רמז בזה כל ד' גליות וגאולתם. ותחיית מתי ישראל. ובנין בית המקדש. וכן יש בהתחלת הפרשה ענין בריאת שמים וארץ. וגלות מצרים. וענין מתן תורה. וכל ענייני המדבר. וענין ביאת ארץ כנען. כנגד בריאת העולם אמר האזינו השמים וגו' הצור תמים פעלו. הוא פועל שמים וארץ. זכור ימות עולם. הם ששת ימי בראשית. בינו שנות דור ודור הם דור המבול ודור הפלגה כמו שפירשתי שם. בהנחל עליון גוים זהו חלוק הארץ לשבעים שרים. וכל אלו הדברים היו למספר בני ישראל. כנגד גלות מצרים אמר כי חלק ה' עמו יעקב חבל נחלתו. ששם סבלו חבלים ומכות בכור הברזל במצרים....",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vaeschanan-5676-03-s02-048",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.682,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.4703,
-            "relevance": 0.7355,
-            "topic_alignment": 0.8583,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Deuteronomy_32.9.1-5",
-      "chain_children": [
-        {
-          "citation_id": "cit-vaeschanan-5676-03-02",
-          "sefaria_ref": "Exodus 20:2",
-          "display_he": "שמות כ׳:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-vaeschanan-5676-03-10",
-          "sefaria_ref": "Jerusalem Talmud Berakhot 1:5:3",
-          "display_he": "ירושלמי ברכות א׳:ה׳:ג׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          114,
-          129
-        ]
       ]
     },
     {
@@ -1747,13 +1729,13 @@
         "char_end": 431,
         "exact_text": "מבריאת שמים וארץ"
       },
-      "category": "rishonim",
+      "category": "yerushalmi",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "צרור המור על התורה, דברים ל״ב:ט׳:א׳–ה׳",
-      "sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 32:9:1-5",
-      "sefaria_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Deuteronomy_32.9.1-5",
-      "canonical_excerpt_he": "...ותחיית מתי ישראל. ובנין בית המקדש. וכן יש בהתחלת הפרשה ענין בריאת שמים וארץ. וגלות מצרים. וענין מתן תורה. וכל ענייני המדבר. וענין ביאת ארץ כנען. כנגד בריאת העולם אמר האזינו השמים וגו' הצור תמים פעלו. הוא פועל שמים וארץ. זכור ימות עולם. הם ששת ימי בראשית. בינו שנות דור ודור הם דור המבול ודור הפלגה כמו שפירשתי שם. בהנחל עליון גוים זהו חלוק הארץ לשבעים שרים. וכל אלו הדברים היו למספר בני ישראל. כנגד גלות מצרים אמר כי חלק ה' עמו יעקב חבל נחלתו. ששם סבלו חבלים ומכות בכור הברזל במצרים. ימצאהו בארץ מדבר כשיצאו ממצרים וסגר עליהם המדבר....",
+      "display_ref_he": "ירושלמי ברכות א׳:ה׳:ג׳",
+      "sefaria_ref": "Jerusalem Talmud Berakhot 1:5:3",
+      "sefaria_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_1.5.3",
+      "canonical_excerpt_he": "...בָּרוּךְ הוּא אִי יְהָבַת לִי לִיבָּךְ וְעֵינָךְ אֲנָא יְדַע דְּאַתְּ לִי. לֹא תִגְנֹב. וְאָסַפְתָּ דְגָנְךָ וְלֹא דְגָנוֹ שֶׁל חֲבֵרְךָ. לֹא תַעֲנֶה בְרֵעֲךָ עֵד שָׁקֶר. אֲנִי יי אֱלֹהֵיכֶם. וּכְתִיב וַיי אֱלֹהִים אֱמֶת. מַהוּ אֱמֶת אָמַר רִבִּי אַבוּן שֶׁהוּא אֱלֹהִים חַיִּים וּמֶלֶךְ עוֹלָם. אָמַר רִבִּי לֵוִי אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא אִם הֵיעַדְתָּ לַחֲבֵירָךְ עֵדוּת שֶׁקֶר מַעֲלֵה אֲנִי עָלֶיךָ כְּאִילּוּ הֵיעַדְתָּ עָלַי שֶׁלֹּא בָרָאתִי שָׁמַיִם וָאָרֶץ. לֹא תַחְמוֹד בֵּית רְעֶךָ. וּכְתַבְתָּם עַל מְזוּזּוֹת בֵּיתֶךָ....",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1767,13 +1749,13 @@
         "audit_id": "aud-cit-mem-vaeschanan-5676-03-s07-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8929,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.6857,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 1.0,
-            "topic_alignment": 0.9138,
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.5303,
+            "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1781,19 +1763,19 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Deuteronomy_32.9.1-5",
+      "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_1.5.3",
       "angle_id": "ang-2248c2ea",
       "angle_label_he": "כיוון: ביאור דעת הסוברים מצוות בטלות לעתיד",
       "quote_spans": [
         [
-          63,
-          78
+          448,
+          473
         ]
       ]
     },
@@ -2037,8 +2019,8 @@
           78
         ]
       ],
-      "angle_id": "ang-99cadecc",
-      "angle_label_he": "כיוון: החילוק בין דיבור אנוכי לבין עדות"
+      "angle_id": "ang-bff6fd8d",
+      "angle_label_he": "כיוון: החילוק בין דיבור אנוכי לבין"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-03-s10-053",
@@ -2145,7 +2127,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-e400c8db",
-      "angle_label_he": "כיוון: החילוק בין דיבור אנוכי לבין עדות"
+      "angle_label_he": "כיוון: החילוק בין דיבור אנוכי לבין"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-03-s10-02",
@@ -2203,7 +2185,7 @@
         ]
       ],
       "angle_id": "ang-5cd8725d",
-      "angle_label_he": "כיוון: החילוק בין דיבור אנוכי לבין עדות"
+      "angle_label_he": "כיוון: החילוק בין דיבור אנוכי לבין"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-03-s10-03",
@@ -2255,7 +2237,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-af3efc42",
-      "angle_label_he": "כיוון: הקושיא מדברי הכוזרי מדוע מייחד טעם"
+      "angle_label_he": "כיוון: יסוד השארת הרשימו בלב ישראל מדיבורי"
     },
     {
       "citation_id": "cit-vaeschanan-5676-03-fts14",
@@ -2265,13 +2247,13 @@
         "char_end": 180,
         "exact_text": "הטעם מצד בריאת שמים וארץ"
       },
-      "category": "rishonim",
+      "category": "yerushalmi",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "צרור המור על התורה, דברים ל״ב:ט׳:א׳–ה׳",
-      "sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 32:9:1-5",
-      "sefaria_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Deuteronomy_32.9.1-5",
-      "canonical_excerpt_he": "...ותחיית מתי ישראל. ובנין בית המקדש. וכן יש בהתחלת הפרשה ענין בריאת שמים וארץ. וגלות מצרים. וענין מתן תורה. וכל ענייני המדבר. וענין ביאת ארץ כנען. כנגד בריאת העולם אמר האזינו השמים וגו' הצור תמים פעלו. הוא פועל שמים וארץ. זכור ימות עולם. הם ששת ימי בראשית. בינו שנות דור ודור הם דור המבול ודור הפלגה כמו שפירשתי שם. בהנחל עליון גוים זהו חלוק הארץ לשבעים שרים. וכל אלו הדברים היו למספר בני ישראל. כנגד גלות מצרים אמר כי חלק ה' עמו יעקב חבל נחלתו. ששם סבלו חבלים ומכות בכור הברזל במצרים. ימצאהו בארץ מדבר כשיצאו ממצרים וסגר עליהם המדבר....",
+      "display_ref_he": "ירושלמי ברכות א׳:ה׳:ג׳",
+      "sefaria_ref": "Jerusalem Talmud Berakhot 1:5:3",
+      "sefaria_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_1.5.3",
+      "canonical_excerpt_he": "...בָּרוּךְ הוּא אִי יְהָבַת לִי לִיבָּךְ וְעֵינָךְ אֲנָא יְדַע דְּאַתְּ לִי. לֹא תִגְנֹב. וְאָסַפְתָּ דְגָנְךָ וְלֹא דְגָנוֹ שֶׁל חֲבֵרְךָ. לֹא תַעֲנֶה בְרֵעֲךָ עֵד שָׁקֶר. אֲנִי יי אֱלֹהֵיכֶם. וּכְתִיב וַיי אֱלֹהִים אֱמֶת. מַהוּ אֱמֶת אָמַר רִבִּי אַבוּן שֶׁהוּא אֱלֹהִים חַיִּים וּמֶלֶךְ עוֹלָם. אָמַר רִבִּי לֵוִי אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא אִם הֵיעַדְתָּ לַחֲבֵירָךְ עֵדוּת שֶׁקֶר מַעֲלֵה אֲנִי עָלֶיךָ כְּאִילּוּ הֵיעַדְתָּ עָלַי שֶׁלֹּא בָרָאתִי שָׁמַיִם וָאָרֶץ. לֹא תַחְמוֹד בֵּית רְעֶךָ. וּכְתַבְתָּם עַל מְזוּזּוֹת בֵּיתֶךָ....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -2283,34 +2265,36 @@
         "audit_id": "aud-cit-vaeschanan-5676-03-fts14",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8397,
+          "composite_score": 0.5411,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7275,
-            "relevance": 1.0,
-            "topic_alignment": 0.8576,
+            "lexical_fidelity": 0.3475,
+            "relevance": 0.4112,
+            "topic_alignment": 0.3921,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Deuteronomy_32.9.1-5",
+      "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_1.5.3",
       "angle_id": "ang-a240bab5",
       "angle_label_he": "כיוון: הסיבה להחלפת טעם השבת בלוחות השניים",
       "quote_spans": [
         [
-          63,
-          78
+          448,
+          473
         ]
       ]
     }

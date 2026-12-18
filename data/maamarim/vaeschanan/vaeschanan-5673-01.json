@@ -735,15 +735,17 @@
           0,
           43
         ]
-      ]
+      ],
+      "angle_id": "ang-673fc0e2",
+      "angle_label_he": "כיוון: קושיות על רש״י ועל דברי הרבי"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5673-01-s02-014",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 618,
+        "char_start": 631,
         "char_end": 693,
-        "exact_text": "ובב\"ר פ' ע\"ג סי' ט' תפסו על יעק\"א ע\"ה שאמר וענתה בי צדקתי ביום מחר ממקרא זה"
+        "exact_text": "סי' ט' תפסו על יעק\"א ע\"ה שאמר וענתה בי צדקתי ביום מחר ממקרא זה"
       },
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
@@ -765,13 +767,13 @@
         "audit_id": "aud-cit-cue-vaeschanan-5673-01-s02-014",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7896,
+          "composite_score": 0.7916,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6675,
+            "lexical_fidelity": 0.671,
             "relevance": 0.9,
-            "topic_alignment": 0.7607,
+            "topic_alignment": 0.7634,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -791,16 +793,18 @@
           "source_provider": "sefaria"
         }
       ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           0,
           38
         ]
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "angle_id": "ang-8fb648c4",
+      "angle_label_he": "כיוון: קושיות על רש״י ועל דברי הרבי"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5673-01-s03-015",
@@ -851,15 +855,17 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "OYW (segmentation according to Warsaw 1880)",
-      "source_version_url": "http://mobile.tora.ws/"
+      "source_version_url": "http://mobile.tora.ws/",
+      "angle_id": "ang-7aa7247c",
+      "angle_label_he": "כיוון: יישוב שתליית הצדיקים היא בכוונתם הזכה"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5673-01-s03-016",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 182,
+        "char_start": 189,
         "char_end": 215,
-        "exact_text": "בזוה\"ק במצוה להיות מתמכי דאורייתא"
+        "exact_text": "במצוה להיות מתמכי דאורייתא"
       },
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
@@ -882,13 +888,13 @@
         "audit_id": "aud-cit-cue-vaeschanan-5673-01-s03-016",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6939,
+          "composite_score": 0.7173,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.531,
-            "relevance": 0.7404,
-            "topic_alignment": 0.6542,
+            "lexical_fidelity": 0.57,
+            "relevance": 0.7524,
+            "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -902,7 +908,9 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
+      "angle_id": "ang-92a6b395",
+      "angle_label_he": "כיוון: יישוב שתליית הצדיקים היא בכוונתם הזכה"
     },
     {
       "citation_id": "cit-vaeschanan-5673-01-fts04",
@@ -969,54 +977,59 @@
         "char_end": 490,
         "exact_text": "בש\"ס סוטה (י\"ד"
       },
-      "category": "bavli",
+      "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "תלמוד בבלי סוטה יד",
-      "sefaria_ref": "External:תלמוד בבלי סוטה יד",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-vaeschanan-5673-01-s03-017",
+      "display_ref_he": "אוצר מדרשים ב׳",
+      "sefaria_ref": "Otzar Midrashim, Midrash Vayissu ('And They Journeyed') 2",
+      "sefaria_url": "https://www.sefaria.org/Otzar_Midrashim%2C_Midrash_Vayissu_%28%27And_They_Journeyed%27%29_2",
+      "canonical_excerpt_he": "...נבואת רבקה \"למה אשכל גם שניכם יום אחד\", וכי יהודה הרגו. וכן הוא בתלמוד ירושלמי (כתובות פ״א וגיטין פ״ה), עם שנויים בתלמוד בבלי (סוטה י״ג), בספרי דברים סי' ל״ג, בתרגום יונתן בראשית ג', בפרקי דר״א (פל״ט), במדרש שוחר טוב (תהלים י״ח), ושם נאמר כי מיתת עשו היתה ע״י חושים בן דן. אמנם גם בסיפור ויסעו לא נתברר הדבר כל צרכו, כי בו נאמר שיעקב פצע אותו ועשו מת מפצעיו בארודין העיר וי״א לא מת שם....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5673-01-s03-017",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.6148,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 0.9225,
+            "relevance": 0.9,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.2,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
+            "EXPLICIT_WORK_MISMATCH"
           ],
-          "recommended_action": "resolve_external_source_text"
+          "recommended_action": "re_retrieve_with_context_constraint"
         }
-      }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Otzar Midrashim, New York, 1915",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001175329",
+      "angle_id": "ang-2a8bdc37",
+      "angle_label_he": "כיוון: יישוב שתליית הצדיקים היא בכוונתם הזכה"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5673-01-s03-018",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 701,
+        "char_start": 712,
         "char_end": 748,
-        "exact_text": "רש\"י אעפ\"י שיש להם לצדיקים לתלות במעשיהם הטובים"
+        "exact_text": "שיש להם לצדיקים לתלות במעשיהם הטובים"
       },
       "category": "rishonim",
       "citation_mode": "direct_quote",
@@ -1038,33 +1051,37 @@
         "audit_id": "aud-cit-cue-vaeschanan-5673-01-s03-018",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9074,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.8354,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.884,
-            "relevance": 0.9134,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "quote_spans": [
         [
           77,
           140
         ]
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+      "angle_id": "ang-d845b613",
+      "angle_label_he": "כיוון: יישוב שתליית הצדיקים היא בכוונתם הזכה"
     }
   ],
   "parallels": [

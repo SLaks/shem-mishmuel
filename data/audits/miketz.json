@@ -21144,6 +21144,28 @@
         "notes": "מקבילה בספר המבהירה את טיב האחדות העתידה ביחזקאל שבכוח האהבה."
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-miketz-5680-01-s09-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-miketz-5680-01-s09-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 11:1-13:9",
+        "candidate_sefaria_ref": "Rashi on Shabbat 23a:2:1",
+        "input_payload_sha256": "6a1b32526a393253b6601571f7ec92af0b5c83a2fd99c63949c95510acb99250"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
     }
   ]
 }

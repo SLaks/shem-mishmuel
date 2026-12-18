@@ -6123,7 +6123,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 4:13-23:7",
-        "candidate_sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 32:9:1-5",
+        "candidate_sefaria_ref": "Jerusalem Talmud Berakhot 1:5:3",
         "input_payload_sha256": "be50b52e4c248a6b8e49a09dca9d5e89190c0ddbf1d95515b54ba963e3df64ab"
       },
       "deterministic_checks": {
@@ -30344,6 +30344,28 @@
         "notes": "Canary decoy -> rejected"
       },
       "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-mem-vaeschanan-5670-03-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vaeschanan-5670-03-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 1:13-15:2",
+        "candidate_sefaria_ref": "Rashi on Genesis 2:5:2",
+        "input_payload_sha256": "a21133d4664788bf94e33a2a94763c5baa74481adfefee162baee268bb362371"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
     }
   ]
 }

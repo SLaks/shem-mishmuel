@@ -363,6 +363,16 @@
             "text": "”"
           },
           {
+            "raw_pos": 296,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 306,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
             "raw_pos": 346,
             "replace_len": 0,
             "text": "’"
@@ -633,6 +643,19 @@
           "one_line_note_he": "מצודת דוד מבאר שכינוי יונתי מבטא את נאמנות ישראל שאינם ממירים את השם באחר",
           "excerpt_he": "יונתי בחגוי הסלע. עודה מספרת החיבה שהראה לה החשוק מאז, ואמרה הנה כשהלכתי אחריו אמר לי אתה שמובטחני בך שלא תמיר אותי באחר, כדרך שאין היונה ממירה בן זוגה, בבקשה ממך כשנהיה בדרך במקום מוצנע בבקועי הסלע או במקום נסתר שבין המדרגות, שם הראי לי את מראיך, ושם השמיעי לי את קולך לדבר בי דברי חשק ואהבה כי קולך ערב ומראך נאוה."
         }
+      ],
+      "extra_anchors": [
+        {
+          "char_start": 296,
+          "char_end": 306,
+          "exact_text": "בחגוי הסלע",
+          "quote_spans": [
+            [
+              10,
+              31
+            ]
+          ]
+        }
       ]
     },
     {
@@ -692,15 +715,15 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-2c3c02a3",
-      "angle_label_he": "כיוון: חילוק בין תקיפות בסור מרע לשפלות"
+      "angle_label_he": "כיוון: נקודת האמת בפך הכהן הגדול מול"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5670-04-s02-02",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 264,
+        "char_start": 269,
         "char_end": 564,
-        "exact_text": "המ\"ר בשלח פ' כ\"א ה', היל\"ל יונה בחגוי הסלע וכו' אלא אר\"י אמר הקב\"ה לישראל אצלי הם כיונה פותה כל מה שאני גוזר עליהם עושים ושומעים לי, אבל אצל או\"ה קשים הם כחיות כו' שאו\"ה אומרים להם מה אתם מבקשין מן השבת הזו שאתם שומרים, מן המילה הזו שאתם מולים והם מבקשים לבטל להם את המצוות והם נעשים כנגדם קשים כחיות"
+        "exact_text": "בשלח פ' כ\"א ה', היל\"ל יונה בחגוי הסלע וכו' אלא אר\"י אמר הקב\"ה לישראל אצלי הם כיונה פותה כל מה שאני גוזר עליהם עושים ושומעים לי, אבל אצל או\"ה קשים הם כחיות כו' שאו\"ה אומרים להם מה אתם מבקשין מן השבת הזו שאתם שומרים, מן המילה הזו שאתם מולים והם מבקשים לבטל להם את המצוות והם נעשים כנגדם קשים כחיות"
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
@@ -722,12 +745,12 @@
         "audit_id": "aud-cit-mem-vaeschanan-5670-04-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7203,
+          "composite_score": 0.7206,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7018,
-            "relevance": 0.8714,
+            "lexical_fidelity": 0.705,
+            "relevance": 0.8694,
             "topic_alignment": 0.9125,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -747,7 +770,7 @@
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
       "attribution_note_he": "כוונת ראשי התיבות היא אמר רבי יוחנן במדרש שמות רבה פרשה כא סימן ה",
       "angle_id": "ang-59f448b0",
-      "angle_label_he": "כיוון: חילוק בין תקיפות בסור מרע לשפלות",
+      "angle_label_he": "כיוון: חילוק בין תקיפות בסור מרע",
       "quote_spans": [
         [
           54,

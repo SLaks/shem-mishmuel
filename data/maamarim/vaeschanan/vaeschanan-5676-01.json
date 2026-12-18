@@ -519,7 +519,7 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
-      "angle_id": "ang-1196d9f1",
+      "angle_id": "ang-2496bce2",
       "angle_label_he": "משמעות בניין התפעל במילת ואתחנן",
       "expounding_sources": [
         {
@@ -811,15 +811,15 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-23accaec",
-      "angle_label_he": "כיוון: עירור הנהגה זו על ידי רדיפת"
+      "angle_label_he": "כיוון: עירור הנהגה זו על ידי"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-01-s07-043",
       "seg_index": 7,
       "source_anchor": {
         "char_start": 227,
-        "char_end": 455,
-        "exact_text": "בטעם שלא נכתב קודם מאמר לך לך שהי' אברהם צדיק ומוסר עצמו על קדושת שמו יתברך, שא\"כ הי' משמע שהבחירה באברהם היתה מחמת הטעם, וכעין אהבה התלוי' בדבר, וממילא כשישראל חוטאים ח\"ו ובטל דבר בטלה האהבה, ע\"כ סתם הכתוב ולא הודיע צדקתו מקודם"
+        "char_end": 418,
+        "exact_text": "בטעם שלא נכתב קודם מאמר לך לך שהי' אברהם צדיק ומוסר עצמו על קדושת שמו יתברך, שא\"כ הי' משמע שהבחירה באברהם היתה מחמת הטעם, וכעין אהבה התלוי' בדבר, וממילא כשישראל חוטאים ח\"ו ובטל דבר בטלה האהבה"
       },
       "category": "maharal",
       "citation_mode": "paraphrase",
@@ -841,25 +841,27 @@
         "audit_id": "aud-cit-cue-vaeschanan-5676-01-s07-043",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5857,
+          "composite_score": 0.6134,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4512,
-            "relevance": 0.768,
-            "topic_alignment": 0.3956,
+            "lexical_fidelity": 0.4557,
+            "relevance": 0.7889,
+            "topic_alignment": 0.3923,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.5,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.92
           },
-          "action_flags": [
-            "CLAUSE_CROSSING_SPAN"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Netzach Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001741131/NLI",
       "quote_spans": [
         [
           278,
@@ -870,10 +872,8 @@
           474
         ]
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Netzach Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001741131/NLI"
+      "angle_id": "ang-eed301cf",
+      "angle_label_he": "כיוון: קדושת השבת כגילוי בחירת ישראל ורצון"
     },
     {
       "citation_id": "cit-vaeschanan-5676-01-08",

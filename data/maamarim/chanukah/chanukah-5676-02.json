@@ -651,12 +651,12 @@
         "audit_id": "aud-cit-chanukah-5676-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6397,
+          "composite_score": 0.6398,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.39,
-            "relevance": 0.6021,
+            "relevance": 0.6024,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -674,7 +674,75 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
       "angle_id": "ang-84ea2384",
-      "angle_label_he": "כיוון: הבחנת מזוזה בימין השומרת הבית לעומת"
+      "angle_label_he": "כיוון: הבחנת מזוזה בימין"
+    },
+    {
+      "citation_id": "cit-chanukah-5676-02-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 89,
+        "char_end": 118,
+        "exact_text": "בית יעקב אש ובית יוסף להבה אש"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "עובדיה א׳:י״ח",
+      "sefaria_ref": "Obadiah 1:18",
+      "sefaria_url": "https://www.sefaria.org/Obadiah_1.18",
+      "canonical_excerpt_he": "וְהָיָה֩ בֵית־יַעֲקֹ֨ב אֵ֜שׁ וּבֵ֧ית יוֹסֵ֣ף לֶהָבָ֗ה וּבֵ֤ית עֵשָׂו֙ לְקַ֔שׁ וְדָלְק֥וּ בָהֶ֖ם וַאֲכָל֑וּם וְלֹֽא־יִֽהְיֶ֤ה שָׂרִיד֙ לְבֵ֣ית עֵשָׂ֔ו כִּ֥י יְהֹוָ֖ה דִּבֵּֽר׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5676-02-s02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.827,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.9417,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5676-02-s02-03",
+          "sefaria_ref": "Rashi on Genesis 30:25:1",
+          "display_he": "רש\"י על בראשית ל׳:כ״ה:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-a184dbb9",
+      "angle_label_he": "כיוון: שאלת הצורך בלהבת יוסף להכנעת עשו",
+      "quote_spans": [
+        [
+          9,
+          53
+        ]
+      ]
     },
     {
       "citation_id": "cit-chanukah-5676-02-s02-03",
@@ -743,72 +811,6 @@
       ],
       "angle_id": "ang-fd2e3a53",
       "angle_label_he": "כיוון: מזוזה כשמירת אש יעקב ונר חנוכה"
-    },
-    {
-      "citation_id": "cit-chanukah-5676-02-s02-02",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 84,
-        "char_end": 118,
-        "exact_text": "והי' בית יעקב אש ובית יוסף להבה אש"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "עובדיה א׳:י״ח",
-      "sefaria_ref": "Obadiah 1:18",
-      "sefaria_url": "https://www.sefaria.org/Obadiah_1.18",
-      "canonical_excerpt_he": "וְהָיָה֩ בֵית־יַעֲקֹ֨ב אֵ֜שׁ וּבֵ֧ית יוֹסֵ֣ף לֶהָבָ֗ה וּבֵ֤ית עֵשָׂו֙ לְקַ֔שׁ וְדָלְק֥וּ בָהֶ֖ם וַאֲכָל֑וּם וְלֹֽא־יִֽהְיֶ֤ה שָׂרִיד֙ לְבֵ֣ית עֵשָׂ֔ו כִּ֥י יְהֹוָ֖ה דִּבֵּֽר׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5676-02-s02-02",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9269,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.95,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-chanukah-5676-02-s02-03",
-          "sefaria_ref": "Rashi on Genesis 30:25:1",
-          "display_he": "רש\"י על בראשית ל׳:כ״ה:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-b3327722",
-      "angle_label_he": "כיוון: מדרש רבי לוי במשל הנפח והזהבי",
-      "quote_spans": [
-        [
-          0,
-          53
-        ]
-      ]
     },
     {
       "citation_id": "cit-chanukah-5676-02-s02-05",
@@ -897,12 +899,12 @@
         "audit_id": "aud-cit-chanukah-5676-02-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8657,
+          "composite_score": 0.8656,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8034,
-            "relevance": 0.895,
+            "relevance": 0.8948,
             "topic_alignment": 0.8667,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -954,13 +956,13 @@
         "audit_id": "aud-cit-chanukah-5676-02-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.57,
+          "composite_score": 0.5701,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4307,
-            "relevance": 0.7829,
-            "topic_alignment": 0.2967,
+            "relevance": 0.7833,
+            "topic_alignment": 0.2968,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1034,7 +1036,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-ef43e053",
-      "angle_label_he": "כיוון: הבחנת מזוזה בימין השומרת הבית לעומת"
+      "angle_label_he": "כיוון: הבחנת מזוזה בימין"
     },
     {
       "citation_id": "cit-chanukah-5676-02-s02-09",
@@ -1142,7 +1144,7 @@
           407
         ]
       ],
-      "angle_id": "ang-02814b31",
+      "angle_id": "ang-cf4a2f5c",
       "angle_label_he": "כיוון: מזוזה כשמירת אש יעקב ונר חנוכה"
     },
     {
@@ -1171,12 +1173,12 @@
         "audit_id": "aud-cit-chanukah-5676-02-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.714,
+          "composite_score": 0.7139,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.551,
-            "relevance": 0.8153,
+            "relevance": 0.8146,
             "topic_alignment": 0.6698,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

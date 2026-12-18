@@ -1,29 +1,29 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-18T06:03:47.851714+00:00",
+  "generated_at": "2026-12-18T13:21:01.124262+00:00",
   "description": "Catalog of citations whose primary source text is not currently available in Sefaria or connected open Hebrew corpora. Add verified source texts to local_db/external_source_overrides.json and run scripts/apply_external_source_fixes.py.",
   "summary": {
-    "total_unresolved_citations": 353,
-    "unique_sources": 184,
+    "total_unresolved_citations": 351,
+    "unique_sources": 182,
     "by_category": {
       "acharonim_chassidus": 97,
-      "bavli": 24,
+      "bavli": 23,
       "maharal": 28,
       "midrash_aggadah": 52,
       "midrash_halacha": 9,
-      "rishonim": 76,
+      "rishonim": 75,
       "yerushalmi": 2,
       "zohar_kabbalah": 65
     },
     "by_reason": {
       "general_unspecified_reference": 77,
-      "locus_not_matched_in_available_text": 189,
+      "locus_not_matched_in_available_text": 187,
       "not_in_sefaria_or_open_corpora": 19,
       "oral_or_family_tradition": 68
     },
     "by_resolution_status": {
       "confirmed_oral_tradition": 43,
-      "needs_blind_verification": 167,
+      "needs_blind_verification": 165,
       "needs_manual_text": 61,
       "open": 82
     }
@@ -16031,101 +16031,6 @@
       "resolution_status": "needs_blind_verification"
     },
     {
-      "unresolved_id": "unres-cit-cue-vaeschanan-5673-01-s03-017",
-      "citation_id": "cit-cue-vaeschanan-5673-01-s03-017",
-      "maamar_id": "vaeschanan-5673-01",
-      "section_id": "vaeschanan",
-      "section_title_he": "פרשת ואתחנן",
-      "year_he": "תרע\"ג",
-      "maamar_header_he": "תליית הצדיקים במעשים טובים להבא בסיוע תומכי דאורייתא",
-      "shard_path": "data/maamarim/vaeschanan/vaeschanan-5673-01.json",
-      "seg_index": 3,
-      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 2:3",
-      "source_anchor": {
-        "char_start": 476,
-        "char_end": 490,
-        "exact_text": "בש\"ס סוטה (י\"ד"
-      },
-      "surrounding_context_he": "...שכ\"ז באם הכוונה זכה ונקי' לקיים מצות השם לבד כי השי\"ת יודע תעלומות לב, וע\"כ הצדיקים דכתיב בהם במצותיו חפץ מאד ולא בשכר מצותיו, בודאי הקב\"ה מסייע אותם ומגיעים למחוז חפצם, והנה בש\"ס סוטה (י\"ד.) דמשה שהתאוה לא\"י וכי לאכול מפרי' הי' צריך אלא כדי לקיים מצות התלויות בה, וא\"כ יכול הי' משה לבוא בזרוע בטענה חזקה שהשי\"ת מחויב לסייעו לבוא לא\"י לקיים מצות התלויות בה, כי תפלתו...",
-      "display_ref_he": "תלמוד בבלי סוטה יד",
-      "display_ref_en": "Babylonian Talmud",
-      "source_key": "תלמוד בבלי סוטה יד",
-      "requested_refs": [
-        "תלמוד בבלי סוטה יד",
-        "External:תלמוד בבלי סוטה יד"
-      ],
-      "work_title_he": "תלמוד בבלי",
-      "locator_he": "סוטה יד",
-      "author_or_tradition_he": "חכמי התלמוד הבבלי",
-      "category": "bavli",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "step_summary_he": "יישוב דברי רש״י והרבי מקאצק בתפלת משה להיכנס לארץ לקיום מצוותיה",
-      "unavailability_reason": "locus_not_matched_in_available_text",
-      "unavailability_detail_he": "החיבור או חלקו נמצאו במאגרים שנבדקו, אך הלשון המצוטטת במאמר טרם הותאמה בוודאות מספקת לפסקה ספציפית.",
-      "unavailability_detail_en": "The work (or related passages) exists in checked repositories, but the exact phrasing quoted in this discourse could not yet be deterministically aligned to a single paragraph.",
-      "checked_providers": [
-        {
-          "provider": "sefaria",
-          "query": "תלמוד בבלי סוטה יד",
-          "status": "not_found",
-          "detail": "Not present in local Sefaria SQLite database."
-        }
-      ],
-      "candidate_leads": [
-        {
-          "provider": "sefaria",
-          "ref": "Megillah 3a",
-          "url": "https://www.sefaria.org/Megillah_3a",
-          "overlap": 0.667,
-          "excerpt_preview_he": "...לִשְׁמוֹעַ מִקְרָא מְגִילָּה. מִכָּאן סָמְכוּ שֶׁל בֵּית רַבִּי שֶׁמְּבַטְּלִין תַּלְמוּד תּוֹרָה וּבָאִין לִשְׁמוֹעַ מִקְרָא מְגִילָּה, קַל וָחוֹמֶר מֵעֲבוֹדָה: וּמָה עֲבוֹדָה שֶׁהִיא חֲמוּרָה —"
-        },
-        {
-          "provider": "sefaria",
-          "ref": "Pesachim 85:18",
-          "url": "https://www.sefaria.org/Pesachim_85.18",
-          "overlap": 0.667,
-          "excerpt_preview_he": "תַּנְיָא כְּוָותֵיהּ דְּרַב יְהוּדָה: ״כׇּל מַחְמֶצֶת לֹא תֹאכֵלוּ״ — לְרַבּוֹת כּוּתָּח הַבַּבְלִי וְשֵׁכָר הַמָּדִי וְחוֹמֶץ הָאֲדוֹמִי וְזֵיתוֹם הַמִּצְרִי. יָכוֹל יְהֵא עָנוּשׁ כָּרֵת? תַּלְמוּד"
-        },
-        {
-          "provider": "sefaria",
-          "ref": "Chullin 133a:1",
-          "url": "https://www.sefaria.org/Chullin_133a.1",
-          "overlap": 0.667,
-          "excerpt_preview_he": "וְקַבָּלוֹת, הַזָּאוֹת, וְהַשְׁקָאַת סוֹטָה, וַעֲרִיפַת עֶגְלָה עֲרוּפָה, וְטׇהֳרַת מְצוֹרָע, וּנְשִׂיאוּת כַּפַּיִם – בֵּין מִבִּפְנִים בֵּין מִבַּחוּץ, תַּלְמוּד לוֹמַר ״מִבְּנֵי אַהֲרֹן״ – עֲבוֹדָה"
-        }
-      ],
-      "search_links": [
-        {
-          "provider": "sefaria_search",
-          "label_he": "חפש בספריא ↗",
-          "label_en": "Search on Sefaria ↗",
-          "url": "https://www.sefaria.org/search?q=%D7%AA%D7%9C%D7%9E%D7%95%D7%93+%D7%91%D7%91%D7%9C%D7%99+%D7%91%D7%A9%D7%A1+%D7%A1%D7%95%D7%98%D7%94+%D7%99%D7%93&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
-        },
-        {
-          "provider": "wikisource_he_search",
-          "label_he": "חפש בוויקיטקסט ↗",
-          "label_en": "Search Hebrew Wikisource ↗",
-          "url": "https://he.wikisource.org/w/index.php?search=%D7%AA%D7%9C%D7%9E%D7%95%D7%93+%D7%91%D7%91%D7%9C%D7%99&ns0=1"
-        },
-        {
-          "provider": "jewishbooks_search",
-          "label_he": "חפש באוצר הספרים היהודי ↗",
-          "label_en": "Search JewishBooks Wiki ↗",
-          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%AA%D7%9C%D7%9E%D7%95%D7%93+%D7%91%D7%91%D7%9C%D7%99"
-        },
-        {
-          "provider": "hebrewbooks_search",
-          "label_he": "חפש בהיברובוקס (גוגל) ↗",
-          "label_en": "Search HebrewBooks ↗",
-          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%AA%D7%9C%D7%9E%D7%95%D7%93+%D7%91%D7%91%D7%9C%D7%99+%D7%91%D7%A9%D7%A1+%D7%A1%D7%95%D7%98%D7%94+%D7%99%D7%93"
-        }
-      ],
-      "pipeline_origin": "legacy_migration",
-      "audit_id": "aud-cit-cue-vaeschanan-5673-01-s03-017",
-      "resolution_status": "needs_blind_verification"
-    },
-    {
       "unresolved_id": "unres-cit-cue-vaeschanan-5675-01-s04-020",
       "citation_id": "cit-cue-vaeschanan-5675-01-s04-020",
       "maamar_id": "vaeschanan-5675-01",
@@ -20558,101 +20463,6 @@
       "pipeline_origin": "legacy_migration",
       "audit_id": "aud-cit-cue-vaeschanan-5680-01-s04-092",
       "resolution_status": "open"
-    },
-    {
-      "unresolved_id": "unres-cit-cue-vaeschanan-5680-01-s04-093",
-      "citation_id": "cit-cue-vaeschanan-5680-01-s04-093",
-      "maamar_id": "vaeschanan-5680-01",
-      "section_id": "vaeschanan",
-      "section_title_he": "פרשת ואתחנן",
-      "year_he": "תר\"פ",
-      "maamar_header_he": "סוד ערי המקלט ומידת הביטול מכוח משה רבנו",
-      "shard_path": "data/maamarim/vaeschanan/vaeschanan-5680-01.json",
-      "seg_index": 4,
-      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 8:4",
-      "source_anchor": {
-        "char_start": 481,
-        "char_end": 515,
-        "exact_text": "כמ\"ש הרמב\"ם בפ\"ט מה' מלכים הל' י\"ד"
-      },
-      "surrounding_context_he": "...כי גוי שהכה את ישראל חייב מיתה, ונידון ע\"י ע\"א ובדיין אחד, א\"כ הרי מידן דייני' וקטלי' וקיים בזה מצוות דינים, ואדרבה הרי אנשי שכם נתחייבו מיתה בשביל שלא דנוהו לשכם כמ\"ש הרמב\"ם בפ\"ט מה' מלכים הל' י\"ד, א\"כ בפשיטות לא יתכן לחשוב למרע\"ה חטא במה שהרג את המצרי, ואף שמכח חטאו של קין שהרג את הבל עדיין לא הגיע זמנו להעלותו כמ\"ש האריז\"ל, מ\"מ מחמת חטאו שהכה את ישראל שפיר...",
-      "display_ref_he": "רמב״ם, הלכות מלכים פרק ט הלכה יד",
-      "display_ref_en": "Rambam, Mishneh Torah",
-      "source_key": "רמב\"ם, הלכות מלכים פרק ט הלכה יד",
-      "requested_refs": [
-        "רמב״ם, הלכות מלכים פרק ט הלכה יד",
-        "External:רמב״ם, הלכות מלכים פרק ט הלכה יד"
-      ],
-      "work_title_he": "רמב\"ם משנה תורה",
-      "locator_he": "הלכות מלכים פרק ט הלכה יד",
-      "author_or_tradition_he": "רבי משה בן מימון (רמב\"ם)",
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
-      "step_summary_he": "דברי האריז״ל בעניין הריגת המצרי והקושיא שהרי כדין הרגו משה",
-      "unavailability_reason": "locus_not_matched_in_available_text",
-      "unavailability_detail_he": "החיבור או חלקו נמצאו במאגרים שנבדקו, אך הלשון המצוטטת במאמר טרם הותאמה בוודאות מספקת לפסקה ספציפית.",
-      "unavailability_detail_en": "The work (or related passages) exists in checked repositories, but the exact phrasing quoted in this discourse could not yet be deterministically aligned to a single paragraph.",
-      "checked_providers": [
-        {
-          "provider": "sefaria",
-          "query": "רמב״ם, הלכות מלכים פרק ט הלכה יד",
-          "status": "not_found",
-          "detail": "Not present in local Sefaria SQLite database."
-        }
-      ],
-      "candidate_leads": [
-        {
-          "provider": "sefaria",
-          "ref": "Sha'ar HaMelekh on Mishneh Torah, Foundations of the Torah 5:8:1",
-          "url": "https://www.sefaria.org/Sha%27ar_HaMelekh_on_Mishneh_Torah%2C_Foundations_of_the_Torah_5.8.1",
-          "overlap": 0.6,
-          "excerpt_preview_he": "...מיהו לכאורה הא ליתא דרבינו ז\"ל נראה בהדיא דס\"ל הפך דעת הרא\"ם וזהו שכתב בפ' ח\"י מהלכות פס\"המק דין ה' וז\"ל וכן קדשים שהוטל בהן מום האוכל מהן כזית לוקה הרי הן בכלל כל תועבה עכ\"ד הרי בהדיא הפך דעת"
-        },
-        {
-          "provider": "otzaria",
-          "ref": "Otzaria:יד שלמה )רמבם(#46",
-          "url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%9C%D7%90%20%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%94%D7%9C%D7%9B%D7%94/%D7%9E%D7%A9%D7%A0%D7%94%20%D7%AA%D7%95%D7%A8%D7%94/%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%D7%9D/%D7%99%D7%93%20%D7%A9%D7%9C%D7%9E%D7%94%20%29%D7%A8%D7%9E%D7%91%D7%9D%28.txt",
-          "overlap": 0.6,
-          "excerpt_preview_he": "...גדולה לדברי הרמב\"ם ז\"ל באיסור פילגש ומעתה אבוא לבאר עיקר דברי הרמב\"ם פ\"ד מהלכות מלכים ממה שתמה עליו הרמב\"ן ז\"ל מגדולי ישראל שנשאו פילגשים. הנה ראיתי לבעל ק\"א על הלכות קידושין שכתב בישוב דבריו וז\"ל"
-        },
-        {
-          "provider": "otzaria",
-          "ref": "Otzaria:משנה למלך אחרון (הרמבם)#149",
-          "url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%94%D7%9C%D7%9B%D7%94/%D7%9E%D7%A9%D7%A0%D7%94%20%D7%AA%D7%95%D7%A8%D7%94/%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%D7%9D/%D7%9E%D7%A9%D7%A0%D7%94%20%D7%9C%D7%9E%D7%9C%D7%9A%20%D7%90%D7%97%D7%A8%D7%95%D7%9F%20%28%D7%94%D7%A8%D7%9E%D7%91%D7%9D%29.txt",
-          "overlap": 0.6,
-          "excerpt_preview_he": "...צלויי שייך ג\"כ הכא דהא האי יו\"ט ליכא מקום להקריב אם לא יגמר בנינו ע\"י עכו\"ם וגם מי יימר דאחר יו\"ט יהי' אפשר לבנותו דילמא מתרמי אונס ופשעי ואפי' למאי דמסקינן התם דלא חיישינן לפשיעותא גבי מלכותא דלא"
-        }
-      ],
-      "search_links": [
-        {
-          "provider": "sefaria_search",
-          "label_he": "חפש בספריא ↗",
-          "label_en": "Search on Sefaria ↗",
-          "url": "https://www.sefaria.org/search?q=%D7%A8%D7%9E%D7%91%22%D7%9D+%D7%9E%D7%A9%D7%A0%D7%94+%D7%AA%D7%95%D7%A8%D7%94+%D7%94%D7%A8%D7%9E%D7%91%D7%9D+%D7%91%D7%A4%D7%98+%D7%9E%D7%9C%D7%9B%D7%99%D7%9D&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
-        },
-        {
-          "provider": "wikisource_he_search",
-          "label_he": "חפש בוויקיטקסט ↗",
-          "label_en": "Search Hebrew Wikisource ↗",
-          "url": "https://he.wikisource.org/w/index.php?search=%D7%A8%D7%9E%D7%91%22%D7%9D+%D7%9E%D7%A9%D7%A0%D7%94+%D7%AA%D7%95%D7%A8%D7%94&ns0=1"
-        },
-        {
-          "provider": "jewishbooks_search",
-          "label_he": "חפש באוצר הספרים היהודי ↗",
-          "label_en": "Search JewishBooks Wiki ↗",
-          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%A8%D7%9E%D7%91%22%D7%9D+%D7%9E%D7%A9%D7%A0%D7%94+%D7%AA%D7%95%D7%A8%D7%94"
-        },
-        {
-          "provider": "hebrewbooks_search",
-          "label_he": "חפש בהיברובוקס (גוגל) ↗",
-          "label_en": "Search HebrewBooks ↗",
-          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%A8%D7%9E%D7%91%22%D7%9D+%D7%9E%D7%A9%D7%A0%D7%94+%D7%AA%D7%95%D7%A8%D7%94+%D7%94%D7%A8%D7%9E%D7%91%D7%9D+%D7%91%D7%A4%D7%98+%D7%9E%D7%9C%D7%9B%D7%99%D7%9D"
-        }
-      ],
-      "pipeline_origin": "legacy_migration",
-      "audit_id": "aud-cit-cue-vaeschanan-5680-01-s04-093",
-      "resolution_status": "needs_blind_verification"
     },
     {
       "unresolved_id": "unres-cit-vaeschanan-5680-01-29",

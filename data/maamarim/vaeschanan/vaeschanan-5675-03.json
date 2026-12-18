@@ -1658,6 +1658,87 @@
       }
     },
     {
+      "citation_id": "cit-iv-vaeschanan-5675-03-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 606,
+        "char_end": 625,
+        "exact_text": "בשוא גליו אתה תשבחם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "תהלים פ״ט:י׳",
+      "sefaria_ref": "Psalms 89:10",
+      "sefaria_url": "https://www.sefaria.org/Psalms_89.10",
+      "canonical_excerpt_he": "אַתָּ֣ה מ֭וֹשֵׁל בְּגֵא֣וּת הַיָּ֑ם בְּשׂ֥וֹא גַ֝לָּ֗יו אַתָּ֥ה תְשַׁבְּחֵֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-vaeschanan-5675-03-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vaeschanan-5675-03-02",
+          "sefaria_ref": "Zohar, Noach 29:215-30:228",
+          "display_he": "זוהר הקדוש, נח כ״ט:רט״ו–ל׳:רכ״ח",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-04076049",
+      "angle_label_he": "השקטת גלי הים במשל הכתוב",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Meiri on Psalms 89:10:1",
+          "display_he": "מאירי על תהלים פ״ט:י׳:א׳",
+          "sefaria_url": "https://www.sefaria.org/Meiri_on_Psalms_89.10.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "השקטת גלי הים במשל הכתוב",
+          "one_line_note_he": "המאירי מפרש שאתה תשבחם עניינו השקטת הגלים המתרוממים והעמדתם בגבולם בחסד השם",
+          "excerpt_he": "ואחר שדבר בעליונים שבחו בבריאת הבריאות בגבולות שבעולם התחתון ואמ׳ אתה מושל בגאות הים כלומ׳ שמצד שהיה טבעם להיות על הארץ מתגלגלים מצד טבעם לצאת ממקומם לשוב על הארץ והאל בחסדו שם חוק גבול לים חוק עולם לא יעברהו והוא בעצמו ענין בשוא גליו ר״ל כהתרומם גליו אתה תשבחם ר״ל אתה תשקיטם כמו משביח שאון ימים (תה׳ סה). ומאחר שהזכיר"
+        },
+        {
+          "sefaria_ref": "Romemot El on Psalms 89:10:1",
+          "display_he": "רוממות אל על תהילים פ״ט:י׳:א׳",
+          "sefaria_url": "https://www.sefaria.org/Romemot_El_on_Psalms_89.10.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הכנעת זעף גלי הים",
+          "one_line_note_he": "האלשיך מבאר שהקדוש ברוך הוא מכניע את זעף גלי הים המתגאים לשטוף את העולם",
+          "excerpt_he": "והוא כי הנה אתה מושל בגאות הים הוא שרו של ים שעל כרחו ראה וינוס ויבקע הים לא נאמר אלא ויבקעו המים מלמד שכל מימות שבעולם נבקעו ונתפרסם בכל העולם כי מעשה אלהים הוא שהכניע את השר ומזה הוכר בעולם כי גם בשוא גליו הוא בכל עת שגלי הים בזעף כנודע מרז\"ל לשטוף את העולם והם נוחים בחול שעל שפת הים נודע על ידי מה שמשלת בשרו של ים"
+        }
+      ]
+    },
+    {
       "citation_id": "cit-vaeschanan-5675-03-02",
       "seg_index": 1,
       "source_anchor": {
@@ -1747,87 +1828,6 @@
           "angle_label_he": "שבח ההשתוקקות גם בלי השגת רשות",
           "one_line_note_he": "מראה יחזקאל דורש מאמר הזוהר שכל המשתוקק לקדושה משתבח אף אם לא ניתנה לו רשות",
           "excerpt_he": "ונקדים מ\"ש (תהלים פט י) אתה מושל בגאות הים בשוא גליו אתה תשבחם, ופי' בזה\"ק [ח\"א ס\"ט ע\"ב] שבחא הוא להון בגין דכסיפו למחמי מכאן כל מאן דכסיף למחמי אע\"ג דלא יהבי ליה רשותא שבחא הוא ליה, פי' שכל העולם מתפללין ואומרין ק\"ש ויוצאין ידי חובתן אעפ\"י שאין תפלתו של אחד דומה לחבירו, וכמו שפי' האלשיך ע\"פ ועבדתם את ה' אלקיכם כו' מכל"
-        }
-      ]
-    },
-    {
-      "citation_id": "cit-iv-vaeschanan-5675-03-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 606,
-        "char_end": 625,
-        "exact_text": "בשוא גליו אתה תשבחם"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "תהלים פ״ט:י׳",
-      "sefaria_ref": "Psalms 89:10",
-      "sefaria_url": "https://www.sefaria.org/Psalms_89.10",
-      "canonical_excerpt_he": "אַתָּ֣ה מ֭וֹשֵׁל בְּגֵא֣וּת הַיָּ֑ם בְּשׂ֥וֹא גַ֝לָּ֗יו אַתָּ֥ה תְשַׁבְּחֵֽם׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.94,
-        "audit_id": "aud-cit-iv-vaeschanan-5675-03-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-vaeschanan-5675-03-02",
-          "sefaria_ref": "Zohar, Noach 29:215-30:228",
-          "display_he": "זוהר הקדוש, נח כ״ט:רט״ו–ל׳:רכ״ח",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-04076049",
-      "angle_label_he": "השקטת גלי הים במשל הכתוב",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Meiri on Psalms 89:10:1",
-          "display_he": "מאירי על תהלים פ״ט:י׳:א׳",
-          "sefaria_url": "https://www.sefaria.org/Meiri_on_Psalms_89.10.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "השקטת גלי הים במשל הכתוב",
-          "one_line_note_he": "המאירי מפרש שאתה תשבחם עניינו השקטת הגלים המתרוממים והעמדתם בגבולם בחסד השם",
-          "excerpt_he": "ואחר שדבר בעליונים שבחו בבריאת הבריאות בגבולות שבעולם התחתון ואמ׳ אתה מושל בגאות הים כלומ׳ שמצד שהיה טבעם להיות על הארץ מתגלגלים מצד טבעם לצאת ממקומם לשוב על הארץ והאל בחסדו שם חוק גבול לים חוק עולם לא יעברהו והוא בעצמו ענין בשוא גליו ר״ל כהתרומם גליו אתה תשבחם ר״ל אתה תשקיטם כמו משביח שאון ימים (תה׳ סה). ומאחר שהזכיר"
-        },
-        {
-          "sefaria_ref": "Romemot El on Psalms 89:10:1",
-          "display_he": "רוממות אל על תהילים פ״ט:י׳:א׳",
-          "sefaria_url": "https://www.sefaria.org/Romemot_El_on_Psalms_89.10.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "הכנעת זעף גלי הים",
-          "one_line_note_he": "האלשיך מבאר שהקדוש ברוך הוא מכניע את זעף גלי הים המתגאים לשטוף את העולם",
-          "excerpt_he": "והוא כי הנה אתה מושל בגאות הים הוא שרו של ים שעל כרחו ראה וינוס ויבקע הים לא נאמר אלא ויבקעו המים מלמד שכל מימות שבעולם נבקעו ונתפרסם בכל העולם כי מעשה אלהים הוא שהכניע את השר ומזה הוכר בעולם כי גם בשוא גליו הוא בכל עת שגלי הים בזעף כנודע מרז\"ל לשטוף את העולם והם נוחים בחול שעל שפת הים נודע על ידי מה שמשלת בשרו של ים"
         }
       ]
     },
@@ -2033,9 +2033,9 @@
       "citation_id": "cit-cue-vaeschanan-5675-03-s02-034",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 151,
+        "char_start": 158,
         "char_end": 221,
-        "exact_text": "הזוה\"ק דמחמת שאין בה אילנא דחיי איננה לפי מעלת ומדריגת משה ע\"כ לא נכנס"
+        "exact_text": "דמחמת שאין בה אילנא דחיי איננה לפי מעלת ומדריגת משה ע\"כ לא נכנס"
       },
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
@@ -2057,12 +2057,12 @@
         "audit_id": "aud-cit-cue-vaeschanan-5675-03-s02-034",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5438,
+          "composite_score": 0.5552,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.371,
-            "relevance": 0.5514,
+            "lexical_fidelity": 0.4144,
+            "relevance": 0.5963,
             "topic_alignment": 0.3179,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2074,16 +2074,18 @@
           "recommended_action": "blind_review_topic_alignment"
         }
       },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
       "quote_spans": [
         [
           29,
           47
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+      "angle_id": "ang-e73f037a",
+      "angle_label_he": "כיוון: תמיהה מהזוהר מדוע ביקש משה ליכנס"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-04",
@@ -2316,73 +2318,6 @@
       }
     },
     {
-      "citation_id": "cit-vaeschanan-5675-03-17",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 117,
-        "char_end": 169,
-        "exact_text": "בריתות ללמוד וללמד לשמור ולעשות, ומבואר שללמוד וללמד"
-      },
-      "category": "rishonim",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "תוספות על סוטה ל״ז ע״ב:ב׳:א׳",
-      "sefaria_ref": "Tosafot on Sotah 37b:2:1",
-      "sefaria_url": "https://www.sefaria.org/Tosafot_on_Sotah_37b.2.1",
-      "canonical_excerpt_he": "רבי שמעון מוציא הר גריזים - הכי מסיים לה בירושלמי וכן היה ר\"ש אומר אין לך כל דבר ודבר מן התורה שאין כרות עליה תקע\"ו בריתות שתים עשרה בברוך ולא ידענא אמאי י\"ב ושמא ברית כנגד כל שבט ושבט וי\"ב בארור י\"ב בכלל וי\"ב בפרט הרי מ\"ח בריתות ללמוד וללמד לשמור ולעשות הרי קצ\"ב בריתות וכן בהר סיני וכן בערבות מואב הרי תקע\"ו בריתות:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-vaeschanan-5675-03-17",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8392,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.7571,
-            "relevance": 0.8924,
-            "topic_alignment": 0.8305,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-vaeschanan-5675-03-05",
-          "sefaria_ref": "Sotah 37a:11",
-          "display_he": "סוטה ל״ז ע״א",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          223,
-          254
-        ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tosafot_on_Sotah_37b.2.1",
-      "angle_id": "ang-52bef826",
-      "angle_label_he": "כיוון: חיזוק הקושיא מהאגלי טל שאברי הנפש"
-    },
-    {
       "citation_id": "cit-vaeschanan-5675-03-05",
       "seg_index": 3,
       "source_anchor": {
@@ -2470,20 +2405,20 @@
       ]
     },
     {
-      "citation_id": "cit-vaeschanan-5675-03-18",
+      "citation_id": "cit-vaeschanan-5675-03-17",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 411,
-        "char_end": 510,
-        "exact_text": "כל העוסק בתורת חטאת כאלו הקריב חטאת, ואפי' חישב לעשות מצוה ונאנס ולא עשאה מעלה עליו הכתוב כאלו עשאה"
+        "char_start": 117,
+        "char_end": 169,
+        "exact_text": "בריתות ללמוד וללמד לשמור ולעשות, ומבואר שללמוד וללמד"
       },
-      "category": "bavli",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "קידושין מ׳ ע״א",
-      "sefaria_ref": "Kiddushin 40a:12",
-      "sefaria_url": "https://www.sefaria.org/Kiddushin_40a.12",
-      "canonical_excerpt_he": "מַחְשָׁבָה טוֹבָה מְצָרְפָהּ לְמַעֲשֶׂה, שֶׁנֶּאֱמַר: ״אָז נִדְבְּרוּ יִרְאֵי ה׳ אִישׁ אֶל רֵעֵהוּ וַיַּקְשֵׁב ה׳ וַיִּשְׁמָע וַיִּכָּתֵב סֵפֶר זִכָּרוֹן לְפָנָיו לְיִרְאֵי ה׳ וּלְחֹשְׁבֵי שְׁמוֹ״. מַאי: ״ולְחֹשְׁבֵי שְׁמוֹ״? אָמַר רַב אַסִּי: אֲפִילּוּ חָשַׁב אָדָם לַעֲשׂוֹת מִצְוָה וְנֶאֱנַס וְלֹא עֲשָׂאָהּ – מַעֲלֶה עָלָיו הַכָּתוּב כְּאִילּוּ עֲשָׂאָהּ.",
+      "usage_role": "proof_text",
+      "display_ref_he": "תוספות על סוטה ל״ז ע״ב:ב׳:א׳",
+      "sefaria_ref": "Tosafot on Sotah 37b:2:1",
+      "sefaria_url": "https://www.sefaria.org/Tosafot_on_Sotah_37b.2.1",
+      "canonical_excerpt_he": "רבי שמעון מוציא הר גריזים - הכי מסיים לה בירושלמי וכן היה ר\"ש אומר אין לך כל דבר ודבר מן התורה שאין כרות עליה תקע\"ו בריתות שתים עשרה בברוך ולא ידענא אמאי י\"ב ושמא ברית כנגד כל שבט ושבט וי\"ב בארור י\"ב בכלל וי\"ב בפרט הרי מ\"ח בריתות ללמוד וללמד לשמור ולעשות הרי קצ\"ב בריתות וכן בהר סיני וכן בערבות מואב הרי תקע\"ו בריתות:",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -2493,17 +2428,17 @@
       "verification": {
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-vaeschanan-5675-03-18",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vaeschanan-5675-03-17",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7363,
+          "composite_score": 0.8392,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6186,
-            "relevance": 0.68,
-            "topic_alignment": 0.7225,
+            "lexical_fidelity": 0.7571,
+            "relevance": 0.8924,
+            "topic_alignment": 0.8305,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2511,29 +2446,29 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "quote_spans": [
-        [
-          244,
-          358
-        ]
-      ],
       "chain_children": [
         {
-          "citation_id": "cit-vaeschanan-5675-03-08",
-          "sefaria_ref": "Menachot 110a:13",
-          "display_he": "מנחות ק״י ע״א",
+          "citation_id": "cit-vaeschanan-5675-03-05",
+          "sefaria_ref": "Sotah 37a:11",
+          "display_he": "סוטה ל״ז ע״א",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-8b9987d7",
+      "quote_spans": [
+        [
+          223,
+          254
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Tosafot_on_Sotah_37b.2.1",
+      "angle_id": "ang-52bef826",
       "angle_label_he": "כיוון: חיזוק הקושיא מהאגלי טל שאברי הנפש"
     },
     {
@@ -2613,6 +2548,73 @@
           "excerpt_he": "ולהבין כל זה על דרך המוסר, הנה כתיב (ויקרא ז לז) זאת התורה לעלה למנחה וגומר, ודרשו רז\"ל (מנחות קי.) כל העוסק בתורת חטאת כאלו הקריב חטאת וכו'. והענין הוא, דהנה כתיב (תהלים לו ז) אדם ובהמה תושיע ה', שיש שני מיני בחינות קרבן כדאיתא בזוה\"ק (זח\"ג כו:), היינו שעיקר הקרבן הוא קרבן האדם, שהאדם בעצמו יקריב את עצמו לה' על ידי"
         }
       ]
+    },
+    {
+      "citation_id": "cit-vaeschanan-5675-03-18",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 411,
+        "char_end": 510,
+        "exact_text": "כל העוסק בתורת חטאת כאלו הקריב חטאת, ואפי' חישב לעשות מצוה ונאנס ולא עשאה מעלה עליו הכתוב כאלו עשאה"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "קידושין מ׳ ע״א",
+      "sefaria_ref": "Kiddushin 40a:12",
+      "sefaria_url": "https://www.sefaria.org/Kiddushin_40a.12",
+      "canonical_excerpt_he": "מַחְשָׁבָה טוֹבָה מְצָרְפָהּ לְמַעֲשֶׂה, שֶׁנֶּאֱמַר: ״אָז נִדְבְּרוּ יִרְאֵי ה׳ אִישׁ אֶל רֵעֵהוּ וַיַּקְשֵׁב ה׳ וַיִּשְׁמָע וַיִּכָּתֵב סֵפֶר זִכָּרוֹן לְפָנָיו לְיִרְאֵי ה׳ וּלְחֹשְׁבֵי שְׁמוֹ״. מַאי: ״ולְחֹשְׁבֵי שְׁמוֹ״? אָמַר רַב אַסִּי: אֲפִילּוּ חָשַׁב אָדָם לַעֲשׂוֹת מִצְוָה וְנֶאֱנַס וְלֹא עֲשָׂאָהּ – מַעֲלֶה עָלָיו הַכָּתוּב כְּאִילּוּ עֲשָׂאָהּ.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5675-03-18",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7363,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6186,
+            "relevance": 0.68,
+            "topic_alignment": 0.7225,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "quote_spans": [
+        [
+          244,
+          358
+        ]
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-vaeschanan-5675-03-08",
+          "sefaria_ref": "Menachot 110a:13",
+          "display_he": "מנחות ק״י ע״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-8b9987d7",
+      "angle_label_he": "כיוון: חיזוק הקושיא מהאגלי טל שאברי הנפש"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-19",
@@ -3327,73 +3329,6 @@
       ]
     },
     {
-      "citation_id": "cit-vaeschanan-5675-03-12",
-      "seg_index": 9,
-      "source_anchor": {
-        "char_start": 731,
-        "char_end": 818,
-        "exact_text": "והגיעו השנים אשר תאמר אין לי בהם חפץ אלו ימות המשיח שאין בהם לא זכות ולא חובה, כי הזכות"
-      },
-      "category": "bavli",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "שבת קנ״א ע״ב",
-      "sefaria_ref": "Shabbat 151b:11",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_151b.11",
-      "canonical_excerpt_he": "תַּנְיָא, רַבִּי שִׁמְעוֹן בֶּן אֶלְעָזָר אוֹמֵר: עֲשֵׂה עַד שֶׁאַתָּה מוֹצֵא, וּמָצוּי לְךָ, וְעוֹדְךָ בְּיָדֶךָ. וְאַף שְׁלֹמֹה אָמַר בְּחׇכְמָתוֹ: ״וּזְכוֹר אֶת בּוֹרְאֶיךָ בִּימֵי בְּחוּרוֹתֶיךָ עַד [אֲשֶׁר] (שֶׁ)לֹא יָבֹאוּ יְמֵי הָרָעָה״ — אֵלּוּ יְמֵי הַזִּקְנָה, ״וְהִגִּיעוּ שָׁנִים אֲשֶׁר תֹּאמַר אֵין לִי בָהֶם חֵפֶץ״ — אֵלּוּ יְמֵי הַמָּשִׁיחַ, שֶׁ",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 1.0,
-        "audit_id": "aud-cit-vaeschanan-5675-03-12",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8251,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.7254,
-            "relevance": 0.9243,
-            "topic_alignment": 0.8058,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "quote_spans": [
-        [
-          271,
-          355
-        ]
-      ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
-      "chain_children": [
-        {
-          "citation_id": "cit-vaeschanan-5675-03-28",
-          "sefaria_ref": "Ecclesiastes 12:1",
-          "display_he": "קהלת י״ב:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-83bcfedf",
-      "angle_label_he": "כיוון: טעם העברה על משה מפני שהתיקון"
-    },
-    {
       "citation_id": "cit-vaeschanan-5675-03-28",
       "seg_index": 9,
       "source_anchor": {
@@ -3458,6 +3393,73 @@
         }
       ],
       "angle_id": "ang-d45fb4eb",
+      "angle_label_he": "כיוון: טעם העברה על משה מפני שהתיקון"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5675-03-12",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 731,
+        "char_end": 818,
+        "exact_text": "והגיעו השנים אשר תאמר אין לי בהם חפץ אלו ימות המשיח שאין בהם לא זכות ולא חובה, כי הזכות"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת קנ״א ע״ב",
+      "sefaria_ref": "Shabbat 151b:11",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_151b.11",
+      "canonical_excerpt_he": "תַּנְיָא, רַבִּי שִׁמְעוֹן בֶּן אֶלְעָזָר אוֹמֵר: עֲשֵׂה עַד שֶׁאַתָּה מוֹצֵא, וּמָצוּי לְךָ, וְעוֹדְךָ בְּיָדֶךָ. וְאַף שְׁלֹמֹה אָמַר בְּחׇכְמָתוֹ: ״וּזְכוֹר אֶת בּוֹרְאֶיךָ בִּימֵי בְּחוּרוֹתֶיךָ עַד [אֲשֶׁר] (שֶׁ)לֹא יָבֹאוּ יְמֵי הָרָעָה״ — אֵלּוּ יְמֵי הַזִּקְנָה, ״וְהִגִּיעוּ שָׁנִים אֲשֶׁר תֹּאמַר אֵין לִי בָהֶם חֵפֶץ״ — אֵלּוּ יְמֵי הַמָּשִׁיחַ, שֶׁ",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vaeschanan-5675-03-12",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8251,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7254,
+            "relevance": 0.9243,
+            "topic_alignment": 0.8058,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          271,
+          355
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
+      "chain_children": [
+        {
+          "citation_id": "cit-vaeschanan-5675-03-28",
+          "sefaria_ref": "Ecclesiastes 12:1",
+          "display_he": "קהלת י״ב:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-83bcfedf",
       "angle_label_he": "כיוון: טעם העברה על משה מפני שהתיקון"
     },
     {
@@ -3804,7 +3806,7 @@
         ]
       ],
       "angle_id": "ang-4e6b3a74",
-      "angle_label_he": "כיוון: תלות שתי השבועות זו בזו וקבלת"
+      "angle_label_he": "כיוון: תלות שתי השבועות זו בזו"
     }
   ],
   "parallels": [

@@ -46,28 +46,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-mem-vaeschanan-5670-02-s02-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vaeschanan-5670-02-s02-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 1:8-12:2",
-        "candidate_sefaria_ref": "Pirkei Avot 4:2",
-        "input_payload_sha256": "92db4de6b932f5f45765b3fa9e1a15c508a90f22d07f4f8e59d75323dce4c712"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-mem-vaeschanan-5670-04-s02-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vaeschanan-5670-04-s02-01",
@@ -279,28 +257,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 4:9-12:4",
         "candidate_sefaria_ref": "Psalms 40:9",
         "input_payload_sha256": "d842558e03156d971c51a0e77cc091e32c2db27aadbe5a843a729ba7fe36153b"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-vaeschanan-5676-03-s02-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vaeschanan-5676-03-s02-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 4:13-23:2",
-        "candidate_sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 32:9:1-5",
-        "input_payload_sha256": "b8b75b76fc3c55d980a0b02dc420f1a4530f59b1aca8280dde905980b6aca45c"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -565,28 +521,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 5:1-16:14",
         "candidate_sefaria_ref": "Ramban on Exodus 20:8:1",
         "input_payload_sha256": "4eaa5c5972ea4e6dce4ee45274bfb5cf52a58b9dc7fc5454b5d206d6b35bf928"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-vaeschanan-5677-02-s01-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vaeschanan-5677-02-s01-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 5:17-24:1",
-        "candidate_sefaria_ref": "Devarim Rabbah 2:1",
-        "input_payload_sha256": "c80595d252b7eb27ea03ef8c1860bf7beec8fc76819d15a439077899bf9311e3"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -895,6 +829,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 8:4",
         "candidate_sefaria_ref": "Exodus 21:13",
         "input_payload_sha256": "544c4603fd54a1e07d489f41c0adc24381163c720b2f4dd32fba8afdd23a6307"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vaeschanan-5670-03-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vaeschanan-5670-03-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 1:13-15:2",
+        "candidate_sefaria_ref": "Rashi on Genesis 2:5:2",
+        "input_payload_sha256": "a21133d4664788bf94e33a2a94763c5baa74481adfefee162baee268bb362371"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,

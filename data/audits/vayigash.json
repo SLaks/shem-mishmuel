@@ -29797,6 +29797,50 @@
         "notes": "הקבלה משלימה מאותו ספר על משמעות אמירת אמותה הפעם אצל יעקב."
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayigash-5677-02-s01-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayigash-5677-02-s01-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:19:1",
+        "candidate_sefaria_ref": "Abarbanel on Ezekiel 4:7:1",
+        "input_payload_sha256": "d8a365ccb8f88190aa7c5c124199537b2d6d5416d2ff792f4948e555e1f7477d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayigash-5678-02-s02-03",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayigash-5678-02-s02-03",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:18-23:2",
+        "candidate_sefaria_ref": "Abarbanel on Ezekiel 4:7:1",
+        "input_payload_sha256": "4b4e02a2768e2bea3f1af10341b88ce57c0cd19131377faaf2655ccef2c984c2"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
     }
   ]
 }

@@ -598,26 +598,6 @@
             "raw_pos": 638,
             "replace_len": 0,
             "text": "“"
-          },
-          {
-            "raw_pos": 646,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 691,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 739,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 777,
-            "replace_len": 0,
-            "text": "“"
           }
         ]
       }
@@ -1057,9 +1037,9 @@
       "citation_id": "cit-cue-vaeschanan-5675-01-s02-019",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 316,
+        "char_start": 323,
         "char_end": 370,
-        "exact_text": "פירש\"י במקומו, וא\"כ למה לא נילף מינה שאסור להתפלל בלחש"
+        "exact_text": "במקומו, וא\"כ למה לא נילף מינה שאסור להתפלל בלחש"
       },
       "category": "rishonim",
       "citation_mode": "paraphrase",
@@ -1081,12 +1061,12 @@
         "audit_id": "aud-cit-cue-vaeschanan-5675-01-s02-019",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5795,
+          "composite_score": 0.5968,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3712,
-            "relevance": 0.5934,
+            "lexical_fidelity": 0.3996,
+            "relevance": 0.6215,
             "topic_alignment": 0.7375,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1103,7 +1083,9 @@
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/"
+      "source_version_url": "https://www.sefaria.org/",
+      "angle_id": "ang-94695cdb",
+      "angle_label_he": "כיוון: קושיא על לימוד תפילה בלחש מחנה"
     },
     {
       "citation_id": "cit-vaeschanan-5675-01-04",
@@ -1413,7 +1395,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
-      "angle_id": "ang-2cb42ea2",
+      "angle_id": "ang-bf86cd20",
       "angle_label_he": "כיוון: טעם עיקר תפילת ציבור בקול מפני"
     },
     {
@@ -1698,9 +1680,9 @@
       "citation_id": "cit-cue-vaeschanan-5675-01-s07-021",
       "seg_index": 7,
       "source_anchor": {
-        "char_start": 640,
+        "char_start": 646,
         "char_end": 695,
-        "exact_text": "ובש\"ס ברכות (ל\"א:) וחנה היא מדברת על לבה אמ\"ר אלעזר בשם"
+        "exact_text": "ברכות (ל\"א:) וחנה היא מדברת על לבה אמ\"ר אלעזר בשם"
       },
       "category": "bavli",
       "citation_mode": "direct_quote",
@@ -1722,22 +1704,20 @@
         "audit_id": "aud-cit-cue-vaeschanan-5675-01-s07-021",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6028,
+          "composite_score": 0.7233,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.425,
-            "relevance": 0.5781,
-            "topic_alignment": 0.4359,
+            "lexical_fidelity": 0.5733,
+            "relevance": 0.7873,
+            "topic_alignment": 0.6872,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
@@ -1754,16 +1734,18 @@
           ]
         }
       ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           0,
           62
         ]
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org"
+      "angle_id": "ang-41bc0ba2",
+      "angle_label_he": "כיוון: יישוב תמיהת עלי על חנה שהתפללה"
     },
     {
       "citation_id": "cit-vaeschanan-5675-01-17",
@@ -2065,9 +2047,9 @@
       "citation_id": "cit-cue-vaeschanan-5675-01-s09-024",
       "seg_index": 9,
       "source_anchor": {
-        "char_start": 24,
+        "char_start": 32,
         "char_end": 64,
-        "exact_text": "דבזוה\"ק דשמור הוא מדת לילה וזכור מדת יום"
+        "exact_text": "דשמור הוא מדת לילה וזכור מדת יום"
       },
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
@@ -2090,11 +2072,11 @@
         "audit_id": "aud-cit-cue-vaeschanan-5675-01-s09-024",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6166,
+          "composite_score": 0.6191,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7223,
+            "lexical_fidelity": 0.7402,
             "relevance": 1.0,
             "topic_alignment": 0.8847,
             "surrounding_context": 0.9,
@@ -2109,16 +2091,18 @@
           "recommended_action": "prefer_base_work"
         }
       },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Ohr Hachama, Peremyshl, 1896-1898",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI",
       "quote_spans": [
         [
           525,
           533
         ]
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Ohr Hachama, Peremyshl, 1896-1898",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI"
+      "angle_id": "ang-6626cfb1",
+      "angle_label_he": "כיוון: קושיא מדברי הזוהר בשמור וזכור"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-01-s10-025",

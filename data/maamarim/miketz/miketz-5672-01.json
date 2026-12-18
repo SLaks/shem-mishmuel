@@ -1477,6 +1477,95 @@
       "angle_label_he": "כיוון: שנת תרע\"א מקץ ושבת חנוכה"
     },
     {
+      "citation_id": "cit-miketz-5672-01-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 11,
+        "char_end": 34,
+        "exact_text": "הגבר אשר שם ה' מבטחו זה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "תהלים מ׳:ה׳",
+      "sefaria_ref": "Psalms 40:5",
+      "sefaria_url": "https://www.sefaria.org/Psalms_40.5",
+      "canonical_excerpt_he": "אַ֥שְֽׁרֵי־הַגֶּ֗בֶר אֲשֶׁר־שָׂ֣ם יְ֭הֹוָה מִבְטַח֑וֹ וְֽלֹא־פָנָ֥ה אֶל־רְ֝הָבִ֗ים וְשָׂטֵ֥י כָזָֽב׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5672-01-06",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8354,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 40,
+          "char_end": 50,
+          "exact_text": "ולא פנה אל",
+          "quote_spans": [
+            [
+              54,
+              67
+            ]
+          ]
+        }
+      ],
+      "quote_spans": [
+        [
+          11,
+          53
+        ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-miketz-5672-01-04",
+          "sefaria_ref": "Bereshit Rabbah 89:3",
+          "display_he": "בראשית רבה פ״ט:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-miketz-5672-01-07",
+          "sefaria_ref": "Yalkut Shimoni on Torah 147:4",
+          "display_he": "ילקוט שמעוני על התורה קמ״ז:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-685da689",
+      "angle_label_he": "כיוון: יישוב עונש השנתיים הנוספות ליוסף"
+    },
+    {
       "citation_id": "cit-miketz-5672-01-04",
       "seg_index": 2,
       "source_anchor": {
@@ -1578,13 +1667,13 @@
         "audit_id": "aud-cit-miketz-5672-01-07",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8212,
+          "composite_score": 0.8211,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8721,
             "relevance": 1.0,
-            "topic_alignment": 0.9249,
+            "topic_alignment": 0.9245,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
@@ -1629,95 +1718,6 @@
       "angle_label_he": "כיוון: יסוד המהר״ל בארבע המלכויות ומעלת יוסף"
     },
     {
-      "citation_id": "cit-miketz-5672-01-06",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 11,
-        "char_end": 34,
-        "exact_text": "הגבר אשר שם ה' מבטחו זה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "תהלים מ׳:ה׳",
-      "sefaria_ref": "Psalms 40:5",
-      "sefaria_url": "https://www.sefaria.org/Psalms_40.5",
-      "canonical_excerpt_he": "אַ֥שְֽׁרֵי־הַגֶּ֗בֶר אֲשֶׁר־שָׂ֣ם יְ֭הֹוָה מִבְטַח֑וֹ וְֽלֹא־פָנָ֥ה אֶל־רְ֝הָבִ֗ים וְשָׂטֵ֥י כָזָֽב׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-miketz-5672-01-06",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8354,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "extra_anchors": [
-        {
-          "char_start": 40,
-          "char_end": 50,
-          "exact_text": "ולא פנה אל",
-          "quote_spans": [
-            [
-              54,
-              67
-            ]
-          ]
-        }
-      ],
-      "quote_spans": [
-        [
-          11,
-          53
-        ]
-      ],
-      "cited_via": [
-        {
-          "citation_id": "cit-miketz-5672-01-04",
-          "sefaria_ref": "Bereshit Rabbah 89:3",
-          "display_he": "בראשית רבה פ״ט:ג׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-miketz-5672-01-07",
-          "sefaria_ref": "Yalkut Shimoni on Torah 147:4",
-          "display_he": "ילקוט שמעוני על התורה קמ״ז:ד׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-685da689",
-      "angle_label_he": "כיוון: יישוב עונש השנתיים הנוספות ליוסף מחמת"
-    },
-    {
       "citation_id": "cit-cue-miketz-5672-01-s02-052",
       "seg_index": 2,
       "source_anchor": {
@@ -1750,8 +1750,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4074,
-            "relevance": 0.7229,
-            "topic_alignment": 0.4276,
+            "relevance": 0.7228,
+            "topic_alignment": 0.4275,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1928,7 +1928,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.83,
-            "relevance": 0.9436,
+            "relevance": 0.9437,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1944,8 +1944,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Torat Emet",
       "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
-      "angle_id": "ang-fb4e6990",
-      "angle_label_he": "כיוון: יסוד המהר״ל בארבע המלכויות ומעלת יוסף",
+      "angle_id": "ang-11b41fa0",
+      "angle_label_he": "כיוון: שיוך שלוש הגזירות לדוד יוסף ומשה",
       "quote_spans": [
         [
           95,
@@ -2033,12 +2033,12 @@
         "audit_id": "aud-cit-miketz-5672-01-12",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8692,
+          "composite_score": 0.8695,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8488,
-            "relevance": 0.8175,
+            "relevance": 0.8181,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2170,8 +2170,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-d3d3f6d4",
-      "angle_label_he": "כיוון: ניסיון יוסף בשלוש מידות האבות ומשמעות",
+      "angle_id": "ang-820a5809",
+      "angle_label_he": "כיוון: ניסיון יוסף בשלוש",
       "source_url": "https://www.sefaria.org/Bereshit_Rabbah_87.4",
       "quote_spans": [
         [
@@ -2213,7 +2213,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5829,
-            "relevance": 0.8016,
+            "relevance": 0.8015,
             "topic_alignment": 0.6947,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2249,7 +2249,7 @@
         ]
       ],
       "angle_id": "ang-746f4b91",
-      "angle_label_he": "כיוון: ניסיון יוסף בשלוש מידות האבות ומשמעות"
+      "angle_label_he": "כיוון: ניסיון יוסף בשלוש"
     },
     {
       "citation_id": "cit-miketz-5672-01-17",
@@ -2312,81 +2312,7 @@
         }
       ],
       "angle_id": "ang-e77d15bc",
-      "angle_label_he": "כיוון: ניסיון יוסף בשלוש מידות האבות ומשמעות"
-    },
-    {
-      "citation_id": "cit-miketz-5672-01-18",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 639,
-        "char_end": 704,
-        "exact_text": "הן עשו אחי איש שעיר גבר שדין כמד\"א ושעירים ירקדו שם ואנכי איש חלק"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "ילקוט שמעוני על התורה קי״ד:ו׳",
-      "sefaria_ref": "Yalkut Shimoni on Torah 114:6",
-      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_114.6",
-      "canonical_excerpt_he": "...\"כִּי בַיּוֹם הַזֶּה יְכַפֵּר עֲלֵיכֶם\". (בראשית כז יא) הֵן עֵשָׂו אָחִי אִישׁ שָׂעִר, גְּבַר שַׁיְידָן כְּמָה דְּאַתְּ אָמַר (ישעיה יג, כא) \"וּשְׂעִירִים יְרַקְּדוּ שָׁם\". וְאָנֹכִי אִישׁ חָלָק כְּמָה דְּאַתְּ אָמַר (דברים לב, ט) \"כִּי חֵלֶק ה' עַמּוֹ\" רַבִּי לֵוִי אָמַר לְקַוָּץ וְקֵרֵחַ שֶׁהָיוּ [עוֹמְדִים] עַל שְׂפַת הַגֹּרֶן, עָלָה הַמּוֹץ [בְּקַוָּץ] וְנִסְתַּבֵּךְ בִּשְׂעָרוֹ, עָלָה הַמּוֹץ בְּקֵרֵחַ וְנָתַן יָדוֹ עַל רֹאשׁוֹ וְהֶעֱבִירוֹ, כָּךְ עֵשָׂו הָרָשָׁע כָּל הַשָּׁנָה כּוּלָּהּ הוּא מִתְלַּכְלֵךְ וְאֵין לוֹ בַּמֶּה יִתְכַּפֵּר, אֲבָל...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5672-01-18",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9022,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.8773,
-            "relevance": 0.8855,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Torat Emet",
-      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-miketz-5672-01-s03-01",
-          "sefaria_ref": "Genesis 27:11",
-          "display_he": "בראשית כ״ז:י״א",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-iv-miketz-5672-01-s03-02",
-          "sefaria_ref": "Isaiah 13:21",
-          "display_he": "ישעיהו י״ג:כ״א",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          59,
-          197
-        ]
-      ],
-      "angle_id": "ang-99d52d1f",
-      "angle_label_he": "כיוון: ניסיון יוסף בשלוש מידות האבות ומשמעות"
+      "angle_label_he": "כיוון: ניסיון יוסף בשלוש"
     },
     {
       "citation_id": "cit-iv-miketz-5672-01-s03-01",
@@ -2453,7 +2379,7 @@
         ]
       ],
       "angle_id": "ang-d311e9ee",
-      "angle_label_he": "כיוון: ניסיון יוסף בשלוש מידות האבות ומשמעות"
+      "angle_label_he": "כיוון: ניסיון יוסף בשלוש"
     },
     {
       "citation_id": "cit-iv-miketz-5672-01-s03-02",
@@ -2520,7 +2446,81 @@
         ]
       ],
       "angle_id": "ang-1e8ad98c",
-      "angle_label_he": "כיוון: ניסיון יוסף בשלוש מידות האבות ומשמעות"
+      "angle_label_he": "כיוון: ניסיון יוסף בשלוש"
+    },
+    {
+      "citation_id": "cit-miketz-5672-01-18",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 639,
+        "char_end": 704,
+        "exact_text": "הן עשו אחי איש שעיר גבר שדין כמד\"א ושעירים ירקדו שם ואנכי איש חלק"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ילקוט שמעוני על התורה קי״ד:ו׳",
+      "sefaria_ref": "Yalkut Shimoni on Torah 114:6",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_114.6",
+      "canonical_excerpt_he": "...\"כִּי בַיּוֹם הַזֶּה יְכַפֵּר עֲלֵיכֶם\". (בראשית כז יא) הֵן עֵשָׂו אָחִי אִישׁ שָׂעִר, גְּבַר שַׁיְידָן כְּמָה דְּאַתְּ אָמַר (ישעיה יג, כא) \"וּשְׂעִירִים יְרַקְּדוּ שָׁם\". וְאָנֹכִי אִישׁ חָלָק כְּמָה דְּאַתְּ אָמַר (דברים לב, ט) \"כִּי חֵלֶק ה' עַמּוֹ\" רַבִּי לֵוִי אָמַר לְקַוָּץ וְקֵרֵחַ שֶׁהָיוּ [עוֹמְדִים] עַל שְׂפַת הַגֹּרֶן, עָלָה הַמּוֹץ [בְּקַוָּץ] וְנִסְתַּבֵּךְ בִּשְׂעָרוֹ, עָלָה הַמּוֹץ בְּקֵרֵחַ וְנָתַן יָדוֹ עַל רֹאשׁוֹ וְהֶעֱבִירוֹ, כָּךְ עֵשָׂו הָרָשָׁע כָּל הַשָּׁנָה כּוּלָּהּ הוּא מִתְלַּכְלֵךְ וְאֵין לוֹ בַּמֶּה יִתְכַּפֵּר, אֲבָל...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5672-01-18",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9022,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8773,
+            "relevance": 0.8856,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Torat Emet",
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-miketz-5672-01-s03-01",
+          "sefaria_ref": "Genesis 27:11",
+          "display_he": "בראשית כ״ז:י״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-miketz-5672-01-s03-02",
+          "sefaria_ref": "Isaiah 13:21",
+          "display_he": "ישעיהו י״ג:כ״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          59,
+          197
+        ]
+      ],
+      "angle_id": "ang-99d52d1f",
+      "angle_label_he": "כיוון: ניסיון יוסף בשלוש"
     },
     {
       "citation_id": "cit-miketz-5672-01-19",
@@ -2675,8 +2675,8 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4964,
-            "relevance": 0.8411,
-            "topic_alignment": 0.6862,
+            "relevance": 0.841,
+            "topic_alignment": 0.6863,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2749,7 +2749,7 @@
           104
         ]
       ],
-      "angle_id": "ang-6fe00333",
+      "angle_id": "ang-4e43ac32",
       "angle_label_he": "כיוון: הקושי מדוע לא הודיע יוסף לאביו"
     },
     {
@@ -2838,12 +2838,12 @@
         "audit_id": "aud-cit-cue-miketz-5672-01-s04-058",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.726,
+          "composite_score": 0.7259,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5785,
-            "relevance": 0.7855,
+            "relevance": 0.7843,
             "topic_alignment": 0.6912,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2896,12 +2896,12 @@
         "audit_id": "aud-cit-iv-miketz-5672-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6516,
+          "composite_score": 0.6517,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.59,
-            "relevance": 0.5048,
+            "relevance": 0.505,
             "topic_alignment": 0.7002,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2925,7 +2925,9 @@
           76,
           100
         ]
-      ]
+      ],
+      "angle_id": "ang-d311e9ee",
+      "angle_label_he": "כיוון: ניסיון יוסף בשלוש"
     },
     {
       "citation_id": "cit-cue-miketz-5672-01-s05-059",
@@ -3044,8 +3046,8 @@
           "unresolved_source_id": "unres-cit-cue-miketz-5672-01-s05-059"
         }
       ],
-      "angle_id": "ang-115c594d",
-      "angle_label_he": "כיוון: מקור מצוות העין והפה בחנוכה בתיקון",
+      "angle_id": "ang-6a4f734b",
+      "angle_label_he": "כיוון: בירור דיבת יוסף ומירוקו בעונש המאסר",
       "quote_spans": [
         [
           43,
@@ -3216,8 +3218,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3576,
-            "relevance": 0.5687,
-            "topic_alignment": 0.6677,
+            "relevance": 0.5689,
+            "topic_alignment": 0.6678,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3283,7 +3285,9 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-f2e6b532",
+      "angle_label_he": "כיוון: חותם כהן גדול כצינור הרצון המעורר"
     },
     {
       "citation_id": "cit-mem-miketz-5672-01-s05-03",
@@ -3451,6 +3455,75 @@
       "angle_label_he": "כיוון: בירור דיבת יוסף ומירוקו בעונש המאסר"
     },
     {
+      "citation_id": "cit-miketz-5672-01-25",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 1932,
+        "char_end": 1955,
+        "exact_text": "הגבר אשר שם ה' מבטחו זה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים מ׳:ה׳",
+      "sefaria_ref": "Psalms 40:5",
+      "sefaria_url": "https://www.sefaria.org/Psalms_40.5",
+      "canonical_excerpt_he": "אַ֥שְֽׁרֵי־הַגֶּ֗בֶר אֲשֶׁר־שָׂ֣ם יְ֭הֹוָה מִבְטַח֑וֹ וְֽלֹא־פָנָ֥ה אֶל־רְ֝הָבִ֗ים וְשָׂטֵ֥י כָזָֽב׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5672-01-25",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8354,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          11,
+          53
+        ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5672-01-s05-063",
+          "sefaria_ref": "Bereshit Rabbah 89:3",
+          "display_he": "בראשית רבה פ״ט:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-685da689",
+      "angle_label_he": "כיוון: יישוב עונש השנתיים הנוספות ליוסף"
+    },
+    {
       "citation_id": "cit-cue-miketz-5672-01-s05-063",
       "seg_index": 5,
       "source_anchor": {
@@ -3518,75 +3591,6 @@
       "angle_label_he": "כיוון: בירור דיבת יוסף ומירוקו בעונש המאסר"
     },
     {
-      "citation_id": "cit-miketz-5672-01-25",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 1932,
-        "char_end": 1955,
-        "exact_text": "הגבר אשר שם ה' מבטחו זה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "תהלים מ׳:ה׳",
-      "sefaria_ref": "Psalms 40:5",
-      "sefaria_url": "https://www.sefaria.org/Psalms_40.5",
-      "canonical_excerpt_he": "אַ֥שְֽׁרֵי־הַגֶּ֗בֶר אֲשֶׁר־שָׂ֣ם יְ֭הֹוָה מִבְטַח֑וֹ וְֽלֹא־פָנָ֥ה אֶל־רְ֝הָבִ֗ים וְשָׂטֵ֥י כָזָֽב׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-miketz-5672-01-25",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8354,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "quote_spans": [
-        [
-          11,
-          53
-        ]
-      ],
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-miketz-5672-01-s05-063",
-          "sefaria_ref": "Bereshit Rabbah 89:3",
-          "display_he": "בראשית רבה פ״ט:ג׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-685da689",
-      "angle_label_he": "כיוון: יישוב עונש השנתיים הנוספות ליוסף מחמת"
-    },
-    {
       "citation_id": "cit-mem-miketz-5672-01-s06-03",
       "seg_index": 6,
       "source_anchor": {
@@ -3634,7 +3638,9 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-f2e6b532",
+      "angle_label_he": "כיוון: חותם כהן גדול כצינור הרצון המעורר"
     },
     {
       "citation_id": "cit-miketz-5672-01-29",
@@ -3685,7 +3691,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-0bdc9586",
+      "angle_id": "ang-0080cf0f",
       "angle_label_he": "כיוון: הימשכות השמן אל האש כסוד נר",
       "quote_spans": [
         [
@@ -3727,7 +3733,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.4136,
+            "relevance": 0.4137,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3753,6 +3759,73 @@
       ],
       "angle_id": "ang-73ef0766",
       "angle_label_he": "כיוון: ייחוד חושך יוון הממשי וזכיית ישראל"
+    },
+    {
+      "citation_id": "cit-mem-miketz-5672-01-s06-02",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 1514,
+        "char_end": 1532,
+        "exact_text": "דמותר להשתמש לאורה"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״א",
+      "sefaria_ref": "Shabbat 21a:12",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21a.12",
+      "canonical_excerpt_he": "אָמַר רַב הוּנָא: פְּתִילוֹת וּשְׁמָנִים שֶׁאָמְרוּ חֲכָמִים אֵין מַדְלִיקִין בָּהֶן בְּשַׁבָּת, אֵין מַדְלִיקִין בָּהֶן בַּחֲנוּכָּה, בֵּין בְּשַׁבָּת בֵּין בַּחוֹל. אָמַר רָבָא: מַאי טַעְמָא דְּרַב הוּנָא? — קָסָבַר: כָּבְתָה זָקוּק לָהּ, וּמוּתָּר לְהִשְׁתַּמֵּשׁ לְאוֹרָהּ. וְרַב חִסְדָּא אָמַר: מַדְלִיקִין בָּהֶן בַּחוֹל, אֲבָל לֹא בְּשַׁבָּת. קָסָבַר: כָּבְתָה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-miketz-5672-01-s06-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8898,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
+      "quote_spans": [
+        [
+          241,
+          276
+        ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5672-01-s06-065",
+          "sefaria_ref": "Tosafot on Shabbat 21a:12:1",
+          "display_he": "תוספות על שבת כ״א ע״א:י״ב:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-f9a3915e",
+      "angle_label_he": "כיוון: תנאי הלשמה והביטול בנטילת העזות ובדיני"
     },
     {
       "citation_id": "cit-cue-miketz-5672-01-s06-065",
@@ -3823,73 +3896,6 @@
         ]
       ],
       "angle_id": "ang-5502c988",
-      "angle_label_he": "כיוון: הימשכות השמן אל האש כסוד נר"
-    },
-    {
-      "citation_id": "cit-mem-miketz-5672-01-s06-02",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 1514,
-        "char_end": 1532,
-        "exact_text": "דמותר להשתמש לאורה"
-      },
-      "category": "bavli",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "שבת כ״א ע״א",
-      "sefaria_ref": "Shabbat 21a:12",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_21a.12",
-      "canonical_excerpt_he": "אָמַר רַב הוּנָא: פְּתִילוֹת וּשְׁמָנִים שֶׁאָמְרוּ חֲכָמִים אֵין מַדְלִיקִין בָּהֶן בְּשַׁבָּת, אֵין מַדְלִיקִין בָּהֶן בַּחֲנוּכָּה, בֵּין בְּשַׁבָּת בֵּין בַּחוֹל. אָמַר רָבָא: מַאי טַעְמָא דְּרַב הוּנָא? — קָסָבַר: כָּבְתָה זָקוּק לָהּ, וּמוּתָּר לְהִשְׁתַּמֵּשׁ לְאוֹרָהּ. וְרַב חִסְדָּא אָמַר: מַדְלִיקִין בָּהֶן בַּחוֹל, אֲבָל לֹא בְּשַׁבָּת. קָסָבַר: כָּבְתָה",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-miketz-5672-01-s06-02",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.8898,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
-      "quote_spans": [
-        [
-          241,
-          276
-        ]
-      ],
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-miketz-5672-01-s06-065",
-          "sefaria_ref": "Tosafot on Shabbat 21a:12:1",
-          "display_he": "תוספות על שבת כ״א ע״א:י״ב:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-c195a79c",
       "angle_label_he": "כיוון: הימשכות השמן אל האש כסוד נר"
     }
   ],

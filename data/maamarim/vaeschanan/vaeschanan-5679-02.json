@@ -417,9 +417,9 @@
       "citation_id": "cit-cue-vaeschanan-5679-02-s01-088",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 200,
-        "char_end": 330,
-        "exact_text": "ופירש\"י מה טעם לא המטיר לפי שאדם אין לעבוד את האדמה ואין מכיר בטובתן של גשמים וכשבא אדם וידע שהם צורך לעולם התפלל עליהם וירדו וכו'"
+        "char_start": 208,
+        "char_end": 325,
+        "exact_text": "מה טעם לא המטיר לפי שאדם אין לעבוד את האדמה ואין מכיר בטובתן של גשמים וכשבא אדם וידע שהם צורך לעולם התפלל עליהם וירדו"
       },
       "category": "rishonim",
       "citation_mode": "direct_quote",
@@ -441,13 +441,13 @@
         "audit_id": "aud-cit-cue-vaeschanan-5679-02-s01-088",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8397,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.915,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7712,
-            "relevance": 0.8286,
-            "topic_alignment": 0.8415,
+            "lexical_fidelity": 0.9021,
+            "relevance": 0.9567,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -458,16 +458,18 @@
           "recommended_action": "none"
         }
       },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "quote_spans": [
         [
           21,
           203
         ]
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+      "angle_id": "ang-78f4e988",
+      "angle_label_he": "כיוון: ביאור סדר התפילה בבריאה וכוח ייחוד"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5679-02-s01-089",
@@ -696,7 +698,9 @@
           9,
           27
         ]
-      ]
+      ],
+      "angle_id": "ang-84909bdc",
+      "angle_label_he": "כיוון: ביאור סדר התפילה בבריאה וכוח ייחוד"
     },
     {
       "citation_id": "cit-iv-vaeschanan-5679-02-s01-02",
@@ -755,15 +759,17 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "angle_id": "ang-bb46da6b",
+      "angle_label_he": "כיוון: ביאור סדר התפילה בבריאה וכוח ייחוד"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5679-02-s01-090",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 852,
-        "char_end": 1096,
-        "exact_text": "ובמדרש בלק פ\"כ סי' כ' בפסוק הן עם כלביא יקום, אין אומה בעולם כיוצא בהם הרי הם ישנים מן התורה ומן המצות ועומדין משנתן כאריות וחוטפין ק\"ש וממליכין להקב\"ה ונעשים כאריות וכו' כשהוא אומר ה' אחד נאכלים המחבלים מפניו ומלחשים אחריו בשכמל\"ו ובורחין וכו'"
+        "char_start": 859,
+        "char_end": 1091,
+        "exact_text": "בלק פ\"כ סי' כ' בפסוק הן עם כלביא יקום, אין אומה בעולם כיוצא בהם הרי הם ישנים מן התורה ומן המצות ועומדין משנתן כאריות וחוטפין ק\"ש וממליכין להקב\"ה ונעשים כאריות וכו' כשהוא אומר ה' אחד נאכלים המחבלים מפניו ומלחשים אחריו בשכמל\"ו ובורחין"
       },
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
@@ -786,12 +792,12 @@
         "audit_id": "aud-cit-cue-vaeschanan-5679-02-s01-090",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.8871,
+          "composite_score": 0.8897,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8324,
-            "relevance": 0.9456,
+            "lexical_fidelity": 0.838,
+            "relevance": 0.9442,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -819,16 +825,18 @@
           "source_provider": "sefaria"
         }
       ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01636.html",
       "quote_spans": [
         [
           3,
           265
         ]
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01636.html"
+      "angle_id": "ang-d7b77940",
+      "angle_label_he": "כיוון: ביאור סדר התפילה בבריאה וכוח ייחוד"
     }
   ],
   "parallels": [

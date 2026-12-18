@@ -1418,7 +1418,7 @@
         ]
       ],
       "angle_id": "ang-86d8dd93",
-      "angle_label_he": "כיוון: ניתוח טעות האחים שראו ביוסף מידת"
+      "angle_label_he": "כיוון: ניתוח טעות האחים שראו ביוסף"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s15-02",
@@ -1526,7 +1526,7 @@
         ]
       ],
       "angle_id": "ang-4f1e94e4",
-      "angle_label_he": "כיוון: שליחת יוסף לשכם לחיזוק ליבו והפיכת"
+      "angle_label_he": "כיוון: שליחת יוסף לשכם לחיזוק ליבו"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s15-04",
@@ -2213,6 +2213,73 @@
       "source_version_url": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%AA%D7%A2%D7%9C%D7%95%D7%9E%D7%95%D7%AA_%D7%97%D7%9B%D7%9E%D7%94/%D7%A7%D7%94%D7%9C%D7%AA/%D7%98"
     },
     {
+      "citation_id": "cit-iv-vayeshev-5677-02-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1006,
+        "char_end": 1015,
+        "exact_text": "האכיל לחם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:כ״ה",
+      "sefaria_ref": "Genesis 37:25",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.25",
+      "canonical_excerpt_he": "וַיֵּשְׁבוּ֮ לֶֽאֱכׇל־לֶ֒חֶם֒ וַיִּשְׂא֤וּ עֵֽינֵיהֶם֙ וַיִּרְא֔וּ וְהִנֵּה֙ אֹרְחַ֣ת יִשְׁמְעֵאלִ֔ים בָּאָ֖ה מִגִּלְעָ֑ד וּגְמַלֵּיהֶ֣ם נֹֽשְׂאִ֗ים נְכֹאת֙ וּצְרִ֣י וָלֹ֔ט הוֹלְכִ֖ים לְהוֹרִ֥יד מִצְרָֽיְמָה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-iv-vayeshev-5677-02-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7914,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.65,
+            "relevance": 1.0,
+            "topic_alignment": 0.747,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5677-01-s16-08",
+          "sefaria_ref": "Bereshit Rabbah 84:17",
+          "display_he": "בראשית רבה פ״ד:י״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          13,
+          29
+        ]
+      ],
+      "angle_id": "ang-a9f801e0",
+      "angle_label_he": "כיוון: פירוש שני שיוסף הבין מיד וסמך"
+    },
+    {
       "citation_id": "cit-vayeshev-5677-01-s16-08",
       "seg_index": 2,
       "source_anchor": {
@@ -2280,73 +2347,6 @@
         ]
       ],
       "angle_id": "ang-a67cf3c8",
-      "angle_label_he": "כיוון: פירוש שני שיוסף הבין מיד וסמך"
-    },
-    {
-      "citation_id": "cit-iv-vayeshev-5677-02-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 1006,
-        "char_end": 1015,
-        "exact_text": "האכיל לחם"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ז:כ״ה",
-      "sefaria_ref": "Genesis 37:25",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.25",
-      "canonical_excerpt_he": "וַיֵּשְׁבוּ֮ לֶֽאֱכׇל־לֶ֒חֶם֒ וַיִּשְׂא֤וּ עֵֽינֵיהֶם֙ וַיִּרְא֔וּ וְהִנֵּה֙ אֹרְחַ֣ת יִשְׁמְעֵאלִ֔ים בָּאָ֖ה מִגִּלְעָ֑ד וּגְמַלֵּיהֶ֣ם נֹֽשְׂאִ֗ים נְכֹאת֙ וּצְרִ֣י וָלֹ֔ט הוֹלְכִ֖ים לְהוֹרִ֥יד מִצְרָֽיְמָה׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-iv-vayeshev-5677-02-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7914,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 1.0,
-            "topic_alignment": 0.747,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayeshev-5677-01-s16-08",
-          "sefaria_ref": "Bereshit Rabbah 84:17",
-          "display_he": "בראשית רבה פ״ד:י״ז",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          13,
-          29
-        ]
-      ],
-      "angle_id": "ang-a9f801e0",
       "angle_label_he": "כיוון: פירוש שני שיוסף הבין מיד וסמך"
     },
     {
@@ -3270,7 +3270,7 @@
         ]
       ],
       "angle_id": "ang-05565460",
-      "angle_label_he": "כיוון: תמיהת האחים על השבת הכסף לעומת"
+      "angle_label_he": "כיוון: תמיהת האחים על השבת הכסף"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s20-01",
@@ -3335,7 +3335,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ma%27alot_HaMiddot%2C_xx%3B_On_Diligence_and_Laziness_7",
-      "angle_id": "ang-fc899f4f",
+      "angle_id": "ang-6037b323",
       "angle_label_he": "כיוון: לימוד מוסרי להזדרז לכל מצוה פן",
       "quote_spans": [
         [

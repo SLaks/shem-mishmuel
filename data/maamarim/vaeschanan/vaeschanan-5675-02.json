@@ -559,9 +559,9 @@
       "citation_id": "cit-cue-vaeschanan-5675-02-s02-028",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 388,
+        "char_start": 396,
         "char_end": 412,
-        "exact_text": "שבזוה\"ק לכלל עצמו ביחודא"
+        "exact_text": "לכלל עצמו ביחודא"
       },
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
@@ -584,13 +584,13 @@
         "audit_id": "aud-cit-cue-vaeschanan-5675-02-s02-028",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4814,
+          "composite_score": 0.5598,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.414,
-            "relevance": 0.66,
-            "topic_alignment": 0.3205,
+            "lexical_fidelity": 0.57,
+            "relevance": 0.8561,
+            "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.25,
             "span_boundary_integrity": 1.0,
@@ -603,16 +603,18 @@
           "recommended_action": "prefer_base_work"
         }
       },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Ohr Hachama, Peremyshl, 1896-1898",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI",
       "quote_spans": [
         [
           200,
           211
         ]
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Ohr Hachama, Peremyshl, 1896-1898",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI"
+      "angle_id": "ang-bdb6fde5",
+      "angle_label_he": "כיוון: קושיא על רש״י בדיוטגמא חדשה וביאור"
     },
     {
       "citation_id": "cit-vaeschanan-5675-02-05",
@@ -739,7 +741,9 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org"
+      "source_version_url": "http://sefaria.org",
+      "angle_id": "ang-60113768",
+      "angle_label_he": "כיוון: הפיכת התפילה לתחנונים בכוח"
     },
     {
       "citation_id": "cit-vaeschanan-5675-02-06",
@@ -797,15 +801,15 @@
       "source_version_title": "Vilna Edition",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
       "angle_id": "ang-50008cc8",
-      "angle_label_he": "כיוון: הפיכת התפילה לתחנונים בכוח ההתחדשות שבקריאת"
+      "angle_label_he": "כיוון: הפיכת התפילה לתחנונים בכוח"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-02-s03-030",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 361,
+        "char_start": 375,
         "char_end": 387,
-        "exact_text": "כבמדרש ובלשון זה התפלל משה"
+        "exact_text": "זה התפלל משה"
       },
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
@@ -828,27 +832,31 @@
         "audit_id": "aud-cit-cue-vaeschanan-5675-02-s03-030",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.734,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.4359,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.57,
-            "relevance": 0.8945,
-            "topic_alignment": 0.6846,
+            "lexical_fidelity": 0.4725,
+            "relevance": 0.3338,
+            "topic_alignment": 0.0982,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Perush_Maharzu_on_Bamidbar_Rabbah_19.15.7"
+      "source_version_url": "https://www.sefaria.org/Perush_Maharzu_on_Bamidbar_Rabbah_19.15.7",
+      "angle_id": "ang-26f045c9",
+      "angle_label_he": "כיוון: הפיכת התפילה לתחנונים בכוח"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5675-02-s03-01",
@@ -906,7 +914,7 @@
         ]
       ],
       "angle_id": "ang-cac84a49",
-      "angle_label_he": "כיוון: הפיכת התפילה לתחנונים בכוח ההתחדשות שבקריאת"
+      "angle_label_he": "כיוון: הפיכת התפילה לתחנונים בכוח"
     }
   ],
   "parallels": [

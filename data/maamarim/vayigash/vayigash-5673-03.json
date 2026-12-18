@@ -346,6 +346,78 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-iv-vayigash-5673-03-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 37,
+        "exact_text": "ויפול על צוארי בנימין אחיו ויבך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ה:י״ד",
+      "sefaria_ref": "Genesis 45:14",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.14",
+      "canonical_excerpt_he": "וַיִּפֹּ֛ל עַל־צַוְּארֵ֥י בִנְיָֽמִן־אָחִ֖יו וַיֵּ֑בְךְּ וּבִ֨נְיָמִ֔ן בָּכָ֖ה עַל־צַוָּארָֽיו׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-iv-vayigash-5673-03-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5673-03-s01-397",
+          "sefaria_ref": "Bereshit Rabbah 93:12",
+          "display_he": "בראשית רבה צ״ג:י״ב",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-562fb8af",
+      "angle_label_he": "כינוי בית המקדש בשם צוואר",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Bartenura on Torah, Genesis 45:14:1",
+          "display_he": "ברטנורא על התורה מ״ה:י״ד:א׳",
+          "sefaria_url": "https://www.sefaria.org/Bartenura_on_Torah%2C_Genesis_45.14.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "כינוי בית המקדש בשם צוואר",
+          "one_line_note_he": "הברטנורא מנמק את זיהוי הצוואר עם המקדש מדרשת הפסוק צוארך כמגדל השן.",
+          "excerpt_he": "על צוארי בנימין אחיו ויבך על שני מקדשות וכו' ובנימין בכה על משכן שילה וכו'. קשה מנא לו דבר זה. י\"ל דאשכחן דמקדש נקרא צואר כדכתי' צוארך כמגדל השן בנוי לתלפיות ודרשו בגמ' תל שכל פיות פונין אליו וזהו בית המקדש לכך פי' על צוארי בנימין על שני מקדשים וכו' ובנימין בכה על צואריו על משכן שילה וכו' לפי שצואריו נכתב חסר וי\"ו והוא"
+        }
+      ]
+    },
+    {
       "citation_id": "cit-cue-vayigash-5673-03-s01-397",
       "seg_index": 1,
       "source_anchor": {
@@ -379,7 +451,7 @@
           "dimensions": {
             "lexical_fidelity": 0.9447,
             "relevance": 1.0,
-            "topic_alignment": 0.901,
+            "topic_alignment": 0.9009,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -438,78 +510,6 @@
           "angle_label_he": "כינוי בית המקדש בשם צואר",
           "one_line_note_he": "מבאר שבמדרש נקרא בית המקדש צואר על סמך הטעמים שבמדרש חזית לפסוק כמגדל דוד צוארך.",
           "excerpt_he": "ששני מקדשות דבהמ\"ק איקרי צואר מכל הני טעמי דאי' בחזית פסוק כמגדל דוד צוארך ע\"ש:"
-        }
-      ]
-    },
-    {
-      "citation_id": "cit-iv-vayigash-5673-03-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 6,
-        "char_end": 37,
-        "exact_text": "ויפול על צוארי בנימין אחיו ויבך"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית מ״ה:י״ד",
-      "sefaria_ref": "Genesis 45:14",
-      "sefaria_url": "https://www.sefaria.org/Genesis_45.14",
-      "canonical_excerpt_he": "וַיִּפֹּ֛ל עַל־צַוְּארֵ֥י בִנְיָֽמִן־אָחִ֖יו וַיֵּ֑בְךְּ וּבִ֨נְיָמִ֔ן בָּכָ֖ה עַל־צַוָּארָֽיו׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-iv-vayigash-5673-03-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayigash-5673-03-s01-397",
-          "sefaria_ref": "Bereshit Rabbah 93:12",
-          "display_he": "בראשית רבה צ״ג:י״ב",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-66bf0812",
-      "angle_label_he": "כינוי בית המקדש בשם צוואר",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Bartenura on Torah, Genesis 45:14:1",
-          "display_he": "ברטנורא על התורה מ״ה:י״ד:א׳",
-          "sefaria_url": "https://www.sefaria.org/Bartenura_on_Torah%2C_Genesis_45.14.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "כינוי בית המקדש בשם צוואר",
-          "one_line_note_he": "הברטנורא מנמק את זיהוי הצוואר עם המקדש מדרשת הפסוק צוארך כמגדל השן.",
-          "excerpt_he": "על צוארי בנימין אחיו ויבך על שני מקדשות וכו' ובנימין בכה על משכן שילה וכו'. קשה מנא לו דבר זה. י\"ל דאשכחן דמקדש נקרא צואר כדכתי' צוארך כמגדל השן בנוי לתלפיות ודרשו בגמ' תל שכל פיות פונין אליו וזהו בית המקדש לכך פי' על צוארי בנימין על שני מקדשים וכו' ובנימין בכה על צואריו על משכן שילה וכו' לפי שצואריו נכתב חסר וי\"ו והוא"
         }
       ]
     },
@@ -653,8 +653,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4419,
-            "relevance": 0.7931,
-            "topic_alignment": 0.3738,
+            "relevance": 0.7928,
+            "topic_alignment": 0.3739,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -739,7 +739,7 @@
         ]
       ],
       "angle_id": "ang-0923a6ff",
-      "angle_label_he": "כיוון: הקבלת שלושת כלי הצואר לתפילה לקרבנות"
+      "angle_label_he": "כיוון: הקבלת שלושת כלי הצואר לתפילה"
     },
     {
       "citation_id": "cit-vayigash-5673-03-07",
@@ -769,13 +769,13 @@
         "audit_id": "aud-cit-vayigash-5673-03-07",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.6103,
+          "composite_score": 0.6102,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4643,
             "relevance": 0.8156,
-            "topic_alignment": 0.3684,
+            "topic_alignment": 0.3683,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

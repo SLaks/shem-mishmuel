@@ -825,21 +825,7 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "וְהַיְינוּ"
         }
-      ],
-      "editorial": {
-        "punct_edits": [
-          {
-            "raw_pos": 850,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 871,
-            "replace_len": 0,
-            "text": "“"
-          }
-        ]
-      }
+      ]
     },
     {
       "seg_index": 12,
@@ -2474,7 +2460,7 @@
         ]
       ],
       "angle_id": "ang-23042715",
-      "angle_label_he": "כיוון: סיוע כוח משה לגולים ויישוב דברי",
+      "angle_label_he": "כיוון: קשר הלשון והברית לגלות כחשיפת הנעלם",
       "cited_via": [
         {
           "citation_id": "cit-cue-vaeschanan-5680-01-s04-092",
@@ -2628,46 +2614,55 @@
         "char_end": 515,
         "exact_text": "כמ\"ש הרמב\"ם בפ\"ט מה' מלכים הל' י\"ד"
       },
-      "category": "rishonim",
+      "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "רמב״ם, הלכות מלכים פרק ט הלכה יד",
-      "sefaria_ref": "External:רמב״ם, הלכות מלכים פרק ט הלכה יד",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-vaeschanan-5680-01-s04-093",
+      "display_ref_he": "חידושי הרד״ל על בראשית רבה ו׳:ט׳:ד׳",
+      "sefaria_ref": "Chidushei HaRadal on Bereshit Rabbah 6:9:4",
+      "sefaria_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Bereshit_Rabbah_6.9.4",
+      "canonical_excerpt_he": "(יב) ספר משנה תורה היה סיגנון כו'. לפי מה שנראה מפשט לשון הירושלמי ספ\"ב דסנהדרין. דסבר דוכתב לו משנה התורה הכתוב במלך שהיא ס' משנה תורה לבדו י\"ל שהב\"ר שהוא אגדת ירושלמי סבר ג\"כ. ויהושע שהיה לו דין מלך כמ\"ש הרמב\"ם בפ\"ג מהל' מלכים כתב לו ספר משנה תורה לקרות בה תמיד ועליי נאמר לו לא ימוש סה\"ת הזה וז\"ש כשם שלא דממתי מזה כו':",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5680-01-s04-093",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
+          "composite_score": 0.8607,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 0.7935,
+            "relevance": 0.9,
+            "topic_alignment": 0.8589,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
+          "action_flags": [],
+          "recommended_action": "none"
         }
-      }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Bereshit_Rabbah_6.9.4",
+      "quote_spans": [
+        [
+          218,
+          228
+        ]
+      ],
+      "angle_id": "ang-958d9477",
+      "angle_label_he": "כיוון: דברי האריז״ל בעניין הריגת המצרי והקושיא"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-29",
@@ -2933,7 +2928,7 @@
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "angle_id": "ang-3712e992",
-      "angle_label_he": "כיוון: ראיה מדואג שמי שדמו מותר נכנעת"
+      "angle_label_he": "כיוון: ראיה מדואג שמי שדמו מותר"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s11-094",
@@ -2943,58 +2938,58 @@
         "char_end": 475,
         "exact_text": "כמ\"ש הרמב\"ם בטעם שינוי השם"
       },
-      "category": "rishonim",
+      "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "חלקו של יוסף (רמב\"ם)",
-      "sefaria_ref": "Dicta:חלקו של יוסף (רמב\"ם) (קטע תקכ״ח)",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "...משונים בכל הטבעים משום דזו שהיא חיה שאינה ביתית וזו שהיא בהמה והיא ביתית נקרא גם כן שינוי הטבעים ולזה הוי כלאים לא משום השם חיה או שם בהמה רק משום דהשם נגזר מהטבעים . אבל למ\"ד דשור עם שור הבר אינו כלאים משום שהוא בהמה אף דעתה הרי יש בו שינוי שאינו ביתי פשוט דשינוי הטבע לא נמדד עם ההרגל של הבהמה רק עם הבריאה כפי מה שנבראה ולכך סברי רבנן דלא הוי כלאים דסוברים שהיה עיקרה מישוב אם כן אינו שינוי טבעי רק שינוי הרגלי מה שאחר כך ערק לזה לא הוי כלאים . והש\"ך ביו\"ד סימן רצז סק\"ו באמת בשם תוס' יו\"ט שתמה דמה זה ענין הך דשור עם שור הבר אם הוא בהמה או חיה לענין כלאים...",
+      "display_ref_he": "חידושי הרד״ל על בראשית רבה ו׳:ט׳:ד׳",
+      "sefaria_ref": "Chidushei HaRadal on Bereshit Rabbah 6:9:4",
+      "sefaria_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Bereshit_Rabbah_6.9.4",
+      "canonical_excerpt_he": "(יב) ספר משנה תורה היה סיגנון כו'. לפי מה שנראה מפשט לשון הירושלמי ספ\"ב דסנהדרין. דסבר דוכתב לו משנה התורה הכתוב במלך שהיא ס' משנה תורה לבדו י\"ל שהב\"ר שהוא אגדת ירושלמי סבר ג\"כ. ויהושע שהיה לו דין מלך כמ\"ש הרמב\"ם בפ\"ג מהל' מלכים כתב לו ספר משנה תורה לקרות בה תמיד ועליי נאמר לו לא ימוש סה\"ת הזה וז\"ש כשם שלא דממתי מזה כו':",
       "source_text_available": true,
-      "source_provider": "dicta_library",
+      "source_provider": "sefaria",
       "source_url": "https://library.dicta.org.il/",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vaeschanan-5680-01-s11-094",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.3822,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7175,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.3847,
-            "relevance": 0.1816,
-            "topic_alignment": 0.0496,
+            "lexical_fidelity": 0.5775,
+            "relevance": 0.7173,
+            "topic_alignment": 0.6905,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC BY-SA 4.0",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "חלקו של יוסף (רמב\"ם) · קידן (קדאינאי) · 1926 · Dicta Library (ספריית דיקטה)",
-      "source_version_url": "https://library.dicta.org.il/"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Bereshit_Rabbah_6.9.4",
+      "angle_id": "ang-ec31bb75",
+      "angle_label_he": "כיוון: השוואת עניין התשובה לעיר מקלט כביטול"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s11-095",
       "seg_index": 11,
       "source_anchor": {
-        "char_start": 842,
+        "char_start": 850,
         "char_end": 871,
-        "exact_text": "שבזוה\"ק לאהדרא צדיקיא בתיובתא"
+        "exact_text": "לאהדרא צדיקיא בתיובתא"
       },
       "category": "zohar_kabbalah",
       "citation_mode": "direct_quote",
@@ -3016,35 +3011,35 @@
         "audit_id": "aud-cit-cue-vaeschanan-5680-01-s11-095",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5523,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7914,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.39,
-            "relevance": 0.7513,
-            "topic_alignment": 0.2781,
+            "lexical_fidelity": 0.65,
+            "relevance": 1.0,
+            "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
       "quote_spans": [
         [
           334,
           375
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+      "angle_id": "ang-6826e5ab",
+      "angle_label_he": "כיוון: השוואת עניין התשובה לעיר מקלט כביטול"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-14",
@@ -3102,7 +3097,7 @@
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "angle_id": "ang-f4191ce0",
-      "angle_label_he": "כיוון: טובת החוטא בקביעת החכמה ומהפך העוונות"
+      "angle_label_he": "כיוון: טובת החוטא בקביעת החכמה ומהפך"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-15",
@@ -3154,7 +3149,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-aa461f5e",
-      "angle_label_he": "כיוון: קושיית המפרשים על התנחומא שאין תשובה"
+      "angle_label_he": "כיוון: חטא ישראל בשליטת יוון כהתרשלות בקידוש"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-16",
@@ -3291,7 +3286,9 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "angle_id": "ang-5d72f605",
+      "angle_label_he": "כיוון: קושיית המפרשים על התנחומא שאין תשובה"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-17",
@@ -3354,7 +3351,7 @@
       "source_version_title": "Torat Emet 363",
       "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
       "angle_id": "ang-92140d34",
-      "angle_label_he": "כיוון: הבחנה בין סליחה פשוטה השייכת לאומות"
+      "angle_label_he": "כיוון: הבחנה בין סליחה פשוטה"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s15-097",
@@ -3454,6 +3451,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org",
+      "angle_id": "ang-6e371278",
+      "angle_label_he": "כיוון: היעדר מידת הביטול באומות העולם",
       "quote_spans": [
         [
           18,
@@ -3463,9 +3462,7 @@
           125,
           149
         ]
-      ],
-      "angle_id": "ang-6e371278",
-      "angle_label_he": "כיוון: היעדר מידת הביטול באומות העולם לעומת"
+      ]
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s17-098",
@@ -3861,7 +3858,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-037bf6b2",
-      "angle_label_he": "כיוון: ביאור הזוהר שמשה רבנו הוא בעל"
+      "angle_label_he": "כיוון: בחינת תעלומות חכמה והאין שבענוות הכהנים"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-25",
@@ -3919,7 +3916,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-23042715",
-      "angle_label_he": "כיוון: סיוע כוח משה לגולים ויישוב דברי"
+      "angle_label_he": "כיוון: קשר הלשון והברית לגלות כחשיפת הנעלם"
     },
     {
       "citation_id": "cit-vag-vaeschanan-5680-01-20-019",
@@ -4166,9 +4163,9 @@
       "citation_id": "cit-cue-vaeschanan-5680-01-s22-101",
       "seg_index": 22,
       "source_anchor": {
-        "char_start": 253,
+        "char_start": 259,
         "char_end": 287,
-        "exact_text": "המדרש שאמר שירה על הפרשת שלש הערים"
+        "exact_text": "שאמר שירה על הפרשת שלש הערים"
       },
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
@@ -4208,24 +4205,26 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Chiddushei_HaRadal_on_Devarim_Rabbah_2.29.2",
       "quote_spans": [
         [
           114,
           123
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Chiddushei_HaRadal_on_Devarim_Rabbah_2.29.2"
+      "angle_id": "ang-d5586c9e",
+      "angle_label_he": "כיוון: יישוב רש״י והמדרש שבהפרשת הערים הטביע"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s22-102",
       "seg_index": 22,
       "source_anchor": {
-        "char_start": 295,
+        "char_start": 301,
         "char_end": 311,
-        "exact_text": "המת\"כ בשם הילקוט"
+        "exact_text": "בשם הילקוט"
       },
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
@@ -4248,13 +4247,13 @@
         "audit_id": "aud-cit-cue-vaeschanan-5680-01-s22-102",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.4852,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.643,
+          "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4725,
-            "relevance": 0.8804,
-            "topic_alignment": 0.201,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -4270,7 +4269,9 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bamidbar_Rabbah_11.2.2"
+      "source_version_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bamidbar_Rabbah_11.2.2",
+      "angle_id": "ang-092469ce",
+      "angle_label_he": "כיוון: יישוב רש״י והמדרש שבהפרשת הערים הטביע"
     }
   ],
   "parallels": [

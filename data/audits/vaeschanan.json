@@ -267,15 +267,15 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 2:3",
-        "candidate_sefaria_ref": "External:תלמוד בבלי סוטה יד",
+        "candidate_sefaria_ref": "Otzar Midrashim, Midrash Vayissu ('And They Journeyed') 2",
         "input_payload_sha256": "07ca957b0f4c9d62ab6c6e987230d1d4e4a833a7facf805abc6bc1b0ba1a7973"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vaeschanan-5673-01-s03-018",
@@ -1773,15 +1773,15 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 8:4",
-        "candidate_sefaria_ref": "External:רמב״ם, הלכות מלכים פרק ט הלכה יד",
+        "candidate_sefaria_ref": "Chidushei HaRadal on Bereshit Rabbah 6:9:4",
         "input_payload_sha256": "acfbb715a1b7158299d60cd0fe5d43a0322feaad53c23df1f08130a9d1d7ab31"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vaeschanan-5680-01-s11-094",
@@ -1795,7 +1795,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 8:11",
-        "candidate_sefaria_ref": "Dicta:חלקו של יוסף (רמב\"ם) (קטע תקכ״ח)",
+        "candidate_sefaria_ref": "Chidushei HaRadal on Bereshit Rabbah 6:9:4",
         "input_payload_sha256": "5b616b0204aa36823c3c1487ad7286ea3e8072cafe518451fd4a7059178fabde"
       },
       "deterministic_checks": {
@@ -4822,7 +4822,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 4:13-23:11",
-        "candidate_sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 32:9:1-5",
+        "candidate_sefaria_ref": "Jerusalem Talmud Berakhot 1:5:3",
         "input_payload_sha256": "0d1843ce5c23e086e94fd66f1fd19726f7946badcc4c45530b1287fc7fb3c98e"
       },
       "deterministic_checks": {
