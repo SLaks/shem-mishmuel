@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Collection, Iterable
+from collections.abc import Collection, Iterable, Sequence
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -49,6 +49,8 @@ __all__ = [
     "int_to_hebrew_gematria",
     "is_phonologically_impossible_nikud",
     "center_excerpt",
+    "center_chiddush_excerpt",
+    "check_excerpt_footnote_entailment",
 ]
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -1045,3 +1047,150 @@ def center_excerpt(
     pre = "..." if best_pos > 0 else ""
     suf = "..." if (best_pos + len(sl)) < len(txt) else ""
     return f"{pre}{sl.strip()}{suf}".strip()
+
+
+_SAFE_HEB_SENT_SPLIT_RE = re.compile(r"(?<=[.?!׃:])\s+")
+_CHIDDUSH_TRANSITION_RE = re.compile(
+    r"(?:^|\s)(?:ו?יש\s+לומר|ו?י\"ל|ו?י״ל|ו?הענין|ו?התירוץ|ו?הנה\s+נראה|ו?נראה\s+לומר|ו?על\s+כן|ו?ע\"כ|ו?ע״כ|ו?בזה\s+יובן|לכן|לפיכך)"
+)
+_FOOTNOTE_GENERIC_STEMS: frozenset[str] = frozenset(
+    {
+        "מקביל",
+        "מבאר",
+        "מבארת",
+        "שםמשמואל",
+        "שמשמואל",
+        "משמואל",
+        "כאן",
+        "לעומת",
+        "דברי",
+        "ענין",
+        "מאמר",
+        "מוסיף",
+        "מדגיש",
+    }
+)
+
+
+def _split_hebrew_sentences(text: str) -> list[str]:
+    """Split Hebrew prose into sentences without breaking common Rabbinic abbreviations."""
+    if not text:
+        return []
+    raw_parts = _SAFE_HEB_SENT_SPLIT_RE.split(text)
+    merged: list[str] = []
+    for part in raw_parts:
+        p = part.strip()
+        if not p:
+            continue
+        if merged and (
+            merged[-1].endswith(('ד"ה', 'פ"א', 'ע"א', 'ע"ב', 'ר"ל', "וכו'", "וגו'", 'ס"ק', 'ח"א', 'ח"ב', "פ'", "ס'"))
+            or len(merged[-1]) < 14
+        ):
+            merged[-1] = f"{merged[-1]} {p}"
+        else:
+            merged.append(p)
+    return merged
+
+
+def _distinctive_stems_for_window(text: str) -> set[str]:
+    out: set[str] = set()
+    for w in norm_search_text(text or "", expand_abbr=True).split():
+        if len(w) < 2 or w in STOPWORDS_HE:
+            continue
+        st = core_hebrew_stem(w)
+        if len(st) >= 3 and st not in STOPWORDS_HE:
+            out.add(st)
+    return out
+
+
+def check_excerpt_footnote_entailment(excerpt_he: str, footnote_he: str) -> tuple[float, int, int]:
+    """Return `(recall, matched_stems, total_footnote_stems)` verifying a parallel excerpt supports its footnote."""
+    fn_stems = _distinctive_stems_for_window(footnote_he) - _FOOTNOTE_GENERIC_STEMS
+    if not fn_stems:
+        return (1.0, 0, 0)
+    ex_stems = _distinctive_stems_for_window(clean_he(excerpt_he))
+    matched = len(fn_stems & ex_stems)
+    return (matched / len(fn_stems), matched, len(fn_stems))
+
+
+def center_chiddush_excerpt(
+    full_text: str | None,
+    anchor_query: str,
+    *,
+    cited_excerpts: Sequence[str] = (),
+    footnote_he: str = "",
+    max_len: int = 720,
+) -> str:
+    """Asymmetric 20%/80% setup-to-chiddush excerpt windowing snapped cleanly to sentence boundaries.
+
+    Strips HTML tags (Otzaria), masks tokens already appearing in `cited_excerpts` so a shared
+    opening Midrash quote does not monopolize the window, weights `footnote_he` stems 2x over
+    `anchor_query` stems, and frames 20% lead-in + 80% forward prose into the master's tirutz.
+    """
+    txt = clean_he(full_text)
+    if not txt:
+        return ""
+    if len(txt) <= max_len:
+        return txt
+
+    sentences = _split_hebrew_sentences(txt)
+    if len(sentences) <= 1:
+        return center_excerpt(txt, footnote_he or anchor_query, max_len=max_len)
+
+    quote_mask_stems: set[str] = set()
+    for ce in cited_excerpts:
+        quote_mask_stems.update(_distinctive_stems_for_window(ce))
+
+    fn_stems = _distinctive_stems_for_window(footnote_he) - _FOOTNOTE_GENERIC_STEMS
+    aq_stems = _distinctive_stems_for_window(anchor_query) - quote_mask_stems
+    if not aq_stems:
+        aq_stems = _distinctive_stems_for_window(anchor_query)
+
+    best_idx = 0
+    best_score = -1.0
+    for idx, sent in enumerate(sentences):
+        s_stems = _distinctive_stems_for_window(sent)
+        fn_hits = len(s_stems & fn_stems)
+        aq_hits = len(s_stems & aq_stems)
+        novel_bonus = 1.5 if _CHIDDUSH_TRANSITION_RE.search(sent) else 0.0
+        # Penalize pure echo of shared opening quote when no footnote/novelty exists
+        quote_only_pen = (
+            -1.0 if quote_mask_stems and s_stems and len(s_stems & quote_mask_stems) / len(s_stems) > 0.7 else 0.0
+        )
+        # Skip tiny dangling Otzaria/section header fragments
+        frag_pen = -2.0 if idx == 0 and len(sent) < 28 else 0.0
+        score = 2.0 * fn_hits + 1.0 * aq_hits + novel_bonus + quote_only_pen + frag_pen
+        if score > best_score:
+            best_score = score
+            best_idx = idx
+
+    # Build asymmetric 20% lead-in / 80% forward window snapped to complete sentence boundaries
+    lead_budget = int(max_len * 0.20)
+    start_idx = best_idx
+    lead_used = 0
+    while start_idx > 0:
+        cand_len = len(sentences[start_idx - 1]) + 1
+        if lead_used + cand_len <= lead_budget and not (start_idx - 1 == 0 and len(sentences[0]) < 24):
+            start_idx -= 1
+            lead_used += cand_len
+        else:
+            break
+
+    end_idx = best_idx
+    cur_len = sum(len(sentences[k]) for k in range(start_idx, end_idx + 1)) + max(0, end_idx - start_idx)
+    while end_idx + 1 < len(sentences):
+        nxt_len = len(sentences[end_idx + 1]) + 1
+        if cur_len + nxt_len <= max_len:
+            end_idx += 1
+            cur_len += nxt_len
+        else:
+            break
+
+    # If the focal sentence alone exceeded max_len, delegate to safe word-boundary centering
+    if cur_len > max_len:
+        return center_excerpt(sentences[best_idx], footnote_he or anchor_query, max_len=max_len)
+
+    chunk = " ".join(sentences[start_idx : end_idx + 1]).strip()
+    pre = "..." if start_idx > 0 else ""
+    suf = "..." if end_idx + 1 < len(sentences) else ""
+    return f"{pre}{chunk}{suf}".strip()

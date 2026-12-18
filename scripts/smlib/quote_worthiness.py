@@ -36,6 +36,7 @@ from .hebrew_norm import (
     strip_proclitic_prefix,
     strip_proclitics,
 )
+from .hebrew_text import strip_diacritics
 from .io import get_sqlite_corpus_epoch
 from .logging_utils import get_logger
 from .works_registry import WorksRegistry, get_works_registry
@@ -45,6 +46,8 @@ __all__ = [
     "compute_prose_log_odds",
     "evaluate_citation_worthiness",
     "has_local_explicit_cue",
+    "is_generic_cue_or_stock_formula",
+    "strip_cue_and_formula_tokens",
 ]
 
 log = get_logger("smlib.quote_worthiness")
@@ -143,6 +146,9 @@ _EXPLICIT_SINGLE_STEMS: frozenset[str] = frozenset(
         'עיי"ש',
         'עכ"ד',
         'עכ"ל',
+        'זצלה"ה',
+        'הרי"ם',
+        "קוצק",
         "ס'",
     }
 )
@@ -160,6 +166,9 @@ _EXPLICIT_MULTI_PHRASES: frozenset[str] = frozenset(
         'כ"ק אדומו"ר',
         'כ"ק אדמו"ר',
         'שמעתי מכ"ק',
+        "אבני נזר",
+        'חידושי הרי"ם',
+        "קול שמחה",
         "אמר הרבי",
         "הובא בס",
         "חיבר ספר",
@@ -167,6 +176,50 @@ _EXPLICIT_MULTI_PHRASES: frozenset[str] = frozenset(
         "עיין ב",
     }
 )
+_GENERIC_GLUE_PHRASES: frozenset[str] = frozenset(
+    {
+        "בכמה מקומות",
+        "במקום אחר",
+        'במק"א',
+        "אברהם יצחק ויעקב",
+        "הקדוש ברוך הוא",
+        "עולם הזה",
+        "עולם הבא",
+        "כל ישראל",
+    }
+)
+_CUE_ONLY_STRIP_RE = re.compile(
+    r"(?:^|\s)(?:[הובלכמשד]?(?:כמ[\"״']ש|כמש[\"״']כ|מש[\"״']כ|איתא|דאיתא|כדאיתא|כתיב|דכתיב|שנאמר|שנא[\"״']?|"
+    r"וז[\"״']ל|עכ[\"״']ל|עכ[\"״']ד|ז[\"״']ל|חז[\"״']ל|רז[\"״']ל|עיי[\"״']ש|עיין|ועיין|שם|הנ[\"״']ל|"
+    r"זוה[\"״']ק|זוהר|תקה[\"״']ז|מדרש|מ[\"״']ר|מד[\"״']ר|גמרא|גמ[\"״']|ש[\"״']ס|ירושלמי|"
+    r"רש[\"״']י|פירש[\"״']י|רמב[\"״']ן|רמב[\"״']ם|תוס[\"״']?|תוספות|מהר[\"״']ל|מהרש[\"״']א|"
+    r"פ[\"״']|פרשת|פרשה|בכמה|מקומות|במקום|אחר|במק[\"״']א|כמו|שכתב|שכתוב|שמביא|שהביא|בשם))"
+)
+_LOCUS_NUM_RE = re.compile(r"(?:\d|[:\"״'׳][א-ת]{1,3}|פרק|דף|סימן|סעיף|הלכות)")
+
+
+def strip_cue_and_formula_tokens(anchor_text: str) -> str:
+    """Mask attribution cues and stock glue tokens so lexical overlap measures the claim, not the introducer."""
+    raw = norm_quotes(strip_diacritics(anchor_text or ""))
+    masked = _CUE_ONLY_STRIP_RE.sub(" ", raw)
+    return re.sub(r"\s+", " ", masked).strip(" .,;:?!()[]–—-")
+
+
+def is_generic_cue_or_stock_formula(anchor_text: str) -> bool:
+    """True when `anchor_text` is pure attribution cue / generic glue without substantive quoted claim."""
+    raw = norm_quotes(str(anchor_text or "")).strip(".,;:?!()[]–—- ")
+    if not raw:
+        return True
+    if raw in _GENERIC_GLUE_PHRASES:
+        return True
+    if _LOCUS_NUM_RE.search(raw) and any(k in raw for k in ("פרק", "דף", "סימן", "הלכות", "פ'", 'פ"', ":")):
+        return False
+    stripped = strip_cue_and_formula_tokens(raw)
+    stripped = re.sub(r"[\"'״׳.,;:?!()\[\]–—\-]+", " ", stripped)
+    rem = [w for w in stripped.split() if len(w) >= 2 and w not in STOPWORDS_HE]
+    return len(rem) == 0
+
+
 _CLAUSE_SPLIT_RE = re.compile(r"[,.;?!]")
 _SHAM_TOKEN_RE = re.compile(r"(?:^|\s)שם(?:$|[\s,.:;)])")
 _HE_ONLY_WORD_RE = re.compile(r"^[\u05D0-\u05EA]+$")

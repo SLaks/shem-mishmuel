@@ -45,12 +45,14 @@ from smlib.hebrew_norm import matches_with_proclitics
 from smlib.hebrew_text import strip_diacritics, trim_word_boundary
 from smlib.io import atomic_write_json, atomic_write_text, read_json
 from smlib.schemas import (
+    AuditGateSummary,
     ReviewDeterministicIssue,
     ReviewPacketEntry,
     ReviewPacketManifest,
     ReviewShardSummary,
     resolve_run_scope,
 )
+from smlib.quote_worthiness import has_local_explicit_cue
 from smlib.year_refs import has_hebrew_year, is_year_indexed_ref
 
 DEFAULT_SHARDS_DIR = ROOT / "data" / "maamarim"
@@ -246,9 +248,27 @@ def audit_shard_deterministic(doc: dict[str, Any]) -> list[ReviewDeterministicIs
 
         for via in c.get("cited_via") or []:
             v_sref = str(via.get("sefaria_ref") or "")
+            v_cid = str(via.get("citation_id") or "")
             v_tier, _ = classify_witness_chronology(v_sref, "")
             if v_tier >= TIER_LATE_ACHARONIM:
-                add(si, cid, "P1", "tier5plus_cited_via", f"Late Acharon in cited_via: {v_sref} (tier={v_tier})")
+                parent_cit = next((pc for pc in cits if str(pc.get("citation_id") or "") == v_cid), None)
+                seg_raw_v = str((segs_by_idx.get(si) or {}).get("source_raw") or "")
+                p_anc = (parent_cit or {}).get("source_anchor") or {}
+                c_anc = c.get("source_anchor") or {}
+                is_contained = (
+                    parent_cit is not None
+                    and int(p_anc.get("char_start") or 0) <= int(c_anc.get("char_start") or 0)
+                    and int(c_anc.get("char_end") or 0) <= int(p_anc.get("char_end") or 0)
+                )
+                is_attributed = parent_cit is not None and has_local_explicit_cue(parent_cit, seg_raw_v)
+                if not (is_contained and is_attributed):
+                    add(
+                        si,
+                        cid,
+                        "P1",
+                        "tier5plus_cited_via",
+                        f"Unattributed or non-contained Late Acharon in cited_via: {v_sref} (tier={v_tier})",
+                    )
 
         if avail and ex and cmode in ("direct_quote", "composite_quote", "paraphrase"):
             wc = _non_paren_he_word_count(ex)
@@ -1098,6 +1118,26 @@ def _self_test() -> int:
     gate(not _has_unbalanced_brackets("(א) [ב]"), "self_test", "balanced_detect", "Expected balanced brackets")
     print("prepare_citation_review_packets.py self-test OK")
     return 0
+
+
+def summarize_audit_issues(
+    issues: list[ReviewDeterministicIssue] | tuple[ReviewDeterministicIssue, ...],
+    shards_checked: int,
+) -> AuditGateSummary:
+    """Aggregate deterministic review issues into a typed `AuditGateSummary` for Step 7B gating."""
+    sev_counts: Counter[str] = Counter()
+    cls_counts: Counter[str] = Counter()
+    for iss in issues:
+        sev_counts[iss.severity] += 1
+        cls_counts[iss.defect_class] += 1
+    return AuditGateSummary(
+        shards_checked=max(0, int(shards_checked)),
+        p0_count=int(sev_counts.get("P0", 0)),
+        p1_count=int(sev_counts.get("P1", 0)),
+        p2_count=int(sev_counts.get("P2", 0)),
+        p3_count=int(sev_counts.get("P3", 0)),
+        defect_counts=dict(sorted(cls_counts.items())),
+    )
 
 
 def main() -> int:

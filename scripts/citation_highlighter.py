@@ -33,8 +33,10 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
 from smlib.batching import pack_batches
 from smlib.blind import gate
+from smlib.hebrew_norm import matches_with_proclitics, norm_quotes, strip_proclitics
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
 from smlib.io import atomic_write_json
 from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue
@@ -754,6 +756,146 @@ def _count_non_paren_words_in_span(text: str, start: int, end: int) -> int:
     return cnt
 
 
+_LEFT_EDGE_CACHE: dict[Path, tuple[int, int, frozenset[str]]] = {}
+_EDGE_STOP_PUNCT_RE = re.compile(r"[.?!:;,\n]")
+_EDGE_WORD_RX = re.compile(rf"[\u05D0-\u05EA{DIACRITICS_RE.pattern[1:-1]}\"׳״'-]+")
+_DIYUK_SOURCE_CUE_STEMS: frozenset[str] = frozenset(
+    {'רש"י', "תוס'", "תוספות", 'זוה"ק', "זוהר", "מדרש", "גמרא", 'ש"ס', 'רמב"ן', 'רמב"ם'}
+)
+
+
+def _resolve_left_edge_particles(learning_path: Path | None = None) -> frozenset[str]:
+    eff_path = Path(learning_path) if learning_path is not None else DEFAULT_LEARNING_PATH
+    if not eff_path.is_file():
+        return AdaptiveLearningStore.load(eff_path).get_learned_left_edge_particles()
+    try:
+        st = eff_path.stat()
+        sig = (st.st_mtime_ns, st.st_size)
+    except OSError:
+        return AdaptiveLearningStore.load(eff_path).get_learned_left_edge_particles()
+    cached = _LEFT_EDGE_CACHE.get(eff_path)
+    if cached is not None and cached[:2] == sig:
+        return cached[2]
+    particles = AdaptiveLearningStore.load(eff_path).get_learned_left_edge_particles()
+    _LEFT_EDGE_CACHE[eff_path] = (sig[0], sig[1], particles)
+    return particles
+
+
+def _prev_token_span(text: str, pos: int) -> tuple[int, int, str] | None:
+    """Return `(start, end, token)` of the Hebrew token immediately left of `pos` without crossing clause punct."""
+    i = pos - 1
+    while i >= 0 and (text[i].isspace() or text[i] in "«»\"'״׳–—-־()[]"):
+        if _EDGE_STOP_PUNCT_RE.match(text[i]):
+            return None
+        i -= 1
+    if i < 0 or _EDGE_STOP_PUNCT_RE.match(text[i]):
+        return None
+    end = i + 1
+    while i >= 0 and not text[i].isspace() and text[i] not in "«»–—-־()[].,;:?!":
+        i -= 1
+    start = i + 1
+    return (start, end, text[start:end]) if start < end else None
+
+
+def _extend_span_for_leading_edge_particle(
+    excerpt: str,
+    span_start: int,
+    span_end: int,
+    anchor_text: str,
+    *,
+    seg_raw: str = "",
+    anchor_char_start: int = -1,
+    left_edge_particles: frozenset[str],
+) -> tuple[int, int]:
+    """Magnetically extend `span_start` leftward when an adaptive-learned polarity/edge particle was clipped."""
+    if not left_edge_particles or span_start <= 0:
+        return (span_start, span_end)
+    prev_info = _prev_token_span(excerpt, span_start)
+    if prev_info is None:
+        return (span_start, span_end)
+    p_start, _p_end, p_tok = prev_info
+    p_clean = norm_quotes(strip_diacritics(p_tok)).strip(".,;:?!()[]\"'״׳–—-")
+    if not p_clean or not _HAS_HEB_RX.search(p_clean):
+        return (span_start, span_end)
+    if not matches_with_proclitics(p_clean, left_edge_particles):
+        return (span_start, span_end)
+
+    # Confirm the particle appears in anchor_text OR within 2 Hebrew words left of anchor_char_start in seg_raw
+    left_raw_words: list[str] = []
+    if seg_raw and anchor_char_start > 0:
+        left_raw_words = [
+            norm_quotes(strip_diacritics(m.group(0))).strip(".,;:?!()[]\"'״׳–—-")
+            for m in _EDGE_WORD_RX.finditer(seg_raw[:anchor_char_start])
+        ][-2:]
+    anc_words = [
+        norm_quotes(strip_diacritics(m.group(0))).strip(".,;:?!()[]\"'״׳–—-")
+        for m in _EDGE_WORD_RX.finditer(anchor_text or "")
+    ]
+    evidence_words = [w for w in (left_raw_words + anc_words) if w]
+    p_stem = p_clean if p_clean in left_edge_particles else strip_proclitics(p_clean, max_strip=1, min_stem_len=2)
+    # Prefer the longest matching stem present in left_edge_particles (e.g. 'בלי' over 'לי')
+    if p_stem not in left_edge_particles:
+        for cand_stem in sorted(left_edge_particles, key=len, reverse=True):
+            if matches_with_proclitics(p_clean, (cand_stem,)):
+                p_stem = cand_stem
+                break
+    matched = any(matches_with_proclitics(ew, (p_stem,)) for ew in evidence_words)
+    if not matched:
+        return (span_start, span_end)
+
+    new_start = p_start
+    # If the word immediately before a proclitic negation (e.g. 'כיון' before 'שלא') is also in evidence, include it
+    prev2 = _prev_token_span(excerpt, new_start)
+    if prev2 is not None:
+        p2_start, _p2_end, p2_tok = prev2
+        p2_clean = norm_quotes(strip_diacritics(p2_tok)).strip(".,;:?!()[]\"'״׳–—-")
+        if p2_clean and p2_clean in ("כיון", "כיוון", "מאחר", "הואיל", "מפני"):
+            if any(matches_with_proclitics(ew, (p2_clean,)) for ew in evidence_words):
+                new_start = p2_start
+    return (new_start, span_end)
+
+
+def enforce_laminar_quote_and_diyuk_spans(
+    quote_spans: list[list[int]],
+    diyuk_span: list[int] | None,
+    excerpt: str,
+) -> tuple[list[list[int]], list[int] | None]:
+    """Ensure `quote_spans` and `diyuk_span` are strictly laminar (disjoint, equal, or nested; never crossing)."""
+    if not quote_spans or diyuk_span is None or len(diyuk_span) < 2:
+        return (quote_spans, diyuk_span)
+    ds, de = int(diyuk_span[0]), int(diyuk_span[1])
+    if ds < 0 or de <= ds or de > len(excerpt):
+        return (quote_spans, None)
+
+    out_q = [[int(s[0]), int(s[1])] for s in quote_spans]
+    out_d: list[int] | None = [ds, de]
+
+    for idx, (qs, qe) in enumerate(out_q):
+        if out_d is None:
+            break
+        cur_ds, cur_de = out_d
+        is_crossing = (qs < cur_ds < qe < cur_de) or (cur_ds < qs < cur_de < qe)
+        if not is_crossing:
+            continue
+        union_s = min(qs, cur_ds)
+        union_e = max(qe, cur_de)
+        prev_words = _count_non_paren_words_in_span(excerpt, qs, qe)
+        union_words = _count_non_paren_words_in_span(excerpt, union_s, union_e)
+        # Ensure expanding out_q does not collide with neighbor quote_spans
+        prev_lim = out_q[idx - 1][1] if idx > 0 else 0
+        next_lim = out_q[idx + 1][0] if idx + 1 < len(out_q) else len(excerpt)
+        if union_words - prev_words <= 2 and union_s >= prev_lim and union_e <= next_lim:
+            out_q[idx] = [union_s, union_e]
+        else:
+            inter_s = max(qs, cur_ds)
+            inter_e = min(qe, cur_de)
+            if inter_e > inter_s and _count_non_paren_words_in_span(excerpt, inter_s, inter_e) >= 1:
+                out_d = [inter_s, inter_e]
+            else:
+                out_d = None
+    return (out_q, out_d)
+
+
 def find_quoted_spans(
     excerpt: str,
     anchor_text: str,
@@ -762,12 +904,16 @@ def find_quoted_spans(
     anchor_start: int = 0,
     anchor_end: int = 0,
     citation_mode: str = "",
+    seg_raw: str = "",
+    learning_path: Path | None = None,
     config: HighlightConfig = DEFAULT_CONFIG,
 ) -> list[list[int]]:
     """Find up to 3 monotonic non-overlapping `[start, end]` quoted-phrase spans in `excerpt`.
 
-    Returns `[]` for short excerpts (`< 12` non-parenthetical words) or whole-excerpt
-    quotes (`> 80%` word coverage or `< 5` unhighlighted context words).
+    Applies adaptive-learning left-edge polarity/clause particle extension (checking both
+    `anchor_text` and up to 2 words left of `anchor_start` in `seg_raw`) and relaxes the
+    unhighlighted-context floor for 12-20 word partial excerpts (`<= 72%` coverage, `>= 2`
+    unhighlighted words).
     """
     if not excerpt or not anchor_text:
         return []
@@ -853,21 +999,46 @@ def find_quoted_spans(
     total_span_words = sum(s["span_words"] for s in merged)
     ratio = total_span_words / non_paren_words
     unhl = non_paren_words - total_span_words
-    if ratio > config.max_coverage_ratio or unhl < config.min_unhighlighted_words:
+    relaxed_partial = non_paren_words >= 12 and ratio <= 0.72 and unhl >= 2
+    if ratio > config.max_coverage_ratio or (unhl < config.min_unhighlighted_words and not relaxed_partial):
         return []
 
+    left_edge_particles = _resolve_left_edge_particles(learning_path)
     out: list[list[int]] = []
     for s in merged:
         start = ex_toks[s["ex_first"]].start
         end = ex_toks[s["ex_last"]].end
+        start, end = _extend_span_for_leading_edge_particle(
+            excerpt,
+            start,
+            end,
+            anchor_text,
+            seg_raw=seg_raw,
+            anchor_char_start=anchor_start,
+            left_edge_particles=left_edge_particles,
+        )
         sub = excerpt[start:end]
         if sub.count("[") > sub.count("]") and end < len(excerpt) and excerpt[end] == "]":
             end += 1
         if start > 0 and excerpt[start - 1] == "[" and end < len(excerpt) and excerpt[end] == "]":
             start -= 1
             end += 1
+        if out and start <= out[-1][1]:
+            if end > out[-1][1]:
+                out[-1][1] = end
+            continue
         if 0 <= start < end <= len(excerpt) and excerpt[start:end].strip():
             out.append([start, end])
+
+    # Re-check coverage ceiling after adaptive left-edge extension
+    ext_covered = sum(_count_non_paren_words_in_span(excerpt, s, e) for s, e in out)
+    ext_ratio = ext_covered / non_paren_words
+    ext_unhl = non_paren_words - ext_covered
+    if ext_ratio > config.max_coverage_ratio or (
+        ext_unhl < config.min_unhighlighted_words
+        and not (non_paren_words >= 12 and ext_ratio <= 0.75 and ext_unhl >= 2)
+    ):
+        return []
     return out
 
 
@@ -930,6 +1101,10 @@ def find_diyuk_span(
     if not excerpt or not diyuk_phrase or any(ord(ch) > 0xFFFF for ch in excerpt):
         return None
 
+    # Never highlight a bare source-attribution cue (e.g. ברש"י, בתוס', בזוה"ק) as a verbal diyuk_span
+    raw_cue_norm = norm_quotes(strip_diacritics(str(diyuk_phrase))).strip(".,;:?!()[]–—- ")
+    if raw_cue_norm and " " not in raw_cue_norm and matches_with_proclitics(raw_cue_norm, _DIYUK_SOURCE_CUE_STEMS):
+        return None
     cleaned = _DIYUK_QUOTE_CLEAN_RX.sub(" ", str(diyuk_phrase)).strip()
     while True:
         nxt = _DIYUK_LEAD_PREFIX_RX.sub("", cleaned).strip()
@@ -1144,6 +1319,7 @@ def annotate_citation(
     *,
     maamar_id: str = "",
     overrides: dict[str, Any] | None = None,
+    learning_path: Path | None = None,
     config: HighlightConfig = DEFAULT_CONFIG,
 ) -> bool:
     """Compute and attach/clean `quote_spans` and `diyuk_span` on a single `CitationEntry`.
@@ -1177,6 +1353,7 @@ def annotate_citation(
 
     raw_excerpt = cit["canonical_excerpt_he"]
     seg_rt = (seg or {}).get("rashei_tevos")
+    seg_raw = str((seg or {}).get("source_raw") or "")
     anc = cit.get("source_anchor") or {}
     q_spans = find_quoted_spans(
         raw_excerpt,
@@ -1185,6 +1362,8 @@ def annotate_citation(
         anchor_start=int(anc.get("char_start") or 0),
         anchor_end=int(anc.get("char_end") or 0),
         citation_mode=str(cit.get("citation_mode") or ""),
+        seg_raw=seg_raw,
+        learning_path=learning_path,
         config=config,
     )
     fp0 = excerpt_fingerprint(raw_excerpt)
@@ -1195,6 +1374,19 @@ def annotate_citation(
             resolved, _ = resolve_substrings_to_spans(raw_excerpt, ov_subs, config=config)
             q_spans = resolved
 
+    dc = cit.get("diyuk_check")
+    d_span: list[int] | None = None
+    if isinstance(dc, dict):
+        dp = (dc.get("diyuk_phrase_he") or "").strip()
+        if dp:
+            d_span = find_diyuk_span(raw_excerpt, dp, quote_spans=q_spans)
+            if d_span is None and isinstance(ov0, dict) and ov0.get("excerpt_sha256") == fp0:
+                ov_d = (ov0.get("diyuk_substring") or "").strip()
+                if ov_d:
+                    d_span, _ = resolve_diyuk_substring(raw_excerpt, ov_d)
+
+    q_spans, d_span = enforce_laminar_quote_and_diyuk_spans(q_spans, d_span, raw_excerpt)
+
     if q_spans:
         if cit.get("quote_spans") != q_spans:
             cit["quote_spans"] = q_spans
@@ -1203,16 +1395,7 @@ def annotate_citation(
         cit.pop("quote_spans", None)
         changed = True
 
-    dc = cit.get("diyuk_check")
     if isinstance(dc, dict):
-        dp = (dc.get("diyuk_phrase_he") or "").strip()
-        d_span: list[int] | None = None
-        if dp:
-            d_span = find_diyuk_span(raw_excerpt, dp, quote_spans=q_spans)
-            if d_span is None and isinstance(ov0, dict) and ov0.get("excerpt_sha256") == fp0:
-                ov_d = (ov0.get("diyuk_substring") or "").strip()
-                if ov_d:
-                    d_span, _ = resolve_diyuk_substring(raw_excerpt, ov_d)
         if d_span is not None:
             if dc.get("diyuk_span") != d_span:
                 dc["diyuk_span"] = d_span
@@ -1235,6 +1418,8 @@ def annotate_citation(
             anchor_start=int(ea.get("char_start") or 0),
             anchor_end=int(ea.get("char_end") or 0),
             citation_mode=str(cit.get("citation_mode") or ""),
+            seg_raw=seg_raw,
+            learning_path=learning_path,
             config=config,
         )
         fp_e = excerpt_fingerprint(ea_excerpt)
@@ -1258,6 +1443,7 @@ def annotate_shard_citations(
     doc: dict[str, Any],
     *,
     overrides: dict[str, Any] | None = None,
+    learning_path: Path | None = None,
     config: HighlightConfig = DEFAULT_CONFIG,
 ) -> int:
     """Annotate every citation in a maamar shard in-place. Returns count of modified citations."""
@@ -1267,7 +1453,7 @@ def annotate_shard_citations(
     modified = 0
     for cit in doc.get("citations") or []:
         seg = segs_by_idx.get(cit.get("seg_index"))
-        if annotate_citation(cit, seg, maamar_id=mid, overrides=ov, config=config):
+        if annotate_citation(cit, seg, maamar_id=mid, overrides=ov, learning_path=learning_path, config=config):
             modified += 1
     return modified
 

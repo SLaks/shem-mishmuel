@@ -58,7 +58,8 @@ class TestVaetchananHardening(unittest.TestCase):
             surface_phrases_by_rel={"m1": long_step},
             fallback_idx=1,
         )
-        self.assertTrue(lbl.startswith("כיוון: "), f"Unexpected label: {lbl!r}")
+        self.assertFalse(lbl.startswith("כיוון:"), f"Unexpected legacy prefix: {lbl!r}")
+        self.assertTrue(len(lbl) >= 10, f"Unexpectedly short label: {lbl!r}")
         self.assertFalse(lbl.endswith("שבקריאת"), f"Label ended mid-construct: {lbl!r}")
 
     def test_span_scoped_obligation_waiver_does_not_waive_globally(self) -> None:

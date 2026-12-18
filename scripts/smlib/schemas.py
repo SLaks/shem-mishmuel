@@ -1005,3 +1005,35 @@ class ReviewPacketManifest(_StrictSchemaModel):
     packets: list[ReviewPacketEntry] = Field(default_factory=list)
     shard_summaries: list[ReviewShardSummary] = Field(default_factory=list)
     corpus_precheck_counts: dict[str, int] = Field(default_factory=dict)
+
+
+class SpanEdgeFeedback(_StrictSchemaModel):
+    """Typed feedback item for adaptive left-edge polarity/clause particles and angle-label tail stems."""
+
+    maamar_id: str = Field(min_length=1)
+    particle_stem: str = Field(min_length=1)
+    accepted: bool
+    kind: Literal["left_edge_particle", "dangling_angle_tail"] = "left_edge_particle"
+    example_context_he: str = ""
+
+
+class HardNegativeCanaryRecord(_StrictSchemaModel):
+    """Verified high-score false-positive trap recycled into future Blind Mashgiach Canary pools."""
+
+    maamar_id: str = Field(min_length=1)
+    anchor_text: str = Field(min_length=1)
+    bad_sefaria_ref: str = Field(min_length=1)
+    defect_class: str = Field(min_length=1)
+    category: str = ""
+    example_context_he: str = ""
+
+
+class AuditGateSummary(_StrictSchemaModel):
+    """Compact deterministic audit gate summary emitted by Step 7B post-merge verification."""
+
+    shards_checked: int = Field(ge=0)
+    p0_count: int = Field(ge=0)
+    p1_count: int = Field(ge=0)
+    p2_count: int = Field(ge=0)
+    p3_count: int = Field(ge=0)
+    defect_counts: dict[str, int] = Field(default_factory=dict)

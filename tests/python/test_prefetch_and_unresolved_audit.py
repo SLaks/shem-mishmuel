@@ -292,7 +292,7 @@ class TestPrefetchAndUnresolvedAudit(unittest.TestCase):
                         "source_text_available": False,
                         "source_provider": "unavailable",
                         "unresolved_source_id": "unres-cit-1",
-                        "source_anchor": {"exact_text": "שלא ירבו", "char_start": 0, "char_end": 4},
+                        "source_anchor": {"exact_text": "שלא ירבו", "char_start": 0, "char_end": 5},
                         "verification": {"status": "unconfirmed_marked_circle"},
                     },
                     {
@@ -304,7 +304,7 @@ class TestPrefetchAndUnresolvedAudit(unittest.TestCase):
                         "source_text_available": False,
                         "source_provider": "unavailable",
                         "unresolved_source_id": "unres-cit-2",
-                        "source_anchor": {"exact_text": "דף חסר", "char_start": 0, "char_end": 4},
+                        "source_anchor": {"exact_text": "דף חסר", "char_start": 0, "char_end": 5},
                         "verification": {"status": "unconfirmed_marked_circle"},
                     },
                     {
@@ -316,7 +316,7 @@ class TestPrefetchAndUnresolvedAudit(unittest.TestCase):
                         "source_text_available": False,
                         "source_provider": "unavailable",
                         "unresolved_source_id": "unres-cit-3",
-                        "source_anchor": {"exact_text": "מאמר אור החיים", "char_start": 0, "char_end": 4},
+                        "source_anchor": {"exact_text": "מאמר אור החיים", "char_start": 0, "char_end": 5},
                         "verification": {"status": "unconfirmed_marked_circle"},
                     },
                     {
@@ -328,7 +328,7 @@ class TestPrefetchAndUnresolvedAudit(unittest.TestCase):
                         "source_text_available": False,
                         "source_provider": "unavailable",
                         "unresolved_source_id": "unres-cit-4",
-                        "source_anchor": {"exact_text": 'שמעתי מכ"ק אבי', "char_start": 0, "char_end": 4},
+                        "source_anchor": {"exact_text": 'שמעתי מכ"ק אבי', "char_start": 0, "char_end": 5},
                         "verification": {"status": "unconfirmed_marked_circle"},
                     },
                     {
@@ -340,7 +340,7 @@ class TestPrefetchAndUnresolvedAudit(unittest.TestCase):
                         "source_text_available": False,
                         "source_provider": "unavailable",
                         "unresolved_source_id": "unres-cit-5",
-                        "source_anchor": {"exact_text": "ציטוט נדיר", "char_start": 0, "char_end": 4},
+                        "source_anchor": {"exact_text": "ציטוט נדיר", "char_start": 0, "char_end": 5},
                         "verification": {"status": "unconfirmed_marked_circle"},
                     },
                 ],
@@ -466,8 +466,8 @@ class TestPrefetchAndUnresolvedAudit(unittest.TestCase):
                 "segments": [
                     {
                         "seg_index": 1,
-                        "source_raw": "בדיקה",
-                        "source_nikud": "בְּדִיקָה",
+                        "source_raw": "מאמר חסר התאמה",
+                        "source_nikud": "מַאֲמָר חֲסַר הַתְאָמָה",
                         "step_he": "כותרת צד",
                         "editorial": {"punct_edits": [], "sub_segments": []},
                     }
@@ -484,7 +484,7 @@ class TestPrefetchAndUnresolvedAudit(unittest.TestCase):
                         "source_provider": "unavailable",
                         "unresolved_source_id": "unres-checked-ext",
                         "unavailability_category": "locus_not_matched_in_available_text",
-                        "source_anchor": {"exact_text": "מאמר חסר התאמה", "char_start": 0, "char_end": 4},
+                        "source_anchor": {"exact_text": "מאמר חסר התאמה", "char_start": 0, "char_end": 14},
                         "verification": {"status": "unconfirmed_marked_circle"},
                     }
                 ],

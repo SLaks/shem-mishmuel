@@ -25,10 +25,28 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import citation_chain_builder as ccb
+import citation_expounder_pipeline as cep
 import citation_highlighter as ch
 import source_license_resolver as slr
 from smlib.citation_scorer import SCORER_VERSION, CitationCorpusContext, score_maamar_citations
 from smlib.editorial_sync import sync_shard_editorial
+from smlib.hebrew_text import strip_raw_chunk_suffix
+
+
+def scrub_collective_witness_chunks(doc: dict[str, Any]) -> bool:
+    changed = False
+    for cit in doc.get("citations") or []:
+        for cw in cit.get("collective_witnesses") or []:
+            if not isinstance(cw, dict):
+                continue
+            for key in ("display_ref_he", "display_he"):
+                raw_val = cw.get(key)
+                if isinstance(raw_val, str) and raw_val:
+                    cleaned = strip_raw_chunk_suffix(raw_val)
+                    if cleaned != raw_val:
+                        cw[key] = cleaned
+                        changed = True
+    return changed
 
 
 def _shard_needs_rescore(doc: dict[str, Any]) -> bool:
@@ -58,6 +76,8 @@ def finalize_shard(
         lic_resolver=lic_resolver,
         close_spans=close_spans,
     )
+    ch_cw = scrub_collective_witness_chunks(doc)
+    ch_exp = cep.deduplicate_maamar_expounders(doc)
     ch_ed = sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing)
     ch.annotate_shard_citations(doc)
     has_cits = bool(doc.get("citations"))
@@ -67,9 +87,10 @@ def finalize_shard(
         did_score = True
     ch_lic = slr.enrich_shard_licenses(doc, lic_resolver)
     return {
-        "chains_changed": bool(ch_chain),
+        "chains_changed": bool(ch_chain or ch_cw),
+        "expounders_changed": bool(ch_exp),
         "editorial_changed": bool(ch_ed),
         "rescored": did_score,
         "licenses_changed": bool(ch_lic),
-        "changed": bool(ch_chain or ch_ed or did_score or ch_lic),
+        "changed": bool(ch_chain or ch_cw or ch_exp or ch_ed or did_score or ch_lic),
     }

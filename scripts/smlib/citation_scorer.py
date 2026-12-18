@@ -45,6 +45,11 @@ if __package__ in (None, ""):
     from smlib.hebrew_text import strip_diacritics
     from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite
     from smlib.logging_utils import get_logger
+    from smlib.quote_worthiness import (
+        has_local_explicit_cue,
+        is_generic_cue_or_stock_formula,
+        strip_cue_and_formula_tokens,
+    )
     from smlib.works_registry import get_works_registry
 else:
     import hebrew_ref_resolver as hrr  # type: ignore[import-not-found]
@@ -57,6 +62,7 @@ else:
     from .hebrew_text import strip_diacritics
     from .io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite
     from .logging_utils import get_logger
+    from .quote_worthiness import has_local_explicit_cue, is_generic_cue_or_stock_formula, strip_cue_and_formula_tokens
     from .works_registry import get_works_registry
 
 __all__ = [
@@ -80,7 +86,7 @@ __all__ = [
 
 log = get_logger("smlib.citation_scorer")
 
-SCORER_VERSION = "1.2.0"
+SCORER_VERSION = "1.3.0"
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
 DEFAULT_IDF_CACHE_PATH = ROOT / "local_db" / "sefaria_idf_stats.json"
@@ -682,6 +688,64 @@ def _best_window_stem_overlap(anchor_stems: list[str], target_stems: list[str]) 
     return max(global_rec * 0.85, best_win), best_bounds
 
 
+_DISPERSION_CACHE: dict[tuple[str, int, str], int] = {}
+
+
+def _work_prefix_for_dispersion(sefaria_ref: str) -> str:
+    s = (sefaria_ref or "").strip()
+    if "," in s:
+        return s.split(",", 1)[0].strip()
+    m = re.match(r"^([A-Za-z\s']+?)\s+\d", s)
+    return m.group(1).strip() if m else s
+
+
+def _anchor_work_dispersion(
+    claim_text: str,
+    *,
+    sqlite_conn: sqlite3.Connection,
+) -> int:
+    """Return distinct work count containing a short unattributed claim via `segments_fts` (capped at 60 rows)."""
+    tokens = [t for t in hn.norm_search_text(hn.expand_search_abbreviations(claim_text or "")).split() if len(t) >= 2]
+    if len(tokens) < 2:
+        return 0
+    q_toks = tokens[:4]
+    sig = " ".join(q_toks)
+    try:
+        db_file = next(
+            (str(r[2] or "") for r in sqlite_conn.execute("PRAGMA database_list").fetchall() if r[1] == "main"),
+            "",
+        )
+        epoch = get_sqlite_corpus_epoch(sqlite_conn) if db_file else 0
+    except sqlite3.Error:
+        return 0
+    ck = (db_file, epoch, sig)
+    if db_file and ck in _DISPERSION_CACHE:
+        return _DISPERSION_CACHE[ck]
+    try:
+        has_fts = (
+            sqlite_conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='segments_fts' LIMIT 1"
+            ).fetchone()
+            is not None
+        )
+        if not has_fts:
+            return 0
+        fts_q = f"NEAR({' '.join(chr(34) + t.replace(chr(34), '') + chr(34) for t in q_toks)}, 2)"
+        rows = sqlite_conn.execute(
+            "SELECT s.sefaria_ref FROM segments_fts f JOIN segments s ON s.rowid = f.rowid WHERE segments_fts MATCH ? LIMIT 60",
+            (fts_q,),
+        ).fetchall()
+    except sqlite3.Error:
+        return 0
+    works = {_work_prefix_for_dispersion(str(r[0] or "")) for r in rows if r and r[0]}
+    count = len(works)
+    if db_file:
+        if len(_DISPERSION_CACHE) > 2048:
+            _DISPERSION_CACHE.clear()
+        _DISPERSION_CACHE[ck] = count
+    return count
+
+
 def _score_lexical_fidelity(
     cit: dict[str, Any],
     anchor_text: str,
@@ -691,14 +755,23 @@ def _score_lexical_fidelity(
     if cit.get("source_text_available") is False or not target_text.strip():
         if cit.get("source_text_available") is False:
             flags.append("UNVERIFIED_EXTERNAL_TEXT")
-            return 0.72, flags, None
+            return 0.45, flags, None
         return 0.25, flags, None
 
-    a_stems = _content_stems(anchor_text)
+    mode = str(cit.get("citation_mode") or "")
+    claim_text = strip_cue_and_formula_tokens(anchor_text)
+    if mode != "explicit_locus" and len(anchor_text.split()) >= 2 and is_generic_cue_or_stock_formula(anchor_text):
+        if not _content_stems(claim_text):
+            flags.append("GENERIC_CUE_OR_GLUE_ANCHOR")
+            return 0.45, flags, None
+
+    eval_anchor = claim_text if _content_stems(claim_text) else anchor_text
+    a_stems = _content_stems(eval_anchor)
     if not a_stems:
-        if cit.get("citation_mode") == "explicit_locus":
+        if mode == "explicit_locus":
             return 0.78, flags, None
-        return 0.65, flags, None
+        flags.append("GENERIC_CUE_OR_GLUE_ANCHOR")
+        return 0.45, flags, None
 
     # Compare against both raw target and Ketiv-stripped target (`קִּיְּמוּ (וקבל) [וְקִבְּלוּ]`)
     t_stems_raw = _content_stems(target_text)
@@ -710,7 +783,7 @@ def _score_lexical_fidelity(
     a_bi = {(a_stems[i], a_stems[i + 1]) for i in range(len(a_stems) - 1)}
     for t_stems in (t_stems_raw, t_stems_qere):
         win_ov, bounds = _best_window_stem_overlap(a_stems, t_stems)
-        raw_ov = cm.asymmetric_word_overlap(anchor_text, target_text)
+        raw_ov = cm.asymmetric_word_overlap(eval_anchor, target_text)
         t_bi = {(t_stems[i], t_stems[i + 1]) for i in range(len(t_stems) - 1)}
         bi_rec = (len(a_bi & t_bi) / max(1, len(a_bi))) if a_bi else win_ov
         sc = min(1.0, max(win_ov, raw_ov) * 0.65 + bi_rec * 0.35)
@@ -719,7 +792,6 @@ def _score_lexical_fidelity(
             best_bounds = bounds
 
     score = best_score
-    mode = str(cit.get("citation_mode") or "")
     if mode == "paraphrase":
         score = min(1.0, max(score, best_score * 0.90 + 0.18))
     elif mode == "explicit_locus":
@@ -744,12 +816,14 @@ def _score_relevance(
 ) -> tuple[float, list[str]]:
     flags: list[str] = []
     if cit.get("source_text_available") is False or not target_text.strip():
-        return (0.72 if cit.get("source_text_available") is False else 0.30), flags
+        return (0.45 if cit.get("source_text_available") is False else 0.30), flags
 
     mode = str(cit.get("citation_mode") or "")
-    a_stems = _content_stems(anchor_text)
+    claim_text = strip_cue_and_formula_tokens(anchor_text)
+    eval_anchor = claim_text if _content_stems(claim_text) else anchor_text
+    a_stems = _content_stems(eval_anchor)
     if not a_stems:
-        return (0.76 if mode == "explicit_locus" else 0.65), flags
+        return (0.76 if mode == "explicit_locus" else 0.45), flags
 
     t_stems = _content_stems(_KETIV_PARENS_RE.sub(" ", target_text))
     t_variants = {v for ts in t_stems for v in _stem_with_proclitic_variants(ts)}
@@ -1508,6 +1582,22 @@ def score_citation(
 
     lex_s, f_lex, matched_bounds = _score_lexical_fidelity(cit, anchor_text, target_text)
     rel_s, f_rel = _score_relevance(cit, anchor_text, target_text, ctx, lexical_fidelity=lex_s)
+
+    # Work-dispersion entropy guard: short unattributed anchors matching >= 8 distinct works cannot auto-accept
+    claim_for_disp = strip_cue_and_formula_tokens(anchor_text)
+    disp_stems = _content_stems(claim_for_disp)
+    mode_s = str(cit.get("citation_mode") or "")
+    if (
+        cit.get("source_text_available") is not False
+        and mode_s != "explicit_locus"
+        and 1 <= len(set(disp_stems)) <= 4
+        and not has_local_explicit_cue(cit, seg_raw)
+    ):
+        disp_cnt = _anchor_work_dispersion(claim_for_disp, sqlite_conn=sqlite_conn)
+        if disp_cnt >= 8 or is_generic_cue_or_stock_formula(anchor_text):
+            if "HIGH_DISPERSION_STOCK_IDIOM" not in f_rel:
+                f_rel.append("HIGH_DISPERSION_STOCK_IDIOM")
+            rel_s = min(rel_s, 0.55)
     top_s, f_top = _score_topic_alignment(
         cit, anchor_text, window_text, target_text, maamar_doc, ctx, lexical_fidelity=lex_s
     )
@@ -1544,6 +1634,8 @@ def score_citation(
         min(1.0, max(0.0, (1.0 - thresholds.bottleneck_weight) * w_mean + thresholds.bottleneck_weight * min_dim)),
         4,
     )
+    if cit.get("source_text_available") is False:
+        composite = min(composite, 0.45)
 
     all_flags: list[str] = []
     for f in f_lex + f_rel + f_top + f_ctx + f_wrk + f_spn + f_chn + f_chr:
@@ -1590,6 +1682,8 @@ def score_citation(
         "CLAUSE_CROSSING_SPAN",
         "PARTIAL_OVERLAP_SPAN",
         "AMBIGUOUS_TITLE_MISMATCH",
+        "GENERIC_CUE_OR_GLUE_ANCHOR",
+        "HIGH_DISPERSION_STOCK_IDIOM",
     }
     if (
         min_dim < thresholds.escalate_min_dim
@@ -1691,6 +1785,8 @@ SEVERE_ACTION_FLAGS: frozenset[str] = frozenset(
         "DANGLING_PREFIX_TAIL",
         "PARTIAL_OVERLAP_SPAN",
         "AMBIGUOUS_TITLE_MISMATCH",
+        "GENERIC_CUE_OR_GLUE_ANCHOR",
+        "HIGH_DISPERSION_STOCK_IDIOM",
     }
 )
 

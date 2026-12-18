@@ -1164,6 +1164,16 @@ def main(argv: list[str] | None = None) -> int:
                                     "diyuk_check.diyuk_span",
                                     errs,
                                 )
+                                if isinstance(dc_span, list) and len(dc_span) == 2:
+                                    ds_v, de_v = int(dc_span[0]), int(dc_span[1])
+                                    for qs_pair in cit.get("quote_spans") or []:
+                                        if isinstance(qs_pair, list) and len(qs_pair) == 2:
+                                            qs_v, qe_v = int(qs_pair[0]), int(qs_pair[1])
+                                            if (qs_v < ds_v < qe_v < de_v) or (ds_v < qs_v < de_v < qe_v):
+                                                errs.add(
+                                                    f"maamar({mid}).cit({cid})",
+                                                    f"Crossing overlap between quote_spans [{qs_v}:{qe_v}] and diyuk_span [{ds_v}:{de_v}]",
+                                                )
                             for ea_i, ea_item in enumerate(cit.get("extra_anchors") or [], 1):
                                 if "quote_spans" in ea_item:
                                     _validate_excerpt_spans(

@@ -217,8 +217,23 @@ Stop-the-Line red-flag clustering, thread-safe loop circuit breakers, and pause 
 
 ## `smlib/schemas.py` (Pydantic v2 Typed Verdict, Decision, Audit & Domain Schemas)
 
-- Frozen Pydantic v2 models (`extra="forbid"` on strict models, `extra="allow"` only on `_ExtensibleSchemaModel` subclasses `InternalBlindKeyEntry`, `AuditRecordEvaluation`, and `AuditRecord`) enforcing canonical schemas across all blind/author stages and domain boundaries: `BlindCitationVerdict`, `ParallelScores`, `ParallelBlindVerdict`, `OptionCBlindVerdict`, `SelfRefBlindVerdict`, `TypoTriageVerdict`, `TypoBlindVerdict`, `VagueAuthorWitness`, `VagueAuthorDecision`, `CueAuthorDecision`, `SelfRefAuthorDecision`, `RTDisambiguationDecision`, `HydeExpansionDecision`, `InternalBlindKeyEntry`, `AuditRecordEvaluation`, `AuditRecord`, `ZoneToken`, `ZoneRule`, `CitationZone`, `ZoneCompatibilityOutcome`, `RerankSliceKey`, `CoreCitationOutcome`, `GirsaResolution`, `ReviewDeterministicIssue`, `ReviewShardSummary`, `ReviewPacketEntry`, `ReviewPacketManifest`.
+- Frozen Pydantic v2 models (`extra="forbid"` on strict models, `extra="allow"` only on `_ExtensibleSchemaModel` subclasses `InternalBlindKeyEntry`, `AuditRecordEvaluation`, and `AuditRecord`) enforcing canonical schemas across all blind/author stages and domain boundaries: `BlindCitationVerdict`, `ParallelScores`, `ParallelBlindVerdict`, `OptionCBlindVerdict`, `SelfRefBlindVerdict`, `TypoTriageVerdict`, `TypoBlindVerdict`, `VagueAuthorWitness`, `VagueAuthorDecision`, `CueAuthorDecision`, `SelfRefAuthorDecision`, `RTDisambiguationDecision`, `HydeExpansionDecision`, `InternalBlindKeyEntry`, `AuditRecordEvaluation`, `AuditRecord`, `ZoneToken`, `ZoneRule`, `CitationZone`, `ZoneCompatibilityOutcome`, `RerankSliceKey`, `CoreCitationOutcome`, `GirsaResolution`, `ReviewDeterministicIssue`, `ReviewShardSummary`, `ReviewPacketEntry`, `ReviewPacketManifest`, `SpanEdgeFeedback`, `HardNegativeCanaryRecord`, `AuditGateSummary`.
 - Shared status-lattice & field-extraction helpers: `resolve_citation_mode_and_status(...)`, `extract_raw_verdict_fields(...)`, and `trim_word_boundary`-backed claim normalization.
+
+---
+
+## `smlib/hebrew_norm.py` & `smlib/hebrew_text.py` (Recent Additions)
+
+- `center_chiddush_excerpt(full_text, anchor_query, *, cited_excerpts=(), footnote_he="", max_len=720)`: asymmetric 20%/80% setup-to-chiddush excerpt windowing snapped to Hebrew sentence boundaries (with HTML tag cleanup and quote masking).
+- `check_excerpt_footnote_entailment(excerpt_he, footnote_he)`: returns `(recall, matched_stems, total_footnote_stems)` verifying parallel excerpt grounding.
+- `strip_raw_chunk_suffix(display_ref_he)`: strips trailing `(קטע ...)` and `#NNN` Otzaria chunk markers.
+
+---
+
+## `smlib/adaptive_learning.py` & `smlib/blind.py` (Recent Additions)
+
+- `"span_alignment"` pipeline (`learned_left_edge_particles`, `suppressed_left_edge_particles`, `learned_dangling_angle_tails`) + `BASE_LEFT_EDGE_POLARITY_STEMS` (`{"לא", "אין"}`), `get_learned_left_edge_particles()`, `get_learned_dangling_angle_tails()`, `record_span_alignment_feedback()`, and `mine_corpus_span_edge_particles()`.
+- `"core_citation.hard_negative_canaries"`: `record_hard_negative_canary()`, `get_hard_negative_canaries()`, and `build_hard_negative_canary_sampler(base_sampler, hard_negatives, *, hard_ratio=0.4)` in `smlib.blind`.
 
 ---
 

@@ -48,6 +48,7 @@ from smlib.adaptive_learning import (
 from smlib.audits_store import load_audits_doc
 from smlib.batching import derive_run_seed, pack_batches
 from smlib.blind import (
+    build_hard_negative_canary_sampler,
     coerce_verdict,
     enforce_canary_gate,
     gate,
@@ -57,10 +58,13 @@ from smlib.catalog import classify_citation_usage
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
 from smlib.editorial_sync import sync_shard_editorial
 from smlib.hebrew_norm import (
+    STOPWORDS_HE,
     deduplicate_proclitic_aliases,
+    norm_search_text,
     strip_proclitic_prefix,
     strip_proclitics,
 )
+from smlib.hebrew_text import trim_word_boundary
 from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite, open_sqlite
 from smlib.logging_utils import get_logger
 from smlib.obligation_ledger import fold_construct_he, strip_trailing_locator
@@ -783,6 +787,99 @@ def _load_run_scoped_mids(run_dir: Path) -> set[str] | None:
     return None
 
 
+def _derive_sefaria_hosted_core_works() -> dict[str, tuple[str, ...]]:
+    """Derive canonical Sefaria-hosted core work prefixes from `WorksRegistry` (single source of truth)."""
+    reg = get_works_registry()
+    out: dict[str, tuple[str, ...]] = {}
+    for w in reg.works:
+        if w.sefaria_prefixes:
+            out[w.work_id] = tuple(w.sefaria_prefixes)
+    return out
+
+
+def rescue_core_sefaria_work_ref(
+    cue_token: str,
+    clause_he: str,
+    sqlite_cur: sqlite3.Cursor,
+    *,
+    book_prefixes: list[str] | tuple[str, ...] = (),
+    context_book: str = "",
+) -> list[dict[str, Any]]:
+    """Two-stage typo/acronym-tolerant rescue against Sefaria SQLite before allowing `External:*` fallback."""
+    prefixes = tuple(p for p in book_prefixes if p)
+    if not prefixes:
+        reg = get_works_registry()
+        for w in reg.works:
+            if w.sefaria_prefixes and (cue_token in w.aliases_he or cue_token == w.sefer_he):
+                prefixes = tuple(w.sefaria_prefixes)
+                break
+    if not prefixes:
+        return []
+
+    has_fts = (
+        sqlite_cur.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='segments_fts' LIMIT 1").fetchone()
+        is not None
+    )
+    if not has_fts:
+        return []
+
+    expanded = czm.expand_anchor_rt_shadow(clause_he or "")
+    toks = [t for t in norm_search_text(expanded).split() if len(t) >= 2 and t not in STOPWORDS_HE]
+    if not toks:
+        return []
+
+    like_clauses = " OR ".join("s.sefaria_ref LIKE ?" for _ in prefixes)
+    like_params: list[str] = [f"{p}%" for p in prefixes]
+
+    # Stage A: acronym-expanded FTS5 NEAR match restricted to the cued work's prefixes
+    q_toks_a = toks[:4]
+    results: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for q_mode, q_toks in (("stage_a_near", q_toks_a), ("stage_b_relaxed", toks[:2])):
+        if len(q_toks) < 2 and q_mode == "stage_b_relaxed":
+            continue
+        fts_q = (
+            f"NEAR({' '.join(chr(34) + t.replace(chr(34), '') + chr(34) for t in q_toks)}, 6)"
+            if q_mode == "stage_a_near" and len(q_toks) >= 2
+            else " OR ".join(chr(34) + t.replace(chr(34), "") + chr(34) for t in q_toks)
+        )
+        try:
+            rows = sqlite_cur.execute(
+                f"""
+                SELECT s.sefaria_ref, s.category, s.he_text
+                FROM segments_fts f
+                JOIN segments s ON s.rowid = f.rowid
+                WHERE segments_fts MATCH ? AND ({like_clauses})
+                LIMIT 16
+                """,
+                [fts_q, *like_params],
+            ).fetchall()
+        except sqlite3.Error:
+            rows = []
+        for sref, cat, he_txt in rows:
+            s_key = str(sref or "")
+            if not s_key or s_key in seen:
+                continue
+            seen.add(s_key)
+            ctx_bonus = 1 if (context_book and context_book in s_key) else 0
+            results.append(
+                {
+                    "sefaria_ref": s_key,
+                    "category": str(cat or ""),
+                    "he_excerpt": trim_word_boundary(str(he_txt or ""), 280),
+                    "rescue_stage": q_mode,
+                    "_ctx_bonus": ctx_bonus,
+                }
+            )
+        if results:
+            break
+
+    results.sort(key=lambda r: (-int(r.get("_ctx_bonus") or 0), str(r.get("sefaria_ref") or "")))
+    for r in results:
+        r.pop("_ctx_bonus", None)
+    return results[:6]
+
+
 def scan_uncovered_cues(
     run_dir: Path,
     *,
@@ -974,6 +1071,14 @@ def scan_uncovered_cues(
                         auth_alias=rtok,
                         auth_category=auth["category"],
                     )
+                    if not cands:
+                        cands = rescue_core_sefaria_work_ref(
+                            rtok,
+                            clause_raw,
+                            con.cursor(),
+                            book_prefixes=auth.get("sefaria_book_prefixes", []),
+                            context_book=str(doc.get("section_id") or "").replace("-", " ").title(),
+                        )
                     if rejected_cue_refs:
                         cands = [c for c in cands if str(c.get("sefaria_ref") or "") not in rejected_cue_refs]
                     cue_seq += 1
@@ -1053,6 +1158,25 @@ def prepare_cue_blind(run_dir: Path, canary_seed: int | None = None) -> int:
         ).fetchall()
         seed = canary_seed if canary_seed is not None else derive_run_seed(run_dir.name, "cue_blind")
         rng = random.Random(seed)
+        eff_lp = _effective_learning_path(run_dir)
+        hard_neg_rows: list[tuple[str, str]] = []
+        if eff_lp is not None and eff_lp.is_file():
+            for hn_rec in AdaptiveLearningStore.load(eff_lp).get_hard_negative_canaries(limit=40):
+                h_row = cur.execute(
+                    "SELECT he_text FROM segments WHERE sefaria_ref=?",
+                    (hn_rec.bad_sefaria_ref,),
+                ).fetchone()
+                if h_row and h_row[0]:
+                    hard_neg_rows.append((hn_rec.bad_sefaria_ref, str(h_row[0])))
+
+        def _base_cue_canary_sampler(_rng: random.Random, cnt: int) -> list[tuple[str, str]]:
+            return _rng.sample(canary_pool, k=min(cnt, len(canary_pool))) if canary_pool else []
+
+        mixed_canary_sampler = build_hard_negative_canary_sampler(
+            _base_cue_canary_sampler,
+            hard_neg_rows,
+            hard_ratio=0.4,
+        )
         real_seq = 0
 
         for cid_key, inv_it in sorted(inv_by_id.items()):
@@ -1145,7 +1269,7 @@ def prepare_cue_blind(run_dir: Path, canary_seed: int | None = None) -> int:
                 dec_picked = next(
                     (
                         (dr, dt)
-                        for dr, dt in rng.sample(canary_pool, k=min(12, len(canary_pool)))
+                        for dr, dt in mixed_canary_sampler(rng, min(12, max(len(canary_pool), len(hard_neg_rows))))
                         if _book_prefix_from_ref(dr) != src_bk
                     ),
                     None,
@@ -1168,7 +1292,7 @@ def prepare_cue_blind(run_dir: Path, canary_seed: int | None = None) -> int:
                             "blind_id": cbid,
                             "sm_passage_he": ex,
                             "candidate_ref_he": hrr.resolve_hebrew_ref(dec_ref, dec_ref),
-                            "candidate_text_he": dec_txt[:560],
+                            "candidate_text_he": trim_word_boundary(dec_txt, 560),
                         }
                     )
 

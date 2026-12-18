@@ -15,6 +15,7 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any, TypeGuard
 
@@ -27,6 +28,7 @@ import nikud_aligner as na
 import rashei_tevos_resolver as rtr
 from smlib.blind import try_parse_verdict
 from smlib.catalog import VALID_RELS, VALID_ROLES
+from smlib.hebrew_norm import norm_search_text
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
 from smlib.io import ensure_utf8_stdio
 from smlib.schemas import (
@@ -518,6 +520,12 @@ def validate_parallel(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
             errors.append(f"[{mid}] 'pars' is empty despite {len(cands)} candidate(s)")
             continue
         seen_cids: set[str] = set()
+        dh_counts: Counter[str] = Counter()
+        segs_by_idx_in: dict[int, str] = {
+            int(s.get("seg_index") or s.get("s") or 0): str(s.get("source_raw") or s.get("txt") or "")
+            for s in (src.get("segments") or [])
+            if isinstance(s, dict)
+        }
         iyun_n = 0
         ayen_n = 0
         for pi, sp in enumerate(pars):
@@ -530,6 +538,24 @@ def validate_parallel(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
             elif cid in seen_cids:
                 errors.append(f"[{mid}] Duplicate cid {cid!r}")
             seen_cids.add(cid)
+
+            dh_val = str(sp.get("dh") or sp.get("dibur_hamatchil_he") or "").strip()
+            if dh_val:
+                dh_counts[dh_val] += 1
+                s_idx_raw = sp.get("s") if sp.get("s") is not None else sp.get("seg_index")
+                if s_idx_raw is not None:
+                    try:
+                        s_idx_int = int(s_idx_raw)
+                    except (TypeError, ValueError):
+                        errors.append(f"[{mid}:{cid}] Invalid seg_index {s_idx_raw!r} on parallel")
+                        s_idx_int = None
+                    if s_idx_int is not None and s_idx_int in segs_by_idx_in:
+                        seg_txt = segs_by_idx_in[s_idx_int]
+                        if seg_txt:
+                            seg_toks = {t for t in norm_search_text(seg_txt).split() if len(t) >= 2}
+                            dh_toks = [t for t in norm_search_text(dh_val).split() if len(t) >= 2]
+                            if dh_toks and (sum(1 for t in dh_toks if t in seg_toks) / len(dh_toks)) < 0.5:
+                                errors.append(f"[{mid}:{cid}] dh {dh_val!r} not anchored in seg {s_idx_int}")
 
             tier = sp.get("tier")
             if tier not in ("iyun", "ayen_od"):
@@ -551,6 +577,9 @@ def validate_parallel(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
             if not _is_valid_unpointed_he(fn, min_len=20, max_len=None):
                 errors.append(f"[{mid}:{cid}] Short, vocalized, or non-Hebrew fn")
 
+        for dh_k, dh_cnt in dh_counts.items():
+            if dh_cnt >= 3:
+                errors.append(f"[{mid}] Repeated dh {dh_k!r} used {dh_cnt} times (>= 3)")
         if iyun_n > 4:
             warnings.append(f"[{mid}] iyun count {iyun_n} > recommended max 4")
         if ayen_n > 6:

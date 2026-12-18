@@ -1,0 +1,476 @@
+#!/usr/bin/env python3
+"""Zero-Token Deterministic Corpus Refresh for the 8 Audit-Driven Systemic Fixes.
+
+Safely upgrades existing shards in-place (never mutating `source_raw`, `source_nikud`,
+or `citation_id`):
+  1. Mines recurring left-edge polarity/clause particles into `local_db/pipeline_learning.json`
+     (`mine_corpus_span_edge_particles`).
+  2. Fix 3: Cleans `angle_label_he` (strips `'כיוון: '` prefix, removes singleton/ungrounded/
+     dangling labels, and re-clusters genuine multi-member / expounder angles via
+     `citation_expounder_pipeline.run_stage0`).
+  3. Fix 4: Re-runs `annotate_shard_citations` (adaptive left-edge particles + relaxed 12-20w
+     highlighting + laminar `quote_spans` x `diyuk_span`) and `sanitize_and_verify_girsa_note`.
+  4. Fix 5: Runs `deduplicate_maamar_expounders`.
+  5. Fix 6: Re-runs `link_citation_chains`, scrubs raw `(קטע ...)` / `#NNN` from
+     `collective_witnesses`, and rescores citations via `score_maamar_citations`
+     (capping `avail=False` at `<= 0.45`, cue-masked lexical fidelity, work-dispersion guard).
+  6. Fix 7 + Fix 1: Resolves clean Otzaria `display_ref_he` headings, re-centers cutoff parallel
+     excerpts via `center_chiddush_excerpt` ONLY when full text exists in SQLite and footnote
+     entailment recall >= existing excerpt, and repairs duplicate/off-segment parallel DHs.
+  7. Rebuilds corpus indexes via `rebuild_and_commit_corpus_indexes`.
+
+Usage:
+  uv run python scripts/refresh_corpus_audit_fixes.py --all-shards
+  uv run python scripts/refresh_corpus_audit_fixes.py --all-shards --dry-run
+  uv run python scripts/refresh_corpus_audit_fixes.py --run-dir local_db/runs/<run>
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from pathlib import Path
+import re
+import sqlite3
+import sys
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import citation_chain_builder as ccb
+import citation_expounder_pipeline as cep
+import citation_highlighter as ch
+import parallel_retriever as pr
+import prepare_citation_review_packets as pcrp
+from shard_finalizer import scrub_collective_witness_chunks
+from smlib.adaptive_learning import (
+    DEFAULT_LEARNING_PATH,
+    AdaptiveLearningStore,
+    mine_corpus_span_edge_particles,
+)
+from smlib.audits_store import load_audits_doc
+from smlib.blind import gate
+from smlib.citation_graph import (
+    DEFAULT_GRAPH_DB_PATH,
+    clean_complete_angle_phrase,
+    ensure_citation_graph_schema,
+    is_angle_label_grounded_in_maamar,
+    is_clean_angle_label_he,
+    open_citation_graph,
+)
+from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations
+from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
+from smlib.hebrew_norm import center_chiddush_excerpt, check_excerpt_footnote_entailment
+from smlib.hebrew_text import strip_raw_chunk_suffix
+from smlib.io import ensure_utf8_stdio, fast_loads, open_sqlite
+from smlib.logging_utils import get_logger
+from smlib.schemas import resolve_run_scope
+
+DATA_DIR = ROOT / "data"
+MAAMARIM_DIR = DATA_DIR / "maamarim"
+DEFAULT_SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
+
+log = get_logger("refresh_corpus_audit_fixes")
+_OTZARIA_CHUNK_MARKER_RE = re.compile(r"#\d+$|\(קטע\s+[^)]+\)")
+
+
+def _build_maamar_text(doc: dict[str, Any]) -> str:
+    return " ".join(
+        [
+            str((doc.get("title") or {}).get("header_he") or ""),
+            str((doc.get("mavo") or {}).get("summary_he") or ""),
+            *(
+                f"{s.get('source_raw') or ''} {s.get('step_he') or ''}"
+                for s in (doc.get("segments") or [])
+                if isinstance(s, dict)
+            ),
+        ]
+    )
+
+
+def _fetch_full_parallel_text(sqlite_cur: sqlite3.Cursor, par: dict[str, Any]) -> tuple[str, str, str]:
+    """Return `(full_he_text, work_he, he_ref)` from `sefaria.sqlite` for one parallel entry."""
+    sref = str(par.get("sefaria_ref") or "").strip()
+    if not sref:
+        return ("", "", "")
+    if sref.startswith("Otzaria:") or str(par.get("source_provider") or "") == "otzaria":
+        row = sqlite_cur.execute(
+            "SELECT he_text, work_he, he_ref FROM external_segments WHERE ext_ref=? LIMIT 1",
+            (sref,),
+        ).fetchone()
+        if row:
+            return (str(row[0] or ""), str(row[1] or ""), str(row[2] or ""))
+    row_seg = sqlite_cur.execute(
+        "SELECT he_text, '', he_ref FROM segments WHERE sefaria_ref=? LIMIT 1",
+        (sref,),
+    ).fetchone()
+    if row_seg:
+        return (str(row_seg[0] or ""), "", str(row_seg[2] or ""))
+    row_sm = sqlite_cur.execute(
+        "SELECT he_text, section_title_he, he_ref FROM shem_mishmuel_corpus WHERE unit_ref=? LIMIT 1",
+        (sref,),
+    ).fetchone()
+    if row_sm:
+        return (str(row_sm[0] or ""), str(row_sm[1] or ""), str(row_sm[2] or ""))
+    row_ext = sqlite_cur.execute(
+        "SELECT he_text, work_he, he_ref FROM external_segments WHERE ext_ref=? LIMIT 1",
+        (sref,),
+    ).fetchone()
+    if row_ext:
+        return (str(row_ext[0] or ""), str(row_ext[1] or ""), str(row_ext[2] or ""))
+    return ("", "", "")
+
+
+def _refresh_parallels(
+    doc: dict[str, Any],
+    sqlite_cur: sqlite3.Cursor,
+    stats: Counter[str],
+) -> bool:
+    pars = doc.get("parallels") or []
+    if not pars:
+        return False
+    changed = False
+    segs_by_idx = {int(s["seg_index"]): str(s.get("source_raw") or "") for s in doc.get("segments") or []}
+    cited_excerpts = [
+        str(c.get("canonical_excerpt_he") or "") for c in (doc.get("citations") or []) if c.get("canonical_excerpt_he")
+    ]
+    used_dhs: set[str] = set()
+    dh_counts: Counter[str] = Counter(str(p.get("dibur_hamatchil_he") or "").strip() for p in pars)
+
+    for par in pars:
+        if not isinstance(par, dict):
+            continue
+        sref = str(par.get("sefaria_ref") or "").strip()
+        old_disp = str(par.get("display_ref_he") or "").strip()
+        old_ex = str(par.get("target_excerpt_he") or "")
+        is_otz = sref.startswith("Otzaria:") or str(par.get("source_provider") or "") == "otzaria"
+        needs_cutoff_fix = bool(old_ex and (old_ex.startswith("...") or old_ex.endswith("...") or len(old_ex) >= 500))
+        full_txt = ""
+        work_he = ""
+        he_ref = ""
+        if is_otz or needs_cutoff_fix or _OTZARIA_CHUNK_MARKER_RE.search(old_disp):
+            full_txt, work_he, he_ref = _fetch_full_parallel_text(sqlite_cur, par)
+
+        if is_otz and (full_txt or _OTZARIA_CHUNK_MARKER_RE.search(old_disp) or not old_disp or old_disp == work_he):
+            t_work = work_he or str((par.get("target_work") or {}).get("sefer_he") or "")
+            new_disp = pr.resolve_otzaria_display_ref_he(sref, t_work, he_ref or old_disp, full_txt)
+            if new_disp and new_disp != old_disp:
+                par["display_ref_he"] = new_disp
+                changed = True
+                stats["otzaria_disp_updated"] += 1
+        elif _OTZARIA_CHUNK_MARKER_RE.search(old_disp):
+            cleaned_d = strip_raw_chunk_suffix(old_disp)
+            if cleaned_d and cleaned_d != old_disp:
+                par["display_ref_he"] = cleaned_d
+                changed = True
+                stats["otzaria_disp_updated"] += 1
+
+        if needs_cutoff_fix and full_txt and len(full_txt) > len(old_ex):
+            si = int(par.get("seg_index") or 1)
+            seg_raw = segs_by_idx.get(si, "")
+            fn_he = str(par.get("footnote_he") or par.get("one_line_note_he") or "")
+            new_ex = center_chiddush_excerpt(
+                full_txt,
+                seg_raw,
+                cited_excerpts=cited_excerpts,
+                footnote_he=fn_he,
+                max_len=780,
+            )
+            if new_ex and new_ex != old_ex:
+                old_rec, _, _ = check_excerpt_footnote_entailment(old_ex, fn_he)
+                new_rec, _, _ = check_excerpt_footnote_entailment(new_ex, fn_he)
+                if new_rec >= old_rec:
+                    par["target_excerpt_he"] = new_ex
+                    changed = True
+                    stats["parallel_excerpts_recentered"] += 1
+
+        si_dh = int(par.get("seg_index") or 1)
+        seg_raw_dh = segs_by_idx.get(si_dh, "")
+        old_dh = str(par.get("dibur_hamatchil_he") or "").strip()
+        if seg_raw_dh and (not old_dh or dh_counts.get(old_dh, 0) >= 3 or old_dh in used_dhs):
+            new_dh = pr.derive_segment_anchored_dh(seg_raw_dh, old_dh, used_dhs)
+            if new_dh and new_dh != old_dh:
+                par["dibur_hamatchil_he"] = new_dh
+                changed = True
+                stats["parallel_dh_repaired"] += 1
+        elif old_dh:
+            used_dhs.add(old_dh)
+
+    return changed
+
+
+def refresh_shard_in_place(
+    doc: dict[str, Any],
+    *,
+    sqlite_cur: sqlite3.Cursor,
+    sqlite_conn: sqlite3.Connection,
+    ctx: CitationCorpusContext,
+    overrides: dict[str, Any],
+    learning_path: Path,
+    stats: Counter[str],
+) -> bool:
+    """Apply all deterministic audit fixes idempotently to one shard without touching raw/nikud/citation_id."""
+    changed = False
+    maamar_text = _build_maamar_text(doc)
+
+    # Fix 3: sanitize any existing legacy `'כיוון: '` / dangling / ungrounded angle labels
+    for cit in doc.get("citations") or []:
+        old_lbl = str(cit.get("angle_label_he") or "").strip()
+        if old_lbl:
+            has_exps = bool(cit.get("expounding_sources"))
+            cleaned_lbl = clean_complete_angle_phrase(old_lbl, learning_path=learning_path)
+            if (
+                old_lbl.startswith("כיוון:")
+                or not cleaned_lbl
+                or not is_clean_angle_label_he(cleaned_lbl, learning_path=learning_path)
+                or not is_angle_label_grounded_in_maamar(cleaned_lbl, maamar_text)
+            ):
+                if has_exps and cleaned_lbl and is_angle_label_grounded_in_maamar(cleaned_lbl, maamar_text):
+                    cit["angle_label_he"] = cleaned_lbl
+                else:
+                    cit.pop("angle_label_he", None)
+                    if not has_exps:
+                        cit.pop("angle_id", None)
+                changed = True
+                stats["angle_labels_cleaned"] += 1
+            elif cleaned_lbl != old_lbl:
+                cit["angle_label_he"] = cleaned_lbl
+                changed = True
+                stats["angle_labels_cleaned"] += 1
+
+    # Fix 4: sanitize & verify girsa notes before re-highlighting
+    for cit in doc.get("citations") or []:
+        dc = cit.get("diyuk_check")
+        if isinstance(dc, dict) and dc.get("girsa_variant_note_he"):
+            old_gn = str(dc.get("girsa_variant_note_he") or "")
+            new_gn = ccb.sanitize_and_verify_girsa_note(
+                old_gn,
+                str(cit.get("canonical_excerpt_he") or ""),
+                str((cit.get("source_anchor") or {}).get("exact_text") or ""),
+                category=str(cit.get("category") or ""),
+            )
+            if new_gn != old_gn:
+                if new_gn:
+                    dc["girsa_variant_note_he"] = new_gn
+                else:
+                    dc.pop("girsa_variant_note_he", None)
+                changed = True
+                stats["girsa_notes_cleaned"] += 1
+
+    # Fix 4: adaptive-learning quote_spans + laminar quote_spans x diyuk_span
+    n_hl = ch.annotate_shard_citations(doc, overrides=overrides, learning_path=learning_path)
+    if n_hl:
+        changed = True
+        stats["citations_rehighlighted"] += n_hl
+
+    # Fix 5: intra-maamar expounder dedup & Rishonim Jaccard collapse
+    if cep.deduplicate_maamar_expounders(doc):
+        changed = True
+        stats["expounders_deduped_shards"] += 1
+
+    # Fix 6: strict Tier 5+ cited_via links + collective_witnesses chunk scrub
+    if ccb.link_citation_chains(doc):
+        changed = True
+        stats["chains_relinked_shards"] += 1
+
+    if scrub_collective_witness_chunks(doc):
+        changed = True
+        stats["collective_witness_scrubbed"] += 1
+
+    # Fix 7 + Fix 1: Otzaria headings, chiddush excerpt centering, DH repair
+    if _refresh_parallels(doc, sqlite_cur, stats):
+        changed = True
+
+    # Fix 6 + Fix 2: rescore all citations with avail=False <= 0.45, cue-masking & dispersion guard
+    if doc.get("citations"):
+        old_scores = [((c.get("verification") or {}).get("accuracy_scores") or {}).copy() for c in doc["citations"]]
+        score_maamar_citations(doc, ctx, sqlite_conn=sqlite_conn, write_into_doc=True)
+        new_scores = [(c.get("verification") or {}).get("accuracy_scores") or {} for c in doc["citations"]]
+        if new_scores != old_scores:
+            changed = True
+            stats["citations_rescored_shards"] += 1
+
+    return changed
+
+
+def _run_refresh(
+    shard_paths: list[Path],
+    *,
+    dry_run: bool,
+    sqlite_path: Path,
+    graph_db_path: Path,
+    learning_path: Path,
+) -> int:
+    stats: Counter[str] = Counter()
+    loaded: list[tuple[Path, dict[str, Any]]] = []
+    before_issues: list[Any] = []
+    for sp in shard_paths:
+        doc = fast_loads(sp.read_text(encoding="utf-8"))
+        loaded.append((sp, doc))
+        before_issues.extend(pcrp.audit_shard_deterministic(doc))
+
+    before_sum = pcrp.summarize_audit_issues(before_issues, len(loaded))
+    print(
+        f"[before] shards={before_sum.shards_checked} P0={before_sum.p0_count} "
+        f"P1={before_sum.p1_count} P2={before_sum.p2_count} P3={before_sum.p3_count}"
+    )
+
+    if not dry_run:
+        mined = AdaptiveLearningStore.locked_update(
+            learning_path,
+            lambda store: mine_corpus_span_edge_particles(
+                [d for _, d in loaded],
+                store,
+                run_id="refresh_corpus_audit_fixes_v1",
+            ),
+        )
+        print(f"[adaptive-learning] mined/recorded {mined} left-edge particle observation(s) -> {learning_path}")
+
+    overrides = ch.load_overrides()
+    needed_refs = {
+        str(c.get("sefaria_ref") or "").strip()
+        for _, d in loaded
+        for c in (d.get("citations") or [])
+        if c.get("sefaria_ref")
+    }
+    ctx = CitationCorpusContext.from_sqlite(sqlite_path, needed_refs=needed_refs)
+
+    changed_writes: list[tuple[Path, dict[str, Any]]] = []
+    snapshots: dict[str, tuple[list[tuple[int, str, str]], list[str]]] = {}
+    with open_sqlite(sqlite_path, readonly=True) as con:
+        cur = con.cursor()
+        for sp, doc in loaded:
+            mid_k = str(doc.get("maamar_id") or sp.stem)
+            snapshots[mid_k] = (
+                [
+                    (int(s.get("seg_index") or 0), str(s.get("source_raw") or ""), str(s.get("source_nikud") or ""))
+                    for s in (doc.get("segments") or [])
+                ],
+                [str(c.get("citation_id") or "") for c in (doc.get("citations") or [])],
+            )
+            if refresh_shard_in_place(
+                doc,
+                sqlite_cur=cur,
+                sqlite_conn=con,
+                ctx=ctx,
+                overrides=overrides,
+                learning_path=learning_path,
+                stats=stats,
+            ):
+                post_segs = [
+                    (int(s.get("seg_index") or 0), str(s.get("source_raw") or ""), str(s.get("source_nikud") or ""))
+                    for s in (doc.get("segments") or [])
+                ]
+                post_cids = [str(c.get("citation_id") or "") for c in (doc.get("citations") or [])]
+                gate(
+                    post_segs == snapshots[mid_k][0],
+                    "refresh_corpus_audit_fixes",
+                    "immutable_segment_violation",
+                    f"Shard {mid_k} mutated source_raw/source_nikud during refresh!",
+                )
+                gate(
+                    post_cids == snapshots[mid_k][1],
+                    "refresh_corpus_audit_fixes",
+                    "immutable_citation_id_violation",
+                    f"Shard {mid_k} mutated citation_id order/set during refresh!",
+                )
+                changed_writes.append((sp, doc))
+
+    # Ordered atomic commit of shards + indexes first, then optional citation_graph Stage 0 re-clustering
+    if not dry_run:
+        all_shard_docs: dict[str, dict[str, Any]] = {str(d.get("maamar_id") or sp.stem): d for sp, d in loaded}
+        for sp in sorted(MAAMARIM_DIR.glob("*/*.json")):
+            if sp.stem not in all_shard_docs:
+                d_other = fast_loads(sp.read_text(encoding="utf-8"))
+                all_shard_docs[str(d_other.get("maamar_id") or sp.stem)] = d_other
+        audits_dir = DATA_DIR / "audits"
+        audits_doc = load_audits_doc(audits_dir, manifest={}, root=ROOT) if audits_dir.exists() else None
+        gate(
+            audits_doc is not None,
+            "refresh_corpus_audit_fixes",
+            "missing_audits_dir",
+            f"Missing audits directory: {audits_dir}",
+        )
+        assert_audits_doc = audits_doc if audits_doc is not None else {}
+        rebuild_and_commit_corpus_indexes(
+            data_dir=DATA_DIR,
+            shard_docs=all_shard_docs,
+            audits_doc=assert_audits_doc,
+            sqlite_path=sqlite_path,
+            changed_shard_writes=changed_writes,
+            stage="refresh_corpus_audit_fixes",
+        )
+
+        if graph_db_path.parent.is_dir():
+            with open_sqlite(sqlite_path, readonly=True) as s_con:
+                with open_citation_graph(graph_db_path) as g_con:
+                    ensure_citation_graph_schema(g_con)
+                    stage0_res = cep.run_stage0(
+                        shard_paths,
+                        sqlite_cur=s_con.cursor(),
+                        graph_conn=g_con,
+                        write_shards=True,
+                        learning_path=learning_path,
+                    )
+                    print(f"[citation-graph] stage0: {stage0_res}")
+        else:
+            log.warning("Graph DB directory missing (%s); skipped citation_graph stage0 re-clustering.", graph_db_path)
+
+        after_issues = []
+        for sp in shard_paths:
+            d_now = fast_loads(sp.read_text(encoding="utf-8"))
+            after_issues.extend(pcrp.audit_shard_deterministic(d_now))
+    else:
+        after_issues = []
+        for _sp, doc in loaded:
+            after_issues.extend(pcrp.audit_shard_deterministic(doc))
+
+    after_sum = pcrp.summarize_audit_issues(after_issues, len(loaded))
+    print(
+        f"[after]  shards={after_sum.shards_checked} P0={after_sum.p0_count} "
+        f"P1={after_sum.p1_count} P2={after_sum.p2_count} P3={after_sum.p3_count}"
+    )
+    print(f"[changed_shards] {len(changed_writes)} / {len(loaded)} {'(dry-run)' if dry_run else '(written)'}")
+    print(f"[stats] {dict(sorted(stats.items()))}")
+    all_keys = sorted(set(before_sum.defect_counts) | set(after_sum.defect_counts))
+    print("[defect_deltas]")
+    for k in all_keys:
+        b = before_sum.defect_counts.get(k, 0)
+        a = after_sum.defect_counts.get(k, 0)
+        if b != a or a > 0:
+            print(f"  {k}: {b} -> {a} ({a - b:+d})")
+    return 0
+
+
+def main() -> int:
+    ensure_utf8_stdio()
+    ap = argparse.ArgumentParser(description="Deterministic zero-token refresh for the 8 audit-driven systemic fixes")
+    scope = ap.add_mutually_exclusive_group(required=True)
+    scope.add_argument("--all-shards", action="store_true", help="Refresh all shards under data/maamarim/")
+    scope.add_argument("--run-dir", help="Path to local_db/runs/<run_id> to scope refresh")
+    ap.add_argument("--dry-run", action="store_true", help="Report exact changes/deltas without writing files")
+    args = ap.parse_args()
+
+    if args.all_shards:
+        shard_paths = sorted(MAAMARIM_DIR.glob("*/*.json"))
+    else:
+        shard_paths = list(resolve_run_scope(Path(args.run_dir), MAAMARIM_DIR).shard_paths)
+
+    if not shard_paths:
+        log.warning("No shards matched scope; nothing to do.")
+        return 0
+
+    return _run_refresh(
+        shard_paths,
+        dry_run=bool(args.dry_run),
+        sqlite_path=DEFAULT_SQLITE_PATH,
+        graph_db_path=DEFAULT_GRAPH_DB_PATH,
+        learning_path=DEFAULT_LEARNING_PATH,
+    )
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

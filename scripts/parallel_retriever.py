@@ -55,9 +55,9 @@ import rashei_tevos_resolver as rtr
 import source_license_resolver as slr
 import temporal_selfref_resolver as tsr
 from smlib import hebrew_norm as hn
+from smlib import hebrew_text as ht
 from smlib import topic_matcher as tm
 from smlib import work_matcher as wm
-import verify_and_resolve_extractions as vae
 from smlib.adaptive_learning import AdaptiveLearningStore, resolve_learning_path
 from smlib.audits_store import load_audits_doc, save_sharded_audits
 from smlib.batching import derive_run_seed, pack_batches
@@ -1487,14 +1487,17 @@ def _apply_prefilter_and_enrich(
             prov, _raw_title = hrr.strip_external_ref_prefix(rkey)
             prov = normalize_source_provider(prov or "otzaria")
             ext_url = src_url or "https://otzaria.org/"
-            try:
-                disp_he = (
-                    he_ref_db
-                    if (he_ref_db and hrr.validate_display_ref_completeness(rkey, he_ref_db) is None)
-                    else hrr.resolve_hebrew_ref(rkey, he_ref_db)
-                )
-            except ValueError:
-                continue
+            if prov == "otzaria" or rkey.startswith("Otzaria:"):
+                disp_he = resolve_otzaria_display_ref_he(rkey, sefer_he or "", he_ref_db or "", clean_txt)
+            else:
+                try:
+                    disp_he = (
+                        he_ref_db
+                        if (he_ref_db and hrr.validate_display_ref_completeness(rkey, he_ref_db) is None)
+                        else hrr.resolve_hebrew_ref(rkey, he_ref_db)
+                    )
+                except ValueError:
+                    continue
         else:
             s_url = src_url or epc.sefaria_url_for_ref(rkey)
             try:
@@ -1524,8 +1527,18 @@ def _apply_prefilter_and_enrich(
                 best_seg = s_i
 
         seg_q = prof["seg_queries"].get(best_seg, prof["q_global"])
-        stitched_txt = _stitch_adjacent_context(con, stbl, rkey, clean_txt, max_chars=1100)
-        excerpt = vae.center_excerpt(stitched_txt, seg_q, max_len=820)
+        unit_cited_excerpts = [
+            str(c.get("canonical_excerpt_he") or "")
+            for c in (unit.get("citations") or [])
+            if c.get("canonical_excerpt_he")
+        ]
+        stitched_txt = _stitch_adjacent_context(con, stbl, rkey, clean_txt, max_chars=1200)
+        excerpt = hn.center_chiddush_excerpt(
+            stitched_txt,
+            seg_q,
+            cited_excerpts=unit_cited_excerpts,
+            max_len=820,
+        )
         if len(excerpt.split()) < 10:
             continue
 
@@ -1737,6 +1750,79 @@ def _select_mmr_slate(
             "terms": prof["top_terms"][:10],
         }
     return selected, sparse_item
+
+
+_OTZARIA_H_TAG_RE = re.compile(r"<(?:h[1-3]|b|strong)\b[^>]*>\s*([^<]{2,110}?)\s*</(?:h[1-3]|b|strong)>", re.IGNORECASE)
+_OTZARIA_SIMAN_RE = re.compile(
+    r"((?:סימן|סי'|פרשת|פרשה|ד\"ה|ד״ה|פרק|הלכות)\s+[\u05D0-\u05EA\"'״׳\d][\u05D0-\u05EA\"'״׳\d\s]{1,40})"
+)
+_DH_BOILERPLATE_OPEN_RE = re.compile(r"^(?:שנת\s+[\u05D0-\u05EA\"'״׳]+|והנה|ונראה|ויש\s+להבין|הנה)\s+")
+
+
+def resolve_otzaria_display_ref_he(ext_ref: str, work_he: str, he_ref: str, he_text: str) -> str:
+    """Resolve a clean human-readable Hebrew label for an Otzaria chunk (never `#NNN` or `(קטע ...)`)."""
+    base_work = ht.strip_raw_chunk_suffix(work_he or "").strip(" ,;-–—")
+    if not base_work and ext_ref:
+        _prov, raw_t = hrr.strip_external_ref_prefix(ext_ref)
+        base_work = ht.strip_raw_chunk_suffix(raw_t or "").strip(" ,;-–—")
+    clean_hr = ht.strip_raw_chunk_suffix(he_ref or "").strip(" ,;-–—")
+    if clean_hr and clean_hr != base_work and len(clean_hr) >= len(base_work) + 2:
+        return ht.trim_word_boundary(clean_hr, 80)
+
+    raw_txt = he_text or ""
+    heading = ""
+    for m_tag in _OTZARIA_H_TAG_RE.finditer(raw_txt[:400]):
+        cand_h = ht.clean_he(m_tag.group(1)).strip(" .,;:?!\"'״׳–—-")
+        # Skip heading that merely repeats the book title itself
+        if not cand_h or cand_h == base_work or len(cand_h) < 3 or len(cand_h.split()) > 10:
+            continue
+        heading = cand_h
+        break
+    if not heading:
+        plain = ht.clean_he(raw_txt[:260])
+        m_sim = _OTZARIA_SIMAN_RE.search(plain)
+        if m_sim:
+            heading = ht.trim_word_boundary(m_sim.group(1).strip(" .,;:?!–—-"), 44)
+    if base_work and heading and heading not in base_work:
+        return ht.trim_word_boundary(f"{base_work}, {heading}", 84)
+    return ht.trim_word_boundary(clean_hr or base_work or ext_ref, 80)
+
+
+def derive_segment_anchored_dh(
+    seg_raw: str,
+    preferred_dh: str,
+    used_dhs: set[str],
+) -> str:
+    """Return a clean non-boilerplate `dibur_hamatchil_he` anchored in `seg_raw` without over-reuse."""
+    clean_seg = re.sub(r"\s+", " ", strip_nikud(seg_raw or "")).strip()
+    if not clean_seg:
+        return (preferred_dh or "").strip()
+    seg_toks = {
+        hn.core_hebrew_stem(w) for w in hn.norm_search_text(clean_seg).split() if len(w) >= 2 and w not in STOPWORDS
+    }
+    pref = re.sub(r"\s+", " ", (preferred_dh or "").strip())
+    if pref and pref not in used_dhs:
+        pref_toks = [
+            hn.core_hebrew_stem(w) for w in hn.norm_search_text(pref).split() if len(w) >= 2 and w not in STOPWORDS
+        ]
+        if pref_toks:
+            ov = sum(1 for t in pref_toks if t in seg_toks)
+            if ov >= 2 or (len(pref_toks) <= 2 and ov >= 1) or (ov / len(pref_toks)) >= 0.5:
+                used_dhs.add(pref)
+                return pref
+
+    # Fallback: skip leading boilerplate/year-header words and pick a fresh 6-word anchor inside seg_raw
+    body = _DH_BOILERPLATE_OPEN_RE.sub("", clean_seg).strip()
+    words = body.split()
+    for start_i in range(0, max(1, min(len(words) - 3, 24)), 4):
+        cand = " ".join(words[start_i : start_i + 7]).strip(" .,;:?!")
+        if cand and len(cand) >= 12 and cand not in used_dhs:
+            used_dhs.add(cand)
+            return cand
+    fallback = " ".join(clean_seg.split()[:8]).strip(" .,;:?!")
+    if fallback:
+        used_dhs.add(fallback)
+    return fallback
 
 
 def retrieve_candidates_for_units(
@@ -2193,6 +2279,28 @@ def cmd_retrieve(
         target_k=target_k,
         strict_prefilter=use_prefilter,
     )
+    # Automatically run broadened zero-parallel backfill for any in-scope shard with 0 candidates
+    if use_prefilter and not backfill_zero_parallels:
+        zero_units = [u for u in units if not cands_by_mid.get(u["maamar_id"])]
+        if zero_units:
+            print(
+                f"[auto-backfill] {len(zero_units)} shard(s) returned 0 candidates; running broadened pass...",
+                flush=True,
+            )
+            bf_cands, bf_sparse = retrieve_candidates_for_units(
+                zero_units,
+                run_dir=run_dir,
+                require_embeddings=require_embeddings,
+                target_k=10,
+                strict_prefilter=False,
+            )
+            for z_mid, z_list in bf_cands.items():
+                if z_list:
+                    cands_by_mid[z_mid] = z_list
+            seen_sp = {s.get("maamar_id") for s in sparse_items if isinstance(s, dict)}
+            for sp_it in bf_sparse:
+                if isinstance(sp_it, dict) and sp_it.get("maamar_id") not in seen_sp:
+                    sparse_items.append(sp_it)
     atomic_write_json(run_dir / "candidates.json", cands_by_mid)
     tot = sum(len(v) for v in cands_by_mid.values())
     stream_cov = Counter(c["intellectual_stream"] for v in cands_by_mid.values() for c in v)
@@ -2338,7 +2446,7 @@ def cmd_ground_proposals(run_dir: Path, fetch_proposed: bool = False) -> int:
                         s2 = int(m_r.group(2) or s1) if m_r else 999
                         t_mid = resolve_target_maamar_id(rkey, s1, s2, assembled_by_ch)
 
-                    excerpt = vae.center_excerpt(epc.clean_he(he_text), prof["q_global"], max_len=540)
+                    excerpt = hn.center_chiddush_excerpt(epc.clean_he(he_text), prof["q_global"], max_len=540)
                     cid = f"cand-prop-{grounded_added + 1:04d}"
                     cur_list.append(
                         {
@@ -2617,11 +2725,17 @@ def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
                 )
                 tgt_txt = _format_framed_target(tgt_head, cand["target_excerpt_he"], max_locus_chars=680)
 
+                used_dhs_for_mid: set[str] = {
+                    str(p_ex.get("dibur_hamatchil_he") or "")
+                    for p_ex in proposed_real.values()
+                    if p_ex.get("maamar_id") == mid and p_ex.get("dibur_hamatchil_he")
+                }
+                anchored_dh = derive_segment_anchored_dh(src_raw, str(par.get("dh") or ""), used_dhs_for_mid)
                 proposed_real[blind_id] = {
                     "blind_id": blind_id,
                     "maamar_id": mid,
                     "seg_index": s_idx,
-                    "dibur_hamatchil_he": par.get("dh") or " ".join(src_raw.split()[:8]),
+                    "dibur_hamatchil_he": anchored_dh,
                     "tier": par["tier"],
                     "relationship_type": par["rel"],
                     "guiding_question_he": par.get("gq", ""),

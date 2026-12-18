@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+from collections.abc import Sequence
 import hashlib
 from pathlib import Path
 import re
@@ -39,7 +40,7 @@ from smlib.batching import pack_batches
 from smlib.blind import enforce_canary_gate, gate, inject_canary_decoys, load_verdicts_map
 from smlib.chronology import TIER_EARLY_ACHARONIM, TIER_RISHONIM, classify_witness_chronology
 from smlib.hebrew_norm import expand_search_abbreviations, fold_final_letters, norm_search_text, strip_proclitics
-from smlib.hebrew_text import trim_word_boundary
+from smlib.hebrew_text import strip_diacritics, trim_word_boundary
 from smlib.io import (
     atomic_write_json,
     bump_sqlite_corpus_epoch,
@@ -138,6 +139,139 @@ def _build_commentary_index(
     return dict(idx)
 
 
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+_BOLD_DH_RE = re.compile(r"^\s*(?:<b>|<strong>)\s*([^<]{2,120}?)\s*(?:</b>|</strong>)", re.IGNORECASE)
+_DH_SEP_RE = re.compile(r"(?:\.|—|–|\s-\s|פירוש|כלומר|ר\"ל|ר״ל)")
+_LEADING_DH_PREFIX_RE = re.compile(r"^\s*(?:ד\"ה|ד״ה|בפסוק|פסוק|וכתוב)\s+")
+
+
+def extract_commentary_dh_lemma(commentary_he: str) -> str:
+    """Extract the leading `ד\"ה` lemma (`<= 8` words) from a classical commentary segment."""
+    raw = commentary_he or ""
+    m_bold = _BOLD_DH_RE.match(raw)
+    if m_bold:
+        cand = strip_diacritics(m_bold.group(1)).strip(" .,;:?!\"'״׳–—-")
+        words = cand.split()
+        if 1 <= len(words) <= 8:
+            return " ".join(words)
+    plain = strip_diacritics(_HTML_TAG_RE.sub(" ", raw)).strip()
+    plain = _LEADING_DH_PREFIX_RE.sub("", plain)
+    head = _DH_SEP_RE.split(plain, maxsplit=1)[0].strip(" .,;:?!\"'״׳–—-")
+    words = head.split()
+    if 1 <= len(words) <= 8:
+        return " ".join(words)
+    return ""
+
+
+def _stems_set(text: str) -> set[str]:
+    return set(cg.content_stems(strip_diacritics(_HTML_TAG_RE.sub(" ", text or ""))))
+
+
+def commentary_matches_quoted_clause(
+    commentary_he: str,
+    anchor_exact: str,
+    quote_spans_texts: Sequence[str],
+    base_excerpt: str,
+) -> bool:
+    """Verify a commentary on a long verse (`>= 8` words) matches the quoted clause, not the unquoted half."""
+    base_plain = strip_diacritics(_HTML_TAG_RE.sub(" ", base_excerpt or ""))
+    if len(base_plain.split()) < 8:
+        return True
+    quoted_combined = " ".join(t for t in quote_spans_texts if t) or anchor_exact
+    q_stems = _stems_set(quoted_combined)
+    if not q_stems:
+        return True
+    lemma = extract_commentary_dh_lemma(commentary_he)
+    if lemma:
+        l_stems = _stems_set(lemma)
+        if l_stems:
+            if l_stems & q_stems:
+                return True
+            base_stems = _stems_set(base_plain)
+            unquoted_stems = base_stems - q_stems
+            if unquoted_stems and (l_stems & unquoted_stems):
+                return False
+    body_stems = _stems_set(commentary_he)
+    return bool(body_stems & q_stems)
+
+
+def _shingle3_set(text: str) -> set[tuple[str, str, str]]:
+    stems = cg.content_stems(strip_diacritics(_HTML_TAG_RE.sub(" ", text or "")))
+    if len(stems) < 3:
+        return set()
+    return {(stems[i], stems[i + 1], stems[i + 2]) for i in range(len(stems) - 2)}
+
+
+def _shingle_jaccard(a: set[tuple[str, str, str]], b: set[tuple[str, str, str]]) -> float:
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+def deduplicate_maamar_expounders(doc: dict[str, Any]) -> bool:
+    """Deduplicate `(base_ref, expounder_ref)` across a maamar and collapse near-duplicate Rishonim (`>= 0.75`)."""
+    cits = doc.get("citations") or []
+    if not cits:
+        return False
+    changed = False
+    # Track best owner citation for each `(base_ref, expounder_ref)` across the maamar
+    owner_by_pair: dict[tuple[str, str], tuple[int, int, str]] = {}
+    for cit in cits:
+        base_ref = str(cit.get("sefaria_ref") or "").strip()
+        cid = str(cit.get("citation_id") or "")
+        exps = cit.get("expounding_sources") or []
+        if not exps or not base_ref:
+            continue
+        anc_stems = _stems_set(str((cit.get("source_anchor") or {}).get("exact_text") or ""))
+        for exp in exps:
+            e_ref = str(exp.get("sefaria_ref") or "").strip()
+            if not e_ref:
+                continue
+            e_stems = _stems_set(str(exp.get("excerpt_he") or "") + " " + str(exp.get("one_line_note_he") or ""))
+            ov = len(anc_stems & e_stems)
+            rel_rank = 0 if exp.get("relationship_tier") == "primary_expounder" else 1
+            cand_key = (rel_rank, -ov, cid)
+            pair = (base_ref, e_ref)
+            if pair not in owner_by_pair or cand_key < owner_by_pair[pair]:
+                owner_by_pair[pair] = cand_key
+
+    for cit in cits:
+        exps = cit.get("expounding_sources")
+        if not isinstance(exps, list) or not exps:
+            continue
+        base_ref = str(cit.get("sefaria_ref") or "").strip()
+        cid = str(cit.get("citation_id") or "")
+        kept: list[dict[str, Any]] = []
+        kept_shingles: list[tuple[int, set[tuple[str, str, str]]]] = []
+        for exp in exps:
+            e_ref = str(exp.get("sefaria_ref") or "").strip()
+            pair = (base_ref, e_ref)
+            if base_ref and e_ref and owner_by_pair.get(pair, (0, 0, cid))[2] != cid:
+                changed = True
+                continue
+            e_tier, _ = classify_witness_chronology(e_ref, "")
+            e_sh = _shingle3_set(str(exp.get("excerpt_he") or ""))
+            dup_idx = next(
+                (i for i, (_kt, ksh) in enumerate(kept_shingles) if e_sh and _shingle_jaccard(e_sh, ksh) >= 0.75),
+                -1,
+            )
+            if dup_idx >= 0:
+                changed = True
+                if e_tier < kept_shingles[dup_idx][0]:
+                    kept[dup_idx] = exp
+                    kept_shingles[dup_idx] = (e_tier, e_sh)
+                continue
+            kept.append(exp)
+            kept_shingles.append((e_tier, e_sh))
+        if len(kept) != len(exps):
+            changed = True
+        if kept:
+            cit["expounding_sources"] = kept
+        else:
+            cit.pop("expounding_sources", None)
+    return changed
+
+
 def _find_candidate_expounders_for_citation(
     sqlite_cur: sqlite3.Cursor,
     graph_conn: sqlite3.Connection,
@@ -149,6 +283,8 @@ def _find_candidate_expounders_for_citation(
     has_links_table: bool,
     has_cocit_table: bool,
     commentary_index: dict[str, list[str]],
+    quote_spans_texts: Sequence[str] = (),
+    base_excerpt: str = "",
 ) -> list[tuple[str, str, str, str, str]]:
     """Retrieve classical & Chassidic commentators expounding the same base citation (`<= 8` candidates)."""
     seen: set[str] = set(existing_cands) | {base_ref}
@@ -170,6 +306,8 @@ def _find_candidate_expounders_for_citation(
                 return
         he_txt = str(row[3] or "").strip()
         if len(he_txt) < 20:
+            return
+        if not commentary_matches_quoted_clause(he_txt, anchor_exact, quote_spans_texts, base_excerpt):
             return
         seen.add(sref)
         out.append((sref, str(row[1] or ""), str(row[2] or ""), he_txt, origin_kind))
@@ -272,6 +410,7 @@ def run_stage0(
     sqlite_cur: sqlite3.Cursor,
     graph_conn: sqlite3.Connection,
     write_shards: bool = True,
+    learning_path: Path | None = None,
 ) -> dict[str, Any]:
     """Populate `citation_graph.sqlite`, encode delta vectors, and cluster interpretive angles."""
     tbls = {
@@ -375,6 +514,11 @@ def run_stage0(
 
             # Populate external expounder edges for primary citations
             if tier <= TIER_RISHONIM:
+                q_texts = [
+                    base_he[int(sp[0]) : int(sp[1])]
+                    for sp in (cit.get("quote_spans") or [])
+                    if isinstance(sp, (list, tuple)) and len(sp) >= 2 and 0 <= int(sp[0]) < int(sp[1]) <= len(base_he)
+                ]
                 cands = _find_candidate_expounders_for_citation(
                     sqlite_cur,
                     graph_conn,
@@ -385,6 +529,8 @@ def run_stage0(
                     has_links_table=has_links,
                     has_cocit_table=has_cocit,
                     commentary_index=commentary_index,
+                    quote_spans_texts=q_texts,
+                    base_excerpt=base_he,
                 )
                 for cand_ref, _curl, cand_cat, cand_he, e_kind in cands:
                     c_tier, c_yr = classify_witness_chronology(cand_ref, cand_cat)
@@ -431,12 +577,28 @@ def run_stage0(
     # Cluster each unique touched base_ref ONCE across all shards in scope, then stamp angle metadata
     angle_map_by_ref: dict[str, list[dict[str, Any]]] = {}
     for bref in sorted(base_refs_touched):
-        cg.cluster_angles_for_base_ref(graph_conn, bref, surface_phrases_by_rel=surface_phrases_by_rel)
+        cg.cluster_angles_for_base_ref(
+            graph_conn,
+            bref,
+            surface_phrases_by_rel=surface_phrases_by_rel,
+            learning_path=learning_path,
+        )
         angle_map_by_ref[bref] = cg.get_angle_groups_for_base_ref(graph_conn, bref)
 
     for sp, doc in loaded_docs:
         mid = str(doc.get("maamar_id") or "")
         doc_changed = False
+        maamar_text = " ".join(
+            [
+                str((doc.get("title") or {}).get("header_he") or ""),
+                str((doc.get("mavo") or {}).get("summary_he") or ""),
+                *(
+                    f"{s.get('source_raw') or ''} {s.get('step_he') or ''}"
+                    for s in (doc.get("segments") or [])
+                    if isinstance(s, dict)
+                ),
+            ]
+        )
         for cit in doc.get("citations") or []:
             sref = str(cit.get("sefaria_ref") or "").strip()
             if not sref or cit.get("source_text_available") is False:
@@ -450,19 +612,41 @@ def run_stage0(
             )
             if matched_grp:
                 aid = str(matched_grp["angle_id"])
-                albl = str(matched_grp.get("label_he") or matched_grp.get("angle_label_he") or "")
+                sm_cnt = int(matched_grp.get("sm_count") or len(matched_grp.get("sm_members") or []))
+                ext_cnt = int(matched_grp.get("ext_count") or len(matched_grp.get("ext_members") or []))
+                is_multi_or_exp = sm_cnt >= 2 or ext_cnt >= 1 or bool(cit.get("expounding_sources"))
+                raw_albl = str(matched_grp.get("label_he") or matched_grp.get("angle_label_he") or "").strip()
+                albl = cg.clean_complete_angle_phrase(raw_albl, learning_path=learning_path) if raw_albl else ""
+                if (
+                    is_multi_or_exp
+                    and albl
+                    and cg.is_clean_angle_label_he(albl, learning_path=learning_path)
+                    and cg.is_angle_label_grounded_in_maamar(albl, maamar_text)
+                ):
+                    if cit.get("angle_id") != aid or cit.get("angle_label_he") != albl:
+                        cit["angle_id"] = aid
+                        cit["angle_label_he"] = albl
+                        doc_changed = True
+                        angles_stamped += 1
+                else:
+                    # Drop singleton segment step_he copies, legacy `'כיוון: '` prefixes, and cross-maamar bleeds
+                    if "angle_label_he" in cit:
+                        cit.pop("angle_label_he", None)
+                        doc_changed = True
+                    if not is_multi_or_exp and "angle_id" in cit:
+                        cit.pop("angle_id", None)
+                        doc_changed = True
+            else:
+                # Sanitize existing stale labels if outside any matched angle cluster
                 existing_lbl = str(cit.get("angle_label_he") or "").strip()
-                should_update_lbl = (
-                    (not existing_lbl)
-                    or (not cg.is_clean_angle_label_he(existing_lbl))
-                    or existing_lbl.startswith("כיוון:")
-                )
-                new_lbl = albl if (should_update_lbl or not existing_lbl) else existing_lbl
-                if cit.get("angle_id") != aid or cit.get("angle_label_he") != new_lbl:
-                    cit["angle_id"] = aid
-                    cit["angle_label_he"] = new_lbl
+                if existing_lbl and (
+                    existing_lbl.startswith("כיוון:")
+                    or not cg.is_clean_angle_label_he(existing_lbl, learning_path=learning_path)
+                    or not cg.is_angle_label_grounded_in_maamar(existing_lbl, maamar_text)
+                ):
+                    cit.pop("angle_label_he", None)
+                    cit.pop("angle_id", None)
                     doc_changed = True
-                    angles_stamped += 1
 
         if doc_changed and write_shards:
             atomic_write_json(sp, doc)
@@ -531,7 +715,16 @@ def prepare_s1(
                 if r_ref in seg_cited_refs:
                     continue
                 r_row = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (r_ref,)).fetchone()
-                c_txt = trim_word_boundary(str(r_row[0] or ""), 280) if r_row else ""
+                c_txt_full = str(r_row[0] or "") if r_row else ""
+                base_ex = str(cit.get("canonical_excerpt_he") or anchor_ex)
+                q_texts = [
+                    base_ex[int(sp[0]) : int(sp[1])]
+                    for sp in (cit.get("quote_spans") or [])
+                    if isinstance(sp, (list, tuple)) and len(sp) >= 2 and 0 <= int(sp[0]) < int(sp[1]) <= len(base_ex)
+                ]
+                if c_txt_full and not commentary_matches_quoted_clause(c_txt_full, anchor_ex, q_texts, base_ex):
+                    continue
+                c_txt = trim_word_boundary(c_txt_full, 280) if r_row else ""
                 if not c_txt:
                     continue
                 bid = f"es1-{mid}-s{si:02d}-{cit['citation_id']}-{idx_r}"
@@ -782,13 +975,17 @@ def merge_s2(
                     if len(deduped) >= 3:
                         break
                 cit["expounding_sources"] = deduped
-                cit["angle_label_he"] = deduped[0]["angle_label_he"]
-                if not cit.get("angle_id"):
-                    cit["angle_id"] = (
-                        "ang-" + hashlib.sha1(deduped[0]["angle_label_he"].encode("utf-8")).hexdigest()[:8]
-                    )
+                clean_lbl = cg.clean_complete_angle_phrase(deduped[0]["angle_label_he"])
+                if clean_lbl:
+                    cit["angle_label_he"] = clean_lbl
+                    if not cit.get("angle_id"):
+                        cit["angle_id"] = "ang-" + hashlib.sha1(clean_lbl.encode("utf-8")).hexdigest()[:8]
+                else:
+                    cit.pop("angle_label_he", None)
                 expounders_attached += len(deduped)
                 changed = True
+        if deduplicate_maamar_expounders(doc):
+            changed = True
         if changed:
             changed_writes.append((sp, doc))
             shards_updated += 1

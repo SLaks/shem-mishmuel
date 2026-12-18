@@ -28,13 +28,16 @@ SCRIPTS_DIR = Path(__file__).resolve().parents[1]
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+from .adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
 from .hebrew_norm import (
     STOPWORDS_HE,
     expand_search_abbreviations,
     fold_final_letters,
+    matches_with_proclitics,
     norm_search_text,
     strip_proclitics,
 )
+from .hebrew_text import strip_diacritics, trim_word_boundary
 from .io import bump_sqlite_corpus_epoch, get_sqlite_corpus_epoch, open_sqlite
 from .logging_utils import get_logger
 
@@ -55,6 +58,9 @@ __all__ = [
     "score_edge_for_context",
     "rank_edges_for_context",
     "record_edge_feedback",
+    "is_clean_angle_label_he",
+    "clean_complete_angle_phrase",
+    "is_angle_label_grounded_in_maamar",
     "cluster_angles_for_base_ref",
     "get_angle_groups_for_base_ref",
     "MIN_BRIDGE_CONTENT_STEMS",
@@ -536,7 +542,102 @@ def record_edge_feedback(
 
 
 _SURFACE_PUNCT_RE = re.compile(r"[^\u05D0-\u05EA\"'״׳\s\-]")
-_TRAILING_CONNECTOR_WORDS = frozenset({"של", "על", "אל", "עם", "מן", "את", "כי", "אשר", "הוא", "היא", "ו", "וב"})
+_ANGLE_CLAUSE_SPLIT_RE = re.compile(r"(?:[.?!;:\n]+|\s[–—-]\s)")
+_BASE_DANGLING_ANGLE_TAIL_STEMS: frozenset[str] = frozenset(
+    {
+        "של",
+        "על",
+        "אל",
+        "מן",
+        "עם",
+        "עד",
+        "בין",
+        "את",
+        "כי",
+        "אשר",
+        "לא",
+        "אין",
+        "או",
+        "גם",
+        "אך",
+        "רק",
+        "אבל",
+        "לפי",
+        "מפני",
+        "מתוך",
+        "כדי",
+        "כמו",
+        "אלא",
+        "הוא",
+        "היא",
+        "יש",
+        "כן",
+        "אף",
+        "הנה",
+        "הביא",
+        "מביא",
+        "איתא",
+        "נאמר",
+        "כתיב",
+        "כתב",
+        "אמר",
+    }
+)
+_DANGLING_TAIL_CACHE: dict[Path, tuple[int, int, frozenset[str]]] = {}
+
+
+def _resolve_dangling_angle_tail_stems(learning_path: Path | None = None) -> frozenset[str]:
+    eff_path = Path(learning_path) if learning_path is not None else DEFAULT_LEARNING_PATH
+    if not eff_path.is_file():
+        return _BASE_DANGLING_ANGLE_TAIL_STEMS
+    try:
+        st = eff_path.stat()
+        sig = (st.st_mtime_ns, st.st_size)
+    except OSError:
+        return _BASE_DANGLING_ANGLE_TAIL_STEMS
+    cached = _DANGLING_TAIL_CACHE.get(eff_path)
+    if cached is not None and cached[:2] == sig:
+        return cached[2]
+    learned = AdaptiveLearningStore.load(eff_path).get_learned_dangling_angle_tails()
+    merged = frozenset(_BASE_DANGLING_ANGLE_TAIL_STEMS | learned)
+    _DANGLING_TAIL_CACHE[eff_path] = (sig[0], sig[1], merged)
+    return merged
+
+
+def _has_unbalanced_angle_brackets(text: str) -> bool:
+    for open_ch, close_ch in (("[", "]"), ("(", ")")):
+        depth = 0
+        for ch in text:
+            if ch == open_ch:
+                depth += 1
+            elif ch == close_ch:
+                depth -= 1
+                if depth < 0:
+                    return True
+        if depth != 0:
+            return True
+    return False
+
+
+def _has_dangling_angle_tail(label: str, *, learning_path: Path | None = None) -> bool:
+    raw = (label or "").strip()
+    if not raw:
+        return True
+    if raw[-1] in (":", ",", "·", "–", "-", ";"):
+        return True
+    body = re.sub(r"^כיוון:\s*", "", raw).strip()
+    if not body:
+        return True
+    raw_last = re.split(r"[\s·]+", body)[-1].strip(".,;:?!()[] \t\n")
+    if any(q in raw_last for q in ('"', "״", "'", "׳")):
+        return False
+    last_tok = raw_last.strip("\"'״׳")
+    if not last_tok:
+        return True
+    if len(last_tok) == 1 and "\u05d0" <= last_tok <= "\u05ea":
+        return True
+    stems = _resolve_dangling_angle_tail_stems(learning_path)
+    return matches_with_proclitics(last_tok, stems)
 
 
 def _is_clean_surface_token(tok: str) -> bool:
@@ -554,10 +655,12 @@ def _is_clean_surface_token(tok: str) -> bool:
     return w_letters[-1] not in ("כ", "מ", "נ", "פ", "צ")
 
 
-def is_clean_angle_label_he(label: str) -> bool:
-    """True when an `angle_label_he` string is non-empty and free of garbled search-stem tokens."""
+def is_clean_angle_label_he(label: str, *, learning_path: Path | None = None) -> bool:
+    """True when an `angle_label_he` is clean, balanced, and does not end mid-clause."""
     raw = (label or "").strip()
     if not raw:
+        return False
+    if _has_unbalanced_angle_brackets(raw):
         return False
     if re.fullmatch(r"כיוון\s+\d+", raw):
         return True
@@ -565,7 +668,59 @@ def is_clean_angle_label_he(label: str) -> bool:
     toks = [t for t in re.split(r"[\s·]+", body) if t.strip(".,;:?!()[]\"'״׳")]
     if not toks:
         return False
-    return all(_is_clean_surface_token(t) for t in toks)
+    if not all(_is_clean_surface_token(t) for t in toks):
+        return False
+    return not _has_dangling_angle_tail(body, learning_path=learning_path)
+
+
+def clean_complete_angle_phrase(
+    text: str,
+    max_chars: int = 58,
+    *,
+    learning_path: Path | None = None,
+) -> str:
+    """Normalize a candidate interpretive-angle label into a complete phrase without `'כיוון: '` prefix."""
+    cleaned = re.sub(r"\s+", " ", (text or "").strip())
+    cleaned = re.sub(r"^כיוון:\s*", "", cleaned).strip()
+    cleaned = re.sub(r"^כיוון\s+(?!\d+$)", "", cleaned).strip()
+    if not cleaned:
+        return ""
+    # Pick the first substantive clause bounded by natural punctuation
+    clauses = [c.strip(" ,;:") for c in _ANGLE_CLAUSE_SPLIT_RE.split(cleaned) if c.strip(" ,;:")]
+    chosen = next((c for c in clauses if len(c) >= 10), clauses[0] if clauses else cleaned)
+    if len(chosen) > max_chars:
+        # Prefer comma boundary before falling back to word-boundary trim
+        comma_parts = [cp.strip() for cp in chosen.split(",") if cp.strip()]
+        if comma_parts and 10 <= len(comma_parts[0]) <= max_chars:
+            chosen = comma_parts[0]
+        else:
+            chosen = trim_word_boundary(chosen, max_chars).rstrip(".,;:–—-· ")
+    dangling = _resolve_dangling_angle_tail_stems(learning_path)
+    words = [w.strip(".,;:?!–—-·") for w in chosen.split() if w.strip(".,;:?!–—-·")]
+    while len(words) >= 2:
+        last = words[-1].strip(".,;:?!()[]\"'״׳")
+        if not last or (len(last) == 1 and "\u05d0" <= last <= "\u05ea") or matches_with_proclitics(last, dangling):
+            words.pop()
+            continue
+        break
+    if len(words) < 2 or not all(_is_clean_surface_token(w) for w in words):
+        return ""
+    candidate = " ".join(words)
+    if not is_clean_angle_label_he(candidate, learning_path=learning_path):
+        return ""
+    return candidate
+
+
+def is_angle_label_grounded_in_maamar(label_he: str, maamar_text: str) -> bool:
+    """True when >= 1 distinctive content stem (len >= 3, non-stopword) from `label_he` appears in `maamar_text`."""
+    lbl_body = re.sub(r"^כיוון:\s*", "", (label_he or "").strip())
+    if not lbl_body or re.fullmatch(r"כיוון\s+\d+", lbl_body):
+        return False
+    m_stems = set(content_stems(strip_diacritics(maamar_text or "")))
+    if not m_stems:
+        return False
+    lbl_stems = [st for st in content_stems(strip_diacritics(lbl_body)) if len(st) >= 3]
+    return any(st in m_stems for st in lbl_stems)
 
 
 def _build_natural_angle_label(
@@ -574,8 +729,9 @@ def _build_natural_angle_label(
     surface_phrases_by_rel: Mapping[str, str] | None,
     *,
     fallback_idx: int,
+    learning_path: Path | None = None,
 ) -> str:
-    """Build a natural Hebrew interpretive-angle label (never raw final-folded search stems)."""
+    """Build a natural Hebrew interpretive-angle label (never `'כיוון: '` prefix or folded stems)."""
     sm_phrases: list[str] = []
     ext_phrases: list[str] = []
     if surface_phrases_by_rel:
@@ -599,35 +755,20 @@ def _build_natural_angle_label(
             for st in content_stems(w):
                 surface_by_stem[st][w] += 1
 
-    # 2. Prefer a clean, concise `step_he` from the cluster's Shem MiShmuel segments
+    # 2. Prefer a complete, clean phrase from the cluster's Shem MiShmuel segments
     if sm_phrases:
         top_set = set(top_stems)
 
         def _phrase_rank(p: str) -> tuple[int, int, int, str]:
             p_stems = set(content_stems(p))
             overlap = len(p_stems & top_set)
-            # Prefer moderate length phrases (<= 46 chars) with strong topical overlap
-            within_cap = 1 if len(p) <= 46 else 0
+            within_cap = 1 if len(p) <= 58 else 0
             return (-within_cap, -overlap, len(p), p)
 
-        best_p = min(sm_phrases, key=_phrase_rank)
-        words = [w.strip(".,;:?!") for w in best_p.split() if w.strip(".,;:?!")]
-        chosen_words: list[str] = []
-        total_len = 0
-        for w in words:
-            add_len = len(w) + (1 if chosen_words else 0)
-            if chosen_words and (len(chosen_words) >= 6 or total_len + add_len > 44):
-                break
-            chosen_words.append(w)
-            total_len += add_len
-        was_truncated = len(chosen_words) < len(words)
-        while len(chosen_words) >= 2 and (
-            chosen_words[-1] in _TRAILING_CONNECTOR_WORDS
-            or (was_truncated and len(chosen_words[-1]) >= 4 and chosen_words[-1].endswith("ת"))
-        ):
-            chosen_words.pop()
-        if len(chosen_words) >= 2 and all(_is_clean_surface_token(w) for w in chosen_words):
-            return f"כיוון: {' '.join(chosen_words)}"
+        for cand_p in sorted(sm_phrases, key=_phrase_rank):
+            clean_lbl = clean_complete_angle_phrase(cand_p, max_chars=58, learning_path=learning_path)
+            if clean_lbl:
+                return clean_lbl
 
     # 3. Fallback: join natural surface words recovered for top_stems (preserving ם/ן/ף/ך/ץ and prefixes)
     picked_words: list[str] = []
@@ -642,11 +783,15 @@ def _build_natural_angle_label(
                 if len(picked_words) >= 3:
                     break
     if picked_words:
-        return "כיוון: " + " · ".join(picked_words)
+        joined = " · ".join(picked_words)
+        if is_clean_angle_label_he(joined, learning_path=learning_path):
+            return joined
 
     clean_stems = [st for st in top_stems if _is_clean_surface_token(st)][:3]
     if len(clean_stems) >= 2:
-        return "כיוון: " + " · ".join(clean_stems)
+        joined = " · ".join(clean_stems)
+        if is_clean_angle_label_he(joined, learning_path=learning_path):
+            return joined
     return f"כיוון {fallback_idx}"
 
 
@@ -656,6 +801,7 @@ def cluster_angles_for_base_ref(
     *,
     sim_threshold: float = 0.72,
     surface_phrases_by_rel: Mapping[str, str] | None = None,
+    learning_path: Path | None = None,
 ) -> list[dict[str, Any]]:
     """Cluster *Shem MiShmuel* & external edges on `base_ref` into shared interpretive angles."""
     rows = conn.execute(
@@ -725,6 +871,7 @@ def cluster_angles_for_base_ref(
             top_stems,
             surface_phrases_by_rel,
             fallback_idx=idx,
+            learning_path=learning_path,
         )
         sm_refs = [r for r, k in cl["members"] if k == "sm_expounds_primary"]
         ext_refs = [r for r, k in cl["members"] if k == "expounds_primary"]

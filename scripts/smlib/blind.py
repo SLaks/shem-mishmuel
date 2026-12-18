@@ -31,6 +31,7 @@ __all__ = [
     "coerce_verdict",
     "load_typed_verdicts_map",
     "inject_canary_decoys",
+    "build_hard_negative_canary_sampler",
 ]
 
 T = TypeVar("T")
@@ -306,3 +307,30 @@ def inject_canary_decoys(
     combined = list(real_items) + decoys
     rng.shuffle(combined)
     return combined, seed
+
+
+def build_hard_negative_canary_sampler(
+    base_sampler: Callable[[random.Random, int], Sequence[T]],
+    hard_negatives: Sequence[T],
+    *,
+    hard_ratio: float = 0.4,
+) -> Callable[[random.Random, int], list[T]]:
+    """Return a decoy sampler mixing historical hard-negative traps with random `base_sampler` decoys."""
+    if not 0.0 <= hard_ratio <= 1.0:
+        raise ValueError(f"hard_ratio must be in [0.0, 1.0], got {hard_ratio}")
+    traps = list(hard_negatives)
+
+    def _mixed_sampler(rng: random.Random, count: int) -> list[T]:
+        if count <= 0:
+            return []
+        if not traps or hard_ratio == 0.0:
+            return list(base_sampler(rng, count))
+        hard_n = min(len(traps), max(1, round(count * hard_ratio)))
+        picked_hard = rng.sample(traps, k=hard_n) if len(traps) > hard_n else list(traps[:hard_n])
+        rem = count - len(picked_hard)
+        picked_base = list(base_sampler(rng, rem)) if rem > 0 else []
+        out = picked_hard + picked_base
+        rng.shuffle(out)
+        return out
+
+    return _mixed_sampler

@@ -38,6 +38,7 @@ __all__ = [
     "clean_html",
     "clean_he",
     "trim_word_boundary",
+    "strip_raw_chunk_suffix",
 ]
 
 # Points + cantillation, excluding U+05BE, U+05C0, U+05C3, U+05C6 (punctuation, not marks).
@@ -103,6 +104,20 @@ def clean_he(s: str | None) -> str:
     """`clean_html` plus removal of zero-width / bidi control characters (ZWJ, ZWNJ, LRM, RLM, BOM)."""
     cleaned = _WS_RE.sub(" ", _ZERO_WIDTH_RE.sub("", clean_html(s))).strip()
     return _normalize_presentation_forms(cleaned)
+
+
+_CHUNK_SUFFIX_RE = re.compile(r"\s*(?:\(קטע\s+[^)]+\)|#\d+)\s*$")
+
+
+def strip_raw_chunk_suffix(display_ref_he: str | None) -> str:
+    """Strip raw Otzaria chunk markers (`(קטע ...)` or trailing `#NNN`) from Hebrew display labels."""
+    s = str(display_ref_he or "").strip()
+    while True:
+        nxt = _CHUNK_SUFFIX_RE.sub("", s).strip()
+        if nxt == s:
+            break
+        s = nxt
+    return s
 
 
 def trim_word_boundary(text: str | None, max_len: int) -> str:

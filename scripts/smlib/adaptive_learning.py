@@ -28,34 +28,55 @@ if __package__ in (None, ""):
         sys.path.insert(0, str(_SCRIPTS_DIR))
     from collections.abc import Collection, Mapping, Sequence
     from smlib.blind import coerce_verdict
-    from smlib.hebrew_norm import STOPWORDS_HE, is_phonologically_impossible_nikud, norm_quotes
-    from smlib.hebrew_text import canonicalize_pointed_hebrew_key, strip_diacritics
+    from pydantic import ValidationError
+    from smlib.hebrew_norm import (
+        STOPWORDS_HE,
+        is_phonologically_impossible_nikud,
+        matches_with_proclitics,
+        norm_quotes,
+        strip_proclitics,
+    )
+    from smlib.hebrew_text import DIACRITICS_RE, canonicalize_pointed_hebrew_key, strip_diacritics, trim_word_boundary
     from smlib.io import atomic_write_json, fast_loads, file_lock
     from smlib.logging_utils import get_logger
     from smlib.schemas import (
         CoreCitationOutcome,
+        HardNegativeCanaryRecord,
         NikudRepairFeedback,
+        SpanEdgeFeedback,
         TypoBlindVerdict,
         TypoTriageVerdict,
         ZoneCompatibilityOutcome,
     )
 else:
     from collections.abc import Collection, Mapping, Sequence
+    from pydantic import ValidationError
     from .blind import coerce_verdict
-    from .hebrew_norm import STOPWORDS_HE, is_phonologically_impossible_nikud, norm_quotes
-    from .hebrew_text import canonicalize_pointed_hebrew_key, strip_diacritics
+    from .hebrew_norm import (
+        STOPWORDS_HE,
+        is_phonologically_impossible_nikud,
+        matches_with_proclitics,
+        norm_quotes,
+        strip_proclitics,
+    )
+    from .hebrew_text import DIACRITICS_RE, canonicalize_pointed_hebrew_key, strip_diacritics, trim_word_boundary
     from .io import atomic_write_json, fast_loads, file_lock
     from .logging_utils import get_logger
     from .schemas import (
         CoreCitationOutcome,
+        HardNegativeCanaryRecord,
         NikudRepairFeedback,
+        SpanEdgeFeedback,
         TypoBlindVerdict,
         TypoTriageVerdict,
         ZoneCompatibilityOutcome,
     )
 
+BASE_LEFT_EDGE_POLARITY_STEMS: frozenset[str] = frozenset({"לא", "אין"})
+
 __all__ = [
     "DEFAULT_LEARNING_PATH",
+    "BASE_LEFT_EDGE_POLARITY_STEMS",
     "RulePolicy",
     "PIPELINE_POLICIES",
     "AdaptiveLearningStore",
@@ -67,6 +88,7 @@ __all__ = [
     "sync_contextual_overrides_to_learning",
     "record_nikud_repair_feedback",
     "mine_corpus_nikud_consensus",
+    "mine_corpus_span_edge_particles",
 ]
 
 
@@ -165,6 +187,12 @@ PIPELINE_POLICIES: dict[str, dict[str, RulePolicy]] = {
         "work_unattributed_precision": RulePolicy("accept", min_count=3, min_distinct_sources=2, min_rate=0.70),
         "paraphrase_to_primary_redirects": RulePolicy("accept", min_count=1, min_distinct_sources=1, min_rate=0.90),
         "homonymous_title_priors": RulePolicy("accept", min_count=1, min_distinct_sources=1, min_rate=0.85),
+        "hard_negative_canaries": RulePolicy("reject", min_count=1, min_distinct_sources=1, min_rate=1.0),
+    },
+    "span_alignment": {
+        "learned_left_edge_particles": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.85),
+        "suppressed_left_edge_particles": RulePolicy("reject", min_count=2, min_distinct_sources=2, min_rate=0.85),
+        "learned_dangling_angle_tails": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.85),
     },
     "nikud": {
         "learned_bigram_overrides": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.95),
@@ -337,7 +365,18 @@ class AdaptiveLearningStore:
                     outcome="reject",
                     source_id=mid,
                     run_id=run_id,
-                    example=row.reason or anchor[:120],
+                    example=row.reason or trim_word_boundary(anchor, 120),
+                )
+                self.record_hard_negative_canary(
+                    HardNegativeCanaryRecord(
+                        maamar_id=mid or "unknown",
+                        anchor_text=trim_word_boundary(anchor, 120),
+                        bad_sefaria_ref=sref,
+                        defect_class=verdict,
+                        category="",
+                        example_context_he=trim_word_boundary(row.reason or anchor, 160),
+                    ),
+                    run_id=run_id,
                 )
                 counts["rejects"] += 1
             elif verdict in ("accepted", "accepted_with_girsa_note"):
@@ -765,6 +804,96 @@ class AdaptiveLearningStore:
                 zid, cat = key.split("=>", 1)
                 if zid and cat:
                     out.add((zid, cat))
+        return out
+
+    def get_learned_left_edge_particles(self) -> frozenset[str]:
+        """Return active prefix-free Hebrew/Aramaic left-edge polarity/clause particle stems."""
+        promoted = self.get_active_set("span_alignment", "learned_left_edge_particles")
+        suppressed = self.get_active_set("span_alignment", "suppressed_left_edge_particles")
+        return frozenset((BASE_LEFT_EDGE_POLARITY_STEMS | promoted) - suppressed)
+
+    def get_learned_dangling_angle_tails(self) -> frozenset[str]:
+        """Return active prefix-free trailing tokens learned as incomplete angle-label endings."""
+        return frozenset(self.get_active_set("span_alignment", "learned_dangling_angle_tails"))
+
+    def record_span_alignment_feedback(
+        self,
+        run_id: str,
+        outcomes: Sequence[SpanEdgeFeedback],
+    ) -> int:
+        """Record adaptive feedback for left-edge span particles and dangling angle tails."""
+        if run_id and self.has_applied_run("span_alignment", run_id):
+            return 0
+        recorded = 0
+        for item in outcomes:
+            raw_tok = _strip_edge_punct(norm_quotes(strip_diacritics(item.particle_stem)))
+            if raw_tok in BASE_LEFT_EDGE_POLARITY_STEMS or raw_tok in _ARAMAIC_SHORT_POLARITY_SEEDS:
+                stem = raw_tok
+            else:
+                stem = strip_proclitics(raw_tok, max_strip=1, min_stem_len=2)
+            if len(stem) < 2 or not re.fullmatch(r"[א-ת]+", stem):
+                continue
+            example = trim_word_boundary(item.example_context_he, 120) if item.example_context_he else ""
+            if item.kind == "dangling_angle_tail":
+                self.record_observation(
+                    "span_alignment",
+                    "learned_dangling_angle_tails",
+                    stem,
+                    outcome="accept" if item.accepted else "reject",
+                    source_id=item.maamar_id,
+                    run_id=run_id,
+                    example=example,
+                )
+            else:
+                outcome_str = "accept" if item.accepted else "reject"
+                self.record_observation(
+                    "span_alignment",
+                    "learned_left_edge_particles",
+                    stem,
+                    outcome=outcome_str,
+                    source_id=item.maamar_id,
+                    run_id=run_id,
+                    example=example,
+                )
+                self.record_observation(
+                    "span_alignment",
+                    "suppressed_left_edge_particles",
+                    stem,
+                    outcome=outcome_str,
+                    source_id=item.maamar_id,
+                    run_id=run_id,
+                    example=example,
+                )
+            recorded += 1
+        if run_id:
+            self.mark_run_applied("span_alignment", run_id)
+        return recorded
+
+    def record_hard_negative_canary(self, record: HardNegativeCanaryRecord, *, run_id: str) -> None:
+        """Persist a verified false-positive citation trap for future Blind Mashgiach Canary pools."""
+        key = make_core_pair_key(record.anchor_text, record.bad_sefaria_ref)
+        self.record_observation(
+            "core_citation",
+            "hard_negative_canaries",
+            key,
+            outcome="reject",
+            source_id=record.maamar_id,
+            run_id=run_id,
+            example=trim_word_boundary(record.example_context_he or record.anchor_text, 160),
+            payload=record.model_dump(),
+        )
+
+    def get_hard_negative_canaries(self, *, limit: int = 100) -> list[HardNegativeCanaryRecord]:
+        """Return active hard-negative Canary trap records (sorted by key for determinism)."""
+        payloads = self.get_active_payloads("core_citation", "hard_negative_canaries")
+        out: list[HardNegativeCanaryRecord] = []
+        for _key, pay in sorted(payloads.items()):
+            try:
+                out.append(HardNegativeCanaryRecord.model_validate(pay))
+            except ValidationError as exc:
+                log.debug("Skipping invalid hard_negative_canary payload %r: %s", _key, exc)
+            if len(out) >= limit:
+                break
         return out
 
     def get_learned_discourse_breaks(self) -> set[str]:
@@ -1450,6 +1579,105 @@ def mine_corpus_nikud_consensus(
 
     store.mark_run_applied("nikud", run_id)
     return {"canon_promoted": canon_promoted, "malformed_promoted": malformed_promoted}
+
+
+_ARAMAIC_SHORT_POLARITY_SEEDS: frozenset[str] = frozenset({"לאו", "לית", "אל", "בל", "בלי", "בלתי", "אינו", "אינה"})
+_SPAN_EDGE_STOP_PUNCT_RE = re.compile(r"[.?!:;,\n]")
+_HE_WORD_EDGE_RE = re.compile(rf"[\u05D0-\u05EA{DIACRITICS_RE.pattern[1:-1]}\"׳״'-]+")
+
+
+def _extract_left_edge_preceding_token(text: str, pos: int) -> str:
+    """Return the Hebrew token immediately left of `pos` without crossing clause punctuation."""
+    i = pos - 1
+    while i >= 0 and (text[i].isspace() or text[i] in "«»\"'״׳–—-־()[]"):
+        if _SPAN_EDGE_STOP_PUNCT_RE.match(text[i]):
+            return ""
+        i -= 1
+    if i < 0 or _SPAN_EDGE_STOP_PUNCT_RE.match(text[i]):
+        return ""
+    end = i + 1
+    while i >= 0 and not text[i].isspace() and text[i] not in "«»–—-־()[].,;:?!":
+        i -= 1
+    return text[i + 1 : end]
+
+
+def mine_corpus_span_edge_particles(
+    shards: Sequence[Mapping[str, Any]],
+    store: AdaptiveLearningStore,
+    *,
+    run_id: str = "corpus_span_edge_particles",
+) -> int:
+    """Mine recurring Hebrew/Aramaic polarity/left-edge particles dropped at `quote_spans` boundaries.
+
+    Inspects the immediately preceding token before each `quote_span` start in `canonical_excerpt_he`;
+    when that token is a short function/polarity stem (`2..4` chars) AND matches (proclitic-aware) a token
+    in `source_anchor.exact_text` or within 2 words left of `source_anchor.char_start` in `source_raw`,
+    records a positive `SpanEdgeFeedback` observation so `AdaptiveLearningStore` auto-promotes recurring
+    particles (`min_count=2, min_distinct_sources=2, min_rate=0.85`).
+    """
+    if run_id and store.has_applied_run("span_alignment", run_id):
+        return 0
+
+    stop_stems = {strip_proclitics(norm_quotes(strip_diacritics(s)), max_strip=1, min_stem_len=2) for s in STOPWORDS_HE}
+    eligible_pool = (
+        {s for s in stop_stems if 2 <= len(s) <= 4} | _ARAMAIC_SHORT_POLARITY_SEEDS | BASE_LEFT_EDGE_POLARITY_STEMS
+    )
+    outcomes: list[SpanEdgeFeedback] = []
+    seen_per_maamar: set[tuple[str, str]] = set()
+
+    for doc in shards:
+        mid = str(doc.get("maamar_id") or "")
+        if not mid:
+            continue
+        segs_by_idx = {int(s["seg_index"]): str(s.get("source_raw") or "") for s in doc.get("segments") or []}
+        for cit in doc.get("citations") or []:
+            if cit.get("source_text_available") is False:
+                continue
+            excerpt = str(cit.get("canonical_excerpt_he") or "")
+            qspans = cit.get("quote_spans") or []
+            if not excerpt or not qspans:
+                continue
+            anc = cit.get("source_anchor") or {}
+            anc_txt = str(anc.get("exact_text") or "")
+            anc_cs = int(anc.get("char_start") or 0)
+            seg_raw = segs_by_idx.get(int(cit.get("seg_index") or 0), "")
+            left_raw_words = [
+                strip_diacritics(m.group(0)).strip(".,;:?!()[]\"'״׳–—-")
+                for m in _HE_WORD_EDGE_RE.finditer(seg_raw[: max(0, anc_cs)])
+            ][-2:]
+            anc_words = [
+                strip_diacritics(m.group(0)).strip(".,;:?!()[]\"'״׳–—-") for m in _HE_WORD_EDGE_RE.finditer(anc_txt)
+            ]
+            evidence_words = [w for w in (left_raw_words + anc_words) if w]
+            for sp in qspans:
+                if not isinstance(sp, (list, tuple)) or len(sp) < 2:
+                    continue
+                qs = int(sp[0])
+                prev_raw = _extract_left_edge_preceding_token(excerpt, qs)
+                if not prev_raw:
+                    continue
+                prev_clean = norm_quotes(strip_diacritics(prev_raw)).strip(".,;:?!()[]\"'״׳–—-")
+                if not prev_clean or not re.fullmatch(r"[א-ת]+", prev_clean):
+                    continue
+                if prev_clean in eligible_pool:
+                    stem = prev_clean
+                else:
+                    stem = strip_proclitics(prev_clean, max_strip=1, min_stem_len=2)
+                if stem not in eligible_pool or (mid, stem) in seen_per_maamar:
+                    continue
+                if any(matches_with_proclitics(ew, (stem,)) for ew in evidence_words):
+                    seen_per_maamar.add((mid, stem))
+                    outcomes.append(
+                        SpanEdgeFeedback(
+                            maamar_id=mid,
+                            particle_stem=stem,
+                            accepted=True,
+                            kind="left_edge_particle",
+                            example_context_he=trim_word_boundary(excerpt[max(0, qs - 16) : int(sp[1]) + 10], 80),
+                        )
+                    )
+
+    return store.record_span_alignment_feedback(run_id, outcomes)
 
 
 def _main() -> int:

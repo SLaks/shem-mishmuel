@@ -34,7 +34,7 @@ from smlib.corpus_quote_memory import (
     find_memory_quote_matches,
     load_corpus_quote_memory,
 )
-from smlib.hebrew_norm import parse_hebrew_gematria, strip_proclitics
+from smlib.hebrew_norm import matches_with_proclitics, parse_hebrew_gematria, strip_proclitics
 from smlib.hebrew_text import strip_diacritics
 from smlib.io import FileBackedCache, get_sqlite_corpus_epoch
 from smlib.logging_utils import get_logger
@@ -460,6 +460,71 @@ def _base_ref_of_commentary(sref: str) -> str:
 
 _CHAIN_BLOCK_DELIMS = ('עכ"ד', 'עכ"ל', 'כ"ק אבי אדמו"ר', 'אבי אדמו"ר')
 _CHAIN_GAP_CUE_RE = re.compile(r"(?:^|[\s,(\[])(?:שכתב|שמפרש|בשם|דאיתא|שנאמר|שנא'|דכתיב|כתיב|כמ\"ש|בפ'|בס'|במאמר|על\s)")
+_CHAIN_QUOTING_VERB_RE = re.compile(r"(?:וז[\"״']ל|שהביא|שמביא|בשם|שכתב|שמפרש)")
+_GIRSA_CLAIM_QUOTE_RE = re.compile(
+    r"(?:במקור|בנוסח|בספריא|במקרא)\s*(?:כתוב|מופיע|איתא|נכתב|:)?\s*[\"״'«]([^\"״'»]{2,60})[\"״'»]"
+)
+
+
+def sanitize_and_verify_girsa_note(
+    note: str,
+    canonical_excerpt_he: str,
+    anchor_text: str,
+    *,
+    category: str = "",
+) -> str:
+    """Clean `'שבספריא'` wording and drop notes asserting canonical text absent from `canonical_excerpt_he`."""
+    cleaned = (note or "").strip()
+    if not cleaned:
+        return ""
+    repl_word = "בנוסח המקרא" if category == "tanach" else "בנוסח המקור"
+    cleaned = re.sub(r"ש?בספריא", repl_word, cleaned)
+    if canonical_excerpt_he.strip():
+        ex_norm = re.sub(r"[\"'״׳.,;:?!()\[\]–—\-־]+", " ", strip_diacritics(canonical_excerpt_he))
+        ex_norm = re.sub(r"\s+", " ", ex_norm).strip()
+        for m in _GIRSA_CLAIM_QUOTE_RE.finditer(cleaned):
+            claimed = re.sub(r"[\"'״׳.,;:?!()\[\]–—\-־]+", " ", strip_diacritics(m.group(1)))
+            claimed = re.sub(r"\s+", " ", claimed).strip()
+            c_words = [w for w in claimed.split() if len(w) >= 2]
+            if not c_words:
+                continue
+            ex_words = ex_norm.split()
+            matched_cnt = sum(
+                1 for cw in c_words if any(ew == cw or matches_with_proclitics(ew, (cw,)) for ew in ex_words)
+            )
+            if matched_cnt / len(c_words) < 0.6:
+                return ""
+    return cleaned
+
+
+def detect_polarity_flip_variant(anchor_text: str, canonical_excerpt_he: str) -> str | None:
+    """Detect short polarity flips (`אלא`↔`ולא`, `יש`↔`אין`, or inserted/dropped `לא`) against the same stem."""
+    a_toks = [t for t in re.sub(r"[\"'״׳.,;:?!()\[\]–—\-־]+", " ", strip_diacritics(anchor_text or "")).split() if t]
+    c_toks = [
+        t for t in re.sub(r"[\"'״׳.,;:?!()\[\]–—\-־]+", " ", strip_diacritics(canonical_excerpt_he or "")).split() if t
+    ]
+    if not a_toks or not c_toks:
+        return None
+    flip_pairs = (("אלא", "ולא"), ("ולא", "אלא"), ("יש", "אין"), ("אין", "יש"))
+    for a_i, a_w in enumerate(a_toks[:-1]):
+        nxt = a_toks[a_i + 1]
+        if len(nxt) < 2:
+            continue
+        for c_i, c_w in enumerate(c_toks[:-1]):
+            c_nxt = c_toks[c_i + 1]
+            if c_nxt == nxt and (a_w, c_w) in flip_pairs:
+                return f"חילוף נוסח: בשם משמואל «{a_w} {nxt}» לעומת «{c_w} {c_nxt}» בנוסח המקור"
+    # Dropped/inserted negation directly before an identical content word (proclitic-aware across all hits)
+    neg_stems = ("לא", "אל", "אין")
+    for idx in range(len(a_toks) - 1):
+        if matches_with_proclitics(a_toks[idx], ("לא",)) and len(a_toks[idx + 1]) >= 3:
+            target_w = a_toks[idx + 1]
+            c_positions = [i for i, tok in enumerate(c_toks) if tok == target_w]
+            if c_positions and all(
+                c_pos == 0 or not matches_with_proclitics(c_toks[c_pos - 1], neg_stems) for c_pos in c_positions
+            ):
+                return f"חילוף נוסח בשלילה: בשם משמואל «{a_toks[idx]} {target_w}» לעומת השמטת שלילה לפני «{target_w}»"
+    return None
 
 
 def _are_chained_outer_inner(
@@ -470,7 +535,7 @@ def _are_chained_outer_inner(
 ) -> bool:
     """
     Determine whether `outer` quotes/introduces `inner` in the same segment.
-    Explicitly preserves links even when `outer["source_text_available"]` is False.
+    Requires explicit local attribution for ALL Tier >= 5 parents (even when unavailable).
     """
     if outer["citation_id"] == inner["citation_id"]:
         return False
@@ -481,10 +546,10 @@ def _are_chained_outer_inner(
     i_cs, i_ce = int(i_anc["char_start"]), int(i_anc["char_end"])
 
     o_tier, _ = classify_witness_chronology(outer.get("sefaria_ref") or "", outer.get("category") or "")
-    # Never let an unattributed Tier >= 5 late work wrap a primary source as `cited_via`
-    if o_tier >= TIER_LATE_ACHARONIM and outer.get("source_text_available", True):
-        if not has_local_explicit_cue(outer, seg_raw):
-            return False
+    # Never let an unattributed Tier >= 5 late work wrap a primary source as `cited_via` (available or unavailable)
+    has_outer_cue = has_local_explicit_cue(outer, seg_raw)
+    if o_tier >= TIER_LATE_ACHARONIM and not has_outer_cue:
+        return False
 
     # 1. Strict anchor span containment (e.g., External:אבני נזר wrapping Sanhedrin 52a / Genesis 27:1)
     if o_cs <= i_cs and i_ce <= o_ce and (o_ce - o_cs) > (i_ce - i_cs):
@@ -520,6 +585,8 @@ def _are_chained_outer_inner(
         ):
             return False
         gap = seg_raw[o_ce:i_cs]
+        if o_tier >= TIER_LATE_ACHARONIM and not _CHAIN_QUOTING_VERB_RE.search(gap):
+            return False
         if (
             "." not in gap
             and "?" not in gap
@@ -1171,7 +1238,14 @@ def run_semantic_diyuk_check(doc: dict[str, Any]) -> bool:
             if phrase:
                 new_dc["diyuk_phrase_he"] = phrase
             if old_note and not is_auto_boilerplate:
-                new_dc["girsa_variant_note_he"] = old_note
+                verified_note = sanitize_and_verify_girsa_note(
+                    old_note,
+                    excerpt,
+                    str((cit.get("source_anchor") or {}).get("exact_text") or ""),
+                    category=str(cit.get("category") or ""),
+                )
+                if verified_note:
+                    new_dc["girsa_variant_note_he"] = verified_note
             if (
                 "diyuk_span" in old_dc
                 and new_dc.get("diyuk_phrase_he") == old_dc.get("diyuk_phrase_he")

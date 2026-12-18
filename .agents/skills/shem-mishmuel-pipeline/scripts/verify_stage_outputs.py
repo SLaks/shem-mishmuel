@@ -1983,10 +1983,28 @@ def scan_post_merge(
                         rseg, cits_by_seg.get(rsi, []), srefs_by_seg.get(rsi, [])
                     )
                 )
+        # Step 7B deterministic citation/span/parallel audit gate (P0 == 0 enforced for in-scope shards)
+        import prepare_citation_review_packets as pcrp
+
+        step7b_issues: list[Any] = []
+        for rdoc in run_docs:
+            step7b_issues.extend(pcrp.audit_shard_deterministic(rdoc))
+        step7b_summary = pcrp.summarize_audit_issues(step7b_issues, len(run_docs))
+        if step7b_summary.p0_count > 0:
+            run_strict_errors.extend(
+                {
+                    "issue_type": f"step7b_{s7b.defect_class}",
+                    "target_id": f"{s7b.maamar_id}:{s7b.target_id or f'seg{s7b.seg_index}'}",
+                    "detail": s7b.message,
+                }
+                for s7b in step7b_issues
+                if s7b.severity == "P0"
+            )
         if run_strict_errors:
             print(
-                f"POST-MERGE GATE FAILED: {len(run_strict_errors)} editorial parity / status lattice error(s) "
-                f"in {run_dir}: {[e['detail'] for e in run_strict_errors[:5]]}"
+                f"POST-MERGE GATE FAILED: {len(run_strict_errors)} editorial parity / status lattice / Step 7B P0 error(s) "
+                f"in {run_dir} (Step 7B: P0={step7b_summary.p0_count}, P1={step7b_summary.p1_count}, "
+                f"P2={step7b_summary.p2_count}): {[e['detail'] for e in run_strict_errors[:5]]}"
             )
             return _finalize_stage_red_flags(
                 "post-merge",

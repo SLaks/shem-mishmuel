@@ -1320,3 +1320,106 @@ def scan_fts_candidates_in_segment(
         )
     out.sort(key=lambda x: (x["w"][0], x["w"][1], x["sefaria_ref"]))
     return out
+
+
+_ANAPHORA_SHAM_WORK_MAP: tuple[tuple[tuple[str, ...], str], ...] = (
+    (('מ"ר', 'מד"ר', "מדרש", "במדרש", 'המ"ר'), "midrash_aggadah"),
+    (('זוה"ק', "זוהר", "בזוהר"), "zohar_kabbalah"),
+    (('רש"י', 'פירש"י', 'ברש"י'), "rishonim"),
+    (("גמ'", "גמרא", 'ש"ס'), "bavli"),
+)
+_CONFUSABLE_PAIRS: dict[str, tuple[str, ...]] = {
+    "ב": ("כ",),
+    "כ": ("ב",),
+    "ד": ("ר",),
+    "ר": ("ד",),
+    "ו": ("י",),
+    "י": ("ו", "א"),
+    "א": ("י",),
+    "ח": ("ת", "ה"),
+    "ת": ("ח",),
+    "ה": ("ח",),
+    "ע": ("צ",),
+    "צ": ("ע",),
+}
+
+
+def resolve_intra_maamar_anaphora(
+    seg_index: int,
+    cue_text: str,
+    prior_citations: Sequence[Mapping[str, Any]],
+) -> str | None:
+    """Resolve anaphoric cues (`במ"ר שם`, `המ"ר`, `בזוה"ק שם`, `ברש"י שם`) to the most recent matching work prefix."""
+    c_nq = hn.norm_quotes(cue_text or "").strip()
+    if not c_nq:
+        return None
+    is_anaphoric = ("שם" in c_nq) or ('הנ"ל' in c_nq) or ('המ"ר' in c_nq)
+    if not is_anaphoric:
+        return None
+    target_cat = ""
+    for triggers, cat_name in _ANAPHORA_SHAM_WORK_MAP:
+        if any(tr in c_nq for tr in triggers):
+            target_cat = cat_name
+            break
+    if not target_cat:
+        return None
+
+    ordered = sorted(
+        (c for c in prior_citations if int(c.get("seg_index") or 0) <= seg_index),
+        key=lambda c: (-int(c.get("seg_index") or 0), -int((c.get("source_anchor") or {}).get("char_start") or 0)),
+    )
+    for cit in ordered:
+        sref = str(cit.get("sefaria_ref") or "").strip()
+        if not sref or sref.startswith("External:"):
+            continue
+        if str(cit.get("category") or "") == target_cat:
+            if "," in sref:
+                return sref.split(",", 1)[0].strip()
+            m = re.match(r"^([A-Za-z\s']+?)(?:\s+\d|$)", sref)
+            return m.group(1).strip() if m else sref
+    return None
+
+
+def expand_anchor_rt_shadow(text: str) -> str:
+    """Expand common Rabbinic acronyms (`פא"פ`, `ב"נ`, `או"א`, etc.) as a read-only retrieval shadow query."""
+    raw = text or ""
+    if not raw or ('"' not in raw and "״" not in raw and "'" not in raw and "׳" not in raw):
+        return raw
+    try:
+        spans = rtr.extract_rashei_tevos(raw, contextual_overrides={})
+    except (ValueError, KeyError):
+        return raw
+    if not spans:
+        return raw
+    out_parts: list[str] = []
+    cursor = 0
+    for sp in sorted(spans, key=lambda s: int(s.get("char_start") or 0)):
+        cs = int(sp.get("char_start") or 0)
+        ce = int(sp.get("char_end") or 0)
+        exp = str(sp.get("expanded_he") or "").strip()
+        if cs < cursor or ce <= cs or not exp:
+            continue
+        out_parts.append(raw[cursor:cs])
+        out_parts.append(exp)
+        cursor = ce
+    out_parts.append(raw[cursor:])
+    return "".join(out_parts)
+
+
+def generate_cue_typo_shadows(token: str) -> list[str]:
+    """Generate non-mutating single-character Rabbinic OCR/print confusable shadows (`רשב"א`↔`רשב"י`, `עירוכין`↔`עירובין`)."""
+    clean = hn.norm_quotes(ht.strip_diacritics(token or "")).strip(".,;:?!()[]–—- ")
+    if len(clean) < 3 or len(clean) > 14:
+        return []
+    shadows: list[str] = []
+    seen: set[str] = {clean}
+    for idx, ch in enumerate(clean):
+        repls = _CONFUSABLE_PAIRS.get(ch)
+        if not repls:
+            continue
+        for rc in repls:
+            cand = clean[:idx] + rc + clean[idx + 1 :]
+            if cand not in seen:
+                seen.add(cand)
+                shadows.append(cand)
+    return shadows

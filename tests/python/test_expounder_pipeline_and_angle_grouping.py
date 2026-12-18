@@ -162,7 +162,7 @@ class TestExpounderPipelineAndAngleGrouping(unittest.TestCase):
                 s0 = cep.run_stage0([sp], sqlite_cur=scur, graph_conn=gconn)
                 self.assertGreaterEqual(s0["nodes_upserted"], 1)
                 self.assertGreaterEqual(s0["edges_upserted"], 2)
-                self.assertGreaterEqual(s0["angles_stamped"], 1)
+                self.assertGreaterEqual(s0["base_refs_clustered"], 1)
 
                 p1 = cep.prepare_s1([sp], run_dir=run_dir, sqlite_cur=scur, graph_conn=gconn)
                 self.assertGreaterEqual(p1["items"], 1)

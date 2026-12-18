@@ -997,8 +997,29 @@ _QUOTE_ONLY_OPENERS_RE = re.compile(
 )
 
 
-def is_quote_only_parallel(target_excerpt_he: str, cited_excerpts_he: Sequence[str]) -> bool:
-    """Return True when a parallel excerpt merely quotes an already-cited Midrash/Gemara without adding insight."""
+_MIDRASH_RECENSION_PREFIXES: tuple[str, ...] = (
+    "Midrash Tanchuma",
+    "Tanchuma Buber",
+    "Bereshit Rabbah",
+    "Shemot Rabbah",
+    "Vayikra Rabbah",
+    "Bamidbar Rabbah",
+    "Devarim Rabbah",
+    "Yalkut Shimoni",
+    "Pesikta Rabbati",
+    "Pesikta DeRav Kahana",
+    "Ein Yaakov",
+)
+
+
+def is_quote_only_parallel(
+    target_excerpt_he: str,
+    cited_excerpts_he: Sequence[str],
+    *,
+    target_ref: str = "",
+    target_category: str = "",
+) -> bool:
+    """Return True when a parallel excerpt merely quotes or recenses an already-cited Midrash/Gemara."""
     if not target_excerpt_he or not cited_excerpts_he:
         return False
     t_norm = norm_search_text(expand_search_abbreviations(target_excerpt_he, include_aramaic=True))
@@ -1008,6 +1029,9 @@ def is_quote_only_parallel(target_excerpt_he: str, cited_excerpts_he: Sequence[s
     t_skels = [skeleton_vav_yod(w) for w in t_words]
     t_set = set(t_skels)
     has_quote_opener = bool(_QUOTE_ONLY_OPENERS_RE.search(norm_quotes(strip_diacritics(target_excerpt_he))))
+    is_midrash_recension = target_category == "midrash_aggadah" or any(
+        (target_ref or "").startswith(pref) for pref in _MIDRASH_RECENSION_PREFIXES
+    )
 
     for cex in cited_excerpts_he:
         if not cex:
@@ -1022,5 +1046,7 @@ def is_quote_only_parallel(target_excerpt_he: str, cited_excerpts_he: Sequence[s
         if overlap_ratio >= 0.72 and novel_words <= 14:
             return True
         if has_quote_opener and overlap_ratio >= 0.55 and novel_words <= 22:
+            return True
+        if is_midrash_recension and overlap_ratio >= 0.55 and novel_words < 12:
             return True
     return False
