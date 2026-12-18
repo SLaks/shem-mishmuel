@@ -93,8 +93,24 @@ DANGLING_ENDS = {
     "וגו",
 }
 
-_LEARNING_STORE = AdaptiveLearningStore.load()
-VAGUE_CUE_RE = compile_vague_cue_pattern(_LEARNING_STORE)
+_VAGUE_CUE_RE_CACHE: re.Pattern[str] | None = None
+
+
+def get_vague_cue_pattern(learning_path: Path | None = None) -> re.Pattern[str]:
+    """Compile vague-cue regex lazily (avoiding import-time disk reads of `pipeline_learning.json`)."""
+    global _VAGUE_CUE_RE_CACHE
+    if learning_path is not None:
+        return compile_vague_cue_pattern(AdaptiveLearningStore.load(learning_path))
+    if _VAGUE_CUE_RE_CACHE is None:
+        _VAGUE_CUE_RE_CACHE = compile_vague_cue_pattern(AdaptiveLearningStore.load())
+    return _VAGUE_CUE_RE_CACHE
+
+
+def __getattr__(name: str) -> Any:
+    if name == "VAGUE_CUE_RE":
+        return get_vague_cue_pattern()
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
 
 LEAD_BACKTRACK_RE = re.compile(
     r"(?:עפ[\"״]י|כמ[\"״]ש|עפי[\"״]מ|ובא\s+הפי[\"׳]|והדבר\s+ידוע|וכי?דוע|כמו\s+ש?כתב[וה]?|"

@@ -46,7 +46,6 @@ from smlib.io import (
     atomic_write_text,
     fetch_segments_map_by_refs,
     open_readonly_or_empty_sqlite,
-    open_sqlite,
 )
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
@@ -93,7 +92,7 @@ def main() -> int:
         for cit in sobj.get("cits", [])
         if cit.get("sefaria_ref")
     }
-    with open_sqlite(DB_PATH, readonly=True) as conn:
+    with open_readonly_or_empty_sqlite(DB_PATH) as conn:
         seg_map = fetch_segments_map_by_refs(conn, all_needed_refs)
         decoy_pool = conn.execute(
             """SELECT sefaria_ref, he_text FROM segments
@@ -101,7 +100,22 @@ def main() -> int:
                  AND LENGTH(he_text) >= 35
                LIMIT 800"""
         ).fetchall()
-    db_texts = {k: row[3] for k, row in seg_map.items()}
+        db_texts: dict[str, str] = {k: row[3] for k, row in seg_map.items()}
+        missing_refs = [r for r in sorted(all_needed_refs) if r not in db_texts]
+        if missing_refs:
+            for off in range(0, len(missing_refs), 400):
+                chunk = missing_refs[off : off + 400]
+                ph = ",".join("?" for _ in chunk)
+                for r_ref, r_txt in conn.execute(
+                    f"SELECT ext_ref, he_text FROM external_segments WHERE ext_ref IN ({ph})", chunk
+                ):
+                    if r_ref and r_txt:
+                        db_texts[str(r_ref)] = str(r_txt)
+                for r_ref, r_txt in conn.execute(
+                    f"SELECT unit_ref, he_text FROM shem_mishmuel_corpus WHERE unit_ref IN ({ph})", chunk
+                ):
+                    if r_ref and r_txt:
+                        db_texts[str(r_ref)] = str(r_txt)
     scorer_ctx = CitationCorpusContext.from_sqlite(DB_PATH, needed_refs=all_needed_refs)
 
     det_audits: list[dict[str, Any]] = []

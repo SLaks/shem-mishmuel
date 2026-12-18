@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import argparse
 from contextlib import ExitStack
-import difflib
 import hashlib
 import json
 import re
@@ -83,7 +82,7 @@ from smlib.catalog import (
     VOLUME_META,
     classify_citation_usage,
 )
-from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
+from smlib.hebrew_text import DIACRITICS_RE, enforce_exact_consonants, strip_diacritics
 from smlib.io import atomic_write_json, atomic_write_text, open_readonly_or_empty_sqlite, open_sqlite
 from smlib.logging_utils import SkipCounter, get_logger
 
@@ -96,25 +95,6 @@ NIKUD_RE = DIACRITICS_RE
 NON_HEB_RE = re.compile(r"[^\u05D0-\u05EA\s]")
 
 strip_nikud = strip_diacritics
-
-
-def enforce_exact_consonants(raw: str, pointed: str) -> str:
-    raw_base = strip_nikud(raw)
-    if strip_nikud(pointed) == raw_base:
-        return pointed
-    r_toks = re.findall(r"\S+|\s+", raw)
-    r_stripped = [strip_nikud(t) for t in r_toks]
-    p_toks = re.findall(r"\S+|\s+", pointed)
-    p_stripped = [strip_nikud(t) for t in p_toks]
-    sm = difflib.SequenceMatcher(None, r_stripped, p_stripped, autojunk=False)
-    out: list[str] = []
-    for tag, i1, i2, j1, j2 in sm.get_opcodes():
-        if tag == "equal":
-            out.extend(p_toks[j1:j2])
-        else:
-            out.extend(r_toks[i1:i2])
-    res = "".join(out)
-    return res if strip_nikud(res) == raw_base else raw
 
 
 def find_pointed_diyuk_substring(anc_text: str, canonical_excerpt_he: str) -> str | None:
@@ -988,15 +968,16 @@ def compile_run_shards(
                 ex = str((cit.get("source_anchor") or {}).get("exact_text") or "")
                 if ex:
                     anchor_by_obj[cid] = norm_cons(ex)
-        store = AdaptiveLearningStore.load(eff_lp)
-        record_core_citation_feedback(
-            store,
-            run_dir.name,
-            internal_mapping=internal_mapping,
-            verdicts_by_bid=verdicts_by_bid,
-            anchor_by_obj_id=anchor_by_obj,
+        AdaptiveLearningStore.locked_update(
+            eff_lp,
+            lambda store: record_core_citation_feedback(
+                store,
+                run_dir.name,
+                internal_mapping=internal_mapping,
+                verdicts_by_bid=verdicts_by_bid,
+                anchor_by_obj_id=anchor_by_obj,
+            ),
         )
-        store.save()
 
     return built_shards, new_audits, raw_topics_out
 
@@ -1090,7 +1071,7 @@ def upgrade_and_rebuild_global_indexes(
                             """
                             SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
                             FROM segments_fts f
-                            JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                            JOIN segments s ON s.rowid = f.rowid
                             WHERE f.he_consonants MATCH ?
                               AND s.word_count <= 2500
                               AND s.category IN ('tanach','bavli','midrash_aggadah','zohar_kabbalah','rishonim')

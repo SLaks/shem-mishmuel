@@ -11,6 +11,7 @@ import tempfile
 import threading
 import unittest
 from pathlib import Path
+from typing import Any, cast
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -81,8 +82,11 @@ class TestCanaryMinDecoysGate(unittest.TestCase):
     def test_min_decoys_blocks_zero_decoy_bypass(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             log_file = Path(tmp) / "issues.jsonl"
-            # Default min_decoys=0 permits empty decoy pools
-            self.assertEqual(blind.enforce_canary_gate(0, 0, log_path=log_file), 0.0)
+            # Explicit min_decoys=0 permits empty decoy pools; omitting min_decoys raises TypeError
+            self.assertEqual(blind.enforce_canary_gate(0, 0, min_decoys=0, log_path=log_file), 0.0)
+            fn = cast(Any, blind.enforce_canary_gate)
+            with self.assertRaises(TypeError):
+                fn(0, 0, log_path=log_file)
 
             # min_decoys > 0 fails loudly when total_decoys is 0
             with self.assertRaises(blind.GateError) as ctx:

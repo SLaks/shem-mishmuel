@@ -762,7 +762,7 @@ def run_resolve_refs(
                         """
                         SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, s.he_ref
                         FROM segments_fts f
-                        JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                        JOIN segments s ON s.rowid = f.rowid
                         WHERE f.he_consonants MATCH ?
                           AND s.word_count <= 2500
                           AND s.category != 'shem_mishmuel'
@@ -894,7 +894,7 @@ def run_resolve_refs(
         label_errors: list[str] = []
         missing_report: list[dict[str, str]] = []
         still_missing_downloadable: list[str] = []
-        ext_matcher = esr.LocalMultiProviderMatcher()
+        ext_matcher = esr.LocalMultiProviderMatcher(db_path=DB_PATH)
         stack.callback(ext_matcher.close)
 
         reg_res = get_works_registry()

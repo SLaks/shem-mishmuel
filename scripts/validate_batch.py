@@ -22,7 +22,6 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import citation_zone_matcher as czm
 import gloss_filter as gf
 import nikud_aligner as na
 import rashei_tevos_resolver as rtr
@@ -206,6 +205,8 @@ def _reconstruct_option_c_seg_texts(seg_in: dict[str, Any]) -> tuple[list[str], 
     """Return `(candidate_raw_forms, token_count_if_toks)` for verbatim gloss checks."""
     if isinstance(seg_in.get("txt"), str):
         txt = seg_in["txt"]
+        import citation_zone_matcher as czm
+
         return [txt], len(czm.tokenize_raw(txt))
     if isinstance(seg_in.get("subs"), list):
         sub_parts = [str(sub[1]) for sub in seg_in["subs"] if isinstance(sub, list) and len(sub) >= 2]

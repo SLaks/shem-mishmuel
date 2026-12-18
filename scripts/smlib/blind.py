@@ -81,8 +81,8 @@ def enforce_canary_gate(
     total_decoys: int,
     false_accepts: int,
     *,
+    min_decoys: int,
     max_rate: float = 0.03,
-    min_decoys: int = 0,
     stage: str = "blind",
     log_path: str | os.PathLike[str] | None = None,
 ) -> float:

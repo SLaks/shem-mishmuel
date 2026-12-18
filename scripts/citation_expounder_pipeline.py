@@ -40,9 +40,16 @@ from smlib.blind import enforce_canary_gate, gate, inject_canary_decoys, load_ve
 from smlib.chronology import TIER_EARLY_ACHARONIM, TIER_RISHONIM, classify_witness_chronology
 from smlib.hebrew_norm import expand_search_abbreviations, fold_final_letters, norm_search_text, strip_proclitics
 from smlib.hebrew_text import trim_word_boundary
-from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, ensure_utf8_stdio, fast_loads, open_sqlite
+from smlib.io import (
+    atomic_write_json,
+    bump_sqlite_corpus_epoch,
+    ensure_utf8_stdio,
+    fast_loads,
+    open_sqlite,
+    sqlite_corpus_write_tx,
+)
 from smlib.logging_utils import get_logger
-from smlib.schemas import ExpounderStage1Verdict, ExpounderStage2Verdict
+from smlib.schemas import ExpounderStage1Verdict, ExpounderStage2Verdict, resolve_run_scope
 
 DATA_DIR = ROOT / "data"
 MAAMARIM_DIR = DATA_DIR / "maamarim"
@@ -237,7 +244,7 @@ def _find_candidate_expounders_for_citation(
                 """
                 SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text
                 FROM segments_fts f
-                JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                JOIN segments s ON s.rowid = f.rowid
                 WHERE f.he_consonants MATCH ? AND s.category != 'shem_mishmuel'
                 LIMIT 8
                 """,
@@ -256,19 +263,7 @@ def _resolve_shard_paths(*, run_dir: Path | None, all_shards: bool, maamarim_dir
         return sorted(maamarim_dir.glob("*/*.json"))
     if run_dir is None:
         return []
-    plan_p = run_dir / "range_plan.json"
-    if not plan_p.exists():
-        raise FileNotFoundError(f"Missing {plan_p}")
-    plan = fast_loads(plan_p.read_text(encoding="utf-8"))
-    out: list[Path] = []
-    for m in plan.get("maamarim") or []:
-        sec = str(m.get("section") or "")
-        mid = str(m.get("maamar_id") or "")
-        if sec and mid:
-            p = maamarim_dir / sec / f"{mid}.json"
-            if p.exists():
-                out.append(p)
-    return sorted(out)
+    return list(resolve_run_scope(run_dir, maamarim_dir).shard_paths)
 
 
 def run_stage0(
@@ -768,6 +763,7 @@ def merge_s2(
 
     shards_updated = 0
     expounders_attached = 0
+    changed_writes: list[tuple[Path, dict[str, Any]]] = []
     for sp in shard_paths:
         doc = fast_loads(sp.read_text(encoding="utf-8"))
         mid = str(doc.get("maamar_id") or "")
@@ -794,11 +790,36 @@ def merge_s2(
                 expounders_attached += len(deduped)
                 changed = True
         if changed:
-            atomic_write_json(sp, doc)
+            changed_writes.append((sp, doc))
             shards_updated += 1
 
-    bump_sqlite_corpus_epoch(graph_conn)
-    graph_conn.commit()
+    if changed_writes:
+        data_root = changed_writes[0][0].parents[2]
+        if (data_root / "indexes").is_dir() and (data_root / "manifest.json").is_file():
+            from smlib.audits_store import load_audits_doc
+            from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
+
+            all_shard_docs = {str(d.get("maamar_id") or sp.stem): d for sp, d in changed_writes}
+            for sp in sorted((data_root / "maamarim").glob("*/*.json")):
+                if sp.stem not in all_shard_docs:
+                    d_other = fast_loads(sp.read_text(encoding="utf-8"))
+                    all_shard_docs[str(d_other.get("maamar_id") or sp.stem)] = d_other
+            audits_dir = data_root / "audits"
+            audits_doc = load_audits_doc(audits_dir, manifest={}, root=ROOT) if audits_dir.exists() else {}
+            rebuild_and_commit_corpus_indexes(
+                data_dir=data_root,
+                shard_docs=all_shard_docs,
+                audits_doc=audits_doc,
+                sqlite_path=DEFAULT_DB_PATH,
+                changed_shard_writes=changed_writes,
+                stage="citation_expounder_merge_s2",
+            )
+        else:
+            for sp, doc in changed_writes:
+                atomic_write_json(sp, doc)
+
+    with sqlite_corpus_write_tx(graph_conn):
+        pass
     return {
         "decoys_checked": total_decoys,
         "false_accepts": false_accepts,

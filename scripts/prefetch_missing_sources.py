@@ -161,18 +161,15 @@ def _load_run_segments(run_dir: Path, *, maamarim_dir: Path | None = None) -> li
 
     plan_p = run_dir / "range_plan.json"
     if plan_p.exists():
-        plan = fast_loads(plan_p.read_bytes())
-        for it in plan.get("maamarim") or []:
-            sec = str(it.get("section") or "")
-            mid = str(it.get("maamar_id") or "")
-            if sec and mid:
-                sp = eff_mdir / sec / f"{mid}.json"
-                if sp.exists():
-                    doc = fast_loads(sp.read_bytes())
-                    for seg in doc.get("segments") or []:
-                        raw = str(seg.get("source_raw") or "")
-                        if raw:
-                            out.append((mid, int(seg.get("seg_index") or 0), raw))
+        from smlib.schemas import resolve_run_scope
+
+        for sp in resolve_run_scope(run_dir, eff_mdir).shard_paths:
+            doc = fast_loads(sp.read_bytes())
+            mid = str(doc.get("maamar_id") or sp.stem)
+            for seg in doc.get("segments") or []:
+                raw = str(seg.get("source_raw") or "")
+                if raw:
+                    out.append((mid, int(seg.get("seg_index") or 0), raw))
     return out
 
 

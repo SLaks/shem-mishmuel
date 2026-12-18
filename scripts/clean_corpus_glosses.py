@@ -221,6 +221,7 @@ def run_cleanup(*, apply: bool) -> int:
 
     seen_trims: set[tuple[str, int, str]] = set()
     seen_curated: set[tuple[str, int, str]] = set()
+    pending_writes: list[tuple[Path, dict[str, Any]]] = []
 
     for sp in shard_paths:
         doc = json.loads(sp.read_text(encoding="utf-8"))
@@ -324,10 +325,7 @@ def run_cleanup(*, apply: bool) -> int:
 
         if shard_changed:
             shards_modified += 1
-            if apply:
-                from smlib.io import atomic_write_json
-
-                atomic_write_json(sp, doc)
+            pending_writes.append((sp, doc))
 
     missing_trims = set(TRIMS) - seen_trims
     missing_curated = CURATED_OBVIOUS_DROPS - seen_curated
@@ -336,12 +334,35 @@ def run_cleanup(*, apply: bool) -> int:
         print(f"ERROR: {msg}")
         return 1
 
-    if apply and MANIFEST_PATH.exists():
+    if apply and pending_writes:
         from smlib.io import atomic_write_json
 
-        mdoc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-        mdoc["generated_at"] = datetime.now(timezone.utc).isoformat()
-        atomic_write_json(MANIFEST_PATH, mdoc)
+        if (DATA_DIR / "indexes").is_dir() and MANIFEST_PATH.exists():
+            from smlib.audits_store import load_audits_doc
+            from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
+
+            all_shard_docs = {str(d.get("maamar_id") or sp.stem): d for sp, d in pending_writes}
+            for sp in shard_paths:
+                if sp.stem not in all_shard_docs:
+                    d_other = json.loads(sp.read_text(encoding="utf-8"))
+                    all_shard_docs[str(d_other.get("maamar_id") or sp.stem)] = d_other
+            audits_dir = DATA_DIR / "audits"
+            audits_doc = load_audits_doc(audits_dir, manifest={}, root=ROOT) if audits_dir.exists() else {}
+            rebuild_and_commit_corpus_indexes(
+                data_dir=DATA_DIR,
+                shard_docs=all_shard_docs,
+                audits_doc=audits_doc,
+                sqlite_path=ROOT / "local_db" / "sefaria.sqlite",
+                changed_shard_writes=pending_writes,
+                stage="clean_corpus_glosses",
+            )
+        else:
+            for sp, doc in pending_writes:
+                atomic_write_json(sp, doc)
+            if MANIFEST_PATH.exists():
+                mdoc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+                mdoc["generated_at"] = datetime.now(timezone.utc).isoformat()
+                atomic_write_json(MANIFEST_PATH, mdoc)
 
     mode_lbl = "APPLIED" if apply else "DRY-RUN"
     print(f"=== clean_corpus_glosses ({mode_lbl}) ===")

@@ -3413,17 +3413,14 @@ def _lookup_sqlite_pointed(word: str, cur: sqlite3.Cursor) -> str | None:
         try:
             rows = cur.execute(
                 """SELECT s.he_text FROM segments_fts f
-                   JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                   JOIN segments s ON s.rowid = f.rowid
                    WHERE f.he_consonants MATCH ? AND s.he_text != s.he_consonants LIMIT 40""",
                 (f'"{word}"',),
             ).fetchall()
         except sqlite3.OperationalError:
             rows = []
     if not rows:
-        rows = cur.execute(
-            "SELECT he_text FROM segments WHERE he_consonants LIKE ? AND he_text != he_consonants LIMIT 40",
-            (f"%{word}%",),
-        ).fetchall()
+        return None
     hits: Counter[str] = Counter()
     for (htxt,) in rows:
         for tok in clean_html(htxt or "").split():
@@ -3854,17 +3851,18 @@ def apply_verified_typos_and_nikud(
             else {}
         )
         if total_decoys > 0 and cands_lrn and tverdicts_lrn:
-            lstore = AdaptiveLearningStore.load(eff_lrn_path)
-            learning_updates = record_typo_run_feedback(
-                lstore,
-                run_dir.name,
-                candidates=cands_lrn,
-                triage_verdicts=tverdicts_lrn,
-                blind_key_items=key_items,
-                blind_verdicts=verdicts_map,
-                protected_geresh=_GERESH_TYPO_WATCHLIST,
+            learning_updates = AdaptiveLearningStore.locked_update(
+                eff_lrn_path,
+                lambda lstore: record_typo_run_feedback(
+                    lstore,
+                    run_dir.name,
+                    candidates=cands_lrn,
+                    triage_verdicts=tverdicts_lrn,
+                    blind_key_items=key_items,
+                    blind_verdicts=verdicts_map,
+                    protected_geresh=_GERESH_TYPO_WATCHLIST,
+                ),
             )
-            lstore.save()
 
     summary = {
         "run_dir": str(run_dir.relative_to(ROOT)) if run_dir.is_relative_to(ROOT) else str(run_dir),

@@ -1014,7 +1014,7 @@ def trace_primary_ancestor_from_late_hits(
                         f"""
                         SELECT s.sefaria_ref, {he_ref_expr}, s.category, s.he_text
                         FROM segments_fts f
-                        JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                        JOIN segments s ON s.rowid = f.rowid
                         WHERE f.he_consonants MATCH ? {wc_cond}
                           AND s.sefaria_ref LIKE ?
                           {tier_cond}
@@ -1035,7 +1035,7 @@ def trace_primary_ancestor_from_late_hits(
                 f"""
                 SELECT s.sefaria_ref, {he_ref_expr}, s.category, s.he_text
                 FROM segments_fts f
-                JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                JOIN segments s ON s.rowid = f.rowid
                 WHERE f.he_consonants MATCH ? {wc_cond}
                   AND s.category != 'shem_mishmuel'
                   AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
@@ -1126,7 +1126,7 @@ def scan_fts_candidates_in_segment(
         fts_sql_primary = f"""
             SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
             FROM segments_fts f
-            JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+            JOIN segments s ON s.rowid = f.rowid
             WHERE f.he_consonants MATCH ? {wc_clause}
               AND COALESCE(s.chronology_tier, 6) <= 4
               AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
@@ -1135,7 +1135,7 @@ def scan_fts_candidates_in_segment(
         fts_sql_secondary = f"""
             SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
             FROM segments_fts f
-            JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+            JOIN segments s ON s.rowid = f.rowid
             WHERE f.he_consonants MATCH ? {wc_clause}
               AND COALESCE(s.chronology_tier, 6) >= 5
               AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
@@ -1146,7 +1146,7 @@ def scan_fts_candidates_in_segment(
         fts_sql_single = f"""
             SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
             FROM segments_fts f
-            JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+            JOIN segments s ON s.rowid = f.rowid
             WHERE f.he_consonants MATCH ? {wc_clause}
               AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
             LIMIT 24

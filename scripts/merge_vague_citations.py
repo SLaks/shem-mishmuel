@@ -1079,17 +1079,18 @@ def main() -> int:
         else resolve_learning_path(run_dir)
     )
     if eff_lp is not None:
-        vstore = AdaptiveLearningStore.load(eff_lp)
-        record_vague_run_feedback(
-            vstore,
-            run_dir.name,
-            inv_by_id,
-            authored_by_id,
-            blind_meta,
-            real_bid_by_vid,
-            verdicts,
+        AdaptiveLearningStore.locked_update(
+            eff_lp,
+            lambda vstore: record_vague_run_feedback(
+                vstore,
+                run_dir.name,
+                inv_by_id,
+                authored_by_id,
+                blind_meta,
+                real_bid_by_vid,
+                verdicts,
+            ),
         )
-        vstore.save()
     cnts = commit_summary["counts"]
     print("Merged vague citations successfully:", counts)
     print(

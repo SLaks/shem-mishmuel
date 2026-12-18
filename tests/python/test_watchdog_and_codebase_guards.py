@@ -1305,6 +1305,92 @@ class TestStaticCodebaseGuards(unittest.TestCase):
                         bad.append(f"{rel}:{node.lineno} {enclosing_fn}")
         self.assertEqual(bad, [], msg=f"Chunk SQL IN clauses in <=500-item batches: {bad}")
 
+    def test_no_raw_range_plan_maamarim_dict_lookups(self) -> None:
+        """Ban ad-hoc string-keyed `plan.get('maamarim')` / `plan['maamarim']` lookups on range_plan.json."""
+        bad: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT).as_posix()
+            src = p.read_text(encoding="utf-8")
+            if "range_plan.json" not in src:
+                continue
+            tree = ast.parse(src, filename=str(p))
+            for node in ast.walk(tree):
+                if (
+                    isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Attribute)
+                    and node.func.attr == "get"
+                    and node.args
+                    and isinstance(node.args[0], ast.Constant)
+                    and node.args[0].value == "maamarim"
+                    and isinstance(node.func.value, ast.Name)
+                    and "plan" in node.func.value.id.lower()
+                ):
+                    bad.append(f"{rel}:{node.lineno} {node.func.value.id}.get('maamarim')")
+                elif (
+                    isinstance(node, ast.Subscript)
+                    and isinstance(node.slice, ast.Constant)
+                    and node.slice.value == "maamarim"
+                    and isinstance(node.value, ast.Name)
+                    and "plan" in node.value.id.lower()
+                ):
+                    bad.append(f"{rel}:{node.lineno} {node.value.id}['maamarim']")
+        self.assertEqual(
+            bad,
+            [],
+            msg=f"Use typed smlib.schemas.load_range_plan / resolve_run_scope instead of raw plan['maamarim']: {bad}",
+        )
+
+    def test_no_unlocked_adaptive_learning_save_in_production(self) -> None:
+        """Every production writer to AdaptiveLearningStore must use locked_update() instead of load()+save()."""
+        bad: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT).as_posix()
+            if rel == "scripts/smlib/adaptive_learning.py":
+                continue
+            src = p.read_text(encoding="utf-8")
+            if "AdaptiveLearningStore" not in src:
+                continue
+            tree = ast.parse(src, filename=str(p))
+            for node in ast.walk(tree):
+                if (
+                    isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Attribute)
+                    and node.func.attr == "save"
+                    and not node.args
+                    and isinstance(node.func.value, ast.Name)
+                    and "store" in node.func.value.id.lower()
+                ):
+                    bad.append(f"{rel}:{node.lineno} {node.func.value.id}.save()")
+        self.assertEqual(bad, [], msg=f"Use AdaptiveLearningStore.locked_update() instead of store.save(): {bad}")
+
+    def test_no_non_rowid_fts5_joins(self) -> None:
+        """External-content FTS5 joins must join on `rowid = f.rowid`, not text primary keys."""
+        pat = re.compile(
+            r"FROM\s+(?:segments_fts|external_segments_fts|shem_mishmuel_corpus_fts)\s+f\s+"
+            r"JOIN\s+(?:segments|external_segments|shem_mishmuel_corpus)\s+\w+\s+"
+            r"ON\s+\w+\.(?:sefaria_ref|ext_ref|unit_ref)\s*=\s*f\.",
+            re.IGNORECASE | re.DOTALL,
+        )
+        bad: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT).as_posix()
+            src = p.read_text(encoding="utf-8")
+            for m in pat.finditer(src):
+                lineno = src[: m.start()].count("\n") + 1
+                bad.append(f"{rel}:{lineno}")
+        self.assertEqual(bad, [], msg=f"Join external-content FTS5 tables via rowid = f.rowid: {bad}")
+
+    def test_no_duplicate_enforce_exact_consonants_definition(self) -> None:
+        """enforce_exact_consonants must be defined solely in scripts/smlib/hebrew_text.py."""
+        defs: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT).as_posix()
+            tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.FunctionDef) and node.name == "enforce_exact_consonants":
+                    defs.append(rel)
+        self.assertEqual(defs, ["scripts/smlib/hebrew_text.py"])
+
 
 if __name__ == "__main__":
     unittest.main()

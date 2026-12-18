@@ -14,7 +14,6 @@ Reads `local_db/runs/<run_id>/range_plan.json` and fetches ONLY uncached:
 from __future__ import annotations
 
 import argparse
-import difflib
 import hashlib
 import json
 import re
@@ -82,25 +81,7 @@ def strip_html(s: str) -> str:
 
 
 strip_nikud = ht.strip_diacritics
-
-
-def enforce_exact_consonants(raw: str, pointed: str) -> str:
-    raw_base = strip_nikud(raw)
-    if strip_nikud(pointed) == raw_base:
-        return pointed
-    r_toks = re.findall(r"\S+|\s+", raw)
-    r_stripped = [strip_nikud(t) for t in r_toks]
-    p_toks = re.findall(r"\S+|\s+", pointed)
-    p_stripped = [strip_nikud(t) for t in p_toks]
-    sm = difflib.SequenceMatcher(None, r_stripped, p_stripped, autojunk=False)
-    out: list[str] = []
-    for tag, i1, i2, j1, j2 in sm.get_opcodes():
-        if tag == "equal":
-            out.extend(p_toks[j1:j2])
-        else:
-            out.extend(r_toks[i1:i2])
-    res = "".join(out)
-    return res if strip_nikud(res) == raw_base else raw
+enforce_exact_consonants = ht.enforce_exact_consonants
 
 
 http_get_json = functools.partial(

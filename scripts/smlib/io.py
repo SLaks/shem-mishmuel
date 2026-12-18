@@ -13,6 +13,7 @@ from contextlib import contextmanager
 import hashlib
 import io
 import json
+import math
 import os
 import sqlite3
 import sys
@@ -21,10 +22,14 @@ import threading
 import time
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable, Generic, TypeVar
 import uuid
 
 from .hebrew_text import norm_search_consonants
+
+_PROCESS_START_NS: int = time.time_ns()
+_T = TypeVar("_T")
+_MISSING: Any = object()
 
 try:
     import orjson as _orjson
@@ -34,14 +39,19 @@ except ImportError:  # pragma: no cover - stdlib fallback
 __all__ = [
     "ensure_utf8_stdio",
     "atomic_replace_file",
+    "atomic_write_bytes",
     "atomic_write_text",
     "atomic_write_json",
+    "serialize_json_bytes",
     "fast_loads",
+    "read_json",
+    "FileBackedCache",
     "file_lock",
     "safe_slug",
     "hashed_slug",
     "open_sqlite",
     "open_readonly_or_empty_sqlite",
+    "sqlite_corpus_write_tx",
     "fetch_existing_refs",
     "fetch_segments_map_by_refs",
     "get_segments_schema_meta",
@@ -83,14 +93,25 @@ def hashed_slug(text: str, *, max_len: int = 80, empty_prefix: str = "") -> str:
 def file_lock(
     path: str | os.PathLike[str], *, timeout_s: float = 30.0, stale_after_s: float = 120.0
 ) -> Generator[None, None, None]:
-    """Cross-platform advisory lockfile using exclusive `O_CREAT | O_EXCL` with unique ownership token."""
+    """Cross-platform advisory lockfile using exclusive `O_CREAT | O_EXCL` with unique owner token and mtime heartbeat."""
     target = Path(path)
     lock_p = target.parent / f".{target.name}.lock"
     reap_p = target.parent / f".{target.name}.lock.reap"
     lock_p.parent.mkdir(parents=True, exist_ok=True)
     deadline = time.monotonic() + max(0.5, float(timeout_s))
-    owner_token = f"{os.getpid()}:{uuid.uuid4().hex}\n"
+    owner_token = f"{os.getpid()}:{_PROCESS_START_NS}:{uuid.uuid4().hex}\n"
     acquired = False
+    stop_heartbeat = threading.Event()
+    heartbeat_thread: threading.Thread | None = None
+
+    def _heartbeat() -> None:
+        interval = max(0.5, min(30.0, float(stale_after_s) / 3.0))
+        while not stop_heartbeat.wait(interval):
+            try:
+                os.utime(lock_p, None)
+            except OSError:
+                break
+
     try:
         while True:
             try:
@@ -132,8 +153,13 @@ def file_lock(
                 if time.monotonic() >= deadline:
                     raise TimeoutError(f"Timed out waiting for lock {lock_p}") from None
                 time.sleep(0.05)
+        heartbeat_thread = threading.Thread(target=_heartbeat, name=f"file-lock-hb-{target.name}", daemon=True)
+        heartbeat_thread.start()
         yield
     finally:
+        stop_heartbeat.set()
+        if heartbeat_thread is not None:
+            heartbeat_thread.join(timeout=1.0)
         if acquired:
             try:
                 if lock_p.is_file() and lock_p.read_text(encoding="ascii", errors="ignore") == owner_token:
@@ -205,6 +231,83 @@ def atomic_write_text(
     return dst
 
 
+def atomic_write_bytes(
+    path: str | os.PathLike[str],
+    data: bytes,
+    *,
+    retries: int = 8,
+    retry_delay: float = 0.04,
+) -> Path:
+    """Write raw `bytes` to `path` atomically (same-directory temp file + fsync + replace)."""
+    dst = Path(path)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{dst.name}.", suffix=".tmp", dir=str(dst.parent))
+    fd_owned = True
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fd_owned = False
+            fh.write(data)
+            fh.flush()
+            os.fsync(fh.fileno())
+        atomic_replace_file(tmp_name, dst, retries=retries, retry_delay=retry_delay)
+    except BaseException:
+        if fd_owned:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+    return dst
+
+
+def _validate_json_values(obj: Any) -> None:
+    """Reject non-finite floats (`NaN`/`Inf`) and non-string dict keys consistently across JSON backends."""
+    stack: list[Any] = [obj]
+    while stack:
+        cur = stack.pop()
+        if isinstance(cur, float):
+            if not math.isfinite(cur):
+                raise ValueError(f"Out of range float values are not JSON compliant: {cur!r}")
+        elif isinstance(cur, dict):
+            for k, v in cur.items():
+                if not isinstance(k, str):
+                    raise TypeError(f"JSON object keys must be str, got {type(k).__name__}")
+                if isinstance(v, (float, dict, list, tuple)):
+                    stack.append(v)
+        elif isinstance(cur, (list, tuple)):
+            stack.extend(item for item in cur if isinstance(item, (float, dict, list, tuple)))
+
+
+def serialize_json_bytes(
+    obj: Any,
+    *,
+    ensure_ascii: bool = False,
+    indent: int | None = 2,
+    sort_keys: bool = False,
+    trailing_newline: bool = False,
+) -> bytes:
+    """Serialize `obj` to UTF-8 JSON bytes using `orjson` (`OPT_INDENT_2`) with strict NaN/key validation."""
+    _validate_json_values(obj)
+    if _orjson is not None and not ensure_ascii and indent in (None, 2):
+        opt = 0
+        if indent == 2:
+            opt |= _orjson.OPT_INDENT_2
+        if sort_keys:
+            opt |= _orjson.OPT_SORT_KEYS
+        raw = _orjson.dumps(obj, option=opt)
+        if trailing_newline:
+            raw += b"\n"
+        return raw
+    text = json.dumps(obj, ensure_ascii=ensure_ascii, indent=indent, sort_keys=sort_keys, allow_nan=False)
+    if trailing_newline:
+        text += "\n"
+    return text.encode("utf-8")
+
+
 def atomic_write_json(
     path: str | os.PathLike[str],
     obj: Any,
@@ -215,21 +318,21 @@ def atomic_write_json(
     trailing_newline: bool = False,
     retries: int = 8,
     retry_delay: float = 0.04,
-    pre_serialized: str | None = None,
+    pre_serialized: str | bytes | None = None,
 ) -> Path:
     """Serialize `obj` as JSON (UTF-8) and write it atomically. Serialization happens before
     any file is touched, so a non-serializable object never truncates the destination."""
     if pre_serialized is not None:
-        text = pre_serialized
+        raw = pre_serialized.encode("utf-8") if isinstance(pre_serialized, str) else bytes(pre_serialized)
     else:
-        if _orjson is not None and indent is None and not ensure_ascii:
-            opt = _orjson.OPT_SORT_KEYS if sort_keys else 0
-            text = _orjson.dumps(obj, option=opt).decode("utf-8")
-        else:
-            text = json.dumps(obj, ensure_ascii=ensure_ascii, indent=indent, sort_keys=sort_keys)
-        if trailing_newline:
-            text += "\n"
-    return atomic_write_text(path, text, retries=retries, retry_delay=retry_delay)
+        raw = serialize_json_bytes(
+            obj,
+            ensure_ascii=ensure_ascii,
+            indent=indent,
+            sort_keys=sort_keys,
+            trailing_newline=trailing_newline,
+        )
+    return atomic_write_bytes(path, raw, retries=retries, retry_delay=retry_delay)
 
 
 def fast_loads(raw: str | bytes) -> Any:
@@ -239,6 +342,60 @@ def fast_loads(raw: str | bytes) -> Any:
     if isinstance(raw, (bytes, bytearray)):
         raw = raw.decode("utf-8")
     return json.loads(raw)
+
+
+def read_json(
+    path: str | os.PathLike[str],
+    *,
+    missing: Any = _MISSING,
+    on_corrupt: str = "raise",
+) -> Any:
+    """Read and parse a UTF-8 JSON file using `fast_loads` with explicit missing/corrupt semantics."""
+    p = Path(path)
+    if not p.exists():
+        if missing is not _MISSING:
+            return missing
+        raise FileNotFoundError(str(p))
+    raw = p.read_bytes()
+    try:
+        return fast_loads(raw)
+    except (ValueError, UnicodeDecodeError):
+        if on_corrupt == "raise":
+            raise
+        if on_corrupt == "none":
+            return None
+        raise
+
+
+class FileBackedCache(Generic[_T]):
+    """Thread-safe cache keyed on `(norm_path, st_ino, st_mtime_ns, st_size)`."""
+
+    def __init__(self, loader: Callable[[Path], _T]) -> None:
+        self._loader = loader
+        self._lock = threading.Lock()
+        self._entries: dict[str, tuple[tuple[int, int, int], _T]] = {}
+
+    @staticmethod
+    def _stat_sig(p: Path) -> tuple[int, int, int]:
+        st = p.stat()
+        return (int(st.st_ino), int(st.st_mtime_ns), int(st.st_size))
+
+    def get(self, path: str | os.PathLike[str]) -> _T:
+        p = Path(path)
+        norm = os.path.normcase(os.path.abspath(str(p)))
+        sig = self._stat_sig(p)
+        with self._lock:
+            hit = self._entries.get(norm)
+            if hit is not None and hit[0] == sig:
+                return hit[1]
+        val = self._loader(p)
+        with self._lock:
+            self._entries[norm] = (sig, val)
+        return val
+
+    def clear(self) -> None:
+        with self._lock:
+            self._entries.clear()
 
 
 _VALID_SQLITE_SYNC_MODES = frozenset({"OFF", "NORMAL", "FULL", "EXTRA"})
@@ -327,7 +484,9 @@ CREATE TABLE IF NOT EXISTS segments (
     he_text TEXT NOT NULL DEFAULT '',
     he_consonants TEXT NOT NULL DEFAULT '',
     word_count INTEGER NOT NULL DEFAULT 0,
-    he_ref TEXT NOT NULL DEFAULT ''
+    he_ref TEXT NOT NULL DEFAULT '',
+    chronology_tier INTEGER,
+    era_year INTEGER
 );
 CREATE TABLE IF NOT EXISTS seg_he_refs (
     sefaria_ref TEXT PRIMARY KEY,
@@ -354,16 +513,63 @@ CREATE TABLE IF NOT EXISTS external_cocitations (
 CREATE TABLE IF NOT EXISTS external_segments (
     ext_ref TEXT PRIMARY KEY,
     provider TEXT NOT NULL DEFAULT '',
+    source_url TEXT NOT NULL DEFAULT '',
     work_he TEXT NOT NULL DEFAULT '',
+    author_he TEXT NOT NULL DEFAULT '',
     category TEXT NOT NULL DEFAULT '',
     he_text TEXT NOT NULL DEFAULT '',
-    word_count INTEGER NOT NULL DEFAULT 0
+    he_consonants TEXT NOT NULL DEFAULT '',
+    word_count INTEGER NOT NULL DEFAULT 0,
+    he_ref TEXT NOT NULL DEFAULT ''
+);
+CREATE VIRTUAL TABLE IF NOT EXISTS external_segments_fts USING fts5(
+    ext_ref UNINDEXED,
+    work_he,
+    he_consonants,
+    content='external_segments',
+    content_rowid='rowid'
 );
 CREATE TABLE IF NOT EXISTS external_segments_meta (
     ext_ref TEXT PRIMARY KEY,
     canonical_work_key TEXT NOT NULL DEFAULT '',
     siman_header_he TEXT NOT NULL DEFAULT '',
-    is_duplicate INTEGER NOT NULL DEFAULT 0
+    provider_rank INTEGER NOT NULL DEFAULT 99,
+    is_duplicate INTEGER NOT NULL DEFAULT 0,
+    preferred_ext_ref TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS shem_mishmuel_corpus (
+    unit_ref TEXT PRIMARY KEY,
+    section_id TEXT NOT NULL DEFAULT '',
+    section_title_he TEXT NOT NULL DEFAULT '',
+    volume_id TEXT NOT NULL DEFAULT '',
+    chapter INTEGER NOT NULL DEFAULT 0,
+    start_seg INTEGER NOT NULL DEFAULT 0,
+    end_seg INTEGER NOT NULL DEFAULT 0,
+    year_he TEXT NOT NULL DEFAULT '',
+    year_num INTEGER NOT NULL DEFAULT 0,
+    occasion_he TEXT NOT NULL DEFAULT '',
+    sefaria_url TEXT NOT NULL DEFAULT '',
+    he_text TEXT NOT NULL DEFAULT '',
+    he_consonants TEXT NOT NULL DEFAULT '',
+    word_count INTEGER NOT NULL DEFAULT 0,
+    he_ref TEXT NOT NULL DEFAULT ''
+);
+CREATE VIRTUAL TABLE IF NOT EXISTS shem_mishmuel_corpus_fts USING fts5(
+    unit_ref UNINDEXED,
+    he_consonants,
+    content='shem_mishmuel_corpus',
+    content_rowid='rowid'
+);
+CREATE TABLE IF NOT EXISTS topic_refs (
+    topic_slug TEXT NOT NULL,
+    ref TEXT NOT NULL,
+    PRIMARY KEY (topic_slug, ref)
+);
+CREATE TABLE IF NOT EXISTS topic_graph (
+    from_topic TEXT NOT NULL,
+    to_topic TEXT NOT NULL,
+    link_type TEXT NOT NULL DEFAULT 'related-to',
+    PRIMARY KEY (from_topic, to_topic, link_type)
 );
 """
 
@@ -382,14 +588,20 @@ def open_readonly_or_empty_sqlite(path: str | os.PathLike[str]) -> Generator[sql
 
 
 def sql_prefix_range(prefix: str) -> tuple[str, str]:
-    """Return `(lo, hi)` bounds for binary-collation B-tree prefix range seeks (`col >= ? AND col < ?`)."""
+    """Return `(lo, hi)` bounds for binary-collation B-tree prefix range seeks (`col >= ? AND col < ?`).
+
+    Skips the UTF-16 surrogate block `0xD800..0xDFFF` so SQLite UTF-8 encoding never raises `UnicodeEncodeError`.
+    """
     if not prefix:
         raise ValueError("sql_prefix_range requires a non-empty prefix")
+    if any(0xD800 <= ord(ch) <= 0xDFFF for ch in prefix):
+        raise ValueError(f"Prefix contains UTF-16 surrogate code point: {prefix!r}")
     chars = list(prefix)
     for i in range(len(chars) - 1, -1, -1):
         code = ord(chars[i])
         if code < 0x10FFFF:
-            return prefix, "".join(chars[:i]) + chr(code + 1)
+            next_code = 0xE000 if code == 0xD7FF else code + 1
+            return prefix, "".join(chars[:i]) + chr(next_code)
     raise ValueError(f"Cannot compute exclusive upper bound for prefix {prefix!r}")
 
 
@@ -490,6 +702,32 @@ def search_segments_by_prefix(
     else:
         href_expr = "''"
 
+    if pref_clean[-1] in (" ", ",", ":", "."):
+        boundary_sql = ""
+        boundary_params: tuple[Any, ...] = ()
+    elif pref_clean[-1].isdigit():
+        boundary_sql = "AND s.sefaria_ref NOT GLOB ?"
+        boundary_params = (f"{pref_clean}[0-9]*",)
+    else:
+        boundary_sql = "AND (s.sefaria_ref = ? OR SUBSTR(s.sefaria_ref, ?, 1) IN (' ', ',', ':', '.'))"
+        boundary_params = (pref_clean, len(pref_clean) + 1)
+
+    # Fast path: when the prefix range itself fits within `limit`, a direct PK B-tree range scan
+    # (~1 ms) beats a corpus-wide FTS5 OR scan (~2s) with 100% recall.
+    range_rows = sqlite_cur.execute(
+        f"""
+        SELECT s.sefaria_ref, {url_expr}, {cat_expr}, s.he_text, {href_expr}
+        FROM segments s
+        WHERE s.sefaria_ref >= ? AND s.sefaria_ref < ?
+          {boundary_sql}
+          {wc_filter}
+        LIMIT ?
+        """,
+        (lo, hi, *boundary_params, limit + 1),
+    ).fetchall()
+    if len(range_rows) <= limit:
+        return range_rows
+
     clean_tokens: list[str] = []
     for t in query_terms:
         cleaned = norm_search_consonants(str(t or ""))
@@ -505,13 +743,14 @@ def search_segments_by_prefix(
                 f"""
                 SELECT s.sefaria_ref, {url_expr}, {cat_expr}, s.he_text, {href_expr}
                 FROM segments_fts f
-                JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                JOIN segments s ON s.rowid = f.rowid
                 WHERE f.he_consonants MATCH ?
                   AND s.sefaria_ref >= ? AND s.sefaria_ref < ?
+                  {boundary_sql}
                   {wc_filter}
                 LIMIT ?
                 """,
-                (fts_query, lo, hi, min(500, limit)),
+                (fts_query, lo, hi, *boundary_params, min(500, limit)),
             ).fetchall()
         except sqlite3.Error:
             rows = []
@@ -519,15 +758,7 @@ def search_segments_by_prefix(
     if rows:
         return rows
 
-    return sqlite_cur.execute(
-        f"""
-        SELECT s.sefaria_ref, {url_expr}, {cat_expr}, s.he_text, {href_expr}
-        FROM segments s
-        WHERE s.sefaria_ref >= ? AND s.sefaria_ref < ? {wc_filter}
-        LIMIT ?
-        """,
-        (lo, hi, limit),
-    ).fetchall()
+    return range_rows[:limit]
 
 
 def fetch_existing_refs(
@@ -1107,19 +1338,38 @@ def get_process_corpus_epoch_seq() -> int:
         return _PROCESS_EPOCH_SEQ
 
 
-def bump_sqlite_corpus_epoch(conn: sqlite3.Connection) -> int:
-    """Idempotently create `corpus_meta` and increment monotonic `corpus_epoch` in SQLite."""
-    global _PROCESS_EPOCH_SEQ
+def _bump_sqlite_corpus_epoch_sql(conn: sqlite3.Connection) -> int:
     conn.execute("CREATE TABLE IF NOT EXISTS corpus_meta (key TEXT PRIMARY KEY, value TEXT)")
-    cur_epoch = get_sqlite_corpus_epoch(conn)
-    new_epoch = cur_epoch + 1
-    conn.execute(
-        "INSERT OR REPLACE INTO corpus_meta (key, value) VALUES ('corpus_epoch', ?)",
-        (str(new_epoch),),
-    )
+    row = conn.execute(
+        "INSERT INTO corpus_meta (key, value) VALUES ('corpus_epoch', '1') "
+        "ON CONFLICT(key) DO UPDATE SET value = CAST(CAST(value AS INTEGER) + 1 AS TEXT) "
+        "RETURNING CAST(value AS INTEGER)"
+    ).fetchone()
+    return int(row[0]) if row and row[0] is not None else 1
+
+
+def bump_sqlite_corpus_epoch(conn: sqlite3.Connection) -> int:
+    """Idempotently create `corpus_meta` and atomically increment monotonic `corpus_epoch` in SQLite."""
+    global _PROCESS_EPOCH_SEQ
+    new_epoch = _bump_sqlite_corpus_epoch_sql(conn)
     with _PROCESS_EPOCH_LOCK:
         _PROCESS_EPOCH_SEQ += 1
     return new_epoch
+
+
+@contextmanager
+def sqlite_corpus_write_tx(conn: sqlite3.Connection) -> Generator[sqlite3.Connection, None, None]:
+    """Run SQLite corpus mutations in a transaction, bump `corpus_epoch` atomically, commit, and bump in-process epoch strictly post-commit."""
+    global _PROCESS_EPOCH_SEQ
+    try:
+        yield conn
+        _bump_sqlite_corpus_epoch_sql(conn)
+        conn.commit()
+    except BaseException:
+        conn.rollback()
+        raise
+    with _PROCESS_EPOCH_LOCK:
+        _PROCESS_EPOCH_SEQ += 1
 
 
 def ensure_utf8_stdio() -> None:

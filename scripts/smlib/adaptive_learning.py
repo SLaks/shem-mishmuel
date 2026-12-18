@@ -19,6 +19,7 @@ from pathlib import Path
 import re
 import shutil
 import sys
+import time
 from typing import Any
 
 if __package__ in (None, ""):
@@ -228,10 +229,15 @@ def _recompute_status(entry: dict[str, Any], policy: RulePolicy, *, protected: b
 class AdaptiveLearningStore:
     """In-memory and atomic JSON store for cross-run self-healing pipeline feedback."""
 
-    def __init__(self, path: Path, doc: dict[str, Any]) -> None:
+    def __init__(self, path: Path, doc: dict[str, Any], *, degraded: bool = False) -> None:
         self.path = Path(path)
         self.doc = doc
+        self._degraded = bool(degraded)
         self._ensure_structure()
+
+    @property
+    def degraded(self) -> bool:
+        return self._degraded
 
     def _ensure_structure(self) -> None:
         self.doc.setdefault("schema_version", SCHEMA_VERSION)
@@ -249,22 +255,46 @@ class AdaptiveLearningStore:
                 metrics[pname] = {}
 
     @classmethod
-    def load(cls, path: Path | str | None = None) -> AdaptiveLearningStore:
+    def load(
+        cls,
+        path: Path | str | None = None,
+        *,
+        _retries: int = 5,
+        _retry_delay: float = 0.04,
+    ) -> AdaptiveLearningStore:
         target = Path(path) if path is not None else DEFAULT_LEARNING_PATH
-        if target.exists():
+        if not target.exists():
+            return cls(target, _empty_doc(), degraded=False)
+        raw_text: str | None = None
+        attempts = max(0, int(_retries)) + 1
+        for attempt in range(attempts):
             try:
-                raw = json.loads(target.read_text(encoding="utf-8"))
-                if isinstance(raw, dict):
-                    return cls(target, raw)
-            except Exception as exc:
-                ts_tag = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-                bak = target.with_name(f"{target.stem}.corrupt.{ts_tag}.bak")
-                try:
-                    shutil.copy2(target, bak)
-                except OSError:
-                    pass
-                log.warning("Could not parse %s (%s); backed up to %s and starting fresh store.", target, exc, bak)
-        return cls(target, _empty_doc())
+                raw_text = target.read_text(encoding="utf-8")
+                break
+            except OSError:
+                if attempt + 1 >= attempts:
+                    raise
+                time.sleep(_retry_delay * (attempt + 1))
+        text_val = raw_text if raw_text is not None else ""
+        try:
+            raw = json.loads(text_val)
+            if isinstance(raw, dict):
+                return cls(target, raw, degraded=False)
+            raise ValueError(f"Expected JSON object in {target}, got {type(raw).__name__}")
+        except (json.JSONDecodeError, ValueError) as exc:
+            ts_tag = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+            bak = target.with_name(f"{target.stem}.corrupt.{ts_tag}.bak")
+            try:
+                shutil.copy2(target, bak)
+            except OSError:
+                pass
+            log.warning(
+                "Could not parse %s (%s); backed up to %s and returning degraded read-only store.",
+                target,
+                exc,
+                bak,
+            )
+            return cls(target, _empty_doc(), degraded=True)
 
     def record_core_citation_feedback(
         self,
@@ -349,6 +379,11 @@ class AdaptiveLearningStore:
         return counts
 
     def save(self) -> Path:
+        if self._degraded:
+            raise RuntimeError(
+                f"Refusing to overwrite {self.path} from a degraded AdaptiveLearningStore load "
+                "(inspect backup and repair or remove the corrupt file first)."
+            )
         self.doc["updated_at"] = _utc_now()
         with file_lock(self.path):
             return atomic_write_json(self.path, self.doc, indent=2)
@@ -359,6 +394,10 @@ class AdaptiveLearningStore:
         target = Path(path) if path is not None else DEFAULT_LEARNING_PATH
         with file_lock(target):
             store = cls.load(target)
+            if store.degraded:
+                raise RuntimeError(
+                    f"Refusing locked_update on {target}: store loaded in degraded state after parse failure."
+                )
             result = updater(store)
             store.doc["updated_at"] = _utc_now()
             atomic_write_json(target, store.doc, indent=2)
@@ -1237,13 +1276,14 @@ def _main() -> int:
     ap.add_argument("--learning-path", default=str(DEFAULT_LEARNING_PATH))
     args = ap.parse_args()
     if args.sync_nikud_overrides:
-        store = AdaptiveLearningStore.load(Path(args.learning_path))
-        res = sync_contextual_overrides_to_learning(
-            ROOT / "local_db" / "nikud_contextual_overrides.json",
-            ROOT / "data" / "maamarim",
-            store,
+        res = AdaptiveLearningStore.locked_update(
+            Path(args.learning_path),
+            lambda store: sync_contextual_overrides_to_learning(
+                ROOT / "local_db" / "nikud_contextual_overrides.json",
+                ROOT / "data" / "maamarim",
+                store,
+            ),
         )
-        store.save()
         print("Synced nikud contextual overrides:", res)
         return 0
     ap.print_help()

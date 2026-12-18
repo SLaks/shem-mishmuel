@@ -637,12 +637,12 @@ def _search_candidates_for_clause(
             like_sql = " OR ".join("s.sefaria_ref LIKE ?" for _ in prefixes)
             params = [fts_q] + [p if p.endswith("%") else f"{p}%" for p in prefixes]
             rows = cur.execute(
-                f"SELECT s.sefaria_ref, s.he_text, s.he_ref, bm25(segments_fts) AS r FROM segments_fts f JOIN segments s ON f.sefaria_ref = s.sefaria_ref WHERE segments_fts MATCH ? AND s.word_count <= 2500 AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' AND ({like_sql}) ORDER BY r LIMIT 30",
+                f"SELECT s.sefaria_ref, s.he_text, s.he_ref, bm25(segments_fts) AS r FROM segments_fts f JOIN segments s ON s.rowid = f.rowid WHERE segments_fts MATCH ? AND s.word_count <= 2500 AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' AND ({like_sql}) ORDER BY r LIMIT 30",
                 params,
             ).fetchall()
         else:
             rows = cur.execute(
-                "SELECT s.sefaria_ref, s.he_text, s.he_ref, bm25(segments_fts) AS r FROM segments_fts f JOIN segments s ON f.sefaria_ref = s.sefaria_ref WHERE segments_fts MATCH ? AND s.word_count <= 2500 AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' ORDER BY r LIMIT 30",
+                "SELECT s.sefaria_ref, s.he_text, s.he_ref, bm25(segments_fts) AS r FROM segments_fts f JOIN segments s ON s.rowid = f.rowid WHERE segments_fts MATCH ? AND s.word_count <= 2500 AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' ORDER BY r LIMIT 30",
                 (fts_q,),
             ).fetchall()
         q_set = set(norm_words)
@@ -1603,16 +1603,17 @@ def merge_cue_rescan(
     bootstrap_registry()
     eff_lp = _effective_learning_path(run_dir, learning_path=learning_path)
     if eff_lp is not None:
-        store = AdaptiveLearningStore.load(eff_lp)
-        record_cue_rescan_feedback(
-            store,
-            run_dir.name,
-            inv_by_id=inv_by_id,
-            authored=authored,
-            blind_meta=blind_meta,
-            verdicts=verdicts,
+        AdaptiveLearningStore.locked_update(
+            eff_lp,
+            lambda store: record_cue_rescan_feedback(
+                store,
+                run_dir.name,
+                inv_by_id=inv_by_id,
+                authored=authored,
+                blind_meta=blind_meta,
+                verdicts=verdicts,
+            ),
         )
-        store.save()
     print("Cue rescan merge complete:", counts)
     return 0
 

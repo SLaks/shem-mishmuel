@@ -1340,15 +1340,14 @@ def main() -> int:
         shutil.copy2(vf, PERSIST_VERDICTS_DIR / f"{verdict_prefix}{vf.name}")
 
     if (learning_outcomes or zone_outcomes) and run_dir.resolve().is_relative_to(ROOT.resolve()):
-        try:
-            l_store = AdaptiveLearningStore.load(DEFAULT_LEARNING_PATH)
+
+        def _update_learning(l_store: AdaptiveLearningStore) -> None:
             if learning_outcomes:
                 l_store.record_core_citation_feedback(run_dir.name, learning_outcomes)
             if zone_outcomes:
                 l_store.record_zone_feedback(run_dir.name, zone_outcomes)
-            l_store.save()
-        except OSError:
-            pass
+
+        AdaptiveLearningStore.locked_update(DEFAULT_LEARNING_PATH, _update_learning)
 
     print("Merged citations & editorial overlays successfully!")
     print("  Blind stats:", stats)

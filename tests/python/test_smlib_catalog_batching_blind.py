@@ -161,19 +161,21 @@ class TestSmlibBlindAndCommit(unittest.TestCase):
 
             # Passing gates do not write issues
             blind.gate(True, "test_stage", "ok_check", "Should pass", log_path=log_file)
-            rate = blind.enforce_canary_gate(50, 1, max_rate=0.03, stage="test_blind", log_path=log_file)
+            rate = blind.enforce_canary_gate(50, 1, min_decoys=1, max_rate=0.03, stage="test_blind", log_path=log_file)
             self.assertAlmostEqual(rate, 0.02)
             self.assertEqual(
-                blind.enforce_canary_gate(10, 0, max_rate=0.0, stage="vague_blind", log_path=log_file), 0.0
+                blind.enforce_canary_gate(10, 0, min_decoys=1, max_rate=0.0, stage="vague_blind", log_path=log_file),
+                0.0,
             )
             self.assertEqual(
-                blind.enforce_canary_gate(0, 0, max_rate=0.03, stage="empty_blind", log_path=log_file), 0.0
+                blind.enforce_canary_gate(0, 0, min_decoys=0, max_rate=0.03, stage="empty_blind", log_path=log_file),
+                0.0,
             )
             self.assertFalse(log_file.exists())
 
             # Failing canary gate (>= 3%) raises GateError and appends JSONL record
             with self.assertRaises(blind.GateError) as ctx:
-                blind.enforce_canary_gate(100, 3, max_rate=0.03, stage="cit_blind", log_path=log_file)
+                blind.enforce_canary_gate(100, 3, min_decoys=1, max_rate=0.03, stage="cit_blind", log_path=log_file)
             self.assertEqual(ctx.exception.stage, "cit_blind")
             self.assertEqual(ctx.exception.code, "canary_false_accept_rate_exceeded")
 
@@ -194,7 +196,7 @@ class TestSmlibBlindAndCommit(unittest.TestCase):
                 "except GateError:\n"
                 "    caught += 1\n"
                 "try:\n"
-                "    enforce_canary_gate(20, 2, max_rate=0.03, stage='opt_canary', log_path=log_p)\n"
+                "    enforce_canary_gate(20, 2, min_decoys=1, max_rate=0.03, stage='opt_canary', log_path=log_p)\n"
                 "except GateError:\n"
                 "    caught += 1\n"
                 "assert False, 'confirm -O is active'\n"

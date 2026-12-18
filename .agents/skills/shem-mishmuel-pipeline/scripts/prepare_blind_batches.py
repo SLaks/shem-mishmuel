@@ -230,7 +230,7 @@ def main() -> int:
                                 "fresh_stateless_session": True,
                                 "generator_cot_excluded": True,
                                 "generator_rationale_excluded_in_stage1": True,
-                                "target_text_fetched_from_local_db": True,
+                                "target_text_fetched_from_local_db": False,
                             },
                             "blind_inputs": {
                                 "shem_mishmuel_ref": f"{pkt['sefaria_ref']}:{s_idx}",
@@ -275,7 +275,8 @@ def main() -> int:
                 )
                 auto_ok, _auto_reason = should_auto_accept(probe_cit, score_obj)
 
-                if ov >= 0.85 and len(extract_content_words(ex)) >= 3 and auto_ok:
+                has_girsa_note = bool((cit.get("g") or cit.get("girsa_note_he") or "").strip())
+                if ov >= 0.85 and len(extract_content_words(ex)) >= 3 and auto_ok and not has_girsa_note:
                     det_audits.append(
                         {
                             "audit_id": f"aud-{cid}",
@@ -285,7 +286,7 @@ def main() -> int:
                                 "fresh_stateless_session": True,
                                 "generator_cot_excluded": True,
                                 "generator_rationale_excluded_in_stage1": True,
-                                "target_text_fetched_from_local_db": True,
+                                "target_text_fetched_from_local_db": False,
                             },
                             "blind_inputs": {
                                 "shem_mishmuel_ref": f"{pkt['sefaria_ref']}:{s_idx}",

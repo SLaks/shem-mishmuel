@@ -27,10 +27,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any, Callable
 
-try:
-    import httpx as _httpx
-except ImportError:  # pragma: no cover - stdlib fallback
-    _httpx = None  # type: ignore[assignment]
+_httpx: Any = None
+_HTTPX_IMPORT_ATTEMPTED: bool = False
 
 from .io import fast_loads
 
@@ -185,14 +183,28 @@ def _close_httpx_client() -> None:
 atexit.register(_close_httpx_client)
 
 
+def _load_httpx() -> Any:
+    global _httpx, _HTTPX_IMPORT_ATTEMPTED
+    if not _HTTPX_IMPORT_ATTEMPTED:
+        _HTTPX_IMPORT_ATTEMPTED = True
+        try:
+            import httpx
+
+            _httpx = httpx
+        except ImportError:  # pragma: no cover - stdlib fallback
+            _httpx = None
+    return _httpx
+
+
 def _get_httpx_client() -> Any:
     global _HTTPX_CLIENT
-    if _httpx is None:
+    hx = _load_httpx()
+    if hx is None:
         return None
     if _HTTPX_CLIENT is None:
         with _HTTPX_CLIENT_LOCK:
             if _HTTPX_CLIENT is None:
-                _HTTPX_CLIENT = _httpx.Client(follow_redirects=True)
+                _HTTPX_CLIENT = hx.Client(follow_redirects=True)
     return _HTTPX_CLIENT
 
 
@@ -213,6 +225,36 @@ def _decode_body(raw: bytes, parse: str) -> Any:
     return fast_loads(text)
 
 
+_IDEMPOTENT_METHODS = frozenset({"GET", "HEAD", "OPTIONS", "PUT", "DELETE"})
+
+
+def _classify_http_response(
+    status: int,
+    raw: bytes,
+    retry_after_hdr: str | None,
+    *,
+    parse: str,
+    allowed_set: frozenset[int],
+    url: str,
+) -> tuple[HttpResult | None, HttpResult | None, float | None]:
+    """Return `(final_result, retryable_last, retry_after_s)` from an HTTP response."""
+    if status == 204:
+        return HttpResult(status, None if parse != "bytes" else b"", False, "", url), None, None
+    if 200 <= status < 300 or status in allowed_set:
+        try:
+            return HttpResult(status, _decode_body(raw, parse), False, "", url), None, None
+        except (ValueError, UnicodeDecodeError) as e:
+            return None, HttpResult(status, None, True, f"invalid_json: {e}", url), None
+    body: Any = None
+    try:
+        body = _decode_body(raw, parse) if raw else None
+    except (ValueError, UnicodeDecodeError):
+        body = None
+    if status in TRANSIENT_STATUSES or 500 <= status < 600:
+        return None, HttpResult(status, body, True, f"HTTP {status}", url), parse_retry_after(retry_after_hdr)
+    return HttpResult(status, body, False, f"HTTP {status}", url), None, None
+
+
 def http_request(
     url: str,
     *,
@@ -230,6 +272,7 @@ def http_request(
     max_retry_after: float = 120.0,
     sleep: Callable[[float], None] = time.sleep,
     rng: random.Random | None = None,
+    retry_non_idempotent: bool = False,
 ) -> HttpResult:
     """Perform an HTTP request with retry/backoff and classify the outcome. Never raises for
     HTTP/network failures; inspect `HttpResult.ok` / `.transient` / `.definitive_failure`.
@@ -245,7 +288,8 @@ def http_request(
     if parse != "json" and "Accept" not in (headers or {}):
         hdrs["Accept"] = "*/*"
     jitter_rng = rng or random.Random()
-    attempts = max(0, int(max_retries)) + 1
+    can_retry = retry_non_idempotent or method.upper() in _IDEMPOTENT_METHODS
+    attempts = (max(0, int(max_retries)) + 1) if can_retry else 1
     last = HttpResult(0, None, True, "no attempt made", url)
     client = _get_httpx_client() if (opener is None and urllib.request.urlopen is _ORIG_URLOPEN) else None
     do_open = opener or urllib.request.urlopen
@@ -259,49 +303,21 @@ def http_request(
                 resp_hx = client.request(method, url, content=data, headers=hdrs, timeout=timeout)
                 status = int(resp_hx.status_code)
                 raw = resp_hx.content
-                if status == 204:
-                    return HttpResult(status, None if parse != "bytes" else b"", False, "", url)
-                if 200 <= status < 300 or status in allowed_set:
-                    try:
-                        return HttpResult(status, _decode_body(raw, parse), False, "", url)
-                    except (ValueError, UnicodeDecodeError) as e:
-                        last = HttpResult(status, None, True, f"invalid_json: {e}", url)
-                else:
-                    body_hx: Any = None
-                    try:
-                        body_hx = _decode_body(raw, parse) if raw else None
-                    except Exception:
-                        body_hx = None
-                    if status in TRANSIENT_STATUSES or 500 <= status < 600:
-                        retry_after = parse_retry_after(resp_hx.headers.get("Retry-After"))
-                        last = HttpResult(status, body_hx, True, f"HTTP {status}", url)
-                    else:
-                        return HttpResult(status, body_hx, False, f"HTTP {status}", url)
+                retry_hdr = resp_hx.headers.get("Retry-After")
             else:
                 req = urllib.request.Request(url, data=data, headers=hdrs, method=method)
                 with do_open(req, timeout=timeout) as resp:
                     status = int(getattr(resp, "status", None) or resp.getcode() or 200)
                     raw = resp.read()
                     resp_headers = getattr(resp, "headers", None)
-                if status == 204:
-                    return HttpResult(status, None if parse != "bytes" else b"", False, "", url)
-                if 200 <= status < 300 or status in allowed_set:
-                    try:
-                        return HttpResult(status, _decode_body(raw, parse), False, "", url)
-                    except (ValueError, UnicodeDecodeError) as e:
-                        # Truncated / HTML error page instead of JSON: retry, never cache.
-                        last = HttpResult(status, None, True, f"invalid_json: {e}", url)
-                else:
-                    body_ur: Any = None
-                    try:
-                        body_ur = _decode_body(raw, parse) if raw else None
-                    except Exception:
-                        body_ur = None
-                    if status in TRANSIENT_STATUSES or 500 <= status < 600:
-                        retry_after = parse_retry_after(resp_headers.get("Retry-After") if resp_headers else None)
-                        last = HttpResult(status, body_ur, True, f"HTTP {status}", url)
-                    else:
-                        return HttpResult(status, body_ur, False, f"HTTP {status}", url)
+                    retry_hdr = resp_headers.get("Retry-After") if resp_headers else None
+            final_res, retry_res, retry_after = _classify_http_response(
+                status, raw, retry_hdr, parse=parse, allowed_set=allowed_set, url=url
+            )
+            if final_res is not None:
+                return final_res
+            if retry_res is not None:
+                last = retry_res
         except urllib.error.HTTPError as he:
             try:
                 code = int(he.code)
@@ -309,7 +325,7 @@ def http_request(
                 try:
                     raw_err = he.read()
                     body = _decode_body(raw_err, parse) if raw_err else None
-                except Exception:
+                except (ValueError, UnicodeDecodeError, OSError):
                     body = None
                 if code in allowed_set:
                     return HttpResult(code, body, False, "", url)

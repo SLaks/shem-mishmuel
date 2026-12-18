@@ -33,8 +33,9 @@ import sqlite3
 import sys
 import urllib.parse
 from collections import Counter, defaultdict
-from collections.abc import Mapping
+from collections.abc import Mapping, Set as AbstractSet
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -365,16 +366,19 @@ def normalize_source_provider(raw: str | None) -> str:
     return PROVIDER_NORM_MAP.get(key, "otzaria" if key else "sefaria")
 
 
-def he_stem_tokens(text: str) -> set[str]:
-    raw_toks = re.findall(
-        r"[\u05D0-\u05EA]{3,}", hn.expand_search_abbreviations(strip_nikud(text or ""), include_aramaic=False)
-    )
+@lru_cache(maxsize=16384)
+def he_stem_tokens(text: str) -> frozenset[str]:
+    clean = strip_nikud(text or "")
+    expanded = hn.expand_search_abbreviations(clean, include_aramaic=False)
+    raw_toks = re.findall(r"[\u05D0-\u05EA]{3,}", expanded)
     base = {w for w in raw_toks if w not in STOPWORDS}
-    stemmed = set(hn.tokenize_hebrew(text, expand_abbr=True, stem=True, skeleton=False, drop_stopwords=True, min_len=3))
-    return base | stemmed
+    stemmed = set(
+        hn.tokenize_hebrew(expanded, expand_abbr=False, stem=True, skeleton=False, drop_stopwords=True, min_len=3)
+    )
+    return frozenset(base | stemmed)
 
 
-def jaccard_tokens(a: set[str], b: set[str]) -> float:
+def jaccard_tokens(a: AbstractSet[str], b: AbstractSet[str]) -> float:
     if not a or not b:
         return 0.0
     inter = len(a & b)
@@ -585,7 +589,7 @@ def build_unit_profile(unit: dict[str, Any], max_toks: int = 16) -> dict[str, An
 
     segs = unit.get("segments", [])
     seg_queries: dict[int, str] = {}
-    seg_tokens: dict[int, set[str]] = {}
+    seg_tokens: dict[int, AbstractSet[str]] = {}
     steps_all: list[str] = []
     raws_all: list[str] = []
     self_ref_secs: set[str] = set()
@@ -2281,7 +2285,7 @@ def cmd_ground_proposals(run_dir: Path, fetch_proposed: bool = False) -> int:
                         if fq:
                             rows = con.execute(
                                 """SELECT s.sefaria_ref, s.book_he FROM segments_fts f
-                                   JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                                   JOIN segments s ON s.rowid = f.rowid
                                    WHERE segments_fts MATCH ? AND s.word_count >= 16 LIMIT 12""",
                                 (fq,),
                             ).fetchall()
@@ -3328,16 +3332,17 @@ def cmd_merge(
         else None
     )
     if eff_lrn_path is not None:
-        pstore = AdaptiveLearningStore.load(eff_lrn_path)
-        record_parallel_run_feedback(
-            pstore,
-            run_dir.name,
-            proposed_real,
-            verdicts,
-            internal_key=internal_key,
-            s2_key=s2_key,
+        AdaptiveLearningStore.locked_update(
+            eff_lrn_path,
+            lambda pstore: record_parallel_run_feedback(
+                pstore,
+                run_dir.name,
+                proposed_real,
+                verdicts,
+                internal_key=internal_key,
+                s2_key=s2_key,
+            ),
         )
-        pstore.save()
     print(
         f"Merged parallels cleanly: accepted={accepted_cnt} (demoted iyun->ayen_od={demoted_cnt}), rejected={rejected_cnt}."
     )

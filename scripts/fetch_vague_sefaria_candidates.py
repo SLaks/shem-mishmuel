@@ -1357,7 +1357,7 @@ def main() -> int:
                         for row in cur.execute(
                             f"SELECT s.sefaria_ref, s.category, s.he_text, "
                             f"COALESCE(NULLIF(s.he_ref, ''), h.he_ref, ''), s.book_he, {era_sel}, {stream_sel}, s.sefaria_url "
-                            "FROM segments_fts f JOIN segments s ON s.sefaria_ref = f.sefaria_ref "
+                            "FROM segments_fts f JOIN segments s ON s.rowid = f.rowid "
                             "LEFT JOIN seg_he_refs h ON s.sefaria_ref = h.sefaria_ref "
                             "WHERE segments_fts MATCH ? AND s.word_count <= 2500 "
                             "AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' LIMIT 160",
@@ -1381,7 +1381,7 @@ def main() -> int:
                         try:
                             for erow in cur.execute(
                                 "SELECT e.ext_ref, e.category, e.he_text, e.he_ref, e.work_he, e.provider, e.source_url "
-                                "FROM external_segments_fts f JOIN external_segments e ON e.ext_ref = f.ext_ref "
+                                "FROM external_segments_fts f JOIN external_segments e ON e.rowid = f.rowid "
                                 "WHERE external_segments_fts MATCH ? AND e.word_count <= 2500 LIMIT 140",
                                 (q_str,),
                             ).fetchall():

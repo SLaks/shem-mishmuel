@@ -40,11 +40,12 @@ from smlib.citation_scorer import CitationCorpusContext
 from smlib.corpus_quote_memory import _tokenize_with_spans, load_corpus_quote_memory
 from smlib.io import (
     atomic_write_json,
-    bump_sqlite_corpus_epoch,
     ensure_utf8_stdio,
     fast_loads,
     open_sqlite,
+    sqlite_corpus_write_tx,
 )
+from smlib.schemas import resolve_run_scope
 from smlib.logging_utils import get_logger
 from smlib.works_registry import get_works_registry
 
@@ -103,7 +104,7 @@ def _try_upgrade_unavailable_via_bridge(
                         """
                         SELECT s.sefaria_ref, s.he_text
                         FROM segments_fts f
-                        JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                        JOIN segments s ON s.rowid = f.rowid
                         WHERE f.he_consonants MATCH ?
                           AND s.sefaria_ref LIKE 'Rashi on %'
                           AND s.word_count <= 2500
@@ -204,6 +205,7 @@ def canonicalize_shard_witnesses_from_memory(
     graph_conn: sqlite3.Connection,
     lic_resolver: slr.SourceLicenseResolver,
     audits_by_id: dict[str, dict[str, Any]],
+    dry_run: bool = False,
 ) -> dict[str, Any]:
     """Upgrade secondary-witness citations matching primary quote-memory witnesses; archive displaced Tier >= 4."""
     entries = memory_doc.get("entries") or []
@@ -296,44 +298,45 @@ def canonicalize_shard_witnesses_from_memory(
         if cid_val:
             canonicalized_cids.append(cid_val)
         if cur_tier >= TIER_EARLY_ACHARONIM:
-            cg.upsert_graph_node(
-                graph_conn,
-                ref_key=t_ref,
-                node_kind="canonical_source",
-                source_table="segments",
-                display_ref_he=str(cit["display_ref_he"] or t_ref),
-                category=norm_cat,
-                chronology_tier=t_tier,
-            )
-            cg.upsert_graph_node(
-                graph_conn,
-                ref_key=cur_ref,
-                node_kind="expounder",
-                source_table="segments",
-                display_ref_he=old_disp,
-                chronology_tier=cur_tier,
-            )
-            cg.upsert_graph_edge(
-                graph_conn,
-                base_ref=t_ref,
-                related_ref=cur_ref,
-                edge_kind="expounds_primary",
-            )
-            cg.upsert_paraphrase_bridge(
-                graph_conn,
-                phrase_text=exact_txt,
-                canonical_ref=t_ref,
-                alt_refs=[cur_ref],
-                source_origin="quote_memory_canonicalization",
-            )
+            if not dry_run:
+                cg.upsert_graph_node(
+                    graph_conn,
+                    ref_key=t_ref,
+                    node_kind="canonical_source",
+                    source_table="segments",
+                    display_ref_he=str(cit["display_ref_he"] or t_ref),
+                    category=norm_cat,
+                    chronology_tier=t_tier,
+                )
+                cg.upsert_graph_node(
+                    graph_conn,
+                    ref_key=cur_ref,
+                    node_kind="expounder",
+                    source_table="segments",
+                    display_ref_he=old_disp,
+                    chronology_tier=cur_tier,
+                )
+                cg.upsert_graph_edge(
+                    graph_conn,
+                    base_ref=t_ref,
+                    related_ref=cur_ref,
+                    edge_kind="expounds_primary",
+                )
+                cg.upsert_paraphrase_bridge(
+                    graph_conn,
+                    phrase_text=exact_txt,
+                    canonical_ref=t_ref,
+                    alt_refs=[cur_ref],
+                    source_origin="quote_memory_canonicalization",
+                )
+                graph_mutated = True
             archived += 1
-            graph_mutated = True
 
     if canonicalized > 0:
         slr.enrich_shard_licenses(doc, lic_resolver)
-    if graph_mutated:
-        bump_sqlite_corpus_epoch(graph_conn)
-        graph_conn.commit()
+    if graph_mutated and not dry_run:
+        with sqlite_corpus_write_tx(graph_conn):
+            pass
     return {"canonicalized": canonicalized, "archived": archived, "canonicalized_cids": canonicalized_cids}
 
 
@@ -349,6 +352,7 @@ def backfill_shard_citations(
     memory_doc: dict[str, Any] | None = None,
     close_spans: bool = True,
     re_score: bool = False,
+    dry_run: bool = False,
 ) -> dict[str, Any]:
     """Run deterministic upgrades + primary-source discovery on one shard and update graph bridges."""
     before_map: dict[str, tuple[str, int, int, int, int, str, str, bool]] = {}
@@ -377,6 +381,7 @@ def backfill_shard_citations(
             graph_conn=graph_conn,
             lic_resolver=lic_resolver,
             audits_by_id=audits_by_id,
+            dry_run=dry_run,
         )
         if memory_doc is not None
         else {"canonicalized": 0, "archived": 0, "canonicalized_cids": []}
@@ -468,75 +473,78 @@ def backfill_shard_citations(
             if new_ref and new_ref != old_ref and new_tier <= TIER_RISHONIM:
                 upgraded += 1
                 if old_tier >= TIER_EARLY_ACHARONIM:
-                    cg.upsert_graph_node(
-                        graph_conn,
-                        ref_key=new_ref,
-                        node_kind="canonical_source",
-                        source_table="segments",
-                        display_ref_he=str(after.get("display_ref_he") or new_ref),
-                        category=str(after.get("category") or ""),
-                        chronology_tier=new_tier,
-                    )
-                    cg.upsert_graph_node(
-                        graph_conn,
-                        ref_key=old_ref,
-                        node_kind="expounder",
-                        source_table="segments",
-                        display_ref_he=old_disp or old_ref,
-                        category="",
-                        chronology_tier=old_tier,
-                    )
-                    cg.upsert_graph_edge(
-                        graph_conn,
-                        base_ref=new_ref,
-                        related_ref=old_ref,
-                        edge_kind="expounds_primary",
-                    )
+                    if not dry_run:
+                        cg.upsert_graph_node(
+                            graph_conn,
+                            ref_key=new_ref,
+                            node_kind="canonical_source",
+                            source_table="segments",
+                            display_ref_he=str(after.get("display_ref_he") or new_ref),
+                            category=str(after.get("category") or ""),
+                            chronology_tier=new_tier,
+                        )
+                        cg.upsert_graph_node(
+                            graph_conn,
+                            ref_key=old_ref,
+                            node_kind="expounder",
+                            source_table="segments",
+                            display_ref_he=old_disp or old_ref,
+                            category="",
+                            chronology_tier=old_tier,
+                        )
+                        cg.upsert_graph_edge(
+                            graph_conn,
+                            base_ref=new_ref,
+                            related_ref=old_ref,
+                            edge_kind="expounds_primary",
+                        )
+                        graph_mutated = True
                     archived_expounders += 1
-                    graph_mutated = True
                 if exact_txt:
-                    cg.upsert_paraphrase_bridge(
-                        graph_conn,
-                        phrase_text=exact_txt,
-                        canonical_ref=new_ref,
-                        alt_refs=[old_ref] if old_ref != new_ref else (),
-                        source_origin="backfill",
-                    )
+                    if not dry_run:
+                        cg.upsert_paraphrase_bridge(
+                            graph_conn,
+                            phrase_text=exact_txt,
+                            canonical_ref=new_ref,
+                            alt_refs=[old_ref] if old_ref != new_ref else (),
+                            source_origin="backfill",
+                        )
+                        graph_mutated = True
                     bridges_recorded += 1
-                    graph_mutated = True
         elif old_tier >= TIER_EARLY_ACHARONIM:
             # Displaced secondary citation: archive into citation_graph if overlapping a surviving primary citation
             for pcs, pce, p_ref, p_disp in primary_by_seg.get(si, []):
                 if max(ocs, pcs) < min(oce, pce):
-                    cg.upsert_graph_node(
-                        graph_conn,
-                        ref_key=p_ref,
-                        node_kind="canonical_source",
-                        source_table="segments",
-                        display_ref_he=p_disp or p_ref,
-                        chronology_tier=classify_witness_chronology(p_ref, "")[0],
-                    )
-                    cg.upsert_graph_node(
-                        graph_conn,
-                        ref_key=old_ref,
-                        node_kind="expounder",
-                        source_table="segments",
-                        display_ref_he=old_disp or old_ref,
-                        chronology_tier=old_tier,
-                    )
-                    cg.upsert_graph_edge(
-                        graph_conn,
-                        base_ref=p_ref,
-                        related_ref=old_ref,
-                        edge_kind="expounds_primary",
-                    )
+                    if not dry_run:
+                        cg.upsert_graph_node(
+                            graph_conn,
+                            ref_key=p_ref,
+                            node_kind="canonical_source",
+                            source_table="segments",
+                            display_ref_he=p_disp or p_ref,
+                            chronology_tier=classify_witness_chronology(p_ref, "")[0],
+                        )
+                        cg.upsert_graph_node(
+                            graph_conn,
+                            ref_key=old_ref,
+                            node_kind="expounder",
+                            source_table="segments",
+                            display_ref_he=old_disp or old_ref,
+                            chronology_tier=old_tier,
+                        )
+                        cg.upsert_graph_edge(
+                            graph_conn,
+                            base_ref=p_ref,
+                            related_ref=old_ref,
+                            edge_kind="expounds_primary",
+                        )
+                        graph_mutated = True
                     archived_expounders += 1
-                    graph_mutated = True
                     break
 
-    if graph_mutated:
-        bump_sqlite_corpus_epoch(graph_conn)
-        graph_conn.commit()
+    if graph_mutated and not dry_run:
+        with sqlite_corpus_write_tx(graph_conn):
+            pass
 
     return {
         "changed": bool(ch_bridge or ch_mem or fin_res["changed"]),
@@ -557,19 +565,7 @@ def _resolve_target_shards(
         return sorted(maamarim_dir.glob("*/*.json"))
     if run_dir is None:
         return []
-    plan_path = run_dir / "range_plan.json"
-    if not plan_path.exists():
-        raise FileNotFoundError(f"Missing {plan_path}")
-    plan = fast_loads(plan_path.read_text(encoding="utf-8"))
-    out: list[Path] = []
-    for item in plan.get("maamarim") or []:
-        sec = str(item.get("section") or "")
-        mid = str(item.get("maamar_id") or "")
-        if sec and mid:
-            cand = maamarim_dir / sec / f"{mid}.json"
-            if cand.exists():
-                out.append(cand)
-    return sorted(out)
+    return list(resolve_run_scope(run_dir, maamarim_dir).shard_paths)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -596,7 +592,9 @@ def main(argv: list[str] | None = None) -> int:
         print("No shards found in scope.")
         return 0
 
-    audits_doc = load_audits_doc(DATA_DIR / "audits", manifest={}, root=ROOT) if (DATA_DIR / "audits").exists() else {}
+    data_root = m_dir.parent
+    audits_dir = data_root / "audits"
+    audits_doc = load_audits_doc(audits_dir, manifest={}, root=ROOT) if audits_dir.exists() else {}
     audits_by_id = {str(a.get("audit_id") or ""): a for a in (audits_doc.get("audits") or []) if a.get("audit_id")}
     audit_snap = {
         k: (
@@ -613,6 +611,8 @@ def main(argv: list[str] | None = None) -> int:
     memory_doc = load_corpus_quote_memory()
 
     totals = {"shards": len(shard_paths), "modified": 0, "upgraded": 0, "archived_expounders": 0, "bridges": 0}
+    changed_writes: list[tuple[Path, dict[str, Any]]] = []
+    all_shard_docs: dict[str, dict[str, Any]] = {}
     with open_sqlite(db_path, readonly=True) as sconn, cg.open_citation_graph(g_path) as gconn:
         scur = sconn.cursor()
         for sp in shard_paths:
@@ -626,14 +626,16 @@ def main(argv: list[str] | None = None) -> int:
                 lic_resolver=lic_resolver,
                 ctx=ctx,
                 memory_doc=memory_doc,
+                dry_run=bool(args.dry_run),
             )
             totals["upgraded"] += int(res["upgraded"])
             totals["archived_expounders"] += int(res["archived_expounders"])
             totals["bridges"] += int(res["bridges_recorded"])
+            mid = str(doc.get("maamar_id") or sp.stem)
+            all_shard_docs[mid] = doc
             if res["changed"]:
                 totals["modified"] += 1
-                if not args.dry_run:
-                    atomic_write_json(sp, doc)
+                changed_writes.append((sp, doc))
 
     audits_changed = len(audits_by_id) != len(audit_snap) or any(
         audit_snap.get(k)
@@ -644,12 +646,38 @@ def main(argv: list[str] | None = None) -> int:
         )
         for k, v in audits_by_id.items()
     )
-    if audits_changed and not args.dry_run and (DATA_DIR / "audits").exists():
-        save_sharded_audits(
-            {"schema_version": str(audits_doc.get("schema_version") or "1.0.0"), "audits": list(audits_by_id.values())},
-            audits_dir=DATA_DIR / "audits",
-            root=ROOT,
-        )
+    if not args.dry_run:
+        if audits_changed and audits_dir.exists():
+            save_sharded_audits(
+                {
+                    "schema_version": str(audits_doc.get("schema_version") or "1.0.0"),
+                    "audits": list(audits_by_id.values()),
+                },
+                audits_dir=audits_dir,
+                root=ROOT,
+            )
+        if changed_writes:
+            if (data_root / "indexes").is_dir() and (data_root / "manifest.json").is_file():
+                from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
+
+                for sp in sorted(m_dir.glob("*/*.json")):
+                    if sp.stem not in all_shard_docs:
+                        d_other = fast_loads(sp.read_text(encoding="utf-8"))
+                        all_shard_docs[str(d_other.get("maamar_id") or sp.stem)] = d_other
+                rebuild_and_commit_corpus_indexes(
+                    data_dir=data_root,
+                    shard_docs=all_shard_docs,
+                    audits_doc={
+                        "schema_version": str(audits_doc.get("schema_version") or "1.0.0"),
+                        "audits": list(audits_by_id.values()),
+                    },
+                    sqlite_path=db_path,
+                    changed_shard_writes=changed_writes,
+                    stage="backfill_discovered_citations",
+                )
+            else:
+                for sp, doc in changed_writes:
+                    atomic_write_json(sp, doc)
 
     print(
         f"Backfill summary ({'dry-run' if args.dry_run else 'applied'}): "

@@ -9,7 +9,8 @@ divergent ad-hoc dict lookups.
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, Literal
+from pathlib import Path
+from typing import Any, Literal, TypedDict
 
 from pydantic import (
     AliasChoices,
@@ -48,6 +49,15 @@ __all__ = [
     "ZoneCompatibilityOutcome",
     "RerankSliceKey",
     "CoreCitationOutcome",
+    "GirsaResolution",
+    "RangePlanTarget",
+    "RangePlan",
+    "RunScope",
+    "load_range_plan",
+    "resolve_run_scope",
+    "CitationDict",
+    "SegmentDict",
+    "ShardDict",
     "GirsaResolution",
     "resolve_citation_mode_and_status",
     "extract_raw_verdict_fields",
@@ -782,4 +792,145 @@ def resolve_citation_mode_and_status(
         citation_mode=mode,
         verification_status="verified_paraphrase",
         girsa_variant_note_he=None,
+    )
+
+
+class CitationDict(TypedDict, total=False):
+    id: str
+    sefaria_ref: str
+    he_ref: str
+    category: str
+    citation_mode: str
+    usage_role: str
+    source_provider: str
+    source_text_available: bool
+    unresolved_source_id: str
+    source_anchor: dict[str, Any]
+    extra_anchors: list[dict[str, Any]]
+    verification: dict[str, Any]
+
+
+class SegmentDict(TypedDict, total=False):
+    seg_id: str
+    source_raw: str
+    source_nikud: str
+    punct_edits: list[dict[str, Any]]
+    sub_segments: list[dict[str, Any]]
+    elucidation_he: str
+
+
+class ShardDict(TypedDict, total=False):
+    maamar_id: str
+    section_id: str
+    volume_id: str
+    title_he: str
+    year_he: str
+    year_num: int
+    segments: list[SegmentDict]
+    citations: list[CitationDict]
+    parallels: list[dict[str, Any]]
+
+
+class RangePlanTarget(BaseModel):
+    """Single Sefaria node target inside `range_plan.json` (emitted by `resolve_range.py`)."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    sefaria_node: str = ""
+    sefaria_book_ref: str = ""
+    section_id: str
+    volume_id: str = ""
+    section_type: str = ""
+    order: int = 0
+    title_he: str = ""
+    chapter_start: int | None = None
+    chapter_end: int | None = None
+    header_filter_regex: str | None = None
+    virtual_occasion_tag: str | None = None
+    year_min: int | None = None
+    year_max: int | None = None
+
+
+class RangePlan(BaseModel):
+    """Strict Pydantic v2 contract for `<run_dir>/range_plan.json`."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    run_id: str
+    created_at: str = ""
+    requested_range: str = ""
+    requested_years: tuple[int, int] | list[int] | None = None
+    index_cache_present: bool = False
+    targets: tuple[RangePlanTarget, ...] = ()
+
+    @property
+    def section_ids(self) -> frozenset[str]:
+        return frozenset(t.section_id for t in self.targets if t.section_id)
+
+
+class RunScope(BaseModel):
+    """Resolved shard paths and maamar IDs for a `--run-dir` invocation."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid", arbitrary_types_allowed=True)
+
+    run_id: str
+    run_dir: Path
+    plan: RangePlan
+    section_ids: frozenset[str]
+    maamar_ids: frozenset[str]
+    shard_paths: tuple[Path, ...]
+
+
+def load_range_plan(run_dir: Path) -> RangePlan:
+    """Load and validate `<run_dir>/range_plan.json` into a typed `RangePlan`."""
+    from .io import read_json
+
+    plan_path = Path(run_dir) / "range_plan.json"
+    if not plan_path.is_file():
+        raise FileNotFoundError(f"Missing range_plan.json in {run_dir}")
+    raw = read_json(plan_path)
+    if not isinstance(raw, dict):
+        raise ValueError(f"Invalid range_plan.json in {run_dir}: expected JSON object")
+    return RangePlan.model_validate(raw)
+
+
+def resolve_run_scope(run_dir: Path, maamarim_dir: Path) -> RunScope:
+    """Resolve the exact target shards for `<run_dir>` using typed `RangePlan` + optional `deterministic_packets.json`."""
+    from .io import read_json
+
+    rdir = Path(run_dir)
+    mdir = Path(maamarim_dir)
+    plan = load_range_plan(rdir)
+    section_ids = plan.section_ids
+
+    packet_mids: set[str] = set()
+    pkt_path = rdir / "deterministic_packets.json"
+    if pkt_path.is_file():
+        pkt_raw = read_json(pkt_path)
+        if isinstance(pkt_raw, dict):
+            pkts = pkt_raw.get("packets")
+            if isinstance(pkts, list):
+                for p in pkts:
+                    if isinstance(p, dict) and p.get("maamar_id"):
+                        packet_mids.add(str(p["maamar_id"]))
+
+    matched_paths: list[Path] = []
+    if mdir.is_dir():
+        for sec_id in sorted(section_ids):
+            sec_dir = mdir / sec_id
+            if not sec_dir.is_dir():
+                continue
+            for sp in sorted(sec_dir.glob("*.json")):
+                if packet_mids and sp.stem not in packet_mids:
+                    continue
+                matched_paths.append(sp)
+
+    resolved_mids = frozenset(sp.stem for sp in matched_paths) | frozenset(packet_mids)
+    return RunScope(
+        run_id=plan.run_id,
+        run_dir=rdir,
+        plan=plan,
+        section_ids=section_ids,
+        maamar_ids=resolved_mids,
+        shard_paths=tuple(matched_paths),
     )

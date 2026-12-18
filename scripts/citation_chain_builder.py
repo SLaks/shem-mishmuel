@@ -11,6 +11,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import math
+import os
 import re
 import sqlite3
 from typing import Any
@@ -35,6 +36,7 @@ from smlib.corpus_quote_memory import (
 )
 from smlib.hebrew_norm import parse_hebrew_gematria, strip_proclitics
 from smlib.hebrew_text import strip_diacritics
+from smlib.io import FileBackedCache, get_sqlite_corpus_epoch
 from smlib.logging_utils import get_logger
 from smlib.quote_worthiness import evaluate_citation_worthiness, has_local_explicit_cue
 from smlib.work_matcher import zohar_daf_to_parsha_refs
@@ -1510,7 +1512,7 @@ def repair_wrong_witness_citations(
                     SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text,
                            COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref))
                     FROM segments_fts f
-                    JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                    JOIN segments s ON s.rowid = f.rowid
                     WHERE f.he_consonants MATCH ?
                       AND s.word_count <= 2500
                       AND s.category != 'shem_mishmuel'
@@ -1748,7 +1750,7 @@ def _unify_witnesses_within_maamar(
                             SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text,
                                    COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref))
                             FROM segments_fts f
-                            JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                            JOIN segments s ON s.rowid = f.rowid
                             WHERE f.he_consonants MATCH ?
                               AND s.sefaria_ref LIKE '%Rabbah%'
                               AND s.word_count <= 2500
@@ -2314,11 +2316,36 @@ def canonicalize_zohar_and_repeated_quotes(
     return changed
 
 
-_SHARED_IDF_CACHE: dict[str, float] = {}
+_IDF_CACHE_BY_DB: dict[tuple[str, int, int], dict[str, float]] = {}
+_LEARNING_STORE_CACHE = FileBackedCache(AdaptiveLearningStore.load)
+
+
+def _get_cached_learning_store() -> AdaptiveLearningStore:
+    if not DEFAULT_LEARNING_PATH.exists():
+        return AdaptiveLearningStore.load(DEFAULT_LEARNING_PATH)
+    return _LEARNING_STORE_CACHE.get(DEFAULT_LEARNING_PATH)
+
+
+def _idf_cache_for_cursor(sqlite_cur: sqlite3.Cursor) -> dict[str, float]:
+    conn = sqlite_cur.connection
+    db_row = conn.execute("PRAGMA database_list").fetchone()
+    db_file = str(db_row[2] or "") if db_row and len(db_row) >= 3 else ""
+    key = (
+        os.path.normcase(os.path.abspath(db_file)) if db_file else ":memory:",
+        0 if db_file else id(conn),
+        get_sqlite_corpus_epoch(conn),
+    )
+    bucket = _IDF_CACHE_BY_DB.get(key)
+    if bucket is None:
+        if len(_IDF_CACHE_BY_DB) > 16:
+            _IDF_CACHE_BY_DB.clear()
+        bucket = {}
+        _IDF_CACHE_BY_DB[key] = bucket
+    return bucket
 
 
 def _token_idf_weight(sqlite_cur: sqlite3.Cursor, word: str, cache: dict[str, float]) -> float:
-    """Compute bounded IDF `log(1 + 728180 / (1 + df))` using SQLite FTS5, with safe fallback."""
+    """Compute bounded IDF `log(1 + 1164280 / (1 + df))` using SQLite FTS5, with safe fallback."""
     if word in cache:
         return cache[word]
     probe = _strip_single_proclitic(word) if len(word) >= 4 else word
@@ -2328,7 +2355,7 @@ def _token_idf_weight(sqlite_cur: sqlite3.Cursor, word: str, cache: dict[str, fl
             (f'"{probe}"',),
         ).fetchall()
         df = len(rows)
-        w = math.log(1.0 + 728_180.0 / (1.0 + df))
+        w = math.log(1.0 + 1_164_280.0 / (1.0 + df))
     except sqlite3.Error:
         w = 3.0
     cache[word] = w
@@ -2754,7 +2781,7 @@ def enforce_laminar_citation_spans(
 
     segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", []) if s.get("seg_index") is not None}
     reg = get_works_registry()
-    store = AdaptiveLearningStore.load(DEFAULT_LEARNING_PATH)
+    store = _get_cached_learning_store()
     changed = _normalize_otzaria_display(cits)
 
     # 1. Trailing extension, mid-acronym start cleanup, & stray clause trim using full target text
@@ -3081,7 +3108,7 @@ def resolve_anaphoric_sham_citations(
         return False
 
     reg = get_works_registry()
-    store = AdaptiveLearningStore.load(DEFAULT_LEARNING_PATH)
+    store = _get_cached_learning_store()
     cits = list(doc.get("citations") or [])
     by_seg: dict[int, list[dict[str, Any]]] = {}
     for c in cits:
@@ -3277,7 +3304,7 @@ def resolve_anaphoric_sham_citations(
                             SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text,
                                    COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref))
                             FROM segments_fts f
-                            JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                            JOIN segments s ON s.rowid = f.rowid
                             WHERE f.he_consonants MATCH ? AND s.sefaria_ref LIKE ? {wc_cond_sham}
                             LIMIT 16
                             """,
@@ -3498,7 +3525,7 @@ def enforce_primary_source_honesty(
     if not cits:
         return False
     reg = get_works_registry()
-    store = AdaptiveLearningStore.load(DEFAULT_LEARNING_PATH)
+    store = _get_cached_learning_store()
     segs_by_idx = {int(s["seg_index"]): str(s.get("source_raw") or "") for s in doc.get("segments", [])}
     changed = False
 
@@ -3663,7 +3690,7 @@ def process_shard_chains_and_diyuk(
     ch0_intra = unify_intra_maamar_unresolved(doc, lic_resolver)
     ch0d = canonicalize_zohar_and_repeated_quotes(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0d_amud = normalize_bavli_amud_citations(doc, audits_by_id)
-    ch0e = trim_kushya_anchors_and_recenter(doc, sqlite_cur, idf_cache=_SHARED_IDF_CACHE)
+    ch0e = trim_kushya_anchors_and_recenter(doc, sqlite_cur, idf_cache=_idf_cache_for_cursor(sqlite_cur))
     ch0e_zohar = _stitch_anaphoric_context(doc, sqlite_cur)
     ch1 = deduplicate_same_segment_citations(doc)
     ch2 = trim_tail_swallow_anchors(doc, sqlite_cur)

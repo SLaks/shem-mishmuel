@@ -407,7 +407,7 @@ class TestCollectBlindAndSplitterAndMisc(unittest.TestCase):
                 "if not raised: raise SystemExit(10)\n"
                 "raised_c = False\n"
                 "try:\n"
-                "    enforce_canary_gate(10, 2, max_rate=0.03, stage='unit', log_path=lp)\n"
+                "    enforce_canary_gate(10, 2, min_decoys=1, max_rate=0.03, stage='unit', log_path=lp)\n"
                 "except GateError:\n"
                 "    raised_c = True\n"
                 "if not raised_c: raise SystemExit(11)\n"

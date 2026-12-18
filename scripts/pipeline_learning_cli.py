@@ -65,9 +65,11 @@ def ingest_typo_run(
         false_accepts = sum(
             1 for it in key_items if it.get("is_canary") and blind_verdicts[it["bid"]].is_canary_false_accept
         )
+        real_count = sum(1 for it in key_items if not it.get("is_canary"))
         canary_rate = enforce_canary_gate(
             total_decoys,
             false_accepts,
+            min_decoys=1 if real_count > 0 else 0,
             max_rate=max_canary_rate,
             stage="typo_learning_ingest",
         )
@@ -77,17 +79,18 @@ def ingest_typo_run(
         false_accepts = 0
         canary_rate = 0.0
 
-    store = AdaptiveLearningStore.load(eff_learning_path)
-    stats = record_typo_run_feedback(
-        store,
-        run_dir.name,
-        candidates=candidates,
-        triage_verdicts=triage_verdicts,
-        blind_key_items=key_items,
-        blind_verdicts=blind_verdicts,
-        protected_geresh=dt._GERESH_TYPO_WATCHLIST,
+    stats = AdaptiveLearningStore.locked_update(
+        eff_learning_path,
+        lambda store: record_typo_run_feedback(
+            store,
+            run_dir.name,
+            candidates=candidates,
+            triage_verdicts=triage_verdicts,
+            blind_key_items=key_items,
+            blind_verdicts=blind_verdicts,
+            protected_geresh=dt._GERESH_TYPO_WATCHLIST,
+        ),
     )
-    store.save()
     return {
         "run_id": run_dir.name,
         "learning_path": str(eff_learning_path),
@@ -180,18 +183,20 @@ def main(argv: list[str] | None = None) -> int:
         extra_payload = json.loads(args.payload_json) if args.payload_json else None
         if extra_payload is not None and not isinstance(extra_payload, dict):
             raise ValueError("--payload-json must decode to a JSON object")
-        store = AdaptiveLearningStore.load(lp)
-        entry = store.pin(pname, lname, key, payload=extra_payload, note=args.note)
-        store.save()
+        entry = AdaptiveLearningStore.locked_update(
+            lp,
+            lambda store: store.pin(pname, lname, key, payload=extra_payload, note=args.note),
+        )
         out_payload["pin"] = {"pipeline": pname, "list": lname, "key": key, "entry": entry}
 
     if args.revoke:
         did = True
         pname, lname, key = args.revoke
         _validate_pipeline_list(pname, lname)
-        store = AdaptiveLearningStore.load(lp)
-        entry = store.revoke(pname, lname, key, note=args.note)
-        store.save()
+        entry = AdaptiveLearningStore.locked_update(
+            lp,
+            lambda store: store.revoke(pname, lname, key, note=args.note),
+        )
         out_payload["revoke"] = {"pipeline": pname, "list": lname, "key": key, "entry": entry}
 
     if args.report:

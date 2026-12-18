@@ -43,6 +43,11 @@ PROTECTED_LOCAL_DB_FILES: tuple[str, ...] = (
     "logs/typo_audit_summary.json",
 )
 
+PROTECTED_LOCAL_DB_SQLITE: tuple[str, ...] = (
+    "sefaria.sqlite",
+    "citation_graph.sqlite",
+)
+
 _TEMP_ISSUES_DIR: str | None = None
 _UNITTEST_SNAPSHOT: dict[str, tuple[int, str] | None] | None = None
 _UNITTEST_HOOK_REGISTERED = False
@@ -67,7 +72,7 @@ def install_issues_log_isolation() -> Path:
 
 
 def snapshot_local_db() -> dict[str, tuple[int, str] | None]:
-    """Capture `(size_bytes, sha256_hex)` for every protected tracked `local_db/` file."""
+    """Capture `(size_bytes, sha256_hex)` for tracked `local_db/` files and `(size, epoch)` for SQLite DBs."""
     snap: dict[str, tuple[int, str] | None] = {}
     for rel in PROTECTED_LOCAL_DB_FILES:
         path = LOCAL_DB_DIR / rel
@@ -76,6 +81,19 @@ def snapshot_local_db() -> dict[str, tuple[int, str] | None]:
             snap[rel] = (len(raw), hashlib.sha256(raw).hexdigest())
         else:
             snap[rel] = None
+    for rel_db in PROTECTED_LOCAL_DB_SQLITE:
+        db_p = LOCAL_DB_DIR / rel_db
+        if db_p.exists():
+            st = db_p.stat()
+            scripts_dir = str(REPO_ROOT / "scripts")
+            if scripts_dir not in sys.path:
+                sys.path.insert(0, scripts_dir)
+            from smlib.io import get_sqlite_corpus_epoch
+
+            epoch = get_sqlite_corpus_epoch(db_p)
+            snap[rel_db] = (int(st.st_size), f"epoch:{epoch}")
+        else:
+            snap[rel_db] = None
     return snap
 
 

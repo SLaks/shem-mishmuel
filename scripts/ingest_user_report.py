@@ -446,6 +446,7 @@ def ingest_report(
 
     with open_readonly_or_empty_sqlite(eff_sqlite_path) as con:
         cur = con.cursor()
+        recall_records: list[tuple[str, bool, str, str, str]] = []
         for item in items:
             mid = str(item.get("maamar_id") or "")
             sig = classify_item_signature(item)
@@ -479,13 +480,7 @@ def ingest_report(
                     target_id=f"{mid}:seg{item.get('seg_index')}",
                     dedup_key=f"detector_gap:{mid}:{item.get('seg_index')}:{sig}",
                 )
-            store.record_detector_recall(
-                sig,
-                detected=detected,
-                source_id=mid,
-                run_id=report_path.stem,
-                example=str(item.get("selected_text") or "")[:120],
-            )
+            recall_records.append((sig, detected, mid, report_path.stem, str(item.get("selected_text") or "")[:120]))
             results.append(
                 {
                     "item_num": item.get("item_num"),
@@ -497,7 +492,11 @@ def ingest_report(
                 }
             )
 
-    store.save()
+    def _apply_recall(locked_store: AdaptiveLearningStore) -> None:
+        for sig, det, mid, rstem, ex_txt in recall_records:
+            locked_store.record_detector_recall(sig, detected=det, source_id=mid, run_id=rstem, example=ex_txt)
+
+    AdaptiveLearningStore.locked_update(eff_learning_path, _apply_recall)
 
     if canaries_path is not None:
         existing: list[dict[str, Any]] = []
@@ -557,9 +556,9 @@ def audit_corpus_process(
     """Run a 10-point systemic health audit across shards (or `--run-dir`) and `sefaria.sqlite`."""
     shard_paths = sorted(shards_dir.rglob("*.json"))
     if run_dir is not None and (run_dir / "range_plan.json").exists():
-        plan = fast_loads((run_dir / "range_plan.json").read_text(encoding="utf-8"))
-        scoped = {str(m.get("maamar_id") or "") for m in (plan.get("maamarim") or [])}
-        shard_paths = [p for p in shard_paths if p.stem in scoped]
+        from smlib.schemas import resolve_run_scope
+
+        shard_paths = list(resolve_run_scope(run_dir, shards_dir).shard_paths)
 
     metrics: dict[str, int] = {
         "shards_scanned": len(shard_paths),

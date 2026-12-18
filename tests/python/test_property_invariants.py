@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -16,7 +18,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import rashei_tevos_resolver as rtr
-from smlib import batching, hebrew_norm, hebrew_text
+from smlib import batching, hebrew_norm, hebrew_text, io as sm_io, schemas
 
 HEBREW_LETTERS = [chr(c) for c in range(0x05D0, 0x05EB)]
 HEBREW_MARKS = [
@@ -72,17 +74,77 @@ class TestPropertyInvariants(unittest.TestCase):
         )
     )
     def test_pack_batches_preserves_order_and_hard_cap(self, items: list[dict[str, object]]) -> None:
+        hard_cap = 600
         batches = batching.pack_batches(
             items,
             target_bytes=250,
             max_bytes=450,
-            hard_cap_bytes=600,
-            min_tail_items=1,
+            hard_cap_bytes=hard_cap,
+            min_tail_items=2,
         )
         flattened = [item for batch in batches for item in batch]
         self.assertEqual(flattened, items)
         for batch in batches:
             self.assertGreater(len(batch), 0)
+            encoded_len = len(json.dumps(batch, ensure_ascii=False).encode("utf-8"))
+            self.assertLess(encoded_len, hard_cap)
+
+    @settings(max_examples=50, deadline=None)
+    @given(
+        prefix=st.text(
+            alphabet=st.characters(blacklist_categories=("Cs",), max_codepoint=0x10FFFE),
+            min_size=1,
+            max_size=24,
+        )
+    )
+    def test_sql_prefix_range_bounds_and_utf8_safety(self, prefix: str) -> None:
+        lo, hi = sm_io.sql_prefix_range(prefix)
+        self.assertEqual(lo, prefix)
+        self.assertLess(lo, hi)
+        self.assertLess(prefix + "z", hi)
+        lo.encode("utf-8")
+        hi.encode("utf-8")
+
+    @settings(max_examples=40, deadline=None)
+    @given(
+        payload=st.dictionaries(
+            keys=st.text(min_size=1, max_size=12),
+            values=st.one_of(
+                st.none(),
+                st.booleans(),
+                st.integers(min_value=-10_000, max_value=10_000),
+                st.floats(allow_nan=False, allow_infinity=False, width=32),
+                st.text(alphabet=st.characters(blacklist_categories=("Cs",)), max_size=20),
+            ),
+            max_size=8,
+        )
+    )
+    def test_atomic_write_json_roundtrip_identity(self, payload: dict[str, object]) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out_p = Path(tmp) / "rt.json"
+            sm_io.atomic_write_json(out_p, payload, indent=2)
+            loaded = sm_io.read_json(out_p)
+            self.assertEqual(loaded, payload)
+
+    def test_smlib_schemas_roundtrip_validation(self) -> None:
+        sample_plan = schemas.RangePlan(
+            run_id="bereishit-test",
+            requested_range="Bereishit",
+            targets=(
+                schemas.RangePlanTarget(
+                    sefaria_node="Bereishit",
+                    sefaria_book_ref="Shem MiShmuel, Bereishit",
+                    section_id="bereishit",
+                    volume_id="bereishit",
+                    section_type="parsha",
+                    order=1,
+                    title_he="בראשית",
+                ),
+            ),
+        )
+        reloaded = schemas.RangePlan.model_validate(sample_plan.model_dump())
+        self.assertEqual(reloaded, sample_plan)
+        self.assertEqual(reloaded.section_ids, frozenset({"bereishit"}))
 
     @settings(max_examples=50, deadline=None)
     @given(n=st.integers(min_value=1, max_value=999))

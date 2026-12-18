@@ -642,7 +642,7 @@ def _resolve_pasuk_hints_to_srefs(conn: sqlite3.Connection, hints: list[str]) ->
             fq = " AND ".join(f'"{t}"' for t in terms)
             try:
                 for (sr,) in conn.execute(
-                    "SELECT f.sefaria_ref FROM segments_fts f JOIN segments s ON s.sefaria_ref=f.sefaria_ref "
+                    "SELECT f.sefaria_ref FROM segments_fts f JOIN segments s ON s.rowid = f.rowid "
                     "WHERE f.he_consonants MATCH ? AND s.category='tanach' LIMIT 3",
                     (fq,),
                 ):
@@ -1521,12 +1521,16 @@ def mode_commit_overrides(
     finally:
         matcher.close()
 
-    atomic_write_json(OVERRIDES_PATH, ovr_doc)
+    from smlib.io import file_lock
+
+    with file_lock(OVERRIDES_PATH):
+        atomic_write_json(OVERRIDES_PATH, ovr_doc)
     eff_lp = _effective_learning_path(run_dir, learning_path=learning_path)
     if eff_lp is not None and s2_feedback_records:
-        store = AdaptiveLearningStore.load(eff_lp)
-        record_unresolved_hunter_feedback(store, run_dir.name, s2_records=s2_feedback_records)
-        store.save()
+        AdaptiveLearningStore.locked_update(
+            eff_lp,
+            lambda store: record_unresolved_hunter_feedback(store, run_dir.name, s2_records=s2_feedback_records),
+        )
     print(
         f"COMMIT-OVERRIDES COMPLETE: +{added_auto} deterministic, +{added_blind} Stage-2 blind, "
         f"+{added_oral} confirmed_oral -> {OVERRIDES_PATH}"

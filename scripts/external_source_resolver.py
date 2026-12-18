@@ -4008,18 +4008,10 @@ def main() -> int:
                         run_mids_set.add(str(dp["maamar_id"]))
             plan_path = run_dir / "range_plan.json"
             if plan_path.exists():
-                plan_doc = fast_loads(plan_path.read_bytes())
-                run_mids_set.update(str(m) for m in (plan_doc.get("maamar_ids") or []) if m)
-                run_mids_set.update(
-                    str(it["maamar_id"])
-                    for it in (plan_doc.get("maamarim") or [])
-                    if isinstance(it, dict) and it.get("maamar_id")
-                )
-                run_secs_set.update(
-                    str(t.get("section_id") or "").lower()
-                    for t in (plan_doc.get("targets") or [])
-                    if isinstance(t, dict) and t.get("section_id")
-                )
+                from smlib.schemas import load_range_plan
+
+                plan_obj = load_range_plan(run_dir)
+                run_secs_set.update(s.lower() for s in plan_obj.section_ids)
             if run_mids_set or run_secs_set:
                 scoped_docs = {
                     m: d

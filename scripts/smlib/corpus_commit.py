@@ -10,7 +10,6 @@ Eliminates torn corpus states when a gate or serialization error occurs mid-merg
 from __future__ import annotations
 
 import inspect
-import json
 import os
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Mapping
@@ -22,7 +21,7 @@ from .audits_store import LEGACY_MONOLITHIC_FILENAME, build_sharded_audit_writes
 from .blind import GateError, gate
 from .catalog import CORPUS_META, ROLE_HE_MAP, SECTION_META_BY_ID, compute_sort_key
 from .hebrew_text import trim_word_boundary
-from .io import atomic_write_json, fast_loads, open_sqlite
+from .io import atomic_write_json, fast_loads, serialize_json_bytes, open_sqlite
 
 __all__ = [
     "PathLike",
@@ -181,12 +180,15 @@ def commit_corpus_files(
 
     # 2. Pre-validate JSON serialization of every payload in memory (serialize once, write once)
     all_targets = list(shards) + list(indexes) + ([manifest] if manifest is not None else [])
-    serialized_by_path: dict[Path, str] = {}
-    nl_suffix = "\n" if trailing_newline else ""
+    serialized_by_path: dict[Path, bytes] = {}
     for path, payload in all_targets:
         try:
-            serialized_by_path[path] = (
-                json.dumps(payload, ensure_ascii=ensure_ascii, indent=indent, sort_keys=sort_keys) + nl_suffix
+            serialized_by_path[path] = serialize_json_bytes(
+                payload,
+                ensure_ascii=ensure_ascii,
+                indent=indent,
+                sort_keys=sort_keys,
+                trailing_newline=trailing_newline,
             )
         except (TypeError, ValueError) as exc:
             raise GateError(

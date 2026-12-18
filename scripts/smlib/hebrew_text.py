@@ -19,6 +19,7 @@ deletes maqaf/paseq/sof-pasuq, gluing words together and hiding punctuation drif
 
 from __future__ import annotations
 
+import difflib
 import html
 import re
 import unicodedata
@@ -30,6 +31,7 @@ __all__ = [
     "LEGACY_NIKUD_RE",
     "HTML_TAG_RE",
     "strip_diacritics",
+    "enforce_exact_consonants",
     "norm_search_consonants",
     "canonicalize_pointed_hebrew_key",
     "has_diacritics",
@@ -116,3 +118,23 @@ def trim_word_boundary(text: str | None, max_len: int) -> str:
     if last_space > 0:
         return cut[:last_space].rstrip(" ,;:")
     return cut
+
+
+def enforce_exact_consonants(raw: str, pointed: str) -> str:
+    """Guarantee `strip_diacritics(result) == strip_diacritics(raw)` by aligning pointed tokens onto `raw`."""
+    raw_base = strip_diacritics(raw)
+    if strip_diacritics(pointed) == raw_base:
+        return pointed
+    r_toks = re.findall(r"\S+|\s+", raw)
+    r_stripped = [strip_diacritics(t) for t in r_toks]
+    p_toks = re.findall(r"\S+|\s+", pointed)
+    p_stripped = [strip_diacritics(t) for t in p_toks]
+    sm = difflib.SequenceMatcher(None, r_stripped, p_stripped, autojunk=False)
+    out: list[str] = []
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            out.extend(p_toks[j1:j2])
+        else:
+            out.extend(r_toks[i1:i2])
+    res = "".join(out)
+    return res if strip_diacritics(res) == raw_base else raw

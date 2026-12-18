@@ -59,7 +59,11 @@ pythonpath = ["scripts", ".agents/skills/shem-mishmuel-pipeline/scripts"]
 
 [tool.coverage.run]
 source = ["scripts", ".agents/skills/shem-mishmuel-pipeline/scripts"]
-omit = ["scripts/legacy/*", "*/__pycache__/*"]
+omit = [
+    "scripts/legacy/*",
+    "*/__pycache__/*",
+    ".agents/skills/shem-mishmuel-pipeline/scripts/run_batch_wave.py",
+]
 
 [[tool.uv.index]]
 name = "pytorch-cpu"

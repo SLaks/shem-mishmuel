@@ -159,23 +159,32 @@ def build_corpus_quote_memory(
     eff_learning = DEFAULT_LEARNING_PATH if learning_path is None else learning_path
     eff_out = DEFAULT_MEMORY_PATH if out_path is None else out_path
     docs: dict[str, dict[str, Any]] = {}
+    unreadable_shards: list[str] = []
     if shard_docs is not None:
         docs = {str(k): dict(v) for k, v in shard_docs.items()}
     elif eff_shards_dir.exists():
         for sp in sorted(eff_shards_dir.rglob("*.json")):
             try:
                 doc = json.loads(sp.read_text(encoding="utf-8"))
+                if not isinstance(doc, dict):
+                    raise ValueError(f"Expected JSON object in {sp}")
                 mid = str(doc.get("maamar_id") or sp.stem)
                 docs[mid] = doc
-            except Exception as exc:
-                log.debug("Skipping unreadable shard %s: %s", sp, exc)
+            except (OSError, ValueError) as exc:
+                unreadable_shards.append(f"{sp}: {exc}")
+                log.warning("Unreadable shard %s during quote-memory build: %s", sp, exc)
+
+    if write and unreadable_shards:
+        raise RuntimeError(
+            f"Refusing to overwrite {eff_out}: {len(unreadable_shards)} unreadable shard(s) "
+            f"(first: {unreadable_shards[0]})"
+        )
 
     store: AdaptiveLearningStore | None = None
     if eff_learning is not None and Path(eff_learning).exists():
-        try:
-            store = AdaptiveLearningStore.load(eff_learning)
-        except Exception as exc:
-            log.debug("Could not load adaptive learning store %s: %s", eff_learning, exc)
+        store = AdaptiveLearningStore.load(eff_learning)
+        if write and store.degraded:
+            raise RuntimeError(f"Refusing to overwrite {eff_out}: adaptive learning store {eff_learning} is degraded")
 
     # Map signature tuple -> {sefaria_ref: {"mids": set, "roles": list, "cats": list, "sample": str}}
     sig_stats: dict[tuple[str, ...], dict[str, dict[str, Any]]] = defaultdict(dict)
@@ -307,32 +316,29 @@ def build_corpus_quote_memory(
 
     # Merge promoted entries from AdaptiveLearningStore (`core_citation.learned_quote_witnesses`)
     if store is not None:
-        try:
-            learned_map = store.get_active_payloads("core_citation", "learned_quote_witnesses")
-            for _k, payload in sorted(learned_map.items()):
-                if not isinstance(payload, dict):
-                    continue
-                stems = [str(s) for s in (payload.get("stems") or []) if s]
-                sref = str(payload.get("sefaria_ref") or "").strip()
-                if sref and classify_witness_chronology(sref, "")[0] >= TIER_EARLY_ACHARONIM:
-                    continue
-                sample_he = str(payload.get("sample_he") or "")
-                if sample_he and store.is_non_citational_phrase(sample_he):
-                    continue
-                if len(stems) >= 2 and sref and tuple(stems) not in seen_sigs:
-                    seen_sigs.add(tuple(stems))
-                    entries.append(
-                        {
-                            "stems": stems,
-                            "sefaria_ref": sref,
-                            "default_role": str(payload.get("default_role") or "proof_text"),
-                            "distinct_maamarim": int(payload.get("distinct_maamarim") or 2),
-                            "min_sqlite_df": payload.get("min_sqlite_df"),
-                            "sample_he": trim_word_boundary(str(payload.get("sample_he") or ""), 160),
-                        }
-                    )
-        except Exception as exc:
-            log.debug("Could not merge learned_quote_witnesses: %s", exc)
+        learned_map = store.get_active_payloads("core_citation", "learned_quote_witnesses")
+        for _k, payload in sorted(learned_map.items()):
+            if not isinstance(payload, dict):
+                continue
+            stems = [str(s) for s in (payload.get("stems") or []) if s]
+            sref = str(payload.get("sefaria_ref") or "").strip()
+            if sref and classify_witness_chronology(sref, "")[0] >= TIER_EARLY_ACHARONIM:
+                continue
+            sample_he = str(payload.get("sample_he") or "")
+            if sample_he and store.is_non_citational_phrase(sample_he):
+                continue
+            if len(stems) >= 2 and sref and tuple(stems) not in seen_sigs:
+                seen_sigs.add(tuple(stems))
+                entries.append(
+                    {
+                        "stems": stems,
+                        "sefaria_ref": sref,
+                        "default_role": str(payload.get("default_role") or "proof_text"),
+                        "distinct_maamarim": int(payload.get("distinct_maamarim") or 2),
+                        "min_sqlite_df": payload.get("min_sqlite_df"),
+                        "sample_he": trim_word_boundary(str(payload.get("sample_he") or ""), 160),
+                    }
+                )
 
     witness_canonical_map = {
         sec_r: next(iter(prim_set)) for sec_r, prim_set in sorted(wmap_votes.items()) if len(prim_set) == 1

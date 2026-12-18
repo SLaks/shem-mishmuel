@@ -32,7 +32,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import citation_zone_matcher as czm
 from smlib.batching import pack_batches
 from smlib.blind import gate
-from smlib.io import atomic_write_json, open_sqlite
+from smlib.io import atomic_write_json, fetch_segments_map_by_refs, open_sqlite
 from smlib.schemas import CitationZone, ZoneToken
 from smlib.works_registry import get_works_registry
 
@@ -177,8 +177,6 @@ def main() -> int:
         }
 
     with open_sqlite(DB_PATH, readonly=True) as conn:
-        db_texts = dict(conn.execute("SELECT sefaria_ref, he_text FROM segments").fetchall())
-
         # Iterate shards in canonical ToC order so batches follow book structure
         toc = json.loads(TOC_PATH.read_text(encoding="utf-8"))
         ordered_mids: list[tuple[str, Path]] = []
@@ -192,6 +190,17 @@ def main() -> int:
                         if target_mids is not None and entry["maamar_id"] not in target_mids:
                             continue
                         ordered_mids.append((entry["maamar_id"], ROOT / entry["shard_path"]))
+
+        loaded_docs: dict[str, dict[str, Any]] = {}
+        needed_refs: set[str] = set()
+        for mid, spath in ordered_mids:
+            doc = json.loads(spath.read_text(encoding="utf-8"))
+            loaded_docs[mid] = doc
+            for cit in doc.get("citations", []):
+                sref = str(cit.get("sefaria_ref") or "").strip()
+                if sref:
+                    needed_refs.add(sref)
+        db_texts = fetch_segments_map_by_refs(conn, needed_refs)
 
         tokens_index: dict[str, dict[str, Any]] = {}
         batch_items: list[dict[str, Any]] = []
@@ -208,7 +217,7 @@ def main() -> int:
         }
 
         for idx_m, (mid, spath) in enumerate(ordered_mids, 1):
-            doc = json.loads(spath.read_text(encoding="utf-8"))
+            doc = loaded_docs[mid]
             gate(
                 doc["maamar_id"] == mid,
                 "prepare_citation_batches",

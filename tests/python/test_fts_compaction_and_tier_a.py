@@ -239,9 +239,11 @@ class TestTierABavliFlatteningAndPrefixes(unittest.TestCase):
                         wraps=hrr.get_sqlite_corpus_epoch,
                     ) as mock_epoch,
                 ):
+                    hrr._load_local_cache()
                     self.assertEqual(hrr.resolve_hebrew_ref("Fake Book 1:1"), "ספר דמה א׳:א׳")
                     self.assertEqual(mock_epoch.call_count, 1)
                     # Repeated lookups must NOT reopen SQLite via get_sqlite_corpus_epoch
+                    hrr._load_local_cache()
                     self.assertEqual(hrr.resolve_hebrew_ref("Fake Book 1:1"), "ספר דמה א׳:א׳")
                     self.assertEqual(hrr.resolve_hebrew_ref("Genesis 1:1"), "בראשית א׳:א׳")
                     self.assertEqual(mock_epoch.call_count, 1)
@@ -258,6 +260,7 @@ class TestTierABavliFlatteningAndPrefixes(unittest.TestCase):
                         smio.bump_sqlite_corpus_epoch(con2)
                         con2.commit()
 
+                    hrr._load_local_cache()
                     self.assertEqual(hrr.resolve_hebrew_ref("Fake Book 2:1"), "ספר דמה ב׳:א׳")
                     self.assertEqual(mock_epoch.call_count, 2)
             finally:

@@ -368,7 +368,7 @@ def audit_cross_corpus_citations(
                                     """
                                     SELECT s.sefaria_ref, s.category, s.he_text
                                     FROM segments_fts f
-                                    JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                                    JOIN segments s ON s.rowid = f.rowid
                                     WHERE f.he_consonants MATCH ?
                                       AND s.word_count <= 2500
                                       AND s.category != 'shem_mishmuel'

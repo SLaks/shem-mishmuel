@@ -478,7 +478,7 @@ def compute_prose_log_odds(
                     """
                     SELECT 1
                     FROM segments_fts f
-                    JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                    JOIN segments s ON s.rowid = f.rowid
                     WHERE f.he_consonants MATCH ? AND COALESCE(s.chronology_tier, 6) <= 4
                     LIMIT 80
                     """,

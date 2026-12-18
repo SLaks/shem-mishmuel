@@ -1423,14 +1423,12 @@ def scan_post_merge(
     unres_path = DATA_DIR / "unresolved_sources.json"
     unres_by_id: dict[str, dict[str, Any]] = {}
     if unres_path.exists():
-        try:
-            unres_by_id = {
-                e["unresolved_id"]: e
-                for e in json.loads(unres_path.read_text(encoding="utf-8")).get("entries", [])
-                if isinstance(e, dict) and e.get("unresolved_id")
-            }
-        except Exception:
-            unres_by_id = {}
+        unres_doc = json.loads(unres_path.read_text(encoding="utf-8"))
+        if not isinstance(unres_doc, dict) or not isinstance(unres_doc.get("entries"), list):
+            raise ValueError(f"Malformed {unres_path}: expected JSON object with 'entries' list")
+        unres_by_id = {
+            e["unresolved_id"]: e for e in unres_doc["entries"] if isinstance(e, dict) and e.get("unresolved_id")
+        }
 
     run_mids: set[str] | None = None
     run_secs: set[str] | None = None

@@ -23,6 +23,7 @@ import re
 import sqlite3
 import sys
 import threading
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, NamedTuple
 
@@ -370,22 +371,14 @@ def _load_sqlite_he_refs() -> int:
                 cols = {r[1] for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
                 if "he_ref" in cols:
                     if has_shr and n > 0:
-                        # Scan only the compact PK index in-memory instead of probing seg_he_refs 728K times.
-                        missing_refs = [
-                            r[0]
-                            for r in conn.execute("SELECT sefaria_ref FROM segments")
-                            if r[0] and r[0] not in _EXACT_HE_REFS
-                        ]
-                        for off in range(0, len(missing_refs), 500):
-                            chunk = missing_refs[off : off + 500]
-                            ph = ",".join("?" for _ in chunk)
-                            for sref, href in conn.execute(
-                                f"SELECT sefaria_ref, he_ref FROM segments WHERE sefaria_ref IN ({ph}) AND he_ref != ''",
-                                chunk,
-                            ):
-                                if sref and href and not ASCII_ALPHA_RE.search(href):
-                                    _EXACT_HE_REFS[sref] = href
-                                    n += 1
+                        for sref, href in conn.execute(
+                            "SELECT s.sefaria_ref, s.he_ref FROM segments s "
+                            "WHERE s.he_ref != '' "
+                            "AND NOT EXISTS (SELECT 1 FROM seg_he_refs r WHERE r.sefaria_ref = s.sefaria_ref)"
+                        ):
+                            if sref and href and not ASCII_ALPHA_RE.search(href):
+                                _EXACT_HE_REFS[sref] = href
+                                n += 1
                     else:
                         for sref, href in conn.execute("SELECT sefaria_ref, he_ref FROM segments WHERE he_ref != ''"):
                             if sref and href and not ASCII_ALPHA_RE.search(href):
@@ -817,6 +810,31 @@ def validate_display_ref_completeness(sefaria_ref: str, display_ref_he: str) -> 
     return None
 
 
+@lru_cache(maxsize=4096)
+def _lookup_sqlite_he_ref_cached(sref: str, db_sig: tuple[Any, ...]) -> str | None:
+    """Indexed PK point lookup for a single `sefaria_ref` in SQLite (avoids loading 1.16M rows)."""
+    _ = db_sig
+    if not DB_PATH.is_file():
+        return None
+    try:
+        with open_sqlite(DB_PATH, readonly=True) as conn:
+            has_shr = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='seg_he_refs'").fetchone()
+            if has_shr:
+                row = conn.execute("SELECT he_ref FROM seg_he_refs WHERE sefaria_ref = ?", (sref,)).fetchone()
+                if row and row[0] and not ASCII_ALPHA_RE.search(str(row[0])):
+                    return str(row[0])
+            cols = {r[1] for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
+            if "he_ref" in cols:
+                row = conn.execute(
+                    "SELECT he_ref FROM segments WHERE sefaria_ref = ? AND he_ref != ''", (sref,)
+                ).fetchone()
+                if row and row[0] and not ASCII_ALPHA_RE.search(str(row[0])):
+                    return str(row[0])
+    except sqlite3.Error:
+        return None
+    return None
+
+
 def resolve_hebrew_ref(sefaria_ref: str, fallback_he: str = "", allow_book_fallback: bool = False) -> str:
     """
     Resolve a Sefaria reference into complete, clean Hebrew `display_ref_he`.
@@ -824,7 +842,6 @@ def resolve_hebrew_ref(sefaria_ref: str, fallback_he: str = "", allow_book_fallb
     When `allow_book_fallback=True` (for unreferenced secondary rows in SQLite bulk indexing),
     falls back to `<book_he> <gematria_locator>` while ensuring zero ASCII letters remain.
     """
-    _load_local_cache()
     sref = (sefaria_ref or "").strip()
     if not sref:
         raise ValueError("Empty sefaria_ref")
@@ -865,7 +882,18 @@ def resolve_hebrew_ref(sefaria_ref: str, fallback_he: str = "", allow_book_fallb
         if validate_display_ref_completeness(sref, cand) is None:
             return cand
 
-    # Check exact local Sefaria cache match next (unless cache stripped numeric sec_tail!)
+    # Fast indexed SQLite PK point lookup before triggering a full cache load
+    exact_hit = _EXACT_HE_REFS.get(sref)
+    if exact_hit is None:
+        exact_hit = _lookup_sqlite_he_ref_cached(sref, _db_stat_sig(DB_PATH, RAW_DIR))
+    if exact_hit is not None:
+        cand = _normalize_hebrew_ref(exact_hit, sref)
+        cache_tail_has_locus = bool(re.search(r"[׳״]", cand.split(",")[-1]))
+        if (not sec_tail or cache_tail_has_locus) and validate_display_ref_completeness(sref, cand) is None:
+            return cand
+
+    # Only fall back to loading raw index/text/link JSON caches if deterministic + PK lookup missed
+    _load_local_cache()
     if sref in _EXACT_HE_REFS:
         cand = _normalize_hebrew_ref(_EXACT_HE_REFS[sref], sref)
         cache_tail_has_locus = bool(re.search(r"[׳״]", cand.split(",")[-1]))

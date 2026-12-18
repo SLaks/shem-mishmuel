@@ -72,7 +72,9 @@ def record_pipeline_issue(
     env_override = os.environ.get("SM_ISSUES_LOG_PATH", "").strip()
     path = Path(log_path) if log_path is not None else (Path(env_override) if env_override else DEFAULT_ISSUES_PATH)
     line = json.dumps(record, ensure_ascii=False, default=str)
-    with _WRITE_LOCK:
+    from .io import file_lock
+
+    with _WRITE_LOCK, file_lock(path):
         path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, "a", encoding="utf-8", newline="") as fh:
             fh.write(line + "\n")

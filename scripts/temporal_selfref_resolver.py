@@ -2151,15 +2151,16 @@ def merge_selfref_verdicts(
 
     eff_lp = _effective_learning_path(run_dir, learning_path=learning_path)
     if eff_lp is not None:
-        store = AdaptiveLearningStore.load(eff_lp)
-        record_selfref_feedback(
-            store,
-            run_dir.name,
-            by_sid=by_sid,
-            blind_meta=blind_meta,
-            verdicts=verdicts,
+        AdaptiveLearningStore.locked_update(
+            eff_lp,
+            lambda store: record_selfref_feedback(
+                store,
+                run_dir.name,
+                by_sid=by_sid,
+                blind_meta=blind_meta,
+                verdicts=verdicts,
+            ),
         )
-        store.save()
 
     print(
         f"Merged self_refs across {len(scoped_written_mids)} scoped shard(s): "

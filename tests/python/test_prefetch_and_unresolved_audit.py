@@ -101,7 +101,7 @@ class TestPrefetchAndUnresolvedAudit(unittest.TestCase):
             run_dir.mkdir(parents=True, exist_ok=True)
             atomic_write_json(
                 run_dir / "range_plan.json",
-                {"maamarim": [{"section": "vayigash", "maamar_id": "vayigash-5675-01"}]},
+                {"run_id": "vayigash-test", "targets": [{"section_id": "vayigash"}]},
             )
             maamar_dir = tdir / "maamarim" / "vayigash"
             maamar_dir.mkdir(parents=True, exist_ok=True)
@@ -204,6 +204,8 @@ class TestPrefetchAndUnresolvedAudit(unittest.TestCase):
             with (
                 mock.patch.dict(os.environ, {"SM_ISSUES_LOG_PATH": str(run_dir / "issues.jsonl")}),
                 mock.patch.object(vre, "DB_PATH", db_path),
+                mock.patch.object(vre.hrr, "DB_PATH", db_path),
+                mock.patch.object(vre.hrr, "RAW_DIR", tdir / "raw"),
                 mock.patch.object(ftr, "DB_PATH", db_path),
                 mock.patch.object(ftr, "CITED_REFS_DIR", cited_dir),
                 mock.patch.object(esr, "DB_PATH", db_path),
