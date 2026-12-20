@@ -39,6 +39,11 @@
 2. **Progressive Layer-2 Disclosure Tabs**:
    - Places tactile, bordered WAI-ARIA `role="tablist"` buttons (`עדים`, `מפרשים`, `מקבילות`, `בשם משמואל`, `חיפוש`, `אימות`, `ביאור`, `הקשר ואימות`) directly **above** the expanding Layer-2 `role="tabpanel"` so content always opens immediately beneath the clicked button.
    - Preserves `#source-drawer` exclusively for full Blind Audit reports (`?audit=...`) including side-by-side desktop docking (`#btn-drawer-dock`).
+3. **Citation Slip Refinements (EN Chevron Directionality, Full-Span Highlight, Stacked Nested Slips & In Sefer Snippets)**:
+   - Switches `.icon-directional` in [web/styles.css](../../web/styles.css) from `[dir="rtl"] .icon-directional` to `.icon-directional:dir(rtl)` so `Prev`/`Next` chevrons inside English `dir="ltr"` containers are never mirrored by the root `html[dir="rtl"]` attribute.
+   - Highlights every sibling `.cit-phrase` slice matching `data-cit-ids` (plus `.cit-sup`, `.self-ref-link`, and `.ayen-od-link`) via `highlightFullSourceSpan()` in [CitationSlip.tsx](../../web/src/components/reader/CitationSlip.tsx) so spans split by nested abbreviations, glosses, typos, punctuation edits, or overlapping citations stay wholly highlighted while open.
+   - Supports stacked nested footnotes (`ChainChips`, header `chainCrumb`, and `Parallels` tab links) with the newest slip rendered above previous context slips (`#citation-slip` stack wrapper, per-card tab state preservation, `popNestedSlipIfAny()` on `Escape` and top close button, max `4` context layers, loop deduplication).
+   - Adds lazy, word-boundary-snapped expandable snippets (`<details>`) to every `In Sefer` row via [InSeferSnippetRow.tsx](../../web/src/components/reader/InSeferSnippetRow.tsx) and pure maqaf-safe [slipHelpers.ts](../../web/src/reader/slipHelpers.ts) (`extractRelevantSnippet`), highlighting the matched anchor in the target maamar with nikud support (`tests/js/slip-helpers.test.ts`).
 
 ### 3. Interactive D1–D3 Layout Prototypes (`web/demos/`)
 

@@ -8,10 +8,11 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type MouseEvent,
   type ReactNode,
 } from "react";
 import { attachBottomSheetSwipe } from "../../../bottom-sheet.js";
-import { fetchMaamar, queryKeys } from "../../data/queries.ts";
+import { loadData, queryKeys } from "../../data/queries.ts";
 import {
   authorNameUi,
   formatRefUi,
@@ -27,13 +28,16 @@ import {
   getLastLineAnchorRect,
   getSlipAnchorEl,
   getSlipOverlapCitIds,
+  registerSlipPopHandler,
   setSlipAnchorEl,
   setSlipOverlapCitIds,
 } from "../../reader/popoverStore.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type {
   Citation,
+  CitationChainNode,
   CollectiveMotifWitness,
+  Maamar,
   Parallel,
   SelfRef,
   UnresolvedSearchLink,
@@ -57,10 +61,47 @@ import {
 } from "../common/Icons.tsx";
 import { SourceLicenseBar } from "../common/SourceLicenseBar.tsx";
 import styles from "./CitationSlip.module.css";
+import { InSeferSnippetRow } from "./InSeferSnippetRow.tsx";
 
 type CitTabId = "witnesses" | "expounders" | "parallels" | "insefer" | "search" | "verify";
 type ParTabId = "biur" | "verify";
 type SrTabId = "context";
+
+interface CardTabState {
+  readonly citTab: CitTabId | null;
+  readonly parTab: ParTabId | null;
+  readonly srTab: SrTabId | null;
+  readonly expanded: boolean;
+}
+
+const EMPTY_CARD_TAB_STATE: CardTabState = {
+  citTab: null,
+  parTab: null,
+  srTab: null,
+  expanded: false,
+};
+
+type SlipEntry =
+  | {
+      readonly kind: "cit";
+      readonly key: string;
+      readonly cit: Citation;
+      readonly anchorIdx: number;
+      readonly footnoteNum: number | null;
+      readonly href: string;
+    }
+  | {
+      readonly kind: "par";
+      readonly key: string;
+      readonly par: Parallel;
+      readonly href: string;
+    }
+  | {
+      readonly kind: "sr";
+      readonly key: string;
+      readonly sr: SelfRef;
+      readonly href: string;
+    };
 
 interface SlipCoords {
   readonly left: number;
@@ -71,6 +112,11 @@ interface SlipCoords {
 }
 
 const MOBILE_SLIP_BREAKPOINT = 720;
+const MAX_STACK_PARENTS = 4;
+
+function isPlainLeftClick(e: MouseEvent<HTMLElement>): boolean {
+  return e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+}
 
 function fallbackSearchLinksForCit(cit: Citation): readonly UnresolvedSearchLink[] {
   const q = (cit.display_ref_he ?? "").trim();
@@ -130,12 +176,43 @@ function findFallbackAnchorEl(
   return null;
 }
 
+function highlightFullSourceSpan(sheet: HTMLElement, entry: SlipEntry): void {
+  if (entry.kind === "cit") {
+    const cid = entry.cit.citation_id;
+    const escaped = cssEscapeId(cid);
+    sheet.querySelectorAll<HTMLElement>(".cit-phrase").forEach((ph) => {
+      const ids = (ph.dataset["citIds"] ?? ph.dataset["citId"] ?? "").split(" ");
+      if (ids.includes(cid)) {
+        ph.classList.add("cit-active");
+      }
+    });
+    sheet.querySelectorAll<HTMLElement>(`.cit-sup[data-cit-id="${escaped}"]`).forEach((sup) => {
+      sup.classList.add("cit-active");
+    });
+  } else if (entry.kind === "sr") {
+    const escaped = cssEscapeId(entry.sr.self_ref_id);
+    sheet
+      .querySelectorAll<HTMLElement>(`.self-ref-link[data-selfref-id="${escaped}"]`)
+      .forEach((node) => {
+        node.classList.add("cit-active");
+      });
+  } else {
+    const escaped = cssEscapeId(entry.par.parallel_id);
+    sheet
+      .querySelectorAll<HTMLElement>(`.ayen-od-link[data-par-id="${escaped}"]`)
+      .forEach((node) => {
+        node.classList.add("cit-active");
+      });
+  }
+}
+
 export const CitationSlip = memo(function CitationSlip(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const currentMaamar = useAppSelector((s) => s.currentMaamar);
   const currentMaamarId = useAppSelector((s) => s.currentMaamarId);
   const cit = useAppSelector((s) => s.activeDrawerCit);
   const anchorIdx = useAppSelector((s) => s.activeDrawerAnchorIdx);
+  const footnoteNum = useAppSelector((s) => s.activeDrawerFootnoteNum);
   const par = useAppSelector((s) => s.activeDrawerParallel);
   const sr = useAppSelector((s) => s.activeDrawerSelfRef);
   const sourcesByRef = useAppSelector((s) => s.sourcesByRef);
@@ -151,30 +228,157 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
   const dir = getUiDir(uiLang);
   const isEn = uiLang === "en";
 
-  const slipRef = useRef<HTMLElement | null>(null);
+  const slipRef = useRef<HTMLDivElement | null>(null);
   const activeSpanRef = useRef<HTMLElement | null>(null);
 
-  const activeKey =
-    cit !== null
-      ? `cit:${cit.citation_id}:${String(anchorIdx ?? 0)}`
-      : par !== null
-        ? `par:${par.parallel_id}`
-        : sr !== null
-          ? `sr:${sr.self_ref_id}`
+  const activeEntry: SlipEntry | null = useMemo(() => {
+    if (cit !== null) {
+      const aIdx = anchorIdx ?? 0;
+      const allCits = currentMaamar?.citations ?? [];
+      const fallbackNum = (() => {
+        const i = allCits.findIndex((item) => item.citation_id === cit.citation_id);
+        return i >= 0 ? i + 1 : null;
+      })();
+      const fNum = footnoteNum ?? fallbackNum;
+      const href =
+        currentMaamarId !== null && fNum !== null
+          ? actions.buildMaamarUrl?.(currentMaamarId, {
+              seg: cit.seg_index,
+              footnote: String(fNum),
+              anchor: aIdx > 0 ? aIdx : null,
+            }) ?? ""
           : "";
+      return {
+        kind: "cit",
+        key: `cit:${cit.citation_id}:${String(aIdx)}`,
+        cit,
+        anchorIdx: aIdx,
+        footnoteNum: fNum,
+        href,
+      };
+    }
+    if (par !== null) {
+      const href =
+        currentMaamarId !== null
+          ? actions.buildMaamarUrl?.(currentMaamarId, {
+              seg: par.seg_index,
+              parallel: par.parallel_id,
+            }) ?? ""
+          : "";
+      return {
+        kind: "par",
+        key: `par:${par.parallel_id}`,
+        par,
+        href,
+      };
+    }
+    if (sr !== null) {
+      const href =
+        currentMaamarId !== null
+          ? actions.buildMaamarUrl?.(currentMaamarId, {
+              seg: sr.seg_index,
+              selfref: sr.self_ref_id,
+            }) ?? ""
+          : "";
+      return {
+        kind: "sr",
+        key: `sr:${sr.self_ref_id}`,
+        sr,
+        href,
+      };
+    }
+    return null;
+  }, [actions, anchorIdx, cit, currentMaamar, currentMaamarId, footnoteNum, par, sr]);
 
-  const [tabState, setTabState] = useState<{
-    readonly key: string;
-    readonly citTab: CitTabId | null;
-    readonly parTab: ParTabId | null;
-    readonly srTab: SrTabId | null;
-    readonly expanded: boolean;
-  }>({ key: "", citTab: null, parTab: null, srTab: null, expanded: false });
+  const activeKey = activeEntry?.key ?? "";
 
-  const activeCitTab = tabState.key === activeKey ? tabState.citTab : null;
-  const activeParTab = tabState.key === activeKey ? tabState.parTab : null;
-  const activeSrTab = tabState.key === activeKey ? tabState.srTab : null;
-  const isExcerptExpanded = tabState.key === activeKey && tabState.expanded;
+  const [tabStates, setTabStates] = useState<Readonly<Record<string, CardTabState>>>({});
+  const [stackState, setStackState] = useState<{
+    readonly maamarId: string | null;
+    readonly activeKey: string;
+    readonly parents: readonly SlipEntry[];
+  }>({ maamarId: null, activeKey: "", parents: [] });
+
+  const contextParents = useMemo<readonly SlipEntry[]>(() => {
+    if (activeEntry === null || stackState.maamarId !== currentMaamarId) {
+      return [];
+    }
+    if (stackState.activeKey === activeKey) {
+      return stackState.parents;
+    }
+    const existingIdx = stackState.parents.findIndex((p) => p.key === activeKey);
+    if (existingIdx >= 0) {
+      return stackState.parents.slice(0, existingIdx);
+    }
+    return [];
+  }, [activeEntry, activeKey, currentMaamarId, stackState]);
+
+  const rootAnchorEntry = contextParents.length > 0 ? contextParents[0] ?? activeEntry : activeEntry;
+
+  const getTabState = useCallback(
+    (key: string): CardTabState => tabStates[key] ?? EMPTY_CARD_TAB_STATE,
+    [tabStates],
+  );
+
+  const patchTabState = useCallback(
+    (key: string, updater: (prev: CardTabState) => CardTabState): void => {
+      setTabStates((prev) => ({
+        ...prev,
+        [key]: updater(prev[key] ?? EMPTY_CARD_TAB_STATE),
+      }));
+    },
+    [],
+  );
+
+  const pushNestedFromCard = useCallback(
+    (fromEntry: SlipEntry, targetKey: string): void => {
+      if (targetKey === "" || targetKey === fromEntry.key) return;
+      const fromIdx = contextParents.findIndex((p) => p.key === fromEntry.key);
+      const baseParents = fromIdx >= 0 ? contextParents.slice(0, fromIdx) : contextParents;
+      const loopIdx = baseParents.findIndex((p) => p.key === targetKey);
+      if (loopIdx >= 0) {
+        setStackState({
+          maamarId: currentMaamarId,
+          activeKey: targetKey,
+          parents: baseParents.slice(0, loopIdx),
+        });
+        return;
+      }
+      const nextParents = [...baseParents, fromEntry].slice(-MAX_STACK_PARENTS);
+      setStackState({
+        maamarId: currentMaamarId,
+        activeKey: targetKey,
+        parents: nextParents,
+      });
+    },
+    [contextParents, currentMaamarId],
+  );
+
+  const popTopNested = useCallback((): boolean => {
+    if (contextParents.length === 0) return false;
+    const parent = contextParents[contextParents.length - 1];
+    if (parent === undefined || parent.href === "") return false;
+    const nextParents = contextParents.slice(0, -1);
+    setStackState({
+      maamarId: currentMaamarId,
+      activeKey: parent.key,
+      parents: nextParents,
+    });
+    actions.navigate?.(parent.href);
+    return true;
+  }, [actions, contextParents, currentMaamarId]);
+
+  const closeAllSlips = useCallback((): void => {
+    setStackState({ maamarId: null, activeKey: "", parents: [] });
+    actions.closeDrawerByNav?.();
+  }, [actions]);
+
+  useEffect(() => {
+    registerSlipPopHandler(() => popTopNested());
+    return () => {
+      registerSlipPopHandler(null);
+    };
+  }, [popTopNested]);
 
   const [coords, setCoords] = useState<SlipCoords | null>(null);
   const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
@@ -196,7 +400,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
       srTargetMid !== null && srTargetToc?.shard_path !== undefined
         ? queryKeys.maamar(srTargetMid, srTargetToc.shard_path)
         : (["corpus", "maamar", "slip-none"] as const),
-    queryFn: () => fetchMaamar(srTargetMid ?? "", srTargetToc?.shard_path ?? ""),
+    queryFn: () => loadData<Maamar>(srTargetToc?.shard_path ?? ""),
     enabled: sr !== null && srTargetMid !== null && Boolean(srTargetToc?.shard_path),
     ...(srCachedTarget !== undefined ? { initialData: srCachedTarget } : {}),
   });
@@ -207,7 +411,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     }
   }, [actions, srCachedTarget, srQueriedTarget, srTargetMid]);
 
-  const isOpen = cit !== null || par !== null || sr !== null;
+  const isOpen = activeEntry !== null;
 
   // Clear active highlight helper
   const clearSpanHighlight = useCallback((): void => {
@@ -227,7 +431,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
   }, []);
 
   const recomputePosition = useCallback((): void => {
-    if (!isOpen) return;
+    if (activeEntry === null) return;
     const sheet = document.getElementById("sefer-sheet");
     const slipEl = slipRef.current;
     if (sheet === null || slipEl === null) return;
@@ -235,14 +439,20 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     const mobile = window.innerWidth < MOBILE_SLIP_BREAKPOINT;
     setIsMobileViewport(mobile);
 
+    const anchorTarget = rootAnchorEntry ?? activeEntry;
+    const anchorCit = anchorTarget.kind === "cit" ? anchorTarget.cit : null;
+    const anchorCitIdx = anchorTarget.kind === "cit" ? anchorTarget.anchorIdx : 0;
+    const anchorPar = anchorTarget.kind === "par" ? anchorTarget.par : null;
+    const anchorSr = anchorTarget.kind === "sr" ? anchorTarget.sr : null;
+
     // Resolve origin element
     let anchorEl = getSlipAnchorEl();
     if (anchorEl === null || !sheet.contains(anchorEl)) {
-      anchorEl = findFallbackAnchorEl(sheet, cit, anchorIdx ?? 0, par, sr);
-    } else if (cit !== null) {
+      anchorEl = findFallbackAnchorEl(sheet, anchorCit, anchorCitIdx, anchorPar, anchorSr);
+    } else if (anchorCit !== null) {
       const ids = (anchorEl.dataset["citIds"] ?? anchorEl.dataset["citId"] ?? "").split(" ");
-      if (!ids.includes(cit.citation_id)) {
-        anchorEl = findFallbackAnchorEl(sheet, cit, anchorIdx ?? 0, par, sr);
+      if (!ids.includes(anchorCit.citation_id)) {
+        anchorEl = findFallbackAnchorEl(sheet, anchorCit, anchorCitIdx, anchorPar, anchorSr);
       }
     }
 
@@ -252,6 +462,10 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
       anchorEl.setAttribute("aria-expanded", "true");
       anchorEl.setAttribute("aria-controls", "citation-slip");
       activeSpanRef.current = anchorEl;
+    }
+    highlightFullSourceSpan(sheet, anchorTarget);
+    if (activeEntry.key !== anchorTarget.key) {
+      highlightFullSourceSpan(sheet, activeEntry);
     }
 
     if (mobile) {
@@ -292,7 +506,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     const tickX = Math.round(Math.max(20, Math.min(slipWidth - 20, spanCenterInSheet - left)));
 
     setCoords({ left, top, width: slipWidth, tickX, placedAbove: shouldFlip });
-  }, [anchorIdx, cit, clearSpanHighlight, isOpen, par, sr]);
+  }, [activeEntry, clearSpanHighlight, rootAnchorEntry]);
 
   useLayoutEffect(() => {
     if (!isOpen) {
@@ -307,16 +521,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     return () => {
       cancelAnimationFrame(rafId);
     };
-  }, [
-    isOpen,
-    activeKey,
-    activeCitTab,
-    activeParTab,
-    activeSrTab,
-    isExcerptExpanded,
-    recomputePosition,
-    clearSpanHighlight,
-  ]);
+  }, [isOpen, activeKey, contextParents.length, tabStates, recomputePosition, clearSpanHighlight]);
 
   // Mobile: scroll origin span into top fifth when slip opens, and attach swipe-to-dismiss
   useEffect(() => {
@@ -338,13 +543,15 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
       scrollEl: slipEl.querySelector<HTMLElement>("[data-slip-scroll]"),
       handleSelector: "[data-slip-header]",
       onDismiss: () => {
-        actions.closeDrawerByNav?.();
+        if (!popTopNested()) {
+          closeAllSlips();
+        }
       },
     });
     return () => {
       swipe?.destroy();
     };
-  }, [actions, isMobileViewport, isOpen, activeKey]);
+  }, [closeAllSlips, isMobileViewport, isOpen, activeKey, popTopNested]);
 
   // Reposition on window resize
   useEffect(() => {
@@ -358,79 +565,6 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     };
   }, [isOpen, recomputePosition]);
 
-  // Citation derived data
-  const normAnchorIdx =
-    cit !== null && (anchorIdx ?? 0) > 0 && cit.extra_anchors?.[(anchorIdx ?? 0) - 1]
-      ? (anchorIdx ?? 0)
-      : 0;
-  const activeExtra =
-    cit !== null && normAnchorIdx > 0 ? cit.extra_anchors?.[normAnchorIdx - 1] : undefined;
-  const rawExcerpt =
-    cit !== null
-      ? (normAnchorIdx > 0 && activeExtra?.excerpt_he ? activeExtra.excerpt_he : cit.canonical_excerpt_he) ?? ""
-      : "";
-  const activeQuoteSpans =
-    cit !== null ? (normAnchorIdx > 0 ? activeExtra?.quote_spans : cit.quote_spans) : undefined;
-  const activeDiyukSpan =
-    cit !== null && !(normAnchorIdx > 0 && activeExtra?.excerpt_he)
-      ? cit.diyuk_check?.diyuk_span
-      : null;
-
-  const isUnavail = cit !== null && isSourceTextUnavailable(cit);
-  const unres =
-    cit !== null
-      ? (cit.unresolved_source_id !== undefined && cit.unresolved_source_id !== ""
-          ? unresolvedById[cit.unresolved_source_id]
-          : undefined) ??
-        unresolvedByCitId[cit.citation_id] ??
-        null
-      : null;
-
-  const otherAppearances = useMemo(() => {
-    if (cit?.sefaria_ref === undefined || cit.sefaria_ref === "") return [];
-    return (sourcesByRef[cit.sefaria_ref] ?? []).filter((a) => a.maamar_id !== currentMaamarId);
-  }, [sourcesByRef, cit, currentMaamarId]);
-
-  const motifEntry =
-    cit?.motif_id !== undefined && cit.motif_id !== ""
-      ? collectiveMotifsById[cit.motif_id]
-      : undefined;
-
-  const mergedAdditionalWitnesses = useMemo(() => {
-    if (cit === null) return [];
-    const inlineWitnesses = cit.collective_witnesses ?? [];
-    const indexByRef = new Map<string, CollectiveMotifWitness>();
-    for (const w of motifEntry?.witnesses ?? []) {
-      if (w.sefaria_ref) indexByRef.set(w.sefaria_ref, w);
-    }
-    return inlineWitnesses.map((cw) => {
-      const idxW = cw.sefaria_ref ? indexByRef.get(cw.sefaria_ref) : undefined;
-      const mergedQuoteSpans = idxW?.quote_spans ?? cw.quote_spans;
-      return {
-        ...idxW,
-        ...cw,
-        canonical_excerpt_he: idxW?.canonical_excerpt_he || cw.canonical_excerpt_he || "",
-        ...(mergedQuoteSpans !== undefined ? { quote_spans: mergedQuoteSpans } : {}),
-      };
-    });
-  }, [cit, motifEntry]);
-
-  const motifCrossOccs = useMemo(() => {
-    if (cit === null) return [];
-    return (motifEntry?.occurrences ?? []).filter(
-      (occ) => !(occ.maamar_id === currentMaamarId && occ.citation_id === cit.citation_id),
-    );
-  }, [cit, currentMaamarId, motifEntry]);
-
-  const relatedParallels = useMemo(() => {
-    if (cit === null || currentMaamar === null) return [];
-    const cRef = cit.sefaria_ref ?? "";
-    return (currentMaamar.parallels ?? []).filter(
-      (p) =>
-        (cRef !== "" && (p.shared_anchors ?? []).includes(cRef)) || p.seg_index === cit.seg_index,
-    );
-  }, [cit, currentMaamar]);
-
   const handleTabListKeyDown = useCallback((e: KeyboardEvent<HTMLDivElement>): void => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     const tabs = Array.from(
@@ -441,7 +575,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     if (idx < 0) return;
     e.preventDefault();
     const step =
-      (document.dir === "ltr" || getComputedStyle(e.currentTarget).direction === "ltr")
+      document.dir === "ltr" || getComputedStyle(e.currentTarget).direction === "ltr"
         ? e.key === "ArrowRight"
           ? 1
           : -1
@@ -453,14 +587,14 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     nextBtn?.click();
   }, []);
 
-  if (!isOpen) return null;
+  if (activeEntry === null) return null;
 
-  const overlapIds = cit !== null ? getSlipOverlapCitIds() : [];
-  const overlapIdx = cit !== null ? overlapIds.indexOf(cit.citation_id) : -1;
+  const overlapIds = activeEntry.kind === "cit" ? getSlipOverlapCitIds() : [];
+  const overlapIdx = activeEntry.kind === "cit" ? overlapIds.indexOf(activeEntry.cit.citation_id) : -1;
 
   const stepOverlapCitation = (delta: number): void => {
-    if (cit === null || currentMaamar === null || overlapIds.length < 2) return;
-    const cur = overlapIds.indexOf(cit.citation_id);
+    if (activeEntry.kind !== "cit" || currentMaamar === null || overlapIds.length < 2) return;
+    const cur = overlapIds.indexOf(activeEntry.cit.citation_id);
     const nextId = overlapIds[(cur + delta + overlapIds.length) % overlapIds.length];
     if (nextId === undefined) return;
     const targetIdx = (currentMaamar.citations ?? []).findIndex((c) => c.citation_id === nextId);
@@ -472,22 +606,17 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     if (url !== undefined) actions.navigate?.(url);
   };
 
-  // Title string preserving accessible dialog name patterns
-  let dialogTitle = "";
-  if (cit !== null) {
-    const refUi = formatRefUi(cit.sefaria_ref, cit.display_ref_he);
-    dialogTitle = isUnavail ? dict.drawerUnavailTitle(refUi) : dict.drawerCitTitle(refUi);
-  } else if (par !== null) {
-    dialogTitle = dict.drawerParTitle(seferTitleUi(par.target_work.sefer_he));
-  } else if (sr !== null) {
-    dialogTitle = dict.selfRefDrawerTitle(sr.display_ref_he ?? sr.target_unit_ref ?? "");
-  }
+  // Newest slip is stacked FIRST (visually ABOVE previous context slips)
+  const displayEntries: readonly { readonly entry: SlipEntry; readonly isTop: boolean }[] = [
+    { entry: activeEntry, isTop: true },
+    ...[...contextParents].reverse().map((p) => ({ entry: p, isTop: false })),
+  ];
 
-  const slipCls = [
-    styles["slip"] ?? "",
+  const hasContext = contextParents.length > 0;
+  const stackCls = [
+    styles["slipStack"] ?? "",
+    hasContext ? (styles["hasContext"] ?? "") : "",
     "no-print",
-    coords?.placedAbove === true ? (styles["placedAbove"] ?? "") : "",
-    isUnavail ? (styles["isUnavailable"] ?? "") : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -502,8 +631,71 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
         }
       : undefined;
 
-  const renderCitationSlip = (c: Citation): ReactNode => {
+  const renderCitationCardBody = (
+    entry: Extract<SlipEntry, { readonly kind: "cit" }>,
+    isTopCard: boolean,
+    titleId: string,
+  ): ReactNode => {
+    const c = entry.cit;
+    const cardTabs = getTabState(entry.key);
+    const activeCitTab = cardTabs.citTab;
+    const isExcerptExpanded = cardTabs.expanded;
+
+    const normAnchorIdx =
+      entry.anchorIdx > 0 && c.extra_anchors?.[entry.anchorIdx - 1] ? entry.anchorIdx : 0;
+    const activeExtra = normAnchorIdx > 0 ? c.extra_anchors?.[normAnchorIdx - 1] : undefined;
+    const rawExcerpt =
+      (normAnchorIdx > 0 && activeExtra?.excerpt_he
+        ? activeExtra.excerpt_he
+        : c.canonical_excerpt_he) ?? "";
+    const activeQuoteSpans = normAnchorIdx > 0 ? activeExtra?.quote_spans : c.quote_spans;
+    const activeDiyukSpan = !(normAnchorIdx > 0 && activeExtra?.excerpt_he)
+      ? c.diyuk_check?.diyuk_span
+      : null;
+
+    const isUnavail = isSourceTextUnavailable(c);
+    const unres =
+      (c.unresolved_source_id !== undefined && c.unresolved_source_id !== ""
+        ? unresolvedById[c.unresolved_source_id]
+        : undefined) ??
+      unresolvedByCitId[c.citation_id] ??
+      null;
+
+    const otherAppearances =
+      c.sefaria_ref !== undefined && c.sefaria_ref !== ""
+        ? (sourcesByRef[c.sefaria_ref] ?? []).filter((a) => a.maamar_id !== currentMaamarId)
+        : [];
+
+    const motifEntry =
+      c.motif_id !== undefined && c.motif_id !== "" ? collectiveMotifsById[c.motif_id] : undefined;
+
+    const inlineWitnesses = c.collective_witnesses ?? [];
+    const indexByRef = new Map<string, CollectiveMotifWitness>();
+    for (const w of motifEntry?.witnesses ?? []) {
+      if (w.sefaria_ref) indexByRef.set(w.sefaria_ref, w);
+    }
+    const mergedAdditionalWitnesses = inlineWitnesses.map((cw) => {
+      const idxW = cw.sefaria_ref ? indexByRef.get(cw.sefaria_ref) : undefined;
+      const mergedQuoteSpans = idxW?.quote_spans ?? cw.quote_spans;
+      return {
+        ...idxW,
+        ...cw,
+        canonical_excerpt_he: idxW?.canonical_excerpt_he || cw.canonical_excerpt_he || "",
+        ...(mergedQuoteSpans !== undefined ? { quote_spans: mergedQuoteSpans } : {}),
+      };
+    });
+
+    const motifCrossOccs = (motifEntry?.occurrences ?? []).filter(
+      (occ) => !(occ.maamar_id === currentMaamarId && occ.citation_id === c.citation_id),
+    );
+
+    const cRef = c.sefaria_ref ?? "";
+    const relatedParallels = (currentMaamar?.parallels ?? []).filter(
+      (p) => (cRef !== "" && (p.shared_anchors ?? []).includes(cRef)) || p.seg_index === c.seg_index,
+    );
+
     const refUi = formatRefUi(c.sefaria_ref, c.display_ref_he);
+    const dialogTitle = isUnavail ? dict.drawerUnavailTitle(refUi) : dict.drawerCitTitle(refUi);
     const sealStatus = getCitationSealStatus(c);
     const primaryUrl = safeHttpUrl(c.source_url ?? c.sefaria_url);
     const prov = c.source_provider ?? "sefaria";
@@ -522,8 +714,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     const audit = auditId !== "" ? auditsById[auditId] : undefined;
     const overlapPct = Math.round((audit?.deterministic_checks?.ngram_jaccard_overlap ?? 0) * 100);
 
-    const witnessCount =
-      mergedAdditionalWitnesses.length + (c.quoted_in_witnesses?.length ?? 0);
+    const witnessCount = mergedAdditionalWitnesses.length + (c.quoted_in_witnesses?.length ?? 0);
     const expoundersCount = c.expounding_sources?.length ?? 0;
     const parallelsCount = relatedParallels.length;
     const inSeferCount = otherAppearances.length + motifCrossOccs.length;
@@ -551,26 +742,49 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
         : fallbackSearchLinksForCit(c);
     const leads = unres?.candidate_leads ?? [];
 
+    const closeBtnTitle = isTopCard && hasContext ? dict.slipCloseNestedLabel : dict.closeAria;
+    const handleCloseClick = (): void => {
+      if (isTopCard && hasContext) {
+        popTopNested();
+      } else {
+        closeAllSlips();
+      }
+    };
+
+    const handleChainNavigate = (node: CitationChainNode): void => {
+      if (node.citation_id !== undefined && node.citation_id !== "") {
+        pushNestedFromCard(entry, `cit:${node.citation_id}:0`);
+      }
+    };
+
     return (
       <>
         <div className={styles["header"] ?? ""} data-slip-header="1" dir={dir}>
           <div className={styles["sourceLead"] ?? ""}>
-            <h3 id="citation-slip-title" className={styles["title"] ?? ""} dir="rtl">
+            <h3 id={titleId} className={styles["title"] ?? ""} dir="rtl">
               <VerificationSeal status={sealStatus} size={14} />
               <span className="sr-only">{dialogTitle}</span>
               <span aria-hidden="true">{refUi}</span>
             </h3>
-            {firstVia !== undefined && (
-              viaHref !== null ? (
-                <a className={styles["chainCrumb"] ?? ""} href={viaHref} dir="rtl">
+            {firstVia !== undefined &&
+              (viaHref !== null ? (
+                <a
+                  className={styles["chainCrumb"] ?? ""}
+                  href={viaHref}
+                  dir="rtl"
+                  onClick={(e) => {
+                    if (isPlainLeftClick(e) && firstVia.citation_id !== undefined) {
+                      pushNestedFromCard(entry, `cit:${firstVia.citation_id}:0`);
+                    }
+                  }}
+                >
                   ({firstVia.display_he ?? firstVia.sefaria_ref ?? ""})
                 </a>
               ) : (
                 <span className={styles["chainCrumb"] ?? ""} dir="rtl">
                   ({firstVia.display_he ?? firstVia.sefaria_ref ?? ""})
                 </span>
-              )
-            )}
+              ))}
           </div>
 
           <div className={styles["headerActions"] ?? ""}>
@@ -591,16 +805,16 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             <button
               type="button"
               className={styles["headerBtn"] ?? ""}
-              title={dict.closeAria}
-              aria-label={dict.closeAria}
-              onClick={() => actions.closeDrawerByNav?.()}
+              title={closeBtnTitle}
+              aria-label={closeBtnTitle}
+              onClick={handleCloseClick}
             >
               <CloseIcon size={14} />
             </button>
           </div>
         </div>
 
-        {overlapIds.length > 1 && overlapIdx >= 0 && (
+        {isTopCard && overlapIds.length > 1 && overlapIdx >= 0 && (
           <div className={styles["overlapBar"] ?? ""} dir={dir}>
             <span>{dict.slipOverlapLabel(overlapIdx + 1, overlapIds.length)}</span>
             <div className={styles["overlapBarActions"] ?? ""}>
@@ -609,7 +823,9 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                 className={styles["navBtn"] ?? ""}
                 title={dict.slipPrevOverlap}
                 aria-label={dict.slipPrevOverlap}
-                onClick={() => { stepOverlapCitation(-1); }}
+                onClick={() => {
+                  stepOverlapCitation(-1);
+                }}
               >
                 <ChevronStartIcon size={14} />
                 <span>{dict.slipPrevBtn}</span>
@@ -619,7 +835,9 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                 className={styles["navBtn"] ?? ""}
                 title={dict.slipNextOverlap}
                 aria-label={dict.slipNextOverlap}
-                onClick={() => { stepOverlapCitation(1); }}
+                onClick={() => {
+                  stepOverlapCitation(1);
+                }}
               >
                 <span>{dict.slipNextBtn}</span>
                 <ChevronEndIcon size={14} />
@@ -628,7 +846,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
           </div>
         )}
 
-        <div className={styles["scrollArea"] ?? ""} data-slip-scroll="1">
+        <div className={styles["scrollArea"]} data-slip-scroll="1">
           <div className={styles["layerOne"] ?? ""} dir="rtl">
             {isUnavail ? (
               <div className={styles["unavailableNote"] ?? ""} dir={dir}>
@@ -656,12 +874,9 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                     className={styles["expandBtn"] ?? ""}
                     dir={dir}
                     onClick={() => {
-                      setTabState((prev) => ({
-                        key: activeKey,
-                        citTab: prev.key === activeKey ? prev.citTab : null,
-                        parTab: null,
-                        srTab: null,
-                        expanded: !(prev.key === activeKey && prev.expanded),
+                      patchTabState(entry.key, (prev) => ({
+                        ...prev,
+                        expanded: !prev.expanded,
                       }));
                     }}
                   >
@@ -689,12 +904,9 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                   aria-selected={selected}
                   className={`${styles["tabBtn"] ?? ""}${selected ? ` ${styles["active"] ?? ""}` : ""}`}
                   onClick={() => {
-                    setTabState((prev) => ({
-                      key: activeKey,
-                      citTab: prev.key === activeKey && prev.citTab === t.id ? null : t.id,
-                      parTab: null,
-                      srTab: null,
-                      expanded: prev.key === activeKey && prev.expanded,
+                    patchTabState(entry.key, (prev) => ({
+                      ...prev,
+                      citTab: prev.citTab === t.id ? null : t.id,
                     }));
                   }}
                 >
@@ -832,12 +1044,21 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                       ? actions.buildMaamarUrl?.(currentMaamar.maamar_id, {
                           seg: p.seg_index,
                           parallel: p.parallel_id,
-                        }) ?? `#`
+                        }) ?? "#"
                       : "#";
                   return (
                     <div key={p.parallel_id} className={styles["row"] ?? ""}>
                       <div className={styles["rowHead"] ?? ""}>
-                        <a className={styles["rowLink"] ?? ""} href={href} dir="rtl">
+                        <a
+                          className={styles["rowLink"] ?? ""}
+                          href={href}
+                          dir="rtl"
+                          onClick={(e) => {
+                            if (isPlainLeftClick(e)) {
+                              pushNestedFromCard(entry, `par:${p.parallel_id}`);
+                            }
+                          }}
+                        >
                           {pRefUi}
                         </a>
                         <span className={styles["rowMeta"] ?? ""}>{slbl}</span>
@@ -863,19 +1084,17 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                       actions.buildMaamarUrl?.(a.maamar_id, { seg: a.seg_index }) ??
                       `/maamar/${encodeURIComponent(a.maamar_id)}/${String(a.seg_index)}`;
                     return (
-                      <div
+                      <InSeferSnippetRow
                         key={`${a.maamar_id}-${String(a.seg_index)}-${String(idx)}`}
-                        className={styles["row"] ?? ""}
-                      >
-                        <div className={styles["rowHead"] ?? ""}>
-                          <a className={styles["rowLink"] ?? ""} href={href} dir="rtl">
-                            {a.maamar_header_he}
-                          </a>
-                          <span className={styles["rowMeta"] ?? ""}>
-                            {[secLbl, yrLbl, a.angle_label_he ?? ""].filter(Boolean).join(" · ")}
-                          </span>
-                        </div>
-                      </div>
+                        maamarId={a.maamar_id}
+                        segIndex={a.seg_index}
+                        headerHe={a.maamar_header_he ?? ""}
+                        metaText={[secLbl, yrLbl, a.angle_label_he ?? ""].filter(Boolean).join(" · ")}
+                        href={href}
+                        refId={a.ref_id}
+                        {...(c.sefaria_ref !== undefined ? { sefariaRef: c.sefaria_ref } : {})}
+                        onToggle={recomputePosition}
+                      />
                     );
                   })}
                   {motifCrossOccs.map((occ, idx) => {
@@ -894,24 +1113,20 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                         footnote: occ.citation_id ?? null,
                       }) ?? `/maamar/${encodeURIComponent(occ.maamar_id)}/${String(occ.seg_index)}`;
                     return (
-                      <div
+                      <InSeferSnippetRow
                         key={`${occ.maamar_id}-${String(occ.seg_index)}-m-${String(idx)}`}
-                        className={styles["row"] ?? ""}
-                      >
-                        <div className={styles["rowHead"] ?? ""}>
-                          <a className={styles["rowLink"] ?? ""} href={href} dir="rtl">
-                            {occ.maamar_header_he}
-                          </a>
-                          <span className={styles["rowMeta"] ?? ""}>
-                            {secLbl} · {yrLbl}
-                          </span>
-                        </div>
-                        {occ.cue_he !== undefined && occ.cue_he !== "" && (
-                          <div className={styles["rowNote"] ?? ""} dir="rtl">
-                            {occ.cue_he}
-                          </div>
-                        )}
-                      </div>
+                        maamarId={occ.maamar_id}
+                        segIndex={occ.seg_index}
+                        headerHe={occ.maamar_header_he}
+                        metaText={[secLbl, yrLbl].filter(Boolean).join(" · ")}
+                        href={href}
+                        {...(occ.citation_id !== undefined ? { refId: occ.citation_id } : {})}
+                        {...(occ.cue_he !== undefined ? { cueHe: occ.cue_he } : {})}
+                        {...(occ.anchor_exact_he !== undefined
+                          ? { fallbackAnchorText: occ.anchor_exact_he }
+                          : {})}
+                        onToggle={recomputePosition}
+                      />
                     );
                   })}
                 </>
@@ -929,7 +1144,9 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                       )}
                       {unres.unresolved_id !== "" && (
                         <div className={styles["rowNote"] ?? ""}>
-                          <span className={styles["groupLabel"] ?? ""}>{dict.unavailMetaCatalogId} </span>
+                          <span className={styles["groupLabel"] ?? ""}>
+                            {dict.unavailMetaCatalogId}{" "}
+                          </span>
                           <code dir="ltr">{unres.unresolved_id}</code>
                         </div>
                       )}
@@ -1062,7 +1279,12 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
 
                   {((c.cited_via?.length ?? 0) > 0 || (c.chain_children?.length ?? 0) > 0) && (
                     <div className={styles["row"] ?? ""}>
-                      <ChainChips citation={c} uiLang={uiLang} interactive />
+                      <ChainChips
+                        citation={c}
+                        uiLang={uiLang}
+                        interactive
+                        onNavigateNode={handleChainNavigate}
+                      />
                     </div>
                   )}
 
@@ -1107,39 +1329,48 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
           )}
         </div>
 
-        <div className={styles["navFooter"] ?? ""} dir={dir}>
-          <button
-            type="button"
-            className={styles["navBtn"] ?? ""}
-            title={dict.prevCitTitle}
-            aria-label={dict.prevCitTitle}
-            onClick={() => actions.stepCitationInDrawer?.(-1)}
-          >
-            <ChevronStartIcon size={14} />
-            <span>{dict.slipPrevBtn}</span>
-          </button>
-          {currentCitIdx >= 0 && allCitations.length > 0 && (
-            <span className={styles["navCounter"] ?? ""}>
-              {dict.slipCitCounter(currentCitIdx + 1, allCitations.length)}
-            </span>
-          )}
-          <button
-            type="button"
-            className={styles["navBtn"] ?? ""}
-            title={dict.nextCitTitle}
-            aria-label={dict.nextCitTitle}
-            onClick={() => actions.stepCitationInDrawer?.(1)}
-          >
-            <span>{dict.slipNextBtn}</span>
-            <ChevronEndIcon size={14} />
-          </button>
-        </div>
+        {isTopCard && (
+          <div className={styles["navFooter"] ?? ""} dir={dir}>
+            <button
+              type="button"
+              className={styles["navBtn"] ?? ""}
+              title={dict.prevCitTitle}
+              aria-label={dict.prevCitTitle}
+              onClick={() => actions.stepCitationInDrawer?.(-1)}
+            >
+              <ChevronStartIcon size={14} />
+              <span>{dict.slipPrevBtn}</span>
+            </button>
+            {currentCitIdx >= 0 && allCitations.length > 0 && (
+              <span className={styles["navCounter"] ?? ""}>
+                {dict.slipCitCounter(currentCitIdx + 1, allCitations.length)}
+              </span>
+            )}
+            <button
+              type="button"
+              className={styles["navBtn"] ?? ""}
+              title={dict.nextCitTitle}
+              aria-label={dict.nextCitTitle}
+              onClick={() => actions.stepCitationInDrawer?.(1)}
+            >
+              <span>{dict.slipNextBtn}</span>
+              <ChevronEndIcon size={14} />
+            </button>
+          </div>
+        )}
       </>
     );
   };
 
-  const renderParallelSlip = (p: Parallel): ReactNode => {
+  const renderParallelCardBody = (
+    entry: Extract<SlipEntry, { readonly kind: "par" }>,
+    isTopCard: boolean,
+    titleId: string,
+  ): ReactNode => {
+    const p = entry.par;
+    const activeParTab = getTabState(entry.key).parTab;
     const pRefUi = formatRefUi(p.sefaria_ref, p.display_ref_he);
+    const dialogTitle = dict.drawerParTitle(seferTitleUi(p.target_work.sefer_he));
     const seferUi = seferTitleUi(p.target_work.sefer_he);
     const authorUi = authorNameUi(uiLang, p.target_work.author_he ?? "");
     const streamLbl = streamLabelUi(uiLang, p.target_work);
@@ -1159,11 +1390,20 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
       auditId !== "" && actions.buildAuditUrl !== undefined ? actions.buildAuditUrl(auditId) : "";
     const blindTotal = p.verification?.blind_scores?.total;
 
+    const closeBtnTitle = isTopCard && hasContext ? dict.slipCloseNestedLabel : dict.closeAria;
+    const handleCloseClick = (): void => {
+      if (isTopCard && hasContext) {
+        popTopNested();
+      } else {
+        closeAllSlips();
+      }
+    };
+
     return (
       <>
         <div className={styles["header"] ?? ""} data-slip-header="1" dir={dir}>
           <div className={styles["sourceLead"] ?? ""}>
-            <h3 id="citation-slip-title" className={styles["title"] ?? ""} dir="rtl">
+            <h3 id={titleId} className={styles["title"] ?? ""} dir="rtl">
               <VerificationSeal status="blind" size={14} />
               <span className="sr-only">{dialogTitle}</span>
               <span aria-hidden="true">{pRefUi}</span>
@@ -1189,23 +1429,21 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             <button
               type="button"
               className={styles["headerBtn"] ?? ""}
-              title={dict.closeAria}
-              aria-label={dict.closeAria}
-              onClick={() => actions.closeDrawerByNav?.()}
+              title={closeBtnTitle}
+              aria-label={closeBtnTitle}
+              onClick={handleCloseClick}
             >
               <CloseIcon size={15} />
             </button>
           </div>
         </div>
 
-        <div className={styles["scrollArea"] ?? ""} data-slip-scroll="1">
+        <div className={styles["scrollArea"]} data-slip-scroll="1">
           <div className={styles["layerOne"] ?? ""} dir="rtl">
             {p.guiding_question_he !== undefined && p.guiding_question_he !== "" && (
               <div className={styles["guidingQuestion"] ?? ""}>{p.guiding_question_he}</div>
             )}
-            <div className={styles["excerptWrap"] ?? ""}>
-              {p.target_excerpt_he ?? ""}
-            </div>
+            <div className={styles["excerptWrap"] ?? ""}>{p.target_excerpt_he ?? ""}</div>
             {internalHref !== "" && (
               <div className={styles["primaryLinkRow"] ?? ""} dir={dir}>
                 <a className={styles["inlineActionLink"] ?? ""} href={internalHref}>
@@ -1237,12 +1475,9 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                   aria-selected={selected}
                   className={`${styles["tabBtn"] ?? ""}${selected ? ` ${styles["active"] ?? ""}` : ""}`}
                   onClick={() => {
-                    setTabState((prev) => ({
-                      key: activeKey,
-                      citTab: null,
-                      parTab: prev.key === activeKey && prev.parTab === id ? null : id,
-                      srTab: null,
-                      expanded: false,
+                    patchTabState(entry.key, (prev) => ({
+                      ...prev,
+                      parTab: prev.parTab === id ? null : id,
                     }));
                   }}
                 >
@@ -1307,7 +1542,14 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     );
   };
 
-  const renderSelfRefSlip = (sRef: SelfRef): ReactNode => {
+  const renderSelfRefCardBody = (
+    entry: Extract<SlipEntry, { readonly kind: "sr" }>,
+    isTopCard: boolean,
+    titleId: string,
+  ): ReactNode => {
+    const sRef = entry.sr;
+    const activeSrTab = getTabState(entry.key).srTab;
+    const dialogTitle = dict.selfRefDrawerTitle(sRef.display_ref_he ?? sRef.target_unit_ref ?? "");
     const resolvedTarget = srCachedTarget ?? srQueriedTarget;
     const targetSegIdx =
       sRef.target_seg_index !== undefined && sRef.target_seg_index > 0
@@ -1326,11 +1568,20 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     const extUrl = safeHttpUrl(sRef.sefaria_url);
     const shared = sRef.shared_source_refs ?? [];
 
+    const closeBtnTitle = isTopCard && hasContext ? dict.slipCloseNestedLabel : dict.closeAria;
+    const handleCloseClick = (): void => {
+      if (isTopCard && hasContext) {
+        popTopNested();
+      } else {
+        closeAllSlips();
+      }
+    };
+
     return (
       <>
         <div className={styles["header"] ?? ""} data-slip-header="1" dir={dir}>
           <div className={styles["sourceLead"] ?? ""}>
-            <h3 id="citation-slip-title" className={styles["title"] ?? ""} dir="rtl">
+            <h3 id={titleId} className={styles["title"] ?? ""} dir="rtl">
               <VerificationSeal status="blind" size={14} />
               <span className="sr-only">{dialogTitle}</span>
               <span aria-hidden="true">
@@ -1360,16 +1611,16 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             <button
               type="button"
               className={styles["headerBtn"] ?? ""}
-              title={dict.closeAria}
-              aria-label={dict.closeAria}
-              onClick={() => actions.closeDrawerByNav?.()}
+              title={closeBtnTitle}
+              aria-label={closeBtnTitle}
+              onClick={handleCloseClick}
             >
               <CloseIcon size={15} />
             </button>
           </div>
         </div>
 
-        <div className={styles["scrollArea"] ?? ""} data-slip-scroll="1">
+        <div className={styles["scrollArea"]} data-slip-scroll="1">
           <div className={styles["layerOne"] ?? ""} dir="rtl">
             <div className={styles["excerptWrap"] ?? ""}>
               {summaryText !== "" ? summaryText : sRef.target_excerpt_he ?? ""}
@@ -1395,12 +1646,9 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
               aria-selected={activeSrTab === "context"}
               className={`${styles["tabBtn"] ?? ""}${activeSrTab === "context" ? ` ${styles["active"] ?? ""}` : ""}`}
               onClick={() => {
-                setTabState((prev) => ({
-                  key: activeKey,
-                  citTab: null,
-                  parTab: null,
-                  srTab: prev.key === activeKey && prev.srTab === "context" ? null : "context",
-                  expanded: false,
+                patchTabState(entry.key, (prev) => ({
+                  ...prev,
+                  srTab: prev.srTab === "context" ? null : "context",
                 }));
               }}
             >
@@ -1447,24 +1695,42 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     );
   };
 
+  const placedAbove = coords?.placedAbove === true;
+
   return (
-    <aside
-      id="citation-slip"
-      ref={slipRef}
-      className={slipCls}
-      role="dialog"
-      aria-modal={isMobileViewport ? "true" : "false"}
-      aria-labelledby="citation-slip-title"
-      style={inlineStyle}
-    >
-      <div className={styles["grabber"] ?? ""} aria-hidden="true" />
-      {cit !== null
-        ? renderCitationSlip(cit)
-        : par !== null
-          ? renderParallelSlip(par)
-          : sr !== null
-            ? renderSelfRefSlip(sr)
-            : null}
-    </aside>
+    <div id="citation-slip" ref={slipRef} className={stackCls} style={inlineStyle}>
+      {displayEntries.map(({ entry, isTop }, idx) => {
+        const isLast = idx === displayEntries.length - 1;
+        const isUnavail = entry.kind === "cit" && isSourceTextUnavailable(entry.cit);
+        const titleId = isTop ? "citation-slip-title" : `citation-slip-ctx-title-${String(idx)}`;
+        const cardCls = [
+          styles["slip"] ?? "",
+          isTop ? (styles["isTopCard"] ?? "") : (styles["isContextCard"] ?? ""),
+          isUnavail ? (styles["isUnavailable"] ?? "") : "",
+          !placedAbove && idx === 0 ? (styles["hasTickTop"] ?? "") : "",
+          placedAbove && isLast ? (styles["hasTickBottom"] ?? "") : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+
+        return (
+          <aside
+            key={entry.key}
+            className={cardCls}
+            role="dialog"
+            aria-modal={isMobileViewport && isTop ? "true" : "false"}
+            aria-labelledby={titleId}
+            data-slip-role={isTop ? "active" : "context"}
+          >
+            {isTop && <div className={styles["grabber"] ?? ""} aria-hidden="true" />}
+            {entry.kind === "cit"
+              ? renderCitationCardBody(entry, isTop, titleId)
+              : entry.kind === "par"
+                ? renderParallelCardBody(entry, isTop, titleId)
+                : renderSelfRefCardBody(entry, isTop, titleId)}
+          </aside>
+        );
+      })}
+    </div>
   );
 });

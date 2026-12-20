@@ -7,12 +7,14 @@ export interface ChainChipsProps {
   readonly citation: Citation;
   readonly uiLang: UiLang;
   readonly interactive?: boolean;
+  readonly onNavigateNode?: (node: CitationChainNode, href: string) => void;
 }
 
 export const ChainChips = memo(function ChainChips({
   citation,
   uiLang,
   interactive = true,
+  onNavigateNode,
 }: ChainChipsProps): ReactNode {
   const via = citation.cited_via ?? [];
   const children = citation.chain_children ?? [];
@@ -39,7 +41,28 @@ export const ChainChips = memo(function ChainChips({
             const href = actions.findChainTargetHref(n);
             if (href) {
               return (
-                <a key={key} className={cls} href={href} dir="auto" title={title}>
+                <a
+                  key={key}
+                  className={cls}
+                  href={href}
+                  dir="auto"
+                  title={title}
+                  onClick={
+                    onNavigateNode !== undefined
+                      ? (e) => {
+                          if (
+                            e.button === 0 &&
+                            !e.ctrlKey &&
+                            !e.metaKey &&
+                            !e.shiftKey &&
+                            !e.altKey
+                          ) {
+                            onNavigateNode(n, href);
+                          }
+                        }
+                      : undefined
+                  }
+                >
                   {chipLabel}
                 </a>
               );

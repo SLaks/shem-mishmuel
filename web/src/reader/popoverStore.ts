@@ -112,6 +112,15 @@ let glossPulseId: string | null = null;
 let glossPulseTimer: ReturnType<typeof setTimeout> | null = null;
 let slipAnchorEl: HTMLElement | null = null;
 let slipOverlapCitIds: readonly string[] = [];
+let slipPopHandler: (() => boolean) | null = null;
+
+export function registerSlipPopHandler(fn: (() => boolean) | null): void {
+  slipPopHandler = fn;
+}
+
+export function popNestedSlipIfAny(): boolean {
+  return slipPopHandler !== null ? slipPopHandler() : false;
+}
 
 export function setSlipAnchorEl(el: HTMLElement | null): void {
   slipAnchorEl = el;

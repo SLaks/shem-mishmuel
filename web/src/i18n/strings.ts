@@ -402,6 +402,11 @@ export interface UiStrings {
   readonly slipOverlapLabel: (cur: number, total: number) => string;
   readonly slipOpenSefariaShort: string;
   readonly slipOpenSourceShort: (prov: string) => string;
+  readonly slipShowSnippet: string;
+  readonly slipLoadingSnippet: string;
+  readonly slipNoSnippet: string;
+  readonly slipCloseNestedLabel: string;
+  readonly slipStackContextLabel: (count: number) => string;
   readonly prefsLanguageLabel: string;
   readonly prefsTextLabel: string;
   readonly prefsScaleLabel: string;
@@ -812,6 +817,11 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     slipOverlapLabel: (cur, total) => `מובאה ${String(cur)} מתוך ${String(total)} במילים אלו`,
     slipOpenSefariaShort: "ספריא",
     slipOpenSourceShort: (prov) => prov,
+    slipShowSnippet: "הצג קטע מהמאמר",
+    slipLoadingSnippet: "טוען קטע...",
+    slipNoSnippet: "אין תצוגה מקדימה זמינה.",
+    slipCloseNestedLabel: "חזור להערה הקודמת",
+    slipStackContextLabel: (count) => `הקשר (${String(count)})`,
     prefsLanguageLabel: "שפת ממשק",
     prefsTextLabel: "טקסט המקור",
     prefsScaleLabel: "גודל גופן",
@@ -1232,6 +1242,11 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     slipOverlapLabel: (cur, total) => `Source ${String(cur)} of ${String(total)} on this phrase`,
     slipOpenSefariaShort: "Sefaria",
     slipOpenSourceShort: (prov) => prov,
+    slipShowSnippet: "Show snippet",
+    slipLoadingSnippet: "Loading snippet...",
+    slipNoSnippet: "No preview available.",
+    slipCloseNestedLabel: "Back to previous note",
+    slipStackContextLabel: (count) => `Context (${String(count)})`,
     prefsLanguageLabel: "Interface Language",
     prefsTextLabel: "Source Text",
     prefsScaleLabel: "Font Size",

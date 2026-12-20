@@ -69,6 +69,7 @@ import {
   hidePreviewPopover,
   hideRtPopover,
   hideSelectionToolbar,
+  popNestedSlipIfAny,
   showSelectionToolbar,
 } from "./reader/popoverStore.ts";
 import {
@@ -2976,7 +2977,9 @@ export function App(): ReactNode {
           st.activeDrawerParallelId !== null ||
           st.activeDrawerSelfRefId !== null
         ) {
-          closeDrawerByNav();
+          if (!popNestedSlipIfAny()) {
+            closeDrawerByNav();
+          }
         }
       }
     };

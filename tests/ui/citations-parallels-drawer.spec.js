@@ -544,4 +544,114 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await expect(page).toHaveURL(/\/maamar\/chanukah-5673-04/);
     await waitForReaderReady(page);
   });
+
+  test("fixes EN chevron orientation, highlights entire multi-slice citation spans, stacks nested footnotes above previous, and expands In Sefer snippets", async ({
+    page,
+  }) => {
+    // 1. EN Prev/Next chevron orientation: directional icons inside dir="ltr" must NOT be flipped by html[dir="rtl"]
+    await page.goto(`/maamar/${FIRST_MAAMAR_ID}?footnote=1`);
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+
+    const heSlip = page.getByRole("dialog", { name: /עיין בפנים:/ });
+    await expect(heSlip).toBeVisible({ timeout: 15_000 });
+    const hePrevTransform = await heSlip
+      .getByRole("button", { name: "מראה מקום קודם" })
+      .locator("svg")
+      .evaluate((el) => getComputedStyle(el).transform);
+    expect(hePrevTransform).not.toBe("none");
+
+    await page.keyboard.press("l");
+    const enSlip = page.getByRole("dialog");
+    const enPrevSvg = enSlip.getByRole("button", { name: "Previous Citation" }).locator("svg");
+    const enNextSvg = enSlip.getByRole("button", { name: "Next Citation" }).locator("svg");
+    await expect.poll(() => enPrevSvg.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
+    await expect.poll(() => enNextSvg.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
+    const enPrevBox = await enSlip.getByRole("button", { name: "Previous Citation" }).boundingBox();
+    const enNextBox = await enSlip.getByRole("button", { name: "Next Citation" }).boundingBox();
+    expect(enPrevBox && enNextBox && enPrevBox.x < enNextBox.x).toBe(true);
+
+    // Switch back to Hebrew
+    await page.keyboard.press("l");
+
+    // 2. Highlight entire source span across nested/split .cit-phrase slices
+    await page.goto(`/maamar/${RICH_MAAMAR_ID}`);
+    await waitForReaderReady(page, richMaamar.title.header_he);
+    const multiSliceInfo = await page.evaluate(() => {
+      const counts = new Map();
+      for (const el of document.querySelectorAll(".cit-phrase")) {
+        const ids = (el.getAttribute("data-cit-ids") || "").split(" ").filter(Boolean);
+        for (const id of ids) {
+          counts.set(id, (counts.get(id) || 0) + 1);
+        }
+      }
+      for (const [id, count] of counts.entries()) {
+        if (count >= 2) return { id, count };
+      }
+      return null;
+    });
+    expect(multiSliceInfo).not.toBeNull();
+    const targetCitId = multiSliceInfo.id;
+    const firstSlice = page.locator(`.cit-phrase[data-cit-ids~="${targetCitId}"]`).first();
+    await firstSlice.scrollIntoViewIfNeeded();
+    await firstSlice.click();
+    await expect(page.getByRole("dialog", { name: /עיין בפנים:/ })).toBeVisible();
+    const activeSliceCount = await page
+      .locator(`.cit-phrase[data-cit-ids~="${targetCitId}"].cit-active`)
+      .count();
+    expect(activeSliceCount).toBe(multiSliceInfo.count);
+
+    // 3. Nested footnotes stack ABOVE previous one to preserve context
+    const childIdx =
+      richMaamar.citations.findIndex(
+        (c) =>
+          Array.isArray(c.cited_via) &&
+          c.cited_via.some((v) =>
+            richMaamar.citations.some((p) => p.citation_id === v.citation_id)
+          )
+      ) + 1;
+    expect(childIdx).toBeGreaterThan(0);
+    const childCit = richMaamar.citations[childIdx - 1];
+    const viaEntry = childCit.cited_via.find((v) =>
+      richMaamar.citations.some((p) => p.citation_id === v.citation_id)
+    );
+    const parentCit = richMaamar.citations.find((c) => c.citation_id === viaEntry.citation_id);
+
+    await page.goto(`/maamar/${RICH_MAAMAR_ID}?footnote=${childIdx}`);
+    await waitForReaderReady(page, richMaamar.title.header_he);
+    const childSlip = page.getByRole("dialog", {
+      name: new RegExp(`עיין בפנים: ${childCit.display_ref_he}`),
+    });
+    await expect(childSlip).toBeVisible();
+    await childSlip.getByRole("tab", { name: "אימות" }).click();
+    await childSlip.getByRole("link", { name: viaEntry.display_he, exact: true }).click();
+
+    const parentSlip = page.getByRole("dialog", {
+      name: new RegExp(`עיין בפנים: ${parentCit.display_ref_he}`),
+    });
+    await expect(parentSlip).toBeVisible();
+    await expect(childSlip).toBeVisible();
+    const parentBox = await parentSlip.boundingBox();
+    const childBox = await childSlip.boundingBox();
+    expect(parentBox && childBox && parentBox.y < childBox.y).toBe(true);
+
+    // Escape pops the top nested slip back to the previous context slip first
+    await page.keyboard.press("Escape");
+    await expect(parentSlip).toBeHidden();
+    await expect(childSlip).toBeVisible();
+
+    // 4. In Sefer results show an expandable snippet of the relevant part
+    const ch5672 = loadMaamar("chanukah-5672-04");
+    const colIdx =
+      ch5672.citations.findIndex((c) => c.citation_id === "cit-vag-chanukah-5672-04-02-006") + 1;
+    await page.goto(`/maamar/chanukah-5672-04?footnote=${colIdx}`);
+    await waitForReaderReady(page, ch5672.title.header_he);
+    const colSlip = page.getByRole("dialog", { name: /עיין בפנים:/ });
+    await expect(colSlip).toBeVisible();
+    await colSlip.getByRole("tab", { name: /בשם משמואל \(\d+\)/ }).click();
+    const snippetSummary = colSlip.getByText("הצג קטע מהמאמר").first();
+    await expect(snippetSummary).toBeVisible();
+    await snippetSummary.click();
+    await expect(colSlip.locator("details[open]").first()).toBeVisible();
+    await expect(colSlip.locator("details[open] mark").first()).toBeVisible({ timeout: 10_000 });
+  });
 });

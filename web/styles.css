@@ -286,7 +286,7 @@ input[dir="ltr"] {
   vertical-align: middle;
 }
 
-[dir="rtl"] .icon-directional {
+.icon-directional:dir(rtl) {
   transform: scaleX(-1);
 }
 
