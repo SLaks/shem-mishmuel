@@ -284,7 +284,6 @@ function saveSlipSize(size: SlipSize | null): void {
 export const CitationSlip = memo(function CitationSlip(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const showNikud = useAppSelector((s) => s.showNikud);
-  const readingLens = useAppSelector((s) => s.readingLens);
   const currentMaamar = useAppSelector((s) => s.currentMaamar);
   const currentMaamarId = useAppSelector((s) => s.currentMaamarId);
   const cit = useAppSelector((s) => s.activeDrawerCit);
@@ -1177,8 +1176,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     const quoteExactHe = (activeAnchor?.exact_text ?? "").trim();
     const canShowDiyukDiff =
       !isUnavail && quoteExactHe !== "" && rawExcerpt.trim() !== "";
-    const isDiyukOpen =
-      canShowDiyukDiff && (cardTabs.diyukOpen ?? readingLens === 4);
+    const isDiyukOpen = canShowDiyukDiff && cardTabs.diyukOpen === true;
     const quoteDisplayHe = isDiyukOpen
       ? extractPointedAnchorText(
           currentMaamar,
@@ -1271,7 +1269,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                 onClick={() => {
                   patchTabState(entry.key, (prev) => ({
                     ...prev,
-                    diyukOpen: !(prev.diyukOpen ?? readingLens === 4),
+                    diyukOpen: !(prev.diyukOpen === true),
                   }));
                 }}
               >
