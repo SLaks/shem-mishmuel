@@ -3,6 +3,7 @@ import { test } from "node:test";
 import {
   clampSlipSize,
   computeSlipScrollDelta,
+  extractPointedAnchorText,
   extractRelevantSnippet,
 } from "../../web/src/reader/slipHelpers.ts";
 import type { Maamar } from "../../web/src/types/corpus.ts";
@@ -271,5 +272,35 @@ test("clampSlipSize clamps width and height within desktop viewport bounds", () 
   assert.deepEqual(
     clampSlipSize({ width: Number.NaN, height: Number.POSITIVE_INFINITY }, { maxWidth: 800, maxHeight: 700 }),
     { width: 544, height: null },
+  );
+});
+
+test("extractPointedAnchorText projects raw anchor slice into source_nikud when showNikud is true", () => {
+  const maamar = makeSampleMaamar();
+  // seg_index 3 has source_raw: "אמר־לו ה' לך לך" and source_nikud: "אָמַר־לוֹ ה׳ לֶךְ לְךָ"
+  assert.equal(
+    extractPointedAnchorText(maamar, 3, 0, 15, "אמר־לו ה' לך לך", true),
+    "אָמַר־לוֹ ה׳ לֶךְ לְךָ",
+  );
+  assert.equal(
+    extractPointedAnchorText(maamar, 3, 0, 6, "אמר־לו", true),
+    "אָמַר־לוֹ",
+  );
+  assert.equal(
+    extractPointedAnchorText(maamar, 3, 0, 15, "אמר־לו ה' לך לך", false),
+    "אמר־לו ה' לך לך",
+  );
+  // Segment without source_nikud falls back cleanly to raw text
+  assert.equal(
+    extractPointedAnchorText(maamar, 2, 0, 5, "פתיחה", true),
+    "פתיחה",
+  );
+  assert.equal(
+    extractPointedAnchorText(maamar, 99, 0, 5, "פתיחה", true),
+    "פתיחה",
+  );
+  assert.equal(
+    extractPointedAnchorText(maamar, 3, 4, 4, "אמר־לו", true),
+    "אמר־לו",
   );
 });

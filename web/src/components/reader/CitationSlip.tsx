@@ -35,6 +35,7 @@ import {
 import {
   clampSlipSize,
   computeSlipScrollDelta,
+  extractPointedAnchorText,
   type SlipSize,
 } from "../../reader/slipHelpers.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
@@ -273,6 +274,7 @@ function saveSlipSize(size: SlipSize | null): void {
 
 export const CitationSlip = memo(function CitationSlip(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
+  const showNikud = useAppSelector((s) => s.showNikud);
   const readingLens = useAppSelector((s) => s.readingLens);
   const currentMaamar = useAppSelector((s) => s.currentMaamar);
   const currentMaamarId = useAppSelector((s) => s.currentMaamarId);
@@ -1014,17 +1016,24 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
           }) ?? ""
         : "";
 
-    const quoteExactHe = (
-      activeExtra?.exact_text ??
-      c.source_anchor?.exact_text ??
-      ""
-    ).trim();
+    const activeAnchor = activeExtra ?? c.source_anchor;
+    const quoteExactHe = (activeAnchor?.exact_text ?? "").trim();
     const canShowDiyukDiff =
       !isUnavail && quoteExactHe !== "" && rawExcerpt.trim() !== "";
     const isDiyukOpen =
       canShowDiyukDiff && (cardTabs.diyukOpen ?? readingLens === 4);
+    const quoteDisplayHe = isDiyukOpen
+      ? extractPointedAnchorText(
+          currentMaamar,
+          c.seg_index,
+          activeAnchor?.char_start,
+          activeAnchor?.char_end,
+          quoteExactHe,
+          showNikud,
+        )
+      : quoteExactHe;
     const diyukAlignment = isDiyukOpen
-      ? buildDiyukWordAlignment(quoteExactHe, rawExcerpt)
+      ? buildDiyukWordAlignment(quoteDisplayHe, rawExcerpt)
       : null;
 
     const citPaneId = `cit:${c.citation_id}`;

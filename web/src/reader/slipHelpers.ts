@@ -256,3 +256,34 @@ export function clampSlipSize(size: SlipSize, bounds: SlipSizeBounds): SlipSize 
   const height = Math.round(Math.max(minH, Math.min(maxH, size.height)));
   return { width, height };
 }
+
+/**
+ * Project a citation anchor's raw character slice into `seg.source_nikud` when
+ * `showNikud` is enabled, falling back cleanly to `fallbackText`.
+ */
+export function extractPointedAnchorText(
+  maamar: Maamar | null,
+  segIndex: number,
+  charStart: number | undefined,
+  charEnd: number | undefined,
+  fallbackText: string,
+  showNikud: boolean,
+): string {
+  if (!showNikud || maamar === null || charStart === undefined || charEnd === undefined) {
+    return fallbackText;
+  }
+  const seg = maamar.segments.find((s) => s.seg_index === segIndex);
+  const pointed = seg?.source_nikud;
+  if (seg === undefined || pointed === undefined || pointed === "") {
+    return fallbackText;
+  }
+  const raw = seg.source_raw;
+  const s = Math.max(0, Math.min(raw.length, charStart));
+  const e = Math.max(s, Math.min(raw.length, charEnd));
+  if (e <= s) return fallbackText;
+  const rawToPointed = buildRawToPointedMap(raw, pointed);
+  const pStart = rawToPointed[s] ?? 0;
+  const pEnd = rawToPointed[e] ?? pointed.length;
+  const slice = pointed.slice(pStart, pEnd).trim();
+  return slice !== "" ? slice : fallbackText;
+}
