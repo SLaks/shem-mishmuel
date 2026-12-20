@@ -19,6 +19,14 @@ export interface DiyukWordDiffProps {
   readonly girsaNoteHe?: string;
 }
 
+type DisplayDiyukTokenKind = DiyukAlignedToken["kind"] | "source_context";
+
+interface DisplayDiyukToken {
+  readonly text: string;
+  readonly kind: DisplayDiyukTokenKind;
+  readonly partnerIndex: number | null;
+}
+
 export const DiyukWordDiff = memo(function DiyukWordDiff({
   alignment,
   uiLang,
@@ -50,8 +58,26 @@ export const DiyukWordDiff = memo(function DiyukWordDiff({
     return false;
   };
 
+  let firstSharedSourceIdx = -1;
+  let lastSharedSourceIdx = -1;
+  for (let i = 0; i < alignment.sourceTokens.length; i++) {
+    if (alignment.sourceTokens[i]?.kind === "shared") {
+      if (firstSharedSourceIdx < 0) firstSharedSourceIdx = i;
+      lastSharedSourceIdx = i;
+    }
+  }
+  const displaySourceTokens: readonly DisplayDiyukToken[] =
+    firstSharedSourceIdx < 0
+      ? alignment.sourceTokens
+      : alignment.sourceTokens.map((tok, idx) =>
+          tok.kind === "source_omitted" &&
+          (idx < firstSharedSourceIdx || idx > lastSharedSourceIdx)
+            ? { ...tok, kind: "source_context" }
+            : tok,
+        );
+
   const renderTokenStream = (
-    tokens: readonly DiyukAlignedToken[],
+    tokens: readonly DisplayDiyukToken[],
     side: "quote" | "source",
     isHighlighted: (idx: number) => boolean,
   ): ReactNode[] => {
@@ -165,7 +191,7 @@ export const DiyukWordDiff = memo(function DiyukWordDiff({
             {dict.diyukDiffSourceSide}
           </div>
           <div className="diyuk-token-stream" dir="rtl">
-            {renderTokenStream(alignment.sourceTokens, "source", isSourceHighlighted)}
+            {renderTokenStream(displaySourceTokens, "source", isSourceHighlighted)}
           </div>
         </div>
       </div>
