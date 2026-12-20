@@ -43,6 +43,7 @@ from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
 from smlib.io import ensure_utf8_stdio, fast_loads
 from smlib.schemas import (
     ConcordanceTermsDocument,
+    CrossYearMatrixDocument,
     GraphSectionDetailsShard,
     GraphTopologyDocument,
     KushyaIndexDocument,
@@ -625,6 +626,50 @@ def validate_sharded_indexes(
                             "concordance_terms",
                             f"Stem {stem!r} occurrence seg_index={occ.seg_index} exceeds {m_id} segment_count={max_seg}",
                         )
+
+    # 5. Cross-Year Chronological Evolution Matrix (`data/indexes/cross_year_matrix.json`)
+    cy_rel = eps.get("cross_year_matrix")
+    cy_path = (root_dir / cy_rel) if cy_rel else (indexes_dir / "cross_year_matrix.json")
+    if cy_rel and not cy_path.is_file():
+        errs.add("manifest.entrypoints", f"Missing cross_year_matrix file: {cy_path}")
+    elif cy_path.is_file():
+        cy_raw = load_json(cy_path)
+        if "cross_year_matrix" in schemas:
+            validate_against_schema(
+                cy_raw,
+                schemas["cross_year_matrix"],
+                schemas["cross_year_matrix"],
+                "cross_year_matrix",
+                errs,
+            )
+        try:
+            cy_doc = CrossYearMatrixDocument.model_validate(cy_raw)
+        except ValidationError as exc:
+            errs.add("cross_year_matrix", f"Pydantic schema error: {exc.errors()[0]['msg']}")
+            cy_doc = None
+        if cy_doc is not None:
+            if cy_doc.stats.total_maamarim != len(maamarim_by_id):
+                errs.add(
+                    "cross_year_matrix",
+                    f"total_maamarim={cy_doc.stats.total_maamarim} != ToC maamarim={len(maamarim_by_id)}",
+                )
+            for grp in cy_doc.groups:
+                for row in grp.rows:
+                    m_meta = maamarim_by_id.get(row.maamar_id)
+                    if m_meta is None:
+                        errs.add(f"cross_year_matrix.{grp.group_id}", f"Unknown maamar_id {row.maamar_id!r}")
+                        continue
+                    exp_yr = int((m_meta.get("year") or {}).get("numeric") or 0)
+                    if exp_yr > 0 and row.year_num != exp_yr:
+                        errs.add(
+                            f"cross_year_matrix.{grp.group_id}",
+                            f"Row {row.maamar_id!r} year_num={row.year_num} != {exp_yr}",
+                        )
+                    if row.section_id != m_meta.get("section_id"):
+                        errs.add(
+                            f"cross_year_matrix.{grp.group_id}",
+                            f"Row {row.maamar_id!r} section_id={row.section_id!r} != {m_meta.get('section_id')!r}",
+                        )
     _ = json  # keep stdlib import active if extended
 
 
@@ -673,6 +718,7 @@ def main(argv: list[str] | None = None) -> int:
         ("kushya_index", "kushya-index.schema.json"),
         ("sources_manifest", "sources-manifest.schema.json"),
         ("concordance_terms", "concordance-terms.schema.json"),
+        ("cross_year_matrix", "cross-year-matrix.schema.json"),
     ):
         opt_p = SCHEMA_DIR / opt_filename
         if opt_p.exists():

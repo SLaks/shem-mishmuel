@@ -26,6 +26,7 @@ from .blind import GateError, gate
 from .catalog import CORPUS_META, ROLE_HE_MAP, SECTION_META_BY_ID, compute_sort_key, era_for_year
 from .chronology import classify_witness_chronology
 from .citation_graph import open_citation_graph
+from .cross_year import build_cross_year_matrix, extract_topology_cross_year_edges
 from .hebrew_norm import (
     STOPWORDS_HE,
     center_excerpt,
@@ -43,6 +44,7 @@ from .schemas import (
     ConcordanceTermEntry,
     ConcordanceTermsDocument,
     ConcordanceTermsStats,
+    CrossYearMatrixDocument,
     GraphDetailAngleGroup,
     GraphDetailBeitAbbaCorpusRef,
     GraphDetailBeitAbbaEcho,
@@ -92,6 +94,7 @@ __all__ = [
     "build_sharded_sources_indexes",
     "build_kushya_index",
     "build_concordance_terms_index",
+    "build_cross_year_matrix",
     "build_graph_topology",
     "build_graph_section_details",
     "commit_corpus_files",
@@ -1284,6 +1287,7 @@ def build_graph_topology(
     topics_doc: Mapping[str, Any] | None = None,
     collective_motifs_doc: Mapping[str, Any] | None = None,
     graph_doc: Mapping[str, Any] | None = None,
+    cross_year_matrix: CrossYearMatrixDocument | None = None,
     citation_graph_path: Path | None = None,
     generated_at: str | None = None,
 ) -> GraphTopologyDocument:
@@ -1793,6 +1797,14 @@ def build_graph_topology(
                             None,
                         )
                     )
+
+    # 3b. Cross-Year Chronological Evolution & Parsha<->Moed Calendar Bridge edges (O(N)-bounded)
+    eff_cy_matrix = (
+        cross_year_matrix if cross_year_matrix is not None else build_cross_year_matrix(shard_docs, generated_at=ts)
+    )
+    for cy_src, cy_dst, cy_kind, cy_inf in extract_topology_cross_year_edges(eff_cy_matrix, max_edges_per_maamar=2):
+        if cy_src in node_meta and cy_dst in node_meta:
+            raw_edges.append((cy_src, cy_dst, cast(GraphEdgeKind, cy_kind), None, None, cy_inf))
 
     # 4. Propagate transitive maamar DF sets up `Work -> Author -> ChassidicCourt`
     for w in reg.works:
@@ -2468,6 +2480,7 @@ def rebuild_and_commit_corpus_indexes(
     eps["sources_shard_pattern"] = "data/indexes/sources/{category}.json"
     eps["kushya_index"] = "data/indexes/kushya_index.json"
     eps["concordance_terms"] = "data/indexes/concordance_terms.json"
+    eps["cross_year_matrix"] = "data/indexes/cross_year_matrix.json"
     eps["graph_topology"] = "data/indexes/graph_topology.json"
     eps["graph_details_pattern"] = "data/indexes/graph_details/{section_id}.json"
     if topics_doc is not None or topics_path.exists():
@@ -2528,6 +2541,7 @@ def rebuild_and_commit_corpus_indexes(
 
     kushya_index_path = d_dir / "indexes" / "kushya_index.json"
     concordance_path = d_dir / "indexes" / "concordance_terms.json"
+    cross_year_path = d_dir / "indexes" / "cross_year_matrix.json"
     topology_path = d_dir / "indexes" / "graph_topology.json"
     graph_details_dir = d_dir / "indexes" / "graph_details"
 
@@ -2545,11 +2559,16 @@ def rebuild_and_commit_corpus_indexes(
         topics_doc=eff_topics_doc,
         generated_at=now_iso,
     )
+    cross_year_model = build_cross_year_matrix(
+        shard_docs,
+        generated_at=now_iso,
+    )
     topology_model = build_graph_topology(
         shard_docs,
         topics_doc=eff_topics_doc,
         collective_motifs_doc=collective_motifs_doc,
         graph_doc=eff_graph_doc,
+        cross_year_matrix=cross_year_model,
         citation_graph_path=workspace_local_db / "citation_graph.sqlite",
         generated_at=now_iso,
     )
@@ -2561,6 +2580,7 @@ def rebuild_and_commit_corpus_indexes(
 
     index_writes.append((kushya_index_path, kushya_model.model_dump(mode="json", exclude_none=True)))
     index_writes.append((concordance_path, concordance_model.model_dump(mode="json", exclude_none=True)))
+    index_writes.append((cross_year_path, cross_year_model.model_dump(mode="json", exclude_none=True)))
     index_writes.append((topology_path, topology_model.model_dump(mode="json", exclude_none=True)))
     for sec_id, detail_model in sorted(section_details_map.items()):
         index_writes.append(

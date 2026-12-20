@@ -203,7 +203,22 @@ class DisplayRefRule(NamedTuple):
 
 
 # Refs exempt from hierarchy rules (liturgy / external providers are free-form Hebrew).
-_DISPLAY_EXEMPT_PREFIXES: tuple[str, ...] = ("Siddur Ashkenaz,", "Siddur Sefard,", "Machzor ", "Pesach Haggadah")
+_DISPLAY_EXEMPT_PREFIXES: tuple[str, ...] = (
+    "Siddur Ashkenaz,",
+    "Siddur Sefard,",
+    "Siddur Edot HaMizrach,",
+    "Machzor ",
+    "Pesach Haggadah",
+    "Selichot",
+    "Selichos",
+    "Kinot",
+    "Zemirot",
+    "Zemiros",
+    "Yotzrot",
+    "Ma'oz Tzur",
+    "Maoz Tzur",
+    "Al HaNissim",
+)
 
 DISPLAY_REF_RULES: tuple[DisplayRefRule, ...] = (
     DisplayRefRule(
@@ -1061,6 +1076,16 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
         "chassidus": "chassidus_acharonim",
         "parshanut_aggadah": "rishonim",
         "lomdus_halacha": "rishonim",
+        "liturgy": "liturgy",
+        "siddur": "liturgy",
+        "piyyut": "liturgy",
+        "piyut": "liturgy",
+        "machzor": "liturgy",
+        "haggadah": "liturgy",
+        "selichot": "liturgy",
+        "kinot": "liturgy",
+        "zemirot": "liturgy",
+        "yotzrot": "liturgy",
         "intra_shem_mishmuel": "shem_mishmuel",
     }
     fb_low = (fallback_category or "").lower()
@@ -1093,6 +1118,7 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
                     "midrash_halacha",
                     "maharal",
                     "chassidus_acharonim",
+                    "liturgy",
                 ):
                     corp = reg_ent.corpus_id
                 elif reg_ent.intellectual_stream in (

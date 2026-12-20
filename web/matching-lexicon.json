@@ -939,9 +939,9 @@
     {
       "work_key": "piyut_yom_leyabasha",
       "canonical_he": "פיוט יום ליבשה",
-      "corpus_id": "rishonim",
+      "corpus_id": "liturgy",
       "book_slug": "piyut-yom-leyabasha",
-      "order": 26,
+      "order": 9,
       "aliases": [
         "יום ליבשה",
         "פיוט יום ליבשה",
@@ -952,9 +952,9 @@
     {
       "work_key": "piyut_maoz_tzur",
       "canonical_he": "פיוט מעוז צור",
-      "corpus_id": "rishonim",
+      "corpus_id": "liturgy",
       "book_slug": "piyut-maoz-tzur",
-      "order": 24,
+      "order": 7,
       "aliases": [
         "מעוז צור",
         "פיוט מעוז צור",
@@ -2044,13 +2044,21 @@
         "category_en": "Acharonim & Chassidus",
         "order": 10
       },
+      "liturgy": {
+        "citation_category": "liturgy",
+        "title_he": "סידור ופיוט",
+        "title_en": "Liturgy & Piyyut",
+        "category_he": "סידור ופיוט",
+        "category_en": "Liturgy & Piyyut",
+        "order": 11
+      },
       "shem_mishmuel": {
         "citation_category": "shem_mishmuel",
         "title_he": "שם משמואל (מקבילות פנימיות)",
         "title_en": "Shem MiShmuel (Internal Parallels)",
         "category_he": "שם משמואל",
         "category_en": "Shem MiShmuel",
-        "order": 11
+        "order": 12
       }
     },
     "corpus_labels_he": {
@@ -2064,6 +2072,7 @@
       "rishonim": "ראשונים ופוסקים",
       "maharal": "ספרי המהר\"ל מפראג",
       "chassidus_acharonim": "ספרי החסידות והאחרונים",
+      "liturgy": "סידור ופיוט",
       "shem_mishmuel": "שם משמואל (מקבילות פנימיות)"
     },
     "corpus_labels_en": {
@@ -2076,7 +2085,8 @@
       "zohar_kabbalah": "Zohar & Kabbalah",
       "rishonim": "Rishonim & Poskim",
       "maharal": "Maharal of Prague",
-      "chassidus_acharonim": "Chassidus & Acharonim"
+      "chassidus_acharonim": "Chassidus & Acharonim",
+      "liturgy": "Liturgy & Piyyut"
     },
     "category_labels": {
       "tanach": {
@@ -2118,6 +2128,10 @@
       "acharonim_chassidus": {
         "he": "אחרונים וחסידות",
         "en": "Acharonim & Chassidus"
+      },
+      "liturgy": {
+        "he": "סידור ופיוט",
+        "en": "Liturgy & Piyyut"
       }
     },
     "streams": {

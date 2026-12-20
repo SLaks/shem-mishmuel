@@ -43,7 +43,7 @@ class TestTaxonomyRepair(unittest.TestCase):
             "rishonim",
         )
         self.assertEqual(
-            hrr.citation_category_for_ref("Siddur Ashkenaz, Shabbat, Minchah 1", "mishnah_tosefta"), "rishonim"
+            hrr.citation_category_for_ref("Siddur Ashkenaz, Shabbat, Minchah 1", "mishnah_tosefta"), "liturgy"
         )
         self.assertEqual(chron.classify_witness_chronology("Cassuto on Genesis 1:1")[0], chron.TIER_MODERN_OR_SELF)
         self.assertEqual(chron.classify_witness_chronology("Siddur Ashkenaz, Shabbat, Minchah 1")[0], 2)

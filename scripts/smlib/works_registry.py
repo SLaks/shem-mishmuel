@@ -284,14 +284,24 @@ def _default_corpora_raw() -> dict[str, dict[str, Any]]:
             "priority": 9,
             "default_chronology_tier": 6,
         },
+        "liturgy": {
+            "citation_category": "liturgy",
+            "title_he": "סידור ופיוט",
+            "title_en": "Liturgy & Piyyut",
+            "category_he": "סידור ופיוט",
+            "category_en": "Liturgy & Piyyut",
+            "order": 11,
+            "priority": 10,
+            "default_chronology_tier": 2,
+        },
         "shem_mishmuel": {
             "citation_category": "shem_mishmuel",
             "title_he": "שם משמואל (מקבילות פנימיות)",
             "title_en": "Shem MiShmuel (Internal Parallels)",
             "category_he": "שם משמואל",
             "category_en": "Shem MiShmuel",
-            "order": 11,
-            "priority": 10,
+            "order": 12,
+            "priority": 11,
             "default_chronology_tier": 7,
         },
     }
@@ -584,8 +594,22 @@ class WorksRegistry:
         if raw in self._citation_cat_to_corpus:
             return self._citation_cat_to_corpus[raw]
         low = raw.lower()
-        if low in ("liturgy", "piyyut", "tefillah"):
-            return "rishonim"
+        if low in (
+            "liturgy",
+            "piyyut",
+            "piyut",
+            "tefillah",
+            "siddur",
+            "machzor",
+            "haggadah",
+            "selichot",
+            "selichos",
+            "kinot",
+            "zemirot",
+            "zemiros",
+            "yotzrot",
+        ):
+            return "liturgy" if "liturgy" in self.corpora else "rishonim"
         return raw
 
     def normalize_citation_category(self, category: str) -> str:
@@ -595,8 +619,22 @@ class WorksRegistry:
         if raw in self.corpora:
             return self.corpora[raw].citation_category
         low = raw.lower()
-        if low in ("liturgy", "piyyut", "tefillah"):
-            return "rishonim"
+        if low in (
+            "liturgy",
+            "piyyut",
+            "piyut",
+            "tefillah",
+            "siddur",
+            "machzor",
+            "haggadah",
+            "selichot",
+            "selichos",
+            "kinot",
+            "zemirot",
+            "zemiros",
+            "yotzrot",
+        ):
+            return "liturgy" if "liturgy" in self.corpora else "rishonim"
         return raw
 
     def get_corpus_meta(self) -> dict[str, tuple[str, int]]:

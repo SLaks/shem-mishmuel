@@ -802,6 +802,10 @@ def _author_for_category(cat_l: str) -> str:
         return 'חז"ל'
     if "talmud" in cat_l or "bavli" in cat_l:
         return "תלמוד בבלי"
+    if any(
+        k in cat_l for k in ("liturgy", "siddur", "piyut", "piyyut", "machzor", "selich", "kinot", "zemir", "yotzr")
+    ):
+        return "נוסח התפילה והפיוטים"
     return "ראשונים / קבלה"
 
 
@@ -884,6 +888,17 @@ def classify_stream(sefaria_ref: str, book_he: str = "", category: str = "") -> 
             book_he or sefaria_ref,
             'מהר"ל מפראג',
             "maharal",
+        )
+    if any(
+        k in cat_l
+        for k in ("liturgy", "siddur", "piyut", "piyyut", "machzor", "haggadah", "selich", "kinot", "zemir", "yotzr")
+    ):
+        return (
+            "kabbalah_rishonim",
+            STREAM_LABELS_HE["kabbalah_rishonim"],
+            book_he or sefaria_ref,
+            "נוסח התפילה והפיוטים",
+            "liturgy",
         )
     return (
         "kabbalah_rishonim",

@@ -108,6 +108,42 @@ __all__ = [
     "ConcordanceTermEntry",
     "ConcordanceTermsStats",
     "ConcordanceTermsDocument",
+    "CITATION_CATEGORIES",
+    "CitationCategory",
+    "EXPOUNDER_STANCES",
+    "ExpounderStance",
+    "GIRSA_VARIANT_KINDS",
+    "GirsaVariantKind",
+    "CORRESPONDENCE_KINDS",
+    "CorrespondenceKind",
+    "CorrespondencePair",
+    "CorrespondenceCard",
+    "ExpoundingSourceEntry",
+    "DiyukCheckModel",
+    "HISTORICAL_ERA_IDS",
+    "HistoricalEraId",
+    "HistoricalEraBand",
+    "CrossYearAnchor",
+    "CROSS_YEAR_EVOLUTION_KINDS",
+    "CrossYearEvolutionKind",
+    "CrossYearEdgeProvenance",
+    "CrossYearEdge",
+    "CrossYearRow",
+    "CrossYearGroupBasis",
+    "CrossYearGroup",
+    "CrossYearCalendarBridge",
+    "CrossYearMatrixStats",
+    "CrossYearMatrixDocument",
+    "CrossYearBlindKeyEntry",
+    "CrossYearBlindVerdict",
+    "ExpounderV2BlindVerdict",
+    "GirsaWordDiffAnalysis",
+    "GirsaVariantBlindVerdict",
+    "ImplicitAllusionBlindVerdict",
+    "CorrespondenceBlindVerdict",
+    "Phase2BlindKeyEntry",
+    "Phase2EnrichmentTaskSummary",
+    "Phase2EnrichmentReport",
     "load_range_plan",
     "extract_run_maamar_ids",
     "resolve_run_scope",
@@ -1278,6 +1314,8 @@ GraphEdgeKind = Literal[
     "work_lineage",
     "author_of",
     "court_member",
+    "cross_year_evolution",
+    "calendar_bridge",
 ]
 
 GRAPH_EDGE_KINDS: tuple[GraphEdgeKind, ...] = (
@@ -1304,6 +1342,8 @@ GRAPH_EDGE_KINDS: tuple[GraphEdgeKind, ...] = (
     "work_lineage",
     "author_of",
     "court_member",
+    "cross_year_evolution",
+    "calendar_bridge",
 )
 
 
@@ -1735,3 +1775,429 @@ class ConcordanceTermsDocument(_StrictSchemaModel):
                         f"Concordance stem {stem!r} maamar_id={occ.maamar_id!r} != {self.maamar_ids[occ.maamar_idx]!r}"
                     )
         return self
+
+
+# ---------------------------------------------------------------------------
+# Phase 2 Apparatus, Liturgy, Cross-Year Evolution & Blind-Gate Contracts
+# ---------------------------------------------------------------------------
+
+CitationCategory = Literal[
+    "tanach",
+    "bavli",
+    "yerushalmi",
+    "mishnah_tosefta",
+    "midrash_aggadah",
+    "midrash_halacha",
+    "zohar_kabbalah",
+    "rishonim",
+    "maharal",
+    "acharonim_chassidus",
+    "liturgy",
+]
+
+CITATION_CATEGORIES: tuple[CitationCategory, ...] = (
+    "tanach",
+    "bavli",
+    "yerushalmi",
+    "mishnah_tosefta",
+    "midrash_aggadah",
+    "midrash_halacha",
+    "zohar_kabbalah",
+    "rishonim",
+    "maharal",
+    "acharonim_chassidus",
+    "liturgy",
+)
+
+ExpounderStance = Literal["agrees", "expands", "disagrees", "parallel_reading"]
+EXPOUNDER_STANCES: tuple[ExpounderStance, ...] = ("agrees", "expands", "disagrees", "parallel_reading")
+
+GirsaVariantKind = Literal["memory_paraphrase", "alternative_girsa", "intentional_reframe", "exact_match"]
+GIRSA_VARIANT_KINDS: tuple[GirsaVariantKind, ...] = (
+    "memory_paraphrase",
+    "alternative_girsa",
+    "intentional_reframe",
+    "exact_match",
+)
+
+CorrespondenceKind = Literal["halacha_chassidus", "mashal_nimshal"]
+CORRESPONDENCE_KINDS: tuple[CorrespondenceKind, ...] = ("halacha_chassidus", "mashal_nimshal")
+
+
+class CorrespondencePair(_StrictSchemaModel):
+    """Single paired Halacha<->Chassidus or Mashal<->Nimshal clause anchored to a segment."""
+
+    source_he: str = Field(min_length=1)
+    target_he: str = Field(min_length=1)
+    seg_index: StrictInt = Field(ge=1)
+    anchor_text_he: str | None = Field(default=None, min_length=1)
+
+
+class CorrespondenceCard(_StrictSchemaModel):
+    """Structured correspondence table attached to a Maamar or Segment."""
+
+    kind: CorrespondenceKind
+    title_he: str = Field(min_length=1)
+    verified_by: str = Field(min_length=1)
+    pairs: tuple[CorrespondencePair, ...] = Field(min_length=1)
+
+
+class ExpoundingSourceEntry(_StrictSchemaModel):
+    """Typed `citations[].expounding_sources[]` entry with optional Phase 2 stance/supercommentary fields."""
+
+    sefaria_ref: str = Field(min_length=1)
+    display_he: str = Field(min_length=1)
+    sefaria_url: str | None = None
+    relationship_tier: Literal["primary_expounder", "parallel_drasha"]
+    angle_label_he: str = Field(min_length=1)
+    one_line_note_he: str = Field(min_length=1)
+    excerpt_he: str = ""
+    stance: ExpounderStance | None = None
+    supercommentary_of: str | None = Field(default=None, min_length=1)
+    stance_note_he: str | None = Field(default=None, min_length=1)
+    disputed_phrase_he: str | None = Field(default=None, min_length=1)
+
+
+class DiyukCheckModel(_StrictSchemaModel):
+    """Typed `citations[].diyuk_check` payload with optional Phase 2 `girsa_variant_kind`."""
+
+    has_verbal_diyuk: bool
+    diyuk_phrase_he: str | None = None
+    diyuk_phrase_in_sefaria: bool
+    diyuk_span: tuple[StrictInt, StrictInt] | None = None
+    girsa_variant_note_he: str | None = None
+    girsa_variant_kind: GirsaVariantKind | None = None
+
+
+HistoricalEraId = Literal["pre_wwi_sochatchov", "wwi_refugee_lodz", "post_wwi_poland_otwock"]
+HISTORICAL_ERA_IDS: tuple[HistoricalEraId, ...] = (
+    "pre_wwi_sochatchov",
+    "wwi_refugee_lodz",
+    "post_wwi_poland_otwock",
+)
+
+
+class HistoricalEraBand(_StrictSchemaModel):
+    """Historical era band definition (`5670-5686`) for the Cross-Year Matrix / Chronological River."""
+
+    era_id: HistoricalEraId
+    label_he: str = Field(min_length=1)
+    short_label_he: str = Field(min_length=1)
+    start_year: StrictInt = Field(ge=5665, le=5687)
+    end_year: StrictInt = Field(ge=5665, le=5687)
+
+
+class CrossYearAnchor(_StrictSchemaModel):
+    """Canonical source anchor entry referenced inside a cross-year group or calendar bridge."""
+
+    sefaria_ref: str = Field(min_length=1)
+    display_he: str = Field(min_length=1)
+
+
+CrossYearEvolutionKind = Literal[
+    "self_ref",
+    "deepens_mechanism",
+    "shifts_wartime_emphasis",
+    "contrasts_earlier_year",
+    "same_yesod",
+    "calendar_bridge",
+    "shared_anchor_revisit",
+]
+
+CROSS_YEAR_EVOLUTION_KINDS: tuple[CrossYearEvolutionKind, ...] = (
+    "self_ref",
+    "deepens_mechanism",
+    "shifts_wartime_emphasis",
+    "contrasts_earlier_year",
+    "same_yesod",
+    "calendar_bridge",
+    "shared_anchor_revisit",
+)
+
+CrossYearEdgeProvenance = Literal["explicit_self_ref", "blind_verified", "deterministic"]
+CrossYearGroupBasis = Literal[
+    "opening_anchor",
+    "kushya_target",
+    "high_idf_anchor",
+    "self_ref_chain",
+    "calendar_bridge",
+]
+
+
+class CrossYearEdge(_StrictSchemaModel):
+    """Typed chronological evolution or calendar-bridge edge between two discourses."""
+
+    from_maamar_id: str = Field(pattern=r"^[a-z0-9-]+$")
+    to_maamar_id: str = Field(pattern=r"^[a-z0-9-]+$")
+    relation: CrossYearEvolutionKind
+    provenance: CrossYearEdgeProvenance
+    shared_refs: tuple[str, ...] = ()
+    note_he: str | None = Field(default=None, min_length=1)
+    confidence: float | None = Field(default=None, ge=0.0, le=1.0)
+
+
+class CrossYearRow(_StrictSchemaModel):
+    """Single chronological discourse row inside a cross-year comparative group."""
+
+    maamar_id: str = Field(pattern=r"^[a-z0-9-]+$")
+    section_id: str = Field(pattern=r"^[a-z0-9-]+$")
+    section_title_he: str = Field(min_length=1)
+    header_he: str = Field(min_length=1)
+    year_num: StrictInt = Field(ge=5665, le=5687)
+    year_he: str = ""
+    historical_era: HistoricalEraId
+    opening_catalyst_he: str = ""
+    kushya_he: str = ""
+    core_yesod_he: str = ""
+    avodah_he: str = ""
+    shared_anchors: tuple[CrossYearAnchor, ...] = ()
+    unique_anchors: tuple[CrossYearAnchor, ...] = ()
+    evolution_edges: tuple[CrossYearEdge, ...] = ()
+
+
+class CrossYearGroup(_StrictSchemaModel):
+    """Cross-year comparative group uniting >= 2 discourses sharing an anchor, kushya, self-ref, or calendar bridge."""
+
+    group_id: str = Field(pattern=r"^[a-z0-9-]+$")
+    title_he: str = Field(min_length=1)
+    basis: CrossYearGroupBasis
+    anchor_ref: str | None = Field(default=None, min_length=1)
+    anchor_display_he: str | None = Field(default=None, min_length=1)
+    section_ids: tuple[str, ...] = Field(min_length=1)
+    year_span: tuple[StrictInt, StrictInt]
+    is_calendar_bridge: bool = False
+    rows: tuple[CrossYearRow, ...] = Field(min_length=2)
+
+    @model_validator(mode="after")
+    def _validate_group_span(self) -> CrossYearGroup:
+        lo, hi = self.year_span
+        if lo > hi:
+            raise ValueError(f"CrossYearGroup {self.group_id!r} year_span inverted: ({lo}, {hi})")
+        yrs = [r.year_num for r in self.rows]
+        if min(yrs) != lo or max(yrs) != hi:
+            raise ValueError(f"CrossYearGroup {self.group_id!r} year_span ({lo},{hi}) != rows ({min(yrs)},{max(yrs)})")
+        return self
+
+
+class CrossYearCalendarBridge(_StrictSchemaModel):
+    """Parsha<->Moed calendar bridge summary (e.g. Vayeshev<->Chanukah<->Miketz<->Vayigash)."""
+
+    bridge_id: str = Field(pattern=r"^[a-z0-9-]+$")
+    pair_key: str = Field(min_length=1)
+    section_ids: tuple[str, ...] = Field(min_length=2)
+    label_he: str = Field(min_length=1)
+    group_ids: tuple[str, ...] = ()
+    maamar_ids: tuple[str, ...] = ()
+    shared_anchors: tuple[CrossYearAnchor, ...] = ()
+
+
+class CrossYearMatrixStats(_StrictSchemaModel):
+    """Aggregate metrics for `data/indexes/cross_year_matrix.json`."""
+
+    total_maamarim: StrictInt = Field(ge=0)
+    grouped_maamarim: StrictInt = Field(ge=0)
+    group_count: StrictInt = Field(ge=0)
+    calendar_bridge_count: StrictInt = Field(ge=0)
+    evolution_edge_count: StrictInt = Field(ge=0)
+    verified_evolution_edge_count: StrictInt = Field(ge=0)
+    year_min: StrictInt = Field(ge=0)
+    year_max: StrictInt = Field(ge=0)
+
+
+class CrossYearMatrixDocument(_StrictSchemaModel):
+    """Deterministic cross-year evolution & calendar-bridge index (`data/indexes/cross_year_matrix.json`)."""
+
+    schema_version: str = Field(default="1.0.0", pattern=r"^\d+\.\d+\.\d+$")
+    generated_at: str = Field(min_length=10)
+    era_bands: tuple[HistoricalEraBand, ...] = Field(min_length=3)
+    stats: CrossYearMatrixStats
+    groups: tuple[CrossYearGroup, ...] = ()
+    calendar_bridges: tuple[CrossYearCalendarBridge, ...] = ()
+    maamar_to_groups: dict[str, tuple[str, ...]] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _validate_matrix_refs(self) -> CrossYearMatrixDocument:
+        group_ids = {g.group_id for g in self.groups}
+        if len(group_ids) != len(self.groups):
+            raise ValueError("Duplicate group_id in CrossYearMatrixDocument.groups")
+        if self.stats.group_count != len(self.groups):
+            raise ValueError(f"stats.group_count={self.stats.group_count} != len(groups)={len(self.groups)}")
+        if self.stats.calendar_bridge_count != len(self.calendar_bridges):
+            raise ValueError(
+                f"stats.calendar_bridge_count={self.stats.calendar_bridge_count} != len(calendar_bridges)={len(self.calendar_bridges)}"
+            )
+        for mid, gids in self.maamar_to_groups.items():
+            for gid in gids:
+                if gid not in group_ids:
+                    raise ValueError(f"maamar_to_groups[{mid!r}] references unknown group_id {gid!r}")
+        for br in self.calendar_bridges:
+            for gid in br.group_ids:
+                if gid not in group_ids:
+                    raise ValueError(f"calendar_bridge {br.bridge_id!r} references unknown group_id {gid!r}")
+        return self
+
+
+class CrossYearBlindKeyEntry(_StrictSchemaModel):
+    """Internal blind-key record mapping a cross-year blind item to its source/target pair and canary flag."""
+
+    blind_id: str = Field(min_length=1)
+    is_canary: bool = False
+    from_maamar_id: str = Field(min_length=1)
+    to_maamar_id: str = Field(min_length=1)
+    group_id: str = ""
+    shared_refs: tuple[str, ...] = ()
+
+
+class CrossYearBlindVerdict(_StrictSchemaModel):
+    """Blind-Mashgiach verdict classifying cross-year conceptual evolution between two discourses."""
+
+    blind_id: str = Field(min_length=1, validation_alias=AliasChoices("blind_id", "bid", "id"))
+    accepted: bool
+    relation: Literal[
+        "deepens_mechanism",
+        "shifts_wartime_emphasis",
+        "contrasts_earlier_year",
+        "same_yesod",
+        "unrelated",
+    ] = "unrelated"
+    confidence: float = Field(default=0.0, ge=0.0, le=1.0)
+    note_he: str = ""
+
+    @field_validator("note_he", mode="before")
+    @classmethod
+    def _norm_note(cls, value: Any) -> str:
+        return _coerce_claim_text(value, max_len=240)
+
+
+class ExpounderV2BlindVerdict(_StrictSchemaModel):
+    """Blind-Mashgiach verdict for Expounders 2.0 supercommentary stance classification."""
+
+    blind_id: str = Field(min_length=1, validation_alias=AliasChoices("blind_id", "bid", "id"))
+    accepted: bool
+    stance: ExpounderStance = "parallel_reading"
+    supercommentary_of: str = ""
+    stance_note_he: str = ""
+    disputed_phrase_he: str = ""
+    angle_label_he: str = ""
+    one_line_note_he: str = ""
+    confidence: float = Field(default=0.0, ge=0.0, le=1.0)
+    notes: str = ""
+
+    @field_validator(
+        "supercommentary_of",
+        "stance_note_he",
+        "disputed_phrase_he",
+        "angle_label_he",
+        "one_line_note_he",
+        "notes",
+        mode="before",
+    )
+    @classmethod
+    def _norm_fields(cls, value: Any) -> str:
+        return _coerce_claim_text(value, max_len=240)
+
+
+class GirsaWordDiffAnalysis(_StrictSchemaModel):
+    """Deterministic Hebrew word/token diff summary comparing author quote against canonical source excerpt."""
+
+    quote_tokens: tuple[str, ...] = ()
+    source_tokens: tuple[str, ...] = ()
+    added_tokens: tuple[str, ...] = ()
+    omitted_tokens: tuple[str, ...] = ()
+    substituted_pairs: tuple[tuple[str, str], ...] = ()
+    token_similarity: float = Field(ge=0.0, le=1.0)
+    heuristic_kind: GirsaVariantKind
+
+
+class GirsaVariantBlindVerdict(_StrictSchemaModel):
+    """Blind-Mashgiach verdict classifying non-exact quote divergence (`girsa_variant_kind`)."""
+
+    blind_id: str = Field(min_length=1, validation_alias=AliasChoices("blind_id", "bid", "id"))
+    accepted: bool
+    girsa_variant_kind: GirsaVariantKind = "memory_paraphrase"
+    girsa_variant_note_he: str = ""
+    confidence: float = Field(default=0.0, ge=0.0, le=1.0)
+    notes: str = ""
+
+    @field_validator("girsa_variant_note_he", "notes", mode="before")
+    @classmethod
+    def _norm_fields(cls, value: Any) -> str:
+        return _coerce_claim_text(value, max_len=240)
+
+
+class ImplicitAllusionBlindVerdict(_StrictSchemaModel):
+    """Blind-Mashgiach verdict for high-IDF 3-5-gram implicit-allusion candidates."""
+
+    blind_id: str = Field(min_length=1, validation_alias=AliasChoices("blind_id", "bid", "id"))
+    accepted: bool
+    sefaria_ref: str = ""
+    matched_shingle_he: str = ""
+    confidence: float = Field(default=0.0, ge=0.0, le=1.0)
+    notes: str = ""
+
+    @field_validator("sefaria_ref", "matched_shingle_he", "notes", mode="before")
+    @classmethod
+    def _norm_fields(cls, value: Any) -> str:
+        return _coerce_claim_text(value, max_len=240)
+
+
+class CorrespondenceBlindVerdict(_StrictSchemaModel):
+    """Blind-Mashgiach verdict for structured Halacha<->Chassidus or Mashal<->Nimshal correspondence cards."""
+
+    blind_id: str = Field(min_length=1, validation_alias=AliasChoices("blind_id", "bid", "id"))
+    accepted: bool
+    kind: CorrespondenceKind = "halacha_chassidus"
+    title_he: str = ""
+    pairs: tuple[CorrespondencePair, ...] = ()
+    confidence: float = Field(default=0.0, ge=0.0, le=1.0)
+    notes: str = ""
+
+    @field_validator("title_he", "notes", mode="before")
+    @classmethod
+    def _norm_fields(cls, value: Any) -> str:
+        return _coerce_claim_text(value, max_len=240)
+
+
+class Phase2BlindKeyEntry(_StrictSchemaModel):
+    """Typed internal blind-key record for `enrich_phase2_apparatus.py` across all 4 tasks."""
+
+    blind_id: str = Field(min_length=1)
+    task: Literal["expounders2", "girsa_diff", "scite_allusions", "correspondences"]
+    is_canary: bool = False
+    maamar_id: str = Field(min_length=1)
+    seg_index: StrictInt = Field(default=1, ge=1)
+    citation_id: str = ""
+    base_ref: str = ""
+    candidate_ref: str = ""
+    candidate_display_he: str = ""
+    candidate_excerpt_he: str = ""
+    supercommentary_of: str = ""
+    matched_shingle_he: str = ""
+    char_start: StrictInt = Field(default=0, ge=0)
+    char_end: StrictInt = Field(default=0, ge=0)
+    correspondence_kind: CorrespondenceKind | None = None
+    correspondence_title_he: str = ""
+    candidate_pairs: tuple[CorrespondencePair, ...] = ()
+
+
+class Phase2EnrichmentTaskSummary(_StrictSchemaModel):
+    """Typed per-task prepare/apply counts for `enrich_phase2_apparatus.py`."""
+
+    task: Literal["expounders2", "girsa_diff", "scite_allusions", "correspondences"]
+    candidates_found: StrictInt = Field(default=0, ge=0)
+    decoys_injected: StrictInt = Field(default=0, ge=0)
+    batches_written: StrictInt = Field(default=0, ge=0)
+    verdicts_evaluated: StrictInt = Field(default=0, ge=0)
+    accepted_applied: StrictInt = Field(default=0, ge=0)
+    canary_false_accepts: StrictInt = Field(default=0, ge=0)
+
+
+class Phase2EnrichmentReport(_StrictSchemaModel):
+    """Typed summary emitted by `enrich_phase2_apparatus.py` (`--prepare-blind` or `--apply`)."""
+
+    mode: Literal["prepare_blind", "apply"]
+    run_id: str = Field(min_length=1)
+    shards_scanned: StrictInt = Field(ge=0)
+    dry_run: bool = False
+    scite_intent_refined_count: StrictInt = Field(default=0, ge=0)
+    tasks: tuple[Phase2EnrichmentTaskSummary, ...] = ()

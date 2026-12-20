@@ -27,6 +27,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import build_beit_midrash_graph as bbmg
 from smlib.corpus_commit import (
     build_concordance_terms_index,
+    build_cross_year_matrix,
     build_graph_section_details,
     build_graph_topology,
     build_kushya_index,
@@ -75,10 +76,10 @@ def rebuild_indexes(
     only: set[str] | None = None,
     dry_run: bool = False,
 ) -> dict[str, Any]:
-    targets = only or {"sources", "topics", "graph", "concordance"}
+    targets = only or {"sources", "topics", "graph", "concordance", "cross_year"}
     report: dict[str, Any] = {}
     now_iso = datetime.now(timezone.utc).isoformat()
-    needs_shards = bool(targets & {"sources", "graph", "concordance"})
+    needs_shards = bool(targets & {"sources", "graph", "concordance", "cross_year"})
     shard_docs = _load_shard_docs() if needs_shards else {}
     updated_top_doc: dict[str, Any] | None = None
 
@@ -146,6 +147,22 @@ def rebuild_indexes(
         if isinstance(loaded_t, dict):
             eff_topics_doc = loaded_t
 
+    cross_year_model = None
+    if "cross_year" in targets or "graph" in targets:
+        cross_year_model = build_cross_year_matrix(shard_docs, generated_at=now_iso)
+    if "cross_year" in targets and cross_year_model is not None:
+        cy_payload = cross_year_model.model_dump(mode="json", exclude_none=True)
+        cy_gz_bytes = len(gzip.compress(json.dumps(cy_payload, ensure_ascii=False, indent=2).encode("utf-8")))
+        if not dry_run:
+            atomic_write_json(GRAPH_PATH.parent / "cross_year_matrix.json", cy_payload, indent=2)
+        report["cross_year"] = {
+            "group_count": cross_year_model.stats.group_count,
+            "grouped_maamarim": cross_year_model.stats.grouped_maamarim,
+            "calendar_bridge_count": cross_year_model.stats.calendar_bridge_count,
+            "evolution_edge_count": cross_year_model.stats.evolution_edge_count,
+            "gzip_bytes": cy_gz_bytes,
+        }
+
     new_graph: dict[str, Any] | None = None
     if "graph" in targets:
         old_graph = fast_loads(GRAPH_PATH.read_bytes()) if GRAPH_PATH.exists() else {}
@@ -168,6 +185,7 @@ def rebuild_indexes(
             topics_doc=eff_topics_doc,
             collective_motifs_doc=cm_doc if isinstance(cm_doc, dict) else None,
             graph_doc=new_graph,
+            cross_year_matrix=cross_year_model,
             citation_graph_path=CITATION_GRAPH_DB_PATH,
             generated_at=now_iso,
         )
@@ -244,6 +262,8 @@ def rebuild_indexes(
                     eps["kushya_index"] = "data/indexes/kushya_index.json"
                 if "concordance" in targets:
                     eps["concordance_terms"] = "data/indexes/concordance_terms.json"
+                if "cross_year" in targets:
+                    eps["cross_year_matrix"] = "data/indexes/cross_year_matrix.json"
                 atomic_write_json(manifest_candidate, man_doc, indent=2)
 
     return report
@@ -251,10 +271,12 @@ def rebuild_indexes(
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        description="Rebuild derived data/indexes/{sources,topics,graph,graph_topology,kushya_index,concordance_terms}.json via smlib"
+        description="Rebuild derived data/indexes/{sources,topics,graph,graph_topology,kushya_index,concordance_terms,cross_year_matrix}.json via smlib"
     )
     ap.add_argument("--dry-run", action="store_true", help="Compute and print report without writing files")
-    ap.add_argument("--only", default="", help="Comma-separated subset of {sources,topics,graph,concordance}")
+    ap.add_argument(
+        "--only", default="", help="Comma-separated subset of {sources,topics,graph,concordance,cross_year}"
+    )
     args = ap.parse_args()
 
     only_set = {x.strip().lower() for x in args.only.split(",") if x.strip()} if args.only else None

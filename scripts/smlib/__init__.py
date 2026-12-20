@@ -29,6 +29,7 @@ Modules:
 - `smlib.blind`             Non-`assert` canary/pipeline gates, deterministic verdict loading, decoy injection.
 - `smlib.corpus_commit`     Pre-validated, ordered atomic corpus commit (`shards -> indexes -> manifest`).
 - `smlib.corpus_quote_memory` Auto-mined high-consensus corpus citation memory.
+- `smlib.cross_year`        Deterministic cross-year evolution matrix (`5670-5686`) and Parsha<->Moed calendar bridges.
 - `smlib.watchdog`          Hang-detection heartbeats, slow-item warnings, and self-healing deadlines.
 - `smlib.year_refs`         Offline Sefaria-chapter -> Hebrew-year map for *Sefat Emet* and *Shem MiShmuel*.
 
@@ -51,6 +52,7 @@ __all__ = [
     "collective_motifs",
     "corpus_commit",
     "corpus_quote_memory",
+    "cross_year",
     "editorial_sync",
     "hebrew_norm",
     "hebrew_ref_data",

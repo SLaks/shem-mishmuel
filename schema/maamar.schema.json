@@ -158,6 +158,11 @@
       "type": "array",
       "items": { "$ref": "#/$defs/ParallelFootnote" }
     },
+    "correspondences": {
+      "type": "array",
+      "description": "Structured Halacha<->Chassidus or Mashal<->Nimshal correspondence tables with segment-anchored pairs.",
+      "items": { "$ref": "#/$defs/CorrespondenceCard" }
+    },
     "theme_memberships": {
       "type": "array",
       "items": {
@@ -252,6 +257,11 @@
           "description": "Verified print/OCR typographical errors in the Piotrków source text, marked non-destructively with suggested Rabbinic Hebrew corrections (צ\"ל).",
           "items": { "$ref": "#/$defs/TextTypoNote" }
         },
+        "correspondences": {
+          "type": "array",
+          "description": "Segment-scoped Halacha<->Chassidus or Mashal<->Nimshal correspondence tables.",
+          "items": { "$ref": "#/$defs/CorrespondenceCard" }
+        },
         "editorial": {
           "type": "object",
           "additionalProperties": false,
@@ -329,7 +339,8 @@
             "zohar_kabbalah",
             "rishonim",
             "maharal",
-            "acharonim_chassidus"
+            "acharonim_chassidus",
+            "liturgy"
           ]
         },
         "citation_mode": {
@@ -437,7 +448,14 @@
               "relationship_tier": { "type": "string", "enum": ["primary_expounder", "parallel_drasha"] },
               "angle_label_he": { "type": "string", "minLength": 1 },
               "one_line_note_he": { "type": "string", "minLength": 1 },
-              "excerpt_he": { "type": "string" }
+              "excerpt_he": { "type": "string" },
+              "stance": {
+                "type": "string",
+                "enum": ["agrees", "expands", "disagrees", "parallel_reading"]
+              },
+              "supercommentary_of": { "type": "string", "minLength": 1 },
+              "stance_note_he": { "type": "string", "minLength": 1 },
+              "disputed_phrase_he": { "type": "string", "minLength": 1 }
             }
           }
         },
@@ -493,7 +511,11 @@
               "$ref": "#/$defs/ExcerptSpan",
               "description": "Precomputed [start, end] span into canonical_excerpt_he highlighting the exact verbal diyuk phrase."
             },
-            "girsa_variant_note_he": { "type": "string" }
+            "girsa_variant_note_he": { "type": "string" },
+            "girsa_variant_kind": {
+              "type": "string",
+              "enum": ["memory_paraphrase", "alternative_girsa", "intentional_reframe", "exact_match"]
+            }
           }
         },
         "verification": {
@@ -626,6 +648,32 @@
       "minItems": 2,
       "maxItems": 2,
       "items": { "type": "integer", "minimum": 0 }
+    },
+    "CorrespondencePair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_he", "target_he", "seg_index"],
+      "properties": {
+        "source_he": { "type": "string", "minLength": 1 },
+        "target_he": { "type": "string", "minLength": 1 },
+        "seg_index": { "type": "integer", "minimum": 1 },
+        "anchor_text_he": { "type": "string", "minLength": 1 }
+      }
+    },
+    "CorrespondenceCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "title_he", "verified_by", "pairs"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["halacha_chassidus", "mashal_nimshal"] },
+        "title_he": { "type": "string", "minLength": 1 },
+        "verified_by": { "type": "string", "minLength": 1 },
+        "pairs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/CorrespondencePair" }
+        }
+      }
     },
     "TextTypoNote": {
       "type": "object",

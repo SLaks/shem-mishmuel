@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.app/schema/cross-year-matrix.schema.json",
+  "title": "Shem MiShmuel Cross-Year Chronological Evolution Matrix (5670-5686)",
+  "description": "Deterministic cross-year comparative matrix and Parsha<->Moed calendar bridge index grouping Shem MiShmuel discourses across historical eras.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "era_bands",
+    "stats",
+    "groups",
+    "calendar_bridges",
+    "maamar_to_groups"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "generated_at": { "type": "string", "minLength": 10 },
+    "era_bands": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "$ref": "#/$defs/HistoricalEraBand" }
+    },
+    "stats": { "$ref": "#/$defs/CrossYearMatrixStats" },
+    "groups": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/CrossYearGroup" }
+    },
+    "calendar_bridges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/CrossYearCalendarBridge" }
+    },
+    "maamar_to_groups": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+      }
+    }
+  },
+  "$defs": {
+    "HistoricalEraId": {
+      "type": "string",
+      "enum": ["pre_wwi_sochatchov", "wwi_refugee_lodz", "post_wwi_poland_otwock"]
+    },
+    "HistoricalEraBand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["era_id", "label_he", "short_label_he", "start_year", "end_year"],
+      "properties": {
+        "era_id": { "$ref": "#/$defs/HistoricalEraId" },
+        "label_he": { "type": "string", "minLength": 1 },
+        "short_label_he": { "type": "string", "minLength": 1 },
+        "start_year": { "type": "integer", "minimum": 5665, "maximum": 5687 },
+        "end_year": { "type": "integer", "minimum": 5665, "maximum": 5687 }
+      }
+    },
+    "CrossYearAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sefaria_ref", "display_he"],
+      "properties": {
+        "sefaria_ref": { "type": "string", "minLength": 1 },
+        "display_he": { "type": "string", "minLength": 1 }
+      }
+    },
+    "CrossYearEvolutionKind": {
+      "type": "string",
+      "enum": [
+        "self_ref",
+        "deepens_mechanism",
+        "shifts_wartime_emphasis",
+        "contrasts_earlier_year",
+        "same_yesod",
+        "calendar_bridge",
+        "shared_anchor_revisit"
+      ]
+    },
+    "CrossYearEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from_maamar_id", "to_maamar_id", "relation", "provenance", "shared_refs"],
+      "properties": {
+        "from_maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "to_maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "relation": { "$ref": "#/$defs/CrossYearEvolutionKind" },
+        "provenance": {
+          "type": "string",
+          "enum": ["explicit_self_ref", "blind_verified", "deterministic"]
+        },
+        "shared_refs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "note_he": { "type": "string", "minLength": 1 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "CrossYearRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maamar_id",
+        "section_id",
+        "section_title_he",
+        "header_he",
+        "year_num",
+        "year_he",
+        "historical_era",
+        "opening_catalyst_he",
+        "kushya_he",
+        "core_yesod_he",
+        "avodah_he",
+        "shared_anchors",
+        "unique_anchors",
+        "evolution_edges"
+      ],
+      "properties": {
+        "maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "section_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "section_title_he": { "type": "string", "minLength": 1 },
+        "header_he": { "type": "string", "minLength": 1 },
+        "year_num": { "type": "integer", "minimum": 5665, "maximum": 5687 },
+        "year_he": { "type": "string" },
+        "historical_era": { "$ref": "#/$defs/HistoricalEraId" },
+        "opening_catalyst_he": { "type": "string" },
+        "kushya_he": { "type": "string" },
+        "core_yesod_he": { "type": "string" },
+        "avodah_he": { "type": "string" },
+        "shared_anchors": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CrossYearAnchor" }
+        },
+        "unique_anchors": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CrossYearAnchor" }
+        },
+        "evolution_edges": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CrossYearEdge" }
+        }
+      }
+    },
+    "CrossYearGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "group_id",
+        "title_he",
+        "basis",
+        "section_ids",
+        "year_span",
+        "is_calendar_bridge",
+        "rows"
+      ],
+      "properties": {
+        "group_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "title_he": { "type": "string", "minLength": 1 },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "opening_anchor",
+            "kushya_target",
+            "high_idf_anchor",
+            "self_ref_chain",
+            "calendar_bridge"
+          ]
+        },
+        "anchor_ref": { "type": "string", "minLength": 1 },
+        "anchor_display_he": { "type": "string", "minLength": 1 },
+        "section_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+        },
+        "year_span": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 5665, "maximum": 5687 }
+        },
+        "is_calendar_bridge": { "type": "boolean" },
+        "rows": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/CrossYearRow" }
+        }
+      }
+    },
+    "CrossYearCalendarBridge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bridge_id",
+        "pair_key",
+        "section_ids",
+        "label_he",
+        "group_ids",
+        "maamar_ids",
+        "shared_anchors"
+      ],
+      "properties": {
+        "bridge_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "pair_key": { "type": "string", "minLength": 1 },
+        "section_ids": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+        },
+        "label_he": { "type": "string", "minLength": 1 },
+        "group_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+        },
+        "maamar_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+        },
+        "shared_anchors": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CrossYearAnchor" }
+        }
+      }
+    },
+    "CrossYearMatrixStats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_maamarim",
+        "grouped_maamarim",
+        "group_count",
+        "calendar_bridge_count",
+        "evolution_edge_count",
+        "verified_evolution_edge_count",
+        "year_min",
+        "year_max"
+      ],
+      "properties": {
+        "total_maamarim": { "type": "integer", "minimum": 0 },
+        "grouped_maamarim": { "type": "integer", "minimum": 0 },
+        "group_count": { "type": "integer", "minimum": 0 },
+        "calendar_bridge_count": { "type": "integer", "minimum": 0 },
+        "evolution_edge_count": { "type": "integer", "minimum": 0 },
+        "verified_evolution_edge_count": { "type": "integer", "minimum": 0 },
+        "year_min": { "type": "integer", "minimum": 0 },
+        "year_max": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
