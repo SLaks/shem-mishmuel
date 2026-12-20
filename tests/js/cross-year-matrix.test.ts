@@ -264,4 +264,114 @@ describe("Cross-Year Comparative Matrix & Chronological River Engine", () => {
       ),
     );
   });
+
+  it("parses Python pipeline cross_year_matrix.json contract (rows[].unique_anchors, relation, provenance, shared_refs)", () => {
+    const pipelinePayload = {
+      schema_version: "2.0.0",
+      generated_at: "2026-12-20T14:42:00Z",
+      groups: [
+        {
+          group_id: "grp-shabbat-21b",
+          title_he: "שבת כ״א ע״ב",
+          basis: "opening_anchor",
+          anchor_ref: "Shabbat 21b:2",
+          anchor_display_he: "שבת כ״א ע״ב",
+          section_ids: ["vayeshev", "chanukah"],
+          year_span: [5671, 5676],
+          is_calendar_bridge: true,
+          rows: [
+            {
+              maamar_id: "vayeshev-5671-01",
+              section_id: "vayeshev",
+              section_title_he: "וישב",
+              header_he: "וישב תרע״א",
+              year_num: 5671,
+              year_he: "תרע״א",
+              historical_era: "pre_wwi_sochatchov",
+              opening_catalyst_he: "ויכלו השמים",
+              kushya_he: "מהו ענין יוסף ואחיו?",
+              core_yesod_he: "שבת מאחדת את הפרטים",
+              avodah_he: "הכנעה אל הכלל",
+              shared_anchors: [{ sefaria_ref: "Shabbat 21b:2", display_he: "שבת כ״א ע״ב" }],
+              unique_anchors: [{ sefaria_ref: "Genesis 37:1", display_he: "בראשית ל״ז:א׳" }],
+              evolution_edges: [
+                {
+                  from_maamar_id: "vayeshev-5671-01",
+                  to_maamar_id: "chanukah-5676-01",
+                  relation: "shifts_wartime_emphasis",
+                  provenance: "blind_verified",
+                  shared_refs: ["Shabbat 21b:2"],
+                  note_he: "מעבר מסוכטשוב לחיזוק בימי המלחמה",
+                },
+                {
+                  from_maamar_id: "vayeshev-5671-01",
+                  to_maamar_id: "chanukah-5676-01",
+                  relation: "calendar_bridge",
+                  provenance: "deterministic",
+                  shared_refs: ["Shabbat 21b:2"],
+                },
+              ],
+            },
+            {
+              maamar_id: "chanukah-5676-01",
+              section_id: "chanukah",
+              section_title_he: "חנוכה",
+              header_he: "חנוכה תרע״ו",
+              year_num: 5676,
+              year_he: "תרע״ו",
+              historical_era: "wwi_refugee_lodz",
+              opening_catalyst_he: "כבתה אין זקוק לה",
+              kushya_he: "מדוע אין זקוק להדליק שוב?",
+              core_yesod_he: "אור פנימי קיים בחשכת המלחמה",
+              avodah_he: "החזקת נקודת האור",
+              shared_anchors: [{ sefaria_ref: "Shabbat 21b:2", display_he: "שבת כ״א ע״ב" }],
+              unique_anchors: [{ sefaria_ref: "Zohar 2:14a", display_he: "זוהר ב׳ י״ד ע״א" }],
+              evolution_edges: [
+                {
+                  from_maamar_id: "chanukah-5676-01",
+                  to_maamar_id: "vayeshev-5671-01",
+                  relation: "self_ref",
+                  provenance: "explicit_self_ref",
+                  shared_refs: ["Shabbat 21b:2"],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+
+    const compiled = compileCrossYearMatrix(pipelinePayload);
+    const grp = compiled.groups[0];
+    assert.ok(grp);
+
+    // unique_anchors preserved and diffed accurately per row
+    assert.deepEqual(
+      grp.uniqueAnchorsByMaamar["vayeshev-5671-01"]?.map((a) => a.sefariaRef),
+      ["Genesis 37:1"],
+    );
+    assert.deepEqual(
+      grp.uniqueAnchorsByMaamar["chanukah-5676-01"]?.map((a) => a.sefariaRef),
+      ["Zohar 2:14a"],
+    );
+    assert.deepEqual(grp.universalAnchorRefs, ["Shabbat 21b:2"]);
+
+    // relation + provenance + shared_refs preserved accurately
+    const selfRef = grp.evolutionEdges.find((e) => e.kind === "explicit_self_ref");
+    const wartime = grp.evolutionEdges.find((e) => e.kind === "shifts_wartime_emphasis");
+    const bridge = grp.evolutionEdges.find((e) => e.kind === "calendar_bridge");
+    assert.ok(selfRef && wartime && bridge);
+
+    assert.equal(selfRef.verified, true);
+    assert.equal(selfRef.strokeStyle, "solid_gold");
+    assert.deepEqual(selfRef.sharedAnchors, ["Shabbat 21b:2"]);
+
+    assert.equal(wartime.verified, true);
+    assert.equal(wartime.strokeStyle, "solid_ink");
+    assert.deepEqual(wartime.sharedAnchors, ["Shabbat 21b:2"]);
+
+    assert.equal(bridge.verified, false);
+    assert.equal(bridge.strokeStyle, "dashed_ink");
+    assert.deepEqual(bridge.sharedAnchors, ["Shabbat 21b:2"]);
+  });
 });

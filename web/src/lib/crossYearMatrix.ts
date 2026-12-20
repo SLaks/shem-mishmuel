@@ -589,12 +589,20 @@ function parseRawRow(raw: unknown): Omit<CrossYearRow, "sharedAnchorRefs" | "uni
   const coreYesodHe = readStr(raw, ["core_yesod_he", "coreYesodHe", "yesod_he"]);
   const avodahHe = readStr(raw, ["avodah_he", "avodahHe", "avodah_takeaway_he"]);
 
-  const anchors = [
+  const anchors: CrossYearAnchorRef[] = [];
+  const seenAnchors = new Set<string>();
+  for (const anc of [
     ...parseAnchorList(raw["anchors"]),
     ...parseAnchorList(raw["shared_anchors"]),
+    ...parseAnchorList(raw["unique_anchors"]),
     ...parseAnchorList(raw["citation_anchors"]),
-  ];
-  if (openingAnchorRef !== "" && !anchors.some((a) => a.sefariaRef === openingAnchorRef)) {
+  ]) {
+    if (!seenAnchors.has(anc.sefariaRef)) {
+      seenAnchors.add(anc.sefariaRef);
+      anchors.push(anc);
+    }
+  }
+  if (openingAnchorRef !== "" && !seenAnchors.has(openingAnchorRef)) {
     anchors.unshift({
       sefariaRef: openingAnchorRef,
       displayHe: openingCatalystHe || openingAnchorRef,
@@ -642,18 +650,34 @@ function parseRawEdges(raw: unknown): readonly CrossYearEvolutionEdge[] {
     ]);
     if (fromMaamarId === "" || toMaamarId === "" || fromMaamarId === toMaamarId) continue;
 
+    const rawProvenance =
+      typeof item["provenance"] === "string"
+        ? item["provenance"].trim().toLowerCase()
+        : "";
     const kind = coerceEvolutionKind(
-      item["kind"] ?? item["evolution_kind"] ?? item["relation_kind"] ?? item["edge_kind"],
+      item["relation"] ??
+        item["kind"] ??
+        item["evolution_kind"] ??
+        item["relation_kind"] ??
+        item["edge_kind"] ??
+        (rawProvenance === "explicit_self_ref" ? "explicit_self_ref" : undefined),
     );
     const explicitVerified =
       typeof item["verified"] === "boolean"
         ? item["verified"]
         : typeof item["blind_verified"] === "boolean"
           ? item["blind_verified"]
-          : kind === "explicit_self_ref";
+          : rawProvenance === "explicit_self_ref" ||
+              rawProvenance === "blind_verified" ||
+              kind === "explicit_self_ref";
     const strokeStyle = resolveStrokeStyle(kind, explicitVerified);
     const noteHe = readStr(item, ["note_he", "evolution_note_he", "noteHe", "summary_he"]);
-    const sharedAnchors = parseAnchorList(item["shared_anchors"]).map((a) => a.sefariaRef);
+    const sharedAnchors = [
+      ...new Set([
+        ...parseAnchorList(item["shared_refs"]).map((a) => a.sefariaRef),
+        ...parseAnchorList(item["shared_anchors"]).map((a) => a.sefariaRef),
+      ]),
+    ];
 
     const dedupKey = `${fromMaamarId}=>${toMaamarId}:${kind}`;
     if (seen.has(dedupKey)) continue;
@@ -884,10 +908,18 @@ export function compileCrossYearMatrix(rawDoc: unknown): CompiledCrossYearMatrix
       }
     }
 
-    const groupEdges = [
+    const edgeDedup = new Map<string, CrossYearEvolutionEdge>();
+    for (const edge of [
       ...parseRawEdges(rg["evolution_edges"] ?? rg["edges"]),
       ...rowNestedEdges,
-    ];
+    ]) {
+      const ek = `${edge.fromMaamarId}=>${edge.toMaamarId}:${edge.kind}`;
+      const prev = edgeDedup.get(ek);
+      if (prev === undefined || (!prev.verified && edge.verified)) {
+        edgeDedup.set(ek, edge);
+      }
+    }
+    const groupEdges = [...edgeDedup.values()];
     const groupShared = parseAnchorList(rg["shared_anchors"]);
     const explicitBridge =
       typeof rg["is_calendar_bridge"] === "boolean"

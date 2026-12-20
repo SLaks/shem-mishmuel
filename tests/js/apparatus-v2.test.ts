@@ -160,8 +160,12 @@ describe("Phase-1 Nit Fix #1: buildGenealogyRoots accurate chronology tiers (no 
 
     assert.equal(formatGenealogyTierTag(7), "T7 שם משמואל");
 
-    // Arizal resolves to Tier 5 even under zohar_kabbalah
+    // Arizal resolves to Tier 5 even under zohar_kabbalah, and early Acharonim resolve to Tier 5 under acharonim_chassidus
     assert.equal(inferChronologyTier("zohar_kabbalah", "Etz Chaim 1:1"), 5);
+    assert.equal(inferChronologyTier("acharonim_chassidus", "Or HaChaim on Genesis 37:1"), 5);
+    assert.equal(inferChronologyTier("acharonim_chassidus", "Shenei Luchot HaBerit 1:1"), 5);
+    assert.equal(inferChronologyTier("acharonim_chassidus", "Shulchan Aruch, Orach Chayim 671:1"), 5);
+    assert.equal(inferChronologyTier("acharonim_chassidus", "Sefat Emet, Genesis, For Chanuka 4:12"), 6);
 
     // Real corpus graph.json check: no Sfas Emes root may ever receive Tier 3
     const realGraph = JSON.parse(
@@ -424,8 +428,17 @@ describe("Apparatus 2.0: liturgy category, girsa_variant_kind, Expounders 2.0, D
           seg_index: 1,
           target_work: { sefer_he: "אבני נזר" },
           display_ref_he: "אבני נזר או״ח ת״קח",
-          relationship_type: "halacha_to_chassidus_bridge",
+          relationship_type: "halachic_bridge",
           one_line_note_he: "דין הנחה עושה מצוה מתורגם להכשרת הכלי הרוחני",
+        },
+        {
+          parallel_id: "par-hc-2",
+          tier: "iyun",
+          seg_index: 1,
+          target_work: { sefer_he: "אבני נזר" },
+          display_ref_he: "אבני נזר או״ח ת״קט",
+          relationship_type: "halacha_to_chassidus_bridge",
+          one_line_note_he: "גדר הדלקת נר חנוכה כביטוי להתעוררות פנימית",
         },
       ],
     };
@@ -436,7 +449,7 @@ describe("Apparatus 2.0: liturgy category, girsa_variant_kind, Expounders 2.0, D
     const mnCard = structCards.find((c) => c.kind === "mashal_nimshal");
     assert.ok(hcCard);
     assert.equal(hcCard.provenance, "structural");
-    assert.equal(hcCard.pairs.length, 2);
+    assert.equal(hcCard.pairs.length, 3);
     assert.equal(hcCard.rightColumnLabelHe, "הלכה");
     assert.equal(hcCard.leftColumnLabelHe, "חסידות");
 

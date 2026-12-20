@@ -256,6 +256,13 @@ export function inferChronologyTier(
   if (cat === "rishonim" || cat === "liturgy") return 4;
   if (cat === "maharal" || cat === "early_acharonim") return 5;
   if (CHASSIDUS_LATE_ACHARONIM_STREAMS.has(cat)) {
+    // Early Acharonim (Or HaChaim, Shelah, Shulchan Aruch, Alshich, Maharsha) resolve to Tier 5
+    if (
+      (cat === "acharonim_chassidus" || cat === "chassidus_acharonim") &&
+      EARLY_ACHARON_RE.test(combinedText)
+    ) {
+      return 5;
+    }
     // Allow explicit work-level override only when the node kind is generic `"work"`
     if (cat === "work") {
       const refTier = inferTierFromRefOrLabel(combinedText, sefariaRef ?? "");

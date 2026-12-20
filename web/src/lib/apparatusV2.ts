@@ -1100,7 +1100,12 @@ export function extractMaamarCorrespondences(
     }
 
     for (const par of maamar.parallels ?? []) {
-      if (par.relationship_type !== "halacha_to_chassidus_bridge") continue;
+      if (
+        par.relationship_type !== "halachic_bridge" &&
+        par.relationship_type !== "halacha_to_chassidus_bridge"
+      ) {
+        continue;
+      }
       const sourceClause =
         par.display_ref_he?.trim() ||
         par.target_work.sefer_he ||
