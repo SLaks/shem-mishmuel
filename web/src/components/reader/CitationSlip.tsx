@@ -1034,34 +1034,47 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             )}
           </div>
 
-          <div
-            className={styles["tabBar"] ?? ""}
-            role="tablist"
-            aria-label={dict.drawerAria}
-            tabIndex={-1}
-            dir={dir}
-            onKeyDown={handleTabListKeyDown}
-          >
-            {tabs.map((t) => {
-              const selected = activeCitTab === t.id;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  className={`${styles["tabBtn"] ?? ""}${selected ? ` ${styles["active"] ?? ""}` : ""}`}
-                  onClick={() => {
-                    patchTabState(entry.key, (prev) => ({
-                      ...prev,
-                      citTab: prev.citTab === t.id ? null : t.id,
-                    }));
-                  }}
-                >
-                  {t.label}
-                </button>
-              );
-            })}
+          <div className={styles["tabBar"] ?? ""} dir={dir}>
+            <div
+              className={styles["tabList"] ?? ""}
+              role="tablist"
+              aria-label={dict.drawerAria}
+              tabIndex={-1}
+              dir={dir}
+              onKeyDown={handleTabListKeyDown}
+            >
+              {tabs.map((t) => {
+                const selected = activeCitTab === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    className={`${styles["tabBtn"] ?? ""}${selected ? ` ${styles["active"] ?? ""}` : ""}`}
+                    onClick={() => {
+                      patchTabState(entry.key, (prev) => ({
+                        ...prev,
+                        citTab: prev.citTab === t.id ? null : t.id,
+                      }));
+                    }}
+                  >
+                    {t.label}
+                  </button>
+                );
+              })}
+            </div>
+            {isTopCard && (
+              <button
+                type="button"
+                className={styles["reportBtn"] ?? ""}
+                data-report-drawer="citation"
+                onClick={() => actions.openMistakeReportFromDrawer?.()}
+              >
+                <FlagIcon size={13} />
+                {dict.reportMistakeItemBtn}
+              </button>
+            )}
           </div>
 
           {activeCitTab !== null && (
@@ -1450,27 +1463,16 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                       </div>
                     )}
 
-                  <div className={styles["verifyActions"] ?? ""}>
-                    {auditId !== "" && actions.buildAuditUrl !== undefined ? (
+                  {auditId !== "" && actions.buildAuditUrl !== undefined && (
+                    <div className={styles["verifyActions"] ?? ""}>
                       <a
                         className={styles["rowLink"] ?? ""}
                         href={actions.buildAuditUrl(auditId)}
                       >
                         {dict.slipFullAuditLink}
                       </a>
-                    ) : (
-                      <span />
-                    )}
-                    <button
-                      type="button"
-                      className="subtle-btn"
-                      data-report-drawer="citation"
-                      onClick={() => actions.openMistakeReportFromDrawer?.()}
-                    >
-                      <FlagIcon size={13} />
-                      {dict.reportMistakeItemBtn}
-                    </button>
-                  </div>
+                    </div>
+                  )}
                 </>
               )}
             </div>
@@ -1632,39 +1634,52 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             )}
           </div>
 
-          <div
-            className={styles["tabBar"] ?? ""}
-            role="tablist"
-            aria-label={dict.drawerAria}
-            tabIndex={-1}
-            dir={dir}
-            onKeyDown={handleTabListKeyDown}
-          >
-            {(
-              [
-                ["biur", dict.slipTabBiur],
-                ["verify", dict.slipTabVerification],
-              ] as const
-            ).map(([id, label]) => {
-              const selected = activeParTab === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  className={`${styles["tabBtn"] ?? ""}${selected ? ` ${styles["active"] ?? ""}` : ""}`}
-                  onClick={() => {
-                    patchTabState(entry.key, (prev) => ({
-                      ...prev,
-                      parTab: prev.parTab === id ? null : id,
-                    }));
-                  }}
-                >
-                  {label}
-                </button>
-              );
-            })}
+          <div className={styles["tabBar"] ?? ""} dir={dir}>
+            <div
+              className={styles["tabList"] ?? ""}
+              role="tablist"
+              aria-label={dict.drawerAria}
+              tabIndex={-1}
+              dir={dir}
+              onKeyDown={handleTabListKeyDown}
+            >
+              {(
+                [
+                  ["biur", dict.slipTabBiur],
+                  ["verify", dict.slipTabVerification],
+                ] as const
+              ).map(([id, label]) => {
+                const selected = activeParTab === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    className={`${styles["tabBtn"] ?? ""}${selected ? ` ${styles["active"] ?? ""}` : ""}`}
+                    onClick={() => {
+                      patchTabState(entry.key, (prev) => ({
+                        ...prev,
+                        parTab: prev.parTab === id ? null : id,
+                      }));
+                    }}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+            {isTopCard && (
+              <button
+                type="button"
+                className={styles["reportBtn"] ?? ""}
+                data-report-drawer="parallel"
+                onClick={() => actions.openMistakeReportFromDrawer?.()}
+              >
+                <FlagIcon size={13} />
+                {dict.reportMistakeItemBtn}
+              </button>
+            )}
           </div>
 
           {activeParTab !== null && (
@@ -1695,24 +1710,13 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                     </div>
                   )}
                   <SourceLicenseBar item={p} uiLang={uiLang} compact />
-                  <div className={styles["verifyActions"] ?? ""}>
-                    {auditHref !== "" ? (
+                  {auditHref !== "" && (
+                    <div className={styles["verifyActions"] ?? ""}>
                       <a className={styles["rowLink"] ?? ""} href={auditHref} data-par-audit={auditId}>
                         {dict.slipFullAuditLink}
                       </a>
-                    ) : (
-                      <span />
-                    )}
-                    <button
-                      type="button"
-                      className="subtle-btn"
-                      data-report-drawer="parallel"
-                      onClick={() => actions.openMistakeReportFromDrawer?.()}
-                    >
-                      <FlagIcon size={13} />
-                      {dict.reportMistakeItemBtn}
-                    </button>
-                  </div>
+                    </div>
+                  )}
                 </>
               )}
             </div>
@@ -1814,26 +1818,39 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             )}
           </div>
 
-          <div
-            className={styles["tabBar"] ?? ""}
-            role="tablist"
-            aria-label={dict.drawerAria}
-            dir={dir}
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeSrTab === "context"}
-              className={`${styles["tabBtn"] ?? ""}${activeSrTab === "context" ? ` ${styles["active"] ?? ""}` : ""}`}
-              onClick={() => {
-                patchTabState(entry.key, (prev) => ({
-                  ...prev,
-                  srTab: prev.srTab === "context" ? null : "context",
-                }));
-              }}
+          <div className={styles["tabBar"] ?? ""} dir={dir}>
+            <div
+              className={styles["tabList"] ?? ""}
+              role="tablist"
+              aria-label={dict.drawerAria}
+              dir={dir}
             >
-              {dict.slipTabContext}
-            </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeSrTab === "context"}
+                className={`${styles["tabBtn"] ?? ""}${activeSrTab === "context" ? ` ${styles["active"] ?? ""}` : ""}`}
+                onClick={() => {
+                  patchTabState(entry.key, (prev) => ({
+                    ...prev,
+                    srTab: prev.srTab === "context" ? null : "context",
+                  }));
+                }}
+              >
+                {dict.slipTabContext}
+              </button>
+            </div>
+            {isTopCard && (
+              <button
+                type="button"
+                className={styles["reportBtn"] ?? ""}
+                data-report-drawer="selfref"
+                onClick={() => actions.openMistakeReportFromDrawer?.()}
+              >
+                <FlagIcon size={13} />
+                {dict.reportMistakeItemBtn}
+              </button>
+            )}
           </div>
 
           {activeSrTab === "context" && (
@@ -1856,18 +1873,6 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                   <span>{shared.join(" · ")}</span>
                 </div>
               )}
-              <div className={styles["verifyActions"] ?? ""}>
-                <span />
-                <button
-                  type="button"
-                  className="subtle-btn"
-                  data-report-drawer="selfref"
-                  onClick={() => actions.openMistakeReportFromDrawer?.()}
-                >
-                  <FlagIcon size={13} />
-                  {dict.reportMistakeItemBtn}
-                </button>
-              </div>
             </div>
           )}
         </div>

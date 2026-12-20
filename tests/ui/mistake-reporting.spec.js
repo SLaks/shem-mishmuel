@@ -131,11 +131,10 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
     await expect(page.getByRole("status")).toContainText("הדיווח נשמר (סה״כ 2)");
     await modal.getByRole("button", { name: "סגור" }).click();
 
-    // 3. Report from Citation Slip (?footnote=1 -> Verification tab -> citation category)
+    // 3. Report from Citation Slip (?footnote=1 -> always-visible Report button -> citation category)
     await seg2.getByRole("link", { name: "1", exact: true }).click();
     const drawer = page.getByRole("dialog", { name: /עיין בפנים/ });
     await expect(drawer).toBeVisible();
-    await drawer.getByRole("tab", { name: "אימות" }).click();
     await drawer.getByRole("button", { name: /דווח על שגיאה/ }).click();
 
     await expect(modal).toBeVisible();

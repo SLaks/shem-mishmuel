@@ -38,6 +38,7 @@
    - On viewports under `720px`, renders as a touch swipe-down bottom sheet (`attachBottomSheetSwipe` bound to `[data-slip-header="1"]`).
 2. **Progressive Layer-2 Disclosure Tabs**:
    - Places tactile, bordered WAI-ARIA `role="tablist"` buttons (`עדים`, `מפרשים`, `מקבילות`, `בשם משמואל`, `חיפוש`, `אימות`, `ביאור`, `הקשר ואימות`) directly **above** the expanding Layer-2 `role="tabpanel"` so content always opens immediately beneath the clicked button.
+   - Keeps the tactile **Report mistake** button (`data-report-drawer="citation|parallel|selfref"`, gated on `isTopCard`) always visible at the inline-end of `.tabBar` outside `role="tablist"` across citation, parallel, and self-reference slips so users never have to open the Verification or Context tab first to report an error.
    - Preserves `#source-drawer` exclusively for full Blind Audit reports (`?audit=...`) including side-by-side desktop docking (`#btn-drawer-dock`).
 3. **Citation Slip Refinements (EN Chevron Directionality, Full-Span Highlight, Stacked Nested Slips & In Sefer Snippets)**:
    - Switches `.icon-directional` in [web/styles.css](../../web/styles.css) from `[dir="rtl"] .icon-directional` to `.icon-directional:dir(rtl)` so `Prev`/`Next` chevrons inside English `dir="ltr"` containers are never mirrored by the root `html[dir="rtl"]` attribute.
