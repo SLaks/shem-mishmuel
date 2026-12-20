@@ -1167,7 +1167,8 @@ input[dir="ltr"] {
   transition: border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out);
 }
 
-.kushya-card:hover,
+a.kushya-card:hover,
+button.kushya-card:hover,
 .kushya-card.active {
   border-inline-start-color: var(--slate);
   background: var(--slate-wash);
