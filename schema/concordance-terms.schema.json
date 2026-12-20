@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.app/schema/concordance-terms.schema.json",
+  "title": "Shem MiShmuel Proclitic-Normalized Corpus Self-Concordance Index",
+  "description": "Significant Hebrew/Aramaic corpus stems mapped to top maamar/segment occurrences and optional corpus glosses for instant offline word lookup.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "stats", "maamar_ids", "maamarim", "terms"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "generated_at": { "type": "string", "minLength": 10 },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maamarim_indexed", "term_count", "glossed_term_count", "occurrence_count"],
+      "properties": {
+        "maamarim_indexed": { "type": "integer", "minimum": 0 },
+        "term_count": { "type": "integer", "minimum": 0 },
+        "glossed_term_count": { "type": "integer", "minimum": 0 },
+        "occurrence_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "maamar_ids": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+    },
+    "maamarim": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "idx",
+          "maamar_id",
+          "section_id",
+          "section_title_he",
+          "year_he",
+          "year_num",
+          "header_he"
+        ],
+        "properties": {
+          "idx": { "type": "integer", "minimum": 0 },
+          "maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "section_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "section_title_he": { "type": "string", "minLength": 1 },
+          "year_he": { "type": "string" },
+          "year_num": { "type": "integer", "minimum": 0 },
+          "header_he": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "terms": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["df", "count", "occurrences"],
+        "properties": {
+          "df": { "type": "integer", "minimum": 1 },
+          "count": { "type": "integer", "minimum": 1 },
+          "gloss_he": { "type": "string", "minLength": 1 },
+          "topic_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "occurrences": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["maamar_idx", "maamar_id", "seg_index", "snippet_he"],
+              "properties": {
+                "maamar_idx": { "type": "integer", "minimum": 0 },
+                "maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                "seg_index": { "type": "integer", "minimum": 1 },
+                "snippet_he": { "type": "string", "minLength": 1 },
+                "step_he": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

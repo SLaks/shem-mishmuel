@@ -121,7 +121,13 @@
         "audits_global": { "type": "string" },
         "unresolved_sources": { "type": "string" },
         "beit_midrash_graph": { "type": "string" },
-        "collective_motifs": { "type": "string" }
+        "collective_motifs": { "type": "string" },
+        "graph_topology": { "type": "string" },
+        "graph_details_pattern": { "type": "string" },
+        "kushya_index": { "type": "string" },
+        "sources_manifest": { "type": "string" },
+        "sources_shard_pattern": { "type": "string" },
+        "concordance_terms": { "type": "string" }
       }
     }
   }

@@ -38,8 +38,16 @@ import unresolved_sources_store as uss
 from smlib.audits_store import INDEX_FILENAME as AUDITS_INDEX_FILENAME, load_audits_doc
 from smlib.citation_scorer import check_status_lattice
 from smlib.editorial_sync import verify_segment_editorial_parity
+from smlib.hebrew_norm import STOPWORDS_HE
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
 from smlib.io import ensure_utf8_stdio, fast_loads
+from smlib.schemas import (
+    ConcordanceTermsDocument,
+    GraphSectionDetailsShard,
+    GraphTopologyDocument,
+    KushyaIndexDocument,
+    SourcesManifestDocument,
+)
 from smlib.works_registry import get_works_registry
 
 SCHEMA_DIR = ROOT / "schema"
@@ -343,6 +351,283 @@ def validate_graph_integrity(
                 _check_graph_year(bloc, mid_b, occ.get("year_he", ""))
 
 
+def validate_sharded_indexes(
+    *,
+    manifest: dict[str, Any],
+    schemas: dict[str, dict[str, Any]],
+    sources_doc: dict[str, Any],
+    maamarim_by_id: dict[str, dict[str, Any]],
+    errs: ValidationErrorList,
+    root_dir: Path,
+    data_dir: Path,
+) -> None:
+    """Validate sharded reverse-source, kushya, graph-topology, graph-detail, and concordance indexes."""
+    import gzip
+    import json
+    from pydantic import ValidationError
+
+    eps = manifest.get("entrypoints") or {}
+    indexes_dir = data_dir / "indexes"
+
+    # 1. Sharded sources_manifest.json + sources/<corpus_id>.json
+    src_man_rel = eps.get("sources_manifest")
+    src_man_path = (root_dir / src_man_rel) if src_man_rel else (indexes_dir / "sources_manifest.json")
+    if src_man_rel and not src_man_path.is_file():
+        errs.add("manifest.entrypoints", f"Missing sources_manifest file: {src_man_path}")
+    elif src_man_path.is_file():
+        src_man_raw = load_json(src_man_path)
+        if "sources_manifest" in schemas:
+            validate_against_schema(
+                src_man_raw,
+                schemas["sources_manifest"],
+                schemas["sources_manifest"],
+                "sources_manifest",
+                errs,
+            )
+        try:
+            src_man = SourcesManifestDocument.model_validate(src_man_raw)
+        except ValidationError as exc:
+            errs.add("sources_manifest", f"Pydantic schema error: {exc.errors()[0]['msg']}")
+            src_man = None
+        if src_man is not None:
+            exp_corpora = [c for c in (sources_doc.get("corpora") or []) if c.get("books")]
+            if len(src_man.corpora) != len(exp_corpora):
+                errs.add(
+                    "sources_manifest",
+                    f"Corpora count {len(src_man.corpora)} != sources.json corpora count {len(exp_corpora)}",
+                )
+            seen_cat_files: set[Path] = set()
+            sum_books = 0
+            sum_loci = 0
+            sum_apps = 0
+            for cat in src_man.corpora:
+                cat_path = root_dir / cat.shard_path
+                if not cat_path.is_file():
+                    errs.add(f"sources_manifest.{cat.corpus_id}", f"Missing category shard: {cat.shard_path}")
+                    continue
+                seen_cat_files.add(cat_path.resolve())
+                cat_doc = load_json(cat_path)
+                validate_against_schema(
+                    cat_doc,
+                    schemas["sources"],
+                    schemas["sources"],
+                    f"sources_shard({cat.corpus_id})",
+                    errs,
+                )
+                cat_corpora = cat_doc.get("corpora") or []
+                if len(cat_corpora) != 1 or cat_corpora[0].get("corpus_id") != cat.corpus_id:
+                    errs.add(
+                        f"sources_shard({cat.corpus_id})",
+                        "Sharded source file must contain exactly 1 matching corpus object",
+                    )
+                else:
+                    c_books = cat_corpora[0].get("books") or []
+                    c_loci = sum(len(b.get("loci") or []) for b in c_books)
+                    c_apps = sum(len(loc.get("appearances") or []) for b in c_books for loc in (b.get("loci") or []))
+                    if (len(c_books), c_loci, c_apps) != (cat.book_count, cat.locus_count, cat.appearance_count):
+                        errs.add(
+                            f"sources_shard({cat.corpus_id})",
+                            f"Count mismatch shard=({len(c_books)},{c_loci},{c_apps}) vs manifest=({cat.book_count},{cat.locus_count},{cat.appearance_count})",
+                        )
+                sum_books += cat.book_count
+                sum_loci += cat.locus_count
+                sum_apps += cat.appearance_count
+            if (sum_books, sum_loci, sum_apps) != (src_man.total_books, src_man.total_loci, src_man.total_appearances):
+                errs.add("sources_manifest", "Manifest totals do not match sum of category counts")
+            src_shards_dir = indexes_dir / "sources"
+            if src_shards_dir.is_dir():
+                for sp in sorted(src_shards_dir.glob("*.json")):
+                    if sp.resolve() not in seen_cat_files:
+                        errs.add("indexes.sources", f"Orphan source category shard: {sp.name}")
+
+    # 2. Precomputed kushya_index.json
+    kush_rel = eps.get("kushya_index")
+    kush_path = (root_dir / kush_rel) if kush_rel else (indexes_dir / "kushya_index.json")
+    if kush_rel and not kush_path.is_file():
+        errs.add("manifest.entrypoints", f"Missing kushya_index file: {kush_path}")
+    elif kush_path.is_file():
+        kush_raw = load_json(kush_path)
+        if "kushya_index" in schemas:
+            validate_against_schema(
+                kush_raw,
+                schemas["kushya_index"],
+                schemas["kushya_index"],
+                "kushya_index",
+                errs,
+            )
+        try:
+            kush_doc = KushyaIndexDocument.model_validate(kush_raw)
+        except ValidationError as exc:
+            errs.add("kushya_index", f"Pydantic schema error: {exc.errors()[0]['msg']}")
+            kush_doc = None
+        if kush_doc is not None:
+            exp_disc = sum(int(m.get("discourse_kushya_count") or 0) for m in maamarim_by_id.values())
+            exp_par = sum(int(m.get("parallel_iyun_count") or 0) for m in maamarim_by_id.values())
+            if kush_doc.stats.discourse_kushya_count != exp_disc:
+                errs.add(
+                    "kushya_index",
+                    f"discourse_kushya_count={kush_doc.stats.discourse_kushya_count} != shards={exp_disc}",
+                )
+            if kush_doc.stats.parallel_iyun_count != exp_par:
+                errs.add(
+                    "kushya_index",
+                    f"parallel_iyun_count={kush_doc.stats.parallel_iyun_count} != shards={exp_par}",
+                )
+            if kush_doc.stats.total_questions != len(kush_doc.questions):
+                errs.add("kushya_index", "stats.total_questions != len(questions)")
+            for q_ent in kush_doc.questions:
+                m_meta = maamarim_by_id.get(q_ent.maamar_id)
+                if m_meta is None:
+                    errs.add("kushya_index", f"Unknown maamar_id {q_ent.maamar_id!r}")
+                    continue
+                yr = m_meta.get("year") or {}
+                if q_ent.year_he != str(yr.get("hebrew") or "") or q_ent.year_num != int(yr.get("numeric") or 0):
+                    errs.add("kushya_index", f"Year mismatch on {q_ent.item_id}")
+
+    # 3. Compact graph_topology.json + sharded graph_details/<section_id>.json
+    topo_rel = eps.get("graph_topology")
+    topo_path = (root_dir / topo_rel) if topo_rel else (indexes_dir / "graph_topology.json")
+    if topo_rel and not topo_path.is_file():
+        errs.add("manifest.entrypoints", f"Missing graph_topology file: {topo_path}")
+    elif topo_path.is_file():
+        topo_bytes = topo_path.read_bytes()
+        topo_gz_len = len(gzip.compress(topo_bytes))
+        if topo_gz_len >= 350 * 1024:
+            errs.add(
+                "graph_topology",
+                f"Gzipped graph_topology.json ({topo_gz_len} bytes) exceeds 350 KB ceiling ({350 * 1024} bytes)",
+            )
+        topo_raw = fast_loads(topo_bytes)
+        if "graph_topology" in schemas:
+            validate_against_schema(
+                topo_raw,
+                schemas["graph_topology"],
+                schemas["graph_topology"],
+                "graph_topology",
+                errs,
+            )
+        try:
+            topo_doc = GraphTopologyDocument.model_validate(topo_raw)
+        except ValidationError as exc:
+            errs.add("graph_topology", f"Pydantic schema error: {exc.errors()[0]['msg']}")
+            topo_doc = None
+        if topo_doc is not None:
+            if topo_doc.total_maamarim != len(maamarim_by_id):
+                errs.add(
+                    "graph_topology",
+                    f"total_maamarim={topo_doc.total_maamarim} != ToC maamarim={len(maamarim_by_id)}",
+                )
+            seen_topo_mids: set[str] = set()
+            for node in topo_doc.nodes:
+                if node.kind == "Maamar":
+                    if not node.id.startswith("maamar:"):
+                        errs.add("graph_topology", f"Invalid Maamar node id {node.id!r}")
+                        continue
+                    mid = node.id.split(":", 1)[1]
+                    seen_topo_mids.add(mid)
+                    m_meta = maamarim_by_id.get(mid)
+                    if m_meta is None:
+                        errs.add("graph_topology", f"Unknown Maamar node {mid!r}")
+                    else:
+                        exp_yr = int((m_meta.get("year") or {}).get("numeric") or 0)
+                        if exp_yr > 0 and node.year != exp_yr:
+                            errs.add("graph_topology", f"Maamar node {mid!r} year={node.year} != {exp_yr}")
+                        if node.section_id != m_meta.get("section_id"):
+                            errs.add(
+                                "graph_topology",
+                                f"Maamar node {mid!r} section_id={node.section_id!r} != {m_meta.get('section_id')!r}",
+                            )
+            if seen_topo_mids != set(maamarim_by_id.keys()):
+                errs.add("graph_topology", "Maamar node set does not match corpus shards")
+
+            exp_sections = sorted(
+                {str(m.get("section_id") or "") for m in maamarim_by_id.values() if m.get("section_id")}
+            )
+            if list(topo_doc.detail_sections) != exp_sections:
+                errs.add(
+                    "graph_topology",
+                    f"detail_sections={list(topo_doc.detail_sections)} != expected {exp_sections}",
+                )
+            details_dir = indexes_dir / "graph_details"
+            seen_detail_files: set[Path] = set()
+            for sec_id in topo_doc.detail_sections:
+                det_p = details_dir / f"{sec_id}.json"
+                if not det_p.is_file():
+                    errs.add("graph_details", f"Missing section detail shard: {det_p}")
+                    continue
+                seen_detail_files.add(det_p.resolve())
+                det_raw = load_json(det_p)
+                if "graph_details_shard" in schemas:
+                    validate_against_schema(
+                        det_raw,
+                        schemas["graph_details_shard"],
+                        schemas["graph_details_shard"],
+                        f"graph_details({sec_id})",
+                        errs,
+                    )
+                try:
+                    det_doc = GraphSectionDetailsShard.model_validate(det_raw)
+                except ValidationError as exc:
+                    errs.add(f"graph_details({sec_id})", f"Pydantic schema error: {exc.errors()[0]['msg']}")
+                    continue
+                exp_sec_mids = {m_id for m_id, meta in maamarim_by_id.items() if meta.get("section_id") == sec_id}
+                card_mids = {c.maamar_id for c in det_doc.maamar_cards}
+                if card_mids != exp_sec_mids:
+                    errs.add(
+                        f"graph_details({sec_id})",
+                        f"maamar_cards parity mismatch: {len(card_mids)} vs expected {len(exp_sec_mids)}",
+                    )
+            if details_dir.is_dir():
+                for dp in sorted(details_dir.glob("*.json")):
+                    if dp.resolve() not in seen_detail_files:
+                        errs.add("graph_details", f"Orphan graph_details shard: {dp.name}")
+
+    # 4. Offline self-concordance index concordance_terms.json
+    conc_rel = eps.get("concordance_terms")
+    conc_path = (root_dir / conc_rel) if conc_rel else (indexes_dir / "concordance_terms.json")
+    if conc_rel and not conc_path.is_file():
+        errs.add("manifest.entrypoints", f"Missing concordance_terms file: {conc_path}")
+    elif conc_path.is_file():
+        conc_raw = load_json(conc_path)
+        if "concordance_terms" in schemas:
+            validate_against_schema(
+                conc_raw,
+                schemas["concordance_terms"],
+                schemas["concordance_terms"],
+                "concordance_terms",
+                errs,
+            )
+        try:
+            conc_doc = ConcordanceTermsDocument.model_validate(conc_raw)
+        except ValidationError as exc:
+            errs.add("concordance_terms", f"Pydantic schema error: {exc.errors()[0]['msg']}")
+            conc_doc = None
+        if conc_doc is not None:
+            if conc_doc.stats.maamarim_indexed != len(maamarim_by_id) or len(conc_doc.maamarim) != len(maamarim_by_id):
+                errs.add("concordance_terms", "Maamar table count does not match ToC maamarim")
+            if conc_doc.stats.term_count != len(conc_doc.terms):
+                errs.add("concordance_terms", "stats.term_count != len(terms)")
+            for m_ent in conc_doc.maamarim:
+                m_meta = maamarim_by_id.get(m_ent.maamar_id)
+                if m_meta is None:
+                    errs.add("concordance_terms", f"Unknown maamar_id {m_ent.maamar_id!r}")
+                    continue
+                if m_ent.section_id != m_meta.get("section_id"):
+                    errs.add("concordance_terms", f"Section mismatch on {m_ent.maamar_id!r}")
+            for stem, t_ent in conc_doc.terms.items():
+                if NIKUD_RE.search(stem) or stem in STOPWORDS_HE:
+                    errs.add("concordance_terms", f"Invalid pointed or stopword stem {stem!r}")
+                for occ in t_ent.occurrences:
+                    m_id = conc_doc.maamarim[occ.maamar_idx].maamar_id
+                    max_seg = int((maamarim_by_id.get(m_id) or {}).get("segment_count") or 0)
+                    if max_seg > 0 and occ.seg_index > max_seg:
+                        errs.add(
+                            "concordance_terms",
+                            f"Stem {stem!r} occurrence seg_index={occ.seg_index} exceeds {m_id} segment_count={max_seg}",
+                        )
+    _ = json  # keep stdlib import active if extended
+
+
 def main(argv: list[str] | None = None) -> int:
     ensure_utf8_stdio()
     ap = argparse.ArgumentParser(description="Validate Shem MiShmuel data schemas, invariants & referential integrity")
@@ -382,6 +667,16 @@ def main(argv: list[str] | None = None) -> int:
     collective_schema_path = SCHEMA_DIR / "collective-motifs.schema.json"
     if collective_schema_path.exists():
         schemas["collective_motifs"] = load_json(collective_schema_path)
+    for opt_key, opt_filename in (
+        ("graph_topology", "graph-topology.schema.json"),
+        ("graph_details_shard", "graph-details-shard.schema.json"),
+        ("kushya_index", "kushya-index.schema.json"),
+        ("sources_manifest", "sources-manifest.schema.json"),
+        ("concordance_terms", "concordance-terms.schema.json"),
+    ):
+        opt_p = SCHEMA_DIR / opt_filename
+        if opt_p.exists():
+            schemas[opt_key] = load_json(opt_p)
 
     works_reg = get_works_registry()
     manifest = load_json(DATA_DIR / "manifest.json")
@@ -1466,7 +1761,23 @@ def main(argv: list[str] | None = None) -> int:
                             f"Vocalization ratio {shard_pointed_tokens}/{shard_voc_tokens} ({shard_pointed_tokens / shard_voc_tokens:.2%}) < 97.0%",
                         )
                     # Replace full shard dict with lightweight metadata needed by downstream index/graph checks.
-                    maamarim_by_id[mid] = {"maamar_id": mid, "year": maamar.get("year") or {}}
+                    maamarim_by_id[mid] = {
+                        "maamar_id": mid,
+                        "section_id": str(maamar.get("section_id") or ""),
+                        "year": maamar.get("year") or {},
+                        "segment_count": len(maamar.get("segments") or []),
+                        "discourse_kushya_count": sum(
+                            1
+                            for k in ((maamar.get("mavo") or {}).get("kushyos") or [])
+                            if str(k.get("question_he") or "").strip() and str(k.get("kushya_id") or "").strip()
+                        ),
+                        "parallel_iyun_count": sum(
+                            1
+                            for p in (maamar.get("parallels") or [])
+                            if str(p.get("guiding_question_he") or "").strip()
+                            and str(p.get("parallel_id") or "").strip()
+                        ),
+                    }
 
     # Validate chronological_years and special_occasions_index foreign keys
     for cy in toc.get("chronological_years", []):
@@ -1547,6 +1858,17 @@ def main(argv: list[str] | None = None) -> int:
 
     if graph_doc is not None:
         validate_graph_integrity(graph_doc, maamarim_by_id, all_citations_by_id, all_parallels_by_id, errs)
+
+    # Validate sharded Phase 1 indexes (sources_manifest + sources/*, kushya_index, graph_topology + graph_details/*, concordance_terms)
+    validate_sharded_indexes(
+        manifest=manifest,
+        schemas=schemas,
+        sources_doc=sources,
+        maamarim_by_id=maamarim_by_id,
+        errs=errs,
+        root_dir=ROOT,
+        data_dir=DATA_DIR,
+    )
 
     # Collective motif Option C parity & cross-year consistency validation
     shard_motif_cits: dict[str, list[tuple[str, dict[str, Any]]]] = {}

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.app/schema/kushya-index.schema.json",
+  "title": "Shem MiShmuel Precomputed Questions & Kushya Matrix Index",
+  "description": "Compact precomputed cross-section Questions index eliminating eager prefetchAllMaamarim() on the TopicsView Questions tab.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "stats", "kushya_matrix", "questions"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "generated_at": { "type": "string", "minLength": 10 },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maamarim_indexed",
+        "matrix_cluster_count",
+        "discourse_kushya_count",
+        "parallel_iyun_count",
+        "total_questions"
+      ],
+      "properties": {
+        "maamarim_indexed": { "type": "integer", "minimum": 0 },
+        "matrix_cluster_count": { "type": "integer", "minimum": 0 },
+        "discourse_kushya_count": { "type": "integer", "minimum": 0 },
+        "parallel_iyun_count": { "type": "integer", "minimum": 0 },
+        "total_questions": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "kushya_matrix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kushya_id", "label_he", "anchor_refs", "question_summary_he", "occurrences"],
+        "properties": {
+          "kushya_id": { "type": "string", "pattern": "^ksh-[a-z0-9-]+$" },
+          "label_he": { "type": "string", "minLength": 1 },
+          "anchor_refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["sefaria_ref", "display_he"],
+              "properties": {
+                "sefaria_ref": { "type": "string", "minLength": 1 },
+                "display_he": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "question_summary_he": { "type": "string" },
+          "occurrences": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "maamar_id",
+                "title_he",
+                "parsha_id",
+                "year_he",
+                "year_num",
+                "occasion_he",
+                "seg_index",
+                "kushya_excerpt_he"
+              ],
+              "properties": {
+                "maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                "title_he": { "type": "string", "minLength": 1 },
+                "parsha_id": { "type": "string", "minLength": 1 },
+                "year_he": { "type": "string" },
+                "year_num": { "type": "integer", "minimum": 0 },
+                "occasion_he": { "type": "string" },
+                "seg_index": { "type": "integer", "minimum": 1 },
+                "kushya_excerpt_he": { "type": "string", "minLength": 1 },
+                "opening_catalyst_ref": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item_id",
+          "kind",
+          "maamar_id",
+          "section_id",
+          "section_title_he",
+          "year_he",
+          "year_num",
+          "header_he",
+          "seg_index",
+          "resolved_in_segs",
+          "label_he",
+          "question_he"
+        ],
+        "properties": {
+          "item_id": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "enum": ["discourse_kushya", "parallel_iyun"] },
+          "maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "section_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "section_title_he": { "type": "string", "minLength": 1 },
+          "year_he": { "type": "string" },
+          "year_num": { "type": "integer", "minimum": 0 },
+          "header_he": { "type": "string", "minLength": 1 },
+          "seg_index": { "type": "integer", "minimum": 1 },
+          "resolved_in_segs": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 1 }
+          },
+          "kushya_id": { "type": "string", "pattern": "^k\\d+$" },
+          "parallel_id": { "type": "string", "pattern": "^par-[a-z0-9-]+$" },
+          "target_sefer_he": { "type": "string", "minLength": 1 },
+          "label_he": { "type": "string" },
+          "question_he": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.app/schema/sources-manifest.schema.json",
+  "title": "Shem MiShmuel Sharded Reverse Source Index Manifest",
+  "description": "Lightweight manifest indexing per-category reverse-source shards under data/indexes/sources/<category>.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "total_books",
+    "total_loci",
+    "total_appearances",
+    "corpora"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "generated_at": { "type": "string", "minLength": 10 },
+    "total_books": { "type": "integer", "minimum": 0 },
+    "total_loci": { "type": "integer", "minimum": 0 },
+    "total_appearances": { "type": "integer", "minimum": 0 },
+    "corpora": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "corpus_id",
+          "title_he",
+          "order",
+          "shard_path",
+          "book_count",
+          "locus_count",
+          "appearance_count",
+          "books"
+        ],
+        "properties": {
+          "corpus_id": {
+            "type": "string",
+            "enum": [
+              "tanach",
+              "bavli",
+              "yerushalmi",
+              "mishnah_tosefta",
+              "midrash_aggadah",
+              "midrash_halacha",
+              "zohar_kabbalah",
+              "rishonim",
+              "maharal",
+              "chassidus_acharonim",
+              "shem_mishmuel"
+            ]
+          },
+          "title_he": { "type": "string", "minLength": 1 },
+          "order": { "type": "integer", "minimum": 1 },
+          "shard_path": { "type": "string", "minLength": 1 },
+          "book_count": { "type": "integer", "minimum": 1 },
+          "locus_count": { "type": "integer", "minimum": 1 },
+          "appearance_count": { "type": "integer", "minimum": 1 },
+          "books": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "book_slug",
+                "title_he",
+                "canonical_order",
+                "locus_count",
+                "appearance_count"
+              ],
+              "properties": {
+                "book_slug": { "type": "string", "minLength": 1 },
+                "title_he": { "type": "string", "minLength": 1 },
+                "canonical_order": { "type": "integer", "minimum": 1 },
+                "locus_count": { "type": "integer", "minimum": 1 },
+                "appearance_count": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

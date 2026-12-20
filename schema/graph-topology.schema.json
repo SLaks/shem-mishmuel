@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.app/schema/graph-topology.schema.json",
+  "title": "Shem MiShmuel Compact Heterogeneous Knowledge-Graph Topology",
+  "description": "Integer-indexed node and typed-edge Torah knowledge graph designed to remain < 350 KB gzipped at full 68-section scale.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "total_maamarim",
+    "detail_sections",
+    "node_kinds",
+    "edge_kinds",
+    "stats",
+    "nodes",
+    "edges"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "generated_at": { "type": "string", "minLength": 10 },
+    "total_maamarim": { "type": "integer", "minimum": 0 },
+    "detail_sections": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+    },
+    "node_kinds": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/NodeKind" }
+    },
+    "edge_kinds": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/EdgeKind" }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_count",
+        "edge_count",
+        "node_counts_by_kind",
+        "edge_counts_by_kind",
+        "scite_intent_counts"
+      ],
+      "properties": {
+        "node_count": { "type": "integer", "minimum": 0 },
+        "edge_count": { "type": "integer", "minimum": 0 },
+        "node_counts_by_kind": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "edge_counts_by_kind": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "scite_intent_counts": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/TopologyNode" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/TopologyEdge" }
+    }
+  },
+  "$defs": {
+    "NodeKind": {
+      "type": "string",
+      "enum": [
+        "Maamar",
+        "CanonicalSource",
+        "Work",
+        "Author",
+        "ChassidicCourt",
+        "InterpretiveAngle",
+        "Topic",
+        "Kushya",
+        "Motif",
+        "Mashal"
+      ]
+    },
+    "EdgeKind": {
+      "type": "string",
+      "enum": [
+        "quotes_verbatim_corroboration",
+        "extracts_verbal_diyuk",
+        "targets_with_kushya",
+        "resolves_contradiction_with",
+        "echoes_without_naming",
+        "transmits_via_intermediary",
+        "reinterprets_or_supports",
+        "parallel_iyun",
+        "parallel_ayen_od",
+        "halacha_bridge",
+        "self_ref",
+        "interprets_via_angle",
+        "angle_on_source",
+        "expounds_angle",
+        "shares_topic",
+        "raises_kushya",
+        "kushya_anchors_source",
+        "shares_motif",
+        "motif_witness",
+        "uses_mashal",
+        "work_lineage",
+        "author_of",
+        "court_member"
+      ]
+    },
+    "TopologyNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["idx", "id", "kind", "label_he", "df", "bridge_weight"],
+      "properties": {
+        "idx": { "type": "integer", "minimum": 0 },
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "$ref": "#/$defs/NodeKind" },
+        "label_he": { "type": "string", "minLength": 1 },
+        "df": { "type": "integer", "minimum": 0 },
+        "year": { "type": "integer" },
+        "seq": { "type": "integer", "minimum": 1 },
+        "tier": { "type": "integer", "minimum": 1, "maximum": 7 },
+        "stream": { "type": "string", "minLength": 1 },
+        "court": { "type": "string", "minLength": 1 },
+        "section_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "sefaria_ref": { "type": "string", "minLength": 1 },
+        "base_ref": { "type": "string", "minLength": 1 },
+        "is_halachic": { "type": "boolean" },
+        "is_ghost": { "type": "boolean" },
+        "unresolved_id": { "type": "string", "pattern": "^unres-[a-z0-9-]+$" },
+        "bridge_weight": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "TopologyEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["src", "dst", "kind", "weight"],
+      "properties": {
+        "src": { "type": "integer", "minimum": 0 },
+        "dst": { "type": "integer", "minimum": 0 },
+        "kind": { "$ref": "#/$defs/EdgeKind" },
+        "weight": { "type": "number", "minimum": 0 },
+        "seg_index": { "type": "integer", "minimum": 1 },
+        "angle_id": { "type": "string", "minLength": 1 },
+        "verified": { "type": "boolean" }
+      }
+    }
+  }
+}

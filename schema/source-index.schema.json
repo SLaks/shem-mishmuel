@@ -114,7 +114,19 @@
                             "section_title_he": { "type": "string" },
                             "maamar_header_he": { "type": "string" },
                             "angle_id": { "type": "string" },
-                            "angle_label_he": { "type": "string" }
+                            "angle_label_he": { "type": "string" },
+                            "scite_intent": {
+                              "type": "string",
+                              "enum": [
+                                "quotes_verbatim_corroboration",
+                                "extracts_verbal_diyuk",
+                                "targets_with_kushya",
+                                "resolves_contradiction_with",
+                                "echoes_without_naming",
+                                "transmits_via_intermediary",
+                                "reinterprets_or_supports"
+                              ]
+                            }
                           }
                         }
                       }

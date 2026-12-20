@@ -66,6 +66,48 @@ __all__ = [
     "SpanEdgeFeedback",
     "HardNegativeCanaryRecord",
     "AuditGateSummary",
+    "SCITE_CITATION_INTENTS",
+    "GRAPH_NODE_KINDS",
+    "GRAPH_EDGE_KINDS",
+    "SciteCitationIntent",
+    "GraphNodeKind",
+    "GraphEdgeKind",
+    "GraphTopologyNode",
+    "GraphTopologyEdge",
+    "GraphTopologyStats",
+    "GraphTopologyDocument",
+    "GraphDetailMaamarCard",
+    "GraphDetailHalachaOccurrence",
+    "GraphDetailHalachaBridge",
+    "GraphDetailRarePairOccurrence",
+    "GraphDetailExternalBridge",
+    "GraphDetailRarePairBridge",
+    "GraphDetailMashalOccurrence",
+    "GraphDetailMashalCluster",
+    "GraphDetailTriadNode",
+    "GraphDetailLineageTriad",
+    "GraphDetailExpounderSmOccurrence",
+    "GraphDetailExternalExpounder",
+    "GraphDetailAngleGroup",
+    "GraphDetailCitationExpounder",
+    "GraphDetailBeitAbbaCorpusRef",
+    "GraphDetailBeitAbbaOccurrence",
+    "GraphDetailBeitAbbaEcho",
+    "GraphSectionDetailsShard",
+    "KushyaAnchorRef",
+    "KushyaMatrixOccurrenceModel",
+    "KushyaMatrixClusterModel",
+    "KushyaQuestionEntry",
+    "KushyaIndexStats",
+    "KushyaIndexDocument",
+    "SourcesManifestBookSummary",
+    "SourcesManifestCategory",
+    "SourcesManifestDocument",
+    "ConcordanceMaamarEntry",
+    "ConcordanceOccurrence",
+    "ConcordanceTermEntry",
+    "ConcordanceTermsStats",
+    "ConcordanceTermsDocument",
     "load_range_plan",
     "extract_run_maamar_ids",
     "resolve_run_scope",
@@ -1164,3 +1206,532 @@ class AuditGateSummary(_StrictSchemaModel):
     p2_count: int = Field(ge=0)
     p3_count: int = Field(ge=0)
     defect_counts: dict[str, int] = Field(default_factory=dict)
+
+
+SciteCitationIntent = Literal[
+    "quotes_verbatim_corroboration",
+    "extracts_verbal_diyuk",
+    "targets_with_kushya",
+    "resolves_contradiction_with",
+    "echoes_without_naming",
+    "transmits_via_intermediary",
+    "reinterprets_or_supports",
+]
+
+SCITE_CITATION_INTENTS: tuple[SciteCitationIntent, ...] = (
+    "quotes_verbatim_corroboration",
+    "extracts_verbal_diyuk",
+    "targets_with_kushya",
+    "resolves_contradiction_with",
+    "echoes_without_naming",
+    "transmits_via_intermediary",
+    "reinterprets_or_supports",
+)
+
+GraphNodeKind = Literal[
+    "Maamar",
+    "CanonicalSource",
+    "Work",
+    "Author",
+    "ChassidicCourt",
+    "InterpretiveAngle",
+    "Topic",
+    "Kushya",
+    "Motif",
+    "Mashal",
+]
+
+GRAPH_NODE_KINDS: tuple[GraphNodeKind, ...] = (
+    "Maamar",
+    "CanonicalSource",
+    "Work",
+    "Author",
+    "ChassidicCourt",
+    "InterpretiveAngle",
+    "Topic",
+    "Kushya",
+    "Motif",
+    "Mashal",
+)
+
+GraphEdgeKind = Literal[
+    "quotes_verbatim_corroboration",
+    "extracts_verbal_diyuk",
+    "targets_with_kushya",
+    "resolves_contradiction_with",
+    "echoes_without_naming",
+    "transmits_via_intermediary",
+    "reinterprets_or_supports",
+    "parallel_iyun",
+    "parallel_ayen_od",
+    "halacha_bridge",
+    "self_ref",
+    "interprets_via_angle",
+    "angle_on_source",
+    "expounds_angle",
+    "shares_topic",
+    "raises_kushya",
+    "kushya_anchors_source",
+    "shares_motif",
+    "motif_witness",
+    "uses_mashal",
+    "work_lineage",
+    "author_of",
+    "court_member",
+]
+
+GRAPH_EDGE_KINDS: tuple[GraphEdgeKind, ...] = (
+    "quotes_verbatim_corroboration",
+    "extracts_verbal_diyuk",
+    "targets_with_kushya",
+    "resolves_contradiction_with",
+    "echoes_without_naming",
+    "transmits_via_intermediary",
+    "reinterprets_or_supports",
+    "parallel_iyun",
+    "parallel_ayen_od",
+    "halacha_bridge",
+    "self_ref",
+    "interprets_via_angle",
+    "angle_on_source",
+    "expounds_angle",
+    "shares_topic",
+    "raises_kushya",
+    "kushya_anchors_source",
+    "shares_motif",
+    "motif_witness",
+    "uses_mashal",
+    "work_lineage",
+    "author_of",
+    "court_member",
+)
+
+
+class GraphTopologyNode(_StrictSchemaModel):
+    """Compact integer-indexed heterogeneous Torah knowledge-graph node."""
+
+    idx: StrictInt = Field(ge=0)
+    id: str = Field(min_length=1)
+    kind: GraphNodeKind
+    label_he: str = Field(min_length=1)
+    df: StrictInt = Field(ge=0)
+    year: StrictInt | None = None
+    seq: StrictInt | None = Field(default=None, ge=1)
+    tier: StrictInt | None = Field(default=None, ge=1, le=7)
+    stream: str | None = None
+    court: str | None = None
+    section_id: str | None = None
+    sefaria_ref: str | None = None
+    base_ref: str | None = None
+    is_halachic: bool | None = None
+    is_ghost: bool | None = None
+    unresolved_id: str | None = None
+    bridge_weight: float = Field(ge=0.0, le=1.0)
+
+
+class GraphTopologyEdge(_StrictSchemaModel):
+    """Typed directed knowledge-graph edge with IDF-penalized path cost `1 / log(1 + N / df)`."""
+
+    src: StrictInt = Field(ge=0)
+    dst: StrictInt = Field(ge=0)
+    kind: GraphEdgeKind
+    weight: float = Field(gt=0.0)
+    seg_index: StrictInt | None = Field(default=None, ge=1)
+    angle_id: str | None = None
+    verified: bool | None = None
+
+
+class GraphTopologyStats(_StrictSchemaModel):
+    """Deterministic node, edge, and Scite citation-intent tallies for `graph_topology.json`."""
+
+    node_count: StrictInt = Field(ge=0)
+    edge_count: StrictInt = Field(ge=0)
+    node_counts_by_kind: dict[str, StrictInt]
+    edge_counts_by_kind: dict[str, StrictInt]
+    scite_intent_counts: dict[str, StrictInt]
+
+
+class GraphTopologyDocument(_StrictSchemaModel):
+    """Compact integer-indexed knowledge-graph topology (`data/indexes/graph_topology.json`)."""
+
+    schema_version: str = Field(default="1.0.0", pattern=r"^\d+\.\d+\.\d+$")
+    generated_at: str = Field(min_length=10)
+    total_maamarim: StrictInt = Field(ge=0)
+    detail_sections: tuple[str, ...] = ()
+    node_kinds: tuple[GraphNodeKind, ...] = GRAPH_NODE_KINDS
+    edge_kinds: tuple[GraphEdgeKind, ...] = GRAPH_EDGE_KINDS
+    stats: GraphTopologyStats
+    nodes: tuple[GraphTopologyNode, ...]
+    edges: tuple[GraphTopologyEdge, ...]
+
+    @model_validator(mode="after")
+    def _validate_topology_indices(self) -> GraphTopologyDocument:
+        seen_ids: set[str] = set()
+        n_nodes = len(self.nodes)
+        for expected_idx, node in enumerate(self.nodes):
+            if node.idx != expected_idx:
+                raise ValueError(f"Non-contiguous GraphTopologyNode.idx={node.idx} at position {expected_idx}")
+            if node.id in seen_ids:
+                raise ValueError(f"Duplicate GraphTopologyNode.id={node.id!r}")
+            seen_ids.add(node.id)
+        for edge_pos, edge in enumerate(self.edges):
+            if edge.src >= n_nodes or edge.dst >= n_nodes:
+                raise ValueError(
+                    f"Edge[{edge_pos}] ({edge.src} -> {edge.dst}) out of range for {n_nodes} topology nodes"
+                )
+        if self.stats.node_count != n_nodes:
+            raise ValueError(f"stats.node_count={self.stats.node_count} != len(nodes)={n_nodes}")
+        if self.stats.edge_count != len(self.edges):
+            raise ValueError(f"stats.edge_count={self.stats.edge_count} != len(edges)={len(self.edges)}")
+        return self
+
+
+class GraphDetailMaamarCard(_StrictSchemaModel):
+    """Compact per-maamar card metadata inside `data/indexes/graph_details/<section_id>.json`."""
+
+    maamar_id: str = Field(min_length=1)
+    section_id: str = Field(min_length=1)
+    header_he: str = Field(min_length=1)
+    dibur_hamatchil_he: str = ""
+    year_he: str = ""
+    year_num: StrictInt = Field(ge=0)
+    historical_era: str = ""
+    occasion_he: str = ""
+    opening_anchor_ref: str = ""
+    opening_anchor_he: str = ""
+    summary_he: str = ""
+    core_yesod_he: str = ""
+    avodah_takeaway_he: str = ""
+    citation_count: StrictInt = Field(ge=0)
+    parallel_count: StrictInt = Field(ge=0)
+    kushya_count: StrictInt = Field(ge=0)
+
+
+class GraphDetailHalachaOccurrence(_StrictSchemaModel):
+    maamar_id: str = Field(min_length=1)
+    title_he: str = Field(min_length=1)
+    parsha_id: str = Field(min_length=1)
+    year_he: str = ""
+    seg_index: StrictInt = Field(ge=1)
+    source_type: Literal["citation", "parallel"]
+    synthesis_excerpt_he: str = ""
+    parallel_id: str | None = None
+    citation_id: str | None = None
+
+
+class GraphDetailHalachaBridge(_StrictSchemaModel):
+    bridge_id: str = Field(min_length=1)
+    halacha_ref: str = Field(min_length=1)
+    halacha_display_he: str = Field(min_length=1)
+    halacha_work_he: str = Field(min_length=1)
+    halacha_stream: str = Field(min_length=1)
+    occurrences: tuple[GraphDetailHalachaOccurrence, ...]
+
+
+class GraphDetailRarePairOccurrence(_StrictSchemaModel):
+    maamar_id: str = Field(min_length=1)
+    title_he: str = Field(min_length=1)
+    parsha_id: str = Field(min_length=1)
+    year_he: str = ""
+    seg_index_a: StrictInt = Field(ge=1)
+    seg_index_b: StrictInt = Field(ge=1)
+
+
+class GraphDetailExternalBridge(_StrictSchemaModel):
+    target_ref: str = Field(min_length=1)
+    target_work_he: str = Field(min_length=1)
+    target_stream: str = Field(min_length=1)
+    source_provider: str = Field(min_length=1)
+    relationship_note_he: str | None = None
+
+
+class GraphDetailRarePairBridge(_StrictSchemaModel):
+    bridge_id: str = Field(min_length=1)
+    ref_a: str = Field(min_length=1)
+    display_a_he: str = Field(min_length=1)
+    ref_b: str = Field(min_length=1)
+    display_b_he: str = Field(min_length=1)
+    pair_idf_score: float = Field(ge=0.0)
+    maamar_occurrences: tuple[GraphDetailRarePairOccurrence, ...]
+    external_bridges: tuple[GraphDetailExternalBridge, ...] = ()
+
+
+class GraphDetailMashalOccurrence(_StrictSchemaModel):
+    maamar_id: str = Field(min_length=1)
+    title_he: str = Field(min_length=1)
+    parsha_id: str = Field(min_length=1)
+    year_he: str = ""
+    seg_index: StrictInt = Field(ge=1)
+    excerpt_he: str = Field(min_length=1)
+    parallel_target_ref: str | None = None
+
+
+class GraphDetailMashalCluster(_StrictSchemaModel):
+    mashal_id: str = Field(min_length=1)
+    motif_key: str = Field(min_length=1)
+    title_he: str = Field(min_length=1)
+    keywords_he: tuple[str, ...] = ()
+    occurrences: tuple[GraphDetailMashalOccurrence, ...]
+
+
+class GraphDetailTriadNode(_StrictSchemaModel):
+    parallel_id: str | None = None
+    citation_id: str | None = None
+    source_text_available: bool = True
+    target_sefer_he: str = Field(min_length=1)
+    author_he: str = ""
+    intellectual_stream: str = Field(min_length=1)
+    sefaria_ref: str = Field(min_length=1)
+    display_ref_he: str = Field(min_length=1)
+    relationship_type: str = Field(min_length=1)
+    seg_index: StrictInt | None = Field(default=None, ge=1)
+    one_line_note_he: str | None = None
+
+
+class GraphDetailLineageTriad(_StrictSchemaModel):
+    triad_id: str = Field(min_length=1)
+    maamar_id: str = Field(min_length=1)
+    title_he: str = Field(min_length=1)
+    parsha_id: str = Field(min_length=1)
+    year_he: str = ""
+    root_nodes: tuple[GraphDetailTriadNode, ...]
+    avnei_nezer_nodes: tuple[GraphDetailTriadNode, ...] = ()
+    synthesis_summary_he: str = ""
+    shared_anchors: tuple[str, ...] = ()
+
+
+class GraphDetailExpounderSmOccurrence(_StrictSchemaModel):
+    maamar_id: str = Field(min_length=1)
+    seg_index: StrictInt = Field(ge=1)
+    citation_id: str | None = None
+    scite_intent: SciteCitationIntent | None = None
+    title_he: str = Field(min_length=1)
+    parsha_id: str = Field(min_length=1)
+    year_he: str = ""
+
+
+class GraphDetailExternalExpounder(_StrictSchemaModel):
+    sefaria_ref: str = Field(min_length=1)
+    display_he: str = Field(min_length=1)
+    sefaria_url: str | None = None
+    relationship_tier: Literal["primary_expounder", "parallel_drasha"]
+    one_line_note_he: str = ""
+
+
+class GraphDetailAngleGroup(_StrictSchemaModel):
+    angle_id: str = Field(min_length=1)
+    angle_label_he: str = Field(min_length=1)
+    sm_occurrences: tuple[GraphDetailExpounderSmOccurrence, ...]
+    external_expounders: tuple[GraphDetailExternalExpounder, ...] = ()
+
+
+class GraphDetailCitationExpounder(_StrictSchemaModel):
+    base_ref: str = Field(min_length=1)
+    display_he: str = Field(min_length=1)
+    angles: tuple[GraphDetailAngleGroup, ...]
+
+
+class GraphDetailBeitAbbaCorpusRef(_StrictSchemaModel):
+    unit_ref: str = Field(min_length=1)
+    section_id: str = Field(min_length=1)
+    section_title_he: str = ""
+    year_he: str = ""
+    cue_he: str = ""
+    excerpt_he: str = ""
+
+
+class GraphDetailBeitAbbaOccurrence(_StrictSchemaModel):
+    maamar_id: str = Field(min_length=1)
+    title_he: str = ""
+    parsha_id: str = ""
+    year_he: str = ""
+    seg_index: StrictInt = Field(ge=1)
+    cue_he: str = ""
+    excerpt_he: str = ""
+
+
+class GraphDetailBeitAbbaEcho(_StrictSchemaModel):
+    cluster_id: str = Field(min_length=1)
+    cue_summary_he: str = Field(min_length=1)
+    shared_stems: tuple[str, ...] = ()
+    corpus_spans_count: StrictInt = Field(ge=2)
+    parshiyos_count: StrictInt = Field(ge=1)
+    corpus_refs: tuple[GraphDetailBeitAbbaCorpusRef, ...] = ()
+    occurrences: tuple[GraphDetailBeitAbbaOccurrence, ...] = ()
+
+
+class GraphSectionDetailsShard(_StrictSchemaModel):
+    """Per-section sharded graph details (`data/indexes/graph_details/<section_id>.json`)."""
+
+    schema_version: str = Field(default="1.0.0", pattern=r"^\d+\.\d+\.\d+$")
+    generated_at: str = Field(min_length=10)
+    section_id: str = Field(min_length=1)
+    section_title_he: str = Field(min_length=1)
+    maamar_cards: tuple[GraphDetailMaamarCard, ...] = ()
+    halacha_bridge_graph: tuple[GraphDetailHalachaBridge, ...] = ()
+    rare_pair_bridges: tuple[GraphDetailRarePairBridge, ...] = ()
+    mashal_index: tuple[GraphDetailMashalCluster, ...] = ()
+    lineage_triads: tuple[GraphDetailLineageTriad, ...] = ()
+    citation_expounder_graph: tuple[GraphDetailCitationExpounder, ...] = ()
+    beit_abba_echoes: tuple[GraphDetailBeitAbbaEcho, ...] = ()
+
+
+class KushyaAnchorRef(_StrictSchemaModel):
+    sefaria_ref: str = Field(min_length=1)
+    display_he: str = Field(min_length=1)
+
+
+class KushyaMatrixOccurrenceModel(_StrictSchemaModel):
+    maamar_id: str = Field(min_length=1)
+    title_he: str = Field(min_length=1)
+    parsha_id: str = Field(min_length=1)
+    year_he: str = ""
+    year_num: StrictInt = Field(ge=0)
+    occasion_he: str = ""
+    seg_index: StrictInt = Field(ge=1)
+    kushya_excerpt_he: str = Field(min_length=1)
+    opening_catalyst_ref: str | None = None
+
+
+class KushyaMatrixClusterModel(_StrictSchemaModel):
+    kushya_id: str = Field(min_length=1)
+    label_he: str = Field(min_length=1)
+    anchor_refs: tuple[KushyaAnchorRef, ...] = ()
+    question_summary_he: str = ""
+    occurrences: tuple[KushyaMatrixOccurrenceModel, ...]
+
+
+class KushyaQuestionEntry(_StrictSchemaModel):
+    """Single precomputed discourse kushya or parallel guiding question across all sections."""
+
+    item_id: str = Field(min_length=1)
+    kind: Literal["discourse_kushya", "parallel_iyun"]
+    maamar_id: str = Field(min_length=1)
+    section_id: str = Field(min_length=1)
+    section_title_he: str = Field(min_length=1)
+    year_he: str = ""
+    year_num: StrictInt = Field(ge=0)
+    header_he: str = Field(min_length=1)
+    seg_index: StrictInt = Field(ge=1)
+    resolved_in_segs: tuple[StrictInt, ...] = ()
+    kushya_id: str | None = None
+    parallel_id: str | None = None
+    target_sefer_he: str | None = None
+    label_he: str = ""
+    question_he: str = Field(min_length=1)
+
+
+class KushyaIndexStats(_StrictSchemaModel):
+    maamarim_indexed: StrictInt = Field(ge=0)
+    matrix_cluster_count: StrictInt = Field(ge=0)
+    discourse_kushya_count: StrictInt = Field(ge=0)
+    parallel_iyun_count: StrictInt = Field(ge=0)
+    total_questions: StrictInt = Field(ge=0)
+
+
+class KushyaIndexDocument(_StrictSchemaModel):
+    """Precomputed Questions index (`data/indexes/kushya_index.json`) replacing `prefetchAllMaamarim()`."""
+
+    schema_version: str = Field(default="1.0.0", pattern=r"^\d+\.\d+\.\d+$")
+    generated_at: str = Field(min_length=10)
+    stats: KushyaIndexStats
+    kushya_matrix: tuple[KushyaMatrixClusterModel, ...] = ()
+    questions: tuple[KushyaQuestionEntry, ...] = ()
+
+
+class SourcesManifestBookSummary(_StrictSchemaModel):
+    book_slug: str = Field(min_length=1)
+    title_he: str = Field(min_length=1)
+    canonical_order: StrictInt = Field(ge=1)
+    locus_count: StrictInt = Field(ge=1)
+    appearance_count: StrictInt = Field(ge=1)
+
+
+class SourcesManifestCategory(_StrictSchemaModel):
+    corpus_id: str = Field(min_length=1)
+    title_he: str = Field(min_length=1)
+    order: StrictInt = Field(ge=1)
+    shard_path: str = Field(min_length=1)
+    book_count: StrictInt = Field(ge=1)
+    locus_count: StrictInt = Field(ge=1)
+    appearance_count: StrictInt = Field(ge=1)
+    books: tuple[SourcesManifestBookSummary, ...]
+
+
+class SourcesManifestDocument(_StrictSchemaModel):
+    """Lightweight category manifest (`data/indexes/sources_manifest.json`) for sharded `sources/<category>.json`."""
+
+    schema_version: str = Field(default="1.0.0", pattern=r"^\d+\.\d+\.\d+$")
+    generated_at: str = Field(min_length=10)
+    total_books: StrictInt = Field(ge=0)
+    total_loci: StrictInt = Field(ge=0)
+    total_appearances: StrictInt = Field(ge=0)
+    corpora: tuple[SourcesManifestCategory, ...] = ()
+
+
+class ConcordanceMaamarEntry(_StrictSchemaModel):
+    idx: StrictInt = Field(ge=0)
+    maamar_id: str = Field(min_length=1)
+    section_id: str = Field(min_length=1)
+    section_title_he: str = Field(min_length=1)
+    year_he: str = ""
+    year_num: StrictInt = Field(ge=0)
+    header_he: str = Field(min_length=1)
+
+
+class ConcordanceOccurrence(_StrictSchemaModel):
+    maamar_idx: StrictInt = Field(ge=0)
+    maamar_id: str = Field(min_length=1)
+    seg_index: StrictInt = Field(ge=1)
+    snippet_he: str = Field(min_length=1)
+    step_he: str | None = None
+
+
+class ConcordanceTermEntry(_StrictSchemaModel):
+    df: StrictInt = Field(ge=1)
+    count: StrictInt = Field(ge=1)
+    gloss_he: str | None = None
+    topic_id: str | None = None
+    occurrences: tuple[ConcordanceOccurrence, ...]
+
+
+class ConcordanceTermsStats(_StrictSchemaModel):
+    maamarim_indexed: StrictInt = Field(ge=0)
+    term_count: StrictInt = Field(ge=0)
+    glossed_term_count: StrictInt = Field(ge=0)
+    occurrence_count: StrictInt = Field(ge=0)
+
+
+class ConcordanceTermsDocument(_StrictSchemaModel):
+    """Proclitic-normalized corpus self-concordance index (`data/indexes/concordance_terms.json`)."""
+
+    schema_version: str = Field(default="1.0.0", pattern=r"^\d+\.\d+\.\d+$")
+    generated_at: str = Field(min_length=10)
+    stats: ConcordanceTermsStats
+    maamar_ids: tuple[str, ...] = ()
+    maamarim: tuple[ConcordanceMaamarEntry, ...] = ()
+    terms: dict[str, ConcordanceTermEntry] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _validate_concordance_refs(self) -> ConcordanceTermsDocument:
+        n_m = len(self.maamarim)
+        if len(self.maamar_ids) != n_m:
+            raise ValueError(f"len(maamar_ids)={len(self.maamar_ids)} != len(maamarim)={n_m}")
+        for expected_idx, m_ent in enumerate(self.maamarim):
+            if m_ent.idx != expected_idx:
+                raise ValueError(f"Non-contiguous ConcordanceMaamarEntry.idx={m_ent.idx} at {expected_idx}")
+            if self.maamar_ids[expected_idx] != m_ent.maamar_id:
+                raise ValueError(f"maamar_ids[{expected_idx}]={self.maamar_ids[expected_idx]!r} != {m_ent.maamar_id!r}")
+        for stem, entry in self.terms.items():
+            if not stem:
+                raise ValueError("Empty stem key in ConcordanceTermsDocument.terms")
+            for occ in entry.occurrences:
+                if occ.maamar_idx >= n_m:
+                    raise ValueError(
+                        f"Concordance stem {stem!r} references out-of-range maamar_idx {occ.maamar_idx} >= {n_m}"
+                    )
+                if occ.maamar_id != self.maamar_ids[occ.maamar_idx]:
+                    raise ValueError(
+                        f"Concordance stem {stem!r} maamar_id={occ.maamar_id!r} != {self.maamar_ids[occ.maamar_idx]!r}"
+                    )
+        return self

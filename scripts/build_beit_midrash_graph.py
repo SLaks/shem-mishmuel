@@ -862,7 +862,41 @@ def main() -> int:
 
     shards = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(SHARDS_DIR.rglob("*.json"))}
     graph_doc = build_graph(shards, out_path=GRAPH_PATH)
-    print(f"Built {GRAPH_PATH}: {json.dumps(graph_doc['stats'])}")
+    from smlib.corpus_commit import build_graph_section_details, build_graph_topology, build_kushya_index
+    from smlib.io import fast_loads
+
+    idx_dir = GRAPH_PATH.parent
+    topics_p = idx_dir / "topics.json"
+    cm_p = idx_dir / "collective_motifs.json"
+    topics_doc = fast_loads(topics_p.read_bytes()) if topics_p.is_file() else None
+    cm_doc = fast_loads(cm_p.read_bytes()) if cm_p.is_file() else None
+    now_iso = str(graph_doc["generated_at"])
+    topo = build_graph_topology(
+        shards,
+        topics_doc=topics_doc if isinstance(topics_doc, dict) else None,
+        collective_motifs_doc=cm_doc if isinstance(cm_doc, dict) else None,
+        graph_doc=graph_doc,
+        citation_graph_path=cg.DEFAULT_GRAPH_DB_PATH,
+        generated_at=now_iso,
+    )
+    kushya_idx = build_kushya_index(
+        shards,
+        kushya_matrix=graph_doc.get("kushya_matrix") or [],
+        generated_at=now_iso,
+    )
+    details = build_graph_section_details(shards, graph_doc=graph_doc, generated_at=now_iso)
+    atomic_write_json(idx_dir / "graph_topology.json", topo.model_dump(mode="json", exclude_none=True), indent=2)
+    atomic_write_json(idx_dir / "kushya_index.json", kushya_idx.model_dump(mode="json", exclude_none=True), indent=2)
+    for sec_id, det in sorted(details.items()):
+        atomic_write_json(
+            idx_dir / "graph_details" / f"{sec_id}.json",
+            det.model_dump(mode="json", exclude_none=True),
+            indent=2,
+        )
+    print(
+        f"Built {GRAPH_PATH} + sharded topology ({topo.stats.node_count} nodes, {topo.stats.edge_count} edges): "
+        f"{json.dumps(graph_doc['stats'])}"
+    )
     return 0
 
 
