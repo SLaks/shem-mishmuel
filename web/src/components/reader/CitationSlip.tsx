@@ -32,6 +32,7 @@ import {
   setSlipAnchorEl,
   setSlipOverlapCitIds,
 } from "../../reader/popoverStore.ts";
+import { computeSlipScrollDelta } from "../../reader/slipHelpers.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type {
   Citation,
@@ -542,6 +543,58 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
       cancelAnimationFrame(rafId);
     };
   }, [isOpen, activeKey, contextParents.length, tabStates, recomputePosition, clearSpanHighlight]);
+
+  // Desktop: if the popup extends below the viewport, smoothly scroll down so
+  // both the entire popup and the entire highlighted source span are visible.
+  useEffect(() => {
+    if (!isOpen || isMobileViewport) return;
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        const slipEl = slipRef.current;
+        const sheet = document.getElementById("sefer-sheet");
+        if (slipEl === null || sheet === null) return;
+
+        const slipRect = slipEl.getBoundingClientRect();
+        let spanTop = Number.POSITIVE_INFINITY;
+        for (const el of sheet.querySelectorAll<HTMLElement>(".cit-active")) {
+          const r = el.getBoundingClientRect();
+          if (r.width === 0 && r.height === 0) continue;
+          if (r.top < spanTop) spanTop = r.top;
+        }
+        if (!Number.isFinite(spanTop)) {
+          const fallback = activeSpanRef.current?.getBoundingClientRect();
+          if (fallback !== undefined && (fallback.width > 0 || fallback.height > 0)) {
+            spanTop = fallback.top;
+          } else {
+            spanTop = slipRect.top;
+          }
+        }
+
+        const topBarBottom =
+          document.querySelector(".top-bar")?.getBoundingClientRect().bottom ?? 48;
+        const delta = computeSlipScrollDelta({
+          slipTop: slipRect.top,
+          slipBottom: slipRect.bottom,
+          spanTop,
+          topBarBottom,
+          viewportHeight: window.innerHeight,
+        });
+        if (delta > 0) {
+          const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollBy({
+            top: delta,
+            behavior: prefersReduced ? "auto" : "smooth",
+          });
+        }
+      });
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [isOpen, isMobileViewport, activeKey, contextParents.length, tabStates]);
 
   // Mobile: scroll origin span into top fifth when slip opens, and attach swipe-to-dismiss
   useEffect(() => {

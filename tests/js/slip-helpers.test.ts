@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { extractRelevantSnippet } from "../../web/src/reader/slipHelpers.ts";
+import {
+  computeSlipScrollDelta,
+  extractRelevantSnippet,
+} from "../../web/src/reader/slipHelpers.ts";
 import type { Maamar } from "../../web/src/types/corpus.ts";
 
 function makeSampleMaamar(): Maamar {
@@ -137,4 +140,112 @@ test("extractRelevantSnippet falls back to sefariaRef, parallel DH, anchor text,
   assert.ok(missingSeg !== null);
   assert.equal(missingSeg.match, "");
   assert.equal(missingSeg.before, "סיכום קצר של המאמר לדוגמה בענין ישיבת יעקב.");
+});
+
+test("computeSlipScrollDelta scrolls popup and full source span into view without clipping top", () => {
+  // Popup already fits above bottom margin -> no scroll
+  assert.equal(
+    computeSlipScrollDelta({
+      slipTop: 220,
+      slipBottom: 600,
+      spanTop: 180,
+      topBarBottom: 48,
+      viewportHeight: 800,
+    }),
+    0,
+  );
+
+  // Popup extends 120px below safeBottom (784) and span has plenty of room above -> scroll exact 120px
+  assert.equal(
+    computeSlipScrollDelta({
+      slipTop: 400,
+      slipBottom: 904,
+      spanTop: 320,
+      topBarBottom: 48,
+      viewportHeight: 800,
+    }),
+    120,
+  );
+
+  // Combined height exceeds viewport -> cap scroll so spanTop stays at safeTop (60)
+  assert.equal(
+    computeSlipScrollDelta({
+      slipTop: 260,
+      slipBottom: 960,
+      spanTop: 150,
+      topBarBottom: 48,
+      viewportHeight: 800,
+    }),
+    90,
+  );
+
+  // Highlighted source span already touches top bar safeTop -> do not scroll further up
+  assert.equal(
+    computeSlipScrollDelta({
+      slipTop: 200,
+      slipBottom: 950,
+      spanTop: 55,
+      topBarBottom: 48,
+      viewportHeight: 800,
+    }),
+    0,
+  );
+
+  // Sub-pixel / 1px jitter threshold -> return 0
+  assert.equal(
+    computeSlipScrollDelta({
+      slipTop: 200,
+      slipBottom: 785,
+      spanTop: 150,
+      topBarBottom: 48,
+      viewportHeight: 800,
+    }),
+    0,
+  );
+
+  // Flipped-above slip (slipTop < spanTop) caps by slipTop rather than spanTop
+  assert.equal(
+    computeSlipScrollDelta({
+      slipTop: 110,
+      slipBottom: 900,
+      spanTop: 400,
+      topBarBottom: 48,
+      viewportHeight: 800,
+    }),
+    50,
+  );
+
+  // Negative topBarBottom clamps to 0 (safeTop = 12)
+  assert.equal(
+    computeSlipScrollDelta({
+      slipTop: 100,
+      slipBottom: 950,
+      spanTop: 62,
+      topBarBottom: -20,
+      viewportHeight: 800,
+    }),
+    50,
+  );
+
+  // Non-finite or zero viewport height -> safely return 0
+  assert.equal(
+    computeSlipScrollDelta({
+      slipTop: Number.NaN,
+      slipBottom: 900,
+      spanTop: 200,
+      topBarBottom: 48,
+      viewportHeight: 800,
+    }),
+    0,
+  );
+  assert.equal(
+    computeSlipScrollDelta({
+      slipTop: 200,
+      slipBottom: 900,
+      spanTop: 100,
+      topBarBottom: 48,
+      viewportHeight: 0,
+    }),
+    0,
+  );
 });

@@ -177,3 +177,51 @@ export function extractRelevantSnippet(
     segIndex,
   };
 }
+
+export interface SlipScrollInput {
+  readonly slipTop: number;
+  readonly slipBottom: number;
+  readonly spanTop: number;
+  readonly topBarBottom: number;
+  readonly viewportHeight: number;
+  readonly topMargin?: number;
+  readonly bottomMargin?: number;
+}
+
+/**
+ * Compute the positive vertical scroll delta (in pixels) needed to bring an
+ * open citation slip extending below the viewport fully into view while
+ * keeping the entire highlighted source span visible below the sticky top bar.
+ */
+export function computeSlipScrollDelta(input: SlipScrollInput): number {
+  const {
+    slipTop,
+    slipBottom,
+    spanTop,
+    topBarBottom,
+    viewportHeight,
+    topMargin = 12,
+    bottomMargin = 16,
+  } = input;
+
+  if (
+    !Number.isFinite(slipTop) ||
+    !Number.isFinite(slipBottom) ||
+    !Number.isFinite(spanTop) ||
+    !Number.isFinite(topBarBottom) ||
+    !Number.isFinite(viewportHeight) ||
+    viewportHeight <= 0
+  ) {
+    return 0;
+  }
+
+  const safeTop = Math.max(0, topBarBottom) + topMargin;
+  const safeBottom = viewportHeight - bottomMargin;
+  if (slipBottom <= safeBottom) return 0;
+
+  const needScrollDown = slipBottom - safeBottom;
+  const groupTop = Math.min(slipTop, spanTop);
+  const maxScrollDown = Math.max(0, groupTop - safeTop);
+  const delta = Math.min(needScrollDown, maxScrollDown);
+  return delta > 1 ? Math.round(delta) : 0;
+}
