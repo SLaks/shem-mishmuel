@@ -630,6 +630,45 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     setCoords({ left, top, width: slipWidth, tickX, placedAbove: shouldFlip });
   }, [activeEntry, clearSpanHighlight, customSize, rootAnchorEntry]);
 
+  const scrollSlipIntoView = useCallback((): void => {
+    const slipEl = slipRef.current;
+    const sheet = document.getElementById("sefer-sheet");
+    if (slipEl === null || sheet === null) return;
+
+    const slipRect = slipEl.getBoundingClientRect();
+    let spanTop = Number.POSITIVE_INFINITY;
+    for (const el of sheet.querySelectorAll<HTMLElement>(".cit-active")) {
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) continue;
+      if (r.top < spanTop) spanTop = r.top;
+    }
+    if (!Number.isFinite(spanTop)) {
+      const fallback = activeSpanRef.current?.getBoundingClientRect();
+      if (fallback !== undefined && (fallback.width > 0 || fallback.height > 0)) {
+        spanTop = fallback.top;
+      } else {
+        spanTop = slipRect.top;
+      }
+    }
+
+    const topBarBottom =
+      document.querySelector(".top-bar")?.getBoundingClientRect().bottom ?? 48;
+    const delta = computeSlipScrollDelta({
+      slipTop: slipRect.top,
+      slipBottom: slipRect.bottom,
+      spanTop,
+      topBarBottom,
+      viewportHeight: window.innerHeight,
+    });
+    if (delta > 0) {
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollBy({
+        top: delta,
+        behavior: prefersReduced ? "auto" : "smooth",
+      });
+    }
+  }, []);
+
   useLayoutEffect(() => {
     if (!isOpen) {
       clearSpanHighlight();
@@ -701,6 +740,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     anim.onfinish = () => {
       cleanup();
       recomputePosition();
+      scrollSlipIntoView();
     };
     anim.oncancel = cleanup;
   }, [
@@ -713,6 +753,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     manualHeightKey,
     cancelActiveHeightAnim,
     recomputePosition,
+    scrollSlipIntoView,
   ]);
 
   useEffect(() => {
@@ -729,49 +770,16 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     let raf2 = 0;
     raf1 = requestAnimationFrame(() => {
       raf2 = requestAnimationFrame(() => {
-        const slipEl = slipRef.current;
-        const sheet = document.getElementById("sefer-sheet");
-        if (slipEl === null || sheet === null) return;
-
-        const slipRect = slipEl.getBoundingClientRect();
-        let spanTop = Number.POSITIVE_INFINITY;
-        for (const el of sheet.querySelectorAll<HTMLElement>(".cit-active")) {
-          const r = el.getBoundingClientRect();
-          if (r.width === 0 && r.height === 0) continue;
-          if (r.top < spanTop) spanTop = r.top;
-        }
-        if (!Number.isFinite(spanTop)) {
-          const fallback = activeSpanRef.current?.getBoundingClientRect();
-          if (fallback !== undefined && (fallback.width > 0 || fallback.height > 0)) {
-            spanTop = fallback.top;
-          } else {
-            spanTop = slipRect.top;
-          }
-        }
-
-        const topBarBottom =
-          document.querySelector(".top-bar")?.getBoundingClientRect().bottom ?? 48;
-        const delta = computeSlipScrollDelta({
-          slipTop: slipRect.top,
-          slipBottom: slipRect.bottom,
-          spanTop,
-          topBarBottom,
-          viewportHeight: window.innerHeight,
-        });
-        if (delta > 0) {
-          const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          window.scrollBy({
-            top: delta,
-            behavior: prefersReduced ? "auto" : "smooth",
-          });
-        }
+        // When a height animation is in flight, anim.onfinish scrolls using the final height.
+        if (activeHeightAnimRef.current !== null) return;
+        scrollSlipIntoView();
       });
     });
     return () => {
       cancelAnimationFrame(raf1);
       cancelAnimationFrame(raf2);
     };
-  }, [isOpen, isMobileViewport, activeKey, contextParents.length, tabStates]);
+  }, [isOpen, isMobileViewport, activeKey, contextParents.length, tabStates, scrollSlipIntoView]);
 
   // Mobile: scroll origin span into top fifth when slip opens, and attach swipe-to-dismiss
   useEffect(() => {
@@ -866,10 +874,13 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
       }
       if (drag.lastSize !== null) {
         saveSlipSize(drag.lastSize);
+        requestAnimationFrame(() => {
+          scrollSlipIntoView();
+        });
       }
       resizeDragRef.current = null;
     },
-    [],
+    [scrollSlipIntoView],
   );
 
   const handleResizeReset = useCallback((e: MouseEvent<HTMLButtonElement>): void => {
@@ -925,8 +936,13 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
       }
       setCustomSize(next);
       saveSlipSize(next);
+      if (dh > 0) {
+        requestAnimationFrame(() => {
+          scrollSlipIntoView();
+        });
+      }
     },
-    [activeKey, customSize, isMobileViewport, manualHeightKey],
+    [activeKey, customSize, isMobileViewport, manualHeightKey, scrollSlipIntoView],
   );
 
   const handleTabListKeyDown = useCallback((e: KeyboardEvent<HTMLDivElement>): void => {
