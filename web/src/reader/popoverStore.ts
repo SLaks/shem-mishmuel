@@ -8,6 +8,7 @@
 import { useSyncExternalStore } from "react";
 import { cssEscapeId } from "../utils/format.ts";
 import type { SealStatus } from "../components/common/Icons.tsx";
+import { createSlipPulseDispatcher, type OpenSlipTargetRef } from "./slipHelpers.ts";
 
 export interface InlinePopoverMeta {
   readonly segIndex: number | null;
@@ -113,6 +114,7 @@ let glossPulseTimer: ReturnType<typeof setTimeout> | null = null;
 let slipAnchorEl: HTMLElement | null = null;
 let slipOverlapCitIds: readonly string[] = [];
 let slipPopHandler: (() => boolean) | null = null;
+const slipPulseDispatcher = createSlipPulseDispatcher();
 
 export function registerSlipPopHandler(fn: (() => boolean) | null): void {
   slipPopHandler = fn;
@@ -120,6 +122,16 @@ export function registerSlipPopHandler(fn: (() => boolean) | null): void {
 
 export function popNestedSlipIfAny(): boolean {
   return slipPopHandler !== null ? slipPopHandler() : false;
+}
+
+export function registerSlipPulseHandler(
+  fn: ((target: OpenSlipTargetRef) => boolean) | null,
+): void {
+  slipPulseDispatcher.register(fn);
+}
+
+export function triggerSlipPulseIfOpen(target: OpenSlipTargetRef): boolean {
+  return slipPulseDispatcher.triggerIfOpen(target);
 }
 
 export function setSlipAnchorEl(el: HTMLElement | null): void {

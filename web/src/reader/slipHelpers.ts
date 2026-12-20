@@ -311,3 +311,40 @@ export function extractPointedAnchorText(
   const slice = pointed.slice(pStart, pEnd).trim();
   return slice !== "" ? slice : fallbackText;
 }
+
+export interface OpenSlipTargetRef {
+  readonly kind: "cit" | "par" | "sr";
+  readonly id: string;
+}
+
+/**
+ * Return true when a clicked citation, parallel, or self-ref matches the
+ * currently open active slip card so clicking it again pulses the popup.
+ */
+export function shouldPulseOpenSlip(
+  open: OpenSlipTargetRef | null,
+  clicked: OpenSlipTargetRef | null,
+): boolean {
+  if (open === null || clicked === null) return false;
+  if (open.id === "" || clicked.id === "") return false;
+  return open.kind === clicked.kind && open.id === clicked.id;
+}
+
+export interface SlipPulseDispatcher {
+  readonly register: (fn: ((target: OpenSlipTargetRef) => boolean) | null) => void;
+  readonly triggerIfOpen: (target: OpenSlipTargetRef) => boolean;
+}
+
+/**
+ * Pure, DOM-free callback dispatcher bridging click events in the reader to
+ * the currently mounted active CitationSlip pulse animation.
+ */
+export function createSlipPulseDispatcher(): SlipPulseDispatcher {
+  let handler: ((target: OpenSlipTargetRef) => boolean) | null = null;
+  return {
+    register: (fn) => {
+      handler = fn;
+    },
+    triggerIfOpen: (target) => (handler !== null ? handler(target) : false),
+  };
+}

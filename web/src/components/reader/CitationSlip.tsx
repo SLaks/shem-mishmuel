@@ -15,6 +15,7 @@ import { attachBottomSheetSwipe } from "../../../bottom-sheet.js";
 import { maamarQueryOptions } from "../../data/queries.ts";
 import {
   authorNameUi,
+  formatHebrewYearDisplay,
   formatRefUi,
   getUiDir,
   getUiStrings,
@@ -29,6 +30,7 @@ import {
   getSlipAnchorEl,
   getSlipOverlapCitIds,
   registerSlipPopHandler,
+  registerSlipPulseHandler,
   setSlipAnchorEl,
   setSlipOverlapCitIds,
 } from "../../reader/popoverStore.ts";
@@ -37,6 +39,8 @@ import {
   computeSlipScrollDelta,
   extractPointedAnchorText,
   resolveSlipCardHeightStyle,
+  shouldPulseOpenSlip,
+  type OpenSlipTargetRef,
   type SlipSize,
 } from "../../reader/slipHelpers.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
@@ -335,6 +339,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     readonly cardEl: HTMLElement;
     readonly savedOverflow: string;
   } | null>(null);
+  const activePulseAnimRef = useRef<Animation | null>(null);
   const skipNextHeightAnimRef = useRef(false);
 
   const cancelActiveHeightAnim = useCallback((): number | null => {
@@ -710,6 +715,78 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
       cancelAnimationFrame(rafId);
     };
   }, [isOpen, activeKey, contextParents.length, tabStates, recomputePosition, clearSpanHighlight]);
+
+  const pulseActiveCard = useCallback((): void => {
+    const cardEl = slipRef.current?.querySelector<HTMLElement>('aside[data-slip-role="active"]');
+    if (cardEl === null || cardEl === undefined) return;
+    if (activePulseAnimRef.current !== null) {
+      activePulseAnimRef.current.cancel();
+      activePulseAnimRef.current = null;
+    }
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof cardEl.animate !== "function"
+    ) {
+      return;
+    }
+    cardEl.setAttribute("data-slip-pulse", "true");
+    const anim = cardEl.animate(
+      [
+        { transform: "scale(1)", boxShadow: "var(--e1)" },
+        {
+          transform: "scale(1.018)",
+          boxShadow: "0 0 0 3px color-mix(in srgb, var(--slate) 32%, transparent), var(--e2)",
+        },
+        { transform: "scale(1)", boxShadow: "var(--e1)" },
+      ],
+      {
+        duration: 280,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
+    );
+    activePulseAnimRef.current = anim;
+    const cleanup = (): void => {
+      if (activePulseAnimRef.current === anim) {
+        activePulseAnimRef.current = null;
+        cardEl.removeAttribute("data-slip-pulse");
+      }
+    };
+    anim.onfinish = cleanup;
+    anim.oncancel = cleanup;
+  }, []);
+
+  const openTargetRef = useMemo<OpenSlipTargetRef | null>(() => {
+    if (activeEntry === null) return null;
+    if (activeEntry.kind === "cit") return { kind: "cit", id: activeEntry.cit.citation_id };
+    if (activeEntry.kind === "par") return { kind: "par", id: activeEntry.par.parallel_id };
+    return { kind: "sr", id: activeEntry.sr.self_ref_id };
+  }, [activeEntry]);
+
+  useEffect(() => {
+    let rafId: number | null = null;
+    registerSlipPulseHandler((clicked) => {
+      if (!shouldPulseOpenSlip(openTargetRef, clicked)) return false;
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        recomputePosition();
+        scrollSlipIntoView();
+      });
+      pulseActiveCard();
+      return true;
+    });
+    return () => {
+      registerSlipPulseHandler(null);
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (activePulseAnimRef.current !== null) {
+        activePulseAnimRef.current.cancel();
+        activePulseAnimRef.current = null;
+      }
+    };
+  }, [openTargetRef, pulseActiveCard, recomputePosition, scrollSlipIntoView]);
 
   useLayoutEffect(() => {
     if (!isOpen || isMobileViewport) {
@@ -2494,7 +2571,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             </h3>
             {srTargetToc !== undefined && (
               <span className={styles["subMeta"] ?? ""} dir="rtl">
-                {[srTargetToc.section_title_he, srTargetToc.year_he].filter(Boolean).join(" · ")}
+                {[srTargetToc.section_title_he, formatHebrewYearDisplay(srTargetToc.year_he)].filter(Boolean).join(" · ")}
               </span>
             )}
           </div>

@@ -360,4 +360,47 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     expect(mergedText).toContain("הערה פרטית שלי");
     expect(mergedText).toContain("חידוש חברותא לבדיקה");
   });
+
+  test("Focus mode fills full width, Study Desk keeps main column wide at 1920px, and re-clicking open citation pulses popup", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+
+    // 1. Focus mode collapses ToC and expands #view-reader across the viewport (not trapped in 350px column)
+    await page.locator("#btn-focus-mode").click();
+    await expect(page.locator("html")).toHaveAttribute("data-focus-mode", "true");
+    const readerBox = await page.locator("#view-reader").boundingBox();
+    expect(readerBox).not.toBeNull();
+    expect(readerBox.width).toBeGreaterThan(1500);
+    await page.locator("#btn-focus-mode").click();
+    await expect(page.locator("html")).not.toHaveAttribute("data-focus-mode");
+
+    // 2. Open citation 6, pin to Study Desk at 1920px, and verify #sefer-sheet stays wide (>= 850px)
+    const citId = firstMaamar.citations[5].citation_id;
+    const anchor = page.locator(`.cit-phrase[data-cit-id="${citId}"], .cit-sup[data-cit-id="${citId}"]`).first();
+    await anchor.click();
+    const slip = page.locator("#citation-slip").getByRole("dialog").first();
+    await expect(slip).toBeVisible();
+    const deskBtn = slip.getByRole("button", { name: "שולחן לימוד" });
+    await deskBtn.click();
+    await expect(page.getByRole("complementary", { name: /שולחן הלימוד/ })).toBeVisible();
+    const sheetBox = await page.locator("#sefer-sheet").boundingBox();
+    expect(sheetBox).not.toBeNull();
+    expect(sheetBox.width).toBeGreaterThan(850);
+    await deskBtn.click();
+    await expect(page.getByRole("complementary", { name: /שולחן הלימוד/ })).toBeHidden();
+
+    // 3. Re-clicking the already-open citation pulses the popup via WAAPI
+    await anchor.click();
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const card = document.querySelector('#citation-slip aside[data-slip-role="active"]');
+          return card ? card.getAnimations().length > 0 || card.getAttribute("data-slip-pulse") === "true" : false;
+        }),
+      )
+      .toBe(true);
+  });
 });

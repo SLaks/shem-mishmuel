@@ -34,6 +34,7 @@ import {
   sectionTitleUi,
   seferTitleUi,
   streamLabelUi,
+  formatHebrewYearDisplay,
   yearDisplayUi,
 } from "../../i18n/strings.ts";
 import {
@@ -385,7 +386,11 @@ const TopicsQuestionsTab = memo(function TopicsQuestionsTab({
         [
           km.label_he,
           km.question_summary_he ?? "",
-          ...km.occurrences.flatMap((o) => [o.title_he, o.year_he ?? ""]),
+          ...km.occurrences.flatMap((o) => [
+            o.title_he,
+            o.year_he ?? "",
+            formatHebrewYearDisplay(o.year_he ?? ""),
+          ]),
         ],
         q,
         { domain: "topic" },
@@ -562,7 +567,7 @@ const TopicsQuestionsTab = memo(function TopicsQuestionsTab({
               const yrLbl =
                 te !== undefined
                   ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
-                  : occ.year_he ?? "";
+                  : formatHebrewYearDisplay(occ.year_he ?? "");
               const href =
                 actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
                 `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
@@ -818,7 +823,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
                         href={href}
                       >
                         <div className="chip-meta-en" dir={dir}>
-                          {occ.parsha_id ?? ""} · {occ.year_he ?? ""}
+                          {occ.parsha_id ?? ""} · <bdi dir="rtl">{formatHebrewYearDisplay(occ.year_he ?? "")}</bdi>
                         </div>
                         <div dir="rtl">{occ.title_he}</div>
                       </a>
@@ -882,7 +887,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
                 const yrLbl =
                   te !== undefined
                     ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
-                    : occ.year_he ?? "";
+                    : formatHebrewYearDisplay(occ.year_he ?? "");
                 const href =
                   actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
                   `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
@@ -951,7 +956,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
                 const yrLbl =
                   te !== undefined
                     ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
-                    : occ.year_he ?? "";
+                    : formatHebrewYearDisplay(occ.year_he ?? "");
                 const href =
                   actions.buildMaamarUrl?.(occ.maamar_id, {
                     seg: occ.seg_index_a ?? occ.seg_index_b ?? null,
@@ -1016,7 +1021,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
                 const yrLbl =
                   te !== undefined
                     ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
-                    : occ.year_he ?? "";
+                    : formatHebrewYearDisplay(occ.year_he ?? "");
                 const href =
                   actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
                   `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
@@ -1072,7 +1077,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
         const yrLbl =
           te !== undefined
             ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
-            : trd.year_he ?? "";
+            : formatHebrewYearDisplay(trd.year_he ?? "");
         const targetHref =
           actions.buildMaamarUrl?.(trd.maamar_id) ?? `/maamar/${trd.maamar_id}`;
         return (

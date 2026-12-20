@@ -49,9 +49,9 @@ const ERA_PRE_WWI_SOCHATCHOV: HistoricalEraBandMeta = {
   yearStart: 5670,
   yearEnd: 5674,
   shortLabelHe: "סוכטשוב",
-  labelHe: "סוכטשוב (תר״ע–תרע״ד)",
+  labelHe: "סוכטשוב (עת״ר–תער״ד)",
   labelEn: "Pre-WWI Sochatchov (5670–5674)",
-  yearsRangeHe: "תר״ע–תרע״ד",
+  yearsRangeHe: "עת״ר–תער״ד",
 };
 
 const ERA_WWI_REFUGEE_LODZ: HistoricalEraBandMeta = {
@@ -60,9 +60,9 @@ const ERA_WWI_REFUGEE_LODZ: HistoricalEraBandMeta = {
   yearStart: 5675,
   yearEnd: 5678,
   shortLabelHe: "לודז׳ במלחמה",
-  labelHe: "לודז׳ במלחמה (תרע״ה–תרע״ח)",
+  labelHe: "לודז׳ במלחמה (תער״ה–תער״ח)",
   labelEn: "Wartime Lodz (5675–5678)",
-  yearsRangeHe: "תרע״ה–תרע״ח",
+  yearsRangeHe: "תער״ה–תער״ח",
 };
 
 const ERA_POST_WWI_OTWOCK: HistoricalEraBandMeta = {
@@ -71,9 +71,9 @@ const ERA_POST_WWI_OTWOCK: HistoricalEraBandMeta = {
   yearStart: 5679,
   yearEnd: 5686,
   shortLabelHe: "אוטבוצק",
-  labelHe: "אוטבוצק (תרע״ט–תרפ״ו)",
+  labelHe: "אוטבוצק (תער״ט–תרפ״ו)",
   labelEn: "Post-WWI Otwock (5679–5686)",
-  yearsRangeHe: "תרע״ט–תרפ״ו",
+  yearsRangeHe: "תער״ט–תרפ״ו",
 };
 
 export const HISTORICAL_ERA_BANDS: readonly HistoricalEraBandMeta[] = [

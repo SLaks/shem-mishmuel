@@ -32,6 +32,8 @@ export function resolveCitationParam<T extends { readonly _num: number; readonly
 
 export function inferAuditSectionFromId(auditId: string | null | undefined): string | null;
 
+export function formatHebrewYearDisplay(text: string | null | undefined): string;
+
 export function formatOccasionLabel(
   labelHe: string,
   yearNum?: number | null,

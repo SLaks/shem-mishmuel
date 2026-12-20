@@ -381,7 +381,7 @@ export function getSegmentInlineSubheadings(
 }
 
 /**
- * Partition a maamar's apparatus per segment into *Ohev Yisrael*-style dual tiers:
+ * Partition a maamar's apparatus per segment into dual tiers:
  *   - Tier 1 (`biur`): inline `step_he` subheadings, `glosses_he`, `rashei_tevos`, `typos`
  *   - Tier 2 (`tziyun`): `citations`, `parallels`, `self_refs`
  * filtered according to the active `ReadingLensCapabilities`.

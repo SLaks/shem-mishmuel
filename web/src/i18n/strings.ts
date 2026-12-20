@@ -5,6 +5,7 @@
 
 import lexicon from "../../matching-lexicon.json" with { type: "json" };
 import {
+  formatHebrewYearDisplay,
   formatOccasionLabel,
   formatRefUi,
   intToGematria,
@@ -635,7 +636,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     loadError: (msg) => `שגיאה בטעינת הנתונים: ${msg}`,
 
     folioCenterTitle: "שם משמואל",
-    folioSecYear: (secHe, yrHe) => `${secHe} · שנת ${yrHe}`,
+    folioSecYear: (secHe, yrHe) => `${secHe} · שנת ${formatHebrewYearDisplay(yrHe)}`,
     chapterSiblingBadge: (idx, total) =>
       `מאמר ${intToGematria(idx)} מתוך ${intToGematria(total)} בפרק`,
     mavoTitle: "מבוא למאמר ומפת המהלך",
@@ -987,14 +988,14 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     lens0Label: "דף נקי",
     lens0Title: "0: דף נקי — לשון המקור הטהורה ללא כותרות משנה ומראי מקומות",
     lens1Label: "ביאור",
-    lens1Title: "1: ביאור — ניקוד, פיסוק, כותרות משנה (אוהב ישראל) וביאורי מונחים",
+    lens1Title: "1: ביאור — ניקוד, פיסוק, כותרות משנה וביאורי מונחים",
     lens2Label: "מקור וציון",
     lens2Title: "2: מקור וציון — בתוספת מבוא, ציוני מקורות ומראי מקומות",
     lens3Label: "בית מדרש",
     lens3Title: "3: בית מדרש — מהדורת העיון המלאה עם עיונים, מקבילות, מפרשים וקשרי המשך",
     lens4Label: "מדעי / ביקורתי",
     lens4Title: "4: מדעי / ביקורתי — בתוספת תיקוני דפוס [צ״ל] בגוף הטקסט והשוואת לשון ונוסח פתוחה",
-    prefsInlineSubheadings: "כותרות משנה בין הפסקאות (סגנון אוהב ישראל)",
+    prefsInlineSubheadings: "כותרות משנה בין הפסקאות",
     prefsPivotBold: "הדגשת מילות ציר במהלך (להבין · אבל באמת · ובזה יובן)",
     wordLookupBtn: "מילון מילים",
     wordLookupBtnTitle: "חיפוש מילה בקונקורדנציית שם משמואל ובמילון ספריא (Alt+Click)",
@@ -1069,13 +1070,13 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     printPresetHeading: "תבניות הכנה לשבת ולמגיד שיעור:",
     printPreset1m: "1 דק׳ · ניצוץ לשולחן שבת",
     printPreset5m: "5 דק׳ · דבר תורה תמציתי",
-    printPreset30m: "30+ דק׳ · דף חבורה מלא (אוהב ישראל)",
-    printOptDualBand: "הפרדת אוהב ישראל: רצועת ביאורים מעל רצועת ציונים בשני טורים",
+    printPreset30m: "30+ דק׳ · דף חבורה מלא (שתי רצועות)",
+    printOptDualBand: "הפרדת רצועות: רצועת ביאורים מעל רצועת ציונים בשני טורים",
     printOptQrCode: "הוסף קוד QR בפינת הדף לחזרה למהדורה הדיגיטלית",
     printQrCaption: "סרוק לחזרה למאמר החי",
 
     subtabRiver: "נהר השנים",
-    riverHeading: "נהר השנים ומטריצת ההשוואה (תר״ע–תרפ״ו)",
+    riverHeading: "נהר השנים ומטריצת ההשוואה (עת״ר–תרפ״ו)",
     riverSubtitle:
       "התפתחות מאמרי שם משמואל על אותו מקור וקושיא לאורך תקופות סוכטשוב, לודז׳ במלחמה ואוטבוצק, כולל גשרי פרשה ומועד",
     riverModeToggleAria: "תצוגת נהר השנים או מטריצה",
@@ -1084,9 +1085,9 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     riverBridgesOnlyBtn: "גשרי פרשה ומועד בלבד",
     riverCalendarBridgeTag: "גשר פרשה–מועד",
     riverYearsUnit: "שנים",
-    riverEraSochatchov: "סוכטשוב (תר״ע–תרע״ד)",
-    riverEraLodz: "לודז׳ במלחמה (תרע״ה–תרע״ח)",
-    riverEraOtwock: "אוטבוצק (תרע״ט–תרפ״ו)",
+    riverEraSochatchov: "סוכטשוב (עת״ר–תער״ד)",
+    riverEraLodz: "לודז׳ במלחמה (תער״ה–תער״ח)",
+    riverEraOtwock: "אוטבוצק (תער״ט–תרפ״ו)",
     riverLegendSelfRef: "הפניה עצמית מפורשת",
     riverLegendEvolution: "התפתחות בין-שנתית / גשר מועד",
     riverSvgAria: (title) => `נהר השנים עבור ${title}`,
@@ -1573,7 +1574,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     lens3Title: "3: Beit Midrash — full study edition with Iyunim, parallels, expounders, and backlinks",
     lens4Label: "Critical",
     lens4Title: "4: Critical Apparatus — adds inline [צ״ל] print-typo brackets and auto-expanded quote word-diff",
-    prefsInlineSubheadings: "Inline Section Subheadings (Ohev Yisrael style)",
+    prefsInlineSubheadings: "Inline Section Subheadings",
     prefsPivotBold: "Bold Discourse Pivots (X-Ray rhetorical hinges)",
     wordLookupBtn: "Word Lookup",
     wordLookupBtnTitle: "Look up any word in the Shem MiShmuel Concordance & Sefaria Lexicon (Alt+Click)",
@@ -1648,8 +1649,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     printPresetHeading: "Shabbos & Maggid Shiur Presets:",
     printPreset1m: "1 min · Shabbos Table Spark",
     printPreset5m: "5 min · Concise Dvar Torah",
-    printPreset30m: "30+ min · Full Dual-Band Chaburah (Ohev Yisrael)",
-    printOptDualBand: "Ohev Yisrael dual-band separation (2-column Biurim above 2-column Tziyunim)",
+    printPreset30m: "30+ min · Full Dual-Band Chaburah",
+    printOptDualBand: "Dual-band separation (2-column Biurim above 2-column Tziyunim)",
     printOptQrCode: "Include corner SVG QR code linking back to the live digital edition",
     printQrCaption: "Scan to open live discourse",
 
@@ -1985,7 +1986,8 @@ export function sectionTitleUi(lang: UiLang, secId: string, fallbackHe: string):
 }
 
 export function eraLabelUi(lang: UiLang, eraCode: string, fallbackHe: string): string {
-  return lang === "en" ? ERA_LABELS_EN[eraCode] || fallbackHe : fallbackHe;
+  const dispHe = formatHebrewYearDisplay(fallbackHe);
+  return lang === "en" ? ERA_LABELS_EN[eraCode] || dispHe : dispHe;
 }
 
 export function seferTitleUi(seferHe: string): string {
@@ -2024,7 +2026,8 @@ export function formatOccasionUi(
 }
 
 export function yearDisplayUi(lang: UiLang, yrHe: string, yrNum?: number | null): string {
-  return lang === "en" ? (yrNum !== undefined && yrNum !== null && yrNum !== 0 ? String(yrNum) : yrHe) : yrHe;
+  const dispHe = formatHebrewYearDisplay(yrHe);
+  return lang === "en" ? (yrNum !== undefined && yrNum !== null && yrNum !== 0 ? String(yrNum) : dispHe) : dispHe;
 }
 
 export function streamLabelUi(
@@ -2042,4 +2045,4 @@ export function courtLabelUi(lang: UiLang, courtId?: string | null): string {
   return COURT_LABELS_HE[courtId] || courtId;
 }
 
-export { formatRefUi };
+export { formatHebrewYearDisplay, formatRefUi };

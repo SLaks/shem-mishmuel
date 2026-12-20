@@ -31,7 +31,7 @@ test.describe("Table of Contents, Axes, Search & Return Trail", () => {
     await yearTab.click();
     await expect(page).toHaveURL(/axis=year/);
     await expect(yearTab).toHaveAttribute("aria-current", "true");
-    await expect(toc.getByText("שנת תרע\"א").first()).toBeVisible();
+    await expect(toc.getByText("שנת תער\"א").first()).toBeVisible();
 
     await occasionsTab.click();
     await expect(page).toHaveURL(/axis=occasions/);

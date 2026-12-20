@@ -68,6 +68,7 @@ import {
   setSlipOverlapCitIds,
   showInlinePopover,
   showPreviewPopover,
+  triggerSlipPulseIfOpen,
 } from "../../reader/popoverStore.ts";
 import {
   getAppBridgeActions,
@@ -1950,6 +1951,12 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
         setSlipAnchorEl(citTarget);
         const ids = (citTarget.dataset["citIds"] ?? "").split(" ").filter(Boolean);
         setSlipOverlapCitIds(ids);
+        const isPlainClick =
+          e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+        const cid = citTarget.dataset["citId"] ?? "";
+        if (isPlainClick && cid !== "") {
+          triggerSlipPulseIfOpen({ kind: "cit", id: cid });
+        }
         return;
       }
 
@@ -1960,6 +1967,17 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
         hidePreview();
         setSlipAnchorEl(parTarget);
         setSlipOverlapCitIds([]);
+        const isPlainClick =
+          e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+        if (isPlainClick) {
+          const parId = parTarget.dataset["parId"] ?? "";
+          const srId = parTarget.dataset["selfrefId"] ?? "";
+          if (parId !== "") {
+            triggerSlipPulseIfOpen({ kind: "par", id: parId });
+          } else if (srId !== "") {
+            triggerSlipPulseIfOpen({ kind: "sr", id: srId });
+          }
+        }
         return;
       }
 
@@ -2502,7 +2520,7 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
   };
 
   return (
-    <main className="reader-stage">
+    <main className={pinnedPanes.length > 0 ? "reader-stage has-desk" : "reader-stage"}>
       <div
         id="reading-progress-bar"
         className="reading-progress-bar no-print"

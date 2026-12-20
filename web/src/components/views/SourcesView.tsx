@@ -20,6 +20,7 @@ import {
   getUiDir,
   getUiStrings,
   sectionTitleUi,
+  formatHebrewYearDisplay,
   yearDisplayUi,
 } from "../../i18n/strings.ts";
 import {
@@ -155,7 +156,7 @@ const SourceLocusCard = memo(function SourceLocusCard({
           const yrLbl =
             te !== undefined
               ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
-              : app.year_he ?? "";
+              : formatHebrewYearDisplay(app.year_he ?? "");
           const roleLbl =
             uiLang === "en"
               ? APPEARANCE_ROLE_EN[app.role_in_maamar ?? ""] ??

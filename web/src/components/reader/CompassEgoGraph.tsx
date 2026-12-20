@@ -1,7 +1,7 @@
 import { memo, useCallback, type KeyboardEvent, type ReactNode } from "react";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions } from "../../state/appBridge.ts";
-import type { UiLang } from "../../types/corpus.ts";
+import type { GraphTrailStop, UiLang } from "../../types/corpus.ts";
 import { safeHttpUrl } from "../../utils/format.ts";
 import { CloseIcon, ExternalLinkIcon } from "../common/Icons.tsx";
 
@@ -60,34 +60,30 @@ export const CompassEgoGraph = memo(function CompassEgoGraph({
 
   if (!isOpen) return null;
 
-  const trailCandidates = [
+  const seenTrailIds = new Set<string>();
+  const trailStops: GraphTrailStop[] = [];
+  for (const c of [
     ...quadrants.rightPredecessors,
     ...quadrants.leftEvolutions,
     ...quadrants.bottomConcepts,
-  ].filter(
-    (n): n is CompassNodeItem & { readonly targetMaamarId: string } =>
-      n.targetMaamarId !== undefined && n.targetMaamarId !== "",
-  );
+  ]) {
+    if (c.targetMaamarId === undefined || c.targetMaamarId === "") continue;
+    if (seenTrailIds.has(c.targetMaamarId)) continue;
+    seenTrailIds.add(c.targetMaamarId);
+    trailStops.push({
+      maamarId: c.targetMaamarId,
+      segIndex: c.targetSegIndex ?? null,
+      labelHe: c.labelHe,
+      ...(c.subLabelHe !== undefined ? { edgeLabelHe: c.subLabelHe } : {}),
+    });
+    if (trailStops.length >= 6) break;
+  }
 
   const handleLaunchTrail = (): void => {
-    if (trailCandidates.length === 0) return;
-    const seen = new Set<string>();
-    const stops = [];
-    for (const c of trailCandidates) {
-      if (seen.has(c.targetMaamarId)) continue;
-      seen.add(c.targetMaamarId);
-      stops.push({
-        maamarId: c.targetMaamarId,
-        segIndex: c.targetSegIndex ?? null,
-        labelHe: c.labelHe,
-        ...(c.subLabelHe !== undefined ? { edgeLabelHe: c.subLabelHe } : {}),
-      });
-      if (stops.length >= 6) break;
-    }
-    if (stops.length === 0) return;
+    if (trailStops.length < 2) return;
     actions.startGraphTrail?.({
       titleHe: centerTitleHe,
-      stops,
+      stops: trailStops,
       currentIndex: 0,
     });
   };
@@ -175,7 +171,7 @@ export const CompassEgoGraph = memo(function CompassEgoGraph({
           {dict.compassHeading}
         </h3>
         <div className="compass-ego-actions">
-          {trailCandidates.length > 0 && (
+          {trailStops.length >= 2 && (
             <button
               type="button"
               className="subtle-btn"

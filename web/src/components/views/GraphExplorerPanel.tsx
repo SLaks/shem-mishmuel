@@ -10,6 +10,7 @@ import {
   getUiDir,
   getUiStrings,
   sectionTitleUi,
+  formatHebrewYearDisplay,
   yearDisplayUi,
 } from "../../i18n/strings.ts";
 import { getAppBridgeActions } from "../../state/appBridge.ts";
@@ -408,7 +409,7 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
               >
                 {flatTocList.map((entry) => (
                   <option key={entry.maamar_id} value={entry.maamar_id}>
-                    {entry.header_he} ({entry.year_he ?? ""})
+                    {entry.header_he} ({formatHebrewYearDisplay(entry.year_he ?? "")})
                   </option>
                 ))}
               </select>
@@ -425,7 +426,7 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
               >
                 {flatTocList.map((entry) => (
                   <option key={entry.maamar_id} value={entry.maamar_id}>
-                    {entry.header_he} ({entry.year_he ?? ""})
+                    {entry.header_he} ({formatHebrewYearDisplay(entry.year_he ?? "")})
                   </option>
                 ))}
               </select>
@@ -456,7 +457,7 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
                     <strong>
                       #{rIdx + 1} · IDF Cost {route.totalCost.toFixed(2)}
                     </strong>
-                    {maamarStops.length >= 2 && (
+                    {new Set(maamarStops.map((s) => s.maamarId)).size >= 2 && (
                       <button
                         type="button"
                         className="kinyan-reveal-btn"

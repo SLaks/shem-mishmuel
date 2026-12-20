@@ -3547,12 +3547,16 @@ a.source-license-chip:hover {
 
 /* Focus Mode (Collapse ToC on Desktop) */
 @media (min-width: 981px) {
+  [data-focus-mode="true"] .workspace[data-active-view="reader"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
   [data-focus-mode="true"] .toc-sidebar {
     display: none;
   }
   [data-focus-mode="true"] .reader-stage {
-    max-width: 100%;
+    max-width: 960px;
     padding-inline: 2rem;
+    margin-inline: auto;
   }
   [data-focus-mode="true"] .sefer-sheet {
     margin-inline: auto;
@@ -3891,6 +3895,7 @@ a.source-license-chip:hover {
     grid-template-columns: auto minmax(0, 1fr) 440px;
     align-items: start;
   }
+  [data-focus-mode="true"] .workspace.drawer-docked[data-active-view="reader"],
   .workspace.drawer-docked[data-focus="true"] {
     grid-template-columns: minmax(0, 1fr) 440px;
   }
@@ -4571,7 +4576,7 @@ a.mistake-item-loc:hover {
   display: inline !important;
 }
 
-/* Ohev Yisrael-Style Centered Inline step_he Subheadings */
+/* Centered Inline step_he Subheadings */
 .inline-step-subheading {
   text-align: center;
   font-family: var(--font-biur);
@@ -4761,7 +4766,7 @@ a.mistake-item-loc:hover {
   color: var(--btn-primary-ink);
 }
 
-/* 2-Tier Ohev Yisrael Apparatus: Biurei Shem MiShmuel + Tziyunei Shem MiShmuel */
+/* 2-Tier Apparatus: Biurei Shem MiShmuel + Tziyunei Shem MiShmuel */
 .biurim-section {
   margin-top: var(--s6);
   padding-top: var(--s4);
@@ -5284,11 +5289,23 @@ a.mistake-item-loc:hover {
 
 /* RTL Sliding Stacked Panes (Shulchan HaLimud) & Mobile Inline Popins */
 @media (min-width: 1280px) {
+  .workspace:has(.reader-with-desk) {
+    max-width: min(100%, 1920px);
+  }
+  .reader-stage.has-desk,
+  [data-focus-mode="true"] .reader-stage.has-desk {
+    max-width: min(100%, 1600px);
+  }
   .reader-with-desk {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--s4);
     align-items: start;
+    justify-content: center;
+  }
+  .reader-with-desk > .sefer-sheet {
+    max-width: 960px;
+    width: 100%;
   }
 }
 
@@ -5304,6 +5321,12 @@ a.mistake-item-loc:hover {
   .sliding-pane-stack {
     position: sticky;
     top: calc(var(--topbar-h, 48px) + 8px);
+    max-width: 380px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .workspace:not(.drawer-docked) .sliding-pane-stack {
     max-width: 560px;
   }
 }
@@ -5600,7 +5623,7 @@ a.mistake-item-loc:hover {
   color: var(--ink-3);
 }
 
-/* Print Presets & Dual-Band Ohev Yisrael Shabbos Print + Corner QR */
+/* Print Presets & Dual-Band Shabbos Print + Corner QR */
 .print-presets-row {
   display: grid;
   grid-template-columns: 1fr;

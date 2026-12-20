@@ -6,7 +6,7 @@ import {
   yearDisplayUi,
 } from "../../i18n/strings.ts";
 import { getAppBridgeActions } from "../../state/appBridge.ts";
-import type { TocEntry, UiLang } from "../../types/corpus.ts";
+import type { GraphTrailStop, TocEntry, UiLang } from "../../types/corpus.ts";
 
 export interface ConnectedBacklinkItem {
   readonly maamarId: string;
@@ -35,20 +35,26 @@ export const BacklinksFooter = memo(function BacklinksFooter({
   const dir = getUiDir(uiLang);
   const actions = getAppBridgeActions();
 
+  const seenStopIds = new Set<string>();
+  const trailStops: GraphTrailStop[] = [];
+  for (const it of items) {
+    const te = tocById[it.maamarId];
+    if (te === undefined || seenStopIds.has(it.maamarId)) continue;
+    seenStopIds.add(it.maamarId);
+    trailStops.push({
+      maamarId: it.maamarId,
+      segIndex: it.segIndex,
+      labelHe: te.header_he ?? it.maamarId,
+      edgeLabelHe: it.relationHe,
+    });
+    if (trailStops.length >= 8) break;
+  }
+
   const handleStartTrail = (): void => {
-    const stops = items
-      .filter((it) => tocById[it.maamarId] !== undefined)
-      .slice(0, 8)
-      .map((it) => ({
-        maamarId: it.maamarId,
-        segIndex: it.segIndex,
-        labelHe: tocById[it.maamarId]?.header_he ?? it.maamarId,
-        edgeLabelHe: it.relationHe,
-      }));
-    if (stops.length === 0) return;
+    if (trailStops.length < 2) return;
     actions.startGraphTrail?.({
       titleHe: currentMaamarTitleHe,
-      stops,
+      stops: trailStops,
       currentIndex: 0,
     });
   };
@@ -65,7 +71,7 @@ export const BacklinksFooter = memo(function BacklinksFooter({
             <strong>{dict.backlinksHeading(items.length)}</strong>
             <div className="backlinks-sub">{dict.backlinksSubtitle}</div>
           </div>
-          {items.length >= 2 && (
+          {trailStops.length >= 2 && (
             <button
               type="button"
               className="subtle-btn"

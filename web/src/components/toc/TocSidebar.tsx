@@ -14,6 +14,7 @@ import {
   OCCASION_BUCKET_LABELS_EN,
   SECTION_LABELS_EN,
   eraLabelUi,
+  formatHebrewYearDisplay,
   formatOccasionUi,
   getUiDir,
   getUiStrings,
@@ -38,6 +39,7 @@ function matchesTocQuery(entry: TocEntry, q: string): boolean {
       entry.dibur_hamatchil_he,
       entry.one_line_summary_he ?? "",
       entry.year_he ?? "",
+      formatHebrewYearDisplay(entry.year_he ?? ""),
       entry.year_numeric !== undefined ? String(entry.year_numeric) : "",
       entry.occasion_label_he,
       entry.section_title_he ?? "",
@@ -86,23 +88,24 @@ function renderTocOccasion(
   yearNum: number | null | undefined,
   yearHe: string,
 ): ReactNode {
-  const formatted = formatOccasionUi(uiLang, labelHe, yearNum, yearHe);
-  if (uiLang === "en" && yearHe !== "") {
-    const prefix = `${yearHe} · `;
+  const dispYearHe = formatHebrewYearDisplay(yearHe);
+  const formatted = formatOccasionUi(uiLang, labelHe, yearNum, dispYearHe);
+  if (uiLang === "en" && dispYearHe !== "") {
+    const prefix = `${dispYearHe} · `;
     if (formatted.startsWith(prefix)) {
       return (
         <>
-          <bdi dir="rtl">{yearHe}</bdi>
+          <bdi dir="rtl">{dispYearHe}</bdi>
           {" · "}
           <bdi dir="ltr">{formatted.slice(prefix.length)}</bdi>
         </>
       );
     }
-    if (formatted === `Year ${yearHe}`) {
+    if (formatted === `Year ${dispYearHe}`) {
       return (
         <>
           {"Year "}
-          <bdi dir="rtl">{yearHe}</bdi>
+          <bdi dir="rtl">{dispYearHe}</bdi>
         </>
       );
     }
@@ -327,7 +330,7 @@ export const TocSidebar = memo(function TocSidebar(): ReactNode {
               .filter((m) => matchesTocQuery(m, q));
             return {
               yrKey: `yr:${sec.section_id}:${String(yr.year_numeric)}`,
-              yearHe: yr.year_he,
+              yearHe: formatHebrewYearDisplay(yr.year_he),
               historicalEra: yr.historical_era ?? "",
               eraLabelHe: yr.era_label_he ?? "",
               matching,
@@ -365,7 +368,7 @@ export const TocSidebar = memo(function TocSidebar(): ReactNode {
       if (matching.length === 0) continue;
       out.push({
         secKey: `chron:${String(yr.year_numeric)}`,
-        yearHe: yr.year_he,
+        yearHe: formatHebrewYearDisplay(yr.year_he),
         historicalEra: yr.historical_era ?? "",
         eraLabelHe: yr.era_label_he ?? "",
         historicalNoteHe: yr.historical_note_he ?? "",

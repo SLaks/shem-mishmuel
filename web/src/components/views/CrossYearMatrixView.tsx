@@ -492,7 +492,7 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                         textAnchor="middle"
                         className="river-axis-tick"
                       >
-                        {uiLang === "en" ? "5675 (1915)" : "תרע״ה"}
+                        {uiLang === "en" ? "5675 (1915)" : "תער״ה"}
                       </text>
                       <text
                         x={yearToRtlX(5679)}
@@ -500,7 +500,7 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                         textAnchor="middle"
                         className="river-axis-tick"
                       >
-                        {uiLang === "en" ? "5679 (1919)" : "תרע״ט"}
+                        {uiLang === "en" ? "5679 (1919)" : "תער״ט"}
                       </text>
                       <text
                         x={yearToRtlX(5686)}

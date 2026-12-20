@@ -4,7 +4,7 @@ import { maamarQueryOptions } from "../../data/queries.ts";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { SelfRef } from "../../types/corpus.ts";
-import { intToGematria, safeHttpUrl } from "../../utils/format.ts";
+import { formatHebrewYearDisplay, intToGematria, safeHttpUrl } from "../../utils/format.ts";
 
 export const SelfRefDrawerContent = memo(function SelfRefDrawerContent({ sr }: { readonly sr: SelfRef }): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
@@ -82,7 +82,11 @@ export const SelfRefDrawerContent = memo(function SelfRefDrawerContent({ sr }: {
             {targetToc.header_he}
           </div>
           <div dir="rtl" style={{ fontSize: "0.84rem", color: "var(--ink-muted)", marginBottom: "0.45rem" }}>
-            {[targetToc.section_title_he, targetToc.year_he, targetToc.occasion_label_he]
+            {[
+              targetToc.section_title_he,
+              formatHebrewYearDisplay(targetToc.year_he),
+              targetToc.occasion_label_he ? formatHebrewYearDisplay(targetToc.occasion_label_he) : "",
+            ]
               .filter(Boolean)
               .join(" · ")}
           </div>

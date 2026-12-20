@@ -115,15 +115,32 @@ export function inferAuditSectionFromId(auditId) {
 }
 
 /**
+ * Format Hebrew calendar years using traditional euphemistic letter order
+ * (matching the Piotrkow first edition of Shem MiShmuel):
+ *   `תר"ע` -> `עת"ר`, `תרע"א`..`תרע"ט` -> `תער"א`..`תער"ט`,
+ *   and standalone 4-letter forms `תרעא`..`תרעט` -> `תערא`..`תערט`.
+ * Preserves the original quote glyph (`"` or `״`) and leaves non-year words intact.
+ */
+export function formatHebrewYearDisplay(text) {
+  if (text === null || text === undefined) return "";
+  const raw = String(text);
+  if (raw === "") return "";
+  return raw
+    .replace(/(?<![א-ת])([בלמשוה]?)תר(["״”])ע(?![א-ת])/g, "$1עת$2ר")
+    .replace(/(?<![א-ת])([בלמשוה]?)תרע(["״”])([א-ט])(?![א-ת])/g, "$1תער$2$3")
+    .replace(/(?<![א-ת"״”])תרע([א-ט])(?![א-ת"״”])/g, "תער$1");
+}
+
+/**
  * Translates Hebrew liturgical/year occasion labels (e.g. `שנת תרע"ב. מוצש"ק ליל ב'`,
  * `יום א' דר"ח טבת`, `זאת חנוכה בסעודה`, `שלישי למילה`) into crisp English UI labels
  * while keeping Hebrew year names when `yearHe` is provided. Hebrew UI (`lang !== "en"`)
- * returns `labelHe` untouched.
+ * returns `labelHe` with traditional Hebrew year display formatting.
  */
 export function formatOccasionLabel(labelHe, yearNum, yearHe = "", lang = "he") {
-  if (lang !== "en") return labelHe;
+  if (lang !== "en") return formatHebrewYearDisplay(labelHe);
   const raw = String(labelHe || "").trim();
-  const yrDisp = yearHe || (yearNum ? String(yearNum) : "");
+  const yrDisp = yearHe ? formatHebrewYearDisplay(yearHe) : (yearNum ? String(yearNum) : "");
   if (!raw) return yrDisp ? `Year ${yrDisp}` : "";
 
   if (raw.includes('לב"מ של בני')) {

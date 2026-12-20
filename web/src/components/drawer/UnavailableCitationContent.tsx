@@ -11,7 +11,7 @@ import {
 } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { Citation, UnresolvedEntry, UnresolvedSearchLink } from "../../types/corpus.ts";
-import { safeHttpUrl } from "../../utils/format.ts";
+import { formatHebrewYearDisplay, safeHttpUrl } from "../../utils/format.ts";
 import { ChainChips } from "../common/ChainChips.tsx";
 
 function fallbackSearchLinksForCit(cit: Citation): readonly UnresolvedSearchLink[] {
@@ -341,7 +341,7 @@ export const UnavailableCitationContent = memo(function UnavailableCitationConte
                     {o.maamar_header_he}
                   </div>
                   <div dir="rtl" style={{ fontSize: "0.82rem", color: "var(--ink-muted)" }}>
-                    {o.section_title_he} · {o.year_he}
+                    {o.section_title_he} · {formatHebrewYearDisplay(o.year_he)}
                   </div>
                 </a>
               );

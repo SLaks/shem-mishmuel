@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 
 import {
   EXTERNAL_REF_PREFIXES,
+  formatHebrewYearDisplay,
   formatOccasionLabel,
   formatRefUi,
   getNumberedCitations,
@@ -211,15 +212,42 @@ describe("inferAuditSectionFromId", () => {
   });
 });
 
+describe("formatHebrewYearDisplay", () => {
+  it("converts תר״ע and תרע״א–תרע״ט to traditional Piotrkow forms preserving quote glyph", () => {
+    assert.equal(formatHebrewYearDisplay('תר"ע'), 'עת"ר');
+    assert.equal(formatHebrewYearDisplay("תר״ע"), "עת״ר");
+    assert.equal(formatHebrewYearDisplay('תרע"א'), 'תער"א');
+    assert.equal(formatHebrewYearDisplay('תרע"ב'), 'תער"ב');
+    assert.equal(formatHebrewYearDisplay("תרע״ב"), "תער״ב");
+    assert.equal(formatHebrewYearDisplay('תרע"ה'), 'תער"ה');
+    assert.equal(formatHebrewYearDisplay("תרע״ט"), "תער״ט");
+    assert.equal(formatHebrewYearDisplay("תרעב"), "תערב");
+    assert.equal(formatHebrewYearDisplay('בתרע"ב'), 'בתער"ב');
+    assert.equal(formatHebrewYearDisplay("סוכטשוב (תר״ע–תרע״ד)"), "סוכטשוב (עת״ר–תער״ד)");
+    assert.equal(formatHebrewYearDisplay("לודז׳ במלחמה (תרע״ה–תרע״ח)"), "לודז׳ במלחמה (תער״ה–תער״ח)");
+    assert.equal(formatHebrewYearDisplay("אוטבוצק (תרע״ט–תרפ״ו)"), "אוטבוצק (תער״ט–תרפ״ו)");
+  });
+
+  it("leaves non-euphemistic years, normal words, and empty values untouched", () => {
+    assert.equal(formatHebrewYearDisplay('תר"פ'), 'תר"פ');
+    assert.equal(formatHebrewYearDisplay('תרפ"א'), 'תרפ"א');
+    assert.equal(formatHebrewYearDisplay('תשפ"ה'), 'תשפ"ה');
+    assert.equal(formatHebrewYearDisplay("תרעומת"), "תרעומת");
+    assert.equal(formatHebrewYearDisplay("תערבות"), "תערבות");
+    assert.equal(formatHebrewYearDisplay(""), "");
+    assert.equal(formatHebrewYearDisplay(null), "");
+  });
+});
+
 describe("formatOccasionLabel", () => {
-  it("returns the Hebrew label untouched for the Hebrew UI", () => {
-    assert.equal(formatOccasionLabel('שנת תרע"ב. מוצש"ק', 5672, "תרע״ב", "he"), 'שנת תרע"ב. מוצש"ק');
+  it("formats Hebrew years while preserving the Hebrew occasion text for the Hebrew UI", () => {
+    assert.equal(formatOccasionLabel('שנת תרע"ב. מוצש"ק', 5672, "תרע״ב", "he"), 'שנת תער"ב. מוצש"ק');
     assert.equal(formatOccasionLabel("שבת חנוכה", 5672), "שבת חנוכה");
   });
 
   it("falls back to a year label (or empty) for blank labels", () => {
     assert.equal(formatOccasionLabel("", 5672, "", "en"), "Year 5672");
-    assert.equal(formatOccasionLabel("  ", null, "תרע״ב", "en"), "Year תרע״ב");
+    assert.equal(formatOccasionLabel("  ", null, "תרע״ב", "en"), "Year תער״ב");
     assert.equal(formatOccasionLabel("", null, "", "en"), "");
   });
 
@@ -231,7 +259,7 @@ describe("formatOccasionLabel", () => {
   it("composes year, Chanukah, Rosh Chodesh, Shabbos, and night parts in order", () => {
     assert.equal(
       formatOccasionLabel('שנת תרע"ב. מוצש"ק ליל ב\'', 5672, "תרע״ב", "en"),
-      "תרע״ב · Motzaei Shabbos · Night 2",
+      "תער״ב · Motzaei Shabbos · Night 2",
     );
     assert.equal(formatOccasionLabel("וישב ושבת חנוכה", null, "", "en"), "Vayeshev & Shabbos Chanukah");
     assert.equal(formatOccasionLabel("זאת חנוכה בסעודה", null, "", "en"), "Zot Chanukah (Festive Meal)");
@@ -250,7 +278,7 @@ describe("formatOccasionLabel", () => {
 
   it("labels plain Chanukah and year-only labels generically", () => {
     assert.equal(formatOccasionLabel("חנוכה", 5672, "", "en"), "5672 · Chanukah");
-    assert.equal(formatOccasionLabel('שנת תרע"ב', 5672, "תרע״ב", "en"), "Year תרע״ב");
+    assert.equal(formatOccasionLabel('שנת תרע"ב', 5672, "תרע״ב", "en"), "Year תער״ב");
     assert.equal(formatOccasionLabel("משהו אחר", null, "", "en"), "משהו אחר");
   });
 

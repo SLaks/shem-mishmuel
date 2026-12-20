@@ -4,6 +4,7 @@
 
 export {
   EXTERNAL_REF_PREFIXES,
+  formatHebrewYearDisplay,
   intToGematria,
   isSourceTextUnavailable,
   safeHttpUrl,

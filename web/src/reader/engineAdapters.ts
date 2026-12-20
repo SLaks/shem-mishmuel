@@ -10,7 +10,7 @@ import type {
   ShortestPathBridgeRoute,
 } from "../components/views/GraphExplorerPanel.tsx";
 import { matchesQuery } from "../../search-matcher.js";
-import { formatRefUi } from "../i18n/strings.ts";
+import { formatHebrewYearDisplay, formatRefUi } from "../i18n/strings.ts";
 import {
   buildDisputationPairs,
   CANONICAL_SOURCE_CATEGORIES,
@@ -246,7 +246,7 @@ function mapCompassNeighborToUi(
     id: nb.nodeId,
     labelHe: te?.header_he ?? nb.labelHe,
     ...(te?.year_he !== undefined
-      ? { subLabelHe: te.year_he }
+      ? { subLabelHe: formatHebrewYearDisplay(te.year_he) }
       : nb.year !== undefined
         ? { subLabelHe: String(nb.year) }
         : {}),
@@ -297,7 +297,7 @@ export function buildCompassQuadrants(
       const item: CompassNodeItem = {
         id: `sib-${entry.maamar_id}`,
         labelHe: entry.header_he,
-        subLabelHe: entry.year_he ?? "",
+        subLabelHe: formatHebrewYearDisplay(entry.year_he ?? ""),
         edgeKind: "inferred",
         internalHref: href,
         targetMaamarId: entry.maamar_id,
@@ -621,7 +621,7 @@ export function findShortestBridges(
   for (const te of Object.values(tocById)) {
     ensureNode(`m:${te.maamar_id}`, {
       labelHe: te.header_he,
-      kindLabelHe: `מאמר (${te.year_he ?? ""})`,
+      kindLabelHe: `מאמר (${formatHebrewYearDisplay(te.year_he ?? "")})`,
       maamarId: te.maamar_id,
       segIndex: null,
     });

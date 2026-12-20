@@ -3,9 +3,11 @@ import { test } from "node:test";
 import {
   clampSlipSize,
   computeSlipScrollDelta,
+  createSlipPulseDispatcher,
   extractPointedAnchorText,
   extractRelevantSnippet,
   resolveSlipCardHeightStyle,
+  shouldPulseOpenSlip,
 } from "../../web/src/reader/slipHelpers.ts";
 import type { Maamar } from "../../web/src/types/corpus.ts";
 
@@ -318,4 +320,40 @@ test("extractPointedAnchorText projects raw anchor slice into source_nikud when 
     extractPointedAnchorText(maamar, 3, 4, 4, "אמר־לו", true),
     "אמר־לו",
   );
+});
+
+test("shouldPulseOpenSlip matches only identical non-empty open citation/parallel/self-ref targets", () => {
+  assert.equal(shouldPulseOpenSlip(null, { kind: "cit", id: "cit-a" }), false);
+  assert.equal(shouldPulseOpenSlip({ kind: "cit", id: "cit-a" }, null), false);
+  assert.equal(shouldPulseOpenSlip({ kind: "cit", id: "" }, { kind: "cit", id: "" }), false);
+
+  assert.equal(shouldPulseOpenSlip({ kind: "cit", id: "cit-a" }, { kind: "cit", id: "cit-a" }), true);
+  assert.equal(shouldPulseOpenSlip({ kind: "par", id: "par-1" }, { kind: "par", id: "par-1" }), true);
+  assert.equal(shouldPulseOpenSlip({ kind: "sr", id: "sr-1" }, { kind: "sr", id: "sr-1" }), true);
+
+  assert.equal(shouldPulseOpenSlip({ kind: "cit", id: "cit-a" }, { kind: "cit", id: "cit-b" }), false);
+  assert.equal(shouldPulseOpenSlip({ kind: "cit", id: "x" }, { kind: "par", id: "x" }), false);
+  assert.equal(shouldPulseOpenSlip({ kind: "par", id: "x" }, { kind: "sr", id: "x" }), false);
+});
+
+test("createSlipPulseDispatcher invokes registered handler and returns false when unregistered", () => {
+  const dispatcher = createSlipPulseDispatcher();
+  assert.equal(dispatcher.triggerIfOpen({ kind: "cit", id: "cit-a" }), false);
+
+  const seen: string[] = [];
+  dispatcher.register((target) => {
+    const matched = shouldPulseOpenSlip({ kind: "cit", id: "cit-a" }, target);
+    if (matched) seen.push(`${target.kind}:${target.id}`);
+    return matched;
+  });
+  try {
+    assert.equal(dispatcher.triggerIfOpen({ kind: "cit", id: "cit-b" }), false);
+    assert.equal(dispatcher.triggerIfOpen({ kind: "par", id: "cit-a" }), false);
+    assert.equal(dispatcher.triggerIfOpen({ kind: "cit", id: "cit-a" }), true);
+    assert.equal(dispatcher.triggerIfOpen({ kind: "cit", id: "cit-a" }), true);
+    assert.deepEqual(seen, ["cit:cit-a", "cit:cit-a"]);
+  } finally {
+    dispatcher.register(null);
+  }
+  assert.equal(dispatcher.triggerIfOpen({ kind: "cit", id: "cit-a" }), false);
 });
