@@ -2011,7 +2011,7 @@ def mine_corpus_nikud_consensus(
 ) -> dict[str, int]:
     """Mine high-dominance non-homograph unigram canonicals and impossible-nikud repairs from corpus shards."""
     if store.has_applied_run("nikud", run_id):
-        return {"canon_promoted": 0, "malformed_promoted": 0, "skipped_already_applied": 1}
+        return {"canon_promoted": 0, "malformed_promoted": 0, "minority_recorded": 0, "skipped_already_applied": 1}
 
     excl = {strip_diacritics(s) for s in excluded_stems if s}
     form_mids: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
@@ -2034,7 +2034,7 @@ def mine_corpus_nikud_consensus(
                 if not tok or '"' in tok or "'" in tok:
                     continue
                 cons = strip_diacritics(tok)
-                if len(cons) < 3 or not re.fullmatch(r"[א-ת]+", cons):
+                if len(cons) < 2 or not re.fullmatch(r"[א-ת]+", cons):
                     continue
                 if tok == cons:
                     continue
@@ -2046,6 +2046,7 @@ def mine_corpus_nikud_consensus(
 
     canon_promoted = 0
     malformed_promoted = 0
+    minority_recorded = 0
     for cons, buckets in sorted(form_counts.items()):
         if cons in excl:
             continue
@@ -2056,7 +2057,7 @@ def mine_corpus_nikud_consensus(
         if is_phonologically_impossible_nikud(best_form):
             continue
         mids = sorted(form_mids[cons][best_form])
-        if best_cnt / total >= 0.94 and len(mids) >= 4:
+        if len(cons) >= 3 and best_cnt / total >= 0.94 and len(mids) >= 4:
             key = f"{cons}=>{best_form}"
             payload = {"core_cons": cons, "target_pointed": best_form, "dominance": round(best_cnt / total, 4)}
             for m_id in mids[:12]:
@@ -2074,31 +2075,50 @@ def mine_corpus_nikud_consensus(
                     canon_promoted += 1
 
         if best_cnt >= 5 and len(mids) >= 3:
-            for bad_form in sorted(buckets.keys()):
-                if bad_form != best_form and bad_form in impossible_seen:
-                    m_key = f"{bad_form}=>{best_form}"
-                    m_pay = {
-                        "bad_pointed": bad_form,
-                        "good_pointed": best_form,
-                        "core_cons": cons,
-                        "allow_proclitics": False,
-                    }
-                    for b_mid in sorted(impossible_seen[bad_form]):
-                        prev_st, new_st = store.record_observation(
-                            "nikud",
-                            "learned_malformed_repairs",
-                            m_key,
-                            outcome="accept",
-                            source_id=b_mid,
-                            run_id=run_id,
-                            example=f"{bad_form} -> {best_form}",
-                            payload=m_pay,
-                        )
-                        if prev_st != "promoted" and new_st == "promoted":
-                            malformed_promoted += 1
+            for bad_form, bad_cnt in sorted(buckets.items()):
+                if bad_form == best_form:
+                    continue
+                bad_mids_all = sorted(form_mids[cons][bad_form])
+                is_rare_minority = (
+                    len(cons) >= 3
+                    and best_cnt >= 20
+                    and (best_cnt / total) >= 0.97
+                    and bad_cnt <= 3
+                    and len(bad_mids_all) >= 2
+                )
+                if bad_form not in impossible_seen and not is_rare_minority:
+                    continue
+                m_key = f"{bad_form}=>{best_form}"
+                m_pay = {
+                    "bad_pointed": bad_form,
+                    "good_pointed": best_form,
+                    "core_cons": cons,
+                    "allow_proclitics": False,
+                    "mined_via": "impossible_nikud" if bad_form in impossible_seen else "corpus_minority",
+                }
+                bad_mids = sorted(impossible_seen[bad_form]) if bad_form in impossible_seen else bad_mids_all
+                for b_mid in bad_mids:
+                    prev_st, new_st = store.record_observation(
+                        "nikud",
+                        "learned_malformed_repairs",
+                        m_key,
+                        outcome="accept",
+                        source_id=b_mid,
+                        run_id=run_id,
+                        example=f"{bad_form} -> {best_form} ({bad_cnt}/{total})",
+                        payload=m_pay,
+                    )
+                    if is_rare_minority and bad_form not in impossible_seen:
+                        minority_recorded += 1
+                    if prev_st != "promoted" and new_st == "promoted":
+                        malformed_promoted += 1
 
     store.mark_run_applied("nikud", run_id)
-    return {"canon_promoted": canon_promoted, "malformed_promoted": malformed_promoted}
+    return {
+        "canon_promoted": canon_promoted,
+        "malformed_promoted": malformed_promoted,
+        "minority_recorded": minority_recorded,
+    }
 
 
 _ARAMAIC_SHORT_POLARITY_SEEDS: frozenset[str] = frozenset(

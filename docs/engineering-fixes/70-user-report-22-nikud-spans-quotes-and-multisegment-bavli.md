@@ -27,4 +27,18 @@ Diagnosed and fixed 8 systemic root causes uncovered by a 22-item user mistake r
    - Added `expand_multisegment_bavli_citations()` to detect single-segment Bavli citations (`Pesachim 50a:19`) whose `source_anchor` spans adjacent segments (`50a:18-20`) in `sefaria.sqlite`, expanding `sefaria_ref` and `canonical_excerpt_he` deterministically.
 
 4. **Verification**:
-   - Added `8` offline regression tests in [test_user_report_22_systemic.py](../../tests/python/test_user_report_22_systemic.py) covering all 9 nikud rules (plus `מִשֵּׁם וָעֵבֶר` preservation), quote-core head preservation, unattributed Tanach paraphrase gating, inner-verse leading-stopword recovery, excerpt tail preservation, introducer/commentary trimming, and multi-segment Bavli expansion.
+   - Added `15` offline regression tests in [test_user_report_22_systemic.py](../../tests/python/test_user_report_22_systemic.py) covering all 9 nikud rules (plus `מִשֵּׁם וָעֵבֶר` preservation), universal nikud valency laws, corpus minority-vocalization mining, syntactic indirect-speech detection, quote-core head preservation, unattributed Tanach paraphrase gating, inner-verse leading-stopword recovery, quote-first excerpt budgeting, introducer/commentary trimming, range-stitched multi-segment expansion across all corpora, intra-segment verse-reuse consolidation, Chazal-cue chronology ceiling + verse-masked residual context scoring, parallel maamar-thesis gating, and automated `--emit-canaries` synthesis.
+
+### Structural Generalizations & Adaptive Learning Integration
+
+1. **Universal Nikud Valency Laws & Minority-Vocalization Miner**:
+   - Added three word-agnostic grammar guards in [repair_nikud_and_homographs.py](../../scripts/repair_nikud_and_homographs.py): post-`של` inseparable-preposition `בְּ-` veto, 3pl past verb (`-וּ`) over 3ms possessed noun (`-וֹ`) before `את`/verbal `ב-`, and geresh-abbreviation (`'`) stem protection.
+   - Generalized `mine_corpus_nikud_consensus()` in [adaptive_learning.py](../../scripts/smlib/adaptive_learning.py) to mine rare minority vocalizations (`<= 5` hits, `<= 3%` ratio against `>= 20` dominant hits, including 2-letter stems like `אֵךְ`) directly into `nikud.learned_malformed_repairs`.
+2. **Unified Alignment-First Span Snapping & Syntactic Indirect-Speech Detection**:
+   - Added `is_syntactic_indirect_paraphrase()` in [editorial_sync.py](../../scripts/smlib/editorial_sync.py) (detecting biblical *vav-consecutive* `וי...` transformed into subordinate `ש...`/`עד ש...`) and `align_and_snap_citation_anchor()` in [citation_chain_builder.py](../../scripts/citation_chain_builder.py) (snapping unaligned introducers/tails inward and learned `span_alignment.learned_left_edge_particles` outward).
+3. **All-Corpus Range Stitching & Quote-First Excerpt Budgeting**:
+   - Upgraded `_fetch_full_source_text()` to stitch `Base:lo-hi` ranges from SQLite, generalized `expand_multisegment_citations()` across Bavli/Tanach/Midrash/Zohar/Rishonim, and upgraded `_center_excerpt_for_anchor()` to align the quote span first (`+120` char flex budget) before windowing.
+4. **Chazal-Cue Ceiling, Verse-Masked Context Scoring & Intra-Segment Verse Reuse**:
+   - Added `CHAZAL_CUE_NON_CHAZAL_WITNESS` and `compute_verse_masked_context_score()` (`VERSE_ONLY_CONTEXT_MISMATCH`) in [citation_scorer.py](../../scripts/smlib/citation_scorer.py) plus `consolidate_intrasegment_verse_reuses()` in [citation_chain_builder.py](../../scripts/citation_chain_builder.py).
+5. **Parallel Maamar-Thesis Gate & Automated Canary Synthesis**:
+   - Added `check_parallel_thesis_relevance()` in [citation_matcher.py](../../scripts/smlib/citation_matcher.py) (wired into [parallel_retriever.py](../../scripts/parallel_retriever.py) with `AdaptiveLearningStore` `parallel.rejected_pairs`/`noisy_target_refs` filtering) and `--emit-canaries` (`emit_canaries_from_report()`) in [ingest_user_report.py](../../scripts/ingest_user_report.py).

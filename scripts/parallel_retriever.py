@@ -58,7 +58,7 @@ from smlib import hebrew_norm as hn
 from smlib import hebrew_text as ht
 from smlib import topic_matcher as tm
 from smlib import work_matcher as wm
-from smlib.adaptive_learning import AdaptiveLearningStore, resolve_learning_path
+from smlib.adaptive_learning import AdaptiveLearningStore, get_cached_learning_store, resolve_learning_path
 from smlib.audits_store import load_audits_doc, save_sharded_audits
 from smlib.batching import derive_run_seed, pack_batches
 from smlib.blind import (
@@ -69,7 +69,11 @@ from smlib.blind import (
     parse_verdict,
 )
 from smlib.catalog import NODE_CATALOG, STREAM_LABELS_HE, VALID_RELS
-from smlib.citation_matcher import calibrated_dense_min_score, is_quote_only_parallel
+from smlib.citation_matcher import (
+    calibrated_dense_min_score,
+    check_parallel_thesis_relevance,
+    is_quote_only_parallel,
+)
 from smlib.hebrew_text import strip_diacritics, trim_word_boundary
 from smlib.io import (
     atomic_write_json,
@@ -3239,6 +3243,8 @@ def cmd_merge(
     rejected_cnt = 0
     dirty_mids: set[str] = set()
     lic_resolver = slr.SourceLicenseResolver()
+    eff_lrn_path = resolve_learning_path(run_dir, learning_path)
+    eff_lrn_store = get_cached_learning_store(eff_lrn_path) if eff_lrn_path is not None else None
 
     for bid, prop in proposed_real.items():
         vr = verdicts.get(bid)
@@ -3315,6 +3321,22 @@ def cmd_merge(
             if int(c.get("seg_index") or 0) == int(prop.get("seg_index") or 0) and c.get("canonical_excerpt_he")
         ]
         if is_quote_only_parallel(str(cand.get("target_excerpt_he") or ""), seg_cited_excerpts):
+            rejected_cnt += 1
+            continue
+        mavo_yesod = str(((doc.get("mavo") or {}).get("core_yesod") or {}).get("statement_he") or "")
+        thesis_ok, _thesis_reason = check_parallel_thesis_relevance(
+            {
+                "sefaria_ref": cand.get("sefaria_ref"),
+                "relationship_type": prop.get("relationship_type"),
+                "footnote_he": prop.get("footnote_he"),
+                "one_line_note_he": prop.get("one_line_note_he"),
+                "verification": {"blind_target_thesis_he": str(thesis_he or "")},
+            },
+            mavo_yesod,
+            maamar_id=str(doc.get("maamar_id") or ""),
+            store=eff_lrn_store,
+        )
+        if not thesis_ok:
             rejected_cnt += 1
             continue
 

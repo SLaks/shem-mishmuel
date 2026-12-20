@@ -424,6 +424,98 @@ def verify_never_forget_canaries(
     return {"total": len(canaries), "passed": passed, "failed": failed}
 
 
+def emit_canaries_from_report(
+    report_path: Path,
+    *,
+    canaries_path: Path | None = None,
+    shards_dir: Path | None = None,
+    learning_path: Path | None = None,
+    registry_path: Path | None = None,
+    sqlite_path: Path | None = None,
+) -> dict[str, int]:
+    """Synthesize minimal never-forget recall canaries for newly detected defect classes in `report_path`."""
+    eff_canaries_path = DEFAULT_CANARIES_PATH if canaries_path is None else canaries_path
+    eff_shards_dir = DEFAULT_SHARDS_DIR if shards_dir is None else shards_dir
+    eff_learning_path = DEFAULT_LEARNING_PATH if learning_path is None else learning_path
+    eff_sqlite_path = DEFAULT_SQLITE_PATH if sqlite_path is None else sqlite_path
+
+    items = parse_user_report(report_path)
+    existing_doc = (
+        json.loads(eff_canaries_path.read_text(encoding="utf-8"))
+        if eff_canaries_path.exists()
+        else {"schema_version": "1.0.0", "canaries": []}
+    )
+    canaries: list[dict[str, Any]] = [c for c in (existing_doc.get("canaries") or []) if isinstance(c, dict)]
+    existing_keys = {
+        (
+            str((c.get("fixture_doc") or {}).get("maamar_id") or ""),
+            int(c.get("seg_index") or 0),
+            str(c.get("signature") or ""),
+        )
+        for c in canaries
+    }
+    alias_lookup, non_src = load_authority_index(registry_path)
+    store = AdaptiveLearningStore.load(eff_learning_path)
+    shard_by_mid = {p.stem: p for p in eff_shards_dir.rglob("*.json")}
+
+    added = 0
+    skipped = 0
+    with open_readonly_or_empty_sqlite(eff_sqlite_path) as con:
+        cur = con.cursor()
+        for item in items:
+            mid = str(item.get("maamar_id") or "")
+            si = int(item.get("seg_index") or 0)
+            sig = classify_item_signature(item)
+            if not mid or si <= 0 or (mid, si, sig) in existing_keys:
+                skipped += 1
+                continue
+            sp = shard_by_mid.get(mid)
+            if sp is None:
+                skipped += 1
+                continue
+            full_doc = fast_loads(sp.read_text(encoding="utf-8"))
+            seg = next((s for s in (full_doc.get("segments") or []) if int(s.get("seg_index") or 0) == si), None)
+            if seg is None:
+                skipped += 1
+                continue
+            fixture_doc = {
+                "maamar_id": mid,
+                "segments": [seg],
+                "citations": [c for c in (full_doc.get("citations") or []) if int(c.get("seg_index") or 0) == si],
+                "parallels": [p for p in (full_doc.get("parallels") or []) if int(p.get("seg_index") or 0) == si],
+            }
+            cand_canary = {
+                "canary_id": f"{mid}-s{si}-{sig}-{item.get('item_num', added + 1)}",
+                "signature": sig,
+                "category": str(item.get("category") or ""),
+                "seg_index": si,
+                "selected_text": str(item.get("selected_text") or ""),
+                "target_id": str(item.get("target_id") or ""),
+                "context": str(item.get("context") or ""),
+                "fixture_doc": fixture_doc,
+            }
+            ok, _det = check_item_detected(
+                cand_canary,
+                fixture_doc,
+                store=store,
+                sqlite_cur=cur,
+                audits_by_id={},
+                alias_lookup=alias_lookup,
+                non_source=non_src,
+            )
+            if ok:
+                canaries.append(cand_canary)
+                existing_keys.add((mid, si, sig))
+                added += 1
+            else:
+                skipped += 1
+
+    if added > 0:
+        existing_doc["canaries"] = canaries
+        atomic_write_json(eff_canaries_path, existing_doc)
+    return {"added": added, "skipped": skipped, "total": len(canaries)}
+
+
 def ingest_report(
     report_path: Path,
     *,
@@ -714,6 +806,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Ingest user mistake reports and verify never-forget recall canaries")
     ap.add_argument("--report", default="", help="Path to user mistake report (.json or .md)")
     ap.add_argument("--verify-canaries", action="store_true", help="Verify permanent never-forget recall canaries")
+    ap.add_argument("--emit-canaries", action="store_true", help="Synthesize new never-forget canaries from --report")
     ap.add_argument("--audit-process", action="store_true", help="Run 10-point systemic pipeline health audit")
     ap.add_argument("--run-dir", default="", help="Optional run directory scoping --audit-process")
     ap.add_argument("--canaries-path", default=str(DEFAULT_CANARIES_PATH))
@@ -735,6 +828,18 @@ def main() -> int:
         if res["failed"]:
             print("Failed canaries:", res["failed"])
             return 2
+        return 0
+
+    if args.emit_canaries:
+        if not args.report:
+            ap.error("--emit-canaries requires --report <path>")
+        lp = Path(args.learning_path) if args.learning_path else None
+        out = emit_canaries_from_report(
+            Path(args.report),
+            canaries_path=Path(args.canaries_path),
+            learning_path=lp,
+        )
+        print(json.dumps(out, ensure_ascii=False, indent=2))
         return 0
 
     if args.report:

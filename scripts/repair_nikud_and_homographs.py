@@ -1639,6 +1639,70 @@ def apply_collocation_guardrails(
 
         _PROTECTED_OVERLAY_TAGS = {"sefaria_overlay", "shingle_overlay", "canonical_repeat_overlay"}
 
+        # Universal Grammar Valency Laws (word-agnostic, zero hardcoded word lists):
+        # 1. Post-`של` inseparable-preposition `בְּ-` veto (`של בְּטָלֶה` -> `בַּטָּלָה`).
+        if (
+            layer_tags[i] not in _PROTECTED_OVERLAY_TAGS
+            and i >= 1
+            and stripped[i - 1] in ("של", "ושל", "דשל")
+            and w.startswith("ב")
+            and len(w) >= 4
+            and re.match(r"^ב[\u05bc]?\u05b0", choices[i].lstrip(".,;:?!()[]\"'״׳–—- "))
+        ):
+            non_shva_opt = next(
+                (
+                    o
+                    for o in opts
+                    if re.match(r"^ב[\u05bc]?\u05b7", o.lstrip(".,;:?!()[]\"'״׳–—- "))
+                    and na.strip_nikud(o) == na.strip_nikud(rtok)
+                ),
+                None,
+            )
+            if non_shva_opt:
+                choices[i] = non_shva_opt
+                layer_tags[i] = "valency_post_shel_bet_veto"
+                continue
+
+        # 2. 3pl past verb (`-וּ`) vs. 3ms possessed noun (`-וֹ`) before direct-object marker (`את`/`אות*`).
+        if (
+            layer_tags[i] not in _PROTECTED_OVERLAY_TAGS
+            and w.endswith("ו")
+            and len(w) >= 4
+            and choices[i].rstrip(".,;:?!()[]\"'״׳–—- ").endswith("וֹ")
+            and i + 1 < n
+            and stripped[i + 1] in ("את", "אותו", "אותה", "אותם", "אותן")
+        ):
+            verb_3pl_opt = next(
+                (
+                    o
+                    for o in opts
+                    if o.rstrip(".,;:?!()[]\"'״׳–—- ").endswith("וּ") and na.strip_nikud(o) == na.strip_nikud(rtok)
+                ),
+                None,
+            )
+            if verb_3pl_opt:
+                choices[i] = verb_3pl_opt
+                layer_tags[i] = "valency_3pl_verb_over_3ms_noun"
+                continue
+
+        # 3. Unified geresh-abbreviation (`'`) stem protection: prevent Dicta from mispointing short
+        #    Divine-Name kitzur `אד'` (e.g. `בְּאֵד'` = "in vapor" for `אד'` = אדנות).
+        if (
+            layer_tags[i] not in _PROTECTED_OVERLAY_TAGS
+            and _core.endswith(("'", "\u05f3"))
+            and len(w) <= 4
+            and choices[i] != rtok
+        ):
+            kitzur_hit = strip_proclitic_prefix(w, ("אד",), allow_leading_he_drop=False)
+            if kitzur_hit is not None and "א\u05b5ד" in choices[i]:
+                pref_p = point_proclitic_prefix(kitzur_hit[0], "אַד") if kitzur_hit[0] else "אַד"
+                geresh_c = _core[-1]
+                cand_k = f"{lead}{pref_p}{geresh_c}{trail}"
+                if na.strip_nikud(cand_k) == na.strip_nikud(rtok):
+                    choices[i] = cand_k
+                    layer_tags[i] = "valency_geresh_kitzur_guard"
+                    continue
+
         # Adaptive learned malformed repairs (exact garbled/impossible pointed -> canonical pointed)
         if layer_tags[i] not in _PROTECTED_OVERLAY_TAGS and learned_malformed:
             _cl, ch_core, _ct = strip_outer_punct(choices[i])

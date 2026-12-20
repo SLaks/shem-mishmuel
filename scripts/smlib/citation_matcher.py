@@ -54,6 +54,7 @@ __all__ = [
     "calibrated_dense_min_score",
     "close_citation_spans",
     "is_quote_only_parallel",
+    "check_parallel_thesis_relevance",
 ]
 
 _INTRO_STRIP_WORDS = frozenset(
@@ -1068,3 +1069,73 @@ def is_quote_only_parallel(
         if is_midrash_recension and overlap_ratio >= 0.55 and novel_words < 12:
             return True
     return False
+
+
+_SUPERCOMMENTARY_REF_PREFIXES: tuple[str, ...] = (
+    "Siftei Chakhamim",
+    "Mizrachi",
+    "Gur Aryeh",
+    "Maskil LeDavid",
+    "Be'er BaSadeh",
+)
+
+
+def check_parallel_thesis_relevance(
+    parallel: Mapping[str, Any],
+    mavo_core_yesod_he: str,
+    *,
+    maamar_id: str,
+    store: Any,
+) -> tuple[bool, str]:
+    """Check if a parallel connects to the maamar's thesis (`core_yesod_he`) and isn't suppressed in `AdaptiveLearningStore`.
+
+    Returns `(is_relevant, reason)`. Filters out anchor-only technical Rashi supercommentaries
+    (e.g., `Siftei Chakhamim` on `Rashi on Genesis 46:29:3`) that share a Rashi anchor with zero
+    conceptual overlap with the maamar's `core_yesod_he`.
+    """
+    sref = str(parallel.get("sefaria_ref") or "").strip()
+    if sref and store is not None:
+        if sref in store.get_active_set("parallel", "noisy_target_refs"):
+            return False, "learned_noisy_target_ref"
+        if maamar_id and f"{maamar_id}|{sref}" in store.get_active_set("parallel", "rejected_pairs"):
+            return False, "learned_rejected_pair"
+
+    from .works_registry import get_works_registry
+
+    w_ent = get_works_registry().lookup_sefaria(sref) if sref else None
+    is_supercomm = bool(w_ent and w_ent.is_supercommentary_of) or any(
+        sref.startswith(p) for p in _SUPERCOMMENTARY_REF_PREFIXES
+    )
+    rel_type = str(parallel.get("relationship_type") or "")
+    if not (is_supercomm or rel_type == "halachic_bridge"):
+        return True, "ok"
+    if not mavo_core_yesod_he:
+        return True, "ok"
+
+    yesod_norm = norm_search_text(expand_search_abbreviations(mavo_core_yesod_he, include_aramaic=True))
+    yesod_stems = {
+        skeleton_vav_yod(strip_proclitics(w, max_strip=1, min_stem_len=3))
+        for w in yesod_norm.split()
+        if len(w) >= 3 and w not in STOPWORDS_HE
+    }
+    if len(yesod_stems) < 4:
+        return True, "ok"
+
+    ver = parallel.get("verification") or {}
+    par_summary = " ".join(
+        str(x or "")
+        for x in (
+            parallel.get("footnote_he"),
+            parallel.get("one_line_note_he"),
+            ver.get("blind_target_thesis_he") if isinstance(ver, Mapping) else "",
+        )
+    )
+    par_norm = norm_search_text(expand_search_abbreviations(par_summary, include_aramaic=True))
+    par_stems = {
+        skeleton_vav_yod(strip_proclitics(w, max_strip=1, min_stem_len=3))
+        for w in par_norm.split()
+        if len(w) >= 3 and w not in STOPWORDS_HE
+    }
+    if len(par_stems) >= 3 and not (yesod_stems & par_stems):
+        return False, "anchor_only_supercommentary_detour"
+    return True, "ok"

@@ -53,6 +53,7 @@ __all__ = [
     "rt_overlaps",
     "source_stem_set",
     "token_matches_source",
+    "is_syntactic_indirect_paraphrase",
     "compute_quote_core",
     "solve_sub_segment_boundaries",
     "sync_segment_editorial",
@@ -767,6 +768,34 @@ _QUOTE_DISQUALIFYING_FLAGS: frozenset[str] = frozenset(
 )
 
 
+_INDIRECT_SUBORDINATOR_HEADS: frozenset[str] = frozenset({"עד", "כאשר", "אחר", "לאחר", "קודם", "טרם", "מפני", "משום"})
+
+
+def is_syntactic_indirect_paraphrase(exact_text: str, canonical_excerpt_he: str) -> bool:
+    """True when `exact_text` transforms a canonical vav-consecutive (`וימת`) into a subordinate prose clause (`עד שמת`)."""
+    if not exact_text or not canonical_excerpt_he:
+        return False
+    anc_toks = [_clean_tok(w) for w in exact_text.split() if _clean_tok(w)]
+    if len(anc_toks) < 2:
+        return False
+    src_stems = _source_stem_set(canonical_excerpt_he)
+    first_tok = anc_toks[0]
+    if not _token_matches_source(first_tok, src_stems):
+        if first_tok in _INDIRECT_SUBORDINATOR_HEADS:
+            return True
+        if first_tok.startswith("ש") and len(first_tok) >= 3:
+            # Check if `ש<verb>` transforms a biblical vav-consecutive `וי<verb>` in canonical_excerpt_he
+            sub_stem = fold_final_letters(skeleton_vav_yod(first_tok[1:]))
+            if sub_stem and any(st.startswith("וי") and st[2:] == sub_stem for st in src_stems):
+                return True
+    if len(anc_toks) >= 2 and anc_toks[1].startswith("ש") and len(anc_toks[1]) >= 3:
+        if not _token_matches_source(anc_toks[1], src_stems):
+            sub_stem2 = fold_final_letters(skeleton_vav_yod(anc_toks[1][1:]))
+            if sub_stem2 and any(st.startswith("וי") and st[2:] == sub_stem2 for st in src_stems):
+                return True
+    return False
+
+
 def _is_eligible_for_curly_quotes(cit: dict[str, Any], seg_raw: str) -> bool:
     """Enforce strict quote-mark eligibility: zero quotes on concepts, flags, or unattributed Tier >= 5 hits."""
     if cit.get("citation_mode") != "direct_quote":
@@ -796,7 +825,10 @@ def _is_eligible_for_curly_quotes(cit: dict[str, Any], seg_raw: str) -> bool:
                 return False
         else:
             # Unattributed Tanach prose allusions starting with a non-source subordinator
-            # (e.g., `עד שמת יוסף...` paraphrasing `וימת יוסף...`) must not get curly quotes.
+            # or transforming a vav-consecutive into a subordinate clause (`עד שמת` vs `וימת`)
+            # must not get curly quotes.
+            if is_syntactic_indirect_paraphrase(exact_txt, can_he):
+                return False
             anc_words = [w for w in exact_txt.split() if _clean_tok(w)]
             if anc_words:
                 src_stems = _source_stem_set(can_he)

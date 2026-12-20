@@ -170,6 +170,238 @@ class TestUserReport22SystemicFixes(unittest.TestCase):
             self.assertIn("סְבַר רָבָא", doc["citations"][0]["canonical_excerpt_he"])
             self.assertIn("אַטּוּ הָאִידָּנָא", doc["citations"][0]["canonical_excerpt_he"])
 
+    def test_universal_nikud_valency_laws_without_word_rules(self) -> None:
+        # 1. Post-`של` inseparable-preposition `בְּ-` veto (with empty declarative rules)
+        raw1 = ["דבר", "של", "בטלה"]
+        out1 = ["דָּבָר", "שֶׁל", "בְּטָלֶה"]
+        rnh.apply_collocation_guardrails(
+            raw_words=raw1,
+            all_opts=[[], [], ["בְּטָלֶה", "בַּטָּלָה"]],
+            choices=out1,
+            layer_tags=["dicta", "dicta", "dicta"],
+            rules=[],
+            learned_bigrams=[],
+            learned_malformed={},
+            learned_canonicals={},
+        )
+        self.assertEqual(out1[2], "בַּטָּלָה")
+
+        # 2. 3pl past verb (`-וּ`) over 3ms possessed noun (`-וֹ`) before `את`
+        raw2 = ["סמכו", "את", "ידיהם"]
+        out2 = ["סְמָכוֹ", "אֶת", "יְדֵיהֶם"]
+        rnh.apply_collocation_guardrails(
+            raw_words=raw2,
+            all_opts=[["סְמָכוֹ", "סָמְכוּ"], [], []],
+            choices=out2,
+            layer_tags=["dicta", "dicta", "dicta"],
+            rules=[],
+            learned_bigrams=[],
+            learned_malformed={},
+            learned_canonicals={},
+        )
+        self.assertEqual(out2[0], "סָמְכוּ")
+
+        # 3. Geresh-abbreviation stem guard (`בְּאֵד'` -> `בְּאַד'`)
+        raw3 = ["ונקרא", "באד'"]
+        out3 = ["וְנִקְרָא", "בְּאֵד'"]
+        rnh.apply_collocation_guardrails(
+            raw_words=raw3,
+            all_opts=[[], []],
+            choices=out3,
+            layer_tags=["dicta", "dicta"],
+            rules=[],
+            learned_bigrams=[],
+            learned_malformed={},
+            learned_canonicals={},
+        )
+        self.assertEqual(out3[1], "בְּאַד'")
+
+    def test_minority_vocalization_miner_learns_rare_dicta_glitch(self) -> None:
+        import json
+        import tempfile
+
+        from smlib.adaptive_learning import AdaptiveLearningStore, mine_corpus_nikud_consensus
+
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            shards_dir = td_p / "shards"
+            shards_dir.mkdir()
+            # 100 dominant `כְּאִלּוּ` across 5 shards + 2 rare `כְּאֵלָו` across 2 shards (1.96% <= 3%)
+            for idx in range(5):
+                toks = ["כְּאִלּוּ"] * 20 + (["כְּאֵלָו"] if idx < 2 else [])
+                doc = {
+                    "maamar_id": f"test-m-{idx}",
+                    "segments": [{"seg_index": 1, "source_nikud": " ".join(toks)}],
+                }
+                (shards_dir / f"test-m-{idx}.json").write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+            store = AdaptiveLearningStore.load(td_p / "learning.json")
+            res = mine_corpus_nikud_consensus(shards_dir, store, excluded_stems=set(), run_id="test_min_run")
+            self.assertGreaterEqual(res["minority_recorded"], 2)
+            self.assertGreaterEqual(res["malformed_promoted"], 1)
+
+    def test_syntactic_indirect_paraphrase_detector(self) -> None:
+        from smlib.editorial_sync import is_syntactic_indirect_paraphrase
+
+        self.assertTrue(
+            is_syntactic_indirect_paraphrase(
+                "עד שמת יוסף וכל אחיו וכל הדור ההוא",
+                "וַיָּ֤מׇת יוֹסֵף֙ וְכׇל־אֶחָ֔יו וְכֹ֖ל הַדּ֥וֹר הַהֽוּא׃",
+            )
+        )
+        self.assertFalse(
+            is_syntactic_indirect_paraphrase(
+                "וימת יוסף וכל אחיו וכל הדור ההוא",
+                "וַיָּ֤מׇת יוֹסֵף֙ וְכׇל־אֶחָ֔יו וְכֹ֖ל הַדּ֥וֹר הַהֽוּא׃",
+            )
+        )
+
+    def test_range_stitching_and_multisegment_tanach_expansion(self) -> None:
+        with contextlib.closing(sqlite3.connect(":memory:")) as conn:
+            conn.execute("CREATE TABLE segments (sefaria_ref TEXT PRIMARY KEY, he_text TEXT)")
+            conn.executemany(
+                "INSERT INTO segments (sefaria_ref, he_text) VALUES (?, ?)",
+                [
+                    ("Exodus 1:6", "וַיָּמׇת יוֹסֵף וְכׇל אֶחָיו וְכֹל הַדּוֹר הַהוּא"),
+                    ("Exodus 1:7", "וּבְנֵי יִשְׂרָאֵל פָּרוּ וַיִּשְׁרְצוּ וַיִּרְבּוּ וַיַּעַצְמוּ בִּמְאֹד מְאֹד"),
+                ],
+            )
+            cur = conn.cursor()
+            stitched = ccb._fetch_full_source_text({"sefaria_ref": "Exodus 1:6-7"}, cur)
+            self.assertIn("וַיָּמׇת יוֹסֵף", stitched)
+            self.assertIn("פָּרוּ וַיִּשְׁרְצוּ", stitched)
+
+            doc = {
+                "citations": [
+                    {
+                        "category": "tanach",
+                        "sefaria_ref": "Exodus 1:6",
+                        "source_anchor": {
+                            "exact_text": "וימת יוסף וכל אחיו וכל הדור ההוא ובני ישראל פרו וישרצו וירבו ויעצמו"
+                        },
+                    }
+                ]
+            }
+            changed = ccb.expand_multisegment_citations(doc, cur)
+            self.assertTrue(changed)
+            self.assertEqual(doc["citations"][0]["sefaria_ref"], "Exodus 1:6-7")
+
+    def test_intrasegment_verse_reuse_consolidation(self) -> None:
+        with contextlib.closing(sqlite3.connect(":memory:")) as conn:
+            conn.execute("CREATE TABLE segments (sefaria_ref TEXT PRIMARY KEY, he_text TEXT)")
+            conn.execute(
+                "INSERT INTO segments (sefaria_ref, he_text) VALUES (?, ?)",
+                ("Exodus 10:1", "וַיֹּאמֶר ה' אֶל מֹשֶׁה בֹּא אֶל פַּרְעֹה כִּי אֲנִי הִכְבַּדְתִּי אֶת לִבּוֹ"),
+            )
+            raw = "בא אל פרעה כי אני הכבדתי את לבו, ואחר כך השיב לו כי אני הכבדתי את לבו וגו'"
+            cs1 = raw.index("בא אל פרעה")
+            cs2 = raw.rindex("כי אני הכבדתי")
+            doc = {
+                "segments": [{"seg_index": 1, "source_raw": raw}],
+                "citations": [
+                    {
+                        "citation_id": "c1",
+                        "seg_index": 1,
+                        "category": "tanach",
+                        "sefaria_ref": "Exodus 10:1",
+                        "display_ref_he": "שמות י׳:א׳",
+                        "source_anchor": {"char_start": cs1, "char_end": cs1 + 31, "exact_text": raw[cs1 : cs1 + 31]},
+                        "canonical_excerpt_he": "וַיֹּאמֶר ה' אֶל מֹשֶׁה בֹּא אֶל פַּרְעֹה כִּי אֲנִי הִכְבַּדְתִּי אֶת לִבּוֹ",
+                    },
+                    {
+                        "citation_id": "c2",
+                        "seg_index": 1,
+                        "category": "midrash_aggadah",
+                        "sefaria_ref": "Shemot Rabbah 13:3",
+                        "display_ref_he": "שמות רבה י״ג:ג׳",
+                        "source_anchor": {"char_start": cs2, "char_end": len(raw), "exact_text": raw[cs2:]},
+                        "canonical_excerpt_he": "שנאמר כי אני הכבדתי את לבו",
+                    },
+                ],
+            }
+            changed = ccb.consolidate_intrasegment_verse_reuses(doc, conn.cursor())
+            self.assertTrue(changed)
+            self.assertEqual(doc["citations"][1]["sefaria_ref"], "Exodus 10:1")
+
+    def test_chazal_cue_ceiling_and_verse_masked_context(self) -> None:
+        from smlib.citation_scorer import compute_verse_masked_context_score
+
+        raw = 'היתכן שלצדיקים השבטים קדושי עליון שהקב"ה כרת עמם ברית כאמרם ז"ל בפסוק וזכרתי להם ברית ראשונים'
+        cs = raw.index("וזכרתי")
+        ce = len(raw)
+        sifra_txt = "ומנין שהברית כרותה לשבטים שנאמר וזכרתי להם ברית ראשונים מלמד שהברית כרותה לשבטים"
+        bahya_txt = "וזכרתי להם ברית ראשונים אחר שהזכיר שלש בריתות בעליונים יזכיר עתה שנים בתחתונים דורות יוצאי מצרים"
+        ov_sifra, cnt_s = compute_verse_masked_context_score(raw, cs, ce, sifra_txt)
+        ov_bahya, _cnt_b = compute_verse_masked_context_score(raw, cs, ce, bahya_txt)
+        self.assertGreaterEqual(cnt_s, 3)
+        self.assertGreater(ov_sifra, ov_bahya)
+        self.assertEqual(ov_bahya, 0.0)
+
+    def test_parallel_thesis_relevance_gate(self) -> None:
+        import tempfile
+
+        from smlib.adaptive_learning import AdaptiveLearningStore
+        from smlib.citation_matcher import check_parallel_thesis_relevance
+
+        with tempfile.TemporaryDirectory() as td:
+            store = AdaptiveLearningStore.load(Path(td) / "learning.json")
+            yesod = "יוסף הוא שטנו של עשו ועמלק המתנגד לאחדות השם ולגילוי שם הויה לעתיד לבוא"
+            irrelevant_par = {
+                "sefaria_ref": "Siftei Chakhamim, Genesis 46:29:3",
+                "relationship_type": "halachic_bridge",
+                "footnote_he": "השפתי חכמים מבאר מדוע נפל אחר פסוק ראשון ונפטר משום כיבוד אב",
+                "one_line_note_he": "גדר הפסק בקריאת שמע ופטור עוסק במצוה",
+            }
+            ok, reason = check_parallel_thesis_relevance(
+                irrelevant_par, yesod, maamar_id="vayigash-5673-05", store=store
+            )
+            self.assertFalse(ok)
+            self.assertEqual(reason, "anchor_only_supercommentary_detour")
+
+    def test_emit_canaries_from_report_synthesizes_and_verifies(self) -> None:
+        import json
+        import tempfile
+
+        import ingest_user_report as iur
+
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            shards_dir = td_p / "maamarim" / "vayeshev"
+            shards_dir.mkdir(parents=True)
+            shard = {
+                "maamar_id": "vayeshev-test-01",
+                "segments": [
+                    {
+                        "seg_index": 1,
+                        "source_raw": "אך במה שהוציא מפיו דיבור של בטלה",
+                        "source_nikud": "אֵךְ בְּמַה שֶׁהוֹצִיא מִפִּיו דִּיבּוּר שֶׁל בְּטָלֶה",
+                    }
+                ],
+                "citations": [],
+                "parallels": [],
+            }
+            (shards_dir / "vayeshev-test-01.json").write_text(json.dumps(shard, ensure_ascii=False), encoding="utf-8")
+            rep = td_p / "report.md"
+            rep.write_text(
+                "1. **[nikud]** `vayeshev-test-01` · Segment 1 (test)\n   - Selected text: `אֵךְ`\n",
+                encoding="utf-8",
+            )
+            can_p = td_p / "canaries.json"
+            out = iur.emit_canaries_from_report(
+                rep,
+                canaries_path=can_p,
+                shards_dir=td_p / "maamarim",
+                learning_path=td_p / "learning.json",
+                sqlite_path=td_p / "empty.sqlite",
+            )
+            self.assertEqual(out["added"], 1)
+            ver = iur.verify_never_forget_canaries(
+                canaries_path=can_p,
+                learning_path=td_p / "learning.json",
+                sqlite_path=td_p / "empty.sqlite",
+            )
+            self.assertEqual(ver["passed"], 1)
+            self.assertEqual(ver["failed"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

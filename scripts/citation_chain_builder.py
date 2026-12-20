@@ -218,6 +218,21 @@ def _fetch_full_source_text(
     row = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (sref,)).fetchone()
     if row and (row[0] or "").strip():
         return row[0]
+    # Support leaf range refs (`Pesachim 50a:18-20`, `Exodus 1:6-7`, `Bereshit Rabbah 89:2-3`)
+    # by stitching adjacent leaf segments when no exact range row exists.
+    m_rng = re.fullmatch(r"(.+):(\d+)[-–](\d+)", sref)
+    if m_rng:
+        base_r, lo_r, hi_r = m_rng.group(1), int(m_rng.group(2)), int(m_rng.group(3))
+        if 0 < hi_r - lo_r <= 6:
+            stitched_parts: list[str] = []
+            for k in range(lo_r, hi_r + 1):
+                r_leaf = sqlite_cur.execute(
+                    "SELECT he_text FROM segments WHERE sefaria_ref=?", (f"{base_r}:{k}",)
+                ).fetchone()
+                if r_leaf and (r_leaf[0] or "").strip():
+                    stitched_parts.append(str(r_leaf[0]).strip())
+            if stitched_parts:
+                return " ".join(stitched_parts)
     has_ext = sqlite_cur.execute(
         "SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments'"
     ).fetchone()
@@ -780,47 +795,68 @@ def _center_excerpt_for_anchor(target_he: str, query_text: str, max_len: int = 6
     ]
     best_pos = 0
     best_score = -1
-    for pos_c, w_c in words_in_t:
-        if w_c in q_set:
-            cand_start = max(0, min(pos_c - 60, len(txt) - max_len))
-            win_skel = " ".join(
-                czm.skeleton_vav_yod(_strip_single_proclitic(w))
-                for w in czm.norm_cons(txt[cand_start : cand_start + max_len]).split()
-            )
-            bi_hits = sum(1 for bg in q_bi if bg in win_skel)
-            w_hits = len(q_set & set(win_skel.split()))
-            score = 3 * bi_hits + w_hits
-            if score > best_score:
-                best_score = score
-                best_pos = cand_start
+    # Quote-first budgeting: find the aligned quote span `[q_lo, q_hi]` inside `txt` first
+    # so the window guarantees the complete matched quote (up to `max_len + 120` chars).
+    eff_max_len = max_len
+    try:
+        import citation_highlighter as _ch  # type: ignore[import-not-found]
+
+        al_q = _ch.aligned_anchor_bounds(txt, query_text)
+    except ImportError:
+        al_q = None
+    if al_q is not None:
+        q_lo, q_hi = al_q
+        q_span_len = q_hi - q_lo
+        if q_span_len > 0:
+            if q_span_len + 40 > eff_max_len:
+                eff_max_len = min(max_len + 120, q_span_len + 60)
+            best_pos = max(0, min(q_lo - 60, len(txt) - eff_max_len))
+            if best_pos + eff_max_len < q_hi:
+                best_pos = max(0, q_lo - 20)
+                eff_max_len = max(eff_max_len, min(max_len + 120, q_hi - best_pos + 20))
+            best_score = 10_000
+    if best_score < 0:
+        for pos_c, w_c in words_in_t:
+            if w_c in q_set:
+                cand_start = max(0, min(pos_c - 60, len(txt) - eff_max_len))
+                win_skel = " ".join(
+                    czm.skeleton_vav_yod(_strip_single_proclitic(w))
+                    for w in czm.norm_cons(txt[cand_start : cand_start + eff_max_len]).split()
+                )
+                bi_hits = sum(1 for bg in q_bi if bg in win_skel)
+                w_hits = len(q_set & set(win_skel.split()))
+                score = 3 * bi_hits + w_hits
+                if score > best_score:
+                    best_score = score
+                    best_pos = cand_start
     if best_pos > 0:
         sp = txt.rfind(" ", 0, best_pos)
         best_pos = (sp + 1) if sp >= 0 else best_pos
-    slice_t = txt[best_pos : best_pos + max_len]
-    if best_pos + max_len < len(txt):
-        if len(txt) - (best_pos + max_len) <= 35:
+    slice_t = txt[best_pos : best_pos + eff_max_len]
+    if best_pos + eff_max_len < len(txt):
+        if len(txt) - (best_pos + eff_max_len) <= 35:
             # Avoid chopping off the final 1-3 words of a segment and replacing them with `...`.
             slice_t = txt[best_pos:]
         else:
             sent_cut = -1
-            min_sent_cut = int(max_len * 0.65)
+            min_sent_cut = int(eff_max_len * 0.65)
             for sep in (". ", ": ", "׃ ", "? ", "! "):
                 pos_s = slice_t.rfind(sep)
                 if pos_s >= min_sent_cut:
                     sent_cut = max(sent_cut, pos_s + len(sep.rstrip()))
-            if sent_cut >= min_sent_cut:
+            if sent_cut >= min_sent_cut and (al_q is None or (best_pos + sent_cut) >= al_q[1]):
                 slice_t = slice_t[:sent_cut]
             else:
                 sp_end = slice_t.rfind(" ")
-                if sp_end > max_len // 2:
+                if sp_end > eff_max_len // 2:
                     slice_t = slice_t[:sp_end]
                 while slice_t:
                     tail_s = slice_t.rstrip()
-                    if tail_s.endswith((",", ";", ":")) and len(tail_s) > max_len // 2:
+                    if tail_s.endswith((",", ";", ":")) and len(tail_s) > eff_max_len // 2:
                         slice_t = tail_s[:-1].rstrip()
                         continue
                     sp_last = tail_s.rfind(" ")
-                    if sp_last > max_len // 2:
+                    if sp_last > eff_max_len // 2:
                         last_plain = strip_diacritics(tail_s[sp_last + 1 :]).strip(",;:")
                         if re.fullmatch(r"[א-ת][\"״׳']?", last_plain):
                             slice_t = tail_s[:sp_last].rstrip().rstrip(",;:")
@@ -2950,19 +2986,24 @@ def _trim_leading_introducer_from_anchor(cit: dict[str, Any], seg_raw: str, full
     return False
 
 
-def expand_multisegment_bavli_citations(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -> bool:
-    """Expand single-segment Bavli citations when `source_anchor` spans adjacent segments (`50a:18-20`)."""
+_MULTISEGMENT_CATEGORIES: frozenset[str] = frozenset(
+    {"bavli", "tanach", "midrash_aggadah", "midrash_halacha", "zohar_kabbalah", "rishonim"}
+)
+
+
+def expand_multisegment_citations(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -> bool:
+    """Expand single-segment leaf citations across Bavli/Tanach/Midrash/Zohar/Rishonim when anchor spans neighbors."""
     changed = False
     for cit in doc.get("citations") or []:
-        if cit.get("category") != "bavli":
+        if cit.get("category") not in _MULTISEGMENT_CATEGORIES:
             continue
         sref = str(cit.get("sefaria_ref") or "").strip()
-        m_ref = re.fullmatch(r"(.+\s+\d+[ab]):(\d+)", sref)
+        m_ref = re.fullmatch(r"(.+):(\d+)", sref)
         if not m_ref:
             continue
-        base_amud, seg_num = m_ref.group(1), int(m_ref.group(2))
+        base_ref, seg_num = m_ref.group(1), int(m_ref.group(2))
         anc_txt = str((cit.get("source_anchor") or {}).get("exact_text") or "")
-        if len(anc_txt) < 40:
+        if len(anc_txt) < 35:
             continue
         row_cur = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref = ?", (sref,)).fetchone()
         if not row_cur or not row_cur[0]:
@@ -2982,7 +3023,7 @@ def expand_multisegment_bavli_citations(doc: dict[str, Any], sqlite_cur: sqlite3
         lo, hi = seg_num, seg_num
         parts: dict[int, str] = {seg_num: cur_txt}
         if len(head_uncov) >= 2 and seg_num > 1:
-            prev_ref = f"{base_amud}:{seg_num - 1}"
+            prev_ref = f"{base_ref}:{seg_num - 1}"
             row_prev = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref = ?", (prev_ref,)).fetchone()
             if row_prev and row_prev[0]:
                 prev_stems = _stem_set_for_text(str(row_prev[0]))
@@ -2990,7 +3031,7 @@ def expand_multisegment_bavli_citations(doc: dict[str, Any], sqlite_cur: sqlite3
                     lo = seg_num - 1
                     parts[lo] = str(row_prev[0])
         if len(tail_uncov) >= 2:
-            next_ref = f"{base_amud}:{seg_num + 1}"
+            next_ref = f"{base_ref}:{seg_num + 1}"
             row_next = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref = ?", (next_ref,)).fetchone()
             if row_next and row_next[0]:
                 next_stems = _stem_set_for_text(str(row_next[0]))
@@ -2999,13 +3040,171 @@ def expand_multisegment_bavli_citations(doc: dict[str, Any], sqlite_cur: sqlite3
                     parts[hi] = str(row_next[0])
         if lo == seg_num and hi == seg_num:
             continue
-        new_ref = f"{base_amud}:{lo}-{hi}"
+        new_ref = f"{base_ref}:{lo}-{hi}"
         joined = " ".join(parts[k].strip() for k in range(lo, hi + 1) if k in parts)
         cit["sefaria_ref"] = new_ref
         cit["sefaria_url"] = f"https://www.sefaria.org/{new_ref.replace(' ', '_').replace(':', '.')}"
         cit["canonical_excerpt_he"] = _center_excerpt_for_anchor(joined, anc_txt, max_len=900)
         cit.pop("quote_spans", None)
         changed = True
+    return changed
+
+
+expand_multisegment_bavli_citations = expand_multisegment_citations
+
+
+def align_and_snap_citation_anchor(
+    cit: dict[str, Any],
+    seg_raw: str,
+    full_source_he: str,
+    *,
+    store: AdaptiveLearningStore,
+) -> bool:
+    """Unified source-anchored alignment pass: snap unaligned introducer heads/commentary tails inward and learned edge particles outward."""
+    if not full_source_he or not seg_raw or cit.get("citation_mode") not in ("direct_quote", "paraphrase"):
+        return False
+    anc = cit.get("source_anchor") or {}
+    cs = int(anc.get("char_start") or 0)
+    ce = int(anc.get("char_end") or 0)
+    ex = str(anc.get("exact_text") or "")
+    if ce <= cs or len(ex) < 10:
+        return False
+
+    try:
+        import citation_highlighter as _ch  # type: ignore[import-not-found]
+    except ImportError:
+        return False
+
+    al = _ch.aligned_anchor_bounds(ex, full_source_he)
+    if al is None:
+        return False
+    al_cs, al_ce = al
+    changed = False
+    new_cs, new_ce = cs, ce
+
+    from smlib.editorial_sync import _clean_tok, _is_intro_or_wrapper, source_stem_set, token_matches_source
+
+    src_stems = source_stem_set(full_source_he)
+    # 1. Inward head snap: if aligned core starts past leading unaligned introducer tokens, snap cs forward
+    if al_cs > 0:
+        lead_sub = ex[:al_cs].strip()
+        lead_toks = [t for t in lead_sub.split() if _clean_tok(t)]
+        if lead_toks and all(not token_matches_source(t, src_stems) and _is_intro_or_wrapper(t) for t in lead_toks):
+            cand_cs = cs + al_cs
+            while cand_cs < ce and seg_raw[cand_cs].isspace():
+                cand_cs += 1
+            if cand_cs > new_cs and ce - cand_cs >= 6:
+                new_cs = cand_cs
+                changed = True
+
+    # 2. Inward tail snap: if a comma sits at or after al_ce and the post-comma tail has < 0.35 source overlap, snap ce backward
+    if al_ce < len(ex) - 4:
+        comma_pos = ex.find(",", max(0, al_ce - 2))
+        if comma_pos > 0:
+            tail_sub = ex[comma_pos + 1 :].strip()
+            tail_words = [
+                czm.skeleton_vav_yod(_strip_single_proclitic(w))
+                for w in czm.norm_cons(tail_sub).split()
+                if len(w) >= 3 and w not in czm.STOPWORDS_HE
+            ]
+            if len(tail_words) >= 3:
+                ov = sum(1 for w in tail_words if w in src_stems) / len(tail_words)
+                if ov < 0.35:
+                    cand_ce = cs + comma_pos
+                    while cand_ce > new_cs and seg_raw[cand_ce - 1] in " \t\n,.;:":
+                        cand_ce -= 1
+                    if cand_ce - new_cs >= 6 and cand_ce < new_ce:
+                        new_ce = cand_ce
+                        changed = True
+
+    # 3. Outward left-edge snap using AdaptiveLearningStore's learned left-edge particles (`לא`, `אשרי`, etc.)
+    learned_particles = set(store.get_learned_left_edge_particles()) | {"לא", "אל", "כי"}
+    head_slice = seg_raw[max(0, new_cs - 20) : new_cs]
+    m_prv = re.search(r"([^\s,.;:?!()“”]+)\s+$", head_slice)
+    if m_prv:
+        prv_raw = m_prv.group(1)
+        prv_clean = _clean_tok(prv_raw)
+        if (
+            prv_clean in learned_particles
+            and not _is_intro_or_wrapper(prv_raw)
+            and token_matches_source(prv_raw, src_stems)
+        ):
+            _, _, src_bi = _build_source_match_data(full_source_he)
+            m_first = re.match(r"^\s*([^\s,.;:?!()“”]+)", seg_raw[new_cs:new_ce])
+            if m_first:
+                prv_sk = _split_maqaf_skels(prv_raw)
+                fst_sk = _split_maqaf_skels(m_first.group(1))
+                if prv_sk and fst_sk and _bigram_contiguous(prv_sk[-1], fst_sk[0], src_bi):
+                    cand_left = max(0, new_cs - 20) + m_prv.start(1)
+                    if cand_left < new_cs:
+                        new_cs = cand_left
+                        changed = True
+
+    if changed and new_ce > new_cs:
+        anc["char_start"] = new_cs
+        anc["char_end"] = new_ce
+        anc["exact_text"] = seg_raw[new_cs:new_ce]
+        cit.pop("quote_spans", None)
+    return changed
+
+
+def consolidate_intrasegment_verse_reuses(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -> bool:
+    """Re-target uncued non-Tanach quotes whose text is >=80% covered by an already-cited Tanach verse in the same segment."""
+    cits = doc.get("citations") or []
+    if len(cits) < 2:
+        return False
+    segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", []) if s.get("seg_index") is not None}
+    by_seg: dict[int, list[dict[str, Any]]] = {}
+    for c in cits:
+        by_seg.setdefault(int(c.get("seg_index") or 0), []).append(c)
+
+    changed = False
+    for si, sc in by_seg.items():
+        seg_raw = str((segs_by_idx.get(si) or {}).get("source_raw") or "")
+        tanach_cits = [c for c in sc if c.get("category") == "tanach" and c.get("sefaria_ref")]
+        if not tanach_cits:
+            continue
+        tanach_stems_list = [(c, _stem_set_for_text(_fetch_full_source_text(c, sqlite_cur))) for c in tanach_cits]
+        for c in sc:
+            if c.get("category") == "tanach":
+                continue
+            if has_local_explicit_cue(c, seg_raw):
+                continue
+            anc = c.get("source_anchor") or {}
+            ex = str(anc.get("exact_text") or "")
+            anc_stems = [
+                czm.skeleton_vav_yod(_strip_single_proclitic(w))
+                for w in czm.norm_cons(ex).split()
+                if len(w) >= 2 and w not in czm.STOPWORDS_HE
+            ]
+            if len(anc_stems) < 3:
+                continue
+            for t_cit, t_stems in tanach_stems_list:
+                if not t_stems:
+                    continue
+                hits = sum(1 for w in anc_stems if w in t_stems)
+                if hits / len(anc_stems) >= 0.80:
+                    c["sefaria_ref"] = t_cit["sefaria_ref"]
+                    c["display_ref_he"] = t_cit["display_ref_he"]
+                    c["sefaria_url"] = t_cit.get("sefaria_url", "")
+                    c["category"] = "tanach"
+                    if hits / len(anc_stems) >= 0.95:
+                        c["citation_mode"] = "direct_quote"
+                    c["canonical_excerpt_he"] = t_cit.get("canonical_excerpt_he", "")
+                    for meta_k in (
+                        "source_text_available",
+                        "source_provider",
+                        "source_license",
+                        "source_license_url",
+                        "source_version_title",
+                        "source_version_url",
+                    ):
+                        if meta_k in t_cit:
+                            c[meta_k] = t_cit[meta_k]
+                    c.pop("unresolved_source_id", None)
+                    c.pop("quote_spans", None)
+                    changed = True
+                    break
     return changed
 
 
@@ -3043,6 +3242,8 @@ def enforce_laminar_citation_spans(
                     changed = True
         if seg_raw and ft:
             if _trim_leading_introducer_from_anchor(cit, seg_raw, ft):
+                changed = True
+            if align_and_snap_citation_anchor(cit, seg_raw, ft, store=store):
                 changed = True
             if _extend_trailing_matched_word(cit, seg_raw, ft):
                 changed = True
@@ -3921,7 +4122,8 @@ def process_shard_chains_and_diyuk(
 ) -> bool:
     """Apply all deterministic citation refinements to one Maamar shard in canonical order."""
     ch0_amud = normalize_bavli_amud_citations(doc, audits_by_id)
-    ch0_bavli_exp = expand_multisegment_bavli_citations(doc, sqlite_cur)
+    ch0_bavli_exp = expand_multisegment_citations(doc, sqlite_cur)
+    ch0_reuse = consolidate_intrasegment_verse_reuses(doc, sqlite_cur)
     ch0 = normalize_spaced_sefaria_refs(doc, sqlite_cur, audits_by_id)
     ch0a = resolve_coarse_tanach_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0b = repair_wrong_witness_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
@@ -3952,6 +4154,7 @@ def process_shard_chains_and_diyuk(
         (
             ch0_amud,
             ch0_bavli_exp,
+            ch0_reuse,
             ch0,
             ch0a,
             ch0b,
@@ -3986,6 +4189,7 @@ def process_shard_chains_and_diyuk(
         (
             ch0_amud,
             ch0_bavli_exp,
+            ch0_reuse,
             ch0,
             ch0a,
             ch0b,

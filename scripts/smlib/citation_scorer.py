@@ -960,6 +960,56 @@ def _score_topic_alignment(
     return round(min(1.0, max(0.0, score)), 4), flags
 
 
+_CHAZAL_EXPLICIT_CUES: tuple[str, ...] = (
+    'כאמרם ז"ל',
+    'מאמרם ז"ל',
+    'דרשו רז"ל',
+    'ארז"ל',
+    'אחז"ל',
+    'חז"ל',
+)
+
+
+def compute_verse_masked_context_score(
+    seg_raw: str,
+    cs: int,
+    ce: int,
+    target_text: str,
+) -> tuple[float, int]:
+    """Mask shared verse tokens in `[cs, ce]` and measure residual context overlap with non-verse prose in `target_text`.
+
+    Returns `(overlap_ratio, surrounding_stem_count)` where `surrounding_stem_count` is the number of
+    non-verse content stems in the Shem MiShmuel clause around `[cs, ce]`.
+    """
+    if not seg_raw or not target_text or ce <= cs:
+        return 1.0, 0
+    anc_stems = set(_content_stems(seg_raw[cs:ce]))
+    tgt_stems = set(_content_stems(target_text))
+    shared_verse = anc_stems & tgt_stems
+    if len(shared_verse) < 3:
+        return 1.0, 0
+    # Surrounding clause in Shem MiShmuel (excluding the anchor itself)
+    pre_clause = seg_raw[max(0, cs - 90) : cs]
+    for sep in (".", ":", ";", "?"):
+        pos = pre_clause.rfind(sep)
+        if pos != -1:
+            pre_clause = pre_clause[pos + 1 :]
+    post_clause = seg_raw[ce : min(len(seg_raw), ce + 90)]
+    for sep in (".", ":", ";", "?"):
+        pos = post_clause.find(sep)
+        if pos != -1:
+            post_clause = post_clause[:pos]
+    surr_stems = (set(_content_stems(pre_clause)) | set(_content_stems(post_clause))) - shared_verse
+    tgt_residual = tgt_stems - shared_verse
+    if len(surr_stems) < 2 or not tgt_residual:
+        return 1.0, len(surr_stems)
+    tgt_variants: set[str] = set()
+    for ts in tgt_residual:
+        tgt_variants.update(_stem_with_proclitic_variants(ts))
+    hits = sum(1 for st in surr_stems if _stem_matches_target(st, tgt_variants))
+    return round(hits / len(surr_stems), 4), len(surr_stems)
+
+
 def _score_surrounding_context(
     cit: dict[str, Any],
     seg_raw: str,
@@ -1017,6 +1067,14 @@ def _score_surrounding_context(
         if tier >= chron.TIER_LATE_ACHARONIM:
             score = min(score, 0.30)
             flags.append("DISCOURSE_ROLE_UNATTRIBUTED_QUOTE")
+
+    # 3. Verse-masked residual context check: if a non-Tanach commentary/Midrash shares >= 3 verse tokens
+    #    with the anchor, verify its non-verse prose aligns with Shem MiShmuel's surrounding clause.
+    if cit.get("category") not in ("tanach",) and target_text:
+        vm_ov, vm_cnt = compute_verse_masked_context_score(seg_raw, cs, ce, target_text)
+        if vm_cnt >= 4 and vm_ov == 0.0:
+            score = min(score, 0.45)
+            flags.append("VERSE_ONLY_CONTEXT_MISMATCH")
 
     _ = maamar_doc
     return round(min(1.0, max(0.0, score)), 4), flags
@@ -1163,6 +1221,14 @@ def _score_work_authority_match(
                 ):
                     score = min(score, 0.25)
                     flags.append("EXPLICIT_WORK_MISMATCH")
+
+    # 3b. Hard Chazal-cue chronology ceiling (`כאמרם ז"ל`, `דרשו רז"ל`, `מאמרם ז"ל`, `חז"ל`):
+    #     a Rishon/Acharon commentary cannot directly satisfy an explicit Chazal attribution.
+    if not is_ext_ref and target_tier >= chron.TIER_RISHONIM and not cit.get("cited_via"):
+        probe_norm_c = hn.norm_quotes(probe)
+        if any(cm in probe_norm_c for cm in _CHAZAL_EXPLICIT_CUES):
+            score = min(score, 0.22)
+            flags.append("CHAZAL_CUE_NON_CHAZAL_WITNESS")
 
     # 4. Explicit tractate mismatch inside anchor/immediate cue (collect ALL matched tractates, no early-break bias)
     target_tract = _extract_bavli_tractate(sref)
