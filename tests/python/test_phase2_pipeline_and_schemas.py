@@ -699,34 +699,44 @@ class TestPhase2ApparatusEnrichment(unittest.TestCase):
             db_p = tdir / "mini_sefaria.sqlite"
             with open_sqlite(db_p, readonly=False) as con:
                 con.execute(
-                    "CREATE TABLE segments (sefaria_ref TEXT PRIMARY KEY, book_he TEXT, he_text TEXT, category TEXT)"
+                    "CREATE TABLE segments ("
+                    "sefaria_ref TEXT PRIMARY KEY, book_he TEXT, he_text TEXT, "
+                    "category TEXT, he_consonants TEXT, he_ref TEXT)"
                 )
                 con.executemany(
-                    "INSERT INTO segments VALUES (?, ?, ?, ?)",
+                    "INSERT INTO segments VALUES (?, ?, ?, ?, ?, ?)",
                     [
                         (
                             "Yefeh Toar on Bereshit Rabbah 3:6:1",
                             "יפה תואר על בראשית רבה",
                             "פירש יפה תואר כי האור הגנוז מתגלה לצדיקים בימי החנוכה ובשמחת התורה.",
                             "midrash_aggadah",
+                            "פירש יפה תואר כי האור הגנוז מתגלה לצדיקים בימי החנוכה ובשמחת התורה",
+                            "יפה תואר על בראשית רבה ג:ו",
                         ),
                         (
                             "Gur Aryeh on Genesis 37:2:1",
                             "גור אריה על רש״י",
                             "ביאור גור אריה על דברי רש״י ביקש יעקב לישב בשלווה.",
                             "maharal",
+                            "ביאור גור אריה על דברי רשי ביקש יעקב לישב בשלווה",
+                            "גור אריה בראשית לז:ב",
                         ),
                         (
                             "Psalms 19:8",
                             "תהלים",
-                            "תורת יהוה תמימה משיבת נפש עדות יהוה נאמנה מחכימת פתי",
+                            "תורת יהוה תמימה משיבת נפש עדות יהוה נאמנה מחכימת פתי פקודי יהוה ישרים משמחי לב מצות יהוה ברה מאירת עינים",
                             "tanach",
+                            "תורת יהוה תמימה משיבת נפש עדות יהוה נאמנה מחכימת פתי פקודי יהוה ישרים משמחי לב מצות יהוה ברה מאירת עינים",
+                            "תהלים יט:ח",
                         ),
                         (
                             "Proverbs 6:23",
                             "משלי",
-                            "כי נר מצוה ותורה אור ודרך חיים תוכחות מוסר",
+                            "כי נר מצוה ותורה אור ודרך חיים תוכחות מוסר לשמרך מאשת רע מחלקת לשון נכריה אל תחמד יפיה בלבבך",
                             "tanach",
+                            "כי נר מצוה ותורה אור ודרך חיים תוכחות מוסר לשמרך מאשת רע מחלקת לשון נכריה אל תחמד יפיה בלבבך",
+                            "משלי ו:כג",
                         ),
                     ],
                 )
@@ -848,20 +858,32 @@ class TestPhase2ApparatusEnrichment(unittest.TestCase):
                         )
                 (v_dir / f"{task}_verdict_01.json").write_text(json.dumps(v_rows, ensure_ascii=False), encoding="utf-8")
 
-            apply_rep = ep2.apply_phase2_blind_verdicts(shard_map, run_dir=run_dir)
+            apply_rep = ep2.apply_phase2_blind_verdicts(
+                shard_map,
+                run_dir=run_dir,
+                sqlite_path=db_p,
+            )
             applied_by_task = {t.task: t for t in apply_rep.tasks}
             self.assertGreaterEqual(applied_by_task["expounders2"].accepted_applied, 2)
             self.assertGreaterEqual(applied_by_task["girsa_diff"].accepted_applied, 1)
             self.assertGreaterEqual(applied_by_task["scite_allusions"].accepted_applied, 1)
             self.assertGreaterEqual(applied_by_task["correspondences"].accepted_applied, 2)
 
-            # Validate every mutated shard against strict maamar.schema.json!
+            # Validate every mutated shard against strict maamar.schema.json and verify
+            # newly applied scite_allusions citations received quote_spans + accuracy_scores!
             m_schema = vd.load_json(SCHEMA_DIR / "maamar.schema.json")
+            allusion_cits_checked = 0
             for mid, (sp, _doc) in shard_map.items():
                 disk_doc = json.loads(sp.read_text(encoding="utf-8"))
                 errs = vd.ValidationErrorList()
                 vd.validate_against_schema(disk_doc, m_schema, m_schema, f"shard({mid})", errs)
                 self.assertEqual(errs.errors, [], msg=f"Schema errors on enriched {mid}: {errs.errors}")
+                for cit in disk_doc.get("citations") or []:
+                    if str(cit.get("citation_id", "")).startswith("cit-allusion-"):
+                        allusion_cits_checked += 1
+                        self.assertIn("accuracy_scores", cit.get("verification") or {})
+                        self.assertIsInstance(cit.get("quote_spans"), list)
+            self.assertGreaterEqual(allusion_cits_checked, 1)
 
 
 if __name__ == "__main__":

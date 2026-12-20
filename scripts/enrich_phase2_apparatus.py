@@ -41,6 +41,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import citation_highlighter
 from smlib.adaptive_learning import AdaptiveLearningStore, resolve_learning_path
 from smlib.batching import pack_batches
 from smlib.blind import (
@@ -50,6 +51,7 @@ from smlib.blind import (
     inject_canary_decoys,
     load_typed_verdicts_map,
 )
+from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations
 from smlib.corpus_commit import classify_scite_citation_intent
 from smlib.hebrew_norm import (
     STOPWORDS_HE,
@@ -72,6 +74,7 @@ from smlib.schemas import (
     CorrespondencePair,
     ExpounderFeedback,
     ExpounderV2BlindVerdict,
+    ExpoundingSourceEntry,
     GirsaVariantBlindVerdict,
     GirsaVariantKind,
     GirsaWordDiffAnalysis,
@@ -1071,6 +1074,8 @@ def apply_phase2_blind_verdicts(
     *,
     run_dir: Path,
     tasks: Sequence[TaskName] = ALL_TASKS,
+    sqlite_path: Path | None = None,
+    idf_path: Path | None = None,
     learning_path: Path | None = None,
     dry_run: bool = False,
 ) -> Phase2EnrichmentReport:
@@ -1079,6 +1084,7 @@ def apply_phase2_blind_verdicts(
     out_root = rdir / "phase2_apparatus"
     run_id = rdir.name or "phase2_run"
     modified_mids: set[str] = set()
+    allusion_modified_mids: set[str] = set()
     task_summaries: list[Phase2EnrichmentTaskSummary] = []
     expounder_feedback: list[ExpounderFeedback] = []
 
@@ -1144,27 +1150,24 @@ def apply_phase2_blind_verdicts(
                     if not isinstance(cit, dict) or cit.get("citation_id") != kent.citation_id:
                         continue
                     exps = list(cit.get("expounding_sources") or [])
-                    new_entry: dict[str, Any] = {
-                        "sefaria_ref": kent.candidate_ref,
-                        "display_he": kent.candidate_display_he or kent.candidate_ref,
-                        "relationship_tier": "primary_expounder",
-                        "angle_label_he": v_obj.angle_label_he or "ביאור ופירוש",
-                        "one_line_note_he": v_obj.one_line_note_he or v_obj.stance_note_he or "פירוש מפרש על המקור",
-                        "excerpt_he": kent.candidate_excerpt_he,
-                        "stance": v_obj.stance,
-                    }
                     sup_of = v_obj.supercommentary_of or kent.supercommentary_of
-                    if sup_of:
-                        new_entry["supercommentary_of"] = sup_of
-                    if v_obj.stance_note_he:
-                        new_entry["stance_note_he"] = v_obj.stance_note_he
-                    if v_obj.disputed_phrase_he:
-                        new_entry["disputed_phrase_he"] = v_obj.disputed_phrase_he
+                    new_entry = ExpoundingSourceEntry(
+                        sefaria_ref=kent.candidate_ref,
+                        display_he=kent.candidate_display_he or kent.candidate_ref,
+                        relationship_tier="primary_expounder",
+                        angle_label_he=v_obj.angle_label_he or "ביאור ופירוש",
+                        one_line_note_he=v_obj.one_line_note_he or v_obj.stance_note_he or "פירוש מפרש על המקור",
+                        excerpt_he=kent.candidate_excerpt_he,
+                        stance=v_obj.stance,
+                        supercommentary_of=sup_of or None,
+                        stance_note_he=v_obj.stance_note_he or None,
+                        disputed_phrase_he=v_obj.disputed_phrase_he or None,
+                    )
                     if (
                         not any(isinstance(ex, Mapping) and ex.get("sefaria_ref") == kent.candidate_ref for ex in exps)
                         and len(exps) < 5
                     ):
-                        exps.append(new_entry)
+                        exps.append(new_entry.model_dump(mode="json", exclude_none=True))
                         cit["expounding_sources"] = exps
                         modified_mids.add(kent.maamar_id)
                         applied += 1
@@ -1250,14 +1253,24 @@ def apply_phase2_blind_verdicts(
                     if kent.candidate_ref.startswith(pref):
                         cat_val = s_cat
                         break
+                seg_raw_text = ""
+                for s_obj in doc.get("segments") or []:
+                    if isinstance(s_obj, Mapping) and int(s_obj.get("seg_index") or 0) == kent.seg_index:
+                        seg_raw_text = str(s_obj.get("source_raw") or "")
+                        break
+                eff_end = max(kent.char_start + 1, kent.char_end)
+                if 0 <= kent.char_start < eff_end <= len(seg_raw_text):
+                    anchor_exact = seg_raw_text[kent.char_start : eff_end]
+                else:
+                    anchor_exact = kent.matched_shingle_he or "רמז"
                 cits.append(
                     {
                         "citation_id": f"cit-allusion-{cid_hash}",
                         "seg_index": kent.seg_index,
                         "source_anchor": {
                             "char_start": kent.char_start,
-                            "char_end": max(kent.char_start + 1, kent.char_end),
-                            "exact_text": kent.matched_shingle_he or "רמז",
+                            "char_end": eff_end,
+                            "exact_text": anchor_exact,
                         },
                         "category": cat_val,
                         "citation_mode": "implicit_allusion",
@@ -1278,6 +1291,7 @@ def apply_phase2_blind_verdicts(
                 )
                 doc["citations"] = cits
                 modified_mids.add(kent.maamar_id)
+                allusion_modified_mids.add(kent.maamar_id)
                 applied += 1
 
         elif task == "correspondences":
@@ -1332,10 +1346,28 @@ def apply_phase2_blind_verdicts(
         )
 
     if not dry_run:
+        eff_lrn = resolve_learning_path(rdir, learning_path)
+        if allusion_modified_mids:
+            eff_sqlite = DEFAULT_SQLITE_PATH if sqlite_path is None else sqlite_path
+            needed_refs: set[str] = set()
+            for mid in sorted(allusion_modified_mids):
+                _sp, s_doc = shard_map[mid]
+                citation_highlighter.annotate_shard_citations(s_doc, learning_path=eff_lrn)
+                for cit in s_doc.get("citations") or []:
+                    if isinstance(cit, Mapping) and isinstance(cit.get("sefaria_ref"), str):
+                        needed_refs.add(cit["sefaria_ref"])
+            score_ctx = CitationCorpusContext.from_sqlite(
+                eff_sqlite,
+                needed_refs=needed_refs,
+                idf_cache_path=idf_path,
+            )
+            with open_readonly_or_empty_sqlite(eff_sqlite) as score_con:
+                for mid in sorted(allusion_modified_mids):
+                    _sp, s_doc = shard_map[mid]
+                    score_maamar_citations(s_doc, score_ctx, sqlite_conn=score_con, write_into_doc=True)
         for mid in sorted(modified_mids):
             shard_p, shard_doc = shard_map[mid]
             atomic_write_json(shard_p, shard_doc, indent=2)
-        eff_lrn = resolve_learning_path(rdir, learning_path)
         if expounder_feedback and eff_lrn is not None:
             AdaptiveLearningStore.locked_update(
                 eff_lrn,
@@ -1406,6 +1438,8 @@ def main(argv: list[str] | None = None) -> int:
         loaded,
         run_dir=args.run_dir,
         tasks=selected_tasks,
+        sqlite_path=args.sqlite_path,
+        idf_path=args.idf_path,
         dry_run=args.dry_run,
     )
     print(json.dumps(report.model_dump(mode="json"), ensure_ascii=False, indent=2))

@@ -90,6 +90,7 @@ import {
   intToGematria,
   isSourceTextUnavailable,
   safeHttpUrl,
+  truncateAtWordBoundary,
 } from "../../utils/format.ts";
 import { ChainChips } from "../common/ChainChips.tsx";
 import {
@@ -830,13 +831,10 @@ const IyunimSection = memo(function IyunimSection({
         const provingSeg = isDialecticalContrast
           ? maamar.segments.find((seg) => seg.seg_index === p.seg_index)
           : undefined;
-        const smSegExcerpt = (
-          provingSeg?.source_nikud ??
-          provingSeg?.source_raw ??
-          ""
-        )
-          .trim()
-          .slice(0, 320);
+        const smSegExcerpt = truncateAtWordBoundary(
+          provingSeg?.source_nikud ?? provingSeg?.source_raw ?? "",
+          320,
+        );
 
         return (
           <div

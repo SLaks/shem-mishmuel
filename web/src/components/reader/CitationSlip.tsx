@@ -53,6 +53,7 @@ import {
   intToGematria,
   isSourceTextUnavailable,
   safeHttpUrl,
+  truncateAtWordBoundary,
 } from "../../utils/format.ts";
 import { getNumberedCitations } from "../../../ui-helpers.js";
 import {
@@ -1769,14 +1770,26 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
 
                   {cardTabs.disputationMode ? (
                     (expounderDisputations.length > 0
-                      ? expounderDisputations
+                      ? expounderDisputations.map((dp) => ({
+                          ...dp,
+                          contrastHeadingHe: dict.disputationContrastHeading,
+                          contrastHeadingEn: dict.disputationContrastHeading,
+                        }))
                       : expoundersV2.items.slice(0, 3).map((exp, idx) => ({
                           id: `disp-fallback-${String(idx)}`,
                           disputedPhraseHe: exp.disputedPhraseHe ?? quoteExactHe,
+                          contrastHeadingHe:
+                            exp.stance === "disagrees"
+                              ? dict.disputationContrastHeading
+                              : exp.stanceMeta.labelHe,
+                          contrastHeadingEn:
+                            exp.stance === "disagrees"
+                              ? dict.disputationContrastHeading
+                              : exp.stanceMeta.labelEn,
                           shemMiShmuelView: {
                             titleHe: currentMaamar?.title.header_he ?? dict.disputationSmHeading,
                             summaryHe: c.biur_note_he ?? "",
-                            excerptHe: quoteDisplayHe || rawExcerpt.slice(0, 220),
+                            excerptHe: quoteDisplayHe || truncateAtWordBoundary(rawExcerpt, 220),
                           },
                           contrastingView: {
                             workTitleHe: exp.displayHe,
@@ -1801,8 +1814,8 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                             : {}),
                         }}
                         contrastingSide={{
-                          headingHe: dict.disputationContrastHeading,
-                          headingEn: dict.disputationContrastHeading,
+                          headingHe: dp.contrastHeadingHe,
+                          headingEn: dp.contrastHeadingEn,
                           sourceLabelHe: dp.contrastingView.workTitleHe,
                           excerptHe: dp.contrastingView.excerptHe,
                           ...(dp.contrastingView.summaryHe !== ""

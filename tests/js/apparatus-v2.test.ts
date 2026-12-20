@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { describe, it } from "node:test";
+import { truncateAtWordBoundary } from "../../web/src/utils/format.ts";
 
 import {
   buildDisputationPairs,
@@ -564,5 +565,16 @@ describe("Apparatus 2.0: liturgy category, girsa_variant_kind, Expounders 2.0, D
 
     const atLens3 = partitionCitationsByImplicitTier(cits, 3);
     assert.equal(atLens3.visibleCitations.length, 2);
+  });
+
+  it("truncateAtWordBoundary snaps pointed Hebrew excerpts cleanly without splitting nikud", () => {
+    const pointed = "וְהִנֵּה הָעִנְיָן שֶׁל פַּךְ הַשֶּׁמֶן הוּא עִנְיָן גָּדוֹל מְאֹד";
+    const short = truncateAtWordBoundary(pointed, 200);
+    assert.equal(short, pointed);
+
+    const cut = truncateAtWordBoundary(pointed, 22);
+    assert.ok(cut.endsWith("…"));
+    assert.ok(pointed.startsWith(cut.slice(0, -1)));
+    assert.equal(pointed[cut.length - 1], " ");
   });
 });

@@ -6479,6 +6479,10 @@ a.mistake-item-loc:hover {
   font-size: 11px;
   font-weight: 700;
   fill: var(--ink-1);
+  paint-order: stroke;
+  stroke: var(--paper-0);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
 }
 
 .river-axis-tick {

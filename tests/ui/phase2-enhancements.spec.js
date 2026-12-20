@@ -120,7 +120,9 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     await expect(slipDisp.locator('[data-disputation-col="sm"]')).toBeVisible();
     await expect(slipDisp.locator('[data-disputation-col="contrast"]')).toBeVisible();
     await expect(slipDisp).toContainText("שיטת שם משמואל");
-    await expect(slipDisp).toContainText("שיטה חולקת");
+    await expect(slipDisp.locator('[data-disputation-col="contrast"]')).toContainText(
+      /מרחיב|מסכים|קריאה מקבילה|שיטה חולקת/,
+    );
 
     // Part B: Iyun dialectical_contrast card on chanukah-5671-06 (Tier-1 iyun parallel)
     await page.goto("/maamar/chanukah-5671-06");
@@ -136,6 +138,7 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     await iyunDispBtn.click();
     const iyunDisp = contrastCard.locator('[data-disputation-view="1"]');
     await expect(iyunDisp).toBeVisible();
+    await expect(iyunDisp).toContainText("שיטה חולקת");
     await expect(iyunDisp.locator('[data-disputation-col="sm"] blockquote')).not.toBeEmpty();
     await expect(iyunDisp.locator('[data-disputation-col="contrast"] blockquote')).not.toBeEmpty();
   });

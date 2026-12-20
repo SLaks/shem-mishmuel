@@ -27,3 +27,30 @@ export function cssEscapeId(id: string): string {
   }
   return id.replace(/["\\]/g, "\\$&");
 }
+
+const COMBINING_HEBREW_MARK_RE = /[\u0591-\u05BD\u05BF-\u05C7]/;
+
+/**
+ * Truncate pointed Hebrew/mixed text cleanly at a word boundary without
+ * splitting combining nikud/cantillation marks from their base consonant.
+ */
+export function truncateAtWordBoundary(
+  text: string | null | undefined,
+  maxLen: number,
+): string {
+  const trimmed = (text ?? "").trim();
+  if (maxLen <= 0 || trimmed.length <= maxLen) return trimmed;
+
+  let end = maxLen;
+  // Never leave trailing combining marks detached or cut in the middle of a mark cluster.
+  while (end > 0 && COMBINING_HEBREW_MARK_RE.test(trimmed[end] ?? "")) {
+    end -= 1;
+  }
+  const slice = trimmed.slice(0, end);
+  const lastSpace = slice.lastIndexOf(" ");
+  const snapped =
+    lastSpace >= Math.floor(maxLen * 0.5)
+      ? slice.slice(0, lastSpace).trimEnd()
+      : slice.replace(/[\u0591-\u05BD\u05BF-\u05C7]+$/, "").trimEnd();
+  return snapped !== "" ? `${snapped}…` : trimmed.slice(0, maxLen);
+}
