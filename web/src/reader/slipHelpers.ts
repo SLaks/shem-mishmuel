@@ -225,3 +225,34 @@ export function computeSlipScrollDelta(input: SlipScrollInput): number {
   const delta = Math.min(needScrollDown, maxScrollDown);
   return delta > 1 ? Math.round(delta) : 0;
 }
+
+export interface SlipSize {
+  readonly width: number;
+  readonly height: number | null;
+}
+
+export interface SlipSizeBounds {
+  readonly minWidth?: number;
+  readonly maxWidth: number;
+  readonly minHeight?: number;
+  readonly maxHeight: number;
+}
+
+/**
+ * Clamp a user-resized Citation Slip size to safe desktop viewport bounds.
+ */
+export function clampSlipSize(size: SlipSize, bounds: SlipSizeBounds): SlipSize {
+  const minW = Math.max(200, bounds.minWidth ?? 320);
+  const maxW = Math.max(minW, Math.round(bounds.maxWidth));
+  const width = Number.isFinite(size.width)
+    ? Math.round(Math.max(minW, Math.min(maxW, size.width)))
+    : Math.min(544, maxW);
+
+  if (size.height === null || !Number.isFinite(size.height)) {
+    return { width, height: null };
+  }
+  const minH = Math.max(160, bounds.minHeight ?? 200);
+  const maxH = Math.max(minH, Math.round(bounds.maxHeight));
+  const height = Math.round(Math.max(minH, Math.min(maxH, size.height)));
+  return { width, height };
+}

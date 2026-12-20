@@ -98,6 +98,48 @@
   display: none;
 }
 
+.resizeHandle {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  background:
+    linear-gradient(
+      -45deg,
+      transparent 0 28%,
+      var(--rule-2) 28% 36%,
+      transparent 36% 48%,
+      var(--rule-2) 48% 56%,
+      transparent 56% 68%,
+      var(--rule-2) 68% 76%,
+      transparent 76%
+    );
+  border-end-end-radius: var(--r2, 6px);
+  opacity: 0.55;
+  cursor: nwse-resize;
+  touch-action: none;
+  z-index: 2;
+  transition: opacity var(--t-fast, 120ms) var(--ease-out, ease-out);
+}
+
+.resizeHandle:dir(rtl) {
+  cursor: nesw-resize;
+  transform: scaleX(-1);
+}
+
+.resizeHandle:hover,
+.resizeHandle:focus-visible {
+  opacity: 1;
+}
+
+.resizeHandle:focus-visible {
+  outline: 2px solid var(--slate);
+  outline-offset: -2px;
+}
+
 .header {
   display: flex;
   align-items: center;

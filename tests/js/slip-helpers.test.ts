@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  clampSlipSize,
   computeSlipScrollDelta,
   extractRelevantSnippet,
 } from "../../web/src/reader/slipHelpers.ts";
@@ -247,5 +248,28 @@ test("computeSlipScrollDelta scrolls popup and full source span into view withou
       viewportHeight: 0,
     }),
     0,
+  );
+});
+
+test("clampSlipSize clamps width and height within desktop viewport bounds", () => {
+  assert.deepEqual(
+    clampSlipSize({ width: 620, height: 480 }, { maxWidth: 800, maxHeight: 700 }),
+    { width: 620, height: 480 },
+  );
+  assert.deepEqual(
+    clampSlipSize({ width: 120, height: 90 }, { maxWidth: 800, maxHeight: 700 }),
+    { width: 320, height: 200 },
+  );
+  assert.deepEqual(
+    clampSlipSize({ width: 1200, height: 950 }, { maxWidth: 740, maxHeight: 620 }),
+    { width: 740, height: 620 },
+  );
+  assert.deepEqual(
+    clampSlipSize({ width: 600, height: null }, { maxWidth: 800, maxHeight: 700 }),
+    { width: 600, height: null },
+  );
+  assert.deepEqual(
+    clampSlipSize({ width: Number.NaN, height: Number.POSITIVE_INFINITY }, { maxWidth: 800, maxHeight: 700 }),
+    { width: 544, height: null },
   );
 });

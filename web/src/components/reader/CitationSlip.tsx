@@ -32,7 +32,11 @@ import {
   setSlipAnchorEl,
   setSlipOverlapCitIds,
 } from "../../reader/popoverStore.ts";
-import { computeSlipScrollDelta } from "../../reader/slipHelpers.ts";
+import {
+  clampSlipSize,
+  computeSlipScrollDelta,
+  type SlipSize,
+} from "../../reader/slipHelpers.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type {
   Citation,
@@ -217,6 +221,56 @@ function highlightFullSourceSpan(sheet: HTMLElement, entry: SlipEntry): void {
   }
 }
 
+const SLIP_SIZE_STORAGE_KEY = "sm_citation_slip_size_v1";
+
+function getSlipSizeBounds(): {
+  readonly minWidth: number;
+  readonly maxWidth: number;
+  readonly minHeight: number;
+  readonly maxHeight: number;
+} {
+  const sheet = document.getElementById("sefer-sheet");
+  const sheetWidth = sheet?.getBoundingClientRect().width ?? window.innerWidth;
+  const maxWidth = Math.max(260, sheetWidth - 32);
+  const topBarBottom = document.querySelector(".top-bar")?.getBoundingClientRect().bottom ?? 48;
+  const maxHeight = Math.max(200, Math.round(window.innerHeight - topBarBottom - 28));
+  return {
+    minWidth: Math.min(320, maxWidth),
+    maxWidth,
+    minHeight: 200,
+    maxHeight,
+  };
+}
+
+function loadSavedSlipSize(): SlipSize | null {
+  try {
+    const raw = window.localStorage.getItem(SLIP_SIZE_STORAGE_KEY);
+    if (raw === null || raw === "") return null;
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed !== "object" || parsed === null) return null;
+    const rec = parsed as Record<string, unknown>;
+    const w = rec["width"];
+    const h = rec["height"];
+    if (typeof w !== "number" || !Number.isFinite(w)) return null;
+    const height = typeof h === "number" && Number.isFinite(h) ? h : null;
+    return clampSlipSize({ width: w, height }, getSlipSizeBounds());
+  } catch {
+    return null;
+  }
+}
+
+function saveSlipSize(size: SlipSize | null): void {
+  try {
+    if (size === null) {
+      window.localStorage.removeItem(SLIP_SIZE_STORAGE_KEY);
+    } else {
+      window.localStorage.setItem(SLIP_SIZE_STORAGE_KEY, JSON.stringify(size));
+    }
+  } catch {
+    // Ignore storage quota or private-browsing errors
+  }
+}
+
 export const CitationSlip = memo(function CitationSlip(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const readingLens = useAppSelector((s) => s.readingLens);
@@ -244,6 +298,15 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
 
   const slipRef = useRef<HTMLDivElement | null>(null);
   const activeSpanRef = useRef<HTMLElement | null>(null);
+  const resizeDragRef = useRef<{
+    readonly startX: number;
+    readonly startY: number;
+    readonly startWidth: number;
+    readonly startHeight: number;
+    readonly isRtl: boolean;
+    lastSize: SlipSize | null;
+  } | null>(null);
+  const [customSize, setCustomSize] = useState<SlipSize | null>(() => loadSavedSlipSize());
 
   const numberedCitations = useMemo(
     () => (currentMaamar !== null ? getNumberedCitations(currentMaamar) : []),
@@ -493,7 +556,18 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     }
 
     const sheetRect = sheet.getBoundingClientRect();
-    const slipWidth = Math.min(544, Math.max(260, sheetRect.width - 32));
+    const maxSlipWidth = Math.max(260, sheetRect.width - 32);
+    const defaultWidth = Math.min(544, maxSlipWidth);
+    const topBarBottom = document.querySelector(".top-bar")?.getBoundingClientRect().bottom ?? 48;
+    const maxSlipHeight = Math.max(200, Math.round(window.innerHeight - topBarBottom - 28));
+    const slipWidth =
+      customSize !== null
+        ? clampSlipSize(customSize, {
+            minWidth: Math.min(320, maxSlipWidth),
+            maxWidth: maxSlipWidth,
+            maxHeight: maxSlipHeight,
+          }).width
+        : defaultWidth;
     const slipHeight = slipEl.offsetHeight > 0 ? slipEl.offsetHeight : 220;
 
     if (anchorEl === null) {
@@ -508,7 +582,6 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     }
 
     const spanRect = getLastLineAnchorRect(anchorEl);
-    const topBarBottom = document.querySelector(".top-bar")?.getBoundingClientRect().bottom ?? 48;
     const spaceBelow = window.innerHeight - spanRect.bottom;
     const spaceAbove = spanRect.top - topBarBottom;
     const shouldFlip =
@@ -525,7 +598,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     const tickX = Math.round(Math.max(20, Math.min(slipWidth - 20, spanCenterInSheet - left)));
 
     setCoords({ left, top, width: slipWidth, tickX, placedAbove: shouldFlip });
-  }, [activeEntry, clearSpanHighlight, rootAnchorEntry]);
+  }, [activeEntry, clearSpanHighlight, customSize, rootAnchorEntry]);
 
   useLayoutEffect(() => {
     if (!isOpen) {
@@ -637,6 +710,104 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
       window.removeEventListener("resize", onWinResize);
     };
   }, [isOpen, recomputePosition]);
+
+  const handleResizePointerDown = useCallback(
+    (e: React.PointerEvent<HTMLButtonElement>): void => {
+      if (e.button !== 0 || isMobileViewport) return;
+      const slipEl = slipRef.current;
+      const cardEl = e.currentTarget.closest<HTMLElement>("aside");
+      if (slipEl === null || cardEl === null) return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.currentTarget.setPointerCapture(e.pointerId);
+      resizeDragRef.current = {
+        startX: e.clientX,
+        startY: e.clientY,
+        startWidth: slipEl.getBoundingClientRect().width,
+        startHeight: cardEl.getBoundingClientRect().height,
+        isRtl: getComputedStyle(e.currentTarget).direction === "rtl",
+        lastSize: null,
+      };
+    },
+    [isMobileViewport],
+  );
+
+  const handleResizePointerMove = useCallback(
+    (e: React.PointerEvent<HTMLButtonElement>): void => {
+      const drag = resizeDragRef.current;
+      if (drag === null) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const dx = drag.isRtl ? drag.startX - e.clientX : e.clientX - drag.startX;
+      const dy = e.clientY - drag.startY;
+      const next = clampSlipSize(
+        { width: drag.startWidth + dx, height: drag.startHeight + dy },
+        getSlipSizeBounds(),
+      );
+      drag.lastSize = next;
+      setCustomSize(next);
+    },
+    [],
+  );
+
+  const handleResizePointerEnd = useCallback(
+    (e: React.PointerEvent<HTMLButtonElement>): void => {
+      const drag = resizeDragRef.current;
+      if (drag === null) return;
+      e.stopPropagation();
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+      if (drag.lastSize !== null) {
+        saveSlipSize(drag.lastSize);
+      }
+      resizeDragRef.current = null;
+    },
+    [],
+  );
+
+  const handleResizeReset = useCallback((e: MouseEvent<HTMLButtonElement>): void => {
+    e.stopPropagation();
+    setCustomSize(null);
+    saveSlipSize(null);
+  }, []);
+
+  const handleResizeKeyDown = useCallback(
+    (e: KeyboardEvent<HTMLButtonElement>): void => {
+      if (isMobileViewport) return;
+      const step = e.shiftKey ? 48 : 24;
+      const isRtl = getComputedStyle(e.currentTarget).direction === "rtl";
+      let dw = 0;
+      let dh = 0;
+      if (e.key === "ArrowRight") dw = isRtl ? -step : step;
+      else if (e.key === "ArrowLeft") dw = isRtl ? step : -step;
+      else if (e.key === "ArrowDown") dh = step;
+      else if (e.key === "ArrowUp") dh = -step;
+      else if (e.key === "Enter" || e.key === "Home") {
+        e.preventDefault();
+        setCustomSize(null);
+        saveSlipSize(null);
+        return;
+      } else {
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      const slipEl = slipRef.current;
+      const cardEl = e.currentTarget.closest<HTMLElement>("aside");
+      if (slipEl === null || cardEl === null) return;
+      const next = clampSlipSize(
+        {
+          width: (customSize?.width ?? slipEl.getBoundingClientRect().width) + dw,
+          height: (customSize?.height ?? cardEl.getBoundingClientRect().height) + dh,
+        },
+        getSlipSizeBounds(),
+      );
+      setCustomSize(next);
+      saveSlipSize(next);
+    },
+    [customSize, isMobileViewport],
+  );
 
   const handleTabListKeyDown = useCallback((e: KeyboardEvent<HTMLDivElement>): void => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
@@ -1978,10 +2149,19 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
           .filter(Boolean)
           .join(" ");
 
+        const cardStyle =
+          isTop && !isMobileViewport && customSize?.height !== null && customSize?.height !== undefined
+            ? {
+                height: `min(${String(customSize.height)}px, calc(100vh - 76px))`,
+                maxHeight: `min(${String(customSize.height)}px, calc(100vh - 76px))`,
+              }
+            : undefined;
+
         return (
           <aside
             key={entry.key}
             className={cardCls}
+            style={cardStyle}
             role="dialog"
             aria-modal={isMobileViewport && isTop ? "true" : "false"}
             aria-labelledby={titleId}
@@ -1993,6 +2173,22 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
               : entry.kind === "par"
                 ? renderParallelCardBody(entry, isTop, titleId)
                 : renderSelfRefCardBody(entry, isTop, titleId)}
+            {isTop && !isMobileViewport && (
+              <button
+                type="button"
+                className={styles["resizeHandle"] ?? ""}
+                data-slip-resize="1"
+                title={dict.slipResizeHandleLabel}
+                aria-label={dict.slipResizeHandleLabel}
+                onPointerDown={handleResizePointerDown}
+                onPointerMove={handleResizePointerMove}
+                onPointerUp={handleResizePointerEnd}
+                onPointerCancel={handleResizePointerEnd}
+                onLostPointerCapture={handleResizePointerEnd}
+                onDoubleClick={handleResizeReset}
+                onKeyDown={handleResizeKeyDown}
+              />
+            )}
           </aside>
         );
       })}

@@ -407,6 +407,7 @@ export interface UiStrings {
   readonly slipNoSnippet: string;
   readonly slipCloseNestedLabel: string;
   readonly slipStackContextLabel: (count: number) => string;
+  readonly slipResizeHandleLabel: string;
   readonly prefsLanguageLabel: string;
   readonly prefsTextLabel: string;
   readonly prefsScaleLabel: string;
@@ -914,6 +915,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     slipNoSnippet: "אין תצוגה מקדימה זמינה.",
     slipCloseNestedLabel: "חזור להערה הקודמת",
     slipStackContextLabel: (count) => `הקשר (${String(count)})`,
+    slipResizeHandleLabel: "גרור לשינוי גודל החלונית (לחיצה כפולה לאיפוס)",
     prefsLanguageLabel: "שפת ממשק",
     prefsTextLabel: "טקסט המקור",
     prefsScaleLabel: "גודל גופן",
@@ -1430,6 +1432,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     slipNoSnippet: "No preview available.",
     slipCloseNestedLabel: "Back to previous note",
     slipStackContextLabel: (count) => `Context (${String(count)})`,
+    slipResizeHandleLabel: "Drag to resize popup (double-click to reset)",
     prefsLanguageLabel: "Interface Language",
     prefsTextLabel: "Source Text",
     prefsScaleLabel: "Font Size",
