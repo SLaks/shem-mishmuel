@@ -233,6 +233,8 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
   const unresolvedByCitId = useAppSelector((s) => s.unresolvedByCitId);
   const tocById = useAppSelector((s) => s.tocById);
   const maamarCache = useAppSelector((s) => s.maamarCache);
+  const pinnedPanes = useAppSelector((s) => s.pinnedPanes);
+  const inlinePopinSegs = useAppSelector((s) => s.inlinePopinSegs);
 
   const actions = getAppBridgeActions();
   const dict = getUiStrings(uiLang);
@@ -801,11 +803,25 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
       ? buildDiyukWordAlignment(quoteExactHe, rawExcerpt)
       : null;
 
-    const handlePinCit = (mode: "desk" | "popin"): void => {
+    const citPaneId = `cit:${c.citation_id}`;
+    const isPinnedDesk = pinnedPanes.some((pane) => pane.id === citPaneId);
+    const isPinnedPopin = (inlinePopinSegs[c.seg_index] ?? []).some(
+      (pane) => pane.id === citPaneId,
+    );
+
+    const handleTogglePinCit = (mode: "desk" | "popin"): void => {
       if (currentMaamarId === null) return;
+      if (mode === "desk" && isPinnedDesk) {
+        actions.unpinStudyPane?.(citPaneId);
+        return;
+      }
+      if (mode === "popin" && isPinnedPopin) {
+        actions.unpinStudyPane?.(citPaneId, c.seg_index);
+        return;
+      }
       actions.pinStudyPane?.(
         {
-          id: `cit:${c.citation_id}`,
+          id: citPaneId,
           kind: "citation",
           maamarId: currentMaamarId,
           segIndex: c.seg_index,
@@ -858,7 +874,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             {canShowDiyukDiff && (
               <button
                 type="button"
-                className={styles["headerBtn"] ?? ""}
+                className={`${styles["headerBtn"] ?? ""}${isDiyukOpen ? ` ${styles["headerBtnActive"] ?? ""}` : ""}`}
                 data-toggle-diyuk="1"
                 aria-expanded={isDiyukOpen}
                 title={dict.diyukDiffToggleBtn}
@@ -875,24 +891,26 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             )}
             <button
               type="button"
-              className={styles["headerBtn"] ?? ""}
+              className={`${styles["headerBtn"] ?? ""}${isPinnedDesk ? ` ${styles["headerBtnActive"] ?? ""}` : ""}`}
               data-pin-desk="1"
+              aria-pressed={isPinnedDesk}
               title={dict.pinToStudyDeskBtn}
               aria-label={dict.pinToStudyDeskBtn}
               onClick={() => {
-                handlePinCit("desk");
+                handleTogglePinCit("desk");
               }}
             >
               <ColumnsIcon size={13} />
             </button>
             <button
               type="button"
-              className={styles["headerBtn"] ?? ""}
+              className={`${styles["headerBtn"] ?? ""}${isPinnedPopin ? ` ${styles["headerBtnActive"] ?? ""}` : ""}`}
               data-pin-popin="1"
+              aria-pressed={isPinnedPopin}
               title={dict.pinInlinePopinBtn}
               aria-label={dict.pinInlinePopinBtn}
               onClick={() => {
-                handlePinCit("popin");
+                handleTogglePinCit("popin");
               }}
             >
               <PinBesideIcon size={13} />
@@ -1563,37 +1581,46 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             </span>
           </div>
           <div className={styles["headerActions"] ?? ""}>
-            {currentMaamarId !== null && (
-              <button
-                type="button"
-                className={styles["headerBtn"] ?? ""}
-                data-pin-desk="1"
-                title={dict.pinToStudyDeskBtn}
-                aria-label={dict.pinToStudyDeskBtn}
-                onClick={() => {
-                  actions.pinStudyPane?.(
-                    {
-                      id: `par:${p.parallel_id}`,
-                      kind: "parallel",
-                      maamarId: currentMaamarId,
-                      segIndex: p.seg_index,
-                      titleHe: pRefUi,
-                      subMetaHe: [streamLbl, authorUi].filter(Boolean).join(" · "),
-                      excerptHe: (p.target_excerpt_he ?? "").slice(0, 650),
-                      ...(p.footnote_he !== undefined && p.footnote_he !== ""
-                        ? { noteHe: p.footnote_he }
-                        : {}),
-                      ...(extHref !== "" ? { externalUrl: extHref } : {}),
-                      ...(internalHref !== "" ? { internalHref } : {}),
-                      collapsed: false,
-                    },
-                    "desk",
-                  );
-                }}
-              >
-                <ColumnsIcon size={13} />
-              </button>
-            )}
+            {currentMaamarId !== null && (() => {
+              const parPaneId = `par:${p.parallel_id}`;
+              const isParPinnedDesk = pinnedPanes.some((pane) => pane.id === parPaneId);
+              return (
+                <button
+                  type="button"
+                  className={`${styles["headerBtn"] ?? ""}${isParPinnedDesk ? ` ${styles["headerBtnActive"] ?? ""}` : ""}`}
+                  data-pin-desk="1"
+                  aria-pressed={isParPinnedDesk}
+                  title={dict.pinToStudyDeskBtn}
+                  aria-label={dict.pinToStudyDeskBtn}
+                  onClick={() => {
+                    if (isParPinnedDesk) {
+                      actions.unpinStudyPane?.(parPaneId);
+                      return;
+                    }
+                    actions.pinStudyPane?.(
+                      {
+                        id: parPaneId,
+                        kind: "parallel",
+                        maamarId: currentMaamarId,
+                        segIndex: p.seg_index,
+                        titleHe: pRefUi,
+                        subMetaHe: [streamLbl, authorUi].filter(Boolean).join(" · "),
+                        excerptHe: (p.target_excerpt_he ?? "").slice(0, 650),
+                        ...(p.footnote_he !== undefined && p.footnote_he !== ""
+                          ? { noteHe: p.footnote_he }
+                          : {}),
+                        ...(extHref !== "" ? { externalUrl: extHref } : {}),
+                        ...(internalHref !== "" ? { internalHref } : {}),
+                        collapsed: false,
+                      },
+                      "desk",
+                    );
+                  }}
+                >
+                  <ColumnsIcon size={13} />
+                </button>
+              );
+            })()}
             {extHref !== "" && (
               <a
                 className={styles["headerBtn"] ?? ""}

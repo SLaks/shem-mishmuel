@@ -125,7 +125,9 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
 
     const diyukBtn = slip.getByRole("button", { name: /השוואת לשון/ });
     await expect(diyukBtn).toBeVisible();
+    await expect(diyukBtn).toHaveAttribute("aria-expanded", "false");
     await diyukBtn.click();
+    await expect(diyukBtn).toHaveAttribute("aria-expanded", "true");
 
     const diffPanel = slip.locator('[data-diyuk-diff="1"]');
     await expect(diffPanel).toBeVisible();
@@ -140,19 +142,34 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
         `[data-diyuk-side="source"][data-diyuk-idx="${partnerIdx}"]`,
       ),
     ).toHaveClass(/is-tethered/);
+    await diyukBtn.click();
+    await expect(diyukBtn).toHaveAttribute("aria-expanded", "false");
+    await expect(diffPanel).toBeHidden();
 
-    // Pin to Study Desk (SlidingPaneStack) & collapse/expand spine
-    await slip.getByRole("button", { name: "שולחן לימוד" }).click();
+    // Pin to Study Desk (SlidingPaneStack) & collapse/expand spine, then toggle off
+    const deskBtn = slip.getByRole("button", { name: "שולחן לימוד" });
+    await expect(deskBtn).toHaveAttribute("aria-pressed", "false");
+    await deskBtn.click();
+    await expect(deskBtn).toHaveAttribute("aria-pressed", "true");
     const desk = page.getByRole("complementary", { name: /שולחן הלימוד/ });
     await expect(desk).toBeVisible();
     await desk.getByRole("button", { name: "כווץ טור לשדרה" }).click();
     await expect(desk.locator(".sliding-pane.is-collapsed")).toHaveCount(1);
     await desk.getByRole("button", { name: /הרחב טור לימוד/ }).click();
     await expect(desk.locator(".sliding-pane.is-collapsed")).toHaveCount(0);
+    await deskBtn.click();
+    await expect(deskBtn).toHaveAttribute("aria-pressed", "false");
+    await expect(desk).toBeHidden();
 
-    // Pin inline popin beneath segment
-    await slip.getByRole("button", { name: "הצמד מתחת לפסקה" }).click();
+    // Pin inline popin beneath segment, then toggle off
+    const popinBtn = slip.getByRole("button", { name: "הצמד מתחת לפסקה" });
+    await expect(popinBtn).toHaveAttribute("aria-pressed", "false");
+    await popinBtn.click();
+    await expect(popinBtn).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator(".inline-popin-card")).toHaveCount(1);
+    await popinBtn.click();
+    await expect(popinBtn).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator(".inline-popin-card")).toHaveCount(0);
   });
 
   test("Interactive Argument Blueprint, ToC time/difficulty pills, and Click-Any-Word Lookup (offline concordance + live Sefaria Words API)", async ({

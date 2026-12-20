@@ -32,7 +32,7 @@
 
 1. **Viewport-Anchored Layer-1 Purity** ([CitationSlip.tsx](../../web/src/components/reader/CitationSlip.tsx), [popoverStore.ts](../../web/src/reader/popoverStore.ts)):
    - Uses `getClientRects()` (`getLastLineAnchorRect`) so `#citation-slip` (`<= 544px` wide) anchors directly below the last line of the clicked origin span (flipping above only when bottom clearance is insufficient) with its notched pointer aligned horizontally to the span.
-   - Layer 1 displays strictly the source reference header (with `VerificationSeal`, a single labeled external source button such as `ספריא`, and a bordered Close button) and the high-contrast (`--ink-1`) source excerpt (`HighlightedExcerpt` with `quote_spans` + `diyuk_span`) plus a bordered `המשך`/`פחות` expand button when truncated.
+   - Layer 1 displays strictly the source reference header (with `VerificationSeal`, toggleable `aria-pressed` header buttons for Diyuk diff, Study Desk pin, and inline pop-in pin using `.headerBtnActive` primary fills, a single labeled external source button such as `ספריא`, and a bordered Close button) and the high-contrast (`--ink-1`) source excerpt (`HighlightedExcerpt` with `quote_spans` + `diyuk_span`) plus a bordered `המשך`/`פחות` expand button when truncated.
    - When multiple citations overlap the same phrase, renders a dedicated tinted `.overlapBar` strip below the header with labeled `הקודם`/`הבא` buttons and counter (`מובאה X מתוך Y במילים אלו`).
    - Separates maamar-level citation stepping into a dedicated bottom `.navFooter` strip with labeled `הקודם`/`הבא` buttons and position readout (`מובאה X מתוך Y`).
    - On viewports under `720px`, renders as a touch swipe-down bottom sheet (`attachBottomSheetSwipe` bound to `[data-slip-header="1"]`).
