@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-20T06:06:42.120762+00:00",
+  "generated_at": "2026-12-20T13:43:49.574129+00:00",
   "total_maamarim": 286,
   "detail_sections": [
     "chanukah",
@@ -48,7 +48,7 @@
   ],
   "stats": {
     "node_count": 3267,
-    "edge_count": 9971,
+    "edge_count": 10041,
     "node_counts_by_kind": {
       "Maamar": 286,
       "CanonicalSource": 1361,
@@ -75,7 +75,7 @@
       "self_ref": 57,
       "interprets_via_angle": 1306,
       "angle_on_source": 393,
-      "expounds_angle": 87,
+      "expounds_angle": 157,
       "shares_topic": 772,
       "raises_kushya": 237,
       "kushya_anchors_source": 60,
@@ -15624,8 +15624,8 @@
       "kind": "CanonicalSource",
       "label_he": "פתח עינים כ״א ע״ב:א׳",
       "df": 1,
-      "year": 1850,
-      "tier": 6,
+      "year": 1650,
+      "tier": 5,
       "sefaria_ref": "Petach Einayim on Shabbat 21b:1",
       "bridge_weight": 0.222
     },
@@ -26791,7 +26791,7 @@
       "idx": 2184,
       "id": "angle:Deuteronomy 6:5#ang-b303d030",
       "kind": "InterpretiveAngle",
-      "label_he": "מסירות נפש בכל יום",
+      "label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
       "df": 3,
       "bridge_weight": 0.517
     },
@@ -87249,6 +87249,13 @@
       "weight": 0.391
     },
     {
+      "src": 294,
+      "dst": 2499,
+      "kind": "expounds_angle",
+      "weight": 0.257,
+      "verified": false
+    },
+    {
       "src": 295,
       "dst": 978,
       "kind": "transmits_via_intermediary",
@@ -87275,6 +87282,13 @@
       "weight": 0.391
     },
     {
+      "src": 296,
+      "dst": 2418,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
+    },
+    {
       "src": 297,
       "dst": 873,
       "kind": "transmits_via_intermediary",
@@ -87286,6 +87300,13 @@
       "dst": 1652,
       "kind": "work_lineage",
       "weight": 0.391
+    },
+    {
+      "src": 297,
+      "dst": 2269,
+      "kind": "expounds_angle",
+      "weight": 0.201,
+      "verified": false
     },
     {
       "src": 298,
@@ -87440,6 +87461,13 @@
       "weight": 0.219
     },
     {
+      "src": 313,
+      "dst": 2447,
+      "kind": "expounds_angle",
+      "weight": 0.233,
+      "verified": false
+    },
+    {
       "src": 314,
       "dst": 1658,
       "kind": "work_lineage",
@@ -87508,6 +87536,13 @@
       "dst": 1937,
       "kind": "work_lineage",
       "weight": 0.295
+    },
+    {
+      "src": 320,
+      "dst": 2154,
+      "kind": "expounds_angle",
+      "weight": 0.246,
+      "verified": false
     },
     {
       "src": 321,
@@ -87681,6 +87716,13 @@
       "weight": 0.397
     },
     {
+      "src": 339,
+      "dst": 2287,
+      "kind": "expounds_angle",
+      "weight": 0.201,
+      "verified": false
+    },
+    {
       "src": 340,
       "dst": 1262,
       "kind": "transmits_via_intermediary",
@@ -87706,6 +87748,20 @@
       "dst": 1676,
       "kind": "work_lineage",
       "weight": 0.277
+    },
+    {
+      "src": 340,
+      "dst": 2165,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
+    },
+    {
+      "src": 340,
+      "dst": 2492,
+      "kind": "expounds_angle",
+      "weight": 0.201,
+      "verified": false
     },
     {
       "src": 341,
@@ -87753,6 +87809,13 @@
       "weight": 0.333
     },
     {
+      "src": 344,
+      "dst": 2505,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
+    },
+    {
       "src": 345,
       "dst": 1677,
       "kind": "work_lineage",
@@ -87788,6 +87851,13 @@
       "dst": 1683,
       "kind": "work_lineage",
       "weight": 0.287
+    },
+    {
+      "src": 349,
+      "dst": 2458,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
     },
     {
       "src": 350,
@@ -88059,6 +88129,13 @@
       "weight": 0.941
     },
     {
+      "src": 381,
+      "dst": 2138,
+      "kind": "expounds_angle",
+      "weight": 0.402,
+      "verified": false
+    },
+    {
       "src": 382,
       "dst": 1684,
       "kind": "work_lineage",
@@ -88115,6 +88192,13 @@
       "dst": 1684,
       "kind": "work_lineage",
       "weight": 0.941
+    },
+    {
+      "src": 386,
+      "dst": 2133,
+      "kind": "expounds_angle",
+      "weight": 0.233,
+      "verified": false
     },
     {
       "src": 387,
@@ -88410,6 +88494,13 @@
       "weight": 0.941
     },
     {
+      "src": 408,
+      "dst": 2433,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
+    },
+    {
       "src": 409,
       "dst": 834,
       "kind": "transmits_via_intermediary",
@@ -88421,6 +88512,13 @@
       "dst": 1684,
       "kind": "work_lineage",
       "weight": 0.941
+    },
+    {
+      "src": 409,
+      "dst": 2435,
+      "kind": "expounds_angle",
+      "weight": 0.246,
+      "verified": false
     },
     {
       "src": 410,
@@ -88496,6 +88594,13 @@
       "weight": 0.941
     },
     {
+      "src": 413,
+      "dst": 2327,
+      "kind": "expounds_angle",
+      "weight": 0.295,
+      "verified": false
+    },
+    {
       "src": 414,
       "dst": 1013,
       "kind": "transmits_via_intermediary",
@@ -88507,6 +88612,13 @@
       "dst": 1684,
       "kind": "work_lineage",
       "weight": 0.941
+    },
+    {
+      "src": 414,
+      "dst": 2342,
+      "kind": "expounds_angle",
+      "weight": 0.277,
+      "verified": false
     },
     {
       "src": 415,
@@ -88554,6 +88666,13 @@
       "dst": 1684,
       "kind": "work_lineage",
       "weight": 0.941
+    },
+    {
+      "src": 416,
+      "dst": 2494,
+      "kind": "expounds_angle",
+      "weight": 0.277,
+      "verified": false
     },
     {
       "src": 417,
@@ -88630,6 +88749,13 @@
     },
     {
       "src": 420,
+      "dst": 2255,
+      "kind": "expounds_angle",
+      "weight": 0.246,
+      "verified": false
+    },
+    {
+      "src": 420,
       "dst": 2439,
       "kind": "expounds_angle",
       "weight": 0.246,
@@ -88681,6 +88807,27 @@
       "dst": 1684,
       "kind": "work_lineage",
       "weight": 0.941
+    },
+    {
+      "src": 422,
+      "dst": 2169,
+      "kind": "expounds_angle",
+      "weight": 0.233,
+      "verified": false
+    },
+    {
+      "src": 422,
+      "dst": 2255,
+      "kind": "expounds_angle",
+      "weight": 0.233,
+      "verified": false
+    },
+    {
+      "src": 422,
+      "dst": 2494,
+      "kind": "expounds_angle",
+      "weight": 0.268,
+      "verified": false
     },
     {
       "src": 423,
@@ -88794,6 +88941,13 @@
       "weight": 0.941
     },
     {
+      "src": 430,
+      "dst": 2263,
+      "kind": "expounds_angle",
+      "weight": 0.201,
+      "verified": false
+    },
+    {
       "src": 431,
       "dst": 867,
       "kind": "transmits_via_intermediary",
@@ -88901,6 +89055,13 @@
       "weight": 0.941
     },
     {
+      "src": 435,
+      "dst": 2337,
+      "kind": "expounds_angle",
+      "weight": 0.233,
+      "verified": false
+    },
+    {
       "src": 436,
       "dst": 880,
       "kind": "transmits_via_intermediary",
@@ -88912,6 +89073,13 @@
       "dst": 1684,
       "kind": "work_lineage",
       "weight": 0.941
+    },
+    {
+      "src": 436,
+      "dst": 2276,
+      "kind": "expounds_angle",
+      "weight": 0.257,
+      "verified": false
     },
     {
       "src": 437,
@@ -89000,6 +89168,13 @@
       "weight": 0.941
     },
     {
+      "src": 441,
+      "dst": 2122,
+      "kind": "expounds_angle",
+      "weight": 0.233,
+      "verified": false
+    },
+    {
       "src": 442,
       "dst": 569,
       "kind": "transmits_via_intermediary",
@@ -89046,6 +89221,13 @@
       "weight": 0.941
     },
     {
+      "src": 444,
+      "dst": 2280,
+      "kind": "expounds_angle",
+      "weight": 0.246,
+      "verified": false
+    },
+    {
       "src": 445,
       "dst": 886,
       "kind": "transmits_via_intermediary",
@@ -89083,6 +89265,13 @@
       "dst": 1684,
       "kind": "work_lineage",
       "weight": 0.941
+    },
+    {
+      "src": 447,
+      "dst": 2216,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
     },
     {
       "src": 448,
@@ -89201,6 +89390,20 @@
       "weight": 0.219
     },
     {
+      "src": 458,
+      "dst": 2154,
+      "kind": "expounds_angle",
+      "weight": 0.201,
+      "verified": false
+    },
+    {
+      "src": 458,
+      "dst": 2261,
+      "kind": "expounds_angle",
+      "weight": 0.201,
+      "verified": false
+    },
+    {
       "src": 459,
       "dst": 352,
       "kind": "transmits_via_intermediary",
@@ -89225,6 +89428,20 @@
       "dst": 1699,
       "kind": "work_lineage",
       "weight": 0.303
+    },
+    {
+      "src": 460,
+      "dst": 2225,
+      "kind": "expounds_angle",
+      "weight": 0.268,
+      "verified": false
+    },
+    {
+      "src": 460,
+      "dst": 2432,
+      "kind": "expounds_angle",
+      "weight": 0.268,
+      "verified": false
     },
     {
       "src": 461,
@@ -92657,6 +92874,13 @@
       "weight": 0.446
     },
     {
+      "src": 924,
+      "dst": 2441,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
+    },
+    {
       "src": 925,
       "dst": 1733,
       "kind": "work_lineage",
@@ -92762,6 +92986,20 @@
       "dst": 1737,
       "kind": "work_lineage",
       "weight": 0.201
+    },
+    {
+      "src": 936,
+      "dst": 2455,
+      "kind": "expounds_angle",
+      "weight": 0.333,
+      "verified": false
+    },
+    {
+      "src": 936,
+      "dst": 2462,
+      "kind": "expounds_angle",
+      "weight": 0.201,
+      "verified": false
     },
     {
       "src": 937,
@@ -93619,6 +93857,13 @@
       "weight": 0.233
     },
     {
+      "src": 1059,
+      "dst": 2441,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
+    },
+    {
       "src": 1060,
       "dst": 1777,
       "kind": "work_lineage",
@@ -93714,6 +93959,13 @@
       "dst": 1779,
       "kind": "work_lineage",
       "weight": 0.295
+    },
+    {
+      "src": 1067,
+      "dst": 2492,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
     },
     {
       "src": 1068,
@@ -94210,6 +94462,13 @@
       "weight": 1.13
     },
     {
+      "src": 1120,
+      "dst": 2190,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
+    },
+    {
       "src": 1121,
       "dst": 2278,
       "kind": "expounds_angle",
@@ -94606,6 +94865,13 @@
       "weight": 0.52
     },
     {
+      "src": 1173,
+      "dst": 2448,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
+    },
+    {
       "src": 1174,
       "dst": 1842,
       "kind": "work_lineage",
@@ -94654,10 +94920,24 @@
       "weight": 0.52
     },
     {
+      "src": 1181,
+      "dst": 2442,
+      "kind": "expounds_angle",
+      "weight": 0.201,
+      "verified": false
+    },
+    {
       "src": 1182,
       "dst": 1842,
       "kind": "work_lineage",
       "weight": 0.52
+    },
+    {
+      "src": 1182,
+      "dst": 2428,
+      "kind": "expounds_angle",
+      "weight": 0.257,
+      "verified": false
     },
     {
       "src": 1183,
@@ -94670,6 +94950,13 @@
       "dst": 1842,
       "kind": "work_lineage",
       "weight": 0.52
+    },
+    {
+      "src": 1184,
+      "dst": 2158,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
     },
     {
       "src": 1185,
@@ -94850,6 +95137,13 @@
       "dst": 1846,
       "kind": "work_lineage",
       "weight": 0.373
+    },
+    {
+      "src": 1201,
+      "dst": 2455,
+      "kind": "expounds_angle",
+      "weight": 0.333,
+      "verified": false
     },
     {
       "src": 1202,
@@ -95583,6 +95877,13 @@
       "weight": 0.645
     },
     {
+      "src": 1303,
+      "dst": 2162,
+      "kind": "expounds_angle",
+      "weight": 0.233,
+      "verified": false
+    },
+    {
       "src": 1304,
       "dst": 1860,
       "kind": "work_lineage",
@@ -96067,6 +96368,13 @@
       "weight": 0.922
     },
     {
+      "src": 1351,
+      "dst": 2329,
+      "kind": "expounds_angle",
+      "weight": 0.201,
+      "verified": false
+    },
+    {
       "src": 1352,
       "dst": 1021,
       "kind": "transmits_via_intermediary",
@@ -96362,6 +96670,13 @@
       "weight": 0.789
     },
     {
+      "src": 1387,
+      "dst": 2502,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
+    },
+    {
       "src": 1388,
       "dst": 1873,
       "kind": "work_lineage",
@@ -96439,6 +96754,13 @@
       "dst": 1873,
       "kind": "work_lineage",
       "weight": 0.789
+    },
+    {
+      "src": 1399,
+      "dst": 2494,
+      "kind": "expounds_angle",
+      "weight": 0.268,
+      "verified": false
     },
     {
       "src": 1400,
@@ -97146,6 +97468,20 @@
       "weight": 0.584
     },
     {
+      "src": 1478,
+      "dst": 2446,
+      "kind": "expounds_angle",
+      "weight": 0.233,
+      "verified": false
+    },
+    {
+      "src": 1478,
+      "dst": 2491,
+      "kind": "expounds_angle",
+      "weight": 0.233,
+      "verified": false
+    },
+    {
       "src": 1479,
       "dst": 492,
       "kind": "transmits_via_intermediary",
@@ -97159,16 +97495,51 @@
       "weight": 0.584
     },
     {
+      "src": 1479,
+      "dst": 2446,
+      "kind": "expounds_angle",
+      "weight": 0.268,
+      "verified": false
+    },
+    {
+      "src": 1479,
+      "dst": 2491,
+      "kind": "expounds_angle",
+      "weight": 0.268,
+      "verified": false
+    },
+    {
       "src": 1480,
       "dst": 1905,
       "kind": "work_lineage",
       "weight": 0.584
     },
     {
+      "src": 1480,
+      "dst": 2446,
+      "kind": "expounds_angle",
+      "weight": 0.233,
+      "verified": false
+    },
+    {
+      "src": 1480,
+      "dst": 2491,
+      "kind": "expounds_angle",
+      "weight": 0.233,
+      "verified": false
+    },
+    {
       "src": 1481,
       "dst": 1905,
       "kind": "work_lineage",
       "weight": 0.584
+    },
+    {
+      "src": 1481,
+      "dst": 2446,
+      "kind": "expounds_angle",
+      "weight": 0.277,
+      "verified": false
     },
     {
       "src": 1482,
@@ -97275,6 +97646,13 @@
       "weight": 0.287
     },
     {
+      "src": 1496,
+      "dst": 2441,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
+    },
+    {
       "src": 1497,
       "dst": 1911,
       "kind": "work_lineage",
@@ -97291,6 +97669,48 @@
       "dst": 1912,
       "kind": "work_lineage",
       "weight": 0.379
+    },
+    {
+      "src": 1499,
+      "dst": 2149,
+      "kind": "expounds_angle",
+      "weight": 0.246,
+      "verified": false
+    },
+    {
+      "src": 1499,
+      "dst": 2238,
+      "kind": "expounds_angle",
+      "weight": 0.201,
+      "verified": false
+    },
+    {
+      "src": 1499,
+      "dst": 2433,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
+    },
+    {
+      "src": 1499,
+      "dst": 2434,
+      "kind": "expounds_angle",
+      "weight": 0.201,
+      "verified": false
+    },
+    {
+      "src": 1499,
+      "dst": 2435,
+      "kind": "expounds_angle",
+      "weight": 0.201,
+      "verified": false
+    },
+    {
+      "src": 1499,
+      "dst": 2477,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
     },
     {
       "src": 1500,
@@ -97422,6 +97842,13 @@
       "weight": 0.219
     },
     {
+      "src": 1517,
+      "dst": 2190,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
+    },
+    {
       "src": 1518,
       "dst": 1670,
       "kind": "work_lineage",
@@ -97444,6 +97871,13 @@
       "dst": 1924,
       "kind": "work_lineage",
       "weight": 0.326
+    },
+    {
+      "src": 1521,
+      "dst": 2502,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
     },
     {
       "src": 1523,
@@ -97536,6 +97970,13 @@
       "weight": 0.36
     },
     {
+      "src": 1532,
+      "dst": 2454,
+      "kind": "expounds_angle",
+      "weight": 0.246,
+      "verified": false
+    },
+    {
       "src": 1533,
       "dst": 1442,
       "kind": "transmits_via_intermediary",
@@ -97626,6 +98067,13 @@
     {
       "src": 1542,
       "dst": 2359,
+      "kind": "expounds_angle",
+      "weight": 0.219,
+      "verified": false
+    },
+    {
+      "src": 1542,
+      "dst": 2360,
       "kind": "expounds_angle",
       "weight": 0.219,
       "verified": false
@@ -97777,6 +98225,13 @@
       "dst": 1943,
       "kind": "work_lineage",
       "weight": 0.219
+    },
+    {
+      "src": 1555,
+      "dst": 2338,
+      "kind": "expounds_angle",
+      "weight": 0.201,
+      "verified": false
     },
     {
       "src": 1556,
@@ -97982,6 +98437,13 @@
       "weight": 0.446
     },
     {
+      "src": 1577,
+      "dst": 2197,
+      "kind": "expounds_angle",
+      "weight": 0.246,
+      "verified": false
+    },
+    {
       "src": 1578,
       "dst": 1952,
       "kind": "work_lineage",
@@ -97995,9 +98457,23 @@
     },
     {
       "src": 1579,
+      "dst": 2270,
+      "kind": "expounds_angle",
+      "weight": 0.233,
+      "verified": false
+    },
+    {
+      "src": 1579,
       "dst": 2284,
       "kind": "expounds_angle",
       "weight": 0.246,
+      "verified": false
+    },
+    {
+      "src": 1579,
+      "dst": 2285,
+      "kind": "expounds_angle",
+      "weight": 0.257,
       "verified": false
     },
     {
@@ -98030,6 +98506,20 @@
       "dst": 1952,
       "kind": "work_lineage",
       "weight": 0.446
+    },
+    {
+      "src": 1583,
+      "dst": 2287,
+      "kind": "expounds_angle",
+      "weight": 0.233,
+      "verified": false
+    },
+    {
+      "src": 1583,
+      "dst": 2509,
+      "kind": "expounds_angle",
+      "weight": 0.233,
+      "verified": false
     },
     {
       "src": 1584,

@@ -429,7 +429,21 @@
           "expanded_he": "יצר הרע"
         }
       ],
-      "step_he": "קושיא מהירושלמי כיצד קורא קריאת שמע מי שמשועבד ליצר"
+      "step_he": "קושיא מהירושלמי כיצד קורא קריאת שמע מי שמשועבד ליצר",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 196,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 247,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 5,
@@ -1693,8 +1707,8 @@
       "seg_index": 8,
       "source_anchor": {
         "char_start": 148,
-        "char_end": 169,
-        "exact_text": "בזוה\"ק ח\"ג (צ\"ג: וצ\"ד"
+        "char_end": 171,
+        "exact_text": "בזוה\"ק ח\"ג (צ\"ג: וצ\"ד.)"
       },
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
