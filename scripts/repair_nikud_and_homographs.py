@@ -1573,11 +1573,17 @@ def apply_collocation_guardrails(
                 if isinstance(forb_win, dict):
                     fr = int(forb_win.get("radius", 3))
                     f_toks = set(forb_win.get("tokens") or [])
-                    nbrs = set(stripped[max(0, i - fr) : min(n, i + fr + 1)])
-                    if nbrs & f_toks:
+                    use_fp = bool(forb_win.get("match_proclitics", False))
+                    nbr_list = stripped[max(0, i - fr) : min(n, i + fr + 1)]
+                    if any(_tok_in_set(nb, f_toks, use_proclitics=use_fp) for nb in nbr_list):
                         ani_toks = set(forb_win.get("animal_tokens") or [])
                         ani_sub = forb_win.get("if_animal_chosen_contains")
-                        if ani_toks and (nbrs & ani_toks) and ani_sub and ani_sub in choices[i]:
+                        if (
+                            ani_toks
+                            and any(_tok_in_set(nb, ani_toks, use_proclitics=use_fp) for nb in nbr_list)
+                            and ani_sub
+                            and ani_sub in choices[i]
+                        ):
                             layer_tags[i] = str(forb_win.get("animal_tag") or "colloc_chayos_animal")
                         continue
                 pref = _rule_matches_token(rule, w, i, stripped, opts, choices[i])

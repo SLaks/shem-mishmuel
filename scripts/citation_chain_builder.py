@@ -798,30 +798,34 @@ def _center_excerpt_for_anchor(target_he: str, query_text: str, max_len: int = 6
         best_pos = (sp + 1) if sp >= 0 else best_pos
     slice_t = txt[best_pos : best_pos + max_len]
     if best_pos + max_len < len(txt):
-        sent_cut = -1
-        min_sent_cut = int(max_len * 0.65)
-        for sep in (". ", ": ", "׃ ", "? ", "! "):
-            pos_s = slice_t.rfind(sep)
-            if pos_s >= min_sent_cut:
-                sent_cut = max(sent_cut, pos_s + len(sep.rstrip()))
-        if sent_cut >= min_sent_cut:
-            slice_t = slice_t[:sent_cut]
+        if len(txt) - (best_pos + max_len) <= 35:
+            # Avoid chopping off the final 1-3 words of a segment and replacing them with `...`.
+            slice_t = txt[best_pos:]
         else:
-            sp_end = slice_t.rfind(" ")
-            if sp_end > max_len // 2:
-                slice_t = slice_t[:sp_end]
-            while slice_t:
-                tail_s = slice_t.rstrip()
-                if tail_s.endswith((",", ";", ":")) and len(tail_s) > max_len // 2:
-                    slice_t = tail_s[:-1].rstrip()
-                    continue
-                sp_last = tail_s.rfind(" ")
-                if sp_last > max_len // 2:
-                    last_plain = strip_diacritics(tail_s[sp_last + 1 :]).strip(",;:")
-                    if re.fullmatch(r"[א-ת][\"״׳']?", last_plain):
-                        slice_t = tail_s[:sp_last].rstrip().rstrip(",;:")
+            sent_cut = -1
+            min_sent_cut = int(max_len * 0.65)
+            for sep in (". ", ": ", "׃ ", "? ", "! "):
+                pos_s = slice_t.rfind(sep)
+                if pos_s >= min_sent_cut:
+                    sent_cut = max(sent_cut, pos_s + len(sep.rstrip()))
+            if sent_cut >= min_sent_cut:
+                slice_t = slice_t[:sent_cut]
+            else:
+                sp_end = slice_t.rfind(" ")
+                if sp_end > max_len // 2:
+                    slice_t = slice_t[:sp_end]
+                while slice_t:
+                    tail_s = slice_t.rstrip()
+                    if tail_s.endswith((",", ";", ":")) and len(tail_s) > max_len // 2:
+                        slice_t = tail_s[:-1].rstrip()
                         continue
-                break
+                    sp_last = tail_s.rfind(" ")
+                    if sp_last > max_len // 2:
+                        last_plain = strip_diacritics(tail_s[sp_last + 1 :]).strip(",;:")
+                        if re.fullmatch(r"[א-ת][\"״׳']?", last_plain):
+                            slice_t = tail_s[:sp_last].rstrip().rstrip(",;:")
+                            continue
+                    break
     prefix = "..." if best_pos > 0 else ""
     suffix = "..." if (best_pos + len(slice_t)) < len(txt) else ""
     return f"{prefix}{slice_t.strip()}{suffix}".strip()
@@ -1025,6 +1029,17 @@ def _find_verse_subspan_in_anchor(
     if best is None:
         return None
     _, i0, i1 = best
+    # Walk leftward to recover contiguous leading verse stopwords (e.g., `לא` in `לא שלותי ולא שקטתי`).
+    from smlib.editorial_sync import _is_intro_or_wrapper
+
+    while i0 > 0:
+        prv_raw = raw_toks[i0 - 1][2]
+        prv_sk = raw_toks[i0 - 1][3]
+        cur_sk = raw_toks[i0][3]
+        if prv_sk and cur_sk and f"{prv_sk} {cur_sk}" in v_bi and not _is_intro_or_wrapper(prv_raw):
+            i0 -= 1
+        else:
+            break
     cs, ce, ex = czm.trim_char_span(seg_raw, raw_toks[i0][0], raw_toks[i1][1])
     if ce <= cs or not ex:
         return None
@@ -2820,7 +2835,10 @@ def _trim_non_source_trailing_clause(cit: dict[str, Any], seg_raw: str, full_sou
     if not ex or len(ex) < 8:
         return False
     src_stems = _stem_set_for_text(full_source_he)
-    m_tail = re.search(r"(?:,\s*(?:שעדיין|עד שבא|אלא ש?|ומ\"מ)[^,.;:]{0,25}|,\s*)$", ex)
+    m_tail = re.search(
+        r"(?:,\s*(?:שעדיין|עד שבא|אלא ש?|ומ\"מ)[^,.;:]{0,25}|,\s*(?:ותמהו|וכבר|ויש להבין|וצריך להבין|ונראה לומר)[^.;:]{0,120}|,\s*)$",
+        ex,
+    )
     if not m_tail:
         return False
     tail_stems = {
@@ -2828,7 +2846,7 @@ def _trim_non_source_trailing_clause(cit: dict[str, Any], seg_raw: str, full_sou
         for w in czm.norm_cons(m_tail.group(0)).split()
         if len(w) >= 3 and w not in czm.STOPWORDS_HE
     }
-    if tail_stems and (tail_stems & src_stems):
+    if tail_stems and (len(tail_stems & src_stems) / len(tail_stems)) >= 0.45:
         return False
     new_ce = cs + m_tail.start()
     while new_ce > cs and seg_raw[new_ce - 1] in " \t\n,.;:":
@@ -2839,6 +2857,156 @@ def _trim_non_source_trailing_clause(cit: dict[str, Any], seg_raw: str, full_sou
         cit.pop("quote_spans", None)
         return True
     return False
+
+
+def _trim_leading_introducer_from_anchor(cit: dict[str, Any], seg_raw: str, full_source_he: str) -> bool:
+    """Trim swallowed leading introducer/locator tokens (e.g., `בטלה כבמדרש`, `במה שבהגדה`, `מאמרם ז"ל`, `דברי הש"ס ב"ק פרק המניח`)."""
+    if not full_source_he or cit.get("citation_mode") not in ("direct_quote", "paraphrase"):
+        return False
+    anc = cit.get("source_anchor") or {}
+    cs = int(anc.get("char_start") or 0)
+    ce = int(anc.get("char_end") or 0)
+    ex = str(anc.get("exact_text") or "")
+    if ce <= cs or len(ex) < 12 or not seg_raw:
+        return False
+
+    from smlib.editorial_sync import (
+        ALWAYS_INTRO_STEMS,
+        CONTEXT_INTRO_STEMS,
+        _EXTRA_WRAPPER_TOKENS,
+        _canonical_locator_names,
+        _clean_tok,
+        _is_intro_or_wrapper,
+        source_stem_set,
+        token_matches_source,
+    )
+
+    toks = [(cs + m.start(), cs + m.end(), m.group(0)) for m in re.finditer(r"\S+", seg_raw[cs:ce])]
+    if len(toks) < 4:
+        return False
+    src_stems = source_stem_set(full_source_he)
+    if not src_stems:
+        return False
+    loc_single, _loc_multi = _canonical_locator_names()
+
+    def _is_unambiguous_intro(raw_tok: str) -> bool:
+        cl = _clean_tok(raw_tok)
+        if not cl:
+            return False
+        if czm.hn.matches_with_proclitics(cl, ALWAYS_INTRO_STEMS):
+            return True
+        hit = czm.hn.strip_proclitic_prefix(cl, CONTEXT_INTRO_STEMS)
+        return bool(hit is not None and hit[0] and len(hit[1]) >= 3)
+
+    w0 = 0
+    n = len(toks)
+    # Pattern A: 1 stray pre-introducer word + unambiguous non-source introducer (`בטלה כבמדרש שמעולם...`)
+    if (
+        n >= 4
+        and _is_unambiguous_intro(toks[1][2])
+        and not token_matches_source(toks[1][2], src_stems)
+        and not czm.hn.matches_with_proclitics(_clean_tok(toks[1][2]), ("כמו", "נאמר", "כתיב", "אמר", "אמרו"))
+    ):
+        rem_hits = sum(1 for k in range(2, n) if token_matches_source(toks[k][2], src_stems))
+        if rem_hits >= 2:
+            w0 = 2
+
+    # Pattern B: leading introducer/locator chain (`במה שבהגדה`, `מאמרם ז"ל`, `דברי הש"ס ב"ק פרק המניח`)
+    saw_perek_or_shas = False
+    while w0 < n - 2:
+        raw_t = toks[w0][2]
+        cl = _clean_tok(raw_t)
+        is_ambig_source_head = (
+            cl in _EXTRA_WRAPPER_TOKENS or czm.hn.matches_with_proclitics(cl, ("אמר", "אמרו"))
+        ) and token_matches_source(raw_t, src_stems)
+        if is_ambig_source_head:
+            break
+        is_head_intro = (
+            _is_intro_or_wrapper(raw_t)
+            or cl in ("במה", "דברי", "מאמרם")
+            or (saw_perek_or_shas and (cl in loc_single or not token_matches_source(raw_t, src_stems)))
+        )
+        if not is_head_intro:
+            break
+        if token_matches_source(raw_t, src_stems) and not _is_unambiguous_intro(raw_t):
+            break
+        rem_hits = sum(1 for k in range(w0 + 1, n) if token_matches_source(toks[k][2], src_stems))
+        if rem_hits < 2:
+            break
+        if cl in ("פרק", 'ב"ק', 'ב"מ', 'ב"ב') or czm.hn.matches_with_proclitics(cl, ('ש"ס', "גמ'", "גמרא")):
+            saw_perek_or_shas = True
+        else:
+            saw_perek_or_shas = False
+        w0 += 1
+
+    if w0 <= 0:
+        return False
+    new_cs = toks[w0][0]
+    if new_cs > cs and ce - new_cs >= 6:
+        anc["char_start"] = new_cs
+        anc["exact_text"] = seg_raw[new_cs:ce]
+        cit.pop("quote_spans", None)
+        return True
+    return False
+
+
+def expand_multisegment_bavli_citations(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -> bool:
+    """Expand single-segment Bavli citations when `source_anchor` spans adjacent segments (`50a:18-20`)."""
+    changed = False
+    for cit in doc.get("citations") or []:
+        if cit.get("category") != "bavli":
+            continue
+        sref = str(cit.get("sefaria_ref") or "").strip()
+        m_ref = re.fullmatch(r"(.+\s+\d+[ab]):(\d+)", sref)
+        if not m_ref:
+            continue
+        base_amud, seg_num = m_ref.group(1), int(m_ref.group(2))
+        anc_txt = str((cit.get("source_anchor") or {}).get("exact_text") or "")
+        if len(anc_txt) < 40:
+            continue
+        row_cur = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref = ?", (sref,)).fetchone()
+        if not row_cur or not row_cur[0]:
+            continue
+        cur_txt = str(row_cur[0])
+        cur_stems = _stem_set_for_text(cur_txt)
+        anc_words = [
+            czm.skeleton_vav_yod(_strip_single_proclitic(w))
+            for w in czm.norm_cons(czm.expand_aramaic_abbrs(anc_txt)).split()
+            if len(w) >= 3 and w not in czm.STOPWORDS_HE
+        ]
+        if len(anc_words) < 6:
+            continue
+        mid = len(anc_words) // 2
+        head_uncov = set(anc_words[: max(mid, 3)]) - cur_stems
+        tail_uncov = set(anc_words[min(mid, len(anc_words) - 3) :]) - cur_stems
+        lo, hi = seg_num, seg_num
+        parts: dict[int, str] = {seg_num: cur_txt}
+        if len(head_uncov) >= 2 and seg_num > 1:
+            prev_ref = f"{base_amud}:{seg_num - 1}"
+            row_prev = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref = ?", (prev_ref,)).fetchone()
+            if row_prev and row_prev[0]:
+                prev_stems = _stem_set_for_text(str(row_prev[0]))
+                if len(head_uncov & prev_stems) >= 2:
+                    lo = seg_num - 1
+                    parts[lo] = str(row_prev[0])
+        if len(tail_uncov) >= 2:
+            next_ref = f"{base_amud}:{seg_num + 1}"
+            row_next = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref = ?", (next_ref,)).fetchone()
+            if row_next and row_next[0]:
+                next_stems = _stem_set_for_text(str(row_next[0]))
+                if len(tail_uncov & next_stems) >= 2:
+                    hi = seg_num + 1
+                    parts[hi] = str(row_next[0])
+        if lo == seg_num and hi == seg_num:
+            continue
+        new_ref = f"{base_amud}:{lo}-{hi}"
+        joined = " ".join(parts[k].strip() for k in range(lo, hi + 1) if k in parts)
+        cit["sefaria_ref"] = new_ref
+        cit["sefaria_url"] = f"https://www.sefaria.org/{new_ref.replace(' ', '_').replace(':', '.')}"
+        cit["canonical_excerpt_he"] = _center_excerpt_for_anchor(joined, anc_txt, max_len=900)
+        cit.pop("quote_spans", None)
+        changed = True
+    return changed
 
 
 def enforce_laminar_citation_spans(
@@ -2874,6 +3042,8 @@ def enforce_laminar_citation_spans(
                     cit.pop("quote_spans", None)
                     changed = True
         if seg_raw and ft:
+            if _trim_leading_introducer_from_anchor(cit, seg_raw, ft):
+                changed = True
             if _extend_trailing_matched_word(cit, seg_raw, ft):
                 changed = True
             if _trim_non_source_trailing_clause(cit, seg_raw, ft):
@@ -3751,6 +3921,7 @@ def process_shard_chains_and_diyuk(
 ) -> bool:
     """Apply all deterministic citation refinements to one Maamar shard in canonical order."""
     ch0_amud = normalize_bavli_amud_citations(doc, audits_by_id)
+    ch0_bavli_exp = expand_multisegment_bavli_citations(doc, sqlite_cur)
     ch0 = normalize_spaced_sefaria_refs(doc, sqlite_cur, audits_by_id)
     ch0a = resolve_coarse_tanach_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0b = repair_wrong_witness_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
@@ -3780,6 +3951,7 @@ def process_shard_chains_and_diyuk(
     if any(
         (
             ch0_amud,
+            ch0_bavli_exp,
             ch0,
             ch0a,
             ch0b,
@@ -3813,6 +3985,7 @@ def process_shard_chains_and_diyuk(
     return any(
         (
             ch0_amud,
+            ch0_bavli_exp,
             ch0,
             ch0a,
             ch0b,

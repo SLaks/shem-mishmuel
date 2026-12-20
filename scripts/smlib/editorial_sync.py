@@ -168,6 +168,9 @@ CONTEXT_INTRO_STEMS: frozenset[str] = frozenset(
         "הלכות",
         "ספר",
         "מאמר",
+        "מאמרם",
+        "הגדה",
+        "דברי",
         "ליקוטי",
         "סימן",
         "דף",
@@ -499,7 +502,15 @@ def compute_quote_core(
         return None
     w0, w1 = tok_idxs[0], tok_idxs[-1]
 
+    src_stems = _source_stem_set(canonical_excerpt_he) if canonical_excerpt_he.strip() else set()
+
     while w0 < w1 and _is_intro_or_wrapper(toks[w0]["raw"]):
+        # Never strip an ambiguous wrapper token (`רב`, `רבי`, `על`, `בן`, `אמר`, `אמרו`, etc.)
+        # when it actually matches the canonical source text (e.g. `רב כחו של יוסף בני`).
+        clean_head = _clean_tok(toks[w0]["raw"])
+        if src_stems and (clean_head in _EXTRA_WRAPPER_TOKENS or matches_with_proclitics(clean_head, ("אמר", "אמרו"))):
+            if _token_matches_source(toks[w0]["raw"], src_stems):
+                break
         w0 += 1
 
     while w1 > w0 and _clean_tok(toks[w1]["raw"]) in TRAILING_META_TOKENS:
@@ -508,7 +519,6 @@ def compute_quote_core(
     if w1 - w0 < 1:
         return None
 
-    src_stems = _source_stem_set(canonical_excerpt_he) if canonical_excerpt_he.strip() else set()
     w0, w1 = trim_anchor_token_bounds(
         raw_full,
         toks,
@@ -779,9 +789,22 @@ def _is_eligible_for_curly_quotes(cit: dict[str, Any], seg_raw: str) -> bool:
         if tier >= TIER_LATE_ACHARONIM and not has_local_explicit_cue(cit, seg_raw):
             return False
     can_he = str(cit.get("canonical_excerpt_he") or "")
-    if str(cit.get("category") or "") != "tanach" and not has_local_explicit_cue(cit, seg_raw) and can_he:
-        if ordered_token_coverage(str(sa.get("exact_text") or ""), can_he) < 0.85:
-            return False
+    if not has_local_explicit_cue(cit, seg_raw) and can_he:
+        exact_txt = str(sa.get("exact_text") or "")
+        if str(cit.get("category") or "") != "tanach":
+            if ordered_token_coverage(exact_txt, can_he) < 0.85:
+                return False
+        else:
+            # Unattributed Tanach prose allusions starting with a non-source subordinator
+            # (e.g., `עד שמת יוסף...` paraphrasing `וימת יוסף...`) must not get curly quotes.
+            anc_words = [w for w in exact_txt.split() if _clean_tok(w)]
+            if anc_words:
+                src_stems = _source_stem_set(can_he)
+                if (
+                    not _token_matches_source(anc_words[0], src_stems)
+                    and ordered_token_coverage(exact_txt, can_he) < 0.85
+                ):
+                    return False
     return True
 
 

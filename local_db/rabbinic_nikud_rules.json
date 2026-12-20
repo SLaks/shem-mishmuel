@@ -664,6 +664,71 @@
       "target_pointed": "נֶאֱמַר",
       "allow_proclitics": false,
       "require_prev": ["ולא"]
+    },
+    {
+      "rule_id": "colloc_pagmu_verb",
+      "stem": "פגמו",
+      "target_pointed": "פָּגְמוּ",
+      "allowed_prefixes": ["", "ש", "ו", "וש"],
+      "require_next_prefixes": ["ב", "את", "עוד"]
+    },
+    {
+      "rule_id": "colloc_ach_conj",
+      "stem": "אך",
+      "target_pointed": "אַךְ",
+      "allow_proclitics": false,
+      "require_chosen_contains": ["אֵךְ"]
+    },
+    {
+      "rule_id": "colloc_batalah_noun",
+      "stem": "בטלה",
+      "target_pointed": "בַּטָּלָה",
+      "allow_proclitics": false,
+      "require_prev_stems_proclitic": ["של"]
+    },
+    {
+      "rule_id": "colloc_misham_lekan",
+      "stem": "משם",
+      "target_pointed": "מִשָּׁם",
+      "allow_proclitics": false,
+      "require_window": {"radius": 4, "match_proclitics": true, "stems": ["כאן", "ששם"]},
+      "forbid_window": {"radius": 2, "match_proclitics": true, "tokens": ["עבר"]}
+    },
+    {
+      "rule_id": "colloc_hevin_verb",
+      "stem": "הבין",
+      "target_pointed": "הֵבִין",
+      "allow_proclitics": false,
+      "require_chosen_contains": ["הַבֶּין", "הַבֶין"]
+    },
+    {
+      "rule_id": "colloc_himatzo_rambam",
+      "stem": "המצאו",
+      "target_pointed": "הִמָּצְאוֹ",
+      "allow_proclitics": false,
+      "require_prev_window": {"radius": 2, "match_proclitics": true, "tokens": ["אמיתת", "אמתת"]}
+    },
+    {
+      "rule_id": "colloc_baad_adnut",
+      "stem": "אד",
+      "target_pointed": "אַד",
+      "allowed_prefixes": ["ב", "וב"],
+      "require_chosen_contains": ["אֵד"],
+      "require_prev_window": {"radius": 4, "match_proclitics": true, "tokens": ["נקרא", "הוי", "נכתב"]}
+    },
+    {
+      "rule_id": "colloc_keilu_defective",
+      "stem": "כאלו",
+      "target_pointed": "כְּאִלּוּ",
+      "allow_proclitics": false,
+      "require_chosen_contains": ["כְּאֵלָו", "כְאֵלָו"]
+    },
+    {
+      "rule_id": "colloc_haalama_noun",
+      "stem": "העלמה",
+      "target_pointed": "הַעְלָמָה",
+      "allow_proclitics": true,
+      "require_prev_window": {"radius": 3, "match_proclitics": true, "tokens": ["לשון", "לעלם", "לעולם", "הסתר", "העלם"]}
     }
   ]
 }
