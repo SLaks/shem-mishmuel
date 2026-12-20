@@ -27,6 +27,11 @@ import re
 from pathlib import Path
 from typing import Any, Callable
 
+from smlib.adaptive_learning import (
+    DEFAULT_LEARNING_PATH,
+    AdaptiveLearningStore,
+    get_cached_learning_store,
+)
 from smlib.hebrew_norm import (
     expand_proclitic_options_map,
     expand_proclitic_stem_map,
@@ -37,6 +42,7 @@ from smlib.hebrew_norm import (
 )
 from smlib.io import fast_loads
 from smlib.logging_utils import get_logger
+from smlib.schemas import LearnedGereshException
 
 _LOG = get_logger("rashei_tevos_resolver")
 ROOT = Path(__file__).resolve().parents[1]
@@ -1001,13 +1007,78 @@ _RABI_GERESH_MAP: dict[str, str] = {
     "שר'": "שרבי",
 }
 
-_GERESH_UNAMBIGUOUS_EXCEPTIONS: dict[str, str] = {
-    "הבחי'": "הבחינה",
-    "שאפו'": "שאפילו (דפוס: שאפו')",
-    "בחו'": "בבחינת (דפוס: בחו')",
-    "אד'": "שם אדני",
-    "אדנ'": "שם אדני",
+# Minimal cold-start baseline seeds for irregular geresh exceptions; augmented and overridden
+# dynamically at runtime by `AdaptiveLearningStore` (`rashei_tevos.learned_geresh_exceptions`
+# and `rashei_tevos.suppressed_geresh_tokens`).
+_BASE_GERESH_EXCEPTION_RULES: dict[str, LearnedGereshException] = {
+    "הבחי'": LearnedGereshException(abbr="הבחי'", expanded_he="הבחינה", allow_proclitics=True),
+    "שאפו'": LearnedGereshException(abbr="שאפו'", expanded_he="שאפילו (דפוס: שאפו')", allow_proclitics=False),
+    "בחו'": LearnedGereshException(abbr="בחו'", expanded_he="בבחינת (דפוס: בחו')", allow_proclitics=False),
+    "אד'": LearnedGereshException(
+        abbr="אד'", expanded_he="שם אדני", allow_proclitics=False, left_ctx_required=("הוי'", "שם")
+    ),
+    "אדנ'": LearnedGereshException(
+        abbr="אדנ'", expanded_he="שם אדני", allow_proclitics=False, left_ctx_required=("הוי'", "שם")
+    ),
+    "ואד'": LearnedGereshException(
+        abbr="ואד'", expanded_he="ואדני", allow_proclitics=False, left_ctx_required=("הוי'", "שם")
+    ),
 }
+_GERESH_UNAMBIGUOUS_EXCEPTIONS: dict[str, str] = {k: v.expanded_he for k, v in _BASE_GERESH_EXCEPTION_RULES.items()}
+_BASE_SUPPRESSED_GERESH: frozenset[str] = frozenset({"ס'"})
+
+
+def _get_rt_learning_store(learning_path: Path | None = None) -> AdaptiveLearningStore | None:
+    eff_lp = DEFAULT_LEARNING_PATH if learning_path is None else learning_path
+    if not eff_lp.exists():
+        return None
+    return get_cached_learning_store(eff_lp)
+
+
+def _lookup_geresh_exception_rule(
+    norm_tok: str,
+    left_ctx: str,
+    *,
+    learning_path: Path | None = None,
+) -> tuple[str | None, bool]:
+    """Resolve `norm_tok` against dynamically learned geresh exceptions first, then baseline seeds.
+
+    Returns `(expanded_he, matched_but_blocked_by_ctx)` so context-gated rules like `אד'` skip
+    cleanly when their required context is absent.
+    """
+    lrn = _get_rt_learning_store(learning_path)
+    if lrn is not None:
+        learned, learned_blocked = lrn.lookup_learned_geresh_exception(norm_tok, left_ctx=left_ctx)
+        if learned is not None or learned_blocked:
+            return learned, learned_blocked
+
+    exact_base = _BASE_GERESH_EXCEPTION_RULES.get(norm_tok)
+    if exact_base is not None:
+        if not exact_base.left_ctx_required or any(m in left_ctx for m in exact_base.left_ctx_required):
+            return exact_base.expanded_he, False
+        return None, True
+
+    proclitic_bases = {k: v for k, v in _BASE_GERESH_EXCEPTION_RULES.items() if v.allow_proclitics}
+    hit = strip_proclitic_prefix(norm_tok, proclitic_bases, allow_leading_he_drop=False)
+    if hit is not None:
+        pf, stem = hit
+        rule = proclitic_bases[stem]
+        if not rule.left_ctx_required or any(m in left_ctx for m in rule.left_ctx_required):
+            return f"{pf}{rule.expanded_he}", False
+        return None, True
+    return None, False
+
+
+def _is_suppressed_geresh(norm_tok: str, *, learning_path: Path | None = None) -> bool:
+    """True if `norm_tok` is suppressed by `AdaptiveLearningStore` or baseline numeral guards."""
+    lrn = _get_rt_learning_store(learning_path)
+    if lrn is not None:
+        if lrn.is_suppressed_geresh_token(norm_tok):
+            return True
+        if lrn.is_revoked_suppressed_geresh_token(norm_tok):
+            return False
+    return norm_tok in _BASE_SUPPRESSED_GERESH
+
 
 # Strictly prefix-free polysemous geresh stems (options prefixed dynamically with any 0-3 letter proclitic stack).
 POLYSEMOUS_GERESH: dict[str, list[str]] = {
@@ -1346,10 +1417,20 @@ def resolve_gershayim_token(raw: str, start: int, end: int, norm_tok: str) -> tu
     return None, None, "unknown"
 
 
-def resolve_geresh_token(raw: str, start: int, end: int, norm_tok: str) -> tuple[str | None, list[str] | None, str]:
+def resolve_geresh_token(
+    raw: str,
+    start: int,
+    end: int,
+    norm_tok: str,
+    *,
+    learning_path: Path | None = None,
+) -> tuple[str | None, list[str] | None, str]:
     """Resolve genuine Rabbinic geresh abbreviations while skipping Piotrkow י-ה elisions and Divine Names."""
     left_ctx = raw[max(0, start - 20) : start]
     right_ctx = raw[end : min(len(raw), end + 20)]
+
+    if _is_suppressed_geresh(norm_tok, learning_path=learning_path):
+        return None, None, "skip_suppressed_geresh"
 
     if len(norm_tok) == 2:
         letter = norm_tok[0]
@@ -1357,6 +1438,13 @@ def resolve_geresh_token(raw: str, start: int, end: int, norm_tok: str) -> tuple
             return None, None, "skip_single_letter_numeral_or_letter"
         if re.search(r"(?:אות|כנגד אות|ובתיבת|תיבת)\s+$", left_ctx):
             return None, None, "skip_letter_name"
+
+    # Consult dynamically learned irregular geresh exceptions (and minimal cold-start baseline seeds) first
+    exc_exp, blocked_ctx = _lookup_geresh_exception_rule(norm_tok, left_ctx, learning_path=learning_path)
+    if exc_exp is not None:
+        return exc_exp, None, "deterministic_geresh_exception"
+    if blocked_ctx:
+        return None, None, "skip_non_abbr_geresh"
 
     if norm_tok == "ע'":
         if re.search(r"(?:אות|ב|עם)\s+$", left_ctx) or any(w in right_ctx for w in ("עווקים", "ענוה", "עון")):
@@ -1409,28 +1497,34 @@ def resolve_geresh_token(raw: str, start: int, end: int, norm_tok: str) -> tuple
             return None, [f"{pf_pi}{opt}" for opt in POLYSEMOUS_GERESH["פי'"]], "polysemous_geresh"
         return f"{pf_pi}פירוש", None, "deterministic_geresh"
 
-    if norm_tok in ("אד'", "אדנ'", "ואד'"):
-        if "הוי'" in left_ctx or "שם" in left_ctx:
-            return ("ואדני" if norm_tok.startswith("ו") else "שם אדני"), None, "deterministic_geresh"
-        return None, None, "skip_non_abbr_geresh"
-
-    habchi_hit = strip_proclitic_prefix(norm_tok, ("הבחי'",), allow_leading_he_drop=False)
-    if habchi_hit is not None:
-        return f"{habchi_hit[0]}הבחינה", None, "deterministic_geresh"
-
-    if norm_tok in _GERESH_UNAMBIGUOUS_EXCEPTIONS:
-        return _GERESH_UNAMBIGUOUS_EXCEPTIONS[norm_tok], None, "deterministic_geresh"
-
-    # Guard bare 1-letter gematria `ס'` unless prefixed (`בס'`, `ובס'`, `לס'`, etc.)
-    if norm_tok != "ס'":
-        g_exp = expand_proclitic_stem_map(norm_tok, GERESH_UNAMBIGUOUS, exceptions=_GERESH_UNAMBIGUOUS_EXCEPTIONS)
-        if g_exp is not None:
-            return g_exp, None, "deterministic_geresh"
+    g_exp = expand_proclitic_stem_map(norm_tok, GERESH_UNAMBIGUOUS, exceptions=_GERESH_UNAMBIGUOUS_EXCEPTIONS)
+    if g_exp is not None:
+        return g_exp, None, "deterministic_geresh"
 
     return None, None, "skip_elision_or_unknown"
 
 
-def _heuristic_fallback_polysemous(norm_tok: str, raw: str, start: int, end: int, opts: list[str]) -> str:
+def _heuristic_fallback_polysemous(
+    norm_tok: str,
+    raw: str,
+    start: int,
+    end: int,
+    opts: list[str],
+    *,
+    learning_path: Path | None = None,
+) -> str:
+    lrn = _get_rt_learning_store(learning_path)
+    if lrn is not None:
+        left_toks = re.findall(r"\S+", raw[:start])
+        right_toks = re.findall(r"\S+", raw[end:])
+        learned_choice = lrn.lookup_rt_context_prior(
+            norm_tok,
+            prev_tok=left_toks[-1] if left_toks else "",
+            next_tok=right_toks[0] if right_toks else "",
+            allowed_options=opts,
+        )
+        if learned_choice is not None:
+            return learned_choice
     right_ctx = raw[end : min(len(raw), end + 22)]
     if norm_tok == 'ע"כ':
         if raw[end : end + 1] in (",", ".", ":", ";"):
@@ -1455,6 +1549,7 @@ def extract_rashei_tevos(
     *,
     contextual_overrides: dict[str, str],
     poly_ranker: Callable[[str, str, int, int, list[str]], str | None] | None = None,
+    learning_path: Path | None = None,
 ) -> list[dict[str, Any]]:
     """Extract sorted, non-overlapping Rashei Tevos + genuine Geresh expansions with exact character offsets."""
 
@@ -1482,7 +1577,7 @@ def extract_rashei_tevos(
             chosen = (
                 ranked_choice
                 if ranked_choice in poly_opts
-                else _heuristic_fallback_polysemous(norm_tok, raw, start, end, poly_opts)
+                else _heuristic_fallback_polysemous(norm_tok, raw, start, end, poly_opts, learning_path=learning_path)
             )
             candidates.append((start, end, token, chosen))
 
@@ -1496,7 +1591,7 @@ def extract_rashei_tevos(
             candidates.append((start, end, token, contextual_overrides[ov_key]))
             continue
 
-        det_exp, poly_opts, _ = resolve_geresh_token(raw, start, end, norm_tok)
+        det_exp, poly_opts, _ = resolve_geresh_token(raw, start, end, norm_tok, learning_path=learning_path)
         if det_exp:
             candidates.append((start, end, token, det_exp))
         elif poly_opts:
@@ -1504,7 +1599,7 @@ def extract_rashei_tevos(
             chosen = (
                 ranked_choice
                 if ranked_choice in poly_opts
-                else _heuristic_fallback_polysemous(norm_tok, raw, start, end, poly_opts)
+                else _heuristic_fallback_polysemous(norm_tok, raw, start, end, poly_opts, learning_path=learning_path)
             )
             candidates.append((start, end, token, chosen))
 

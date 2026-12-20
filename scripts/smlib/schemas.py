@@ -51,6 +51,7 @@ __all__ = [
     "CoreCitationOutcome",
     "NikudRepairFeedback",
     "RTContextFeedback",
+    "LearnedGereshException",
     "ExternalResolutionFeedback",
     "LearnedExternalResolution",
     "ExpounderFeedback",
@@ -931,11 +932,22 @@ class RTContextFeedback(_StrictSchemaModel):
 
     maamar_id: str = Field(min_length=1)
     abbr: str = Field(min_length=1)
-    expanded_he: str = Field(min_length=1)
+    expanded_he: str = ""
     prev_tok: str = ""
     next_tok: str = ""
     accepted: bool = True
+    allow_proclitics: bool = True
+    left_ctx_required: tuple[str, ...] = ()
     example: str = ""
+
+
+class LearnedGereshException(_StrictSchemaModel):
+    """Typed dynamically learned irregular geresh expansion rule in `AdaptiveLearningStore`."""
+
+    abbr: str = Field(min_length=1)
+    expanded_he: str = Field(min_length=1)
+    allow_proclitics: bool = True
+    left_ctx_required: tuple[str, ...] = ()
 
 
 class ExternalResolutionFeedback(_StrictSchemaModel):

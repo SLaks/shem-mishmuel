@@ -34,8 +34,10 @@ if __package__ in (None, ""):
     from smlib.hebrew_norm import (
         STOPWORDS_HE,
         is_phonologically_impossible_nikud,
+        is_valid_proclitic_prefix,
         matches_with_proclitics,
         norm_quotes,
+        strip_proclitic_prefix,
         strip_proclitics,
     )
     from smlib.hebrew_text import (
@@ -53,6 +55,7 @@ if __package__ in (None, ""):
         ExternalResolutionFeedback,
         HardNegativeCanaryRecord,
         LearnedExternalResolution,
+        LearnedGereshException,
         NikudRepairFeedback,
         RTContextFeedback,
         SpanEdgeFeedback,
@@ -67,8 +70,10 @@ else:
     from .hebrew_norm import (
         STOPWORDS_HE,
         is_phonologically_impossible_nikud,
+        is_valid_proclitic_prefix,
         matches_with_proclitics,
         norm_quotes,
+        strip_proclitic_prefix,
         strip_proclitics,
     )
     from .hebrew_text import (
@@ -86,6 +91,7 @@ else:
         ExternalResolutionFeedback,
         HardNegativeCanaryRecord,
         LearnedExternalResolution,
+        LearnedGereshException,
         NikudRepairFeedback,
         RTContextFeedback,
         SpanEdgeFeedback,
@@ -244,6 +250,8 @@ PIPELINE_POLICIES: dict[str, dict[str, RulePolicy]] = {
     },
     "rashei_tevos": {
         "learned_rt_context_priors": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.92),
+        "learned_geresh_exceptions": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.95),
+        "suppressed_geresh_tokens": RulePolicy("reject", min_count=2, min_distinct_sources=2, min_rate=0.95),
     },
     "external_sources": {
         "learned_external_resolutions": RulePolicy("accept", min_count=1, min_distinct_sources=1, min_rate=0.95),
@@ -1140,35 +1148,93 @@ class AdaptiveLearningStore:
         run_id: str,
         outcomes: Sequence[RTContextFeedback | Mapping[str, Any]],
     ) -> dict[str, int]:
-        """Record contextual Rashei Tevos disambiguation patterns into `rashei_tevos.learned_rt_context_priors`."""
+        """Record contextual Rashei Tevos priors, irregular geresh exceptions, and suppressed geresh tokens."""
         if run_id and self.has_applied_run("rashei_tevos", run_id):
             return {"recorded": 0, "promoted": 0, "skipped_already_applied": 1}
         recorded = 0
         promoted = 0
+        geresh_bucket = self.doc["pipelines"]["rashei_tevos"]["learned_geresh_exceptions"]
         for raw in outcomes:
             fb = raw if isinstance(raw, RTContextFeedback) else RTContextFeedback.model_validate(raw)
             abbr_norm = norm_quotes(strip_diacritics(fb.abbr)).strip()
             exp_clean = fb.expanded_he.strip()
-            if not abbr_norm or not exp_clean:
+            if not abbr_norm:
                 continue
             prev_c = _strip_edge_punct(fb.prev_tok)
             next_c = _strip_edge_punct(fb.next_tok)
+            ex_snip = trim_word_boundary(fb.example or f"{prev_c} {abbr_norm} {next_c}", 120)
+
+            # Explicit suppression of a bare numeral/letter geresh token (accepted=False with empty expansion)
+            if not fb.accepted and not exp_clean and abbr_norm.endswith("'"):
+                prev_st, new_st = self.record_observation(
+                    "rashei_tevos",
+                    "suppressed_geresh_tokens",
+                    abbr_norm,
+                    outcome="reject",
+                    source_id=fb.maamar_id,
+                    run_id=run_id,
+                    example=ex_snip,
+                )
+                recorded += 1
+                if prev_st != "promoted" and new_st == "promoted":
+                    promoted += 1
+                continue
+
+            if not exp_clean:
+                continue
+
+            # Positive geresh expansion records counter-evidence against any prior auto-suppression
+            sup_bucket = self.doc["pipelines"]["rashei_tevos"]["suppressed_geresh_tokens"]
+            if fb.accepted and abbr_norm.endswith("'") and abbr_norm in sup_bucket:
+                self.record_observation(
+                    "rashei_tevos",
+                    "suppressed_geresh_tokens",
+                    abbr_norm,
+                    outcome="accept",
+                    source_id=fb.maamar_id,
+                    run_id=run_id,
+                    example=ex_snip,
+                )
+
             obs = "accept" if fb.accepted else "reject"
+            # Build exact + safely proclitic-stripped canonical pairs (never mutilate base acronyms like ב"ה, כמ"ש, בר', הבחי')
+            abbr_exp_pairs: list[tuple[str, str]] = [(abbr_norm, exp_clean)]
+            _poly_geresh_bases = ("פ'", "פי'", "בר'")
+            if abbr_norm.endswith("'"):
+                hit_poly = strip_proclitic_prefix(abbr_norm, _poly_geresh_bases, allow_leading_he_drop=False)
+                if hit_poly is not None and hit_poly[0] and exp_clean.startswith(hit_poly[0]):
+                    pf_p, base_p = hit_poly
+                    if len(exp_clean) - len(pf_p) >= 2:
+                        abbr_exp_pairs.append((base_p, exp_clean[len(pf_p) :]))
+            elif '"' in abbr_norm:
+                q_pos = abbr_norm.find('"')
+                for k in (3, 2, 1):
+                    if (
+                        q_pos >= k + 2
+                        and abbr_norm[k] not in ('"', "'")
+                        and is_valid_proclitic_prefix(abbr_norm[:k])
+                        and exp_clean.startswith(abbr_norm[:k])
+                        and len(exp_clean) - k >= 3
+                    ):
+                        abbr_exp_pairs.append((abbr_norm[k:], exp_clean[k:]))
+                        break
+
             keys_payloads: list[tuple[str, dict[str, str]]] = []
-            if prev_c and len(prev_c) >= 2 and prev_c not in STOPWORDS_HE:
-                keys_payloads.append(
-                    (
-                        f"prev:{abbr_norm}:{prev_c}->{exp_clean}",
-                        {"direction": "prev", "abbr": abbr_norm, "neighbor": prev_c, "expanded_he": exp_clean},
+            for a_form, e_form in abbr_exp_pairs:
+                if prev_c and len(prev_c) >= 2 and prev_c not in STOPWORDS_HE:
+                    keys_payloads.append(
+                        (
+                            f"prev:{a_form}:{prev_c}->{e_form}",
+                            {"direction": "prev", "abbr": a_form, "neighbor": prev_c, "expanded_he": e_form},
+                        )
                     )
-                )
-            if next_c and len(next_c) >= 2 and next_c not in STOPWORDS_HE:
-                keys_payloads.append(
-                    (
-                        f"next:{abbr_norm}:{next_c}->{exp_clean}",
-                        {"direction": "next", "abbr": abbr_norm, "neighbor": next_c, "expanded_he": exp_clean},
+                if next_c and len(next_c) >= 2 and next_c not in STOPWORDS_HE:
+                    keys_payloads.append(
+                        (
+                            f"next:{a_form}:{next_c}->{e_form}",
+                            {"direction": "next", "abbr": a_form, "neighbor": next_c, "expanded_he": e_form},
+                        )
                     )
-                )
             for rkey, pay in keys_payloads:
                 prev_st, new_st = self.record_observation(
                     "rashei_tevos",
@@ -1177,15 +1243,106 @@ class AdaptiveLearningStore:
                     outcome=obs,
                     source_id=fb.maamar_id,
                     run_id=run_id,
-                    example=trim_word_boundary(fb.example or f"{prev_c} {abbr_norm} {next_c}", 120),
+                    example=ex_snip,
                     payload=pay,
                 )
                 recorded += 1
                 if prev_st != "promoted" and new_st == "promoted":
                     promoted += 1
+
+            # Dynamically learn monosemous irregular geresh expansions.
+            # Never promote inherently polysemous/context-gated geresh stems (פ', פי', בר', ה', ע' + proclitics);
+            # permanently revoke any key that exhibits conflicting accepted expansions so it cannot re-promote.
+            _excluded_geresh_stems = ("פ'", "פי'", "בר'", "ה'", "ע'")
+            is_poly_geresh = abbr_norm.endswith("'") and (
+                strip_proclitic_prefix(abbr_norm, _excluded_geresh_stems, allow_leading_he_drop=False) is not None
+            )
+            if abbr_norm.endswith("'") and fb.accepted and not is_poly_geresh:
+                existing = geresh_bucket.get(abbr_norm)
+                existing_exp = (
+                    str((existing.get("payload") or {}).get("expanded_he") or "").strip()
+                    if isinstance(existing, Mapping)
+                    else ""
+                )
+                if existing_exp and existing_exp != exp_clean:
+                    self.revoke(
+                        "rashei_tevos",
+                        "learned_geresh_exceptions",
+                        abbr_norm,
+                        note=f"polysemous_conflict:{existing_exp}!={exp_clean}",
+                    )
+                else:
+                    g_pay = LearnedGereshException(
+                        abbr=abbr_norm,
+                        expanded_he=exp_clean,
+                        allow_proclitics=fb.allow_proclitics,
+                        left_ctx_required=fb.left_ctx_required,
+                    ).model_dump()
+                    prev_st, new_st = self.record_observation(
+                        "rashei_tevos",
+                        "learned_geresh_exceptions",
+                        abbr_norm,
+                        outcome="accept",
+                        source_id=fb.maamar_id,
+                        run_id=run_id,
+                        example=ex_snip,
+                        payload=g_pay,
+                    )
+                    recorded += 1
+                    if prev_st != "promoted" and new_st == "promoted":
+                        promoted += 1
         if run_id:
             self.mark_run_applied("rashei_tevos", run_id)
         return {"recorded": recorded, "promoted": promoted, "skipped_already_applied": 0}
+
+    def get_learned_geresh_exceptions(self) -> dict[str, LearnedGereshException]:
+        """Return promoted/pinned irregular geresh exception rules keyed by normalized token."""
+        out: dict[str, LearnedGereshException] = {}
+        for k, pay in sorted(self.get_active_payloads("rashei_tevos", "learned_geresh_exceptions").items()):
+            if isinstance(pay, Mapping):
+                out[k] = LearnedGereshException.model_validate(pay)
+        return out
+
+    def lookup_learned_geresh_exception(self, norm_tok: str, *, left_ctx: str = "") -> tuple[str | None, bool]:
+        """Resolve `norm_tok` against promoted/pinned irregular geresh exceptions (with proclitic support).
+
+        Returns `(expanded_he, blocked_by_ctx)` so context-gated rules cleanly prevent fallthrough
+        when their required `left_ctx_required` markers are absent.
+        """
+        tok = norm_quotes(strip_diacritics(norm_tok or "")).strip()
+        if not tok:
+            return None, False
+        rules = self.get_learned_geresh_exceptions()
+        if not rules:
+            return None, False
+        exact = rules.get(tok)
+        if exact is not None:
+            if not exact.left_ctx_required or any(m in left_ctx for m in exact.left_ctx_required):
+                return exact.expanded_he, False
+            return None, True
+        proclitic_stems = {k: v for k, v in rules.items() if v.allow_proclitics}
+        if proclitic_stems:
+            hit = strip_proclitic_prefix(tok, proclitic_stems, allow_leading_he_drop=False)
+            if hit is not None:
+                pf, stem = hit
+                rule = proclitic_stems[stem]
+                if not rule.left_ctx_required or any(m in left_ctx for m in rule.left_ctx_required):
+                    return f"{pf}{rule.expanded_he}", False
+                return None, True
+        return None, False
+
+    def is_suppressed_geresh_token(self, norm_tok: str) -> bool:
+        """Return True if `norm_tok` is dynamically suppressed as a non-expansion geresh numeral/letter."""
+        tok = norm_quotes(strip_diacritics(norm_tok or "")).strip()
+        if not tok:
+            return False
+        return tok in self.get_active_set("rashei_tevos", "suppressed_geresh_tokens")
+
+    def is_revoked_suppressed_geresh_token(self, norm_tok: str) -> bool:
+        """Return True if a human explicitly revoked suppression of `norm_tok`."""
+        tok = norm_quotes(strip_diacritics(norm_tok or "")).strip()
+        ent = self.doc.get("pipelines", {}).get("rashei_tevos", {}).get("suppressed_geresh_tokens", {}).get(tok)
+        return isinstance(ent, Mapping) and str(ent.get("status") or "") == "revoked"
 
     def lookup_rt_context_prior(
         self,
@@ -1195,7 +1352,8 @@ class AdaptiveLearningStore:
         next_tok: str = "",
         allowed_options: Sequence[str] = (),
     ) -> str | None:
-        """Return a promoted/pinned contextual expansion for `abbr` matching `prev_tok` or `next_tok`."""
+        """Return a promoted/pinned contextual expansion for `abbr` matching `prev_tok` or `next_tok`
+        (generalizing dynamically across Hebrew proclitic prefixes without mutating base acronyms)."""
         abbr_norm = norm_quotes(strip_diacritics(abbr or "")).strip()
         if not abbr_norm:
             return None
@@ -1203,16 +1361,37 @@ class AdaptiveLearningStore:
         next_c = _strip_edge_punct(next_tok)
         allowed = set(allowed_options) if allowed_options else None
         payloads = self.get_active_payloads("rashei_tevos", "learned_rt_context_priors")
-        for direction, nbr in (("next", next_c), ("prev", prev_c)):
-            if not nbr:
-                continue
-            prefix = f"{direction}:{abbr_norm}:{nbr}->"
-            for k, pay in sorted(payloads.items()):
-                if not k.startswith(prefix):
+        if not payloads:
+            return None
+
+        # Try exact abbr first, then safely stripped proclitic base (with quote-position guard)
+        probe_forms: list[tuple[str, str]] = [("", abbr_norm)]
+        if abbr_norm.endswith("'"):
+            hit_poly = strip_proclitic_prefix(abbr_norm, ("פ'", "פי'", "בר'"), allow_leading_he_drop=False)
+            if hit_poly is not None and hit_poly[0]:
+                probe_forms.append((hit_poly[0], hit_poly[1]))
+        elif '"' in abbr_norm:
+            q_pos = abbr_norm.find('"')
+            probe_forms.extend(
+                (abbr_norm[:k], abbr_norm[k:])
+                for k in (3, 2, 1)
+                if q_pos >= k + 2 and abbr_norm[k] not in ('"', "'") and is_valid_proclitic_prefix(abbr_norm[:k])
+            )
+
+        for pf, base_abbr in probe_forms:
+            for direction, nbr in (("next", next_c), ("prev", prev_c)):
+                if not nbr:
                     continue
-                exp = str(pay.get("expanded_he") or "").strip()
-                if exp and (allowed is None or exp in allowed):
-                    return exp
+                prefix = f"{direction}:{base_abbr}:{nbr}->"
+                for k, pay in sorted(payloads.items()):
+                    if not k.startswith(prefix):
+                        continue
+                    exp = str(pay.get("expanded_he") or "").strip()
+                    if not exp:
+                        continue
+                    candidate = f"{pf}{exp}" if pf else exp
+                    if allowed is None or candidate in allowed:
+                        return candidate
         return None
 
     def record_external_resolution_feedback(

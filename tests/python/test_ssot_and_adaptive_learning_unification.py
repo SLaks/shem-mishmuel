@@ -196,48 +196,62 @@ class TestPrefixFreeDynamicProclitics(unittest.TestCase):
         self.assertEqual(na.expand_geresh_for_hint("לאפי'"), ("לאפילו", True))
 
     def test_rashei_tevos_dynamic_proclitics_and_irregular_exceptions(self) -> None:
-        # Unseen proclitic chains on prefix-free GERESH_UNAMBIGUOUS / POLYSEMOUS_GERESH / COMMENTATOR_FOLLOWERS
-        txt_unamb = "כמבואר וכתוס' שם"
-        s0 = txt_unamb.index("וכתוס'")
-        exp_unamb, _opts, _kind = rtr.resolve_geresh_token(txt_unamb, s0, s0 + len("וכתוס'"), "וכתוס'")
-        self.assertEqual(exp_unamb, "וכתוספות")
+        with tempfile.TemporaryDirectory() as td:
+            isolated_lp = Path(td) / "empty_learning.json"
+            # Unseen proclitic chains on prefix-free GERESH_UNAMBIGUOUS / POLYSEMOUS_GERESH / COMMENTATOR_FOLLOWERS
+            txt_unamb = "כמבואר וכתוס' שם"
+            s0 = txt_unamb.index("וכתוס'")
+            exp_unamb, _opts, _kind = rtr.resolve_geresh_token(
+                txt_unamb, s0, s0 + len("וכתוס'"), "וכתוס'", learning_path=isolated_lp
+            )
+            self.assertEqual(exp_unamb, "וכתוספות")
 
-        txt_irreg = "זהו הבחי' העליונה"
-        s1 = txt_irreg.index("הבחי'")
-        exp_irreg, _opts1, _kind1 = rtr.resolve_geresh_token(txt_irreg, s1, s1 + len("הבחי'"), "הבחי'")
-        self.assertEqual(exp_irreg, "הבחינה")
+            txt_irreg = "זהו הבחי' העליונה"
+            s1 = txt_irreg.index("הבחי'")
+            exp_irreg, _opts1, _kind1 = rtr.resolve_geresh_token(
+                txt_irreg, s1, s1 + len("הבחי'"), "הבחי'", learning_path=isolated_lp
+            )
+            self.assertEqual(exp_irreg, "הבחינה")
 
-        # Proclitics on הבחי' must preserve הבחינה (never fall back to שהבחינת)
-        txt_she = "כיון שהבחי' הזאת"
-        s_she = txt_she.index("שהבחי'")
-        exp_she, _opts_she, _kind_she = rtr.resolve_geresh_token(txt_she, s_she, s_she + len("שהבחי'"), "שהבחי'")
-        self.assertEqual(exp_she, "שהבחינה")
+            # Proclitics on הבחי' must preserve הבחינה (never fall back to שהבחינת)
+            txt_she = "כיון שהבחי' הזאת"
+            s_she = txt_she.index("שהבחי'")
+            exp_she, _opts_she, _kind_she = rtr.resolve_geresh_token(
+                txt_she, s_she, s_she + len("שהבחי'"), "שהבחי'", learning_path=isolated_lp
+            )
+            self.assertEqual(exp_she, "שהבחינה")
 
-        # ובר' must remain polysemous ["וברבי", "ובן רב"] (never fall through to ר' -> וברבי deterministically)
-        txt_ubar = "איתא ובר' אמי"
-        s_ubar = txt_ubar.index("ובר'")
-        exp_ubar, opts_ubar, kind_ubar = rtr.resolve_geresh_token(txt_ubar, s_ubar, s_ubar + len("ובר'"), "ובר'")
-        self.assertIsNone(exp_ubar)
-        self.assertEqual(opts_ubar, ["וברבי", "ובן רב"])
-        self.assertEqual(kind_ubar, "polysemous_geresh")
+            # ובר' must remain polysemous ["וברבי", "ובן רב"] (never fall through to ר' -> וברבי deterministically)
+            txt_ubar = "איתא ובר' אמי"
+            s_ubar = txt_ubar.index("ובר'")
+            exp_ubar, opts_ubar, kind_ubar = rtr.resolve_geresh_token(
+                txt_ubar, s_ubar, s_ubar + len("ובר'"), "ובר'", learning_path=isolated_lp
+            )
+            self.assertIsNone(exp_ubar)
+            self.assertEqual(opts_ubar, ["וברבי", "ובן רב"])
+            self.assertEqual(kind_ubar, "polysemous_geresh")
 
-        # Prefixed פ' heuristic fallback must recognize לפ' שני -> לפרק
-        txt_pe = "עיין לפ' שני"
-        s_pe = txt_pe.index("לפ'")
-        fb_pe = rtr._heuristic_fallback_polysemous("לפ'", txt_pe, s_pe, s_pe + len("לפ'"), ["לפרשת", "לפרשה", "לפרק"])
-        self.assertEqual(fb_pe, "לפרק")
+            # Prefixed פ' heuristic fallback must recognize לפ' שני -> לפרק
+            txt_pe = "עיין לפ' שני"
+            s_pe = txt_pe.index("לפ'")
+            fb_pe = rtr._heuristic_fallback_polysemous(
+                "לפ'", txt_pe, s_pe, s_pe + len("לפ'"), ["לפרשת", "לפרשה", "לפרק"], learning_path=isolated_lp
+            )
+            self.assertEqual(fb_pe, "לפרק")
 
-        txt_pirshi = 'כמו שכתב לפירש"י שם'
-        s2 = txt_pirshi.index('לפירש"י')
-        exp_pirshi, _opts2, _kind2 = rtr.resolve_gershayim_token(txt_pirshi, s2, s2 + len('לפירש"י'), 'לפירש"י')
-        self.assertEqual(exp_pirshi, 'לפירוש רש"י (רבי שלמה יצחקי)')
+            txt_pirshi = 'כמו שכתב לפירש"י שם'
+            s2 = txt_pirshi.index('לפירש"י')
+            exp_pirshi, _opts2, _kind2 = rtr.resolve_gershayim_token(txt_pirshi, s2, s2 + len('לפירש"י'), 'לפירש"י')
+            self.assertEqual(exp_pirshi, 'לפירוש רש"י (רבי שלמה יצחקי)')
 
-        # Bare ס' remains protected from over-expansion (could be numeral 60)
-        txt_samech = "דף ס' עמוד א"
-        s3 = txt_samech.index("ס'")
-        exp_s, opts_s, _kind_s = rtr.resolve_geresh_token(txt_samech, s3, s3 + len("ס'"), "ס'")
-        self.assertIsNone(exp_s)
-        self.assertIsNone(opts_s)
+            # Bare ס' remains protected from over-expansion (could be numeral 60)
+            txt_samech = "דף ס' עמוד א"
+            s3 = txt_samech.index("ס'")
+            exp_s, opts_s, _kind_s = rtr.resolve_geresh_token(
+                txt_samech, s3, s3 + len("ס'"), "ס'", learning_path=isolated_lp
+            )
+            self.assertIsNone(exp_s)
+            self.assertIsNone(opts_s)
 
     def test_editorial_sync_and_merge_intro_token_parity(self) -> None:
         for tok in ("כתיב", "דכתיב", "וכדכתיב", 'כמ"ש', 'וכמ"ש', 'שמ"ש', "שנאמר", "ושנאמר", "במדרש", "כבמדרש", "כגמ'"):
@@ -477,6 +491,100 @@ class TestAdaptiveLearningAndPostMergeLoops(unittest.TestCase):
                 json.dumps({"packets": [{"maamar_id": "miketz-5671-01"}]}), encoding="utf-8"
             )
             self.assertEqual(extract_run_maamar_ids(run_d), {"miketz-5671-01"})
+
+    def test_dynamic_learning_of_irregular_geresh_exceptions_suppressions_and_proclitic_priors(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            lp = Path(td) / "rt_learning.json"
+
+            def _train(store: AdaptiveLearningStore) -> None:
+                # 1) Dynamically learn a brand-new irregular geresh exception (העני' -> הענין)
+                store.record_rt_context_feedback(
+                    "rt_dyn_1",
+                    [
+                        RTContextFeedback(maamar_id="m1", abbr="העני'", expanded_he="הענין", allow_proclitics=True),
+                        RTContextFeedback(maamar_id="m2", abbr="העני'", expanded_he="הענין", allow_proclitics=True),
+                        # 2) Dynamically learn a contextual prior on prefixed בפ' תשיעי -> בפרק (generalizes to לפ')
+                        RTContextFeedback(maamar_id="m1", abbr="בפ'", next_tok="תשיעי", expanded_he="בפרק"),
+                        RTContextFeedback(maamar_id="m2", abbr="פ'", next_tok="תשיעי", expanded_he="פרק"),
+                        # 3) Dynamically suppress a non-abbreviation geresh token across 2 maamarim
+                        RTContextFeedback(maamar_id="m1", abbr="כח'", expanded_he="", accepted=False),
+                        RTContextFeedback(maamar_id="m2", abbr="כח'", expanded_he="", accepted=False),
+                        # 4) Conflicting monosemous geresh expansions must permanently revoke (never re-promote)
+                        RTContextFeedback(maamar_id="m1", abbr="מדר'", next_tok="רבה", expanded_he="מדרש"),
+                        RTContextFeedback(maamar_id="m2", abbr="מדר'", next_tok="אחר", expanded_he="מדרגת"),
+                        # 5) Polysemous geresh `בפ'` (even with 2 consistent accepts) must NEVER promote as monosemous
+                        RTContextFeedback(maamar_id="m1", abbr="בפ'", next_tok="ראשון", expanded_he="בפרק"),
+                        RTContextFeedback(maamar_id="m2", abbr="בפ'", next_tok="שני", expanded_he="בפרק"),
+                        # 6) Learned context-gated geresh rule must block fallthrough when left_ctx is absent
+                        RTContextFeedback(
+                            maamar_id="m1",
+                            abbr="תוס'",
+                            expanded_he="תוספות מיוחד",
+                            allow_proclitics=False,
+                            left_ctx_required=("רש״י",),
+                        ),
+                        RTContextFeedback(
+                            maamar_id="m2",
+                            abbr="תוס'",
+                            expanded_he="תוספות מיוחד",
+                            allow_proclitics=False,
+                            left_ctx_required=("רש״י",),
+                        ),
+                        # 7) Short base acronyms (`ב"ה`, `כמ"ש`) must never be stripped into invalid keys
+                        RTContextFeedback(maamar_id="m1", abbr='ב"ה', next_tok="שמו", expanded_he="ברוך הוא"),
+                        RTContextFeedback(maamar_id="m2", abbr='ב"ה', next_tok="שמו", expanded_he="ברוך הוא"),
+                    ],
+                )
+
+            AdaptiveLearningStore.locked_update(lp, _train)
+
+            # Brand-new irregular geresh resolves both exact and with unseen proclitics (`שהעני'`)
+            txt_exact = "וזהו העני' כולו"
+            s0 = txt_exact.index("העני'")
+            exp0, _o0, k0 = rtr.resolve_geresh_token(txt_exact, s0, s0 + len("העני'"), "העני'", learning_path=lp)
+            self.assertEqual(exp0, "הענין")
+            self.assertEqual(k0, "deterministic_geresh_exception")
+
+            txt_proc = "כיון שהעני' עמוק"
+            s1 = txt_proc.index("שהעני'")
+            exp1, _o1, _k1 = rtr.resolve_geresh_token(txt_proc, s1, s1 + len("שהעני'"), "שהעני'", learning_path=lp)
+            self.assertEqual(exp1, "שהענין")
+
+            # Unseen proclitic `לפ' תשיעי` resolves via proclitic-generalized learned prior -> `לפרק`
+            txt_pe = "עיין לפ' תשיעי"
+            s2 = txt_pe.index("לפ'")
+            chosen_pe = rtr._heuristic_fallback_polysemous(
+                "לפ'", txt_pe, s2, s2 + len("לפ'"), ["לפרשת", "לפרשה", "לפרק"], learning_path=lp
+            )
+            self.assertEqual(chosen_pe, "לפרק")
+            extracted = rtr.extract_rashei_tevos(txt_pe, contextual_overrides={}, learning_path=lp)
+            self.assertEqual([e["expanded_he"] for e in extracted], ["לפרק"])
+
+            # Dynamically suppressed geresh token is skipped
+            txt_sup = "בגימטריא כח' הנה"
+            s3 = txt_sup.index("כח'")
+            exp3, o3, k3 = rtr.resolve_geresh_token(txt_sup, s3, s3 + len("כח'"), "כח'", learning_path=lp)
+            self.assertIsNone(exp3)
+            self.assertIsNone(o3)
+            self.assertEqual(k3, "skip_suppressed_geresh")
+
+            # Polysemous `בפ'` and conflicting `מדר'` did NOT promote into learned_geresh_exceptions
+            st_loaded = get_cached_learning_store(lp)
+            learned_exc = st_loaded.get_learned_geresh_exceptions()
+            self.assertNotIn("בפ'", learned_exc)
+            self.assertNotIn("פ'", learned_exc)
+            self.assertNotIn("מדר'", learned_exc)
+            # Short acronym `ב"ה` must NOT create mutilated `'"ה'` key in learned_rt_context_priors
+            prior_keys = set(st_loaded.get_active_payloads("rashei_tevos", "learned_rt_context_priors").keys())
+            self.assertFalse(any(':"ה:' in k for k in prior_keys), msg=f"Mutilated key found: {prior_keys}")
+            # Learned context-gated `תוס'` blocks fallthrough to GERESH_UNAMBIGUOUS when left_ctx is absent
+            txt_ctx_miss = "בדברי תוס' שם"
+            s_cm = txt_ctx_miss.index("תוס'")
+            exp_cm, _o_cm, k_cm = rtr.resolve_geresh_token(
+                txt_ctx_miss, s_cm, s_cm + len("תוס'"), "תוס'", learning_path=lp
+            )
+            self.assertIsNone(exp_cm)
+            self.assertEqual(k_cm, "skip_non_abbr_geresh")
 
     def test_temporal_selfref_resolver_imports_editorial_sync(self) -> None:
         self.assertTrue(callable(tsr.sync_shard_editorial))
