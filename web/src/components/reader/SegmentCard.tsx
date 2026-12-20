@@ -10,15 +10,19 @@ import {
 import type { NumberedCitation } from "../../reader/makorSegments.ts";
 import type {
   Parallel,
+  PinnedStudyPane,
+  ReadingLensLevel,
   Segment,
   SelfRef,
+  SharedStandoffAnnotation,
   StudyMode,
   TocEntry,
   UiLang,
 } from "../../types/corpus.ts";
-import { intToGematria } from "../../utils/format.ts";
+import { intToGematria, safeHttpUrl } from "../../utils/format.ts";
 import {
   BookmarkIcon,
+  CloseIcon,
   CopyIcon,
   ExternalLinkIcon,
   FlagIcon,
@@ -37,6 +41,11 @@ export interface SegmentCardProps {
   readonly tocById: Readonly<Record<string, TocEntry>>;
   readonly uiLang: UiLang;
   readonly studyMode: StudyMode;
+  readonly readingLens: ReadingLensLevel;
+  readonly showInlineSubheadings: boolean;
+  readonly pivotRanges?: readonly { readonly start: number; readonly end: number }[];
+  readonly inlinePopins?: readonly PinnedStudyPane[];
+  readonly sharedAnnotations?: readonly SharedStandoffAnnotation[];
   readonly showNikud: boolean;
   readonly showPunct: boolean;
   readonly opened: boolean;
@@ -64,6 +73,7 @@ export interface SegmentCardProps {
   readonly onRemoveHighlight: (segIndex: number, text: string) => void;
   readonly onCopySeg: (rawText: string, segIndex: number) => void;
   readonly onReportSeg: (segIndex: number) => void;
+  readonly onUnpinPopin?: (paneId: string, segIndex: number) => void;
 }
 
 export const SegmentCard = memo(function SegmentCard({
@@ -74,6 +84,11 @@ export const SegmentCard = memo(function SegmentCard({
   tocById,
   uiLang,
   studyMode,
+  readingLens,
+  showInlineSubheadings,
+  pivotRanges,
+  inlinePopins,
+  sharedAnnotations,
   showNikud,
   showPunct,
   opened,
@@ -99,6 +114,7 @@ export const SegmentCard = memo(function SegmentCard({
   onRemoveHighlight,
   onCopySeg,
   onReportSeg,
+  onUnpinPopin,
 }: SegmentCardProps): ReactNode {
   const sIdx = segment.seg_index;
   const isYearHdr =
@@ -130,10 +146,16 @@ export const SegmentCard = memo(function SegmentCard({
   const passageSection =
     subSegs !== null ? (
       <div className="sub-segments-list">
-        {subSegs.map((sub) => {
+        {subSegs.map((sub, subIdx) => {
           const isActiveSub =
             isActiveSeg && activeSubSegIndex === sub.sub_index;
-          const marginText = (sub.step_he ?? segment.step_he ?? "").trim();
+          const stepText = (
+            sub.step_he ??
+            (subIdx === 0 ? segment.step_he : "") ??
+            ""
+          ).trim();
+          const showSubheading =
+            !isYearHdr && opened && showInlineSubheadings && stepText !== "";
           return (
             <div
               key={sub.sub_index}
@@ -144,6 +166,15 @@ export const SegmentCard = memo(function SegmentCard({
             >
               <div className={`para-with-margin${marginVisClass}`} dir="rtl">
                 <div className="para-main-col">
+                  {showSubheading && (
+                    <div
+                      className="inline-step-subheading"
+                      data-inline-step="1"
+                      dir="rtl"
+                    >
+                      {stepText}
+                    </div>
+                  )}
                   <SegmentMakor
                     segment={segment}
                     citations={citations}
@@ -155,13 +186,9 @@ export const SegmentCard = memo(function SegmentCard({
                     tocById={tocById}
                     buildCitHref={buildSubCitHref(sub.sub_index)}
                     buildSelfRefHref={buildSelfRefHref}
+                    {...(pivotRanges !== undefined ? { pivotRanges } : {})}
                   />
                 </div>
-                {marginText !== "" && (
-                  <aside className="para-margin-gloss" dir="rtl">
-                    <span className="margin-step-text">{marginText}</span>
-                  </aside>
-                )}
               </div>
             </div>
           );
@@ -170,6 +197,18 @@ export const SegmentCard = memo(function SegmentCard({
     ) : (
       <div className={`para-with-margin${marginVisClass}`} dir="rtl">
         <div className="para-main-col">
+          {!isYearHdr &&
+            opened &&
+            showInlineSubheadings &&
+            (segment.step_he ?? "").trim() !== "" && (
+              <div
+                className="inline-step-subheading"
+                data-inline-step="1"
+                dir="rtl"
+              >
+                {(segment.step_he ?? "").trim()}
+              </div>
+            )}
           <SegmentMakor
             segment={segment}
             citations={citations}
@@ -181,17 +220,14 @@ export const SegmentCard = memo(function SegmentCard({
             tocById={tocById}
             buildCitHref={buildCitHref}
             buildSelfRefHref={buildSelfRefHref}
+            {...(pivotRanges !== undefined ? { pivotRanges } : {})}
           />
         </div>
-        {!isYearHdr && (segment.step_he ?? "").trim() !== "" && (
-          <aside className="para-margin-gloss" dir="rtl">
-            <span className="margin-step-text">{(segment.step_he ?? "").trim()}</span>
-          </aside>
-        )}
       </div>
     );
 
   const segBlockActive = isActiveSeg && activeSubSegIndex === null;
+  const hasSharedLayer = (sharedAnnotations?.length ?? 0) > 0;
   const sefariaSegSlug = (segment.sefaria_segment_ref ?? "")
     .replace(/ /g, "_")
     .replace(/:/g, ".");
@@ -200,7 +236,7 @@ export const SegmentCard = memo(function SegmentCard({
     <div
       id={`seg-${String(sIdx)}`}
       data-seg={sIdx}
-      className={`segment-block ${isYearHdr ? "is-year-header" : ""} ${hlClass}${segBlockActive ? " is-active-seg" : ""}`}
+      className={`segment-block ${isYearHdr ? "is-year-header" : ""} ${hlClass}${segBlockActive ? " is-active-seg" : ""}${hasSharedLayer ? " has-shared-layer" : ""}`}
       role={isYearHdr ? undefined : "region"}
       aria-label={
         isYearHdr
@@ -330,7 +366,7 @@ export const SegmentCard = memo(function SegmentCard({
         </div>
       )}
 
-      {!isYearHdr && tier2Pars.length > 0 && (
+      {!isYearHdr && readingLens >= 3 && tier2Pars.length > 0 && (
         <div className="ayen-od-strip no-print" dir={dir}>
           <span className="ayen-od-label" dir={dir}>
             {dict.ayenOdLabel}
@@ -364,6 +400,58 @@ export const SegmentCard = memo(function SegmentCard({
               );
             })}
           </div>
+        </div>
+      )}
+
+      {!isYearHdr && (inlinePopins?.length ?? 0) > 0 && (
+        <div className="inline-popin-list no-print" dir="rtl">
+          {(inlinePopins ?? []).map((pop) => {
+            const extUrl = safeHttpUrl(pop.externalUrl);
+            return (
+              <div key={pop.id} className="inline-popin-card" dir={dir}>
+                <div className="inline-popin-head" dir={dir}>
+                  <strong dir="rtl">{pop.titleHe}</strong>
+                  <div style={{ display: "inline-flex", gap: "0.35rem", alignItems: "center" }}>
+                    {extUrl !== "" && (
+                      <a
+                        className="ext-link"
+                        href={extUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {dict.slipOpenSefariaShort} <ExternalLinkIcon size={11} />
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      className="seg-tool-btn"
+                      title={dict.unpinPopinBtn}
+                      aria-label={dict.unpinPopinBtn}
+                      onClick={() => onUnpinPopin?.(pop.id, sIdx)}
+                    >
+                      <CloseIcon size={13} />
+                    </button>
+                  </div>
+                </div>
+                <div className="inline-popin-excerpt" dir="rtl">
+                  {pop.excerptHe}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {!isYearHdr && hasSharedLayer && (
+        <div className="shared-standoff-list no-print" dir="rtl">
+          {(sharedAnnotations ?? []).map((ann, idx) => (
+            <div key={`sh-${String(sIdx)}-${String(idx)}`} className="shared-standoff-chip">
+              {ann.exact !== "" && <q>{ann.exact}</q>}
+              {ann.note !== undefined && ann.note !== "" && (
+                <span> — {ann.note}</span>
+              )}
+            </div>
+          ))}
         </div>
       )}
 

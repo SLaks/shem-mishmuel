@@ -3,6 +3,7 @@ import {
   buildAnnotatedMakorNodes,
   type MakorNode,
   type NumberedCitation,
+  type PivotCharRange,
 } from "../../reader/makorSegments.ts";
 import type { Segment, SelfRef, TocEntry } from "../../types/corpus.ts";
 import { ReturnTrailIcon } from "../common/Icons.tsx";
@@ -13,6 +14,7 @@ export interface SegmentMakorProps {
   readonly selfRefs: readonly SelfRef[];
   readonly showNikud: boolean;
   readonly showPunct: boolean;
+  readonly pivotRanges?: readonly PivotCharRange[];
   readonly rangeStart?: number;
   readonly rangeEnd?: number;
   readonly tocById: Readonly<Record<string, TocEntry>>;
@@ -154,6 +156,13 @@ function renderMakorNode(node: MakorNode): ReactNode {
           )}
         </a>
       );
+
+    case "pivot":
+      return (
+        <strong key={node.key} className="discourse-pivot">
+          {node.children.map(renderMakorNode)}
+        </strong>
+      );
   }
 }
 
@@ -163,6 +172,7 @@ export const SegmentMakor = memo(function SegmentMakor({
   selfRefs,
   showNikud,
   showPunct,
+  pivotRanges,
   rangeStart,
   rangeEnd,
   tocById,
@@ -177,6 +187,7 @@ export const SegmentMakor = memo(function SegmentMakor({
         selfRefs,
         showNikud,
         showPunct,
+        ...(pivotRanges !== undefined ? { pivotRanges } : {}),
         ...(rangeStart !== undefined ? { rangeStart } : {}),
         ...(rangeEnd !== undefined ? { rangeEnd } : {}),
         tocById,
@@ -189,6 +200,7 @@ export const SegmentMakor = memo(function SegmentMakor({
       selfRefs,
       showNikud,
       showPunct,
+      pivotRanges,
       rangeStart,
       rangeEnd,
       tocById,

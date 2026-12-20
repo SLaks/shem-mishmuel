@@ -360,3 +360,82 @@ export const FocusIcon = memo(function FocusIcon({ size = 16, className }: IconP
     </svg>
   );
 });
+
+export const CompassIcon = memo(function CompassIcon({
+  size = 16,
+  className,
+}: IconProps): ReactNode {
+  return (
+    <svg {...baseProps(size, className)}>
+      <circle cx="10" cy="10" r="6.5" />
+      <polygon points="8.2,8.2 13.5,6.5 11.8,11.8 6.5,13.5" />
+    </svg>
+  );
+});
+
+export const WordLookupIcon = memo(function WordLookupIcon({
+  size = 16,
+  className,
+}: IconProps): ReactNode {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M4 4.5h6.5a2 2 0 0 1 2 2v9a1.5 1.5 0 0 0-1.5-1.5H4z" />
+      <circle cx="14.2" cy="12.2" r="2.6" />
+      <line x1="16.1" y1="14.1" x2="18" y2="16" />
+    </svg>
+  );
+});
+
+export const ShareLayerIcon = memo(function ShareLayerIcon({
+  size = 16,
+  className,
+}: IconProps): ReactNode {
+  return (
+    <svg {...baseProps(size, className)}>
+      <circle cx="14.5" cy="5" r="2" />
+      <circle cx="5.5" cy="10" r="2" />
+      <circle cx="14.5" cy="15" r="2" />
+      <line x1="7.3" y1="9" x2="12.7" y2="6" />
+      <line x1="7.3" y1="11" x2="12.7" y2="14" />
+    </svg>
+  );
+});
+
+export const ColumnsIcon = memo(function ColumnsIcon({
+  size = 16,
+  className,
+}: IconProps): ReactNode {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect x="3" y="4" width="14" height="12" rx="1.5" />
+      <line x1="8" y1="4" x2="8" y2="16" />
+      <line x1="12.5" y1="4" x2="12.5" y2="16" />
+    </svg>
+  );
+});
+
+export const DiffIcon = memo(function DiffIcon({ size = 16, className }: IconProps): ReactNode {
+  return (
+    <svg {...baseProps(size, className)}>
+      <line x1="4" y1="7" x2="16" y2="7" />
+      <polyline points="7,4.5 4,7 7,9.5" />
+      <line x1="4" y1="13" x2="16" y2="13" />
+      <polyline points="13,10.5 16,13 13,15.5" />
+    </svg>
+  );
+});
+
+export const BlueprintIcon = memo(function BlueprintIcon({
+  size = 16,
+  className,
+}: IconProps): ReactNode {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect x="3.5" y="4" width="4.5" height="4" rx="0.8" />
+      <rect x="12" y="4" width="4.5" height="4" rx="0.8" />
+      <rect x="7.75" y="12" width="4.5" height="4" rx="0.8" />
+      <line x1="8" y1="6" x2="12" y2="6" />
+      <line x1="14.25" y1="8" x2="10" y2="12" />
+    </svg>
+  );
+});

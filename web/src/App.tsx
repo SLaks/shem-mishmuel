@@ -14,6 +14,8 @@ import {
   type RouteInput,
 } from "../router.js";
 import {
+  getAllHighlights,
+  getAllNotes,
   getLastRead,
   setLastRead,
   toggleMaamarLearned,
@@ -56,13 +58,17 @@ import {
   fetchTopics,
   fetchUnresolved,
   getAllDataModuleLoaders,
+  hasDataModule,
   loadData,
-  prefetchAllMaamarim,
   prefetchMaamar as prefetchMaamarQuery,
   type AuditShardIndexDoc,
 } from "./data/queries.ts";
 import { useAppRouter } from "./hooks/useAppRouter.ts";
 import { getUiDir, getUiStrings, seferTitleUi } from "./i18n/strings.ts";
+import {
+  decodeChavrusaLayerHash,
+  encodeChavrusaLayerHash,
+} from "./reader/engineAdapters.ts";
 import {
   getActivePopoverMeta,
   getActivePopoverScrollY,
@@ -100,15 +106,22 @@ import type {
   Density,
   FontFamily,
   GraphDocument,
+  GraphTrailState,
   LineageTriadItem,
   Maamar,
   Manifest,
   MistakeModalTab,
   ModalType,
   Parallel,
+  PinnedStudyPane,
+  ReadingLensLevel,
   ReturnTrailEntry,
   SelfRef,
+  SharedStandoffAnnotation,
+  SharedStandoffPack,
   SourceAppearance,
+  SourceBook,
+  SourceCorpus,
   SourcesDocument,
   StudyHubTab,
   StudyMode,
@@ -122,6 +135,7 @@ import type {
   TopicSubtab,
   UiLang,
   UnresolvedEntry,
+  WordLookupTarget,
 } from "./types/corpus.ts";
 import {
   intToGematria,
@@ -188,6 +202,7 @@ interface ControllerState {
   tocAxis: TocAxis;
   tocQuery: string;
   studyMode: StudyMode;
+  readingLens: ReadingLensLevel;
   showNikud: boolean;
   showPunct: boolean;
   fontScale: number;
@@ -196,8 +211,18 @@ interface ControllerState {
   inlineRt: boolean;
   inlineTypos: boolean;
   quietMarkup: boolean;
+  showInlineSubheadings: boolean;
+  showPivotBold: boolean;
   focusMode: boolean;
   isDrawerDocked: boolean;
+  wordLookupMode: boolean;
+  wordLookupTarget: WordLookupTarget | null;
+  isCompassOpen: boolean;
+  isBlueprintOpen: boolean;
+  graphTrail: GraphTrailState | null;
+  pinnedPanes: PinnedStudyPane[];
+  inlinePopinSegs: Record<number, readonly PinnedStudyPane[]>;
+  sharedLayer: SharedStandoffPack | null;
 
   manifest: Manifest | null;
   toc: TocDocument | null;
@@ -213,6 +238,8 @@ interface ControllerState {
   topicsPromise: Promise<void> | null;
   sourcesLoaded: boolean;
   sourcesPromise: Promise<void> | null;
+  sourceShardsLoaded: Set<string>;
+  sourceShardPromises: Map<string, Promise<void>>;
   collectiveMotifs: CollectiveMotifsDocument | null;
   collectiveMotifsById: Record<string, CollectiveMotif>;
   collectiveMotifsLoaded: boolean;
@@ -445,6 +472,7 @@ export function App(): ReactNode {
       tocAxis: "parsha",
       tocQuery: "",
       studyMode: "elucidated",
+      readingLens: 3,
       showNikud: readSavedBool("sm_show_nikud", true),
       showPunct: readSavedBool("sm_show_punct", true),
       fontScale: readSavedFontScale(),
@@ -457,8 +485,18 @@ export function App(): ReactNode {
       inlineRt: readSavedBool("sm_inline_rt", false),
       inlineTypos: readSavedBool("sm_inline_typos", false),
       quietMarkup: readSavedBool("sm_quiet_markup", false),
+      showInlineSubheadings: readSavedBool("sm_inline_subheadings", true),
+      showPivotBold: readSavedBool("sm_pivot_bold", false),
       focusMode: readSavedBool("sm_focus_mode", false),
       isDrawerDocked: readSavedBool("sm_drawer_docked", false),
+      wordLookupMode: false,
+      wordLookupTarget: null,
+      isCompassOpen: false,
+      isBlueprintOpen: false,
+      graphTrail: null,
+      pinnedPanes: [],
+      inlinePopinSegs: {},
+      sharedLayer: null,
 
       manifest: null,
       toc: null,
@@ -474,6 +512,8 @@ export function App(): ReactNode {
       topicsPromise: null,
       sourcesLoaded: false,
       sourcesPromise: null,
+      sourceShardsLoaded: new Set(),
+      sourceShardPromises: new Map(),
       collectiveMotifs: null,
       collectiveMotifsById: {},
       collectiveMotifsLoaded: false,
@@ -571,6 +611,7 @@ export function App(): ReactNode {
       selfref: null,
       kushya: null,
       mode: st.studyMode,
+      lens: st.readingLens,
       revealed: [],
       axis: st.tocAxis,
       q: st.tocQuery,
@@ -638,6 +679,7 @@ export function App(): ReactNode {
         readonly selfref?: string | null;
         readonly selfRef?: string | null;
         readonly revealed?: string | readonly string[] | null;
+        readonly lens?: ReadingLensLevel | null;
         readonly preserveReaderPrefs?: boolean;
       } = {},
     ): string => {
@@ -657,6 +699,7 @@ export function App(): ReactNode {
         parallel: opts.parallel ?? null,
         selfref: opts.selfref ?? opts.selfRef ?? null,
         mode: preserve ? st.studyMode : "elucidated",
+        lens: opts.lens ?? (preserve ? st.readingLens : 3),
         revealed: opts.revealed ?? [],
         axis: preserve ? st.tocAxis : "parsha",
         q: preserve ? st.tocQuery : "",
@@ -726,6 +769,9 @@ export function App(): ReactNode {
       else root.removeAttribute("data-quiet-markup");
       if (st.focusMode) root.setAttribute("data-focus-mode", "true");
       else root.removeAttribute("data-focus-mode");
+      root.setAttribute("data-reading-lens", String(st.readingLens));
+      if (st.wordLookupMode) root.setAttribute("data-word-lookup", "true");
+      else root.removeAttribute("data-word-lookup");
     };
 
     const updateDocumentTitle = (): void => {
@@ -1181,18 +1227,69 @@ export function App(): ReactNode {
       return st.auditsById[auditId] ?? null;
     };
 
-    const ensureAllMaamarimLoadedForQuestions = async (): Promise<void> => {
-      const beforeCount = Object.keys(st.maamarCache).length;
-      await prefetchAllMaamarim(st.flatTocList, {
-        concurrency: 12,
-        existingCache: st.maamarCache,
-        onLoaded: (id, m) => {
-          st.maamarCache[id] = m;
-        },
-      });
-      if (Object.keys(st.maamarCache).length > beforeCount) {
-        patchAppBridgeSnapshot({ maamarCache: { ...st.maamarCache } });
+    const CITATION_CATEGORY_TO_SOURCE_SHARD: Readonly<Record<string, string>> = {
+      acharonim_chassidus: "chassidus_acharonim",
+      chassidus: "chassidus_acharonim",
+      acharonim: "chassidus_acharonim",
+      mishnah: "mishnah_tosefta",
+      tosefta: "mishnah_tosefta",
+      zohar: "zohar_kabbalah",
+      kabbalah: "zohar_kabbalah",
+      self: "shem_mishmuel",
+    };
+
+    const ensureSourcesForCategory = (category: string | undefined): Promise<void> => {
+      const manifestPath =
+        st.manifest?.entrypoints.sources_manifest ?? "data/indexes/sources_manifest.json";
+      if (!hasDataModule(manifestPath)) {
+        return ensureSourcesLoaded();
       }
+      const rawCat = (category ?? "").trim().toLowerCase();
+      const cat = CITATION_CATEGORY_TO_SOURCE_SHARD[rawCat] ?? rawCat;
+      if (cat === "" || st.sourceShardsLoaded.has(cat)) return Promise.resolve();
+      const existing = st.sourceShardPromises.get(cat);
+      if (existing !== undefined) return existing;
+
+      const pattern =
+        st.manifest?.entrypoints.sources_shard_pattern ??
+        "data/indexes/sources/{category}.json";
+      const shardPath = pattern.replace("{category}", cat);
+      if (!hasDataModule(shardPath)) {
+        st.sourceShardsLoaded.add(cat);
+        return Promise.resolve();
+      }
+      const p = loadData<{
+        readonly books?: readonly SourceBook[];
+        readonly corpora?: readonly SourceCorpus[];
+      }>(shardPath)
+        .then((doc) => {
+          if (!mounted) return;
+          const books =
+            doc.books ??
+            (doc.corpora ?? []).flatMap((c) => c.books);
+          const nextByRef: Record<string, SourceAppearance[]> = {};
+          for (const [k, v] of Object.entries(st.sourcesByRef)) {
+            nextByRef[k] = [...v];
+          }
+          for (const bk of books) {
+            for (const loc of bk.loci) {
+              if (loc.sefaria_ref !== "") {
+                const list = nextByRef[loc.sefaria_ref] ?? [];
+                list.push(...loc.appearances);
+                nextByRef[loc.sefaria_ref] = list;
+              }
+            }
+          }
+          st.sourcesByRef = nextByRef;
+          st.sourceShardsLoaded.add(cat);
+          patchAppBridgeSnapshot({ sourcesByRef: { ...st.sourcesByRef } });
+        })
+        .catch(() => {
+          // Never negative-cache transient shard load failures; allow retry.
+          st.sourceShardPromises.delete(cat);
+        });
+      st.sourceShardPromises.set(cat, p);
+      return p;
     };
 
     const applyDrawerCloseToPatch = (patch: MutableSnapshotPatch): void => {
@@ -1650,6 +1747,7 @@ export function App(): ReactNode {
         const prevModal = st.isProvenanceModalOpen ? "provenance" : null;
         const prevKushya = st.highlightedKushyaId;
         const prevMode = st.studyMode;
+        const prevLens = st.readingLens;
         const prevAxis = st.tocAxis;
         const prevQuery = st.tocQuery;
         const prevRevealed = st.kinyanRevealed;
@@ -1683,6 +1781,7 @@ export function App(): ReactNode {
           route.modal === prevModal &&
           route.kushya === prevKushya &&
           route.mode === prevMode &&
+          route.lens === prevLens &&
           (route.axis !== prevAxis || route.q !== prevQuery);
 
         if (!keepMobileTocOpen) closeMobileToc();
@@ -1744,8 +1843,17 @@ export function App(): ReactNode {
           st.tocAxis = route.axis;
           st.tocQuery = route.q;
           st.studyMode = route.mode;
+          st.readingLens = route.lens;
           st.highlightedKushyaId = route.kushya;
           st.kinyanRevealed = nextRevealed;
+          if (st.wordLookupTarget !== null) {
+            st.wordLookupTarget = null;
+            patch.wordLookupTarget = null;
+          }
+          document.documentElement.setAttribute(
+            "data-reading-lens",
+            String(st.readingLens),
+          );
 
           let maamarCacheMutated = false;
           if (
@@ -1815,6 +1923,7 @@ export function App(): ReactNode {
           patch.tocAxis = st.tocAxis;
           patch.tocQuery = st.tocQuery;
           patch.studyMode = st.studyMode;
+          patch.readingLens = st.readingLens;
           patch.iyunStreamFilter = st.iyunStreamFilter;
           patch.iyunCourtFilter = st.iyunCourtFilter;
           if (returnTrailMutated) {
@@ -1871,6 +1980,7 @@ export function App(): ReactNode {
               route.q !== prevQuery ||
               info?.source === "reveal" ||
               route.mode !== prevMode ||
+              route.lens !== prevLens ||
               kushyaToggledOff);
 
           requestAnimationFrame(() => {
@@ -1893,6 +2003,7 @@ export function App(): ReactNode {
                   (!maamarChanged &&
                     route.kushya === prevKushya &&
                     route.mode === prevMode &&
+                    route.lens === prevLens &&
                     route.axis === prevAxis &&
                     route.q === prevQuery))
               ) {
@@ -1923,7 +2034,7 @@ export function App(): ReactNode {
                 if (!mounted || navCtx.signal?.aborted === true) return;
               }
               void ensureAuditsForSection(st.currentMaamar?.section_id);
-              void ensureSourcesLoaded();
+              void ensureSourcesForCategory(foundCit.category);
               if (foundCit.motif_id !== undefined && foundCit.motif_id !== "") {
                 void ensureCollectiveMotifsLoaded();
               }
@@ -2042,7 +2153,11 @@ export function App(): ReactNode {
           }
         } else if (targetView === "sources") {
           applyDrawerCloseToPatch(patch);
-          if (!st.sourcesLoaded) {
+          const sourcesManifestPath =
+            st.manifest?.entrypoints.sources_manifest ??
+            "data/indexes/sources_manifest.json";
+          const hasSharded = hasDataModule(sourcesManifestPath);
+          if (!hasSharded && !st.sourcesLoaded) {
             patchAppBridgeSnapshot({
               activeView: "sources",
               visitedViews: st.visitedViews,
@@ -2051,9 +2166,10 @@ export function App(): ReactNode {
             await ensureSourcesLoaded();
             if (!mounted || navCtx.signal?.aborted === true) return;
           }
-          const validCorpus =
-            route.corpus === "all" ||
-            (st.sources?.corpora ?? []).some((c) => c.corpus_id === route.corpus)
+          const validCorpus = hasSharded
+            ? route.corpus || "all"
+            : route.corpus === "all" ||
+                (st.sources?.corpora ?? []).some((c) => c.corpus_id === route.corpus)
               ? route.corpus
               : "all";
           st.sourceCorpusFilter = validCorpus;
@@ -2164,6 +2280,26 @@ export function App(): ReactNode {
             kushya: st.highlightedKushyaId,
             modal: st.isProvenanceModalOpen ? "provenance" : null,
             mode,
+            lens: mode === "pure" ? 0 : st.readingLens === 0 && mode === "elucidated" ? 3 : st.readingLens,
+            revealed: [],
+          }),
+        ),
+      buildReadingLensUrl: (lens) =>
+        router.buildUrl(
+          getReaderBaseRoute({
+            seg: st.currentSegIndex,
+            sub: st.currentSubSegIndex,
+            footnote:
+              lens >= 2 && st.activeDrawerFootnoteNum !== null
+                ? String(st.activeDrawerFootnoteNum)
+                : null,
+            audit: lens >= 2 ? st.activeDrawerAuditId : null,
+            parallel: lens >= 3 ? st.activeDrawerParallelId : null,
+            selfref: lens >= 2 ? st.activeDrawerSelfRefId : null,
+            kushya: lens >= 2 ? st.highlightedKushyaId : null,
+            modal: st.isProvenanceModalOpen ? "provenance" : null,
+            mode: "elucidated",
+            lens,
             revealed: [],
           }),
         ),
@@ -2315,12 +2451,7 @@ export function App(): ReactNode {
           else scheduleSearchUrlSync();
         }
       },
-      ensureGraphAndAllMaamarimForTopics: async () => {
-        await Promise.all([
-          ensureAllMaamarimLoadedForQuestions(),
-          ensureGraphLoaded(),
-        ]);
-      },
+      ensureGraphAndAllMaamarimForTopics: ensureGraphLoaded,
       ensureGraphForTopics: ensureGraphLoaded,
       ensureCollectiveMotifsForTopics: ensureCollectiveMotifsLoaded,
       setFontFamily: (family) => {
@@ -2349,6 +2480,8 @@ export function App(): ReactNode {
           inlineRt: "sm_inline_rt",
           inlineTypos: "sm_inline_typos",
           quietMarkup: "sm_quiet_markup",
+          showInlineSubheadings: "sm_inline_subheadings",
+          showPivotBold: "sm_pivot_bold",
         };
         try {
           localStorage.setItem(keyMap[pref], String(enabled));
@@ -2393,6 +2526,10 @@ export function App(): ReactNode {
         b.classList.toggle("print-no-iyunim", !opts.includeIyunim);
         b.classList.toggle("print-no-notes", !opts.includeNotes);
         b.classList.toggle("print-two-col", opts.twoColumn);
+        b.classList.toggle("print-dual-band", opts.dualBand ?? true);
+        b.classList.toggle("print-with-qr", opts.includeQr ?? true);
+        b.classList.toggle("print-preset-1m", opts.preset === "1m");
+        b.classList.toggle("print-preset-5m", opts.preset === "5m");
         closeProvenanceModalState();
         setTimeout(() => { window.print(); }, 60);
       },
@@ -2650,6 +2787,223 @@ export function App(): ReactNode {
         patchAppBridgeSnapshot({ isDrawerDocked: st.isDrawerDocked });
       },
       closeDrawerByNav,
+      toggleWordLookupMode: () => {
+        st.wordLookupMode = !st.wordLookupMode;
+        if (!st.wordLookupMode && st.wordLookupTarget !== null) {
+          st.wordLookupTarget = null;
+        }
+        applyDisplayPrefsDom();
+        patchAppBridgeSnapshot({
+          wordLookupMode: st.wordLookupMode,
+          wordLookupTarget: st.wordLookupTarget,
+        });
+      },
+      openWordLookup: (target) => {
+        st.wordLookupTarget = target;
+        patchAppBridgeSnapshot({ wordLookupTarget: target });
+      },
+      toggleCompass: () => {
+        st.isCompassOpen = !st.isCompassOpen;
+        if (st.isCompassOpen) {
+          void ensureGraphLoaded();
+        }
+        patchAppBridgeSnapshot({ isCompassOpen: st.isCompassOpen });
+      },
+      toggleBlueprint: () => {
+        st.isBlueprintOpen = !st.isBlueprintOpen;
+        patchAppBridgeSnapshot({ isBlueprintOpen: st.isBlueprintOpen });
+      },
+      startGraphTrail: (trail) => {
+        if (trail.stops.length === 0) return;
+        const firstStop = trail.stops[trail.currentIndex] ?? trail.stops[0];
+        st.graphTrail = trail;
+        st.isCompassOpen = false;
+        patchAppBridgeSnapshot({ graphTrail: trail, isCompassOpen: false });
+        if (firstStop !== undefined) {
+          void router.navigate(
+            buildMaamarUrl(firstStop.maamarId, {
+              seg: firstStop.segIndex,
+            }),
+          );
+        }
+      },
+      stepGraphTrail: (delta) => {
+        if (st.graphTrail === null || st.graphTrail.stops.length === 0) return;
+        const nextIdx = Math.max(
+          0,
+          Math.min(
+            st.graphTrail.stops.length - 1,
+            st.graphTrail.currentIndex + delta,
+          ),
+        );
+        const stop = st.graphTrail.stops[nextIdx];
+        if (stop === undefined) return;
+        st.graphTrail = { ...st.graphTrail, currentIndex: nextIdx };
+        patchAppBridgeSnapshot({ graphTrail: st.graphTrail });
+        void router.navigate(
+          buildMaamarUrl(stop.maamarId, { seg: stop.segIndex }),
+        );
+      },
+      exitGraphTrail: () => {
+        st.graphTrail = null;
+        patchAppBridgeSnapshot({ graphTrail: null });
+      },
+      pinStudyPane: (pane, mode) => {
+        const usePopin =
+          mode === "popin" ||
+          (mode === undefined &&
+            typeof window !== "undefined" &&
+            window.innerWidth < 1100);
+        if (usePopin) {
+          const curList = st.inlinePopinSegs[pane.segIndex] ?? [];
+          if (!curList.some((p) => p.id === pane.id)) {
+            st.inlinePopinSegs = {
+              ...st.inlinePopinSegs,
+              [pane.segIndex]: [...curList, pane],
+            };
+            patchAppBridgeSnapshot({
+              inlinePopinSegs: { ...st.inlinePopinSegs },
+            });
+          }
+          return;
+        }
+        const existingIdx = st.pinnedPanes.findIndex((p) => p.id === pane.id);
+        if (existingIdx >= 0) {
+          st.pinnedPanes = st.pinnedPanes.map((p, idx) =>
+            idx === existingIdx ? { ...pane, collapsed: false } : p,
+          );
+        } else {
+          st.pinnedPanes = [...st.pinnedPanes.slice(-3), pane];
+        }
+        patchAppBridgeSnapshot({ pinnedPanes: [...st.pinnedPanes] });
+      },
+      toggleCollapseStudyPane: (id) => {
+        st.pinnedPanes = st.pinnedPanes.map((p) =>
+          p.id === id ? { ...p, collapsed: !p.collapsed } : p,
+        );
+        patchAppBridgeSnapshot({ pinnedPanes: [...st.pinnedPanes] });
+      },
+      unpinStudyPane: (id, segIndex) => {
+        if (segIndex !== undefined) {
+          const curList = st.inlinePopinSegs[segIndex] ?? [];
+          st.inlinePopinSegs = {
+            ...st.inlinePopinSegs,
+            [segIndex]: curList.filter((p) => p.id !== id),
+          };
+          patchAppBridgeSnapshot({
+            inlinePopinSegs: { ...st.inlinePopinSegs },
+          });
+          return;
+        }
+        st.pinnedPanes = st.pinnedPanes.filter((p) => p.id !== id);
+        patchAppBridgeSnapshot({ pinnedPanes: [...st.pinnedPanes] });
+      },
+      shareChavrusaLayer: async () => {
+        const m = st.currentMaamar;
+        const dict = getUiStrings(st.uiLang);
+        if (m === null) return;
+        const prefix = `${m.maamar_id}:`;
+        const items: SharedStandoffAnnotation[] = [];
+        for (const [k, hls] of Object.entries(getAllHighlights())) {
+          if (!k.startsWith(prefix)) continue;
+          const sIdx = Number(k.slice(prefix.length));
+          if (!Number.isFinite(sIdx) || sIdx <= 0) continue;
+          for (const hl of hls) {
+            if (hl.text.trim() !== "") {
+              items.push({ segIndex: sIdx, exact: hl.text.trim() });
+            }
+          }
+        }
+        for (const [k, noteObj] of Object.entries(getAllNotes())) {
+          if (!k.startsWith(prefix)) continue;
+          const sIdx = Number(k.slice(prefix.length));
+          if (!Number.isFinite(sIdx) || sIdx <= 0 || noteObj.text.trim() === "") {
+            continue;
+          }
+          items.push({
+            segIndex: sIdx,
+            exact: "",
+            note: noteObj.text.trim(),
+          });
+        }
+        if (items.length === 0) {
+          showToast(dict.shareLayerEmptyToast);
+          return;
+        }
+        const pack: SharedStandoffPack = {
+          maamarId: m.maamar_id,
+          titleHe: m.title.header_he,
+          items,
+        };
+        const layerHash = await encodeChavrusaLayerHash(pack);
+        const shareUrl =
+          window.location.origin +
+          buildMaamarUrl(m.maamar_id) +
+          layerHash;
+        window.history.replaceState(
+          window.history.state,
+          "",
+          window.location.pathname + window.location.search + layerHash,
+        );
+        st.sharedLayer = pack;
+        patchAppBridgeSnapshot({ sharedLayer: pack });
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+        } catch {
+          // clipboard may be restricted in headless mode
+        }
+        showToast(dict.shareLayerCopiedToast);
+      },
+      importSharedLayer: () => {
+        const pack = st.sharedLayer;
+        if (pack === null) return;
+        const titleHe =
+          pack.titleHe ??
+          st.tocById[pack.maamarId]?.header_he ??
+          pack.maamarId;
+        let count = 0;
+        for (const ann of pack.items) {
+          if (ann.exact !== "") {
+            addSegmentHighlight(pack.maamarId, ann.segIndex, ann.exact);
+            count += 1;
+          }
+          if (ann.note !== undefined && ann.note !== "") {
+            // Never overwrite the learner's own note: merge Chavrusa text below it.
+            const existing =
+              getAllNotes()[`${pack.maamarId}:${String(ann.segIndex)}`]?.text.trim() ?? "";
+            const chavrusaLine = `חברותא: ${ann.note}`;
+            if (existing === "") {
+              saveSegmentNote(pack.maamarId, ann.segIndex, chavrusaLine, titleHe);
+            } else if (!existing.includes(ann.note)) {
+              saveSegmentNote(
+                pack.maamarId,
+                ann.segIndex,
+                `${existing}\n\n${chavrusaLine}`,
+                titleHe,
+              );
+            }
+            count += 1;
+          }
+        }
+        st.sharedLayer = null;
+        window.history.replaceState(
+          window.history.state,
+          "",
+          window.location.pathname + window.location.search,
+        );
+        patchAppBridgeSnapshot({ sharedLayer: null });
+        bumpStudyRevision();
+        showToast(getUiStrings(st.uiLang).sharedLayerImportedToast(count));
+      },
+      dismissSharedLayer: () => {
+        st.sharedLayer = null;
+        window.history.replaceState(
+          window.history.state,
+          "",
+          window.location.pathname + window.location.search,
+        );
+        patchAppBridgeSnapshot({ sharedLayer: null });
+      },
     });
 
     // Apply initial global attributes & theme
@@ -2669,6 +3023,8 @@ export function App(): ReactNode {
       inlineRt: st.inlineRt,
       inlineTypos: st.inlineTypos,
       quietMarkup: st.quietMarkup,
+      showInlineSubheadings: st.showInlineSubheadings,
+      showPivotBold: st.showPivotBold,
       focusMode: st.focusMode,
       isDrawerDocked: st.isDrawerDocked,
     });
@@ -2779,14 +3135,15 @@ export function App(): ReactNode {
 
     const onDocClick = (e: globalThis.MouseEvent): void => {
       const target = e.target as Element | null;
+      if (target === null || !document.contains(target)) return;
       if (
         st.isDisplayPrefsOpen &&
-        target?.closest("#display-prefs-popover, #btn-display-prefs") === null
+        target.closest("#display-prefs-popover, #btn-display-prefs") === null
       ) {
         closeDisplayPrefs();
       }
       if (
-        target?.closest(
+        target.closest(
           ".rt-abbr, .term-gloss, .text-typo, .seg-gloss-chip, #rt-popover",
         ) === null
       ) {
@@ -2794,18 +3151,27 @@ export function App(): ReactNode {
       }
       if (
         st.isMobileControlsOpen &&
-        target?.closest("#toolbar-actions") === null &&
+        target.closest("#toolbar-actions") === null &&
         target.closest("#btn-mobile-controls") === null
       ) {
         closeMobileControls();
+      }
+      if (
+        st.wordLookupTarget !== null &&
+        target.closest(
+          "#word-lookup-popover, #btn-word-lookup-mode, #sel-word-lookup",
+        ) === null
+      ) {
+        st.wordLookupTarget = null;
+        patchAppBridgeSnapshot({ wordLookupTarget: null });
       }
       if (
         (st.activeDrawerCit !== null ||
           st.activeDrawerParallel !== null ||
           st.activeDrawerSelfRef !== null) &&
         st.activeModalType === null &&
-        target?.closest(
-          "#citation-slip, .cit-phrase, .cit-sup, .heara-item, .ayen-od-link, .self-ref-link, #modal-card, #modal-backdrop, #display-prefs-popover, #btn-display-prefs",
+        target.closest(
+          "#citation-slip, #sliding-pane-stack, #word-lookup-popover, .cit-phrase, .cit-sup, .heara-item, .ayen-od-link, .self-ref-link, #modal-card, #modal-backdrop, #display-prefs-popover, #btn-display-prefs",
         ) === null
       ) {
         closeDrawerByNav();
@@ -2967,6 +3333,16 @@ export function App(): ReactNode {
         closeDisplayPrefs();
         hidePreviewPopover();
         hideSelectionToolbar();
+        if (st.wordLookupTarget !== null) {
+          st.wordLookupTarget = null;
+          patchAppBridgeSnapshot({ wordLookupTarget: null });
+          return;
+        }
+        if (st.isCompassOpen) {
+          st.isCompassOpen = false;
+          patchAppBridgeSnapshot({ isCompassOpen: false });
+          return;
+        }
         closeMobileToc({ restoreFocus: true });
         closeMobileControls({ restoreFocus: true });
         if (st.isProvenanceModalOpen || st.activeModalType !== null) {
@@ -3074,6 +3450,17 @@ export function App(): ReactNode {
       void navigator.serviceWorker.register("/sw.js").catch(() => undefined);
     }
 
+    const syncHashLayer = (): void => {
+      if (!window.location.hash.startsWith("#layer=")) return;
+      void decodeChavrusaLayerHash(window.location.hash).then((pack) => {
+        if (!mounted || pack === null) return;
+        st.sharedLayer = pack;
+        patchAppBridgeSnapshot({ sharedLayer: pack });
+      });
+    };
+    window.addEventListener("hashchange", syncHashLayer);
+    syncHashLayer();
+
     const isMounted = (): boolean => mounted;
 
     // Bootstrap core manifest + ToC first, then start router immediately;
@@ -3158,6 +3545,7 @@ export function App(): ReactNode {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("storage", onStorage);
+      window.removeEventListener("hashchange", syncHashLayer);
     };
   }, [router]);
 

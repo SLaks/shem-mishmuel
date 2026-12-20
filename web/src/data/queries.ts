@@ -30,6 +30,10 @@ export function normalizeDataPath(relPath: string): string {
   return `/${clean}`;
 }
 
+export function hasDataModule(relPath: string): boolean {
+  return DATA_MODULES[normalizeDataPath(relPath)] !== undefined;
+}
+
 export async function loadData<T = unknown>(relPath: string): Promise<T> {
   const key = normalizeDataPath(relPath);
   const loader = DATA_MODULES[key];
@@ -66,6 +70,18 @@ export const queryKeys = {
   sources: ["corpus", "sources"] as const,
   themes: ["corpus", "themes"] as const,
   graph: (path: string) => ["corpus", "graph", normalizeDataPath(path)] as const,
+  graphTopology: (path = "data/indexes/graph_topology.json") =>
+    ["corpus", "graphTopology", normalizeDataPath(path)] as const,
+  graphDetails: (sectionId: string) =>
+    ["corpus", "graphDetails", sectionId] as const,
+  kushyaIndex: (path = "data/indexes/kushya_index.json") =>
+    ["corpus", "kushyaIndex", normalizeDataPath(path)] as const,
+  sourcesManifest: (path = "data/indexes/sources_manifest.json") =>
+    ["corpus", "sourcesManifest", normalizeDataPath(path)] as const,
+  sourcesShard: (category: string) =>
+    ["corpus", "sourcesShard", category] as const,
+  concordanceTerms: (path = "data/indexes/concordance_terms.json") =>
+    ["corpus", "concordanceTerms", normalizeDataPath(path)] as const,
   collectiveMotifs: (path: string) =>
     ["corpus", "collectiveMotifs", normalizeDataPath(path)] as const,
   unresolved: (path: string) =>

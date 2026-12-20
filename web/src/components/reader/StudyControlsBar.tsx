@@ -1,78 +1,71 @@
 import { memo, type ReactNode } from "react";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
-import type { StudyMode } from "../../types/corpus.ts";
-import { FocusIcon, PrintIcon } from "../common/Icons.tsx";
-
-interface ModeSpec {
-  readonly mode: StudyMode;
-  readonly label: string;
-  readonly title: string;
-}
+import {
+  CompassIcon,
+  FocusIcon,
+  PrintIcon,
+  ShareLayerIcon,
+  WordLookupIcon,
+} from "../common/Icons.tsx";
+import { ReadingLensBar } from "./ReadingLensBar.tsx";
 
 export const StudyControlsBar = memo(function StudyControlsBar(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
-  const studyMode = useAppSelector((s) => s.studyMode);
   const focusMode = useAppSelector((s) => s.focusMode);
-  const actionsReady = useAppSelector((s) => s.actionsReady);
-  // Ensure mode-switch hrefs recompute whenever reader route state changes.
-  useAppSelector(
-    (s) =>
-      `${s.currentMaamarId ?? ""}|${String(s.currentSegIndex ?? "")}|${String(s.currentSubSegIndex ?? "")}|${s.highlightedKushyaId ?? ""}|${s.tocAxis}|${s.tocQuery}|${String(s.activeDrawerFootnoteNum ?? "")}|${s.activeDrawerAuditId ?? ""}|${s.activeDrawerParallelId ?? ""}|${s.activeModalType ?? ""}`,
-  );
+  const wordLookupMode = useAppSelector((s) => s.wordLookupMode);
+  const isCompassOpen = useAppSelector((s) => s.isCompassOpen);
 
   const actions = getAppBridgeActions();
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
 
-  const modes: readonly ModeSpec[] = [
-    {
-      mode: "elucidated",
-      label: dict.modeElucidated,
-      title: dict.modeElucidatedTitle,
-    },
-    {
-      mode: "pure",
-      label: dict.modePure,
-      title: dict.modePureTitle,
-    },
-    {
-      mode: "kinyan",
-      label: dict.modeKinyan,
-      title: dict.modeKinyanTitle,
-    },
-  ];
-
   return (
     <div className="study-controls-bar no-print" dir={dir}>
-      <div
-        className="mode-segmented"
-        role="group"
-        aria-label={dict.studyModeAria}
-        dir={dir}
-      >
-        {modes.map((m) => {
-          const active = studyMode === m.mode;
-          return (
-            <a
-              key={m.mode}
-              className={`study-mode-btn${active ? " active" : ""}`}
-              data-mode={m.mode}
-              href={
-                (actionsReady ? actions.buildStudyModeUrl?.(m.mode) : undefined) ??
-                `/?mode=${m.mode}`
-              }
-              aria-current={active ? "true" : undefined}
-              title={m.title}
-              dir={dir}
-            >
-              {m.label}
-            </a>
-          );
-        })}
-      </div>
+      <ReadingLensBar />
 
       <div className="reader-quick-actions">
+        <button
+          type="button"
+          id="btn-word-lookup-mode"
+          className={`subtle-btn${wordLookupMode ? " active" : ""}`}
+          aria-pressed={wordLookupMode}
+          title={dict.wordLookupBtnTitle}
+          dir={dir}
+          onClick={() => actions.toggleWordLookupMode?.()}
+        >
+          <WordLookupIcon size={14} />
+          <span>{dict.wordLookupBtn}</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-compass-graph"
+          className={`subtle-btn${isCompassOpen ? " active" : ""}`}
+          aria-expanded={isCompassOpen}
+          aria-pressed={isCompassOpen}
+          title={dict.compassBtnTitle}
+          dir={dir}
+          onClick={() => actions.toggleCompass?.()}
+        >
+          <CompassIcon size={14} />
+          <span>{dict.compassBtn}</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-share-layer"
+          className="subtle-btn"
+          title={dict.shareLayerBtnTitle}
+          dir={dir}
+          onClick={() => {
+            void actions.shareChavrusaLayer?.();
+          }}
+        >
+          <ShareLayerIcon size={14} />
+          <span>{dict.shareLayerBtn}</span>
+        </button>
+
         <button
           type="button"
           id="btn-focus-mode"

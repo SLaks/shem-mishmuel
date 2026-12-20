@@ -1,3 +1,4 @@
+import { useQueries, useQuery } from "@tanstack/react-query";
 import {
   memo,
   useDeferredValue,
@@ -8,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { matchesQuery } from "../../../search-matcher.js";
+import { hasDataModule, loadData, queryKeys } from "../../data/queries.ts";
 import {
   APPEARANCE_ROLE_EN,
   CORPUS_LABELS_EN,
@@ -21,9 +23,38 @@ import {
   useAppSelector,
   type AppBridgeActions,
 } from "../../state/appBridge.ts";
-import type { SourceLocus, TocEntry, UiLang } from "../../types/corpus.ts";
+import type {
+  SourceBook,
+  SourceCorpus,
+  SourceLocus,
+  TocEntry,
+  UiLang,
+} from "../../types/corpus.ts";
 import { safeHttpUrl } from "../../utils/format.ts";
 import { SourceLicenseBar } from "../common/SourceLicenseBar.tsx";
+
+interface SourcesManifestEntry {
+  readonly corpus_id?: string;
+  readonly category?: string;
+  readonly title_he: string;
+  readonly order?: number;
+  readonly path?: string;
+  readonly shard_path?: string;
+}
+
+interface SourcesManifestPayload {
+  readonly corpora?: readonly SourcesManifestEntry[];
+  readonly shards?: readonly SourcesManifestEntry[] | Readonly<Record<string, SourcesManifestEntry | string>>;
+}
+
+interface SourcesShardPayload {
+  readonly corpus_id?: string;
+  readonly category?: string;
+  readonly title_he?: string;
+  readonly order?: number;
+  readonly books?: readonly SourceBook[];
+  readonly corpora?: readonly SourceCorpus[];
+}
 
 interface FlatSourceLocus {
   readonly key: string;
@@ -221,7 +252,8 @@ const ProgressiveSourcesList = memo(function ProgressiveSourcesList({
 
 export const SourcesView = memo(function SourcesView(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
-  const sources = useAppSelector((s) => s.sources);
+  const manifest = useAppSelector((s) => s.manifest);
+  const legacySources = useAppSelector((s) => s.sources);
   const tocById = useAppSelector((s) => s.tocById);
   const sourceCorpusFilter = useAppSelector((s) => s.sourceCorpusFilter);
   const sourceQuery = useAppSelector((s) => s.sourceQuery);
@@ -232,10 +264,108 @@ export const SourcesView = memo(function SourcesView(): ReactNode {
   const dir = getUiDir(uiLang);
   const q = deferredQuery.trim().toLowerCase();
 
+  const sourcesManifestPath =
+    manifest?.entrypoints.sources_manifest ?? "data/indexes/sources_manifest.json";
+  const shardPattern =
+    manifest?.entrypoints.sources_shard_pattern ?? "data/indexes/sources/{category}.json";
+  const useShardedSources = hasDataModule(sourcesManifestPath);
+
+  const { data: sourcesManifestDoc, isLoading: manifestLoading } = useQuery({
+    queryKey: queryKeys.sourcesManifest(sourcesManifestPath),
+    queryFn: () => loadData<SourcesManifestPayload>(sourcesManifestPath),
+    enabled: useShardedSources,
+  });
+
+  const manifestCorpora = useMemo(() => {
+    if (!useShardedSources || sourcesManifestDoc === undefined) return [];
+    const shardsField = sourcesManifestDoc.shards;
+    const rawList: readonly SourcesManifestEntry[] =
+      sourcesManifestDoc.corpora ??
+      (Array.isArray(shardsField)
+        ? (shardsField as readonly SourcesManifestEntry[])
+        : shardsField !== undefined
+          ? Object.entries(
+              shardsField as Readonly<Record<string, SourcesManifestEntry | string>>,
+            ).map(([k, val]) =>
+              typeof val === "string"
+                ? { corpus_id: k, title_he: k, path: val }
+                : { corpus_id: k, ...val },
+            )
+          : []);
+    return rawList
+      .map((entry, idx) => {
+        const cid = entry.corpus_id ?? entry.category ?? "";
+        const path =
+          entry.path ??
+          entry.shard_path ??
+          shardPattern.replace("{category}", cid);
+        return {
+          corpus_id: cid,
+          title_he: entry.title_he,
+          order: entry.order ?? idx + 1,
+          path,
+        };
+      })
+      .filter((e) => e.corpus_id !== "" && hasDataModule(e.path));
+  }, [shardPattern, sourcesManifestDoc, useShardedSources]);
+
+  const activeShardSpecs = useMemo(() => {
+    if (!useShardedSources) return [];
+    if (
+      sourceCorpusFilter !== "all" &&
+      manifestCorpora.some((c) => c.corpus_id === sourceCorpusFilter)
+    ) {
+      return manifestCorpora.filter((c) => c.corpus_id === sourceCorpusFilter);
+    }
+    return manifestCorpora;
+  }, [manifestCorpora, sourceCorpusFilter, useShardedSources]);
+
+  const shardQueries = useQueries({
+    queries: activeShardSpecs.map((spec) => ({
+      queryKey: queryKeys.sourcesShard(spec.corpus_id),
+      queryFn: () => loadData<SourcesShardPayload>(spec.path),
+    })),
+  });
+
+  const resolvedCorpora = useMemo<readonly SourceCorpus[]>(() => {
+    if (!useShardedSources) return legacySources?.corpora ?? [];
+    const out: SourceCorpus[] = [];
+    for (let i = 0; i < activeShardSpecs.length; i += 1) {
+      const spec = activeShardSpecs[i];
+      const doc = shardQueries[i]?.data;
+      if (spec === undefined || doc === undefined) continue;
+      if (doc.corpora !== undefined) {
+        out.push(...doc.corpora);
+      } else if (doc.books !== undefined) {
+        out.push({
+          corpus_id: doc.corpus_id ?? doc.category ?? spec.corpus_id,
+          title_he: doc.title_he ?? spec.title_he,
+          order: doc.order ?? spec.order,
+          books: doc.books,
+        });
+      }
+    }
+    return out;
+  }, [activeShardSpecs, legacySources?.corpora, shardQueries, useShardedSources]);
+
+  const pillCorpora = useMemo(() => {
+    if (useShardedSources) return manifestCorpora;
+    return (legacySources?.corpora ?? []).map((c) => ({
+      corpus_id: c.corpus_id,
+      title_he: c.title_he,
+    }));
+  }, [legacySources?.corpora, manifestCorpora, useShardedSources]);
+
+  const isLoadingSources = useShardedSources
+    ? manifestLoading ||
+      (activeShardSpecs.length > 0 &&
+        shardQueries.every((sq) => sq.isLoading))
+    : legacySources === null;
+
   const flatLoci = useMemo<readonly FlatSourceLocus[]>(() => {
-    if (sources === null) return [];
+    if (resolvedCorpora.length === 0) return [];
     const list: FlatSourceLocus[] = [];
-    for (const corp of sources.corpora) {
+    for (const corp of resolvedCorpora) {
       for (const book of corp.books) {
         for (const locus of book.loci) {
           list.push({
@@ -249,7 +379,7 @@ export const SourcesView = memo(function SourcesView(): ReactNode {
       }
     }
     return list;
-  }, [sources]);
+  }, [resolvedCorpora]);
 
   const filteredLoci = useMemo<readonly FlatSourceLocus[]>(() => {
     if (flatLoci.length === 0) return [];
@@ -289,7 +419,7 @@ export const SourcesView = memo(function SourcesView(): ReactNode {
           >
             {dict.allSourcesPill}
           </a>
-          {(sources?.corpora ?? []).map((corp) => {
+          {pillCorpora.map((corp) => {
             const active = sourceCorpusFilter === corp.corpus_id;
             const label =
               uiLang === "en"
@@ -324,7 +454,7 @@ export const SourcesView = memo(function SourcesView(): ReactNode {
         />
       </header>
       <div id="sources-content" className="index-results-area">
-        {sources === null ? (
+        {isLoadingSources ? (
           <div className="loading-state" dir={dir}>
             {dict.loadingCorpus}
           </div>

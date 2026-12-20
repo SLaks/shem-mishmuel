@@ -5,7 +5,12 @@ import {
   usePopoverSelector,
 } from "../../reader/popoverStore.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
-import { CopyIcon, FlagIcon, HighlightIcon } from "../common/Icons.tsx";
+import {
+  CopyIcon,
+  FlagIcon,
+  HighlightIcon,
+  WordLookupIcon,
+} from "../common/Icons.tsx";
 import styles from "./SelectionToolbar.module.css";
 
 export const SelectionToolbar = memo(function SelectionToolbar(): ReactNode {
@@ -61,6 +66,27 @@ export const SelectionToolbar = memo(function SelectionToolbar(): ReactNode {
           >
             <HighlightIcon size={14} />
             {dict.highlightBtn}
+          </button>
+          <button
+            type="button"
+            className={btnCls}
+            id="sel-word-lookup"
+            onClick={() => {
+              const firstToken = tb.selectedText.trim().split(/\s+/)[0] ?? "";
+              if (firstToken !== "" && tb.segIndex !== null) {
+                actions.openWordLookup?.({
+                  rawWord: firstToken,
+                  pointedWord: firstToken,
+                  segIndex: tb.segIndex,
+                  left: tb.left + 80,
+                  top: tb.top + 36,
+                });
+              }
+              hideSelectionToolbar();
+            }}
+          >
+            <WordLookupIcon size={14} />
+            {dict.wordLookupBtn}
           </button>
           <button
             type="button"

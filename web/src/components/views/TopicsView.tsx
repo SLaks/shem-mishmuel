@@ -1,5 +1,7 @@
+import { useQuery } from "@tanstack/react-query";
 import {
   memo,
+  useCallback,
   useDeferredValue,
   useEffect,
   useMemo,
@@ -8,6 +10,12 @@ import {
   type ReactNode,
 } from "react";
 import { matchesQuery } from "../../../search-matcher.js";
+import { hasDataModule, loadData, queryKeys } from "../../data/queries.ts";
+import {
+  buildGenealogyRoots,
+  buildSciteExplorerItems,
+  findShortestBridges,
+} from "../../reader/engineAdapters.ts";
 import {
   FACET_LABELS_EN,
   REL_LABELS,
@@ -38,6 +46,7 @@ import type {
 } from "../../types/corpus.ts";
 import { safeHttpUrl } from "../../utils/format.ts";
 import { HighlightedExcerpt } from "../common/HighlightedExcerpt.tsx";
+import { GraphExplorerPanel } from "./GraphExplorerPanel.tsx";
 
 interface ProgressiveBatchProps<T> {
   readonly items: readonly T[];
@@ -241,9 +250,36 @@ const TopicsConceptsTab = memo(function TopicsConceptsTab({
   );
 });
 
+interface KushyaIndexQuestionRecord {
+  readonly maamar_id: string;
+  readonly header_he?: string;
+  readonly title_he?: string;
+  readonly section_id?: string;
+  readonly section_title_he?: string;
+  readonly year_he?: string;
+  readonly year_numeric?: number;
+  readonly year_num?: number;
+  readonly kind?: string;
+  readonly kushya_id?: string;
+  readonly label_he?: string;
+  readonly question_he?: string;
+  readonly guiding_question_he?: string;
+  readonly raised_in_seg?: number;
+  readonly seg_index?: number;
+  readonly parallel_id?: string;
+  readonly target_sefer_he?: string;
+}
+
+interface KushyaIndexPayload {
+  readonly kushya_matrix?: GraphDocument["kushya_matrix"];
+  readonly single_questions?: readonly KushyaIndexQuestionRecord[];
+  readonly questions?: readonly KushyaIndexQuestionRecord[];
+  readonly items?: readonly KushyaIndexQuestionRecord[];
+}
+
 interface TopicsQuestionsTabProps {
   readonly graph: GraphDocument | null;
-  readonly flatTocList: readonly TocEntry[];
+  readonly kushyaIndexPath: string;
   readonly tocById: Readonly<Record<string, TocEntry>>;
   readonly uiLang: UiLang;
   readonly q: string;
@@ -252,26 +288,26 @@ interface TopicsQuestionsTabProps {
 
 const TopicsQuestionsTab = memo(function TopicsQuestionsTab({
   graph,
-  flatTocList,
+  kushyaIndexPath,
   tocById,
   uiLang,
   q,
   actions,
 }: TopicsQuestionsTabProps): ReactNode {
-  const maamarCache = useAppSelector((s) => s.maamarCache);
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
+  const hasKushyaShard = hasDataModule(kushyaIndexPath);
 
-  const allMaamarimReady = useMemo(
-    () =>
-      flatTocList.length > 0 &&
-      flatTocList.every((e) => maamarCache[e.maamar_id] !== undefined),
-    [flatTocList, maamarCache],
-  );
+  const { data: kushyaDoc, isLoading: kushyaLoading } = useQuery({
+    queryKey: queryKeys.kushyaIndex(kushyaIndexPath),
+    queryFn: () => loadData<KushyaIndexPayload>(kushyaIndexPath),
+    enabled: hasKushyaShard,
+  });
+
+  const matrixSource = kushyaDoc?.kushya_matrix ?? graph?.kushya_matrix;
 
   const matrixCards = useMemo(() => {
-    if (graph === null || !allMaamarimReady) return [];
-    const raw = graph.kushya_matrix ?? [];
+    const raw = matrixSource ?? [];
     if (q === "") return raw;
     return raw.filter((km) =>
       matchesQuery(
@@ -284,36 +320,46 @@ const TopicsQuestionsTab = memo(function TopicsQuestionsTab({
         { domain: "topic" },
       ),
     );
-  }, [graph, allMaamarimReady, q]);
+  }, [matrixSource, q]);
 
   const singleItems = useMemo<readonly SingleQuestionItem[]>(() => {
-    if (graph === null || !allMaamarimReady) return [];
-    const items: SingleQuestionItem[] = [];
-    for (const entry of flatTocList) {
-      const mDoc = maamarCache[entry.maamar_id];
-      if (mDoc === undefined) continue;
-      const secLbl = sectionTitleUi(
-        uiLang,
-        entry.section_id ?? "",
-        entry.section_title_he ?? "",
-      );
-      const yrLbl = yearDisplayUi(
-        uiLang,
-        entry.year_he ?? "",
-        entry.year_numeric,
-      );
-      const chipText = `${secLbl} · ${yrLbl}`;
+    const rawList =
+      kushyaDoc?.single_questions ??
+      kushyaDoc?.questions ??
+      kushyaDoc?.items ??
+      [];
+    if (rawList.length > 0) {
+      const items: SingleQuestionItem[] = [];
+      for (let idx = 0; idx < rawList.length; idx += 1) {
+        const rec = rawList[idx];
+        if (rec === undefined) continue;
+        const entry = tocById[rec.maamar_id];
+        const headerHe = rec.header_he ?? rec.title_he ?? entry?.header_he ?? rec.maamar_id;
+        const secId = rec.section_id ?? entry?.section_id ?? "";
+        const secTitleHe = rec.section_title_he ?? entry?.section_title_he ?? "";
+        const yrHe = rec.year_he ?? entry?.year_he ?? "";
+        const yrNum = rec.year_numeric ?? rec.year_num ?? entry?.year_numeric;
+        const secLbl = sectionTitleUi(uiLang, secId, secTitleHe);
+        const yrLbl = yearDisplayUi(uiLang, yrHe, yrNum);
+        const chipText = `${secLbl} · ${yrLbl}`;
+        const qText = (rec.question_he ?? rec.guiding_question_he ?? "").trim();
+        if (qText === "") continue;
+        const isParallel =
+          rec.kind === "parallel" ||
+          rec.kind === "parallel_iyun" ||
+          (rec.parallel_id !== undefined && rec.parallel_id !== "");
+        const segNum = rec.raised_in_seg ?? rec.seg_index ?? 1;
 
-      for (const k of mDoc.mavo?.kushyos ?? []) {
         if (
           q !== "" &&
           !matchesQuery(
             [
-              k.question_he,
-              k.label_he,
-              entry.header_he,
-              entry.section_title_he ?? "",
-              SECTION_LABELS_EN[entry.section_id ?? ""] ?? "",
+              qText,
+              rec.label_he ?? "",
+              rec.target_sefer_he ?? "",
+              headerHe,
+              secTitleHe,
+              SECTION_LABELS_EN[secId] ?? "",
             ],
             q,
             { domain: "topic" },
@@ -321,58 +367,78 @@ const TopicsQuestionsTab = memo(function TopicsQuestionsTab({
         ) {
           continue;
         }
-        items.push({
-          key: `${entry.maamar_id}-${k.kushya_id}`,
-          badgeLabel: dict.kindDiscourseKushya,
-          chipText,
-          headerHe: entry.header_he,
-          questionHe: k.question_he,
-          href:
-            actions.buildMaamarUrl?.(entry.maamar_id, {
-              seg: k.raised_in_seg,
-              kushya: k.kushya_id,
+
+        const badgeLabel = isParallel
+          ? dict.kindParallelIyun(seferTitleUi(rec.target_sefer_he ?? ""))
+          : dict.kindDiscourseKushya;
+        const href = isParallel
+          ? actions.buildMaamarUrl?.(rec.maamar_id, {
+              seg: segNum,
+              parallel: rec.parallel_id ?? null,
             }) ??
-            `/maamar/${entry.maamar_id}/${String(k.raised_in_seg)}?kushya=${k.kushya_id}`,
+            `/maamar/${rec.maamar_id}/${String(segNum)}?parallel=${rec.parallel_id ?? ""}`
+          : actions.buildMaamarUrl?.(rec.maamar_id, {
+              seg: segNum,
+              kushya: rec.kushya_id ?? null,
+            }) ??
+            `/maamar/${rec.maamar_id}/${String(segNum)}`;
+
+        items.push({
+          key: `${rec.maamar_id}-${rec.kushya_id ?? rec.parallel_id ?? String(idx)}`,
+          badgeLabel,
+          chipText,
+          headerHe,
+          questionHe: qText,
+          href,
         });
       }
+      return items;
+    }
 
-      for (const p of mDoc.parallels ?? []) {
-        const gq = p.guiding_question_he ?? "";
-        if (gq === "") continue;
+    // Fallback derived from recurring kushya_matrix occurrences if shard not yet built
+    const fallback: SingleQuestionItem[] = [];
+    for (const km of matrixSource ?? []) {
+      for (const occ of km.occurrences) {
+        const qText = (occ.kushya_excerpt_he ?? km.question_summary_he ?? km.label_he).trim();
+        if (qText === "") continue;
+        const entry = tocById[occ.maamar_id];
+        const headerHe = entry?.header_he ?? occ.title_he;
+        const secId = entry?.section_id ?? occ.parsha_id ?? "";
+        const secTitleHe = entry?.section_title_he ?? "";
         if (
           q !== "" &&
           !matchesQuery(
-            [
-              gq,
-              p.target_work.sefer_he,
-              entry.header_he,
-              entry.section_title_he ?? "",
-            ],
+            [qText, km.label_he, headerHe, secTitleHe, SECTION_LABELS_EN[secId] ?? ""],
             q,
             { domain: "topic" },
           )
         ) {
           continue;
         }
-        items.push({
-          key: `${entry.maamar_id}-${p.parallel_id}`,
-          badgeLabel: dict.kindParallelIyun(seferTitleUi(p.target_work.sefer_he)),
-          chipText,
-          headerHe: entry.header_he,
-          questionHe: gq,
+        const secLbl = sectionTitleUi(uiLang, secId, secTitleHe);
+        const yrLbl = yearDisplayUi(
+          uiLang,
+          entry?.year_he ?? occ.year_he ?? "",
+          entry?.year_numeric ?? occ.year_num,
+        );
+        fallback.push({
+          key: `${km.kushya_id}-${occ.maamar_id}-${String(occ.seg_index)}`,
+          badgeLabel: dict.kindDiscourseKushya,
+          chipText: `${secLbl} · ${yrLbl}`,
+          headerHe,
+          questionHe: qText,
           href:
-            actions.buildMaamarUrl?.(entry.maamar_id, {
-              seg: p.seg_index,
-              parallel: p.parallel_id,
-            }) ??
-            `/maamar/${entry.maamar_id}/${String(p.seg_index)}?parallel=${p.parallel_id}`,
+            actions.buildMaamarUrl?.(occ.maamar_id, {
+              seg: occ.seg_index,
+              kushya: null,
+            }) ?? `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`,
         });
       }
     }
-    return items;
-  }, [graph, allMaamarimReady, flatTocList, maamarCache, uiLang, q, dict, actions]);
+    return fallback;
+  }, [actions, dict, kushyaDoc, matrixSource, q, tocById, uiLang]);
 
-  if (graph === null || !allMaamarimReady) {
+  if ((hasKushyaShard && kushyaLoading) || (!hasKushyaShard && graph === null)) {
     return (
       <div className="loading-state" dir={dir}>
         {dict.loadingQuestions}
@@ -1231,6 +1297,7 @@ const TopicsMotifsTab = memo(function TopicsMotifsTab({
 
 export const TopicsView = memo(function TopicsView(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
+  const manifest = useAppSelector((s) => s.manifest);
   const topics = useAppSelector((s) => s.topics);
   const graph = useAppSelector((s) => s.graph);
   const collectiveMotifs = useAppSelector((s) => s.collectiveMotifs);
@@ -1245,20 +1312,48 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
   const dir = getUiDir(uiLang);
   const q = deferredQuery.trim().toLowerCase();
 
+  const kushyaIndexPath =
+    manifest?.entrypoints.kushya_index ?? "data/indexes/kushya_index.json";
+  const topologyPath =
+    manifest?.entrypoints.graph_topology ?? "data/indexes/graph_topology.json";
+  const hasTopologyFile = hasDataModule(topologyPath);
+
+  const { data: topologyDoc } = useQuery({
+    queryKey: queryKeys.graphTopology(topologyPath),
+    queryFn: () => loadData(topologyPath),
+    enabled: topicSubtab === "graph" && hasTopologyFile,
+  });
+
   useEffect(() => {
-    if (topicSubtab === "questions") {
-      void actions.ensureGraphAndAllMaamarimForTopics?.();
-    } else if (
+    if (
+      topicSubtab === "questions" ||
       topicSubtab === "bridges" ||
       topicSubtab === "meshalim" ||
       topicSubtab === "lineage" ||
-      topicSubtab === "expounders"
+      topicSubtab === "expounders" ||
+      topicSubtab === "graph"
     ) {
-      void actions.ensureGraphForTopics?.();
+      if (topicSubtab !== "questions" || !hasDataModule(kushyaIndexPath)) {
+        void actions.ensureGraphForTopics?.();
+      }
     } else if (topicSubtab === "motifs") {
       void actions.ensureCollectiveMotifsForTopics?.();
     }
-  }, [actions, topicSubtab]);
+  }, [actions, kushyaIndexPath, topicSubtab]);
+
+  const sciteItems = useMemo(
+    () => (topicSubtab === "graph" ? buildSciteExplorerItems(graph, q) : []),
+    [graph, q, topicSubtab],
+  );
+  const genealogyRoots = useMemo(
+    () => (topicSubtab === "graph" ? buildGenealogyRoots(graph, q) : []),
+    [graph, q, topicSubtab],
+  );
+  const computeShortestBridges = useCallback(
+    (fromMid: string, toMid: string) =>
+      findShortestBridges(fromMid, toMid, graph, tocById, topologyDoc),
+    [graph, tocById, topologyDoc],
+  );
 
   const subtabs: readonly { readonly id: TopicSubtab; readonly label: string }[] =
     [
@@ -1269,6 +1364,7 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
       { id: "lineage", label: dict.subtabLineage },
       { id: "expounders", label: dict.subtabExpounders },
       { id: "motifs", label: dict.subtabMotifs },
+      { id: "graph", label: dict.subtabGraphExplorer },
     ];
 
   let bodyNode: ReactNode;
@@ -1286,11 +1382,23 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
     bodyNode = (
       <TopicsQuestionsTab
         graph={graph}
-        flatTocList={flatTocList}
+        kushyaIndexPath={kushyaIndexPath}
         tocById={tocById}
         uiLang={uiLang}
         q={q}
         actions={actions}
+      />
+    );
+  } else if (topicSubtab === "graph") {
+    bodyNode = (
+      <GraphExplorerPanel
+        uiLang={uiLang}
+        q={q}
+        flatTocList={flatTocList}
+        tocById={tocById}
+        sciteItems={sciteItems}
+        genealogyRoots={genealogyRoots}
+        computeShortestBridges={computeShortestBridges}
       />
     );
   } else if (

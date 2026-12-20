@@ -17,6 +17,8 @@ export const DisplayPrefsPopover = memo(function DisplayPrefsPopover(): ReactNod
   const inlineRt = useAppSelector((s) => s.inlineRt);
   const inlineTypos = useAppSelector((s) => s.inlineTypos);
   const quietMarkup = useAppSelector((s) => s.quietMarkup);
+  const showInlineSubheadings = useAppSelector((s) => s.showInlineSubheadings);
+  const showPivotBold = useAppSelector((s) => s.showPivotBold);
 
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
@@ -237,6 +239,30 @@ export const DisplayPrefsPopover = memo(function DisplayPrefsPopover(): ReactNod
       </div>
 
       <div className={dividerClass} />
+
+      <label className={toggleRowClass} dir={dir}>
+        <span>{dict.prefsInlineSubheadings}</span>
+        <input
+          type="checkbox"
+          id="pref-inline-subheadings"
+          checked={showInlineSubheadings}
+          onChange={(e) => {
+            actions.setInlinePref?.("showInlineSubheadings", e.target.checked);
+          }}
+        />
+      </label>
+
+      <label className={toggleRowClass} dir={dir}>
+        <span>{dict.prefsPivotBold}</span>
+        <input
+          type="checkbox"
+          id="pref-pivot-bold"
+          checked={showPivotBold}
+          onChange={(e) => {
+            actions.setInlinePref?.("showPivotBold", e.target.checked);
+          }}
+        />
+      </label>
 
       <label className={toggleRowClass} dir={dir}>
         <span>{dict.prefsInlineRt}</span>

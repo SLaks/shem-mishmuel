@@ -9,8 +9,17 @@
 
 export type RouteView = "reader" | "topics" | "sources" | "themes";
 export type StudyMode = "elucidated" | "pure" | "kinyan";
+export type ReadingLensLevel = 0 | 1 | 2 | 3 | 4;
 export type TocAxis = "parsha" | "year" | "occasions" | "headers";
-export type TopicSubtab = "concepts" | "questions" | "bridges" | "meshalim" | "lineage" | "motifs";
+export type TopicSubtab =
+  | "concepts"
+  | "questions"
+  | "bridges"
+  | "meshalim"
+  | "lineage"
+  | "expounders"
+  | "motifs"
+  | "graph";
 
 export interface ParsedRoute {
   view: RouteView;
@@ -24,6 +33,7 @@ export interface ParsedRoute {
   selfref: string | null;
   kushya: string | null;
   mode: StudyMode;
+  lens: ReadingLensLevel;
   /** Normalized tokens: optional `"mavo"` first, then ascending segment numbers as strings. */
   revealed: string[];
   axis: TocAxis;
@@ -48,6 +58,7 @@ export interface RouteInput {
   readonly selfref?: string | null;
   readonly kushya?: string | null;
   readonly mode?: string | null;
+  readonly lens?: number | string | null;
   readonly revealed?: RevealedInput;
   readonly axis?: string | null;
   readonly q?: string | null;
@@ -96,6 +107,7 @@ export interface RouterOptions {
 
 export const VALID_TOPIC_SUBTABS: ReadonlySet<string>;
 export const VALID_STUDY_MODES: ReadonlySet<string>;
+export const VALID_READING_LENSES: ReadonlySet<number>;
 export const VALID_TOC_AXES: ReadonlySet<string>;
 export const STATIC_ASSET_EXT_RE: RegExp;
 

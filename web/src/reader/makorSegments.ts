@@ -121,6 +121,12 @@ export interface MakorSelfRefNode {
   readonly children: readonly MakorNode[];
 }
 
+export interface MakorPivotNode {
+  readonly kind: "pivot";
+  readonly key: string;
+  readonly children: readonly MakorNode[];
+}
+
 export type MakorNode =
   | MakorTextNode
   | MakorCitSupNode
@@ -129,7 +135,13 @@ export type MakorNode =
   | MakorRtNode
   | MakorGlossNode
   | MakorCitPhraseNode
-  | MakorSelfRefNode;
+  | MakorSelfRefNode
+  | MakorPivotNode;
+
+export interface PivotCharRange {
+  readonly start: number;
+  readonly end: number;
+}
 
 export interface BuildMakorOptions {
   readonly segment: Segment;
@@ -137,6 +149,7 @@ export interface BuildMakorOptions {
   readonly selfRefs?: readonly SelfRef[];
   readonly showNikud: boolean;
   readonly showPunct: boolean;
+  readonly pivotRanges?: readonly PivotCharRange[];
   readonly rangeStart?: number;
   readonly rangeEnd?: number;
   readonly buildCitHref?: (cit: NumberedCitation, anchorIdx: number) => string;
@@ -225,6 +238,7 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
     selfRefs = [],
     showNikud,
     showPunct,
+    pivotRanges = [],
     buildCitHref = defaultCitHref,
     buildSelfRefHref = defaultSelfRefHref,
     tocById = {},
@@ -366,6 +380,25 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
     boundSet.add(tp.ts);
     boundSet.add(tp.te);
   }
+  const activePivots: PivotCharRange[] = [];
+  if (pivotRanges.length > 0) {
+    const sortedPivots = pivotRanges
+      .map((pr) => ({
+        start: Math.max(rStart, Math.min(rEnd, pr.start)),
+        end: Math.max(rStart, Math.min(rEnd, pr.end)),
+      }))
+      .filter((pr) => pr.end > pr.start)
+      .sort((a, b) => a.start - b.start);
+    let lastPivotEnd = rStart;
+    for (const pr of sortedPivots) {
+      if (pr.start >= lastPivotEnd) {
+        activePivots.push(pr);
+        boundSet.add(pr.start);
+        boundSet.add(pr.end);
+        lastPivotEnd = pr.end;
+      }
+    }
+  }
   for (const [rp, obj] of replaceAtStart.entries()) {
     boundSet.add(rp);
     boundSet.add(obj.end);
@@ -434,6 +467,7 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
   let tpIdx = 0;
   let rtIdx = 0;
   let glossIdx = 0;
+  let pivotIdx = 0;
 
   for (let k = 0; k < bounds.length - 1; k++) {
     const bStart = bounds[k];
@@ -456,6 +490,20 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
       key: `txt:${sliceKey}`,
       text: sliceText,
     };
+
+    while (pivotIdx < activePivots.length) {
+      const pvItem = activePivots[pivotIdx];
+      if (pvItem === undefined || pvItem.end > bStart) break;
+      pivotIdx++;
+    }
+    const candPv = activePivots[pivotIdx];
+    if (candPv !== undefined && candPv.start <= bStart && bEnd <= candPv.end && !rep) {
+      current = {
+        kind: "pivot",
+        key: `pv:${sliceKey}`,
+        children: [current],
+      };
+    }
 
     while (citCursor < normCits.length) {
       const c = normCits[citCursor];

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
+import type { PrintPreset } from "../../types/corpus.ts";
 import { PrintIcon } from "../common/Icons.tsx";
 
 export function PrintModal(): ReactNode {
@@ -8,12 +9,41 @@ export function PrintModal(): ReactNode {
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
 
+  const [preset, setPreset] = useState<PrintPreset>("30m");
   const [includeMavo, setIncludeMavo] = useState(true);
   const [includeGlosses, setIncludeGlosses] = useState(true);
   const [includeHearot, setIncludeHearot] = useState(true);
   const [includeIyunim, setIncludeIyunim] = useState(true);
   const [includeNotes, setIncludeNotes] = useState(true);
   const [twoColumn, setTwoColumn] = useState(false);
+  const [dualBand, setDualBand] = useState(true);
+  const [includeQr, setIncludeQr] = useState(true);
+
+  const selectPreset = (nextPreset: PrintPreset): void => {
+    setPreset(nextPreset);
+    if (nextPreset === "1m") {
+      setIncludeMavo(true);
+      setIncludeGlosses(false);
+      setIncludeHearot(false);
+      setIncludeIyunim(false);
+      setIncludeNotes(false);
+      setDualBand(false);
+    } else if (nextPreset === "5m") {
+      setIncludeMavo(true);
+      setIncludeGlosses(true);
+      setIncludeHearot(true);
+      setIncludeIyunim(false);
+      setIncludeNotes(false);
+      setDualBand(true);
+    } else {
+      setIncludeMavo(true);
+      setIncludeGlosses(true);
+      setIncludeHearot(true);
+      setIncludeIyunim(true);
+      setIncludeNotes(true);
+      setDualBand(true);
+    }
+  };
 
   const handlePrint = (): void => {
     const actions = getAppBridgeActions();
@@ -24,11 +54,43 @@ export function PrintModal(): ReactNode {
       includeIyunim,
       includeNotes,
       twoColumn,
+      dualBand,
+      includeQr,
+      preset,
     });
   };
 
   return (
     <>
+      <div className="print-presets-group" dir={dir}>
+        <div className="prefs-group-label" dir={dir}>
+          {dict.printPresetHeading}
+        </div>
+        <div className="print-preset-btns">
+          {(
+            [
+              ["1m", dict.printPreset1m],
+              ["5m", dict.printPreset5m],
+              ["30m", dict.printPreset30m],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              className={`prefs-opt-btn${preset === id ? " active" : ""}`}
+              data-print-preset={id}
+              aria-pressed={preset === id}
+              dir={dir}
+              onClick={() => {
+                selectPreset(id);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className="print-options-list" dir={dir}>
         <label className="print-opt-item">
           <input
@@ -95,6 +157,28 @@ export function PrintModal(): ReactNode {
             }}
           />{" "}
           {dict.printOptTwoCol}
+        </label>
+        <label className="print-opt-item">
+          <input
+            type="checkbox"
+            id="popt-dualband"
+            checked={dualBand}
+            onChange={(e) => {
+              setDualBand(e.target.checked);
+            }}
+          />{" "}
+          {dict.printOptDualBand}
+        </label>
+        <label className="print-opt-item">
+          <input
+            type="checkbox"
+            id="popt-qr"
+            checked={includeQr}
+            onChange={(e) => {
+              setIncludeQr(e.target.checked);
+            }}
+          />{" "}
+          {dict.printOptQrCode}
         </label>
       </div>
       <button type="button" id="btn-confirm-print" className="kinyan-reveal-btn" onClick={handlePrint}>

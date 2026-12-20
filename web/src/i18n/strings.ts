@@ -410,6 +410,98 @@ export interface UiStrings {
   readonly prefsLanguageLabel: string;
   readonly prefsTextLabel: string;
   readonly prefsScaleLabel: string;
+
+  // Phase 0 & Phase 1 Learning Experience Upgrades
+  readonly readingLensAria: string;
+  readonly lens0Label: string;
+  readonly lens0Title: string;
+  readonly lens1Label: string;
+  readonly lens1Title: string;
+  readonly lens2Label: string;
+  readonly lens2Title: string;
+  readonly lens3Label: string;
+  readonly lens3Title: string;
+  readonly lens4Label: string;
+  readonly lens4Title: string;
+  readonly prefsInlineSubheadings: string;
+  readonly prefsPivotBold: string;
+  readonly wordLookupBtn: string;
+  readonly wordLookupBtnTitle: string;
+  readonly wordLookupDialogTitle: (word: string) => string;
+  readonly wordLookupTabCorpus: (n: number) => string;
+  readonly wordLookupTabLexicon: string;
+  readonly wordLookupInCurrentMaamar: string;
+  readonly wordLookupInCorpus: string;
+  readonly wordLookupNoCorpusHits: string;
+  readonly wordLookupLoadingLexicon: string;
+  readonly wordLookupOfflineHint: string;
+  readonly wordLookupNoLexiconHits: string;
+  readonly compassBtn: string;
+  readonly compassBtnTitle: string;
+  readonly compassHeading: string;
+  readonly compassQuadTop: string;
+  readonly compassQuadRight: string;
+  readonly compassQuadLeft: string;
+  readonly compassQuadBottom: string;
+  readonly compassEmptyQuad: string;
+  readonly compassStartTrail: string;
+  readonly blueprintToggleBtn: string;
+  readonly blueprintAria: string;
+  readonly blueprintStageOpening: string;
+  readonly blueprintStageKushya: string;
+  readonly blueprintStageMashal: string;
+  readonly blueprintStageYesod: string;
+  readonly blueprintStageTirutz: string;
+  readonly blueprintStageAvodah: string;
+  readonly blueprintVeiledLabel: string;
+  readonly tocTimeBucket: (bucket: string) => string;
+  readonly biurimBandHeading: string;
+  readonly tziyunimBandHeading: string;
+  readonly seeEarlierNoteLink: (noteNum: number) => string;
+  readonly diyukDiffToggleBtn: string;
+  readonly diyukDiffHeading: string;
+  readonly diyukDiffSmSide: string;
+  readonly diyukDiffSourceSide: string;
+  readonly diyukDiffLegendShared: string;
+  readonly diyukDiffLegendAdded: string;
+  readonly diyukDiffLegendOmitted: string;
+  readonly pinToStudyDeskBtn: string;
+  readonly pinInlinePopinBtn: string;
+  readonly unpinPopinBtn: string;
+  readonly studyDeskAria: string;
+  readonly collapsePaneBtn: string;
+  readonly expandPaneBtn: string;
+  readonly backlinksHeading: (n: number) => string;
+  readonly backlinksSubtitle: string;
+  readonly shareLayerBtn: string;
+  readonly shareLayerBtnTitle: string;
+  readonly shareLayerCopiedToast: string;
+  readonly shareLayerEmptyToast: string;
+  readonly sharedLayerBannerLead: (n: number) => string;
+  readonly sharedLayerImportBtn: string;
+  readonly sharedLayerDismissBtn: string;
+  readonly sharedLayerImportedToast: (n: number) => string;
+  readonly subtabGraphExplorer: string;
+  readonly graphExplorerHeading: string;
+  readonly graphModeScite: string;
+  readonly graphModeGenealogy: string;
+  readonly graphModeBridge: string;
+  readonly graphBridgeFromLabel: string;
+  readonly graphBridgeToLabel: string;
+  readonly graphBridgeFindBtn: string;
+  readonly graphBridgeNoPath: string;
+  readonly graphStartTrailBtn: string;
+  readonly graphTrailBarLabel: (title: string, cur: number, total: number) => string;
+  readonly graphTrailPrev: string;
+  readonly graphTrailNext: string;
+  readonly graphTrailExit: string;
+  readonly printPresetHeading: string;
+  readonly printPreset1m: string;
+  readonly printPreset5m: string;
+  readonly printPreset30m: string;
+  readonly printOptDualBand: string;
+  readonly printOptQrCode: string;
+  readonly printQrCaption: string;
 }
 
 export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
@@ -825,6 +917,97 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     prefsLanguageLabel: "שפת ממשק",
     prefsTextLabel: "טקסט המקור",
     prefsScaleLabel: "גודל גופן",
+
+    readingLensAria: "עדשת קריאה וצפיפות ביאור",
+    lens0Label: "דף נקי",
+    lens0Title: "0: דף נקי — לשון המקור הטהורה ללא כותרות משנה ומראי מקומות",
+    lens1Label: "ביאור",
+    lens1Title: "1: ביאור — ניקוד, פיסוק, כותרות משנה (אוהב ישראל) וביאורי מונחים",
+    lens2Label: "מקור וציון",
+    lens2Title: "2: מקור וציון — בתוספת מבוא, ציוני מקורות ומראי מקומות",
+    lens3Label: "בית מדרש",
+    lens3Title: "3: בית מדרש — מהדורת העיון המלאה עם עיונים, מקבילות, מפרשים וקשרי המשך",
+    lens4Label: "מדעי / ביקורתי",
+    lens4Title: "4: מדעי / ביקורתי — בתוספת תיקוני דפוס [צ״ל] בגוף הטקסט והשוואת לשון ונוסח פתוחה",
+    prefsInlineSubheadings: "כותרות משנה בין הפסקאות (סגנון אוהב ישראל)",
+    prefsPivotBold: "הדגשת מילות ציר במהלך (להבין · אבל באמת · ובזה יובן)",
+    wordLookupBtn: "מילון מילים",
+    wordLookupBtnTitle: "חיפוש מילה בקונקורדנציית שם משמואל ובמילון ספריא (Alt+Click)",
+    wordLookupDialogTitle: (word) => `עיון במילה: ${word}`,
+    wordLookupTabCorpus: (n) => `בשם משמואל (${String(n)})`,
+    wordLookupTabLexicon: "מילון ספריא (Jastrow / הערוך)",
+    wordLookupInCurrentMaamar: "במאמר הנוכחי:",
+    wordLookupInCorpus: "מופעים נוספים בספר שם משמואל:",
+    wordLookupNoCorpusHits: "לא נמצאו מופעים נוספים במפתח הקונקורדנציה המקומי.",
+    wordLookupLoadingLexicon: "פונה למילון ספריא (Jastrow / Klein / הערוך)...",
+    wordLookupOfflineHint: "מילון ספריא החי אינו נגיש במצב אופליין — הקונקורדנציה הפנימית של שם משמואל זמינה במלואה.",
+    wordLookupNoLexiconHits: "לא נמצאו הגדרות מילוניות בספריא לצורה זו.",
+    compassBtn: "מצפן קשרים",
+    compassBtnTitle: "מפת מצפן ב-4 כיוונים סביב המאמר הנוכחי",
+    compassHeading: "מצפן הקשרים של המאמר (שורשים · בית אבא · התפתחות · מושגים)",
+    compassQuadTop: "שורשים במקרא, בחז״ל ובזוה״ק",
+    compassQuadRight: "קודמים, בית אבא ושנים מוקדמות",
+    compassQuadLeft: "התפתחות בשנים מאוחרות ועבודת ה׳",
+    compassQuadBottom: "מושגים משותפים, משלים וגשרי הלכה",
+    compassEmptyQuad: "אין צמתים ישירים ברביע זה במאמר הנוכחי",
+    compassStartTrail: "צא למסלול לימוד מודרך",
+    blueprintToggleBtn: "מפת המהלך",
+    blueprintAria: "תרשים מהלך הסוגיה במאמר",
+    blueprintStageOpening: "פתיחה",
+    blueprintStageKushya: "קושיא",
+    blueprintStageMashal: "משל / מקור",
+    blueprintStageYesod: "יסוד",
+    blueprintStageTirutz: "תירוץ",
+    blueprintStageAvodah: "עבודה",
+    blueprintVeiledLabel: "מוסתר (קנין) — לחץ לחשיפה",
+    tocTimeBucket: (bucket) => (bucket === "5m" ? "5 דק׳" : bucket === "15m" ? "15 דק׳" : "30+ דק׳"),
+    biurimBandHeading: "ביאורי שם משמואל — כותרות המהלך וביאור מונחים",
+    tziyunimBandHeading: "ציוני שם משמואל — הערות ומראי מקומות",
+    seeEarlierNoteLink: (noteNum) => `וראה לעיל הערה ${String(noteNum)}`,
+    diyukDiffToggleBtn: "השוואת לשון (דיוק)",
+    diyukDiffHeading: "השוואת לשון מילה-במילה: שם משמואל מול המקור",
+    diyukDiffSmSide: "לשון השם משמואל:",
+    diyukDiffSourceSide: "לשון המקור:",
+    diyukDiffLegendShared: "תיבה משותפת",
+    diyukDiffLegendAdded: "תוספת / שינוי בלשון המחבר",
+    diyukDiffLegendOmitted: "דילוג מהמקור",
+    pinToStudyDeskBtn: "שולחן לימוד",
+    pinInlinePopinBtn: "הצמד מתחת לפסקה",
+    unpinPopinBtn: "הסר הצמדה",
+    studyDeskAria: "שולחן הלימוד — טורי מקורות מוצמדים",
+    collapsePaneBtn: "כווץ טור לשדרה",
+    expandPaneBtn: "הרחב טור לימוד",
+    backlinksHeading: (n) => `מאמרים המקושרים לכאן — המשך לימוד (${String(n)})`,
+    backlinksSubtitle: "הפניות עצמיות, מאמרים על אותו פסוק פתיחה וקושיות משותפות לאורך השנים",
+    shareLayerBtn: "שיתוף חברותא",
+    shareLayerBtnTitle: "העתק קישור שיתוף מוצפן (#layer=) עם ההדגשות וההערות האישיות במאמר זה",
+    shareLayerCopiedToast: "קישור שיתוף החברותא (#layer) הועתק ללוח!",
+    shareLayerEmptyToast: "סמן הדגשה או כתוב הערה אישית במאמר כדי ליצור שכבת שיתוף לחברותא",
+    sharedLayerBannerLead: (n) => `שכבת חברותא משותפת פעילה (${String(n)} הערות והדגשות)`,
+    sharedLayerImportBtn: "שמור להערות שלי",
+    sharedLayerDismissBtn: "סגור שכבה",
+    sharedLayerImportedToast: (n) => `נשמרו ${String(n)} פריטי חברותא ללימוד האישי`,
+    subtabGraphExplorer: "סייר הגרף והשרשראות",
+    graphExplorerHeading: "סייר גרף הידע התורני (כוונת ציטוט · שלשלת מקורות · גשר קצר ביותר)",
+    graphModeScite: "ניתוח כוונת ציטוט (Scite)",
+    graphModeGenealogy: "עץ שלשלת המקורות (שכבות 1–7)",
+    graphModeBridge: "גשר קצר ביותר בין מאמרים (k=3)",
+    graphBridgeFromLabel: "מאמר מוצא:",
+    graphBridgeToLabel: "מאמר יעד:",
+    graphBridgeFindBtn: "מצא גשרי לימוד",
+    graphBridgeNoPath: "לא נמצא מסלול קצר ישיר בין שני המאמרים שנבחרו.",
+    graphStartTrailBtn: "הפעל מסלול מודרך בקורא",
+    graphTrailBarLabel: (title, cur, total) => `מסלול לימוד: ${title} (${String(cur)}/${String(total)})`,
+    graphTrailPrev: "תחנה קודמת",
+    graphTrailNext: "תחנה הבאה",
+    graphTrailExit: "סיום מסלול",
+    printPresetHeading: "תבניות הכנה לשבת ולמגיד שיעור:",
+    printPreset1m: "1 דק׳ · ניצוץ לשולחן שבת",
+    printPreset5m: "5 דק׳ · דבר תורה תמציתי",
+    printPreset30m: "30+ דק׳ · דף חבורה מלא (אוהב ישראל)",
+    printOptDualBand: "הפרדת אוהב ישראל: רצועת ביאורים מעל רצועת ציונים בשני טורים",
+    printOptQrCode: "הוסף קוד QR בפינת הדף לחזרה למהדורה הדיגיטלית",
+    printQrCaption: "סרוק לחזרה למאמר החי",
   },
 
   en: {
@@ -1250,6 +1433,97 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     prefsLanguageLabel: "Interface Language",
     prefsTextLabel: "Source Text",
     prefsScaleLabel: "Font Size",
+
+    readingLensAria: "Reading lens and apparatus density",
+    lens0Label: "Clean Page",
+    lens0Title: "0: Clean Page (Daf Naki) — pure source text without subheadings or footnotes",
+    lens1Label: "Elucidation",
+    lens1Title: "1: Elucidation (Biur) — nikud, punctuation, inline subheadings, and lexical glosses",
+    lens2Label: "Sources",
+    lens2Title: "2: Sources (Makor & Tziyun) — adds Mavo, inline citations, and Marei Mekomos",
+    lens3Label: "Beit Midrash",
+    lens3Title: "3: Beit Midrash — full study edition with Iyunim, parallels, expounders, and backlinks",
+    lens4Label: "Critical",
+    lens4Title: "4: Critical Apparatus — adds inline [צ״ל] print-typo brackets and auto-expanded quote word-diff",
+    prefsInlineSubheadings: "Inline Section Subheadings (Ohev Yisrael style)",
+    prefsPivotBold: "Bold Discourse Pivots (X-Ray rhetorical hinges)",
+    wordLookupBtn: "Word Lookup",
+    wordLookupBtnTitle: "Look up any word in the Shem MiShmuel Concordance & Sefaria Lexicon (Alt+Click)",
+    wordLookupDialogTitle: (word) => `Word Lookup: ${word}`,
+    wordLookupTabCorpus: (n) => `In Shem MiShmuel (${String(n)})`,
+    wordLookupTabLexicon: "Sefaria Lexicon (Jastrow / Arukh)",
+    wordLookupInCurrentMaamar: "In This Discourse:",
+    wordLookupInCorpus: "Across Shem MiShmuel:",
+    wordLookupNoCorpusHits: "No additional occurrences indexed in the offline concordance.",
+    wordLookupLoadingLexicon: "Querying live Sefaria Words/Lexicon API...",
+    wordLookupOfflineHint: "Live Sefaria Lexicon API is unreachable offline — the internal Shem MiShmuel concordance remains fully available.",
+    wordLookupNoLexiconHits: "No Sefaria lexicon definitions returned for this form.",
+    compassBtn: "Compass",
+    compassBtnTitle: "Open 4-quadrant typed ego-graph around this discourse",
+    compassHeading: "4-Quadrant Discourse Compass (Roots · Predecessors · Evolutions · Concepts)",
+    compassQuadTop: "Classical Roots (Tanach, Bavli, Midrash, Zohar)",
+    compassQuadRight: "Lineage Predecessors & Earlier Years",
+    compassQuadLeft: "Later Years & Practical Avodah",
+    compassQuadBottom: "Shared Concepts, Meshalim & Halacha Bridges",
+    compassEmptyQuad: "No direct neighbors in this quadrant for this discourse",
+    compassStartTrail: "Start Guided Trail",
+    blueprintToggleBtn: "Blueprint",
+    blueprintAria: "Discourse argument blueprint",
+    blueprintStageOpening: "Opening",
+    blueprintStageKushya: "Kushya",
+    blueprintStageMashal: "Mashal / Makor",
+    blueprintStageYesod: "Yesod",
+    blueprintStageTirutz: "Tirutz",
+    blueprintStageAvodah: "Avodah",
+    blueprintVeiledLabel: "Veiled (Kinyan) — click to reveal",
+    tocTimeBucket: (bucket) => (bucket === "5m" ? "5 min" : bucket === "15m" ? "15 min" : "30+ min"),
+    biurimBandHeading: "Biurei Shem MiShmuel — Flow Steps & Lexical Glosses",
+    tziyunimBandHeading: "Tziyunei Shem MiShmuel — Sources & Cross-References",
+    seeEarlierNoteLink: (noteNum) => `See above, note ${String(noteNum)}`,
+    diyukDiffToggleBtn: "Word Diff (Diyuk)",
+    diyukDiffHeading: "Token-Level Quote vs. Source Comparison",
+    diyukDiffSmSide: "In Shem MiShmuel:",
+    diyukDiffSourceSide: "Primary Source:",
+    diyukDiffLegendShared: "Shared token",
+    diyukDiffLegendAdded: "Author addition / shift",
+    diyukDiffLegendOmitted: "Source omission",
+    pinToStudyDeskBtn: "Study Desk",
+    pinInlinePopinBtn: "Pin Inline",
+    unpinPopinBtn: "Unpin",
+    studyDeskAria: "Study Desk — Pinned Sliding Source Panes",
+    collapsePaneBtn: "Collapse to spine",
+    expandPaneBtn: "Expand study pane",
+    backlinksHeading: (n) => `Connected Discourses — Just Keep Reading (${String(n)})`,
+    backlinksSubtitle: "Incoming self-references, shared opening verses, and recurring questions across years",
+    shareLayerBtn: "Chavrusa Share",
+    shareLayerBtnTitle: "Copy compressed #layer= standoff link with your highlights and notes on this discourse",
+    shareLayerCopiedToast: "Chavrusa standoff link (#layer) copied to clipboard!",
+    shareLayerEmptyToast: "Add a highlight or personal note on this discourse first to share a Chavrusa layer",
+    sharedLayerBannerLead: (n) => `Shared Chavrusa Standoff Layer Active (${String(n)} annotations)`,
+    sharedLayerImportBtn: "Import to My Study",
+    sharedLayerDismissBtn: "Dismiss Layer",
+    sharedLayerImportedToast: (n) => `Imported ${String(n)} Chavrusa annotations`,
+    subtabGraphExplorer: "Graph & Genealogy Explorer",
+    graphExplorerHeading: "Torah Knowledge Graph Explorer (Scite Intent · Tier 1–7 Genealogy · Shortest-Path Bridge)",
+    graphModeScite: "Scite Citation-Intent Explorer",
+    graphModeGenealogy: "Tier 1–7 Citation Genealogy Tree",
+    graphModeBridge: "IDF Shortest-Path Bridge (k=3)",
+    graphBridgeFromLabel: "From Discourse:",
+    graphBridgeToLabel: "To Discourse:",
+    graphBridgeFindBtn: "Find Study Bridges",
+    graphBridgeNoPath: "No direct multi-hop bridge found between the two selected discourses.",
+    graphStartTrailBtn: "Launch Guided Trail in Reader",
+    graphTrailBarLabel: (title, cur, total) => `Graph Trail: ${title} (${String(cur)}/${String(total)})`,
+    graphTrailPrev: "Prev Stop",
+    graphTrailNext: "Next Stop",
+    graphTrailExit: "Exit Trail",
+    printPresetHeading: "Shabbos & Maggid Shiur Presets:",
+    printPreset1m: "1 min · Shabbos Table Spark",
+    printPreset5m: "5 min · Concise Dvar Torah",
+    printPreset30m: "30+ min · Full Dual-Band Chaburah (Ohev Yisrael)",
+    printOptDualBand: "Ohev Yisrael dual-band separation (2-column Biurim above 2-column Tziyunim)",
+    printOptQrCode: "Include corner SVG QR code linking back to the live digital edition",
+    printQrCaption: "Scan to open live discourse",
   },
 };
 

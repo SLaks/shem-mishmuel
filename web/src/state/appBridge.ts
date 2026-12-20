@@ -16,14 +16,19 @@ import type {
   Density,
   FontFamily,
   GraphDocument,
+  GraphTrailState,
   LineageTriadItem,
   Maamar,
   Manifest,
   MistakeModalTab,
   ModalType,
   Parallel,
+  PinnedStudyPane,
+  PrintPreset,
+  ReadingLensLevel,
   ReturnTrailEntry,
   SelfRef,
+  SharedStandoffPack,
   SourceAppearance,
   StudyHubTab,
   StudyMode,
@@ -38,6 +43,7 @@ import type {
   SourcesDocument,
   UiLang,
   UnresolvedEntry,
+  WordLookupTarget,
 } from "../types/corpus.ts";
 
 export interface MistakeDraft {
@@ -61,6 +67,9 @@ export interface PrintOptions {
   readonly includeIyunim: boolean;
   readonly includeNotes: boolean;
   readonly twoColumn: boolean;
+  readonly dualBand?: boolean;
+  readonly includeQr?: boolean;
+  readonly preset?: PrintPreset;
 }
 
 export interface AppBridgeSnapshot {
@@ -71,6 +80,7 @@ export interface AppBridgeSnapshot {
   readonly tocAxis: TocAxis;
   readonly tocQuery: string;
   readonly studyMode: StudyMode;
+  readonly readingLens: ReadingLensLevel;
   readonly showNikud: boolean;
   readonly showPunct: boolean;
   readonly fontScale: number;
@@ -79,8 +89,19 @@ export interface AppBridgeSnapshot {
   readonly inlineRt: boolean;
   readonly inlineTypos: boolean;
   readonly quietMarkup: boolean;
+  readonly showInlineSubheadings: boolean;
+  readonly showPivotBold: boolean;
   readonly focusMode: boolean;
   readonly isDrawerDocked: boolean;
+  readonly wordLookupMode: boolean;
+  readonly wordLookupTarget: WordLookupTarget | null;
+  readonly isCompassOpen: boolean;
+  readonly isBlueprintOpen: boolean;
+  readonly graphTrail: GraphTrailState | null;
+  readonly pinnedPanes: readonly PinnedStudyPane[];
+  readonly inlinePopinSegs: Readonly<Record<number, readonly PinnedStudyPane[]>>;
+  readonly sharedLayer: SharedStandoffPack | null;
+  readonly printIncludeQr: boolean;
 
   readonly manifest: Manifest | null;
   readonly toc: TocDocument | null;
@@ -178,10 +199,12 @@ export interface AppBridgeActions {
       readonly footnote?: string | null;
       readonly anchor?: number | null;
       readonly revealed?: string | readonly string[] | null;
+      readonly lens?: ReadingLensLevel | null;
       readonly preserveReaderPrefs?: boolean;
     },
   ) => string;
   readonly buildStudyModeUrl: (mode: StudyMode) => string;
+  readonly buildReadingLensUrl: (lens: ReadingLensLevel) => string;
   readonly buildReaderRouteUrl: (overrides: Record<string, unknown>) => string;
   readonly buildTocAxisUrl: (axis: TocAxis) => string;
   readonly buildTopicsUrl: (subtab: TopicSubtab, q: string) => string;
@@ -206,7 +229,15 @@ export interface AppBridgeActions {
   readonly applyDisplayPrefs: () => void;
   readonly setFontFamily: (family: FontFamily) => void;
   readonly setDensity: (density: Density) => void;
-  readonly setInlinePref: (pref: "inlineRt" | "inlineTypos" | "quietMarkup", enabled: boolean) => void;
+  readonly setInlinePref: (
+    pref:
+      | "inlineRt"
+      | "inlineTypos"
+      | "quietMarkup"
+      | "showInlineSubheadings"
+      | "showPivotBold",
+    enabled: boolean,
+  ) => void;
   readonly closeDisplayPrefs: () => void;
   readonly setUiLanguage: (lang: UiLang) => void;
   readonly toggleNikud: () => void;
@@ -261,6 +292,19 @@ export interface AppBridgeActions {
   readonly cacheMaamar: (maamarId: string, maamar: Maamar) => void;
   readonly cacheMaamarBatch: (entries: readonly (readonly [string, Maamar])[]) => void;
   readonly applyPrintOptions: (opts: PrintOptions) => void;
+  readonly toggleWordLookupMode: () => void;
+  readonly openWordLookup: (target: WordLookupTarget | null) => void;
+  readonly toggleCompass: () => void;
+  readonly toggleBlueprint: () => void;
+  readonly startGraphTrail: (trail: GraphTrailState) => void;
+  readonly stepGraphTrail: (delta: number) => void;
+  readonly exitGraphTrail: () => void;
+  readonly pinStudyPane: (pane: PinnedStudyPane, mode?: "desk" | "popin") => void;
+  readonly toggleCollapseStudyPane: (id: string) => void;
+  readonly unpinStudyPane: (id: string, segIndex?: number) => void;
+  readonly shareChavrusaLayer: () => Promise<void>;
+  readonly importSharedLayer: () => void;
+  readonly dismissSharedLayer: () => void;
 }
 
 const DEFAULT_SNAPSHOT: AppBridgeSnapshot = {
@@ -271,6 +315,7 @@ const DEFAULT_SNAPSHOT: AppBridgeSnapshot = {
   tocAxis: "parsha",
   tocQuery: "",
   studyMode: "elucidated",
+  readingLens: 3,
   showNikud: true,
   showPunct: true,
   fontScale: 1.0,
@@ -279,8 +324,19 @@ const DEFAULT_SNAPSHOT: AppBridgeSnapshot = {
   inlineRt: false,
   inlineTypos: false,
   quietMarkup: false,
+  showInlineSubheadings: true,
+  showPivotBold: false,
   focusMode: false,
   isDrawerDocked: false,
+  wordLookupMode: false,
+  wordLookupTarget: null,
+  isCompassOpen: false,
+  isBlueprintOpen: false,
+  graphTrail: null,
+  pinnedPanes: [],
+  inlinePopinSegs: {},
+  sharedLayer: null,
+  printIncludeQr: true,
 
   manifest: null,
   toc: null,

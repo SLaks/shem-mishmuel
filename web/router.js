@@ -4,8 +4,18 @@
  * with a transparent History API (`pushState`/`popstate`) + RegExp fallback.
  */
 
-export const VALID_TOPIC_SUBTABS = new Set(["concepts", "questions", "bridges", "meshalim", "lineage", "motifs"]);
+export const VALID_TOPIC_SUBTABS = new Set([
+  "concepts",
+  "questions",
+  "bridges",
+  "meshalim",
+  "lineage",
+  "expounders",
+  "motifs",
+  "graph",
+]);
 export const VALID_STUDY_MODES = new Set(["elucidated", "pure", "kinyan"]);
+export const VALID_READING_LENSES = new Set([0, 1, 2, 3, 4]);
 export const VALID_TOC_AXES = new Set(["parsha", "year", "occasions", "headers"]);
 
 export const STATIC_ASSET_EXT_RE =
@@ -28,6 +38,16 @@ function parsePositiveInt(raw) {
   if (!POSITIVE_INT_RE.test(s)) return null;
   const n = Number(s);
   return Number.isSafeInteger(n) && n >= 1 ? n : null;
+}
+
+function parseReadingLens(raw, fallbackMode = "elucidated") {
+  if (raw !== null && raw !== undefined) {
+    const s = String(raw).trim();
+    if (/^[0-4]$/.test(s)) {
+      return Number(s);
+    }
+  }
+  return fallbackMode === "pure" ? 0 : 3;
 }
 
 export function normalizeRevealedTokens(input) {
@@ -220,6 +240,7 @@ export function createRouter({ basePath = "" } = {}) {
       selfref: null,
       kushya: null,
       mode: "elucidated",
+      lens: 3,
       revealed: [],
       axis: "parsha",
       q: "",
@@ -308,6 +329,7 @@ export function createRouter({ basePath = "" } = {}) {
 
     const rawMode = params.get("mode")?.trim() || "elucidated";
     const mode = VALID_STUDY_MODES.has(rawMode) ? rawMode : "elucidated";
+    const lens = parseReadingLens(params.get("lens"), mode);
 
     const revealed = normalizeRevealedTokens(params.get("revealed") || "");
 
@@ -327,6 +349,7 @@ export function createRouter({ basePath = "" } = {}) {
       selfref,
       kushya,
       mode,
+      lens,
       revealed,
       axis,
       q,
@@ -399,7 +422,18 @@ export function createRouter({ basePath = "" } = {}) {
       }
     }
 
-    const hasMode = Boolean(route.mode && route.mode !== "elucidated" && VALID_STUDY_MODES.has(route.mode));
+    const effectiveMode =
+      route.mode && VALID_STUDY_MODES.has(route.mode) ? route.mode : "elucidated";
+    const hasMode = effectiveMode !== "elucidated";
+    const parsedLens =
+      route.lens !== undefined && route.lens !== null
+        ? parseReadingLens(route.lens, effectiveMode)
+        : effectiveMode === "pure"
+        ? 0
+        : 3;
+    const defaultLensForMode = effectiveMode === "pure" ? 0 : 3;
+    const hasLens =
+      VALID_READING_LENSES.has(parsedLens) && parsedLens !== defaultLensForMode;
     const hasAxis = Boolean(route.axis && route.axis !== "parsha" && VALID_TOC_AXES.has(route.axis));
     const mayHaveRevealed = hasNonEmptyRevealed(route.revealed);
 
@@ -410,6 +444,7 @@ export function createRouter({ basePath = "" } = {}) {
       !route.selfref &&
       !route.kushya &&
       !hasMode &&
+      !hasLens &&
       !mayHaveRevealed &&
       !hasAxis &&
       !hasQ &&
@@ -421,6 +456,7 @@ export function createRouter({ basePath = "" } = {}) {
     if (
       !route.kushya &&
       !hasMode &&
+      !hasLens &&
       !mayHaveRevealed &&
       !hasAxis &&
       !hasQ &&
@@ -471,7 +507,10 @@ export function createRouter({ basePath = "" } = {}) {
       params.set("kushya", String(route.kushya));
     }
     if (hasMode) {
-      params.set("mode", route.mode);
+      params.set("mode", effectiveMode);
+    }
+    if (hasLens) {
+      params.set("lens", String(parsedLens));
     }
     if (mayHaveRevealed) {
       const revStr = serializeRevealedSet(route.revealed);

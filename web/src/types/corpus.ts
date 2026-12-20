@@ -8,6 +8,8 @@ export type Theme = "light" | "sepia" | "dark";
 export type FontFamily = "sbl" | "david" | "frank";
 export type Density = "compact" | "standard" | "spacious";
 export type StudyMode = "elucidated" | "pure" | "kinyan";
+export type ReadingLensLevel = 0 | 1 | 2 | 3 | 4;
+export type PrintPreset = "1m" | "5m" | "30m" | "custom";
 export type TocAxis = "parsha" | "year" | "occasions" | "headers";
 export type ActiveView = "reader" | "topics" | "sources" | "themes";
 export type TopicSubtab =
@@ -17,7 +19,8 @@ export type TopicSubtab =
   | "meshalim"
   | "lineage"
   | "expounders"
-  | "motifs";
+  | "motifs"
+  | "graph";
 export type ModalType =
   | null
   | "provenance"
@@ -85,6 +88,12 @@ export interface ManifestEntrypoints {
   readonly unresolved_sources: string;
   readonly beit_midrash_graph?: string;
   readonly collective_motifs?: string;
+  readonly graph_topology?: string;
+  readonly graph_details_pattern?: string;
+  readonly kushya_index?: string;
+  readonly sources_manifest?: string;
+  readonly sources_shard_pattern?: string;
+  readonly concordance_terms?: string;
 }
 
 export interface Manifest {
@@ -898,4 +907,56 @@ export interface GraphDocument {
   readonly mashal_index?: readonly MashalIndexItem[];
   readonly lineage_triads?: readonly LineageTriadItem[];
   readonly citation_expounder_graph?: readonly CitationExpounderGraphItem[];
+}
+
+export interface GraphTrailStop {
+  readonly maamarId: string;
+  readonly segIndex: number | null;
+  readonly labelHe: string;
+  readonly edgeLabelHe?: string;
+}
+
+export interface GraphTrailState {
+  readonly titleHe: string;
+  readonly stops: readonly GraphTrailStop[];
+  readonly currentIndex: number;
+}
+
+export interface PinnedStudyPane {
+  readonly id: string;
+  readonly kind: "citation" | "parallel" | "selfref";
+  readonly maamarId: string;
+  readonly segIndex: number;
+  readonly titleHe: string;
+  readonly subMetaHe: string;
+  readonly excerptHe: string;
+  readonly noteHe?: string;
+  readonly externalUrl?: string;
+  readonly internalHref?: string;
+  readonly collapsed: boolean;
+}
+
+export interface WordLookupTarget {
+  readonly rawWord: string;
+  readonly pointedWord: string;
+  readonly segIndex: number;
+  readonly sefariaRef?: string;
+  readonly left: number;
+  readonly top: number;
+}
+
+export interface SharedStandoffAnnotation {
+  readonly segIndex: number;
+  readonly exact: string;
+  readonly prefix?: string;
+  readonly suffix?: string;
+  readonly note?: string;
+  readonly kind?: "highlight" | "question" | "yesod";
+}
+
+export interface SharedStandoffPack {
+  readonly maamarId: string;
+  readonly titleHe?: string;
+  readonly authorLabel?: string;
+  readonly items: readonly SharedStandoffAnnotation[];
 }

@@ -1,0 +1,348 @@
+import { test, expect, waitForReaderReady } from "./fixtures.js";
+import { FIRST_MAAMAR_ID, RICH_MAAMAR_ID, loadMaamar } from "./corpus.js";
+
+const firstMaamar = loadMaamar(FIRST_MAAMAR_ID);
+const richMaamar = loadMaamar(RICH_MAAMAR_ID);
+
+function stripNikudAndPunct(s) {
+  return String(s || "").replace(/[\u0591-\u05C7]/g, "");
+}
+
+test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
+  test("5-Level Reading Lens progression, inline step_he subheadings ON by default, and consonant-locked Bold Discourse Pivots", async ({
+    page,
+  }) => {
+    await page.goto(`/maamar/${RICH_MAAMAR_ID}`);
+    await waitForReaderReady(page, richMaamar.title.header_he);
+
+    const article = page.getByRole("main").getByRole("article");
+    const seg2 = article.getByRole("region", { name: "אות ב׳" });
+    const seg2Step = richMaamar.segments[1].step_he;
+
+    // Default lens 3 (Beit Midrash): centered inline step_he subheading ON by default
+    await expect(
+      page.getByRole("link", { name: /3\s*בית מדרש|בית מדרש/ }),
+    ).toHaveAttribute("aria-current", "true");
+    const inlineSub = seg2.locator(".inline-step-subheading").first();
+    await expect(inlineSub).toBeVisible();
+    await expect(inlineSub).toContainText(seg2Step);
+    await expect(
+      article.getByRole("region", {
+        name: "עיונים והשוואות בספרי החסידות, המפרשים והלמדנות",
+      }),
+    ).toBeVisible();
+
+    // Lens 0 (Clean Page): hides Mavo, inline subheadings, Biurim, Hearot, and Iyunim
+    await page.getByRole("link", { name: /דף נקי/ }).click();
+    await expect(page).toHaveURL(/lens=0/);
+    await expect(seg2.locator(".inline-step-subheading")).toHaveCount(0);
+    await expect(
+      article.getByRole("region", { name: "מבוא למאמר ומפת המהלך" }),
+    ).toHaveCount(0);
+    await expect(
+      article.getByRole("region", { name: "הערות ומראי מקומות" }),
+    ).toHaveCount(0);
+
+    // Lens 1 (Biur): restores inline step_he subheadings & Biurim band, keeps Mavo & Tziyunim hidden
+    await page.getByRole("link", { name: /1\s*ביאור|^ביאור$/ }).click();
+    await expect(page).toHaveURL(/lens=1/);
+    await expect(seg2.locator(".inline-step-subheading").first()).toBeVisible();
+    await expect(
+      article.getByRole("region", { name: /ביאורי שם משמואל/ }),
+    ).toBeVisible();
+    await expect(
+      article.getByRole("region", { name: "הערות ומראי מקומות" }),
+    ).toHaveCount(0);
+
+    // Lens 2 (Makor & Tziyun): adds Mavo and Tziyunim band, keeps Iyunim hidden
+    await page.getByRole("link", { name: /מקור וציון/ }).click();
+    await expect(page).toHaveURL(/lens=2/);
+    await expect(
+      article.getByRole("region", { name: "מבוא למאמר ומפת המהלך" }),
+    ).toBeVisible();
+    await expect(
+      article.getByRole("region", { name: "הערות ומראי מקומות" }),
+    ).toBeVisible();
+    await expect(
+      article.getByRole("region", {
+        name: "עיונים והשוואות בספרי החסידות, המפרשים והלמדנות",
+      }),
+    ).toHaveCount(0);
+
+    // Lens 4 (Critical): reveals inline [צ״ל ...] typo brackets on chanukah-5675-02
+    await page.goto("/maamar/chanukah-5675-02?lens=4");
+    const seg3Chan = page.getByRole("region", { name: "אות ג׳" });
+    await expect(seg3Chan.getByText("[צ״ל חִיצוֹנִים]")).toBeVisible();
+
+    // DisplayPrefs toggle for inline subheadings & reversible Bold Discourse-Pivots (zero consonant mutation)
+    await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+    const seg2First = page.getByRole("region", { name: "אות ב׳" });
+    const textBeforePivots = stripNikudAndPunct(
+      await seg2First.locator(".makor-passage").first().innerText(),
+    );
+
+    await page.getByRole("button", { name: /הגדרות תצוגה/ }).click();
+    const prefsDialog = page.getByRole("dialog", { name: /הגדרות תצוגה/ });
+    const subheadCb = prefsDialog.getByRole("checkbox", {
+      name: /כותרות משנה בין הפסקאות/,
+    });
+    const pivotCb = prefsDialog.getByRole("checkbox", {
+      name: /הדגשת מילות ציר במהלך/,
+    });
+    await expect(subheadCb).toBeChecked();
+    await subheadCb.uncheck();
+    await expect(seg2First.locator(".inline-step-subheading")).toHaveCount(0);
+    await subheadCb.check();
+    await expect(seg2First.locator(".inline-step-subheading").first()).toBeVisible();
+
+    await pivotCb.check();
+    const textAfterPivots = stripNikudAndPunct(
+      await seg2First.locator(".makor-passage").first().innerText(),
+    );
+    expect(textAfterPivots).toBe(textBeforePivots);
+    await page.keyboard.press("Escape");
+  });
+
+  test("2-Tier Biur vs. Tziyun Apparatus, Diyuk Word Diff bidirectional hover, Study Desk sliding pane, and inline popins", async ({
+    page,
+  }) => {
+    await page.goto(`/maamar/${FIRST_MAAMAR_ID}?footnote=6`);
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+
+    // Both Biurim and Tziyunim bands render distinctly
+    const biurimBand = page.getByRole("region", { name: /ביאורי שם משמואל/ });
+    const tziyunimBand = page.getByRole("region", { name: "הערות ומראי מקומות" });
+    await expect(biurimBand).toBeVisible();
+    await expect(tziyunimBand).toBeVisible();
+    await expect(
+      tziyunimBand.getByText("ציוני שם משמואל — הערות ומראי מקומות"),
+    ).toBeVisible();
+
+    // Open CitationSlip supports toggleable Diyuk Word Diff with bidirectional token tethering
+    const slip = page.locator("#citation-slip").getByRole("dialog").first();
+    await expect(slip).toBeVisible();
+
+    const diyukBtn = slip.getByRole("button", { name: /השוואת לשון/ });
+    await expect(diyukBtn).toBeVisible();
+    await diyukBtn.click();
+
+    const diffPanel = slip.locator('[data-diyuk-diff="1"]');
+    await expect(diffPanel).toBeVisible();
+    const sharedQuoteTok = diffPanel
+      .locator('[data-diyuk-side="quote"][data-diyuk-partner]')
+      .first();
+    await expect(sharedQuoteTok).toBeVisible();
+    const partnerIdx = await sharedQuoteTok.getAttribute("data-diyuk-partner");
+    await sharedQuoteTok.hover();
+    await expect(
+      diffPanel.locator(
+        `[data-diyuk-side="source"][data-diyuk-idx="${partnerIdx}"]`,
+      ),
+    ).toHaveClass(/is-tethered/);
+
+    // Pin to Study Desk (SlidingPaneStack) & collapse/expand spine
+    await slip.getByRole("button", { name: "שולחן לימוד" }).click();
+    const desk = page.getByRole("complementary", { name: /שולחן הלימוד/ });
+    await expect(desk).toBeVisible();
+    await desk.getByRole("button", { name: "כווץ טור לשדרה" }).click();
+    await expect(desk.locator(".sliding-pane.is-collapsed")).toHaveCount(1);
+    await desk.getByRole("button", { name: /הרחב טור לימוד/ }).click();
+    await expect(desk.locator(".sliding-pane.is-collapsed")).toHaveCount(0);
+
+    // Pin inline popin beneath segment
+    await slip.getByRole("button", { name: "הצמד מתחת לפסקה" }).click();
+    await expect(page.locator(".inline-popin-card")).toHaveCount(1);
+  });
+
+  test("Interactive Argument Blueprint, ToC time/difficulty pills, and Click-Any-Word Lookup (offline concordance + live Sefaria Words API)", async ({
+    page,
+  }) => {
+    // Mock live Sefaria Words API for deterministic XSS-sanitized lexicon check
+    await page.route("https://www.sefaria.org/api/words/**", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify([
+          {
+            headword: "חֹשֶׁךְ",
+            parent_lexicon: "Jastrow Dictionary",
+            content: {
+              senses: [
+                {
+                  definition:
+                    "<b>darkness</b>, obscurity <script>window.__xss=1</script>",
+                },
+              ],
+            },
+          },
+        ]),
+      });
+    });
+
+    await page.goto(`/maamar/${RICH_MAAMAR_ID}`);
+    await waitForReaderReady(page, richMaamar.title.header_he);
+
+    // ToC time/difficulty pill
+    const toc = page.getByRole("complementary", { name: "תוכן העניינים" });
+    await expect(toc.locator(".toc-time-pill").first()).toBeVisible();
+
+    // MiniOutline heat-bars & Argument Blueprint
+    const miniOutline = page.getByRole("navigation", { name: "ניווט במאמר" });
+    await expect(miniOutline.locator(".mini-pill-heat").first()).toBeVisible();
+    await miniOutline.getByRole("button", { name: "מפת המהלך" }).click();
+
+    const blueprint = page.getByRole("region", {
+      name: "תרשים מהלך הסוגיה במאמר",
+    });
+    await expect(blueprint).toBeVisible();
+    await blueprint.locator(".blueprint-tether-pill").first().click();
+    await expect(page).toHaveURL(/kushya=/);
+
+    // Click-Any-Word Lookup via Word Lookup mode toggle
+    await page.getByRole("button", { name: "מילון מילים" }).click();
+    const seg2 = page.getByRole("region", { name: "אות ב׳" });
+    await seg2.locator(".makor-passage").first().click({ position: { x: 40, y: 14 } });
+
+    const wordDialog = page.locator("#word-lookup-popover");
+    await expect(wordDialog).toBeVisible();
+    await expect(
+      wordDialog.getByRole("tab", { name: /בשם משמואל/ }),
+    ).toHaveAttribute("aria-selected", "true");
+
+    // Switch to Sefaria Lexicon tab -> verifies sanitized plain-text definition & zero script injection
+    await wordDialog.getByRole("tab", { name: /מילון ספריא/ }).click();
+    await expect(wordDialog.getByText("Jastrow Dictionary")).toBeVisible();
+    await expect(wordDialog.getByText(/darkness, obscurity/)).toBeVisible();
+    expect(await page.evaluate(() => Boolean(window.__xss))).toBe(false);
+
+    await page.keyboard.press("Escape");
+    await expect(wordDialog).toBeHidden();
+  });
+
+  test("4-Quadrant Compass Ego-Graph, zero-flood /topics/questions, /topics/graph Explorer + Trail Bar, Print QR, #layer share, and :dir(rtl) isolation", async ({
+    page,
+  }) => {
+    const requestedMaamarShards = [];
+    page.on("request", (req) => {
+      if (req.url().includes("/data/maamarim/")) {
+        requestedMaamarShards.push(req.url());
+      }
+    });
+
+    // 1. Cold load /topics/questions -> ZERO eager all-maamar shard flood!
+    await page.goto("/topics/questions");
+    await expect(
+      page.getByRole("heading", { name: /מטריצת קושיות חוזרות לאורך השנים/ }),
+    ).toBeVisible();
+    expect(requestedMaamarShards.length).toBe(0);
+
+    // 2. /topics/graph Explorer: Scite Intent, Tier 1-7 Genealogy, and IDF Shortest-Path Bridge
+    await page.getByRole("link", { name: "סייר הגרף והשרשראות" }).click();
+    await expect(page).toHaveURL(/\/topics\/graph$/);
+    await expect(
+      page.getByRole("tab", { name: "ניתוח כוונת ציטוט (Scite)" }),
+    ).toHaveAttribute("aria-selected", "true");
+
+    await page
+      .getByRole("tab", { name: "עץ שלשלת המקורות (שכבות 1–7)" })
+      .click();
+    await expect(
+      page.getByRole("tree", { name: "עץ שלשלת המקורות (שכבות 1–7)" }),
+    ).toBeVisible();
+
+    await page
+      .getByRole("tab", { name: "גשר קצר ביותר בין מאמרים (k=3)" })
+      .click();
+    const launchBtn = page.getByRole("button", {
+      name: "הפעל מסלול מודרך בקורא",
+    });
+    if ((await launchBtn.count()) > 0) {
+      await launchBtn.first().click();
+      await expect(page.locator("#graph-trail-bar")).toBeVisible();
+      await page
+        .locator("#graph-trail-bar")
+        .getByRole("button", { name: "סיום מסלול" })
+        .click();
+      await expect(page.locator("#graph-trail-bar")).toHaveCount(0);
+    }
+
+    // 3. In-reader 4-Quadrant Compass Ego-Graph + :dir(rtl) vs English dir="ltr" directional SVG isolation
+    await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+
+    await page.getByRole("button", { name: "מצפן קשרים" }).click();
+    const compass = page.locator("#compass-ego-graph");
+    await expect(compass).toBeVisible();
+    await expect(compass.getByRole("tree")).toBeVisible();
+
+    // Verify :dir(rtl) mirrors directional icon in Hebrew, and dir="ltr" does NOT mirror it in English
+    await page
+      .getByRole("navigation", { name: "ניווט במאמר" })
+      .getByRole("button", { name: "מפת המהלך" })
+      .click();
+    const dirIcon = page.locator(".blueprint-connector.icon-directional").first();
+    if ((await dirIcon.count()) > 0) {
+      const heTransform = await dirIcon.evaluate(
+        (el) => getComputedStyle(el).transform,
+      );
+      expect(heTransform).toContain("-1");
+
+      await page.keyboard.press("l");
+      const enTransform = await dirIcon.evaluate(
+        (el) => getComputedStyle(el).transform,
+      );
+      expect(enTransform).toBe("none");
+      await page.keyboard.press("l");
+    }
+
+    // 4. Print presets + corner SVG QR code & #layer= Chavrusa standoff share round-trip
+    await expect(page.locator(".print-only-qr svg path")).toHaveCount(1);
+    await page.getByRole("button", { name: /הדפס דף לימוד/ }).click();
+    const printDialog = page.getByRole("dialog", {
+      name: "אפשרויות הדפסת דף לימוד",
+    });
+    await expect(
+      printDialog.getByRole("button", { name: /5 דק׳/ }),
+    ).toBeVisible();
+    await printDialog.getByRole("button", { name: /1 דק׳/ }).click();
+    await expect(printDialog.locator("#popt-hearot")).not.toBeChecked();
+    await page.keyboard.press("Escape");
+
+    // Save a personal note and click Chavrusa Share -> generates #layer= hash and banner
+    const seg2 = page.getByRole("region", { name: "אות ב׳" });
+    await seg2.getByRole("button", { name: "הערה", exact: true }).click();
+    await seg2.getByPlaceholder(/כתוב כאן חידוש/).fill("חידוש חברותא לבדיקה");
+    await seg2.getByRole("button", { name: "שמור" }).click();
+
+    await page.getByRole("button", { name: "שיתוף חברותא" }).click();
+    await expect
+      .poll(() => page.evaluate(() => window.location.hash))
+      .toMatch(/^#layer=/);
+    await expect(page.locator(".shared-layer-banner")).toBeVisible();
+
+    // Importing a shared layer must MERGE with (never overwrite) the learner's own note
+    const sharedUrl = await page.evaluate(() => window.location.href);
+    await page.evaluate(() => {
+      const raw = localStorage.getItem("sm_notes_v1") ?? "{}";
+      const notes = JSON.parse(raw);
+      for (const k of Object.keys(notes)) {
+        notes[k].text = "הערה פרטית שלי";
+      }
+      localStorage.setItem("sm_notes_v1", JSON.stringify(notes));
+    });
+    await page.goto("about:blank");
+    await page.goto(sharedUrl);
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+    const banner = page.locator(".shared-layer-banner");
+    await expect(banner).toBeVisible();
+    await banner.getByRole("button", { name: "שמור להערות שלי" }).click();
+    await expect(banner).toHaveCount(0);
+    const mergedText = await page.evaluate(() => {
+      const notes = JSON.parse(localStorage.getItem("sm_notes_v1") ?? "{}");
+      return Object.values(notes).map((n) => n.text).join("|");
+    });
+    expect(mergedText).toContain("הערה פרטית שלי");
+    expect(mergedText).toContain("חידוש חברותא לבדיקה");
+  });
+});

@@ -8,6 +8,7 @@ import {
   serializeRevealedSet,
   STATIC_ASSET_EXT_RE,
   VALID_STUDY_MODES,
+  VALID_READING_LENSES,
   VALID_TOC_AXES,
   VALID_TOPIC_SUBTABS,
 } from "../../web/router.js";
@@ -213,9 +214,10 @@ describe("normalizeRevealedTokens / serializeRevealedSet / parseRevealedParam", 
 });
 
 describe("exported validation constants", () => {
-  it("expose the allowed subtabs, study modes, and ToC axes", () => {
-    assert.equal(VALID_TOPIC_SUBTABS.size, 6);
+  it("expose the allowed subtabs, study modes, reading lenses, and ToC axes", () => {
+    assert.equal(VALID_TOPIC_SUBTABS.size, 8);
     assert.ok(VALID_STUDY_MODES.has("kinyan"));
+    assert.deepEqual([...VALID_READING_LENSES], [0, 1, 2, 3, 4]);
     assert.ok(VALID_TOC_AXES.has("occasions"));
     assert.ok(STATIC_ASSET_EXT_RE.test("/assets/app.JS"));
     assert.ok(!STATIC_ASSET_EXT_RE.test("/maamar/x.y"));
@@ -258,6 +260,7 @@ for (const mode of matcherModes) {
         selfref: null,
         kushya: null,
         mode: "elucidated",
+        lens: 3,
         revealed: [],
         axis: "parsha",
         q: "",
@@ -341,11 +344,15 @@ for (const mode of matcherModes) {
       assert.equal(router.parse("/maamar/x?footnote=1&anchor=abc", ORIGIN).anchor, null);
     });
 
-    it("validates mode, axis, modal, and revealed query params", () => {
-      const ok = router.parse("/maamar/x?mode=kinyan&axis=year&modal=provenance&revealed=3,mavo,junk", ORIGIN);
-      assert.deepEqual([ok.mode, ok.axis, ok.modal, ok.revealed], ["kinyan", "year", "provenance", ["mavo", "3"]]);
-      const bad = router.parse("/maamar/x?mode=hacker&axis=nope&modal=search", ORIGIN);
-      assert.deepEqual([bad.mode, bad.axis, bad.modal], ["elucidated", "parsha", null]);
+    it("validates mode, lens, axis, modal, and revealed query params", () => {
+      const ok = router.parse("/maamar/x?mode=kinyan&lens=4&axis=year&modal=provenance&revealed=3,mavo,junk", ORIGIN);
+      assert.deepEqual([ok.mode, ok.lens, ok.axis, ok.modal, ok.revealed], ["kinyan", 4, "year", "provenance", ["mavo", "3"]]);
+      const pureLegacy = router.parse("/maamar/x?mode=pure", ORIGIN);
+      assert.deepEqual([pureLegacy.mode, pureLegacy.lens], ["pure", 0]);
+      const lensZero = router.parse("/maamar/x?lens=0", ORIGIN);
+      assert.deepEqual([lensZero.mode, lensZero.lens], ["elucidated", 0]);
+      const bad = router.parse("/maamar/x?mode=hacker&lens=99&axis=nope&modal=search", ORIGIN);
+      assert.deepEqual([bad.mode, bad.lens, bad.axis, bad.modal], ["elucidated", 3, "parsha", null]);
     });
 
     it("keeps the provenance modal on unknown paths but resets everything else", () => {

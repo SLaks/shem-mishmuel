@@ -104,7 +104,7 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     await expect(punctBtn).toHaveAttribute("aria-pressed", "true");
   });
 
-  test("switches between Elucidated, Pure, and Kinyan study modes with progressive reveals", async ({
+  test("switches across 5-Level Reading Lens stops (including Clean Page) and Kinyan study mode with progressive reveals", async ({
     page,
   }) => {
     await page.goto(`/maamar/${RICH_MAAMAR_ID}`);
@@ -116,27 +116,31 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     const seg2Step = richMaamar.segments[1].step_he;
     const seg3Step = richMaamar.segments[2].editorial.sub_segments[0].step_he;
 
-    // Elucidated: marginal step_he & inline term-gloss spans visible
+    // Default Beit Midrash lens (3): inline step_he subheadings & inline term-gloss spans visible
     await expect(seg2.getByText(seg2Step)).toBeVisible();
     await expect(seg2.locator(".term-gloss").first()).toBeVisible();
 
-    // Switch to Pure mode
-    await page.getByRole("link", { name: "מקור בלבד" }).click();
-    await expect(page).toHaveURL(/mode=pure/);
+    // Switch to 0: Clean Page (דף נקי)
+    await page.getByRole("link", { name: /דף נקי/ }).click();
+    await expect(page).toHaveURL(/lens=0/);
     await expect(seg2.getByText(seg2Step)).toBeHidden();
 
-    // Reveal marginal note on segment 2
+    // Reveal step subheading on segment 2
     await seg2
       .getByRole("button", { name: "הצג כותרת צד וביאור מונחים" })
       .click();
     await expect(page).toHaveURL(/revealed=2/);
     await expect(seg2.getByText(seg2Step)).toBeVisible();
 
-    // Reload preserves revealed segment 2 in Pure mode
+    // Reload preserves revealed segment 2 in Clean Page lens (and legacy ?mode=pure maps to lens=0)
     await page.reload();
     await waitForReaderReady(page, richMaamar.title.header_he);
     await expect(seg2.getByText(seg2Step)).toBeVisible();
     await expect(seg3.getByText(seg3Step)).toBeHidden();
+
+    await page.goto(`/maamar/${RICH_MAAMAR_ID}?mode=pure`);
+    await waitForReaderReady(page, richMaamar.title.header_he);
+    await expect(seg2.getByText(seg2Step)).toBeHidden();
 
     // Switch to Kinyan mode
     await page.getByRole("link", { name: "מצב קנין (יגיעה)" }).click();

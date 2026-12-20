@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import {
   memo,
   useCallback,
@@ -20,6 +21,7 @@ import {
   type SegmentNote,
 } from "../../../study-store.js";
 import { getNumberedCitations } from "../../../ui-helpers.js";
+import { hasDataModule, loadData, queryKeys } from "../../data/queries.ts";
 import {
   REL_LABELS,
   authorNameUi,
@@ -35,6 +37,16 @@ import {
   streamLabelUi,
 } from "../../i18n/strings.ts";
 import type { NumberedCitation } from "../../reader/makorSegments.ts";
+import {
+  buildBacklinksForMaamar,
+  buildCompassQuadrants,
+  buildQrSvgPathData,
+  computeNoteToNotePointers,
+  extractClickedHebrewWord,
+  findDiscoursePivotRanges,
+  generateWordLookupCandidates,
+  queryLiveSefariaWords,
+} from "../../reader/engineAdapters.ts";
 import {
   getAnchorRect,
   getLastLineAnchorRect,
@@ -55,6 +67,7 @@ import {
 } from "../../state/appBridge.ts";
 import type {
   Citation,
+  GraphDocument,
   LineageTriadItem,
   Maamar,
   Parallel,
@@ -78,14 +91,30 @@ import {
 import { getCitationSealStatus } from "../../utils/sealStatus.ts";
 import { LabeledHebrewCard } from "../common/LabeledHebrewCard.tsx";
 import { SourceLicenseBar } from "../common/SourceLicenseBar.tsx";
+import { BacklinksFooter } from "./BacklinksFooter.tsx";
 import { CitationSlip } from "./CitationSlip.tsx";
+import { CompassEgoGraph } from "./CompassEgoGraph.tsx";
+import { GraphTrailBar } from "./GraphTrailBar.tsx";
 import { InlinePopover } from "./InlinePopover.tsx";
 import { MiniOutline } from "./MiniOutline.tsx";
 import { SegmentCard } from "./SegmentCard.tsx";
 import { SelectionToolbar } from "./SelectionToolbar.tsx";
+import { SlidingPaneStack } from "./SlidingPaneStack.tsx";
 import { StudyControlsBar } from "./StudyControlsBar.tsx";
+import { WordLookupPopover } from "./WordLookupPopover.tsx";
 
 const EMPTY_HIGHLIGHTS: readonly Highlight[] = [];
+
+const qrPathCache = new Map<string, ReturnType<typeof buildQrSvgPathData>>();
+
+function getQrPathForUrl(url: string): ReturnType<typeof buildQrSvgPathData> {
+  const hit = qrPathCache.get(url);
+  if (hit !== undefined) return hit;
+  const computed = buildQrSvgPathData(url);
+  if (qrPathCache.size > 64) qrPathCache.clear();
+  qrPathCache.set(url, computed);
+  return computed;
+}
 
 function findSubSegForCitation(
   maamar: Maamar,
@@ -275,14 +304,96 @@ const MavoSection = memo(function MavoSection({
   );
 });
 
+interface BiurimEntryItem {
+  readonly key: string;
+  readonly segIndex: number;
+  readonly glossId?: string;
+  readonly headHe: string;
+  readonly bodyHe: string;
+}
+
+interface BiurimSectionProps {
+  readonly maamar: Maamar;
+  readonly uiLang: UiLang;
+}
+
+const BiurimSection = memo(function BiurimSection({
+  maamar,
+  uiLang,
+}: BiurimSectionProps): ReactNode {
+  const items = useMemo<readonly BiurimEntryItem[]>(() => {
+    const list: BiurimEntryItem[] = [];
+    for (const seg of maamar.segments) {
+      if (seg.discourse_role === "year_header" && seg.source_raw.length < 40) {
+        continue;
+      }
+      for (let gIdx = 0; gIdx < (seg.glosses_he ?? []).length; gIdx += 1) {
+        const g = seg.glosses_he?.[gIdx];
+        if (g === undefined || g.phrase_he.trim() === "" || g.gloss_he.trim() === "") {
+          continue;
+        }
+        list.push({
+          key: `gl-${String(seg.seg_index)}-${String(gIdx)}`,
+          segIndex: seg.seg_index,
+          glossId: `s${String(seg.seg_index)}-g${String(gIdx)}`,
+          headHe: g.phrase_he.trim(),
+          bodyHe: g.gloss_he.trim(),
+        });
+      }
+    }
+    return list;
+  }, [maamar]);
+
+  if (items.length === 0) return null;
+  const dict = getUiStrings(uiLang);
+  const dir = getUiDir(uiLang);
+
+  return (
+    <section
+      className="biurim-section"
+      aria-label={dict.biurimBandHeading}
+      data-apparatus-band="biurim"
+    >
+      <div className="sefer-divider-heading" dir={dir}>
+        {dict.biurimBandHeading}
+      </div>
+      <div className="biurim-two-col">
+        {items.map((item) => {
+          const segLbl =
+            uiLang === "en"
+              ? `Seg. ${String(item.segIndex)}`
+              : `אות ${intToGematria(item.segIndex)}`;
+          return (
+            <div
+              key={item.key}
+              className="biur-item biur-band-item seg-gloss-chip"
+              data-gloss-id={item.glossId}
+              tabIndex={0}
+              role="button"
+              dir="rtl"
+            >
+              <span className="biur-item-head">
+                {segLbl} · {item.headHe}:
+              </span>{" "}
+              <span>{item.bodyHe}</span>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+});
+
 interface HearotSectionProps {
   readonly numberedCits: readonly NumberedCitation[];
+  readonly notePointers: Readonly<Record<string, number>>;
   readonly uiLang: UiLang;
   readonly buildCitHref: (c: NumberedCitation, anchorIdx?: number) => string;
 }
 
 const HearotSection = memo(function HearotSection({
   numberedCits,
+  notePointers,
   uiLang,
   buildCitHref,
 }: HearotSectionProps): ReactNode {
@@ -291,9 +402,13 @@ const HearotSection = memo(function HearotSection({
   const dir = getUiDir(uiLang);
 
   return (
-    <section className="hearot-section" aria-label={dict.hearotHeading}>
+    <section
+      className="hearot-section"
+      aria-label={dict.hearotHeading}
+      data-apparatus-band="tziyunim"
+    >
       <div className="sefer-divider-heading" dir={dir}>
-        {dict.hearotHeading}
+        {dict.tziyunimBandHeading}
       </div>
       <div className="hearot-two-col">
         {numberedCits.map((c) => {
@@ -303,6 +418,7 @@ const HearotSection = memo(function HearotSection({
           const snipText = (
             isUnconf ? c.source_anchor?.exact_text : c.canonical_excerpt_he
           )?.trim() ?? "";
+          const earlierNum = notePointers[c.citation_id];
 
           return (
             <a
@@ -326,6 +442,11 @@ const HearotSection = memo(function HearotSection({
                 <span className="heara-ref" dir="rtl">
                   {refUi}
                 </span>
+                {earlierNum !== undefined && (
+                  <span className="note-to-note-chip" dir={dir}>
+                    ({dict.seeEarlierNoteLink(earlierNum)})
+                  </span>
+                )}
                 {isUnconf ? (
                   <span
                     className="badge-unconfirmed"
@@ -948,6 +1069,16 @@ const MaamarFooterNav = memo(function MaamarFooterNav({
 export const SeferReader = memo(function SeferReader(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const studyMode = useAppSelector((s) => s.studyMode);
+  const readingLens = useAppSelector((s) => s.readingLens);
+  const showInlineSubheadings = useAppSelector((s) => s.showInlineSubheadings);
+  const showPivotBold = useAppSelector((s) => s.showPivotBold);
+  const wordLookupMode = useAppSelector((s) => s.wordLookupMode);
+  const isCompassOpen = useAppSelector((s) => s.isCompassOpen);
+  const pinnedPanes = useAppSelector((s) => s.pinnedPanes);
+  const inlinePopinSegs = useAppSelector((s) => s.inlinePopinSegs);
+  const sharedLayer = useAppSelector((s) => s.sharedLayer);
+  const graph = useAppSelector((s) => s.graph);
+  const manifest = useAppSelector((s) => s.manifest);
   const showNikud = useAppSelector((s) => s.showNikud);
   const showPunct = useAppSelector((s) => s.showPunct);
   const tocAxis = useAppSelector((s) => s.tocAxis);
@@ -989,6 +1120,102 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
         : [],
     [currentMaamar],
   );
+
+  const notePointers = useMemo<Readonly<Record<string, number>>>(
+    () => computeNoteToNotePointers(numberedCits),
+    [numberedCits],
+  );
+
+  const pivotRangesBySeg = useMemo<
+    Readonly<Record<number, readonly { readonly start: number; readonly end: number }[]>>
+  >(() => {
+    if (!showPivotBold || currentMaamar === null) return {};
+    const map: Record<number, readonly { readonly start: number; readonly end: number }[]> = {};
+    for (const seg of currentMaamar.segments) {
+      const ranges = findDiscoursePivotRanges(seg.source_raw);
+      if (ranges.length > 0) map[seg.seg_index] = ranges;
+    }
+    return map;
+  }, [currentMaamar, showPivotBold]);
+
+  const topologyPath =
+    manifest?.entrypoints.graph_topology ?? "data/indexes/graph_topology.json";
+  const hasTopologyFile = hasDataModule(topologyPath);
+  const { data: topologyDoc } = useQuery({
+    queryKey: queryKeys.graphTopology(topologyPath),
+    queryFn: () => loadData(topologyPath),
+    enabled: (isCompassOpen || readingLens >= 3) && hasTopologyFile,
+  });
+
+  const curSectionId = currentMaamar?.section_id ?? "";
+  const graphDetailPattern =
+    manifest?.entrypoints.graph_details_pattern ??
+    "data/indexes/graph_details/{section_id}.json";
+  const graphDetailPath =
+    curSectionId !== ""
+      ? graphDetailPattern.replace("{section_id}", curSectionId)
+      : "";
+  const hasGraphDetailFile =
+    graphDetailPath !== "" && hasDataModule(graphDetailPath);
+  const { data: sectionGraphDetail } = useQuery({
+    queryKey: queryKeys.graphDetails(curSectionId || "none"),
+    queryFn: () => loadData<GraphDocument>(graphDetailPath),
+    enabled: (isCompassOpen || readingLens >= 3) && hasGraphDetailFile,
+  });
+
+  const effectiveGraphDoc = sectionGraphDetail ?? graph;
+
+  const compassQuadrants = useMemo(
+    () =>
+      isCompassOpen && currentMaamar !== null
+        ? buildCompassQuadrants(
+            currentMaamar,
+            tocById,
+            effectiveGraphDoc,
+            topologyDoc,
+            actions.buildMaamarUrl,
+          )
+        : {
+            topRoots: [],
+            rightPredecessors: [],
+            leftEvolutions: [],
+            bottomConcepts: [],
+          },
+    [
+      actions.buildMaamarUrl,
+      currentMaamar,
+      effectiveGraphDoc,
+      isCompassOpen,
+      tocById,
+      topologyDoc,
+    ],
+  );
+
+  const backlinks = useMemo(
+    () =>
+      readingLens >= 3 && currentMaamar !== null
+        ? buildBacklinksForMaamar(
+            currentMaamar,
+            tocById,
+            effectiveGraphDoc,
+            topologyDoc,
+          )
+        : [],
+    [currentMaamar, effectiveGraphDoc, readingLens, tocById, topologyDoc],
+  );
+
+  const sharedAnnsBySeg = useMemo(() => {
+    if (sharedLayer === null || sharedLayer.maamarId !== currentMaamar?.maamar_id) {
+      return {};
+    }
+    const grouped: Record<number, (typeof sharedLayer.items)[number][]> = {};
+    for (const item of sharedLayer.items) {
+      const list = grouped[item.segIndex] ?? [];
+      list.push(item);
+      grouped[item.segIndex] = list;
+    }
+    return grouped;
+  }, [currentMaamar?.maamar_id, sharedLayer]);
 
   const citsBySeg = useMemo<Readonly<Record<number, readonly NumberedCitation[]>>>(
     () => {
@@ -1113,6 +1340,7 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
       currentMaamar,
       showPunct,
       studyMode,
+      readingLens,
       tocAxis,
       deferredTocQuery,
       highlightedKushyaId,
@@ -1144,7 +1372,7 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
     }
     return map;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [actions, currentMaamar, studyMode, tocAxis, deferredTocQuery, highlightedKushyaId, revealedKey]);
+  }, [actions, currentMaamar, studyMode, readingLens, tocAxis, deferredTocQuery, highlightedKushyaId, revealedKey]);
 
   const getSubCitHref = useCallback(
     (subIndex: number) => subCitHrefMap.get(subIndex) ?? buildCitHref,
@@ -1445,6 +1673,33 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
       const targetEl = e.target as Element | null;
       if (targetEl === null) return;
 
+      if (
+        (e.altKey || wordLookupMode) &&
+        e.button === 0 &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        targetEl.closest(
+          "button, .cit-sup, .heara-item, .ayen-od-link, .seg-tool-btn, .seg-num-pill",
+        ) === null
+      ) {
+        const hit = extractClickedHebrewWord(e);
+        if (hit !== null) {
+          e.preventDefault();
+          e.stopPropagation();
+          hidePreview();
+          const segObj = currentMaamar?.segments.find(
+            (s) => s.seg_index === hit.segIndex,
+          );
+          actions.openWordLookup?.({
+            ...hit,
+            ...(segObj?.sefaria_segment_ref !== undefined
+              ? { sefariaRef: segObj.sefaria_segment_ref }
+              : {}),
+          });
+          return;
+        }
+      }
+
       const trigger = targetEl.closest(".rt-abbr, .term-gloss, .text-typo");
       if (trigger !== null && trigger.closest(".self-ref-link") === null) {
         if (
@@ -1519,7 +1774,7 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
         }
       }
     },
-    [hidePreview],
+    [actions, currentMaamar?.segments, hidePreview, wordLookupMode],
   );
 
   const handleKeyDown = useCallback((e: KeyboardEvent<HTMLElement>): void => {
@@ -1579,6 +1834,10 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
   );
   const handleReportSeg = useCallback(
     (sIdx: number) => actions.reportMistakeFromSegment?.(sIdx),
+    [actions],
+  );
+  const handleUnpinPopin = useCallback(
+    (paneId: string, sIdx: number) => actions.unpinStudyPane?.(paneId, sIdx),
     [actions],
   );
 
@@ -1665,9 +1924,54 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
     const lastTrail =
       returnTrail.length > 0 ? returnTrail[returnTrail.length - 1] : undefined;
     const pinnedKushya = activeKushya ?? kushyos[0];
+    const showMavo = readingLens >= 2 || isKinyan;
+    const isLensClean = !isKinyan && readingLens === 0;
+    const activeSharedLayer =
+      sharedLayer !== null && sharedLayer.maamarId === m.maamar_id
+        ? sharedLayer
+        : null;
+    const qrTargetUrl =
+      (typeof window !== "undefined" ? window.location.origin : "https://shem-mishmuel.org") +
+      (actions.buildMaamarUrl?.(m.maamar_id) ?? `/maamar/${m.maamar_id}`);
+    const qrPath = getQrPathForUrl(qrTargetUrl);
 
     return (
       <>
+        {activeSharedLayer !== null && (
+          <div className="shared-layer-banner no-print" dir={dir}>
+            <span>
+              <strong>
+                {dict.sharedLayerBannerLead(activeSharedLayer.items.length)}
+              </strong>
+            </span>
+            <div style={{ display: "inline-flex", gap: "0.4rem" }}>
+              <button
+                type="button"
+                className="kinyan-reveal-btn"
+                onClick={() => actions.importSharedLayer?.()}
+              >
+                {dict.sharedLayerImportBtn}
+              </button>
+              <button
+                type="button"
+                className="subtle-btn"
+                onClick={() => actions.dismissSharedLayer?.()}
+              >
+                {dict.sharedLayerDismissBtn}
+              </button>
+            </div>
+          </div>
+        )}
+
+        <CompassEgoGraph
+          isOpen={isCompassOpen}
+          centerTitleHe={m.title.header_he}
+          centerSubHe={occChipText}
+          quadrants={compassQuadrants}
+          uiLang={uiLang}
+          onClose={() => actions.toggleCompass?.()}
+        />
+
         {lastTrail !== undefined && (
           <div className="return-trail-bar no-print" dir={dir}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
@@ -1733,24 +2037,44 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
               {m.title.subtitle_he}
             </p>
           )}
+          <div className="print-only-qr" aria-hidden="true">
+            <svg
+              width="66"
+              height="66"
+              viewBox={`0 0 ${String(qrPath.size)} ${String(qrPath.size)}`}
+              shapeRendering="crispEdges"
+            >
+              <rect
+                width={qrPath.size}
+                height={qrPath.size}
+                fill="#ffffff"
+              />
+              <path d={qrPath.pathD} fill="#111111" />
+            </svg>
+            <div className="print-qr-caption">{dict.printQrCaption}</div>
+          </div>
         </header>
 
-        <MavoSection
-          maamar={m}
-          uiLang={uiLang}
-          isKinyan={isKinyan}
-          mavoVeiled={mavoVeiled}
-          highlightedKushyaId={highlightedKushyaId}
-          currentSegIndex={currentSegIndex}
-          currentSubSegIndex={currentSubSegIndex}
-          revealedKey={revealedKey}
-          actions={actions}
-        />
+        {showMavo && (
+          <>
+            <MavoSection
+              maamar={m}
+              uiLang={uiLang}
+              isKinyan={isKinyan}
+              mavoVeiled={mavoVeiled}
+              highlightedKushyaId={highlightedKushyaId}
+              currentSegIndex={currentSegIndex}
+              currentSubSegIndex={currentSubSegIndex}
+              revealedKey={revealedKey}
+              actions={actions}
+            />
 
-        {m.mavo !== undefined && (
-          <div className="mavo-fleuron" aria-hidden="true">
-            · · ·
-          </div>
+            {m.mavo !== undefined && (
+              <div className="mavo-fleuron" aria-hidden="true">
+                · · ·
+              </div>
+            )}
+          </>
         )}
 
         {isKinyan && (
@@ -1798,9 +2122,10 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
                 : tirutzSegs.has(sIdx)
                   ? "highlighted-tirutz"
                   : "";
-            const opened =
-              studyMode === "elucidated" ||
-              kinyanRevealed.has(`seg-${String(sIdx)}`);
+            const opened = isKinyan
+              ? kinyanRevealed.has(`seg-${String(sIdx)}`)
+              : !isLensClean || kinyanRevealed.has(`seg-${String(sIdx)}`);
+            const showSegCitations = readingLens >= 2 || isKinyan;
             const isBookmarked = !isYearHdr && bookmarkedSegs.has(sIdx);
             const segMistakeCount = !isYearHdr ? (mistakeCountsBySeg.get(sIdx) ?? 0) : 0;
             const segNote = !isYearHdr ? (notesBySeg[sIdx] ?? null) : null;
@@ -1822,12 +2147,29 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
                 key={`${m.maamar_id}-${String(sIdx)}`}
                 maamarId={m.maamar_id}
                 segment={seg}
-                citations={citsBySeg[sIdx] ?? emptyCits}
-                selfRefs={selfRefsBySeg[sIdx] ?? emptySelfRefs}
+                citations={
+                  showSegCitations ? (citsBySeg[sIdx] ?? emptyCits) : emptyCits
+                }
+                selfRefs={
+                  showSegCitations
+                    ? (selfRefsBySeg[sIdx] ?? emptySelfRefs)
+                    : emptySelfRefs
+                }
                 tier2Pars={tier2BySeg[sIdx] ?? emptyTier2}
                 tocById={tocById}
                 uiLang={uiLang}
                 studyMode={studyMode}
+                readingLens={readingLens}
+                showInlineSubheadings={showInlineSubheadings}
+                {...(pivotRangesBySeg[sIdx] !== undefined
+                  ? { pivotRanges: pivotRangesBySeg[sIdx] }
+                  : {})}
+                {...(inlinePopinSegs[sIdx] !== undefined
+                  ? { inlinePopins: inlinePopinSegs[sIdx] }
+                  : {})}
+                {...(sharedAnnsBySeg[sIdx] !== undefined
+                  ? { sharedAnnotations: sharedAnnsBySeg[sIdx] }
+                  : {})}
                 showNikud={showNikud}
                 showPunct={showPunct}
                 opened={opened}
@@ -1855,30 +2197,49 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
                 onRemoveHighlight={handleRemoveHighlight}
                 onCopySeg={handleCopySeg}
                 onReportSeg={handleReportSeg}
+                onUnpinPopin={handleUnpinPopin}
               />
             );
           })}
         </div>
 
-        <HearotSection
-          numberedCits={numberedCits}
-          uiLang={uiLang}
-          buildCitHref={buildCitHref}
-        />
+        {readingLens >= 1 && !isKinyan && (
+          <BiurimSection maamar={m} uiLang={uiLang} />
+        )}
 
-        <IyunimSection
-          tier1Pars={tier1Pars}
-          triad={triad}
-          tocById={tocById}
-          uiLang={uiLang}
-          actions={actions}
-        />
+        {(readingLens >= 2 || isKinyan) && (
+          <HearotSection
+            numberedCits={numberedCits}
+            notePointers={notePointers}
+            uiLang={uiLang}
+            buildCitHref={buildCitHref}
+          />
+        )}
 
-        <RelatedThemesSection
-          memberThemes={memberThemes}
-          uiLang={uiLang}
-          actions={actions}
-        />
+        {readingLens >= 3 && (
+          <>
+            <IyunimSection
+              tier1Pars={tier1Pars}
+              triad={triad}
+              tocById={tocById}
+              uiLang={uiLang}
+              actions={actions}
+            />
+
+            <RelatedThemesSection
+              memberThemes={memberThemes}
+              uiLang={uiLang}
+              actions={actions}
+            />
+
+            <BacklinksFooter
+              currentMaamarTitleHe={m.title.header_he}
+              items={backlinks}
+              tocById={tocById}
+              uiLang={uiLang}
+            />
+          </>
+        )}
 
         <MaamarFooterNav
           prevM={prevM}
@@ -1906,24 +2267,32 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
         />
       </div>
 
+      <GraphTrailBar />
       <StudyControlsBar />
       <MiniOutline />
 
-      <article
-        id="sefer-sheet"
-        className="sefer-sheet"
-        ref={sheetRef}
-        onPointerOver={handlePointerOver}
-        onPointerOut={handlePointerOut}
-        onFocus={handleFocus}
-        onBlur={handleBlur}
-        onClick={handleClick}
-        onKeyDown={handleKeyDown}
-      >
-        {renderSheetBody()}
-      </article>
+      <div className={pinnedPanes.length > 0 ? "reader-with-desk" : undefined}>
+        <article
+          id="sefer-sheet"
+          className="sefer-sheet"
+          ref={sheetRef}
+          onPointerOver={handlePointerOver}
+          onPointerOut={handlePointerOut}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
+          onClick={handleClick}
+          onKeyDown={handleKeyDown}
+        >
+          {renderSheetBody()}
+        </article>
+        <SlidingPaneStack />
+      </div>
 
       <InlinePopover />
+      <WordLookupPopover
+        generateWordCandidates={generateWordLookupCandidates}
+        fetchLiveSefariaWords={queryLiveSefariaWords}
+      />
       <SelectionToolbar />
     </main>
   );

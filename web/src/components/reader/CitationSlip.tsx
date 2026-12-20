@@ -48,6 +48,11 @@ import {
   isSourceTextUnavailable,
   safeHttpUrl,
 } from "../../utils/format.ts";
+import { getNumberedCitations } from "../../../ui-helpers.js";
+import {
+  buildDiyukWordAlignment,
+  computeNoteToNotePointers,
+} from "../../reader/engineAdapters.ts";
 import { getCitationSealStatus } from "../../utils/sealStatus.ts";
 import { ChainChips } from "../common/ChainChips.tsx";
 import { HighlightedExcerpt } from "../common/HighlightedExcerpt.tsx";
@@ -55,12 +60,16 @@ import {
   ChevronEndIcon,
   ChevronStartIcon,
   CloseIcon,
+  ColumnsIcon,
+  DiffIcon,
   ExternalLinkIcon,
   FlagIcon,
+  PinBesideIcon,
   VerificationSeal,
 } from "../common/Icons.tsx";
 import { SourceLicenseBar } from "../common/SourceLicenseBar.tsx";
 import styles from "./CitationSlip.module.css";
+import { DiyukWordDiff } from "./DiyukWordDiff.tsx";
 import { InSeferSnippetRow } from "./InSeferSnippetRow.tsx";
 
 type CitTabId = "witnesses" | "expounders" | "parallels" | "insefer" | "search" | "verify";
@@ -72,6 +81,7 @@ interface CardTabState {
   readonly parTab: ParTabId | null;
   readonly srTab: SrTabId | null;
   readonly expanded: boolean;
+  readonly diyukOpen: boolean | null;
 }
 
 const EMPTY_CARD_TAB_STATE: CardTabState = {
@@ -79,6 +89,7 @@ const EMPTY_CARD_TAB_STATE: CardTabState = {
   parTab: null,
   srTab: null,
   expanded: false,
+  diyukOpen: null,
 };
 
 type SlipEntry =
@@ -208,6 +219,7 @@ function highlightFullSourceSpan(sheet: HTMLElement, entry: SlipEntry): void {
 
 export const CitationSlip = memo(function CitationSlip(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
+  const readingLens = useAppSelector((s) => s.readingLens);
   const currentMaamar = useAppSelector((s) => s.currentMaamar);
   const currentMaamarId = useAppSelector((s) => s.currentMaamarId);
   const cit = useAppSelector((s) => s.activeDrawerCit);
@@ -230,6 +242,15 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
 
   const slipRef = useRef<HTMLDivElement | null>(null);
   const activeSpanRef = useRef<HTMLElement | null>(null);
+
+  const numberedCitations = useMemo(
+    () => (currentMaamar !== null ? getNumberedCitations(currentMaamar) : []),
+    [currentMaamar],
+  );
+  const notePointers = useMemo(
+    () => computeNoteToNotePointers(numberedCitations),
+    [numberedCitations],
+  );
 
   const activeEntry: SlipEntry | null = useMemo(() => {
     if (cit !== null) {
@@ -757,6 +778,55 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
       }
     };
 
+    const earlierNoteNum = notePointers[c.citation_id];
+    const earlierCit =
+      earlierNoteNum !== undefined
+        ? numberedCitations.find((nc) => nc._num === earlierNoteNum)
+        : undefined;
+    const earlierNoteHref =
+      earlierCit !== undefined && currentMaamarId !== null
+        ? actions.buildMaamarUrl?.(currentMaamarId, {
+            seg: earlierCit.seg_index,
+            footnote: String(earlierCit._num),
+          }) ?? ""
+        : "";
+
+    const quoteExactHe = (
+      activeExtra?.exact_text ??
+      c.source_anchor?.exact_text ??
+      ""
+    ).trim();
+    const canShowDiyukDiff =
+      !isUnavail && quoteExactHe !== "" && rawExcerpt.trim() !== "";
+    const isDiyukOpen =
+      canShowDiyukDiff && (cardTabs.diyukOpen ?? readingLens === 4);
+    const diyukAlignment = isDiyukOpen
+      ? buildDiyukWordAlignment(quoteExactHe, rawExcerpt)
+      : null;
+
+    const handlePinCit = (mode: "desk" | "popin"): void => {
+      if (currentMaamarId === null) return;
+      actions.pinStudyPane?.(
+        {
+          id: `cit:${c.citation_id}`,
+          kind: "citation",
+          maamarId: currentMaamarId,
+          segIndex: c.seg_index,
+          titleHe: refUi,
+          subMetaHe: c.category ?? "",
+          excerptHe: isUnavail
+            ? (c.source_anchor?.exact_text ?? "")
+            : rawExcerpt.slice(0, 650),
+          ...(c.biur_note_he !== undefined && c.biur_note_he !== ""
+            ? { noteHe: c.biur_note_he }
+            : {}),
+          ...(primaryUrl !== "" ? { externalUrl: primaryUrl } : {}),
+          collapsed: false,
+        },
+        mode,
+      );
+    };
+
     return (
       <>
         <div className={styles["header"] ?? ""} data-slip-header="1" dir={dir}>
@@ -788,6 +858,48 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
           </div>
 
           <div className={styles["headerActions"] ?? ""}>
+            {canShowDiyukDiff && (
+              <button
+                type="button"
+                className={styles["headerBtn"] ?? ""}
+                data-toggle-diyuk="1"
+                aria-expanded={isDiyukOpen}
+                title={dict.diyukDiffToggleBtn}
+                onClick={() => {
+                  patchTabState(entry.key, (prev) => ({
+                    ...prev,
+                    diyukOpen: !(prev.diyukOpen ?? readingLens === 4),
+                  }));
+                }}
+              >
+                <DiffIcon size={13} />
+                <span>{dict.diyukDiffToggleBtn}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className={styles["headerBtn"] ?? ""}
+              data-pin-desk="1"
+              title={dict.pinToStudyDeskBtn}
+              aria-label={dict.pinToStudyDeskBtn}
+              onClick={() => {
+                handlePinCit("desk");
+              }}
+            >
+              <ColumnsIcon size={13} />
+            </button>
+            <button
+              type="button"
+              className={styles["headerBtn"] ?? ""}
+              data-pin-popin="1"
+              title={dict.pinInlinePopinBtn}
+              aria-label={dict.pinInlinePopinBtn}
+              onClick={() => {
+                handlePinCit("popin");
+              }}
+            >
+              <PinBesideIcon size={13} />
+            </button>
             {primaryUrl !== "" && (
               <a
                 className={styles["headerBtn"] ?? ""}
@@ -848,6 +960,35 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
 
         <div className={styles["scrollArea"]} data-slip-scroll="1">
           <div className={styles["layerOne"] ?? ""} dir="rtl">
+            {earlierCit !== undefined &&
+              earlierNoteNum !== undefined &&
+              earlierNoteHref !== "" && (
+                <div style={{ marginBottom: "0.4rem" }} dir={dir}>
+                  <a
+                    className="note-to-note-chip"
+                    href={earlierNoteHref}
+                    data-note-pointer={earlierNoteNum}
+                    dir={dir}
+                    onClick={(e) => {
+                      if (isPlainLeftClick(e)) {
+                        pushNestedFromCard(entry, `cit:${earlierCit.citation_id}:0`);
+                      }
+                    }}
+                  >
+                    {dict.seeEarlierNoteLink(earlierNoteNum)}
+                  </a>
+                </div>
+              )}
+            {c.biur_note_he !== undefined && c.biur_note_he !== "" && (
+              <div
+                className="shared-standoff-chip"
+                data-slip-biur-tier="1"
+                style={{ marginBottom: "0.45rem" }}
+                dir="rtl"
+              >
+                <strong>{dict.slipTabBiur}:</strong> {c.biur_note_he}
+              </div>
+            )}
             {isUnavail ? (
               <div className={styles["unavailableNote"] ?? ""} dir={dir}>
                 <div className={styles["unavailableLead"] ?? ""}>{dict.slipUnavailableNote}</div>
@@ -882,6 +1023,15 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                   >
                     {isExcerptExpanded ? dict.slipShowLess : dict.slipShowMore}
                   </button>
+                )}
+                {diyukAlignment !== null && (
+                  <DiyukWordDiff
+                    alignment={diyukAlignment}
+                    uiLang={uiLang}
+                    {...(c.diyuk_check?.girsa_variant_note_he !== undefined
+                      ? { girsaNoteHe: c.diyuk_check.girsa_variant_note_he }
+                      : {})}
+                  />
                 )}
               </>
             )}
@@ -1413,6 +1563,37 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             </span>
           </div>
           <div className={styles["headerActions"] ?? ""}>
+            {currentMaamarId !== null && (
+              <button
+                type="button"
+                className={styles["headerBtn"] ?? ""}
+                data-pin-desk="1"
+                title={dict.pinToStudyDeskBtn}
+                aria-label={dict.pinToStudyDeskBtn}
+                onClick={() => {
+                  actions.pinStudyPane?.(
+                    {
+                      id: `par:${p.parallel_id}`,
+                      kind: "parallel",
+                      maamarId: currentMaamarId,
+                      segIndex: p.seg_index,
+                      titleHe: pRefUi,
+                      subMetaHe: [streamLbl, authorUi].filter(Boolean).join(" · "),
+                      excerptHe: (p.target_excerpt_he ?? "").slice(0, 650),
+                      ...(p.footnote_he !== undefined && p.footnote_he !== ""
+                        ? { noteHe: p.footnote_he }
+                        : {}),
+                      ...(extHref !== "" ? { externalUrl: extHref } : {}),
+                      ...(internalHref !== "" ? { internalHref } : {}),
+                      collapsed: false,
+                    },
+                    "desk",
+                  );
+                }}
+              >
+                <ColumnsIcon size={13} />
+              </button>
+            )}
             {extHref !== "" && (
               <a
                 className={styles["headerBtn"] ?? ""}

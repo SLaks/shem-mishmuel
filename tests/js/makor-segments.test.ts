@@ -24,6 +24,7 @@ function flattenVisibleText(nodes: readonly MakorNode[]): string {
       case "gloss":
       case "cit-phrase":
       case "self-ref":
+      case "pivot":
         out += flattenVisibleText(n.children);
         break;
     }

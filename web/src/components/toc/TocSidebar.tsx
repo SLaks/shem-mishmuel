@@ -20,6 +20,7 @@ import {
   sectionTitleUi,
 } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
+import { classifyMaamarTimeBucket } from "../../reader/engineAdapters.ts";
 import type {
   TocAxis,
   TocEntry,
@@ -91,6 +92,7 @@ const TocMaamarLink = memo(function TocMaamarLink({
 }: MaamarLinkProps): ReactNode {
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
+  const timeBucket = classifyMaamarTimeBucket(entry);
   return (
     <a
       className={`toc-maamar-btn${isActive ? " active" : ""}`}
@@ -124,6 +126,13 @@ const TocMaamarLink = memo(function TocMaamarLink({
             )}
           </span>
         )}
+        <span
+          className={`toc-time-pill bucket-${timeBucket}`}
+          data-time-bucket={timeBucket}
+          dir={dir}
+        >
+          {dict.tocTimeBucket(timeBucket)}
+        </span>
         <span className="toc-meta-mini" dir={dir}>
           {dict.tocItemMeta(
             entry.stats.estimated_minutes,
@@ -146,6 +155,7 @@ export const TocSidebar = memo(function TocSidebar(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const activeView = useAppSelector((s) => s.activeView);
   const studyMode = useAppSelector((s) => s.studyMode);
+  const readingLens = useAppSelector((s) => s.readingLens);
   const toc = useAppSelector((s) => s.toc);
   const flatTocList = useAppSelector((s) => s.flatTocList);
   const tocById = useAppSelector((s) => s.tocById);
@@ -246,7 +256,7 @@ export const TocSidebar = memo(function TocSidebar(): ReactNode {
       hrefSuffix: tmpl.slice(idx + marker.length),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [actions, actionsReady, studyMode, tocAxis, tocQuery]);
+  }, [actions, actionsReady, studyMode, readingLens, tocAxis, tocQuery]);
 
   const renderEntryItem = (entry: TocEntry): ReactNode => (
     <TocMaamarLink

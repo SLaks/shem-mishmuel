@@ -36,10 +36,10 @@ test.describe("Bilingual Localization (עב | EN) & BiDi Isolation", () => {
     ).toBeVisible();
 
     await expect(
-      page.getByRole("link", { name: "Study Edition" })
+      page.getByRole("link", { name: /Clean Page/ })
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Source Text Only" })
+      page.getByRole("link", { name: /Beit Midrash/ })
     ).toBeVisible();
     await expect(
       page.getByRole("link", { name: "Kinyan Mode (Active)" })
@@ -83,7 +83,7 @@ test.describe("Bilingual Localization (עב | EN) & BiDi Isolation", () => {
     await page.reload();
     await waitForReaderReady(page, firstMaamar.title.header_he);
     await expect(
-      page.getByRole("link", { name: "Study Edition" })
+      page.getByRole("link", { name: /Beit Midrash/ })
     ).toBeVisible();
     await prefsBtn.click();
     await expect(
@@ -94,7 +94,7 @@ test.describe("Bilingual Localization (עב | EN) & BiDi Isolation", () => {
     // Toggle back to Hebrew via L shortcut
     await page.keyboard.press("l");
     await expect(
-      page.getByRole("link", { name: "מהדורת עיון", exact: true })
+      page.getByRole("link", { name: /בית מדרש/ })
     ).toBeVisible();
     await prefsBtn.click();
     await expect(heBtn).toHaveAttribute("aria-pressed", "true");
