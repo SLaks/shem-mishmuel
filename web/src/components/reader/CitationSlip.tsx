@@ -2282,9 +2282,22 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             ? resolveSlipCardHeightStyle(customSize?.height, fitToContent)
             : undefined;
 
+        const isDuplicateCitInStack =
+          entry.kind === "cit" &&
+          displayEntries.some(
+            (other, oIdx) =>
+              oIdx !== idx &&
+              other.entry.kind === "cit" &&
+              other.entry.cit.citation_id === entry.cit.citation_id,
+          );
+        const cardKey =
+          entry.kind === "cit" && !isDuplicateCitInStack
+            ? `cit:${entry.cit.citation_id}`
+            : entry.key;
+
         return (
           <aside
-            key={entry.key}
+            key={cardKey}
             className={cardCls}
             style={cardStyle}
             role="dialog"
