@@ -1310,7 +1310,35 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
 
         {isTopCard && overlapIds.length > 1 && overlapIdx >= 0 && (
           <div className={styles["overlapBar"] ?? ""} dir={dir}>
-            <span>{dict.slipOverlapLabel(overlapIdx + 1, overlapIds.length)}</span>
+            {(() => {
+              const viaLabel = (firstVia?.display_he ?? firstVia?.sefaria_ref ?? "").trim();
+              if (viaLabel !== "") {
+                return (
+                  <span>
+                    {dict.citedViaLabel}{" "}
+                    <bdi dir="rtl">{viaLabel}</bdi>
+                  </span>
+                );
+              }
+              const otherOverlapId = overlapIds.find((id) => id !== c.citation_id);
+              const otherOverlapCit =
+                otherOverlapId !== undefined
+                  ? allCitations.find((item) => item.citation_id === otherOverlapId)
+                  : undefined;
+              if (otherOverlapCit !== undefined) {
+                const otherRef = formatRefUi(
+                  otherOverlapCit.sefaria_ref,
+                  otherOverlapCit.display_ref_he,
+                );
+                return (
+                  <span>
+                    {dict.citedViaLabel}{" "}
+                    <bdi dir="rtl">{otherRef}</bdi>
+                  </span>
+                );
+              }
+              return <span>{dict.slipOverlapLabel(overlapIdx + 1, overlapIds.length)}</span>;
+            })()}
             <div className={styles["overlapBarActions"] ?? ""}>
               <button
                 type="button"
