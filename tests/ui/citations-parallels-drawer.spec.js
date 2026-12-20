@@ -654,4 +654,83 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await expect(colSlip.locator("details[open]").first()).toBeVisible();
     await expect(colSlip.locator("details[open] mark").first()).toBeVisible({ timeout: 10_000 });
   });
+
+  test("clears stacked slip state after closing or switching away, and shows Cited via / Cites links without prev/next buttons", async ({
+    page,
+  }) => {
+    const miketz = loadMaamar("miketz-5675-01");
+    await page.goto("/maamar/miketz-5675-01/2?footnote=5");
+    await waitForReaderReady(page, miketz.title.header_he);
+
+    // Inner source (fn 5) opens alone
+    const dialogs = page.locator('#citation-slip aside[role="dialog"]');
+    await expect(dialogs).toHaveCount(1);
+
+    // Click outer source link (fn 2) inside the inner source's card header
+    const outerLink = dialogs.first().locator("a", { hasText: "בראשית רבה פ״ט:ג׳" }).first();
+    await expect(outerLink).toBeVisible();
+    await outerLink.click();
+
+    // Now both cards are stacked (outer above inner)
+    await expect(dialogs).toHaveCount(2);
+    const topBox = await dialogs.nth(0).boundingBox();
+    const ctxBox = await dialogs.nth(1).boundingBox();
+    expect(topBox && ctxBox && topBox.y < ctxBox.y).toBe(true);
+
+    // Close both using Escape (pops top card first, then closes remaining card)
+    await page.keyboard.press("Escape");
+    await expect(dialogs).toHaveCount(1);
+    await page.keyboard.press("Escape");
+    await expect(dialogs).toHaveCount(0);
+
+    // Reopening the outer source directly MUST open only 1 popup (never resurrecting the old inner card)
+    await page.goto("/maamar/miketz-5675-01/2?footnote=2");
+    await waitForReaderReady(page, miketz.title.header_he);
+    await expect(dialogs).toHaveCount(1);
+
+    // Same regression check via outside-click close after stacking
+    await page.goto("/maamar/miketz-5675-01/2?footnote=5");
+    await waitForReaderReady(page, miketz.title.header_he);
+    await expect(dialogs).toHaveCount(1);
+    await dialogs.first().locator("a", { hasText: "בראשית רבה פ״ט:ג׳" }).first().click();
+    await expect(dialogs).toHaveCount(2);
+
+    // Click outside on the maamar heading to close both at once
+    await page.getByRole("heading", { name: miketz.title.header_he }).click();
+    await expect(dialogs).toHaveCount(0);
+
+    // Re-click the outer source directly in the text -> MUST open only 1 popup
+    const outerSup = page.locator('.cit-sup[data-cit-id="cit-miketz-5675-01-03"]').first();
+    await outerSup.scrollIntoViewIfNeeded();
+    await outerSup.click();
+    await expect(dialogs).toHaveCount(1);
+
+    // Switch directly from stacked pair to an unrelated citation -> stack resets
+    await page.goto("/maamar/miketz-5675-01/2?footnote=5");
+    await waitForReaderReady(page, miketz.title.header_he);
+    await dialogs.first().locator("a", { hasText: "בראשית רבה פ״ט:ג׳" }).first().click();
+    await expect(dialogs).toHaveCount(2);
+    await page.goto("/maamar/miketz-5675-01/2?footnote=1");
+    await waitForReaderReady(page, miketz.title.header_he);
+    await expect(dialogs).toHaveCount(1);
+    await page.goto("/maamar/miketz-5675-01/2?footnote=2");
+    await waitForReaderReady(page, miketz.title.header_he);
+    await expect(dialogs).toHaveCount(1);
+
+    // Verify overlap bar uses "Cited via:" / "Cites:" links with no Prev/Next buttons
+    await page.keyboard.press("Escape");
+    await expect(dialogs).toHaveCount(0);
+    await page.keyboard.press("l"); // EN mode
+    const outerPhrase = page
+      .locator('.cit-phrase[data-cit-ids~="cit-miketz-5675-01-03"][data-cit-ids~="cit-vag-miketz-5675-01-02-050"]')
+      .first();
+    await outerPhrase.scrollIntoViewIfNeeded();
+    await outerPhrase.click();
+    await expect(dialogs).toHaveCount(1);
+    const activeSlip = dialogs.first();
+    await expect(activeSlip.getByRole("button", { name: /Previous overlap|Next overlap/i })).toHaveCount(0);
+    await expect(activeSlip).toContainText(/Cited via:|Cites:/);
+    // Switch back to Hebrew
+    await page.keyboard.press("l");
+  });
 });

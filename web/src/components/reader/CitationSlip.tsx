@@ -399,12 +399,6 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
   }, [actions, anchorIdx, cit, currentMaamar, currentMaamarId, footnoteNum, par, sr]);
 
   const activeKey = activeEntry?.key ?? "";
-  if (prevActiveKey !== activeKey) {
-    setPrevActiveKey(activeKey);
-    if (manualHeightKey !== null) {
-      setManualHeightKey(null);
-    }
-  }
 
   const [tabStates, setTabStates] = useState<Readonly<Record<string, CardTabState>>>({});
   const [stackState, setStackState] = useState<{
@@ -412,6 +406,20 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     readonly activeKey: string;
     readonly parents: readonly SlipEntry[];
   }>({ maamarId: null, activeKey: "", parents: [] });
+
+  if (prevActiveKey !== activeKey) {
+    setPrevActiveKey(activeKey);
+    if (manualHeightKey !== null) {
+      setManualHeightKey(null);
+    }
+    const isPartOfCurrentStack =
+      stackState.maamarId === currentMaamarId &&
+      (stackState.activeKey === activeKey ||
+        stackState.parents.some((p) => p.key === activeKey));
+    if (stackState.parents.length > 0 && !isPartOfCurrentStack) {
+      setStackState({ maamarId: null, activeKey: "", parents: [] });
+    }
+  }
 
   const contextParents = useMemo<readonly SlipEntry[]>(() => {
     if (activeEntry === null || stackState.maamarId !== currentMaamarId) {
