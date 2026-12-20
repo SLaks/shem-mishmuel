@@ -14,6 +14,11 @@ import {
 } from "../../i18n/strings.ts";
 import { getAppBridgeActions } from "../../state/appBridge.ts";
 import type { TocEntry, UiLang } from "../../types/corpus.ts";
+import { LiturgyIcon } from "../common/Icons.tsx";
+import {
+  CrossYearMatrixView,
+  type CrossYearGroupView,
+} from "./CrossYearMatrixView.tsx";
 
 export interface SciteIntentTally {
   readonly intentKey: string;
@@ -25,6 +30,7 @@ export interface SciteIntentTally {
 export interface SciteReverseSourceItem {
   readonly sourceRef: string;
   readonly displayHe: string;
+  readonly category?: string;
   readonly totalCitations: number;
   readonly tallies: readonly SciteIntentTally[];
   readonly angleGroups: readonly {
@@ -33,6 +39,7 @@ export interface SciteReverseSourceItem {
     readonly occurrences: readonly {
       readonly maamarId: string;
       readonly segIndex: number;
+      readonly intentKey?: string;
       readonly intentLabelHe: string;
     }[];
   }[];
@@ -69,6 +76,8 @@ export interface GraphExplorerPanelProps {
   readonly tocById: Readonly<Record<string, TocEntry>>;
   readonly sciteItems: readonly SciteReverseSourceItem[];
   readonly genealogyRoots: readonly GenealogyTreeNodeView[];
+  readonly crossYearGroups?: readonly CrossYearGroupView[];
+  readonly crossYearLoading?: boolean;
   readonly computeShortestBridges: (
     fromMaamarId: string,
     toMaamarId: string,
@@ -77,17 +86,59 @@ export interface GraphExplorerPanelProps {
 
 export const GraphExplorerPanel = memo(function GraphExplorerPanel({
   uiLang,
+  q,
   flatTocList,
   tocById,
   sciteItems,
   genealogyRoots,
+  crossYearGroups = [],
+  crossYearLoading = false,
   computeShortestBridges,
 }: GraphExplorerPanelProps): ReactNode {
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
   const actions = getAppBridgeActions();
 
-  const [mode, setMode] = useState<"scite" | "genealogy" | "bridge">("scite");
+  const [mode, setMode] = useState<"scite" | "genealogy" | "bridge" | "river">("scite");
+  const [sciteIntentFilter, setSciteIntentFilter] = useState<string>("all");
+  const [sciteLiturgyOnly, setSciteLiturgyOnly] = useState(false);
+
+  const availableSciteIntents = useMemo(() => {
+    const map = new Map<string, { readonly labelHe: string; readonly labelEn: string; count: number }>();
+    for (const item of sciteItems) {
+      for (const t of item.tallies) {
+        const prev = map.get(t.intentKey);
+        if (prev !== undefined) {
+          prev.count += t.count;
+        } else {
+          map.set(t.intentKey, {
+            labelHe: t.labelHe,
+            labelEn: t.labelEn,
+            count: t.count,
+          });
+        }
+      }
+    }
+    return Array.from(map.entries()).map(([key, val]) => ({
+      intentKey: key,
+      ...val,
+    }));
+  }, [sciteItems]);
+
+  const hasLiturgySciteItems = useMemo(
+    () => sciteItems.some((item) => item.category === "liturgy"),
+    [sciteItems],
+  );
+
+  const filteredSciteItems = useMemo(() => {
+    return sciteItems.filter((item) => {
+      if (sciteLiturgyOnly && item.category !== "liturgy") return false;
+      if (sciteIntentFilter !== "all") {
+        return item.tallies.some((t) => t.intentKey === sciteIntentFilter && t.count > 0);
+      }
+      return true;
+    });
+  }, [sciteIntentFilter, sciteItems, sciteLiturgyOnly]);
   const defaultFrom = flatTocList[0]?.maamar_id ?? "";
   const defaultTo =
     flatTocList[Math.min(12, Math.max(0, flatTocList.length - 1))]?.maamar_id ?? "";
@@ -179,6 +230,7 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
             ["scite", dict.graphModeScite],
             ["genealogy", dict.graphModeGenealogy],
             ["bridge", dict.graphModeBridge],
+            ["river", dict.subtabRiver],
           ] as const
         ).map(([id, lbl]) => (
           <button
@@ -198,15 +250,70 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
 
       {mode === "scite" && (
         <div className="scite-explorer-list">
-          {sciteItems.length === 0 ? (
+          {(availableSciteIntents.length > 0 || hasLiturgySciteItems) && (
+            <div className="scite-intent-filters" dir={dir} data-scite-intent-filters="1">
+              <button
+                type="button"
+                className={`pill-filter${sciteIntentFilter === "all" ? " active" : ""}`}
+                aria-pressed={sciteIntentFilter === "all"}
+                data-scite-filter="all"
+                onClick={() => {
+                  setSciteIntentFilter("all");
+                }}
+              >
+                {dict.sciteFilterAll}
+              </button>
+              {availableSciteIntents.map((intent) => {
+                const active = sciteIntentFilter === intent.intentKey;
+                return (
+                  <button
+                    key={intent.intentKey}
+                    type="button"
+                    className={`pill-filter${active ? " active" : ""}`}
+                    aria-pressed={active}
+                    data-scite-filter={intent.intentKey}
+                    onClick={() => {
+                      setSciteIntentFilter(active ? "all" : intent.intentKey);
+                    }}
+                  >
+                    {uiLang === "en" ? intent.labelEn : intent.labelHe} ({intent.count})
+                  </button>
+                );
+              })}
+              {hasLiturgySciteItems && (
+                <button
+                  type="button"
+                  className={`pill-filter${sciteLiturgyOnly ? " active" : ""}`}
+                  aria-pressed={sciteLiturgyOnly}
+                  data-scite-filter="liturgy"
+                  onClick={() => {
+                    setSciteLiturgyOnly((prev) => !prev);
+                  }}
+                >
+                  <LiturgyIcon size={13} className="liturgy-pill-icon" />
+                  {dict.sciteFilterLiturgyOnly}
+                </button>
+              )}
+            </div>
+          )}
+
+          {filteredSciteItems.length === 0 ? (
             <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
               {dict.noTopicsFound}
             </p>
           ) : (
-            sciteItems.slice(0, 40).map((item) => (
+            filteredSciteItems.slice(0, 40).map((item) => (
               <div key={item.sourceRef} className="index-card">
                 <div className="scite-card-head" dir={dir}>
-                  <h3 dir="rtl">{item.displayHe}</h3>
+                  <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
+                    <h3 dir="rtl">{item.displayHe}</h3>
+                    {item.category === "liturgy" && (
+                      <span className="category-badge-liturgy" dir={dir}>
+                        <LiturgyIcon size={12} />
+                        {uiLang === "en" ? dict.liturgyCategoryEn : dict.liturgyCategoryHe}
+                      </span>
+                    )}
+                  </div>
                   <div className="scite-tally-pills" dir={dir}>
                     {item.tallies.map((t) => (
                       <span
@@ -390,6 +497,16 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
             })
           )}
         </div>
+      )}
+
+      {mode === "river" && (
+        <CrossYearMatrixView
+          uiLang={uiLang}
+          groups={crossYearGroups}
+          tocById={tocById}
+          isLoading={crossYearLoading}
+          q={q}
+        />
       )}
     </section>
   );

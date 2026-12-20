@@ -56,8 +56,11 @@ import {
 } from "../../utils/format.ts";
 import { getNumberedCitations } from "../../../ui-helpers.js";
 import {
-  buildDiyukWordAlignment,
+  buildDisputationComparePairs,
+  buildDiyukWordAlignmentWithVariant,
+  buildExpoundersV2View,
   computeNoteToNotePointers,
+  isLiturgyCitation,
 } from "../../reader/engineAdapters.ts";
 import { getCitationSealStatus } from "../../utils/sealStatus.ts";
 import { ChainChips } from "../common/ChainChips.tsx";
@@ -68,13 +71,16 @@ import {
   CloseIcon,
   ColumnsIcon,
   DiffIcon,
+  DisputationIcon,
   ExternalLinkIcon,
   FlagIcon,
+  LiturgyIcon,
   PinBesideIcon,
   VerificationSeal,
 } from "../common/Icons.tsx";
 import { SourceLicenseBar } from "../common/SourceLicenseBar.tsx";
 import styles from "./CitationSlip.module.css";
+import { DisputationCompareView } from "./DisputationCompareView.tsx";
 import { DiyukWordDiff } from "./DiyukWordDiff.tsx";
 import { InSeferSnippetRow } from "./InSeferSnippetRow.tsx";
 
@@ -88,6 +94,7 @@ interface CardTabState {
   readonly srTab: SrTabId | null;
   readonly expanded: boolean;
   readonly diyukOpen: boolean | null;
+  readonly disputationMode: boolean;
 }
 
 const EMPTY_CARD_TAB_STATE: CardTabState = {
@@ -96,6 +103,7 @@ const EMPTY_CARD_TAB_STATE: CardTabState = {
   srTab: null,
   expanded: false,
   diyukOpen: null,
+  disputationMode: false,
 };
 
 type SlipEntry =
@@ -1188,8 +1196,23 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
         )
       : quoteExactHe;
     const diyukAlignment = isDiyukOpen
-      ? buildDiyukWordAlignment(quoteDisplayHe, rawExcerpt)
+      ? buildDiyukWordAlignmentWithVariant(quoteDisplayHe, rawExcerpt, {
+          explicitKind: c.diyuk_check?.girsa_variant_kind,
+          hasVerbalDiyuk: c.diyuk_check?.has_verbal_diyuk,
+          diyukPhraseInSefaria: c.diyuk_check?.diyuk_phrase_in_sefaria,
+          usageRole: c.usage_role,
+          girsaNoteHe: [c.diyuk_check?.girsa_variant_note_he ?? "", c.girsa_note_he ?? ""]
+            .filter(Boolean)
+            .join(" "),
+        })
       : null;
+    const isLiturgy = isLiturgyCitation(c);
+    const expoundersV2 =
+      activeCitTab === "expounders" ? buildExpoundersV2View(c.expounding_sources) : null;
+    const expounderDisputations =
+      activeCitTab === "expounders"
+        ? buildDisputationComparePairs({ maamar: currentMaamar, citation: c })
+        : [];
 
     const citPaneId = `cit:${c.citation_id}`;
     const isPinnedDesk = pinnedPanes.some((pane) => pane.id === citPaneId);
@@ -1237,6 +1260,21 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
               <span className="sr-only">{dialogTitle}</span>
               <span aria-hidden="true">{refUi}</span>
             </h3>
+            {isLiturgy && (
+              <span className="category-badge-liturgy" data-cit-category="liturgy" dir={dir}>
+                <LiturgyIcon size={11} />
+                {uiLang === "en" ? dict.liturgyCategoryEn : dict.liturgyCategoryHe}
+              </span>
+            )}
+            {c.citation_mode === "implicit_allusion" && (
+              <span
+                className="implicit-allusion-badge"
+                data-implicit-allusion-badge="1"
+                dir={dir}
+              >
+                {dict.implicitAllusionBadge}
+              </span>
+            )}
             {firstVia !== undefined &&
               (viaHref !== null ? (
                 <a
@@ -1551,6 +1589,13 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                     {...(c.diyuk_check?.girsa_variant_note_he !== undefined
                       ? { girsaNoteHe: c.diyuk_check.girsa_variant_note_he }
                       : {})}
+                    {...(diyukAlignment.girsaClassification !== null
+                      ? {
+                          girsaVariantKind: diyukAlignment.girsaClassification.kind,
+                          girsaProvenance: diyukAlignment.girsaClassification.provenance,
+                          girsaReasonHe: diyukAlignment.girsaClassification.reasonHe,
+                        }
+                      : {})}
                   />
                 )}
               </>
@@ -1672,52 +1717,182 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                 </>
               )}
 
-              {activeCitTab === "expounders" &&
-                (c.expounding_sources ?? []).map((exp, idx) => {
-                  const eUrl = safeHttpUrl(exp.sefaria_url);
-                  const badge =
-                    exp.relationship_tier === "primary_expounder"
-                      ? dict.expounderPrimaryBadge
-                      : dict.expounderParallelBadge;
-                  return (
-                    <div key={`${exp.sefaria_ref}-${String(idx)}`} className={styles["row"] ?? ""}>
-                      <div className={styles["rowHead"] ?? ""}>
-                        <span className={styles["rowRef"] ?? ""} dir="rtl">
-                          {exp.display_he}
+              {activeCitTab === "expounders" && expoundersV2 !== null && (
+                <>
+                  <div className="expounders-toolbar" dir={dir}>
+                    <div style={{ display: "inline-flex", gap: "5px", flexWrap: "wrap" }}>
+                      {expoundersV2.stanceCounts.agrees > 0 && (
+                        <span className="stance-chip is-agrees">
+                          {dict.stanceAgrees} ({expoundersV2.stanceCounts.agrees})
                         </span>
-                        <span className={styles["rowMeta"] ?? ""}>
-                          {[badge, exp.angle_label_he].filter(Boolean).join(" · ")}
+                      )}
+                      {expoundersV2.stanceCounts.expands > 0 && (
+                        <span className="stance-chip is-expands">
+                          {dict.stanceExpands} ({expoundersV2.stanceCounts.expands})
                         </span>
-                      </div>
-                      {exp.one_line_note_he !== "" && (
-                        <div className={styles["rowNote"] ?? ""} dir="rtl">
-                          {exp.one_line_note_he}
-                        </div>
                       )}
-                      {exp.excerpt_he !== "" && (
-                        <details className={styles["detailsBlock"] ?? ""}>
-                          <summary>{dict.showExcerptLabel}</summary>
-                          <div className={styles["detailsExcerpt"] ?? ""} dir="rtl">
-                            {exp.excerpt_he}
-                          </div>
-                        </details>
-                      )}
-                      {eUrl !== "" && (
-                        <div>
-                          <a
-                            className={styles["rowLink"] ?? ""}
-                            href={eUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {dict.openInSefaria.replace(/\s*↗$/, "")}{" "}
-                            <ExternalLinkIcon size={12} />
-                          </a>
-                        </div>
+                      {expoundersV2.stanceCounts.disagrees > 0 && (
+                        <span className="stance-chip is-disagrees">
+                          {dict.stanceDisagrees} ({expoundersV2.stanceCounts.disagrees})
+                        </span>
                       )}
                     </div>
-                  );
-                })}
+                    {expoundersV2.items.length > 0 && (
+                      <button
+                        type="button"
+                        className={`subtle-btn${cardTabs.disputationMode ? " active" : ""}`}
+                        style={{
+                          fontSize: "0.74rem",
+                          padding: "3px 8px",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "4px",
+                        }}
+                        aria-pressed={cardTabs.disputationMode}
+                        data-toggle-expounder-disputation="1"
+                        onClick={() => {
+                          patchTabState(entry.key, (prev) => ({
+                            ...prev,
+                            disputationMode: !prev.disputationMode,
+                          }));
+                        }}
+                      >
+                        <DisputationIcon size={13} />
+                        <span>
+                          {cardTabs.disputationMode
+                            ? dict.disputationListBtn
+                            : dict.disputationToggleBtn}
+                        </span>
+                      </button>
+                    )}
+                  </div>
+
+                  {cardTabs.disputationMode ? (
+                    (expounderDisputations.length > 0
+                      ? expounderDisputations
+                      : expoundersV2.items.slice(0, 3).map((exp, idx) => ({
+                          id: `disp-fallback-${String(idx)}`,
+                          disputedPhraseHe: exp.disputedPhraseHe ?? quoteExactHe,
+                          shemMiShmuelView: {
+                            titleHe: currentMaamar?.title.header_he ?? dict.disputationSmHeading,
+                            summaryHe: c.biur_note_he ?? "",
+                            excerptHe: quoteDisplayHe || rawExcerpt.slice(0, 220),
+                          },
+                          contrastingView: {
+                            workTitleHe: exp.displayHe,
+                            supercommentaryTagHe: exp.supercommentary?.tagHe,
+                            summaryHe: exp.stanceNoteHe ?? exp.oneLineNoteHe,
+                            excerptHe: exp.excerptHe,
+                            externalUrl: exp.sefariaUrl,
+                          },
+                        }))
+                    ).map((dp) => (
+                      <DisputationCompareView
+                        key={dp.id}
+                        uiLang={uiLang}
+                        compact
+                        shemMiShmuelSide={{
+                          headingHe: dict.disputationSmHeading,
+                          headingEn: dict.disputationSmHeading,
+                          sourceLabelHe: dp.shemMiShmuelView.titleHe,
+                          excerptHe: dp.shemMiShmuelView.excerptHe,
+                          ...(dp.shemMiShmuelView.summaryHe !== ""
+                            ? { summaryHe: dp.shemMiShmuelView.summaryHe }
+                            : {}),
+                        }}
+                        contrastingSide={{
+                          headingHe: dict.disputationContrastHeading,
+                          headingEn: dict.disputationContrastHeading,
+                          sourceLabelHe: dp.contrastingView.workTitleHe,
+                          excerptHe: dp.contrastingView.excerptHe,
+                          ...(dp.contrastingView.summaryHe !== ""
+                            ? { summaryHe: dp.contrastingView.summaryHe }
+                            : {}),
+                          ...(dp.contrastingView.supercommentaryTagHe !== undefined
+                            ? { supercommentaryTagHe: dp.contrastingView.supercommentaryTagHe }
+                            : {}),
+                          ...(dp.contrastingView.externalUrl !== undefined
+                            ? { externalUrl: dp.contrastingView.externalUrl }
+                            : {}),
+                        }}
+                        {...(dp.disputedPhraseHe !== undefined && dp.disputedPhraseHe !== ""
+                          ? { disputedPhraseHe: dp.disputedPhraseHe }
+                          : {})}
+                      />
+                    ))
+                  ) : (
+                    expoundersV2.items.map((exp, idx) => {
+                      const eUrl = safeHttpUrl(exp.sefariaUrl);
+                      const badge =
+                        exp.relationshipTier === "primary_expounder"
+                          ? dict.expounderPrimaryBadge
+                          : dict.expounderParallelBadge;
+                      const stanceLbl =
+                        uiLang === "en" ? exp.stanceMeta.labelEn : exp.stanceMeta.labelHe;
+                      return (
+                        <div
+                          key={`${exp.sefariaRef}-${String(idx)}`}
+                          className={styles["row"] ?? ""}
+                          data-expounder-stance={exp.stance}
+                        >
+                          <div className={styles["rowHead"] ?? ""}>
+                            <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
+                              <span className={styles["rowRef"] ?? ""} dir="rtl">
+                                {exp.displayHe}
+                              </span>
+                              <span
+                                className={`stance-chip is-${exp.stance}`}
+                                data-stance-chip={exp.stance}
+                                dir={dir}
+                              >
+                                {stanceLbl}
+                              </span>
+                              {exp.supercommentary !== null && (
+                                <span
+                                  className="supercommentary-chip"
+                                  data-supercommentary-tag={exp.supercommentary.tagHe}
+                                  dir="rtl"
+                                >
+                                  {exp.supercommentary.tagHe}
+                                </span>
+                              )}
+                            </div>
+                            <span className={styles["rowMeta"] ?? ""}>
+                              {[badge, exp.angleLabelHe].filter(Boolean).join(" · ")}
+                            </span>
+                          </div>
+                          {(exp.stanceNoteHe ?? exp.oneLineNoteHe) !== "" && (
+                            <div className={styles["rowNote"] ?? ""} dir="rtl">
+                              {exp.stanceNoteHe ?? exp.oneLineNoteHe}
+                            </div>
+                          )}
+                          {exp.excerptHe !== "" && (
+                            <details className={styles["detailsBlock"] ?? ""}>
+                              <summary>{dict.showExcerptLabel}</summary>
+                              <div className={styles["detailsExcerpt"] ?? ""} dir="rtl">
+                                {exp.excerptHe}
+                              </div>
+                            </details>
+                          )}
+                          {eUrl !== "" && (
+                            <div>
+                              <a
+                                className={styles["rowLink"] ?? ""}
+                                href={eUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                {dict.openInSefaria.replace(/\s*↗$/, "")}{" "}
+                                <ExternalLinkIcon size={12} />
+                              </a>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })
+                  )}
+                </>
+              )}
 
               {activeCitTab === "parallels" &&
                 relatedParallels.map((p) => {

@@ -1,6 +1,15 @@
 import { memo, useState, type ReactNode } from "react";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import type { UiLang } from "../../types/corpus.ts";
+import { VerificationSeal } from "../common/Icons.tsx";
+
+export type GirsaVariantKindUi =
+  | "intentional_reframe"
+  | "alternative_girsa"
+  | "memory_paraphrase"
+  | "exact_match";
+
+export type GirsaProvenanceUi = "blind_verified" | "deterministic_heuristic";
 
 export interface DiyukAlignedToken {
   readonly text: string;
@@ -17,6 +26,9 @@ export interface DiyukWordDiffProps {
   readonly alignment: DiyukAlignmentView;
   readonly uiLang: UiLang;
   readonly girsaNoteHe?: string;
+  readonly girsaVariantKind?: GirsaVariantKindUi;
+  readonly girsaProvenance?: GirsaProvenanceUi;
+  readonly girsaReasonHe?: string;
 }
 
 type DisplayDiyukTokenKind = DiyukAlignedToken["kind"] | "source_context";
@@ -31,11 +43,31 @@ export const DiyukWordDiff = memo(function DiyukWordDiff({
   alignment,
   uiLang,
   girsaNoteHe,
+  girsaVariantKind,
+  girsaProvenance,
+  girsaReasonHe,
 }: DiyukWordDiffProps): ReactNode {
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
   const [hoverSide, setHoverSide] = useState<"quote" | "source" | null>(null);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
+
+  const girsaKindLabel =
+    girsaVariantKind === "intentional_reframe"
+      ? dict.girsaKindIntentional
+      : girsaVariantKind === "alternative_girsa"
+        ? dict.girsaKindAlternative
+        : girsaVariantKind === "memory_paraphrase"
+          ? dict.girsaKindMemory
+          : girsaVariantKind === "exact_match"
+            ? dict.girsaKindExact
+            : "";
+  const girsaProvLabel =
+    girsaProvenance === "blind_verified"
+      ? dict.girsaProvBlind
+      : girsaProvenance === "deterministic_heuristic"
+        ? dict.girsaProvHeuristic
+        : "";
 
   const activeQuoteToken =
     hoverSide === "quote" && hoverIdx !== null
@@ -168,7 +200,31 @@ export const DiyukWordDiff = memo(function DiyukWordDiff({
   return (
     <div className="diyuk-diff-panel" dir={dir} data-diyuk-diff="1">
       <div className="diyuk-diff-head" dir={dir}>
-        <span className="diyuk-diff-title">{dict.diyukDiffHeading}</span>
+        <div className="diyuk-diff-title-row" dir={dir}>
+          <span className="diyuk-diff-title">{dict.diyukDiffHeading}</span>
+          {girsaKindLabel !== "" && (
+            <span
+              className={`girsa-variant-badge is-${girsaVariantKind ?? "exact_match"}`}
+              data-girsa-kind={girsaVariantKind}
+              data-girsa-provenance={girsaProvenance}
+              title={girsaReasonHe ?? girsaKindLabel}
+              dir={dir}
+            >
+              <span>{girsaKindLabel}</span>
+              {girsaProvLabel !== "" && (
+                <span
+                  className={`girsa-prov-tag${girsaProvenance === "blind_verified" ? " is-verified" : " is-heuristic"}`}
+                >
+                  <VerificationSeal
+                    status={girsaProvenance === "blind_verified" ? "blind" : "unconfirmed"}
+                    size={10}
+                  />
+                  <span>{girsaProvLabel}</span>
+                </span>
+              )}
+            </span>
+          )}
+        </div>
         <div className="diyuk-diff-legend" dir={dir}>
           <span className="diyuk-legend-chip is-shared">{dict.diyukDiffLegendShared}</span>
           <span className="diyuk-legend-chip is-added">{dict.diyukDiffLegendAdded}</span>

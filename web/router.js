@@ -13,6 +13,7 @@ export const VALID_TOPIC_SUBTABS = new Set([
   "expounders",
   "motifs",
   "graph",
+  "river",
 ]);
 export const VALID_STUDY_MODES = new Set(["elucidated", "pure", "kinyan"]);
 export const VALID_READING_LENSES = new Set([0, 1, 2, 3, 4]);

@@ -20,7 +20,8 @@ export type TopicSubtab =
   | "lineage"
   | "expounders"
   | "motifs"
-  | "graph";
+  | "graph"
+  | "river";
 export type ModalType =
   | null
   | "provenance"
@@ -94,6 +95,7 @@ export interface ManifestEntrypoints {
   readonly sources_manifest?: string;
   readonly sources_shard_pattern?: string;
   readonly concordance_terms?: string;
+  readonly cross_year_matrix?: string;
 }
 
 export interface Manifest {
@@ -253,6 +255,21 @@ export interface TermGloss {
   readonly char_end: number;
 }
 
+export interface CorrespondencePair {
+  readonly source_he: string;
+  readonly target_he: string;
+  readonly seg_index: number;
+  readonly anchor_text_he?: string;
+}
+
+export interface CorrespondenceItem {
+  readonly kind: "halacha_chassidus" | "mashal_nimshal" | (string & {});
+  readonly title_he: string;
+  readonly verified_by?: string;
+  readonly source_ref_he?: string;
+  readonly pairs: readonly CorrespondencePair[];
+}
+
 export interface Segment {
   readonly seg_index: number;
   readonly sefaria_segment_ref?: string;
@@ -266,6 +283,7 @@ export interface Segment {
   readonly step_he?: string;
   readonly kinyan_prompt_he?: string;
   readonly glosses_he?: readonly TermGloss[];
+  readonly correspondences?: readonly CorrespondenceItem[];
 }
 
 export interface Kushya {
@@ -317,6 +335,12 @@ export interface CitationDiyukCheck {
   readonly diyuk_phrase_he?: string;
   readonly diyuk_span?: readonly [number, number];
   readonly girsa_variant_note_he?: string;
+  readonly girsa_variant_kind?:
+    | "memory_paraphrase"
+    | "alternative_girsa"
+    | "intentional_reframe"
+    | "exact_match"
+    | (string & {});
 }
 
 export interface CitationChainNode {
@@ -349,6 +373,10 @@ export interface ExpoundingSource {
   readonly angle_label_he: string;
   readonly one_line_note_he: string;
   readonly excerpt_he: string;
+  readonly stance?: "agrees" | "expands" | "disagrees" | "parallel_reading" | (string & {});
+  readonly supercommentary_of?: string;
+  readonly stance_note_he?: string;
+  readonly disputed_phrase_he?: string;
 }
 
 export interface Citation {
@@ -500,6 +528,7 @@ export interface Maamar {
   readonly parallels?: readonly Parallel[];
   readonly self_refs?: readonly SelfRef[];
   readonly theme_memberships?: readonly ThemeMembership[];
+  readonly correspondences?: readonly CorrespondenceItem[];
 }
 
 export interface AuditEntry {

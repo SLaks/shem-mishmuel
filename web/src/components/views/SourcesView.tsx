@@ -35,6 +35,7 @@ import type {
   UiLang,
 } from "../../types/corpus.ts";
 import { safeHttpUrl } from "../../utils/format.ts";
+import { LiturgyIcon } from "../common/Icons.tsx";
 import { SourceLicenseBar } from "../common/SourceLicenseBar.tsx";
 
 interface SourcesManifestEntry {
@@ -111,7 +112,11 @@ const SourceLocusCard = memo(function SourceLocusCard({
             flexWrap: "wrap",
           }}
         >
-          <span className="occ-chip" dir={dir}>
+          <span
+            className={corpusId === "liturgy" ? "category-badge-liturgy" : "occ-chip"}
+            dir={dir}
+          >
+            {corpusId === "liturgy" && <LiturgyIcon size={13} />}
             {corpLabel} · {bookTitleHe}
           </span>
           {externalUrl !== "" && (
@@ -442,6 +447,9 @@ export const SourcesView = memo(function SourcesView(): ReactNode {
                 aria-current={active ? "page" : undefined}
                 dir={dir}
               >
+                {corp.corpus_id === "liturgy" && (
+                  <LiturgyIcon size={13} className="liturgy-pill-icon" />
+                )}
                 {label}
               </a>
             );

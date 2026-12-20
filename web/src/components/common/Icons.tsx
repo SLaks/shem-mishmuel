@@ -439,3 +439,63 @@ export const BlueprintIcon = memo(function BlueprintIcon({
     </svg>
   );
 });
+
+export const LiturgyIcon = memo(function LiturgyIcon({
+  size = 15,
+  className,
+}: IconProps): ReactNode {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M10 3.2c1.4 1.6 2 2.8 2 4.1a2 2 0 1 1-4 0c0-1.3.6-2.5 2-4.1z" />
+      <line x1="10" y1="9.5" x2="10" y2="16.5" />
+      <line x1="6.5" y1="16.5" x2="13.5" y2="16.5" />
+      <path d="M5.5 11.5c0 1.8 2 2.8 4.5 2.8s4.5-1 4.5-2.8" />
+    </svg>
+  );
+});
+
+export const RiverIcon = memo(function RiverIcon({
+  size = 16,
+  className,
+}: IconProps): ReactNode {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M3 6.5c3.5-2 5.5 2 9 0s3.5 1.5 5 .5" />
+      <path d="M3 13.5c3.5-2 5.5 2 9 0s3.5 1.5 5 .5" />
+      <circle cx="5.5" cy="10" r="1.4" />
+      <circle cx="10" cy="10" r="1.4" />
+      <circle cx="14.5" cy="10" r="1.4" />
+    </svg>
+  );
+});
+
+export const CorrespondenceIcon = memo(function CorrespondenceIcon({
+  size = 16,
+  className,
+}: IconProps): ReactNode {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect x="3" y="4" width="4" height="4" rx="0.8" />
+      <rect x="3" y="12" width="4" height="4" rx="0.8" />
+      <rect x="13" y="4" width="4" height="4" rx="0.8" />
+      <rect x="13" y="12" width="4" height="4" rx="0.8" />
+      <path d="M7 6c2 0 4 0 6 0" />
+      <path d="M7 14c2 0 4 0 6 0" />
+    </svg>
+  );
+});
+
+export const DisputationIcon = memo(function DisputationIcon({
+  size = 15,
+  className,
+}: IconProps): ReactNode {
+  return (
+    <svg {...baseProps(size, className)}>
+      <line x1="10" y1="4" x2="10" y2="16" />
+      <line x1="4.5" y1="7" x2="15.5" y2="7" />
+      <path d="M4.5 7l-1.8 4.2h3.6z" />
+      <path d="M15.5 7l-1.8 4.2h3.6z" />
+      <line x1="7.2" y1="16" x2="12.8" y2="16" />
+    </svg>
+  );
+});

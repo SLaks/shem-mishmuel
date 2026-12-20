@@ -504,6 +504,67 @@ export interface UiStrings {
   readonly printOptDualBand: string;
   readonly printOptQrCode: string;
   readonly printQrCaption: string;
+
+  // Phase 2: Cross-Year River & Matrix, Liturgy, Expounders 2.0, Girsa Badges, Correspondences & Implicit Allusions
+  readonly subtabRiver: string;
+  readonly riverHeading: string;
+  readonly riverSubtitle: string;
+  readonly riverModeToggleAria: string;
+  readonly riverModeLabel: string;
+  readonly matrixModeLabel: string;
+  readonly riverBridgesOnlyBtn: string;
+  readonly riverCalendarBridgeTag: string;
+  readonly riverYearsUnit: string;
+  readonly riverEraSochatchov: string;
+  readonly riverEraLodz: string;
+  readonly riverEraOtwock: string;
+  readonly riverLegendSelfRef: string;
+  readonly riverLegendEvolution: string;
+  readonly riverSvgAria: (title: string) => string;
+  readonly riverLoadingHint: string;
+  readonly riverEmptyHint: string;
+  readonly matrixFacetCatalyst: string;
+  readonly matrixFacetKushya: string;
+  readonly matrixFacetYesod: string;
+  readonly matrixFacetAvodah: string;
+  readonly matrixFacetCitations: string;
+  readonly matrixSharedCitations: string;
+  readonly matrixUniqueCitations: string;
+  readonly matrixMobileYearTabsAria: string;
+  readonly moreYearsOnSourceBadge: (n: number) => string;
+  readonly moreYearsOnSourceTitle: string;
+  readonly liturgyCategoryHe: string;
+  readonly liturgyCategoryEn: string;
+  readonly stanceAgrees: string;
+  readonly stanceExpands: string;
+  readonly stanceDisagrees: string;
+  readonly stanceParallel: string;
+  readonly supercommentaryOnPrefix: (base: string) => string;
+  readonly disputationToggleBtn: string;
+  readonly disputationListBtn: string;
+  readonly disputationViewTitle: string;
+  readonly disputationSmHeading: string;
+  readonly disputationContrastHeading: string;
+  readonly disputedPhrasePrefix: string;
+  readonly girsaKindIntentional: string;
+  readonly girsaKindAlternative: string;
+  readonly girsaKindMemory: string;
+  readonly girsaKindExact: string;
+  readonly girsaProvBlind: string;
+  readonly girsaProvHeuristic: string;
+  readonly corrSectionAria: string;
+  readonly corrKindHalacha: string;
+  readonly corrKindMashal: string;
+  readonly corrHalachaColumn: string;
+  readonly corrChassidusColumn: string;
+  readonly corrMashalColumn: string;
+  readonly corrNimshalColumn: string;
+  readonly corrProvenanceVerified: string;
+  readonly corrProvenanceStructural: string;
+  readonly corrClickHint: string;
+  readonly implicitAllusionBadge: string;
+  readonly sciteFilterAll: string;
+  readonly sciteFilterLiturgyOnly: string;
 }
 
 export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
@@ -1012,6 +1073,67 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     printOptDualBand: "הפרדת אוהב ישראל: רצועת ביאורים מעל רצועת ציונים בשני טורים",
     printOptQrCode: "הוסף קוד QR בפינת הדף לחזרה למהדורה הדיגיטלית",
     printQrCaption: "סרוק לחזרה למאמר החי",
+
+    subtabRiver: "נהר השנים",
+    riverHeading: "נהר השנים ומטריצת ההשוואה (תר״ע–תרפ״ו)",
+    riverSubtitle:
+      "התפתחות מאמרי שם משמואל על אותו מקור וקושיא לאורך תקופות סוכטשוב, לודז׳ במלחמה ואוטבוצק, כולל גשרי פרשה ומועד",
+    riverModeToggleAria: "תצוגת נהר השנים או מטריצה",
+    riverModeLabel: "נהר השנים (ציר זמן)",
+    matrixModeLabel: "מטריצה השוואתית",
+    riverBridgesOnlyBtn: "גשרי פרשה ומועד בלבד",
+    riverCalendarBridgeTag: "גשר פרשה–מועד",
+    riverYearsUnit: "שנים",
+    riverEraSochatchov: "סוכטשוב (תר״ע–תרע״ד)",
+    riverEraLodz: "לודז׳ במלחמה (תרע״ה–תרע״ח)",
+    riverEraOtwock: "אוטבוצק (תרע״ט–תרפ״ו)",
+    riverLegendSelfRef: "הפניה עצמית מפורשת",
+    riverLegendEvolution: "התפתחות בין-שנתית / גשר מועד",
+    riverSvgAria: (title) => `נהר השנים עבור ${title}`,
+    riverLoadingHint: "טוען מטריצת השוואה בין-שנתית...",
+    riverEmptyHint: "לא נמצאו קבוצות בין-שנתיות התואמות לסינון.",
+    matrixFacetCatalyst: "מקור הפתיחה",
+    matrixFacetKushya: "הקושיא",
+    matrixFacetYesod: "היסוד המרכזי",
+    matrixFacetAvodah: "עבודת ה׳",
+    matrixFacetCitations: "מקורות משותפים מול ייחודיים",
+    matrixSharedCitations: "משותפים",
+    matrixUniqueCitations: "ייחודיים לשנה זו",
+    matrixMobileYearTabsAria: "בחירת שנה להשוואה",
+    moreYearsOnSourceBadge: (n) => `עוד שנים על מקור זה (${String(n)})`,
+    moreYearsOnSourceTitle: "פתח השוואה בין-שנתית ונהר השנים עבור מאמר זה",
+    liturgyCategoryHe: "סידור ופיוט",
+    liturgyCategoryEn: "סידור ופיוט",
+    stanceAgrees: "מסכים",
+    stanceExpands: "מרחיב",
+    stanceDisagrees: "חולק",
+    stanceParallel: "קריאה מקבילה",
+    supercommentaryOnPrefix: (base) => `מפרש על ${base}`,
+    disputationToggleBtn: "השוואת שיטות (2 טורים)",
+    disputationListBtn: "תצוגת רשימה",
+    disputationViewTitle: "עימות והשוואת שיטות",
+    disputationSmHeading: "שיטת שם משמואל",
+    disputationContrastHeading: "שיטה חולקת",
+    disputedPhrasePrefix: "נקודת המחלוקת:",
+    girsaKindIntentional: "שינוי מכוון לדרוש",
+    girsaKindAlternative: "גרסה אחרת במקורות",
+    girsaKindMemory: "ציטוט מזיכרון",
+    girsaKindExact: "ציטוט מדויק",
+    girsaProvBlind: "מאומת עיוורת",
+    girsaProvHeuristic: "סיווג אוטומטי",
+    corrSectionAria: "מפת התאמות אינטראקטיבית במאמר",
+    corrKindHalacha: "הלכה ⇄ חסידות",
+    corrKindMashal: "משל ⇄ נמשל",
+    corrHalachaColumn: "יסוד ההלכה",
+    corrChassidusColumn: "תרגום לחסידות",
+    corrMashalColumn: "המשל",
+    corrNimshalColumn: "הנמשל",
+    corrProvenanceVerified: "מאומת עיוורת",
+    corrProvenanceStructural: "מיפוי מבני",
+    corrClickHint: "רחף או לחץ על שורה להארת ההקבלה וקפיצה לקטע המוכיח במקור",
+    implicitAllusionBadge: "רמז ענייני",
+    sciteFilterAll: "כל הכוונות",
+    sciteFilterLiturgyOnly: "סידור ופיוט בלבד",
   },
 
   en: {
@@ -1530,6 +1652,67 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     printOptDualBand: "Ohev Yisrael dual-band separation (2-column Biurim above 2-column Tziyunim)",
     printOptQrCode: "Include corner SVG QR code linking back to the live digital edition",
     printQrCaption: "Scan to open live discourse",
+
+    subtabRiver: "Cross-Year River",
+    riverHeading: "Cross-Year River & Comparative Matrix (5670–5686)",
+    riverSubtitle:
+      "Track how Shem MiShmuel revisits the same opening source and question across pre-WWI Sochatchov, wartime Łódź, and post-war Otwock, including Parsha–Moed bridges",
+    riverModeToggleAria: "Cross-Year River or Matrix view",
+    riverModeLabel: "Chronological River",
+    matrixModeLabel: "Comparative Matrix",
+    riverBridgesOnlyBtn: "Parsha ↔ Moed Bridges Only",
+    riverCalendarBridgeTag: "Parsha ↔ Moed Bridge",
+    riverYearsUnit: "years",
+    riverEraSochatchov: "Sochatchov (5670–5674)",
+    riverEraLodz: "Wartime Łódź (5675–5678)",
+    riverEraOtwock: "Otwock (5679–5686)",
+    riverLegendSelfRef: "Explicit Self-Reference",
+    riverLegendEvolution: "Cross-Year Evolution / Calendar Bridge",
+    riverSvgAria: (title) => `Chronological river for ${title}`,
+    riverLoadingHint: "Loading cross-year comparative matrix...",
+    riverEmptyHint: "No cross-year discourse groups match your filter.",
+    matrixFacetCatalyst: "Opening Catalyst",
+    matrixFacetKushya: "Kushya (Question)",
+    matrixFacetYesod: "Core Yesod",
+    matrixFacetAvodah: "Avodah Shift",
+    matrixFacetCitations: "Shared vs. Unique Citations",
+    matrixSharedCitations: "Shared",
+    matrixUniqueCitations: "Unique to this year",
+    matrixMobileYearTabsAria: "Select year to inspect",
+    moreYearsOnSourceBadge: (n) => `More years on this source (${String(n)})`,
+    moreYearsOnSourceTitle: "Open the Cross-Year Comparative Matrix for this discourse",
+    liturgyCategoryHe: "סידור ופיוט",
+    liturgyCategoryEn: "Liturgy & Piyyut",
+    stanceAgrees: "Agrees",
+    stanceExpands: "Expands",
+    stanceDisagrees: "Disagrees",
+    stanceParallel: "Parallel Reading",
+    supercommentaryOnPrefix: (base) => `Supercommentary on ${base}`,
+    disputationToggleBtn: "2-Column Disputation",
+    disputationListBtn: "List View",
+    disputationViewTitle: "2-Column Disputation Comparison",
+    disputationSmHeading: "Shem MiShmuel's View",
+    disputationContrastHeading: "Contrasting View",
+    disputedPhrasePrefix: "Point of Divergence:",
+    girsaKindIntentional: "Intentional Drush Reframe",
+    girsaKindAlternative: "Alternative Source Girsa",
+    girsaKindMemory: "Quoted from Memory",
+    girsaKindExact: "Exact Quote",
+    girsaProvBlind: "Blind-Verified",
+    girsaProvHeuristic: "Client Heuristic",
+    corrSectionAria: "Interactive Discourse Correspondences",
+    corrKindHalacha: "Halacha ⇄ Chassidus",
+    corrKindMashal: "Mashal ⇄ Nimshal",
+    corrHalachaColumn: "Halacha Principle",
+    corrChassidusColumn: "Chassidic Translation",
+    corrMashalColumn: "Mashal (Parable)",
+    corrNimshalColumn: "Nimshal (Application)",
+    corrProvenanceVerified: "Blind-Verified",
+    corrProvenanceStructural: "Structural Map",
+    corrClickHint: "Hover or click a row to highlight both sides and pulse the proving segment in the Makor",
+    implicitAllusionBadge: "Implicit Allusion",
+    sciteFilterAll: "All Intents",
+    sciteFilterLiturgyOnly: "Liturgy & Piyyut Only",
   },
 };
 

@@ -87,6 +87,8 @@ export const queryKeys = {
     ["corpus", "sourcesShard", category, normalizeDataPath(path)] as const,
   concordanceTerms: (path = "data/indexes/concordance_terms.json") =>
     ["corpus", "concordanceTerms", normalizeDataPath(path)] as const,
+  crossYearMatrix: (path = "data/indexes/cross_year_matrix.json") =>
+    ["corpus", "crossYearMatrix", normalizeDataPath(path)] as const,
   collectiveMotifs: (path: string) =>
     ["corpus", "collectiveMotifs", normalizeDataPath(path)] as const,
   unresolved: (path: string) =>
@@ -231,6 +233,15 @@ export function concordanceTermsQueryOptions<T = unknown>(
 ): CorpusQueryOptions<T, ReturnType<typeof queryKeys.concordanceTerms>> {
   return queryOptions({
     queryKey: queryKeys.concordanceTerms(path),
+    queryFn: () => loadData<T>(path),
+  });
+}
+
+export function crossYearMatrixQueryOptions<T = unknown>(
+  path = "data/indexes/cross_year_matrix.json",
+): CorpusQueryOptions<T, ReturnType<typeof queryKeys.crossYearMatrix>> {
+  return queryOptions({
+    queryKey: queryKeys.crossYearMatrix(path),
     queryFn: () => loadData<T>(path),
   });
 }

@@ -11,6 +11,7 @@ import {
 } from "react";
 import { matchesQuery } from "../../../search-matcher.js";
 import {
+  crossYearMatrixQueryOptions,
   graphTopologyQueryOptions,
   hasDataModule,
   kushyaIndexQueryOptions,
@@ -18,7 +19,9 @@ import {
 import {
   buildGenealogyRoots,
   buildSciteExplorerItems,
+  filterCrossYearMatrixGroups,
   findShortestBridges,
+  type CrossYearGroup,
 } from "../../reader/engineAdapters.ts";
 import {
   FACET_LABELS_EN,
@@ -50,7 +53,72 @@ import type {
 } from "../../types/corpus.ts";
 import { safeHttpUrl } from "../../utils/format.ts";
 import { HighlightedExcerpt } from "../common/HighlightedExcerpt.tsx";
+import {
+  CrossYearMatrixView,
+  type CrossYearGroupView,
+} from "./CrossYearMatrixView.tsx";
 import { GraphExplorerPanel } from "./GraphExplorerPanel.tsx";
+
+function mapCrossYearGroupToView(
+  group: CrossYearGroup,
+  tocById: Readonly<Record<string, TocEntry>>,
+): CrossYearGroupView {
+  const sharedDisplayByRef = new Map<string, string>();
+  for (const sa of group.sharedAnchors) {
+    sharedDisplayByRef.set(sa.sefariaRef, sa.displayHe);
+  }
+  const rows = group.rows.map((row) => {
+    const te = tocById[row.maamarId];
+    const uniqueList = group.uniqueAnchorsByMaamar[row.maamarId] ?? [];
+    const sharedDisplay = row.sharedAnchorRefs
+      .map((ref) => sharedDisplayByRef.get(ref) ?? ref)
+      .filter(Boolean);
+    return {
+      maamarId: row.maamarId,
+      headerHe: te?.header_he ?? row.titleHe,
+      sectionId: row.sectionId,
+      sectionTitleHe: te?.section_title_he ?? row.sectionTitleHe,
+      yearNum: row.yearNum,
+      yearHe: row.yearHe,
+      eraBand: row.historicalEra,
+      openingCatalystHe: row.openingCatalystHe,
+      kushyaHe: row.kushyaHe,
+      coreYesodHe: row.coreYesodHe,
+      avodahHe: row.avodahHe,
+      sharedAnchorsHe: sharedDisplay,
+      uniqueAnchorsHe: uniqueList.map((u) => u.displayHe || u.sefariaRef),
+    };
+  });
+  const firstYear = rows[0]?.yearHe ?? "";
+  const lastYear = rows[rows.length - 1]?.yearHe ?? "";
+  const yearSpanLabelHe =
+    firstYear !== "" && lastYear !== "" && firstYear !== lastYear
+      ? `${firstYear}–${lastYear}`
+      : firstYear;
+
+  return {
+    groupId: group.groupId,
+    titleHe: group.titleHe,
+    ...(group.anchorRef !== undefined ? { anchorRef: group.anchorRef } : {}),
+    isCalendarBridge: group.isCalendarBridge,
+    sectionsInvolved: group.sectionIds,
+    yearSpanLabelHe,
+    rows,
+    edges: group.evolutionEdges.map((e, idx) => ({
+      id: `${group.groupId}-e-${String(idx)}`,
+      fromMaamarId: e.fromMaamarId,
+      toMaamarId: e.toMaamarId,
+      kind:
+        e.kind === "explicit_self_ref"
+          ? "self_ref"
+          : e.kind === "calendar_bridge"
+            ? "calendar_bridge"
+            : "cross_year_evolution",
+      ...(e.noteHe !== undefined ? { relationLabelHe: e.noteHe } : {}),
+      verified: e.verified,
+    })),
+  };
+}
 
 interface ProgressiveBatchProps<T> {
   readonly items: readonly T[];
@@ -1306,6 +1374,7 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
   const collectiveMotifs = useAppSelector((s) => s.collectiveMotifs);
   const flatTocList = useAppSelector((s) => s.flatTocList);
   const tocById = useAppSelector((s) => s.tocById);
+  const maamarCache = useAppSelector((s) => s.maamarCache);
   const topicSubtab = useAppSelector((s) => s.topicSubtab);
   const topicQuery = useAppSelector((s) => s.topicQuery);
 
@@ -1325,6 +1394,33 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
     ...graphTopologyQueryOptions(topologyPath),
     enabled: topicSubtab === "graph" && hasTopologyFile,
   });
+
+  const crossYearPath =
+    manifest?.entrypoints.cross_year_matrix ?? "data/indexes/cross_year_matrix.json";
+  const hasCrossYearFile = hasDataModule(crossYearPath);
+  const { data: crossYearDoc, isLoading: crossYearLoading } = useQuery({
+    ...crossYearMatrixQueryOptions(crossYearPath),
+    enabled: (topicSubtab === "river" || topicSubtab === "graph") && hasCrossYearFile,
+  });
+
+  const crossYearGroups = useMemo<readonly CrossYearGroupView[]>(() => {
+    if (topicSubtab !== "river" && topicSubtab !== "graph") return [];
+    const groups = filterCrossYearMatrixGroups(
+      crossYearDoc,
+      {},
+      Object.values(maamarCache),
+    );
+    return groups.map((g) => mapCrossYearGroupToView(g, tocById));
+  }, [crossYearDoc, maamarCache, tocById, topicSubtab]);
+
+  const exactFocusedGroupId = useMemo<string | null>(() => {
+    const trimmed = deferredQuery.trim();
+    if (trimmed === "") return null;
+    const hit = crossYearGroups.find(
+      (g) => g.groupId.toLowerCase() === trimmed.toLowerCase(),
+    );
+    return hit?.groupId ?? null;
+  }, [crossYearGroups, deferredQuery]);
 
   useEffect(() => {
     if (
@@ -1367,6 +1463,7 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
       { id: "expounders", label: dict.subtabExpounders },
       { id: "motifs", label: dict.subtabMotifs },
       { id: "graph", label: dict.subtabGraphExplorer },
+      { id: "river", label: dict.subtabRiver },
     ];
 
   let bodyNode: ReactNode;
@@ -1391,6 +1488,17 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
         actions={actions}
       />
     );
+  } else if (topicSubtab === "river") {
+    bodyNode = (
+      <CrossYearMatrixView
+        uiLang={uiLang}
+        groups={crossYearGroups}
+        tocById={tocById}
+        isLoading={hasCrossYearFile && crossYearLoading}
+        initialGroupId={exactFocusedGroupId}
+        q={exactFocusedGroupId !== null ? "" : q}
+      />
+    );
   } else if (topicSubtab === "graph") {
     bodyNode = (
       <GraphExplorerPanel
@@ -1400,6 +1508,8 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
         tocById={tocById}
         sciteItems={sciteItems}
         genealogyRoots={genealogyRoots}
+        crossYearGroups={crossYearGroups}
+        crossYearLoading={hasCrossYearFile && crossYearLoading}
         computeShortestBridges={computeShortestBridges}
       />
     );

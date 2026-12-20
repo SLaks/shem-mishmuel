@@ -511,6 +511,12 @@ export function buildSciteExplorerItems(
     items.push({
       sourceRef: entry.base_ref,
       displayHe: entry.display_he,
+      ...(isLiturgyCitation({
+        sefaria_ref: entry.base_ref,
+        display_ref_he: entry.display_he,
+      })
+        ? { category: "liturgy" }
+        : {}),
       totalCitations,
       tallies,
       angleGroups,

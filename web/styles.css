@@ -5651,3 +5651,1045 @@ a.mistake-item-loc:hover {
   }
   /* eslint-enable css/no-important */
 }
+
+/* ==========================================================================
+   PHASE 2: Cross-Year River & Matrix, Liturgy Category, Expounders 2.0
+   Disputation View, Typed Girsa Badges, Correspondence Cards & Implicit Allusions
+   ========================================================================== */
+
+/* Cross-Year Header Badge in SeferReader */
+.occ-chip.cross-year-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  border-color: color-mix(in srgb, var(--brand-gold, #a07a2c) 55%, var(--rule-2));
+  background: color-mix(in srgb, var(--brand-gold, #a07a2c) 12%, var(--paper-1));
+  color: var(--ink-1);
+  font-weight: 600;
+  transition: background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.occ-chip.cross-year-badge:hover {
+  background: color-mix(in srgb, var(--brand-gold, #a07a2c) 22%, var(--paper-1));
+  border-color: var(--brand-gold, #a07a2c);
+}
+
+/* Liturgy Category Chip */
+.liturgy-pill-icon {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-end: 4px;
+  vertical-align: middle;
+  color: var(--brand-gold, #9b7320);
+}
+
+.category-badge-liturgy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--brand-gold, #9b7320) 45%, var(--rule-1));
+  background: color-mix(in srgb, var(--brand-gold, #9b7320) 10%, var(--paper-0));
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* Implicit Allusion Tier-2 Polish (quiet below lens 3, subtle dotted cue at lens >= 3) */
+[data-reading-lens="0"] .cit-phrase-implicit,
+[data-reading-lens="1"] .cit-phrase-implicit,
+[data-reading-lens="2"] .cit-phrase-implicit {
+  color: inherit;
+  border-bottom: none;
+  background: transparent;
+}
+
+[data-reading-lens="0"] .cit-sup-implicit,
+[data-reading-lens="1"] .cit-sup-implicit,
+[data-reading-lens="2"] .cit-sup-implicit {
+  display: none;
+}
+
+[data-reading-lens="3"] .cit-phrase-implicit,
+[data-reading-lens="4"] .cit-phrase-implicit {
+  border-bottom: 1px dotted color-mix(in srgb, var(--slate) 55%, transparent);
+}
+
+.implicit-allusion-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px dashed var(--rule-2);
+  background: var(--paper-0);
+  color: var(--ink-3);
+  font-family: var(--font-ui);
+  font-size: 0.71rem;
+  font-weight: 600;
+}
+
+/* Typed Girsa Variant Kind Badge in DiyukWordDiff */
+.diyuk-diff-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.girsa-variant-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-2);
+  background: var(--paper-1);
+  color: var(--ink-1);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.girsa-variant-badge.is-intentional_reframe {
+  border-color: color-mix(in srgb, var(--slate) 55%, var(--rule-1));
+  background: var(--slate-wash);
+  color: var(--slate);
+}
+
+.girsa-variant-badge.is-alternative_girsa {
+  border-color: color-mix(in srgb, var(--brand-gold, #a07a2c) 55%, var(--rule-1));
+  background: color-mix(in srgb, var(--brand-gold, #a07a2c) 12%, var(--paper-1));
+  color: var(--ink-1);
+}
+
+.girsa-variant-badge.is-memory_paraphrase {
+  border-color: color-mix(in srgb, var(--rubric) 45%, var(--rule-1));
+  background: var(--rubric-wash);
+  color: var(--rubric);
+}
+
+.girsa-prov-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 600;
+}
+
+.girsa-prov-tag.is-verified {
+  background: color-mix(in srgb, var(--seal) 14%, var(--paper-1));
+  color: var(--seal);
+}
+
+.girsa-prov-tag.is-heuristic {
+  border: 1px dashed var(--rule-2);
+  color: var(--ink-3);
+}
+
+/* Expounders 2.0 Stance Chips & 2-Column Disputation View */
+.stance-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid var(--rule-2);
+  background: var(--paper-1);
+  color: var(--ink-2);
+}
+
+.stance-chip.is-agrees {
+  border-color: color-mix(in srgb, var(--seal) 50%, var(--rule-1));
+  background: color-mix(in srgb, var(--seal) 12%, var(--paper-1));
+  color: var(--seal);
+}
+
+.stance-chip.is-expands {
+  border-color: color-mix(in srgb, var(--slate) 50%, var(--rule-1));
+  background: var(--slate-wash);
+  color: var(--slate);
+}
+
+.stance-chip.is-disagrees {
+  border-color: color-mix(in srgb, var(--rubric) 55%, var(--rule-1));
+  background: var(--rubric-wash);
+  color: var(--rubric);
+}
+
+.supercommentary-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: var(--r1);
+  border: 1px solid color-mix(in srgb, var(--brand-gold, #a07a2c) 45%, var(--rule-1));
+  background: color-mix(in srgb, var(--brand-gold, #a07a2c) 10%, var(--paper-0));
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 0.71rem;
+  font-weight: 600;
+}
+
+.expounders-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--s2);
+}
+
+.disputation-compare-box {
+  margin-top: var(--s2);
+  padding: var(--s3);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r1);
+  background: var(--paper-0);
+}
+
+.disputation-compare-box.is-compact {
+  padding: var(--s2);
+}
+
+.disputation-compare-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--s2);
+}
+
+.disputation-compare-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-1);
+}
+
+.disputation-pivot-chip {
+  font-family: var(--font-biur);
+  font-size: 0.78rem;
+  color: var(--rubric);
+  background: var(--rubric-wash);
+  padding: 1px 7px;
+  border-radius: var(--r1);
+}
+
+.disputation-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
+}
+
+@media (max-width: 640px) {
+  .disputation-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.disputation-col {
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--rule-1);
+  border-radius: var(--r1);
+  background: var(--paper-1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.disputation-col.is-sm {
+  border-inline-start: 3px solid var(--slate);
+}
+
+.disputation-col.is-contrast {
+  border-inline-start: 3px solid var(--rubric);
+}
+
+.disputation-col-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.disputation-col-badge {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.disputation-col-badge.is-sm {
+  background: var(--slate-wash);
+  color: var(--slate);
+}
+
+.disputation-col-badge.is-contrast {
+  background: var(--rubric-wash);
+  color: var(--rubric);
+}
+
+.disputation-col-source {
+  font-family: var(--font-makor);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-1);
+}
+
+.disputation-excerpt {
+  margin: 0;
+  font-family: var(--font-makor);
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--ink-1);
+}
+
+.disputation-summary,
+.disputation-note {
+  margin: 0;
+  font-family: var(--font-biur);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.disputation-note {
+  margin-top: var(--s2);
+  padding-top: var(--s2);
+  border-top: 1px dashed var(--rule-1);
+}
+
+.disputation-ext-row {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+/* Distill-Style Interactive Correspondence Cards (Halacha <-> Chassidus & Mashal <-> Nimshal) */
+.correspondence-card {
+  margin: var(--s3) 0 var(--s4);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r2);
+  background: var(--paper-1);
+  overflow: hidden;
+}
+
+.correspondence-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3);
+  background: var(--paper-0);
+  border-bottom: 1px solid var(--rule-1);
+}
+
+.correspondence-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  color: var(--ink-1);
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-ui);
+  text-align: start;
+}
+
+.correspondence-chevron {
+  transition: transform var(--t-fast) var(--ease-out);
+}
+
+.correspondence-chevron.is-open {
+  transform: rotate(90deg);
+}
+
+.correspondence-chevron.is-open:dir(rtl) {
+  transform: scaleX(-1) rotate(90deg);
+}
+
+.correspondence-kind-pill {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--slate-wash);
+  color: var(--slate);
+  border: 1px solid color-mix(in srgb, var(--slate) 32%, var(--rule-1));
+}
+
+.correspondence-title {
+  font-family: var(--font-makor);
+  font-size: 1rem;
+  color: var(--ink-1);
+}
+
+.correspondence-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.correspondence-prov-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-1);
+  color: var(--ink-3);
+}
+
+.correspondence-prov-pill.is-verified {
+  border-color: color-mix(in srgb, var(--seal) 40%, var(--rule-1));
+  color: var(--seal);
+}
+
+.correspondence-body {
+  padding: var(--s3);
+}
+
+.correspondence-group-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--s2);
+}
+
+.correspondence-hint {
+  margin: 0 0 var(--s2);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+.correspondence-col-headers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+  gap: 0;
+  margin-bottom: 6px;
+}
+
+.correspondence-col-title {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--slate);
+}
+
+.correspondence-grid-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.correspondence-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.correspondence-clause {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 68px;
+  padding: 8px 10px;
+  border: 1px solid var(--rule-1);
+  border-radius: var(--r1);
+  background: var(--paper-0);
+  color: var(--ink-1);
+  font-family: var(--font-biur);
+  font-size: 0.9rem;
+  line-height: 1.48;
+  text-align: start;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.correspondence-clause.is-source {
+  border-inline-start: 3px solid var(--slate);
+}
+
+.correspondence-clause.is-target {
+  border-inline-end: 3px solid var(--brand-gold, #a07a2c);
+}
+
+.correspondence-clause:hover,
+.correspondence-clause.is-linked {
+  background: var(--slate-wash);
+  border-color: var(--slate);
+}
+
+.correspondence-clause-num {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--slate) 14%, var(--paper-1));
+  color: var(--slate);
+}
+
+.correspondence-clause-text {
+  flex: 1;
+}
+
+.correspondence-seg-chip {
+  flex-shrink: 0;
+  font-family: var(--font-ui);
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--ink-3);
+  padding: 1px 6px;
+  border-radius: var(--r1);
+  border: 1px solid var(--rule-1);
+  background: var(--paper-1);
+}
+
+.correspondence-svg-gutter {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.correspondence-curves-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.correspondence-curve {
+  stroke: var(--rule-2);
+  stroke-width: 1.3;
+  transition: stroke var(--t-fast) var(--ease-out), stroke-width var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out);
+}
+
+.correspondence-curve.is-linked {
+  stroke: var(--slate);
+  stroke-width: 2.3;
+}
+
+.correspondence-curve.is-dimmed {
+  opacity: 0.35;
+}
+
+.correspondence-dot {
+  fill: var(--rule-2);
+}
+
+.correspondence-dot.is-linked {
+  fill: var(--slate);
+}
+
+.correspondence-mobile-stack {
+  display: none;
+}
+
+@media (max-width: 719px) {
+  .correspondence-col-headers,
+  .correspondence-grid-wrap {
+    display: none;
+  }
+
+  .correspondence-mobile-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+  }
+
+  .correspondence-mobile-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: var(--s2) var(--s3);
+    border: 1px solid var(--rule-2);
+    border-radius: var(--r1);
+    background: var(--paper-0);
+    color: var(--ink-1);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .correspondence-mobile-pair.is-linked {
+    border-color: var(--slate);
+    background: var(--slate-wash);
+  }
+
+  .correspondence-mobile-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .correspondence-mobile-clause {
+    font-family: var(--font-biur);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .correspondence-mobile-arrow {
+    text-align: center;
+    color: var(--slate);
+    font-weight: 700;
+  }
+}
+
+.segment-block.correspondence-seg-pulse {
+  outline: 2px solid var(--slate);
+  outline-offset: 4px;
+  border-radius: var(--r2);
+  background: color-mix(in srgb, var(--slate-wash) 75%, transparent);
+  transition: background 0.3s ease;
+}
+
+/* Cross-Year Comparative Parsha Matrix & Chronological River (5670-5686) */
+.cross-year-matrix-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.cross-year-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.cross-year-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cross-year-subtitle {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-3);
+}
+
+.cross-year-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.cross-year-group-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-height: 162px;
+  overflow-y: auto;
+  padding-block-end: 4px;
+}
+
+.cross-year-group-pill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px 11px;
+  border-radius: var(--r1);
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  cursor: pointer;
+  text-align: start;
+  transition: background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.cross-year-group-pill:hover {
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-border-hover);
+}
+
+.cross-year-group-pill.active {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+}
+
+.cross-year-group-pill.is-bridge:not(.active) {
+  border-inline-start: 3px solid var(--brand-gold, #a07a2c);
+}
+
+.cross-year-group-title {
+  font-family: var(--font-makor);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.cross-year-group-meta {
+  font-family: var(--font-ui);
+  font-size: 0.71rem;
+  opacity: 0.85;
+}
+
+.cross-year-stage-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-bottom: var(--s3);
+}
+
+.cross-year-active-title {
+  margin: 0;
+  font-family: var(--font-makor);
+  font-size: 1.18rem;
+}
+
+.cross-year-active-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+
+.cross-year-legend {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  font-size: 0.76rem;
+  color: var(--ink-2);
+}
+
+.river-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.river-swatch {
+  display: inline-block;
+  width: 22px;
+  height: 0;
+}
+
+.river-swatch.is-selfref {
+  border-top: 2.5px solid var(--brand-gold, #b8860b);
+}
+
+.river-swatch.is-evolution {
+  border-top: 2px dashed var(--slate);
+}
+
+.river-svg-scroll {
+  overflow-inline: auto;
+  margin-bottom: var(--s3);
+}
+
+.river-timeline-svg {
+  width: 100%;
+  min-width: 580px;
+  height: auto;
+  display: block;
+}
+
+.river-era-band.is-sochatchov {
+  fill: color-mix(in srgb, var(--slate) 6%, var(--paper-0));
+  stroke: var(--rule-1);
+}
+
+.river-era-band.is-lodz {
+  fill: color-mix(in srgb, var(--rubric) 6%, var(--paper-0));
+  stroke: var(--rule-1);
+}
+
+.river-era-band.is-otwock {
+  fill: color-mix(in srgb, var(--brand-gold, #b8860b) 7%, var(--paper-0));
+  stroke: var(--rule-1);
+}
+
+.river-era-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--ink-3);
+}
+
+.river-baseline {
+  stroke: var(--rule-2);
+  stroke-width: 1.5;
+}
+
+.river-curve.is-self_ref {
+  stroke: var(--brand-gold, #b8860b);
+  stroke-width: 2.4;
+}
+
+.river-curve.is-cross_year_evolution {
+  stroke: var(--slate);
+  stroke-width: 1.7;
+  stroke-dasharray: 5 4;
+}
+
+.river-curve.is-calendar_bridge {
+  stroke: var(--ink-2);
+  stroke-width: 1.9;
+  stroke-dasharray: 3 3;
+}
+
+.river-node-dot {
+  stroke: var(--paper-1);
+  stroke-width: 2;
+  fill: var(--slate);
+}
+
+.river-node-dot.is-wwi_refugee_lodz {
+  fill: var(--rubric);
+}
+
+.river-node-dot.is-post_wwi_poland_otwock {
+  fill: var(--brand-gold, #b8860b);
+}
+
+.river-node-year {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--ink-1);
+}
+
+.river-axis-tick {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  fill: var(--ink-3);
+}
+
+.river-cards-rail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s2);
+}
+
+.river-stop-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r1);
+  background: var(--paper-0);
+  color: var(--ink-1);
+  text-decoration: none;
+  border-top: 3px solid var(--slate);
+}
+
+.river-stop-card.is-wwi_refugee_lodz {
+  border-top-color: var(--rubric);
+}
+
+.river-stop-card.is-post_wwi_poland_otwock {
+  border-top-color: var(--brand-gold, #b8860b);
+}
+
+.river-stop-card:hover {
+  background: var(--slate-wash);
+  border-color: var(--slate);
+}
+
+.river-stop-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 0.74rem;
+  color: var(--ink-3);
+}
+
+.river-era-chip {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-1);
+  background: var(--paper-1);
+  color: var(--ink-2);
+}
+
+.river-stop-title {
+  font-family: var(--font-makor);
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.river-stop-yesod {
+  font-family: var(--font-biur);
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  line-height: 1.48;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Comparative Matrix Desktop Columns + Mobile (< 768px) Year-Pill Switcher */
+.matrix-desktop-scroll {
+  overflow-inline: auto;
+}
+
+.matrix-columns-grid {
+  display: grid;
+  gap: var(--s3);
+  align-items: stretch;
+}
+
+.matrix-year-col {
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r1);
+  background: var(--paper-0);
+  padding: var(--s3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  border-top: 3px solid var(--slate);
+}
+
+.matrix-year-col.is-wwi_refugee_lodz {
+  border-top-color: var(--rubric);
+}
+
+.matrix-year-col.is-post_wwi_poland_otwock {
+  border-top-color: var(--brand-gold, #b8860b);
+}
+
+.matrix-col-head {
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--rule-1);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.matrix-col-year-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.matrix-year-badge {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--slate);
+}
+
+.matrix-col-link {
+  font-family: var(--font-makor);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink-1);
+  text-decoration: none;
+}
+
+.matrix-col-link:hover {
+  color: var(--slate);
+  text-decoration: underline;
+}
+
+.matrix-col-sec {
+  font-size: 0.74rem;
+  color: var(--ink-3);
+}
+
+.matrix-facets-dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.matrix-facet-row dt {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-3);
+  margin-bottom: 2px;
+}
+
+.matrix-facet-row dd {
+  margin: 0;
+  font-family: var(--font-biur);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-1);
+}
+
+.matrix-anchor-group {
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+}
+
+.matrix-anchor-group.is-unique {
+  color: var(--slate);
+}
+
+.matrix-anchor-label {
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.matrix-mobile-switcher {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .matrix-desktop-scroll {
+    display: none;
+  }
+
+  .matrix-mobile-switcher {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+  }
+
+  .matrix-mobile-pills {
+    justify-content: flex-start;
+    overflow-inline: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+  }
+}
+
+/* Scite Intent Filter Row in GraphExplorerPanel */
+.scite-intent-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--s3);
+}

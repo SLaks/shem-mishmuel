@@ -6,6 +6,7 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
   type FocusEvent,
   type KeyboardEvent,
   type MouseEvent,
@@ -23,6 +24,7 @@ import {
 } from "../../../study-store.js";
 import { getNumberedCitations } from "../../../ui-helpers.js";
 import {
+  crossYearMatrixQueryOptions,
   graphDetailsQueryOptions,
   graphTopologyQueryOptions,
   hasDataModule,
@@ -45,11 +47,14 @@ import type { NumberedCitation } from "../../reader/makorSegments.ts";
 import {
   buildBacklinksForMaamar,
   buildCompassQuadrants,
+  buildCrossYearSiblingsForMaamar,
+  buildMaamarCorrespondenceCards,
   buildQrSvgPathData,
   computeNoteToNotePointers,
   extractClickedHebrewWord,
   findDiscoursePivotRanges,
   generateWordLookupCandidates,
+  isLiturgyCitation,
   queryLiveSefariaWords,
 } from "../../reader/engineAdapters.ts";
 import {
@@ -89,7 +94,10 @@ import {
 import { ChainChips } from "../common/ChainChips.tsx";
 import {
   CloseIcon,
+  DisputationIcon,
+  LiturgyIcon,
   ReturnTrailIcon,
+  RiverIcon,
   VerificationSeal,
 } from "../common/Icons.tsx";
 import { getCitationSealStatus } from "../../utils/sealStatus.ts";
@@ -98,6 +106,11 @@ import { SourceLicenseBar } from "../common/SourceLicenseBar.tsx";
 import { BacklinksFooter } from "./BacklinksFooter.tsx";
 import { CitationSlip } from "./CitationSlip.tsx";
 import { CompassEgoGraph } from "./CompassEgoGraph.tsx";
+import {
+  CorrespondenceCard,
+  type CorrespondenceGroupView,
+} from "./CorrespondenceCard.tsx";
+import { DisputationCompareView } from "./DisputationCompareView.tsx";
 import { GraphTrailBar } from "./GraphTrailBar.tsx";
 import { InlinePopover } from "./InlinePopover.tsx";
 import { MiniOutline } from "./MiniOutline.tsx";
@@ -451,6 +464,21 @@ const HearotSection = memo(function HearotSection({
                     ({dict.seeEarlierNoteLink(earlierNum)})
                   </span>
                 )}
+                {isLiturgyCitation(c) && (
+                  <span className="category-badge-liturgy" dir={dir}>
+                    <LiturgyIcon size={11} />
+                    {uiLang === "en" ? dict.liturgyCategoryEn : dict.liturgyCategoryHe}
+                  </span>
+                )}
+                {c.citation_mode === "implicit_allusion" && (
+                  <span
+                    className="implicit-allusion-badge"
+                    data-implicit-allusion-badge="1"
+                    dir={dir}
+                  >
+                    {dict.implicitAllusionBadge}
+                  </span>
+                )}
                 {isUnconf ? (
                   <span
                     className="badge-unconfirmed"
@@ -591,6 +619,7 @@ const HearotSection = memo(function HearotSection({
 });
 
 interface IyunimSectionProps {
+  readonly maamar: Maamar;
   readonly tier1Pars: readonly Parallel[];
   readonly triad: LineageTriadItem | undefined;
   readonly tocById: Readonly<Record<string, TocEntry>>;
@@ -599,6 +628,7 @@ interface IyunimSectionProps {
 }
 
 const IyunimSection = memo(function IyunimSection({
+  maamar,
   tier1Pars,
   triad,
   tocById,
@@ -607,6 +637,9 @@ const IyunimSection = memo(function IyunimSection({
 }: IyunimSectionProps): ReactNode {
   const iyunStreamFilter = useAppSelector((s) => s.iyunStreamFilter);
   const iyunCourtFilter = useAppSelector((s) => s.iyunCourtFilter);
+  const [openDisputationIds, setOpenDisputationIds] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
 
   if (tier1Pars.length === 0) return null;
 
@@ -792,12 +825,25 @@ const IyunimSection = memo(function IyunimSection({
         const relType = p.relationship_type ?? "";
         const relLabel = relMap[relType] ?? relType;
         const blindTotal = p.verification?.blind_scores?.total ?? 0;
+        const isDialecticalContrast = relType === "dialectical_contrast";
+        const isDisputationOpen = openDisputationIds.has(p.parallel_id);
+        const provingSeg = isDialecticalContrast
+          ? maamar.segments.find((seg) => seg.seg_index === p.seg_index)
+          : undefined;
+        const smSegExcerpt = (
+          provingSeg?.source_nikud ??
+          provingSeg?.source_raw ??
+          ""
+        )
+          .trim()
+          .slice(0, 320);
 
         return (
           <div
             key={p.parallel_id}
-            className={`iyun-card${hiddenByFilter ? " hidden" : ""}`}
+            className={`iyun-card${hiddenByFilter ? " hidden" : ""}${isDialecticalContrast ? " is-dialectical" : ""}`}
             data-stream={streamKey}
+            data-rel-type={relType !== "" ? relType : undefined}
             data-court={courtId !== "" ? courtId : undefined}
           >
             <div className="iyun-meta-row" dir={dir}>
@@ -845,6 +891,11 @@ const IyunimSection = memo(function IyunimSection({
                 <span className="seg-role-tag" dir={dir}>
                   {relLabel}
                 </span>
+                {isDialecticalContrast && (
+                  <span className="stance-chip is-disagrees" dir={dir}>
+                    {dict.stanceDisagrees}
+                  </span>
+                )}
                 {p.explicit_author_self_ref === true && (
                   <span className="self-ref-badge" dir={dir}>
                     {dict.explicitSelfRefBadge}
@@ -889,6 +940,34 @@ const IyunimSection = memo(function IyunimSection({
               ”{p.target_excerpt_he ?? ""}“
             </blockquote>
 
+            {isDialecticalContrast && isDisputationOpen && (
+              <DisputationCompareView
+                uiLang={uiLang}
+                shemMiShmuelSide={{
+                  headingHe: dict.disputationSmHeading,
+                  headingEn: dict.disputationSmHeading,
+                  sourceLabelHe: `${maamar.title.header_he} (אות ${intToGematria(p.seg_index)})`,
+                  excerptHe: smSegExcerpt,
+                  ...(provingSeg?.step_he !== undefined && provingSeg.step_he !== ""
+                    ? { summaryHe: provingSeg.step_he }
+                    : {}),
+                }}
+                contrastingSide={{
+                  headingHe: dict.disputationContrastHeading,
+                  headingEn: dict.disputationContrastHeading,
+                  sourceLabelHe: pRefUi,
+                  excerptHe: p.target_excerpt_he ?? "",
+                  ...(p.one_line_note_he !== undefined && p.one_line_note_he !== ""
+                    ? { summaryHe: p.one_line_note_he }
+                    : {}),
+                  ...(extHref !== "" ? { externalUrl: extHref } : {}),
+                }}
+                {...(p.guiding_question_he !== undefined && p.guiding_question_he !== ""
+                  ? { stanceNoteHe: p.guiding_question_he }
+                  : {})}
+              />
+            )}
+
             <SourceLicenseBar item={p} uiLang={uiLang} compact />
 
             <p className="iyun-body" dir="rtl">
@@ -899,6 +978,40 @@ const IyunimSection = memo(function IyunimSection({
             </p>
 
             <div className="iyun-actions no-print" dir={dir}>
+              {isDialecticalContrast && (
+                <button
+                  type="button"
+                  className={`subtle-btn${isDisputationOpen ? " active" : ""}`}
+                  dir={dir}
+                  style={{
+                    fontSize: "0.74rem",
+                    padding: "0.2rem 0.6rem",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "4px",
+                  }}
+                  aria-expanded={isDisputationOpen}
+                  data-toggle-disputation={p.parallel_id}
+                  onClick={() => {
+                    setOpenDisputationIds((prev) => {
+                      const next = new Set(prev);
+                      if (next.has(p.parallel_id)) {
+                        next.delete(p.parallel_id);
+                      } else {
+                        next.add(p.parallel_id);
+                      }
+                      return next;
+                    });
+                  }}
+                >
+                  <DisputationIcon size={13} />
+                  <span>
+                    {isDisputationOpen
+                      ? dict.disputationListBtn
+                      : dict.disputationToggleBtn}
+                  </span>
+                </button>
+              )}
               {internalHref !== "" && targetMid !== null && (
                 <a
                   className="kinyan-reveal-btn"
@@ -1165,6 +1278,40 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
     ...graphDetailsQueryOptions(curSectionId || "none", graphDetailPath),
     enabled: (isCompassOpen || readingLens >= 3) && hasGraphDetailFile,
   });
+
+  const crossYearPath =
+    manifest?.entrypoints.cross_year_matrix ?? "data/indexes/cross_year_matrix.json";
+  const hasCrossYearFile = hasDataModule(crossYearPath);
+  const { data: crossYearDoc } = useQuery({
+    ...crossYearMatrixQueryOptions(crossYearPath),
+    enabled: readingLens >= 2 && hasCrossYearFile,
+  });
+
+  const crossYearSiblings = useMemo(
+    () =>
+      currentMaamar !== null && readingLens >= 2
+        ? buildCrossYearSiblingsForMaamar(crossYearDoc, currentMaamar.maamar_id, [currentMaamar])
+        : null,
+    [crossYearDoc, currentMaamar, readingLens],
+  );
+
+  const correspondenceGroups = useMemo<readonly CorrespondenceGroupView[]>(() => {
+    if (currentMaamar === null || readingLens < 2) return [];
+    const cards = buildMaamarCorrespondenceCards(currentMaamar);
+    return cards.map((card) => ({
+      id: card.id,
+      kind: card.kind,
+      titleHe: card.titleHe,
+      provenance: card.provenance,
+      pairs: card.pairs.map((pair) => ({
+        id: pair.id,
+        sourceHe: pair.sourceClauseHe,
+        targetHe: pair.targetClauseHe,
+        segIndex: pair.segIndex,
+        ...(pair.anchorTextHe !== undefined ? { anchorTextHe: pair.anchorTextHe } : {}),
+      })),
+    }));
+  }, [currentMaamar, readingLens]);
 
   const effectiveGraphDoc = sectionGraphDetail ?? graph;
 
@@ -2104,6 +2251,24 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
                 {dict.chapterSiblingBadge(chIdx, chCount)}
               </span>
             )}
+            {crossYearSiblings !== null &&
+              crossYearSiblings.totalSiblingCount > 0 &&
+              crossYearSiblings.primaryGroupId !== undefined && (
+                <a
+                  className="occ-chip cross-year-badge no-print"
+                  data-cross-year-badge="1"
+                  data-cross-year-group-id={crossYearSiblings.primaryGroupId}
+                  href={
+                    actions.buildTopicsUrl?.("river", crossYearSiblings.primaryGroupId) ??
+                    `/topics/river?q=${encodeURIComponent(crossYearSiblings.primaryGroupId)}`
+                  }
+                  title={dict.moreYearsOnSourceTitle}
+                  dir={dir}
+                >
+                  <RiverIcon size={13} />
+                  <span>{dict.moreYearsOnSourceBadge(crossYearSiblings.totalSiblingCount)}</span>
+                </a>
+              )}
           </div>
           <h2 className="maamar-display-title" dir="rtl">
             {m.title.header_he}
@@ -2149,6 +2314,14 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
               <div className="mavo-fleuron" aria-hidden="true">
                 · · ·
               </div>
+            )}
+
+            {correspondenceGroups.length > 0 && (!isKinyan || !mavoVeiled) && (
+              <CorrespondenceCard
+                key={m.maamar_id}
+                groups={correspondenceGroups}
+                uiLang={uiLang}
+              />
             )}
           </>
         )}
@@ -2295,6 +2468,7 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
         {readingLens >= 3 && (
           <>
             <IyunimSection
+              maamar={m}
               tier1Pars={tier1Pars}
               triad={triad}
               tocById={tocById}

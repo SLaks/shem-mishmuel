@@ -215,7 +215,8 @@ describe("normalizeRevealedTokens / serializeRevealedSet / parseRevealedParam", 
 
 describe("exported validation constants", () => {
   it("expose the allowed subtabs, study modes, reading lenses, and ToC axes", () => {
-    assert.equal(VALID_TOPIC_SUBTABS.size, 8);
+    assert.equal(VALID_TOPIC_SUBTABS.size, 9);
+    assert.ok(VALID_TOPIC_SUBTABS.has("river"));
     assert.ok(VALID_STUDY_MODES.has("kinyan"));
     assert.deepEqual([...VALID_READING_LENSES], [0, 1, 2, 3, 4]);
     assert.ok(VALID_TOC_AXES.has("occasions"));

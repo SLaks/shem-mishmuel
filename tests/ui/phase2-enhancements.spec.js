@@ -1,0 +1,234 @@
+import { test, expect, waitForReaderReady } from "./fixtures.js";
+import { FIRST_MAAMAR_ID, RICH_MAAMAR_ID, loadMaamar } from "./corpus.js";
+
+const firstMaamar = loadMaamar(FIRST_MAAMAR_ID);
+const richMaamar = loadMaamar(RICH_MAAMAR_ID);
+const vayigashFirst = loadMaamar("vayigash-5671-01");
+const vayigashMashal = loadMaamar("vayigash-5672-01");
+const liturgyMaamar = loadMaamar("vayeshev-5671-02");
+const contrastMaamar = loadMaamar("chanukah-5671-06");
+
+test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0, Girsa Badges & Correspondences", () => {
+  test("1. Cross-Year River & Comparative Matrix lazy load, mode switcher, mobile year-pill switcher, and SeferReader header badge", async ({
+    page,
+  }) => {
+    const requestedMaamarShards = [];
+    page.on("request", (req) => {
+      if (req.url().includes("/data/maamarim/")) {
+        requestedMaamarShards.push(req.url());
+      }
+    });
+
+    // Cold load /topics/river -> loads cross_year_matrix.json lazily with ZERO eager maamar shard flood
+    await page.goto("/topics/river");
+    const riverView = page.locator('[data-cross-year-view="1"]');
+    await expect(riverView).toBeVisible();
+    await expect(riverView.locator('[data-river-panel="1"]')).toBeVisible();
+    await expect(riverView.locator(".river-era-band")).toHaveCount(3);
+    await expect(riverView.locator(".river-stop-card").first()).toBeVisible();
+    expect(requestedMaamarShards).toHaveLength(0);
+
+    // Switch to Matrix mode -> side-by-side chronological RTL columns
+    await riverView.getByRole("tab", { name: "מטריצה השוואתית" }).click();
+    const matrixPanel = riverView.locator('[data-matrix-panel="1"]');
+    await expect(matrixPanel).toBeVisible();
+    const cols = matrixPanel.locator(".matrix-desktop-scroll [data-matrix-col]");
+    expect(await cols.count()).toBeGreaterThanOrEqual(2);
+    await expect(matrixPanel.locator(".matrix-desktop-scroll").getByText("מקור הפתיחה").first()).toBeVisible();
+    await expect(matrixPanel.locator(".matrix-desktop-scroll").getByText("היסוד המרכזי").first()).toBeVisible();
+
+    // Mobile (< 768px) degrades cleanly to year-pill switcher
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mobileSwitcher = matrixPanel.locator('[data-matrix-mobile="1"]');
+    await expect(mobileSwitcher).toBeVisible();
+    const yearTabs = mobileSwitcher.getByRole("tab");
+    expect(await yearTabs.count()).toBeGreaterThanOrEqual(2);
+    await yearTabs.nth(1).click();
+    await expect(yearTabs.nth(1)).toHaveAttribute("aria-selected", "true");
+    await expect(mobileSwitcher.getByRole("tabpanel")).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 900 });
+
+    // GraphExplorerPanel also exposes the "נהר השנים" tab alongside Scite / Genealogy / Bridge
+    await page.goto("/topics/graph");
+    const graphRiverTab = page.getByRole("tab", { name: "נהר השנים" });
+    await expect(graphRiverTab).toBeVisible();
+    await graphRiverTab.click();
+    await expect(page.locator('[data-cross-year-view="1"]')).toBeVisible();
+
+    // SeferReader surfaces subtle header badge "עוד שנים על מקור זה (N)" jumping to focused cross-year group
+    await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+    const crossYearBadge = page.locator('[data-cross-year-badge="1"]');
+    await expect(crossYearBadge).toBeVisible();
+    await expect(crossYearBadge).toContainText(/עוד שנים על מקור זה \(\d+\)/);
+    await expect(crossYearBadge).toHaveAttribute("data-cross-year-group-id", /.+/);
+    await crossYearBadge.click();
+    await expect(page).toHaveURL(/\/topics\/river/);
+    await expect(page.locator("[data-active-group]").first()).toBeVisible();
+  });
+
+  test("2. buildGenealogyRoots accurate chronology tier (no hardcoded T3 on Sfas Emes) and Scite intent filters", async ({
+    page,
+  }) => {
+    await page.goto("/topics/graph");
+
+    // Scite intent filter pills render and filter cleanly
+    const intentBar = page.locator('[data-scite-intent-filters="1"]');
+    await expect(intentBar).toBeVisible();
+    const filterBtns = intentBar.getByRole("button");
+    expect(await filterBtns.count()).toBeGreaterThanOrEqual(2);
+    await filterBtns.nth(1).click();
+    await expect(filterBtns.nth(1)).toHaveAttribute("aria-pressed", "true");
+    await filterBtns.first().click();
+
+    // Genealogy Tree verifies accurate chronology tier tags (Sfas Emes = T6, never hardcoded T3)
+    await page.getByRole("tab", { name: "עץ שלשלת המקורות (שכבות 1–7)" }).click();
+    const tree = page.getByRole("tree", { name: "עץ שלשלת המקורות (שכבות 1–7)" });
+    await expect(tree).toBeVisible();
+
+    const sfasEmesNode = tree
+      .locator(".genealogy-node-box")
+      .filter({ hasText: "שפת אמת" })
+      .first();
+    await expect(sfasEmesNode).toBeVisible();
+    await expect(sfasEmesNode.locator(".genealogy-tier-tag")).toContainText("T6");
+    await expect(sfasEmesNode.locator(".genealogy-tier-tag")).not.toContainText("T3");
+  });
+
+  test("3. Expounders 2.0 stance chips, supercommentary tags, and 2-column Disputation view (CitationSlip & Iyun)", async ({
+    page,
+  }) => {
+    // Part A: CitationSlip Expounders tab on vayigash-5671-01?footnote=2
+    await page.goto("/maamar/vayigash-5671-01?footnote=2");
+    await waitForReaderReady(page, vayigashFirst.title.header_he);
+
+    const slip = page.locator("#citation-slip").getByRole("dialog").first();
+    await expect(slip).toBeVisible();
+    const expTab = slip.getByRole("tab", { name: /מפרשים/ });
+    await expect(expTab).toBeVisible();
+    await expTab.click();
+
+    // Verify stance chip renders on expounders
+    await expect(slip.locator("[data-stance-chip]").first()).toBeVisible();
+
+    // Toggle 2-column Disputation view inside CitationSlip Expounders tab
+    const dispBtn = slip.locator('[data-toggle-expounder-disputation="1"]');
+    await expect(dispBtn).toBeVisible();
+    await dispBtn.click();
+    const slipDisp = slip.locator('[data-disputation-view="1"]').first();
+    await expect(slipDisp).toBeVisible();
+    await expect(slipDisp.locator('[data-disputation-col="sm"]')).toBeVisible();
+    await expect(slipDisp.locator('[data-disputation-col="contrast"]')).toBeVisible();
+    await expect(slipDisp).toContainText("שיטת שם משמואל");
+    await expect(slipDisp).toContainText("שיטה חולקת");
+
+    // Part B: Iyun dialectical_contrast card on chanukah-5671-06 (Tier-1 iyun parallel)
+    await page.goto("/maamar/chanukah-5671-06");
+    await waitForReaderReady(page, contrastMaamar.title.header_he);
+
+    const contrastCard = page
+      .locator('.iyun-card[data-rel-type="dialectical_contrast"]')
+      .first();
+    await expect(contrastCard).toBeVisible();
+    await expect(contrastCard.locator(".stance-chip.is-disagrees")).toContainText("חולק");
+    const iyunDispBtn = contrastCard.locator("[data-toggle-disputation]");
+    await expect(iyunDispBtn).toBeVisible();
+    await iyunDispBtn.click();
+    const iyunDisp = contrastCard.locator('[data-disputation-view="1"]');
+    await expect(iyunDisp).toBeVisible();
+    await expect(iyunDisp.locator('[data-disputation-col="sm"] blockquote')).not.toBeEmpty();
+    await expect(iyunDisp.locator('[data-disputation-col="contrast"] blockquote')).not.toBeEmpty();
+  });
+
+  test("4. Typed girsa_variant_kind badge with verified vs. client-heuristic provenance in DiyukWordDiff", async ({
+    page,
+  }) => {
+    await page.goto(`/maamar/${FIRST_MAAMAR_ID}?footnote=6`);
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+
+    const slip = page.locator("#citation-slip").getByRole("dialog").first();
+    await expect(slip).toBeVisible();
+    const diyukBtn = slip.getByRole("button", { name: /השוואת לשון/ });
+    await diyukBtn.click();
+
+    const diffPanel = slip.locator('[data-diyuk-diff="1"]');
+    await expect(diffPanel).toBeVisible();
+    const girsaBadge = diffPanel.locator("[data-girsa-kind]");
+    await expect(girsaBadge).toBeVisible();
+    await expect(girsaBadge).toHaveAttribute(
+      "data-girsa-kind",
+      /^(intentional_reframe|alternative_girsa|memory_paraphrase|exact_match)$/,
+    );
+    await expect(girsaBadge).toHaveAttribute(
+      "data-girsa-provenance",
+      /^(blind_verified|deterministic_heuristic)$/,
+    );
+    await expect(girsaBadge.locator(".girsa-prov-tag")).toBeVisible();
+  });
+
+  test("5. Distill-style CorrespondenceCard (Halacha <-> Chassidus & Mashal <-> Nimshal) with SVG curves and Makor pulse", async ({
+    page,
+  }) => {
+    // Halacha <-> Chassidus correspondence card on vayeshev-5680-01
+    await page.goto(`/maamar/${RICH_MAAMAR_ID}`);
+    await waitForReaderReady(page, richMaamar.title.header_he);
+
+    const corrCard = page.locator('[data-correspondence-card="1"]');
+    await expect(corrCard).toBeVisible();
+    await expect(corrCard).toHaveAttribute("data-correspondence-kind", "halacha_chassidus");
+    await expect(corrCard.locator(".correspondence-curves-svg path").first()).toBeVisible();
+
+    const firstSrcClause = corrCard.locator('[data-corr-side="source"][data-corr-pair="0"]');
+    const firstTgtClause = corrCard.locator('[data-corr-side="target"][data-corr-pair="0"]');
+    await firstSrcClause.hover();
+    await expect(firstTgtClause).toHaveClass(/is-linked/);
+
+    const targetSeg = await firstSrcClause.getAttribute("data-corr-seg");
+    await firstSrcClause.click();
+    await expect(page.locator(`#seg-${targetSeg}`)).toHaveClass(/correspondence-seg-pulse/);
+
+    // Mashal <-> Nimshal correspondence card on vayigash-5672-01
+    await page.goto("/maamar/vayigash-5672-01");
+    await waitForReaderReady(page, vayigashMashal.title.header_he);
+    const mashalCorr = page.locator('[data-correspondence-card="1"]');
+    await expect(mashalCorr).toBeVisible();
+    await expect(mashalCorr).toContainText(/משל/);
+  });
+
+  test("6. Liturgy category support (HE + EN) and Implicit-Allusion Tier-2 lens gating", async ({
+    page,
+  }) => {
+    // Check SourcesView liturgy pill & card (Hebrew + English)
+    await page.goto("/sources");
+    const liturgyPill = page.locator('#source-corpus-pills a[data-corp="liturgy"]');
+    await expect(liturgyPill).toBeVisible();
+    await expect(liturgyPill).toContainText("סידור ופיוט");
+    await liturgyPill.click();
+    await expect(page).toHaveURL(/\/sources\/liturgy/);
+    await expect(page.locator("#sources-content .index-card").first()).toBeVisible();
+
+    // Switch to English UI -> shows Liturgy & Piyyut
+    await page.keyboard.press("l");
+    await expect(liturgyPill).toContainText(/Liturgy/i);
+    await page.keyboard.press("l");
+
+    // Check CitationSlip & Hearot liturgy badge on vayeshev-5671-02 (contains liturgy ref)
+    await page.goto("/maamar/vayeshev-5671-02");
+    await waitForReaderReady(page, liturgyMaamar.title.header_he);
+    await expect(
+      page.locator(".hearot-section .category-badge-liturgy").first(),
+    ).toBeVisible();
+
+    // Check Implicit-Allusion Tier-2 polish on vayeshev-5671-01 (visible at lens >= 3, quiet at lens 2)
+    await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+    await expect(
+      page.locator('.hearot-section [data-implicit-allusion-badge="1"]').first(),
+    ).toBeVisible();
+    const implicitSup = page.locator('.cit-sup[data-cit-mode="implicit_allusion"]').first();
+    await expect(implicitSup).toBeVisible();
+    await page.getByRole("link", { name: /מקור וציון/ }).click();
+    await expect(page).toHaveURL(/lens=2/);
+    await expect(implicitSup).toBeHidden();
+  });
+});

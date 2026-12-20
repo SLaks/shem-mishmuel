@@ -56,6 +56,7 @@ export interface MakorCitSupNode {
   readonly anchorIdx: number;
   readonly title: string;
   readonly num: number;
+  readonly isImplicitAllusion?: boolean;
 }
 
 export interface MakorCitSupGroupNode {
@@ -108,6 +109,7 @@ export interface MakorCitPhraseNode {
   readonly anchorIdx: number;
   readonly title: string;
   readonly isUnconfirmed: boolean;
+  readonly isImplicitAllusion?: boolean;
   readonly children: readonly MakorNode[];
 }
 
@@ -441,6 +443,7 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
         anchorIdx: aIdx,
         title: formatRefUi(c.sefaria_ref, c.display_ref_he),
         num: c._num,
+        ...(c.citation_mode === "implicit_allusion" ? { isImplicitAllusion: true } : {}),
       });
     }
     if (supItems.length > 1) {
@@ -633,6 +636,9 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
           anchorIdx: primaryAnchorIdx,
           title: tipText,
           isUnconfirmed: primaryCit.verification?.status === "unconfirmed_marked_circle",
+          ...(primaryCit.citation_mode === "implicit_allusion"
+            ? { isImplicitAllusion: true }
+            : {}),
           children: [current],
         };
       }

@@ -31,11 +31,12 @@ function renderMakorNode(node: MakorNode): ReactNode {
       return (
         <a
           key={node.key}
-          className="cit-sup"
+          className={`cit-sup${node.isImplicitAllusion === true ? " cit-sup-implicit" : ""}`}
           dir="ltr"
           href={node.href}
           data-cit-id={node.citationId}
           data-anchor-idx={node.anchorIdx}
+          data-cit-mode={node.isImplicitAllusion === true ? "implicit_allusion" : undefined}
           title={node.title}
         >
           {node.num}
@@ -53,11 +54,12 @@ function renderMakorNode(node: MakorNode): ReactNode {
                 </span>
               )}
               <a
-                className="cit-sup"
+                className={`cit-sup${item.isImplicitAllusion === true ? " cit-sup-implicit" : ""}`}
                 dir="ltr"
                 href={item.href}
                 data-cit-id={item.citationId}
                 data-anchor-idx={item.anchorIdx}
+                data-cit-mode={item.isImplicitAllusion === true ? "implicit_allusion" : undefined}
                 title={item.title}
               >
                 {item.num}
@@ -128,11 +130,12 @@ function renderMakorNode(node: MakorNode): ReactNode {
       return (
         <a
           key={node.key}
-          className={`cit-phrase${node.isUnconfirmed ? " cit-phrase-unconfirmed" : ""}`}
+          className={`cit-phrase${node.isUnconfirmed ? " cit-phrase-unconfirmed" : ""}${node.isImplicitAllusion === true ? " cit-phrase-implicit" : ""}`}
           href={node.href}
           data-cit-id={node.citationId}
           data-cit-ids={node.citationIds}
           data-anchor-idx={node.anchorIdx}
+          data-cit-mode={node.isImplicitAllusion === true ? "implicit_allusion" : undefined}
           title={node.title}
         >
           {node.children.map(renderMakorNode)}
