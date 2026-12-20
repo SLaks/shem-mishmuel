@@ -340,6 +340,8 @@ export function formatMistakesForPrompt(mistakes) {
     "Systemic Root-Cause & Process-Audit Protocol:",
     "- Diagnose the generic systemic root cause across pipeline/SQLite/UI layers before fixing individual shards (never apply one-off band-aids).",
     "- Run `uv run python scripts/ingest_user_report.py --audit-process` to quantify all sibling defects across the corpus.",
+    "- Brainstorm creative ways to generalize and improve these fixes across the entire corpus, and implement them in `pipeline/` and `scripts/`.",
+    "- Look for opportunities to use Adaptive Learning to automatically detect and fix similar mistakes in the future.",
     "- Update `docs/reports/sefaria-improvement-opportunities.md` with any newly uncovered Sefaria/data/taxonomy/missing-work gaps.",
     "- Feed verified patterns into `AdaptiveLearningStore` (`local_db/pipeline_learning.json`) and never-forget canaries (`--verify-canaries`), and keep code/docs commits separate from `data/` commits.",
   ];

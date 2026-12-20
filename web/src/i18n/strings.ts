@@ -586,7 +586,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     tabThemesShort: "חבורות",
     auditBtnTitle: "צפה בדו״ח האימות העיוור ומקורות המהדורה",
     trustDefault: "אימות עיוור פעיל",
-    trustSummary: (m, links) => `${String(m)} מאמרים · ${String(links)} קישורים מאומתים`,
+    trustSummary: (m, links) =>
+      `${String(m)} מאמרים · ${String(links)} קישורים מאומתים`,
     langSwitchTitle: "שפת תוויות הממשק: עברית / English (L)",
     nikudBtn: "ניקוד",
     nikudBtnTitle: "הצג / הסתר ניקוד במקור (N)",
@@ -624,11 +625,14 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
 
     studyModeAria: "מצב לימוד",
     modeElucidated: "מהדורת עיון",
-    modeElucidatedTitle: "מקור מנוקד עם כותרות צד לכל פסקה וביאור מונחים נקודתי",
+    modeElucidatedTitle:
+      "מקור מנוקד עם כותרות צד לכל פסקה וביאור מונחים נקודתי",
     modePure: "מקור בלבד",
-    modePureTitle: "צורת הדף הנקייה עם פתיחת ראשי תיבות וביאור מונחים במעבר עכבר",
+    modePureTitle:
+      "צורת הדף הנקייה עם פתיחת ראשי תיבות וביאור מונחים במעבר עכבר",
     modeKinyan: "מצב קנין (יגיעה)",
-    modeKinyanTitle: "מצב בית מדרש ליגיעה עצמית: חשיפה הדרגתית של הקושיות, היסוד והערות הצד",
+    modeKinyanTitle:
+      "מצב בית מדרש ליגיעה עצמית: חשיפה הדרגתית של הקושיות, היסוד והערות הצד",
     printBtn: "הדפס דף לימוד",
     printBtnTitle: "הדפס מאמר זה עם מקורותיו כדף חבורה",
     loadingCorpus: "טוען את מאגר שם משמואל...",
@@ -636,7 +640,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     loadError: (msg) => `שגיאה בטעינת הנתונים: ${msg}`,
 
     folioCenterTitle: "שם משמואל",
-    folioSecYear: (secHe, yrHe) => `${secHe} · שנת ${formatHebrewYearDisplay(yrHe)}`,
+    folioSecYear: (secHe, yrHe) =>
+      `${secHe} · שנת ${formatHebrewYearDisplay(yrHe)}`,
     chapterSiblingBadge: (idx, total) =>
       `מאמר ${intToGematria(idx)} מתוך ${intToGematria(total)} בפרק`,
     mavoTitle: "מבוא למאמר ומפת המהלך",
@@ -663,11 +668,13 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     sefariaSegLink: "ספריא ↗",
     sefariaSegTitle: "פתח קטע זה בספריא",
     segPermalinkTitle: (segG) => `קישור ישיר לקטע ${segG}`,
-    subSegPermalinkTitle: (segG, subIdx) => `קישור ישיר לקטע ${segG} · ${String(subIdx)}`,
+    subSegPermalinkTitle: (segG, subIdx) =>
+      `קישור ישיר לקטע ${segG} · ${String(subIdx)}`,
 
     hearotHeading: "הערות ומראי מקומות",
     badgeUnconfirmed: "טקסט אינו זמין",
-    badgeUnconfirmedTitle: "טקסט המקור המלא אינו זמין כעת בספריא או במאגרים העבריים הפתוחים",
+    badgeUnconfirmedTitle:
+      "טקסט המקור המלא אינו זמין כעת בספריא או במאגרים העבריים הפתוחים",
     badgeVerifiedTitle: "מאומת מול לשון המקור",
     hearaUnavailableHint:
       "טקסט המקור המלא אינו זמין כעת במאגר — לחצו להקשר מלא, פרטי חיפוש ולינקים לבדיקה ידנית",
@@ -707,11 +714,13 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     unavailBiurLabel: "ביאור הסוגיה בהקשר זה:",
     unavailNotesLabel: "הערות מחקר ונוסח:",
     unavailProvidersLabel: "מאגרים שנבדקו אוטומטית:",
-    unavailLeadsToggle: (n) => `מועמדים חלקיים לבדיקה ידנית (${String(n)} הצעות לא מאומתות)`,
+    unavailLeadsToggle: (n) =>
+      `מועמדים חלקיים לבדיקה ידנית (${String(n)} הצעות לא מאומתות)`,
     unavailLeadsDisclaimer:
       "אלו תוצאות קרובות שלא עברו את סף ההתאמה הדטרמיניסטי — יש לאמת ידנית לפני אימוץ.",
     unavailSearchLabel: "קישורי חיפוש ישירים לאיתור המקור:",
-    unavailOtherAppearances: (n) => `מאמרים נוספים במהדורה זו המביאים מקור זה (${String(n)}):`,
+    unavailOtherAppearances: (n) =>
+      `מאמרים נוספים במהדורה זו המביאים מקור זה (${String(n)}):`,
     methodDeterministic: "התאמה מדויקת אוטומטית",
     methodBlindAgent: "אומת ע״י סוכן עיוור",
     quoteInSmLabel: (segG) => `לשון הציטוט בשם משמואל (אות ${segG}):`,
@@ -719,7 +728,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     openFullChapterSefaria: "פתח את הפרק המלא בספריא ↗",
     openSourceOnProvider: (prov) => `פתח את המקור ב-${prov} ↗`,
     openInProvider: (prov) => `פתח ב-${prov} ↗`,
-    otherAppearancesLabel: (n) => `מאמרים נוספים במהדורה זו המביאים מקור זה (${String(n)}):`,
+    otherAppearancesLabel: (n) =>
+      `מאמרים נוספים במהדורה זו המביאים מקור זה (${String(n)}):`,
     quotedInWitnessesLabel: "מובא ב:",
     expoundingSourcesLabel: (n) => `מפרשים בכיוון דומה (${String(n)}):`,
     expounderPrimaryBadge: "מפרש ישיר",
@@ -727,7 +737,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     sameAngleGroupLabel: "באותו כיוון",
     otherAnglesGroupLabel: "כיוונים נוספים",
     auditReceiptHeader: (aid) => `קבלה מאת סוכן האימות חסר-ההקשר (${aid}):`,
-    auditDetChecks: (pct) => `בדיקת קיום במאגר ספריא מקומי: ✓ | חפיפת תווים: ${String(pct)}%`,
+    auditDetChecks: (pct) =>
+      `בדיקת קיום במאגר ספריא מקומי: ✓ | חפיפת תווים: ${String(pct)}%`,
     auditDetChecksExternal: (prov, pct) =>
       `בדיקת אימות מול מאגר ${prov}: ✓ | חפיפת תווים: ${String(pct)}%`,
     auditDetChecksUnavailable:
@@ -740,11 +751,14 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     modalSourceItemsCount: (n) => `${n.toLocaleString()} מובאות`,
     selfRefDrawerTitle: (refUi) => `הפניה עצמית בספר: ${refUi}`,
     selfRefTargetLabel: "מובא קודם לכן בספר:",
-    selfRefAnchorExcerptLabel: (segG) => `לשון ההפניה בשם משמואל (אות ${segG}):`,
+    selfRefAnchorExcerptLabel: (segG) =>
+      `לשון ההפניה בשם משמואל (אות ${segG}):`,
     selfRefSummaryLabel: "סיכום המאמר שאליו מופנה הקישור:",
-    selfRefTargetParagraphStepLabel: (segG) => `תוכן הפסקה הרלוונטית (אות ${segG}):`,
+    selfRefTargetParagraphStepLabel: (segG) =>
+      `תוכן הפסקה הרלוונטית (אות ${segG}):`,
     selfRefOpenHere: "פתח מאמר זה בשם משמואל ←",
-    selfRefOpenParagraph: (segG) => `עבור לפסקה הרלוונטית במאמר (אות ${segG}) ←`,
+    selfRefOpenParagraph: (segG) =>
+      `עבור לפסקה הרלוונטית במאמר (אות ${segG}) ←`,
     selfRefOpenSefaria: "פתח את המאמר המוקדם בספריא ↗",
     selfRefSameMaamarLabel: "הפניה לפסקה קודמת במאמר זה:",
     selfRefSharedSourcesLabel: "מקורות משותפים בין המאמרים:",
@@ -797,7 +811,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     slipCitesLabel: "מביא:",
     chainChildrenLabel: "מקורות פנימיים בקישור זה:",
     unavailableIntermediaryHint: "טקסט מקור ביניים זה אינו זמין",
-    verbalDiyukBadge: (phrase) => (phrase ? `דיוק מילולי: ”${phrase}“` : "דיוק מילולי"),
+    verbalDiyukBadge: (phrase) =>
+      phrase ? `דיוק מילולי: ”${phrase}“` : "דיוק מילולי",
     explicitSelfRefBadge: "מראה מקום מפורש של המחבר",
     sharedAnchorsPrefix: "מקורות ציר משותפים:",
     lineageTriadHeading: "שלשלת המסירה (שורש ← אבני נזר ← שם משמואל)",
@@ -880,7 +895,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     cancelBtn: "ביטול",
     searchModalTitle: "חיפוש מלא בגוף הספר",
     searchModalPlaceholder: "הקלד מילה או ביטוי (ללא צורך בניקוד)...",
-    searchLoadingCorpus: (done, total) => `טוען מאמרים לחיפוש (${String(done)}/${String(total)})...`,
+    searchLoadingCorpus: (done, total) =>
+      `טוען מאמרים לחיפוש (${String(done)}/${String(total)})...`,
     searchNoResults: "לא נמצאו תוצאות מתאימות.",
     searchResultCount: (n) => `נמצאו ${String(n)} תוצאות`,
     printModalTitle: "אפשרויות הדפסת דף לימוד",
@@ -929,7 +945,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     mistakeSelectedTextLabel: "טקסט מסומן / ציטוט (אופציונלי)",
     mistakeSelectedTextPlaceholder: "הדבק או הקלד את המילה או הביטוי השגוי...",
     mistakeContextLabel: "הסבר / הקשר נוסף (אופציונלי)",
-    mistakeContextPlaceholder: "תאר בקצרה מה שגוי ומה אמור להיות במקום (אופציונלי)...",
+    mistakeContextPlaceholder:
+      "תאר בקצרה מה שגוי ומה אמור להיות במקום (אופציונלי)...",
     mistakeSubmitBtn: "שמור לרשימה",
     mistakeUpdateBtn: "עדכן דיווח",
     mistakeCopyPromptBtn: (n) => `העתק לפרומפט (${String(n)})`,
@@ -937,7 +954,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     mistakeExportJsonBtn: "הורד JSON",
     mistakeImportJsonBtn: "ייבוא JSON",
     mistakeClearAllBtn: "נקה הכל",
-    mistakeClearConfirmPrompt: (n) => `למחוק את כל ${String(n)} הדיווחים השמורים?`,
+    mistakeClearConfirmPrompt: (n) =>
+      `למחוק את כל ${String(n)} הדיווחים השמורים?`,
     mistakeClearConfirmBtn: "אשר מחיקה",
     mistakeFilterAll: "הכל",
     mistakeEditBtn: "ערוך",
@@ -947,7 +965,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     mistakeUpdatedToast: "הדיווח עודכן",
     mistakeDeletedToast: "הדיווח הוסר",
     mistakeClearedToast: "רשימת השגיאות נוקתה",
-    mistakeCopiedPromptToast: (n) => `הועתקו ${String(n)} דיווחים בפורמט פרומפט ללוח`,
+    mistakeCopiedPromptToast: (n) =>
+      `הועתקו ${String(n)} דיווחים בפורמט פרומפט ללוח`,
     mistakeCopiedJsonToast: "הועתק JSON של הדיווחים ללוח",
     mistakeImportedToast: (n) => `יובאו ${String(n)} דיווחים`,
     mistakeCopyErrorToast: "לא ניתן להעתיק ללוח",
@@ -961,7 +980,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     slipTabContext: "הקשר ואימות",
     slipShowMore: "המשך",
     slipShowLess: "פחות",
-    slipVerifiedDeterministic: (pct) => `אומת בהשוואה מילולית (${String(pct)}% חפיפה)`,
+    slipVerifiedDeterministic: (pct) =>
+      `אומת בהשוואה מילולית (${String(pct)}% חפיפה)`,
     slipVerifiedBlind: "אומת ע״י בודק עיוור",
     slipUnconfirmedNote: "מקור זה טרם אומת אוטומטית באופן מלא.",
     slipUnavailableNote: "טקסט המקור אינו זמין במהדורה דיגיטלית.",
@@ -970,8 +990,10 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     slipNextOverlap: "מובאה הבאה בטווח",
     slipPrevBtn: "הקודם",
     slipNextBtn: "הבא",
-    slipCitCounter: (cur, total) => `מובאה ${String(cur)} מתוך ${String(total)}`,
-    slipOverlapLabel: (cur, total) => `מובאה ${String(cur)} מתוך ${String(total)} במילים אלו`,
+    slipCitCounter: (cur, total) =>
+      `מובאה ${String(cur)} מתוך ${String(total)}`,
+    slipOverlapLabel: (cur, total) =>
+      `מובאה ${String(cur)} מתוך ${String(total)} במילים אלו`,
     slipOpenSefariaShort: "ספריא",
     slipOpenSourceShort: (prov) => prov,
     slipShowSnippet: "הצג קטע מהמאמר",
@@ -992,13 +1014,16 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     lens2Label: "מקור וציון",
     lens2Title: "2: מקור וציון — בתוספת מבוא, ציוני מקורות ומראי מקומות",
     lens3Label: "בית מדרש",
-    lens3Title: "3: בית מדרש — מהדורת העיון המלאה עם עיונים, מקבילות, מפרשים וקשרי המשך",
+    lens3Title:
+      "3: בית מדרש — מהדורת העיון המלאה עם עיונים, מקבילות, מפרשים וקשרי המשך",
     lens4Label: "מדעי / ביקורתי",
-    lens4Title: "4: מדעי / ביקורתי — בתוספת תיקוני דפוס [צ״ל] בגוף הטקסט והשוואת לשון ונוסח פתוחה",
+    lens4Title:
+      "4: מדעי / ביקורתי — בתוספת תיקוני דפוס [צ״ל] בגוף הטקסט והשוואת לשון ונוסח פתוחה",
     prefsInlineSubheadings: "כותרות משנה בין הפסקאות",
     prefsPivotBold: "הדגשת מילות ציר במהלך (להבין · אבל באמת · ובזה יובן)",
     wordLookupBtn: "מילון מילים",
-    wordLookupBtnTitle: "חיפוש מילה בקונקורדנציית שם משמואל ובמילון ספריא (Alt+Click)",
+    wordLookupBtnTitle:
+      "חיפוש מילה בקונקורדנציית שם משמואל ובמילון ספריא (Alt+Click)",
     wordLookupDialogTitle: (word) => `עיון במילה: ${word}`,
     wordLookupTabCorpus: (n) => `בשם משמואל (${String(n)})`,
     wordLookupTabLexicon: "מילון ספריא (Jastrow / הערוך)",
@@ -1006,11 +1031,13 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     wordLookupInCorpus: "מופעים נוספים בספר שם משמואל:",
     wordLookupNoCorpusHits: "לא נמצאו מופעים נוספים במפתח הקונקורדנציה המקומי.",
     wordLookupLoadingLexicon: "פונה למילון ספריא (Jastrow / Klein / הערוך)...",
-    wordLookupOfflineHint: "מילון ספריא החי אינו נגיש במצב אופליין — הקונקורדנציה הפנימית של שם משמואל זמינה במלואה.",
+    wordLookupOfflineHint:
+      "מילון ספריא החי אינו נגיש במצב אופליין — הקונקורדנציה הפנימית של שם משמואל זמינה במלואה.",
     wordLookupNoLexiconHits: "לא נמצאו הגדרות מילוניות בספריא לצורה זו.",
     compassBtn: "מצפן קשרים",
     compassBtnTitle: "מפת מצפן ב-4 כיוונים סביב המאמר הנוכחי",
-    compassHeading: "מצפן הקשרים של המאמר (שורשים · בית אבא · התפתחות · מושגים)",
+    compassHeading:
+      "מצפן הקשרים של המאמר (שורשים · בית אבא · התפתחות · מושגים)",
     compassQuadTop: "שורשים במקרא, בחז״ל ובזוה״ק",
     compassQuadRight: "קודמים, בית אבא ושנים מוקדמות",
     compassQuadLeft: "התפתחות בשנים מאוחרות ועבודת ה׳",
@@ -1026,7 +1053,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     blueprintStageTirutz: "תירוץ",
     blueprintStageAvodah: "עבודה",
     blueprintVeiledLabel: "מוסתר (קנין) — לחץ לחשיפה",
-    tocTimeBucket: (bucket) => (bucket === "5m" ? "5 דק׳" : bucket === "15m" ? "15 דק׳" : "30+ דק׳"),
+    tocTimeBucket: (bucket) =>
+      bucket === "5m" ? "5 דק׳" : bucket === "15m" ? "15 דק׳" : "30+ דק׳",
     biurimBandHeading: "ביאורי שם משמואל — כותרות המהלך וביאור מונחים",
     tziyunimBandHeading: "ציוני שם משמואל — הערות ומראי מקומות",
     seeEarlierNoteLink: (noteNum) => `וראה לעיל הערה ${String(noteNum)}`,
@@ -1044,17 +1072,23 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     collapsePaneBtn: "כווץ טור לשדרה",
     expandPaneBtn: "הרחב טור לימוד",
     backlinksHeading: (n) => `מאמרים המקושרים לכאן — המשך לימוד (${String(n)})`,
-    backlinksSubtitle: "הפניות עצמיות, מאמרים על אותו פסוק פתיחה וקושיות משותפות לאורך השנים",
+    backlinksSubtitle:
+      "הפניות עצמיות, מאמרים על אותו פסוק פתיחה וקושיות משותפות לאורך השנים",
     shareLayerBtn: "שיתוף חברותא",
-    shareLayerBtnTitle: "העתק קישור שיתוף מוצפן (#layer=) עם ההדגשות וההערות האישיות במאמר זה",
+    shareLayerBtnTitle:
+      "העתק קישור שיתוף מוצפן (#layer=) עם ההדגשות וההערות האישיות במאמר זה",
     shareLayerCopiedToast: "קישור שיתוף החברותא (#layer) הועתק ללוח!",
-    shareLayerEmptyToast: "סמן הדגשה או כתוב הערה אישית במאמר כדי ליצור שכבת שיתוף לחברותא",
-    sharedLayerBannerLead: (n) => `שכבת חברותא משותפת פעילה (${String(n)} הערות והדגשות)`,
+    shareLayerEmptyToast:
+      "סמן הדגשה או כתוב הערה אישית במאמר כדי ליצור שכבת שיתוף לחברותא",
+    sharedLayerBannerLead: (n) =>
+      `שכבת חברותא משותפת פעילה (${String(n)} הערות והדגשות)`,
     sharedLayerImportBtn: "שמור להערות שלי",
     sharedLayerDismissBtn: "סגור שכבה",
-    sharedLayerImportedToast: (n) => `נשמרו ${String(n)} פריטי חברותא ללימוד האישי`,
+    sharedLayerImportedToast: (n) =>
+      `נשמרו ${String(n)} פריטי חברותא ללימוד האישי`,
     subtabGraphExplorer: "סייר הגרף והשרשראות",
-    graphExplorerHeading: "סייר גרף הידע התורני (כוונת ציטוט · שלשלת מקורות · גשר קצר ביותר)",
+    graphExplorerHeading:
+      "סייר גרף הידע התורני (כוונת ציטוט · שלשלת מקורות · גשר קצר ביותר)",
     graphModeScite: "ניתוח כוונת ציטוט (Scite)",
     graphModeGenealogy: "עץ שלשלת המקורות (שכבות 1–7)",
     graphModeBridge: "גשר קצר ביותר בין מאמרים (k=3)",
@@ -1063,7 +1097,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     graphBridgeFindBtn: "מצא גשרי לימוד",
     graphBridgeNoPath: "לא נמצא מסלול קצר ישיר בין שני המאמרים שנבחרו.",
     graphStartTrailBtn: "הפעל מסלול מודרך בקורא",
-    graphTrailBarLabel: (title, cur, total) => `מסלול לימוד: ${title} (${String(cur)}/${String(total)})`,
+    graphTrailBarLabel: (title, cur, total) =>
+      `מסלול לימוד: ${title} (${String(cur)}/${String(total)})`,
     graphTrailPrev: "תחנה קודמת",
     graphTrailNext: "תחנה הבאה",
     graphTrailExit: "סיום מסלול",
@@ -1138,10 +1173,12 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
   },
 
   en: {
-    pageTitle: "Shem MiShmuel — Interactive Study Edition | Vayeshev & Chanukah",
+    pageTitle:
+      "Shem MiShmuel — Interactive Study Edition | Vayeshev & Chanukah",
     brandEmblem: "SM",
     brandMain: "Shem MiShmuel",
-    brandSub: "R' Shmuel Bornsztain of Sochatchov · Vocalized & Blind-Verified Edition",
+    brandSub:
+      "R' Shmuel Bornsztain of Sochatchov · Vocalized & Blind-Verified Edition",
     brandHomeTitle: "Return to first discourse",
     mainNavAria: "Primary navigation",
     tabReader: "Sefer Reader",
@@ -1154,13 +1191,15 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     tabThemesShort: "Pathways",
     auditBtnTitle: "View Blind Verification Report & Edition Provenance",
     trustDefault: "Blind Verification Active",
-    trustSummary: (m, links) => `${String(m)} Discourses · ${String(links)} Verified Links`,
+    trustSummary: (m, links) =>
+      `${String(m)} Discourses · ${String(links)} Verified Links`,
     langSwitchTitle: "UI Labels Language: Hebrew / English (L)",
     nikudBtn: "Nikud",
     nikudBtnTitle: "Show / Hide Vowel Points (Nikud) in Source (N)",
     punctBtn: "Punctuation",
     punctBtnTitle: "Show / Hide Modern Punctuation & Paragraph Breaks (P)",
-    subSegBadge: (_segG, subIdx, segN) => `Seg. ${String(segN ?? subIdx)}.${String(subIdx)}`,
+    subSegBadge: (_segG, subIdx, segN) =>
+      `Seg. ${String(segN ?? subIdx)}.${String(subIdx)}`,
     fontSizeAria: "Font size",
     fontDec: "A−",
     fontInc: "A+",
@@ -1183,13 +1222,15 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     axisOccasions: "Occasions & 4 Parshiyos",
     axisHeaders: "Headers",
     tocAllHeaders: "All Discourse Headers",
-    tocCountMaamarim: (n) => `${String(n)} ${n === 1 ? "discourse" : "discourses"}`,
+    tocCountMaamarim: (n) =>
+      `${String(n)} ${n === 1 ? "discourse" : "discourses"}`,
     tocYearPrefix: (yrHe) => (yrHe ? `Year ${yrHe}` : "Year"),
     tocItemMeta: (mins, cits) =>
       `${String(mins)} min · ${String(cits)} ${cits === 1 ? "source" : "sources"}`,
     tocDhPrefix: "Opening:",
     tocNoMatches: "No discourses match your search.",
-    tocFutureParshiyos: "Ready for incoming discourses as additional volumes are added",
+    tocFutureParshiyos:
+      "Ready for incoming discourses as additional volumes are added",
 
     studyModeAria: "Study mode",
     modeElucidated: "Study Edition",
@@ -1198,7 +1239,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     modePure: "Source Text Only",
     modePureTitle:
       "Clean sefer page with hover abbreviation & term-gloss popovers and on-demand marginal notes",
-    modeKinyan: "Kinyan Mode (Active)",
+    modeKinyan: "Kinyan Mode",
     modeKinyanTitle:
       "Beit Midrash active study mode: progressively reveal questions, core principle, and marginal notes",
     printBtn: "Print Study Sheet",
@@ -1210,14 +1251,16 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     folioCenterTitle: "Shem MiShmuel",
     folioSecYear: (secHe, _yrHe, secEn, yrNum) =>
       `${secEn ?? secHe}${yrNum !== undefined && yrNum !== null && yrNum !== 0 ? ` · ${String(yrNum)}` : ""}`,
-    chapterSiblingBadge: (idx, total) => `Discourse ${String(idx)} of ${String(total)} in Chapter`,
+    chapterSiblingBadge: (idx, total) =>
+      `Discourse ${String(idx)} of ${String(total)} in Chapter`,
     mavoTitle: "Discourse Introduction & Route Map (Mavo)",
     mavoOpeningAnchor: (refUi) => `Opening Source: ${refUi} ↗`,
     kinyanVeilLead: "Kinyan Mode Active:",
     kinyanVeilBody:
       "Read the primary Shem MiShmuel text and Sefaria sources first, and try to identify the questions and core principle on your own.",
     kinyanRevealMavo: "Reveal Questions & Core Yesod",
-    kushyaCardTitle: "Click to highlight the question and resolution segments in the text",
+    kushyaCardTitle:
+      "Click to highlight the question and resolution segments in the text",
     kushyaJumpHint: (fromG, toG, fromN, toNums) =>
       `Seg. ${fromN !== undefined ? String(fromN) : fromG} → ${toNums ?? toG}`,
     coreYesodLabel: "Core Principle (Yesod):",
@@ -1235,7 +1278,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     oralTraditionBadge: "Oral Tradition",
     sefariaSegLink: "Sefaria ↗",
     sefariaSegTitle: "Open this segment on Sefaria.org",
-    segPermalinkTitle: (segG, segN) => `Direct link to Segment ${segN !== undefined ? String(segN) : segG}`,
+    segPermalinkTitle: (segG, segN) =>
+      `Direct link to Segment ${segN !== undefined ? String(segN) : segG}`,
     subSegPermalinkTitle: (segG, subIdx, segN) =>
       `Direct link to Segment ${segN !== undefined ? String(segN) : segG}.${String(subIdx)}`,
 
@@ -1269,7 +1313,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     unavailBannerHeading: "Primary Source Text Not Currently Available",
     unavailFallbackDetail:
       "Cited inside this Shem MiShmuel discourse, but the full underlying source text was not found in Sefaria or connected open Hebrew corpora.",
-    unavailContextLabel: (segN) => `Context in Shem MiShmuel (Segment ${String(segN)}):`,
+    unavailContextLabel: (segN) =>
+      `Context in Shem MiShmuel (Segment ${String(segN)}):`,
     unavailMetaHeading: "Captured Attribution & Catalog Details",
     unavailMetaWork: "Cited Work:",
     unavailMetaLocus: "Cited / Inferred Locus:",
@@ -1282,11 +1327,13 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     unavailBiurLabel: "Elucidation (Biur) Excerpt:",
     unavailNotesLabel: "Scholarly & Variant Notes:",
     unavailProvidersLabel: "Corpora Checked Automatically:",
-    unavailLeadsToggle: (n) => `Unverified Partial Leads for Manual Inspection (${String(n)})`,
+    unavailLeadsToggle: (n) =>
+      `Unverified Partial Leads for Manual Inspection (${String(n)})`,
     unavailLeadsDisclaimer:
       "These partial textual leads did not meet deterministic verification thresholds — verify manually before adopting.",
     unavailSearchLabel: "Direct Search Links to Locate Source Text:",
-    unavailOtherAppearances: (n) => `Other Discourses in This Edition Citing This Source (${String(n)}):`,
+    unavailOtherAppearances: (n) =>
+      `Other Discourses in This Edition Citing This Source (${String(n)}):`,
     methodDeterministic: "Deterministic Exact Match",
     methodBlindAgent: "Verified by Blind Agent",
     quoteInSmLabel: (segG, segN) =>
@@ -1295,18 +1342,22 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     openFullChapterSefaria: "Open Full Chapter on Sefaria ↗",
     openSourceOnProvider: (prov) => `Open Source on ${prov} ↗`,
     openInProvider: (prov) => `Open in ${prov} ↗`,
-    otherAppearancesLabel: (n) => `Other Discourses Citing This Source (${String(n)}):`,
+    otherAppearancesLabel: (n) =>
+      `Other Discourses Citing This Source (${String(n)}):`,
     quotedInWitnessesLabel: "Quoted via:",
-    expoundingSourcesLabel: (n) => `Expounding Sources Along Similar Lines (${String(n)}):`,
+    expoundingSourcesLabel: (n) =>
+      `Expounding Sources Along Similar Lines (${String(n)}):`,
     expounderPrimaryBadge: "Direct Expounder",
     expounderParallelBadge: "Parallel Drasha",
     sameAngleGroupLabel: "Same Interpretive Angle",
     otherAnglesGroupLabel: "Other Angles",
     auditReceiptHeader: (aid) => `Context-Free Verifier Receipt (${aid}):`,
-    auditDetChecks: (pct) => `Local Sefaria DB Check: ✓ | Character Overlap: ${String(pct)}%`,
+    auditDetChecks: (pct) =>
+      `Local Sefaria DB Check: ✓ | Character Overlap: ${String(pct)}%`,
     auditDetChecksExternal: (prov, pct) =>
       `${prov} Corpus Verification: ✓ | Character Overlap: ${String(pct)}%`,
-    auditDetChecksUnavailable: "Connected Open Corpora Check: ✗ (Full source text unavailable)",
+    auditDetChecksUnavailable:
+      "Connected Open Corpora Check: ✗ (Full source text unavailable)",
     auditIndepSummary: "Independent Target Summary:",
     sourceLicensePrefix: "Source & License:",
     editionPrefix: "Edition:",
@@ -1348,11 +1399,15 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     subtabMeshalim: "Parables (Meshalim)",
     subtabLineage: "Lineage Triads",
     subtabExpounders: "Expounders & Angles Map",
-    expoundersGraphHeading: "Shared Citations, Expounders & Interpretive Angles",
+    expoundersGraphHeading:
+      "Shared Citations, Expounders & Interpretive Angles",
     subtabMotifs: "Collective Sources (Sefarim)",
-    collectiveMotifsHeading: "Collective Classical Sources & Recurring Kushyos Across Years",
-    additionalWitnessesLabel: (n) => `Additional Classical Sources (${String(n)})`,
-    motifCrossYearsLabel: (n) => `Also Discussed in Shem MiShmuel (${String(n)})`,
+    collectiveMotifsHeading:
+      "Collective Classical Sources & Recurring Kushyos Across Years",
+    additionalWitnessesLabel: (n) =>
+      `Additional Classical Sources (${String(n)})`,
+    motifCrossYearsLabel: (n) =>
+      `Also Discussed in Shem MiShmuel (${String(n)})`,
     collectiveBadgeLabel: (n) => `Collective · ${String(n)} sources`,
     witnessCountChip: (n) => `${String(n)} sources`,
     showExcerptLabel: "Show source excerpt",
@@ -1365,7 +1420,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     },
     topicSearchPlaceholder: "Filter concepts, definitions, or questions...",
     noTopicsFound: "No matching concepts found.",
-    loadingQuestions: "Collecting questions and inquiries across all discourses...",
+    loadingQuestions:
+      "Collecting questions and inquiries across all discourses...",
     kindDiscourseKushya: "Discourse Question (Kushya)",
     kindParallelIyun: (seferUi) => `Chassidic Parallel (${seferUi})`,
     fromMaamarPrefix: "From:",
@@ -1375,7 +1431,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     slipCitesLabel: "Cites:",
     chainChildrenLabel: "Inner sources quoted via this link:",
     unavailableIntermediaryHint: "Intermediary source text unavailable",
-    verbalDiyukBadge: (phrase) => (phrase ? `Verbal Diyuk: “${phrase}”` : "Verbal Diyuk"),
+    verbalDiyukBadge: (phrase) =>
+      phrase ? `Verbal Diyuk: “${phrase}”` : "Verbal Diyuk",
     explicitSelfRefBadge: "Explicit Author Self-Reference",
     sharedAnchorsPrefix: "Shared anchor sources:",
     lineageTriadHeading: "Lineage Triad (Root → Avnei Nezer → Shem MiShmuel)",
@@ -1392,7 +1449,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     sourcesHeroTitle: "Canonical Source Index",
     sourcesHeroSub:
       "Ordered canonically across Tanach, Bavli, Midrash, Zohar, Rishonim, Maharal & Chassidus — with direct Sefaria links and every expounding discourse",
-    sourceSearchPlaceholder: "Search verse, tractate, daf, Midrash, or Chassidic work...",
+    sourceSearchPlaceholder:
+      "Search verse, tractate, daf, Midrash, or Chassidic work...",
     allSourcesPill: "All Sources",
     openInSefaria: "Open on Sefaria ↗",
     noSourcesFound: "No matching source citations found.",
@@ -1405,14 +1463,16 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     themeCoreQuestion: "Shared Core Question:",
     themeChronoEvolution: "Chronological Evolution:",
     themePathwayHeading: "Recommended Study Pathway:",
-    themeStepLabel: (stepNum, _stepG, roleLbl) => `Step ${String(stepNum)} · ${roleLbl}`,
+    themeStepLabel: (stepNum, _stepG, roleLbl) =>
+      `Step ${String(stepNum)} · ${roleLbl}`,
 
     modalHeading: "Edition Provenance & Blind Verification",
     modalSourceLicense: "Primary Source & License:",
     modalPrimarySourceVal:
       "Sefer Shem MiShmuel, First Printing, Piotrków 1927–1934 (via Sefaria Open Library — Public Domain)",
     modalNikudEngine: "Vocalization Pipeline:",
-    modalNikudVal: "Dicta Rabbinic Nakdan + Strict Consonant-Invariance Gate (0 spelling mutations)",
+    modalNikudVal:
+      "Dicta Rabbinic Nakdan + Strict Consonant-Invariance Gate (0 spelling mutations)",
     statTotalMaamarim: "Total Discourses in Edition:",
     statTotalSegments: "Total Source & Biur Segments:",
     statLocalDbSegs: "Local Sefaria SQLite Segments:",
@@ -1452,12 +1512,14 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     bookmarkAddedToast: "Bookmark added",
     bookmarkRemovedToast: "Bookmark removed",
     personalNoteTitle: "Personal Margin Note",
-    personalNotePlaceholder: "Write a personal hiddush, question, or note on this segment...",
+    personalNotePlaceholder:
+      "Write a personal hiddush, question, or note on this segment...",
     saveBtn: "Save",
     deleteBtn: "Delete",
     cancelBtn: "Cancel",
     searchModalTitle: "Full-Text Sefer Search",
-    searchModalPlaceholder: "Search Hebrew words or phrases (nikud-insensitive)...",
+    searchModalPlaceholder:
+      "Search Hebrew words or phrases (nikud-insensitive)...",
     searchLoadingCorpus: (done, total) =>
       `Loading discourses for search (${String(done)}/${String(total)})...`,
     searchNoResults: "No matching passages found.",
@@ -1506,9 +1568,11 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     mistakeLocationLabel: "Location & Target",
     mistakeCategoryLabel: "Mistake Category",
     mistakeSelectedTextLabel: "Quoted / Selected Text (optional)",
-    mistakeSelectedTextPlaceholder: "Paste or type the affected word or phrase...",
+    mistakeSelectedTextPlaceholder:
+      "Paste or type the affected word or phrase...",
     mistakeContextLabel: "Optional Context",
-    mistakeContextPlaceholder: "Briefly describe what is wrong or what the fix should be (optional)...",
+    mistakeContextPlaceholder:
+      "Briefly describe what is wrong or what the fix should be (optional)...",
     mistakeSubmitBtn: "Save to Collection",
     mistakeUpdateBtn: "Update Report",
     mistakeCopyPromptBtn: (n) => `Copy for AI (${String(n)})`,
@@ -1526,7 +1590,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     mistakeUpdatedToast: "Mistake updated",
     mistakeDeletedToast: "Mistake removed",
     mistakeClearedToast: "Mistake collection cleared",
-    mistakeCopiedPromptToast: (n) => `Copied ${String(n)} reports for AI to clipboard`,
+    mistakeCopiedPromptToast: (n) =>
+      `Copied ${String(n)} reports for AI to clipboard`,
     mistakeCopiedJsonToast: "Copied mistakes JSON to clipboard",
     mistakeImportedToast: (n) => `Imported ${String(n)} reports`,
     mistakeCopyErrorToast: "Unable to copy to clipboard",
@@ -1540,17 +1605,22 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     slipTabContext: "Context & Verification",
     slipShowMore: "Show more",
     slipShowLess: "Show less",
-    slipVerifiedDeterministic: (pct) => `Deterministic match (${String(pct)}% overlap)`,
+    slipVerifiedDeterministic: (pct) =>
+      `Deterministic match (${String(pct)}% overlap)`,
     slipVerifiedBlind: "Verified by Blind Agent",
-    slipUnconfirmedNote: "This citation is awaiting full automatic verification.",
-    slipUnavailableNote: "Full source text is unavailable in open digital editions.",
+    slipUnconfirmedNote:
+      "This citation is awaiting full automatic verification.",
+    slipUnavailableNote:
+      "Full source text is unavailable in open digital editions.",
     slipFullAuditLink: "Full Audit Receipt",
     slipPrevOverlap: "Previous citation in span",
     slipNextOverlap: "Next citation in span",
     slipPrevBtn: "Prev",
     slipNextBtn: "Next",
-    slipCitCounter: (cur, total) => `Citation ${String(cur)} of ${String(total)}`,
-    slipOverlapLabel: (cur, total) => `Source ${String(cur)} of ${String(total)} on this phrase`,
+    slipCitCounter: (cur, total) =>
+      `Citation ${String(cur)} of ${String(total)}`,
+    slipOverlapLabel: (cur, total) =>
+      `Source ${String(cur)} of ${String(total)} on this phrase`,
     slipOpenSefariaShort: "Sefaria",
     slipOpenSourceShort: (prov) => prov,
     slipShowSnippet: "Show snippet",
@@ -1565,31 +1635,41 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
 
     readingLensAria: "Reading lens and apparatus density",
     lens0Label: "Clean Page",
-    lens0Title: "0: Clean Page (Daf Naki) — pure source text without subheadings or footnotes",
+    lens0Title:
+      "0: Clean Page (Daf Naki) — pure source text without subheadings or footnotes",
     lens1Label: "Elucidation",
-    lens1Title: "1: Elucidation (Biur) — nikud, punctuation, inline subheadings, and lexical glosses",
+    lens1Title:
+      "1: Elucidation (Biur) — nikud, punctuation, inline subheadings, and lexical glosses",
     lens2Label: "Sources",
-    lens2Title: "2: Sources (Makor & Tziyun) — adds Mavo, inline citations, and Marei Mekomos",
+    lens2Title:
+      "2: Sources (Makor & Tziyun) — adds Mavo, inline citations, and Marei Mekomos",
     lens3Label: "Beit Midrash",
-    lens3Title: "3: Beit Midrash — full study edition with Iyunim, parallels, expounders, and backlinks",
+    lens3Title:
+      "3: Beit Midrash — full study edition with Iyunim, parallels, expounders, and backlinks",
     lens4Label: "Critical",
-    lens4Title: "4: Critical Apparatus — adds inline [צ״ל] print-typo brackets and auto-expanded quote word-diff",
+    lens4Title:
+      "4: Critical Apparatus — adds inline [צ״ל] print-typo brackets and auto-expanded quote word-diff",
     prefsInlineSubheadings: "Inline Section Subheadings",
     prefsPivotBold: "Bold Discourse Pivots (X-Ray rhetorical hinges)",
     wordLookupBtn: "Word Lookup",
-    wordLookupBtnTitle: "Look up any word in the Shem MiShmuel Concordance & Sefaria Lexicon (Alt+Click)",
+    wordLookupBtnTitle:
+      "Look up any word in the Shem MiShmuel Concordance & Sefaria Lexicon (Alt+Click)",
     wordLookupDialogTitle: (word) => `Word Lookup: ${word}`,
     wordLookupTabCorpus: (n) => `In Shem MiShmuel (${String(n)})`,
     wordLookupTabLexicon: "Sefaria Lexicon (Jastrow / Arukh)",
     wordLookupInCurrentMaamar: "In This Discourse:",
     wordLookupInCorpus: "Across Shem MiShmuel:",
-    wordLookupNoCorpusHits: "No additional occurrences indexed in the offline concordance.",
+    wordLookupNoCorpusHits:
+      "No additional occurrences indexed in the offline concordance.",
     wordLookupLoadingLexicon: "Querying live Sefaria Words/Lexicon API...",
-    wordLookupOfflineHint: "Live Sefaria Lexicon API is unreachable offline — the internal Shem MiShmuel concordance remains fully available.",
-    wordLookupNoLexiconHits: "No Sefaria lexicon definitions returned for this form.",
+    wordLookupOfflineHint:
+      "Live Sefaria Lexicon API is unreachable offline — the internal Shem MiShmuel concordance remains fully available.",
+    wordLookupNoLexiconHits:
+      "No Sefaria lexicon definitions returned for this form.",
     compassBtn: "Compass",
     compassBtnTitle: "Open 4-quadrant typed ego-graph around this discourse",
-    compassHeading: "4-Quadrant Discourse Compass (Roots · Predecessors · Evolutions · Concepts)",
+    compassHeading:
+      "4-Quadrant Discourse Compass (Roots · Predecessors · Evolutions · Concepts)",
     compassQuadTop: "Classical Roots (Tanach, Bavli, Midrash, Zohar)",
     compassQuadRight: "Lineage Predecessors & Earlier Years",
     compassQuadLeft: "Later Years & Practical Avodah",
@@ -1605,7 +1685,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     blueprintStageTirutz: "Tirutz",
     blueprintStageAvodah: "Avodah",
     blueprintVeiledLabel: "Veiled (Kinyan) — click to reveal",
-    tocTimeBucket: (bucket) => (bucket === "5m" ? "5 min" : bucket === "15m" ? "15 min" : "30+ min"),
+    tocTimeBucket: (bucket) =>
+      bucket === "5m" ? "5 min" : bucket === "15m" ? "15 min" : "30+ min",
     biurimBandHeading: "Biurei Shem MiShmuel — Flow Steps & Lexical Glosses",
     tziyunimBandHeading: "Tziyunei Shem MiShmuel — Sources & Cross-References",
     seeEarlierNoteLink: (noteNum) => `See above, note ${String(noteNum)}`,
@@ -1622,27 +1703,37 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     studyDeskAria: "Study Desk — Pinned Sliding Source Panes",
     collapsePaneBtn: "Collapse to spine",
     expandPaneBtn: "Expand study pane",
-    backlinksHeading: (n) => `Connected Discourses — Just Keep Reading (${String(n)})`,
-    backlinksSubtitle: "Incoming self-references, shared opening verses, and recurring questions across years",
+    backlinksHeading: (n) =>
+      `Connected Discourses — Just Keep Reading (${String(n)})`,
+    backlinksSubtitle:
+      "Incoming self-references, shared opening verses, and recurring questions across years",
     shareLayerBtn: "Chavrusa Share",
-    shareLayerBtnTitle: "Copy compressed #layer= standoff link with your highlights and notes on this discourse",
-    shareLayerCopiedToast: "Chavrusa standoff link (#layer) copied to clipboard!",
-    shareLayerEmptyToast: "Add a highlight or personal note on this discourse first to share a Chavrusa layer",
-    sharedLayerBannerLead: (n) => `Shared Chavrusa Standoff Layer Active (${String(n)} annotations)`,
+    shareLayerBtnTitle:
+      "Copy compressed #layer= standoff link with your highlights and notes on this discourse",
+    shareLayerCopiedToast:
+      "Chavrusa standoff link (#layer) copied to clipboard!",
+    shareLayerEmptyToast:
+      "Add a highlight or personal note on this discourse first to share a Chavrusa layer",
+    sharedLayerBannerLead: (n) =>
+      `Shared Chavrusa Standoff Layer Active (${String(n)} annotations)`,
     sharedLayerImportBtn: "Import to My Study",
     sharedLayerDismissBtn: "Dismiss Layer",
-    sharedLayerImportedToast: (n) => `Imported ${String(n)} Chavrusa annotations`,
+    sharedLayerImportedToast: (n) =>
+      `Imported ${String(n)} Chavrusa annotations`,
     subtabGraphExplorer: "Graph & Genealogy Explorer",
-    graphExplorerHeading: "Torah Knowledge Graph Explorer (Scite Intent · Tier 1–7 Genealogy · Shortest-Path Bridge)",
+    graphExplorerHeading:
+      "Torah Knowledge Graph Explorer (Scite Intent · Tier 1–7 Genealogy · Shortest-Path Bridge)",
     graphModeScite: "Scite Citation-Intent Explorer",
     graphModeGenealogy: "Tier 1–7 Citation Genealogy Tree",
     graphModeBridge: "IDF Shortest-Path Bridge (k=3)",
     graphBridgeFromLabel: "From Discourse:",
     graphBridgeToLabel: "To Discourse:",
     graphBridgeFindBtn: "Find Study Bridges",
-    graphBridgeNoPath: "No direct multi-hop bridge found between the two selected discourses.",
+    graphBridgeNoPath:
+      "No direct multi-hop bridge found between the two selected discourses.",
     graphStartTrailBtn: "Launch Guided Trail in Reader",
-    graphTrailBarLabel: (title, cur, total) => `Graph Trail: ${title} (${String(cur)}/${String(total)})`,
+    graphTrailBarLabel: (title, cur, total) =>
+      `Graph Trail: ${title} (${String(cur)}/${String(total)})`,
     graphTrailPrev: "Prev Stop",
     graphTrailNext: "Next Stop",
     graphTrailExit: "Exit Trail",
@@ -1650,8 +1741,10 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     printPreset1m: "1 min · Shabbos Table Spark",
     printPreset5m: "5 min · Concise Dvar Torah",
     printPreset30m: "30+ min · Full Dual-Band Chaburah",
-    printOptDualBand: "Dual-band separation (2-column Biurim above 2-column Tziyunim)",
-    printOptQrCode: "Include corner SVG QR code linking back to the live digital edition",
+    printOptDualBand:
+      "Dual-band separation (2-column Biurim above 2-column Tziyunim)",
+    printOptQrCode:
+      "Include corner SVG QR code linking back to the live digital edition",
     printQrCaption: "Scan to open live discourse",
 
     subtabRiver: "Cross-Year River",
@@ -1681,7 +1774,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     matrixUniqueCitations: "Unique to this year",
     matrixMobileYearTabsAria: "Select year to inspect",
     moreYearsOnSourceBadge: (n) => `More years on this source (${String(n)})`,
-    moreYearsOnSourceTitle: "Open the Cross-Year Comparative Matrix for this discourse",
+    moreYearsOnSourceTitle:
+      "Open the Cross-Year Comparative Matrix for this discourse",
     liturgyCategoryHe: "סידור ופיוט",
     liturgyCategoryEn: "Liturgy & Piyyut",
     stanceAgrees: "Agrees",
@@ -1710,7 +1804,8 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     corrNimshalColumn: "Nimshal (Application)",
     corrProvenanceVerified: "Blind-Verified",
     corrProvenanceStructural: "Structural Map",
-    corrClickHint: "Hover or click a row to highlight both sides and pulse the proving segment in the Makor",
+    corrClickHint:
+      "Hover or click a row to highlight both sides and pulse the proving segment in the Makor",
     implicitAllusionBadge: "Implicit Allusion",
     sciteFilterAll: "All Intents",
     sciteFilterLiturgyOnly: "Liturgy & Piyyut Only",

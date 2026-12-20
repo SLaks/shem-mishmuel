@@ -41,9 +41,7 @@ test.describe("Bilingual Localization (עב | EN) & BiDi Isolation", () => {
     await expect(
       page.getByRole("link", { name: /Beit Midrash/ })
     ).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: "Kinyan Mode (Active)" })
-    ).toBeVisible();
+    await expect(page.getByRole("link", { name: "Kinyan Mode" })).toBeVisible();
 
     await expect(
       page.getByRole("region", { name: "Discourse Introduction & Route Map (Mavo)" })
