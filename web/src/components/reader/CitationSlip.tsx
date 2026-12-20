@@ -315,6 +315,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     readonly startWidth: number;
     readonly startHeight: number;
     readonly isRtl: boolean;
+    readonly axis: "both" | "y";
     lastSize: SlipSize | null;
   } | null>(null);
   const [customSize, setCustomSize] = useState<SlipSize | null>(() => loadSavedSlipSize());
@@ -839,8 +840,8 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     };
   }, [isOpen, recomputePosition]);
 
-  const handleResizePointerDown = useCallback(
-    (e: React.PointerEvent<HTMLButtonElement>): void => {
+  const startResizePointerDown = useCallback(
+    (e: React.PointerEvent<HTMLElement>, axis: "both" | "y"): void => {
       if (e.button !== 0 || isMobileViewport) return;
       const slipEl = slipRef.current;
       const cardEl = e.currentTarget.closest<HTMLElement>("aside");
@@ -855,19 +856,39 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
         startWidth: slipEl.getBoundingClientRect().width,
         startHeight: cardEl.getBoundingClientRect().height,
         isRtl: getComputedStyle(e.currentTarget).direction === "rtl",
+        axis,
         lastSize: null,
       };
     },
     [cancelActiveHeightAnim, isMobileViewport],
   );
 
-  const handleResizePointerMove = useCallback(
+  const handleResizePointerDown = useCallback(
     (e: React.PointerEvent<HTMLButtonElement>): void => {
+      startResizePointerDown(e, "both");
+    },
+    [startResizePointerDown],
+  );
+
+  const handleResizeBottomPointerDown = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>): void => {
+      startResizePointerDown(e, "y");
+    },
+    [startResizePointerDown],
+  );
+
+  const handleResizePointerMove = useCallback(
+    (e: React.PointerEvent<HTMLElement>): void => {
       const drag = resizeDragRef.current;
       if (drag === null) return;
       e.preventDefault();
       e.stopPropagation();
-      const dx = drag.isRtl ? drag.startX - e.clientX : e.clientX - drag.startX;
+      const dx =
+        drag.axis === "y"
+          ? 0
+          : drag.isRtl
+            ? drag.startX - e.clientX
+            : e.clientX - drag.startX;
       const dy = e.clientY - drag.startY;
       const next = clampSlipSize(
         { width: drag.startWidth + dx, height: drag.startHeight + dy },
@@ -881,7 +902,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
   );
 
   const handleResizePointerEnd = useCallback(
-    (e: React.PointerEvent<HTMLButtonElement>): void => {
+    (e: React.PointerEvent<HTMLElement>): void => {
       const drag = resizeDragRef.current;
       if (drag === null) return;
       e.stopPropagation();
@@ -899,7 +920,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     [scrollSlipIntoView],
   );
 
-  const handleResizeReset = useCallback((e: MouseEvent<HTMLButtonElement>): void => {
+  const handleResizeReset = useCallback((e: MouseEvent<HTMLElement>): void => {
     e.stopPropagation();
     setManualHeightKey(null);
     setCustomSize(null);
@@ -2447,20 +2468,33 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                 ? renderParallelCardBody(entry, isTop, titleId)
                 : renderSelfRefCardBody(entry, isTop, titleId)}
             {isTop && !isMobileViewport && (
-              <button
-                type="button"
-                className={styles["resizeHandle"] ?? ""}
-                data-slip-resize="1"
-                title={dict.slipResizeHandleLabel}
-                aria-label={dict.slipResizeHandleLabel}
-                onPointerDown={handleResizePointerDown}
-                onPointerMove={handleResizePointerMove}
-                onPointerUp={handleResizePointerEnd}
-                onPointerCancel={handleResizePointerEnd}
-                onLostPointerCapture={handleResizePointerEnd}
-                onDoubleClick={handleResizeReset}
-                onKeyDown={handleResizeKeyDown}
-              />
+              <>
+                <div
+                  className={styles["resizeEdgeBottom"] ?? ""}
+                  data-slip-resize-y="1"
+                  aria-hidden="true"
+                  onPointerDown={handleResizeBottomPointerDown}
+                  onPointerMove={handleResizePointerMove}
+                  onPointerUp={handleResizePointerEnd}
+                  onPointerCancel={handleResizePointerEnd}
+                  onLostPointerCapture={handleResizePointerEnd}
+                  onDoubleClick={handleResizeReset}
+                />
+                <button
+                  type="button"
+                  className={styles["resizeHandle"] ?? ""}
+                  data-slip-resize="1"
+                  title={dict.slipResizeHandleLabel}
+                  aria-label={dict.slipResizeHandleLabel}
+                  onPointerDown={handleResizePointerDown}
+                  onPointerMove={handleResizePointerMove}
+                  onPointerUp={handleResizePointerEnd}
+                  onPointerCancel={handleResizePointerEnd}
+                  onLostPointerCapture={handleResizePointerEnd}
+                  onDoubleClick={handleResizeReset}
+                  onKeyDown={handleResizeKeyDown}
+                />
+              </>
             )}
           </aside>
         );
