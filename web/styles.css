@@ -1484,6 +1484,30 @@ input[dir="ltr"] {
   background-color: var(--slate-wash);
 }
 
+@keyframes citJumpFlash {
+  0% {
+    background-color: color-mix(in srgb, var(--slate) 32%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--slate) 35%, transparent);
+  }
+  100% {
+    background-color: var(--slate-wash);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.cit-phrase.cit-flash,
+.cit-sup.cit-flash {
+  animation: citJumpFlash 1.6s var(--ease-out, ease-out) 1;
+  border-radius: var(--r1, 3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cit-phrase.cit-flash,
+  .cit-sup.cit-flash {
+    animation: none;
+  }
+}
+
 .cit-phrase.cit-phrase-unconfirmed:hover,
 .cit-phrase.cit-phrase-unconfirmed.cit-hover,
 .cit-phrase.cit-phrase-unconfirmed.cit-active {
@@ -1667,6 +1691,18 @@ input[dir="ltr"] {
 .heara-ref {
   font-weight: 700;
   color: var(--ink-primary);
+}
+
+.heara-item[data-cit-id] .heara-num,
+.heara-item[data-cit-id] .heara-ref {
+  cursor: pointer;
+}
+
+.heara-item[data-cit-id] .heara-num:hover,
+.heara-item[data-cit-id] .heara-ref:hover {
+  color: var(--slate);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .badge-verified {

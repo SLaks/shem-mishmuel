@@ -3,6 +3,7 @@ import {
   memo,
   useCallback,
   useDeferredValue,
+  useEffect,
   useMemo,
   useRef,
   type FocusEvent,
@@ -1111,6 +1112,7 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
 
   const sheetRef = useRef<HTMLElement | null>(null);
   const previewTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const flashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const revealedKey = serializeRevealedSet(kinyanRevealed);
 
@@ -1411,6 +1413,15 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [actions, currentMaamar, studyMode, tocAxis, deferredTocQuery, highlightedKushyaId, revealedKey],
   );
+
+  useEffect(() => {
+    return () => {
+      if (flashTimerRef.current !== null) {
+        clearTimeout(flashTimerRef.current);
+        flashTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const clearPreviewTimer = useCallback((): void => {
     if (previewTimerRef.current !== null) {
@@ -1720,6 +1731,70 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
           point: { x: e.clientX, y: e.clientY },
         });
         return;
+      }
+
+      const hearaJump = targetEl.closest<HTMLElement>(
+        ".heara-item[data-cit-id] .heara-num, .heara-item[data-cit-id] .heara-ref",
+      );
+      if (
+        hearaJump !== null &&
+        e.button === 0 &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.shiftKey &&
+        !e.altKey
+      ) {
+        const item = hearaJump.closest<HTMLElement>(".heara-item[data-cit-id]");
+        const cid = item?.dataset["citId"] ?? "";
+        const sheet = sheetRef.current;
+        if (cid !== "" && sheet !== null) {
+          const escaped = cssEscapeId(cid);
+          const allMatches = Array.from(
+            sheet.querySelectorAll<HTMLElement>(".cit-phrase"),
+          ).filter((ph) =>
+            (ph.dataset["citIds"] ?? ph.dataset["citId"] ?? "").split(" ").includes(cid),
+          );
+          const firstRef =
+            allMatches[0] ??
+            sheet.querySelector<HTMLElement>(
+              `.cit-phrase[data-cit-id="${escaped}"], .cit-sup[data-cit-id="${escaped}"]`,
+            );
+          if (firstRef !== null) {
+            e.preventDefault();
+            e.stopPropagation();
+            hidePreview();
+            if (flashTimerRef.current !== null) {
+              clearTimeout(flashTimerRef.current);
+              flashTimerRef.current = null;
+            }
+            actions.closeDrawerByNav?.();
+            sheet.querySelectorAll(".cit-active, .cit-flash").forEach((el) => {
+              el.classList.remove("cit-active", "cit-flash");
+            });
+            for (const ph of allMatches) {
+              ph.classList.add("cit-active", "cit-flash");
+            }
+            sheet
+              .querySelectorAll<HTMLElement>(`.cit-sup[data-cit-id="${escaped}"]`)
+              .forEach((sup) => {
+                sup.classList.add("cit-active", "cit-flash");
+              });
+            const prefersReduced = window.matchMedia(
+              "(prefers-reduced-motion: reduce)",
+            ).matches;
+            firstRef.scrollIntoView({
+              behavior: prefersReduced ? "auto" : "smooth",
+              block: "center",
+            });
+            flashTimerRef.current = setTimeout(() => {
+              flashTimerRef.current = null;
+              sheetRef.current?.querySelectorAll(".cit-flash").forEach((el) => {
+                el.classList.remove("cit-flash");
+              });
+            }, 1800);
+            return;
+          }
+        }
       }
 
       const citTarget = targetEl.closest<HTMLElement>(
