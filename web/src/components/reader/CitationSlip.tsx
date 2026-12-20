@@ -1338,9 +1338,16 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                 })
                 .filter((item): item is NonNullable<typeof item> => item !== null);
               if (otherLinks.length > 0) {
+                const isChild = (id: string): boolean => {
+                  if ((c.chain_children ?? []).some((ch) => ch.citation_id === id)) return true;
+                  const target = allCitations.find((item) => item.citation_id === id);
+                  return (target?.cited_via ?? []).some((v) => v.citation_id === c.citation_id);
+                };
+                const allChildren = otherLinks.every((item) => isChild(item.id));
+                const barLabel = allChildren ? dict.slipCitesLabel : dict.citedViaLabel;
                 return (
                   <span>
-                    {dict.citedViaLabel}{" "}
+                    {barLabel}{" "}
                     {otherLinks.map((item, idx) => (
                       <span key={item.id}>
                         {idx > 0 ? " · " : ""}

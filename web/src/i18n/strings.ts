@@ -228,6 +228,7 @@ export interface UiStrings {
   readonly loadingBridges: string;
   readonly bridgeMaamarPrefix: string;
   readonly citedViaLabel: string;
+  readonly slipCitesLabel: string;
   readonly chainChildrenLabel: string;
   readonly unavailableIntermediaryHint: string;
   readonly verbalDiyukBadge: (phrase: string) => string;
@@ -731,6 +732,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     loadingBridges: "טוען גשרי הלכה–חסידות...",
     bridgeMaamarPrefix: "מאמר:",
     citedViaLabel: "מובא דרך:",
+    slipCitesLabel: "מביא:",
     chainChildrenLabel: "מקורות פנימיים בקישור זה:",
     unavailableIntermediaryHint: "טקסט מקור ביניים זה אינו זמין",
     verbalDiyukBadge: (phrase) => (phrase ? `דיוק מילולי: ”${phrase}“` : "דיוק מילולי"),
@@ -1247,6 +1249,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     loadingBridges: "Loading Halacha–Chassidus bridges...",
     bridgeMaamarPrefix: "Discourse:",
     citedViaLabel: "Cited via:",
+    slipCitesLabel: "Cites:",
     chainChildrenLabel: "Inner sources quoted via this link:",
     unavailableIntermediaryHint: "Intermediary source text unavailable",
     verbalDiyukBadge: (phrase) => (phrase ? `Verbal Diyuk: “${phrase}”` : "Verbal Diyuk"),
