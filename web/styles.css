@@ -4863,31 +4863,35 @@ a.mistake-item-loc:hover {
 }
 
 .diyuk-token-stream {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
   font-family: var(--font-makor);
   font-size: 1.04rem;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
-.diyuk-tok {
-  padding: 0 4px;
+.diyuk-run {
+  padding: 0 3px;
   border-radius: 3px;
-  cursor: pointer;
-  transition: background var(--t-fast) var(--ease-out), outline-color var(--t-fast) var(--ease-out);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
-.diyuk-tok-author_added {
+.diyuk-run-author_added {
   background: var(--slate-wash);
   color: var(--slate);
   font-weight: 700;
 }
 
-.diyuk-tok-source_omitted {
+.diyuk-run-source_omitted {
   background: var(--rubric-wash);
   color: var(--rubric);
   text-decoration: line-through;
+}
+
+.diyuk-tok {
+  padding: 0 1px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease-out), outline-color var(--t-fast) var(--ease-out);
 }
 
 .diyuk-tok.is-tethered {

@@ -50,6 +50,95 @@ export const DiyukWordDiff = memo(function DiyukWordDiff({
     return false;
   };
 
+  const renderTokenStream = (
+    tokens: readonly DiyukAlignedToken[],
+    side: "quote" | "source",
+    isHighlighted: (idx: number) => boolean,
+  ): ReactNode[] => {
+    const out: ReactNode[] = [];
+    let i = 0;
+    while (i < tokens.length) {
+      const tok = tokens[i];
+      if (tok === undefined) {
+        i++;
+        continue;
+      }
+      if (out.length > 0) {
+        out.push(" ");
+      }
+      if (tok.kind === "shared") {
+        const idx = i;
+        const linked = isHighlighted(idx);
+        out.push(
+          <span
+            key={`${side}-${String(idx)}-${tok.text}`}
+            className={`diyuk-tok diyuk-tok-shared${linked ? " is-tethered" : ""}`}
+            data-diyuk-side={side}
+            data-diyuk-idx={idx}
+            data-diyuk-partner={tok.partnerIndex ?? undefined}
+            onPointerEnter={() => {
+              setHoverSide(side);
+              setHoverIdx(idx);
+            }}
+            onPointerLeave={() => {
+              setHoverSide(null);
+              setHoverIdx(null);
+            }}
+          >
+            {tok.text}
+          </span>,
+        );
+        i++;
+        continue;
+      }
+
+      const runKind = tok.kind;
+      const runStart = i;
+      const runNodes: ReactNode[] = [];
+      while (i < tokens.length && tokens[i]?.kind === runKind) {
+        const rTok = tokens[i];
+        if (rTok === undefined) {
+          i++;
+          continue;
+        }
+        const idx = i;
+        const linked = isHighlighted(idx);
+        if (runNodes.length > 0) {
+          runNodes.push(" ");
+        }
+        runNodes.push(
+          <span
+            key={`${side}-${String(idx)}-${rTok.text}`}
+            className={`diyuk-tok diyuk-tok-${runKind}${linked ? " is-tethered" : ""}`}
+            data-diyuk-side={side}
+            data-diyuk-idx={idx}
+            data-diyuk-partner={rTok.partnerIndex ?? undefined}
+            onPointerEnter={() => {
+              setHoverSide(side);
+              setHoverIdx(idx);
+            }}
+            onPointerLeave={() => {
+              setHoverSide(null);
+              setHoverIdx(null);
+            }}
+          >
+            {rTok.text}
+          </span>,
+        );
+        i++;
+      }
+      out.push(
+        <span
+          key={`${side}-run-${runKind}-${String(runStart)}`}
+          className={`diyuk-run diyuk-run-${runKind}`}
+        >
+          {runNodes}
+        </span>,
+      );
+    }
+    return out;
+  };
+
   return (
     <div className="diyuk-diff-panel" dir={dir} data-diyuk-diff="1">
       <div className="diyuk-diff-head" dir={dir}>
@@ -67,28 +156,7 @@ export const DiyukWordDiff = memo(function DiyukWordDiff({
             {dict.diyukDiffSmSide}
           </div>
           <div className="diyuk-token-stream" dir="rtl">
-            {alignment.quoteTokens.map((tok, idx) => {
-              const linked = isQuoteHighlighted(idx);
-              return (
-                <span
-                  key={`q-${String(idx)}-${tok.text}`}
-                  className={`diyuk-tok diyuk-tok-${tok.kind}${linked ? " is-tethered" : ""}`}
-                  data-diyuk-side="quote"
-                  data-diyuk-idx={idx}
-                  data-diyuk-partner={tok.partnerIndex ?? undefined}
-                  onPointerEnter={() => {
-                    setHoverSide("quote");
-                    setHoverIdx(idx);
-                  }}
-                  onPointerLeave={() => {
-                    setHoverSide(null);
-                    setHoverIdx(null);
-                  }}
-                >
-                  {tok.text}
-                </span>
-              );
-            }).flatMap((node, i) => (i === 0 ? [node] : [" ", node]))}
+            {renderTokenStream(alignment.quoteTokens, "quote", isQuoteHighlighted)}
           </div>
         </div>
 
@@ -97,28 +165,7 @@ export const DiyukWordDiff = memo(function DiyukWordDiff({
             {dict.diyukDiffSourceSide}
           </div>
           <div className="diyuk-token-stream" dir="rtl">
-            {alignment.sourceTokens.map((tok, idx) => {
-              const linked = isSourceHighlighted(idx);
-              return (
-                <span
-                  key={`s-${String(idx)}-${tok.text}`}
-                  className={`diyuk-tok diyuk-tok-${tok.kind}${linked ? " is-tethered" : ""}`}
-                  data-diyuk-side="source"
-                  data-diyuk-idx={idx}
-                  data-diyuk-partner={tok.partnerIndex ?? undefined}
-                  onPointerEnter={() => {
-                    setHoverSide("source");
-                    setHoverIdx(idx);
-                  }}
-                  onPointerLeave={() => {
-                    setHoverSide(null);
-                    setHoverIdx(null);
-                  }}
-                >
-                  {tok.text}
-                </span>
-              );
-            }).flatMap((node, i) => (i === 0 ? [node] : [" ", node]))}
+            {renderTokenStream(alignment.sourceTokens, "source", isSourceHighlighted)}
           </div>
         </div>
       </div>
