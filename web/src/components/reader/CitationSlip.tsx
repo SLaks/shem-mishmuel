@@ -972,20 +972,6 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
   const overlapIds = activeEntry.kind === "cit" ? getSlipOverlapCitIds() : [];
   const overlapIdx = activeEntry.kind === "cit" ? overlapIds.indexOf(activeEntry.cit.citation_id) : -1;
 
-  const stepOverlapCitation = (delta: number): void => {
-    if (activeEntry.kind !== "cit" || currentMaamar === null || overlapIds.length < 2) return;
-    const cur = overlapIds.indexOf(activeEntry.cit.citation_id);
-    const nextId = overlapIds[(cur + delta + overlapIds.length) % overlapIds.length];
-    if (nextId === undefined) return;
-    const targetIdx = (currentMaamar.citations ?? []).findIndex((c) => c.citation_id === nextId);
-    if (targetIdx < 0) return;
-    const url = actions.buildMaamarUrl?.(currentMaamar.maamar_id, {
-      seg: currentMaamar.citations?.[targetIdx]?.seg_index ?? null,
-      footnote: String(targetIdx + 1),
-    });
-    if (url !== undefined) actions.navigate?.(url);
-  };
-
   // Newest slip is stacked FIRST (visually ABOVE previous context slips)
   const displayEntries: readonly { readonly entry: SlipEntry; readonly isTop: boolean }[] = [
     { entry: activeEntry, isTop: true },
@@ -1316,55 +1302,70 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                 return (
                   <span>
                     {dict.citedViaLabel}{" "}
-                    <bdi dir="rtl">{viaLabel}</bdi>
+                    {viaHref !== null ? (
+                      <a
+                        className={styles["overlapLink"] ?? ""}
+                        href={viaHref}
+                        onClick={(e) => {
+                          if (isPlainLeftClick(e) && firstVia?.citation_id !== undefined) {
+                            pushNestedFromCard(entry, `cit:${firstVia.citation_id}:0`);
+                          }
+                        }}
+                      >
+                        <bdi dir="rtl">{viaLabel}</bdi>
+                      </a>
+                    ) : (
+                      <bdi dir="rtl">{viaLabel}</bdi>
+                    )}
                   </span>
                 );
               }
-              const otherOverlapId = overlapIds.find((id) => id !== c.citation_id);
-              const otherOverlapCit =
-                otherOverlapId !== undefined
-                  ? allCitations.find((item) => item.citation_id === otherOverlapId)
-                  : undefined;
-              if (otherOverlapCit !== undefined) {
-                const otherRef = formatRefUi(
-                  otherOverlapCit.sefaria_ref,
-                  otherOverlapCit.display_ref_he,
-                );
+              const otherOverlapIds = overlapIds.filter((id) => id !== c.citation_id);
+              const otherLinks = otherOverlapIds
+                .map((id) => {
+                  const targetIdx = allCitations.findIndex((item) => item.citation_id === id);
+                  const otherCit = targetIdx >= 0 ? allCitations[targetIdx] : undefined;
+                  if (otherCit === undefined) return null;
+                  const otherRef = formatRefUi(otherCit.sefaria_ref, otherCit.display_ref_he);
+                  const otherHref =
+                    currentMaamar !== null
+                      ? actions.buildMaamarUrl?.(currentMaamar.maamar_id, {
+                          seg: otherCit.seg_index,
+                          footnote: String(targetIdx + 1),
+                        }) ?? ""
+                      : "";
+                  return { id, otherRef, otherHref };
+                })
+                .filter((item): item is NonNullable<typeof item> => item !== null);
+              if (otherLinks.length > 0) {
                 return (
                   <span>
                     {dict.citedViaLabel}{" "}
-                    <bdi dir="rtl">{otherRef}</bdi>
+                    {otherLinks.map((item, idx) => (
+                      <span key={item.id}>
+                        {idx > 0 ? " · " : ""}
+                        {item.otherHref !== "" ? (
+                          <a
+                            className={styles["overlapLink"] ?? ""}
+                            href={item.otherHref}
+                            onClick={(e) => {
+                              if (isPlainLeftClick(e)) {
+                                pushNestedFromCard(entry, `cit:${item.id}:0`);
+                              }
+                            }}
+                          >
+                            <bdi dir="rtl">{item.otherRef}</bdi>
+                          </a>
+                        ) : (
+                          <bdi dir="rtl">{item.otherRef}</bdi>
+                        )}
+                      </span>
+                    ))}
                   </span>
                 );
               }
               return <span>{dict.slipOverlapLabel(overlapIdx + 1, overlapIds.length)}</span>;
             })()}
-            <div className={styles["overlapBarActions"] ?? ""}>
-              <button
-                type="button"
-                className={styles["navBtn"] ?? ""}
-                title={dict.slipPrevOverlap}
-                aria-label={dict.slipPrevOverlap}
-                onClick={() => {
-                  stepOverlapCitation(-1);
-                }}
-              >
-                <ChevronStartIcon size={14} />
-                <span>{dict.slipPrevBtn}</span>
-              </button>
-              <button
-                type="button"
-                className={styles["navBtn"] ?? ""}
-                title={dict.slipNextOverlap}
-                aria-label={dict.slipNextOverlap}
-                onClick={() => {
-                  stepOverlapCitation(1);
-                }}
-              >
-                <span>{dict.slipNextBtn}</span>
-                <ChevronEndIcon size={14} />
-              </button>
-            </div>
           </div>
         )}
 

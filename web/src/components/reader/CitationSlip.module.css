@@ -260,10 +260,16 @@
   color: var(--ink-1);
 }
 
-.overlapBarActions {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.overlapLink {
+  color: var(--slate);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.overlapLink:hover,
+.overlapLink:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .navBtn {
