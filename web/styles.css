@@ -862,9 +862,10 @@ input[dir="ltr"] {
 
 .toc-maamar-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s2);
+  gap: 2px var(--s2);
   margin-bottom: 2px;
 }
 
@@ -876,6 +877,7 @@ input[dir="ltr"] {
   background: transparent;
   padding: 0;
   border-radius: var(--r0);
+  min-width: 0;
 }
 
 .toc-meta-mini {
@@ -883,6 +885,8 @@ input[dir="ltr"] {
   font-size: var(--fs-micro);
   font-variant-numeric: tabular-nums;
   color: var(--ink-4);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .toc-maamar-header {
@@ -4576,6 +4580,8 @@ a.mistake-item-loc:hover {
   color: var(--ink-3);
   background: var(--paper-1);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .toc-time-pill.time-30m {

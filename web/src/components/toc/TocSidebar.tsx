@@ -80,6 +80,36 @@ interface MaamarLinkProps {
   readonly onPrefetch: (maamarId: string) => void;
 }
 
+function renderTocOccasion(
+  uiLang: UiLang,
+  labelHe: string,
+  yearNum: number | null | undefined,
+  yearHe: string,
+): ReactNode {
+  const formatted = formatOccasionUi(uiLang, labelHe, yearNum, yearHe);
+  if (uiLang === "en" && yearHe !== "") {
+    const prefix = `${yearHe} · `;
+    if (formatted.startsWith(prefix)) {
+      return (
+        <>
+          <bdi dir="rtl">{yearHe}</bdi>
+          {" · "}
+          <bdi dir="ltr">{formatted.slice(prefix.length)}</bdi>
+        </>
+      );
+    }
+    if (formatted === `Year ${yearHe}`) {
+      return (
+        <>
+          {"Year "}
+          <bdi dir="rtl">{yearHe}</bdi>
+        </>
+      );
+    }
+  }
+  return formatted;
+}
+
 const TocMaamarLink = memo(function TocMaamarLink({
   entry,
   uiLang,
@@ -103,9 +133,9 @@ const TocMaamarLink = memo(function TocMaamarLink({
       onPointerEnter={() => { onPrefetch(entry.maamar_id); }}
       onFocus={() => { onPrefetch(entry.maamar_id); }}
     >
-      <div className="toc-maamar-top">
+      <div className="toc-maamar-top" dir={dir}>
         <span className="toc-occ-pill" dir={dir}>
-          {formatOccasionUi(
+          {renderTocOccasion(
             uiLang,
             entry.occasion_label_he,
             entry.year_numeric,
