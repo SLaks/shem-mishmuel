@@ -3338,11 +3338,6 @@ export function App(): ReactNode {
           patchAppBridgeSnapshot({ wordLookupTarget: null });
           return;
         }
-        if (st.isCompassOpen) {
-          st.isCompassOpen = false;
-          patchAppBridgeSnapshot({ isCompassOpen: false });
-          return;
-        }
         closeMobileToc({ restoreFocus: true });
         closeMobileControls({ restoreFocus: true });
         if (st.isProvenanceModalOpen || st.activeModalType !== null) {
@@ -3356,6 +3351,9 @@ export function App(): ReactNode {
           if (!popNestedSlipIfAny()) {
             closeDrawerByNav();
           }
+        } else if (st.isCompassOpen) {
+          st.isCompassOpen = false;
+          patchAppBridgeSnapshot({ isCompassOpen: false });
         }
       }
     };
