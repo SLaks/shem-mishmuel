@@ -135,6 +135,14 @@ function isPlainLeftClick(e: MouseEvent<HTMLElement>): boolean {
   return e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
 }
 
+function firstWordsSnippet(text: string | null | undefined, maxWords = 4): string {
+  const cleaned = (text ?? "").replace(/\s+/g, " ").trim();
+  if (cleaned === "") return "";
+  const words = cleaned.split(" ");
+  if (words.length <= maxWords) return cleaned;
+  return `${words.slice(0, maxWords).join(" ")}…`;
+}
+
 function fallbackSearchLinksForCit(cit: Citation): readonly UnresolvedSearchLink[] {
   const q = (cit.display_ref_he ?? "").trim();
   if (q === "") return [];
@@ -1309,7 +1317,14 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
               if (chLabel === "") return null;
               const chHref = actions.findChainTargetHref?.(ch) ?? null;
               const chId = ch.citation_id;
-              return { key: `${chId ?? chLabel}-${String(idx)}`, chId, chLabel, chHref };
+              const chCit =
+                chId !== undefined && chId !== ""
+                  ? allCitations.find((item) => item.citation_id === chId)
+                  : undefined;
+              const chSnippet = firstWordsSnippet(
+                chCit?.source_anchor?.exact_text || chCit?.canonical_excerpt_he,
+              );
+              return { key: `${chId ?? chLabel}-${String(idx)}`, chId, chLabel, chHref, chSnippet };
             })
             .filter((item): item is NonNullable<typeof item> => item !== null);
           const hasOverlap = isTopCard && overlapIds.length > 1 && overlapIdx >= 0;
@@ -1384,9 +1399,27 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                           }}
                         >
                           <bdi dir="rtl">{item.chLabel}</bdi>
+                          {item.chSnippet !== "" && (
+                            <>
+                              {" "}
+                              <bdi dir="rtl" className={styles["overlapLinkSnippet"] ?? ""}>
+                                “{item.chSnippet}”
+                              </bdi>
+                            </>
+                          )}
                         </a>
                       ) : (
-                        <bdi dir="rtl">{item.chLabel}</bdi>
+                        <>
+                          <bdi dir="rtl">{item.chLabel}</bdi>
+                          {item.chSnippet !== "" && (
+                            <>
+                              {" "}
+                              <bdi dir="rtl" className={styles["overlapLinkSnippet"] ?? ""}>
+                                “{item.chSnippet}”
+                              </bdi>
+                            </>
+                          )}
+                        </>
                       )}
                     </span>
                   ))}
