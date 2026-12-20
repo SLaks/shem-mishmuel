@@ -248,9 +248,10 @@
 
 .overlapBar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s2, 8px);
+  gap: 4px var(--s3, 12px);
   padding: 6px var(--s4, 16px);
   background: var(--paper-2);
   border-bottom: 1px solid var(--rule-1);

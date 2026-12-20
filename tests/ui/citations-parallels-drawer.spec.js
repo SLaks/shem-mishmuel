@@ -687,6 +687,9 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await page.goto("/maamar/miketz-5675-01/2?footnote=2");
     await waitForReaderReady(page, miketz.title.header_he);
     await expect(dialogs).toHaveCount(1);
+    // Parent opened directly must still show its child citations inline
+    await expect(dialogs.first()).toContainText("מביא:");
+    await expect(dialogs.first().locator("a", { hasText: "תהלים מ׳:ה׳" }).first()).toBeVisible();
 
     // Same regression check via outside-click close after stacking
     await page.goto("/maamar/miketz-5675-01/2?footnote=5");

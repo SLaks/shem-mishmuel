@@ -1302,87 +1302,129 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
           </div>
         </div>
 
-        {isTopCard && overlapIds.length > 1 && overlapIdx >= 0 && (
-          <div className={styles["overlapBar"] ?? ""} dir={dir}>
-            {(() => {
-              const viaLabel = (firstVia?.display_he ?? firstVia?.sefaria_ref ?? "").trim();
-              if (viaLabel !== "") {
-                return (
-                  <span>
-                    {dict.citedViaLabel}{" "}
-                    {viaHref !== null ? (
-                      <a
-                        className={styles["overlapLink"] ?? ""}
-                        href={viaHref}
-                        onClick={(e) => {
-                          if (isPlainLeftClick(e) && firstVia?.citation_id !== undefined) {
-                            pushNestedFromCard(entry, `cit:${firstVia.citation_id}:0`);
-                          }
-                        }}
-                      >
-                        <bdi dir="rtl">{viaLabel}</bdi>
-                      </a>
-                    ) : (
+        {(() => {
+          const childLinks = (c.chain_children ?? [])
+            .map((ch, idx) => {
+              const chLabel = formatRefUi(ch.sefaria_ref, ch.display_he);
+              if (chLabel === "") return null;
+              const chHref = actions.findChainTargetHref?.(ch) ?? null;
+              const chId = ch.citation_id;
+              return { key: `${chId ?? chLabel}-${String(idx)}`, chId, chLabel, chHref };
+            })
+            .filter((item): item is NonNullable<typeof item> => item !== null);
+          const hasOverlap = isTopCard && overlapIds.length > 1 && overlapIdx >= 0;
+          const viaLabel = (firstVia?.display_he ?? firstVia?.sefaria_ref ?? "").trim();
+          const showVia = hasOverlap && viaLabel !== "";
+          const showChildren = childLinks.length > 0;
+          if (!hasOverlap && !showChildren) return null;
+
+          const otherOverlapIds = overlapIds.filter((id) => id !== c.citation_id);
+          const otherLinks =
+            !showVia && !showChildren && hasOverlap
+              ? otherOverlapIds
+                  .map((id) => {
+                    const targetIdx = allCitations.findIndex((item) => item.citation_id === id);
+                    const otherCit = targetIdx >= 0 ? allCitations[targetIdx] : undefined;
+                    if (otherCit === undefined) return null;
+                    const otherRef = formatRefUi(otherCit.sefaria_ref, otherCit.display_ref_he);
+                    const otherHref =
+                      currentMaamar !== null
+                        ? actions.buildMaamarUrl?.(currentMaamar.maamar_id, {
+                            seg: otherCit.seg_index,
+                            footnote: String(targetIdx + 1),
+                          }) ?? ""
+                        : "";
+                    return { id, otherRef, otherHref };
+                  })
+                  .filter((item): item is NonNullable<typeof item> => item !== null)
+              : [];
+
+          const isChildOverlap = (id: string): boolean => {
+            if ((c.chain_children ?? []).some((ch) => ch.citation_id === id)) return true;
+            const target = allCitations.find((item) => item.citation_id === id);
+            return (target?.cited_via ?? []).some((v) => v.citation_id === c.citation_id);
+          };
+
+          return (
+            <div className={styles["overlapBar"] ?? ""} dir={dir}>
+              {showVia && (
+                <span>
+                  {dict.citedViaLabel}{" "}
+                  {viaHref !== null ? (
+                    <a
+                      className={styles["overlapLink"] ?? ""}
+                      href={viaHref}
+                      onClick={(e) => {
+                        if (isPlainLeftClick(e) && firstVia?.citation_id !== undefined) {
+                          pushNestedFromCard(entry, `cit:${firstVia.citation_id}:0`);
+                        }
+                      }}
+                    >
                       <bdi dir="rtl">{viaLabel}</bdi>
-                    )}
-                  </span>
-                );
-              }
-              const otherOverlapIds = overlapIds.filter((id) => id !== c.citation_id);
-              const otherLinks = otherOverlapIds
-                .map((id) => {
-                  const targetIdx = allCitations.findIndex((item) => item.citation_id === id);
-                  const otherCit = targetIdx >= 0 ? allCitations[targetIdx] : undefined;
-                  if (otherCit === undefined) return null;
-                  const otherRef = formatRefUi(otherCit.sefaria_ref, otherCit.display_ref_he);
-                  const otherHref =
-                    currentMaamar !== null
-                      ? actions.buildMaamarUrl?.(currentMaamar.maamar_id, {
-                          seg: otherCit.seg_index,
-                          footnote: String(targetIdx + 1),
-                        }) ?? ""
-                      : "";
-                  return { id, otherRef, otherHref };
-                })
-                .filter((item): item is NonNullable<typeof item> => item !== null);
-              if (otherLinks.length > 0) {
-                const isChild = (id: string): boolean => {
-                  if ((c.chain_children ?? []).some((ch) => ch.citation_id === id)) return true;
-                  const target = allCitations.find((item) => item.citation_id === id);
-                  return (target?.cited_via ?? []).some((v) => v.citation_id === c.citation_id);
-                };
-                const allChildren = otherLinks.every((item) => isChild(item.id));
-                const barLabel = allChildren ? dict.slipCitesLabel : dict.citedViaLabel;
-                return (
-                  <span>
-                    {barLabel}{" "}
-                    {otherLinks.map((item, idx) => (
-                      <span key={item.id}>
-                        {idx > 0 ? " · " : ""}
-                        {item.otherHref !== "" ? (
-                          <a
-                            className={styles["overlapLink"] ?? ""}
-                            href={item.otherHref}
-                            onClick={(e) => {
-                              if (isPlainLeftClick(e)) {
-                                pushNestedFromCard(entry, `cit:${item.id}:0`);
-                              }
-                            }}
-                          >
-                            <bdi dir="rtl">{item.otherRef}</bdi>
-                          </a>
-                        ) : (
+                    </a>
+                  ) : (
+                    <bdi dir="rtl">{viaLabel}</bdi>
+                  )}
+                </span>
+              )}
+              {showChildren && (
+                <span>
+                  {dict.slipCitesLabel}{" "}
+                  {childLinks.map((item, idx) => (
+                    <span key={item.key}>
+                      {idx > 0 ? " · " : ""}
+                      {item.chHref !== null && item.chHref !== "" ? (
+                        <a
+                          className={styles["overlapLink"] ?? ""}
+                          href={item.chHref}
+                          onClick={(e) => {
+                            if (isPlainLeftClick(e) && item.chId !== undefined && item.chId !== "") {
+                              pushNestedFromCard(entry, `cit:${item.chId}:0`);
+                            }
+                          }}
+                        >
+                          <bdi dir="rtl">{item.chLabel}</bdi>
+                        </a>
+                      ) : (
+                        <bdi dir="rtl">{item.chLabel}</bdi>
+                      )}
+                    </span>
+                  ))}
+                </span>
+              )}
+              {!showVia && !showChildren && otherLinks.length > 0 && (
+                <span>
+                  {otherLinks.every((item) => isChildOverlap(item.id))
+                    ? dict.slipCitesLabel
+                    : dict.citedViaLabel}{" "}
+                  {otherLinks.map((item, idx) => (
+                    <span key={item.id}>
+                      {idx > 0 ? " · " : ""}
+                      {item.otherHref !== "" ? (
+                        <a
+                          className={styles["overlapLink"] ?? ""}
+                          href={item.otherHref}
+                          onClick={(e) => {
+                            if (isPlainLeftClick(e)) {
+                              pushNestedFromCard(entry, `cit:${item.id}:0`);
+                            }
+                          }}
+                        >
                           <bdi dir="rtl">{item.otherRef}</bdi>
-                        )}
-                      </span>
-                    ))}
-                  </span>
-                );
-              }
-              return <span>{dict.slipOverlapLabel(overlapIdx + 1, overlapIds.length)}</span>;
-            })()}
-          </div>
-        )}
+                        </a>
+                      ) : (
+                        <bdi dir="rtl">{item.otherRef}</bdi>
+                      )}
+                    </span>
+                  ))}
+                </span>
+              )}
+              {!showVia && !showChildren && otherLinks.length === 0 && hasOverlap && (
+                <span>{dict.slipOverlapLabel(overlapIdx + 1, overlapIds.length)}</span>
+              )}
+            </div>
+          );
+        })()}
 
         <div className={styles["scrollArea"]} data-slip-scroll="1">
           <div className={styles["layerOne"] ?? ""} dir="rtl">
