@@ -513,6 +513,170 @@ class TestAuditSystemicFixes(unittest.TestCase):
         self.assertEqual(summary.shards_checked, 3)
         self.assertEqual(summary.p0_count, 0)
 
+    def test_followups_strict_polarity_mining_brackets_and_same_maamar_selfref(self) -> None:
+        # 1. Intra-maamar section-letter self-refs are NOT chapter-index year-work bugs
+        self.assertFalse(pcrp._is_bad_year_work_display("Shem MiShmuel, Chanukah 1:9-10:1", "לעיל במאמר זה (אות א׳)"))
+        self.assertTrue(pcrp._is_bad_year_work_display("Shem MiShmuel, Chanukah 1:9", "שם משמואל, חנוכה 1:9"))
+        self.assertTrue(
+            pcrp._is_bad_year_work_display("Shem MiShmuel, Chanukah 1:9", "שם משמואל, חנוכה (במאמר זה) 1:9")
+        )
+
+        # 2. Adaptive particle miner must NOT promote stripped STOPWORDS_HE fragments ('וא', 'נה') even at >= 2 maamarim,
+        #    while promoting genuine polarity/restrictive particles ('אלא') across >= 2 maamarim.
+        with tempfile.TemporaryDirectory() as td:
+            lp = Path(td) / "learning.json"
+            store = al.AdaptiveLearningStore.load(lp)
+            shards = [
+                {
+                    "maamar_id": "m-sw-1",
+                    "segments": [{"seg_index": 1, "source_raw": "הוא ענין גדול מאוד"}],
+                    "citations": [
+                        {
+                            "citation_id": "c1",
+                            "seg_index": 1,
+                            "source_text_available": True,
+                            "source_anchor": {"char_start": 4, "char_end": 18, "exact_text": "ענין גדול מאוד"},
+                            "canonical_excerpt_he": "כי הוא ענין גדול מאוד מאוד",
+                            "quote_spans": [[7, 21]],
+                        }
+                    ],
+                },
+                {
+                    "maamar_id": "m-sw-2",
+                    "segments": [{"seg_index": 1, "source_raw": "הוא דבר עמוק מאוד"}],
+                    "citations": [
+                        {
+                            "citation_id": "c2",
+                            "seg_index": 1,
+                            "source_text_available": True,
+                            "source_anchor": {"char_start": 4, "char_end": 17, "exact_text": "דבר עמוק מאוד"},
+                            "canonical_excerpt_he": "כי הוא דבר עמוק מאוד מאוד",
+                            "quote_spans": [[7, 20]],
+                        }
+                    ],
+                },
+                {
+                    "maamar_id": "m-sw-3",
+                    "segments": [{"seg_index": 1, "source_raw": "הנה דבר נפלא הוא"}],
+                    "citations": [
+                        {
+                            "citation_id": "c3",
+                            "seg_index": 1,
+                            "source_text_available": True,
+                            "source_anchor": {"char_start": 4, "char_end": 12, "exact_text": "דבר נפלא"},
+                            "canonical_excerpt_he": "אך הנה דבר נפלא הוא מאוד",
+                            "quote_spans": [[7, 15]],
+                        }
+                    ],
+                },
+                {
+                    "maamar_id": "m-sw-4",
+                    "segments": [{"seg_index": 1, "source_raw": "הנה ענין חדש כאן"}],
+                    "citations": [
+                        {
+                            "citation_id": "c4",
+                            "seg_index": 1,
+                            "source_text_available": True,
+                            "source_anchor": {"char_start": 4, "char_end": 12, "exact_text": "ענין חדש"},
+                            "canonical_excerpt_he": "אך הנה ענין חדש כאן מאוד",
+                            "quote_spans": [[7, 15]],
+                        }
+                    ],
+                },
+                {
+                    "maamar_id": "m-pos-1",
+                    "segments": [{"seg_index": 1, "source_raw": "אלא מצוה גדולה היא"}],
+                    "citations": [
+                        {
+                            "citation_id": "c5",
+                            "seg_index": 1,
+                            "source_text_available": True,
+                            "source_anchor": {"char_start": 4, "char_end": 18, "exact_text": "מצוה גדולה היא"},
+                            "canonical_excerpt_he": "אין אלא מצוה גדולה היא כאן",
+                            "quote_spans": [[8, 22]],
+                        }
+                    ],
+                },
+                {
+                    "maamar_id": "m-pos-2",
+                    "segments": [{"seg_index": 1, "source_raw": "ואלא ברכה שלמה היא"}],
+                    "citations": [
+                        {
+                            "citation_id": "c6",
+                            "seg_index": 1,
+                            "source_text_available": True,
+                            "source_anchor": {"char_start": 5, "char_end": 18, "exact_text": "ברכה שלמה היא"},
+                            "canonical_excerpt_he": "אין אלא ברכה שלמה היא כאן",
+                            "quote_spans": [[8, 21]],
+                        }
+                    ],
+                },
+            ]
+            al.mine_corpus_span_edge_particles(shards, store, run_id="mine-sw-test")
+            active = store.get_learned_left_edge_particles()
+            self.assertNotIn("וא", active)
+            self.assertNotIn("נה", active)
+            self.assertNotIn("הוא", active)
+            self.assertNotIn("הנה", active)
+            self.assertIn("אלא", active)
+
+        # 3. Bracket/paren balancer in close_citation_spans fixes all 3 unbalanced patterns & respects seg_subs
+        raw_p1 = 'י"ל עפ"י דברי הש"ס סוטה (מ"ט.) רשב"א אומר'
+        c_p1 = [
+            {
+                "citation_id": "cp1",
+                "seg_index": 1,
+                "sefaria_ref": "Sotah 49a",
+                "canonical_excerpt_he": 'תניא רשב"א אומר',
+                "source_anchor": {"char_start": 14, "char_end": 28, "exact_text": 'הש"ס סוטה (מ"ט'},
+            }
+        ]
+        self.assertTrue(cm.close_citation_spans(raw_p1, c_p1, seg_index=1))
+        self.assertEqual(c_p1[0]["source_anchor"]["exact_text"], 'סוטה (מ"ט.)')
+
+        c_p1_sub = [
+            {
+                "citation_id": "cp1s",
+                "seg_index": 1,
+                "sefaria_ref": "Sotah 49a",
+                "canonical_excerpt_he": 'תניא רשב"א אומר',
+                "source_anchor": {"char_start": 14, "char_end": 28, "exact_text": 'הש"ס סוטה (מ"ט'},
+            }
+        ]
+        seg_subs = [
+            {"raw_start": 0, "raw_end": 28},
+            {"raw_start": 28, "raw_end": len(raw_p1)},
+        ]
+        self.assertTrue(cm.close_citation_spans(raw_p1, c_p1_sub, seg_index=1, seg_subs=seg_subs))
+        self.assertLessEqual(c_p1_sub[0]["source_anchor"]["char_end"], 28)
+
+        raw_p2 = "למענכם [והובא ברש\"י נתמלא חימה] וגו'"
+        c_p2 = [
+            {
+                "citation_id": "cp2",
+                "seg_index": 1,
+                "sefaria_ref": "Rashi on Deuteronomy 1:37",
+                "canonical_excerpt_he": "נתמלא חימה",
+                "source_anchor": {"char_start": 14, "char_end": 31, "exact_text": 'ברש"י נתמלא חימה]'},
+            }
+        ]
+        self.assertTrue(cm.close_citation_spans(raw_p2, c_p2, seg_index=1))
+        self.assertEqual(c_p2[0]["source_anchor"]["exact_text"], "נתמלא חימה")
+
+        raw_p3 = 'בזוה"ק (ח"ג ואו,) בפסוק נפלה לא תוסיף קום'
+        s3 = raw_p3.index("ואו,)")
+        c_p3 = [
+            {
+                "citation_id": "cp3",
+                "seg_index": 1,
+                "sefaria_ref": "Zohar 3:17a",
+                "canonical_excerpt_he": "נפלה לא תוסיף קום",
+                "source_anchor": {"char_start": s3, "char_end": len(raw_p3), "exact_text": raw_p3[s3:]},
+            }
+        ]
+        self.assertTrue(cm.close_citation_spans(raw_p3, c_p3, seg_index=1))
+        self.assertEqual(c_p3[0]["source_anchor"]["exact_text"], "בפסוק נפלה לא תוסיף קום")
+
 
 if __name__ == "__main__":
     unittest.main()

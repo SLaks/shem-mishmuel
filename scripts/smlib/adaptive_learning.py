@@ -2101,7 +2101,23 @@ def mine_corpus_nikud_consensus(
     return {"canon_promoted": canon_promoted, "malformed_promoted": malformed_promoted}
 
 
-_ARAMAIC_SHORT_POLARITY_SEEDS: frozenset[str] = frozenset({"לאו", "לית", "אל", "בל", "בלי", "בלתי", "אינו", "אינה"})
+_ARAMAIC_SHORT_POLARITY_SEEDS: frozenset[str] = frozenset(
+    {
+        "לאו",
+        "לית",
+        "אל",
+        "בל",
+        "בלי",
+        "בלא",
+        "בלתי",
+        "אינו",
+        "אינה",
+        "אינם",
+        "אלא",
+        "רק",
+        "אך",
+    }
+)
 _SPAN_EDGE_STOP_PUNCT_RE = re.compile(r"[.?!:;,\n]")
 _HE_WORD_EDGE_RE = re.compile(rf"[\u05D0-\u05EA{DIACRITICS_RE.pattern[1:-1]}\"׳״'-]+")
 
@@ -2138,10 +2154,9 @@ def mine_corpus_span_edge_particles(
     if run_id and store.has_applied_run("span_alignment", run_id):
         return 0
 
-    stop_stems = {strip_proclitics(norm_quotes(strip_diacritics(s)), max_strip=1, min_stem_len=2) for s in STOPWORDS_HE}
-    eligible_pool = (
-        {s for s in stop_stems if 2 <= len(s) <= 4} | _ARAMAIC_SHORT_POLARITY_SEEDS | BASE_LEFT_EDGE_POLARITY_STEMS
-    )
+    # Restrict mining strictly to canonical polarity/negation/restrictive particle roots;
+    # never strip proclitics off generic STOPWORDS_HE (avoids broken fragments like 'וא' from 'הוא' or 'נה' from 'הנה').
+    eligible_pool = _ARAMAIC_SHORT_POLARITY_SEEDS | BASE_LEFT_EDGE_POLARITY_STEMS
     outcomes: list[SpanEdgeFeedback] = []
     seen_per_maamar: set[tuple[str, str]] = set()
 

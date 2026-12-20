@@ -943,21 +943,39 @@ def close_citation_spans(
             while new_ce > new_cs and raw[new_ce - 1] in ",.;:?! ":
                 new_ce -= 1
 
-            # Clip unbalanced bracket/parenthesis boundary overshoots
-            # (e.g. `[פירש"י לעבד נמכר יוסף ע"י קנאת אחיו] יכשל` -> clip before `]`;
-            #  `ולמי שהוא אוהב [ויש עוד לומר` -> clip before `[`).
+            # Balance bracket/parenthesis boundaries cleanly:
+            # 1) Extend rightward up to 4 chars if an unclosed `(` / `[` closes right after `new_ce` inside same sub_segment.
+            # 2) Trim an orphan leading `)` / `]` within the first 8 chars (e.g. `ואו,) בפסוק`).
+            # 3) Otherwise clip before the unmatched `]` / `[` / `)` / `(`.
             span_slice = raw[new_cs:new_ce]
             for open_ch, close_ch in (("[", "]"), ("(", ")")):
                 if close_ch in span_slice and open_ch not in span_slice:
                     c_pos = span_slice.find(close_ch)
-                    if c_pos >= 6:
+                    if c_pos < 8:
+                        cand_cs = min(new_ce, new_cs + c_pos + 1)
+                        while cand_cs < new_ce and raw[cand_cs] in " ,.;:?!":
+                            cand_cs += 1
+                        if new_ce - cand_cs >= 4:
+                            new_cs = cand_cs
+                    else:
                         new_ce = new_cs + c_pos
-                        span_slice = raw[new_cs:new_ce]
+                    span_slice = raw[new_cs:new_ce]
                 elif open_ch in span_slice and close_ch not in span_slice:
-                    o_pos = span_slice.find(open_ch)
-                    if o_pos >= 6:
-                        new_ce = new_cs + o_pos
-                        span_slice = raw[new_cs:new_ce]
+                    look_ahead = raw[new_ce : min(len(raw), new_ce + 4)]
+                    close_rel = look_ahead.find(close_ch)
+                    cand_ce = new_ce + close_rel + 1
+                    if (
+                        close_rel >= 0
+                        and "\n" not in look_ahead[: close_rel + 1]
+                        and open_ch not in look_ahead[:close_rel]
+                        and _same_sub(new_cs, cand_ce)
+                    ):
+                        new_ce = cand_ce
+                    else:
+                        o_pos = span_slice.find(open_ch)
+                        if o_pos >= 6:
+                            new_ce = new_cs + o_pos
+                    span_slice = raw[new_cs:new_ce]
             while new_ce > new_cs and raw[new_ce - 1] in ",.;:?! ":
                 new_ce -= 1
 

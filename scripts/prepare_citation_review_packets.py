@@ -117,6 +117,8 @@ def _spans_overlap(a_start: int, a_end: int, b_start: int, b_end: int) -> bool:
 def _is_bad_year_work_display(sefaria_ref: str, display_ref_he: str) -> bool:
     sref = (sefaria_ref or "").strip()
     disp = (display_ref_he or "").strip()
+    if "במאמר זה" in disp and not (_YEAR_WORK_DISPLAY_RE.search(disp) and _CHAPTER_INDEX_TAIL_RE.search(disp)):
+        return False
     if is_year_indexed_ref(sref):
         return not has_hebrew_year(disp)
     if _YEAR_WORK_DISPLAY_RE.search(disp) and not has_hebrew_year(disp):
