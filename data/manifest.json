@@ -116,6 +116,12 @@
     "audits_global": "data/audits/global.json",
     "unresolved_sources": "data/unresolved_sources.json",
     "beit_midrash_graph": "data/indexes/graph.json",
-    "collective_motifs": "data/indexes/collective_motifs.json"
+    "collective_motifs": "data/indexes/collective_motifs.json",
+    "sources_manifest": "data/indexes/sources_manifest.json",
+    "sources_shard_pattern": "data/indexes/sources/{category}.json",
+    "graph_topology": "data/indexes/graph_topology.json",
+    "graph_details_pattern": "data/indexes/graph_details/{section_id}.json",
+    "kushya_index": "data/indexes/kushya_index.json",
+    "concordance_terms": "data/indexes/concordance_terms.json"
   }
 }

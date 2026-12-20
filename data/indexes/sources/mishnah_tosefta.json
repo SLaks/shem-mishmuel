@@ -1,0 +1,1116 @@
+{
+  "schema_version": "1.0.0",
+  "corpora": [
+    {
+      "corpus_id": "mishnah_tosefta",
+      "title_he": "משנה ותוספתא",
+      "order": 4,
+      "books": [
+        {
+          "book_slug": "mishnah-tosefta",
+          "title_he": "משנה ותוספתא",
+          "canonical_order": 1,
+          "loci": [
+            {
+              "sefaria_ref": "Pirkei Avot 1:3",
+              "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_1.3",
+              "display_ref_he": "פרקי אבות א׳:ג׳",
+              "sort_key": "0001.0003",
+              "canonical_snippet_he": "אַנְטִיגְנוֹס אִישׁ סוֹכוֹ קִבֵּל מִשִּׁמְעוֹן הַצַּדִּיק. הוּא הָיָה אוֹמֵר, אַל תִּהְיוּ כַעֲבָדִים הַמְשַׁמְּשִׁין אֶת הָרַב עַל מְנָת לְקַבֵּל פְּרָס, אֶלָּא הֱווּ כַעֲבָדִים",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5680-01",
+                  "seg_index": 4,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5680-01-s04-06",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תר\"פ",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "חנו כ\"ה: התכללות שמונת הימים בכ\"ה תיבות של קריאת שמע",
+                  "angle_id": "ang-8c429f74",
+                  "angle_label_he": "גילוי סגולת חנו כ\"ה כניצחון עול מלכות שמים על חושך יון"
+                },
+                {
+                  "maamar_id": "vayeshev-5674-01",
+                  "seg_index": 10,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5674-01-s10-08",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ד",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "עצם הקדושה שבקדושה: סוד יסורי יעקב כנגד ארבע המלכיות ובקדושת השבת",
+                  "angle_id": "ang-8c429f74",
+                  "angle_label_he": "גילוי סגולת חנו כ\"ה כניצחון עול מלכות שמים על חושך יון"
+                },
+                {
+                  "maamar_id": "vayeshev-5676-02",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5676-01-s12-04",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ו",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "בריאת אור המשיח מעבודת העבד הנאמן וממחשבת יהודה"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            },
+            {
+              "sefaria_ref": "Pirkei Avot 2:9",
+              "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_2.9",
+              "display_ref_he": "פרקי אבות ב׳:ט׳",
+              "sort_key": "0002.0009",
+              "canonical_snippet_he": "אָמַר לָהֶם, צְאוּ וּרְאוּ אֵיזוֹהִי דֶרֶךְ יְשָׁרָה שֶׁיִּדְבַּק בָּהּ הָאָדָם. רַבִּי אֱלִיעֶזֶר אוֹמֵר, עַיִן טוֹבָה. רַבִּי יְהוֹשֻׁעַ אוֹמֵר, חָבֵר טוֹב. רַבִּי יוֹסֵי אוֹמֵר",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5672-07",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5672-06-s05-02",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ב",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "סוד התהפכות הרע לטוב בחודש טבת על פי ספר יצירה"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            },
+            {
+              "sefaria_ref": "Pirkei Avot 3:1",
+              "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_3.1",
+              "display_ref_he": "פרקי אבות ג׳:א׳",
+              "sort_key": "0003.0001",
+              "canonical_snippet_he": "עֲקַבְיָא בֶן מַהֲלַלְאֵל אוֹמֵר, הִסְתַּכֵּל בִּשְׁלשָׁה דְבָרִים וְאִי אַתָּה בָא לִידֵי עֲבֵרָה. דַּע מֵאַיִן בָּאתָ, וּלְאָן אַתָּה הוֹלֵךְ, וְלִפְנֵי מִי אַתָּה עָתִיד לִתֵּן",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5672-05",
+                  "seg_index": 3,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5672-05-s03-01",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "echoes_without_naming",
+                  "year_he": "תרע\"ב",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "מחלוקת בית שמאי ובית הלל בתיקון גסות הרוח היוונית",
+                  "angle_id": "ang-2812684d",
+                  "angle_label_he": "שתי העצות להסרת הגסות ומקומן במחלוקת בית שמאי ובית הלל"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            },
+            {
+              "sefaria_ref": "Avot D'Rabbi Natan 3:6",
+              "sefaria_url": "https://www.sefaria.org/Avot_D'Rabbi_Natan_3.6",
+              "display_ref_he": "אבות דרבי נתן ג׳:ו׳",
+              "sort_key": "0003.0006",
+              "canonical_snippet_he": "...בשעת רעבה. אם למדת תורה בשעת הריוח אל תשוב לך בשעת הדחק. לפי שטוב לו לאדם דבר אחד בצער ממאה בריוח (שנאמר כי אינך יודע אם שניהם כאחת טובים) שנאמר בבקר זרע את זרעך ולערב אל תנח",
+              "appearances": [
+                {
+                  "maamar_id": "vayeshev-5672-01",
+                  "seg_index": 7,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5672-01-s07-21",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרע\"ב",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "שלוות הצדיקים, בירור הגלות ואור חנוכה"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Talmud Bavli, Vilna 1883 ed."
+            },
+            {
+              "sefaria_ref": "Pirkei Avot 4:2",
+              "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_4.2",
+              "display_ref_he": "פרקי אבות ד׳:ב׳",
+              "sort_key": "0004.0002",
+              "canonical_snippet_he": "בֶּן עַזַּאי אוֹמֵר, הֱוֵי רָץ לְמִצְוָה קַלָּה כְבַחֲמוּרָה, וּבוֹרֵחַ מִן הָעֲבֵרָה. שֶׁמִּצְוָה גּוֹרֶרֶת מִצְוָה, וַעֲבֵרָה גוֹרֶרֶת עֲבֵרָה. שֶׁשְּׂכַר מִצְוָה, מִצְוָה.",
+              "appearances": [
+                {
+                  "maamar_id": "vaeschanan-5670-02",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vaeschanan-5670-02-05",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תר\"ע",
+                  "section_title_he": "פרשת ואתחנן",
+                  "maamar_header_he": "חטא עונש ונחמה בכפלים וגילוי השכר על ימי הגלות",
+                  "angle_id": "ang-3ee2362e",
+                  "angle_label_he": "יסוד עבירה גוררת עבירה על פי תוספות חגיגה בדין עומד לשחרור"
+                },
+                {
+                  "maamar_id": "vayeshev-5672-05",
+                  "seg_index": 1,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5672-01-s12-05",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ב",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "סדר הירידות בחטא השבטים ושורש גלות מצרים",
+                  "angle_id": "ang-8eac54b0",
+                  "angle_label_he": "הקושי בסמיכות וירד יהודה ועונש החטא הנגרר אחר הקנאה"
+                },
+                {
+                  "maamar_id": "vayeshev-5677-01",
+                  "seg_index": 9,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5677-01-s09-05",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "echoes_without_naming",
+                  "year_he": "תרע\"ז",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "טעם פליאת האחים על מלוכת יוסף וסוד שני המשיחים"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_url": "https://www.sefaria.org/Pirkei_Avot_4.2",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            },
+            {
+              "sefaria_ref": "Pirkei Avot 4:12",
+              "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_4.12",
+              "display_ref_he": "פרקי אבות ד׳:י״ב",
+              "sort_key": "0004.0012",
+              "canonical_snippet_he": "רַבִּי אֶלְעָזָר בֶּן שַׁמּוּעַ אוֹמֵר, יְהִי כְבוֹד תַּלְמִידְךָ חָבִיב עָלֶיךָ כְּשֶׁלְּךָ, וּכְבוֹד חֲבֵרְךָ כְּמוֹרָא רַבְּךָ, וּמוֹרָא רַבְּךָ כְּמוֹרָא שָׁמָיִם:",
+              "appearances": [
+                {
+                  "maamar_id": "vayeshev-5675-03",
+                  "seg_index": 4,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5675-01-s14-04",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ה",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "כתונת הפסים ומדרגת יוסף כממוצע הקורע את הים",
+                  "angle_id": "ang-2934fa6d",
+                  "angle_label_he": "צורך ההבדלה והריחוק בשבת ובשמש כדי לאפשר קבלת השפע"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            },
+            {
+              "sefaria_ref": "Pirkei Avot 4:17",
+              "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_4.17",
+              "display_ref_he": "פרקי אבות ד׳:י״ז",
+              "sort_key": "0004.0017",
+              "canonical_snippet_he": "הוּא הָיָה אוֹמֵר, יָפָה שָׁעָה אַחַת בִּתְשׁוּבָה וּמַעֲשִׂים טוֹבִים בָּעוֹלָם הַזֶּה, מִכָּל חַיֵּי הָעוֹלָם הַבָּא. וְיָפָה שָׁעָה אַחַת שֶׁל קוֹרַת רוּחַ בָּעוֹלָם הַבָּא",
+              "appearances": [
+                {
+                  "maamar_id": "miketz-5671-01",
+                  "seg_index": 3,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-miketz-5671-01-09",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"א",
+                  "section_title_he": "פרשת מקץ",
+                  "maamar_header_he": "הבדל עבודת שבת ויום טוב במחלוקת יוסף והשבטים ומידת בטחונו",
+                  "angle_id": "ang-55db89c1",
+                  "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            },
+            {
+              "sefaria_ref": "Avot DeRabbi Natan 5:2",
+              "sefaria_url": "https://www.sefaria.org/Avot_DeRabbi_Natan_5.2",
+              "display_ref_he": "אבות דרבי נתן ה׳:ב׳",
+              "sort_key": "0005.0002",
+              "canonical_snippet_he": "אנטיגנוס איש סוכו היו לו שני תלמידים שהיו שונין בדבריו והיו שונים לתלמידים ותלמידים לתלמידיהם עמדו ודקדקו אחריהן ואמרו מה ראו אבותינו לומר [דבר זה] אפשר שיעשה פועל מלאכה כל היום",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5679-07",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5679-07-s02-03",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרע\"ט",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "ראש חודש טבת בחנוכה: מחיצת ראש עשו ובירור החכמה",
+                  "angle_id": "ang-33036595",
+                  "angle_label_he": "קישור ראש חודש טבת ובירור חכמת תורה שבעל פה מיוון"
+                },
+                {
+                  "maamar_id": "chanukah-5679-08",
+                  "seg_index": 3,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5679-08-s03-04",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרע\"ט",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "תיקון המוח והלב בחנוכה: חוקי רצונך ואיסור השימוש לאורה"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Talmud Bavli, Vilna 1883 ed."
+            },
+            {
+              "sefaria_ref": "Pirkei Avot 5:5",
+              "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_5.5",
+              "display_ref_he": "פרקי אבות ה׳:ה׳",
+              "sort_key": "0005.0005",
+              "canonical_snippet_he": "עֲשָׂרָה נִסִּים נַעֲשׂוּ לַאֲבוֹתֵינוּ בְּבֵית הַמִּקְדָּשׁ. לֹא הִפִּילָה אִשָּׁה מֵרֵיחַ בְּשַׂר הַקֹּדֶשׁ, וְלֹא הִסְרִיחַ בְּשַׂר הַקֹּדֶשׁ מֵעוֹלָם, וְלֹא נִרְאָה זְבוּב",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5672-06",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5672-06-s02-08",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרע\"ב",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "מקור הברכה בשמן של חנוכה ובראש חודש טבת המיוחס לאשר",
+                  "angle_id": "ang-18882253",
+                  "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
+                },
+                {
+                  "maamar_id": "chanukah-5679-04",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5679-04-s02-02",
+                  "role_in_maamar": "kushya_target",
+                  "role_label_he": "מוקד הקושיא",
+                  "scite_intent": "targets_with_kushya",
+                  "year_he": "תרע\"ט",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "מידת ההוד בחנוכה: קידוש העזות של יוון ונטילה יותר מחלקנו"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            },
+            {
+              "sefaria_ref": "Pirkei Avot 5:20",
+              "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_5.20",
+              "display_ref_he": "פרקי אבות ה׳:כ׳",
+              "sort_key": "0005.0020",
+              "canonical_snippet_he": "יְהוּדָה בֶן תֵּימָא אוֹמֵר, הֱוֵי עַז כַּנָּמֵר, וְקַל כַּנֶּשֶׁר, וְרָץ כַּצְּבִי, וְגִבּוֹר כָּאֲרִי, לַעֲשׂוֹת רְצוֹן אָבִיךָ שֶׁבַּשָּׁמָיִם. הוּא הָיָה אוֹמֵר, עַז פָּנִים",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5673-06",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5673-05-s02-03",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ג",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "נטילת מידת העזות מיוון לקדושה בתנאי של ביטול ולשמה"
+                },
+                {
+                  "maamar_id": "chanukah-5673-06",
+                  "seg_index": 3,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5673-05-s03-01",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "echoes_without_naming",
+                  "year_he": "תרע\"ג",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "נטילת מידת העזות מיוון לקדושה בתנאי של ביטול ולשמה",
+                  "angle_id": "ang-ee980c11",
+                  "angle_label_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון"
+                },
+                {
+                  "maamar_id": "chanukah-5674-07",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5674-07-s02-05",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרע\"ד",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "מזל גדי בחנוכה: קפיצת הקדושה ממטה למעלה מעל המדרגה"
+                },
+                {
+                  "maamar_id": "chanukah-5683-01",
+                  "seg_index": 5,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5683-01-s05-02",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרפ\"ג",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "שבעת נרות המנורה ושמונת נרות חנוכה: ביטול האמונה ועזות הקדושה",
+                  "angle_id": "ang-ee980c11",
+                  "angle_label_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון"
+                },
+                {
+                  "maamar_id": "miketz-5672-04",
+                  "seg_index": 1,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-mem-miketz-5672-04-s01-01",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ב",
+                  "section_title_he": "פרשת מקץ",
+                  "maamar_header_he": "קליפת יוון כנגד מידת יעקב ותיקון הפנימיות ברגש הנפש",
+                  "angle_id": "ang-ee980c11",
+                  "angle_label_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון"
+                },
+                {
+                  "maamar_id": "miketz-5678-01",
+                  "seg_index": 8,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-mem-miketz-5678-01-s08-01",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ח",
+                  "section_title_he": "פרשת מקץ",
+                  "maamar_header_he": "אש יעקב ולהבת יוסף בהכנעת הרע ובטעם שתי שנות המאסר",
+                  "angle_id": "ang-ee980c11",
+                  "angle_label_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון"
+                },
+                {
+                  "maamar_id": "vayeshev-5673-01",
+                  "seg_index": 10,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5673-01-s10-08",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "echoes_without_naming",
+                  "year_he": "תרע\"ג",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
+                  "angle_id": "ang-ee980c11",
+                  "angle_label_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון"
+                },
+                {
+                  "maamar_id": "vayeshev-5674-04",
+                  "seg_index": 1,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5674-01-s14-22",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרע\"ד",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "שליחת יוסף לעמק חברון ושכם כהכנה לגלות מצרים",
+                  "angle_id": "ang-ee980c11",
+                  "angle_label_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון"
+                },
+                {
+                  "maamar_id": "vayeshev-5679-01",
+                  "seg_index": 9,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5679-01-s09-05",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ט",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "שתי מדרגות בשם ישראל ומירוק צרת יוסף ואור חנוכה",
+                  "angle_id": "ang-ee980c11",
+                  "angle_label_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            },
+            {
+              "sefaria_ref": "Pirkei Avot 6:2",
+              "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_6.2",
+              "display_ref_he": "פרקי אבות ו׳:ב׳",
+              "sort_key": "0006.0002",
+              "canonical_snippet_he": "אָמַר רַבִּי יְהוֹשֻׁעַ בֶּן לֵוִי, בְּכָל יוֹם וָיוֹם בַּת קוֹל יוֹצֵאת מֵהַר חוֹרֵב וּמַכְרֶזֶת וְאוֹמֶרֶת, אוֹי לָהֶם לַבְּרִיּוֹת מֵעֶלְבּוֹנָהּ שֶׁל תּוֹרָה. שֶׁכָּל מִי",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5678-04",
+                  "seg_index": 4,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5678-04-s04-04",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ח",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "עלבון התורה שהצמיח את חכמת יוון והתפשטות הקדושה החוצה",
+                  "angle_id": "ang-278e667d",
+                  "angle_label_he": "עלבון התורה בימי מלאכי כחילול שהעניק את השכל לחכמי יון"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            },
+            {
+              "sefaria_ref": "Tractate Soferim 20:6",
+              "sefaria_url": "https://www.sefaria.org/Tractate_Soferim_20.6",
+              "display_ref_he": "מסכת סופרים כ׳:ו׳",
+              "sort_key": "0020.0006",
+              "canonical_snippet_he": "וכיצד מברכין ביום ראשון המדליק מברך שלש והרואה מברך שתים בא\"י אשר קדשנו במצותיו וצונו להדליק נר ואומר הנרות האלו אנו מדליקין על הישועות ועל הניסים ועל הנפלאות אשר עשית לאבותינו ע\"י",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5681-02",
+                  "seg_index": 4,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5681-02-s04-01",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרפ\"א",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "נס פך השמן מבחינת פלא עליון בעת שביתת הטבע בכסלו"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "See Sefaria Source Edition",
+              "source_license_url": "https://www.sefaria.org/terms",
+              "source_version_title": "Sefaria Digital Library"
+            }
+          ]
+        },
+        {
+          "book_slug": "mishnah-bava-kamma",
+          "title_he": "משנה ותוספתא בבא קמא",
+          "canonical_order": 2,
+          "loci": [
+            {
+              "sefaria_ref": "Mishnah Bava Kamma 2:3",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Bava_Kamma_2.3",
+              "display_ref_he": "משנה בבא קמא ב׳:ג׳",
+              "sort_key": "0002.0003",
+              "canonical_snippet_he": "הַכֶּלֶב וְהַגְּדִי שֶׁקָּפְצוּ מֵרֹאשׁ הַגָּג וְשִׁבְּרוּ אֶת הַכֵּלִים, מְשַׁלֵּם נֶזֶק שָׁלֵם, מִפְּנֵי שֶׁהֵן מוּעָדִין. הַכֶּלֶב שֶׁנָּטַל חֲרָרָה וְהָלַךְ לַגָּדִישׁ, אָכַל",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5681-13",
+                  "seg_index": 1,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5681-10-s06-04",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרפ\"א",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "עליית הנפש וקפיצת המדרגה ממטה למעלה במזל גדי של חודש טבת"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            }
+          ]
+        },
+        {
+          "book_slug": "mishnah-berakhot",
+          "title_he": "משנה ותוספתא ברכות",
+          "canonical_order": 3,
+          "loci": [
+            {
+              "sefaria_ref": "Mishnah Berakhot 2:2",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Berakhot_2.2",
+              "display_ref_he": "משנה ברכות ב׳:ב׳",
+              "sort_key": "0002.0002",
+              "canonical_snippet_he": "...בְּרָכָה רִאשׁוֹנָה לִשְׁנִיָּה, בֵּין שְׁנִיָּה לִשְׁמַע, וּבֵין שְׁמַע לִוְהָיָה אִם שָׁמֹעַ, בֵּין וְהָיָה אִם שָׁמֹעַ לְוַיֹּאמֶר, בֵּין וַיֹּאמֶר לֶאֱמֶת וְיַצִּיב. רַבִּי",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5673-02",
+                  "seg_index": 3,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5673-02-s03-07",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "echoes_without_naming",
+                  "year_he": "תרע\"ג",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "רבת את ריבם: התעוררות מלמעלה לנפשות המיואשות בעת צרתן",
+                  "angle_id": "ang-07d62edc",
+                  "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
+                },
+                {
+                  "maamar_id": "chanukah-5673-09",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5673-07-s02-03",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרע\"ג",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "נר חנוכה בשמאל: דחיית קליפת הגאות שבולעת את האור",
+                  "angle_id": "ang-07d62edc",
+                  "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
+                },
+                {
+                  "maamar_id": "chanukah-5676-03",
+                  "seg_index": 3,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5676-03-s03-01",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "echoes_without_naming",
+                  "year_he": "תרע\"ו",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "חנו כה ואחדות כוחות הנפש בקבלת עול מלכות שמים",
+                  "angle_id": "ang-07d62edc",
+                  "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
+                },
+                {
+                  "maamar_id": "chanukah-5684-02",
+                  "seg_index": 7,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5684-01-s10-01",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "echoes_without_naming",
+                  "year_he": "תרפ\"ד",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "עמידת הכלים באור העליון כקישור שבין חנוכה לעצרת וכביאור הסתלקות הבל"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            },
+            {
+              "sefaria_ref": "Mishnah Berakhot 9:5",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Berakhot_9.5",
+              "display_ref_he": "משנה ברכות ט׳:ה׳",
+              "sort_key": "0009.0005",
+              "canonical_snippet_he": "חַיָּב אָדָם לְבָרֵךְ עַל הָרָעָה כְּשֵׁם שֶׁהוּא מְבָרֵךְ עַל הַטּוֹבָה, שֶׁנֶּאֱמַר (דברים ו) וְאָהַבְתָּ אֵת יְיָ אֱלֹהֶיךָ בְּכָל לְבָבְךָ וּבְכָל נַפְשְׁךָ וּבְכָל מְאֹדֶךָ.",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5674-06",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5674-06-s02-02",
+                  "role_in_maamar": "diyuk_wording",
+                  "role_label_he": "דיוק בלשון הכתוב",
+                  "scite_intent": "extracts_verbal_diyuk",
+                  "year_he": "תרע\"ד",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "ולא תתורו ביצר הטוב: קיום המצוות מחמת האדנות ולא מהשכל"
+                },
+                {
+                  "maamar_id": "chanukah-5676-03",
+                  "seg_index": 3,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5676-03-s03-02",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ו",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "חנו כה ואחדות כוחות הנפש בקבלת עול מלכות שמים"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            }
+          ]
+        },
+        {
+          "book_slug": "mishnah-zevachim",
+          "title_he": "משנה ותוספתא זבחים",
+          "canonical_order": 4,
+          "loci": [
+            {
+              "sefaria_ref": "Mishnah Zevachim 14:6",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Zevachim_14.6",
+              "display_ref_he": "משנה זבחים י״ד:ו׳",
+              "sort_key": "0014.0006",
+              "canonical_snippet_he": "בָּאוּ לְשִׁילֹה, נֶאֶסְרוּ הַבָּמוֹת. לֹא הָיָה שָׁם תִּקְרָה, אֶלָּא בַיִת שֶׁל אֲבָנִים מִלְּמַטָּן וִירִיעוֹת מִלְמַעְלָן, וְהִיא הָיְתָה מְנוּחָה. קָדְשֵׁי קָדָשִׁים",
+              "appearances": [
+                {
+                  "maamar_id": "vayeshev-5676-01",
+                  "seg_index": 8,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5676-01-s08-02",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרע\"ו",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "אש יעקב ולהבת יוסף בדחיית הטומאה ובקשת השלווה",
+                  "angle_id": "ang-1a1b9376",
+                  "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            }
+          ]
+        },
+        {
+          "book_slug": "mishnah-yoma",
+          "title_he": "משנה ותוספתא יומא",
+          "canonical_order": 5,
+          "loci": [
+            {
+              "sefaria_ref": "Mishnah Yoma 8:1",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Yoma_8.1",
+              "display_ref_he": "משנה יומא ח׳:א׳",
+              "sort_key": "0008.0001",
+              "canonical_snippet_he": "יוֹם הַכִּפּוּרִים אָסוּר בַּאֲכִילָה וּבִשְׁתִיָּה וּבִרְחִיצָה וּבְסִיכָה וּבִנְעִילַת הַסַּנְדָּל וּבְתַשְׁמִישׁ הַמִּטָּה. וְהַמֶּלֶךְ וְהַכַּלָּה יִרְחֲצוּ אֶת פְּנֵיהֶם",
+              "appearances": [
+                {
+                  "maamar_id": "vayeshev-5680-01",
+                  "seg_index": 9,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5680-01-s09-02",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תר\"פ",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            },
+            {
+              "sefaria_ref": "Mishnah Yoma 8:9",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Yoma_8.9",
+              "display_ref_he": "משנה יומא ח׳:ט׳",
+              "sort_key": "0008.0009",
+              "canonical_snippet_he": "הָאוֹמֵר, אֶחֱטָא וְאָשׁוּב, אֶחֱטָא וְאָשׁוּב, אֵין מַסְפִּיקִין בְּיָדוֹ לַעֲשׂוֹת תְּשׁוּבָה. אֶחֱטָא וְיוֹם הַכִּפּוּרִים מְכַפֵּר, אֵין יוֹם הַכִּפּוּרִים מְכַפֵּר. עֲבֵרוֹת",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5673-10",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5673-08-s02-07",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "echoes_without_naming",
+                  "year_he": "תרע\"ג",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "נרות והלל כנגד עין ופה: נטילת מעלת יפת מיוון"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            }
+          ]
+        },
+        {
+          "book_slug": "mishnah-middot",
+          "title_he": "משנה ותוספתא משנה מדות",
+          "canonical_order": 6,
+          "loci": [
+            {
+              "sefaria_ref": "Mishnah Middot 2:3",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Middot_2.3",
+              "display_ref_he": "משנה מדות ב׳:ג׳",
+              "sort_key": "0002.0003",
+              "canonical_snippet_he": "...מִמֶּנּוּ, סוֹרֵג, גָּבוֹהַּ עֲשָׂרָה טְפָחִים. וּשְׁלשׁ עֶשְׂרֵה פְרָצוֹת הָיוּ שָׁם, שֶׁפְּרָצוּם מַלְכֵי יָוָן. חָזְרוּ וּגְדָרוּם, וְגָזְרוּ כְנֶגְדָּם שְׁלשׁ עֶשְׂרֵה",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5674-02",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5674-02-s02-08",
+                  "role_in_maamar": "kushya_target",
+                  "role_label_he": "מוקד הקושיא",
+                  "scite_intent": "resolves_contradiction_with",
+                  "year_he": "תרע\"ד",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "טומאה דחויה בציבור לעומת בריחת הטומאה מפני אור חנוכה",
+                  "angle_id": "ang-e26dfbaa",
+                  "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
+                },
+                {
+                  "maamar_id": "chanukah-5679-06",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5679-06-s02-04",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "echoes_without_naming",
+                  "year_he": "תרע\"ט",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "שלוש מצוות חנוכה כנגד נפש רוח ונשמה: דוד יוסף ומשה",
+                  "angle_id": "ang-e26dfbaa",
+                  "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
+                },
+                {
+                  "maamar_id": "chanukah-5680-02",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5680-02-s02-12",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תר\"פ",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "התרחבות גבול הקדושה אל החיצוניות: והדליקו נרות בחצרות קדשך",
+                  "angle_id": "ang-e26dfbaa",
+                  "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            }
+          ]
+        },
+        {
+          "book_slug": "mishnah-peah",
+          "title_he": "משנה ותוספתא משנה פאה",
+          "canonical_order": 7,
+          "loci": [
+            {
+              "sefaria_ref": "Mishnah Peah 1:1",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Peah_1.1",
+              "display_ref_he": "משנה פאה א׳:א׳",
+              "sort_key": "0001.0001",
+              "canonical_snippet_he": "אֵלּוּ דְבָרִים שֶׁאֵין לָהֶם שִׁעוּר. הַפֵּאָה, וְהַבִּכּוּרִים, וְהָרֵאָיוֹן, וּגְמִילוּת חֲסָדִים, וְתַלְמוּד תּוֹרָה. אֵלּוּ דְבָרִים שֶׁאָדָם אוֹכֵל פֵּרוֹתֵיהֶן בָּעוֹלָם",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5683-04",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5683-04-s02-07",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "echoes_without_naming",
+                  "year_he": "תרפ\"ג",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "ארבעת כלי המשכן כנגד ארבע מלכויות ונס המנורה מול יוון",
+                  "angle_id": "ang-df1f600d",
+                  "angle_label_he": "הקבלת ארבעת כלי המשכן לארבע מלכויות וביאור נס המנורה מול"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            }
+          ]
+        },
+        {
+          "book_slug": "mishnah-sukkah",
+          "title_he": "משנה ותוספתא סוכה",
+          "canonical_order": 8,
+          "loci": [
+            {
+              "sefaria_ref": "Mishnah Sukkah 3:12",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Sukkah_3.12",
+              "display_ref_he": "משנה סוכה ג׳:י״ב",
+              "sort_key": "0003.0012",
+              "canonical_snippet_he": "בָּרִאשׁוֹנָה הָיָה לוּלָב נִטָּל בַּמִּקְדָּשׁ שִׁבְעָה, וּבַמְּדִינָה יוֹם אֶחָד. מִשֶּׁחָרַב בֵּית הַמִּקְדָּשׁ, הִתְקִין רַבָּן יוֹחָנָן בֶּן זַכַּאי שֶׁיְּהֵא לוּלָב נִטָּל",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5672-04",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5672-04-s02-11",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרע\"ב",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "קביעת חנוכה לשנה אחרת: סמכות לשכת הגזית והארת האור הגנוז"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            }
+          ]
+        },
+        {
+          "book_slug": "mishnah-sanhedrin",
+          "title_he": "משנה ותוספתא סנהדרין",
+          "canonical_order": 9,
+          "loci": [
+            {
+              "sefaria_ref": "Mishnah Sanhedrin 4:5",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Sanhedrin_4.5",
+              "display_ref_he": "משנה סנהדרין ד׳:ה׳",
+              "sort_key": "0004.0005",
+              "canonical_snippet_he": "...עוֹלָם מָלֵא. וּמִפְּנֵי שְׁלוֹם הַבְּרִיּוֹת, שֶׁלֹּא יֹאמַר אָדָם לַחֲבֵרוֹ אַבָּא גָדוֹל מֵאָבִיךָ. וְשֶׁלֹּא יְהוּ מִינִין אוֹמְרִים, הַרְבֵּה רָשֻׁיּוֹת בַּשָּׁמָיִם.",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5674-07",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5674-07-s02-07",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ד",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "מזל גדי בחנוכה: קפיצת הקדושה ממטה למעלה מעל המדרגה",
+                  "angle_id": "ang-4f03646b",
+                  "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            },
+            {
+              "sefaria_ref": "Mishnah Sanhedrin 6:5",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Sanhedrin_6.5",
+              "display_ref_he": "משנה סנהדרין ו׳:ה׳",
+              "sort_key": "0006.0005",
+              "canonical_snippet_he": "אָמַר רַבִּי מֵאִיר, בְּשָׁעָה שֶׁאָדָם מִצְטַעֵר, שְׁכִינָה מַה הַלָּשׁוֹן אוֹמֶרֶת כִּבְיָכוֹל, קַלַּנִי מֵרֹאשִׁי, קַלַּנִי מִזְּרוֹעִי. אִם כֵּן הַמָּקוֹם מִצְטַעֵר עַל דָּמָם",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5673-04",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5673-04-s02-05",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "echoes_without_naming",
+                  "year_he": "תרע\"ג",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "שייכות חנוכה למדת ההוד בהכרת הנס והצרה למפרע"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            },
+            {
+              "sefaria_ref": "Mishnah Sanhedrin 8:5",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Sanhedrin_8.5",
+              "display_ref_he": "משנה סנהדרין ח׳:ה׳",
+              "sort_key": "0008.0005",
+              "canonical_snippet_he": "...נִדּוֹן עַל שֵׁם סוֹפוֹ, יָמוּת זַכַּאי וְאַל יָמוּת חַיָּב, שֶׁמִּיתָתָן שֶׁל רְשָׁעִים הֲנָאָה לָהֶן וַהֲנָאָה לָעוֹלָם, וְלַצַּדִּיקִים, רַע לָהֶן וְרַע לָעוֹלָם. יַיִן",
+              "appearances": [
+                {
+                  "maamar_id": "vayeshev-5678-03",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5678-01-s26-03",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרע\"ח",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "חשד האחים בגאוות יוסף כעשו והצעת ראובן בגרם מיתה"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            }
+          ]
+        },
+        {
+          "book_slug": "mishnah-rosh-hashanah",
+          "title_he": "משנה ותוספתא ראש השנה",
+          "canonical_order": 10,
+          "loci": [
+            {
+              "sefaria_ref": "Mishnah Rosh Hashanah 1:2",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Rosh_Hashanah_1.2",
+              "display_ref_he": "משנה ראש השנה א׳:ב׳",
+              "sort_key": "0001.0002",
+              "canonical_snippet_he": "בְּאַרְבָּעָה פְרָקִים הָעוֹלָם נִדּוֹן, בְּפֶסַח עַל הַתְּבוּאָה, בַּעֲצֶרֶת עַל פֵּרוֹת הָאִילָן, בְּרֹאשׁ הַשָּׁנָה כָּל בָּאֵי הָעוֹלָם עוֹבְרִין לְפָנָיו כִּבְנֵי מָרוֹן",
+              "appearances": [
+                {
+                  "maamar_id": "vayeshev-5671-08",
+                  "seg_index": 1,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5671-01-s11-06",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"א",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "עיתוי מאסר יוסף והתעוררות הדין מתוך עליית המדרגה"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            },
+            {
+              "sefaria_ref": "Mishnah Rosh Hashanah 4:2",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Rosh_Hashanah_4.2",
+              "display_ref_he": "משנה ראש השנה ד׳:ב׳",
+              "sort_key": "0004.0002",
+              "canonical_snippet_he": "וְעוֹד זֹאת הָיְתָה יְרוּשָׁלַיִם יְתֵרָה עַל יַבְנֶה, שֶׁכָּל עִיר שֶׁהִיא רוֹאָה וְשׁוֹמַעַת וּקְרוֹבָה וִיכוֹלָה לָבֹא, תּוֹקְעִין. וּבְיַבְנֶה לֹא הָיוּ תוֹקְעִין אֶלָּא",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5672-04",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5672-04-s02-13",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ב",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "קביעת חנוכה לשנה אחרת: סמכות לשכת הגזית והארת האור הגנוז",
+                  "angle_id": "ang-dcda2dcd",
+                  "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            }
+          ]
+        },
+        {
+          "book_slug": "mishnah-shabbat",
+          "title_he": "משנה ותוספתא שבת",
+          "canonical_order": 11,
+          "loci": [
+            {
+              "sefaria_ref": "Mishnah Shabbat 7:2",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Shabbat_7.2",
+              "display_ref_he": "משנה שבת ז׳:ב׳",
+              "sort_key": "0007.0002",
+              "canonical_snippet_he": "אֲבוֹת מְלָאכוֹת אַרְבָּעִים חָסֵר אֶחָת. הַזּוֹרֵעַ. וְהַחוֹרֵשׁ. וְהַקּוֹצֵר. וְהַמְעַמֵּר. הַדָּשׁ. וְהַזּוֹרֶה. הַבּוֹרֵר. הַטּוֹחֵן. וְהַמְרַקֵּד. וְהַלָּשׁ. וְהָאוֹפֶה.",
+              "appearances": [
+                {
+                  "maamar_id": "vayeshev-5676-01",
+                  "seg_index": 8,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5676-01-s08-11",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "echoes_without_naming",
+                  "year_he": "תרע\"ו",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "אש יעקב ולהבת יוסף בדחיית הטומאה ובקשת השלווה"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            }
+          ]
+        },
+        {
+          "book_slug": "mishnah-tamid",
+          "title_he": "משנה ותוספתא תמיד",
+          "canonical_order": 12,
+          "loci": [
+            {
+              "sefaria_ref": "Mishnah Tamid 4:3",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Tamid_4.3",
+              "display_ref_he": "משנה תמיד ד׳:ג׳",
+              "sort_key": "0004.0003",
+              "canonical_snippet_he": "...מִמְּקוֹמָהּ. נָקַב אֶת הֶחָזֶה וּנְתָנוֹ לְמִי שֶׁזָּכָה בוֹ. עָלָה לַדֹּפֶן הַיְמָנִית, הָיָה חוֹתֵךְ וְיוֹרֵד עַד הַשִּׁדְרָה, וְלֹא הָיָה נוֹגֵעַ בַּשִּׁדְרָה, עַד שֶׁהוּא",
+              "appearances": [
+                {
+                  "maamar_id": "vayeshev-5672-03",
+                  "seg_index": 1,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5672-01-s10-03",
+                  "role_in_maamar": "diyuk_wording",
+                  "role_label_he": "דיוק בלשון הכתוב",
+                  "scite_intent": "extracts_verbal_diyuk",
+                  "year_he": "תרע\"ב",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "עזיבת השנאה כפסק דין של רצון טהור"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            },
+            {
+              "sefaria_ref": "Mishnah Tamid 7:4",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Tamid_7.4",
+              "display_ref_he": "משנה תמיד ז׳:ד׳",
+              "sort_key": "0007.0004",
+              "canonical_snippet_he": "...גָּדוֹל ה' וּמְהֻלָּל מְאֹד בְּעִיר אֱלֹהֵינוּ הַר קָדְשׁוֹ. בַּשְּׁלִישִׁי הָיוּ אוֹמְרִים (שם פב), אֱלֹהִים נִצָּב בַּעֲדַת אֵל בְּקֶרֶב אֱלֹהִים יִשְׁפֹּט. בָּרְבִיעִי הָיוּ",
+              "appearances": [
+                {
+                  "maamar_id": "vayeshev-5672-01",
+                  "seg_index": 5,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5672-01-s05-06",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "echoes_without_naming",
+                  "year_he": "תרע\"ב",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "שלוות הצדיקים, בירור הגלות ואור חנוכה"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "Public Domain",
+              "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+              "source_version_title": "Torat Emet 357"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

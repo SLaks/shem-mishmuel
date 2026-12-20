@@ -1,0 +1,394 @@
+{
+  "schema_version": "1.0.0",
+  "corpora": [
+    {
+      "corpus_id": "midrash_halacha",
+      "title_he": "מדרשי הלכה",
+      "order": 6,
+      "books": [
+        {
+          "book_slug": "mekhilta-derabbi-yishmael",
+          "title_he": "מכילתא דרבי ישמעאל",
+          "canonical_order": 1,
+          "loci": [
+            {
+              "sefaria_ref": "Mekhilta DeRabbi Yishmael, Tractate Bachodesh 4:22",
+              "sefaria_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael,_Tractate_Bachodesh_4.22",
+              "display_ref_he": "מכילתא דרבי ישמעאל ד׳:כ״ב",
+              "sort_key": "0004.0022",
+              "canonical_snippet_he": "(שמות יט,כה) \"וַיֵּרֶד מֹשֶׁה אֶל הָעָם, וַיֹּאמֶר אֲלֵהֶם.\" אָמַר לָהֶן מִיָּד וְלֹא עִכֵּב. דָּבָר אַחֵר: \"וַיֹּאמֶר אֲלֵהֶם\", אָמַר לָהֶן: הֱיוּ עֲתִידִין לְקַבֵּל מַלְכוּת",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5674-06",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5674-06-s02-05",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרע\"ד",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "ולא תתורו ביצר הטוב: קיום המצוות מחמת האדנות ולא מהשכל",
+                  "angle_id": "ang-a583d931",
+                  "angle_label_he": "קושית לבבכם ביצר הטוב ומהות עול מלכות שמים בהקדמת נעשה"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael,_Tractate_Bachodesh_4.22",
+              "source_license": "CC-BY-NC",
+              "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+              "source_version_title": "Beeri Edition, Koren, Jerusalem, 2019"
+            },
+            {
+              "sefaria_ref": "Mekhilta DeRabbi Yishmael, Tractate Bachodesh 7:11",
+              "sefaria_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael,_Tractate_Bachodesh_7.11",
+              "display_ref_he": "מכילתא דרבי ישמעאל ז׳:י״א",
+              "sort_key": "0007.0011",
+              "canonical_snippet_he": "(שמות כ,ח) \"שֵׁשֶׁת יָמִים תַּעֲבֹד, וְעָשִׂיתָ כָּל מְלַאכְתֶּךָ.\" וְכִי אֶפְשָׁר לְבָשָׂר וָדָם לַעֲשׁוֹת כָּל מְלַאכְתּוֹ בְּשֵׁשֶׁת יָמִים? אֶלָּא שְׁבֹת כְּאִלּוּ כָּל",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5680-06",
+                  "seg_index": 4,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5680-04-s04-05",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "echoes_without_naming",
+                  "year_he": "תר\"פ",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "נר חנוכה לעורר ריב עם היצר ונר שבת לשלום ביתו",
+                  "angle_id": "ang-e82e16e3",
+                  "angle_label_he": "טעם שוני נר שבת המשכין שלום מנר חנוכה המעורר מריבה"
+                },
+                {
+                  "maamar_id": "miketz-5671-01",
+                  "seg_index": 4,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-mem-miketz-5671-01-s04-01",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "echoes_without_naming",
+                  "year_he": "תרע\"א",
+                  "section_title_he": "פרשת מקץ",
+                  "maamar_header_he": "הבדל עבודת שבת ויום טוב במחלוקת יוסף והשבטים ומידת בטחונו",
+                  "angle_id": "ang-e82e16e3",
+                  "angle_label_he": "טעם שוני נר שבת המשכין שלום מנר חנוכה המעורר מריבה"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael,_Tractate_Bachodesh_7.11",
+              "source_license": "CC-BY-NC",
+              "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+              "source_version_title": "Beeri Edition, Koren, Jerusalem, 2019"
+            }
+          ]
+        },
+        {
+          "book_slug": "mekhilta-drashbi",
+          "title_he": "מכילתא דרבי שמעון בר יוחאי",
+          "canonical_order": 2,
+          "loci": [
+            {
+              "sefaria_ref": "Mekhilta DeRabbi Shimon Ben Yochai 15:1",
+              "sefaria_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Shimon_Ben_Yochai_15.1",
+              "display_ref_he": "מכילתא דרבי שמעון בר יוחאי ט״ו:א׳",
+              "sort_key": "0015.0001",
+              "canonical_snippet_he": "וכן את מוצא שאין המקום נפרע מן המלכיות עד שמפיל את שריהן תחלה שנ' ביום ההוא יפקד ה' על צבא המרום במרום ואחר כך ועל מלכי האדמה על האדמה",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5678-03",
+                  "seg_index": 4,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5678-03-s04-06",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרע\"ח",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "קשת התפילה וחרב החכמה: התעוררות הצעקה מתוך עומק הלחץ"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Shimon_Ben_Yochai_15.1",
+              "source_license": "See Sefaria Source Edition",
+              "source_license_url": "https://www.sefaria.org/terms",
+              "source_version_title": "Sefaria Digital Library"
+            }
+          ]
+        },
+        {
+          "book_slug": "sifra",
+          "title_he": "ספרא",
+          "canonical_order": 3,
+          "loci": [
+            {
+              "sefaria_ref": "Sifra, Bechukotai, Section 1",
+              "sefaria_url": "https://www.sefaria.org/Sifra,_Bechukotai,_Section_1",
+              "display_ref_he": "ספרא, בחוקתי, פרשה א",
+              "sort_key": "0001",
+              "canonical_snippet_he": "...המצות? כשהוא אומר \"ואת מצותי תשמרו ועשיתם אתם\", הרי מצות אמורות. הא מה אני מקיים \"אם בחקתי תלכו\"? להיות עמלים בתורה. וכן הוא אומר (ויקרא כו, יד) \"אם לא תשמעו לי\" – יכול אלו",
+              "appearances": [
+                {
+                  "maamar_id": "miketz-5677-01",
+                  "seg_index": 12,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-miketz-5677-01-40",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ז",
+                  "section_title_he": "פרשת מקץ",
+                  "maamar_header_he": "בחינת שבת ביוסף הצדיק ואיחודו עם אחיו בשעת הסעודה ובחנוכה"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_url": "https://www.sefaria.org/Sifra,_Bechukotai,_Section_1",
+              "source_license": "See Sefaria Source Edition",
+              "source_license_url": "https://www.sefaria.org/terms",
+              "source_version_title": "Venice 1545"
+            },
+            {
+              "sefaria_ref": "Sifra, Baraita DeRabbi Yishmael 1:8",
+              "sefaria_url": "https://www.sefaria.org/Sifra,_Baraita_DeRabbi_Yishmael_1.8",
+              "display_ref_he": "ספרא, ברייתא דרבי ישמעאל א׳:ח׳",
+              "sort_key": "0001.0008",
+              "canonical_snippet_he": "...צריך לפרט ומפרט שהוא צריך לכלל; (ח) כל דבר שהיה בכלל ויצא מן הכלל ללמד, לא ללמד על עצמו יצא, אלא ללמד על הכלל כולו יצא. (ט) כל דבר שהיה בכלל, ויצא מן הכלל ליטען טען אחר שהוא",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5674-09",
+                  "seg_index": 4,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5674-08-s06-02",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרע\"ד",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "זאת חנוכה ומצות זקנים: נצחיות נרות חנוכה למעלה מכל שינוי"
+                },
+                {
+                  "maamar_id": "chanukah-5677-08",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5677-07-s02-13",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרע\"ז",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "ניצחון החשמונאים למעלה מהטבע והתפשטות אור השמיני ברשות הרבים",
+                  "angle_id": "ang-b661a4e4",
+                  "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+                },
+                {
+                  "maamar_id": "chanukah-5680-10",
+                  "seg_index": 5,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5680-07-s05-01",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תר\"פ",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "יישוב קושיית הבית יוסף בכוח המספר שמונה שלמעלה מן הטבע",
+                  "angle_id": "ang-b661a4e4",
+                  "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+                },
+                {
+                  "maamar_id": "chanukah-5683-07",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-chanukah-5683-07-s02-04",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרפ\"ג",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "זאת חנוכה וקדושת הנרות העצמית למעלה מסדר הטבע והנס"
+                },
+                {
+                  "maamar_id": "vayeshev-5674-05",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5674-01-s17-24",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "echoes_without_naming",
+                  "year_he": "תרע\"ד",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "תיקון מחשבה דיבור ומעשה כנגד שלשת שרי פרעה",
+                  "angle_id": "ang-b661a4e4",
+                  "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "See Sefaria Source Edition",
+              "source_license_url": "https://www.sefaria.org/terms",
+              "source_version_title": "Venice 1545"
+            },
+            {
+              "sefaria_ref": "Sifra, Acharei Mot, Chapter 8:3",
+              "sefaria_url": "https://www.sefaria.org/Sifra%2C_Acharei_Mot%2C_Chapter_8.3",
+              "display_ref_he": "ספרא ג׳",
+              "sort_key": "0008.0003",
+              "canonical_snippet_he": "[ג] ומנין שיום הכפורים אסור באכילה ובשתיה וברחיצה ובסיכה ובנעילת הסנדל ובתשמיש המטה? ת\"ל \"שבתון\" שבות. יכול תהיה שבת בראשית אסורה בכולם? ת\"ל \"הוא\" – הוא אסור בכולם ואין שבת בראשית",
+              "appearances": [
+                {
+                  "maamar_id": "vayigash-5674-04",
+                  "seg_index": 1,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayigash-5674-04-01",
+                  "role_in_maamar": "opening_catalyst",
+                  "role_label_he": "מקור הפתיחה",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ד",
+                  "section_title_he": "פרשת ויגש",
+                  "maamar_header_he": "טעם הימנעות יוסף מסעודה בעת התוודעותו לאחיו",
+                  "angle_id": "ang-3a1d2eba",
+                  "angle_label_he": "הקושיא מדוע נמנע יוסף מסעודה וביאור שפע החיות ללא אכילה"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "See Sefaria Source Edition",
+              "source_license_url": "https://www.sefaria.org/terms",
+              "source_version_title": "Venice 1545"
+            },
+            {
+              "sefaria_ref": "Sifra, Baraita DeRabbi Yishmael",
+              "sefaria_url": "https://www.sefaria.org/Sifra,_Baraita_DeRabbi_Yishmael",
+              "display_ref_he": "ספרא, ברייתא דרבי ישמעאל",
+              "sort_key": "Sifra, Baraita DeRabbi Yishmael",
+              "canonical_snippet_he": "...מכלל שהוא צריך לפרט ומפרט שהוא צריך לכלל; (ח) כל דבר שהיה בכלל ויצא מן הכלל ללמד, לא ללמד על עצמו יצא, אלא ללמד על הכלל כולו יצא. (ט) כל דבר שהיה בכלל, ויצא מן הכלל ליטען טען",
+              "appearances": [
+                {
+                  "maamar_id": "miketz-5673-01",
+                  "seg_index": 6,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-miketz-5673-01-24",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ג",
+                  "section_title_he": "פרשת מקץ",
+                  "maamar_header_he": "קטרוג הערלה בבית שני ופגם המוח בחנוכה"
+                },
+                {
+                  "maamar_id": "vayigash-5678-01",
+                  "seg_index": 11,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayigash-5678-01-46",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ח",
+                  "section_title_he": "פרשת ויגש",
+                  "maamar_header_he": "עבודת ההסתר של יוסף והתגלות הלב של יהודה בזמנים מתחלפים",
+                  "angle_id": "ang-c196798f",
+                  "angle_label_he": "יישוב חליפות השמלות ובגדי מרדכי כהגנה נסתרת בעת גלות"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "See Sefaria Source Edition",
+              "source_license_url": "https://www.sefaria.org/terms",
+              "source_version_title": "Venice 1545"
+            }
+          ]
+        },
+        {
+          "book_slug": "sifrei-bamidbar",
+          "title_he": "ספרי במדבר",
+          "canonical_order": 4,
+          "loci": [
+            {
+              "sefaria_ref": "Sifrei Bamidbar 153:2",
+              "sefaria_url": "https://www.sefaria.org/Sifrei_Bamidbar_153.2",
+              "display_ref_he": "ספרי במדבר קנ״ג:ב׳",
+              "sort_key": "0153.0002",
+              "canonical_snippet_he": "זה הדבר – מגיד שכשם שנתנבא משה בכה אמר – כך נתנבא נביאים בכה אמר, ומוסיף עליהם זה הדבר: ד\"א זה הדבר אשר צוה ה' – הבעל מפר ואין חכם מפר, חכם מתיר ואין בעל מתיר. והרי דברים ק\"ו: ומה",
+              "appearances": [
+                {
+                  "maamar_id": "chanukah-5674-09",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-mem-chanukah-5674-09-s02-01",
+                  "role_in_maamar": "kushya_target",
+                  "role_label_he": "מוקד הקושיא",
+                  "scite_intent": "targets_with_kushya",
+                  "year_he": "תרע\"ד",
+                  "section_title_he": "חנוכה",
+                  "maamar_header_he": "זאת חנוכה ומצות זקנים: נצחיות נרות חנוכה למעלה מכל שינוי",
+                  "angle_id": "ang-b565c58b",
+                  "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית"
+                },
+                {
+                  "maamar_id": "vayeshev-5674-04",
+                  "seg_index": 1,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5674-01-s14-29",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ד",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "שליחת יוסף לעמק חברון ושכם כהכנה לגלות מצרים",
+                  "angle_id": "ang-b565c58b",
+                  "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית"
+                },
+                {
+                  "maamar_id": "vayeshev-5677-02",
+                  "seg_index": 1,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-mem-vayeshev-5677-02-s01-01",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "quotes_verbatim_corroboration",
+                  "year_he": "תרע\"ז",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "בחינת זה הנצחית ביוסף ושבת וצדקת השבטים בדינם",
+                  "angle_id": "ang-b565c58b",
+                  "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "CC-BY-SA",
+              "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "source_version_title": "Wikisource"
+            }
+          ]
+        },
+        {
+          "book_slug": "sifrei-devarim",
+          "title_he": "ספרי דברים",
+          "canonical_order": 5,
+          "loci": [
+            {
+              "sefaria_ref": "Sifrei Devarim 346:2",
+              "sefaria_url": "https://www.sefaria.org/Sifrei_Devarim_346.2",
+              "display_ref_he": "ספרי דברים שמ״ו:ב׳",
+              "sort_key": "0346.0002",
+              "canonical_snippet_he": "...עֲשׂוּיִם אֲגֻדּוֹת אֲגֻדּוֹת, וְכֵן הוּא אוֹמֵר (עמוס ט ו): ״הַבּוֹנֶה בַשָּׁמַיִם מַעֲלוֹתָיו וַאֲגֻדָּתוֹ עַל אֶרֶץ יְסָדָהּ״. רַבִּי שִׁמְעוֹן בֶּן יוֹחַאי אוֹמֵר: מָשָׁל",
+              "appearances": [
+                {
+                  "maamar_id": "vaeschanan-5679-03",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vaeschanan-5679-03-07",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "transmits_via_intermediary",
+                  "year_he": "תרע\"ט",
+                  "section_title_he": "פרשת ואתחנן",
+                  "maamar_header_he": "אחדות ישראל כהשלמת תרי״ג מצוות ושורש הגאולה"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "CC0",
+              "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+              "source_version_title": "Sefaria Vocalized Edition"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
