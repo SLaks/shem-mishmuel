@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-20T19:39:09.184958+00:00",
+  "generated_at": "2026-12-20T21:06:23.781344+00:00",
   "total_books": 297,
   "total_loci": 2837,
-  "total_appearances": 4915,
+  "total_appearances": 4914,
   "corpora": [
     {
       "corpus_id": "tanach",
@@ -11,15 +11,15 @@
       "order": 1,
       "shard_path": "data/indexes/sources/tanach.json",
       "book_count": 1,
-      "locus_count": 839,
-      "appearance_count": 1683,
+      "locus_count": 840,
+      "appearance_count": 1684,
       "books": [
         {
           "book_slug": "None",
           "title_he": "['תהלים', 27]",
           "canonical_order": 1,
-          "locus_count": 839,
-          "appearance_count": 1683
+          "locus_count": 840,
+          "appearance_count": 1684
         }
       ]
     },
@@ -447,8 +447,8 @@
       "order": 5,
       "shard_path": "data/indexes/sources/midrash_aggadah.json",
       "book_count": 42,
-      "locus_count": 364,
-      "appearance_count": 749,
+      "locus_count": 363,
+      "appearance_count": 748,
       "books": [
         {
           "book_slug": "bereshit-rabbah",
@@ -461,8 +461,8 @@
           "book_slug": "shemot-rabbah",
           "title_he": "שמות רבה",
           "canonical_order": 2,
-          "locus_count": 29,
-          "appearance_count": 45
+          "locus_count": 28,
+          "appearance_count": 44
         },
         {
           "book_slug": "vayikra-rabbah",
@@ -647,102 +647,102 @@
           "appearance_count": 3
         },
         {
-          "book_slug": "perush-maharzu-on-eichah-rabbah",
-          "title_he": "מקור תורני",
-          "canonical_order": 29,
-          "locus_count": 1,
-          "appearance_count": 1
-        },
-        {
-          "book_slug": "chiddushei-haradal-on-devarim-rabbah",
-          "title_he": "מקור תורני",
-          "canonical_order": 30,
-          "locus_count": 2,
-          "appearance_count": 2
-        },
-        {
-          "book_slug": "chiddushei-haradal-on-shir-hashirim-rabbah",
-          "title_he": "מקור תורני",
-          "canonical_order": 31,
-          "locus_count": 1,
-          "appearance_count": 1
-        },
-        {
-          "book_slug": "chiddushei-haradal-on-vayikra-rabbah",
-          "title_he": "מקור תורני",
-          "canonical_order": 32,
-          "locus_count": 1,
-          "appearance_count": 1
-        },
-        {
-          "book_slug": "perush-maharzu-on-vayikra-rabbah",
-          "title_he": "מקור תורני",
-          "canonical_order": 33,
-          "locus_count": 1,
-          "appearance_count": 1
-        },
-        {
-          "book_slug": "chidushei-haradal-on-shemot-rabbah",
-          "title_he": "מקור תורני",
-          "canonical_order": 34,
-          "locus_count": 2,
-          "appearance_count": 3
-        },
-        {
-          "book_slug": "perush-maharzu-on-devarim-rabbah",
-          "title_he": "מקור תורני",
-          "canonical_order": 35,
-          "locus_count": 1,
-          "appearance_count": 1
-        },
-        {
           "book_slug": "beur-hare-em-on-midrash-lekach-tov",
-          "title_he": "מקור תורני",
-          "canonical_order": 36,
+          "title_he": "באור הרא\"ם על מדרש לקח טוב",
+          "canonical_order": 29,
           "locus_count": 2,
-          "appearance_count": 2
-        },
-        {
-          "book_slug": "perush-maharzu-on-bamidbar-rabbah",
-          "title_he": "מקור תורני",
-          "canonical_order": 37,
-          "locus_count": 2,
-          "appearance_count": 2
-        },
-        {
-          "book_slug": "chidushei-haradal-on-bereshit-rabbah",
-          "title_he": "מקור תורני",
-          "canonical_order": 38,
-          "locus_count": 1,
           "appearance_count": 2
         },
         {
           "book_slug": "davar-beitto",
-          "title_he": "מקור תורני",
-          "canonical_order": 39,
+          "title_he": "דבר בעתו",
+          "canonical_order": 30,
           "locus_count": 1,
           "appearance_count": 1
         },
         {
           "book_slug": "notes-and-corrections-on-midrash-lekach-tov",
-          "title_he": "מקור תורני",
-          "canonical_order": 40,
-          "locus_count": 1,
-          "appearance_count": 1
-        },
-        {
-          "book_slug": "midrash-bechiddush-on-pesach-haggadah",
-          "title_he": "מקור תורני",
-          "canonical_order": 41,
+          "title_he": "הערות ותיקונים על מדרש לקח טוב",
+          "canonical_order": 31,
           "locus_count": 1,
           "appearance_count": 1
         },
         {
           "book_slug": "harchev-davar-on-genesis",
-          "title_he": "מקור תורני",
-          "canonical_order": 42,
+          "title_he": "הרחב דבר על בראשית",
+          "canonical_order": 32,
           "locus_count": 1,
           "appearance_count": 1
+        },
+        {
+          "book_slug": "chiddushei-haradal-on-devarim-rabbah",
+          "title_he": "חידושי",
+          "canonical_order": 33,
+          "locus_count": 2,
+          "appearance_count": 2
+        },
+        {
+          "book_slug": "chiddushei-haradal-on-shir-hashirim-rabbah",
+          "title_he": "חידושי",
+          "canonical_order": 34,
+          "locus_count": 1,
+          "appearance_count": 1
+        },
+        {
+          "book_slug": "chiddushei-haradal-on-vayikra-rabbah",
+          "title_he": "חידושי",
+          "canonical_order": 35,
+          "locus_count": 1,
+          "appearance_count": 1
+        },
+        {
+          "book_slug": "chidushei-haradal-on-shemot-rabbah",
+          "title_he": "חידושי",
+          "canonical_order": 36,
+          "locus_count": 2,
+          "appearance_count": 3
+        },
+        {
+          "book_slug": "chidushei-haradal-on-bereshit-rabbah",
+          "title_he": "חידושי",
+          "canonical_order": 37,
+          "locus_count": 1,
+          "appearance_count": 2
+        },
+        {
+          "book_slug": "midrash-bechiddush-on-pesach-haggadah",
+          "title_he": "מדרש בחדוש על הגדה של פסח",
+          "canonical_order": 38,
+          "locus_count": 1,
+          "appearance_count": 1
+        },
+        {
+          "book_slug": "perush-maharzu-on-eichah-rabbah",
+          "title_he": "פירוש",
+          "canonical_order": 39,
+          "locus_count": 1,
+          "appearance_count": 1
+        },
+        {
+          "book_slug": "perush-maharzu-on-vayikra-rabbah",
+          "title_he": "פירוש",
+          "canonical_order": 40,
+          "locus_count": 1,
+          "appearance_count": 1
+        },
+        {
+          "book_slug": "perush-maharzu-on-devarim-rabbah",
+          "title_he": "פירוש",
+          "canonical_order": 41,
+          "locus_count": 1,
+          "appearance_count": 1
+        },
+        {
+          "book_slug": "perush-maharzu-on-bamidbar-rabbah",
+          "title_he": "פירוש",
+          "canonical_order": 42,
+          "locus_count": 2,
+          "appearance_count": 2
         }
       ]
     },
@@ -752,8 +752,8 @@
       "order": 6,
       "shard_path": "data/indexes/sources/midrash_halacha.json",
       "book_count": 5,
-      "locus_count": 9,
-      "appearance_count": 17,
+      "locus_count": 10,
+      "appearance_count": 18,
       "books": [
         {
           "book_slug": "mekhilta-derabbi-yishmael",
@@ -773,8 +773,8 @@
           "book_slug": "sifra",
           "title_he": "ספרא",
           "canonical_order": 3,
-          "locus_count": 4,
-          "appearance_count": 9
+          "locus_count": 5,
+          "appearance_count": 10
         },
         {
           "book_slug": "sifrei-bamidbar",
@@ -962,9 +962,9 @@
       "title_he": "ראשונים ופוסקים",
       "order": 8,
       "shard_path": "data/indexes/sources/rishonim.json",
-      "book_count": 64,
-      "locus_count": 353,
-      "appearance_count": 523,
+      "book_count": 62,
+      "locus_count": 350,
+      "appearance_count": 520,
       "books": [
         {
           "book_slug": "halakhot-gedolot",
@@ -1145,8 +1145,8 @@
           "book_slug": "rabbeinu-bahya",
           "title_he": "רבנו בחיי",
           "canonical_order": 26,
-          "locus_count": 10,
-          "appearance_count": 11
+          "locus_count": 9,
+          "appearance_count": 10
         },
         {
           "book_slug": "ritva",
@@ -1373,44 +1373,30 @@
           "appearance_count": 2
         },
         {
-          "book_slug": "meshekh-chokhmah",
-          "title_he": "מקור תורני",
+          "book_slug": "panekha-avakesh",
+          "title_he": "פניך אבקש",
           "canonical_order": 59,
           "locus_count": 1,
           "appearance_count": 1
         },
         {
-          "book_slug": "mekor-mayim-chayim-on-baal-shem-tov",
-          "title_he": "מקור תורני",
-          "canonical_order": 60,
-          "locus_count": 1,
-          "appearance_count": 1
-        },
-        {
           "book_slug": "riva-on-torah",
-          "title_he": "מקור תורני",
-          "canonical_order": 61,
+          "title_he": "ריב\"א על התורה",
+          "canonical_order": 60,
           "locus_count": 1,
           "appearance_count": 2
         },
         {
           "book_slug": "shemirat-halashon",
-          "title_he": "מקור תורני",
-          "canonical_order": 62,
-          "locus_count": 1,
-          "appearance_count": 1
-        },
-        {
-          "book_slug": "panekha-avakesh",
-          "title_he": "פניך אבקש",
-          "canonical_order": 63,
+          "title_he": "שמירת הלשון",
+          "canonical_order": 61,
           "locus_count": 1,
           "appearance_count": 1
         },
         {
           "book_slug": "torat-haolah",
           "title_he": "תורת העולה",
-          "canonical_order": 64,
+          "canonical_order": 62,
           "locus_count": 1,
           "appearance_count": 1
         }
@@ -1509,8 +1495,8 @@
       "title_he": "ספרי החסידות והאחרונים",
       "order": 10,
       "shard_path": "data/indexes/sources/chassidus_acharonim.json",
-      "book_count": 91,
-      "locus_count": 407,
+      "book_count": 92,
+      "locus_count": 408,
       "appearance_count": 520,
       "books": [
         {
@@ -1868,7 +1854,7 @@
           "title_he": "שפתי חכמים",
           "canonical_order": 51,
           "locus_count": 4,
-          "appearance_count": 5
+          "appearance_count": 4
         },
         {
           "book_slug": "siftei-kohen-on-torah",
@@ -2130,23 +2116,30 @@
           "appearance_count": 2
         },
         {
-          "book_slug": "petach-einayim-on-shabbat",
-          "title_he": "מקור תורני",
+          "book_slug": "mekor-mayim-chayim-on-baal-shem-tov",
+          "title_he": "מקור מים חיים על בעל שם טוב",
           "canonical_order": 89,
           "locus_count": 1,
           "appearance_count": 1
         },
         {
-          "book_slug": "chiddushei-hara-ah-on-berakhot",
-          "title_he": "מקור תורני",
+          "book_slug": "meshekh-chokhmah",
+          "title_he": "משך חכמה",
           "canonical_order": 90,
+          "locus_count": 1,
+          "appearance_count": 1
+        },
+        {
+          "book_slug": "petach-einayim-on-shabbat",
+          "title_he": "פתח עינים",
+          "canonical_order": 91,
           "locus_count": 1,
           "appearance_count": 1
         },
         {
           "book_slug": "ext-77c1bf5a",
           "title_he": "מדרשי מגילת אסתר",
-          "canonical_order": 91,
+          "canonical_order": 92,
           "locus_count": 1,
           "appearance_count": 1
         }
@@ -2157,9 +2150,9 @@
       "title_he": "סידור ופיוט",
       "order": 11,
       "shard_path": "data/indexes/sources/liturgy.json",
-      "book_count": 5,
-      "locus_count": 42,
-      "appearance_count": 101,
+      "book_count": 6,
+      "locus_count": 43,
+      "appearance_count": 102,
       "books": [
         {
           "book_slug": "siddur-ashkenaz",
@@ -2195,6 +2188,13 @@
           "canonical_order": 5,
           "locus_count": 2,
           "appearance_count": 2
+        },
+        {
+          "book_slug": "chiddushei-hara-ah-on-berakhot",
+          "title_he": "רא\"ה על ברכות",
+          "canonical_order": 6,
+          "locus_count": 1,
+          "appearance_count": 1
         }
       ]
     },

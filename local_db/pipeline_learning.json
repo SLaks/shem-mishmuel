@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-20T13:43:09+00:00",
+  "updated_at": "2026-12-20T21:05:12+00:00",
   "applied_runs": {
     "typo": [
       "typo_pass_01",
@@ -55981,6 +55981,63 @@
             "core_cons": "קדושת",
             "allow_proclitics": false
           }
+        },
+        "אֵךְ=>אַךְ": {
+          "status": "pinned",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5680-01"
+          ],
+          "examples": [
+            "אך במה"
+          ],
+          "last_run": "user_report_22",
+          "payload": {
+            "bad_pointed": "אֵךְ",
+            "good_pointed": "אַךְ",
+            "core_cons": "אך",
+            "allow_proclitics": false
+          },
+          "pinned_at": "2026-12-20T21:05:12+00:00"
+        },
+        "הַבֶּין=>הֵבִין": {
+          "status": "pinned",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayigash-5672-05"
+          ],
+          "examples": [
+            "מאין הבין יעקב"
+          ],
+          "last_run": "user_report_22",
+          "payload": {
+            "bad_pointed": "הַבֶּין",
+            "good_pointed": "הֵבִין",
+            "core_cons": "הבין",
+            "allow_proclitics": false
+          },
+          "pinned_at": "2026-12-20T21:05:12+00:00"
+        },
+        "כְּאֵלָו=>כְּאִלּוּ": {
+          "status": "pinned",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayigash-5673-05"
+          ],
+          "examples": [
+            "כביכול כאלו הפנים"
+          ],
+          "last_run": "user_report_22",
+          "payload": {
+            "bad_pointed": "כְּאֵלָו",
+            "good_pointed": "כְּאִלּוּ",
+            "core_cons": "כאלו",
+            "allow_proclitics": false
+          },
+          "pinned_at": "2026-12-20T21:05:12+00:00"
         }
       },
       "learned_unigram_canonicals": {

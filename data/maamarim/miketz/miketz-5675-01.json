@@ -142,16 +142,6 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 6,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 185,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 230,
             "replace_len": 0,
             "text": "”"
@@ -641,12 +631,112 @@
       "angle_label_he": "מקץ ושבת חנוכה"
     },
     {
+      "citation_id": "cit-miketz-5675-01-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 31,
+        "exact_text": "אשרי הגבר אשר שם ה' מבטחו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "תהלים מ׳:ה׳",
+      "sefaria_ref": "Psalms 40:5",
+      "sefaria_url": "https://www.sefaria.org/Psalms_40.5",
+      "canonical_excerpt_he": "אַ֥שְֽׁרֵי־הַגֶּ֗בֶר אֲשֶׁר־שָׂ֣ם יְ֭הֹוָה מִבְטַח֑וֹ וְֽלֹא־פָנָ֥ה אֶל־רְ֝הָבִ֗ים וְשָׂטֵ֥י כָזָֽב׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5675-01-04",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "PARTIAL_OVERLAP_SPAN"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 40,
+          "char_end": 56,
+          "exact_text": "ולא פנה אל רהבים",
+          "quote_spans": [
+            [
+              54,
+              82
+            ]
+          ]
+        },
+        {
+          "char_start": 154,
+          "char_end": 166,
+          "exact_text": "פנה אל רהבים",
+          "quote_spans": [
+            [
+              61,
+              82
+            ]
+          ]
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-miketz-5675-01-03",
+          "sefaria_ref": "Bereshit Rabbah 89:3",
+          "display_he": "בראשית רבה פ״ט:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-miketz-5675-01-05",
+          "sefaria_ref": "Yalkut Shimoni on Torah 147:4",
+          "display_he": "ילקוט שמעוני על התורה קמ״ז:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-685da689",
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
+      "quote_spans": [
+        [
+          0,
+          53
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-miketz-5675-01-03",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 6,
-        "char_end": 185,
-        "exact_text": "אשרי הגבר אשר שם ה' מבטחו זה יוסף ולא פנה אל רהבים ע\"י שאמר לשר המשקים כי אם זכרתני והזכרתני נתוסף לו שתי שנים, ותמהו כל המפרשים שאדרבה שנראה שיוסף פנה אל רהבים ח\"ו וכבר דברנו מזה"
+        "char_end": 116,
+        "exact_text": "אשרי הגבר אשר שם ה' מבטחו זה יוסף ולא פנה אל רהבים ע\"י שאמר לשר המשקים כי אם זכרתני והזכרתני נתוסף לו שתי שנים"
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
@@ -668,21 +758,23 @@
         "audit_id": "aud-cit-miketz-5675-01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7743,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.9354,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.666,
-            "relevance": 0.6998,
-            "topic_alignment": 0.8582,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.8829,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "PARTIAL_OVERLAP_SPAN"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "CC-BY-NC",
@@ -691,30 +783,9 @@
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "chain_children": [
         {
-          "citation_id": "cit-vag-miketz-5675-01-02-050",
-          "sefaria_ref": "Beit HaLevi on Torah, Miketz 1",
-          "display_he": "בית הלוי על התורה א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-miketz-5675-01-05",
-          "sefaria_ref": "Yalkut Shimoni on Torah 147:4",
-          "display_he": "ילקוט שמעוני על התורה קמ״ז:ד׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
           "citation_id": "cit-miketz-5675-01-04",
           "sefaria_ref": "Psalms 40:5",
           "display_he": "תהלים מ׳:ה׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-vag-miketz-5675-01-02-017",
-          "sefaria_ref": "Yismach Moshe, Miketz 2:1",
-          "display_he": "ישמח משה, מקץ ב׳:א׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -727,12 +798,79 @@
       ]
     },
     {
+      "citation_id": "cit-miketz-5675-01-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 116,
+        "exact_text": "אשרי הגבר אשר שם ה' מבטחו זה יוסף ולא פנה אל רהבים ע\"י שאמר לשר המשקים כי אם זכרתני והזכרתני נתוסף לו שתי שנים"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ילקוט שמעוני על התורה קמ״ז:ד׳",
+      "sefaria_ref": "Yalkut Shimoni on Torah 147:4",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_147.4",
+      "canonical_excerpt_he": "...אַחֵר, (שם) \"בְּכָל עֶצֶב יִהְיֶה מוֹתָר\" צַעַר שֶׁנִּצְטַעֵר יוֹסֵף עִם אֲדוֹנָתוֹ הָיָה לוֹ יִתְרוֹן מִמֶּנָּהּ, לָמָּה, שֶׁנָּשָׂא בִּתָּהּ. \"וּדְבַר שְׂפָתַיִם אַךְ לְמַחְסוֹר\" עַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים \"כִּי אִם זְכַרְתַּנִי וְגוֹ' וְהִזְכַּרְתַּנִי אֶל פַּרְעֹה\" נִתְוַסֵּף לוֹ עוֹד שְׁנָתַיִם. (תהלים מ, ה) \"אַשְׁרֵי הַגֶּבֶר אֲשֶׁר שָׂם ה' מִבְטַחוֹ\", זֶה יוֹסֵף (שם) \"וְלֹא פָנָה אֶל רְהָבִים וְשָׂטֵי כָזָב\", עַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים וְכוּ'. כִּי מִבֵּית הָסוּרִים יָצָא לִמְלֹךְ, זֶה יוֹסֵף, מִבֵּית הָאֲסוּרִין מַמָּשׁ...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5675-01-05",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9101,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.8579,
+            "relevance": 1.0,
+            "topic_alignment": 0.9251,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "PARTIAL_OVERLAP_SPAN"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Torat Emet",
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
+      "chain_children": [
+        {
+          "citation_id": "cit-miketz-5675-01-04",
+          "sefaria_ref": "Psalms 40:5",
+          "display_he": "תהלים מ׳:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          330,
+          473
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-vag-miketz-5675-01-02-050",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 11,
-        "char_end": 185,
-        "exact_text": "הגבר אשר שם ה' מבטחו זה יוסף ולא פנה אל רהבים ע\"י שאמר לשר המשקים כי אם זכרתני והזכרתני נתוסף לו שתי שנים, ותמהו כל המפרשים שאדרבה שנראה שיוסף פנה אל רהבים ח\"ו וכבר דברנו מזה"
+        "char_start": 118,
+        "char_end": 170,
+        "exact_text": "ותמהו כל המפרשים שאדרבה שנראה שיוסף פנה אל רהבים ח\"ו"
       },
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
@@ -770,7 +908,8 @@
           },
           "action_flags": [
             "EXPLICIT_WORK_MISMATCH",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "UNATTRIBUTED_LATE_CONCURRENCY",
+            "PARTIAL_OVERLAP_SPAN"
           ],
           "recommended_action": "re_retrieve_classical_or_prune"
         }
@@ -783,32 +922,9 @@
       "source_version_url": "https://www.sefaria.org/Beit_HaLevi_on_Torah%2C_Miketz_1",
       "chain_children": [
         {
-          "citation_id": "cit-miketz-5675-01-05",
-          "sefaria_ref": "Yalkut Shimoni on Torah 147:4",
-          "display_he": "ילקוט שמעוני על התורה קמ״ז:ד׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-miketz-5675-01-04",
-          "sefaria_ref": "Psalms 40:5",
-          "display_he": "תהלים מ׳:ה׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
           "citation_id": "cit-vag-miketz-5675-01-02-017",
           "sefaria_ref": "Yismach Moshe, Miketz 2:1",
           "display_he": "ישמח משה, מקץ ב׳:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "cited_via": [
-        {
-          "citation_id": "cit-miketz-5675-01-03",
-          "sefaria_ref": "Bereshit Rabbah 89:3",
-          "display_he": "בראשית רבה פ״ט:ג׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -821,202 +937,12 @@
       ]
     },
     {
-      "citation_id": "cit-miketz-5675-01-05",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 11,
-        "char_end": 116,
-        "exact_text": "הגבר אשר שם ה' מבטחו זה יוסף ולא פנה אל רהבים ע\"י שאמר לשר המשקים כי אם זכרתני והזכרתני נתוסף לו שתי שנים"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "ילקוט שמעוני על התורה קמ״ז:ד׳",
-      "sefaria_ref": "Yalkut Shimoni on Torah 147:4",
-      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_147.4",
-      "canonical_excerpt_he": "...אַחֵר, (שם) \"בְּכָל עֶצֶב יִהְיֶה מוֹתָר\" צַעַר שֶׁנִּצְטַעֵר יוֹסֵף עִם אֲדוֹנָתוֹ הָיָה לוֹ יִתְרוֹן מִמֶּנָּהּ, לָמָּה, שֶׁנָּשָׂא בִּתָּהּ. \"וּדְבַר שְׂפָתַיִם אַךְ לְמַחְסוֹר\" עַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים \"כִּי אִם זְכַרְתַּנִי וְגוֹ' וְהִזְכַּרְתַּנִי אֶל פַּרְעֹה\" נִתְוַסֵּף לוֹ עוֹד שְׁנָתַיִם. (תהלים מ, ה) \"אַשְׁרֵי הַגֶּבֶר אֲשֶׁר שָׂם ה' מִבְטַחוֹ\", זֶה יוֹסֵף (שם) \"וְלֹא פָנָה אֶל רְהָבִים וְשָׂטֵי כָזָב\", עַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים וְכוּ'. כִּי מִבֵּית הָסוּרִים יָצָא לִמְלֹךְ, זֶה יוֹסֵף, מִבֵּית הָאֲסוּרִין מַמָּשׁ...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5675-01-05",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8178,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.8487,
-            "relevance": 1.0,
-            "topic_alignment": 0.9251,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
-        }
-      },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Torat Emet",
-      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
-      "cited_via": [
-        {
-          "citation_id": "cit-miketz-5675-01-03",
-          "sefaria_ref": "Bereshit Rabbah 89:3",
-          "display_he": "בראשית רבה פ״ט:ג׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-vag-miketz-5675-01-02-050",
-          "sefaria_ref": "Beit HaLevi on Torah, Miketz 1",
-          "display_he": "בית הלוי על התורה א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "chain_children": [
-        {
-          "citation_id": "cit-miketz-5675-01-04",
-          "sefaria_ref": "Psalms 40:5",
-          "display_he": "תהלים מ׳:ה׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          340,
-          473
-        ]
-      ]
-    },
-    {
-      "citation_id": "cit-miketz-5675-01-04",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 11,
-        "char_end": 34,
-        "exact_text": "הגבר אשר שם ה' מבטחו זה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "תהלים מ׳:ה׳",
-      "sefaria_ref": "Psalms 40:5",
-      "sefaria_url": "https://www.sefaria.org/Psalms_40.5",
-      "canonical_excerpt_he": "אַ֥שְֽׁרֵי־הַגֶּ֗בֶר אֲשֶׁר־שָׂ֣ם יְ֭הֹוָה מִבְטַח֑וֹ וְֽלֹא־פָנָ֥ה אֶל־רְ֝הָבִ֗ים וְשָׂטֵ֥י כָזָֽב׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-miketz-5675-01-04",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8354,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "extra_anchors": [
-        {
-          "char_start": 40,
-          "char_end": 56,
-          "exact_text": "ולא פנה אל רהבים",
-          "quote_spans": [
-            [
-              54,
-              82
-            ]
-          ]
-        },
-        {
-          "char_start": 154,
-          "char_end": 166,
-          "exact_text": "פנה אל רהבים",
-          "quote_spans": [
-            [
-              61,
-              82
-            ]
-          ]
-        }
-      ],
-      "quote_spans": [
-        [
-          11,
-          53
-        ]
-      ],
-      "cited_via": [
-        {
-          "citation_id": "cit-miketz-5675-01-03",
-          "sefaria_ref": "Bereshit Rabbah 89:3",
-          "display_he": "בראשית רבה פ״ט:ג׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-vag-miketz-5675-01-02-050",
-          "sefaria_ref": "Beit HaLevi on Torah, Miketz 1",
-          "display_he": "בית הלוי על התורה א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-miketz-5675-01-05",
-          "sefaria_ref": "Yalkut Shimoni on Torah 147:4",
-          "display_he": "ילקוט שמעוני על התורה קמ״ז:ד׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-685da689",
-      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
-    },
-    {
       "citation_id": "cit-vag-miketz-5675-01-02-017",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 135,
-        "char_end": 185,
-        "exact_text": "שאדרבה שנראה שיוסף פנה אל רהבים ח\"ו וכבר דברנו מזה"
+        "char_end": 170,
+        "exact_text": "שאדרבה שנראה שיוסף פנה אל רהבים ח\"ו"
       },
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
@@ -1064,13 +990,6 @@
       "source_version_url": "https://www.sefaria.org/Yismach_Moshe%2C_Miketz_2.1",
       "cited_via": [
         {
-          "citation_id": "cit-miketz-5675-01-03",
-          "sefaria_ref": "Bereshit Rabbah 89:3",
-          "display_he": "בראשית רבה פ״ט:ג׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
           "citation_id": "cit-vag-miketz-5675-01-02-050",
           "sefaria_ref": "Beit HaLevi on Torah, Miketz 1",
           "display_he": "בית הלוי על התורה א׳",
@@ -1084,65 +1003,6 @@
           163
         ]
       ]
-    },
-    {
-      "citation_id": "cit-cue-miketz-5675-01-s02-135",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 230,
-        "char_end": 443,
-        "exact_text": "אתר דהוה בי' נשיו קם קמי' מה כתיב ולא זכר שר המשקים את יוסף וישכחהו כיון דאמר ולא זכר שר המשקים מהו וישכחהו אלא וישכחהו אתר דאית בי' שכחה ודא הוא קץ דסטרא דחושך, שנתוים ימים מאי שנתים דתב דרגא לדרגא דאית בי' זכירה"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "זוהר הקדוש, מקץ א׳:ח׳",
-      "sefaria_ref": "Zohar, Miketz 1:8",
-      "sefaria_url": "https://www.sefaria.org/Zohar,_Miketz_1.8",
-      "canonical_excerpt_he": "וְעַל דָּא אֲתַר דְּהֲוָה בֵּיהּ נַשְׁיוּ קָם קַמֵּיהּ, מַה כְּתִיב וְלֹא זָכַר שַׂר הַמַּשְׁקִים אֶת יוֹסֵף וַיִּשְׁכָּחֵהוּ. כֵּיוָן דְּאָמַר וְלֹא זָכַר שַׂר הַמַּשְׁקִים, מַהוּ וַיִּשְׁכָּחֵהוּ. אֶלָּא וַיִּשְׁכָּחֵהוּ אֲתַר דְּאִית בֵּיהּ שִׁכְחָה, וְדָא הוּא קֵץ דְּסִטְרָא דְּחשֶׁךְ. שְׁנָתַיִם יָמִים, מַאי שְׁנָתַיִם. דְּתָב דַּרְגָּא, לְדַרְגָּא דְּאִית בֵּיהּ זְכִירָה.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-miketz-5675-01-s02-135",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8926,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.8577,
-            "relevance": 0.9139,
-            "topic_alignment": 0.9125,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-mem-miketz-5675-01-s02-01",
-          "sefaria_ref": "Genesis 40:23",
-          "display_he": "בראשית מ׳:כ״ג",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-mem-miketz-5675-01-s02-01",
@@ -1206,6 +1066,65 @@
       ],
       "angle_id": "ang-6a70c6b9",
       "angle_label_he": "תמיהת המפרשים על עונש יוסף וביאור הזוהר בשכחה וזכירה"
+    },
+    {
+      "citation_id": "cit-cue-miketz-5675-01-s02-135",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 230,
+        "char_end": 443,
+        "exact_text": "אתר דהוה בי' נשיו קם קמי' מה כתיב ולא זכר שר המשקים את יוסף וישכחהו כיון דאמר ולא זכר שר המשקים מהו וישכחהו אלא וישכחהו אתר דאית בי' שכחה ודא הוא קץ דסטרא דחושך, שנתוים ימים מאי שנתים דתב דרגא לדרגא דאית בי' זכירה"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "זוהר הקדוש, מקץ א׳:ח׳",
+      "sefaria_ref": "Zohar, Miketz 1:8",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Miketz_1.8",
+      "canonical_excerpt_he": "וְעַל דָּא אֲתַר דְּהֲוָה בֵּיהּ נַשְׁיוּ קָם קַמֵּיהּ, מַה כְּתִיב וְלֹא זָכַר שַׂר הַמַּשְׁקִים אֶת יוֹסֵף וַיִּשְׁכָּחֵהוּ. כֵּיוָן דְּאָמַר וְלֹא זָכַר שַׂר הַמַּשְׁקִים, מַהוּ וַיִּשְׁכָּחֵהוּ. אֶלָּא וַיִּשְׁכָּחֵהוּ אֲתַר דְּאִית בֵּיהּ שִׁכְחָה, וְדָא הוּא קֵץ דְּסִטְרָא דְּחשֶׁךְ. שְׁנָתַיִם יָמִים, מַאי שְׁנָתַיִם. דְּתָב דַּרְגָּא, לְדַרְגָּא דְּאִית בֵּיהּ זְכִירָה.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5675-01-s02-135",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8926,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8577,
+            "relevance": 0.9139,
+            "topic_alignment": 0.9125,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-mem-miketz-5675-01-s02-01",
+          "sefaria_ref": "Genesis 40:23",
+          "display_he": "בראשית מ׳:כ״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-cue-miketz-5675-01-s03-136",
@@ -1689,6 +1608,73 @@
       "angle_label_he": "הסתלקות השכינה על ידי ההשתדלות וכניסת כוח השכחה לעומתה"
     },
     {
+      "citation_id": "cit-iv-miketz-5675-01-s05-01",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 398,
+        "char_end": 414,
+        "exact_text": "ושעירים ירקדו שם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו י״ג:כ״א",
+      "sefaria_ref": "Isaiah 13:21",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_13.21",
+      "canonical_excerpt_he": "וְרָבְצוּ־שָׁ֣ם צִיִּ֔ים וּמָלְא֥וּ בָתֵּיהֶ֖ם אֹחִ֑ים וְשָׁ֤כְנוּ שָׁם֙ בְּנ֣וֹת יַעֲנָ֔ה וּשְׂעִירִ֖ים יְרַקְּדוּ־שָֽׁם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-miketz-5675-01-s05-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-miketz-5675-01-17",
+          "sefaria_ref": "Yalkut Shimoni on Torah 114:6",
+          "display_he": "ילקוט שמעוני על התורה קי״ד:ו׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          91,
+          121
+        ]
+      ],
+      "angle_id": "ang-e6d6f9e7",
+      "angle_label_he": "הסתלקות השכינה על ידי ההשתדלות וכניסת כוח השכחה לעומתה"
+    },
+    {
       "citation_id": "cit-miketz-5675-01-17",
       "seg_index": 5,
       "source_anchor": {
@@ -1765,73 +1751,6 @@
           ]
         }
       ]
-    },
-    {
-      "citation_id": "cit-iv-miketz-5675-01-s05-01",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 398,
-        "char_end": 414,
-        "exact_text": "ושעירים ירקדו שם"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "ישעיהו י״ג:כ״א",
-      "sefaria_ref": "Isaiah 13:21",
-      "sefaria_url": "https://www.sefaria.org/Isaiah_13.21",
-      "canonical_excerpt_he": "וְרָבְצוּ־שָׁ֣ם צִיִּ֔ים וּמָלְא֥וּ בָתֵּיהֶ֖ם אֹחִ֑ים וְשָׁ֤כְנוּ שָׁם֙ בְּנ֣וֹת יַעֲנָ֔ה וּשְׂעִירִ֖ים יְרַקְּדוּ־שָֽׁם׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.94,
-        "audit_id": "aud-cit-iv-miketz-5675-01-s05-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-miketz-5675-01-17",
-          "sefaria_ref": "Yalkut Shimoni on Torah 114:6",
-          "display_he": "ילקוט שמעוני על התורה קי״ד:ו׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          91,
-          121
-        ]
-      ],
-      "angle_id": "ang-e6d6f9e7",
-      "angle_label_he": "הסתלקות השכינה על ידי ההשתדלות וכניסת כוח השכחה לעומתה"
     },
     {
       "citation_id": "cit-mem-miketz-5675-01-s05-01",
