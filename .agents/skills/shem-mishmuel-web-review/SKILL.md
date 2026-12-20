@@ -1,0 +1,64 @@
+---
+name: shem-mishmuel-web-review
+description: Lightweight fresh-subagent code reviewer for frontend changes under `web/`, `index.html`, `tests/js/`, and `tests/ui/`. Audits diffs for TanStack Query self-deadlocks, BiDi/RTL CSS descendant-selector mirroring bugs, partial multi-slice citation highlighting, stacked nested slip regressions, selection-stability breaks, React 19 hook/render hygiene, XSS/URL safety, lazy-loading UX, and Playwright test strength. Invoke in a fresh read-only `research` subagent after any non-trivial frontend edit.
+---
+
+# Shem MiShmuel Web Code Review Checklist
+
+Run this review in a **fresh read-only `research` subagent** (`invoke_subagent`) after every non-trivial edit under `web/`, `index.html`, `tests/js/`, or `tests/ui/` before final verification and commit. Inspect the actual diff (`git --no-pager diff <base>..HEAD` or unstaged `git --no-pager diff` plus newly added files).
+
+## Invocation & Anti-Hang Protocol
+
+1. **Coordinator Watchdog (Mandatory)**: Immediately pair the `invoke_subagent` review call with a one-shot conditional timer `schedule(DurationSeconds=180, TimerCondition=<reviewer_conversation_id>, Prompt="Watchdog: check Web Reviewer progress")`. If it fires, run `manage_subagents(Action="list")` + `manage_task(Action="list")`, `kill` any stuck reviewer, and respawn cleanly.
+2. **Reviewer Anti-Hang Rules (Include in Every Review Prompt)**:
+   - Always pass `git --no-pager diff` (never bare `git diff`).
+   - Always pass `WaitMsBeforeAsync: 10000` and `NotificationTimeoutSeconds: 60` on shell commands.
+   - Never spawn nested subagents or background commands; complete directly and send the review via `send_message`.
+
+## Review Rubric (Check Every Applicable Item)
+
+1. **TanStack Query & Async Loading Safety (BLOCKING)**
+   - BLOCK any `useQuery({ queryKey: X, queryFn })` that calls `fetchMaamar(...)` or any wrapper invoking `queryClient.query({ queryKey: X, ... })` with the same `queryKey` (causes permanent self-deadlock stuck in loading state). Require raw `loadData<T>(path)` inside `queryFn`.
+   - Verify secondary/target shard fetches inside list rows or `<details>` panels are gated by `enabled: isOpen && ...` so expanding slips or rendering tabs does not trigger eager N+1 shard storms.
+   - Verify Playwright tests assert **resolved** content (not just `<details[open]>` or loading placeholders).
+
+2. **BiDi, RTL/LTR Chrome & Directional CSS (BLOCKING)**
+   - BLOCK any new descendant CSS selector of the form `[dir="rtl"] .some-class` or `[dir="ltr"] .some-class` used for mirroring icons, arrows, or directional borders, because `<html dir="rtl">` remains set in English mode (`data-ui-lang="en"`). Require `:dir(rtl)` / `:dir(ltr)`.
+   - Verify Hebrew corpus refs, excerpts, and *biur* blocks carry explicit `dir="rtl"` inside English UI chrome, and interactive English controls inside RTL pages carry `dir={dir}` (`getUiDir(uiLang)`).
+
+3. **Citation Span Highlighting & Offset Projection (BLOCKING)**
+   - Verify active/hover highlighting sweeps **every** sibling `.cit-phrase` slice matching `data-cit-ids` (fallback `data-cit-id`), plus matching `.cit-sup`, `.self-ref-link`, and `.ayen-od-link` — never only a single clicked `anchorEl`.
+   - Verify any raw-to-nikud offset slicing uses `buildRawToPointedMap()` (preserving *maqaf* `U+05BE`) and snaps snippet windows to word boundaries without chopping Hebrew words.
+
+4. **Stacked Nested Slips, Focus, A11y & Keyboard Flow**
+   - Verify links opening nested footnotes inside `CitationSlip` check plain left-click (`button === 0 && !ctrlKey && !metaKey && !shiftKey && !altKey`), preserve per-card tab state, deduplicate cycles, cap stack depth, and render the newest slip above previous context slips inside `#citation-slip`.
+   - Verify every `<aside role="dialog">` has a unique `aria-labelledby` ID, `Close` / `Escape` pops one nested level before closing the stack (`popNestedSlipIfAny()`), and outside-click dismissal ignores clicks on every card in the stack.
+   - Verify no `tabIndex`, `aria-expanded`, `aria-controls`, or `aria-selected` regressions break WAI-ARIA navigation.
+
+5. **React 19 Hygiene, Selection Stability & Security**
+   - No `setState` synchronously inside `useEffect` and no ref reads/writes during render.
+   - No hover/preview/popover/selection state lifted into `SeferReader`, `SegmentCard`, or `SegmentMakor` (must stay in `popoverStore.ts`).
+   - Zero `innerHTML` / `dangerouslySetInnerHTML`, and every external URL passes through `safeHttpUrl()`.
+   - CSS changes use semantic Two-Ink tokens (`--paper-*`, `--ink-*`, `--rule-*`, `--slate`, `--rubric`, `--seal`, `--btn-*`) with readable contrast across Light, Sepia, and Dark themes.
+
+6. **Tests, Docs & Commit Hygiene**
+   - Pure helpers in `web/src/reader/*.ts` or `web/src/utils/*.ts` have offline `node --test` coverage in `tests/js/*.test.ts`.
+   - Non-trivial UI fixes/features have live-UI Playwright assertions in `tests/ui/*.spec.js` covering both happy path and edge cases (EN mode, multi-slice spans, nested stacking, async resolution).
+   - `docs/engineering-fixes/` updated when adding/extending a subsystem, `uv run python scripts/verify_docs.py` passes, and code/docs commits contain zero `data/` diffs.
+
+## Required Output Format
+
+Respond concisely using only directly observed `file:line` references from the diff or read files:
+
+```markdown
+Verdict: PASS | PASS WITH NITS | BLOCK
+
+### Blocking Issues (must fix before commit/merge)
+- [file:line] Brief description of bug, correctness gap, or invariant violation, plus concrete fix. (Write "None." if Verdict is not BLOCK.)
+
+### Non-Blocking Nits
+- [file:line] Minor cleanup, readability, or test-coverage suggestion. (Write "None." if none.)
+
+### Scope Reviewed
+- Files/commit range inspected and key invariants checked.
+```
