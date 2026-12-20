@@ -561,6 +561,8 @@ class TestAdaptiveLearningAndPostMergeLoops(unittest.TestCase):
             self.assertEqual([e["expanded_he"] for e in extracted], ["לפרק"])
 
             # Dynamically suppressed geresh token is skipped
+            self.assertTrue(rtr.is_suppressed_geresh("ס'", learning_path=lp))
+            self.assertTrue(rtr.is_suppressed_geresh("כח'", learning_path=lp))
             txt_sup = "בגימטריא כח' הנה"
             s3 = txt_sup.index("כח'")
             exp3, o3, k3 = rtr.resolve_geresh_token(txt_sup, s3, s3 + len("כח'"), "כח'", learning_path=lp)

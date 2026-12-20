@@ -1069,7 +1069,7 @@ def _lookup_geresh_exception_rule(
     return None, False
 
 
-def _is_suppressed_geresh(norm_tok: str, *, learning_path: Path | None = None) -> bool:
+def is_suppressed_geresh(norm_tok: str, *, learning_path: Path | None = None) -> bool:
     """True if `norm_tok` is suppressed by `AdaptiveLearningStore` or baseline numeral guards."""
     lrn = _get_rt_learning_store(learning_path)
     if lrn is not None:
@@ -1429,7 +1429,7 @@ def resolve_geresh_token(
     left_ctx = raw[max(0, start - 20) : start]
     right_ctx = raw[end : min(len(raw), end + 20)]
 
-    if _is_suppressed_geresh(norm_tok, learning_path=learning_path):
+    if is_suppressed_geresh(norm_tok, learning_path=learning_path):
         return None, None, "skip_suppressed_geresh"
 
     if len(norm_tok) == 2:

@@ -1042,7 +1042,11 @@ def main(argv: list[str] | None = None) -> int:
                         for m_gr in rtr.GERESH_RE.finditer(raw):
                             rs, re_pos = m_gr.start(), m_gr.end()
                             ntok_rt = rtr.normalize_tok(m_gr.group(0))
-                            if ntok_rt in rtr.GERESH_UNAMBIGUOUS and (rs, re_pos) not in rt_span_set:
+                            if (
+                                ntok_rt in rtr.GERESH_UNAMBIGUOUS
+                                and not rtr.is_suppressed_geresh(ntok_rt)
+                                and (rs, re_pos) not in rt_span_set
+                            ):
                                 errs.add(
                                     f"maamar({mid}).seg[{sidx}].rt({m_gr.group(0)})",
                                     f"Missing mandatory geresh expansion '{m_gr.group(0)}' at [{rs}:{re_pos}]",
