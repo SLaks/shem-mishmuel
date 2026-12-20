@@ -51,6 +51,8 @@
   content: "";
   position: absolute;
   top: -6px;
+  /* --tick-x and rotated diamond borders use physical screen coordinates. */
+  /* eslint-disable css/prefer-logical-properties */
   left: var(--tick-x, 50%);
   width: 10px;
   height: 10px;
@@ -59,10 +61,12 @@
   border-left: 1px solid var(--rule-2);
   transform: translateX(-50%) rotate(45deg);
   pointer-events: none;
+  /* eslint-enable css/prefer-logical-properties */
 }
 
 .slipStack.hasContext .slip.isTopCard.hasTickTop::before {
   border-top-color: var(--slate);
+  /* eslint-disable-next-line css/prefer-logical-properties */
   border-left-color: var(--slate);
 }
 
@@ -71,6 +75,8 @@
   position: absolute;
   top: auto;
   bottom: -6px;
+  /* --tick-x and rotated diamond borders use physical screen coordinates. */
+  /* eslint-disable css/prefer-logical-properties */
   left: var(--tick-x, 50%);
   width: 10px;
   height: 10px;
@@ -81,6 +87,7 @@
   border-right: 1px solid var(--rule-2);
   transform: translateX(-50%) rotate(45deg);
   pointer-events: none;
+  /* eslint-enable css/prefer-logical-properties */
 }
 
 .slip.isContextCard.hasTickBottom::before {
@@ -579,11 +586,13 @@
 @media (max-width: 719px) {
   .slipStack {
     position: fixed;
+    /* Override inline desktop anchor coordinates for mobile bottom-sheet layout. */
+    /* eslint-disable css/no-important */
     top: auto !important;
-    left: 0 !important;
-    right: 0 !important;
+    inset-inline: 0 !important;
     bottom: 0;
     width: 100% !important;
+    /* eslint-enable css/no-important */
     max-height: 82dvh;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -623,7 +632,7 @@
 
   .footer {
     flex-wrap: nowrap;
-    overflow-x: auto;
+    overflow-inline: auto;
     white-space: nowrap;
     border-radius: 0;
   }

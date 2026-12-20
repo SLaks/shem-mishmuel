@@ -1,10 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { memo, useEffect, useMemo, useState, type ReactNode } from "react";
-import { loadData, queryKeys } from "../../data/queries.ts";
+import { maamarQueryOptions } from "../../data/queries.ts";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { extractRelevantSnippet } from "../../reader/slipHelpers.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
-import type { Maamar } from "../../types/corpus.ts";
 import { intToGematria } from "../../utils/format.ts";
 import styles from "./CitationSlip.module.css";
 
@@ -45,11 +44,7 @@ export const InSeferSnippetRow = memo(function InSeferSnippetRow({
 
   const shardPath = tocEntry?.shard_path ?? "";
   const { data: fetchedMaamar, isLoading } = useQuery({
-    queryKey:
-      shardPath !== ""
-        ? queryKeys.maamar(maamarId, shardPath)
-        : (["corpus", "maamar", "insefer-none", maamarId] as const),
-    queryFn: () => loadData<Maamar>(shardPath),
+    ...maamarQueryOptions(shardPath !== "" ? maamarId : "insefer-none", shardPath),
     enabled: isOpen && shardPath !== "" && cachedMaamar === undefined,
     ...(cachedMaamar !== undefined ? { initialData: cachedMaamar } : {}),
   });

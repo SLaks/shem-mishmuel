@@ -199,7 +199,7 @@ export const UnavailableCitationContent = memo(function UnavailableCitationConte
         <div className="drawer-box">
           <h4 dir={dir}>{dict.unavailNotesLabel}</h4>
           {notesList.map((n, idx) => (
-            <div key={idx} dir="rtl" style={{ marginTop: "0.3rem", color: "var(--ink-secondary)" }}>
+            <div key={`${n.slice(0, 24)}-${String(idx)}`} dir="rtl" style={{ marginTop: "0.3rem", color: "var(--ink-secondary)" }}>
               {n}
             </div>
           ))}

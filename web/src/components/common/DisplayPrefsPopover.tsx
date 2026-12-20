@@ -62,13 +62,21 @@ export const DisplayPrefsPopover = memo(function DisplayPrefsPopover(): ReactNod
     );
 
   return (
+    // Stop propagation inside the dialog so clicks/keys do not dismiss it via document listeners.
+    // eslint-disable-next-line jsx-a11y-x/no-noninteractive-element-interactions
     <div
       id="display-prefs-popover"
       className={`${popoverClass} no-print${isDisplayPrefsOpen ? "" : " hidden"}`}
       role="dialog"
       aria-label={dict.displayPrefsTitle}
+      tabIndex={-1}
       onClick={(e) => {
         e.stopPropagation();
+      }}
+      onKeyDown={(e) => {
+        if (e.key !== "Escape") {
+          e.stopPropagation();
+        }
       }}
     >
       <div dir={dir}>

@@ -20,11 +20,13 @@ Run this review in a **fresh read-only `research` subagent** (`invoke_subagent`)
 1. **TanStack Query & Async Loading Safety (BLOCKING)**
    - BLOCK any `useQuery({ queryKey: X, queryFn })` that calls `fetchMaamar(...)` or any wrapper invoking `queryClient.query({ queryKey: X, ... })` with the same `queryKey` (causes permanent self-deadlock stuck in loading state). Require raw `loadData<T>(path)` inside `queryFn`.
    - Verify secondary/target shard fetches inside list rows or `<details>` panels are gated by `enabled: isOpen && ...` so expanding slips or rendering tabs does not trigger eager N+1 shard storms.
+   - Flag any `queryClient.getQueryData()` read inside a render body (non-reactive); require `useQuery` + `select` or restricting `getQueryData` to imperative callbacks.
    - Verify Playwright tests assert **resolved** content (not just `<details[open]>` or loading placeholders).
 
 2. **BiDi, RTL/LTR Chrome & Directional CSS (BLOCKING)**
    - BLOCK any new descendant CSS selector of the form `[dir="rtl"] .some-class` or `[dir="ltr"] .some-class` used for mirroring icons, arrows, or directional borders, because `<html dir="rtl">` remains set in English mode (`data-ui-lang="en"`). Require `:dir(rtl)` / `:dir(ltr)`.
    - Verify Hebrew corpus refs, excerpts, and *biur* blocks carry explicit `dir="rtl"` inside English UI chrome, and interactive English controls inside RTL pages carry `dir={dir}` (`getUiDir(uiLang)`).
+   - Prefer logical properties (`*-inline-start`, `*-inline-end`, `text-align: start`) over new physical `left`/`right` layout properties; flag mixed-direction dynamic text missing `dir="auto"` / `<bdi>` or explicit `dir`.
 
 3. **Citation Span Highlighting & Offset Projection (BLOCKING)**
    - Verify active/hover highlighting sweeps **every** sibling `.cit-phrase` slice matching `data-cit-ids` (fallback `data-cit-id`), plus matching `.cit-sup`, `.self-ref-link`, and `.ayen-od-link` — never only a single clicked `anchorEl`.
@@ -38,12 +40,14 @@ Run this review in a **fresh read-only `research` subagent** (`invoke_subagent`)
 5. **React 19 Hygiene, Selection Stability & Security**
    - No `setState` synchronously inside `useEffect` and no ref reads/writes during render.
    - No hover/preview/popover/selection state lifted into `SeferReader`, `SegmentCard`, or `SegmentMakor` (must stay in `popoverStore.ts`).
+   - Verify `useSyncExternalStore` `subscribe`/`getSnapshot` references are stable (module-scoped or memoized), and any `useEffectEvent` is never passed to children or called during render.
    - Zero `innerHTML` / `dangerouslySetInnerHTML`, and every external URL passes through `safeHttpUrl()`.
    - CSS changes use semantic Two-Ink tokens (`--paper-*`, `--ink-*`, `--rule-*`, `--slate`, `--rubric`, `--seal`, `--btn-*`) with readable contrast across Light, Sepia, and Dark themes.
 
 6. **Tests, Docs & Commit Hygiene**
    - Pure helpers in `web/src/reader/*.ts` or `web/src/utils/*.ts` have offline `node --test` coverage in `tests/js/*.test.ts`.
    - Non-trivial UI fixes/features have live-UI Playwright assertions in `tests/ui/*.spec.js` covering both happy path and edge cases (EN mode, multi-slice spans, nested stacking, async resolution).
+   - Flag brittle CSS/XPath Playwright locators where `getByRole`/`getByLabel` applies, and block hardcoded `page.waitForTimeout()` calls.
    - `docs/engineering-fixes/` updated when adding/extending a subsystem, `uv run python scripts/verify_docs.py` passes, and code/docs commits contain zero `data/` diffs.
 
 ## Required Output Format

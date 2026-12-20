@@ -30,23 +30,24 @@ export const HighlightedExcerpt = memo(function HighlightedExcerpt({
   return (
     <>
       {runs.map((run, idx) => {
+        const key = `${String(run.isQuote)}-${String(run.isDiyuk)}-${run.text.slice(0, 12)}-${String(idx)}`;
         if (run.isQuote && run.isDiyuk) {
           return (
-            <mark key={idx} className="cit-quote-mark diyuk-mark">
+            <mark key={key} className="cit-quote-mark diyuk-mark">
               {run.text}
             </mark>
           );
         }
         if (run.isQuote) {
           return (
-            <mark key={idx} className="cit-quote-mark">
+            <mark key={key} className="cit-quote-mark">
               {run.text}
             </mark>
           );
         }
         if (run.isDiyuk) {
           return (
-            <mark key={idx} className="diyuk-mark">
+            <mark key={key} className="diyuk-mark">
               {run.text}
             </mark>
           );

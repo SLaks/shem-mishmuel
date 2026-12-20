@@ -217,13 +217,13 @@ a,
 /* Explicit Left-to-Right styling for all English-labeled UI elements */
 [dir="ltr"] {
   direction: ltr;
-  text-align: left;
+  text-align: start;
   unicode-bidi: isolate;
 }
 
 [dir="rtl"] {
   direction: rtl;
-  text-align: right;
+  text-align: start;
   unicode-bidi: isolate;
 }
 
@@ -252,7 +252,7 @@ a,
 }
 
 input[dir="ltr"] {
-  text-align: left;
+  text-align: start;
 }
 
 .card-label-head {
@@ -1371,6 +1371,8 @@ input[dir="ltr"] {
 /* Authentic Sefer Makor Block (30-34em measure, 22px anchored, zero nikud clutter) */
 .makor-passage {
   font-family: var(--font-makor);
+  /* @eslint/css 2.0 false-positive on calc() custom property. */
+  /* eslint-disable-next-line css/no-invalid-properties */
   font-size: var(--fs-makor);
   font-weight: 500;
   line-height: 1.9;
@@ -1593,7 +1595,7 @@ input[dir="ltr"] {
   padding: 0.65rem 0.9rem;
   border-radius: 5px;
   background: var(--bg-accent-wash);
-  border-right: 3px solid var(--brand-gold);
+  border-inline-start: 3px solid var(--brand-gold);
   font-family: var(--font-biur);
   font-size: calc(0.98rem * var(--scale));
   color: var(--ink-primary);
@@ -1989,8 +1991,8 @@ a.index-card-link:hover {
 
 .pathway-steps {
   margin-top: 1rem;
-  border-right: 2px solid var(--brand-gold);
-  padding-right: 1rem;
+  border-inline-start: 2px solid var(--brand-gold);
+  padding-inline-start: 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -2033,11 +2035,13 @@ a.index-card-link:hover {
 .source-drawer {
   position: fixed;
   top: 0;
-  left: 0;
+  inset-inline-end: 0;
   bottom: 0;
   width: min(460px, 92vw);
   background: var(--bg-sheet);
-  border-right: 1px solid var(--border-strong);
+  border-inline-start: 1px solid var(--border-strong);
+  /* @eslint/css 2.0 false-positive on multi-layer shadow custom property. */
+  /* eslint-disable-next-line css/no-invalid-properties */
   box-shadow: var(--shadow-drawer);
   z-index: 70;
   display: flex;
@@ -2114,6 +2118,8 @@ a.index-card-link:hover {
 }
 
 .hidden {
+  /* Utility class must override component display rules. */
+  /* eslint-disable-next-line css/no-important */
   display: none !important;
 }
 
@@ -2617,8 +2623,7 @@ a.source-license-chip:hover {
   .toolbar-actions.mobile-open {
     position: absolute;
     top: 100%;
-    left: 0;
-    right: 0;
+    inset-inline: 0;
     z-index: 45;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2626,6 +2631,8 @@ a.source-license-chip:hover {
     padding: var(--s3) var(--s3) calc(var(--s3) + env(safe-area-inset-bottom));
     background: var(--paper-1);
     border-bottom: 1px solid var(--rule-2);
+    /* @eslint/css 2.0 false-positive on multi-layer shadow custom property. */
+    /* eslint-disable-next-line css/no-invalid-properties */
     box-shadow: var(--e1);
     max-height: calc(100dvh - var(--topbar-h, 96px));
     overflow-y: auto;
@@ -2659,6 +2666,8 @@ a.source-license-chip:hover {
   .toc-sidebar {
     position: fixed;
     top: 0;
+    /* Physical right pairs with translateX(105%) drawer animation. */
+    /* eslint-disable-next-line css/prefer-logical-properties */
     right: 0;
     bottom: 0;
     height: 100dvh;
@@ -2666,6 +2675,7 @@ a.source-license-chip:hover {
     z-index: 65;
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
+    /* eslint-disable-next-line css/prefer-logical-properties */
     padding-right: env(safe-area-inset-right);
     transform: translateX(105%);
     visibility: hidden;
@@ -2945,7 +2955,7 @@ a.source-license-chip:hover {
   }
 
   .pathway-steps {
-    padding-right: 0.7rem;
+    padding-inline-start: 0.7rem;
   }
 
   .pathway-step {
@@ -2955,13 +2965,12 @@ a.source-license-chip:hover {
   /* Bottom-Sheet Citation & Verification Drawer on Phones */
   .source-drawer {
     top: auto;
-    left: 0;
-    right: 0;
+    inset-inline: 0;
     bottom: 0;
     width: 100%;
     height: auto;
     max-height: 86dvh;
-    border-right: none;
+    border-inline-start: none;
     border-top: 1px solid var(--border-strong);
     border-radius: 16px 16px 0 0;
     padding-top: 0;
@@ -3018,6 +3027,8 @@ a.source-license-chip:hover {
 
 @media print {
   .no-print {
+    /* Print suppression must override component display rules. */
+    /* eslint-disable-next-line css/no-important */
     display: none !important;
   }
   body {
@@ -3509,6 +3520,8 @@ a.source-license-chip:hover {
 
 @media (max-width: 980px) {
   .desktop-only-btn {
+    /* Responsive hide utility must override button display rules. */
+    /* eslint-disable-next-line css/no-important */
     display: none !important;
   }
 }
@@ -3746,7 +3759,7 @@ a.source-license-chip:hover {
   color: var(--ink-primary);
   font-family: var(--font-biur);
   font-size: 0.94rem;
-  resize: vertical;
+  resize: block;
 }
 .seg-personal-note-actions {
   display: flex;
@@ -3848,7 +3861,7 @@ a.source-license-chip:hover {
     z-index: 20;
     box-shadow: none;
     border-inline-start: 1px solid var(--border-strong);
-    border-right: none;
+    border-inline-end: none;
   }
 }
 
@@ -4010,6 +4023,8 @@ a.source-license-chip:hover {
 
 /* Customizable Print Sheet Modes */
 @media print {
+  /* Print toggle classes must override component display rules. */
+  /* eslint-disable css/no-important */
   body.print-no-mavo .mavo-box,
   body.print-no-mavo .kinyan-toolbar-strip {
     display: none !important;
@@ -4029,6 +4044,7 @@ a.source-license-chip:hover {
   body.print-no-notes .seg-personal-note-box {
     display: none !important;
   }
+  /* eslint-enable css/no-important */
   body.print-two-col .sefer-sheet {
     column-count: 2;
     column-gap: 1.5rem;
@@ -4052,7 +4068,7 @@ a.source-license-chip:hover {
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
@@ -4203,7 +4219,7 @@ a.source-license-chip:hover {
   font-family: var(--font-ui);
   font-size: 0.92rem;
   line-height: 1.5;
-  resize: vertical;
+  resize: block;
 }
 
 .mistake-textarea:focus {
@@ -4509,6 +4525,8 @@ a.mistake-item-loc:hover {
 }
 
 [data-reading-lens="4"] .typo-inline-corr {
+  /* Lens 4 must force inline textual corrections visible. */
+  /* eslint-disable-next-line css/no-important */
   display: inline !important;
 }
 
@@ -4598,7 +4616,7 @@ a.mistake-item-loc:hover {
   display: flex;
   align-items: stretch;
   gap: var(--s2);
-  overflow-x: auto;
+  overflow-inline: auto;
   padding-bottom: var(--s1);
 }
 
@@ -5226,7 +5244,7 @@ a.mistake-item-loc:hover {
 .sliding-pane-stack {
   display: flex;
   gap: var(--s2);
-  overflow-x: auto;
+  overflow-inline: auto;
   max-width: 100%;
   padding-bottom: var(--s2);
 }
@@ -5544,6 +5562,8 @@ a.mistake-item-loc:hover {
 }
 
 @media print {
+  /* Print layout modes must override screen display rules. */
+  /* eslint-disable css/no-important */
   body.print-dual-band .biurim-two-col,
   body.print-dual-band .hearot-two-col {
     display: block !important;
@@ -5578,4 +5598,5 @@ a.mistake-item-loc:hover {
   body.print-preset-5m .iyunim-box {
     display: none !important;
   }
+  /* eslint-enable css/no-important */
 }

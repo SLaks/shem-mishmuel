@@ -21,7 +21,11 @@ import {
   type SegmentNote,
 } from "../../../study-store.js";
 import { getNumberedCitations } from "../../../ui-helpers.js";
-import { hasDataModule, loadData, queryKeys } from "../../data/queries.ts";
+import {
+  graphDetailsQueryOptions,
+  graphTopologyQueryOptions,
+  hasDataModule,
+} from "../../data/queries.ts";
 import {
   REL_LABELS,
   authorNameUi,
@@ -67,7 +71,6 @@ import {
 } from "../../state/appBridge.ts";
 import type {
   Citation,
-  GraphDocument,
   LineageTriadItem,
   Maamar,
   Parallel,
@@ -1142,8 +1145,7 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
     manifest?.entrypoints.graph_topology ?? "data/indexes/graph_topology.json";
   const hasTopologyFile = hasDataModule(topologyPath);
   const { data: topologyDoc } = useQuery({
-    queryKey: queryKeys.graphTopology(topologyPath),
-    queryFn: () => loadData(topologyPath),
+    ...graphTopologyQueryOptions(topologyPath),
     enabled: (isCompassOpen || readingLens >= 3) && hasTopologyFile,
   });
 
@@ -1158,8 +1160,7 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
   const hasGraphDetailFile =
     graphDetailPath !== "" && hasDataModule(graphDetailPath);
   const { data: sectionGraphDetail } = useQuery({
-    queryKey: queryKeys.graphDetails(curSectionId || "none"),
-    queryFn: () => loadData<GraphDocument>(graphDetailPath),
+    ...graphDetailsQueryOptions(curSectionId || "none", graphDetailPath),
     enabled: (isCompassOpen || readingLens >= 3) && hasGraphDetailFile,
   });
 
@@ -2272,6 +2273,8 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
       <MiniOutline />
 
       <div className={pinnedPanes.length > 0 ? "reader-with-desk" : undefined}>
+        {/* Delegated event handlers route pointer/keyboard events to interactive inline links inside the sheet. */}
+        {/* eslint-disable-next-line jsx-a11y-x/no-noninteractive-element-interactions */}
         <article
           id="sefer-sheet"
           className="sefer-sheet"

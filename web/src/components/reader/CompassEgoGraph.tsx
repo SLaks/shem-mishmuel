@@ -201,6 +201,7 @@ export const CompassEgoGraph = memo(function CompassEgoGraph({
         className="compass-grid"
         role="tree"
         aria-label={dict.compassHeading}
+        tabIndex={-1}
         dir="rtl"
         onKeyDown={handleTreeKeyDown}
       >

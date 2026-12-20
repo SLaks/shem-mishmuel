@@ -9,7 +9,11 @@ import {
   type ReactNode,
 } from "react";
 import { matchesQuery } from "../../../search-matcher.js";
-import { hasDataModule, loadData, queryKeys } from "../../data/queries.ts";
+import {
+  hasDataModule,
+  sourcesManifestQueryOptions,
+  sourcesShardQueryOptions,
+} from "../../data/queries.ts";
 import {
   APPEARANCE_ROLE_EN,
   CORPUS_LABELS_EN,
@@ -271,8 +275,7 @@ export const SourcesView = memo(function SourcesView(): ReactNode {
   const useShardedSources = hasDataModule(sourcesManifestPath);
 
   const { data: sourcesManifestDoc, isLoading: manifestLoading } = useQuery({
-    queryKey: queryKeys.sourcesManifest(sourcesManifestPath),
-    queryFn: () => loadData<SourcesManifestPayload>(sourcesManifestPath),
+    ...sourcesManifestQueryOptions<SourcesManifestPayload>(sourcesManifestPath),
     enabled: useShardedSources,
   });
 
@@ -321,10 +324,13 @@ export const SourcesView = memo(function SourcesView(): ReactNode {
   }, [manifestCorpora, sourceCorpusFilter, useShardedSources]);
 
   const shardQueries = useQueries({
-    queries: activeShardSpecs.map((spec) => ({
-      queryKey: queryKeys.sourcesShard(spec.corpus_id),
-      queryFn: () => loadData<SourcesShardPayload>(spec.path),
-    })),
+    queries: activeShardSpecs.map((spec) =>
+      sourcesShardQueryOptions<SourcesShardPayload>(spec.corpus_id, spec.path),
+    ),
+    combine: (results) => ({
+      data: results.map((r) => r.data),
+      isAllLoading: results.every((r) => r.isLoading),
+    }),
   });
 
   const resolvedCorpora = useMemo<readonly SourceCorpus[]>(() => {
@@ -332,7 +338,7 @@ export const SourcesView = memo(function SourcesView(): ReactNode {
     const out: SourceCorpus[] = [];
     for (let i = 0; i < activeShardSpecs.length; i += 1) {
       const spec = activeShardSpecs[i];
-      const doc = shardQueries[i]?.data;
+      const doc = shardQueries.data[i];
       if (spec === undefined || doc === undefined) continue;
       if (doc.corpora !== undefined) {
         out.push(...doc.corpora);
@@ -346,7 +352,7 @@ export const SourcesView = memo(function SourcesView(): ReactNode {
       }
     }
     return out;
-  }, [activeShardSpecs, legacySources?.corpora, shardQueries, useShardedSources]);
+  }, [activeShardSpecs, legacySources?.corpora, shardQueries.data, useShardedSources]);
 
   const pillCorpora = useMemo(() => {
     if (useShardedSources) return manifestCorpora;
@@ -358,8 +364,7 @@ export const SourcesView = memo(function SourcesView(): ReactNode {
 
   const isLoadingSources = useShardedSources
     ? manifestLoading ||
-      (activeShardSpecs.length > 0 &&
-        shardQueries.every((sq) => sq.isLoading))
+      (activeShardSpecs.length > 0 && shardQueries.isAllLoading)
     : legacySources === null;
 
   const flatLoci = useMemo<readonly FlatSourceLocus[]>(() => {

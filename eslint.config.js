@@ -1,9 +1,49 @@
 // @ts-check
+import css from "@eslint/css";
 import eslint from "@eslint/js";
+import eslintReact from "@eslint-react/eslint-plugin";
+import pluginQuery from "@tanstack/eslint-plugin-query";
+import jsxA11yX from "eslint-plugin-jsx-a11y-x";
+import playwright from "eslint-plugin-playwright";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
+
+/**
+ * Custom CSS rule: disallow descendant `[dir="rtl"] ...` / `[dir="ltr"] ...`
+ * selectors, because `<html dir="rtl">` persists in English mode.
+ * @type {import("eslint").Rule.RuleModule}
+ */
+const noDescendantDirSelectorRule = {
+  meta: {
+    type: "problem",
+    docs: {
+      description: "Disallow descendant [dir='rtl']/[dir='ltr'] selectors; use :dir(rtl) / :dir(ltr) instead.",
+    },
+    messages: {
+      noDescendantDir: "Avoid descendant `[dir=\"{{dir}}\"]` selectors because `<html dir=\"rtl\">` persists in English mode. Use `:dir({{dir}})` instead.",
+    },
+    schema: [],
+  },
+  create(context) {
+    return {
+      Selector(/** @type {unknown} */ node) {
+        const typedNode = /** @type {import("eslint").Rule.Node} */ (node);
+        const raw = context.sourceCode.getText(typedNode);
+        const match = /\[dir\s*=\s*["']?(rtl|ltr)["']?\]\s*[>+~\s](?=\S)/i.exec(raw);
+        const dir = match?.[1];
+        if (dir) {
+          context.report({
+            node: typedNode,
+            messageId: "noDescendantDir",
+            data: { dir: dir.toLowerCase() },
+          });
+        }
+      },
+    };
+  },
+};
 
 export default defineConfig(
   globalIgnores([
@@ -13,11 +53,10 @@ export default defineConfig(
     ".venv/**",
     "data/**",
     "local_db/**",
-    // Browser bundle legacy JS, design demos, and Playwright UI specs are excluded from TS/ESLint.
+    // Browser bundle legacy JS and design demos are excluded from TS/ESLint.
     "public/**",
     "web/*.js",
     "web/demos/**",
-    "tests/ui/**",
     "*.config.js",
     "!eslint.config.js",
   ]),
@@ -65,8 +104,16 @@ export default defineConfig(
   {
     name: "shem-mishmuel/react-web",
     files: ["web/src/**/*.ts", "web/src/**/*.tsx"],
-    extends: [reactHooks.configs.flat["recommended-latest"], reactRefresh.configs.vite],
+    extends: [
+      reactHooks.configs.flat["recommended-latest"],
+      reactRefresh.configs.vite,
+      eslintReact.configs["recommended-type-checked"],
+      jsxA11yX.configs.recommended,
+      ...pluginQuery.configs["flat/recommended-strict"],
+    ],
     rules: {
+      // Covered by react-hooks/exhaustive-deps from eslint-plugin-react-hooks v7.
+      "@eslint-react/exhaustive-deps": "off",
       "no-restricted-properties": [
         "error",
         {
@@ -85,6 +132,80 @@ export default defineConfig(
           message: "dangerouslySetInnerHTML is banned in web/src; build typed React nodes instead.",
         },
       ],
+    },
+  },
+  {
+    name: "shem-mishmuel/playwright-ui",
+    files: ["tests/ui/**/*.js"],
+    extends: [playwright.configs["flat/recommended"]],
+  },
+  {
+    name: "shem-mishmuel/css",
+    files: ["web/**/*.css"],
+    language: "css/css",
+    plugins: {
+      css,
+      local: {
+        rules: {
+          "no-descendant-dir-selector": noDescendantDirSelectorRule,
+        },
+      },
+    },
+    extends: [css.configs.recommended],
+    rules: {
+      "css/no-invalid-properties": ["error", { allowUnknownVariables: true }],
+      "css/use-baseline": [
+        "error",
+        {
+          available: "newly",
+          allowProperties: [
+            "overscroll-behavior",
+            "user-select",
+            "box-decoration-break",
+            "resize",
+          ],
+          allowPropertyValues: {
+            "text-wrap": ["pretty"],
+            "word-break": ["break-word"],
+            "font-family": ["ui-monospace"],
+          },
+        },
+      ],
+      "css/prefer-logical-properties": [
+        "error",
+        {
+          allowProperties: [
+            "top",
+            "bottom",
+            "width",
+            "height",
+            "min-width",
+            "max-width",
+            "min-height",
+            "max-height",
+            "margin-top",
+            "margin-bottom",
+            "padding-top",
+            "padding-bottom",
+            "border-top",
+            "border-top-color",
+            "border-top-style",
+            "border-top-width",
+            "border-bottom",
+            "border-bottom-color",
+            "border-bottom-style",
+            "border-bottom-width",
+            "overflow-y",
+            "overscroll-behavior-y",
+            "scroll-margin-top",
+            "scroll-margin-bottom",
+            "scroll-padding-top",
+            "scroll-padding-bottom",
+          ],
+          allowUnits: ["dvh", "vh", "vw", "svh", "lvh", "dvw", "svw", "lvw"],
+        },
+      ],
+      "local/no-descendant-dir-selector": "error",
     },
   },
 );

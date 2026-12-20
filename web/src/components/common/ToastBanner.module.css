@@ -1,6 +1,8 @@
 .banner {
   position: fixed;
   bottom: 1.25rem;
+  /* Physical left: 50% pairs with physical transform: translateX(-50%). */
+  /* eslint-disable-next-line css/prefer-logical-properties */
   left: 50%;
   transform: translateX(-50%);
   z-index: 120;

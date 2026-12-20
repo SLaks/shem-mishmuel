@@ -1,4 +1,9 @@
-import { QueryClient } from "@tanstack/react-query";
+import {
+  QueryClient,
+  queryOptions,
+  type DataTag,
+  type QueryFunction,
+} from "@tanstack/react-query";
 import type {
   AuditEntry,
   CollectiveMotifsDocument,
@@ -72,14 +77,14 @@ export const queryKeys = {
   graph: (path: string) => ["corpus", "graph", normalizeDataPath(path)] as const,
   graphTopology: (path = "data/indexes/graph_topology.json") =>
     ["corpus", "graphTopology", normalizeDataPath(path)] as const,
-  graphDetails: (sectionId: string) =>
-    ["corpus", "graphDetails", sectionId] as const,
+  graphDetails: (sectionId: string, path: string) =>
+    ["corpus", "graphDetails", sectionId, normalizeDataPath(path)] as const,
   kushyaIndex: (path = "data/indexes/kushya_index.json") =>
     ["corpus", "kushyaIndex", normalizeDataPath(path)] as const,
   sourcesManifest: (path = "data/indexes/sources_manifest.json") =>
     ["corpus", "sourcesManifest", normalizeDataPath(path)] as const,
-  sourcesShard: (category: string) =>
-    ["corpus", "sourcesShard", category] as const,
+  sourcesShard: (category: string, path: string) =>
+    ["corpus", "sourcesShard", category, normalizeDataPath(path)] as const,
   concordanceTerms: (path = "data/indexes/concordance_terms.json") =>
     ["corpus", "concordanceTerms", normalizeDataPath(path)] as const,
   collectiveMotifs: (path: string) =>
@@ -159,11 +164,79 @@ export function fetchAuditShard(path: string): Promise<AuditShardIndexDoc> {
   });
 }
 
-export function fetchMaamar(maamarId: string, shardPath: string): Promise<Maamar> {
-  return queryClient.query({
+export interface CorpusQueryOptions<TData, TKey extends readonly unknown[]> {
+  readonly queryKey: DataTag<TKey, TData, Error>;
+  readonly queryFn?: QueryFunction<TData, TKey>;
+}
+
+export function maamarQueryOptions(
+  maamarId: string,
+  shardPath: string,
+): CorpusQueryOptions<Maamar, ReturnType<typeof queryKeys.maamar>> {
+  return queryOptions({
     queryKey: queryKeys.maamar(maamarId, shardPath),
     queryFn: () => loadData<Maamar>(shardPath),
   });
+}
+
+export function graphTopologyQueryOptions(
+  path = "data/indexes/graph_topology.json",
+): CorpusQueryOptions<unknown, ReturnType<typeof queryKeys.graphTopology>> {
+  return queryOptions({
+    queryKey: queryKeys.graphTopology(path),
+    queryFn: () => loadData(path),
+  });
+}
+
+export function graphDetailsQueryOptions(
+  sectionId: string,
+  path: string,
+): CorpusQueryOptions<GraphDocument, ReturnType<typeof queryKeys.graphDetails>> {
+  return queryOptions({
+    queryKey: queryKeys.graphDetails(sectionId, path),
+    queryFn: () => loadData<GraphDocument>(path),
+  });
+}
+
+export function kushyaIndexQueryOptions<T = unknown>(
+  path = "data/indexes/kushya_index.json",
+): CorpusQueryOptions<T, ReturnType<typeof queryKeys.kushyaIndex>> {
+  return queryOptions({
+    queryKey: queryKeys.kushyaIndex(path),
+    queryFn: () => loadData<T>(path),
+  });
+}
+
+export function sourcesManifestQueryOptions<T = unknown>(
+  path = "data/indexes/sources_manifest.json",
+): CorpusQueryOptions<T, ReturnType<typeof queryKeys.sourcesManifest>> {
+  return queryOptions({
+    queryKey: queryKeys.sourcesManifest(path),
+    queryFn: () => loadData<T>(path),
+  });
+}
+
+export function sourcesShardQueryOptions<T = unknown>(
+  category: string,
+  path: string,
+): CorpusQueryOptions<T, ReturnType<typeof queryKeys.sourcesShard>> {
+  return queryOptions({
+    queryKey: queryKeys.sourcesShard(category, path),
+    queryFn: () => loadData<T>(path),
+  });
+}
+
+export function concordanceTermsQueryOptions<T = unknown>(
+  path = "data/indexes/concordance_terms.json",
+): CorpusQueryOptions<T, ReturnType<typeof queryKeys.concordanceTerms>> {
+  return queryOptions({
+    queryKey: queryKeys.concordanceTerms(path),
+    queryFn: () => loadData<T>(path),
+  });
+}
+
+export function fetchMaamar(maamarId: string, shardPath: string): Promise<Maamar> {
+  return queryClient.query(maamarQueryOptions(maamarId, shardPath));
 }
 
 export function prefetchMaamar(maamarId: string, shardPath: string): void {

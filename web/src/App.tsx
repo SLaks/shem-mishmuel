@@ -2531,6 +2531,8 @@ export function App(): ReactNode {
         b.classList.toggle("print-preset-1m", opts.preset === "1m");
         b.classList.toggle("print-preset-5m", opts.preset === "5m");
         closeProvenanceModalState();
+        // One-shot print trigger outside React lifecycle; no component teardown hazard.
+        // eslint-disable-next-line @eslint-react/web-api-no-leaked-timeout
         setTimeout(() => { window.print(); }, 60);
       },
       toggleLearned: (maamarId) => {
@@ -3085,8 +3087,10 @@ export function App(): ReactNode {
     };
     document.addEventListener("pointerdown", onPointerDownCapture, true);
 
+    let mouseUpTimerId: ReturnType<typeof setTimeout> | null = null;
     const onMouseUp = (): void => {
-      setTimeout(() => {
+      if (mouseUpTimerId !== null) clearTimeout(mouseUpTimerId);
+      mouseUpTimerId = setTimeout(() => {
         if (st.activeView !== "reader" || st.currentMaamar === null) return;
         const sel = window.getSelection();
         const text = sel?.toString().trim() ?? "";
@@ -3538,6 +3542,7 @@ export function App(): ReactNode {
       modalSwipe?.destroy();
       document.removeEventListener("pointerdown", onPointerDownCapture, true);
       document.removeEventListener("mouseup", onMouseUp);
+      if (mouseUpTimerId !== null) clearTimeout(mouseUpTimerId);
       document.removeEventListener("click", onDocClick);
       document.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("scroll", onScroll);
@@ -3632,6 +3637,7 @@ export function App(): ReactNode {
 
       <div
         id="toc-backdrop"
+        role="presentation"
         className={`toc-backdrop no-print${tocBackdropHidden ? " hidden" : ""}`}
         onClick={() => {
           const st = ctrlRef.current;
@@ -3705,6 +3711,7 @@ export function App(): ReactNode {
 
       <div
         id="drawer-backdrop"
+        role="presentation"
         ref={drawerBackdropRef}
         className={`drawer-backdrop no-print${drawerBackdropHidden ? " hidden" : ""}`}
         onClick={() => actions.closeDrawerByNav?.()}
@@ -3773,6 +3780,7 @@ export function App(): ReactNode {
         </div>
         <div
           id="drawer-body"
+          role="presentation"
           ref={drawerBodyRef}
           className="drawer-body"
           onClick={(e) => {
@@ -3788,6 +3796,7 @@ export function App(): ReactNode {
 
       <div
         id="modal-backdrop"
+        role="presentation"
         ref={modalBackdropRef}
         className={`modal-backdrop no-print${modalOpen ? "" : " hidden"}`}
         onClick={(e) => {
@@ -3821,6 +3830,7 @@ export function App(): ReactNode {
           </div>
           <div
             id="modal-body"
+            role="presentation"
             ref={modalBodyRef}
             className="modal-body"
             onClick={(e) => {

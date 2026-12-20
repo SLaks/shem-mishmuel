@@ -235,7 +235,7 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     await expect(
       page.getByRole("heading", { name: /מטריצת קושיות חוזרות לאורך השנים/ }),
     ).toBeVisible();
-    expect(requestedMaamarShards.length).toBe(0);
+    expect(requestedMaamarShards).toHaveLength(0);
 
     // 2. /topics/graph Explorer: Scite Intent, Tier 1-7 Genealogy, and IDF Shortest-Path Bridge
     await page.getByRole("link", { name: "סייר הגרף והשרשראות" }).click();
@@ -257,15 +257,14 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     const launchBtn = page.getByRole("button", {
       name: "הפעל מסלול מודרך בקורא",
     });
-    if ((await launchBtn.count()) > 0) {
-      await launchBtn.first().click();
-      await expect(page.locator("#graph-trail-bar")).toBeVisible();
-      await page
-        .locator("#graph-trail-bar")
-        .getByRole("button", { name: "סיום מסלול" })
-        .click();
-      await expect(page.locator("#graph-trail-bar")).toHaveCount(0);
-    }
+    await expect(launchBtn.first()).toBeVisible();
+    await launchBtn.first().click();
+    await expect(page.locator("#graph-trail-bar")).toBeVisible();
+    await page
+      .locator("#graph-trail-bar")
+      .getByRole("button", { name: "סיום מסלול" })
+      .click();
+    await expect(page.locator("#graph-trail-bar")).toHaveCount(0);
 
     // 3. In-reader 4-Quadrant Compass Ego-Graph + :dir(rtl) vs English dir="ltr" directional SVG isolation
     await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
@@ -282,19 +281,18 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
       .getByRole("button", { name: "מפת המהלך" })
       .click();
     const dirIcon = page.locator(".blueprint-connector.icon-directional").first();
-    if ((await dirIcon.count()) > 0) {
-      const heTransform = await dirIcon.evaluate(
-        (el) => getComputedStyle(el).transform,
-      );
-      expect(heTransform).toContain("-1");
+    await expect(dirIcon).toBeVisible();
+    const heTransform = await dirIcon.evaluate(
+      (el) => getComputedStyle(el).transform,
+    );
+    expect(heTransform).toContain("-1");
 
-      await page.keyboard.press("l");
-      const enTransform = await dirIcon.evaluate(
-        (el) => getComputedStyle(el).transform,
-      );
-      expect(enTransform).toBe("none");
-      await page.keyboard.press("l");
-    }
+    await page.keyboard.press("l");
+    const enTransform = await dirIcon.evaluate(
+      (el) => getComputedStyle(el).transform,
+    );
+    expect(enTransform).toBe("none");
+    await page.keyboard.press("l");
 
     // 4. Print presets + corner SVG QR code & #layer= Chavrusa standoff share round-trip
     await expect(page.locator(".print-only-qr svg path")).toHaveCount(1);

@@ -12,7 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { attachBottomSheetSwipe } from "../../../bottom-sheet.js";
-import { loadData, queryKeys } from "../../data/queries.ts";
+import { maamarQueryOptions } from "../../data/queries.ts";
 import {
   authorNameUi,
   formatRefUi,
@@ -37,7 +37,6 @@ import type {
   Citation,
   CitationChainNode,
   CollectiveMotifWitness,
-  Maamar,
   Parallel,
   SelfRef,
   UnresolvedSearchLink,
@@ -417,11 +416,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
   const srCachedTarget = srTargetMid !== null ? maamarCache[srTargetMid] : undefined;
 
   const { data: srQueriedTarget } = useQuery({
-    queryKey:
-      srTargetMid !== null && srTargetToc?.shard_path !== undefined
-        ? queryKeys.maamar(srTargetMid, srTargetToc.shard_path)
-        : (["corpus", "maamar", "slip-none"] as const),
-    queryFn: () => loadData<Maamar>(srTargetToc?.shard_path ?? ""),
+    ...maamarQueryOptions(srTargetMid ?? "slip-none", srTargetToc?.shard_path ?? ""),
     enabled: sr !== null && srTargetMid !== null && Boolean(srTargetToc?.shard_path),
     ...(srCachedTarget !== undefined ? { initialData: srCachedTarget } : {}),
   });
@@ -534,6 +529,8 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
       clearSpanHighlight();
       setSlipAnchorEl(null);
       setSlipOverlapCitIds([]);
+      // Reset stale coordinates before paint so reopening never flashes at the old position.
+      // eslint-disable-next-line @eslint-react/set-state-in-effect
       setCoords(null);
       return;
     }
@@ -1041,6 +1038,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             className={styles["tabBar"] ?? ""}
             role="tablist"
             aria-label={dict.drawerAria}
+            tabIndex={-1}
             dir={dir}
             onKeyDown={handleTabListKeyDown}
           >
@@ -1638,6 +1636,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             className={styles["tabBar"] ?? ""}
             role="tablist"
             aria-label={dict.drawerAria}
+            tabIndex={-1}
             dir={dir}
             onKeyDown={handleTabListKeyDown}
           >

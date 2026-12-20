@@ -1,6 +1,9 @@
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 import { memo, useMemo, useState, type ReactNode } from "react";
-import { hasDataModule, loadData, queryKeys } from "../../data/queries.ts";
+import {
+  concordanceTermsQueryOptions,
+  hasDataModule,
+} from "../../data/queries.ts";
 import {
   getUiDir,
   getUiStrings,
@@ -89,8 +92,7 @@ export const WordLookupPopover = memo(function WordLookupPopover({
   const hasConcordanceFile = hasDataModule(concordancePath);
 
   const { data: concordanceDoc } = useQuery({
-    queryKey: queryKeys.concordanceTerms(concordancePath),
-    queryFn: () => loadData<ConcordanceTermsPayload>(concordancePath),
+    ...concordanceTermsQueryOptions<ConcordanceTermsPayload>(concordancePath),
     enabled: target !== null && hasConcordanceFile,
   });
 
@@ -200,8 +202,10 @@ export const WordLookupPopover = memo(function WordLookupPopover({
   const lookupRef = target?.sefariaRef;
 
   const { data: lexiconResult, isLoading: lexiconLoading } = useQuery({
-    queryKey: ["sefariaWordsLive", lookupWord, lookupRef ?? ""] as const,
-    queryFn: ({ signal }) => fetchLiveSefariaWords(lookupWord, lookupRef, signal),
+    ...queryOptions({
+      queryKey: ["sefariaWordsLive", lookupWord, lookupRef ?? ""] as const,
+      queryFn: ({ signal }) => fetchLiveSefariaWords(lookupWord, lookupRef, signal),
+    }),
     enabled: target !== null && activeTab === "lexicon" && lookupWord.length >= 2,
   });
 
@@ -388,8 +392,8 @@ export const WordLookupPopover = memo(function WordLookupPopover({
                   <span className="occ-chip">{entry.lexiconName}</span>
                 </div>
                 <ul className="word-lookup-defs">
-                  {entry.definitions.map((defText, dIdx) => (
-                    <li key={dIdx} dir="auto">
+                  {entry.definitions.map((defText) => (
+                    <li key={`${entry.headword}-${entry.lexiconName}-${defText}`} dir="auto">
                       {defText}
                     </li>
                   ))}

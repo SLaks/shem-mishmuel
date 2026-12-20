@@ -10,7 +10,11 @@ import {
   type ReactNode,
 } from "react";
 import { matchesQuery } from "../../../search-matcher.js";
-import { hasDataModule, loadData, queryKeys } from "../../data/queries.ts";
+import {
+  graphTopologyQueryOptions,
+  hasDataModule,
+  kushyaIndexQueryOptions,
+} from "../../data/queries.ts";
 import {
   buildGenealogyRoots,
   buildSciteExplorerItems,
@@ -299,8 +303,7 @@ const TopicsQuestionsTab = memo(function TopicsQuestionsTab({
   const hasKushyaShard = hasDataModule(kushyaIndexPath);
 
   const { data: kushyaDoc, isLoading: kushyaLoading } = useQuery({
-    queryKey: queryKeys.kushyaIndex(kushyaIndexPath),
-    queryFn: () => loadData<KushyaIndexPayload>(kushyaIndexPath),
+    ...kushyaIndexQueryOptions<KushyaIndexPayload>(kushyaIndexPath),
     enabled: hasKushyaShard,
   });
 
@@ -1319,8 +1322,7 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
   const hasTopologyFile = hasDataModule(topologyPath);
 
   const { data: topologyDoc } = useQuery({
-    queryKey: queryKeys.graphTopology(topologyPath),
-    queryFn: () => loadData(topologyPath),
+    ...graphTopologyQueryOptions(topologyPath),
     enabled: topicSubtab === "graph" && hasTopologyFile,
   });
 

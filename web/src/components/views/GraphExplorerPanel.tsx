@@ -273,6 +273,7 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
           className="genealogy-tree-root"
           role="tree"
           aria-label={dict.graphModeGenealogy}
+          tabIndex={-1}
           dir="rtl"
           onKeyDown={handleTreeKeyDown}
         >

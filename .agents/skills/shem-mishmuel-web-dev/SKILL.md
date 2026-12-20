@@ -14,12 +14,17 @@ The interactive reader under `web/` is a **React 19 + strict TypeScript** applic
    - **Never** call `fetchMaamar(...)` (or any helper calling `queryClient.query` with the same `queryKey`) inside a `useQuery({ queryKey: X, queryFn })` hook. In TanStack Query v5, awaiting the same `queryKey` from inside its own `queryFn` deadlocks permanently in the loading state.
    - Always invoke the raw loader directly inside `useQuery`'s `queryFn` (for example `queryFn: () => loadData<Maamar>(shardPath)`), and write back to `actions.cacheMaamar?.(...)` only after data resolves.
    - Load secondary corpus/audit payloads lazily on demand (for example only when a `<details>` snippet row opens, not on initial mount).
+   - Centralize `queryKey` and `queryFn` definitions with `queryOptions()` so hooks, prefetches, and cache updates share a single source of truth.
+   - Never call `queryClient.getQueryData()` inside a component render body (it creates no reactive subscription); restrict it to imperative handlers/mutation callbacks and use `useQuery` with `select` for derived reactive UI state.
+   - Express dependent queries declaratively via `queryKey` + `enabled` rather than imperatively calling `ensureQueryData` inside another `queryFn`.
 
 2. **BiDi & Directionality Isolation (`:dir(rtl)`, Never Descendant `[dir="rtl"]`)**
    - `<html lang="he" dir="rtl">` stays `dir="rtl"` even when the UI switches to English (`data-ui-lang="en"`), while English containers set `dir="ltr"` locally.
    - **Never** write descendant CSS selectors such as `[dir="rtl"] .icon-directional` or `[dir="rtl"] .foo` to mirror chevrons, arrows, or directional layout: they match elements inside nested `dir="ltr"` subtrees and flip English `Prev`/`Next` arrows backwards (`> Prev` / `Next <`).
    - Always use the CSS `:dir(rtl)` pseudo-class (for example `.icon-directional:dir(rtl) { transform: scaleX(-1); }`) so directionality follows the element's nearest resolved `dir` ancestor.
    - Keep Hebrew source titles, citations, excerpts, and *biur* text explicitly marked `dir="rtl"` when rendered inside English `dir="ltr"` chrome, and isolate inline LTR numbers/refs cleanly.
+   - Prefer flow-relative CSS logical properties (`margin-inline-start`, `padding-inline`, `inset-inline-start`, `text-align: start`) over physical `left`/`right` declarations so `:dir(rtl)` overrides are reserved for directional icons/chevrons.
+   - Use `dir="auto"` / `unicode-bidi: plaintext` (or `<bdi>`) on mixed-direction dynamic text fragments whose language is not statically known.
 
 3. **Multi-Slice Citation Spans & Full-Span Highlighting**
    - `buildAnnotatedMakorNodes()` (`web/src/reader/makorSegments.ts`) performs an atomic boundary sweep: a single citation or self-ref often emits **multiple sibling** `<a class="cit-phrase">` slices (split by nested `.rt-abbr`, `.term-gloss`, `.text-typo`, `punct_edits`, or overlapping citations where `data-cit-id` holds the innermost citation while `data-cit-ids` holds every overlapping ID).
@@ -42,10 +47,13 @@ The interactive reader under `web/` is a **React 19 + strict TypeScript** applic
    - Isolate hover, preview, popover, and selection-toolbar state inside `web/src/reader/popoverStore.ts` (`useSyncExternalStore`) so `SeferReader`, `SegmentCard`, and `SegmentMakor` never re-render on pointer hover, drawer transitions, or selection changes.
    - Zero `innerHTML` / `dangerouslySetInnerHTML` in React components (enforced by ESLint).
    - Keep pure, framework-free extraction/formatting helpers in `web/src/reader/*.ts` or `web/src/utils/*.ts` and snap Hebrew snippet windows to word boundaries (`slipHelpers.ts`).
+   - Keep `subscribe` and `getSnapshot` callbacks passed to `useSyncExternalStore` module-scoped or memoized to avoid re-subscription loops.
+   - Use `useEffectEvent` (React 19.2+) for non-reactive callbacks read inside Effects instead of ref workarounds, and never pass Effect Events to child components or call them during render. Consider `<Activity mode="visible" | "hidden">` when hiding tabs/drawers that should preserve state/scroll while pausing effects.
 
 6. **Verification, Testing & Pre-Commit Workflow**
    - Add unit tests under `tests/js/*.test.ts` (run with `node --test`) for pure helpers, providing complete typed fixtures matching `web/src/types/corpus.ts`.
    - Add live-UI Playwright coverage under `tests/ui/*.spec.js` using user-facing ARIA roles, labels, visible text, URLs, and computed styles:
+     - Prefer semantic Playwright locators (`getByRole`, `getByLabel`, visible text) and web-first auto-retrying assertions; never use `page.waitForTimeout()`.
      - Assert **resolved** async UI states (for example `<details open>` actually displaying loaded snippet text / `<mark>`, never stopping after checking the `<details>` is open or seeing `"Loading..."`).
      - Test both Hebrew (`he`) and English (`en`) modes when changing directional icons, labels, or layout, including verifying computed CSS `transform` on directional SVGs inside `dir="ltr"` containers.
      - Test multi-slice spans (count of `.cit-active` matches total slice count) and nested slip stacking (`newBox.y < prevBox.y` plus `Escape` popping one level).

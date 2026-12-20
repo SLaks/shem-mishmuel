@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { memo, useEffect, type ReactNode } from "react";
-import { loadData, queryKeys } from "../../data/queries.ts";
+import { maamarQueryOptions } from "../../data/queries.ts";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
-import type { Maamar, SelfRef } from "../../types/corpus.ts";
+import type { SelfRef } from "../../types/corpus.ts";
 import { intToGematria, safeHttpUrl } from "../../utils/format.ts";
 
 export const SelfRefDrawerContent = memo(function SelfRefDrawerContent({ sr }: { readonly sr: SelfRef }): ReactNode {
@@ -20,11 +20,7 @@ export const SelfRefDrawerContent = memo(function SelfRefDrawerContent({ sr }: {
   const cachedTarget = targetMid ? maamarCache[targetMid] : undefined;
 
   const { data: queriedTarget } = useQuery({
-    queryKey:
-      targetMid !== null && targetToc?.shard_path
-        ? queryKeys.maamar(targetMid, targetToc.shard_path)
-        : (["corpus", "maamar", "none"] as const),
-    queryFn: () => loadData<Maamar>(targetToc?.shard_path ?? ""),
+    ...maamarQueryOptions(targetMid ?? "none", targetToc?.shard_path ?? ""),
     enabled: targetMid !== null && Boolean(targetToc?.shard_path),
     ...(cachedTarget !== undefined ? { initialData: cachedTarget } : {}),
   });
