@@ -36,6 +36,7 @@ import {
   clampSlipSize,
   computeSlipScrollDelta,
   extractPointedAnchorText,
+  resolveSlipCardHeightStyle,
   type SlipSize,
 } from "../../reader/slipHelpers.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
@@ -309,6 +310,25 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     lastSize: SlipSize | null;
   } | null>(null);
   const [customSize, setCustomSize] = useState<SlipSize | null>(() => loadSavedSlipSize());
+  const [manualHeightKey, setManualHeightKey] = useState<string | null>(null);
+  const [prevActiveKey, setPrevActiveKey] = useState<string>("");
+  const prevCardHeightRef = useRef<{ key: string; height: number } | null>(null);
+  const activeHeightAnimRef = useRef<{
+    readonly anim: Animation;
+    readonly cardEl: HTMLElement;
+    readonly savedOverflow: string;
+  } | null>(null);
+  const skipNextHeightAnimRef = useRef(false);
+
+  const cancelActiveHeightAnim = useCallback((): number | null => {
+    const inFlight = activeHeightAnimRef.current;
+    if (inFlight === null) return null;
+    const visualH = inFlight.cardEl.getBoundingClientRect().height;
+    activeHeightAnimRef.current = null;
+    inFlight.anim.cancel();
+    inFlight.cardEl.style.overflow = inFlight.savedOverflow;
+    return visualH;
+  }, []);
 
   const numberedCitations = useMemo(
     () => (currentMaamar !== null ? getNumberedCitations(currentMaamar) : []),
@@ -379,6 +399,12 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
   }, [actions, anchorIdx, cit, currentMaamar, currentMaamarId, footnoteNum, par, sr]);
 
   const activeKey = activeEntry?.key ?? "";
+  if (prevActiveKey !== activeKey) {
+    setPrevActiveKey(activeKey);
+    if (manualHeightKey !== null) {
+      setManualHeightKey(null);
+    }
+  }
 
   const [tabStates, setTabStates] = useState<Readonly<Record<string, CardTabState>>>({});
   const [stackState, setStackState] = useState<{
@@ -447,6 +473,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     const parent = contextParents[contextParents.length - 1];
     if (parent === undefined || parent.href === "") return false;
     const nextParents = contextParents.slice(0, -1);
+    setManualHeightKey(null);
     setStackState({
       maamarId: currentMaamarId,
       activeKey: parent.key,
@@ -457,6 +484,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
   }, [actions, contextParents, currentMaamarId]);
 
   const closeAllSlips = useCallback((): void => {
+    setManualHeightKey(null);
     setStackState({ maamarId: null, activeKey: "", parents: [] });
     actions.closeDrawerByNav?.();
   }, [actions]);
@@ -619,6 +647,80 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     };
   }, [isOpen, activeKey, contextParents.length, tabStates, recomputePosition, clearSpanHighlight]);
 
+  useLayoutEffect(() => {
+    if (!isOpen || isMobileViewport) {
+      cancelActiveHeightAnim();
+      prevCardHeightRef.current = null;
+      return;
+    }
+    const cardEl = slipRef.current?.querySelector<HTMLElement>('aside[data-slip-role="active"]');
+    if (cardEl === null || cardEl === undefined) return;
+
+    const inFlightEl = activeHeightAnimRef.current?.cardEl ?? null;
+    const visualH = cancelActiveHeightAnim();
+    const isSameAnimCard = inFlightEl === cardEl;
+
+    const targetH = Math.round(cardEl.getBoundingClientRect().height);
+    const prev = prevCardHeightRef.current;
+    prevCardHeightRef.current = { key: activeKey, height: targetH };
+
+    if (skipNextHeightAnimRef.current) {
+      skipNextHeightAnimRef.current = false;
+      return;
+    }
+    if (prev?.key !== activeKey || resizeDragRef.current !== null) {
+      return;
+    }
+
+    const fromH = isSameAnimCard && visualH !== null ? Math.round(visualH) : prev.height;
+    if (Math.abs(targetH - fromH) < 4) return;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof cardEl.animate !== "function"
+    ) {
+      return;
+    }
+
+    const savedOverflow = cardEl.style.overflow;
+    cardEl.style.overflow = "hidden";
+    const anim = cardEl.animate(
+      [{ height: `${String(fromH)}px` }, { height: `${String(targetH)}px` }],
+      {
+        duration: 220,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
+    );
+    const record = { anim, cardEl, savedOverflow };
+    activeHeightAnimRef.current = record;
+    const cleanup = (): void => {
+      if (activeHeightAnimRef.current === record) {
+        activeHeightAnimRef.current = null;
+        cardEl.style.overflow = savedOverflow;
+      }
+    };
+    anim.onfinish = () => {
+      cleanup();
+      recomputePosition();
+    };
+    anim.oncancel = cleanup;
+  }, [
+    isOpen,
+    isMobileViewport,
+    activeKey,
+    contextParents.length,
+    tabStates,
+    customSize?.height,
+    manualHeightKey,
+    cancelActiveHeightAnim,
+    recomputePosition,
+  ]);
+
+  useEffect(() => {
+    return () => {
+      cancelActiveHeightAnim();
+    };
+  }, [cancelActiveHeightAnim]);
+
   // Desktop: if the popup extends below the viewport, smoothly scroll down so
   // both the entire popup and the entire highlighted source span are visible.
   useEffect(() => {
@@ -721,6 +823,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
       if (slipEl === null || cardEl === null) return;
       e.preventDefault();
       e.stopPropagation();
+      cancelActiveHeightAnim();
       e.currentTarget.setPointerCapture(e.pointerId);
       resizeDragRef.current = {
         startX: e.clientX,
@@ -731,7 +834,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
         lastSize: null,
       };
     },
-    [isMobileViewport],
+    [cancelActiveHeightAnim, isMobileViewport],
   );
 
   const handleResizePointerMove = useCallback(
@@ -747,9 +850,10 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
         getSlipSizeBounds(),
       );
       drag.lastSize = next;
+      setManualHeightKey(activeKey);
       setCustomSize(next);
     },
-    [],
+    [activeKey],
   );
 
   const handleResizePointerEnd = useCallback(
@@ -770,6 +874,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
 
   const handleResizeReset = useCallback((e: MouseEvent<HTMLButtonElement>): void => {
     e.stopPropagation();
+    setManualHeightKey(null);
     setCustomSize(null);
     saveSlipSize(null);
   }, []);
@@ -787,6 +892,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
       else if (e.key === "ArrowUp") dh = -step;
       else if (e.key === "Enter" || e.key === "Home") {
         e.preventDefault();
+        setManualHeightKey(null);
         setCustomSize(null);
         saveSlipSize(null);
         return;
@@ -798,17 +904,29 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
       const slipEl = slipRef.current;
       const cardEl = e.currentTarget.closest<HTMLElement>("aside");
       if (slipEl === null || cardEl === null) return;
+      const preserveSavedHeight = dh === 0 && manualHeightKey !== activeKey;
+      const baseHeight =
+        manualHeightKey === activeKey
+          ? (customSize?.height ?? cardEl.getBoundingClientRect().height)
+          : preserveSavedHeight
+            ? (customSize?.height ?? null)
+            : cardEl.getBoundingClientRect().height;
       const next = clampSlipSize(
         {
           width: (customSize?.width ?? slipEl.getBoundingClientRect().width) + dw,
-          height: (customSize?.height ?? cardEl.getBoundingClientRect().height) + dh,
+          height: baseHeight !== null ? baseHeight + dh : null,
         },
         getSlipSizeBounds(),
       );
+      const heightChanged = next.height !== (customSize?.height ?? null);
+      if (!preserveSavedHeight && (heightChanged || manualHeightKey !== activeKey)) {
+        skipNextHeightAnimRef.current = true;
+        setManualHeightKey(activeKey);
+      }
       setCustomSize(next);
       saveSlipSize(next);
     },
-    [customSize, isMobileViewport],
+    [activeKey, customSize, isMobileViewport, manualHeightKey],
   );
 
   const handleTabListKeyDown = useCallback((e: KeyboardEvent<HTMLDivElement>): void => {
@@ -2158,12 +2276,10 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
           .filter(Boolean)
           .join(" ");
 
+        const fitToContent = manualHeightKey !== activeKey;
         const cardStyle =
-          isTop && !isMobileViewport && customSize?.height !== null && customSize?.height !== undefined
-            ? {
-                height: `min(${String(customSize.height)}px, calc(100vh - 76px))`,
-                maxHeight: `min(${String(customSize.height)}px, calc(100vh - 76px))`,
-              }
+          isTop && !isMobileViewport
+            ? resolveSlipCardHeightStyle(customSize?.height, fitToContent)
             : undefined;
 
         return (

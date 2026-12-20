@@ -231,6 +231,30 @@ export interface SlipSize {
   readonly height: number | null;
 }
 
+export interface SlipCardHeightStyle {
+  readonly height?: string;
+  readonly maxHeight: string;
+}
+
+/**
+ * Compute inline height CSS constraints for the active desktop Citation Slip card.
+ * When `fitToContent` is true (on opening a new popup), only `maxHeight` is set so
+ * shorter content shrinks to fit without discarding the stored taller height.
+ */
+export function resolveSlipCardHeightStyle(
+  customHeight: number | null | undefined,
+  fitToContent: boolean,
+): SlipCardHeightStyle | undefined {
+  if (customHeight === null || customHeight === undefined || !Number.isFinite(customHeight)) {
+    return undefined;
+  }
+  const maxHeight = `min(${String(Math.round(customHeight))}px, calc(100vh - 76px))`;
+  if (fitToContent) {
+    return { maxHeight };
+  }
+  return { height: maxHeight, maxHeight };
+}
+
 export interface SlipSizeBounds {
   readonly minWidth?: number;
   readonly maxWidth: number;

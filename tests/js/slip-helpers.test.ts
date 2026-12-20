@@ -5,6 +5,7 @@ import {
   computeSlipScrollDelta,
   extractPointedAnchorText,
   extractRelevantSnippet,
+  resolveSlipCardHeightStyle,
 } from "../../web/src/reader/slipHelpers.ts";
 import type { Maamar } from "../../web/src/types/corpus.ts";
 
@@ -273,6 +274,20 @@ test("clampSlipSize clamps width and height within desktop viewport bounds", () 
     clampSlipSize({ width: Number.NaN, height: Number.POSITIVE_INFINITY }, { maxWidth: 800, maxHeight: 700 }),
     { width: 544, height: null },
   );
+});
+
+test("resolveSlipCardHeightStyle shrinks to fit on open while preserving stored max height", () => {
+  assert.equal(resolveSlipCardHeightStyle(null, true), undefined);
+  assert.equal(resolveSlipCardHeightStyle(undefined, false), undefined);
+  assert.equal(resolveSlipCardHeightStyle(Number.NaN, true), undefined);
+
+  assert.deepEqual(resolveSlipCardHeightStyle(520.4, true), {
+    maxHeight: "min(520px, calc(100vh - 76px))",
+  });
+  assert.deepEqual(resolveSlipCardHeightStyle(520.4, false), {
+    height: "min(520px, calc(100vh - 76px))",
+    maxHeight: "min(520px, calc(100vh - 76px))",
+  });
 });
 
 test("extractPointedAnchorText projects raw anchor slice into source_nikud when showNikud is true", () => {
