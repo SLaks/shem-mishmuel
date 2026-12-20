@@ -1022,7 +1022,15 @@ def upsert_paraphrase_bridge(
             confidence = MAX(paraphrase_bridges.confidence, excluded.confidence),
             updated_at = excluded.updated_at
         """,
-        (sig, (phrase_text or "")[:180], canonical_ref, alts_json, float(confidence), source_origin, _utc_now()),
+        (
+            sig,
+            trim_word_boundary(phrase_text or "", 180),
+            canonical_ref,
+            alts_json,
+            float(confidence),
+            source_origin,
+            _utc_now(),
+        ),
     )
     bump_sqlite_corpus_epoch(conn)
     conn.commit()

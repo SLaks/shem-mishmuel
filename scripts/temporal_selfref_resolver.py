@@ -49,8 +49,15 @@ from smlib.catalog import (
     NODE_CATALOG,
     is_chronologically_prior_sm,
 )
-from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
-from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, ensure_sefaria_indexes, open_sqlite
+from smlib.editorial_sync import sync_shard_editorial
+from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics, trim_word_boundary
+from smlib.io import (
+    atomic_write_json,
+    bump_sqlite_corpus_epoch,
+    ensure_sefaria_indexes,
+    open_sqlite,
+    serialize_json_bytes,
+)
 from smlib.logging_utils import get_logger
 from smlib.schemas import SelfRefBlindVerdict
 
@@ -604,7 +611,7 @@ def resolve_self_refs_for_unit(
 
     for cue in active_cues:
         query_str = _extract_thesis_query(unit_text, cue.char_start, cue.char_end, 0, len(unit_text))
-        q_tokens = _norm_words(query_str or cue.follow_text or unit_text[:320])
+        q_tokens = _norm_words(query_str or cue.follow_text or trim_word_boundary(unit_text, 320))
         q_stems = {_strip_prefix_stem(w) for w in q_tokens if len(w) >= 3}
         q_weights = {
             st: math.log(1.0 + n_docs / max(1, df.get(st, 1)))
@@ -1769,7 +1776,7 @@ def _extract_year_from_excerpt(excerpt_he: str) -> int:
     from smlib.catalog import CANONICAL_YEAR_HE
 
     for yr_num, yr_he in CANONICAL_YEAR_HE.items():
-        if yr_he and yr_he in (excerpt_he or "")[:60]:
+        if yr_he and yr_he in trim_word_boundary(excerpt_he or "", 60):
             return yr_num
     return 0
 
@@ -2070,6 +2077,7 @@ def merge_selfref_verdicts(
 
     overrides_by_mid = load_selfref_overrides(overrides_path)
     docs_by_mid: dict[str, dict[str, Any]] = {}
+    prior_bytes: dict[str, bytes] = {mid: serialize_json_bytes(doc) for mid, (_sp, doc) in shards.items()}
     scoped_written_mids: set[str] = set()
 
     for mid, (_sp, doc) in sorted(shards.items()):
@@ -2142,7 +2150,9 @@ def merge_selfref_verdicts(
     for mid in sorted(to_write):
         if mid in shards:
             sp, doc = shards[mid]
-            atomic_write_json(sp, doc)
+            sync_shard_editorial(doc, create_if_missing=False)
+            if serialize_json_bytes(doc) != prior_bytes.get(mid):
+                atomic_write_json(sp, doc)
 
     # Emit unresolved self-reference audit report for this run
     missed_cues = list(cand_doc.get("missed_cues") or [])

@@ -31,13 +31,15 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import citation_zone_matcher as czm
 import verify_and_resolve_extractions as vre
+from smlib.adaptive_learning import get_cached_learning_store, resolve_learning_path
 from smlib.batching import derive_run_seed, pack_batches
+from smlib.blind import build_hard_negative_canary_sampler, clean_for_blind_llm
 from smlib.citation_matcher import extract_content_words
 from smlib.citation_scorer import CitationCorpusContext, score_citation, should_auto_accept
 from smlib.hebrew_text import (
     DIACRITICS_RE,
     HTML_TAG_RE,
-    clean_html,
+    is_valid_unpointed_he,
     strip_diacritics,
     trim_word_boundary,
 )
@@ -56,13 +58,6 @@ MAX_BLIND_ITEMS = 60
 
 NIKUD_TAAMIM_RE = DIACRITICS_RE
 HTML_RE = HTML_TAG_RE
-
-
-def clean_for_blind_llm(text: str, preserve_masora: bool = False) -> str:
-    t = clean_html(text or "")
-    if not preserve_masora:
-        t = strip_diacritics(t)
-    return re.sub(r"\s+", " ", t).strip()
 
 
 def main() -> int:
@@ -312,17 +307,56 @@ def main() -> int:
                         item_payload["missing_rare_tokens"] = list(comp.get("missing_rare_tokens") or [])
                     grouped_by_passage[sm_win].append(item_payload)
 
-    # Inject >= 6% shuffled negative Canary Decoys (mismatched real Sefaria citations on real passages)
+    # Inject >= 6% shuffled negative Canary Decoys (mixing historical hard-negative traps + random Sefaria decoys)
     rng = random.Random(derive_run_seed(run_dir.name, "citation_blind"))
     n_canaries = max(4, math.ceil(0.06 * seq)) if seq > 0 and decoy_pool and all_passages else 0
-    for c_i in range(1, n_canaries + 1):
-        sm_seg_ref, sm_win, ex = rng.choice(all_passages)
-        # Pick a target ref whose category / text has ~0 overlap with ex and sm_win!
-        for _try in range(40):
-            dec_ref, dec_raw = rng.choice(decoy_pool)
-            if czm.asymmetric_word_overlap(sm_win, dec_raw) < 0.08:
-                break
-        dec_clean = trim_word_boundary(clean_for_blind_llm(dec_raw), 480)
+    hard_traps: list[tuple[str, str, str, str, str]] = []
+    eff_lp = resolve_learning_path(run_dir, repo_root=ROOT)
+    if n_canaries > 0 and eff_lp is not None and all_passages:
+        lrn_traps = get_cached_learning_store(eff_lp).get_hard_negative_canaries(limit=60)
+        trap_refs = {t.bad_sefaria_ref for t in lrn_traps if t.bad_sefaria_ref}
+        trap_texts: dict[str, tuple[str, str, str, str, str]] = {}
+        if trap_refs:
+            with open_readonly_or_empty_sqlite(DB_PATH) as trap_conn:
+                trap_texts = fetch_segments_map_by_refs(trap_conn.cursor(), trap_refs)
+        for t in lrn_traps:
+            t_row = trap_texts.get(t.bad_sefaria_ref)
+            if t_row and t_row[3]:
+                sm_seg_ref, sm_win, _ = all_passages[len(hard_traps) % len(all_passages)]
+                trap_ctx = (
+                    t.example_context_he
+                    if is_valid_unpointed_he(strip_diacritics(t.example_context_he), min_len=4, max_len=None)
+                    else sm_win
+                )
+                hard_traps.append(
+                    (
+                        sm_seg_ref,
+                        trap_ctx,
+                        t.anchor_text,
+                        t.bad_sefaria_ref,
+                        trim_word_boundary(clean_for_blind_llm(t_row[3]), 480),
+                    )
+                )
+
+    def _base_decoy_sampler(r_gen: random.Random, count: int) -> list[tuple[str, str, str, str, str]]:
+        out_c: list[tuple[str, str, str, str, str]] = []
+        for _ in range(count):
+            sm_seg_ref, sm_win, ex = r_gen.choice(all_passages)
+            dec_ref, dec_raw = r_gen.choice(decoy_pool)
+            for _try in range(40):
+                cand_ref, cand_raw = r_gen.choice(decoy_pool)
+                if czm.asymmetric_word_overlap(sm_win, cand_raw) < 0.08:
+                    dec_ref, dec_raw = cand_ref, cand_raw
+                    break
+            out_c.append((sm_seg_ref, sm_win, ex, dec_ref, trim_word_boundary(clean_for_blind_llm(dec_raw), 480)))
+        return out_c
+
+    sampled_canaries = (
+        build_hard_negative_canary_sampler(_base_decoy_sampler, hard_traps, hard_ratio=0.4)(rng, n_canaries)
+        if n_canaries > 0
+        else []
+    )
+    for c_i, (sm_seg_ref, sm_win, ex, dec_ref, dec_clean) in enumerate(sampled_canaries, 1):
         seq += 1
         bid = f"cbc-{seq:04d}"
         cid_can = f"cit-canary-{c_i:02d}" if is_legacy_run else f"cit-canary-{run_slug}-{c_i:02d}"

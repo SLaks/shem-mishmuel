@@ -26,6 +26,7 @@ __all__ = [
     "VIRTUAL_SLICES",
     "VOLUME_META",
     "SECTION_META_BY_ID",
+    "SECTION_OPENING_ANCHOR_DEFAULTS",
     "CANONICAL_BOOK_ORDER",
     "SORTED_BOOK_PREFIXES",
     "BAVLI_BOOK_PREFIXES",
@@ -43,6 +44,8 @@ __all__ = [
     "TOPIC_STOP_PREFIXES",
     "CANONICAL_CONCEPT_ROOTS",
     "section_title_he",
+    "default_opening_anchor_for_section",
+    "build_special_occasions_index",
     "is_chronologically_prior_sm",
     "era_for_year",
     "compute_sort_key",
@@ -374,6 +377,200 @@ SECTION_META_BY_ID: dict[str, dict[str, Any]] = {
     }
     for sef_key, (sec_id, vol_id, stype, ord_v, title_he, aliases) in NODE_CATALOG.items()
 }
+
+# Canonical opening anchor fallback `(sefaria_ref, display_ref_he)` for EVERY section in `NODE_CATALOG`
+# so no future Parsha or Moed ever silently defaults to `Genesis 1:1`.
+SECTION_OPENING_ANCHOR_DEFAULTS: dict[str, tuple[str, str]] = {
+    "introduction": ("Genesis 1:1", "בראשית א׳:א׳"),
+    # Bereishis
+    "bereishis": ("Genesis 1:1", "בראשית א׳:א׳"),
+    "noach": ("Genesis 6:9", "בראשית ו׳:ט׳"),
+    "lech-lecha": ("Genesis 12:1", "בראשית י״ב:א׳"),
+    "vayera": ("Genesis 18:1", "בראשית י״ח:א׳"),
+    "chayei-sara": ("Genesis 23:1", "בראשית כ״ג:א׳"),
+    "toldos": ("Genesis 25:19", "בראשית כ״ה:י״ט"),
+    "vayetzei": ("Genesis 28:10", "בראשית כ״ח:י׳"),
+    "vayishlach": ("Genesis 32:4", "בראשית ל״ב:ד׳"),
+    "vayeshev": ("Genesis 37:1", "בראשית ל״ז:א׳"),
+    "miketz": ("Genesis 41:1", "בראשית מ״א:א׳"),
+    "vayigash": ("Genesis 44:18", "בראשית מ״ד:י״ח"),
+    "vayechi": ("Genesis 47:28", "בראשית מ״ז:כ״ח"),
+    # Shemos
+    "shemos": ("Exodus 1:1", "שמות א׳:א׳"),
+    "vaera": ("Exodus 6:2", "שמות ו׳:ב׳"),
+    "bo": ("Exodus 10:1", "שמות י׳:א׳"),
+    "beshalach": ("Exodus 13:17", "שמות י״ג:י״ז"),
+    "yisro": ("Exodus 18:1", "שמות י״ח:א׳"),
+    "mishpatim": ("Exodus 21:1", "שמות כ״א:א׳"),
+    "terumah": ("Exodus 25:1", "שמות כ״ה:א׳"),
+    "tetzaveh": ("Exodus 27:20", "שמות כ״ז:כ׳"),
+    "ki-sisa": ("Exodus 30:11", "שמות ל׳:י״א"),
+    "vayakhel": ("Exodus 35:1", "שמות ל״ה:א׳"),
+    "pekudei": ("Exodus 38:21", "שמות ל״ח:כ״א"),
+    # Vayikra
+    "vayikra": ("Leviticus 1:1", "ויקרא א׳:א׳"),
+    "tzav": ("Leviticus 6:1", "ויקרא ו׳:א׳"),
+    "shemini": ("Leviticus 9:1", "ויקרא ט׳:א׳"),
+    "tazria": ("Leviticus 12:1", "ויקרא י״ב:א׳"),
+    "metzora": ("Leviticus 14:1", "ויקרא י״ד:א׳"),
+    "acharei-mos": ("Leviticus 16:1", "ויקרא ט״ז:א׳"),
+    "kedoshim": ("Leviticus 19:1", "ויקרא י״ט:א׳"),
+    "emor": ("Leviticus 21:1", "ויקרא כ״א:א׳"),
+    "behar": ("Leviticus 25:1", "ויקרא כ״ה:א׳"),
+    "bechukosai": ("Leviticus 26:3", "ויקרא כ״ו:ג׳"),
+    # Bamidbar
+    "bamidbar": ("Numbers 1:1", "במדבר א׳:א׳"),
+    "nasso": ("Numbers 4:21", "במדבר ד׳:כ״א"),
+    "behaalotecha": ("Numbers 8:1", "במדבר ח׳:א׳"),
+    "shelach": ("Numbers 13:1", "במדבר י״ג:א׳"),
+    "korach": ("Numbers 16:1", "במדבר ט״ז:א׳"),
+    "chukas": ("Numbers 19:1", "במדבר י״ט:א׳"),
+    "balak": ("Numbers 22:2", "במדבר כ״ב:ב׳"),
+    "pinchas": ("Numbers 25:10", "במדבר כ״ה:י׳"),
+    "matos": ("Numbers 30:2", "במדבר ל׳:ב׳"),
+    "masei": ("Numbers 33:1", "במדבר ל״ג:א׳"),
+    # Devarim
+    "devarim": ("Deuteronomy 1:1", "דברים א׳:א׳"),
+    "vaeschanan": ("Deuteronomy 3:23", "דברים ג׳:כ״ג"),
+    "eikev": ("Deuteronomy 7:12", "דברים ז׳:י״ב"),
+    "reeh": ("Deuteronomy 11:26", "דברים י״א:כ״ו"),
+    "shoftim": ("Deuteronomy 16:18", "דברים ט״ז:י״ח"),
+    "ki-seitzei": ("Deuteronomy 21:10", "דברים כ״א:י׳"),
+    "ki-savo": ("Deuteronomy 26:1", "דברים כ״ו:א׳"),
+    "nitzavim": ("Deuteronomy 29:9", "דברים כ״ט:ט׳"),
+    "vayeilech": ("Deuteronomy 31:1", "דברים ל״א:א׳"),
+    "haazinu": ("Deuteronomy 32:1", "דברים ל״ב:א׳"),
+    "vezos-haberachah": ("Deuteronomy 33:1", "דברים ל״ג:א׳"),
+    "likutim": ("Genesis 1:1", "בראשית א׳:א׳"),
+    # Moadim
+    "erev-rosh-hashanah": ("Leviticus 23:24", "ויקרא כ״ג:כ״ד"),
+    "rosh-hashanah": ("Leviticus 23:24", "ויקרא כ״ג:כ״ד"),
+    "shabbat-shuvah": ("Hosea 14:2", "הושע י״ד:ב׳"),
+    "yom-kippur": ("Leviticus 16:30", "ויקרא ט״ז:ל׳"),
+    "sukkot": ("Leviticus 23:42", "ויקרא כ״ג:מ״ב"),
+    "shabbat-chol-hamoed-sukkot": ("Exodus 33:12", "שמות ל״ג:י״ב"),
+    "hoshana-rabbah": ("Psalms 118:25", "תהלים קי״ח:כ״ה"),
+    "shemini-atzeret": ("Numbers 29:35", "במדבר כ״ט:ל״ה"),
+    "chanukah": ("Shabbat 21b:11", "שבת כ״א ע״ב"),
+    "purim": ("Esther 9:27", "אסתר ט׳:כ״ז"),
+    "pesach": ("Exodus 12:2", "שמות י״ב:ב׳"),
+    "shavuot": ("Exodus 19:1", "שמות י״ט:א׳"),
+}
+
+
+def default_opening_anchor_for_section(section_id: str) -> tuple[str, str]:
+    """Return canonical fallback `(sefaria_ref, display_ref_he)` for any section in `NODE_CATALOG`."""
+    return SECTION_OPENING_ANCHOR_DEFAULTS.get(str(section_id or "").strip().lower(), ("Genesis 1:1", "בראשית א׳:א׳"))
+
+
+def build_special_occasions_index(occasion_buckets: dict[str, list[str]]) -> list[dict[str, Any]]:
+    """Build schema-compliant `toc.json` `special_occasions_index` dynamically across all volumes."""
+    arba_mids = sorted(
+        set(
+            occasion_buckets.get("arba_parshiyos", [])
+            + occasion_buckets.get("parshas_shekalim", [])
+            + occasion_buckets.get("parshas_zachor", [])
+            + occasion_buckets.get("parshas_parah", [])
+            + occasion_buckets.get("parshas_hachodesh", [])
+        )
+    )
+    all_rc_mids = sorted(
+        {
+            m
+            for k, v in occasion_buckets.items()
+            if k.startswith("rosh_chodesh") and k != "rosh_chodesh_tevet"
+            for m in v
+        }
+    )
+    special_shabbatot_extra = sorted(
+        {
+            m
+            for k in (
+                "shabbat_shirah",
+                "shabbat_hagadol",
+                "shabbat_shuvah",
+                "shabbat_chazon",
+                "shabbat_nachamu",
+                "shabbos_mevorchim",
+            )
+            for m in occasion_buckets.get(k, [])
+        }
+    )
+    buckets: list[dict[str, Any]] = [
+        {
+            "bucket_id": "shabbos_chanukah",
+            "group_category": "shabbatot_meyuchadot",
+            "label_he": "שבת חנוכה (וישב ושבת חנוכה)",
+            "description_he": "מאמרים שנאמרו בשבת פרשת וישב שחלה בשבת חנוכה – חיבור אור השבת, יוסף הצדיק והמנורה.",
+            "maamar_ids": sorted(set(occasion_buckets.get("shabbos_chanukah", []))),
+        },
+        {
+            "bucket_id": "rosh_chodesh_tevet",
+            "group_category": "roshei_chadashim",
+            "label_he": "ראש חודש טבת בחנוכה",
+            "description_he": "מאמרי ראש חודש טבת החל בתוך ימי חנוכה ותורת ה'אבני נזר' על תיקון ירחין דעשו.",
+            "maamar_ids": sorted(set(occasion_buckets.get("rosh_chodesh_tevet", []))),
+        },
+        {
+            "bucket_id": "zot_chanukah",
+            "group_category": "yemei_chanukah",
+            "label_he": "זאת חנוכה (היום השמיני)",
+            "description_he": "מאמרים המיוחדים ליום השמיני של חנוכה וסוד חותם האור הנשאר לדורות.",
+            "maamar_ids": sorted(set(occasion_buckets.get("zot_chanukah", []))),
+        },
+        {
+            "bucket_id": "erev_motzaei_shabbos",
+            "group_category": "zmani_shabbos",
+            "label_he": "ערב שבת ומוצאי שבת קודש",
+            "description_he": "מאמרי ערב שבת ומוצאי שבת קודש.",
+            "maamar_ids": sorted(
+                set(occasion_buckets.get("erev_shabbos", []) + occasion_buckets.get("motzaei_shabbos", []))
+            ),
+        },
+        {
+            "bucket_id": "brit_milah_vayeshev",
+            "group_category": "shabbatot_meyuchadot",
+            "label_he": "ברית מילה ושלישי למילה",
+            "description_he": "מאמרי קודש שנאמרו בשמחת ברית המילה וביום השלישי למילה.",
+            "maamar_ids": sorted(set(occasion_buckets.get("brit_milah", []))),
+        },
+        {
+            "bucket_id": "nerot_1_to_8",
+            "group_category": "yemei_chanukah",
+            "label_he": "סדר לילות חנוכה (ליל א׳ עד ליל ח׳)",
+            "description_he": "מאמרי הלילות המסודרים לפי מניין הנרות מליל ראשון ועד ליל שמיני.",
+            "maamar_ids": sorted({m for k, v in occasion_buckets.items() if k.startswith("ner_") for m in v}),
+        },
+        {
+            "bucket_id": "arba_parshiyos_index",
+            "group_category": "arba_parshiyos",
+            "label_he": "ארבע פרשיות (שקלים · זכור · פרה · החודש)",
+            "description_he": "מאמרי ארבע פרשיות הקודמות לחודש ניסן וחג הפסח.",
+            "maamar_ids": arba_mids,
+        },
+    ]
+    if all_rc_mids:
+        buckets.append(
+            {
+                "bucket_id": "roshei_chadashim_all",
+                "group_category": "roshei_chadashim",
+                "label_he": "ראשי חדשים (שאר חדשי השנה)",
+                "description_he": "מאמרי ראשי חדשים לאורך מעגל השנה.",
+                "maamar_ids": all_rc_mids,
+            }
+        )
+    if special_shabbatot_extra:
+        buckets.append(
+            {
+                "bucket_id": "shabbatot_meyuchadot_all",
+                "group_category": "shabbatot_meyuchadot",
+                "label_he": "שבתות מיוחדות (שירה · הגדול · שובה · חזון · נחמו · מברכים)",
+                "description_he": "מאמרים לשבתות המיוחדות שבמעגל השנה.",
+                "maamar_ids": special_shabbatot_extra,
+            }
+        )
+    return buckets
+
 
 # English prefix -> (corpus_id, book_title_he, canonical_order)
 CANONICAL_BOOK_ORDER: dict[str, tuple[str, str, int]] = _REG.get_canonical_book_order()

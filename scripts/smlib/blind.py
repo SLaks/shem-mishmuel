@@ -17,6 +17,7 @@ from typing import Any, TypeVar
 from pydantic import BaseModel, ValidationError
 
 from .batching import derive_run_seed
+from .hebrew_text import clean_html, strip_diacritics
 from .io import fast_loads
 from .logging_utils import record_pipeline_issue
 
@@ -24,6 +25,7 @@ __all__ = [
     "GateError",
     "gate",
     "enforce_canary_gate",
+    "clean_for_blind_llm",
     "load_verdicts_deterministic",
     "load_verdicts_map",
     "parse_verdict",
@@ -57,6 +59,14 @@ class GateError(RuntimeError):
         self.code = code
         self.message = message
         self.details: dict[str, Any] = dict(details or {})
+
+
+def clean_for_blind_llm(text: str | None, preserve_masora: bool = False) -> str:
+    """Normalize classical Hebrew text for context-free Blind Mashgiach payloads (HTML stripped; nikud stripped unless masora)."""
+    cleaned = clean_html(text or "")
+    if not preserve_masora:
+        cleaned = strip_diacritics(cleaned)
+    return " ".join(cleaned.split())
 
 
 def gate(

@@ -50,11 +50,11 @@ from smlib.catalog import (
     STREAM_PREFIX_RULES,
     classify_stream as _catalog_classify_stream,
 )
+from smlib.hebrew_norm import norm_cons as _sm_norm_cons
 from smlib.hebrew_text import (
     DIACRITICS_RE,
     HTML_TAG_RE,
     clean_he as _sm_clean_he,
-    norm_search_consonants,
 )
 from smlib.io import (
     atomic_write_json,
@@ -193,8 +193,7 @@ def clean_he(text: str) -> str:
 
 
 def norm_cons(text: str) -> str:
-    s = norm_search_consonants(clean_he(text))
-    s = s.replace("״", " ").replace("׳", " ").replace('"', " ").replace("'", " ")
+    s = _sm_norm_cons(text)
     s = NON_HEB_SPACE_RE.sub(" ", s)
     return re.sub(r"\s+", " ", s).strip()
 

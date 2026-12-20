@@ -22,7 +22,6 @@ import argparse
 import hashlib
 import json
 import random
-import re
 import sys
 from collections import defaultdict
 from contextlib import ExitStack
@@ -35,14 +34,16 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import citation_zone_matcher as czm
+from smlib.adaptive_learning import get_cached_learning_store, resolve_learning_path
 from smlib.batching import derive_run_seed, pack_batches
+from smlib.blind import build_hard_negative_canary_sampler, clean_for_blind_llm
 from smlib.citation_matcher import extract_content_words
 from smlib.citation_scorer import CitationCorpusContext, score_citation, should_auto_accept
 from smlib.hebrew_norm import center_excerpt
 from smlib.hebrew_text import (
     DIACRITICS_RE,
     HTML_TAG_RE,
-    clean_html,
+    is_valid_unpointed_he,
     strip_diacritics,
     trim_word_boundary,
 )
@@ -64,13 +65,6 @@ HTML_RE = HTML_TAG_RE
 
 def sha256_str(s: str) -> str:
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
-
-
-def clean_for_blind_llm(text: str, preserve_masora: bool = False) -> str:
-    t = clean_html(text)
-    if not preserve_masora:
-        t = strip_diacritics(t)
-    return re.sub(r"\s+", " ", t).strip()
 
 
 def main() -> int:
@@ -398,15 +392,56 @@ def main() -> int:
         n_cit_canaries = n_canaries
     else:
         n_cit_canaries = 0
-    for c_idx in range(1, n_canaries + 1):
-        if c_idx <= n_cit_canaries:
-            sm_seg_ref, sm_trim, anc_ex = rng.choice(cit_canary_pool)
-            decoy_ref, decoy_txt = rng.choice(all_par_targets)
+    # Recycle verified hard-negative citation traps from AdaptiveLearningStore into Option-C citation canaries
+    hard_cit_traps: list[tuple[str, str, str, str, str]] = []
+    eff_lp = resolve_learning_path(run_dir, repo_root=ROOT)
+    if n_cit_canaries > 0 and eff_lp is not None and cit_canary_pool:
+        lrn_traps = get_cached_learning_store(eff_lp).get_hard_negative_canaries(limit=60)
+        trap_refs = {t.bad_sefaria_ref for t in lrn_traps if t.bad_sefaria_ref}
+        trap_texts: dict[str, tuple[str, str, str, str, str]] = {}
+        if trap_refs:
+            with open_readonly_or_empty_sqlite(DB_PATH) as trap_conn:
+                trap_texts = fetch_segments_map_by_refs(trap_conn.cursor(), trap_refs)
+        for t in lrn_traps:
+            t_row = trap_texts.get(t.bad_sefaria_ref)
+            if t_row and t_row[3]:
+                sm_seg_ref, sm_trim, _ = cit_canary_pool[len(hard_cit_traps) % len(cit_canary_pool)]
+                trap_ctx = (
+                    t.example_context_he
+                    if is_valid_unpointed_he(strip_diacritics(t.example_context_he), min_len=4, max_len=None)
+                    else sm_trim
+                )
+                hard_cit_traps.append(
+                    (
+                        sm_seg_ref,
+                        trap_ctx,
+                        t.anchor_text,
+                        t.bad_sefaria_ref,
+                        trim_word_boundary(clean_for_blind_llm(t_row[3]), 480),
+                    )
+                )
+
+    def _base_cit_decoy_sampler(r_gen: random.Random, count: int) -> list[tuple[str, str, str, str, str]]:
+        out_c: list[tuple[str, str, str, str, str]] = []
+        for _ in range(count):
+            sm_seg_ref, sm_trim, anc_ex = r_gen.choice(cit_canary_pool)
+            decoy_ref, decoy_txt = r_gen.choice(all_par_targets)
             for _try in range(40):
-                cand_ref, cand_txt = rng.choice(all_par_targets)
+                cand_ref, cand_txt = r_gen.choice(all_par_targets)
                 if czm.asymmetric_word_overlap(anc_ex or sm_trim, cand_txt) < 0.08:
                     decoy_ref, decoy_txt = cand_ref, cand_txt
                     break
+            out_c.append((sm_seg_ref, sm_trim, anc_ex, decoy_ref, decoy_txt))
+        return out_c
+
+    cit_decoy_rows = (
+        build_hard_negative_canary_sampler(_base_cit_decoy_sampler, hard_cit_traps, hard_ratio=0.4)(rng, n_cit_canaries)
+        if n_cit_canaries > 0
+        else []
+    )
+    for c_idx in range(1, n_canaries + 1):
+        if c_idx <= len(cit_decoy_rows):
+            sm_seg_ref, sm_trim, anc_ex, decoy_ref, decoy_txt = cit_decoy_rows[c_idx - 1]
             seq += 1
             bid = f"bp-{seq:04d}"
             internal_mapping[bid] = {

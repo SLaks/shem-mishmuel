@@ -34,6 +34,15 @@ import backfill_discovered_citations as bdc
 import build_beit_midrash_graph as bbmg
 import citation_expounder_pipeline as cep
 import temporal_selfref_resolver as tsr
+from smlib.adaptive_learning import (
+    DEFAULT_LEARNING_PATH,
+    AdaptiveLearningStore,
+    load_nikud_rule_excluded_stems,
+    mine_corpus_nikud_consensus,
+    mine_corpus_span_edge_particles,
+    sync_contextual_overrides_to_learning,
+    sync_rt_overrides_to_learning,
+)
 from smlib.audits_store import load_audits_doc
 from smlib.citation_graph import ensure_citation_graph_schema
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
@@ -55,6 +64,9 @@ AUDITS_DIR = DATA_DIR / "audits"
 SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
 CITATION_GRAPH_PATH = ROOT / "local_db" / "citation_graph.sqlite"
 QUOTE_MEMORY_PATH = ROOT / "local_db" / "corpus_quote_memory.json"
+NIKUD_CONTEXTUAL_OVERRIDES_PATH = ROOT / "local_db" / "nikud_contextual_overrides.json"
+NIKUD_RULES_PATH = ROOT / "local_db" / "rabbinic_nikud_rules.json"
+RT_OVERRIDES_PATH = ROOT / "local_db" / "rashei_tevos_contextual_overrides.json"
 
 
 def _load_all_shards(shards_dir: Path) -> tuple[dict[str, dict[str, Any]], dict[str, Path], dict[str, str]]:
@@ -70,6 +82,11 @@ def _load_all_shards(shards_dir: Path) -> tuple[dict[str, dict[str, Any]], dict[
     return shard_docs, shard_paths, hashes
 
 
+def _load_nikud_excluded_stems(rules_path: Path) -> set[str]:
+    """Delegate to SSOT `smlib.adaptive_learning.load_nikud_rule_excluded_stems` (fails loudly on corrupt JSON)."""
+    return load_nikud_rule_excluded_stems(rules_path)
+
+
 def enrich_all_existing_works(
     *,
     dry_run: bool = False,
@@ -79,6 +96,7 @@ def enrich_all_existing_works(
     sqlite_path: Path | None = None,
     citation_graph_path: Path | None = None,
     quote_memory_path: Path | None = None,
+    learning_path: Path | None = None,
 ) -> dict[str, Any]:
     """Propagate newly imported citations, self-ref targets, and graph angles across all corpus shards."""
     eff_data = DATA_DIR if data_dir is None else Path(data_dir)
@@ -87,6 +105,12 @@ def enrich_all_existing_works(
     eff_sqlite = SQLITE_PATH if sqlite_path is None else Path(sqlite_path)
     eff_graph = CITATION_GRAPH_PATH if citation_graph_path is None else Path(citation_graph_path)
     eff_qmem = QUOTE_MEMORY_PATH if quote_memory_path is None else Path(quote_memory_path)
+    if learning_path is not None:
+        eff_learning: Path | None = Path(learning_path)
+    elif eff_shards.resolve().is_relative_to(ROOT.resolve()):
+        eff_learning = DEFAULT_LEARNING_PATH
+    else:
+        eff_learning = None
 
     all_paths = sorted(eff_shards.rglob("*.json"))
     summary: dict[str, Any] = {
@@ -97,6 +121,7 @@ def enrich_all_existing_works(
         "stage0_stats": {},
         "selfref_backfilled": 0,
         "changed_shards_committed": 0,
+        "learning_sync": {},
     }
     if not all_paths:
         log.info("No corpus shards found under %s; skipping post-import enrichment.", eff_shards)
@@ -179,6 +204,36 @@ def enrich_all_existing_works(
             build_graph_fn=_build_graph,
             stage="post_import_cross_corpus_enrichment",
         )
+        if eff_learning is not None:
+            corpus_sig = hashlib.sha1(",".join(sorted(shard_docs.keys())).encode("utf-8")).hexdigest()[:10]
+            sync_run_id = f"post_import_enrich_{len(shard_docs)}_{corpus_sig}"
+            excluded_stems = _load_nikud_excluded_stems(NIKUD_RULES_PATH)
+            sync_stats: dict[str, Any] = {}
+
+            def _apply_learning_sync(store: AdaptiveLearningStore) -> None:
+                sync_stats["nikud_contextual_overrides"] = sync_contextual_overrides_to_learning(
+                    NIKUD_CONTEXTUAL_OVERRIDES_PATH, eff_shards, store, run_id=sync_run_id
+                )
+                sync_stats["nikud_consensus"] = mine_corpus_nikud_consensus(
+                    eff_shards,
+                    store,
+                    excluded_stems=excluded_stems,
+                    run_id=sync_run_id,
+                )
+                sync_stats["span_edge_particles"] = mine_corpus_span_edge_particles(
+                    list(shard_docs.values()),
+                    store,
+                    run_id=sync_run_id,
+                )
+                sync_stats["rt_overrides"] = sync_rt_overrides_to_learning(
+                    RT_OVERRIDES_PATH,
+                    eff_shards,
+                    store,
+                    run_id=sync_run_id,
+                )
+
+            AdaptiveLearningStore.locked_update(eff_learning, _apply_learning_sync)
+            summary["learning_sync"] = sync_stats
     log.info("Post-import cross-corpus enrichment complete: %s", summary)
     return summary
 

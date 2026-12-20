@@ -298,10 +298,8 @@ strip_nikud = functools.partial(ht.strip_diacritics, strip_nun_hafukha=True)
 
 
 def norm_cons(text: str) -> str:
-    """Search key: maqaf/paseq/sof-pasuq/nun-hafukha -> spaces, strip nikud, Divine-Name normalization,
-    non-Hebrew -> spaces. Built on `smlib.hebrew_text.norm_search_consonants`."""
-    s = hn.expand_divine_name(ht.norm_search_consonants(text))
-    return re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", s)).strip()
+    """Search key built on `smlib.hebrew_norm.norm_cons` with non-Hebrew punctuation collapsed."""
+    return re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", hn.norm_cons(text))).strip()
 
 
 def expand_aramaic_abbrs(text: str) -> str:

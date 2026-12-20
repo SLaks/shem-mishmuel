@@ -40,9 +40,9 @@ if __package__ in (None, ""):
     from smlib import citation_matcher as cm
     from smlib import hebrew_norm as hn
     from smlib import hebrew_ref_data as hrd
-    from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
+    from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore, get_cached_learning_store
     from smlib.citation_matcher import is_coarse_tanach_ref
-    from smlib.hebrew_text import strip_diacritics
+    from smlib.hebrew_text import strip_diacritics, trim_word_boundary
     from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite
     from smlib.logging_utils import get_logger
     from smlib.quote_worthiness import (
@@ -57,9 +57,9 @@ else:
     from . import citation_matcher as cm
     from . import hebrew_norm as hn
     from . import hebrew_ref_data as hrd
-    from .adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
+    from .adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore, get_cached_learning_store
     from .citation_matcher import is_coarse_tanach_ref
-    from .hebrew_text import strip_diacritics
+    from .hebrew_text import strip_diacritics, trim_word_boundary
     from .io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite
     from .logging_utils import get_logger
     from .quote_worthiness import has_local_explicit_cue, is_generic_cue_or_stock_formula, strip_cue_and_formula_tokens
@@ -892,7 +892,7 @@ def _score_topic_alignment(
         [
             str(title.get("header_he") or ""),
             str(title.get("dibur_hamatchil_he") or ""),
-            str(mavo.get("summary_he") or "")[:400],
+            trim_word_boundary(str(mavo.get("summary_he") or ""), 400),
         ]
     )
     win_stems = _content_stems(window_text)
@@ -931,7 +931,7 @@ def _score_topic_alignment(
             score = min(score, 0.35)
             flags.append("MULTI_CHAPTER_SPAN")
         max_ch = ctx.zohar_max_chapters.get(parsha, 0)
-        anc_cons = strip_diacritics(anchor_text + " " + window_text[:80])
+        anc_cons = strip_diacritics(anchor_text + " " + trim_word_boundary(window_text, 80))
         if max_ch >= 8:
             if "סוף " in anc_cons or "בסוף " in anc_cons:
                 if (ch1 / max_ch) < 0.70:
@@ -1534,21 +1534,9 @@ def _recommended_action(weakest: str, flags: list[str], triage_tier: str) -> str
     return f"blind_review_{weakest}"
 
 
-_LEARNING_STORE_CACHE: tuple[str, int, AdaptiveLearningStore] | None = None
-
-
 def _cached_scorer_learning_store(path: Path | None = None) -> AdaptiveLearningStore:
-    """Return mtime-cached AdaptiveLearningStore so score_citation avoids reloading JSON per citation."""
-    global _LEARNING_STORE_CACHE
-    eff_path = DEFAULT_LEARNING_PATH if path is None else path
-    try:
-        mt = eff_path.stat().st_mtime_ns if eff_path.exists() else -1
-    except OSError:
-        mt = -1
-    p_str = str(eff_path)
-    if _LEARNING_STORE_CACHE is None or _LEARNING_STORE_CACHE[0] != p_str or _LEARNING_STORE_CACHE[1] != mt:
-        _LEARNING_STORE_CACHE = (p_str, mt, AdaptiveLearningStore.load(eff_path))
-    return _LEARNING_STORE_CACHE[2]
+    """Return `mtime_ns`-cached `AdaptiveLearningStore` via `smlib.adaptive_learning` SSOT."""
+    return get_cached_learning_store(DEFAULT_LEARNING_PATH if path is None else path)
 
 
 def score_citation(

@@ -36,7 +36,13 @@ if str(SCRIPTS_DIR) not in sys.path:
 from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
 from smlib.batching import pack_batches
 from smlib.blind import gate
-from smlib.hebrew_norm import matches_with_proclitics, norm_quotes, strip_proclitics
+from smlib.hebrew_norm import (
+    is_valid_proclitic_prefix,
+    matches_with_proclitics,
+    norm_quotes,
+    strip_proclitic_prefix,
+    strip_proclitics,
+)
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
 from smlib.io import atomic_write_json
 from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue
@@ -59,7 +65,6 @@ _TRAILING_APOC_RX = re.compile(r"['׳\u05F3]$")
 _YHWH_QUOTED_RX = re.compile(r"^(?:[ובלכמשד]?[הד])$")
 _ELOK_RX = re.compile(r"^([ובלכמשדה]?)אלק")
 _VAV_YOD_RE = re.compile(r"[וי]")
-_PROCLITIC_CHARS = frozenset("ובלכמשדה")
 _ROOT_PREFIX_RX = re.compile(r"^[איתנמ]")
 _ROOT_SUFFIX_RX = re.compile(r"(?:ימ|ינ|ות|המ|הנ|כמ|כנ|הו|ה|ו|י|כ)$")
 _FINAL_TRANS = str.maketrans({"ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ"})
@@ -212,7 +217,6 @@ STOP_WORDS = frozenset(
         "רק",
         "עוד",
         "פני",
-        "לפני",
         "אחר",
         "תחת",
         "בין",
@@ -226,46 +230,31 @@ STOP_WORDS = frozenset(
         "אמרו",
         "אומר",
         "נאמר",
-        "שנאמר",
         "כתיב",
-        "דכתיב",
         "כתוב",
-        "שכתוב",
         "מאי",
         "דא",
         "הא",
-        "דהא",
         "הכי",
         "ליה",
         "להו",
         "ביה",
         "מניה",
         "כד",
-        "דלא",
-        "ולא",
-        "וכי",
-        "והא",
         "היינו",
         "כדי",
-        "מפני",
         "לכן",
         "לפיכך",
-        "כאשר",
-        "מתוך",
         "אינו",
         "אינה",
         "אינם",
         "פי",
         "ידי",
         "שום",
-        "שלא",
-        "ואין",
-        "שיש",
         "אותו",
         "אותה",
         "אותם",
         "שלו",
-        "שלהם",
         "בהם",
         "להם",
         "לנו",
@@ -310,35 +299,143 @@ TRAILING_DANGLING = frozenset(
         "די",
         "פי",
         "ידי",
-        "שנאמר",
-        "דכתיב",
+        "נאמר",
         "כתיב",
-        "וכתיב",
         "כמו",
         "לכן",
         "לפיכך",
         "לא",
-        "ולא",
         "אין",
-        "ואין",
     }
 )
 
 LEADING_META = frozenset(
     {
-        "שנאמר",
-        "דכתיב",
+        "נאמר",
         "כתיב",
-        "וכתיב",
-        "שכתוב",
-        "כדכתיב",
-        "וכן",
-        "והנה",
+        "כתוב",
+        "כן",
+        "הנה",
         "אלא",
         "כי",
         "של",
     }
 )
+
+# Unambiguous >=3-letter stems safe for full 0-3 proclitic matching (excluding stems whose
+# prefixed forms are distinct Hebrew content words like `מאמר`, `שמן`, `מלא`, `בעל`, `שאל`, `בכי`, `שדי`).
+_STOP_SAFE_PROCLITIC_STEMS = frozenset(
+    {
+        "זאת",
+        "הוא",
+        "היא",
+        "אשר",
+        "אלא",
+        "אבל",
+        "כמו",
+        "עוד",
+        "אחר",
+        "תחת",
+        "בין",
+        "תוך",
+        "לפי",
+        "היה",
+        "היו",
+        "יהיה",
+        "להיות",
+        "אמרו",
+        "אומר",
+        "נאמר",
+        "כתיב",
+        "כתוב",
+        "היינו",
+        "כדי",
+        "לכן",
+        "לפיכך",
+        "אינו",
+        "אינה",
+        "אינם",
+        "שום",
+        "אותו",
+        "אותה",
+        "אותם",
+        "שלו",
+        "בהם",
+        "להם",
+        "לנו",
+        "אלו",
+        "הללו",
+        "כבר",
+        "הנה",
+        "הרי",
+        "אצל",
+        "ממנו",
+        "ממנה",
+        "עליו",
+        "עליהם",
+        "אליו",
+        "אליהם",
+    }
+)
+_STOP_VAV_SHIN_STEMS = frozenset(
+    {"לא", "אין", "כי", "גם", "כל", "עם", "זה", "זו", "הם", "הן", "כן", "מה", "מי", "יש", "אם", "רק", "אמר"}
+)
+_STOP_VAV_ONLY_STEMS = frozenset({"את", "של", "על", "אל", "מן", "לו", "לי", "לה", "בו", "בה", "או", "כך", "עד"})
+_TRAILING_SAFE_PROCLITIC_STEMS = frozenset(
+    {"אלא", "אשר", "כדי", "לפי", "בין", "תחת", "אצל", "אבל", "נאמר", "כתיב", "כמו", "לכן", "לפיכך"}
+)
+_TRAILING_VAV_SHIN_STEMS = frozenset({"לא", "אין", "כי", "גם", "עם"})
+_TRAILING_VAV_ONLY_STEMS = frozenset({"של", "את", "על", "אל", "מן", "או"})
+_LEADING_META_SAFE_STEMS = frozenset({"נאמר", "כתיב", "כתוב", "הנה", "אלא"})
+_LEADING_META_VAV_SHIN_STEMS = frozenset({"כי", "כן"})
+
+
+def _is_stop_word(letters: str) -> bool:
+    if not letters:
+        return False
+    if letters in STOP_WORDS:
+        return True
+    if matches_with_proclitics(letters, _STOP_SAFE_PROCLITIC_STEMS):
+        return True
+    hit_vs = strip_proclitic_prefix(letters, _STOP_VAV_SHIN_STEMS, allow_leading_he_drop=False)
+    if hit_vs is not None and hit_vs[0] in ("ו", "ש", "וש", "ד", "וד"):
+        return True
+    hit_v = strip_proclitic_prefix(letters, _STOP_VAV_ONLY_STEMS, allow_leading_he_drop=False)
+    if hit_v is not None and hit_v[0] == "ו":
+        return True
+    hit_prep = strip_proclitic_prefix(letters, ("פני", "ידי", "הם", "הן"), allow_leading_he_drop=False)
+    if hit_prep is not None and hit_prep[0] in ("ב", "ל", "מ", "וב", "ול", "ומ"):
+        return True
+    return letters == "לאמר"
+
+
+def _is_trailing_dangling(letters: str) -> bool:
+    if not letters:
+        return False
+    if letters in TRAILING_DANGLING:
+        return True
+    if matches_with_proclitics(letters, _TRAILING_SAFE_PROCLITIC_STEMS):
+        return True
+    hit_vs = strip_proclitic_prefix(letters, _TRAILING_VAV_SHIN_STEMS, allow_leading_he_drop=False)
+    if hit_vs is not None and hit_vs[0] in ("ו", "ש", "וש", "ד", "וד"):
+        return True
+    hit_v = strip_proclitic_prefix(letters, _TRAILING_VAV_ONLY_STEMS, allow_leading_he_drop=False)
+    if hit_v is not None and hit_v[0] == "ו":
+        return True
+    hit_prep = strip_proclitic_prefix(letters, ("פני", "ידי"), allow_leading_he_drop=False)
+    return hit_prep is not None and hit_prep[0] in ("ב", "ל", "מ", "וב", "ול", "ומ")
+
+
+def _is_leading_meta(letters: str) -> bool:
+    if not letters:
+        return False
+    if letters in LEADING_META:
+        return True
+    if matches_with_proclitics(letters, _LEADING_META_SAFE_STEMS):
+        return True
+    hit_vs = strip_proclitic_prefix(letters, _LEADING_META_VAV_SHIN_STEMS, allow_leading_he_drop=False)
+    return hit_vs is not None and hit_vs[0] in ("ו", "ש", "וש", "ד", "וד")
+
 
 PHONETIC_PAIRS = frozenset(
     {
@@ -412,11 +509,11 @@ def _strip_proclitics(fin: str) -> tuple[str, ...]:
         s1 = fin[1:]
         if s1 not in STOP_WORDS:
             out.append(s1)
-    if len(fin) >= 4 and fin[0] in _PROCLITIC_CHARS:
+    if len(fin) >= 4 and is_valid_proclitic_prefix(fin[0]):
         s1 = _to_skel(fin[1:])
         if len(s1) >= 3:
             out.append(s1)
-    if len(fin) >= 5 and fin[0] in _PROCLITIC_CHARS and fin[1] in _PROCLITIC_CHARS:
+    if len(fin) >= 5 and is_valid_proclitic_prefix(fin[:2]):
         s2 = _to_skel(fin[2:])
         if len(s2) >= 3:
             out.append(s2)
@@ -443,9 +540,8 @@ def _norm_hebrew_word(
     fin = l_norm.translate(_FINAL_TRANS)
     skel = _to_skel(fin)
     stems = _strip_proclitics(fin)
-    return _HebToken(
-        l_norm, fin, skel, stems, l_norm in STOP_WORDS, trailing_apoc, raw, start, end, in_paren, has_sentence_break
-    )
+    is_stop = _is_stop_word(l_norm)
+    return _HebToken(l_norm, fin, skel, stems, is_stop, trailing_apoc, raw, start, end, in_paren, has_sentence_break)
 
 
 def _norm_end(x: str) -> str:
@@ -708,9 +804,9 @@ def _align_once(
             break
 
     pairs.reverse()
-    while len(pairs) > 1 and ex_toks[pairs[-1][1]].letters in TRAILING_DANGLING:
+    while len(pairs) > 1 and _is_trailing_dangling(ex_toks[pairs[-1][1]].letters):
         pairs.pop()
-    while len(pairs) > 1 and ex_toks[pairs[0][1]].letters in LEADING_META and ex_toks[pairs[0][1]].is_stop:
+    while len(pairs) > 1 and _is_leading_meta(ex_toks[pairs[0][1]].letters) and ex_toks[pairs[0][1]].is_stop:
         if len(an_toks) > len(pairs) + 1:
             pairs.pop(0)
         else:
@@ -1072,7 +1168,7 @@ def _build_diyuk_word_pattern(word_he: str) -> str:
         return ""
     if len(letters) >= 4 and letters[0] == "ה":
         letters = letters[1:]
-    elif len(letters) >= 4 and letters[0] in _PROCLITIC_CHARS and letters[1] == "ה":
+    elif len(letters) >= 4 and is_valid_proclitic_prefix(letters[0]) and letters[1] == "ה":
         letters = letters[2:]
 
     pat = f"(?:[שמבלכהוד]{DIACRITICS_PAT}*)?(?:ה{DIACRITICS_PAT}*)?"

@@ -38,7 +38,12 @@ from smlib.hebrew_norm import (
     strip_proclitic_prefix,
     strip_proclitics,
 )
-from smlib.hebrew_text import DIACRITICS_RE, canonicalize_pointed_hebrew_key, strip_diacritics
+from smlib.hebrew_text import (
+    DIACRITICS_RE,
+    canonicalize_pointed_hebrew_key,
+    strip_diacritics,
+    strip_outer_punct,
+)
 from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite, safe_slug
 from smlib.logging_utils import get_logger
 
@@ -225,13 +230,6 @@ _CANONICAL_DOUBLED_BASES: dict[str, tuple[str, tuple[str, ...]]] = {
 MODERN_DOUBLED_PAIRS: dict[str, list[str]] = {
     f"{pref}{base}": [f"{pref}{dbl}"] for base, (dbl, prefs) in _CANONICAL_DOUBLED_BASES.items() for pref in prefs
 }
-
-
-def strip_outer_punct(tok: str) -> tuple[str, str, str]:
-    m = re.match(r"^([^א-ת\u05B0-\u05C7]*)(.+?)([^א-ת'\u05F3\u05B0-\u05C7]*)$", tok)
-    if not m:
-        return "", tok, ""
-    return m.group(1), m.group(2), m.group(3)
 
 
 def build_segment_hint(raw_text: str, context_hint_he: str) -> tuple[str, list[dict[str, Any]]]:
@@ -1865,7 +1863,7 @@ _HAYA_CUES = {"הי'", "היה", "היו", "יהי'", "יהיה", "ותהי", "�
 _TEMPORAL_SUB_CUES = {"מעת", "משעה", "כש", "כאשר", "אחר", "טרם"}
 _DATIVE_CUES = {"לו", "לה", "להם", "להן", "לנו", "לך"}
 _SINGULAR_MODIFIERS = {"אחד", "חדש", "גדול", "קטן", "עצם", "עיקר", "כל", "שלו", "אמיתי", "פנימי", "חיצוני", "עליון"}
-_QUOTE_CUE_PREV = {"כתיב", "וכתיב", "דכתיב", "שנאמר", 'כמ"ש', 'וכמ"ש', "נאמר", "מכתיב", "וכתוב", "כדכתיב"}
+_QUOTE_CUE_PREV = frozenset({"כתיב", "נאמר", "כתוב", 'כמ"ש'})
 _CONSISTENCY_STOP_CORES = {
     "את",
     "על",
@@ -2161,7 +2159,7 @@ def _classify_morph_clash_inner(
     # Rule 9c: Quote-cue or post-וכו' vav-hahipuch (`כתיב וַיִּ...` vs `וְיִ...`, `וכו' וַיַּ...` vs `וְיַ...`)
     if core.startswith(("וי", "ות", "וא")) and tok_idx >= 1:
         prev_w = stripped[tok_idx - 1]
-        if prev_w in _QUOTE_CUE_PREV or raw_tok.startswith(('"', "”", "“")):
+        if matches_with_proclitics(prev_w, _QUOTE_CUE_PREV) or raw_tok.startswith(('"', "”", "“")):
             if c_norm.startswith("ו\u05b0") and any(
                 na.clean_dicta_option(o).lstrip(na.PUNCT_TRIM).startswith("ו\u05b7") for o in cand_opts[1:]
             ):

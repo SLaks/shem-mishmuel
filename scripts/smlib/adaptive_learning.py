@@ -1,11 +1,13 @@
 """
 Self-Healing & Adaptive Pipeline Learning Store (`local_db/pipeline_learning.json`).
 
-Pure Python stdlib module shared across all 7 verification pipelines (`typo`,
-`parallel`, `vague`, `authority_cue`, `selfref`, `unresolved_hunter`,
-`core_citation`). Maintains promotion/demotion state with hysteresis, distinct-source
-counts, per-run idempotency, human `pinned`/`revoked` overrides, and channel precision
-metrics strictly updated ONLY after Canary-decoy gates pass (< 3% false-accepts).
+Pure Python stdlib module shared across all verification and resolution pipelines (`typo`,
+`parallel`, `vague`, `authority_cue`, `selfref`, `unresolved_hunter`, `core_citation`,
+`span_alignment`, `nikud`, `obligation_ledger`, `citation_actions`, `detector_recall`,
+`citation_zone`, `rashei_tevos`, `external_sources`, `expounder`). Maintains promotion/demotion
+state with hysteresis, distinct-source counts, per-run idempotency, human `pinned`/`revoked`
+overrides, and channel precision metrics strictly updated ONLY after Canary-decoy gates pass
+(`< 3%` false-accepts).
 """
 
 from __future__ import annotations
@@ -36,13 +38,23 @@ if __package__ in (None, ""):
         norm_quotes,
         strip_proclitics,
     )
-    from smlib.hebrew_text import DIACRITICS_RE, canonicalize_pointed_hebrew_key, strip_diacritics, trim_word_boundary
-    from smlib.io import atomic_write_json, fast_loads, file_lock
+    from smlib.hebrew_text import (
+        DIACRITICS_RE,
+        canonicalize_pointed_hebrew_key,
+        strip_diacritics,
+        strip_edge_punct,
+        trim_word_boundary,
+    )
+    from smlib.io import FileBackedCache, atomic_write_json, fast_loads, file_lock
     from smlib.logging_utils import get_logger
     from smlib.schemas import (
         CoreCitationOutcome,
+        ExpounderFeedback,
+        ExternalResolutionFeedback,
         HardNegativeCanaryRecord,
+        LearnedExternalResolution,
         NikudRepairFeedback,
+        RTContextFeedback,
         SpanEdgeFeedback,
         TypoBlindVerdict,
         TypoTriageVerdict,
@@ -59,13 +71,23 @@ else:
         norm_quotes,
         strip_proclitics,
     )
-    from .hebrew_text import DIACRITICS_RE, canonicalize_pointed_hebrew_key, strip_diacritics, trim_word_boundary
-    from .io import atomic_write_json, fast_loads, file_lock
+    from .hebrew_text import (
+        DIACRITICS_RE,
+        canonicalize_pointed_hebrew_key,
+        strip_diacritics,
+        strip_edge_punct,
+        trim_word_boundary,
+    )
+    from .io import FileBackedCache, atomic_write_json, fast_loads, file_lock
     from .logging_utils import get_logger
     from .schemas import (
         CoreCitationOutcome,
+        ExpounderFeedback,
+        ExternalResolutionFeedback,
         HardNegativeCanaryRecord,
+        LearnedExternalResolution,
         NikudRepairFeedback,
+        RTContextFeedback,
         SpanEdgeFeedback,
         TypoBlindVerdict,
         TypoTriageVerdict,
@@ -81,11 +103,15 @@ __all__ = [
     "PIPELINE_POLICIES",
     "AdaptiveLearningStore",
     "load_learning_store",
+    "get_cached_learning_store",
+    "clear_learning_store_cache",
     "make_core_pair_key",
     "make_witness_upgrade_key",
     "resolve_learning_path",
     "record_typo_run_feedback",
+    "load_nikud_rule_excluded_stems",
     "sync_contextual_overrides_to_learning",
+    "sync_rt_overrides_to_learning",
     "record_nikud_repair_feedback",
     "mine_corpus_nikud_consensus",
     "mine_corpus_span_edge_particles",
@@ -215,6 +241,17 @@ PIPELINE_POLICIES: dict[str, dict[str, RulePolicy]] = {
         "learned_zone_ref_compat": RulePolicy("accept", min_count=3, min_distinct_sources=2, min_rate=0.90),
         "rejected_zone_ref_pairs": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.90),
         "learned_discourse_breaks": RulePolicy("accept", min_count=3, min_distinct_sources=2, min_rate=0.90),
+    },
+    "rashei_tevos": {
+        "learned_rt_context_priors": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.92),
+    },
+    "external_sources": {
+        "learned_external_resolutions": RulePolicy("accept", min_count=1, min_distinct_sources=1, min_rate=0.95),
+        "rejected_external_candidates": RulePolicy("reject", min_count=2, min_distinct_sources=2, min_rate=0.90),
+    },
+    "expounder": {
+        "rejected_expounder_pairs": RulePolicy("reject", min_count=1, min_distinct_sources=1, min_rate=1.0),
+        "noisy_expounder_refs": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.90),
     },
 }
 
@@ -356,7 +393,7 @@ class AdaptiveLearningStore:
                     outcome="reject",
                     source_id=mid,
                     run_id=run_id,
-                    example=anchor[:120],
+                    example=trim_word_boundary(anchor, 120),
                 )
                 self.record_observation(
                     "core_citation",
@@ -387,7 +424,7 @@ class AdaptiveLearningStore:
                     outcome="accept",
                     source_id=mid,
                     run_id=run_id,
-                    example=anchor[:120],
+                    example=trim_word_boundary(anchor, 120),
                 )
                 stems = [w for w in anchor.split() if len(w) >= 3][:5]
                 if len(stems) >= 3 and any("\u05d0" <= ch <= "\u05ea" for ch in anchor):
@@ -398,7 +435,7 @@ class AdaptiveLearningStore:
                         outcome="accept",
                         source_id=mid,
                         run_id=run_id,
-                        example=anchor[:120],
+                        example=trim_word_boundary(anchor, 120),
                         payload={
                             "stems": stems,
                             "sefaria_ref": sref,
@@ -416,8 +453,12 @@ class AdaptiveLearningStore:
                         outcome="accept",
                         source_id=mid,
                         run_id=run_id,
-                        example=anchor[:120],
-                        payload={"old_ref": old_ref, "new_ref": sref, "anchor_text": anchor[:120]},
+                        example=trim_word_boundary(anchor, 120),
+                        payload={
+                            "old_ref": old_ref,
+                            "new_ref": sref,
+                            "anchor_text": trim_word_boundary(anchor, 120),
+                        },
                     )
                     counts["upgrades"] += 1
         self.mark_run_applied("core_citation", run_id)
@@ -510,7 +551,7 @@ class AdaptiveLearningStore:
         ex = str(example or "").strip()
         exs = entry.setdefault("examples", [])
         if ex and isinstance(exs, list) and ex not in exs and len(exs) < 3:
-            exs.append(ex[:120])
+            exs.append(trim_word_boundary(ex, 120))
 
         if run_id:
             entry["last_run"] = run_id
@@ -948,8 +989,8 @@ class AdaptiveLearningStore:
             outcome="reject",
             source_id=source_id,
             run_id=run_id,
-            example=example or phrase_text[:100],
-            payload={"sample_he": phrase_text[:120]},
+            example=example or trim_word_boundary(phrase_text, 100),
+            payload={"sample_he": trim_word_boundary(phrase_text, 120)},
         )
         toks = sig.split()
         if record_template and len(toks) >= 4:
@@ -963,7 +1004,7 @@ class AdaptiveLearningStore:
                 outcome="reject",
                 source_id=source_id,
                 run_id=run_id,
-                example=example or phrase_text[:100],
+                example=example or trim_word_boundary(phrase_text, 100),
             )
         return sig
 
@@ -1053,7 +1094,7 @@ class AdaptiveLearningStore:
             outcome="accept",
             source_id=source_id,
             run_id=run_id,
-            payload={"canonical_ref": canonical_ref, "sample_he": phrase_text[:120]},
+            payload={"canonical_ref": canonical_ref, "sample_he": trim_word_boundary(phrase_text, 120)},
             example=canonical_ref,
         )
         return sig
@@ -1094,10 +1135,224 @@ class AdaptiveLearningStore:
         )
         return key
 
+    def record_rt_context_feedback(
+        self,
+        run_id: str,
+        outcomes: Sequence[RTContextFeedback | Mapping[str, Any]],
+    ) -> dict[str, int]:
+        """Record contextual Rashei Tevos disambiguation patterns into `rashei_tevos.learned_rt_context_priors`."""
+        if run_id and self.has_applied_run("rashei_tevos", run_id):
+            return {"recorded": 0, "promoted": 0, "skipped_already_applied": 1}
+        recorded = 0
+        promoted = 0
+        for raw in outcomes:
+            fb = raw if isinstance(raw, RTContextFeedback) else RTContextFeedback.model_validate(raw)
+            abbr_norm = norm_quotes(strip_diacritics(fb.abbr)).strip()
+            exp_clean = fb.expanded_he.strip()
+            if not abbr_norm or not exp_clean:
+                continue
+            prev_c = _strip_edge_punct(fb.prev_tok)
+            next_c = _strip_edge_punct(fb.next_tok)
+            obs = "accept" if fb.accepted else "reject"
+            keys_payloads: list[tuple[str, dict[str, str]]] = []
+            if prev_c and len(prev_c) >= 2 and prev_c not in STOPWORDS_HE:
+                keys_payloads.append(
+                    (
+                        f"prev:{abbr_norm}:{prev_c}->{exp_clean}",
+                        {"direction": "prev", "abbr": abbr_norm, "neighbor": prev_c, "expanded_he": exp_clean},
+                    )
+                )
+            if next_c and len(next_c) >= 2 and next_c not in STOPWORDS_HE:
+                keys_payloads.append(
+                    (
+                        f"next:{abbr_norm}:{next_c}->{exp_clean}",
+                        {"direction": "next", "abbr": abbr_norm, "neighbor": next_c, "expanded_he": exp_clean},
+                    )
+                )
+            for rkey, pay in keys_payloads:
+                prev_st, new_st = self.record_observation(
+                    "rashei_tevos",
+                    "learned_rt_context_priors",
+                    rkey,
+                    outcome=obs,
+                    source_id=fb.maamar_id,
+                    run_id=run_id,
+                    example=trim_word_boundary(fb.example or f"{prev_c} {abbr_norm} {next_c}", 120),
+                    payload=pay,
+                )
+                recorded += 1
+                if prev_st != "promoted" and new_st == "promoted":
+                    promoted += 1
+        if run_id:
+            self.mark_run_applied("rashei_tevos", run_id)
+        return {"recorded": recorded, "promoted": promoted, "skipped_already_applied": 0}
+
+    def lookup_rt_context_prior(
+        self,
+        abbr: str,
+        *,
+        prev_tok: str = "",
+        next_tok: str = "",
+        allowed_options: Sequence[str] = (),
+    ) -> str | None:
+        """Return a promoted/pinned contextual expansion for `abbr` matching `prev_tok` or `next_tok`."""
+        abbr_norm = norm_quotes(strip_diacritics(abbr or "")).strip()
+        if not abbr_norm:
+            return None
+        prev_c = _strip_edge_punct(prev_tok)
+        next_c = _strip_edge_punct(next_tok)
+        allowed = set(allowed_options) if allowed_options else None
+        payloads = self.get_active_payloads("rashei_tevos", "learned_rt_context_priors")
+        for direction, nbr in (("next", next_c), ("prev", prev_c)):
+            if not nbr:
+                continue
+            prefix = f"{direction}:{abbr_norm}:{nbr}->"
+            for k, pay in sorted(payloads.items()):
+                if not k.startswith(prefix):
+                    continue
+                exp = str(pay.get("expanded_he") or "").strip()
+                if exp and (allowed is None or exp in allowed):
+                    return exp
+        return None
+
+    def record_external_resolution_feedback(
+        self,
+        run_id: str,
+        outcomes: Sequence[ExternalResolutionFeedback],
+    ) -> dict[str, int]:
+        """Record verified or rejected external-source citation resolutions into `external_sources`."""
+        if run_id and self.has_applied_run("external_sources", run_id):
+            return {"recorded": 0, "skipped_already_applied": 1}
+        recorded = 0
+        for row in outcomes:
+            fb = row if isinstance(row, ExternalResolutionFeedback) else ExternalResolutionFeedback.model_validate(row)
+            disp_key = _strip_edge_punct(fb.display_ref_he)
+            sref = fb.sefaria_ref.strip()
+            provider = fb.source_provider.strip()
+            accepted = bool(fb.accepted)
+            mid = fb.maamar_id.strip()
+            if not disp_key or not sref:
+                continue
+            self.record_channel_metric(
+                "external_sources",
+                f"provider:{provider or 'unknown'}",
+                outcome="accepted" if accepted else "rejected",
+            )
+            if accepted:
+                payload_obj = LearnedExternalResolution(
+                    display_ref_he=disp_key,
+                    sefaria_ref=sref,
+                    source_provider=provider,
+                    category=fb.category.strip(),
+                )
+                self.record_observation(
+                    "external_sources",
+                    "learned_external_resolutions",
+                    f"{disp_key}=>{sref}",
+                    outcome="accept",
+                    source_id=mid,
+                    run_id=run_id,
+                    example=trim_word_boundary(fb.anchor_text or disp_key, 120),
+                    payload=payload_obj.model_dump(),
+                )
+            else:
+                self.record_observation(
+                    "external_sources",
+                    "rejected_external_candidates",
+                    f"{disp_key}=>{sref}",
+                    outcome="reject",
+                    source_id=mid,
+                    run_id=run_id,
+                    example=trim_word_boundary(fb.anchor_text or disp_key, 120),
+                )
+            recorded += 1
+        if run_id:
+            self.mark_run_applied("external_sources", run_id)
+        return {"recorded": recorded, "skipped_already_applied": 0}
+
+    def lookup_learned_external_resolution(self, display_ref_he: str) -> LearnedExternalResolution | None:
+        """Return promoted/pinned typed `LearnedExternalResolution` matching normalized `display_ref_he`."""
+        disp_key = _strip_edge_punct(display_ref_he or "")
+        if not disp_key:
+            return None
+        prefix = f"{disp_key}=>"
+        for k, pay in sorted(self.get_active_payloads("external_sources", "learned_external_resolutions").items()):
+            if k.startswith(prefix) and isinstance(pay, Mapping):
+                return LearnedExternalResolution.model_validate(pay)
+        return None
+
+    def record_expounder_feedback(
+        self,
+        run_id: str,
+        outcomes: Sequence[ExpounderFeedback],
+    ) -> dict[str, int]:
+        """Record post-Canary Stage 2 expounder outcomes into `expounder` buckets."""
+        if run_id and self.has_applied_run("expounder", run_id):
+            return {"recorded": 0, "skipped_already_applied": 1}
+        recorded = 0
+        for row in outcomes:
+            fb = row if isinstance(row, ExpounderFeedback) else ExpounderFeedback.model_validate(row)
+            base_ref = fb.base_ref.strip()
+            cand_ref = fb.cand_ref.strip()
+            accepted = bool(fb.accepted)
+            mid = fb.maamar_id.strip()
+            if not base_ref or not cand_ref:
+                continue
+            obs = "accept" if accepted else "reject"
+            self.record_channel_metric("expounder", "expounder_s2", outcome="accepted" if accepted else "rejected")
+            self.record_observation(
+                "expounder",
+                "rejected_expounder_pairs",
+                f"{base_ref}=>{cand_ref}",
+                outcome=obs,
+                source_id=mid,
+                run_id=run_id,
+                example=trim_word_boundary(fb.angle_label_he or cand_ref, 120),
+            )
+            self.record_observation(
+                "expounder",
+                "noisy_expounder_refs",
+                cand_ref,
+                outcome=obs,
+                source_id=mid,
+                run_id=run_id,
+                example=base_ref,
+            )
+            recorded += 1
+        if run_id:
+            self.mark_run_applied("expounder", run_id)
+        return {"recorded": recorded, "skipped_already_applied": 0}
+
+    def is_rejected_expounder(self, base_ref: str, cand_ref: str) -> bool:
+        """Return True if `(base_ref, cand_ref)` or `cand_ref` is suppressed by active `expounder` rules."""
+        b = str(base_ref or "").strip()
+        c = str(cand_ref or "").strip()
+        if not c:
+            return False
+        if f"{b}=>{c}" in self.get_active_set("expounder", "rejected_expounder_pairs"):
+            return True
+        return c in self.get_active_set("expounder", "noisy_expounder_refs")
+
+
+_LEARNING_STORE_FILE_CACHE: FileBackedCache[AdaptiveLearningStore] = FileBackedCache(AdaptiveLearningStore.load)
+
 
 def load_learning_store(path: Path | str | None = None) -> AdaptiveLearningStore:
     """Convenience loader for `AdaptiveLearningStore.load(path)`."""
     return AdaptiveLearningStore.load(path)
+
+
+def get_cached_learning_store(path: Path | str | None = None) -> AdaptiveLearningStore:
+    """Return an `mtime_ns`-cached `AdaptiveLearningStore` for read-only callers."""
+    target = Path(path) if path is not None else DEFAULT_LEARNING_PATH
+    if not target.exists():
+        return AdaptiveLearningStore.load(target)
+    return _LEARNING_STORE_FILE_CACHE.get(target)
+
+
+def clear_learning_store_cache() -> None:
+    """Clear the in-process `FileBackedCache` for `AdaptiveLearningStore`."""
+    _LEARNING_STORE_FILE_CACHE.clear()
 
 
 def record_typo_run_feedback(
@@ -1168,7 +1423,7 @@ def record_typo_run_feedback(
         if not orig:
             continue
         mid = str(cand.get("maamar_id") or "").strip()
-        ctx = str(cand.get("context_raw") or "")[:100]
+        ctx = trim_word_boundary(str(cand.get("context_raw") or ""), 100)
         chans = list(cand.get("channels") or [])
 
         final_outcome: str | None = None
@@ -1236,8 +1491,27 @@ def record_typo_run_feedback(
     return {"skipped_already_applied": False, "run_id": run_id, **counts}
 
 
-def _strip_edge_punct(tok: str) -> str:
-    return norm_quotes(strip_diacritics(tok or "")).strip(".,;:?!()[]\"'׳״–—-")
+_strip_edge_punct = strip_edge_punct
+
+
+def load_nikud_rule_excluded_stems(rules_path: Path | None = None) -> set[str]:
+    """Load context-dependent homograph stems from `rabbinic_nikud_rules.json` (`rules[].stem`).
+
+    Fails loudly if an existing rules file cannot be read or parsed so callers never proceed
+    into authoritative `mine_corpus_nikud_consensus` writes with an empty exclusion set.
+    """
+    eff_path = (ROOT / "local_db" / "rabbinic_nikud_rules.json") if rules_path is None else Path(rules_path)
+    if not eff_path.exists():
+        return set()
+    raw = fast_loads(eff_path.read_bytes())
+    if not isinstance(raw, Mapping):
+        raise ValueError(f"Invalid rabbinic_nikud_rules.json at {eff_path}: expected JSON object")
+    rules = raw.get("rules")
+    if not isinstance(rules, list):
+        raise ValueError(f"Invalid rabbinic_nikud_rules.json at {eff_path}: missing 'rules' list")
+    return {
+        str(r.get("stem") or "").strip() for r in rules if isinstance(r, Mapping) and str(r.get("stem") or "").strip()
+    }
 
 
 def sync_contextual_overrides_to_learning(
@@ -1401,6 +1675,73 @@ def sync_contextual_overrides_to_learning(
 
     store.mark_run_applied("nikud", run_id)
     return {"processed": processed, "promoted": promoted, "skipped_mismatch": skipped_mismatch}
+
+
+def sync_rt_overrides_to_learning(
+    overrides_path: Path,
+    shards_dir: Path,
+    store: AdaptiveLearningStore,
+    *,
+    run_id: str = "rt_contextual_override_sync",
+) -> dict[str, int]:
+    """Promote recurring contextual Rashei Tevos overrides into transferable `rashei_tevos` priors."""
+    if not overrides_path.exists() or not shards_dir.exists():
+        return {"recorded": 0, "promoted": 0, "skipped_already_applied": 0}
+    if store.has_applied_run("rashei_tevos", run_id):
+        return {"recorded": 0, "promoted": 0, "skipped_already_applied": 1}
+
+    raw_doc = fast_loads(overrides_path.read_bytes())
+    ov_map = raw_doc.get("overrides", raw_doc) if isinstance(raw_doc, dict) else {}
+    if not isinstance(ov_map, dict):
+        return {"recorded": 0, "promoted": 0, "skipped_already_applied": 0}
+
+    by_mid: dict[str, list[tuple[int, int, str, str]]] = defaultdict(list)
+    for ckey, expanded in ov_map.items():
+        if not isinstance(ckey, str) or not isinstance(expanded, str) or not expanded.strip():
+            continue
+        parts = ckey.split(":", 3)
+        if len(parts) != 4 or not parts[1].isdigit() or not parts[2].isdigit():
+            continue
+        by_mid[parts[0]].append((int(parts[1]), int(parts[2]), parts[3], expanded.strip()))
+
+    shards_by_mid: dict[str, dict[str, Any]] = {}
+    for sp in sorted(shards_dir.rglob("*.json")):
+        if sp.stem not in by_mid:
+            continue
+        try:
+            doc = fast_loads(sp.read_bytes())
+            if isinstance(doc, dict) and doc.get("maamar_id"):
+                shards_by_mid[str(doc["maamar_id"])] = doc
+        except (OSError, ValueError) as exc:
+            log.debug("Failed reading shard %s during RT learning sync: %s", sp, exc)
+
+    feedback_items: list[RTContextFeedback] = []
+    for mid, items in sorted(by_mid.items()):
+        doc = shards_by_mid.get(mid)
+        if not doc:
+            continue
+        segs = {int(s["seg_index"]): str(s.get("source_raw") or "") for s in doc.get("segments") or []}
+        for si, cpos, abbr, expanded in items:
+            raw = segs.get(si, "")
+            if not raw or not (0 <= cpos < len(raw)):
+                continue
+            left_toks = re.findall(r"\S+", raw[:cpos])
+            right_toks = re.findall(r"\S+", raw[cpos + len(abbr) :])
+            prev_t = left_toks[-1] if left_toks else ""
+            next_t = right_toks[0] if right_toks else ""
+            snip = " ".join(left_toks[-2:] + [abbr] + right_toks[:2])
+            feedback_items.append(
+                RTContextFeedback(
+                    maamar_id=mid,
+                    abbr=abbr,
+                    expanded_he=expanded,
+                    prev_tok=prev_t,
+                    next_tok=next_t,
+                    accepted=True,
+                    example=trim_word_boundary(snip, 120),
+                )
+            )
+    return store.record_rt_context_feedback(run_id, feedback_items)
 
 
 def record_nikud_repair_feedback(
@@ -1704,11 +2045,7 @@ def _main() -> int:
         print("Synced nikud contextual overrides:", res)
         return 0
     if args.mine_nikud_consensus:
-        rules_path = ROOT / "local_db" / "rabbinic_nikud_rules.json"
-        excl_stems: set[str] = set()
-        if rules_path.exists():
-            rdoc = fast_loads(rules_path.read_text(encoding="utf-8"))
-            excl_stems = {str(r.get("stem") or "") for r in rdoc.get("rules") or [] if r.get("stem")}
+        excl_stems = load_nikud_rule_excluded_stems()
         res = AdaptiveLearningStore.locked_update(
             Path(args.learning_path),
             lambda store: mine_corpus_nikud_consensus(

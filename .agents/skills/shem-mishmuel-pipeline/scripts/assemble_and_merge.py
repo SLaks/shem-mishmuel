@@ -70,6 +70,7 @@ from smlib.citation_scorer import (
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
 from smlib.corpus_quote_memory import build_corpus_quote_memory, find_memory_quote_matches, load_corpus_quote_memory
 from smlib.editorial_sync import solve_sub_segment_boundaries
+from smlib.hebrew_ref_data import SHARED_TITLES_HE
 from smlib.hebrew_text import trim_word_boundary
 from smlib.io import fast_loads
 from smlib.schemas import OptionCBlindVerdict, resolve_citation_mode_and_status
@@ -80,8 +81,11 @@ from smlib.catalog import (
     VALID_RELS,
     VALID_ROLES,
     VOLUME_META,
+    build_special_occasions_index,
     classify_citation_usage,
+    default_opening_anchor_for_section,
 )
+from smlib.works_registry import get_works_registry
 from smlib.hebrew_text import DIACRITICS_RE, enforce_exact_consonants, strip_diacritics
 from smlib.io import atomic_write_json, atomic_write_text, open_readonly_or_empty_sqlite, open_sqlite
 from smlib.logging_utils import SkipCounter, get_logger
@@ -180,13 +184,7 @@ def sync_opening_anchor(
             "focus_quote_he": quote_req or trim_word_boundary(first_c["source_anchor"]["exact_text"], 90),
         }
 
-    _section_defaults = {
-        "chanukah": ("Shabbat 21b:11", "שבת כ״א ע״ב"),
-        "vayeshev": ("Genesis 37:1", "בראשית ל״ז:א׳"),
-        "miketz": ("Genesis 41:1", "בראשית מ״א:א׳"),
-        "vayigash": ("Genesis 44:18", "בראשית מ״ד:י״ח"),
-    }
-    default_ref, default_he = _section_defaults.get(sec_id, ("Genesis 1:1", "בראשית א׳:א׳"))
+    default_ref, default_he = default_opening_anchor_for_section(sec_id)
     return {
         "display_ref_he": default_he,
         "sefaria_ref": default_ref,
@@ -332,6 +330,33 @@ def record_core_citation_feedback(
                 )
                 if zo is not None:
                     zone_outcomes.append(zo)
+                reg_w = get_works_registry().lookup_sefaria(sref)
+                if reg_w is not None:
+                    zone_hint = str(meta.get("zone_kind") or "")
+                    if not zone_hint or zone_hint in ("opening", "discourse"):
+                        store.record_work_unattributed_outcome(
+                            reg_w.work_id,
+                            accepted=is_acc,
+                            source_id=sm_ref or obj_id,
+                            run_id=optc_cit_run,
+                            example=trim_word_boundary(anchor_txt, 100),
+                        )
+                    if is_acc and zone_hint and reg_w.sefer_he in SHARED_TITLES_HE:
+                        store.record_homonymous_title_prior(
+                            reg_w.sefer_he,
+                            zone_hint,
+                            preferred_work_id=reg_w.work_id,
+                            accepted=True,
+                            source_id=sm_ref or obj_id,
+                            run_id=optc_cit_run,
+                        )
+                if is_acc and float(meta.get("ngram_overlap") or 0.0) < 0.85 and len(anchor_txt.split()) >= 3:
+                    store.record_paraphrase_redirect(
+                        anchor_txt,
+                        sref,
+                        source_id=sm_ref or obj_id,
+                        run_id=optc_cit_run,
+                    )
                 cit_recorded += 1 if is_acc else 2
         elif cclass != "citation" and not par_already:
             ok = v_obj.passes_parallel_merge()
@@ -1907,68 +1932,7 @@ def upgrade_and_rebuild_global_indexes(
             }
         )
 
-    arba_mids = sorted(
-        set(
-            occasion_buckets.get("arba_parshiyos", [])
-            + occasion_buckets.get("parshas_shekalim", [])
-            + occasion_buckets.get("parshas_zachor", [])
-            + occasion_buckets.get("parshas_parah", [])
-            + occasion_buckets.get("parshas_hachodesh", [])
-        )
-    )
-    special_occasions_index = [
-        {
-            "bucket_id": "shabbos_chanukah",
-            "group_category": "shabbatot_meyuchadot",
-            "label_he": "שבת חנוכה (וישב ושבת חנוכה)",
-            "description_he": "מאמרים שנאמרו בשבת פרשת וישב שחלה בשבת חנוכה – חיבור אור השבת, יוסף הצדיק והמנורה.",
-            "maamar_ids": sorted(set(occasion_buckets.get("shabbos_chanukah", []))),
-        },
-        {
-            "bucket_id": "rosh_chodesh_tevet",
-            "group_category": "roshei_chadashim",
-            "label_he": "ראש חודש טבת בחנוכה",
-            "description_he": "מאמרי ראש חודש טבת החל בתוך ימי חנוכה ותורת ה'אבני נזר' על תיקון ירחין דעשו.",
-            "maamar_ids": sorted(set(occasion_buckets.get("rosh_chodesh_tevet", []))),
-        },
-        {
-            "bucket_id": "zot_chanukah",
-            "group_category": "yemei_chanukah",
-            "label_he": "זאת חנוכה (היום השמיני)",
-            "description_he": "מאמרים המיוחדים ליום השמיני של חנוכה וסוד חותם האור הנשאר לדורות.",
-            "maamar_ids": sorted(set(occasion_buckets.get("zot_chanukah", []))),
-        },
-        {
-            "bucket_id": "erev_motzaei_shabbos",
-            "group_category": "zmani_shabbos",
-            "label_he": "ערב שבת ומוצאי שבת קודש",
-            "description_he": "מאמרי ערב שבת ומוצאי שבת קודש.",
-            "maamar_ids": sorted(
-                set(occasion_buckets.get("erev_shabbos", []) + occasion_buckets.get("motzaei_shabbos", []))
-            ),
-        },
-        {
-            "bucket_id": "brit_milah_vayeshev",
-            "group_category": "shabbatot_meyuchadot",
-            "label_he": "ברית מילה ושלישי למילה",
-            "description_he": "מאמרי קודש שנאמרו בשמחת ברית המילה וביום השלישי למילה.",
-            "maamar_ids": sorted(set(occasion_buckets.get("brit_milah", []))),
-        },
-        {
-            "bucket_id": "nerot_1_to_8",
-            "group_category": "yemei_chanukah",
-            "label_he": "סדר לילות חנוכה (ליל א׳ עד ליל ח׳)",
-            "description_he": "מאמרי הלילות המסודרים לפי מניין הנרות מליל ראשון ועד ליל שמיני.",
-            "maamar_ids": sorted({m for k, v in occasion_buckets.items() if k.startswith("ner_") for m in v}),
-        },
-        {
-            "bucket_id": "arba_parshiyos_index",
-            "group_category": "arba_parshiyos",
-            "label_he": "ארבע פרשיות (שקלים · זכור · פרה · החודש)",
-            "description_he": "מאמרי ארבע פרשיות הקודמות לחודש ניסן וחג הפסח.",
-            "maamar_ids": arba_mids,
-        },
-    ]
+    special_occasions_index = build_special_occasions_index(occasion_buckets)
 
     prebuilt_toc_doc = {
         "schema_version": "1.0.0",

@@ -51,6 +51,7 @@ from smlib.adaptive_learning import (
     AdaptiveLearningStore,
     record_typo_run_feedback,
     resolve_learning_path,
+    sync_contextual_overrides_to_learning,
 )
 from smlib.batching import derive_run_seed, pack_batches
 from smlib.blind import (
@@ -59,7 +60,7 @@ from smlib.blind import (
     inject_canary_decoys,
     load_typed_verdicts_map,
 )
-from smlib.schemas import TypoBlindVerdict, TypoTriageVerdict
+from smlib.schemas import TypoBlindVerdict, TypoTriageVerdict, load_range_plan
 from smlib.catalog import NODE_CATALOG, SECTION_META_BY_ID
 from smlib.hebrew_norm import (
     int_to_hebrew_gematria,
@@ -1106,11 +1107,11 @@ def resolve_target_scope(
             return mids, None
     plan_p = run_dir / "range_plan.json"
     if plan_p.exists():
-        plan = json.loads(plan_p.read_text(encoding="utf-8"))
+        plan = load_range_plan(run_dir)
         secs = set()
-        for tgt in plan.get("targets", []):
-            if isinstance(tgt, dict) and tgt.get("section_id"):
-                canon = resolve_section_id(str(tgt["section_id"])) or str(tgt["section_id"]).strip().lower()
+        for tgt in plan.targets:
+            canon = resolve_section_id(tgt.section_id) or tgt.section_id.strip().lower()
+            if canon:
                 secs.add(canon)
         if secs:
             return None, secs
@@ -3909,19 +3910,30 @@ def apply_verified_typos_and_nikud(
             if (cands_lrn and triage_dir_lrn.is_dir())
             else {}
         )
-        if total_decoys > 0 and cands_lrn and tverdicts_lrn:
-            learning_updates = AdaptiveLearningStore.locked_update(
-                eff_lrn_path,
-                lambda lstore: record_typo_run_feedback(
-                    lstore,
-                    run_dir.name,
-                    candidates=cands_lrn,
-                    triage_verdicts=tverdicts_lrn,
-                    blind_key_items=key_items,
-                    blind_verdicts=verdicts_map,
-                    protected_geresh=_GERESH_TYPO_WATCHLIST,
-                ),
-            )
+        if (total_decoys > 0 and cands_lrn and tverdicts_lrn) or applied_nikud_fixes > 0:
+
+            def _apply_typo_and_nikud_learning(lstore: AdaptiveLearningStore) -> dict[str, Any]:
+                out_lu: dict[str, Any] = {}
+                if total_decoys > 0 and cands_lrn and tverdicts_lrn:
+                    out_lu = record_typo_run_feedback(
+                        lstore,
+                        run_dir.name,
+                        candidates=cands_lrn,
+                        triage_verdicts=tverdicts_lrn,
+                        blind_key_items=key_items,
+                        blind_verdicts=verdicts_map,
+                        protected_geresh=_GERESH_TYPO_WATCHLIST,
+                    )
+                if applied_nikud_fixes > 0:
+                    out_lu["nikud_bigram_sync"] = sync_contextual_overrides_to_learning(
+                        eff_contextual_overrides_path,
+                        SHARDS_DIR,
+                        lstore,
+                        run_id=f"typo_nikud:{run_dir.name}",
+                    )
+                return out_lu
+
+            learning_updates = AdaptiveLearningStore.locked_update(eff_lrn_path, _apply_typo_and_nikud_learning)
 
     summary = {
         "run_dir": str(run_dir.relative_to(ROOT)) if run_dir.is_relative_to(ROOT) else str(run_dir),

@@ -24,9 +24,17 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import rashei_tevos_resolver as rtr
+from smlib.adaptive_learning import (
+    DEFAULT_LEARNING_PATH,
+    AdaptiveLearningStore,
+    get_cached_learning_store,
+    sync_rt_overrides_to_learning,
+)
+from smlib.batching import pack_batches
 from smlib.blind import gate
-from smlib.hebrew_text import clean_html
-from smlib.io import atomic_write_json, safe_slug
+from smlib.hebrew_text import clean_html, trim_word_boundary
+from smlib.io import atomic_write_json, safe_slug, serialize_json_bytes
+from smlib.schemas import RTDisambiguationDecision, load_corpus_shards, load_range_plan
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -50,7 +58,7 @@ def _context_hint(seg: dict[str, Any], mavo: dict[str, Any]) -> str:
     parts.extend(sb["step_he"] for sb in (seg.get("editorial") or {}).get("sub_segments", []) if sb.get("step_he"))
     if mavo.get("summary_he"):
         parts.append(mavo["summary_he"])
-    return " | ".join(p for p in parts if p)[:220]
+    return trim_word_boundary(" | ".join(p for p in parts if p), 220)
 
 
 def _marked_raw_window(raw: str, start: int, end: int) -> str:
@@ -174,14 +182,10 @@ def collect_run_inventory(run_dir: Path) -> dict[str, Any]:
         if isinstance(units_raw, list):
             return _scan_units_into_inventory(units_raw)
 
-    plan_path = run_dir / "range_plan.json"
-    if not plan_path.exists():
-        raise FileNotFoundError(f"Neither split_units.json, raw_ingested.json, nor range_plan.json exists in {run_dir}")
-
-    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    plan = load_range_plan(run_dir)
     units: list[dict[str, Any]] = []
-    for target in plan.get("targets") or []:
-        sec_id = str(target.get("section_id") or "")
+    for target in plan.targets:
+        sec_id = target.section_id
         sec_slug = safe_slug(sec_id)
         text_cache = SEFARIA_RAW_DIR / f"shem_mishmuel_{sec_slug}_text.json"
         if not text_cache.exists():
@@ -195,8 +199,8 @@ def collect_run_inventory(run_dir: Path) -> dict[str, Any]:
         he_chapters = raw_doc.get("he") or []
         if he_chapters and isinstance(he_chapters[0], str):
             he_chapters = [he_chapters]
-        ch_start = int(target.get("chapter_start") or 1)
-        ch_end = min(int(target.get("chapter_end") or len(he_chapters)), len(he_chapters))
+        ch_start = int(target.chapter_start or 1)
+        ch_end = min(int(target.chapter_end or len(he_chapters)), len(he_chapters))
         for ch_num in range(ch_start, ch_end + 1):
             ch_segs = he_chapters[ch_num - 1]
             if isinstance(ch_segs, str):
@@ -365,13 +369,18 @@ def run_prepare_batches(
             )
 
     raw_by_seg: dict[tuple[str, int], str] = {}
-    if ranker is not None:
-        needed_mids = {it["maamar_id"] for it in items}
-        for sp in sorted(SHARDS_DIR.rglob("*.json")):
-            doc = json.loads(sp.read_text(encoding="utf-8"))
-            if doc.get("maamar_id") in needed_mids:
-                for seg in doc.get("segments") or []:
-                    raw_by_seg[(doc["maamar_id"], int(seg["seg_index"]))] = str(seg.get("source_raw") or "")
+    needed_mids = {it["maamar_id"] for it in items}
+    for mid_s, (_sp, doc) in load_corpus_shards(SHARDS_DIR).items():
+        if mid_s in needed_mids:
+            for seg in doc.get("segments") or []:
+                raw_by_seg[(mid_s, int(seg["seg_index"]))] = str(seg.get("source_raw") or "")
+
+    lrn_store = (
+        get_cached_learning_store(DEFAULT_LEARNING_PATH)
+        if SHARDS_DIR.resolve().is_relative_to(ROOT.resolve())
+        and rtr.CONTEXTUAL_OVERRIDES_PATH.resolve().is_relative_to(ROOT.resolve())
+        else None
+    )
 
     # Persist full item metadata locally; ship lean prompt items to subagents (<= 36 KB per batch)
     meta_by_id: dict[str, dict[str, Any]] = {}
@@ -385,37 +394,47 @@ def run_prepare_batches(
             "char_end": it["char_end"],
             "abbr": it["abbr"],
         }
+        opts_out = list(it["allowed_options"])
         lean_it: dict[str, Any] = {
             "item_id": it["item_id"],
             "abbr": it["abbr"],
-            "allowed_options": it["allowed_options"],
+            "allowed_options": opts_out,
             "raw_context": it["raw_context"],
             "context_hint": it["context_hint"],
         }
+        seg_raw = raw_by_seg.get((it["maamar_id"], int(it["seg_index"])), it["raw_context"])
+        if lrn_store is not None and seg_raw:
+            cs_i, ce_i = int(it["char_start"]), int(it["char_end"])
+            left_t = re.findall(r"\S+", seg_raw[:cs_i])
+            right_t = re.findall(r"\S+", seg_raw[ce_i:])
+            prior_exp = lrn_store.lookup_rt_context_prior(
+                it["abbr"],
+                prev_tok=left_t[-1] if left_t else "",
+                next_tok=right_t[0] if right_t else "",
+                allowed_options=opts_out,
+            )
+            if prior_exp:
+                lean_it["learned_top"] = prior_exp
+                if prior_exp in opts_out:
+                    lean_it["allowed_options"] = [prior_exp] + [o for o in opts_out if o != prior_exp]
         if ranker is not None:
-            seg_raw = raw_by_seg.get((it["maamar_id"], int(it["seg_index"])), it["raw_context"])
             lean_it = _enrich_item_with_bertevot(lean_it, seg_raw, it["char_start"], it["char_end"], ranker)
         lean_items.append(lean_it)
 
     atomic_write_json(BATCHES_DIR / "rtbatch_meta.json", {"count": len(meta_by_id), "items": meta_by_id})
 
-    batches: list[list[dict[str, Any]]] = []
-    cur: list[dict[str, Any]] = []
-    for it in lean_items:
-        trial = cur + [it]
-        b_num = len(batches) + 1
-        payload = json.dumps(
-            {"batch_id": f"rtbatch_{b_num:02d}", "count": len(trial), "items": trial},
+    batches = pack_batches(
+        lean_items,
+        target_bytes=MAX_BATCH_BYTES - 1_500,
+        max_bytes=MAX_BATCH_BYTES - 500,
+        hard_cap_bytes=MAX_BATCH_BYTES,
+        serializer=lambda chunk: json.dumps(
+            {"batch_id": "rtbatch_99", "count": len(chunk), "items": chunk},
             ensure_ascii=False,
             indent=2,
-        )
-        if cur and len(payload.encode("utf-8")) > MAX_BATCH_BYTES:
-            batches.append(cur)
-            cur = [it]
-        else:
-            cur = trial
-    if cur:
-        batches.append(cur)
+        ).encode("utf-8"),
+        min_tail_items=2,
+    )
 
     manifest_batches = []
     for b_idx, b_items in enumerate(batches, 1):
@@ -468,10 +487,9 @@ def run_apply() -> int:
             adoc = json.loads(af.read_text(encoding="utf-8"))
             rows = adoc if isinstance(adoc, list) else adoc.get("items", adoc.get("resolutions", []))
             for row in rows:
-                iid = row.get("item_id") or row.get("id") or ""
-                exp = (row.get("expanded_he") or row.get("exp") or "").strip()
-                if iid in expected_items and exp:
-                    resolutions[iid] = exp
+                dec = RTDisambiguationDecision.model_validate(row)
+                if dec.item_id in expected_items and dec.expanded_he:
+                    resolutions[dec.item_id] = dec.expanded_he
 
         missing = sorted(set(expected_items) - set(resolutions))
         if missing:
@@ -507,11 +525,13 @@ def run_apply() -> int:
     }
     atomic_write_json(rtr.CONTEXTUAL_OVERRIDES_PATH, ov_doc)
 
-    # Apply to all 96 shards without touching source_raw, source_nikud, citations, parallels, or weave
+    # Content-gated update across shards without touching source_raw, source_nikud, citations, parallels, or weave
     total_rt = 0
+    written_shards = 0
     shards = sorted(SHARDS_DIR.rglob("*.json"))
     for p in shards:
         doc = json.loads(p.read_text(encoding="utf-8"))
+        before_bytes = serialize_json_bytes(doc)
         mid = doc["maamar_id"]
         for seg in doc["segments"]:
             sidx = seg["seg_index"]
@@ -523,15 +543,33 @@ def run_apply() -> int:
             )
             seg["rashei_tevos"] = rt_list
             total_rt += len(rt_list)
-        atomic_write_json(p, doc)
+        if serialize_json_bytes(doc) != before_bytes:
+            atomic_write_json(p, doc)
+            written_shards += 1
 
     manifest_path = DATA_DIR / "manifest.json"
-    if manifest_path.exists():
+    if written_shards and manifest_path.exists():
         mdoc = json.loads(manifest_path.read_text(encoding="utf-8"))
         mdoc["generated_at"] = datetime.now(timezone.utc).isoformat()
         atomic_write_json(manifest_path, mdoc)
 
-    print(f"Applied {len(overrides)} contextual overrides across {len(shards)} shards.")
+    if (
+        overrides
+        and SHARDS_DIR.resolve().is_relative_to(ROOT.resolve())
+        and rtr.CONTEXTUAL_OVERRIDES_PATH.resolve().is_relative_to(ROOT.resolve())
+    ):
+        sync_tag = f"rt_apply:{len(overrides)}"
+        AdaptiveLearningStore.locked_update(
+            DEFAULT_LEARNING_PATH,
+            lambda store: sync_rt_overrides_to_learning(
+                rtr.CONTEXTUAL_OVERRIDES_PATH,
+                SHARDS_DIR,
+                store,
+                run_id=sync_tag,
+            ),
+        )
+
+    print(f"Applied {len(overrides)} contextual overrides across {len(shards)} shards ({written_shards} modified).")
     print(f"Total rashei_tevos spans emitted: {total_rt}")
     return 0
 

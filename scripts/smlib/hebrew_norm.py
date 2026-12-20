@@ -10,12 +10,12 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Collection, Iterable, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from .hebrew_text import clean_he, norm_search_consonants, strip_diacritics
+from .hebrew_text import clean_he, clean_html, norm_search_consonants, strip_diacritics
 
 __all__ = [
     "LEXICON_PATH",
@@ -29,6 +29,7 @@ __all__ = [
     "expand_divine_name",
     "expand_piotrkow_contractions",
     "expand_search_abbreviations",
+    "norm_cons",
     "norm_search_text",
     "skeleton_vav_yod",
     "skeleton_word_clean",
@@ -37,6 +38,8 @@ __all__ = [
     "canonical_prefix_free_stem",
     "strip_proclitic_prefix",
     "matches_with_proclitics",
+    "expand_proclitic_stem_map",
+    "expand_proclitic_options_map",
     "point_proclitic_prefix",
     "deduplicate_proclitic_aliases",
     "core_hebrew_stem",
@@ -326,6 +329,11 @@ def expand_search_abbreviations(text: str | None, *, include_aramaic: bool = Tru
     return _WS_RE.sub(" ", s).strip()
 
 
+def norm_cons(text: str | None) -> str:
+    """Unified HTML-stripped, maqaf-safe consonantal search key with Divine-Name normalization."""
+    return expand_divine_name(norm_search_consonants(clean_html(text or "")))
+
+
 def norm_search_text(
     text: str | None,
     *,
@@ -542,6 +550,48 @@ def strip_proclitic_prefix(
 def matches_with_proclitics(token: str, stems: Collection[str]) -> bool:
     """Return True if `token` matches any entry in `stems` with 0-3 valid proclitic prefixes."""
     return strip_proclitic_prefix(token, stems) is not None
+
+
+def expand_proclitic_stem_map(
+    token: str,
+    stem_map: Mapping[str, str],
+    *,
+    exceptions: Mapping[str, str] | None = None,
+    allow_leading_he_drop: bool = False,
+) -> str | None:
+    """Expand `token` using a prefix-free `stem_map`, reattaching any valid 0-3 letter proclitic prefix."""
+    norm = _norm_token_for_prefix(token)
+    if not norm:
+        return None
+    if exceptions and norm in exceptions:
+        return exceptions[norm]
+    hit = strip_proclitic_prefix(norm, stem_map.keys(), allow_leading_he_drop=allow_leading_he_drop)
+    if hit is None:
+        return None
+    prefix, stem = hit
+    base_exp = stem_map[stem]
+    return f"{prefix}{base_exp}" if prefix else base_exp
+
+
+def expand_proclitic_options_map(
+    token: str,
+    options_map: Mapping[str, Sequence[str]],
+    *,
+    exceptions: Mapping[str, Sequence[str]] | None = None,
+    allow_leading_he_drop: bool = False,
+) -> list[str] | None:
+    """Expand polysemous `token` using a prefix-free `options_map`, prefixing every candidate option."""
+    norm = _norm_token_for_prefix(token)
+    if not norm:
+        return None
+    if exceptions and norm in exceptions:
+        return list(exceptions[norm])
+    hit = strip_proclitic_prefix(norm, options_map.keys(), allow_leading_he_drop=allow_leading_he_drop)
+    if hit is None:
+        return None
+    prefix, stem = hit
+    opts = options_map[stem]
+    return [f"{prefix}{opt}" if prefix else str(opt) for opt in opts]
 
 
 def _split_first_pointed_cluster(pointed: str) -> tuple[str, str, str]:

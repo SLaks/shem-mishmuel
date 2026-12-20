@@ -28,7 +28,10 @@ from pathlib import Path
 from typing import Any, Callable
 
 from smlib.hebrew_norm import (
+    expand_proclitic_options_map,
+    expand_proclitic_stem_map,
     expand_search_abbreviations,
+    matches_with_proclitics,
     parse_canonical_hebrew_gematria,
     strip_proclitic_prefix,
 )
@@ -972,111 +975,79 @@ STRUCTURAL_CHAPTERS: dict[str, str] = {
     'ה"ב': "הלכה ב׳",
 }
 
+# Strictly prefix-free canonical geresh abbreviation stems (proclitics 0-3 letters attached dynamically).
 GERESH_UNAMBIGUOUS: dict[str, str] = {
-    "וכו'": "וכולי",
     "כו'": "כולי",
     "וגו'": "וגומר",
     "אפי'": "אפילו",
-    "ואפי'": "ואפילו",
-    "שאפי'": "שאפילו",
-    "דאפי'": "דאפילו",
-    "שאפו'": "שאפילו (דפוס: שאפו')",
     "בחי'": "בחינת",
-    "בבחי'": "בבחינת",
-    "ובבחי'": "ובבחינת",
-    "לבחי'": "לבחינת",
-    "מבחי'": "מבחינת",
-    "מהבחי'": "מהבחינת",
-    "הבחי'": "הבחינה",
-    "ובחי'": "ובחינת",
-    "שבחי'": "שבחינת",
-    "שבבחי'": "שבבחינת",
-    "כבחי'": "כבחינת",
     "שנא'": "שנאמר",
     "שכ'": "שכתוב",
     "תוס'": "תוספות",
-    "בתוס'": "בתוספות",
-    "ובתוס'": "ובתוספות",
-    "התוס'": "התוספות",
-    "והתוס'": "והתוספות",
-    "ותוס'": "ותוספות",
-    "ולתוס'": "ולתוספות",
-    "דתוס'": "דתוספות",
-    "שהתוס'": "שהתוספות",
     "מהל'": "מהלכות",
     "סי'": "סימן",
     "מס'": "מסכת",
-    "במס'": "במסכת",
-    "בגמ'": "בגמרא",
-    "בס'": "בספר",
+    "גמ'": "גמרא",
+    "ס'": "ספר",
     "קו'": "קושית",
-    "וכקו'": "וכקושית",
-    "ועי'": "ועיין",
     "עי'": "עיין",
-    "אד'": "שם אדני",
-    "אדנ'": "שם אדני",
-    "בדאו'": "בדאורייתא",
-    "הפי'": "הפירוש",
-    "והפי'": "והפירוש",
-    "בפי'": "בפירוש",
-    "לפי'": "לפירוש",
-    "וכפי'": "וכפירוש",
-    "כפי'": "כפירוש",
-    "שהפי'": "שהפירוש",
-    "בחו'": "בבחינת (דפוס: בחו')",
+    "דאו'": "דאורייתא",
+}
+
+_RABI_GERESH_MAP: dict[str, str] = {
     "ר'": "רבי",
     "ור'": "ורבי",
     "לר'": "לרבי",
     "שר'": "שרבי",
 }
 
+_GERESH_UNAMBIGUOUS_EXCEPTIONS: dict[str, str] = {
+    "הבחי'": "הבחינה",
+    "שאפו'": "שאפילו (דפוס: שאפו')",
+    "בחו'": "בבחינת (דפוס: בחו')",
+    "אד'": "שם אדני",
+    "אדנ'": "שם אדני",
+}
+
+# Strictly prefix-free polysemous geresh stems (options prefixed dynamically with any 0-3 letter proclitic stack).
 POLYSEMOUS_GERESH: dict[str, list[str]] = {
     "פ'": ["פרשת", "פרשה", "פרק"],
-    "בפ'": ["בפרשת", "בפרק", "בפרשה"],
-    "ובפ'": ["ובפרשת", "ובפרק", "ובפרשה"],
-    "ופי'": ["ופירש", "ופירוש"],
-    "שפי'": ["שפירש", "שפירוש"],
     "פי'": ["פירוש", "פירש"],
     "בר'": ["ברבי", "בן רב"],
 }
 
-COMMENTATOR_FOLLOWERS = (
-    'הרמב"ן',
+# Strictly prefix-free commentator followers (matched dynamically with proclitics).
+COMMENTATOR_FOLLOWERS: tuple[str, ...] = (
     'רמב"ן',
-    'הרמב"ם',
     'רמב"ם',
-    'המהר"ל',
     'מהר"ל',
-    'האריז"ל',
     'אריז"ל',
-    'האר"י',
-    'הרש"י',
+    'אר"י',
     'רש"י',
     "רבינו",
-    "הספורנו",
     "ספורנו",
-    "הטור",
-    'הב"י',
-    'הט"ז',
-    'הסמ"ג',
-    'הראב"ד',
-    'הרשב"א',
-    'הריטב"א',
-    'הרד"ק',
-    "האלשיך",
-    'המהרש"א',
+    "טור",
+    'ב"י',
+    'ט"ז',
+    'סמ"ג',
+    'ראב"ד',
+    'רשב"א',
+    'ריטב"א',
+    'רד"ק',
+    "אלשיך",
+    'מהרש"א',
     'אדמו"ר',
     'אאמו"ר',
-    "המגיד",
+    "מגיד",
     'כ"ק',
-    "הרב",
+    "רב",
     "רבי",
     "בעל",
-    "השפת",
-    'השל"ה',
-    'הב"ח',
-    'הרמ"ז',
-    'הרמ"ע',
+    "שפת",
+    'של"ה',
+    'ב"ח',
+    'רמ"ז',
+    'רמ"ע',
 )
 
 
@@ -1164,24 +1135,12 @@ def is_exempt_gershayim_token(raw: str, start: int, end: int, norm_tok: str) -> 
 
 
 def _resolve_commentator(norm_tok: str) -> str | None:
-    pirshi_map = {
-        'פירש"י': 'פירוש רש"י (רבי שלמה יצחקי)',
-        'ופירש"י': 'ופירוש רש"י (רבי שלמה יצחקי)',
-        'שפירש"י': 'שפירש רש"י (רבי שלמה יצחקי)',
-        'דפירש"י': 'דפירש רש"י (רבי שלמה יצחקי)',
-        'כפירש"י': 'כפירוש רש"י (רבי שלמה יצחקי)',
-        'וכפירש"י': 'וכפירוש רש"י (רבי שלמה יצחקי)',
-        'בפירש"י': 'בפירוש רש"י (רבי שלמה יצחקי)',
-        'פרש"י': 'פירוש רש"י (רבי שלמה יצחקי)',
-        'ופרש"י': 'ופירוש רש"י (רבי שלמה יצחקי)',
-        'שפרש"י': 'שפירש רש"י (רבי שלמה יצחקי)',
-        'דפרש"י': 'דפירש רש"י (רבי שלמה יצחקי)',
-        'כפרש"י': 'כפירוש רש"י (רבי שלמה יצחקי)',
-        'וכפרש"י': 'וכפירוש רש"י (רבי שלמה יצחקי)',
-        'בפרש"י': 'בפירוש רש"י (רבי שלמה יצחקי)',
-    }
-    if norm_tok in pirshi_map:
-        return pirshi_map[norm_tok]
+    pirshi_hit = strip_proclitic_prefix(norm_tok, ('פירש"י', 'פרש"י'), allow_leading_he_drop=False)
+    if pirshi_hit is not None:
+        pf, _stem = pirshi_hit
+        if pf in ("ש", "ד"):
+            return f'{pf}פירש רש"י (רבי שלמה יצחקי)'
+        return f'{pf}פירוש רש"י (רבי שלמה יצחקי)'
 
     for base, (bare_exp, def_exp, _short) in COMMENTATOR_SPEC.items():
         if not norm_tok.endswith(base):
@@ -1258,7 +1217,7 @@ def _det_polysemous_shortcut(norm_tok: str, raw: str, start: int, end: int) -> s
     # `כמ"ש` / `וכמ"ש`: before commentator -> כמו שכתב; before חז"ל/רז"ל -> כמו שאמרו
     if norm_tok in ('כמ"ש', 'וכמ"ש'):
         conj = "ו" if norm_tok.startswith("ו") else ""
-        if any(nw_clean == c or next_word.startswith(c) for c in COMMENTATOR_FOLLOWERS):
+        if matches_with_proclitics(nw_clean, COMMENTATOR_FOLLOWERS):
             return f"{conj}כמו שכתב"
         if nw_clean in ('חז"ל', 'רז"ל', 'חכז"ל', 'חכמז"ל', "רבותינו", "אבותינו"):
             return f"{conj}כמו שאמרו"
@@ -1420,10 +1379,11 @@ def resolve_geresh_token(raw: str, start: int, end: int, norm_tok: str) -> tuple
                 return hilchos_map[norm_tok], None, "deterministic_geresh_hilchos"
         return None, None, "skip_divine_name"
 
-    if norm_tok in ("פ'", "בפ'", "ובפ'"):
+    pe_hit = strip_proclitic_prefix(norm_tok, ("פ'",), allow_leading_he_drop=False)
+    if pe_hit is not None:
         if re.search(r"(?:אות)\s+$", left_ctx):
             return None, None, "skip_letter_name"
-        pf = norm_tok[:-2]
+        pf = pe_hit[0]
         # Deterministically separate `פרשה` before Hebrew numeral vs `פרשת` before named Torah parsha!
         if re.match(r"^\s+(?:[א-ת]{1,3}\"[א-ת]{1,2}|[א-ט]')", right_ctx):
             return f"{pf}פרשה", None, "deterministic_geresh_parsha_num"
@@ -1432,23 +1392,40 @@ def resolve_geresh_token(raw: str, start: int, end: int, norm_tok: str) -> tuple
             right_ctx,
         ):
             return f"{pf}פרשת", None, "deterministic_geresh_parsha_name"
-        return None, POLYSEMOUS_GERESH[norm_tok], "polysemous_geresh"
+        p_opts = expand_proclitic_options_map(norm_tok, POLYSEMOUS_GERESH)
+        return None, p_opts, "polysemous_geresh"
 
-    if norm_tok in ("ר'", "ור'", "לר'", "שר'", "בר'"):
-        if norm_tok == "בר'":
-            return None, POLYSEMOUS_GERESH["בר'"], "polysemous_geresh"
-        return GERESH_UNAMBIGUOUS[norm_tok], None, "deterministic_geresh"
+    bar_hit = strip_proclitic_prefix(norm_tok, ("בר'",), allow_leading_he_drop=False)
+    if bar_hit is not None and bar_hit[0] in ("", "ו", "ש", "ד"):
+        pf_bar = bar_hit[0]
+        return None, [f"{pf_bar}{opt}" for opt in POLYSEMOUS_GERESH["בר'"]], "polysemous_geresh"
+    if norm_tok in _RABI_GERESH_MAP:
+        return _RABI_GERESH_MAP[norm_tok], None, "deterministic_geresh"
 
-    if norm_tok in ("ופי'", "שפי'", "פי'"):
-        return None, POLYSEMOUS_GERESH[norm_tok], "polysemous_geresh"
+    pi_hit = strip_proclitic_prefix(norm_tok, ("פי'",), allow_leading_he_drop=False)
+    if pi_hit is not None and pi_hit[0] in ("", "ו", "ש", "ד", "ב", "וב", "ל", "כ", "וכ"):
+        pf_pi = pi_hit[0]
+        if pf_pi in ("", "ו", "ש"):
+            return None, [f"{pf_pi}{opt}" for opt in POLYSEMOUS_GERESH["פי'"]], "polysemous_geresh"
+        return f"{pf_pi}פירוש", None, "deterministic_geresh"
 
     if norm_tok in ("אד'", "אדנ'", "ואד'"):
         if "הוי'" in left_ctx or "שם" in left_ctx:
             return ("ואדני" if norm_tok.startswith("ו") else "שם אדני"), None, "deterministic_geresh"
         return None, None, "skip_non_abbr_geresh"
 
-    if norm_tok in GERESH_UNAMBIGUOUS:
-        return GERESH_UNAMBIGUOUS[norm_tok], None, "deterministic_geresh"
+    habchi_hit = strip_proclitic_prefix(norm_tok, ("הבחי'",), allow_leading_he_drop=False)
+    if habchi_hit is not None:
+        return f"{habchi_hit[0]}הבחינה", None, "deterministic_geresh"
+
+    if norm_tok in _GERESH_UNAMBIGUOUS_EXCEPTIONS:
+        return _GERESH_UNAMBIGUOUS_EXCEPTIONS[norm_tok], None, "deterministic_geresh"
+
+    # Guard bare 1-letter gematria `ס'` unless prefixed (`בס'`, `ובס'`, `לס'`, etc.)
+    if norm_tok != "ס'":
+        g_exp = expand_proclitic_stem_map(norm_tok, GERESH_UNAMBIGUOUS, exceptions=_GERESH_UNAMBIGUOUS_EXCEPTIONS)
+        if g_exp is not None:
+            return g_exp, None, "deterministic_geresh"
 
     return None, None, "skip_elision_or_unknown"
 
@@ -1459,13 +1436,15 @@ def _heuristic_fallback_polysemous(norm_tok: str, raw: str, start: int, end: int
         if raw[end : end + 1] in (",", ".", ":", ";"):
             return "עד כאן"
         return "על כן"
-    if norm_tok in ("פ'", "בפ'", "ובפ'"):
-        pf = norm_tok[:-2]
+    pe_fb = strip_proclitic_prefix(norm_tok, ("פ'",), allow_leading_he_drop=False)
+    if pe_fb is not None:
+        pf = pe_fb[0]
         if re.match(r"^\s+(?:[א-ת]+\"[א-ת]+|ראשון|שני|שלישי|חלק|החבית|המניח)", right_ctx):
             return f"{pf}פרק"
         return f"{pf}פרשת"
-    if norm_tok == "בר'":
-        return "ברבי"
+    bar_fb = strip_proclitic_prefix(norm_tok, ("בר'",), allow_leading_he_drop=False)
+    if bar_fb is not None and bar_fb[0] in ("", "ו", "ש", "ד"):
+        return f"{bar_fb[0]}ברבי"
     return opts[0]
 
 

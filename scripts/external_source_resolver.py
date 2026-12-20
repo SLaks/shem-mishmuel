@@ -65,10 +65,17 @@ from smlib import hebrew_norm as hn
 from smlib import hebrew_ref_data as hrd
 from smlib import net
 from smlib import work_matcher as wm
+from smlib.adaptive_learning import (
+    DEFAULT_LEARNING_PATH,
+    AdaptiveLearningStore,
+    get_cached_learning_store,
+    resolve_learning_path,
+)
 from smlib.audits_store import load_audits_doc
 from smlib.blind import gate
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
 from smlib.hebrew_text import clean_he, trim_word_boundary
+from smlib.schemas import ExternalResolutionFeedback, extract_run_maamar_ids, resolve_run_scope
 from smlib.io import (
     atomic_write_json,
     atomic_write_text,
@@ -3431,11 +3438,17 @@ def run_apply(
 
     scoped_mids: set[str] | None = None
     if run_dir:
-        det_p = Path(run_dir) / "deterministic_packets.json"
-        if det_p.exists():
-            scoped_mids = {p["maamar_id"] for p in json.loads(det_p.read_text(encoding="utf-8")) if p.get("maamar_id")}
-        elif items:
-            scoped_mids = {str(it["maamar_id"]) for it in items if it.get("maamar_id")}
+        rdir = Path(run_dir)
+        if (rdir / "range_plan.json").is_file():
+            scope = resolve_run_scope(rdir, SHARDS_DIR)
+            if scope.maamar_ids:
+                scoped_mids = set(scope.maamar_ids)
+        if scoped_mids is None:
+            pkt_mids = extract_run_maamar_ids(rdir)
+            if pkt_mids:
+                scoped_mids = pkt_mids
+            elif items:
+                scoped_mids = {str(it["maamar_id"]) for it in items if it.get("maamar_id")}
 
     fetch_state = {}
     if FETCH_STATE_PATH.exists():
@@ -3486,6 +3499,19 @@ def run_apply(
                 for mapped in hebrew_display_to_sefaria_refs(cit["display_ref_he"], req_refs):
                     if mapped not in req_refs:
                         req_refs.append(mapped)
+                eff_lp_read = (
+                    resolve_learning_path(Path(run_dir), repo_root=ROOT)
+                    if run_dir
+                    else (DEFAULT_LEARNING_PATH if SHARDS_DIR.resolve().is_relative_to(ROOT.resolve()) else None)
+                )
+                if eff_lp_read is not None:
+                    learned_ext = get_cached_learning_store(eff_lp_read).lookup_learned_external_resolution(
+                        cit["display_ref_he"]
+                    )
+                    if learned_ext is not None and learned_ext.sefaria_ref:
+                        l_sref = learned_ext.sefaria_ref
+                        if l_sref not in req_refs:
+                            req_refs.insert(0, l_sref)
 
                 seg_raw = segs_by_idx.get(cit["seg_index"], {}).get("source_raw") or ""
                 ctx_slice = seg_raw[anc["char_start"] : min(len(seg_raw), anc["char_end"] + 140)] if seg_raw else ""
@@ -3549,8 +3575,8 @@ def run_apply(
                             "display_ref_he": cit["display_ref_he"],
                             "sefaria_ref": cit["sefaria_ref"],
                             "overlap": res.get("overlap", 1.0),
-                            "anchor": anc["exact_text"][:75],
-                            "excerpt_prefix": cit["canonical_excerpt_he"][:95],
+                            "anchor": trim_word_boundary(anc["exact_text"], 75),
+                            "excerpt_prefix": trim_word_boundary(cit["canonical_excerpt_he"], 95),
                         }
                     )
                 else:
@@ -3599,6 +3625,29 @@ def run_apply(
         extra_meta_by_cid=extra_meta_by_cid,
     )
     unresolved_doc = commit_res["unresolved_doc"]
+
+    eff_lp = (
+        resolve_learning_path(Path(run_dir), repo_root=ROOT)
+        if run_dir
+        else (DEFAULT_LEARNING_PATH if SHARDS_DIR.resolve().is_relative_to(ROOT.resolve()) else None)
+    )
+    if promoted and eff_lp is not None:
+        ext_outcomes = [
+            ExternalResolutionFeedback(
+                maamar_id=str(p["maamar_id"]),
+                display_ref_he=str(p["display_ref_he"]),
+                sefaria_ref=str(p["sefaria_ref"]),
+                source_provider=str(p["provider"]),
+                anchor_text=str(p["anchor"]),
+                accepted=True,
+            )
+            for p in promoted
+        ]
+        run_tag = f"ext_apply:{Path(run_dir).name}" if run_dir else f"ext_apply:{len(promoted)}"
+        AdaptiveLearningStore.locked_update(
+            eff_lp,
+            lambda lstore: lstore.record_external_resolution_feedback(run_tag, ext_outcomes),
+        )
 
     # Save audit summary of promotions for verification
     atomic_write_json(

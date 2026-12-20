@@ -68,7 +68,7 @@ from smlib.hebrew_text import trim_word_boundary
 from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite, open_sqlite
 from smlib.logging_utils import get_logger
 from smlib.obligation_ledger import fold_construct_he, strip_trailing_locator
-from smlib.schemas import BlindCitationVerdict, resolve_citation_mode_and_status
+from smlib.schemas import BlindCitationVerdict, load_scoped_shards, resolve_citation_mode_and_status, resolve_run_scope
 from smlib.works_registry import (
     SHORT_CHRONOLOGY_ONLY_PREFIXES,
     get_works_registry,
@@ -92,7 +92,6 @@ REGISTRY_PATH = LOCAL_DB / "authority_cues_registry.json"
 MEMORY_PATH = LOCAL_DB / "citation_memory_cache.json"
 
 MAX_BATCH_BYTES = 41_500
-_PROCLITICS = set("מבלכהושד")
 
 
 def _build_seed_authorities() -> list[dict[str, Any]]:
@@ -155,29 +154,25 @@ def match_authority_alias(
 
 _FRAMING_CUES_HE = (
     'כמ"ש',
-    'וכמ"ש',
-    "שכתב",
     "כתב",
-    "בדברי",
-    "בשם",
-    "כפירוש",
+    "דברי",
+    "שם",
+    "פירוש",
     'עפ"י',
     'עפי"מ',
     "איתא",
-    "שאיתא",
-    "דאיתא",
     "מפורש",
     "מבואר",
     "הובא",
 )
 _SYNTACTIC_DISCOVERY_RE = re.compile(
-    r'(?:כמ["״]ש|שכתב|בדברי|בשם|איתא\s+ב|שאיתא\s+ב|מפורש\s+ב|מבואר\s+ב|הובא\s+ב)\s*'
+    r'(?:[ושדכבלמה]{0,2})(?:כמ["״]ש|כתב|דברי|שם|איתא\s+ב|מפורש\s+ב|מבואר\s+ב|הובא\s+ב)\s*'
     r'([א-ת]["״\'׳]?[א-ת"\'\u05F3\u05F4]{1,14}(?:\s+[א-ת"\'\u05F3\u05F4]{2,12})?)'
 )
 
 
 def _strip_proclitic(w: str) -> str:
-    return w[1:] if len(w) >= 4 and w[0] in _PROCLITICS else w
+    return strip_proclitics(w, max_strip=1, min_stem_len=3)
 
 
 def _load_shard_docs() -> dict[str, tuple[Path, dict[str, Any]]]:
@@ -629,7 +624,7 @@ def _search_candidates_for_clause(
             }
 
     # 0. Deterministic explicit Hebrew locator fast-path (`פסחים (ס"ח)`, `רמב"ם פ"ט מה' מלכים הל' י"ד`, `כוזרי ב' ס"ב`)
-    for probe_txt in (clause_raw[:90], expanded_clause[:110]):
+    for probe_txt in (trim_word_boundary(clause_raw, 90), trim_word_boundary(expanded_clause, 110)):
         parsed_sref = hrr.parse_hebrew_classical_ref(probe_txt)
         if not parsed_sref:
             continue
@@ -725,12 +720,16 @@ def _search_candidates_for_clause(
                             cal_sc = max(0.55, min(0.92, 0.55 + (sc - 0.78) * 2.0))
                             _add_cand(rkey, combined, cal_sc, "scoped_e5", he_ref_hint=href or "")
         except Exception as exc:
-            log.debug("Scoped Dense E5 search failed for %s: %s", auth_alias or clause_raw[:30], exc)
+            log.debug(
+                "Scoped Dense E5 search failed for %s: %s",
+                auth_alias or trim_word_boundary(clause_raw, 30),
+                exc,
+            )
 
     # 4. External provider fallback (Otzaria / Wikisource / Dicta Library)
     max_sc = max((c["score"] for c in cand_map.values()), default=0.0)
     if len(cand_map) < 3 or max_sc < 0.72:
-        cue_disp = (auth_alias or clause_raw[:40]).strip()
+        cue_disp = (auth_alias or trim_word_boundary(clause_raw, 40)).strip()
         ext_res = ext_matcher.resolve("cue-probe", cue_disp, expanded_clause, [cue_disp], auth_category)
         if ext_res.get("resolved"):
             _add_cand(
@@ -770,20 +769,13 @@ _effective_learning_path = functools.partial(resolve_learning_path, repo_root=RO
 
 
 def _load_run_scoped_mids(run_dir: Path) -> set[str] | None:
-    det_p = run_dir / "deterministic_packets.json"
-    if det_p.exists():
-        mids = {
-            str(p.get("maamar_id") or "") for p in json.loads(det_p.read_text(encoding="utf-8")) if p.get("maamar_id")
-        }
-        if mids:
-            return mids
-    split_p = run_dir / "split_units.json"
-    if split_p.exists():
-        raw_su = json.loads(split_p.read_text(encoding="utf-8"))
-        units = raw_su.get("units", []) if isinstance(raw_su, dict) else raw_su
-        mids = {str(u.get("maamar_id") or "") for u in units if isinstance(u, dict) and u.get("maamar_id")}
-        if mids:
-            return mids
+    if (run_dir / "range_plan.json").is_file():
+        scope = resolve_run_scope(run_dir, SHARDS_DIR)
+        if scope.maamar_ids:
+            return set(scope.maamar_ids)
+    scoped = load_scoped_shards(SHARDS_DIR, run_dir=run_dir)
+    if scoped and ((run_dir / "deterministic_packets.json").is_file() or (run_dir / "split_units.json").is_file()):
+        return set(scoped.keys())
     return None
 
 
@@ -1339,7 +1331,7 @@ def record_cue_rescan_feedback(
                 outcome="reject",
                 source_id=str(inv_it.get("maamar_id") or ""),
                 run_id=run_id,
-                example=str(inv_it.get("clause_he") or "")[:120],
+                example=trim_word_boundary(str(inv_it.get("clause_he") or ""), 120),
             )
             inv_mid = str(inv_it.get("maamar_id") or "")
             inv_si = inv_it.get("seg_index")
@@ -1363,7 +1355,7 @@ def record_cue_rescan_feedback(
                 outcome="accept",
                 source_id=str(inv_it.get("maamar_id") or ""),
                 run_id=run_id,
-                example=str(inv_it.get("clause_he") or "")[:120],
+                example=trim_word_boundary(str(inv_it.get("clause_he") or ""), 120),
             )
             recorded += 1
 

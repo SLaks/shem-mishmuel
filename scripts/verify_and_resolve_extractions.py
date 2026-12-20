@@ -661,6 +661,24 @@ def run_resolve_refs(
                 up_row = db_by_ref[up_ref]
                 return up_ref, up_row, czm.asymmetric_word_overlap(exact_text, up_row[3])
 
+            # 0b. Honor promoted Rabbinic paraphrase -> classical primary redirects from AdaptiveLearningStore
+            if store is not None and cmode in ("paraphrase", "implicit_allusion", "direct_quote"):
+                redir_ref = store.lookup_paraphrase_redirect(exact_text)
+                if redir_ref and redir_ref != req_sref:
+                    redir_row = db_by_ref.get(redir_ref)
+                    if redir_row is None:
+                        r_hit = conn.execute(
+                            "SELECT sefaria_ref, sefaria_url, category, he_text, he_ref FROM segments WHERE sefaria_ref=?",
+                            (redir_ref,),
+                        ).fetchone()
+                        if r_hit:
+                            redir_row = tuple(r_hit)
+                            db_by_ref[redir_ref] = redir_row
+                    if redir_row is not None:
+                        r_ov = czm.asymmetric_word_overlap(exact_text, redir_row[3])
+                        if r_ov >= 0.45:
+                            return redir_ref, redir_row, r_ov
+
             cands_order = ref_aliases(req_sref)
             m_info = map_res.get(req_sref)
             if isinstance(m_info, dict) and m_info.get("canon_ref"):

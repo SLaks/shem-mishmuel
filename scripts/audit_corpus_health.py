@@ -40,11 +40,12 @@ if str(SCRIPTS_DIR) not in sys.path:
 import citation_chain_builder as ccb
 import citation_zone_matcher as czm
 import hebrew_ref_resolver as hrr
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, get_cached_learning_store
 from smlib.chronology import is_chronologically_eligible_upgrade
 from smlib.citation_scorer import CitationCorpusContext, build_remediation_queue
 from smlib.corpus_quote_memory import _tokenize_with_spans
 from smlib.hebrew_norm import norm_quotes
-from smlib.hebrew_text import canonicalize_pointed_hebrew_key, strip_diacritics
+from smlib.hebrew_text import canonicalize_pointed_hebrew_key, strip_diacritics, trim_word_boundary
 from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite, safe_slug
 from smlib.logging_utils import get_logger
 
@@ -308,7 +309,14 @@ def audit_cross_corpus_citations(
             sref = str(cit.get("sefaria_ref") or "").strip()
             ex = str((cit.get("source_anchor") or {}).get("exact_text") or "").strip()
             if _ZOHAR_COARSE_RE.match(sref):
-                coarse_zohar.append({"maamar_id": mid, "citation_id": cid, "sefaria_ref": sref, "exact_text": ex[:80]})
+                coarse_zohar.append(
+                    {
+                        "maamar_id": mid,
+                        "citation_id": cid,
+                        "sefaria_ref": sref,
+                        "exact_text": trim_word_boundary(ex, 80),
+                    }
+                )
 
             if (
                 cit.get("citation_mode") == "direct_quote"
@@ -319,7 +327,13 @@ def audit_cross_corpus_citations(
                     for i in range(len(toks) - 2):
                         sig = tuple(toks[i : i + 3])
                         if len(set(sig)) >= 2:
-                            sig_refs[sig][sref].append({"maamar_id": mid, "citation_id": cid, "exact_text": ex[:90]})
+                            sig_refs[sig][sref].append(
+                                {
+                                    "maamar_id": mid,
+                                    "citation_id": cid,
+                                    "exact_text": trim_word_boundary(ex, 90),
+                                }
+                            )
 
             if sqlite_cur is not None:
                 full_txt = ccb._fetch_full_source_text(cit, sqlite_cur)
@@ -468,6 +482,7 @@ def run_corpus_health_audit(
     cache_dir: Path | None = None,
     nakdan_dir: Path | None = None,
     report_path: Path | None = None,
+    learning_path: Path | None = None,
     write: bool = True,
 ) -> dict[str, Any]:
     """Execute full citation + nikud + Dicta cache health telemetry across assembled shards."""
@@ -476,6 +491,7 @@ def run_corpus_health_audit(
     eff_cache_dir = CACHE_DIR if cache_dir is None else cache_dir
     eff_nakdan_dir = NAKDAN_RAW_DIR if nakdan_dir is None else nakdan_dir
     eff_report_path = DEFAULT_REPORT_PATH if report_path is None else report_path
+    eff_learning_path = DEFAULT_LEARNING_PATH if learning_path is None else learning_path
     shard_docs: dict[str, dict[str, Any]] = {}
     if eff_shards_dir.exists():
         for sp in sorted(eff_shards_dir.rglob("*.json")):
@@ -508,6 +524,13 @@ def run_corpus_health_audit(
             log.warning("Could not read prior routed typo queue %s: %s", DEFAULT_ROUTED_TYPOS_PATH, exc)
             routed_typos_cnt = 0
 
+    channel_drift_alerts: list[dict[str, Any]] = []
+    if eff_learning_path.exists():
+        try:
+            channel_drift_alerts = get_cached_learning_store(eff_learning_path).detect_channel_drift()
+        except (OSError, ValueError) as exc:
+            log.warning("Could not compute learning channel drift from %s: %s", eff_learning_path, exc)
+
     report: dict[str, Any] = {
         "schema_version": "1.0.0",
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -527,6 +550,10 @@ def run_corpus_health_audit(
             "minority_bigram_outlier_count": len(nikud_outliers),
             "minority_bigram_outliers": nikud_outliers[:80],
             "routed_typo_queue_count": routed_typos_cnt,
+        },
+        "learning_channel_drift": {
+            "alert_count": len(channel_drift_alerts),
+            "alerts": channel_drift_alerts,
         },
     }
     if write and eff_report_path is not None:
@@ -553,6 +580,14 @@ def print_health_summary(report: dict[str, Any]) -> None:
     print(f"  Excerpt high-IDF misses:     {cr['excerpt_high_idf_miss_count']}")
     print(f"  Nikud minority bigrams:      {nk['minority_bigram_outlier_count']}")
     print(f"  Nikud->typo queued items:    {nk['routed_typo_queue_count']}")
+    drift_doc = report.get("learning_channel_drift") or {}
+    drift_cnt = int(drift_doc.get("alert_count", 0))
+    print(f"  Learning channel drift:      {drift_cnt}")
+    for alert in (drift_doc.get("alerts") or [])[:5]:
+        print(
+            f"    - {alert.get('pipeline')}/{alert.get('channel')}: "
+            f"rate={alert.get('recent_rate')} vs baseline={alert.get('baseline_rate')}"
+        )
 
 
 def run_citation_scoring_audit(

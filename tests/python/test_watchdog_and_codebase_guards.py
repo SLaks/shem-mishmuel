@@ -638,7 +638,10 @@ class TestStaticCodebaseGuards(unittest.TestCase):
 
         def _is_resource_with(node: ast.With) -> bool:
             w_txt = " ".join(ast.unparse(it.context_expr) for it in node.items)
-            return any(tok in w_txt for tok in ("ExitStack", "open_sqlite", "_connect_existing_db"))
+            return any(
+                tok in w_txt
+                for tok in ("ExitStack", "open_sqlite", "open_readonly_or_empty_sqlite", "_connect_existing_db")
+            )
 
         def _scan_stmt_list(rel_path: Path, stmts: list[ast.stmt]) -> None:
             for idx, st in enumerate(stmts):
@@ -1072,36 +1075,20 @@ class TestStaticCodebaseGuards(unittest.TestCase):
     def test_no_proclitic_stem_enumerations_or_inline_char_sets(self) -> None:
         # Audited finite orthographic, RT, grammatical-stopword, and geresh tables; any NEW table must stay prefix-free.
         allowed_enumerated_symbols = {
-            (".agents/skills/shem-mishmuel-pipeline/scripts/ingest_range.py", "GERESH_HINTS"),
-            ("scripts/authority_cue_scanner.py", "_FRAMING_CUES_HE"),
             ("scripts/citation_chain_builder.py", "_TRIVIAL_DIYUK_WORDS"),
-            ("scripts/citation_highlighter.py", "STOP_WORDS"),
-            ("scripts/citation_highlighter.py", "TRAILING_DANGLING"),
-            ("scripts/citation_highlighter.py", "LEADING_META"),
             ("scripts/detect_typos.py", "CITATION_CUE_STOPWORDS"),
             ("scripts/detect_typos.py", "LEGITIMATE_REDUPLICATIONS"),
             ("scripts/detect_typos.py", "_BIBLIO_CUE_PRECEDERS"),
             ("scripts/detect_typos.py", "find_nikud_homograph_anomalies()"),
-            ("scripts/extract_vague_refs.py", "DANGLING_ENDS"),
             ("scripts/fetch_vague_sefaria_candidates.py", "GENERIC_CUE_WORDS"),
-            ("scripts/merge_extracted_citations.py", "_ALWAYS_INTRO_STEMS"),
-            ("scripts/nikud_aligner.py", "SKIP_GERESH_EXACT"),
-            ("scripts/nikud_aligner.py", "EXPLICIT_GERESH_EXPANSIONS"),
             ("scripts/rashei_tevos_resolver.py", "DEFINITE_ENTRIES"),
             ("scripts/rashei_tevos_resolver.py", "NOUN_ENTRIES"),
             ("scripts/rashei_tevos_resolver.py", "CLAUSE_BASE"),
             ("scripts/rashei_tevos_resolver.py", "POLYSEMOUS_OPTIONS"),
             ("scripts/rashei_tevos_resolver.py", "STRUCTURAL_CHAPTERS"),
-            ("scripts/rashei_tevos_resolver.py", "GERESH_UNAMBIGUOUS"),
-            ("scripts/rashei_tevos_resolver.py", "POLYSEMOUS_GERESH"),
-            ("scripts/rashei_tevos_resolver.py", "COMMENTATOR_FOLLOWERS"),
-            ("scripts/rashei_tevos_resolver.py", "pirshi_map"),
-            ("scripts/repair_nikud_and_homographs.py", "_QUOTE_CUE_PREV"),
             ("scripts/smlib/citation_matcher.py", "_PRE_CUE_MARKERS"),
             ("scripts/smlib/citation_matcher.py", "_INTRO_STRIP_WORDS"),
             ("scripts/smlib/collective_motifs.py", "_MOTIF_GENERIC_STEMS"),
-            ("scripts/smlib/editorial_sync.py", "OPEN_INTRODUCER_STEMS"),
-            ("scripts/smlib/editorial_sync.py", "_ALWAYS_INTRO_STEMS"),
             ("scripts/smlib/hebrew_norm.py", "aram_only"),
         }
         proclitic_chars = set("הובכלמשד")
@@ -1390,6 +1377,94 @@ class TestStaticCodebaseGuards(unittest.TestCase):
                 if isinstance(node, ast.FunctionDef) and node.name == "enforce_exact_consonants":
                     defs.append(rel)
         self.assertEqual(defs, ["scripts/smlib/hebrew_text.py"])
+
+    def test_no_hardcoded_provider_sets_outside_works_registry(self) -> None:
+        """Provider allowlists must be projected from smlib.works_registry instead of hardcoded sets."""
+        provider_tokens = {
+            "sefaria",
+            "wikisource_he",
+            "dicta_library",
+            "otzaria",
+            "hebrewbooks",
+            "chabad_org",
+            "jewishbooks",
+            "daat",
+            "benyehuda",
+        }
+        bad: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT).as_posix()
+            if rel in ("scripts/smlib/works_registry.py", "scripts/source_license_resolver.py"):
+                continue
+            tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.Set, ast.Tuple, ast.List)):
+                    strs = {e.value for e in node.elts if isinstance(e, ast.Constant) and isinstance(e.value, str)}
+                    if len(strs & provider_tokens) >= 4:
+                        bad.append(f"{rel}:{node.lineno} ({sorted(strs & provider_tokens)[:5]})")
+        self.assertEqual(
+            bad,
+            [],
+            msg=f"Project provider enums from get_works_registry().get_valid_providers() instead: {bad}",
+        )
+
+    def test_no_duplicate_ssot_helpers_outside_smlib(self) -> None:
+        """Canonical smlib helpers must not be re-implemented (>6 statements) outside their owning module."""
+        owners = {
+            "rebuild_sources_index": "scripts/smlib/corpus_commit.py",
+            "is_valid_unpointed_he": "scripts/smlib/hebrew_text.py",
+            "clean_for_blind_llm": "scripts/smlib/blind.py",
+            "summarize_schema_nodes": "scripts/smlib/sefaria_client.py",
+        }
+        bad: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT).as_posix()
+            tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.FunctionDef) and node.name in owners:
+                    if rel == owners[node.name]:
+                        continue
+                    # Allow thin backward-compatible delegating shims (<= 6 body statements), ban full clones.
+                    if len(node.body) > 6:
+                        bad.append(f"{rel}:{node.lineno} def {node.name}() ({len(node.body)} stmts)")
+        self.assertEqual(
+            bad,
+            [],
+            msg=f"Import SSOT helper from smlib instead of re-implementing it: {bad}",
+        )
+
+    def test_all_adaptive_learning_pipelines_have_active_callers(self) -> None:
+        """Every pipeline declared in smlib.adaptive_learning.PIPELINE_POLICIES must have active callers."""
+        from smlib.adaptive_learning import PIPELINE_POLICIES
+
+        al_path = SCRIPTS_DIR / "smlib" / "adaptive_learning.py"
+        al_tree = ast.parse(al_path.read_text(encoding="utf-8"), filename=str(al_path))
+        pipeline_helper_methods: dict[str, set[str]] = {p: set() for p in PIPELINE_POLICIES}
+        for node in ast.walk(al_tree):
+            if isinstance(node, ast.FunctionDef) and not node.name.startswith("_"):
+                lits = {
+                    sub.value for sub in ast.walk(node) if isinstance(sub, ast.Constant) and isinstance(sub.value, str)
+                }
+                for pname in PIPELINE_POLICIES:
+                    if pname in lits:
+                        pipeline_helper_methods[pname].add(node.name)
+
+        non_al_sources = "\n".join(
+            p.read_text(encoding="utf-8")
+            for p in self._active_py_files()
+            if p.relative_to(ROOT).as_posix() != "scripts/smlib/adaptive_learning.py"
+        )
+        dead: list[str] = []
+        for pname in sorted(PIPELINE_POLICIES):
+            quoted = f'"{pname}"' in non_al_sources or f"'{pname}'" in non_al_sources
+            via_helper = any(f"{fn}(" in non_al_sources for fn in pipeline_helper_methods[pname])
+            if not (quoted or via_helper):
+                dead.append(pname)
+        self.assertEqual(
+            dead,
+            [],
+            msg=f"AdaptiveLearningStore pipelines with zero active callers: {dead}",
+        )
 
 
 if __name__ == "__main__":

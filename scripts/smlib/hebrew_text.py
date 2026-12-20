@@ -37,6 +37,9 @@ __all__ = [
     "has_diacritics",
     "clean_html",
     "clean_he",
+    "is_valid_unpointed_he",
+    "strip_outer_punct",
+    "strip_edge_punct",
     "trim_word_boundary",
     "strip_raw_chunk_suffix",
 ]
@@ -57,6 +60,9 @@ _TAG_RE = re.compile(r"<[^>]+>")
 HTML_TAG_RE = _TAG_RE
 _ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d\u200e\u200f\u2060\ufeff]")
 _HEB_PRES_FORM_RE = re.compile(r"[\uFB1D-\uFB4F]")
+_ASCII_ALPHA_RE = re.compile(r"[A-Za-z]")
+_OUTER_PUNCT_RE = re.compile(r"^([^א-ת\u05B0-\u05C7]*)(.+?)([^א-ת'\u05F3\u05B0-\u05C7]*)$")
+_EDGE_PUNCT_CHARS = ".,;:?!()[]\"'׳״–—-"
 
 
 def _normalize_presentation_forms(s: str) -> str:
@@ -104,6 +110,34 @@ def clean_he(s: str | None) -> str:
     """`clean_html` plus removal of zero-width / bidi control characters (ZWJ, ZWNJ, LRM, RLM, BOM)."""
     cleaned = _WS_RE.sub(" ", _ZERO_WIDTH_RE.sub("", clean_html(s))).strip()
     return _normalize_presentation_forms(cleaned)
+
+
+def is_valid_unpointed_he(text: object, *, min_len: int = 4, max_len: int | None = 140) -> bool:
+    """Return True if `text` is clean unpointed Hebrew within `[min_len, max_len]` with no ASCII letters."""
+    if not isinstance(text, str):
+        return False
+    s = text.strip()
+    if len(s) < min_len:
+        return False
+    if max_len is not None and len(s) > max_len:
+        return False
+    if DIACRITICS_RE.search(s) or _ASCII_ALPHA_RE.search(s):
+        return False
+    return bool(HEBREW_LETTER_RE.search(s))
+
+
+def strip_outer_punct(tok: str) -> tuple[str, str, str]:
+    """Split a whitespace token into `(leading_punct, core, trailing_punct)` preserving internal nikud and trailing geresh."""
+    m = _OUTER_PUNCT_RE.match(tok or "")
+    if not m:
+        return "", (tok or ""), ""
+    return m.group(1), m.group(2), m.group(3)
+
+
+def strip_edge_punct(tok: str | None) -> str:
+    """Strip diacritics, normalize quotes, and trim outer whitespace and punctuation from a Hebrew token or phrase."""
+    s = strip_diacritics(tok or "").replace("\u05f4", '"').replace("\u05f3", "'").replace("''", '"')
+    return s.strip().strip(_EDGE_PUNCT_CHARS).strip()
 
 
 _CHUNK_SUFFIX_RE = re.compile(r"\s*(?:\(קטע\s+[^)]+\)|#\d+)\s*$")

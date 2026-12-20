@@ -58,7 +58,7 @@ from smlib.catalog import STREAM_LABELS_HE, VALID_RELS, VALID_ROLES
 from smlib.citation_scorer import check_status_lattice
 from smlib.collective_motifs import compile_vague_cue_pattern
 from smlib.editorial_sync import verify_segment_editorial_parity
-from smlib.hebrew_text import DIACRITICS_RE
+from smlib.hebrew_text import DIACRITICS_RE, is_valid_unpointed_he, trim_word_boundary
 from smlib.io import (
     atomic_write_json,
     atomic_write_text,
@@ -411,14 +411,7 @@ def check_ingest_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
 
 
 def _is_valid_unpointed_he(text: Any, min_len: int = 4, max_len: int = 140) -> bool:
-    if not isinstance(text, str):
-        return False
-    s = text.strip()
-    if len(s) < min_len or len(s) > max_len:
-        return False
-    if NIKUD_ALL_RE.search(s) or re.search(r"[A-Za-z]", s):
-        return False
-    return bool(re.search(r"[\u05D0-\u05EA]", s))
+    return is_valid_unpointed_he(text, min_len=min_len, max_len=max_len)
 
 
 def _load_authored_map(directory: Path, primary_glob: str, retry_glob: str) -> dict[str, dict[str, Any]]:
@@ -989,7 +982,9 @@ def check_vague_author_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
                     {
                         "sefaria_ref": c["sefaria_ref"],
                         "he_ref": NIKUD_ALL_RE.sub("", c.get("he_ref") or ""),
-                        "centered_excerpt_he": NIKUD_ALL_RE.sub("", c.get("centered_excerpt_he") or "")[:340],
+                        "centered_excerpt_he": trim_word_boundary(
+                            NIKUD_ALL_RE.sub("", c.get("centered_excerpt_he") or ""), 340
+                        ),
                     }
                     for c in it.get("candidates", [])[:5]
                 ]
@@ -1004,7 +999,7 @@ def check_vague_author_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
                         "source_anchor_he": NIKUD_ALL_RE.sub(
                             "", (it.get("source_anchor") or {}).get("exact_text") or ""
                         ),
-                        "context_he": NIKUD_ALL_RE.sub("", it.get("context_he") or "")[:220],
+                        "context_he": trim_word_boundary(NIKUD_ALL_RE.sub("", it.get("context_he") or ""), 220),
                         "candidates": cands_trim,
                     }
                 )

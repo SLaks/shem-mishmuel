@@ -50,6 +50,10 @@ __all__ = [
     "RerankSliceKey",
     "CoreCitationOutcome",
     "NikudRepairFeedback",
+    "RTContextFeedback",
+    "ExternalResolutionFeedback",
+    "LearnedExternalResolution",
+    "ExpounderFeedback",
     "GirsaResolution",
     "RangePlanTarget",
     "RangePlan",
@@ -58,12 +62,17 @@ __all__ = [
     "ReviewShardSummary",
     "ReviewPacketEntry",
     "ReviewPacketManifest",
+    "SpanEdgeFeedback",
+    "HardNegativeCanaryRecord",
+    "AuditGateSummary",
     "load_range_plan",
+    "extract_run_maamar_ids",
     "resolve_run_scope",
+    "load_corpus_shards",
+    "load_scoped_shards",
     "CitationDict",
     "SegmentDict",
     "ShardDict",
-    "GirsaResolution",
     "resolve_citation_mode_and_status",
     "extract_raw_verdict_fields",
 ]
@@ -861,7 +870,7 @@ class RangePlan(BaseModel):
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    run_id: str
+    run_id: str = ""
     created_at: str = ""
     requested_range: str = ""
     requested_years: tuple[int, int] | list[int] | None = None
@@ -896,6 +905,8 @@ def load_range_plan(run_dir: Path) -> RangePlan:
     raw = read_json(plan_path)
     if not isinstance(raw, dict):
         raise ValueError(f"Invalid range_plan.json in {run_dir}: expected JSON object")
+    if not raw.get("run_id"):
+        raw = {**raw, "run_id": Path(run_dir).name}
     return RangePlan.model_validate(raw)
 
 
@@ -915,25 +926,84 @@ class NikudRepairFeedback(_StrictSchemaModel):
     pin: bool | None = None
 
 
-def resolve_run_scope(run_dir: Path, maamarim_dir: Path) -> RunScope:
-    """Resolve the exact target shards for `<run_dir>` using typed `RangePlan` + optional `deterministic_packets.json`."""
+class RTContextFeedback(_StrictSchemaModel):
+    """Typed contextual rashei-tevos disambiguation feedback record for `AdaptiveLearningStore`."""
+
+    maamar_id: str = Field(min_length=1)
+    abbr: str = Field(min_length=1)
+    expanded_he: str = Field(min_length=1)
+    prev_tok: str = ""
+    next_tok: str = ""
+    accepted: bool = True
+    example: str = ""
+
+
+class ExternalResolutionFeedback(_StrictSchemaModel):
+    """Typed external-source resolution outcome for `AdaptiveLearningStore` (`external_sources` pipeline)."""
+
+    maamar_id: str = ""
+    display_ref_he: str = Field(min_length=1)
+    sefaria_ref: str = Field(min_length=1)
+    source_provider: str = ""
+    category: str = ""
+    anchor_text: str = ""
+    accepted: bool = True
+
+
+class LearnedExternalResolution(_StrictSchemaModel):
+    """Typed promoted/pinned external resolution payload retrieved from `AdaptiveLearningStore`."""
+
+    display_ref_he: str = Field(min_length=1)
+    sefaria_ref: str = Field(min_length=1)
+    source_provider: str = ""
+    category: str = ""
+
+
+class ExpounderFeedback(_StrictSchemaModel):
+    """Typed post-Canary Stage 2 expounder verification outcome for `AdaptiveLearningStore`."""
+
+    maamar_id: str = ""
+    base_ref: str = Field(min_length=1)
+    cand_ref: str = Field(min_length=1)
+    accepted: bool = False
+    angle_label_he: str = ""
+
+
+def extract_run_maamar_ids(run_dir: Path) -> set[str]:
+    """Extract explicit maamar IDs from `deterministic_packets.json` (list or dict) or `split_units.json`."""
     from .io import read_json
 
+    mids: set[str] = set()
+    pkt_path = run_dir / "deterministic_packets.json"
+    if pkt_path.is_file():
+        pkt_raw = read_json(pkt_path)
+        rows = pkt_raw if isinstance(pkt_raw, list) else (pkt_raw.get("packets") if isinstance(pkt_raw, dict) else None)
+        if isinstance(rows, list):
+            for p in rows:
+                if isinstance(p, dict) and p.get("maamar_id"):
+                    mids.add(str(p["maamar_id"]))
+    if not mids:
+        units_path = run_dir / "split_units.json"
+        if units_path.is_file():
+            u_raw = read_json(units_path)
+            u_rows = u_raw if isinstance(u_raw, list) else (u_raw.get("units") if isinstance(u_raw, dict) else None)
+            if isinstance(u_rows, list):
+                for u in u_rows:
+                    if isinstance(u, dict) and u.get("maamar_id"):
+                        mids.add(str(u["maamar_id"]))
+    return mids
+
+
+_extract_run_maamar_ids = extract_run_maamar_ids
+
+
+def resolve_run_scope(run_dir: Path, maamarim_dir: Path) -> RunScope:
+    """Resolve the exact target shards for `<run_dir>` using typed `RangePlan` + optional packets/split units."""
     rdir = Path(run_dir)
     mdir = Path(maamarim_dir)
     plan = load_range_plan(rdir)
     section_ids = plan.section_ids
-
-    packet_mids: set[str] = set()
-    pkt_path = rdir / "deterministic_packets.json"
-    if pkt_path.is_file():
-        pkt_raw = read_json(pkt_path)
-        if isinstance(pkt_raw, dict):
-            pkts = pkt_raw.get("packets")
-            if isinstance(pkts, list):
-                for p in pkts:
-                    if isinstance(p, dict) and p.get("maamar_id"):
-                        packet_mids.add(str(p["maamar_id"]))
+    packet_mids = _extract_run_maamar_ids(rdir)
 
     matched_paths: list[Path] = []
     if mdir.is_dir():
@@ -955,6 +1025,51 @@ def resolve_run_scope(run_dir: Path, maamarim_dir: Path) -> RunScope:
         maamar_ids=resolved_mids,
         shard_paths=tuple(matched_paths),
     )
+
+
+def load_corpus_shards(maamarim_dir: Path) -> dict[str, tuple[Path, dict[str, Any]]]:
+    """Deterministically load all corpus shards under `maamarim_dir` as `{maamar_id: (path, doc)}`."""
+    from .io import read_json
+
+    out: dict[str, tuple[Path, dict[str, Any]]] = {}
+    mdir = Path(maamarim_dir)
+    if not mdir.is_dir():
+        return out
+    for sp in sorted(mdir.rglob("*.json")):
+        doc = read_json(sp)
+        if isinstance(doc, dict):
+            mid = str(doc.get("maamar_id") or sp.stem)
+            out[mid] = (sp, doc)
+    return out
+
+
+def load_scoped_shards(
+    maamarim_dir: Path,
+    *,
+    run_dir: Path | None = None,
+    all_shards: bool = False,
+) -> dict[str, tuple[Path, dict[str, Any]]]:
+    """Load shards scoped to `<run_dir>` (via `resolve_run_scope` when `range_plan.json` exists) or all shards."""
+    from .io import read_json
+
+    mdir = Path(maamarim_dir)
+    if all_shards or run_dir is None:
+        return load_corpus_shards(mdir)
+    rdir = Path(run_dir)
+    if (rdir / "range_plan.json").is_file():
+        scope = resolve_run_scope(rdir, mdir)
+        out: dict[str, tuple[Path, dict[str, Any]]] = {}
+        for sp in scope.shard_paths:
+            doc = read_json(sp)
+            if isinstance(doc, dict):
+                mid = str(doc.get("maamar_id") or sp.stem)
+                out[mid] = (sp, doc)
+        return out
+    packet_mids = _extract_run_maamar_ids(rdir)
+    all_map = load_corpus_shards(mdir)
+    if packet_mids:
+        return {mid: val for mid, val in all_map.items() if mid in packet_mids}
+    return all_map
 
 
 class ReviewDeterministicIssue(_StrictSchemaModel):

@@ -26,6 +26,7 @@ import hashlib
 import re
 import time
 import urllib.parse
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -47,6 +48,7 @@ __all__ = [
     "norm_book_family",
     "verify_title_match",
     "join_jagged_text",
+    "summarize_schema_nodes",
     "default_cache_name",
     "SefariaClient",
 ]
@@ -382,6 +384,51 @@ def join_jagged_text(value: Any) -> str:
         parts = [join_jagged_text(v) for v in value]
         return " ".join(p for p in parts if p)
     return str(value).strip()
+
+
+def summarize_schema_nodes(node: Mapping[str, Any], prefix: str = "") -> list[dict[str, Any]]:
+    """Flatten a Sefaria `/api/v2/raw/index/<book>` schema tree into leaf node descriptors."""
+    out: list[dict[str, Any]] = []
+    titles = node.get("titles") or []
+    en_title = (
+        str(node.get("title") or "")
+        or str(node.get("sharedTitle") or "")
+        or next(
+            (
+                str(t.get("text") or "")
+                for t in titles
+                if isinstance(t, Mapping) and t.get("lang") == "en" and t.get("primary")
+            ),
+            "",
+        )
+        or str(node.get("key") or "")
+    )
+    he_title = str(node.get("heTitle") or "") or next(
+        (
+            str(t.get("text") or "")
+            for t in titles
+            if isinstance(t, Mapping) and t.get("lang") == "he" and t.get("primary")
+        ),
+        "",
+    )
+    full_en = f"{prefix}, {en_title}" if prefix and en_title else (en_title or prefix)
+    children = node.get("nodes")
+    if isinstance(children, list) and children:
+        for child in children:
+            if isinstance(child, Mapping):
+                out.extend(summarize_schema_nodes(child, full_en))
+    else:
+        out.append(
+            {
+                "ref_prefix": full_en,
+                "en": en_title,
+                "he": he_title,
+                "depth": str(node.get("depth") or 2),
+                "lengths": node.get("lengths"),
+                "sectionNames": node.get("sectionNames"),
+            }
+        )
+    return out
 
 
 def default_cache_name(ref: str) -> str:

@@ -39,8 +39,8 @@ import prepare_citation_batches as pcb
 from smlib.batching import pack_batches
 from smlib.catalog import CHASSIDIC_MAHARAL_CATALOG, era_for_year
 from smlib.citation_matcher import is_coarse_tanach_ref
-from smlib.hebrew_norm import STOPWORDS_HE, expand_divine_name, int_to_hebrew_gematria
-from smlib.hebrew_text import clean_html, norm_search_consonants, trim_word_boundary
+from smlib.hebrew_norm import STOPWORDS_HE, int_to_hebrew_gematria, norm_cons as _smlib_norm_cons
+from smlib.hebrew_text import clean_html, trim_word_boundary
 from smlib.io import (
     atomic_write_json,
     bump_sqlite_corpus_epoch,
@@ -125,8 +125,7 @@ STOPWORDS = set(STOPWORDS_HE) | {"בו", "בה", "לו", "לה", "לפי", "ענ
 
 
 def norm_cons(s: str) -> str:
-    cleaned = expand_divine_name(norm_search_consonants(clean_html(s)))
-    return re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", cleaned)).strip()
+    return re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", _smlib_norm_cons(s))).strip()
 
 
 int_to_gematria = int_to_hebrew_gematria
@@ -622,7 +621,7 @@ def _build_packets_with_conn(
                     "display_ref_he": disp_he,
                     "sefaria_ref": sref,
                     "sefaria_url": f"https://www.sefaria.org/{sref.replace(' ', '_').replace(':', '.')}",
-                    "canonical_excerpt_he": he_exc[:360],
+                    "canonical_excerpt_he": trim_word_boundary(he_exc, 360),
                     "ngram_overlap": z_res[3],
                     "unconfirmed_external": False,
                 }
@@ -651,7 +650,7 @@ def _build_packets_with_conn(
                         "display_ref_he": format_he_ref(r_sref, r_he_ref),
                         "sefaria_ref": r_sref,
                         "sefaria_url": f"https://www.sefaria.org/{r_sref.replace(' ', '_').replace(':', '.')}",
-                        "canonical_excerpt_he": fh["he_excerpt"][:360],
+                        "canonical_excerpt_he": trim_word_boundary(fh["he_excerpt"], 360),
                         "ngram_overlap": fh["overlap"],
                         "unconfirmed_external": False,
                     }

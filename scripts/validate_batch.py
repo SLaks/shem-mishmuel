@@ -29,7 +29,7 @@ import rashei_tevos_resolver as rtr
 from smlib.blind import try_parse_verdict
 from smlib.catalog import VALID_RELS, VALID_ROLES
 from smlib.hebrew_norm import norm_search_text
-from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
+from smlib.hebrew_text import DIACRITICS_RE, is_valid_unpointed_he, strip_diacritics
 from smlib.io import ensure_utf8_stdio
 from smlib.schemas import (
     BlindCitationVerdict,
@@ -67,16 +67,7 @@ FORBIDDEN_BIUR_KEYS = ("b", "w", "biur_he", "elucidation_woven_he")
 
 
 def _is_valid_unpointed_he(text: Any, min_len: int = 4, max_len: int | None = 140) -> bool:
-    if not isinstance(text, str):
-        return False
-    s = text.strip()
-    if len(s) < min_len:
-        return False
-    if max_len is not None and len(s) > max_len:
-        return False
-    if NIKUD_RE.search(s) or ASCII_ALPHA_RE.search(s):
-        return False
-    return bool(HEB_CHAR_RE.search(s))
+    return is_valid_unpointed_he(text, min_len=min_len, max_len=max_len)
 
 
 def _word_count(text: Any) -> int:

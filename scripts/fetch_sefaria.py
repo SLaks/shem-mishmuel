@@ -42,6 +42,7 @@ import hebrew_ref_resolver as hrr
 from smlib import net as smnet
 from smlib.io import atomic_write_json, safe_slug
 from smlib.logging_utils import get_logger
+from smlib.sefaria_client import summarize_schema_nodes
 
 ROOT = Path(__file__).resolve().parent.parent
 LOCAL_DB_DIR = ROOT / "local_db"
@@ -69,36 +70,6 @@ http_post_json = functools.partial(
     retries=2,
     rate_limiter=RATE_LIMITER,
 )
-
-
-def summarize_schema_nodes(node: dict[str, Any], prefix: str = "") -> list[dict[str, Any]]:
-    out: list[dict[str, Any]] = []
-    titles = node.get("titles", [])
-    en_title = (
-        node.get("title")
-        or node.get("sharedTitle")
-        or next((t["text"] for t in titles if t.get("lang") == "en" and t.get("primary")), "")
-        or node.get("key")
-        or ""
-    )
-    he_title = node.get("heTitle") or next(
-        (t["text"] for t in titles if t.get("lang") == "he" and t.get("primary")), ""
-    )
-    full_en = f"{prefix}, {en_title}" if prefix and en_title else (en_title or prefix)
-    if "nodes" in node:
-        for child in node["nodes"]:
-            out.extend(summarize_schema_nodes(child, full_en))
-    else:
-        out.append(
-            {
-                "ref_prefix": full_en,
-                "en": en_title,
-                "he": he_title,
-                "lengths": node.get("lengths"),
-                "sectionNames": node.get("sectionNames"),
-            }
-        )
-    return out
 
 
 def find_working_nakdan() -> str | None:

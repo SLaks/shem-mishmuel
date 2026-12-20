@@ -59,22 +59,6 @@ NAKDAN_API = "https://nakdan-u1-0.loadbalancer.dicta.org.il/api"
 NIKUD_RE = ht.DIACRITICS_RE
 HTML_TAG_RE = ht.HTML_TAG_RE
 
-GERESH_HINTS = {
-    "הי'": "היה",
-    "והי'": "והיה",
-    "שהי'": "שהיה",
-    "יהי'": "יהיה",
-    "שיהי'": "שיהיה",
-    "בחי'": "בחינת",
-    "ובחי'": "ובחינת",
-    "ראוי'": "ראויה",
-    "עלי'": "עליה",
-    "אלי'": "אליה",
-    "עשי'": "עשיה",
-    "הוי'": "הויה",
-    "ברי'": "בריאה",
-}
-
 
 def strip_html(s: str) -> str:
     return ht.clean_html(s)

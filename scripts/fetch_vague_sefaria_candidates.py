@@ -554,34 +554,13 @@ def norm_search_tokens(text: str) -> list[str]:
 
 
 def summarize_schema_nodes(node: dict[str, Any], prefix: str = "") -> list[dict[str, str]]:
-    out: list[dict[str, str]] = []
-    titles = node.get("titles", [])
-    en_title = (
-        node.get("title")
-        or node.get("sharedTitle")
-        or next((t["text"] for t in titles if t.get("lang") == "en" and t.get("primary")), "")
-        or node.get("key")
-        or ""
-    )
-    he_title = node.get("heTitle") or next(
-        (t["text"] for t in titles if t.get("lang") == "he" and t.get("primary")), ""
-    )
-    if prefix:
-        full_en = f"{prefix}, {en_title}" if en_title else prefix
-    else:
-        full_en = en_title
-    if "nodes" in node:
-        for child in node["nodes"]:
-            out.extend(summarize_schema_nodes(child, full_en))
-    elif full_en:
-        out.append(
-            {
-                "ref_prefix": full_en,
-                "he": he_title,
-                "depth": str(node.get("depth") or 2),
-            }
-        )
-    return out
+    from smlib.sefaria_client import summarize_schema_nodes as _smlib_summarize_schema_nodes
+
+    return [
+        {"ref_prefix": str(r["ref_prefix"]), "he": str(r["he"]), "depth": str(r["depth"])}
+        for r in _smlib_summarize_schema_nodes(node, prefix)
+        if r.get("ref_prefix")
+    ]
 
 
 def fetch_index_cached(book: str, offline_only: bool = False) -> dict[str, Any] | None:

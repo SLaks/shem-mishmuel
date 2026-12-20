@@ -37,6 +37,7 @@ from .hebrew_norm import (
     norm_search_text,
     skeleton_vav_yod,
     strip_proclitic_prefix,
+    strip_proclitics,
 )
 from .hebrew_text import DIACRITICS_RE, strip_diacritics
 from .quote_worthiness import has_local_explicit_cue, ordered_token_coverage
@@ -45,6 +46,13 @@ __all__ = [
     "TRAILING_META_TOKENS",
     "CLAUSE_BREAK_STEMS",
     "OPEN_INTRODUCER_STEMS",
+    "ALWAYS_INTRO_STEMS",
+    "CONTEXT_INTRO_STEMS",
+    "CANONICAL_INTRO_STEMS",
+    "is_leading_intro_token",
+    "rt_overlaps",
+    "source_stem_set",
+    "token_matches_source",
     "compute_quote_core",
     "solve_sub_segment_boundaries",
     "sync_segment_editorial",
@@ -54,7 +62,6 @@ __all__ = [
 
 _WS_TOK_RE = re.compile(r"\S+")
 _HE_LETTER_RE = re.compile(r"[\u05D0-\u05EA]")
-_PROCLITICS_SET = frozenset("מבלכהושד")
 
 TRAILING_META_TOKENS: frozenset[str] = frozenset(
     {'עכ"ל', 'עכ"ד', 'עי"ש', 'עיי"ש', 'ע"ש', "וכו'", "וגו'", "וכולי", "בלבד", "וגומר"}
@@ -70,47 +77,36 @@ OPEN_INTRODUCER_STEMS: frozenset[str] = frozenset(
         "שכתוב",
         'כמ"ש',
         "שנאמר",
-        "דכתיב",
+        "נאמר",
         "כתיב",
         "איתא",
-        "דאיתא",
         "תניא",
-        "דתניא",
         "תנו",
         'ת"ר',
         "אמר",
         "אמרו",
-        "שאמרו",
-        "דאמרו",
-        "במדרש",
-        'במד"ר',
+        "מדרש",
+        'מד"ר',
         'ז"ל',
-        'וז"ל',
         "לשון",
-        "כלשון",
         "להלן",
         "לעיל",
         "הלוא",
         "הלא",
         "מבואר",
-        "דמבואר",
-        "דאמרינן",
+        "אמרינן",
     }
 )
 
-_ALWAYS_INTRO_STEMS: frozenset[str] = frozenset(
+# Strictly prefix-free unambiguous citation introducer stems (matched with 0-3 proclitics via smlib.hebrew_norm).
+ALWAYS_INTRO_STEMS: frozenset[str] = frozenset(
     {
         "כמו",
         "שכתוב",
-        'כמ"ש',
-        "שנאמר",
         "נאמר",
-        "דכתיב",
         "כתיב",
         "שנינו",
-        "דאיתא",
         "איתא",
-        "דתניא",
         "תניא",
         'ת"ר',
         "תנן",
@@ -118,10 +114,7 @@ _ALWAYS_INTRO_STEMS: frozenset[str] = frozenset(
         "ירושלמי",
         "מפורש",
         'ז"ל',
-        "דאמרינן",
-        "כדאיתא",
-        "כדכתיב",
-        "וכדכתיב",
+        "אמרינן",
         'מ"ש',
         'מ"ר',
         'ב"ר',
@@ -133,32 +126,32 @@ _ALWAYS_INTRO_STEMS: frozenset[str] = frozenset(
         'חכז"ל',
         'אריז"ל',
         'פרש"י',
+        'פירש"י',
+        'רש"י',
+        'רמב"ן',
+        'רמב"ם',
+        'ש"ס',
+        'מד"ר',
+        'זוה"ק',
+        'תקה"ז',
+        "גמ'",
         'עפימ"ש',
         'עפמ"ש',
         'כמש"נ',
-        'שמ"ש',
     }
 )
+_ALWAYS_INTRO_STEMS: frozenset[str] = ALWAYS_INTRO_STEMS
 
-_CONTEXT_INTRO_STEMS: frozenset[str] = frozenset(
+CONTEXT_INTRO_STEMS: frozenset[str] = frozenset(
     {
         "כתוב",
         "כתב",
         "אמר",
         "אמרו",
         "מדרש",
-        'מד"ר',
-        'ש"ס',
         "גמרא",
-        "גמ'",
         "זוהר",
-        'זוה"ק',
-        'תקה"ז',
         "פסוק",
-        'פירש"י',
-        'רש"י',
-        'רמב"ן',
-        'רמב"ם',
         'מהר"ל',
         'מהרש"א',
         'ריטב"א',
@@ -177,9 +170,14 @@ _CONTEXT_INTRO_STEMS: frozenset[str] = frozenset(
         "מאמר",
         "ליקוטי",
         "סימן",
+        "דף",
         "רמז",
+        "אות",
         "רבה",
         "משנה",
+        "סוף",
+        "שם",
+        "לעיל",
         "בפנים",
         "יצירה",
         "עזרא",
@@ -188,8 +186,39 @@ _CONTEXT_INTRO_STEMS: frozenset[str] = frozenset(
         "מלכים",
         "מלאכים",
         "חנוכה",
+        "ה'",
+        "פ'",
+        "פר'",
+        "מהל'",
+        "בהל'",
+        "סי'",
+        'פ"ט',
+        'פ"ה',
+        'מ"י',
+        'ע"א',
+        'ע"ב',
+        'ח"א',
+        'ח"ב',
+        'ח"ג',
     }
 )
+_CONTEXT_INTRO_STEMS: frozenset[str] = CONTEXT_INTRO_STEMS
+CANONICAL_INTRO_STEMS: frozenset[str] = ALWAYS_INTRO_STEMS | CONTEXT_INTRO_STEMS
+_NO_PROCLITIC_WRAPPER_STEMS: frozenset[str] = frozenset({"שם", "דף", "אות", "סוף"})
+
+
+def is_leading_intro_token(token: str) -> bool:
+    """Single source of truth for detecting a leading citation introducer before an opening quote mark."""
+    clean = norm_quotes(strip_diacritics(token or "")).strip('.,;:?!()[]"״”’“‘ \t\n').lstrip("'׳")
+    if not clean:
+        return False
+    if matches_with_proclitics(clean, ALWAYS_INTRO_STEMS):
+        return True
+    hit = strip_proclitic_prefix(clean, CONTEXT_INTRO_STEMS)
+    if hit is None or not hit[0]:
+        return False
+    return len(hit[1]) >= 3 and hit[1] not in _NO_PROCLITIC_WRAPPER_STEMS
+
 
 _RHETORIC_SPLIT_STEMS: frozenset[str] = frozenset(
     {
@@ -402,17 +431,23 @@ def _is_trailing_open_introducer(raw_tok: str) -> bool:
     return hit is not None and len(hit[1]) >= 3
 
 
-def _source_stem_set(source_text_he: str) -> set[str]:
+def source_stem_set(source_text_he: str) -> set[str]:
+    """Build folded skeleton + proclitic-stripped stem set for `token_matches_source()`."""
     norm_txt = norm_search_text(expand_search_abbreviations(source_text_he or "", include_aramaic=True))
     src_tokens = [fold_final_letters(skeleton_vav_yod(w)) for w in norm_txt.split() if w]
     stems = set(src_tokens)
     for sw in src_tokens:
-        if len(sw) >= 4 and sw[0] in _PROCLITICS_SET:
-            stems.add(sw[1:])
+        stripped = strip_proclitics(sw, max_strip=1, min_stem_len=3)
+        if stripped != sw:
+            stems.add(stripped)
     return stems
 
 
-def _token_matches_source(raw_tok: str, src_stems: set[str]) -> bool:
+_source_stem_set = source_stem_set
+
+
+def token_matches_source(raw_tok: str, src_stems: set[str]) -> bool:
+    """Return True if `raw_tok` aligns with any skeleton/proclitic stem in `src_stems`."""
     clean = _clean_tok(raw_tok)
     if not clean:
         return False
@@ -424,12 +459,15 @@ def _token_matches_source(raw_tok: str, src_stems: set[str]) -> bool:
         sk = fold_final_letters(skeleton_vav_yod(part))
         if sk in src_stems:
             return True
-        if len(part) >= 4 and part[0] in _PROCLITICS_SET:
-            if fold_final_letters(skeleton_vav_yod(part[1:])) in src_stems:
-                return True
+        stripped = strip_proclitics(part, max_strip=1, min_stem_len=3)
+        if stripped != part and fold_final_letters(skeleton_vav_yod(stripped)) in src_stems:
+            return True
         if clean.endswith("'") and len(sk) >= 2 and any(st.startswith(sk) for st in src_stems):
             return True
     return False
+
+
+_token_matches_source = token_matches_source
 
 
 def _aligned_bounds(sub_txt: str, source_text_he: str) -> tuple[int, int] | None:
@@ -697,8 +735,12 @@ def solve_sub_segment_boundaries(
     return subs
 
 
-def _rt_overlaps(cs: int, ce: int, rt_spans: list[tuple[int, int]]) -> bool:
+def rt_overlaps(cs: int, ce: int, rt_spans: list[tuple[int, int]]) -> bool:
+    """Return True if character span `[cs, ce]` overlaps any Rashei Tevos span."""
     return any(not (ce <= rs or cs >= re_p) for rs, re_p in rt_spans)
+
+
+_rt_overlaps = rt_overlaps
 
 
 _QUOTE_DISQUALIFYING_FLAGS: frozenset[str] = frozenset(

@@ -18,7 +18,7 @@ from typing import Any
 
 import citation_zone_matcher as czm
 import hebrew_ref_resolver as hrr
-from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore, get_cached_learning_store
 from smlib.chronology import (
     TIER_EARLY_ACHARONIM,
     TIER_LATE_ACHARONIM,
@@ -36,7 +36,7 @@ from smlib.corpus_quote_memory import (
 )
 from smlib.hebrew_norm import matches_with_proclitics, parse_hebrew_gematria, strip_proclitics
 from smlib.hebrew_text import strip_diacritics
-from smlib.io import FileBackedCache, get_sqlite_corpus_epoch
+from smlib.io import get_sqlite_corpus_epoch
 from smlib.logging_utils import get_logger
 from smlib.quote_worthiness import evaluate_citation_worthiness, has_local_explicit_cue
 from smlib.work_matcher import zohar_daf_to_parsha_refs
@@ -2391,13 +2391,10 @@ def canonicalize_zohar_and_repeated_quotes(
 
 
 _IDF_CACHE_BY_DB: dict[tuple[str, int, int], dict[str, float]] = {}
-_LEARNING_STORE_CACHE = FileBackedCache(AdaptiveLearningStore.load)
 
 
 def _get_cached_learning_store() -> AdaptiveLearningStore:
-    if not DEFAULT_LEARNING_PATH.exists():
-        return AdaptiveLearningStore.load(DEFAULT_LEARNING_PATH)
-    return _LEARNING_STORE_CACHE.get(DEFAULT_LEARNING_PATH)
+    return get_cached_learning_store(DEFAULT_LEARNING_PATH)
 
 
 def _idf_cache_for_cursor(sqlite_cur: sqlite3.Cursor) -> dict[str, float]:

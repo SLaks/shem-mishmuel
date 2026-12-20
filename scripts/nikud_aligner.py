@@ -10,6 +10,7 @@ from typing import Any
 
 from smlib import hebrew_text as ht
 from smlib.blind import gate
+from smlib.hebrew_norm import expand_proclitic_stem_map, strip_proclitic_prefix
 
 HEBREW_LETTER_RE = ht.HEBREW_LETTER_RE
 # Legacy class (deletes maqaf/paseq/sof-pasuq/nun-hafukha). Kept only as a public name for
@@ -34,70 +35,34 @@ GERESH_CHARS = ("'", "\u05f3")
 GERSHAYIM_CHARS = ('"', "\u05f4")
 PUNCT_TRIM = ".,;:!?()[]{}\"\u05f4'\u05f3\u201d\u201c\u05be\u2013\u2014-"
 
-# Ambiguous/bibliographic geresh tokens and Divine Names that must stay unpointed.
+# Strictly prefix-free canonical geresh stems & Divine Names that stay unpointed (proclitics matched dynamically).
 SKIP_GERESH_EXACT: set[str] = {
     "ה'",
-    "לה'",
-    "שה'",
-    "מה'",
-    "בה'",
-    "וה'",
     "ד'",
-    "הד'",
-    "שד'",
-    "לד'",
-    "מד'",
-    "וד'",
-    "שהד'",
     "אד'",
-    "ואד'",
     "אדנ'",
     "הוי'",
     "אהי'",
-    "שאהי'",
-    "ואהי'",
     "כו'",
-    "וכו'",
     "וגו'",
     "וג'",
     "פ'",
-    "בפ'",
-    "ובפ'",
     "ס'",
-    "בס'",
     "סי'",
     "מס'",
-    "במס'",
-    "בגמ'",
+    "גמ'",
     "פר'",
-    "בדאו'",
-    "בחו'",
-    "מהל'",
-    "שנא'",
+    "דאו'",
+    "חו'",
+    "הל'",
+    "נא'",
     "שכ'",
-    "ועי'",
+    "עי'",
     "קו'",
-    "וכקו'",
     "נזיר'",
     "מדר'",
     "תוס'",
-    "התוס'",
-    "בתוס'",
-    "ובתוס'",
-    "שהתוס'",
-    "ותוס'",
-    "ולתוס'",
-    "דתוס'",
     "פי'",
-    "הפי'",
-    "שפי'",
-    "ופי'",
-    "והפי'",
-    "שהפי'",
-    "בפי'",
-    "לפי'",
-    "כפי'",
-    "וכפי'",
     "א'",
     "ב'",
     "ג'",
@@ -109,45 +74,20 @@ SKIP_GERESH_EXACT: set[str] = {
     "מ'",
     "ק'",
     "ר'",
-    "הב'",
-    "הג'",
-    "הע'",
-    "מג'",
-    "שז'",
-    "לז'",
-    "שג'",
-    "דג'",
-    "לג'",
-    "מא'",
-    "בר'",
-    "לר'",
-    "ור'",
-    "שר'",
-    "וע'",
-    "והכ'",
+    "הכ'",
     "פרחי'",
 }
+_SKIP_GERESH_MULTI_LETTER_STEMS: frozenset[str] = frozenset(
+    s for s in SKIP_GERESH_EXACT if len(HEBREW_LETTER_RE.findall(s)) >= 2
+)
 
+# Strictly prefix-free vocalizable geresh stems (proclitics 0-3 letters preserved dynamically via smlib.hebrew_norm).
 EXPLICIT_GERESH_EXPANSIONS: dict[str, str] = {
     "אפי'": "אפילו",
-    "ואפי'": "ואפילו",
-    "שאפי'": "שאפילו",
-    "דאפי'": "דאפילו",
     "בחי'": "בחינת",
-    "ובחי'": "ובחינת",
-    "בבחי'": "בבחינת",
-    "ובבחי'": "ובבחינת",
-    "לבחי'": "לבחינת",
-    "מבחי'": "מבחינת",
-    "ומבחי'": "ומבחינת",
-    "הבחי'": "הבחינת",
-    "כבחי'": "כבחינת",
-    "מהבחי'": "מהבחינת",
-    "שבחי'": "שבחינת",
-    "שבבחי'": "שבבחינת",
-    "שהו'": "שהוא",
+    "הו'": "הוא",
     "אבו'": "אבוא",
-    "שאפו'": "שאפוא",
+    "אפו'": "אפוא",
 }
 
 
@@ -204,7 +144,11 @@ def should_skip_token_nikud(raw_token: str) -> bool:
         # Rashei tevos or gematria years with internal quotes remain unpointed
         return True
     norm_core = normalize_geresh(core)
-    if norm_core in SKIP_GERESH_EXACT:
+    if norm_core in SKIP_GERESH_EXACT or (
+        norm_core.endswith("'")
+        and norm_core not in {"הי'", "בי'", "לי'", "חי'"}
+        and strip_proclitic_prefix(norm_core, _SKIP_GERESH_MULTI_LETTER_STEMS, allow_leading_he_drop=False) is not None
+    ):
         return True
     # Single proclitic + 1-letter gematria (e.g., לג', שז', מד') except common stem words הי', בי', לי', חי'
     if len(lets) == 2 and norm_core.endswith("'"):
@@ -227,8 +171,9 @@ def expand_geresh_for_hint(raw_token: str) -> tuple[str, bool]:
     norm_mid = normalize_geresh(mid)
     if not norm_mid.endswith("'"):
         return raw_token, False
-    if norm_mid in EXPLICIT_GERESH_EXPANSIONS:
-        return f"{lead}{EXPLICIT_GERESH_EXPANSIONS[norm_mid]}{trail}", True
+    exp_geresh = expand_proclitic_stem_map(norm_mid, EXPLICIT_GERESH_EXPANSIONS)
+    if exp_geresh is not None:
+        return f"{lead}{exp_geresh}{trail}", True
     stem = norm_mid[:-1]
     if len(HEBREW_LETTER_RE.findall(stem)) >= 2 and stem.endswith("י"):
         return f"{lead}{stem}ה{trail}", True

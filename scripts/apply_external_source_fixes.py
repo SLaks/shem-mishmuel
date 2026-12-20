@@ -26,34 +26,23 @@ if str(SCRIPTS_DIR) not in sys.path:
 import citation_highlighter as ch
 import external_source_resolver as esr
 import hebrew_ref_resolver as hrr
+import shard_finalizer as sf
 import source_license_resolver as slr
 import unresolved_sources_store as uss
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
 from smlib.audits_store import load_audits_doc
 from smlib.citation_scorer import CitationCorpusContext, score_citation
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
-from smlib.editorial_sync import sync_shard_editorial
 from smlib.io import open_readonly_or_empty_sqlite
+from smlib.schemas import ExternalResolutionFeedback
+from smlib.works_registry import get_works_registry
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
 AUDITS_DIR = DATA_DIR / "audits"
 SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
 DEFAULT_OVERRIDE_PATH = ROOT / "local_db" / "external_source_overrides.json"
-VALID_PROVIDERS = {
-    "sefaria",
-    "wikisource_he",
-    "jewishbooks",
-    "dicta_library",
-    "otzaria",
-    "alhatorah",
-    "hebrewbooks",
-    "chabadlibrary",
-    "daat",
-    "benyehuda",
-    "opensiddur",
-    "tashma",
-    "curated_print",
-}
+VALID_PROVIDERS = get_works_registry().get_valid_providers()
 
 
 def validate_override_entry(label: str, entry: dict[str, Any]) -> None:
@@ -124,9 +113,12 @@ def main() -> int:
 
     matched: list[str] = []
     changed_mids: set[str] = set()
+    ext_learning_outcomes: list[ExternalResolutionFeedback] = []
 
     overrides = ch.load_overrides()
+    lic_resolver = slr.SourceLicenseResolver()
     with open_readonly_or_empty_sqlite(SQLITE_PATH) as score_conn:
+        score_cur = score_conn.cursor()
         for mid, doc in sorted(shard_docs.items()):
             segs_by_idx = {s["seg_index"]: s for s in doc.get("segments", [])}
             for cit in doc.get("citations", []):
@@ -211,10 +203,30 @@ def main() -> int:
                     }
                     aud["verdict"] = "accepted"
                 ch.annotate_citation(cit, segs_by_idx.get(cit["seg_index"]), maamar_id=mid, overrides=overrides)
+                ext_learning_outcomes.append(
+                    ExternalResolutionFeedback(
+                        maamar_id=mid,
+                        display_ref_he=disp_he,
+                        sefaria_ref=sref,
+                        source_provider=prov,
+                        category=cat,
+                        anchor_text=str((cit.get("source_anchor") or {}).get("exact_text") or ""),
+                        accepted=True,
+                    )
+                )
                 changed_mids.add(mid)
             if mid in changed_mids:
-                sync_shard_editorial(doc, create_if_missing=True)
-                ch.annotate_shard_citations(doc)
+                sf.finalize_shard(
+                    doc,
+                    sqlite_cur=score_cur,
+                    sqlite_conn=score_conn,
+                    audits_by_id=audits_by_id,
+                    lic_resolver=lic_resolver,
+                    ctx=scorer_ctx,
+                    close_spans=False,
+                    create_editorial_if_missing=True,
+                    re_score=False,
+                )
     if escalated_overrides:
         print(
             f"WARNING: {len(escalated_overrides)} override(s) flagged escalate by citation_scorer: {escalated_overrides[:5]}"
@@ -250,7 +262,6 @@ def main() -> int:
         print("No citations matched overrides; data/ left unchanged.")
         return 0
 
-    lic_resolver = slr.SourceLicenseResolver()
     for mid, doc in sorted(shard_docs.items()):
         if slr.enrich_shard_licenses(doc, lic_resolver):
             changed_mids.add(mid)
@@ -284,6 +295,19 @@ def main() -> int:
         stage="apply_external_source_fixes",
         unresolved_builder=_build_unresolved,
     )
+    eff_lp = (
+        DEFAULT_LEARNING_PATH
+        if SHARDS_DIR.resolve().is_relative_to(ROOT.resolve()) and ovr_path.resolve().is_relative_to(ROOT.resolve())
+        else None
+    )
+    if ext_learning_outcomes and eff_lp is not None:
+        AdaptiveLearningStore.locked_update(
+            eff_lp,
+            lambda lstore: lstore.record_external_resolution_feedback(
+                f"ext_fix:{ovr_path.stem}:{len(ext_learning_outcomes)}",
+                ext_learning_outcomes,
+            ),
+        )
     print(
         f"Applied overrides to {len(matched)} citation(s) across {len(changed_mids)} maamar(im) "
         f"(confirmed_oral={len(confirmed_oral_uids)})."

@@ -36,6 +36,11 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import hebrew_ref_resolver as hrr
 from smlib import citation_graph as cg
+from smlib.adaptive_learning import (
+    AdaptiveLearningStore,
+    get_cached_learning_store,
+    resolve_learning_path,
+)
 from smlib.batching import pack_batches
 from smlib.blind import enforce_canary_gate, gate, inject_canary_decoys, load_verdicts_map
 from smlib.chronology import TIER_EARLY_ACHARONIM, TIER_RISHONIM, classify_witness_chronology
@@ -50,7 +55,13 @@ from smlib.io import (
     sqlite_corpus_write_tx,
 )
 from smlib.logging_utils import get_logger
-from smlib.schemas import ExpounderStage1Verdict, ExpounderStage2Verdict, resolve_run_scope
+from smlib.schemas import (
+    ExpounderFeedback,
+    ExpounderStage1Verdict,
+    ExpounderStage2Verdict,
+    SpanEdgeFeedback,
+    resolve_run_scope,
+)
 
 DATA_DIR = ROOT / "data"
 MAAMARIM_DIR = DATA_DIR / "maamarim"
@@ -675,6 +686,8 @@ def prepare_s1(
     batch_dir.mkdir(parents=True, exist_ok=True)
     for old_f in batch_dir.glob("es1batch_*.json"):
         old_f.unlink()
+    eff_lp_s1 = resolve_learning_path(run_dir, repo_root=ROOT)
+    lrn_store_s1 = get_cached_learning_store(eff_lp_s1) if eff_lp_s1 is not None else None
 
     for sp in shard_paths:
         doc = fast_loads(sp.read_text(encoding="utf-8"))
@@ -713,6 +726,8 @@ def prepare_s1(
             for idx_r, cand in enumerate(ranked):
                 r_ref = str(cand["related_ref"])
                 if r_ref in seg_cited_refs:
+                    continue
+                if lrn_store_s1 is not None and lrn_store_s1.is_rejected_expounder(sref, r_ref):
                     continue
                 r_row = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (r_ref,)).fetchone()
                 c_txt_full = str(r_row[0] or "") if r_row else ""
@@ -884,6 +899,8 @@ def merge_s2(
     false_accepts = 0
     accepted_by_cit: dict[tuple[str, str], list[tuple[int, int, dict[str, Any]]]] = defaultdict(list)
     feedback_events: list[tuple[str, str, bool, np.ndarray]] = []
+    expounder_learning_outcomes: list[ExpounderFeedback] = []
+    angle_tail_feedback: list[SpanEdgeFeedback] = []
     base_refs_touched: set[str] = set()
 
     for bid, meta in internal_items.items():
@@ -902,6 +919,15 @@ def merge_s2(
             str(meta.get("sm_context_he") or "")
         )
         feedback_events.append((base_ref, cand_ref, v_obj.is_accepted, cg.normalize_vec(q_vec)))
+        expounder_learning_outcomes.append(
+            ExpounderFeedback(
+                base_ref=base_ref,
+                cand_ref=cand_ref,
+                accepted=v_obj.is_accepted,
+                maamar_id=str(meta.get("maamar_id") or ""),
+                angle_label_he=v_obj.angle_label_he or "",
+            )
+        )
         base_refs_touched.add(base_ref)
 
         if v_obj.is_accepted:
@@ -975,7 +1001,20 @@ def merge_s2(
                     if len(deduped) >= 3:
                         break
                 cit["expounding_sources"] = deduped
-                clean_lbl = cg.clean_complete_angle_phrase(deduped[0]["angle_label_he"])
+                raw_lbl = deduped[0]["angle_label_he"]
+                clean_lbl = cg.clean_complete_angle_phrase(raw_lbl)
+                if raw_lbl and clean_lbl != raw_lbl.strip():
+                    raw_words = raw_lbl.strip().split()
+                    if raw_words and len(raw_words[-1]) >= 2:
+                        angle_tail_feedback.append(
+                            SpanEdgeFeedback(
+                                maamar_id=mid,
+                                particle_stem=raw_words[-1],
+                                accepted=True,
+                                kind="dangling_angle_tail",
+                                example_context_he=trim_word_boundary(raw_lbl, 120),
+                            )
+                        )
                 if clean_lbl:
                     cit["angle_label_he"] = clean_lbl
                     if not cit.get("angle_id"):
@@ -1014,6 +1053,26 @@ def merge_s2(
         else:
             for sp, doc in changed_writes:
                 atomic_write_json(sp, doc)
+
+    eff_lp_s2 = resolve_learning_path(run_dir, repo_root=ROOT)
+    if eff_lp_s2 is not None and (expounder_learning_outcomes or angle_tail_feedback):
+
+        def _update_exp_learning(l_store: AdaptiveLearningStore) -> None:
+            if expounder_learning_outcomes:
+                l_store.record_expounder_feedback(run_dir.name, expounder_learning_outcomes)
+                for b_r, c_r, acc_f, q_v in feedback_events:
+                    if not acc_f:
+                        l_store.archive_off_topic_expounder(
+                            b_r,
+                            c_r,
+                            graph_conn=graph_conn,
+                            q_delta=q_v,
+                            edge_kind="expounds_primary",
+                        )
+            if angle_tail_feedback:
+                l_store.record_span_alignment_feedback(f"exp_angles:{run_dir.name}", angle_tail_feedback)
+
+        AdaptiveLearningStore.locked_update(eff_lp_s2, _update_exp_learning)
 
     with sqlite_corpus_write_tx(graph_conn):
         pass

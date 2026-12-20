@@ -7,7 +7,6 @@ from collections.abc import Mapping
 from contextlib import ExitStack
 import hashlib
 import json
-import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -22,6 +21,7 @@ import external_source_resolver as esr
 import citation_highlighter as ch
 import hebrew_ref_resolver as hrr
 import select_and_prepare_vague_blind as spvb
+import shard_finalizer as sf
 import source_license_resolver as slr
 from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore, resolve_learning_path
 from smlib.audits_store import load_audits_doc
@@ -33,11 +33,7 @@ from smlib.blind import (
 )
 from smlib.catalog import (
     CANONICAL_BOOK_ORDER,
-    CORPUS_META,
-    ROLE_HE_MAP,
-    SECTION_META_BY_ID,
     classify_citation_usage,
-    compute_sort_key,
 )
 from smlib.chronology import classify_witness_chronology
 from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations
@@ -46,9 +42,11 @@ from smlib.collective_motifs import (
     classify_cue_multiplicity,
     extract_provider_from_ref,
 )
-from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
+from smlib.corpus_commit import (
+    rebuild_and_commit_corpus_indexes,
+    rebuild_sources_index as _smlib_rebuild_sources_index,
+)
 from smlib.editorial_sync import sync_shard_editorial
-from smlib.hebrew_text import trim_word_boundary
 from smlib.io import open_readonly_or_empty_sqlite
 from smlib.schemas import BlindCitationVerdict, resolve_citation_mode_and_status
 
@@ -74,8 +72,7 @@ SORTED_BOOK_PREFIXES = sorted(CANONICAL_BOOK_ORDER.items(), key=lambda kv: len(k
 CORPUS_TO_CITATION_CAT = {cid: meta.citation_category for cid, meta in get_works_registry().corpora.items()}
 
 
-def slugify_book(prefix: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", prefix.lower()).strip("-") or "source"
+slugify_book = hrr.slugify_book
 
 
 def match_canonical_book(sefaria_ref: str, fallback_cat: str = "") -> tuple[str, str, str, int]:
@@ -86,20 +83,6 @@ def match_canonical_book(sefaria_ref: str, fallback_cat: str = "") -> tuple[str,
 def citation_category_for_ref(sefaria_ref: str, sqlite_cat: str | None) -> str:
     """Map a Sefaria ref into CitationEntry.category schema enum."""
     return hrr.citation_category_for_ref(sefaria_ref, sqlite_cat or "")
-
-
-EXACT_HE_REF_OVERRIDES: dict[str, str] = {
-    "Avodat Yisrael, Sefer Bereshit, Teachings on Chanukah 1": "עבודת ישראל, ספר בראשית, דרושים לחנוכה א׳",
-    "Beit Yaakov on Torah, Vayeshev 10:1-10": "בית יעקב על התורה, פרשת וישב י׳:א׳–י׳",
-    "Bnei Yissaschar, Kislev and Tevet 3:14:1": "בני יששכר, מאמרי חדשי כסלו וטבת ג׳:י״ד:א׳",
-    "Bnei Yissaschar, Kislev and Tevet 4:88:8": "בני יששכר, מאמרי חדשי כסלו וטבת ד׳:פ״ח:ח׳",
-    "Maor VaShemesh, Miketz 11": "מאור ושמש, פרשת מקץ י״א",
-    "Ner Mitzvah, Volume I 17": "נר מצוה, חלק א׳ י״ז",
-    "Parashat Derakhim 1:48": "פרשת דרכים, דרוש א׳:מ״ח",
-    "Peri Tzadik, Chanukah 16:1": "פרי צדיק, חנוכה ט״ז:א׳",
-    "Sefer HaIkkarim, Maamar 4:26:10": "ספר העקרים, מאמר ד׳:כ״ו:י׳",
-    "Yismach Moshe, Vayeshev 9:5": "ישמח משה, פרשת וישב ט׳:ה׳",
-}
 
 
 def clean_display_ref_he(raw_he_ref: str | None, sefaria_ref: str) -> str:
@@ -130,160 +113,8 @@ def load_blind_verdicts(verdicts_dir: Path | None = None) -> dict[str, BlindCita
 
 
 def rebuild_sources_index(shard_docs: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
-    """Rebuild data/indexes/sources.json consistently across citations and parallels."""
-    reverse_sources: dict[tuple[str, str, str, int], dict[str, dict[str, Any]]] = defaultdict(dict)
-
-    def _add_locus(
-        bk_key: tuple[str, str, str, int],
-        s_ref: str,
-        s_url: str,
-        disp_he: str,
-        snippet_he: str,
-        appearance: dict[str, Any],
-        source_provider: str | None = None,
-        source_url: str | None = None,
-        source_license: str | None = None,
-        source_license_url: str | None = None,
-        source_version_title: str | None = None,
-    ) -> None:
-        loc_dict = reverse_sources[bk_key]
-        if s_ref not in loc_dict:
-            loc_obj: dict[str, Any] = {
-                "sefaria_ref": s_ref,
-                "sefaria_url": s_url,
-                "display_ref_he": disp_he,
-                "sort_key": compute_sort_key(s_ref),
-                "canonical_snippet_he": trim_word_boundary(snippet_he, 180),
-                "appearances": [],
-            }
-            if source_provider and source_provider != "unavailable":
-                loc_obj["source_provider"] = source_provider
-            if source_url:
-                loc_obj["source_url"] = source_url
-            if source_license:
-                loc_obj["source_license"] = source_license
-            if source_license_url:
-                loc_obj["source_license_url"] = source_license_url
-            if source_version_title:
-                loc_obj["source_version_title"] = source_version_title
-            loc_dict[s_ref] = loc_obj
-        loc_dict[s_ref]["appearances"].append(appearance)
-
-    for mid, doc in sorted(shard_docs.items()):
-        sec_id = doc["section_id"]
-        sec_meta = SECTION_META_BY_ID.get(sec_id, {"title_he": sec_id})
-        sec_title_he = sec_meta["title_he"]
-        yr_he = doc["year"]["hebrew"]
-        hdr_he = doc["title"]["header_he"]
-
-        for cit in doc.get("citations", []):
-            if (
-                cit["verification"]["status"] == "unconfirmed_marked_circle"
-                or cit.get("source_text_available") is False
-            ):
-                continue
-            s_ref = cit["sefaria_ref"]
-            bk_key = match_canonical_book(s_ref, cit.get("category", ""))
-            cit_disp = (
-                cit["display_ref_he"]
-                if hrr.is_curated_composite_ref_he(s_ref, cit.get("display_ref_he", ""))
-                else hrr.resolve_hebrew_ref(s_ref, cit.get("display_ref_he", ""))
-            )
-            _add_locus(
-                bk_key,
-                s_ref,
-                cit["sefaria_url"],
-                cit_disp,
-                cit["canonical_excerpt_he"],
-                {
-                    "maamar_id": mid,
-                    "seg_index": cit["seg_index"],
-                    "reference_kind": "citation",
-                    "ref_id": cit["citation_id"],
-                    "role_in_maamar": cit["usage_role"],
-                    "role_label_he": ROLE_HE_MAP.get(cit["usage_role"], "מקור"),
-                    "year_he": yr_he,
-                    "section_title_he": sec_title_he,
-                    "maamar_header_he": hdr_he,
-                },
-                source_provider=cit.get("source_provider"),
-                source_url=cit.get("source_url"),
-                source_license=cit.get("source_license"),
-                source_license_url=cit.get("source_license_url"),
-                source_version_title=cit.get("source_version_title"),
-            )
-
-        for par in doc.get("parallels", []):
-            s_ref = par["sefaria_ref"]
-            bk_key = match_canonical_book(s_ref, par["target_work"]["intellectual_stream"])
-            _add_locus(
-                bk_key,
-                s_ref,
-                par.get("sefaria_url", ""),
-                hrr.resolve_hebrew_ref(s_ref, par.get("display_ref_he", "")),
-                par["target_excerpt_he"],
-                {
-                    "maamar_id": mid,
-                    "seg_index": par["seg_index"],
-                    "reference_kind": "parallel_footnote",
-                    "ref_id": par["parallel_id"],
-                    "role_in_maamar": par["relationship_type"],
-                    "role_label_he": ROLE_HE_MAP.get(par["relationship_type"], "השוואה"),
-                    "year_he": yr_he,
-                    "section_title_he": sec_title_he,
-                    "maamar_header_he": hdr_he,
-                },
-                source_provider=par.get("source_provider"),
-                source_url=par.get("source_url"),
-                source_license=par.get("source_license"),
-                source_license_url=par.get("source_license_url"),
-                source_version_title=par.get("source_version_title"),
-            )
-
-    # Deduplicate same book_slug within a corpus if distinct canonical entries share a slug
-    corpora_groups: dict[str, dict[str, tuple[str, int, dict[str, dict[str, Any]]]]] = defaultdict(dict)
-    for (corp_id, bk_slug, bk_he, bk_ord), loc_dict in reverse_sources.items():
-        if bk_slug not in corpora_groups[corp_id]:
-            corpora_groups[corp_id][bk_slug] = (bk_he, bk_ord, dict(loc_dict))
-        else:
-            existing_he, existing_ord, merged_loci = corpora_groups[corp_id][bk_slug]
-            for s_ref, loc in loc_dict.items():
-                if s_ref not in merged_loci:
-                    merged_loci[s_ref] = loc
-                else:
-                    merged_loci[s_ref]["appearances"].extend(loc["appearances"])
-            corpora_groups[corp_id][bk_slug] = (existing_he, min(existing_ord, bk_ord), merged_loci)
-
-    built_corpora: list[dict[str, Any]] = []
-    for corp_id, (corp_he, corp_ord) in sorted(CORPUS_META.items(), key=lambda kv: kv[1][1]):
-        slug_map = corpora_groups.get(corp_id)
-        if not slug_map:
-            continue
-        bks_sorted = sorted(
-            [
-                (bk_slug, bk_he, bk_ord, sorted(loci.values(), key=lambda loc: loc["sort_key"]))
-                for bk_slug, (bk_he, bk_ord, loci) in slug_map.items()
-            ],
-            key=lambda x: (x[2], x[1]),
-        )
-        built_books = [
-            {
-                "book_slug": bk_slug,
-                "title_he": bk_he,
-                "canonical_order": idx_b,
-                "loci": sorted_loci,
-            }
-            for idx_b, (bk_slug, bk_he, _, sorted_loci) in enumerate(bks_sorted, 1)
-        ]
-        built_corpora.append(
-            {
-                "corpus_id": corp_id,
-                "title_he": corp_he,
-                "order": corp_ord,
-                "books": built_books,
-            }
-        )
-    return {"schema_version": "1.0.0", "corpora": built_corpora}
+    """Delegate reverse source index construction to the `smlib.corpus_commit` SSOT."""
+    return _smlib_rebuild_sources_index(shard_docs)
 
 
 def _validate_no_duplicate_citations(mid: str, citations: list[dict[str, Any]]) -> None:
@@ -1043,6 +874,7 @@ def main() -> int:
 
     for mid, doc in sorted(shard_docs.items()):
         lic_changed = slr.enrich_shard_licenses(doc, lic_resolver)
+        cw_changed = sf.scrub_collective_witness_chunks(doc)
         if scoped_mids is None or mid in scoped_mids:
             doc["citations"].sort(
                 key=lambda c: (
@@ -1055,7 +887,7 @@ def main() -> int:
             _validate_no_duplicate_citations(mid, doc["citations"])
             sync_shard_editorial(doc, create_if_missing=True)
         hl_changed = ch.annotate_shard_citations(doc) > 0
-        if scoped_mids is None or mid in scoped_mids or lic_changed or hl_changed:
+        if scoped_mids is None or mid in scoped_mids or lic_changed or cw_changed or hl_changed:
             changed_shard_writes.append((shard_paths[mid], doc))
 
     score_scoped_vague_shards(shard_docs, scoped_mids, sqlite_path=SQLITE_PATH)

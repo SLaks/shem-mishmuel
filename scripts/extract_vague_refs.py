@@ -30,19 +30,19 @@ from smlib.collective_motifs import (
     extract_base_locus_ref,
     load_motif_registry,
 )
+from smlib.hebrew_norm import strip_proclitic_prefix
 from smlib.io import atomic_write_json
+from smlib.schemas import resolve_run_scope
 
 DATA_DIR = ROOT / "data" / "maamarim"
 OUT_PATH = ROOT / "local_db" / "vague_refs_inventory.json"
 
+# Strictly prefix-free canonical stems for trailing dangling-token trimming.
+# Safe proclitic variants (`ו`/`ש` + stem, plus `ו`+`את`/`דוק`, `ל`+`אמר`) are matched dynamically.
 DANGLING_ENDS = {
     "אמר",
-    "ואמר",
     "אמרו",
-    "שאמר",
-    "לאמר",
     "את",
-    "ואת",
     "אל",
     "על",
     "כל",
@@ -52,9 +52,7 @@ DANGLING_ENDS = {
     "אם",
     "או",
     "לא",
-    "ולא",
     "כדי",
-    "שלא",
     "מה",
     "מי",
     "הוא",
@@ -68,7 +66,6 @@ DANGLING_ENDS = {
     "פן",
     "הרי",
     "רבי",
-    "ורבי",
     "רב",
     "בן",
     "ש",
@@ -80,18 +77,29 @@ DANGLING_ENDS = {
     "ה",
     "ו",
     "הי",
-    "שהי",
-    "והי",
-    "ולכך",
     "לכך",
-    "וכי",
-    "ודוק",
+    "דוק",
     "עש",
     "וא",
     "וכ",
     "וכו",
     "וגו",
 }
+_DANGLING_CONJ_STEMS = frozenset({"אמר", "אמרו", "לא", "כי", "רבי", "הי", "לכך", "הוא", "היא"})
+_DANGLING_VAV_ONLY_STEMS = frozenset({"את", "דוק"})
+
+
+def _is_dangling_end_token(clean_tok: str) -> bool:
+    if clean_tok in DANGLING_ENDS:
+        return True
+    res = strip_proclitic_prefix(clean_tok, _DANGLING_CONJ_STEMS)
+    if res is not None and res[0] in ("ו", "ש") and res[1] in _DANGLING_CONJ_STEMS:
+        return True
+    res_vav = strip_proclitic_prefix(clean_tok, _DANGLING_VAV_ONLY_STEMS)
+    if res_vav is not None and res_vav[0] == "ו" and res_vav[1] in _DANGLING_VAV_ONLY_STEMS:
+        return True
+    return clean_tok == "לאמר"
+
 
 _VAGUE_CUE_RE_CACHE: re.Pattern[str] | None = None
 
@@ -226,7 +234,7 @@ def compute_clause_anchor(raw: str, cue_start: int, cue_end: int) -> tuple[int, 
         prev_clean = re.sub(r"[^\u05D0-\u05EA]", "", toks[-2]) if len(toks) >= 2 else ""
         if last_clean == "מה" and prev_clean in ("כח", "ה"):
             break
-        if last_clean in DANGLING_ENDS and last_clean not in ("ש", "ד") and last_tok not in ('ע"ז', 'ג"כ'):
+        if _is_dangling_end_token(last_clean) and last_clean not in ("ש", "ד") and last_tok not in ('ע"ז', 'ג"כ'):
             # Note: allow acronyms except וכו'/וגו'/עכ"ד/ע"ש
             if not any(q in last_tok for q in ('"', "״", "'", "׳")) or last_clean in ("וכו", "וגו"):
                 ce = cs + raw[cs:ce].rfind(last_tok)
@@ -303,16 +311,11 @@ def main() -> int:
     if args.sections:
         target_secs = {s.strip().lower() for s in args.sections.split(",") if s.strip()}
     elif run_dir:
-        det_p = run_dir / "deterministic_packets.json"
-        plan_p = run_dir / "range_plan.json"
-        if det_p.exists():
-            target_mids = {p["maamar_id"] for p in json.loads(det_p.read_text(encoding="utf-8")) if p.get("maamar_id")}
-        elif plan_p.exists():
-            target_secs = {
-                t["section_id"].lower()
-                for t in json.loads(plan_p.read_text(encoding="utf-8")).get("targets", [])
-                if t.get("section_id")
-            }
+        scope = resolve_run_scope(run_dir, DATA_DIR)
+        if scope.maamar_ids:
+            target_mids = set(scope.maamar_ids)
+        elif scope.section_ids:
+            target_secs = {s.lower() for s in scope.section_ids}
 
     shards = sorted(DATA_DIR.rglob("*.json"))
     scanned_shards = 0

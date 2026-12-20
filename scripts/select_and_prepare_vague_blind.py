@@ -26,22 +26,25 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from smlib.adaptive_learning import AdaptiveLearningStore, resolve_learning_path
+from smlib.adaptive_learning import AdaptiveLearningStore, get_cached_learning_store, resolve_learning_path
 from smlib.batching import derive_run_seed, pack_batches
-from smlib.blind import gate
+from smlib.blind import build_hard_negative_canary_sampler, gate
 from smlib.collective_motifs import (
     classify_cue_multiplicity,
     load_motif_registry,
     target_candidate_count,
 )
+from smlib.hebrew_norm import center_excerpt as _smlib_center_excerpt
 from smlib.hebrew_text import (
     DIACRITICS_RE,
     HTML_TAG_RE,
     clean_he as _sm_clean_he,
+    is_valid_unpointed_he,
     norm_search_consonants,
     strip_diacritics,
+    trim_word_boundary,
 )
-from smlib.io import atomic_write_json, open_sqlite
+from smlib.io import atomic_write_json, fetch_segments_map_by_refs, open_sqlite
 
 SHORTLIST_PATH = ROOT / "local_db" / "vague_candidates_shortlist.json"
 INVENTORY_PATH = ROOT / "local_db" / "vague_refs_inventory.json"
@@ -81,28 +84,9 @@ def norm_tokens(text: str) -> list[str]:
 
 
 def center_excerpt(he_text: str, query_tokens: set[str], max_len: int = 480) -> str:
-    cleaned = strip_nikud(clean_he(he_text))
-    if len(cleaned) <= max_len:
-        return cleaned
-    words = [(m.group(0), m.start(), m.end()) for m in re.finditer(r"\S+", cleaned)]
-    best_i = 0
-    best_cnt = -1
-    win = 28
-    for i in range(max(1, len(words) - 6)):
-        sub = " ".join(w[0] for w in words[i : i + win])
-        cnt = len(set(norm_tokens(sub)) & query_tokens)
-        if cnt > best_cnt:
-            best_cnt = cnt
-            best_i = i
-    start_char = words[max(0, best_i - 4)][1]
-    end_char = min(len(cleaned), start_char + max_len)
-    if end_char < len(cleaned):
-        sp = cleaned.rfind(" ", start_char, end_char)
-        if sp > start_char + 120:
-            end_char = sp
-    prefix = "..." if start_char > 0 else ""
-    suffix = "..." if end_char < len(cleaned) else ""
-    return f"{prefix}{cleaned[start_char:end_char]}{suffix}"
+    """Delegate excerpt centering to the `smlib.hebrew_norm.center_excerpt` SSOT."""
+    q_str = " ".join(sorted(query_tokens)) if query_tokens else ""
+    return strip_nikud(_smlib_center_excerpt(clean_he(he_text), q_str, max_len=max_len))
 
 
 def center_source_passage(raw_text: str, cs: int, ce: int, max_len: int = 340) -> str:
@@ -364,7 +348,7 @@ def cmd_prepare_author_batches(
             c_compact: dict[str, Any] = {
                 "sefaria_ref": sref,
                 "he_ref": strip_nikud(c.get("he_ref") or ""),
-                "centered_excerpt_he": strip_nikud(c["centered_excerpt_he"])[:320],
+                "centered_excerpt_he": trim_word_boundary(strip_nikud(c["centered_excerpt_he"]), 320),
             }
             if c.get("era_year") is not None:
                 c_compact["era_year"] = int(c["era_year"])
@@ -614,9 +598,33 @@ def cmd_build_blind_batches(run_dir: Path | None = None) -> int:
                 }
                 real_entries.append((blind_payload, meta))
 
-        # Build >= 12% of total items as topical negative Canary Decoys sampled across all classical DB categories
+        # Build >= 12% of total items as topical negative Canary Decoys (mixing hard-negative traps + random DB passages)
         n_canaries = max(4, math.ceil(0.15 * len(real_entries))) if real_entries else 0
         canary_pool: list[tuple[str, str]] = []
+        hard_vague_traps: list[tuple[str, str, str, str, str, int]] = []
+        eff_lp_c = resolve_learning_path(run_dir, repo_root=ROOT) if run_dir else None
+        if n_canaries > 0 and eff_lp_c is not None and real_entries:
+            lrn_traps = get_cached_learning_store(eff_lp_c).get_hard_negative_canaries(limit=60)
+            trap_refs = {t.bad_sefaria_ref for t in lrn_traps if t.bad_sefaria_ref}
+            trap_texts = fetch_segments_map_by_refs(cur, trap_refs) if trap_refs else {}
+            for t in lrn_traps:
+                t_row = trap_texts.get(t.bad_sefaria_ref)
+                if t_row and t_row[3]:
+                    trap_ctx = (
+                        t.example_context_he
+                        if is_valid_unpointed_he(strip_diacritics(t.example_context_he), min_len=4, max_len=None)
+                        else t.anchor_text
+                    )
+                    hard_vague_traps.append(
+                        (
+                            trap_ctx,
+                            t.bad_sefaria_ref,
+                            center_excerpt(t_row[3], set(), 420),
+                            f"HardTrap@{t.maamar_id}",
+                            t.maamar_id,
+                            0,
+                        )
+                    )
         for c_cat in (
             "tanach",
             "bavli",
@@ -643,51 +651,68 @@ def cmd_build_blind_batches(run_dir: Path | None = None) -> int:
     shuffled_cands = list(canary_pool)
     rng.shuffle(shuffled_cands)
 
-    canary_entries: list[tuple[dict[str, Any], dict[str, Any]]] = []
     source_sample = list(real_entries)
     rng.shuffle(source_sample)
 
-    for src_payload, src_meta in source_sample:
-        if len(canary_entries) >= n_canaries:
-            break
-        src_toks = norm_tokens(src_meta["shem_mishmuel_ref"] + " " + src_payload["shem_mishmuel_passage_he"])
-        src_bi = {(src_toks[i], src_toks[i + 1]) for i in range(len(src_toks) - 1)}
-        src_book = src_meta["candidate_sefaria_ref"].split(",")[0].split(" on ")[0]
-        for cref, ctxt in shuffled_cands:
-            cbook = cref.split(",")[0].split(" on ")[0]
-            if cbook == src_book or cref == src_meta["candidate_sefaria_ref"]:
-                continue
-            ctoks = norm_tokens(ctxt)
-            cbi = {(ctoks[i], ctoks[i + 1]) for i in range(len(ctoks) - 1)}
-            # Require topical distance: zero shared bigrams, low overlap (< 0.15)
-            if (src_bi & cbi) or compute_overlap(src_payload["shem_mishmuel_passage_he"], ctxt) >= 0.15:
-                continue
-            decoy_verb = center_excerpt(ctxt, set(), 420)
-            phash = hashlib.sha256(
-                f"{src_payload['shem_mishmuel_passage_he']}||{cref}||{decoy_verb}".encode()
-            ).hexdigest()
-            c_idx = len(canary_entries) + 1
-            c_vid = f"canary-vag-{run_slug}-{c_idx:02d}" if run_slug else f"canary-vag-{c_idx:02d}"
-            d_payload = {
-                "blind_id": "",
-                "connection_class": "citation",
-                "shem_mishmuel_passage_he": src_payload["shem_mishmuel_passage_he"],
-                "target_sefaria_ref": cref,
-                "target_verbatim_he": decoy_verb,
-            }
-            d_meta = {
-                "vague_id": c_vid,
-                "is_canary": True,
-                "maamar_id": src_meta["maamar_id"],
-                "seg_index": src_meta["seg_index"],
-                "shem_mishmuel_ref": src_meta["shem_mishmuel_ref"],
-                "candidate_sefaria_ref": cref,
-                "ngram_overlap": compute_overlap(src_payload["shem_mishmuel_passage_he"], decoy_verb),
-                "payload_hash": phash,
-            }
-            canary_entries.append((d_payload, d_meta))
-            shuffled_cands.remove((cref, ctxt))
-            break
+    def _base_vague_decoy_sampler(r_gen: random.Random, count: int) -> list[tuple[str, str, str, str, str, int]]:
+        out_v: list[tuple[str, str, str, str, str, int]] = []
+        cand_pool_local = list(shuffled_cands)
+        r_gen.shuffle(cand_pool_local)
+        for src_payload, src_meta in source_sample:
+            if len(out_v) >= count:
+                break
+            src_toks = norm_tokens(src_meta["shem_mishmuel_ref"] + " " + src_payload["shem_mishmuel_passage_he"])
+            src_bi = {(src_toks[i], src_toks[i + 1]) for i in range(len(src_toks) - 1)}
+            src_book = src_meta["candidate_sefaria_ref"].split(",")[0].split(" on ")[0]
+            for cref, ctxt in list(cand_pool_local):
+                cbook = cref.split(",")[0].split(" on ")[0]
+                if cbook == src_book or cref == src_meta["candidate_sefaria_ref"]:
+                    continue
+                ctoks = norm_tokens(ctxt)
+                cbi = {(ctoks[i], ctoks[i + 1]) for i in range(len(ctoks) - 1)}
+                if (src_bi & cbi) or compute_overlap(src_payload["shem_mishmuel_passage_he"], ctxt) >= 0.15:
+                    continue
+                out_v.append(
+                    (
+                        src_payload["shem_mishmuel_passage_he"],
+                        cref,
+                        center_excerpt(ctxt, set(), 420),
+                        src_meta["shem_mishmuel_ref"],
+                        src_meta["maamar_id"],
+                        int(src_meta["seg_index"]),
+                    )
+                )
+                cand_pool_local.remove((cref, ctxt))
+                break
+        return out_v
+
+    sampled_vague_decoys = (
+        build_hard_negative_canary_sampler(_base_vague_decoy_sampler, hard_vague_traps, hard_ratio=0.4)(rng, n_canaries)
+        if n_canaries > 0
+        else []
+    )
+    canary_entries: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    for c_idx, (sm_passage, cref, decoy_verb, sm_ref_c, m_id_c, seg_i_c) in enumerate(sampled_vague_decoys, 1):
+        phash = hashlib.sha256(f"{sm_passage}||{cref}||{decoy_verb}".encode()).hexdigest()
+        c_vid = f"canary-vag-{run_slug}-{c_idx:02d}" if run_slug else f"canary-vag-{c_idx:02d}"
+        d_payload = {
+            "blind_id": "",
+            "connection_class": "citation",
+            "shem_mishmuel_passage_he": sm_passage,
+            "target_sefaria_ref": cref,
+            "target_verbatim_he": decoy_verb,
+        }
+        d_meta = {
+            "vague_id": c_vid,
+            "is_canary": True,
+            "maamar_id": m_id_c,
+            "seg_index": seg_i_c,
+            "shem_mishmuel_ref": sm_ref_c,
+            "candidate_sefaria_ref": cref,
+            "ngram_overlap": compute_overlap(sm_passage, decoy_verb),
+            "payload_hash": phash,
+        }
+        canary_entries.append((d_payload, d_meta))
 
     combined = real_entries + canary_entries
     rng.shuffle(combined)

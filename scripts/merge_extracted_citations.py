@@ -30,24 +30,36 @@ import citation_zone_matcher as czm
 import hebrew_ref_data as hrd
 import hebrew_ref_resolver as hrr
 import repair_nikud_and_homographs as rnh
+import shard_finalizer as sf
 import source_license_resolver as slr
-from smlib.adaptive_learning import AdaptiveLearningStore, DEFAULT_LEARNING_PATH
+from functools import lru_cache
+from smlib.adaptive_learning import AdaptiveLearningStore, resolve_learning_path
 from smlib.audits_store import load_audits_doc
 from smlib.blind import enforce_canary_gate, gate, load_typed_verdicts_map
 from smlib.catalog import classify_citation_usage
-from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations
+from smlib.citation_scorer import CitationCorpusContext
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
-from smlib.editorial_sync import CLAUSE_BREAK_STEMS, sync_shard_editorial
+from smlib.editorial_sync import (
+    ALWAYS_INTRO_STEMS,
+    CANONICAL_INTRO_STEMS,
+    CLAUSE_BREAK_STEMS,
+    CONTEXT_INTRO_STEMS,
+    TRAILING_META_TOKENS,
+    is_leading_intro_token,
+    rt_overlaps,
+    source_stem_set,
+    token_matches_source,
+)
 from smlib.hebrew_norm import (
     canonical_prefix_free_stem,
     matches_with_proclitics,
     norm_quotes,
-    strip_proclitic_prefix,
 )
-from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
+from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics, trim_word_boundary
 from smlib.io import fast_loads, open_readonly_or_empty_sqlite
 from smlib.logging_utils import get_logger
 from smlib.schemas import BlindCitationVerdict, resolve_citation_mode_and_status
+from smlib.works_registry import get_works_registry
 
 LOG = get_logger("merge_extracted_citations")
 
@@ -61,109 +73,16 @@ MANIFEST_PATH = DATA_DIR / "manifest.json"
 PERSIST_KEY_PATH = ROOT / "local_db" / "citation_completeness_key.json"
 PERSIST_VERDICTS_DIR = ROOT / "local_db" / "blind_verdicts"
 
-# Unambiguous citation introducer stems (matched automatically with 0-3 proclitic prefixes via smlib.hebrew_norm).
-_ALWAYS_INTRO_STEMS: frozenset[str] = frozenset(
-    {
-        "כתיב",
-        "שנאמר",
-        "נאמר",
-        "שנינו",
-        "איתא",
-        'כמ"ש',
-        'עפימ"ש',
-        'עפמ"ש',
-        'מ"ש',
-        'כמש"נ',
-        'ארז"ל',
-        'חכז"ל',
-        'ז"ל',
-        'זוה"ק',
-        'תקה"ז',
-        'רש"י',
-        'פירש"י',
-        'פרש"י',
-        'רמב"ן',
-        'רמב"ם',
-        'ש"ס',
-        'מד"ר',
-        'מ"ר',
-        'ב"ר',
-        'שמו"ר',
-        'ויק"ר',
-        'במדב"ר',
-        "גמ'",
-        'ד"ה',
-        'שמ"ש',
-        'אריז"ל',
-        "תניא",
-        'ת"ר',
-        "תנן",
-        "תוס'",
-        "ירושלמי",
-        "מפורש",
-    }
-)
-
-# Discourse/bibliographic stems treated as wrappers in anchor trimming (and as leading-intro errors when prefixed).
-_CONTEXT_INTRO_STEMS: frozenset[str] = frozenset(
-    {
-        "כתוב",
-        "כתב",
-        "אמר",
-        "אמרו",
-        "מדרש",
-        "זוהר",
-        "גמרא",
-        "פסוק",
-        "סוף",
-        "הלכות",
-        "פרק",
-        "פרשה",
-        "פרשת",
-        "ספר",
-        "מאמר",
-        "ליקוטי",
-        "סימן",
-        "דף",
-        "רמז",
-        "אות",
-        "רבה",
-        "משנה",
-        "שם",
-        "לעיל",
-        "בפנים",
-        "יצירה",
-        "עזרא",
-        "כתבי",
-        "תשובה",
-        "מלאכים",
-        "מלכים",
-        "חנוכה",
-        "ה'",
-        "פ'",
-        "פר'",
-        "מהל'",
-        "בהל'",
-        "סי'",
-        'פ"ט',
-        'פ"ה',
-        'מ"י',
-        'ע"א',
-        'ע"ב',
-        'ח"א',
-        'ח"ב',
-        'ח"ג',
-    }
-)
-
-CANONICAL_INTRO_STEMS: frozenset[str] = _ALWAYS_INTRO_STEMS | _CONTEXT_INTRO_STEMS
-# Kept as backwards-compatible export referencing the unified prefix-free set.
+# Single source of truth re-exports from `smlib.editorial_sync` (zero duplicate stem tables).
+_ALWAYS_INTRO_STEMS: frozenset[str] = ALWAYS_INTRO_STEMS
+_CONTEXT_INTRO_STEMS: frozenset[str] = CONTEXT_INTRO_STEMS
 INTRO_CUE_TOKENS: frozenset[str] = CANONICAL_INTRO_STEMS
 _EXTRA_LOCATOR_WORDS: frozenset[str] = frozenset({"פתיחתא", "אבות", "נח"})
 
 
+@lru_cache(maxsize=1)
 def _build_book_locator_stems() -> frozenset[str]:
-    """Derive canonical book/parsha/commentator locator stems from single-source-of-truth tables."""
+    """Lazily derive canonical book/parsha/commentator locator stems from single-source-of-truth tables."""
     raw_terms: list[str] = [
         *[str(_he) for _he, _ord in hrd.TANACH_BOOKS_HE.values()],
         *[str(_he) for _he in hrd.BAVLI_TRACTATES_HE.values()],
@@ -190,29 +109,6 @@ def _build_book_locator_stems() -> frozenset[str]:
     return frozenset(stems)
 
 
-_BOOK_LOCATOR_TOKENS: frozenset[str] = _build_book_locator_stems()
-TRAILING_META_TOKENS: frozenset[str] = frozenset(
-    {'עכ"ל', 'עכ"ד', 'עי"ש', 'עיי"ש', 'ע"ש', "וכו'", "וגו'", "וכולי", "בלבד"}
-)
-
-
-_NO_PROCLITIC_WRAPPER_STEMS: frozenset[str] = frozenset({"שם", "דף", "אות", "סוף"})
-
-
-def is_leading_intro_token(token: str) -> bool:
-    """Single source of truth for detecting a leading citation introducer before an opening quote mark."""
-    clean = norm_quotes(strip_diacritics(token or "")).strip(".,;:?!()[]\"'׳״”’“‘ \t\n")
-    if not clean:
-        return False
-    if matches_with_proclitics(clean, _ALWAYS_INTRO_STEMS):
-        return True
-    hit = strip_proclitic_prefix(clean, _CONTEXT_INTRO_STEMS)
-    if hit is None or not hit[0]:
-        return False
-    return len(hit[1]) >= 3 and hit[1] not in _NO_PROCLITIC_WRAPPER_STEMS
-
-
-_PROCLITICS_SET = set("מבלכהושד")
 _QUOTE_CONT_RE = re.compile(r'^\s*(?:עפ"י|על\s+פי|ע"פ|ע"י|על\s+ידי|באופן|מפני|מחמת|לפי|כפי|במה\s+ש)')
 _INDIRECT_Q_FRAME_RE = re.compile(r"(?:ו?יש\s+(?:לפרש|לבאר)|להבין|לבאר)\s+(?:מה|מהו|למה|מאי|איך|מדוע)")
 
@@ -221,34 +117,14 @@ def load_blind_verdicts(verdicts_dir: Path) -> dict[str, BlindCitationVerdict]:
     return load_typed_verdicts_map(verdicts_dir, BlindCitationVerdict, pattern="verdicts_*.json")
 
 
-def _rt_overlaps(cs: int, ce: int, rt_spans: list[tuple[int, int]]) -> bool:
-    return any(not (ce <= rs or cs >= re_p) for rs, re_p in rt_spans)
+_rt_overlaps = rt_overlaps
 
 
 def _clean_tok_for_quote(raw_tok: str) -> str:
     return czm.strip_nikud(raw_tok).replace("״", '"').replace("׳", "'").strip(".,;:?!()[]”’“‘")
 
 
-def _token_matches_source(raw_tok: str, src_stems: set[str]) -> bool:
-    c = _clean_tok_for_quote(raw_tok)
-    if not c:
-        return False
-    # Handle geresh truncated word (e.g. יהי' -> יהיה)
-    c_no_q = c.rstrip("'")
-    nc = czm.norm_cons(c_no_q)
-    if not nc:
-        return False
-    sk = czm.skeleton_vav_yod(nc)
-    if sk in src_stems:
-        return True
-    if len(nc) >= 4 and nc[0] in _PROCLITICS_SET:
-        if czm.skeleton_vav_yod(nc[1:]) in src_stems:
-            return True
-    if c.endswith("'"):
-        # Prefix match on truncated stem (len >= 2)
-        if len(sk) >= 2 and any(st.startswith(sk) for st in src_stems):
-            return True
-    return False
+_token_matches_source = token_matches_source
 
 
 def _is_wrapper_token(raw_t: str) -> bool:
@@ -291,7 +167,7 @@ def _strip_intro_for_quote(
     while w0 < w1:
         raw_t = _clean_tok_for_quote(tokens[w0]["raw"])
         if _is_wrapper_token(raw_t) or (
-            not source_text_he.strip() and w0 > orig_w0 and matches_with_proclitics(raw_t, _BOOK_LOCATOR_TOKENS)
+            not source_text_he.strip() and w0 > orig_w0 and matches_with_proclitics(raw_t, _build_book_locator_stems())
         ):
             w0 += 1
         else:
@@ -310,13 +186,7 @@ def _strip_intro_for_quote(
 
     # Check source alignment & constrained paraphrase / indirect-speech gate
     if source_text_he.strip():
-        src_norm_tokens = [
-            czm.skeleton_vav_yod(w) for w in czm.norm_cons(czm.expand_aramaic_abbrs(source_text_he)).split() if w
-        ]
-        src_stems = set(src_norm_tokens)
-        for sw in src_norm_tokens:
-            if len(sw) >= 4 and sw[0] in _PROCLITICS_SET:
-                src_stems.add(sw[1:])
+        src_stems = source_stem_set(source_text_he)
 
         has_explicit_marker = (
             any(mk in raw_full[max(0, cs - 12) : min(len(raw_full), ce + 14)] for mk in ('עכ"ל', 'עכ"ד', 'וז"ל', 'ז"ל'))
@@ -335,7 +205,7 @@ def _strip_intro_for_quote(
                 rt = _clean_tok_for_quote(tokens[w0]["raw"])
                 if (
                     _is_wrapper_token(rt)
-                    or matches_with_proclitics(rt, _BOOK_LOCATOR_TOKENS)
+                    or matches_with_proclitics(rt, _build_book_locator_stems())
                     or rt in ("על", "בן", "בר", "רב", "רבי", "בשם", "של")
                 ):
                     w0 += 1
@@ -359,7 +229,7 @@ def _strip_intro_for_quote(
             rt = _clean_tok_for_quote(tokens[w0]["raw"])
             if (
                 _is_wrapper_token(rt)
-                or matches_with_proclitics(rt, _BOOK_LOCATOR_TOKENS)
+                or matches_with_proclitics(rt, _build_book_locator_stems())
                 or rt in ("על", "בן", "בר", "רב", "רבי", "בשם")
             ):
                 w0 += 1
@@ -1180,13 +1050,42 @@ def main() -> int:
                 "anchor_text": cit["exact_text"],
                 "verdict": eff_verd,
                 "usage_role": u_role,
+                "ngram_overlap": float(
+                    czm.asymmetric_word_overlap(cit["exact_text"], cit.get("canonical_excerpt_he") or "")
+                ),
             }
         )
         if cit.get("source_url"):
             blind_entry["source_url"] = cit["source_url"]
         merged_new_by_mid_seg.setdefault((mid, s_idx), []).append(blind_entry)
 
-    # 4. Build updated shards in memory & commit atomically after pre-validation
+    # Build updated audits in memory BEFORE finalizing shards so shard_finalizer has full audit visibility
+    audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
+    outside_used_cit_aids = {
+        c["verification"]["audit_id"]
+        for m_id, d in shard_docs.items()
+        if m_id not in scoped_mids
+        for c in d.get("citations", [])
+    }
+    new_audit_ids = {a["audit_id"] for a in new_audits}
+    preserved_audits = [
+        a
+        for a in audits_doc["audits"]
+        if (
+            a["connection_class"] != "citation"
+            or a["audit_id"].startswith("aud-cit-vag-")
+            or a["audit_id"].startswith("aud-canary-vag-")
+            or a["audit_id"] in outside_used_cit_aids
+            or (
+                not is_legacy_run and a["audit_id"].startswith("aud-cit-canary-") and a["audit_id"] not in new_audit_ids
+            )
+        )
+    ]
+    by_aid: dict[str, dict[str, Any]] = {}
+    for a in preserved_audits + new_audits:
+        by_aid[a["audit_id"]] = a
+
+    # 4. Build updated shards in memory & finalize via unified shard_finalizer
     changed_shard_writes: list[tuple[Path, dict[str, Any]]] = []
     ed_counts = {"segs_with_punct": 0, "total_punct_edits": 0, "segs_split": 0, "total_subs": 0}
     sqlite_p = ROOT / "local_db" / "sefaria.sqlite"
@@ -1195,6 +1094,11 @@ def main() -> int:
         for m_id, d in shard_docs.items()
         if m_id in scoped_mids
         for c in d.get("citations", [])
+        if c.get("sefaria_ref")
+    } | {
+        str(c.get("sefaria_ref") or "")
+        for c_list in merged_new_by_mid_seg.values()
+        for c in c_list
         if c.get("sefaria_ref")
     }
     scorer_ctx = (
@@ -1274,14 +1178,16 @@ def main() -> int:
                 )
                 doc["citations"] = final_maamar_cits
                 rnh.apply_post_merge_overlay_to_doc(doc, nk_cur, rnh_ctx_overrides, shingle_index=rnh_shingle_index)
-                slr.enrich_shard_licenses(doc, lic_resolver)
-                sync_shard_editorial(doc, create_if_missing=True)
-                ch.annotate_shard_citations(doc)
-                score_maamar_citations(
+                sf.finalize_shard(
                     doc,
-                    scorer_ctx,
+                    sqlite_cur=nk_cur,
                     sqlite_conn=nk_con,
-                    write_into_doc=True,
+                    audits_by_id=by_aid,
+                    lic_resolver=lic_resolver,
+                    ctx=scorer_ctx,
+                    close_spans=True,
+                    create_editorial_if_missing=True,
+                    re_score=True,
                 )
                 changed_shard_writes.append((shard_paths[mid], doc))
             else:
@@ -1290,31 +1196,6 @@ def main() -> int:
                 if lic_changed or hl_changed:
                     changed_shard_writes.append((shard_paths[mid], doc))
 
-    # Build updated audits in memory before touching disk
-    audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
-    outside_used_cit_aids = {
-        c["verification"]["audit_id"]
-        for m_id, d in shard_docs.items()
-        if m_id not in scoped_mids
-        for c in d.get("citations", [])
-    }
-    new_audit_ids = {a["audit_id"] for a in new_audits}
-    preserved_audits = [
-        a
-        for a in audits_doc["audits"]
-        if (
-            a["connection_class"] != "citation"
-            or a["audit_id"].startswith("aud-cit-vag-")
-            or a["audit_id"].startswith("aud-canary-vag-")
-            or a["audit_id"] in outside_used_cit_aids
-            or (
-                not is_legacy_run and a["audit_id"].startswith("aud-cit-canary-") and a["audit_id"] not in new_audit_ids
-            )
-        )
-    ]
-    by_aid: dict[str, dict[str, Any]] = {}
-    for a in preserved_audits + new_audits:
-        by_aid[a["audit_id"]] = a
     audits_doc["audits"] = sorted(by_aid.values(), key=lambda x: x["audit_id"])
 
     commit_summary = rebuild_and_commit_corpus_indexes(
@@ -1339,15 +1220,33 @@ def main() -> int:
     for vf in sorted(verdicts_dir.glob("verdicts_*.json")):
         shutil.copy2(vf, PERSIST_VERDICTS_DIR / f"{verdict_prefix}{vf.name}")
 
-    if (learning_outcomes or zone_outcomes) and run_dir.resolve().is_relative_to(ROOT.resolve()):
+    eff_lp = resolve_learning_path(run_dir, repo_root=ROOT)
+    if (learning_outcomes or zone_outcomes) and eff_lp is not None:
+        reg_wr = get_works_registry()
 
         def _update_learning(l_store: AdaptiveLearningStore) -> None:
             if learning_outcomes:
                 l_store.record_core_citation_feedback(run_dir.name, learning_outcomes)
+                for lo in learning_outcomes:
+                    sref_l = str(lo.get("sefaria_ref") or "").strip()
+                    anc_l = str(lo.get("anchor_text") or "").strip()
+                    is_acc_l = str(lo.get("verdict") or "") in ("accepted", "accepted_with_girsa_note")
+                    mid_l = str(lo.get("maamar_id") or "")
+                    w_ent = reg_wr.lookup_sefaria(sref_l) if sref_l else None
+                    if w_ent is not None:
+                        l_store.record_work_unattributed_outcome(
+                            w_ent.work_id,
+                            accepted=is_acc_l,
+                            source_id=mid_l,
+                            run_id=run_dir.name,
+                            example=trim_word_boundary(anc_l, 100),
+                        )
+                    if is_acc_l and sref_l and float(lo.get("ngram_overlap") or 0.0) < 0.85 and len(anc_l.split()) >= 3:
+                        l_store.record_paraphrase_redirect(anc_l, sref_l, source_id=mid_l, run_id=run_dir.name)
             if zone_outcomes:
                 l_store.record_zone_feedback(run_dir.name, zone_outcomes)
 
-        AdaptiveLearningStore.locked_update(DEFAULT_LEARNING_PATH, _update_learning)
+        AdaptiveLearningStore.locked_update(eff_lp, _update_learning)
 
     print("Merged citations & editorial overlays successfully!")
     print("  Blind stats:", stats)

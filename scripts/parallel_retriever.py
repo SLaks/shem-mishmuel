@@ -79,7 +79,7 @@ from smlib.io import (
     open_sqlite,
 )
 from smlib.logging_utils import get_logger, record_pipeline_issue
-from smlib.schemas import ParallelBlindVerdict
+from smlib.schemas import ParallelBlindVerdict, load_range_plan
 from smlib.sefaria_client import join_jagged_text
 from smlib.works_registry import get_works_registry
 
@@ -2196,8 +2196,7 @@ def _load_run_section_ids(run_dir: Path) -> set[str] | None:
     plan_p = run_dir / "range_plan.json"
     if not plan_p.exists():
         return None
-    plan = json.loads(plan_p.read_text(encoding="utf-8"))
-    secs = {str(t["section_id"]).strip() for t in (plan.get("targets") or []) if t.get("section_id")}
+    secs = set(load_range_plan(run_dir).section_ids)
     return secs or None
 
 
