@@ -1069,3 +1069,212 @@ export function diffCitationDiyuk(
     contextTokens: 3,
   });
 }
+
+/* --------------------------------------------------------------------------
+   Phase 2: Typed `girsa_variant_kind` Classification & Provenance Tagging
+   -------------------------------------------------------------------------- */
+
+export type GirsaVariantKind =
+  | "memory_paraphrase"
+  | "alternative_girsa"
+  | "intentional_reframe"
+  | "exact_match";
+
+export type GirsaVariantProvenance = "blind_verified" | "deterministic_heuristic";
+
+export type GirsaVariantTone = "crimson" | "gold" | "muted" | "teal";
+
+export interface GirsaVariantMeta {
+  readonly kind: GirsaVariantKind;
+  readonly labelHe: string;
+  readonly labelEn: string;
+  readonly descriptionHe: string;
+  readonly descriptionEn: string;
+  readonly tone: GirsaVariantTone;
+}
+
+export const GIRSA_VARIANT_KIND_META: Readonly<Record<GirsaVariantKind, GirsaVariantMeta>> = {
+  intentional_reframe: {
+    kind: "intentional_reframe",
+    labelHe: "שינוי מכוון לדרוש",
+    labelEn: "Intentional Drush Reframe",
+    descriptionHe: "המחבר שינה או ניסח מחדש את הלשון במתכוון לצורך המהלך והדרוש",
+    descriptionEn: "Author deliberately reframes or adapts the wording for homiletic exposition",
+    tone: "crimson",
+  },
+  alternative_girsa: {
+    kind: "alternative_girsa",
+    labelHe: "גרסה אחרת במקורות",
+    labelEn: "Alternative Textual Girsa",
+    descriptionHe: "חילוף גרסה מקומי המשקף נוסח אחר בדפוסים או בכתבי היד",
+    descriptionEn: "Localized lexical variant reflecting an alternate textual witness or print edition",
+    tone: "gold",
+  },
+  memory_paraphrase: {
+    kind: "memory_paraphrase",
+    labelHe: "ציטוט מזיכרון",
+    labelEn: "Memory Paraphrase",
+    descriptionHe: "ציטוט חופשי או מקוצר מזיכרון ללא כוונת דיוק מילולי",
+    descriptionEn: "Free or abbreviated citation from memory without verbal diyuk",
+    tone: "muted",
+  },
+  exact_match: {
+    kind: "exact_match",
+    labelHe: "לשון מדויקת",
+    labelEn: "Exact Wording Match",
+    descriptionHe: "הלשון המצוטטת תואמת במדויק למקור (כולל חילופי כתיב מלא וחסר)",
+    descriptionEn: "Quoted wording matches the canonical source text verbatim",
+    tone: "teal",
+  },
+};
+
+const VALID_GIRSA_VARIANT_KINDS: ReadonlySet<string> = new Set([
+  "memory_paraphrase",
+  "alternative_girsa",
+  "intentional_reframe",
+  "exact_match",
+]);
+
+export function isGirsaVariantKind(value: unknown): value is GirsaVariantKind {
+  return typeof value === "string" && VALID_GIRSA_VARIANT_KINDS.has(value);
+}
+
+export interface GirsaVariantContext {
+  readonly explicitKind?: string | null | undefined;
+  readonly hasVerbalDiyuk?: boolean | undefined;
+  readonly diyukPhraseInSefaria?: boolean | undefined;
+  readonly usageRole?: string | undefined;
+  readonly girsaNoteHe?: string | undefined;
+}
+
+export interface GirsaVariantClassification {
+  readonly kind: GirsaVariantKind;
+  readonly provenance: GirsaVariantProvenance;
+  readonly meta: GirsaVariantMeta;
+  readonly provenanceLabelHe: string;
+  readonly provenanceLabelEn: string;
+  readonly reasonHe: string;
+  readonly reasonEn: string;
+}
+
+const GIRSA_TEXTUAL_WITNESS_NOTE_RE = /(?:גרסא|גרסה|נוסח|דפוס|כת["״]י|כתב יד|שגור בפי|כך הובא)/;
+const INTENTIONAL_REFRAME_NOTE_RE = /(?:שינה|שינוי מכוון|לצורך הדרוש|בדרך דרוש|מיזג|הרכיב|דיוק בלשון|מדייק)/;
+
+function buildGirsaResult(
+  kind: GirsaVariantKind,
+  provenance: GirsaVariantProvenance,
+  reasonHe: string,
+  reasonEn: string,
+): GirsaVariantClassification {
+  return {
+    kind,
+    provenance,
+    meta: GIRSA_VARIANT_KIND_META[kind],
+    provenanceLabelHe:
+      provenance === "blind_verified" ? "מאומת עיוור" : "סיווג אלגוריתמי (היוריסטי)",
+    provenanceLabelEn:
+      provenance === "blind_verified" ? "Blind-Verified" : "Deterministic Heuristic",
+    reasonHe,
+    reasonEn,
+  };
+}
+
+/**
+ * Classify a quote-vs-source diff into a typed `GirsaVariantKind`, strictly
+ * distinguishing blind-verified schema values (`provenance: "blind_verified"`)
+ * from deterministic client-side heuristics (`provenance: "deterministic_heuristic"`).
+ */
+export function classifyGirsaVariantKind(
+  diff: DiyukDiffResult | null,
+  context?: GirsaVariantContext,
+): GirsaVariantClassification | null {
+  if (isGirsaVariantKind(context?.explicitKind)) {
+    return buildGirsaResult(
+      context.explicitKind,
+      "blind_verified",
+      "סווג ואומת בבדיקה עיוורת מול המקור",
+      "Classified and confirmed by blind verification against the canonical source",
+    );
+  }
+
+  if (diff === null) return null;
+
+  const {
+    sharedCount,
+    authorAddedCount,
+    sourceOmittedCount,
+    ellipsisCount,
+    similarity,
+    variantClass,
+  } = diff.summary;
+  const note = (context?.girsaNoteHe ?? "").trim();
+
+  // 1. Exact or purely orthographic/proclitic match with zero content divergence
+  if (
+    variantClass === "verbatim" ||
+    (authorAddedCount === 0 &&
+      sourceOmittedCount === 0 &&
+      ellipsisCount === 0 &&
+      similarity >= 0.95)
+  ) {
+    return buildGirsaResult(
+      "exact_match",
+      "deterministic_heuristic",
+      "התאמה מלאה בין הציטוט לנוסח המקור",
+      "Full token alignment between quote and canonical source",
+    );
+  }
+
+  // 2. Explicit textual-witness note cues point to an alternative girsa
+  if (note !== "" && GIRSA_TEXTUAL_WITNESS_NOTE_RE.test(note)) {
+    return buildGirsaResult(
+      "alternative_girsa",
+      "deterministic_heuristic",
+      "הערת הגרסה מצביעה על חילוף נוסח או דפוס קדום",
+      "Girsa note indicates an alternate textual witness or print edition",
+    );
+  }
+
+  // 3. Explicit verbal diyuk mismatch or intentional reframe cues
+  if (
+    (context?.hasVerbalDiyuk === true && context.diyukPhraseInSefaria === false) ||
+    (note !== "" && INTENTIONAL_REFRAME_NOTE_RE.test(note)) ||
+    (context?.usageRole === "diyuk_wording" && authorAddedCount > 0 && sharedCount >= 2)
+  ) {
+    return buildGirsaResult(
+      "intentional_reframe",
+      "deterministic_heuristic",
+      "השינוי בלשון מופיע סביב דיוק מילולי או ניסוח דרושי",
+      "Wording shift centers on a verbal diyuk or homiletic reframing",
+    );
+  }
+
+  // 4. Compact 1-2 word localized lexical swap inside a closely aligned quote
+  if (
+    authorAddedCount >= 1 &&
+    authorAddedCount <= 2 &&
+    sourceOmittedCount >= 1 &&
+    sourceOmittedCount <= 2 &&
+    sharedCount >= 2 &&
+    similarity >= 0.6
+  ) {
+    return buildGirsaResult(
+      "alternative_girsa",
+      "deterministic_heuristic",
+      "חילוף מילולי מקומי בתוך ציטוט קרוב למקור",
+      "Localized 1–2 word lexical substitution within a closely aligned quote",
+    );
+  }
+
+  // 5. Broader paraphrase, ellipsis condensation, or memory quotation
+  return buildGirsaResult(
+    "memory_paraphrase",
+    "deterministic_heuristic",
+    ellipsisCount > 0
+      ? "ציטוט מקוצר או מדלג מזיכרון"
+      : "ציטוט חופשי או פראפרזה מזיכרון",
+    ellipsisCount > 0
+      ? "Abbreviated or elided citation from memory"
+      : "Free paraphrase or memory-based quotation",
+  );
+}

@@ -16,6 +16,7 @@
 import type {
   Citation,
   CitationChainNode,
+  GraphDocument,
   Maamar,
   SourceLocus,
 } from "../types/corpus.ts";
@@ -48,6 +49,8 @@ export type SciteCitationIntent =
   | "resolves_contradiction_with"
   | "echoes_without_naming"
   | "transmits_via_intermediary"
+  | "qualifies_scope"
+  | "reinterprets_baal_drush"
   | "reinterprets_or_supports";
 
 export const ALL_SCITE_INTENTS: readonly SciteCitationIntent[] = [
@@ -57,14 +60,59 @@ export const ALL_SCITE_INTENTS: readonly SciteCitationIntent[] = [
   "resolves_contradiction_with",
   "echoes_without_naming",
   "transmits_via_intermediary",
+  "qualifies_scope",
+  "reinterprets_baal_drush",
   "reinterprets_or_supports",
 ];
+
+export const SCITE_INTENT_LABELS: Readonly<
+  Record<SciteCitationIntent, { readonly labelHe: string; readonly labelEn: string }>
+> = {
+  quotes_verbatim_corroboration: {
+    labelHe: "סיוע והבאת לשון",
+    labelEn: "Verbatim Corroboration",
+  },
+  extracts_verbal_diyuk: {
+    labelHe: "דיוק בלשון",
+    labelEn: "Verbal Diyuk",
+  },
+  targets_with_kushya: {
+    labelHe: "מוקד קושיא",
+    labelEn: "Targets with Kushya",
+  },
+  resolves_contradiction_with: {
+    labelHe: "יישוב סתירה",
+    labelEn: "Resolves Contradiction",
+  },
+  echoes_without_naming: {
+    labelHe: "הרמזה סמויה",
+    labelEn: "Implicit Allusion",
+  },
+  transmits_via_intermediary: {
+    labelHe: "מסירה מתווכת",
+    labelEn: "Via Intermediary",
+  },
+  qualifies_scope: {
+    labelHe: "מסייג ומגדיר",
+    labelEn: "Qualifies Scope",
+  },
+  reinterprets_baal_drush: {
+    labelHe: "דרוש חסידי מחודש",
+    labelEn: "Chassidic Reinterpretation",
+  },
+  reinterprets_or_supports: {
+    labelHe: "דרוש וביסוס",
+    labelEn: "Expounds & Supports",
+  },
+};
 
 export type GraphEdgeKind =
   | SciteCitationIntent
   | "parallel_iyun"
   | "parallel_ayen_od"
   | "self_ref"
+  | "cross_year_evolution"
+  | "calendar_bridge"
   | "work_lineage"
   | "author_of"
   | "court_member"
@@ -126,12 +174,71 @@ export function computeIdfStepCost(df: number, totalDocs: number): number {
   return idf > 1e-6 ? Number((1 / idf).toFixed(6)) : 10;
 }
 
-/** Infer `ChronologyTier` (`1..7`) from a corpus category, work ref, or node kind. */
+const CHASSIDUS_LATE_ACHARONIM_STREAMS: ReadonlySet<string> = new Set([
+  "acharonim_chassidus",
+  "chassidus_acharonim",
+  "sochatchov_avnei_nezer",
+  "kotzk_gur_peshischa",
+  "izhbitz_radzin_lublin",
+  "classic_chassidus",
+  "chassidus_general",
+  "polish_chassidus",
+  "ukraine_chassidus",
+  "chabad",
+  "breslov",
+  "litvish_musar",
+  "work",
+  "author",
+  "chassidiccourt",
+]);
+
+const EARLY_ACHARON_RE =
+  /(maharal|gur aryeh|netzach yisrael|gevurot hashem|tiferet yisrael|chidushei agadot|ner mitzvah|ohr chadash|derech chaim|be'er hagolah|etz chaim|pri etz chaim|shaar ha(?:kavanot|gilgulim|pesukim|yichudim|mitzvot)|arizal|pardes rimmonim|reshit chokhmah|shenei luchot|yefeh to'?ar|alshich|maharsha|kli yakar|or hachaim|shulchan aruch|mizrachi|siftei chachamim|matnot kehunah|מהר["״]ל|גור אריה|נצח ישראל|גבורות|תפארת ישראל|ח?ידושי אגדות|נר מצוו?ה|אור חדש|דרך חיים|באר הגולה|עץ חיים|פרי עץ חיים|שער ה(?:כוונות|גלגולים|פסוקים)|האר["״]י|אריז["״]ל|פרדס רימונים|ראשית חכמה|שני לוחות הברית|של["״]ה|יפה תואר|אלשיך|מהרש["״]א|כלי יקר|אור החיים|שולחן ערוך|מזרחי|שפתי חכמים|מתנות כהונה)/i;
+
+const LATE_ACHARON_CHASSIDUS_RE =
+  /(avnei nezer|sefat emet|sfas emes|chidd?ushei harim|peri tzadik|pri tzaddik|mei hashiloach|beit yaakov|kedushat levi|noam elimelech|tanya|likk?utei moharan|tiferet shlomo|ohev yisrael|bnei yissaschar|be'er mayim chaim|arvei nachal|yismach moshe|toldot yaakov yosef|agra dekala|bat ayin|ben yehoyada|aderet eliyahu|arukh hashulchan|mishnah berurah|ba'al shem tov|mareh yechezkel|irin kadishin|sha'ar haemunah|degel machaneh ephraim|meshekh chokhmah|nefesh hachaim|vilna gaon|אבני נזר|שפת אמת|ח?ידושי הרי["״]ם|פרי צדיק|מי השילוח|בית יעקב|קדושת לוי|נועם אלימלך|תניא|ליקוטי מוהר["״]ן|תפארת שלמה|אוהב ישראל|בני יששכר|באר מים חיים|ערבי נחל|ישמח משה|תולדות יעקב יוסף|אגרא דכלה|בת עין|בן יהוידע|אדרת אליהו|ערוך השולחן|משנה ברורה|בעל שם טוב|מראה יחזקאל|עירין קדישין|שער האמונה|דגל מחנה אפרים|משך חכמה|נפש החיים|הגר["״]א|קוצק|פשיסחא|סוכטשוב|סוכוטשוב)/i;
+
+const RISHONIM_OR_LITURGY_RE =
+  /(rashi|ramban|rambam|mishneh torah|moreh nevukhim|tosafot|ibn ezra|sforno|radak|rabbeinu bachya|kad hakemach|rashba|ritva|ran\b|rosh\b|rif\b|\btur\b|kuzari|chovot halevavot|sefer hachinukh|abarbanel|ralbag|orchot tzadikim|sefer haikkarim|siddur|machzor|haggadah|selichot|kinot|maoz tzur|al hanissim|piyut|zemirot|yotzer|רש["״]י|רמב["״]ן|רמב["״]ם|משנה תורה|מורה נבוכים|תוספות|אבן עזרא|ספורנו|רד["״]ק|רבינו בחיי|כד הקמח|רשב["״]א|ריטב["״]א|כוזרי|חובות הלבבות|ספר החינוך|אברבנאל|רלב["״]ג|אורחות צדיקים|ספר העיקרים|סידור|מחזור|הגדה|סליחות|קינות|מעוז צור|על הניסים|פיוט|זמירות|יוצרות)/i;
+
+const ZOHAR_RE =
+  /(zohar|tikk?unei|sefer yetzirah|bahir|זוהר|זוה["״]ק|תיקוני|ספר יצירה|ספר הבהיר)/i;
+
+const CHAZAL_RE =
+  /(rabbah|midrash|tanchuma|sifre|sifra|mekhilta|pesikta|pirkei derabbi eliezer|tanna debe eliyahu|avot derabbi natan|yalkut shimoni|mishnah|tosefta|yerushalmi|pirkei avot|\b(?:berakhot|shabbat|eruvin|pesachim|yoma|sukkah|beitzah|rosh hashanah|taanit|megillah|moed katan|chagigah|yevamot|ketubot|nedarim|nazir|sotah|gittin|kiddushin|bava kamma|bava metzia|bava batra|sanhedrin|makkot|shevuot|avodah zarah|horayot|zevachim|menachot|chullin|bekhorot|arakhin|temurah|keritot|meilah|tamid|niddah)\b|רבה|מדרש|תנחומא|ספרי|ספרא|מכילתא|פסיקתא|פרקי דרבי אליעזר|תנא דבי אליהו|ילקוט שמעוני|משנה|תוספתא|ירושלמי|גמרא|תלמוד|\b(?:ברכות|שבת|עירובין|פסחים|יומא|סוכה|ביצה|תענית|מגילה|חגיגה|יבמות|כתובות|נדרים|נזיר|סוטה|גיטין|קידושין|בבא קמא|בבא מציעא|בבא בתרא|סנהדרין|מכות|שבועות|עבודה זרה|הוריות|זבחים|מנחות|חולין|בכורות|ערכין|תמורה|כריתות|מעילה|תמיד|נדה)\b)/i;
+
+const TANAKH_RE =
+  /^(?:genesis|exodus|leviticus|numbers|deuteronomy|joshua|judges|i+\s+samuel|i+\s+kings|isaiah|jeremiah|ezekiel|hosea|joel|amos|obadiah|jonah|micah|nahum|habakkuk|zephaniah|haggai|zechariah|malachi|psalms|proverbs|job|song of songs|ruth|lamentations|ecclesiastes|esther|daniel|ezra|nehemiah|i+\s+chronicles|בראשית|שמות|ויקרא|במדבר|דברים|יהושע|שופטים|שמואל|מלכים|ישעיהו?|ירמיהו?|יחזקאל|הושע|יואל|עמוס|עובדיה|יונה|מיכה|נחום|חבקוק|צפניה|חגי|זכריה|מלאכי|תהי?לים|משלי|איוב|שיר השירים|רות|איכה|קהלת|אסתר|דניאל|עזרא|נחמיה|דברי הימים)\b/i;
+
+function inferTierFromRefOrLabel(combinedText: string, primaryRef: string): ChronologyTier | null {
+  const ref = primaryRef.trim();
+  const text = combinedText.trim();
+  if (!ref && !text) return null;
+
+  if (/shem mishmuel|שם משמואל/i.test(text)) return 7;
+  // Check later commentaries/chassidic masters before underlying biblical/talmudic book names
+  if (LATE_ACHARON_CHASSIDUS_RE.test(text)) return 6;
+  if (EARLY_ACHARON_RE.test(text)) return 5;
+  if (RISHONIM_OR_LITURGY_RE.test(text)) return 4;
+  if (ZOHAR_RE.test(text)) return 3;
+  if (CHAZAL_RE.test(text)) return 2;
+  if (TANAKH_RE.test(ref) || TANAKH_RE.test(text)) return 1;
+  return null;
+}
+
+/**
+ * Infer `ChronologyTier` (`1..7`) from a corpus category, intellectual stream,
+ * Sefaria ref, or optional Hebrew display/author label.
+ */
 export function inferChronologyTier(
   categoryOrKind: string | undefined,
   sefariaRef?: string,
+  displayOrAuthorHe?: string,
 ): ChronologyTier {
   const cat = (categoryOrKind || "").trim().toLowerCase();
+  const combinedText = [sefariaRef ?? "", displayOrAuthorHe ?? ""].filter(Boolean).join(" ");
+
+  if (cat === "shem_mishmuel" || cat === "maamar") return 7;
   if (cat === "tanach") return 1;
   if (
     cat === "bavli" ||
@@ -142,63 +249,181 @@ export function inferChronologyTier(
   ) {
     return 2;
   }
-  if (cat === "zohar_kabbalah") return 3;
-  if (cat === "rishonim") return 4;
-  if (cat === "maharal") return 5;
-  if (cat === "acharonim_chassidus" || cat === "liturgy" || cat === "work" || cat === "author" || cat === "chassidiccourt") {
+  if (cat === "zohar_kabbalah") {
+    if (EARLY_ACHARON_RE.test(combinedText)) return 5;
+    return 3;
+  }
+  if (cat === "rishonim" || cat === "liturgy") return 4;
+  if (cat === "maharal" || cat === "early_acharonim") return 5;
+  if (CHASSIDUS_LATE_ACHARONIM_STREAMS.has(cat)) {
+    // Allow explicit work-level override only when the node kind is generic `"work"`
+    if (cat === "work") {
+      const refTier = inferTierFromRefOrLabel(combinedText, sefariaRef ?? "");
+      if (refTier !== null) return refTier;
+    }
     return 6;
   }
-  if (cat === "shem_mishmuel" || cat === "maamar") return 7;
+  if (cat === "kabbalah_rishonim") {
+    const refTier = inferTierFromRefOrLabel(combinedText, sefariaRef ?? "");
+    return refTier ?? 4;
+  }
 
-  const ref = (sefariaRef || "").toLowerCase();
-  if (ref.startsWith("shem mishmuel")) return 7;
-  if (ref.includes("zohar") || ref.includes("tikunei") || ref.includes("etz chaim")) return 3;
-  if (
-    ref.startsWith("genesis") ||
-    ref.startsWith("exodus") ||
-    ref.startsWith("leviticus") ||
-    ref.startsWith("numbers") ||
-    ref.startsWith("deuteronomy") ||
-    ref.startsWith("psalms") ||
-    ref.startsWith("isaiah") ||
-    ref.startsWith("jeremiah") ||
-    ref.startsWith("ezekiel") ||
-    ref.startsWith("proverbs")
-  ) {
-    return 1;
-  }
-  if (ref.includes("rabbah") || ref.includes("tanchuma") || ref.includes("sifre") || ref.includes("mekhilta")) {
-    return 2;
-  }
-  if (ref.includes("rambam") || ref.includes("mishneh torah") || ref.startsWith("rashi") || ref.startsWith("ramban") || ref.startsWith("tosafot")) {
-    return 4;
-  }
-  if (ref.includes("maharal") || ref.includes("gur aryeh") || ref.includes("netzach yisrael") || ref.includes("gevurot hashem") || ref.includes("tiferet yisrael")) {
-    return 5;
-  }
-  if (ref.includes("avnei nezer") || ref.includes("sefat emet") || ref.includes("sfas emes") || ref.includes("kedushat levi")) {
-    return 6;
-  }
+  const refTier = inferTierFromRefOrLabel(combinedText, sefariaRef ?? "");
+  if (refTier !== null) return refTier;
+
   return 2;
 }
 
 export const CHRONOLOGY_TIER_LABELS: Readonly<
   Record<ChronologyTier, { readonly labelHe: string; readonly labelEn: string }>
 > = {
-  1: { labelHe: 'תנ"ך', labelEn: "Tanakh" },
-  2: { labelHe: 'חז"ל (ש"ס ומדרשים)', labelEn: "Chazal (Talmud & Midrash)" },
-  3: { labelHe: "זוהר וקבלה", labelEn: "Zohar & Kabbalah" },
-  4: { labelHe: "ראשונים ופוסקים", labelEn: "Rishonim & Poskim" },
-  5: { labelHe: 'ספרי המהר"ל', labelEn: "Maharal of Prague" },
-  6: { labelHe: "אחרונים וחסידות", labelEn: "Acharonim & Chassidus" },
+  1: { labelHe: "תנ״ך", labelEn: "Tanakh" },
+  2: { labelHe: "חז״ל", labelEn: "Chazal (Talmud & Midrash)" },
+  3: { labelHe: "זוהר", labelEn: "Zohar" },
+  4: { labelHe: "ראשונים", labelEn: "Rishonim & Liturgy" },
+  5: { labelHe: "מהר״ל / האר״י", labelEn: "Maharal / Arizal" },
+  6: { labelHe: "חסידות / אבני נזר", labelEn: "Chassidus / Avnei Nezer" },
   7: { labelHe: "שם משמואל", labelEn: "Shem MiShmuel" },
 };
 
+export const GENEALOGY_TIER_LABELS_HE: Readonly<Record<ChronologyTier, string>> = {
+  1: CHRONOLOGY_TIER_LABELS[1].labelHe,
+  2: CHRONOLOGY_TIER_LABELS[2].labelHe,
+  3: CHRONOLOGY_TIER_LABELS[3].labelHe,
+  4: CHRONOLOGY_TIER_LABELS[4].labelHe,
+  5: CHRONOLOGY_TIER_LABELS[5].labelHe,
+  6: CHRONOLOGY_TIER_LABELS[6].labelHe,
+  7: CHRONOLOGY_TIER_LABELS[7].labelHe,
+};
+
+/** Full formatted Hebrew tier badge string (`T1 תנ״ך` .. `T7 שם משמואל`). */
+export function formatGenealogyTierTag(tier: ChronologyTier): string {
+  return `T${String(tier)} ${GENEALOGY_TIER_LABELS_HE[tier]}`;
+}
+
+export interface LineageGenealogyNodeView {
+  readonly id: string;
+  readonly tier: ChronologyTier;
+  readonly tierLabelHe: string;
+  readonly displayHe: string;
+  readonly isGhost: boolean;
+  readonly maamarId?: string;
+  readonly segIndex?: number;
+  readonly children: readonly LineageGenealogyNodeView[];
+}
+
 /**
- * Deterministic Scite-style citation-intent classifier splitting generic `proof_text`
- * into specific rhetorical operations.
+ * Pure, DOM-free builder turning `graphDoc.lineage_triads` into Tier 1..7
+ * genealogy trees with accurate chronology tiering via `inferChronologyTier()`.
  */
-export function classifyCitationSciteIntent(cit: Pick<
+export function buildLineageTriadGenealogyRoots(
+  graphDoc: GraphDocument | null,
+  options?: {
+    readonly query?: string | undefined;
+    readonly matchFilter?: ((fields: readonly string[], query: string) => boolean) | undefined;
+    readonly formatRef?: ((sefariaRef?: string, displayHe?: string) => string) | undefined;
+  },
+): readonly LineageGenealogyNodeView[] {
+  if (graphDoc === null) return [];
+  const q = (options?.query ?? "").trim();
+  const formatRef =
+    options?.formatRef ??
+    ((sefariaRef?: string, displayHe?: string): string =>
+      (displayHe ?? "").trim() || (sefariaRef ?? "").trim());
+  const matchFilter =
+    options?.matchFilter ??
+    ((fields: readonly string[], query: string): boolean => {
+      const low = query.toLowerCase();
+      return fields.some((f) => f.toLowerCase().includes(low));
+    });
+
+  const roots: LineageGenealogyNodeView[] = [];
+  for (const trd of graphDoc.lineage_triads ?? []) {
+    if (
+      q !== "" &&
+      !matchFilter(
+        [
+          trd.title_he,
+          ...(trd.root_nodes ?? []).map((r) => r.display_ref_he ?? r.target_sefer_he ?? ""),
+          ...(trd.avnei_nezer_nodes ?? []).map((a) => a.display_ref_he ?? a.target_sefer_he ?? ""),
+        ],
+        q,
+      )
+    ) {
+      continue;
+    }
+
+    const smLeaf: LineageGenealogyNodeView = {
+      id: `gen-sm-${trd.triad_id}`,
+      tier: 7,
+      tierLabelHe: GENEALOGY_TIER_LABELS_HE[7],
+      displayHe: trd.title_he,
+      isGhost: false,
+      maamarId: trd.maamar_id,
+      children: [],
+    };
+
+    const anNodes: LineageGenealogyNodeView[] =
+      (trd.avnei_nezer_nodes?.length ?? 0) > 0
+        ? (trd.avnei_nezer_nodes ?? []).slice(0, 2).map((an, idx) => ({
+            id: `gen-an-${trd.triad_id}-${String(idx)}`,
+            tier: 6,
+            tierLabelHe: GENEALOGY_TIER_LABELS_HE[6],
+            displayHe: formatRef(an.sefaria_ref, an.display_ref_he ?? an.target_sefer_he),
+            isGhost: an.source_text_available === false,
+            children: idx === 0 ? [smLeaf] : [],
+          }))
+        : [
+            {
+              id: `gen-an-ghost-${trd.triad_id}`,
+              tier: 6,
+              tierLabelHe: "חוליית ביניים משוחזרת",
+              displayHe: "מסורת סוכטשוב",
+              isGhost: true,
+              children: [smLeaf],
+            },
+          ];
+
+    const firstRoot = trd.root_nodes?.[0];
+    const rootLabelHint = [
+      firstRoot?.target_sefer_he,
+      firstRoot?.display_ref_he,
+      firstRoot?.author_he,
+    ]
+      .filter((s): s is string => typeof s === "string" && s.trim() !== "")
+      .join(" ");
+    const rootTier: ChronologyTier =
+      firstRoot !== undefined
+        ? inferChronologyTier(
+            firstRoot.intellectual_stream,
+            firstRoot.sefaria_ref,
+            rootLabelHint,
+          )
+        : inferChronologyTier(undefined, trd.shared_anchors?.[0], trd.title_he);
+
+    roots.push({
+      id: `gen-root-${trd.triad_id}`,
+      tier: rootTier,
+      tierLabelHe: GENEALOGY_TIER_LABELS_HE[rootTier],
+      displayHe:
+        firstRoot !== undefined
+          ? formatRef(
+              firstRoot.sefaria_ref,
+              firstRoot.display_ref_he ?? firstRoot.target_sefer_he,
+            )
+          : (trd.shared_anchors?.[0] ?? trd.title_he),
+      isGhost: firstRoot?.source_text_available === false,
+      children: anNodes,
+    });
+  }
+  return roots;
+}
+
+const VALID_SCITE_INTENT_SET: ReadonlySet<string> = new Set(ALL_SCITE_INTENTS);
+
+const QUALIFIES_SCOPE_CUE_RE = /(?:דווקא|דוקא|מצמצם|סייג|מסייג|גדר|בחילוק|לאו דווקא|אינו אלא)/;
+
+export type SciteClassifiableCitation = Pick<
   Citation,
   | "citation_mode"
   | "usage_role"
@@ -206,7 +431,26 @@ export function classifyCitationSciteIntent(cit: Pick<
   | "cited_via"
   | "quoted_in_witnesses"
   | "verification"
->): SciteCitationIntent {
+  | "biur_note_he"
+  | "angle_label_he"
+> & {
+  readonly scite_intent?: string | undefined;
+};
+
+/**
+ * Deterministic Scite-style citation-intent classifier splitting generic `proof_text`
+ * into specific rhetorical operations (including Phase 2 `qualifies_scope` and
+ * `reinterprets_baal_drush`).
+ */
+export function classifyCitationSciteIntent(
+  cit: SciteClassifiableCitation,
+): SciteCitationIntent {
+  if (
+    typeof cit.scite_intent === "string" &&
+    VALID_SCITE_INTENT_SET.has(cit.scite_intent)
+  ) {
+    return cit.scite_intent as SciteCitationIntent;
+  }
   if (cit.citation_mode === "implicit_allusion") {
     return "echoes_without_naming";
   }
@@ -218,6 +462,12 @@ export function classifyCitationSciteIntent(cit: Pick<
   }
   if (cit.usage_role === "resolved_contradiction") {
     return "resolves_contradiction_with";
+  }
+  if (cit.usage_role === "qualifies_scope") {
+    return "qualifies_scope";
+  }
+  if (cit.usage_role === "reinterprets_baal_drush") {
+    return "reinterprets_baal_drush";
   }
   if (cit.usage_role === "diyuk_wording" || cit.diyuk_check?.has_verbal_diyuk === true) {
     return "extracts_verbal_diyuk";
@@ -232,6 +482,13 @@ export function classifyCitationSciteIntent(cit: Pick<
       cit.usage_role === undefined)
   ) {
     return "quotes_verbatim_corroboration";
+  }
+  const cueText = `${cit.angle_label_he ?? ""} ${cit.biur_note_he ?? ""}`;
+  if (cueText.trim() !== "" && QUALIFIES_SCOPE_CUE_RE.test(cueText)) {
+    return "qualifies_scope";
+  }
+  if (cit.citation_mode === "paraphrase" && cit.usage_role === "opening_catalyst") {
+    return "reinterprets_baal_drush";
   }
   return "reinterprets_or_supports";
 }
@@ -276,6 +533,8 @@ const VALID_EDGE_KINDS: Readonly<Record<string, GraphEdgeKind>> = {
   resolves_contradiction_with: "resolves_contradiction_with",
   echoes_without_naming: "echoes_without_naming",
   transmits_via_intermediary: "transmits_via_intermediary",
+  qualifies_scope: "qualifies_scope",
+  reinterprets_baal_drush: "reinterprets_baal_drush",
   reinterprets_or_supports: "reinterprets_or_supports",
   parallel: "parallel_iyun",
   parallels: "parallel_iyun",
@@ -285,6 +544,9 @@ const VALID_EDGE_KINDS: Readonly<Record<string, GraphEdgeKind>> = {
   ayen_od: "parallel_ayen_od",
   self_ref: "self_ref",
   self_refs: "self_ref",
+  cross_year_evolution: "cross_year_evolution",
+  cross_year: "cross_year_evolution",
+  calendar_bridge: "calendar_bridge",
   work_lineage: "work_lineage",
   lineage: "work_lineage",
   author_of: "author_of",
@@ -312,7 +574,9 @@ function isDeterministicVerifiedEdgeKind(kind: GraphEdgeKind): boolean {
   return (
     kind !== "shares_topic" &&
     kind !== "uses_mashal" &&
-    kind !== "echoes_without_naming"
+    kind !== "echoes_without_naming" &&
+    kind !== "cross_year_evolution" &&
+    kind !== "calendar_bridge"
   );
 }
 
@@ -787,8 +1051,10 @@ export function buildCompassEgoGraph(
     for (const e of outEdges) {
       const target = index.nodes[e.targetIdx];
       if (target === undefined || target.id === centerNode.id) continue;
-      const quadrant = classifyNeighborQuadrant(target, centerYear, centerSeq, true);
-      const spec = Math.log(1 + index.totalMaamarim / Math.max(1, target.df));
+      const quadrant = classifyNeighborQuadrant(target, centerYear, centerSeq, true, e.kind);
+      const spec =
+        Math.log(1 + index.totalMaamarim / Math.max(1, target.df)) +
+        (e.kind === "cross_year_evolution" || e.kind === "calendar_bridge" ? 0.65 : 0);
       addCandidate({
         nodeId: target.id,
         labelHe: target.labelHe,
@@ -808,8 +1074,10 @@ export function buildCompassEgoGraph(
     for (const e of inEdges) {
       const source = index.nodes[e.sourceIdx];
       if (source === undefined || source.id === centerNode.id) continue;
-      const quadrant = classifyNeighborQuadrant(source, centerYear, centerSeq, false);
-      const spec = Math.log(1 + index.totalMaamarim / Math.max(1, source.df));
+      const quadrant = classifyNeighborQuadrant(source, centerYear, centerSeq, false, e.kind);
+      const spec =
+        Math.log(1 + index.totalMaamarim / Math.max(1, source.df)) +
+        (e.kind === "cross_year_evolution" || e.kind === "calendar_bridge" ? 0.65 : 0);
       addCandidate({
         nodeId: source.id,
         labelHe: source.labelHe,
@@ -936,6 +1204,7 @@ function classifyNeighborQuadrant(
   centerYear: number | undefined,
   centerSeq: number | undefined,
   isOutgoingFromCenter: boolean,
+  edgeKind?: GraphEdgeKind,
 ): CompassQuadrant {
   if (
     node.kind === "Topic" ||
@@ -948,7 +1217,18 @@ function classifyNeighborQuadrant(
     return "bottom";
   }
   if (node.kind === "Maamar") {
-    return isEarlierMaamar(node, centerYear, centerSeq, isOutgoingFromCenter)
+    if (
+      edgeKind === "calendar_bridge" &&
+      (node.year === undefined || centerYear === undefined || node.year === centerYear)
+    ) {
+      return "bottom";
+    }
+    return isEarlierMaamar(
+      node,
+      centerYear,
+      centerSeq,
+      edgeKind === "cross_year_evolution" ? !isOutgoingFromCenter : isOutgoingFromCenter,
+    )
       ? "right"
       : "left";
   }
@@ -1306,6 +1586,8 @@ const SCITE_INTENT_DEFAULT_ANGLE_LABELS_HE: Readonly<Record<SciteCitationIntent,
   resolves_contradiction_with: "יישוב סתירה והתאמה",
   echoes_without_naming: "הרמזה סמויה בלשון",
   transmits_via_intermediary: "מסירה דרך מקור מתווך",
+  qualifies_scope: "סייג וגדר בהבנת המקור",
+  reinterprets_baal_drush: "הארה חסידית ודרוש מחודש",
   reinterprets_or_supports: "דרוש והארה מחודשת",
 };
 
@@ -1317,6 +1599,8 @@ function createZeroIntentTallies(): Record<SciteCitationIntent, number> {
     resolves_contradiction_with: 0,
     echoes_without_naming: 0,
     transmits_via_intermediary: 0,
+    qualifies_scope: 0,
+    reinterprets_baal_drush: 0,
     reinterprets_or_supports: 0,
   };
 }
@@ -1483,6 +1767,8 @@ function mapRoleToSciteIntent(role: string | undefined): SciteCitationIntent {
   if (role === "kushya_target") return "targets_with_kushya";
   if (role === "resolved_contradiction") return "resolves_contradiction_with";
   if (role === "diyuk_wording") return "extracts_verbal_diyuk";
+  if (role === "qualifies_scope") return "qualifies_scope";
+  if (role === "reinterprets_baal_drush") return "reinterprets_baal_drush";
   return "reinterprets_or_supports";
 }
 

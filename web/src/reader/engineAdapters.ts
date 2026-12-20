@@ -11,13 +11,58 @@ import type {
 } from "../components/views/GraphExplorerPanel.tsx";
 import { matchesQuery } from "../../search-matcher.js";
 import { formatRefUi } from "../i18n/strings.ts";
-import { diffQuoteAgainstSource } from "../lib/diyukDiff.ts";
+import {
+  buildDisputationPairs,
+  CANONICAL_SOURCE_CATEGORIES,
+  classifyCitationGirsaVariant,
+  extractMaamarCorrespondences,
+  getSourceCategoryMeta,
+  groupExpoundersV2,
+  isImplicitAllusionCitation,
+  isLiturgyCitation,
+  LITURGY_CATEGORY_META,
+  partitionCitationsByImplicitTier,
+  resolveCitationChronologyTier,
+  shouldDisplayCitationAtLens,
+  sortSourceCategories,
+  type CorrespondenceCardModel,
+  type DisputationPair,
+  type ExpoundersV2Grouped,
+  type GirsaVariantClassification,
+  type Phase2Citation,
+  type Phase2ExpoundingSource,
+  type Phase2Maamar,
+  type SourceCategoryMeta,
+} from "../lib/apparatusV2.ts";
+import {
+  bucketGroupRowsByEra,
+  buildCrossYearMatrixFromMaamarim,
+  compileCrossYearMatrix,
+  diffGroupCitationAnchors,
+  filterCrossYearGroups,
+  getCrossYearSiblingsForMaamar,
+  HISTORICAL_ERA_BANDS,
+  type CompiledCrossYearMatrix,
+  type CrossYearEraBucket,
+  type CrossYearFilterOptions,
+  type CrossYearGroup,
+  type CrossYearSiblingsSummary,
+} from "../lib/crossYearMatrix.ts";
+import {
+  classifyGirsaVariantKind,
+  diffQuoteAgainstSource,
+  type GirsaVariantContext,
+} from "../lib/diyukDiff.ts";
 import {
   buildCompassEgoGraph,
+  buildLineageTriadGenealogyRoots,
   buildMaamarArgumentBlueprint,
   compileGraphTopology,
   findIdfShortestPaths,
+  formatGenealogyTierTag,
+  GENEALOGY_TIER_LABELS_HE,
   getMaamarIncomingBacklinks,
+  SCITE_INTENT_LABELS,
   type CompiledGraphIndex,
   type CompassNeighborItem,
 } from "../lib/graphQuery.ts";
@@ -42,6 +87,8 @@ import type { AppBridgeActions } from "../state/appBridge.ts";
 import type {
   GraphDocument,
   Maamar,
+  Parallel,
+  ReadingLensLevel,
   SharedStandoffPack,
   TocEntry,
   WordLookupTarget,
@@ -49,8 +96,10 @@ import type {
 import { stripNikudStr } from "../utils/format.ts";
 
 export type GraphTopologyPayload = unknown;
+export type CrossYearMatrixPayload = unknown;
 
 const compiledTopologyCache = new WeakMap<object, CompiledGraphIndex>();
+const compiledCrossYearCache = new WeakMap<object, CompiledCrossYearMatrix>();
 
 function getCompiledTopology(rawDoc: unknown): CompiledGraphIndex | null {
   if (typeof rawDoc !== "object" || rawDoc === null) return null;
@@ -60,6 +109,25 @@ function getCompiledTopology(rawDoc: unknown): CompiledGraphIndex | null {
   if (compiled.nodes.length === 0) return null;
   compiledTopologyCache.set(rawDoc, compiled);
   return compiled;
+}
+
+export function getCompiledCrossYearMatrix(
+  rawDoc: unknown,
+  fallbackMaamarim?: readonly Maamar[],
+): CompiledCrossYearMatrix {
+  if (typeof rawDoc === "object" && rawDoc !== null) {
+    const cached = compiledCrossYearCache.get(rawDoc);
+    if (cached !== undefined) return cached;
+    const compiled = compileCrossYearMatrix(rawDoc);
+    if (compiled.groups.length > 0) {
+      compiledCrossYearCache.set(rawDoc, compiled);
+      return compiled;
+    }
+  }
+  if (fallbackMaamarim !== undefined && fallbackMaamarim.length >= 2) {
+    return buildCrossYearMatrixFromMaamarim(fallbackMaamarim);
+  }
+  return compileCrossYearMatrix(null);
 }
 
 export function classifyMaamarTimeBucket(entry: TocEntry): "5m" | "15m" | "30m" {
@@ -98,14 +166,20 @@ export function computeNoteToNotePointers(
   return out;
 }
 
-export function buildDiyukWordAlignment(
+export interface DiyukAlignmentWithVariant extends DiyukAlignmentView {
+  readonly girsaClassification: GirsaVariantClassification | null;
+}
+
+export function buildDiyukWordAlignmentWithVariant(
   quoteHe: string,
   sourceHe: string,
-): DiyukAlignmentView {
+  context?: GirsaVariantContext,
+): DiyukAlignmentWithVariant {
   const diff = diffQuoteAgainstSource(quoteHe, sourceHe, {
     trimLongSourceContext: true,
     contextTokens: 3,
   });
+  const girsaClassification = classifyGirsaVariantKind(diff, context);
   return {
     quoteTokens: diff.quoteTokens.map((t) => ({
       text: t.surface,
@@ -117,7 +191,19 @@ export function buildDiyukWordAlignment(
       kind: t.kind,
       partnerIndex: t.partnerIndex,
     })),
+    girsaClassification,
   };
+}
+
+export function buildDiyukWordAlignment(
+  quoteHe: string,
+  sourceHe: string,
+): DiyukAlignmentView {
+  const { quoteTokens, sourceTokens } = buildDiyukWordAlignmentWithVariant(
+    quoteHe,
+    sourceHe,
+  );
+  return { quoteTokens, sourceTokens };
 }
 
 export function buildMaamarBlueprintNodes(
@@ -351,9 +437,15 @@ export function buildSciteExplorerItems(
     }
     let expoundsCount = 0;
     let bridgeCount = 0;
+    let qualifiesCount = 0;
+    let drushCount = 0;
     const angleGroups = entry.angles.map((ang, aIdx) => {
       const isDifficulty = /קושי|דקדוק|סתיר/.test(ang.angle_label_he);
+      const isQualifies = /סייג|גדר|מצמצם|דווקא|דוקא|חילוק/.test(ang.angle_label_he);
+      const isDrush = /דרוש|חסידות|פנימיות|עבודה/.test(ang.angle_label_he);
       if (isDifficulty) bridgeCount += ang.sm_occurrences.length;
+      else if (isQualifies) qualifiesCount += ang.sm_occurrences.length;
+      else if (isDrush) drushCount += ang.sm_occurrences.length;
       else expoundsCount += ang.sm_occurrences.length;
       return {
         angleId: ang.angle_id,
@@ -361,16 +453,19 @@ export function buildSciteExplorerItems(
         occurrences: ang.sm_occurrences.map((occ) => ({
           maamarId: occ.maamar_id,
           segIndex: occ.seg_index,
-          intentLabelHe:
-            aIdx === 0 && !isDifficulty
-              ? "דורש ומבאר"
-              : isDifficulty
-                ? "מקשה ומתרץ"
-                : "זווית נוספת",
+          intentLabelHe: isDifficulty
+            ? "מקשה ומתרץ"
+            : isQualifies
+              ? SCITE_INTENT_LABELS.qualifies_scope.labelHe
+              : isDrush
+                ? SCITE_INTENT_LABELS.reinterprets_baal_drush.labelHe
+                : aIdx === 0
+                  ? "דורש ומבאר"
+                  : "זווית נוספת",
         })),
       };
     });
-    const totalCitations = expoundsCount + bridgeCount;
+    const totalCitations = expoundsCount + bridgeCount + qualifiesCount + drushCount;
     const tallies = [
       ...(expoundsCount > 0
         ? [
@@ -392,6 +487,26 @@ export function buildSciteExplorerItems(
             },
           ]
         : []),
+      ...(qualifiesCount > 0
+        ? [
+            {
+              intentKey: "qualifies_scope",
+              labelHe: SCITE_INTENT_LABELS.qualifies_scope.labelHe,
+              labelEn: SCITE_INTENT_LABELS.qualifies_scope.labelEn,
+              count: qualifiesCount,
+            },
+          ]
+        : []),
+      ...(drushCount > 0
+        ? [
+            {
+              intentKey: "reinterprets_baal_drush",
+              labelHe: SCITE_INTENT_LABELS.reinterprets_baal_drush.labelHe,
+              labelEn: SCITE_INTENT_LABELS.reinterprets_baal_drush.labelEn,
+              count: drushCount,
+            },
+          ]
+        : []),
     ];
     items.push({
       sourceRef: entry.base_ref,
@@ -404,73 +519,17 @@ export function buildSciteExplorerItems(
   return items;
 }
 
+export { formatGenealogyTierTag, GENEALOGY_TIER_LABELS_HE };
+
 export function buildGenealogyRoots(
   graphDoc: GraphDocument | null,
   q: string,
 ): readonly GenealogyTreeNodeView[] {
-  if (graphDoc === null) return [];
-  const roots: GenealogyTreeNodeView[] = [];
-  for (const trd of graphDoc.lineage_triads ?? []) {
-    if (
-      q !== "" &&
-      !matchesQuery(
-        [
-          trd.title_he,
-          ...(trd.root_nodes ?? []).map((r) => r.display_ref_he ?? r.target_sefer_he ?? ""),
-          ...(trd.avnei_nezer_nodes ?? []).map((a) => a.display_ref_he ?? a.target_sefer_he ?? ""),
-        ],
-        q,
-        { domain: "topic" },
-      )
-    ) {
-      continue;
-    }
-    const smLeaf: GenealogyTreeNodeView = {
-      id: `gen-sm-${trd.triad_id}`,
-      tier: 7,
-      tierLabelHe: "שם משמואל",
-      displayHe: trd.title_he,
-      isGhost: false,
-      maamarId: trd.maamar_id,
-      children: [],
-    };
-    const anNodes: GenealogyTreeNodeView[] =
-      (trd.avnei_nezer_nodes?.length ?? 0) > 0
-        ? (trd.avnei_nezer_nodes ?? []).slice(0, 2).map((an, idx) => ({
-            id: `gen-an-${trd.triad_id}-${String(idx)}`,
-            tier: 6,
-            tierLabelHe: "אבני נזר / קוצק",
-            displayHe: formatRefUi(an.sefaria_ref, an.display_ref_he ?? an.target_sefer_he),
-            isGhost: an.source_text_available === false,
-            children: idx === 0 ? [smLeaf] : [],
-          }))
-        : [
-            {
-              id: `gen-an-ghost-${trd.triad_id}`,
-              tier: 6,
-              tierLabelHe: "חוליית ביניים משוחזרת",
-              displayHe: "מסורת סוכטשוב",
-              isGhost: true,
-              children: [smLeaf],
-            },
-          ];
-    const firstRoot = trd.root_nodes?.[0];
-    roots.push({
-      id: `gen-root-${trd.triad_id}`,
-      tier: 3,
-      tierLabelHe: "שורש בראשונים / מהר״ל",
-      displayHe:
-        firstRoot !== undefined
-          ? formatRefUi(
-              firstRoot.sefaria_ref,
-              firstRoot.display_ref_he ?? firstRoot.target_sefer_he,
-            )
-          : (trd.shared_anchors?.[0] ?? trd.title_he),
-      isGhost: firstRoot?.source_text_available === false,
-      children: anNodes,
-    });
-  }
-  return roots;
+  return buildLineageTriadGenealogyRoots(graphDoc, {
+    query: q,
+    matchFilter: (fields, query) => matchesQuery(fields, query, { domain: "topic" }),
+    formatRef: formatRefUi,
+  });
 }
 
 export function findShortestBridges(
@@ -857,3 +916,94 @@ export function buildQrSvgPathData(url: string): {
     pathD: pathData.pathD,
   };
 }
+
+/* --------------------------------------------------------------------------
+   Phase 2 Adapter Helpers (Cross-Year Matrix/River & Apparatus 2.0)
+   -------------------------------------------------------------------------- */
+
+export function buildCrossYearSiblingsForMaamar(
+  matrixDoc: unknown,
+  maamarId: string,
+  fallbackMaamarim?: readonly Maamar[],
+): CrossYearSiblingsSummary {
+  const compiled = getCompiledCrossYearMatrix(matrixDoc, fallbackMaamarim);
+  return getCrossYearSiblingsForMaamar(compiled, maamarId);
+}
+
+export function buildCrossYearRiverBuckets(
+  group: CrossYearGroup,
+): readonly CrossYearEraBucket[] {
+  return bucketGroupRowsByEra(group);
+}
+
+export function filterCrossYearMatrixGroups(
+  matrixDoc: unknown,
+  filters?: CrossYearFilterOptions,
+  fallbackMaamarim?: readonly Maamar[],
+): readonly CrossYearGroup[] {
+  const compiled = getCompiledCrossYearMatrix(matrixDoc, fallbackMaamarim);
+  return filterCrossYearGroups(compiled, filters);
+}
+
+export function buildExpoundersV2View(
+  expounders: readonly Phase2ExpoundingSource[] | undefined,
+): ExpoundersV2Grouped {
+  return groupExpoundersV2(expounders);
+}
+
+export function buildDisputationComparePairs(inputs: {
+  readonly maamar?: Phase2Maamar | null | undefined;
+  readonly citation?: Phase2Citation | null | undefined;
+  readonly parallels?: readonly Parallel[] | undefined;
+}): readonly DisputationPair[] {
+  return buildDisputationPairs(inputs);
+}
+
+export function buildMaamarCorrespondenceCards(
+  maamar: Phase2Maamar,
+): readonly CorrespondenceCardModel[] {
+  return extractMaamarCorrespondences(maamar);
+}
+
+export function classifyCitationGirsaBadge(
+  citation: Phase2Citation,
+  options?: {
+    readonly anchorIdx?: number | undefined;
+    readonly pointedQuoteOverride?: string | undefined;
+  },
+): GirsaVariantClassification | null {
+  return classifyCitationGirsaVariant(citation, options);
+}
+
+export function filterVisibleCitationsForLens<T extends Pick<Phase2Citation, "citation_mode">>(
+  citations: readonly T[],
+  lensLevel: ReadingLensLevel,
+  includeImplicitAllusions = true,
+): readonly T[] {
+  return partitionCitationsByImplicitTier(citations, lensLevel, {
+    includeImplicitAllusions,
+  }).visibleCitations;
+}
+
+export {
+  CANONICAL_SOURCE_CATEGORIES,
+  diffGroupCitationAnchors,
+  getSourceCategoryMeta,
+  HISTORICAL_ERA_BANDS,
+  isImplicitAllusionCitation,
+  isLiturgyCitation,
+  LITURGY_CATEGORY_META,
+  resolveCitationChronologyTier,
+  shouldDisplayCitationAtLens,
+  sortSourceCategories,
+  type CompiledCrossYearMatrix,
+  type CorrespondenceCardModel,
+  type CrossYearEraBucket,
+  type CrossYearFilterOptions,
+  type CrossYearGroup,
+  type CrossYearSiblingsSummary,
+  type DisputationPair,
+  type ExpoundersV2Grouped,
+  type GirsaVariantClassification,
+  type SourceCategoryMeta,
+};
