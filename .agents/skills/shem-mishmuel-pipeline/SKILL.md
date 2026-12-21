@@ -231,7 +231,7 @@ uv run python scripts/ingest_user_report.py --audit-process --run-dir local_db/r
 uv run python scripts/validate_data.py --report
 uv run python scripts/verify_docs.py
 ```
-*(For data-only fixes, `scripts/validate_data.py` is sufficient — do **not** run the full TS unit suite (`npm run test:unit`), which is strictly hermetic with zero live `data/` reads. Run `npm run test:contract` only when `schema/` or cross-language TS corpus parsers change; use `uv run python scripts/run_affected_checks.py --dry-run` to preview the exact checks for any diff.)*
+*(For data-only fixes, `scripts/validate_data.py` is sufficient — do **not** run the full TS unit suite (`npm run test:unit`), which is strictly hermetic with zero live `data/` reads. When a pipeline change adds new `schema/*.schema.json` or shard/index/graph fields, also update `web/src/types/corpus.ts`, `tests/js/fixtures/sampleMaamar.ts` (deriving offsets via `spanOf()`), and `tests/js/corpus-smoke.contract.ts` (structural invariants only), and run `npm run test:contract` — use `uv run python scripts/run_affected_checks.py --dry-run` to preview the exact checks for any diff.)*
 
 ## Engineering Fixes Knowledge Base, Sefaria Report & Python Development Standards
 - **Upstream Sefaria Report Discipline**: Whenever any pipeline run, SQLite repair, or user-report audit discovers a new Sefaria export/API/taxonomy/Linker/NLP gap (missing classical works, unsplit mega-blobs, wrong category tags, homonymous collisions, or Rabbinic orthography/nikud traps), append the concise evidence and fix reference to [docs/reports/sefaria-improvement-opportunities.md](../../../../docs/reports/sefaria-improvement-opportunities.md) in the corresponding code/docs commit.

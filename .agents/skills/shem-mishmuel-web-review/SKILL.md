@@ -53,6 +53,7 @@ Run this review in a **fresh read-only `research` subagent** (`invoke_subagent`)
 7. **Tests, Docs & Commit Hygiene**
    - Pure helpers in `web/src/reader/*.ts` or `web/src/utils/*.ts` have offline `node --test` coverage in `tests/js/*.test.ts`.
    - BLOCK any `node:fs` / `fs` import or live `data/` read inside `tests/js/**/*.test.ts` (enforced by ESLint), and flag exact live-corpus counts or floors (`kushyaTethers.length === 2`, `>= 1700`) even inside `tests/js/*.contract.ts` (contract tests may assert structural invariants only).
+   - Flag changes to `web/src/types/corpus.ts`, `web/src/lib/`, or `web/src/reader/makorSegments.ts` that introduce new schema fields, annotation layers, or corpus features without updating `tests/js/fixtures/sampleMaamar.ts` (using `spanOf()` for all offsets, never manual codepoint counts) and adding any corresponding structural invariant to `tests/js/corpus-smoke.contract.ts`.
    - Non-trivial UI fixes/features have live-UI Playwright assertions in `tests/ui/*.spec.js` covering both happy path and edge cases (EN mode, multi-slice spans, nested stacking, async resolution).
    - Flag brittle CSS/XPath Playwright locators where `getByRole`/`getByLabel` applies, and block hardcoded `page.waitForTimeout()` calls.
    - `docs/engineering-fixes/` updated when adding/extending a subsystem, `uv run python scripts/verify_docs.py` passes, and code/docs commits contain zero `data/` diffs.

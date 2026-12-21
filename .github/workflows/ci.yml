@@ -68,6 +68,8 @@ jobs:
         run: npm run lint
       - name: Run JS unit tests (node --test)
         run: npm run test:unit
+      - name: Run live-corpus TS contract smoke tests
+        run: npm run test:contract
       - name: Build static site (Vite)
         run: npm run build
       - name: Upload GitHub Pages artifact
