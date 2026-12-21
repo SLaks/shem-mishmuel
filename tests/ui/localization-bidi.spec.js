@@ -61,11 +61,28 @@ test.describe("Bilingual Localization (עב | EN) & BiDi Isolation", () => {
       .evaluate((el) => getComputedStyle(el).direction);
     expect(navTabDir).toBe("ltr");
 
-    // Source names and ToC year names stay in Hebrew even when UI language is English
+    // Source names and ToC year/parsha names stay in Hebrew even when UI language is English
     const toc = page.getByRole("complementary", { name: "Table of Contents" });
+    await expect(toc.getByText("פרשת וישב").first()).toBeVisible();
+    await expect(toc.getByText("Parshas Vayeshev")).toHaveCount(0);
     await toc.locator(".toc-section-header").first().click();
     await expect(toc.getByText('Year תער"א').first()).toBeVisible();
     await expect(toc.getByText("Year 5671")).toHaveCount(0);
+
+    // Top bar displays current Hebrew year and piece title, hides on scroll down, reveals on scroll up
+    const topBarPiece = page.locator(".topbar-current-piece");
+    await expect(topBarPiece).toBeVisible();
+    await expect(topBarPiece).toContainText(firstMaamar.title.header_he);
+    await page.evaluate(() => { window.scrollTo(0, 500); });
+    await expect(page.locator("header.top-bar")).toHaveAttribute("data-scroll-hidden", "true");
+    await page.evaluate(() => { window.scrollTo(0, 350); });
+    await expect(page.locator("header.top-bar")).not.toHaveAttribute("data-scroll-hidden", "true");
+    // Focus inside hidden top bar reveals it immediately
+    await page.evaluate(() => { window.scrollTo(0, 550); });
+    await expect(page.locator("header.top-bar")).toHaveAttribute("data-scroll-hidden", "true");
+    await page.locator("#btn-open-search").focus();
+    await expect(page.locator("header.top-bar")).not.toHaveAttribute("data-scroll-hidden", "true");
+    await page.evaluate(() => { window.scrollTo(0, 0); });
 
     const hearot = page.getByRole("region", { name: "Citations & Marei Mekomos" });
     await expect(hearot.getByText("בראשית ב׳:א׳").first()).toBeVisible();

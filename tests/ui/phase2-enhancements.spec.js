@@ -42,14 +42,41 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     await expect(riverView.locator(".river-stop-card").first()).toBeVisible();
     expect(requestedMaamarShards).toHaveLength(0);
 
-    // River is always visible, has directional arrowheads, and supports node hover/click highlight + guided trail
+    // River is always visible vertically next to the cards, has directional arrowheads,
+    // does NOT scroll on hover, and supports hover/click highlight + guided trail
     await expect(riverView.locator(".river-curve[marker-end]").first()).toBeVisible();
+    await expect(riverView.locator("h3")).toHaveCount(0);
+    await expect(riverView.locator(".river-axis-tick", { hasText: "עת״ר" })).toBeVisible();
+    await expect(riverView.locator(".river-axis-tick", { hasText: "עטר״ת" })).toBeVisible();
+    const svgBox = await riverView.locator(".river-timeline-svg").boundingBox();
+    const railBox = await riverView.locator(".river-cards-rail").boundingBox();
+    expect(svgBox).not.toBeNull();
+    expect(railBox).not.toBeNull();
+    expect(svgBox.height).toBeGreaterThan(svgBox.width);
+    expect(Math.abs(svgBox.y - railBox.y)).toBeLessThan(40);
+    // Verify all SVG text labels stay strictly inside the SVG bounding box (no RTL text-anchor clipping)
+    const clippedLabels = await riverView.locator(".river-timeline-svg").evaluate((svg) => {
+      const sBox = svg.getBoundingClientRect();
+      const bad = [];
+      svg.querySelectorAll("text").forEach((t) => {
+        const b = t.getBoundingClientRect();
+        if (b.left < sBox.left - 1 || b.right > sBox.right + 1 || b.top < sBox.top - 1 || b.bottom > sBox.bottom + 1) {
+          bad.push(t.textContent);
+        }
+      });
+      return bad;
+    });
+    expect(clippedLabels).toEqual([]);
     const firstNode = riverView.locator("[data-river-node]").first();
     const firstNodeId = await firstNode.getAttribute("data-river-node");
+    await firstNode.scrollIntoViewIfNeeded();
+    const scrollBeforeHover = await page.evaluate(() => window.scrollY);
     await firstNode.hover();
     await expect(
       riverView.locator(`.river-stop-card[data-river-maamar="${firstNodeId}"]`),
     ).toHaveClass(/is-river-highlighted/);
+    const scrollAfterHover = await page.evaluate(() => window.scrollY);
+    expect(scrollAfterHover).toBe(scrollBeforeHover);
 
     // Show full details toggle reveals the Comparative Matrix BELOW the always-visible River
     await riverView.locator('[data-toggle-full-details="1"]').click();
@@ -77,9 +104,10 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     await expect(page.locator("#graph-trail-bar")).toBeVisible();
     await page.locator("#graph-trail-bar").getByRole("button", { name: "סיום מסלול" }).click();
 
-    // GraphExplorerPanel does NOT duplicate the "נהר השנים" tab
+    // GraphExplorerPanel does NOT duplicate the "נהר השנים" tab or the collapsible heading
     await page.goto("/topics/graph");
     await expect(page.locator('.graph-explorer-panel [role="tab"]', { hasText: "נהר השנים" })).toHaveCount(0);
+    await expect(page.locator(".graph-explorer-panel > h3.graph-section-heading")).toHaveCount(0);
 
     // SeferReader surfaces subtle header badge "עוד שנים על מקור זה (N)" jumping to focused cross-year group
     await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);

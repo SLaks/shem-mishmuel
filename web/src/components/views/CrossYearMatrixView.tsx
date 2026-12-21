@@ -7,7 +7,6 @@ import {
 } from "../../i18n/strings.ts";
 import { getAppBridgeActions } from "../../state/appBridge.ts";
 import type { TocEntry, UiLang } from "../../types/corpus.ts";
-import { RiverIcon } from "../common/Icons.tsx";
 
 export type CrossYearEraBandId =
   | "pre_wwi_sochatchov"
@@ -61,19 +60,75 @@ export interface CrossYearMatrixViewProps {
 
 const RIVER_MIN_YEAR = 5670;
 const RIVER_MAX_YEAR = 5686;
-const RIVER_SVG_W = 860;
-const RIVER_SVG_H = 210;
-const RIVER_PAD_X = 48;
+const RIVER_SVG_W = 248;
+const RIVER_SPINE_X = 124;
+const RIVER_BAND_GAP = 8;
+const RIVER_BAND_HEADER_H = 22;
+const RIVER_BAND_PAD_TOP = 10;
+const RIVER_BAND_PAD_BOTTOM = 12;
+
+interface VerticalBandLayout {
+  readonly id: CrossYearEraBandId;
+  readonly yearStart: number;
+  readonly yearEnd: number;
+  readonly top: number;
+  readonly bottom: number;
+  readonly nodeTop: number;
+  readonly nodeBottom: number;
+}
+
+function buildVerticalBands(svgH: number): readonly VerticalBandLayout[] {
+  const outerPad = 10;
+  const specs: readonly {
+    readonly id: CrossYearEraBandId;
+    readonly yearStart: number;
+    readonly yearEnd: number;
+  }[] = [
+    { id: "pre_wwi_sochatchov", yearStart: 5670, yearEnd: 5674 },
+    { id: "wwi_refugee_lodz", yearStart: 5675, yearEnd: 5678 },
+    { id: "post_wwi_poland_otwock", yearStart: 5679, yearEnd: 5686 },
+  ];
+  const fixedH =
+    outerPad * 2 +
+    RIVER_BAND_GAP * (specs.length - 1) +
+    specs.length * (RIVER_BAND_HEADER_H + RIVER_BAND_PAD_TOP + RIVER_BAND_PAD_BOTTOM);
+  const yearSpanTotal = RIVER_MAX_YEAR - RIVER_MIN_YEAR + 1;
+  const variableH = Math.max(specs.length * 40, svgH - fixedH);
+
+  let cursorY = outerPad;
+  return specs.map((spec) => {
+    const yearsCount = spec.yearEnd - spec.yearStart + 1;
+    const innerH = Math.round((yearsCount / yearSpanTotal) * variableH);
+    const top = cursorY;
+    const nodeTop = top + RIVER_BAND_HEADER_H + RIVER_BAND_PAD_TOP;
+    const nodeBottom = nodeTop + innerH;
+    const bottom = nodeBottom + RIVER_BAND_PAD_BOTTOM;
+    cursorY = bottom + RIVER_BAND_GAP;
+    return {
+      id: spec.id,
+      yearStart: spec.yearStart,
+      yearEnd: spec.yearEnd,
+      top,
+      bottom,
+      nodeTop,
+      nodeBottom,
+    };
+  });
+}
 
 /**
- * Map a Hebrew year (`5670..5686`) onto an RTL horizontal axis:
- * `5670` starts on the RIGHT (`RIVER_SVG_W - RIVER_PAD_X`),
- * `5686` flows to the LEFT (`RIVER_PAD_X`).
+ * Map a Hebrew year (`5670..5686`) into its era band's dedicated node region,
+ * keeping clear vertical space below every era label header.
  */
-function yearToRtlX(yearNum: number): number {
+function yearToVerticalY(yearNum: number, bands: readonly VerticalBandLayout[]): number {
   const clamped = Math.max(RIVER_MIN_YEAR, Math.min(RIVER_MAX_YEAR, yearNum));
-  const t = (clamped - RIVER_MIN_YEAR) / (RIVER_MAX_YEAR - RIVER_MIN_YEAR);
-  return Math.round(RIVER_SVG_W - RIVER_PAD_X - t * (RIVER_SVG_W - RIVER_PAD_X * 2));
+  const band =
+    bands.find((b) => clamped >= b.yearStart && clamped <= b.yearEnd) ??
+    bands[bands.length - 1];
+  if (band === undefined) return 40;
+  const span = Math.max(1, band.yearEnd - band.yearStart);
+  const t = band.yearEnd === band.yearStart ? 0.5 : (clamped - band.yearStart) / span;
+  return Math.round(band.nodeTop + t * (band.nodeBottom - band.nodeTop));
 }
 
 function bandLabel(band: CrossYearEraBandId, uiLang: UiLang): string {
@@ -200,6 +255,18 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
     return [...activeGroup.rows].sort((a, b) => a.yearNum - b.yearNum);
   }, [activeGroup]);
 
+  const riverSvgH = useMemo(
+    () => Math.max(460, Math.min(720, 340 + sortedRows.length * 46)),
+    [sortedRows.length],
+  );
+
+  const verticalBands = useMemo(() => buildVerticalBands(riverSvgH), [riverSvgH]);
+
+  const effectiveSvgH = useMemo(() => {
+    const last = verticalBands[verticalBands.length - 1];
+    return last !== undefined ? last.bottom + 10 : riverSvgH;
+  }, [riverSvgH, verticalBands]);
+
   const { riverPoints, riverYearHeaders } = useMemo(() => {
     const byYear = new Map<number, CrossYearRowView[]>();
     for (const row of sortedRows) {
@@ -214,21 +281,19 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
     const headers: {
       readonly yearNum: number;
       readonly yearHe: string;
-      readonly x: number;
-      readonly labelY: number;
+      readonly y: number;
+      readonly labelX: number;
       readonly count: number;
     }[] = [];
     for (const [yearNum, rowsInYear] of byYear.entries()) {
-      const x = yearToRtlX(yearNum);
+      const y = yearToVerticalY(yearNum, verticalBands);
       const count = rowsInYear.length;
-      const step = count <= 1 ? 0 : Math.min(22, 84 / (count - 1));
-      const startY = 118 - ((count - 1) * step) / 2;
-      let minY = 118;
+      const step = count <= 1 ? 0 : Math.min(18, 60 / (count - 1));
+      const startX = RIVER_SPINE_X - ((count - 1) * step) / 2;
       for (let i = 0; i < rowsInYear.length; i += 1) {
         const row = rowsInYear[i];
         if (row === undefined) continue;
-        const y = Math.max(66, Math.min(RIVER_SVG_H - 42, startY + i * step));
-        if (y < minY) minY = y;
+        const x = Math.max(94, Math.min(156, startX + i * step));
         map.set(row.maamarId, { x, y, row });
       }
       const firstRow = rowsInYear[0];
@@ -236,14 +301,15 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
         headers.push({
           yearNum,
           yearHe: firstRow.yearHe,
-          x,
-          labelY: Math.max(48, minY - 12),
+          y,
+          // Dedicated left label lane — never crosses the spine or node dots
+          labelX: 80,
           count,
         });
       }
     }
     return { riverPoints: map, riverYearHeaders: headers };
-  }, [sortedRows]);
+  }, [sortedRows, verticalBands]);
 
   const activeMobileRow = useMemo<CrossYearRowView | null>(() => {
     if (sortedRows.length === 0) return null;
@@ -280,12 +346,9 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
     );
   }
 
-  const sochLeft = yearToRtlX(5674) - 18;
-  const sochRight = RIVER_SVG_W - 12;
-  const lodzLeft = yearToRtlX(5678) - 18;
-  const lodzRight = sochLeft;
-  const otwLeft = 12;
-  const otwRight = lodzLeft;
+  const sochBand = verticalBands[0];
+  const lodzBand = verticalBands[1];
+  const otwBand = verticalBands[2];
 
   const renderMaamarHref = (maamarId: string): string =>
     actions.buildMaamarUrl?.(maamarId) ?? `/maamar/${encodeURIComponent(maamarId)}`;
@@ -300,9 +363,6 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
     >
       <div className="cross-year-head" dir={dir}>
         <div className="cross-year-title-wrap">
-          <h3 className="graph-section-heading" dir={dir} style={{ margin: 0 }}>
-            <RiverIcon size={17} /> <span>{dict.riverHeading}</span>
-          </h3>
           <p className="cross-year-subtitle" dir={dir}>
             {dict.riverSubtitle}
           </p>
@@ -396,11 +456,11 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                 </div>
               </div>
 
-              <div className="cross-year-river-panel" data-river-panel="1">
-                  <div className="river-svg-scroll">
+              <div className="cross-year-river-panel" data-river-panel="1" dir={dir}>
+                  <div className="river-svg-scroll" dir="ltr">
                     <svg
                       className="river-timeline-svg"
-                      viewBox={`0 0 ${String(RIVER_SVG_W)} ${String(RIVER_SVG_H)}`}
+                      viewBox={`0 0 ${String(RIVER_SVG_W)} ${String(effectiveSvgH)}`}
                       role="group"
                       aria-label={dict.riverSvgAria(activeGroup.titleHe)}
                     >
@@ -446,63 +506,44 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                         </marker>
                       </defs>
 
-                      {/* 3 Historical Era Bands (RTL: Sochatchov right -> Lodz center -> Otwock left) */}
-                      <rect
-                        x={sochLeft}
-                        y={10}
-                        width={Math.max(0, sochRight - sochLeft)}
-                        height={RIVER_SVG_H - 36}
-                        rx={6}
-                        className="river-era-band is-sochatchov"
-                      />
-                      <rect
-                        x={lodzLeft}
-                        y={10}
-                        width={Math.max(0, lodzRight - lodzLeft)}
-                        height={RIVER_SVG_H - 36}
-                        rx={6}
-                        className="river-era-band is-lodz"
-                      />
-                      <rect
-                        x={otwLeft}
-                        y={10}
-                        width={Math.max(0, otwRight - otwLeft)}
-                        height={RIVER_SVG_H - 36}
-                        rx={6}
-                        className="river-era-band is-otwock"
-                      />
+                      {/* 3 Historical Era Bands stacked vertically (backgrounds behind spine & curves) */}
+                      {sochBand !== undefined && (
+                        <rect
+                          x={8}
+                          y={sochBand.top}
+                          width={RIVER_SVG_W - 16}
+                          height={Math.max(0, sochBand.bottom - sochBand.top)}
+                          rx={6}
+                          className="river-era-band is-sochatchov"
+                        />
+                      )}
+                      {lodzBand !== undefined && (
+                        <rect
+                          x={8}
+                          y={lodzBand.top}
+                          width={RIVER_SVG_W - 16}
+                          height={Math.max(0, lodzBand.bottom - lodzBand.top)}
+                          rx={6}
+                          className="river-era-band is-lodz"
+                        />
+                      )}
+                      {otwBand !== undefined && (
+                        <rect
+                          x={8}
+                          y={otwBand.top}
+                          width={RIVER_SVG_W - 16}
+                          height={Math.max(0, otwBand.bottom - otwBand.top)}
+                          rx={6}
+                          className="river-era-band is-otwock"
+                        />
+                      )}
 
-                      <text
-                        x={(sochLeft + sochRight) / 2}
-                        y={28}
-                        textAnchor="middle"
-                        className="river-era-label"
-                      >
-                        {dict.riverEraSochatchov}
-                      </text>
-                      <text
-                        x={(lodzLeft + lodzRight) / 2}
-                        y={28}
-                        textAnchor="middle"
-                        className="river-era-label"
-                      >
-                        {dict.riverEraLodz}
-                      </text>
-                      <text
-                        x={(otwLeft + otwRight) / 2}
-                        y={28}
-                        textAnchor="middle"
-                        className="river-era-label"
-                      >
-                        {dict.riverEraOtwock}
-                      </text>
-
-                      {/* Main horizontal RTL baseline */}
+                      {/* Main vertical timeline spine */}
                       <line
-                        x1={RIVER_PAD_X - 10}
-                        y1={112}
-                        x2={RIVER_SVG_W - RIVER_PAD_X + 10}
-                        y2={112}
+                        x1={RIVER_SPINE_X}
+                        y1={sochBand?.nodeTop ?? 36}
+                        x2={RIVER_SPINE_X}
+                        y2={otwBand?.nodeBottom ?? effectiveSvgH - 20}
                         className="river-baseline"
                       />
 
@@ -511,23 +552,23 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                         const pFrom = riverPoints.get(edge.fromMaamarId);
                         const pTo = riverPoints.get(edge.toMaamarId);
                         if (pFrom === undefined || pTo === undefined) return null;
-                        const archDir = edge.kind === "self_ref" ? -1 : 1;
-                        const sameYear = Math.abs(pFrom.x - pTo.x) < 4;
-                        const midX = sameYear ? pFrom.x + archDir * 30 : (pFrom.x + pTo.x) / 2;
-                        const archSpan = Math.min(62, 24 + Math.abs(pFrom.x - pTo.x) * 0.14);
-                        const ctrlY = sameYear
-                          ? (pFrom.y + pTo.y) / 2
-                          : (pFrom.y + pTo.y) / 2 + archDir * archSpan;
+                        const archDir = edge.kind === "self_ref" ? 1 : -1;
+                        const sameYear = Math.abs(pFrom.y - pTo.y) < 4;
+                        const archSpan = Math.min(44, 18 + Math.abs(pFrom.y - pTo.y) * 0.12);
+                        const ctrlX = sameYear
+                          ? (pFrom.x + pTo.x) / 2
+                          : Math.max(92, Math.min(182, (pFrom.x + pTo.x) / 2 + archDir * archSpan));
+                        const midY = sameYear ? pFrom.y + archDir * 18 : (pFrom.y + pTo.y) / 2;
                         const { ex, ey } = shortenQuadEnd(
                           pFrom.x,
                           pFrom.y,
-                          midX,
-                          ctrlY,
+                          ctrlX,
+                          midY,
                           pTo.x,
                           pTo.y,
                           9.5,
                         );
-                        const pathD = `M ${String(pFrom.x)} ${String(pFrom.y)} Q ${String(midX)} ${String(ctrlY)}, ${String(ex)} ${String(ey)}`;
+                        const pathD = `M ${String(pFrom.x)} ${String(pFrom.y)} Q ${String(ctrlX)} ${String(midY)}, ${String(ex)} ${String(ey)}`;
                         const isEdgeLit =
                           activeHighlightId !== null &&
                           (edge.fromMaamarId === activeHighlightId ||
@@ -552,14 +593,14 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                           const pA = riverPoints.get(row.maamarId);
                           const pB = riverPoints.get(nextRow.maamarId);
                           if (pA === undefined || pB === undefined) return null;
-                          const sameYear = Math.abs(pA.x - pB.x) < 4;
-                          const midX = sameYear ? pA.x + 28 : (pA.x + pB.x) / 2;
-                          const ctrlY = sameYear ? (pA.y + pB.y) / 2 : Math.min(pA.y, pB.y) + 26;
+                          const sameYear = Math.abs(pA.y - pB.y) < 4;
+                          const ctrlX = sameYear ? (pA.x + pB.x) / 2 : Math.min(pA.x, pB.x) - 24;
+                          const midY = sameYear ? pA.y + 22 : (pA.y + pB.y) / 2;
                           const { ex, ey } = shortenQuadEnd(
                             pA.x,
                             pA.y,
-                            midX,
-                            ctrlY,
+                            ctrlX,
+                            midY,
                             pB.x,
                             pB.y,
                             9.5,
@@ -571,7 +612,7 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                           return (
                             <path
                               key={`seq-${row.maamarId}-${nextRow.maamarId}`}
-                              d={`M ${String(pA.x)} ${String(pA.y)} Q ${String(midX)} ${String(ctrlY)}, ${String(ex)} ${String(ey)}`}
+                              d={`M ${String(pA.x)} ${String(pA.y)} Q ${String(ctrlX)} ${String(midY)}, ${String(ex)} ${String(ey)}`}
                               fill="none"
                               markerEnd={`url(#${markerBaseId}-cross_year_evolution)`}
                               className={`river-curve is-cross_year_evolution${isEdgeLit ? " is-highlighted" : ""}`}
@@ -598,7 +639,6 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                             aria-pressed={isSelected}
                             onMouseEnter={() => {
                               setHoveredMaamarId(row.maamarId);
-                              scrollToMaamarBox(row.maamarId, "nearest");
                             }}
                             onMouseLeave={() => {
                               setHoveredMaamarId((prev) => (prev === row.maamarId ? null : prev));
@@ -623,7 +663,7 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                               }
                             }}
                           >
-                            <circle cx={pt.x} cy={pt.y} r={14} className="river-node-hit" />
+                            <circle cx={pt.x} cy={pt.y} r={7} className="river-node-hit" />
                             {isLit && (
                               <circle
                                 cx={pt.x}
@@ -642,6 +682,38 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                         );
                       })}
 
+                      {/* Era band labels painted AFTER curves with halo stroke so crossing curves never obscure them */}
+                      {sochBand !== undefined && (
+                        <text
+                          x={RIVER_SVG_W / 2}
+                          y={sochBand.top + 15}
+                          textAnchor="middle"
+                          className="river-era-label"
+                        >
+                          {dict.riverEraSochatchov}
+                        </text>
+                      )}
+                      {lodzBand !== undefined && (
+                        <text
+                          x={RIVER_SVG_W / 2}
+                          y={lodzBand.top + 15}
+                          textAnchor="middle"
+                          className="river-era-label"
+                        >
+                          {dict.riverEraLodz}
+                        </text>
+                      )}
+                      {otwBand !== undefined && (
+                        <text
+                          x={RIVER_SVG_W / 2}
+                          y={otwBand.top + 15}
+                          textAnchor="middle"
+                          className="river-era-label"
+                        >
+                          {dict.riverEraOtwock}
+                        </text>
+                      )}
+
                       {/* Single crisp label per unique year (zero stacked overlaps) */}
                       {riverYearHeaders.map((hdr) => {
                         const yrDisp = yearDisplayUi(uiLang, hdr.yearHe, hdr.yearNum);
@@ -649,9 +721,9 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                         return (
                           <text
                             key={`yr-lbl-${String(hdr.yearNum)}`}
-                            x={hdr.x}
-                            y={hdr.labelY}
-                            textAnchor="middle"
+                            x={hdr.labelX}
+                            y={hdr.y + 4}
+                            textAnchor="end"
                             className="river-node-year"
                           >
                             {lbl}
@@ -659,44 +731,44 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                         );
                       })}
 
-                      {/* Axis boundary ticks: 5670 (right) -> 5686 (left) */}
+                      {/* Vertical axis boundary ticks in dedicated right margin lane: 5670 (top) -> 5686 (bottom) */}
                       <text
-                        x={yearToRtlX(5670)}
-                        y={RIVER_SVG_H - 8}
-                        textAnchor="middle"
+                        x={RIVER_SVG_W - 14}
+                        y={yearToVerticalY(5670, verticalBands) + 4}
+                        textAnchor="end"
                         className="river-axis-tick"
                       >
-                        {uiLang === "en" ? "5670 (1910)" : "תר״ע"}
+                        {uiLang === "en" ? "5670" : "עת״ר"}
                       </text>
                       <text
-                        x={yearToRtlX(5675)}
-                        y={RIVER_SVG_H - 8}
-                        textAnchor="middle"
+                        x={RIVER_SVG_W - 14}
+                        y={yearToVerticalY(5675, verticalBands) + 4}
+                        textAnchor="end"
                         className="river-axis-tick"
                       >
-                        {uiLang === "en" ? "5675 (1915)" : "תער״ה"}
+                        {uiLang === "en" ? "5675" : "תער״ה"}
                       </text>
                       <text
-                        x={yearToRtlX(5679)}
-                        y={RIVER_SVG_H - 8}
-                        textAnchor="middle"
+                        x={RIVER_SVG_W - 14}
+                        y={yearToVerticalY(5679, verticalBands) + 4}
+                        textAnchor="end"
                         className="river-axis-tick"
                       >
-                        {uiLang === "en" ? "5679 (1919)" : "תער״ט"}
+                        {uiLang === "en" ? "5679" : "עטר״ת"}
                       </text>
                       <text
-                        x={yearToRtlX(5686)}
-                        y={RIVER_SVG_H - 8}
-                        textAnchor="middle"
+                        x={RIVER_SVG_W - 14}
+                        y={yearToVerticalY(5686, verticalBands) + 4}
+                        textAnchor="end"
                         className="river-axis-tick"
                       >
-                        {uiLang === "en" ? "5686 (1926)" : "תרפ״ו"}
+                        {uiLang === "en" ? "5686" : "תרפ״ו"}
                       </text>
                     </svg>
                   </div>
 
-                  {/* Interactive RTL chronological node cards below the SVG river */}
-                  <div className="river-cards-rail" dir="rtl">
+                  {/* Interactive vertical stack of source cards beside the vertical SVG river */}
+                  <div className="river-cards-rail" dir={dir}>
                     {sortedRows.map((row, idx) => {
                       const te = tocById[row.maamarId];
                       const secLbl = sectionTitleUi(

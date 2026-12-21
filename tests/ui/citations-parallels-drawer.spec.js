@@ -186,11 +186,11 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     });
     await expect(childDrawer).toBeVisible();
     await childDrawer.getByRole("tab", { name: "אימות" }).click();
-    await expect(childDrawer.getByText("מובא דרך:")).toBeVisible();
+    await expect(childDrawer.getByRole("tabpanel")).not.toContainText("מובא דרך:");
 
-    // Click interactive cited_via chip -> jumps to intermediary citation footnote
+    // Click interactive header chainCrumb link -> jumps to intermediary citation footnote
     await childDrawer
-      .getByRole("link", { name: viaEntry.display_he, exact: true })
+      .getByRole("link", { name: `(${viaEntry.display_he})`, exact: true })
       .click();
     await expect(page).toHaveURL(new RegExp(`footnote=${parentIdx}`));
 
@@ -201,7 +201,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await parentDrawer.getByRole("tab", { name: "אימות" }).click();
     await expect(parentDrawer.getByText("מקורות פנימיים בקישור זה:")).toBeVisible();
     await expect(
-      parentDrawer.getByRole("link", { name: childCit.display_ref_he })
+      parentDrawer.getByRole("link", { name: childCit.display_ref_he, exact: true })
     ).toBeVisible();
 
     // Vague attribution note on VAGUE_ATTR_MAAMAR_ID
@@ -623,7 +623,8 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     });
     await expect(childSlip).toBeVisible();
     await childSlip.getByRole("tab", { name: "אימות" }).click();
-    await childSlip.getByRole("link", { name: viaEntry.display_he, exact: true }).click();
+    await expect(childSlip.getByRole("tabpanel")).not.toContainText("מובא דרך:");
+    await childSlip.getByRole("link", { name: `(${viaEntry.display_he})`, exact: true }).click();
 
     const parentSlip = page.getByRole("dialog", {
       name: new RegExp(`עיין בפנים: ${parentCit.display_ref_he}`),
@@ -733,6 +734,9 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     const activeSlip = dialogs.first();
     await expect(activeSlip.getByRole("button", { name: /Previous overlap|Next overlap/i })).toHaveCount(0);
     await expect(activeSlip).toContainText(/Cited via:|Cites:/);
+    // Verification tab must NOT show "Cited via:"
+    await activeSlip.getByRole("tab", { name: "Verification" }).click();
+    await expect(activeSlip.getByRole("tabpanel")).not.toContainText("Cited via:");
     // Switch back to Hebrew
     await page.keyboard.press("l");
   });

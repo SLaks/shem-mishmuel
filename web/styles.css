@@ -319,7 +319,7 @@ input[dir="ltr"] {
   color: var(--rubric);
 }
 
-/* Top Navigation Bar (Decluttered 48px Hairline Rule) */
+/* Top Navigation Bar (Decluttered 48px Hairline Rule, auto-hide on scroll down / reveal on scroll up) */
 .top-bar {
   position: sticky;
   top: 0;
@@ -327,6 +327,18 @@ input[dir="ltr"] {
   padding-top: env(safe-area-inset-top);
   background: var(--paper-1);
   border-bottom: 1px solid var(--rule-1);
+  transition: transform 0.22s var(--ease-out);
+  will-change: transform;
+}
+
+.top-bar.is-scroll-hidden {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-bar {
+    transition: none;
+  }
 }
 
 .top-bar-inner {
@@ -355,6 +367,7 @@ input[dir="ltr"] {
   cursor: pointer;
   text-decoration: none;
   color: inherit;
+  flex-shrink: 0;
 }
 
 .brand-emblem {
@@ -384,6 +397,62 @@ input[dir="ltr"] {
 
 .brand-sub {
   display: none;
+}
+
+.topbar-current-piece {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-width: 0;
+  max-width: 280px;
+  padding: 2px 8px;
+  border: 1px solid var(--rule-1);
+  border-radius: var(--r1);
+  background: var(--paper-0);
+  color: var(--ink-2);
+  font-family: var(--font-makor);
+  font-size: 0.84rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.topbar-current-piece:hover {
+  background: var(--slate-wash);
+  border-color: var(--rule-2);
+  color: var(--ink-1);
+}
+
+.topbar-piece-year {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--slate);
+}
+
+.topbar-piece-sep {
+  flex-shrink: 0;
+  color: var(--ink-4);
+}
+
+.topbar-piece-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1120px) {
+  .topbar-current-piece {
+    max-width: 170px;
+  }
+}
+
+@media (max-width: 900px) {
+  .topbar-current-piece {
+    display: none;
+  }
 }
 
 .main-tabs {
@@ -753,6 +822,11 @@ input[dir="ltr"] {
   flex-shrink: 0;
   color: var(--ink-2);
   transition: transform 0.16s ease;
+}
+
+.toc-section-header[aria-expanded="false"] .toc-collapse-chevron,
+.toc-year-toggle[aria-expanded="false"] .toc-collapse-chevron {
+  transform: rotate(-90deg);
 }
 
 .toc-section-header[aria-expanded="false"] .toc-collapse-chevron:dir(rtl),
@@ -6635,16 +6709,38 @@ a.mistake-item-loc:hover {
   border-top: 2px dashed var(--slate);
 }
 
+.cross-year-river-panel {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  gap: var(--s3);
+  align-items: start;
+}
+
+@media (max-width: 767px) {
+  .cross-year-river-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
 .river-svg-scroll {
-  overflow-inline: auto;
-  margin-bottom: var(--s3);
+  overflow-y: auto;
+  position: sticky;
+  top: calc(var(--topbar-h, 48px) + 12px);
+}
+
+@media (max-width: 767px) {
+  .river-svg-scroll {
+    position: static;
+  }
 }
 
 .river-timeline-svg {
   width: 100%;
-  min-width: 580px;
+  max-width: 256px;
   height: auto;
   display: block;
+  margin-inline: auto;
+  direction: ltr;
 }
 
 .river-era-band.is-sochatchov {
@@ -6667,6 +6763,10 @@ a.mistake-item-loc:hover {
   font-size: 11px;
   font-weight: 700;
   fill: var(--ink-3);
+  paint-order: stroke;
+  stroke: var(--paper-0);
+  stroke-width: 5px;
+  stroke-linejoin: round;
 }
 
 .river-baseline {
@@ -6770,9 +6870,10 @@ a.mistake-item-loc:hover {
 }
 
 .river-cards-rail {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: var(--s2);
+  min-width: 0;
 }
 
 .river-stop-card {
@@ -6785,15 +6886,15 @@ a.mistake-item-loc:hover {
   background: var(--paper-0);
   color: var(--ink-1);
   text-decoration: none;
-  border-top: 3px solid var(--slate);
+  border-inline-start: 3px solid var(--slate);
 }
 
 .river-stop-card.is-wwi_refugee_lodz {
-  border-top-color: var(--rubric);
+  border-inline-start-color: var(--rubric);
 }
 
 .river-stop-card.is-post_wwi_poland_otwock {
-  border-top-color: var(--brand-gold, #b8860b);
+  border-inline-start-color: var(--brand-gold, #b8860b);
 }
 
 .river-stop-card:hover,

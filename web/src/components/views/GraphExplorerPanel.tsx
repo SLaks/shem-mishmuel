@@ -216,10 +216,6 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
 
   return (
     <section className="graph-explorer-panel" dir={dir}>
-      <h3 className="graph-section-heading" dir={dir}>
-        {dict.graphExplorerHeading}
-      </h3>
-
       <div className="filter-pills" role="tablist" dir={dir}>
         {(
           [

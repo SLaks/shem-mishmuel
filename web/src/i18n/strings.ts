@@ -1126,7 +1126,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     riverYearsUnit: "שנים",
     riverEraSochatchov: "סוכטשוב (עת״ר–תער״ד)",
     riverEraLodz: "לודז׳ במלחמה (תער״ה–תער״ח)",
-    riverEraOtwock: "אוטבוצק (תער״ט–תרפ״ו)",
+    riverEraOtwock: "אוטבוצק (עטר״ת–תרפ״ו)",
     riverLegendSelfRef: "הפניה עצמית מפורשת",
     riverLegendEvolution: "התפתחות בין-שנתית / גשר מועד",
     riverSvgAria: (title) => `נהר השנים עבור ${title}`,
@@ -1178,7 +1178,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
 
   en: {
     pageTitle:
-      "Shem MiShmuel — Interactive Study Edition | Vayeshev & Chanukah",
+      "Shem MiShmuel — Interactive Study Edition | וישב & חנוכה",
     brandEmblem: "SM",
     brandMain: "Shem MiShmuel",
     brandSub:
@@ -1396,7 +1396,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
 
     topicsHeroTitle: "Topics, Chassidic Concepts & Index of Questions",
     topicsHeroSub:
-      "Systematic index of Sochatchov–Kotzk–Maharal concepts, discourse questions, and Halacha-to-Chassidus bridges across Vayeshev & Chanukah",
+      "Systematic index of Sochatchov–Kotzk–Maharal concepts, discourse questions, and Halacha-to-Chassidus bridges across וישב & חנוכה",
     subtabConcepts: "Concepts & Topics",
     subtabQuestions: "Questions & Inquiries",
     subtabBridges: "Halacha–Chassidus Bridges",
@@ -1461,7 +1461,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
 
     themesHeroTitle: "Thematic Pathways Across the Sefer",
     themesHeroSub:
-      "Curated multi-discourse constellations across Vayeshev and Chanukah revolving around a shared conceptual axis, arranged as progressive study pathways",
+      "Curated multi-discourse constellations across וישב & חנוכה revolving around a shared conceptual axis, arranged as progressive study pathways",
     themeBadgeCount: (n) => `Thematic Pathway · ${String(n)} Discourses`,
     themeCoherenceBadge: (pct) => `Verified Coherence (${String(pct)}%)`,
     themeCoreQuestion: "Shared Core Question:",
@@ -1896,81 +1896,87 @@ export const HISTORICAL_NOTES_EN: Readonly<Record<number, string>> = {
   5680: "5680 (1919–1920): Re-establishment of the court and expansion of halachic-Chassidic discourses.",
   5681: "5681 (1920–1921): Comprehensive cycles built upon Avnei Nezer halachic principles.",
   5682: "5682 (1921–1922): Luminous elder years — crisp synthesis of exile and redemption.",
-  5683: "5683 (1922–1923): Distilled return to foundational Midrashim of Vayeshev and Shabbos Chanukah.",
+  5683: "5683 (1922–1923): Distilled return to foundational Midrashim of וישב and שבת חנוכה.",
   5684: "5684 (1923–1924): Expansive discourses on the inner dimension of Hallel and Hoda'ah.",
   5685: "5685 (1924–1925): Among the final years prior to the author's passing in Tevet 5686.",
   5686: "5686 (1925–1926): Final year of the author's life.",
 };
 
+export const SECTION_LABELS_HE: Readonly<Record<string, string>> = {
+  introduction: "הקדמה",
+  bereishis: "פרשת בראשית",
+  noach: "פרשת נח",
+  "lech-lecha": "פרשת לך לך",
+  vayera: "פרשת וירא",
+  "chayei-sara": "פרשת חיי שרה",
+  toldos: "פרשת תולדות",
+  vayetzei: "פרשת ויצא",
+  vayishlach: "פרשת וישלח",
+  vayeshev: "פרשת וישב",
+  miketz: "פרשת מקץ",
+  vayigash: "פרשת ויגש",
+  vayechi: "פרשת ויחי",
+  shemos: "פרשת שמות",
+  vaera: "פרשת וארא",
+  bo: "פרשת בא",
+  beshalach: "פרשת בשלח",
+  yisro: "פרשת יתרו",
+  mishpatim: "פרשת משפטים",
+  terumah: "פרשת תרומה",
+  tetzaveh: "פרשת תצוה",
+  "ki-sisa": "פרשת כי תשא",
+  vayakhel: "פרשת ויקהל",
+  pekudei: "פרשת פקודי",
+  vayikra: "פרשת ויקרא",
+  tzav: "פרשת צו",
+  shemini: "פרשת שמיני",
+  tazria: "פרשת תזריע",
+  metzora: "פרשת מצורע",
+  "acharei-mos": "פרשת אחרי מות",
+  kedoshim: "פרשת קדושים",
+  emor: "פרשת אמור",
+  behar: "פרשת בהר",
+  bechukosai: "פרשת בחוקותי",
+  bamidbar: "פרשת במדבר",
+  nasso: "פרשת נשא",
+  behaalotecha: "פרשת בהעלותך",
+  shelach: "פרשת שלח",
+  korach: "פרשת קרח",
+  chukas: "פרשת חוקת",
+  balak: "פרשת בלק",
+  pinchas: "פרשת פנחס",
+  matos: "פרשת מטות",
+  masei: "פרשת מסעי",
+  devarim: "פרשת דברים",
+  vaeschanan: "פרשת ואתחנן",
+  eikev: "פרשת עקב",
+  reeh: "פרשת ראה",
+  shoftim: "פרשת שופטים",
+  "ki-seitzei": "פרשת כי תצא",
+  "ki-savo": "פרשת כי תבוא",
+  nitzavim: "פרשת נצבים",
+  vayeilech: "פרשת וילך",
+  haazinu: "פרשת האזינו",
+  "vezos-haberachah": "פרשת וזאת הברכה",
+  likutim: "ליקוטים",
+  "erev-rosh-hashanah": "ערב ראש השנה",
+  "rosh-hashanah": "ראש השנה",
+  "shabbat-shuvah": "שבת שובה",
+  "yom-kippur": "יום כיפור",
+  sukkot: "סוכות",
+  "shabbat-chol-hamoed-sukkot": "שבת חול המועד סוכות",
+  "hoshana-rabbah": "הושענא רבה",
+  "shemini-atzeret": "שמיני עצרת ושמחת תורה",
+  chanukah: "חנוכה",
+  purim: "פורים",
+  pesach: "פסח והגדה",
+  shavuot: "שבועות",
+};
+
 export const SECTION_LABELS_EN: Readonly<Record<string, string>> = {
+  ...SECTION_LABELS_HE,
   introduction: "Introduction",
-  bereishis: "Parshas Bereishis",
-  noach: "Parshas Noach",
-  "lech-lecha": "Parshas Lech Lecha",
-  vayera: "Parshas Vayera",
-  "chayei-sara": "Parshas Chayei Sarah",
-  toldos: "Parshas Toldos",
-  vayetzei: "Parshas Vayetzei",
-  vayishlach: "Parshas Vayishlach",
-  vayeshev: "Parshas Vayeshev",
-  miketz: "Parshas Miketz",
-  vayigash: "Parshas Vayigash",
-  vayechi: "Parshas Vayechi",
-  shemos: "Parshas Shemos",
-  vaera: "Parshas Va'eira",
-  bo: "Parshas Bo",
-  beshalach: "Parshas Beshalach",
-  yisro: "Parshas Yisro",
-  mishpatim: "Parshas Mishpatim",
-  terumah: "Parshas Terumah",
-  tetzaveh: "Parshas Tetzaveh",
-  "ki-sisa": "Parshas Ki Sisa",
-  vayakhel: "Parshas Vayakhel",
-  pekudei: "Parshas Pekudei",
-  vayikra: "Parshas Vayikra",
-  tzav: "Parshas Tzav",
-  shemini: "Parshas Shemini",
-  tazria: "Parshas Tazria",
-  metzora: "Parshas Metzora",
-  "acharei-mos": "Parshas Acharei Mos",
-  kedoshim: "Parshas Kedoshim",
-  emor: "Parshas Emor",
-  behar: "Parshas Behar",
-  bechukosai: "Parshas Bechukosai",
-  bamidbar: "Parshas Bamidbar",
-  nasso: "Parshas Nasso",
-  behaalotecha: "Parshas Beha'aloscha",
-  shelach: "Parshas Shelach",
-  korach: "Parshas Korach",
-  chukas: "Parshas Chukas",
-  balak: "Parshas Balak",
-  pinchas: "Parshas Pinchas",
-  matos: "Parshas Matos",
-  masei: "Parshas Masei",
-  devarim: "Parshas Devarim",
-  vaeschanan: "Parshas Va'eschanan",
-  eikev: "Parshas Eikev",
-  reeh: "Parshas Re'eh",
-  shoftim: "Parshas Shoftim",
-  "ki-seitzei": "Parshas Ki Seitzei",
-  "ki-savo": "Parshas Ki Savo",
-  nitzavim: "Parshas Nitzavim",
-  vayeilech: "Parshas Vayeilech",
-  haazinu: "Parshas Ha'azinu",
-  "vezos-haberachah": "Parshas V'Zos HaBerachah",
   likutim: "Likutim (Addenda)",
-  "erev-rosh-hashanah": "Erev Rosh Hashanah (Zechor Bris)",
-  "rosh-hashanah": "Rosh Hashanah",
-  "shabbat-shuvah": "Shabbos Shuvah",
-  "yom-kippur": "Yom Kippur",
-  sukkot: "Sukkos",
-  "shabbat-chol-hamoed-sukkot": "Shabbos Chol HaMoed Sukkos",
-  "hoshana-rabbah": "Hoshana Rabbah",
-  "shemini-atzeret": "Shemini Atzeres & Simchas Torah",
-  chanukah: "Chanukah",
-  purim: "Purim",
-  pesach: "Pesach & Haggadah",
-  shavuot: "Shavuos",
 };
 
 export const AUTHOR_LABELS_EN: Readonly<Record<string, string>> = lexicon.taxonomy.author_labels_en;
@@ -1979,16 +1985,16 @@ export const OCCASION_BUCKET_LABELS_EN: Readonly<
   Record<string, { readonly label: string; readonly desc: string }>
 > = {
   shabbos_chanukah: {
-    label: "Shabbos Chanukah (Vayeshev & Chanukah)",
-    desc: "Discourses delivered when Parshas Vayeshev coincides with Shabbos Chanukah.",
+    label: "שבת חנוכה (וישב וחנוכה)",
+    desc: "Discourses delivered when פרשת וישב coincides with שבת חנוכה.",
   },
   rosh_chodesh_tevet: {
-    label: "Rosh Chodesh Tevet in Chanukah",
-    desc: "Rosh Chodesh Tevet discourses & the Avnei Nezer's teachings on rectifying the winter months.",
+    label: "ראש חודש טבת בחנוכה",
+    desc: "ראש חודש טבת discourses & the Avnei Nezer's teachings on rectifying the winter months.",
   },
   zot_chanukah: {
-    label: "Zot Chanukah (The Eighth Day)",
-    desc: "Discourses for the eighth day of Chanukah and its lasting spiritual seal.",
+    label: "זאת חנוכה (Day 8)",
+    desc: "Discourses for the eighth day of חנוכה and its lasting spiritual seal.",
   },
   erev_motzaei_shabbos: {
     label: "Erev & Motzaei Shabbos",
@@ -1999,11 +2005,11 @@ export const OCCASION_BUCKET_LABELS_EN: Readonly<
     desc: "Discourses delivered at a Brit Milah and on the third day after circumcision.",
   },
   nerot_1_to_8: {
-    label: "Chanukah Nights (Nights 1–8)",
-    desc: "Evening discourses arranged across the eight nights of Chanukah.",
+    label: "חנוכה Nights (Nights 1–8)",
+    desc: "Evening discourses arranged across the eight nights of חנוכה.",
   },
   arba_parshiyos_index: {
-    label: "Arba Parshiyos (Shekalim · Zachor · Parah · HaChodesh)",
+    label: "ד׳ פרשיות (שקלים · זכור · פרה · החודש)",
     desc: "Dedicated Table of Contents axis for the Four Special Parshiyos.",
   },
 };
@@ -2012,8 +2018,8 @@ export const CORPUS_LABELS_EN: Readonly<Record<string, string>> = lexicon.taxono
 
 export const FACET_LABELS_EN: Readonly<Record<string, string>> = {
   yosf_and_shvatim: "Yosef, Yaakov & the Tribes",
-  ner_chanukah_and_yavan: "Chanukah, Menorah & Greece",
-  shabbos_and_zmanim: "Shabbos, Rosh Chodesh & Moadim",
+  ner_chanukah_and_yavan: "חנוכה, Menorah & Greece",
+  shabbos_and_zmanim: "שבת, ראש חודש & מועדים",
   halacha_and_lomdus: "Halacha & Lomdus in Chassidus",
   avodas_hashem_and_nefesh: "Avodas Hashem & Inner Life",
   metaphysics_and_briah: "Creation & Divine Governance",
@@ -2089,6 +2095,12 @@ function humanizeSlug(slug: string): string {
 }
 
 export function sectionTitleUi(lang: UiLang, secId: string, fallbackHe: string): string {
+  // Always display Parsha and יום טוב names in Hebrew, even in English UI mode.
+  if (secId !== "introduction" && secId !== "likutim") {
+    if (fallbackHe !== "") return fallbackHe;
+    const heMapped = SECTION_LABELS_HE[secId];
+    if (heMapped !== undefined && heMapped !== "") return heMapped;
+  }
   if (lang === "en") {
     const mapped = SECTION_LABELS_EN[secId];
     if (mapped !== undefined && mapped !== "") return mapped;
@@ -2096,6 +2108,8 @@ export function sectionTitleUi(lang: UiLang, secId: string, fallbackHe: string):
     return /^[a-z0-9_-]+$/.test(secId) ? humanizeSlug(secId) : secId;
   }
   if (fallbackHe !== "") return fallbackHe;
+  const heMapped = SECTION_LABELS_HE[secId];
+  if (heMapped !== undefined && heMapped !== "") return heMapped;
   const enMapped = SECTION_LABELS_EN[secId];
   if (enMapped !== undefined && enMapped !== "") return enMapped;
   return /^[a-z0-9_-]+$/.test(secId) ? humanizeSlug(secId) : secId;

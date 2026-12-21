@@ -2296,10 +2296,10 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                       </div>
                     )}
 
-                  {((c.cited_via?.length ?? 0) > 0 || (c.chain_children?.length ?? 0) > 0) && (
+                  {(c.chain_children?.length ?? 0) > 0 && (
                     <div className={styles["row"] ?? ""}>
                       <ChainChips
-                        citation={c}
+                        citation={{ ...c, cited_via: [] }}
                         uiLang={uiLang}
                         interactive
                         onNavigateNode={handleChainNavigate}

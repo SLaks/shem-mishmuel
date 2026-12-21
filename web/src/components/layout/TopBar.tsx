@@ -1,6 +1,6 @@
 import { memo, type ReactNode } from "react";
 import { getMistakeCount } from "../../../mistake-store.js";
-import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
+import { formatHebrewYearDisplay, getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { ActiveView } from "../../types/corpus.ts";
 import {
@@ -28,10 +28,23 @@ export const TopBar = memo(function TopBar(): ReactNode {
   const mainTabHrefs = useAppSelector((s) => s.mainTabHrefs);
   const provenanceHref = useAppSelector((s) => s.provenanceHref);
   const mistakeRevision = useAppSelector((s) => s.mistakeRevision);
+  const currentMaamarId = useAppSelector((s) => s.currentMaamarId);
+  const currentMaamar = useAppSelector((s) => s.currentMaamar);
+  const tocById = useAppSelector((s) => s.tocById);
 
   const actions = getAppBridgeActions();
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
+
+  const currentTocEntry = currentMaamarId !== null ? tocById[currentMaamarId] : undefined;
+  const pieceTitleHe =
+    activeView === "reader"
+      ? (currentMaamar?.title.header_he ?? currentTocEntry?.header_he ?? "")
+      : "";
+  const pieceYearHe =
+    activeView === "reader"
+      ? formatHebrewYearDisplay(currentMaamar?.year.hebrew ?? currentTocEntry?.year_he ?? "")
+      : "";
 
   // `mistakeRevision` dependency ensures live badge count updates immediately on store mutations
   const mistakeCount = mistakeRevision >= 0 ? getMistakeCount() : 0;
@@ -108,6 +121,37 @@ export const TopBar = memo(function TopBar(): ReactNode {
             </span>
           </div>
         </a>
+
+        {(pieceYearHe !== "" || pieceTitleHe !== "") && (
+          <button
+            type="button"
+            className="topbar-current-piece"
+            dir="rtl"
+            title={pieceYearHe !== "" && pieceTitleHe !== "" ? `${pieceYearHe} · ${pieceTitleHe}` : pieceTitleHe || pieceYearHe}
+            onClick={() => {
+              const prefersReduced =
+                typeof window.matchMedia === "function" &&
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+            }}
+          >
+            {pieceYearHe !== "" && (
+              <span className="topbar-piece-year" dir="rtl">
+                {pieceYearHe}
+              </span>
+            )}
+            {pieceYearHe !== "" && pieceTitleHe !== "" && (
+              <span className="topbar-piece-sep" aria-hidden="true">
+                ·
+              </span>
+            )}
+            {pieceTitleHe !== "" && (
+              <span className="topbar-piece-title" dir="rtl">
+                {pieceTitleHe}
+              </span>
+            )}
+          </button>
+        )}
       </div>
 
       <button

@@ -157,6 +157,11 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     await expect(desk.locator(".sliding-pane.is-collapsed")).toHaveCount(1);
     await desk.getByRole("button", { name: /הרחב טור לימוד/ }).click();
     await expect(desk.locator(".sliding-pane.is-collapsed")).toHaveCount(0);
+    // Collapse-to-spine icon matches left-anchored Study Desk in both HE and EN modes
+    await page.keyboard.press("l");
+    const collapseSvg = page.locator("#sliding-pane-stack .sliding-pane-btns svg").first();
+    await expect(collapseSvg).toHaveCSS("transform", "none");
+    await page.keyboard.press("l");
     await deskBtn.click();
     await expect(deskBtn).toHaveAttribute("aria-pressed", "false");
     await expect(desk).toBeHidden();

@@ -116,9 +116,10 @@ export function inferAuditSectionFromId(auditId) {
 
 /**
  * Format Hebrew calendar years using traditional euphemistic letter order
- * (matching the Piotrkow first edition of Shem MiShmuel):
- *   `תר"ע` -> `עת"ר`, `תרע"א`..`תרע"ט` -> `תער"א`..`תער"ט`,
- *   and standalone 4-letter forms `תרעא`..`תרעט` -> `תערא`..`תערט`.
+ * (matching the Piotrkow first edition of Shem MiShmuel and user-specified forms):
+ *   `תר"ע` -> `עת"ר`, `תרע"ב` -> `תער"ב`,
+ *   `תרע"ז` / `תער"ז` -> `עזר"ת`, `תרע"ט` / `תער"ט` -> `עטר"ת`,
+ *   `תרצ"ח` -> `תרח"ץ`, plus `תרע"א`..`תרע"ח` -> `תער"א`..`תער"ח`.
  * Preserves the original quote glyph (`"` or `״`) and leaves non-year words intact.
  */
 export function formatHebrewYearDisplay(text) {
@@ -127,8 +128,14 @@ export function formatHebrewYearDisplay(text) {
   if (raw === "") return "";
   return raw
     .replace(/(?<![א-ת])([בלמשוה]?)תר(["״”])ע(?![א-ת])/g, "$1עת$2ר")
-    .replace(/(?<![א-ת])([בלמשוה]?)תרע(["״”])([א-ט])(?![א-ת])/g, "$1תער$2$3")
-    .replace(/(?<![א-ת"״”])תרע([א-ט])(?![א-ת"״”])/g, "תער$1");
+    .replace(/(?<![א-ת])([בלמשוה]?)(?:תרע|תער)(["״”])ז(?![א-ת])/g, "$1עזר$2ת")
+    .replace(/(?<![א-ת])([בלמשוה]?)(?:תרע|תער)(["״”])ט(?![א-ת])/g, "$1עטר$2ת")
+    .replace(/(?<![א-ת])([בלמשוה]?)תרצ(["״”])ח(?![א-ת])/g, "$1תרח$2ץ")
+    .replace(/(?<![א-ת])([בלמשוה]?)תרע(["״”])([א-ח])(?![א-ת])/g, "$1תער$2$3")
+    .replace(/(?<![א-ת"״”])(?:תרעז|תערז)(?![א-ת"״”])/g, "עזרת")
+    .replace(/(?<![א-ת"״”])(?:תרעט|תערט)(?![א-ת"״”])/g, "עטרת")
+    .replace(/(?<![א-ת"״”])תרצח(?![א-ת"״”])/g, "תרחץ")
+    .replace(/(?<![א-ת"״”])תרע([א-ח])(?![א-ת"״”])/g, "תער$1");
 }
 
 /**
@@ -158,23 +165,23 @@ export function formatOccasionLabel(labelHe, yearNum, yearHe = "", lang = "he") 
   }
 
   if (raw.includes("וישב ושבת חנוכה")) {
-    parts.push("Vayeshev & Shabbos Chanukah");
+    parts.push("וישב ושבת חנוכה");
   } else if (raw.includes("שבת חנוכה")) {
-    parts.push("Shabbos Chanukah");
+    parts.push("שבת חנוכה");
   }
 
   if (raw.includes("זאת חנוכה בסעודה")) {
-    parts.push("Zot Chanukah (Festive Meal)");
+    parts.push("זאת חנוכה (Festive Meal)");
   } else if (raw.includes("זאת חנוכה")) {
-    parts.push("Zot Chanukah");
+    parts.push("זאת חנוכה");
   }
 
   if (/יום\s*א['׳]\s*דר["״]ח\s*טבת/.test(raw)) {
-    parts.push("1st Day of Rosh Chodesh Tevet");
+    parts.push("יום א׳ דר״ח טבת");
   } else if (/יום\s*ב['׳]\s*דר["״]ח\s*טבת/.test(raw)) {
-    parts.push("2nd Day of Rosh Chodesh Tevet");
+    parts.push("יום ב׳ דר״ח טבת");
   } else if (/ר["״]ח\s*טבת|ראש\s*חודש\s*טבת/.test(raw)) {
-    parts.push("Rosh Chodesh Tevet");
+    parts.push("ראש חודש טבת");
   }
 
   if (/מוצש["״]ק|מוצשב["״]ק|מוש["״]ק/.test(raw)) {
@@ -188,16 +195,16 @@ export function formatOccasionLabel(labelHe, yearNum, yearHe = "", lang = "he") 
     parts.push(`Night ${HEB_NIGHT_MAP[nightMatch[1]]}`);
   }
 
-  for (const [hebP, engP] of [
-    ["שקלים", "Parshas Shekalim"],
-    ["זכור", "Parshas Zachor"],
-    ["פרה", "Parshas Parah"],
-    ["החודש", "Parshas HaChodesh"],
-    ["שבת הגדול", "Shabbos HaGadol"],
-    ["שבת חזון", "Shabbos Chazon"],
-    ["שבת נחמו", "Shabbos Nachamu"],
+  for (const [hebP, displayP] of [
+    ["שקלים", "פרשת שקלים"],
+    ["זכור", "פרשת זכור"],
+    ["פרה", "פרשת פרה"],
+    ["החודש", "פרשת החודש"],
+    ["שבת הגדול", "שבת הגדול"],
+    ["שבת חזון", "שבת חזון"],
+    ["שבת נחמו", "שבת נחמו"],
   ]) {
-    if (raw.includes(hebP)) parts.push(engP);
+    if (raw.includes(hebP)) parts.push(displayP);
   }
 
   // Only the year itself was recognized (or nothing at all): fall back to a generic label.
@@ -205,7 +212,7 @@ export function formatOccasionLabel(labelHe, yearNum, yearHe = "", lang = "he") 
   // being mistaken for a year-only label and leaking the raw Hebrew into the English UI.)
   if (parts.length === yearPartCount) {
     if (raw.endsWith("חנוכה") && !raw.includes("שבת") && !raw.includes("זאת")) {
-      return yrDisp ? `${yrDisp} · Chanukah` : "Chanukah";
+      return yrDisp ? `${yrDisp} · חנוכה` : "חנוכה";
     }
     return yrDisp ? `Year ${yrDisp}` : raw;
   }

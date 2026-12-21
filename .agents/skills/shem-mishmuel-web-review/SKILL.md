@@ -26,6 +26,7 @@ Run this review in a **fresh read-only `research` subagent** (`invoke_subagent`)
 2. **BiDi, RTL/LTR Chrome, Directional Arrows & CSS (BLOCKING)**
    - BLOCK any new descendant CSS selector of the form `[dir="rtl"] .some-class` or `[dir="ltr"] .some-class` used for mirroring icons, arrows, or directional borders, because `<html dir="rtl">` remains set in English mode (`data-ui-lang="en"`). Require `:dir(rtl)` / `:dir(ltr)`.
    - BLOCK any hardcoded directional arrow glyph (`←`, `→`) in JSX/TSX that is not branched on `uiLang`/`dir`, any ASCII arrow (`->`, `<-`) in user-facing UI, and any hardcoded `dir="rtl"` on horizontal flow containers (such as lineage triads or shortest-path bridges) that invert reading direction in English mode. Require `<ArrowEndIcon />` (`.icon-directional:dir(rtl)`) or explicit `uiLang === "en" ? "→" : "←"`.
+   - Flag spatial-anchor icons (panels/drawers pinned to a fixed physical viewport side under `<html dir="rtl">`, such as `CollapsePanelIcon`, `StudyDeskIcon`, and `TocIcon`) that wrongly carry `.icon-directional` and flip backwards in English `dir="ltr"` containers, and verify collapsed chevrons handle both `:dir(rtl)` and LTR.
    - Verify Hebrew corpus refs, excerpts, and *biur* blocks carry explicit `dir="rtl"` inside English UI chrome, and interactive English controls inside RTL pages carry `dir={dir}` (`getUiDir(uiLang)`).
    - Prefer logical properties (`*-inline-start`, `*-inline-end`, `text-align: start`) over new physical `left`/`right` layout properties; flag mixed-direction dynamic text missing `dir="auto"` / `<bdi>` or explicit `dir`.
 
@@ -33,6 +34,8 @@ Run this review in a **fresh read-only `research` subagent** (`invoke_subagent`)
    - BLOCK any `cursor: pointer` (or hover highlight/border/underline) declared on a base CSS class that is also applied to non-clickable elements (`<div>`, `<span>`, `<section>` without `onClick` / `role="button"` / `href`), such as static cards in `ThemesView` or stats rows in `ProvenanceModal`. Require scoping `cursor: pointer` and `:hover` rules strictly to interactive elements (`a.cls`, `button.cls`, `.cls[role="button"]`, `.cls[data-cit-id]`).
    - BLOCK any user-facing rendering of raw lowercase internal slug IDs (`occ.parsha_id`, `section_id`, `maamar_id` like `"vayeshev"`). Require localized display labels via `sectionTitleUi()` or equivalent formatter.
    - Verify clickable filter tags/chips use semantic `<button type="button">` with `aria-pressed` (not clickable `<span>` or inert badges).
+   - BLOCK any `scrollIntoView` / `window.scrollTo` / `window.scrollBy` triggered on hover (`onMouseEnter` / `onPointerEnter` / `onMouseOver`); hover must only highlight.
+   - Flag any identical heading rendered directly below an expansion toggle (`CollapsibleTopicSection` / `<summary>`) showing the same text.
 
 4. **Citation Span Highlighting & Offset Projection (BLOCKING)**
    - Verify active/hover highlighting sweeps **every** sibling `.cit-phrase` slice matching `data-cit-ids` (fallback `data-cit-id`), plus matching `.cit-sup`, `.self-ref-link`, and `.ayen-od-link` — never only a single clicked `anchorEl`.

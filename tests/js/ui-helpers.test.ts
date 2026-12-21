@@ -213,19 +213,29 @@ describe("inferAuditSectionFromId", () => {
 });
 
 describe("formatHebrewYearDisplay", () => {
-  it("converts תר״ע and תרע״א–תרע״ט to traditional Piotrkow forms preserving quote glyph", () => {
+  it("converts euphemistic years to canonical forms preserving quote glyph", () => {
     assert.equal(formatHebrewYearDisplay('תר"ע'), 'עת"ר');
     assert.equal(formatHebrewYearDisplay("תר״ע"), "עת״ר");
     assert.equal(formatHebrewYearDisplay('תרע"א'), 'תער"א');
     assert.equal(formatHebrewYearDisplay('תרע"ב'), 'תער"ב');
     assert.equal(formatHebrewYearDisplay("תרע״ב"), "תער״ב");
     assert.equal(formatHebrewYearDisplay('תרע"ה'), 'תער"ה');
-    assert.equal(formatHebrewYearDisplay("תרע״ט"), "תער״ט");
+    assert.equal(formatHebrewYearDisplay('תרע"ז'), 'עזר"ת');
+    assert.equal(formatHebrewYearDisplay("תרע״ז"), "עזר״ת");
+    assert.equal(formatHebrewYearDisplay("תער״ז"), "עזר״ת");
+    assert.equal(formatHebrewYearDisplay('תרע"ט'), 'עטר"ת');
+    assert.equal(formatHebrewYearDisplay("תרע״ט"), "עטר״ת");
+    assert.equal(formatHebrewYearDisplay("תער״ט"), "עטר״ת");
+    assert.equal(formatHebrewYearDisplay('תרצ"ח'), 'תרח"ץ');
+    assert.equal(formatHebrewYearDisplay("תרצ״ח"), "תרח״ץ");
     assert.equal(formatHebrewYearDisplay("תרעב"), "תערב");
+    assert.equal(formatHebrewYearDisplay("תרעז"), "עזרת");
+    assert.equal(formatHebrewYearDisplay("תרעט"), "עטרת");
+    assert.equal(formatHebrewYearDisplay("תרצח"), "תרחץ");
     assert.equal(formatHebrewYearDisplay('בתרע"ב'), 'בתער"ב');
     assert.equal(formatHebrewYearDisplay("סוכטשוב (תר״ע–תרע״ד)"), "סוכטשוב (עת״ר–תער״ד)");
     assert.equal(formatHebrewYearDisplay("לודז׳ במלחמה (תרע״ה–תרע״ח)"), "לודז׳ במלחמה (תער״ה–תער״ח)");
-    assert.equal(formatHebrewYearDisplay("אוטבוצק (תרע״ט–תרפ״ו)"), "אוטבוצק (תער״ט–תרפ״ו)");
+    assert.equal(formatHebrewYearDisplay("אוטבוצק (תרע״ט–תרפ״ו)"), "אוטבוצק (עטר״ת–תרפ״ו)");
   });
 
   it("leaves non-euphemistic years, normal words, and empty values untouched", () => {
@@ -256,20 +266,20 @@ describe("formatOccasionLabel", () => {
     assert.equal(formatOccasionLabel("שלישי למילה", null, "", "en"), "3rd Day After Brit Milah");
   });
 
-  it("composes year, Chanukah, Rosh Chodesh, Shabbos, and night parts in order", () => {
+  it("composes year, Chanukah, Rosh Chodesh, Shabbos, and night parts keeping Parsha and יום טוב names in Hebrew", () => {
     assert.equal(
       formatOccasionLabel('שנת תרע"ב. מוצש"ק ליל ב\'', 5672, "תרע״ב", "en"),
       "תער״ב · Motzaei Shabbos · Night 2",
     );
-    assert.equal(formatOccasionLabel("וישב ושבת חנוכה", null, "", "en"), "Vayeshev & Shabbos Chanukah");
-    assert.equal(formatOccasionLabel("זאת חנוכה בסעודה", null, "", "en"), "Zot Chanukah (Festive Meal)");
-    assert.equal(formatOccasionLabel("זאת חנוכה", null, "", "en"), "Zot Chanukah");
-    assert.equal(formatOccasionLabel('יום א\' דר"ח טבת', null, "", "en"), "1st Day of Rosh Chodesh Tevet");
-    assert.equal(formatOccasionLabel("יום ב׳ דר״ח טבת", null, "", "en"), "2nd Day of Rosh Chodesh Tevet");
-    assert.equal(formatOccasionLabel("ראש חודש טבת", null, "", "en"), "Rosh Chodesh Tevet");
+    assert.equal(formatOccasionLabel("וישב ושבת חנוכה", null, "", "en"), "וישב ושבת חנוכה");
+    assert.equal(formatOccasionLabel("זאת חנוכה בסעודה", null, "", "en"), "זאת חנוכה (Festive Meal)");
+    assert.equal(formatOccasionLabel("זאת חנוכה", null, "", "en"), "זאת חנוכה");
+    assert.equal(formatOccasionLabel('יום א\' דר"ח טבת', null, "", "en"), "יום א׳ דר״ח טבת");
+    assert.equal(formatOccasionLabel("יום ב׳ דר״ח טבת", null, "", "en"), "יום ב׳ דר״ח טבת");
+    assert.equal(formatOccasionLabel("ראש חודש טבת", null, "", "en"), "ראש חודש טבת");
     assert.equal(formatOccasionLabel('עש"ק', null, "", "en"), "Erev Shabbos");
-    assert.equal(formatOccasionLabel("שבת הגדול", null, "", "en"), "Shabbos HaGadol");
-    assert.equal(formatOccasionLabel("פרשת שקלים", null, "", "en"), "Parshas Shekalim");
+    assert.equal(formatOccasionLabel("שבת הגדול", null, "", "en"), "שבת הגדול");
+    assert.equal(formatOccasionLabel("פרשת שקלים", null, "", "en"), "פרשת שקלים");
   });
 
   it("ignores night letters outside א-ח", () => {
@@ -277,13 +287,13 @@ describe("formatOccasionLabel", () => {
   });
 
   it("labels plain Chanukah and year-only labels generically", () => {
-    assert.equal(formatOccasionLabel("חנוכה", 5672, "", "en"), "5672 · Chanukah");
+    assert.equal(formatOccasionLabel("חנוכה", 5672, "", "en"), "5672 · חנוכה");
     assert.equal(formatOccasionLabel('שנת תרע"ב', 5672, "תרע״ב", "en"), "Year תער״ב");
     assert.equal(formatOccasionLabel("משהו אחר", null, "", "en"), "משהו אחר");
   });
 
   it("does not mistake an occasion for a year-only label when the year is unknown", () => {
     // Regression: `שנת ... שבת חנוכה` with no known year used to leak the raw Hebrew.
-    assert.equal(formatOccasionLabel('שנת תרע"ב שבת חנוכה', null, "", "en"), "Shabbos Chanukah");
+    assert.equal(formatOccasionLabel('שנת תרע"ב שבת חנוכה', null, "", "en"), "שבת חנוכה");
   });
 });

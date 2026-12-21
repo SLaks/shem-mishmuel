@@ -71,9 +71,9 @@ const ERA_POST_WWI_OTWOCK: HistoricalEraBandMeta = {
   yearStart: 5679,
   yearEnd: 5686,
   shortLabelHe: "אוטבוצק",
-  labelHe: "אוטבוצק (תער״ט–תרפ״ו)",
+  labelHe: "אוטבוצק (עטר״ת–תרפ״ו)",
   labelEn: "Post-WWI Otwock (5679–5686)",
-  yearsRangeHe: "תער״ט–תרפ״ו",
+  yearsRangeHe: "עטר״ת–תרפ״ו",
 };
 
 export const HISTORICAL_ERA_BANDS: readonly HistoricalEraBandMeta[] = [

@@ -99,8 +99,8 @@ export const TocIcon = memo(function TocIcon({ size = 18, className }: IconProps
   return (
     <svg {...baseProps(size, className)}>
       <line x1="3.5" y1="5.5" x2="16.5" y2="5.5" />
-      <line x1="3.5" y1="10" x2="13.5" y2="10" />
-      <line x1="3.5" y1="14.5" x2="11" y2="14.5" />
+      <line x1="6.5" y1="10" x2="16.5" y2="10" />
+      <line x1="9" y1="14.5" x2="16.5" y2="14.5" />
     </svg>
   );
 });
@@ -434,11 +434,11 @@ export const StudyDeskIcon = memo(function StudyDeskIcon({
   return (
     <svg {...baseProps(size, className)}>
       <rect x="2.75" y="3.75" width="14.5" height="12.5" rx="1.5" />
-      <line x1="12.25" y1="3.75" x2="12.25" y2="16.25" />
-      <path d="M12.25 3.75h3.5a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5h-3.5z" fill="currentColor" fillOpacity="0.22" stroke="none" />
-      <line x1="5.25" y1="7.25" x2="9.75" y2="7.25" />
-      <line x1="5.25" y1="10" x2="9.75" y2="10" />
-      <line x1="5.25" y1="12.75" x2="8.5" y2="12.75" />
+      <line x1="7.75" y1="3.75" x2="7.75" y2="16.25" />
+      <path d="M7.75 3.75h-3.5a1.5 1.5 0 0 0-1.5 1.5v9.5a1.5 1.5 0 0 0 1.5 1.5h3.5z" fill="currentColor" fillOpacity="0.22" stroke="none" />
+      <line x1="10.25" y1="7.25" x2="14.75" y2="7.25" />
+      <line x1="10.25" y1="10" x2="14.75" y2="10" />
+      <line x1="11.5" y1="12.75" x2="14.75" y2="12.75" />
     </svg>
   );
 });
@@ -459,12 +459,11 @@ export const CollapsePanelIcon = memo(function CollapsePanelIcon({
   size = 16,
   className,
 }: IconProps): ReactNode {
-  const cls = ["icon-directional", className ?? ""].filter(Boolean).join(" ");
   return (
-    <svg {...baseProps(size, cls)}>
+    <svg {...baseProps(size, className)}>
       <rect x="2.75" y="3.75" width="14.5" height="12.5" rx="1.5" />
-      <line x1="12.25" y1="3.75" x2="12.25" y2="16.25" />
-      <polyline points="7,7.5 9.5,10 7,12.5" />
+      <line x1="7.75" y1="3.75" x2="7.75" y2="16.25" />
+      <polyline points="13,7.5 10.5,10 13,12.5" />
     </svg>
   );
 });

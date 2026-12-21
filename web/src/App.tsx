@@ -66,6 +66,7 @@ import {
   type AuditShardIndexDoc,
 } from "./data/queries.ts";
 import { useAppRouter } from "./hooks/useAppRouter.ts";
+import { useScrollHeader } from "./hooks/useScrollHeader.ts";
 import { getUiDir, getUiStrings, seferTitleUi } from "./i18n/strings.ts";
 import {
   decodeChavrusaLayerHash,
@@ -429,6 +430,14 @@ export function App(): ReactNode {
   const isDrawerDockedPref = useAppSelector((s) => s.isDrawerDocked);
   const activeModalType = useAppSelector((s) => s.activeModalType);
   const isMobileTocOpen = useAppSelector((s) => s.isMobileTocOpen);
+  const isDisplayPrefsOpen = useAppSelector((s) => s.isDisplayPrefsOpen);
+  const isMobileControlsOpen = useAppSelector((s) => s.isMobileControlsOpen);
+  const currentMaamarId = useAppSelector((s) => s.currentMaamarId);
+
+  const { isHidden: isTopBarHidden, reveal: revealTopBar } = useScrollHeader(
+    isDisplayPrefsOpen || isMobileControlsOpen || isMobileTocOpen,
+    `${activeView}:${currentMaamarId ?? ""}`,
+  );
 
   const cit = useAppSelector((s) => s.activeDrawerCit);
   const par = useAppSelector((s) => s.activeDrawerParallel);
@@ -3644,7 +3653,12 @@ export function App(): ReactNode {
   // Bind callbacks cleanly via appBridge actions helper
   return (
     <>
-      <header className="top-bar no-print" ref={topBarRef}>
+      <header
+        className={`top-bar no-print${isTopBarHidden ? " is-scroll-hidden" : ""}`}
+        data-scroll-hidden={isTopBarHidden ? "true" : undefined}
+        ref={topBarRef}
+        onFocusCapture={revealTopBar}
+      >
         <TopBar />
       </header>
 
