@@ -277,6 +277,16 @@ export function collectiveMotifsQueryOptions<T = CollectiveMotifsDocument>(
   });
 }
 
+export function sourcesIndexQueryOptions(): CorpusQueryOptions<
+  SourcesDocument,
+  typeof queryKeys.sources
+> {
+  return queryOptions({
+    queryKey: queryKeys.sources,
+    queryFn: () => loadData<SourcesDocument>("data/indexes/sources.json"),
+  });
+}
+
 export function fetchMaamar(maamarId: string, shardPath: string): Promise<Maamar> {
   return queryClient.query(maamarQueryOptions(maamarId, shardPath));
 }

@@ -6,6 +6,7 @@ import {
   graphTopologyQueryOptions,
   hasDataModule,
   maamarQueryOptions,
+  sourcesIndexQueryOptions,
 } from "../../data/queries.ts";
 import {
   formatHebrewYearDisplay,
@@ -16,11 +17,19 @@ import {
 } from "../../i18n/strings.ts";
 import { buildGraphNodeDetail } from "../../lib/graphNodeDetail.ts";
 import type { GraphNodeKind } from "../../lib/graphQuery.ts";
+import { resolveMasterIdForText } from "../../lib/masterLookup.ts";
+import { lookupSourceLocus } from "../../lib/sourceSnippetLookup.ts";
 import { getCompiledTopology } from "../../reader/engineAdapters.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
+import {
+  openDynastyMasterPopup,
+  openEntitySnippetPopup,
+} from "../../state/entityPopupStore.ts";
 import type { UiLang } from "../../types/corpus.ts";
 import { intToGematria, normalizeExternalUrl } from "../../utils/format.ts";
+import { handleMaamarChipClick } from "../common/chipPopupHandlers.ts";
 import { ChevronStartIcon, ExternalLinkIcon } from "../common/Icons.tsx";
+import { RelatedConceptsGraph } from "./RelatedConceptsGraph.tsx";
 
 export interface GraphNodeViewProps {
   readonly nodeId: string;
@@ -129,6 +138,24 @@ export const GraphNodeView = memo(function GraphNodeView({
     });
   }, [effectiveGraph, effectiveMotifs, nodeId, originMaamar, tocById, topologyDoc, topics]);
 
+  // Lazy-load sources.json only when this node actually has a Primary Graph Source
+  const hasParentSourceRef = (detail.parentSource?.sefariaRef ?? "").trim() !== "";
+  const hasSourcesIndex = hasDataModule("data/indexes/sources.json");
+  const { data: sourcesDoc, isLoading: sourcesLoading } = useQuery({
+    ...sourcesIndexQueryOptions(),
+    enabled: hasParentSourceRef && hasSourcesIndex,
+  });
+
+  const parentSourceLocus = useMemo(
+    () =>
+      hasParentSourceRef
+        ? lookupSourceLocus(sourcesDoc, detail.parentSource?.sefariaRef)
+        : undefined,
+    [detail.parentSource?.sefariaRef, hasParentSourceRef, sourcesDoc],
+  );
+
+  const parentSnippetHe = (parentSourceLocus?.canonical_snippet_he ?? "").trim();
+
   const browseHref =
     actions.buildTopicsUrl?.(detail.browseSubtab, detail.browseQuery) ??
     `/topics/${detail.browseSubtab}?q=${encodeURIComponent(detail.browseQuery)}`;
@@ -142,9 +169,80 @@ export const GraphNodeView = memo(function GraphNodeView({
   const isLoading = hasTopology && topoLoading && !detail.found;
   const isNotFound = !isLoading && (nodeId.trim() === "" || !detail.found);
 
+  const hasSummary =
+    detail.summaryHe !== undefined || detail.halachaBridgeTextHe !== undefined;
+  const hasPrimarySource = detail.parentSource !== undefined;
+  const hasTopBento = hasSummary && hasPrimarySource;
+
+  const renderPrimarySourceCard = (): ReactNode => {
+    if (detail.parentSource === undefined) return null;
+    const ps = detail.parentSource;
+    const ext = normalizeExternalUrl(
+      ps.externalUrl ?? parentSourceLocus?.source_url ?? parentSourceLocus?.sefaria_url,
+    );
+    return (
+      <section className="graph-node-card graph-node-primary-source-card" dir={dir}>
+        <h3 className="graph-node-section-title" dir={dir}>
+          {dict.graphNodePrimarySourceHeading}
+        </h3>
+        <div className="graph-node-source-row" dir={dir}>
+          <button
+            type="button"
+            className="graph-node-source-chip-btn"
+            aria-haspopup="dialog"
+            dir="rtl"
+            onClick={(e) => {
+              openEntitySnippetPopup(
+                {
+                  id: `node-parent:${ps.nodeId}`,
+                  labelHe: ps.labelHe,
+                  edgeKind: "verified",
+                  badgeLabel: dict.graphNodePrimarySourceHeading,
+                  nodeKind: "CanonicalSource",
+                  sefariaRef: ps.sefariaRef,
+                  externalUrl: ext !== "" ? ext : undefined,
+                  provider: ps.provider ?? parentSourceLocus?.source_provider,
+                  fragmentHe: parentSnippetHe !== "" ? parentSnippetHe : undefined,
+                },
+                e.currentTarget,
+              );
+            }}
+          >
+            {ps.labelHe}
+          </button>
+          {ext !== "" && (
+            <a
+              className="ext-link"
+              href={ext}
+              target="_blank"
+              rel="noopener noreferrer"
+              dir={dir}
+            >
+              <span>{dict.compassPopupOpenInSefaria}</span>
+              <ExternalLinkIcon size={12} />
+            </a>
+          )}
+        </div>
+        {hasParentSourceRef && sourcesLoading && parentSnippetHe === "" ? (
+          <p className="graph-node-empty" dir={dir}>
+            {dict.graphNodeLoadingSourceSnippet}
+          </p>
+        ) : parentSnippetHe !== "" ? (
+          <blockquote className="graph-node-source-snippet" dir="rtl">
+            {parentSnippetHe}
+          </blockquote>
+        ) : null}
+      </section>
+    );
+  };
+
   return (
     <article className="graph-node-page" dir={dir} aria-labelledby="graph-node-page-title">
-      <nav className="graph-node-breadcrumb no-print" dir={dir} aria-label={dict.graphNodeBreadcrumbAria}>
+      <nav
+        className="graph-node-breadcrumb no-print"
+        dir={dir}
+        aria-label={dict.graphNodeBreadcrumbAria}
+      >
         {backToOriginHref !== null && originEntry !== undefined && (
           <a
             className="subtle-btn graph-node-back-btn"
@@ -215,198 +313,186 @@ export const GraphNodeView = memo(function GraphNodeView({
         </div>
       ) : (
         <>
-          {(detail.summaryHe !== undefined || detail.halachaBridgeTextHe !== undefined) && (
-            <section className="graph-node-card graph-node-summary-card" dir={dir}>
-              <h3 className="graph-node-section-title" dir={dir}>
-                {detail.isHalachaSynthesis === true
-                  ? dict.halachaBridgeLabel
-                  : dict.graphNodeSummaryHeading}
-              </h3>
-              {detail.halachaWorkHe !== undefined && (
-                <div className="graph-node-meta-row" dir={dir}>
-                  <span className="occ-chip" dir="rtl">
-                    {detail.halachaWorkHe}
-                  </span>
-                </div>
-              )}
-              <p className="graph-node-summary-text" dir="rtl">
-                {detail.summaryHe ?? detail.halachaBridgeTextHe}
-              </p>
-            </section>
-          )}
-
-          {detail.parentSource !== undefined && (
-            <section className="graph-node-card" dir={dir}>
-              <h3 className="graph-node-section-title" dir={dir}>
-                {dict.graphNodePrimarySourceHeading}
-              </h3>
-              <div className="graph-node-source-row" dir={dir}>
-                <span className="graph-node-source-label" dir="rtl">
-                  {detail.parentSource.labelHe}
-                </span>
-                {(() => {
-                  const ext = normalizeExternalUrl(detail.parentSource.externalUrl);
-                  return ext !== "" ? (
-                    <a
-                      className="ext-link"
-                      href={ext}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      dir={dir}
-                    >
-                      <span>{dict.compassPopupOpenInSefaria}</span>
-                      <ExternalLinkIcon size={12} />
-                    </a>
-                  ) : null;
-                })()}
-              </div>
-            </section>
-          )}
-
-          <div className="graph-node-columns">
-            <section className="graph-node-card" dir={dir}>
-              <h3 className="graph-node-section-title" dir={dir}>
-                {dict.graphNodeDiscoursesHeading} ({detail.discourses.length})
-              </h3>
-              {detail.discourses.length === 0 ? (
-                <p className="graph-node-empty" dir={dir}>
-                  {dict.graphNodeNoDiscourses}
-                </p>
-              ) : (
-                <ul className="graph-node-list">
-                  {detail.discourses.map((d) => {
-                    const href =
-                      actions.buildMaamarUrl?.(d.maamarId, {
-                        seg: d.segIndex ?? null,
-                      }) ??
-                      `/maamar/${d.maamarId}${d.segIndex !== undefined && d.segIndex > 0 ? `/${String(d.segIndex)}` : ""}`;
-                    const yearDisp =
-                      d.yearHe !== undefined ? formatHebrewYearDisplay(d.yearHe) : "";
-                    const secLabel =
-                      d.sectionId !== undefined
-                        ? sectionTitleUi(
-                            uiLang,
-                            d.sectionId,
-                            tocById[d.maamarId]?.section_title_he ?? "",
-                          )
-                        : "";
-                    const segLabel =
-                      d.segIndex !== undefined
-                        ? uiLang === "en"
-                          ? `Seg. ${String(d.segIndex)}`
-                          : `אות ${intToGematria(d.segIndex)}`
-                        : "";
-                    return (
-                      <li key={d.maamarId} className="graph-node-discourse-item">
-                        <a className="graph-node-link-card" href={href} dir="rtl">
-                          <div className="graph-node-link-head">
-                            <strong dir="rtl">{d.headerHe}</strong>
-                            <span className="graph-node-link-meta" dir={dir}>
-                              {[secLabel, yearDisp, segLabel].filter(Boolean).join(" · ")}
-                            </span>
-                          </div>
-                          {d.excerptHe !== undefined && d.excerptHe !== "" && (
-                            <p className="graph-node-excerpt" dir="rtl">
-                              {d.excerptHe}
-                            </p>
-                          )}
-                          {d.noteHe !== undefined && d.noteHe !== "" && (
-                            <p className="graph-node-note" dir="rtl">
-                              {d.noteHe}
-                            </p>
-                          )}
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </section>
-
-            <div className="graph-node-side-stack">
-              <section className="graph-node-card" dir={dir}>
-                <h3 className="graph-node-section-title" dir={dir}>
-                  {dict.graphNodeRelatedHeading} ({detail.relatedNodes.length})
-                </h3>
-                {detail.relatedNodes.length === 0 ? (
-                  <p className="graph-node-empty" dir={dir}>
-                    {dict.graphNodeNoRelated}
+          {(hasSummary || hasPrimarySource) && (
+            <div className={hasTopBento ? "graph-node-bento-row" : undefined}>
+              {hasSummary && (
+                <section className="graph-node-card graph-node-summary-card" dir={dir}>
+                  <h3 className="graph-node-section-title" dir={dir}>
+                    {detail.isHalachaSynthesis === true
+                      ? dict.halachaBridgeLabel
+                      : dict.graphNodeSummaryHeading}
+                  </h3>
+                  {detail.halachaWorkHe !== undefined && (
+                    <div className="graph-node-meta-row" dir={dir}>
+                      <span className="occ-chip" dir="rtl">
+                        {detail.halachaWorkHe}
+                      </span>
+                    </div>
+                  )}
+                  <p className="graph-node-summary-text" dir="rtl">
+                    {detail.summaryHe ?? detail.halachaBridgeTextHe}
                   </p>
-                ) : (
-                  <ul className="graph-node-chip-list" dir={dir}>
-                    {detail.relatedNodes.map((rn) => {
-                      const href =
-                        actions.buildTopicNodeUrl?.(rn.nodeId, fromMaamarId) ??
-                        `/topics/node?id=${encodeURIComponent(rn.nodeId)}${fromMaamarId ? `&from=${encodeURIComponent(fromMaamarId)}` : ""}`;
-                      return (
-                        <li key={rn.nodeId}>
-                          <a className="graph-node-related-chip" href={href} dir="rtl">
-                            <span className="graph-node-related-label">{rn.labelHe}</span>
-                            <span className="graph-node-related-meta" dir={dir}>
-                              {nodeKindLabel(dict, rn.kind)}
-                              {rn.sharedCount > 1 ? ` · ${String(rn.sharedCount)}` : ""}
-                            </span>
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-              </section>
-
-              <section className="graph-node-card" dir={dir}>
-                <h3 className="graph-node-section-title" dir={dir}>
-                  {dict.graphNodeSourcesHeading} ({detail.connectedSources.length})
-                </h3>
-                {detail.connectedSources.length === 0 ? (
-                  <p className="graph-node-empty" dir={dir}>
-                    {dict.graphNodeNoSources}
-                  </p>
-                ) : (
-                  <ul className="graph-node-chip-list" dir={dir}>
-                    {detail.connectedSources.map((src) => {
-                      const ext = normalizeExternalUrl(src.externalUrl);
-                      const sourcesSearchHref =
-                        actions.buildSourcesUrl?.("all", src.labelHe) ??
-                        `/sources?q=${encodeURIComponent(src.labelHe)}`;
-                      return (
-                        <li key={src.nodeId} className="graph-node-source-item">
-                          {ext !== "" ? (
-                            <a
-                              className="graph-node-related-chip is-source"
-                              href={ext}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              dir="rtl"
-                            >
-                              <span className="graph-node-related-label">
-                                {src.labelHe} <ExternalLinkIcon size={11} />
-                              </span>
-                              <span className="graph-node-related-meta" dir={dir}>
-                                {src.isDirect ? dict.graphNodeDirectSource : dict.graphNodeSharedSource}
-                                {src.sharedCount > 1 ? ` · ${String(src.sharedCount)}` : ""}
-                              </span>
-                            </a>
-                          ) : (
-                            <a
-                              className="graph-node-related-chip is-source"
-                              href={sourcesSearchHref}
-                              dir="rtl"
-                            >
-                              <span className="graph-node-related-label">{src.labelHe}</span>
-                              <span className="graph-node-related-meta" dir={dir}>
-                                {dict.graphNodeSearchInSources}
-                              </span>
-                            </a>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-              </section>
+                </section>
+              )}
+              {renderPrimarySourceCard()}
             </div>
-          </div>
+          )}
+
+          {/* Full-width non-hairball Radial Sector Constellation Graph */}
+          <RelatedConceptsGraph
+            centerTitleHe={detail.titleHe}
+            centerKind={detail.kind}
+            centerKindLabel={nodeKindLabel(dict, detail.kind)}
+            relatedNodes={detail.relatedNodes}
+            fromMaamarId={fromMaamarId}
+            uiLang={uiLang}
+            getKindLabel={(kind) => nodeKindLabel(dict, kind)}
+          />
+
+          {/* Full-width Classical Sources chip grid (clicking any chip opens EntitySnippetPopup) */}
+          <section className="graph-node-card" dir={dir}>
+            <h3 className="graph-node-section-title" dir={dir}>
+              {dict.graphNodeSourcesHeading} ({detail.connectedSources.length})
+            </h3>
+            {detail.connectedSources.length === 0 ? (
+              <p className="graph-node-empty" dir={dir}>
+                {dict.graphNodeNoSources}
+              </p>
+            ) : (
+              <ul className="graph-node-chip-grid is-sources" dir={dir}>
+                {detail.connectedSources.map((src) => {
+                  const ext = normalizeExternalUrl(src.externalUrl);
+                  const isExternalGhost =
+                    src.sefariaRef === undefined ||
+                    src.sefariaRef === "" ||
+                    src.sefariaRef.startsWith("External:");
+                  const dynastyMasterId = isExternalGhost
+                    ? resolveMasterIdForText(src.labelHe)
+                    : null;
+                  return (
+                    <li key={src.nodeId} className="graph-node-source-item">
+                      <button
+                        type="button"
+                        className={`graph-node-related-chip is-source${dynastyMasterId !== null ? " is-dynasty-master" : ""}`}
+                        data-sefaria-ref={src.sefariaRef}
+                        data-master-id={dynastyMasterId ?? undefined}
+                        aria-haspopup="dialog"
+                        dir="rtl"
+                        onClick={(e) => {
+                          if (dynastyMasterId !== null) {
+                            openDynastyMasterPopup(dynastyMasterId, e.currentTarget);
+                            return;
+                          }
+                          openEntitySnippetPopup(
+                            {
+                              id: `node-src:${src.nodeId}`,
+                              labelHe: src.labelHe,
+                              edgeKind: "verified",
+                              badgeLabel: src.isDirect
+                                ? dict.graphNodeDirectSource
+                                : dict.graphNodeSharedSource,
+                              nodeKind: "CanonicalSource",
+                              sefariaRef: src.sefariaRef,
+                              externalUrl: ext !== "" ? ext : undefined,
+                              provider: src.provider,
+                            },
+                            e.currentTarget,
+                          );
+                        }}
+                      >
+                        <span className="graph-node-related-label">
+                          {src.labelHe}
+                          {ext !== "" ? <ExternalLinkIcon size={11} /> : null}
+                        </span>
+                        <span className="graph-node-related-meta" dir={dir}>
+                          {src.isDirect ? dict.graphNodeDirectSource : dict.graphNodeSharedSource}
+                          {src.sharedCount > 1 ? ` · ${String(src.sharedCount)}` : ""}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+
+          {/* Full-width balanced Connected Discourses grid (zero empty sidebar void) */}
+          <section className="graph-node-card" dir={dir}>
+            <h3 className="graph-node-section-title" dir={dir}>
+              {dict.graphNodeDiscoursesHeading} ({detail.discourses.length})
+            </h3>
+            {detail.discourses.length === 0 ? (
+              <p className="graph-node-empty" dir={dir}>
+                {dict.graphNodeNoDiscourses}
+              </p>
+            ) : (
+              <ul className="graph-node-discourses-grid">
+                {detail.discourses.map((d) => {
+                  const href =
+                    actions.buildMaamarUrl?.(d.maamarId, {
+                      seg: d.segIndex ?? null,
+                    }) ??
+                    `/maamar/${d.maamarId}${d.segIndex !== undefined && d.segIndex > 0 ? `/${String(d.segIndex)}` : ""}`;
+                  const yearDisp =
+                    d.yearHe !== undefined ? formatHebrewYearDisplay(d.yearHe) : "";
+                  const secLabel =
+                    d.sectionId !== undefined
+                      ? sectionTitleUi(
+                          uiLang,
+                          d.sectionId,
+                          tocById[d.maamarId]?.section_title_he ?? "",
+                        )
+                      : "";
+                  const segLabel =
+                    d.segIndex !== undefined
+                      ? uiLang === "en"
+                        ? `Seg. ${String(d.segIndex)}`
+                        : `אות ${intToGematria(d.segIndex)}`
+                      : "";
+                  const metaLine = [secLabel, yearDisp, segLabel].filter(Boolean).join(" · ");
+                  return (
+                    <li key={d.maamarId} className="graph-node-discourse-item">
+                      <a
+                        className="graph-node-link-card"
+                        href={href}
+                        aria-haspopup="dialog"
+                        dir="rtl"
+                        onClick={(e) => {
+                          handleMaamarChipClick(e, {
+                            id: `node-maamar:${d.maamarId}:${String(d.segIndex ?? 0)}`,
+                            maamarId: d.maamarId,
+                            labelHe: d.headerHe,
+                            subLabelHe: metaLine,
+                            segIndex: d.segIndex ?? null,
+                            href,
+                            fragmentHe: d.excerptHe,
+                            biurNoteHe: d.noteHe,
+                          });
+                        }}
+                      >
+                        <div className="graph-node-link-head">
+                          <strong dir="rtl">{d.headerHe}</strong>
+                          <span className="graph-node-link-meta" dir={dir}>
+                            {metaLine}
+                          </span>
+                        </div>
+                        {d.excerptHe !== undefined && d.excerptHe !== "" && (
+                          <p className="graph-node-excerpt" dir="rtl">
+                            {d.excerptHe}
+                          </p>
+                        )}
+                        {d.noteHe !== undefined && d.noteHe !== "" && (
+                          <p className="graph-node-note" dir="rtl">
+                            {d.noteHe}
+                          </p>
+                        )}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
         </>
       )}
     </article>

@@ -36,6 +36,7 @@ import type {
   UiLang,
 } from "../../types/corpus.ts";
 import { safeHttpUrl } from "../../utils/format.ts";
+import { handleMaamarChipClick } from "../common/chipPopupHandlers.ts";
 import { LiturgyIcon } from "../common/Icons.tsx";
 import { SourceLicenseBar } from "../common/SourceLicenseBar.tsx";
 
@@ -167,18 +168,30 @@ const SourceLocusCard = memo(function SourceLocusCard({
             actions.buildMaamarUrl?.(app.maamar_id, {
               seg: app.seg_index,
             }) ?? `/maamar/${app.maamar_id}/${String(app.seg_index)}`;
+          const chipMeta = `${secLbl} · ${yrLbl}${roleLbl !== "" ? ` · ${roleLbl}` : ""}`;
+          const chipLabel = app.maamar_header_he ?? te?.header_he ?? app.maamar_id;
           return (
             <a
               key={`${locus.sefaria_ref}-${app.maamar_id}-${String(app.seg_index)}-${String(idx)}`}
               className="locus-chip"
               href={href}
+              aria-haspopup="dialog"
+              onClick={(e) => {
+                handleMaamarChipClick(e, {
+                  id: `src-app:${locus.sefaria_ref}:${app.maamar_id}:${String(app.seg_index)}`,
+                  maamarId: app.maamar_id,
+                  labelHe: chipLabel,
+                  subLabelHe: chipMeta,
+                  segIndex: app.seg_index,
+                  href,
+                });
+              }}
             >
               <div className="chip-meta-en" dir={dir}>
-                {secLbl} · {yrLbl}
-                {roleLbl !== "" ? ` · ${roleLbl}` : ""}
+                {chipMeta}
               </div>
               <div dir="rtl">
-                {app.maamar_header_he ?? te?.header_he ?? app.maamar_id}
+                {chipLabel}
               </div>
             </a>
           );

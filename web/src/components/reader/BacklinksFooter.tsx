@@ -7,6 +7,7 @@ import {
 } from "../../i18n/strings.ts";
 import { getAppBridgeActions } from "../../state/appBridge.ts";
 import type { GraphTrailStop, TocEntry, UiLang } from "../../types/corpus.ts";
+import { handleMaamarChipClick } from "../common/chipPopupHandlers.ts";
 
 export interface ConnectedBacklinkItem {
   readonly maamarId: string;
@@ -102,15 +103,28 @@ export const BacklinksFooter = memo(function BacklinksFooter({
               actions.buildMaamarUrl?.(item.maamarId, {
                 seg: item.segIndex,
               }) ?? `/maamar/${encodeURIComponent(item.maamarId)}`;
+            const chipMeta = `${secLbl} · ${yrLbl} · ${relLbl}`;
             return (
               <a
                 key={`${item.maamarId}-${String(item.segIndex ?? 0)}-${String(idx)}`}
                 className="locus-chip backlink-chip"
                 href={href}
+                aria-haspopup="dialog"
                 onPointerEnter={() => actions.prefetchMaamar?.(item.maamarId)}
+                onClick={(e) => {
+                  handleMaamarChipClick(e, {
+                    id: `backlink:${item.maamarId}:${String(item.segIndex ?? 0)}`,
+                    maamarId: item.maamarId,
+                    labelHe: te.header_he,
+                    subLabelHe: chipMeta,
+                    segIndex: item.segIndex,
+                    href,
+                    fragmentHe: item.snippetHe,
+                  });
+                }}
               >
                 <div className="chip-meta-en" dir={dir}>
-                  {secLbl} · {yrLbl} · {relLbl}
+                  {chipMeta}
                 </div>
                 <div dir="rtl">{te.header_he}</div>
                 {item.snippetHe !== undefined && item.snippetHe !== "" && (

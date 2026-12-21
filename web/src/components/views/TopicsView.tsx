@@ -14,7 +14,9 @@ import {
   graphTopologyQueryOptions,
   hasDataModule,
   kushyaIndexQueryOptions,
+  sourcesIndexQueryOptions,
 } from "../../data/queries.ts";
+import { lookupSourceSnippet } from "../../lib/sourceSnippetLookup.ts";
 import {
   buildGenealogyRoots,
   buildSciteExplorerItems,
@@ -56,8 +58,13 @@ import type {
   UiLang,
 } from "../../types/corpus.ts";
 import { safeHttpUrl } from "../../utils/format.ts";
+import {
+  handleMaamarChipClick,
+  handleSourceChipClick,
+} from "../common/chipPopupHandlers.ts";
 import { ArrowEndIcon } from "../common/Icons.tsx";
 import { HighlightedExcerpt } from "../common/HighlightedExcerpt.tsx";
+import { MasterNameButton } from "../common/MasterNameButton.tsx";
 import {
   CrossYearMatrixView,
   type CrossYearGroupView,
@@ -598,14 +605,28 @@ const TopicsConceptsTab = memo(function TopicsConceptsTab({
                             actions.buildMaamarUrl?.(occ.maamar_id, {
                               seg: occ.seg_indices[0] ?? null,
                             }) ?? `/maamar/${occ.maamar_id}`;
+                          const chipMeta = yrLbl !== "" ? `${secLbl} · ${yrLbl}` : secLbl;
+                          const chipLabel = te?.header_he ?? top.term_he;
                           return (
                             <a
                               key={`${top.topic_id}-${occ.maamar_id}-${String(idx)}`}
                               className="locus-chip"
                               href={href}
+                              aria-haspopup="dialog"
+                              onClick={(e) => {
+                                handleMaamarChipClick(e, {
+                                  id: `topic-occ:${top.topic_id}:${occ.maamar_id}:${String(occ.seg_indices[0] ?? 0)}`,
+                                  maamarId: occ.maamar_id,
+                                  labelHe: chipLabel,
+                                  subLabelHe: chipMeta,
+                                  segIndex: occ.seg_indices[0] ?? null,
+                                  href,
+                                  biurNoteHe: occ.angle_summary_he,
+                                });
+                              }}
                             >
                               <div className="chip-meta-en" dir={dir}>
-                                {yrLbl !== "" ? `${secLbl} · ${yrLbl}` : secLbl}
+                                {chipMeta}
                               </div>
                               <div dir="rtl">{occ.angle_summary_he ?? ""}</div>
                             </a>
@@ -1268,14 +1289,27 @@ const TopicsQuestionsTab = memo(function TopicsQuestionsTab({
                     const href =
                       actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
                       `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
+                    const chipMeta = `${secLbl} · ${yrLbl}`;
                     return (
                       <a
                         key={`${km.kushya_id}-occ-${occ.maamar_id}-${String(idx)}`}
                         className="locus-chip"
                         href={href}
+                        aria-haspopup="dialog"
+                        onClick={(e) => {
+                          handleMaamarChipClick(e, {
+                            id: `kushya-occ:${km.kushya_id}:${occ.maamar_id}:${String(occ.seg_index)}`,
+                            maamarId: occ.maamar_id,
+                            labelHe: occ.title_he,
+                            subLabelHe: chipMeta,
+                            segIndex: occ.seg_index,
+                            href,
+                            fragmentHe: occ.kushya_excerpt_he,
+                          });
+                        }}
                       >
                         <div className="chip-meta-en" dir={dir}>
-                          {secLbl} · {yrLbl}
+                          {chipMeta}
                         </div>
                         <div dir="rtl">{occ.title_he}</div>
                         {occ.kushya_excerpt_he !== undefined &&
@@ -1345,6 +1379,12 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
   const mashalParams = useTopicsViewParams("imagery", MESHALIM_GROUP_IDS);
   const lineageParams = useTopicsViewParams("stream", LINEAGE_GROUP_IDS);
   const expParams = useTopicsViewParams("tier", EXPOUNDERS_GROUP_IDS);
+
+  const hasSourcesIndexFile = hasDataModule("data/indexes/sources.json");
+  const { data: sourcesDoc } = useQuery({
+    ...sourcesIndexQueryOptions(),
+    enabled: topicSubtab === "expounders" && hasSourcesIndexFile,
+  });
 
   const searchClusters = useMemo(() => {
     if (graph === null || topicSubtab !== "bridges") return [];
@@ -1935,65 +1975,166 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
                   uiLang={uiLang}
                   initialCount={30}
                   stepCount={60}
-                  renderItem={(entry) => (
-                    <div key={entry.base_ref} className={`index-card${isCompact ? " is-compact" : ""}`}>
-                      <h3 dir="rtl">{entry.display_he}</h3>
-                      {!isCompact && entry.angles.map((ang) => (
-                        <div
-                          key={ang.angle_id}
-                          style={{
-                            marginTop: "0.65rem",
-                            borderTop: "1px solid var(--border-subtle)",
-                            paddingTop: "0.5rem",
-                          }}
-                        >
-                          <div dir="rtl" style={{ fontWeight: 700, marginBottom: "0.4rem" }}>
-                            {ang.angle_label_he}
-                          </div>
-                          {ang.external_expounders.length > 0 && (
-                            <div className="collective-witness-list" style={{ marginBottom: "0.45rem" }}>
-                              {ang.external_expounders.map((ex, i) => (
-                                <div key={`${ex.sefaria_ref}-${String(i)}`} className="provider-pill" dir={dir}>
-                                  <strong>{ex.display_he}</strong>
-                                  <span className="seg-role-tag" style={{ marginInlineStart: "0.35rem" }}>
-                                    {ex.relationship_tier === "primary_expounder"
-                                      ? dict.expounderPrimaryBadge
-                                      : dict.expounderParallelBadge}
-                                  </span>
-                                  {ex.one_line_note_he ? <span> · {ex.one_line_note_he}</span> : null}
-                                </div>
-                              ))}
-                            </div>
-                          )}
-                          <div className="locus-chips">
-                            {ang.sm_occurrences.map((occ, idx) => {
-                              const te = tocById[occ.maamar_id];
-                              const secLbl = formatOccSectionLabel(uiLang, te, occ.parsha_id, occ.maamar_id);
-                              const yrLbl =
-                                te !== undefined
-                                  ? yearDisplayUi(uiLang, te.year_he ?? occ.year_he ?? "", te.year_numeric)
-                                  : formatHebrewYearDisplay(occ.year_he ?? "");
-                              const href =
-                                actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
-                                `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
-                              return (
-                                <a
-                                  key={`${occ.maamar_id}-${String(occ.seg_index)}-${String(idx)}`}
-                                  className="locus-chip"
-                                  href={href}
-                                >
-                                  <div className="chip-meta-en" dir={dir}>
-                                    {secLbl} · {yrLbl}
-                                  </div>
-                                  <div dir="rtl">{occ.title_he}</div>
-                                </a>
-                              );
-                            })}
-                          </div>
+                  renderItem={(entry) => {
+                    const baseSnippetHe = lookupSourceSnippet(sourcesDoc, entry.base_ref);
+                    const firstAngleId = entry.angles[0]?.angle_id;
+                    const baseTopicNodeId =
+                      firstAngleId !== undefined
+                        ? `angle:${entry.base_ref}#${firstAngleId}`
+                        : `source:${entry.base_ref}`;
+                    const baseTopicHref =
+                      actions.buildTopicNodeUrl?.(baseTopicNodeId) ??
+                      `/topics/node?id=${encodeURIComponent(baseTopicNodeId)}`;
+                    return (
+                      <div key={entry.base_ref} className={`index-card${isCompact ? " is-compact" : ""}`}>
+                        <div className="expounder-card-head" dir={dir}>
+                          <button
+                            type="button"
+                            className="scite-source-chip-btn"
+                            aria-haspopup="dialog"
+                            title={dict.expoundersViewSnippetAria}
+                            dir="rtl"
+                            onClick={(e) => {
+                              handleSourceChipClick(e, {
+                                id: `exp-base:${entry.base_ref}`,
+                                labelHe: entry.display_he,
+                                sefariaRef: entry.base_ref,
+                                fragmentHe: baseSnippetHe,
+                                topicPageHref: baseTopicHref,
+                              });
+                            }}
+                          >
+                            {entry.display_he}
+                          </button>
+                          <a className="occ-chip filter-chip-btn expounder-graph-link" href={baseTopicHref} dir={dir}>
+                            {dict.graphNodeOpenInGraph}
+                          </a>
                         </div>
-                      ))}
-                    </div>
-                  )}
+                        {!isCompact && baseSnippetHe !== undefined && (
+                          <blockquote className="expounder-base-snippet" dir="rtl">
+                            {baseSnippetHe}
+                          </blockquote>
+                        )}
+                        {!isCompact && entry.angles.map((ang) => {
+                          const angleNodeId = `angle:${entry.base_ref}#${ang.angle_id}`;
+                          const angleHref =
+                            actions.buildTopicNodeUrl?.(angleNodeId) ??
+                            `/topics/node?id=${encodeURIComponent(angleNodeId)}`;
+                          const firstOcc = ang.sm_occurrences[0];
+                          return (
+                            <div
+                              key={ang.angle_id}
+                              style={{
+                                marginTop: "0.65rem",
+                                borderTop: "1px solid var(--border-subtle)",
+                                paddingTop: "0.5rem",
+                              }}
+                            >
+                              <div className="expounder-angle-head" dir={dir}>
+                                <a className="expounder-angle-link" href={angleHref} dir="rtl">
+                                  {ang.angle_label_he}
+                                </a>
+                                <a className="subtle-btn expounder-angle-graph-btn" href={angleHref} dir={dir}>
+                                  {dict.expoundersOpenAngleInGraph}
+                                </a>
+                              </div>
+                              {ang.external_expounders.length > 0 && (
+                                <div className="collective-witness-list" style={{ marginBottom: "0.45rem" }}>
+                                  {ang.external_expounders.map((ex, i) => {
+                                    const exSnippetHe = lookupSourceSnippet(sourcesDoc, ex.sefaria_ref);
+                                    const expBadge =
+                                      ex.relationship_tier === "primary_expounder"
+                                        ? dict.expounderPrimaryBadge
+                                        : dict.expounderParallelBadge;
+                                    return (
+                                      <button
+                                        key={`${ex.sefaria_ref}-${String(i)}`}
+                                        type="button"
+                                        className="provider-pill is-interactive"
+                                        aria-haspopup="dialog"
+                                        dir={dir}
+                                        onClick={(e) => {
+                                          handleSourceChipClick(e, {
+                                            id: `exp-ext:${entry.base_ref}:${ang.angle_id}:${ex.sefaria_ref}`,
+                                            labelHe: ex.display_he,
+                                            authorNameHe: ex.display_he,
+                                            badgeLabel: expBadge,
+                                            sefariaRef: ex.sefaria_ref,
+                                            externalUrl: ex.sefaria_url,
+                                            fragmentHe: exSnippetHe,
+                                            biurNoteHe: ex.one_line_note_he,
+                                            topicPageHref: angleHref,
+                                            expounderContext:
+                                              firstOcc !== undefined
+                                                ? {
+                                                    maamarId: firstOcc.maamar_id,
+                                                    citationId: firstOcc.citation_id,
+                                                    expounderRef: ex.sefaria_ref,
+                                                  }
+                                                : undefined,
+                                          });
+                                        }}
+                                      >
+                                        <span className="expounder-pill-head">
+                                          <strong dir="rtl">{ex.display_he}</strong>
+                                          <span className="seg-role-tag" style={{ marginInlineStart: "0.35rem" }}>
+                                            {expBadge}
+                                          </span>
+                                          {ex.one_line_note_he ? <span> · {ex.one_line_note_he}</span> : null}
+                                        </span>
+                                        {exSnippetHe !== undefined && (
+                                          <span className="expounder-pill-snippet" dir="rtl">
+                                            {exSnippetHe}
+                                          </span>
+                                        )}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              )}
+                              <div className="locus-chips">
+                                {ang.sm_occurrences.map((occ, idx) => {
+                                  const te = tocById[occ.maamar_id];
+                                  const secLbl = formatOccSectionLabel(uiLang, te, occ.parsha_id, occ.maamar_id);
+                                  const yrLbl =
+                                    te !== undefined
+                                      ? yearDisplayUi(uiLang, te.year_he ?? occ.year_he ?? "", te.year_numeric)
+                                      : formatHebrewYearDisplay(occ.year_he ?? "");
+                                  const href =
+                                    actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
+                                    `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
+                                  const chipMeta = `${secLbl} · ${yrLbl}`;
+                                  return (
+                                    <a
+                                      key={`${occ.maamar_id}-${String(occ.seg_index)}-${String(idx)}`}
+                                      className="locus-chip"
+                                      href={href}
+                                      aria-haspopup="dialog"
+                                      onClick={(e) => {
+                                        handleMaamarChipClick(e, {
+                                          id: `exp-occ:${entry.base_ref}:${occ.maamar_id}:${String(occ.seg_index)}`,
+                                          maamarId: occ.maamar_id,
+                                          labelHe: occ.title_he,
+                                          subLabelHe: chipMeta,
+                                          segIndex: occ.seg_index,
+                                          href,
+                                        });
+                                      }}
+                                    >
+                                      <div className="chip-meta-en" dir={dir}>
+                                        {chipMeta}
+                                      </div>
+                                      <div dir="rtl">{occ.title_he}</div>
+                                    </a>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    );
+                  }}
                 />
               </CollapsibleTopicSection>
             );
@@ -2035,9 +2176,24 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
               marginBottom: isCompact ? "0.1rem" : "0.35rem",
             }}
           >
-            <h3 dir="rtl">
+            <button
+              type="button"
+              className="scite-source-chip-btn"
+              aria-haspopup="dialog"
+              dir="rtl"
+              onClick={(e) => {
+                handleSourceChipClick(e, {
+                  id: `bridge-src:${item.bridge_id}`,
+                  labelHe: item.halacha_display_he ?? item.halacha_work_he ?? item.halacha_ref ?? "",
+                  sefariaRef: item.halacha_ref,
+                  topicPageHref:
+                    actions.buildTopicNodeUrl?.(`halacha:${item.bridge_id}`) ??
+                    `/topics/node?id=${encodeURIComponent(`halacha:${item.bridge_id}`)}`,
+                });
+              }}
+            >
               {item.halacha_display_he ?? item.halacha_work_he ?? item.halacha_ref ?? ""}
-            </h3>
+            </button>
             {chipText !== "" && (
               <button
                 type="button"
@@ -2067,14 +2223,27 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
               const href =
                 actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
                 `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
+              const chipMeta = `${secLbl} · ${yrLbl}`;
               return (
                 <a
                   key={`${item.bridge_id}-occ-${occ.maamar_id}-${String(idx)}`}
                   className="locus-chip"
                   href={href}
+                  aria-haspopup="dialog"
+                  onClick={(e) => {
+                    handleMaamarChipClick(e, {
+                      id: `bridge-occ:${item.bridge_id}:${occ.maamar_id}:${String(occ.seg_index)}`,
+                      maamarId: occ.maamar_id,
+                      labelHe: occ.title_he,
+                      subLabelHe: chipMeta,
+                      segIndex: occ.seg_index,
+                      href,
+                      fragmentHe: occ.synthesis_excerpt_he,
+                    });
+                  }}
                 >
                   <div className="chip-meta-en" dir={dir}>
-                    {secLbl} · {yrLbl}
+                    {chipMeta}
                   </div>
                   <div dir="rtl">{occ.title_he}</div>
                   {occ.synthesis_excerpt_he !== undefined &&
@@ -2218,9 +2387,39 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
                             marginBottom: isCompact ? "0.1rem" : "0.35rem",
                           }}
                         >
-                          <h3 dir="rtl">
-                            {rp.display_a_he ?? rp.ref_a ?? ""} ⇄ {rp.display_b_he ?? rp.ref_b ?? ""}
-                          </h3>
+                          <div className="rare-pair-head-refs" dir="rtl">
+                            <button
+                              type="button"
+                              className="inline-source-chip-btn"
+                              aria-haspopup="dialog"
+                              dir="rtl"
+                              onClick={(e) => {
+                                handleSourceChipClick(e, {
+                                  id: `rp-a:${rp.bridge_id}:${rp.ref_a ?? ""}`,
+                                  labelHe: rp.display_a_he ?? rp.ref_a ?? "",
+                                  sefariaRef: rp.ref_a,
+                                });
+                              }}
+                            >
+                              {rp.display_a_he ?? rp.ref_a ?? ""}
+                            </button>
+                            {" ⇄ "}
+                            <button
+                              type="button"
+                              className="inline-source-chip-btn"
+                              aria-haspopup="dialog"
+                              dir="rtl"
+                              onClick={(e) => {
+                                handleSourceChipClick(e, {
+                                  id: `rp-b:${rp.bridge_id}:${rp.ref_b ?? ""}`,
+                                  labelHe: rp.display_b_he ?? rp.ref_b ?? "",
+                                  sefariaRef: rp.ref_b,
+                                });
+                              }}
+                            >
+                              {rp.display_b_he ?? rp.ref_b ?? ""}
+                            </button>
+                          </div>
                           {rp.pair_idf_score !== undefined && (
                             <span
                               className="occ-chip era"
@@ -2243,14 +2442,26 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
                               actions.buildMaamarUrl?.(occ.maamar_id, {
                                 seg: occ.seg_index_a ?? occ.seg_index_b ?? null,
                               }) ?? `/maamar/${occ.maamar_id}`;
+                            const chipMeta = `${secLbl} · ${yrLbl}`;
                             return (
                               <a
                                 key={`${rp.bridge_id}-occ-${occ.maamar_id}-${String(idx)}`}
                                 className="locus-chip"
                                 href={href}
+                                aria-haspopup="dialog"
+                                onClick={(e) => {
+                                  handleMaamarChipClick(e, {
+                                    id: `rp-occ:${rp.bridge_id}:${occ.maamar_id}`,
+                                    maamarId: occ.maamar_id,
+                                    labelHe: occ.title_he,
+                                    subLabelHe: chipMeta,
+                                    segIndex: occ.seg_index_a ?? occ.seg_index_b ?? null,
+                                    href,
+                                  });
+                                }}
                               >
                                 <div className="chip-meta-en" dir={dir}>
-                                  {secLbl} · {yrLbl}
+                                  {chipMeta}
                                 </div>
                                 <div dir="rtl">{occ.title_he}</div>
                               </a>
@@ -2387,14 +2598,27 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
                           const href =
                             actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
                             `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
+                          const chipMeta = `${secLbl} · ${yrLbl}`;
                           return (
                             <a
                               key={`${item.mashal_id}-occ-${occ.maamar_id}-${String(idx)}`}
                               className="locus-chip"
                               href={href}
+                              aria-haspopup="dialog"
+                              onClick={(e) => {
+                                handleMaamarChipClick(e, {
+                                  id: `mashal-occ:${item.mashal_id}:${occ.maamar_id}:${String(occ.seg_index)}`,
+                                  maamarId: occ.maamar_id,
+                                  labelHe: occ.title_he,
+                                  subLabelHe: chipMeta,
+                                  segIndex: occ.seg_index,
+                                  href,
+                                  fragmentHe: occ.excerpt_he,
+                                });
+                              }}
                             >
                               <div className="chip-meta-en" dir={dir}>
-                                {secLbl} · {yrLbl}
+                                {chipMeta}
                               </div>
                               <div dir="rtl">{occ.title_he}</div>
                               {occ.excerpt_he !== undefined && occ.excerpt_he !== "" && (
@@ -2507,11 +2731,36 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
                             {dict.triadRootLabel}
                           </div>
                           <div dir="rtl" style={{ fontWeight: 700 }}>
-                            {seferTitleUi(rn.target_sefer_he ?? "")}
+                            {rn.sefaria_ref !== undefined && rn.sefaria_ref !== "" ? (
+                              <button
+                                type="button"
+                                className="inline-source-chip-btn"
+                                aria-haspopup="dialog"
+                                dir="rtl"
+                                onClick={(e) => {
+                                  handleSourceChipClick(e, {
+                                    id: `triad-rn:${trd.triad_id}:${rn.sefaria_ref ?? String(idx)}`,
+                                    labelHe: rn.display_ref_he ?? seferTitleUi(rn.target_sefer_he ?? ""),
+                                    authorNameHe: rn.author_he,
+                                    sefariaRef: rn.sefaria_ref,
+                                    biurNoteHe: rn.one_line_note_he,
+                                  });
+                                }}
+                              >
+                                {seferTitleUi(rn.target_sefer_he ?? "")}
+                              </button>
+                            ) : (
+                              seferTitleUi(rn.target_sefer_he ?? "")
+                            )}
                           </div>
                           {rn.author_he !== undefined && rn.author_he !== "" && (
                             <div className="text-muted-sm" dir={dir}>
-                              {authorNameUi(uiLang, rn.author_he)}
+                              <MasterNameButton
+                                text={authorNameUi(uiLang, rn.author_he)}
+                                matchText={rn.author_he}
+                                uiLang={uiLang}
+                                dir={dir}
+                              />
                             </div>
                           )}
                           {rn.display_ref_he !== undefined && rn.display_ref_he !== "" && (
@@ -2533,10 +2782,35 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
                             className={`triad-tier-box${an.source_text_available === false ? " is-unavailable" : ""}`}
                           >
                             <div className="chip-meta-en" dir={dir}>
-                              {dict.triadAvneiNezerLabel}
+                              <MasterNameButton
+                                text={dict.triadAvneiNezerLabel}
+                                matchText="אבני נזר"
+                                uiLang={uiLang}
+                                dir={dir}
+                              />
                             </div>
                             <div dir="rtl" style={{ fontWeight: 700 }}>
-                              {seferTitleUi(an.target_sefer_he ?? "")}
+                              {an.sefaria_ref !== undefined && an.sefaria_ref !== "" ? (
+                                <button
+                                  type="button"
+                                  className="inline-source-chip-btn"
+                                  aria-haspopup="dialog"
+                                  dir="rtl"
+                                  onClick={(e) => {
+                                    handleSourceChipClick(e, {
+                                      id: `triad-an:${trd.triad_id}:${an.sefaria_ref ?? String(idx)}`,
+                                      labelHe: an.display_ref_he ?? seferTitleUi(an.target_sefer_he ?? ""),
+                                      authorNameHe: "אבני נזר",
+                                      sefariaRef: an.sefaria_ref,
+                                      biurNoteHe: an.one_line_note_he,
+                                    });
+                                  }}
+                                >
+                                  {seferTitleUi(an.target_sefer_he ?? "")}
+                                </button>
+                              ) : (
+                                seferTitleUi(an.target_sefer_he ?? "")
+                              )}
                             </div>
                             {an.display_ref_he !== undefined &&
                               an.display_ref_he !== "" && (
@@ -2561,18 +2835,24 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
                         <ArrowEndIcon size={16} />
                       </span>
 
-                      <a
-                        className="triad-tier-box is-target"
-                        href={targetHref}
-                        style={{ textDecoration: "none", color: "inherit" }}
-                      >
+                      <div className="triad-tier-box is-target">
                         <div className="chip-meta-en" dir={dir}>
-                          {dict.triadTargetLabel} · {secLbl} · {yrLbl}
+                          <MasterNameButton
+                            text={dict.triadTargetLabel}
+                            matchText="שם משמואל"
+                            uiLang={uiLang}
+                            dir={dir}
+                          />
+                          {` · ${secLbl} · ${yrLbl}`}
                         </div>
-                        <div dir="rtl" style={{ fontWeight: 700 }}>
+                        <a
+                          href={targetHref}
+                          style={{ textDecoration: "none", color: "inherit", fontWeight: 700 }}
+                          dir="rtl"
+                        >
                           {trd.title_he}
-                        </div>
-                      </a>
+                        </a>
+                      </div>
                     </div>
                     {trd.synthesis_summary_he !== undefined &&
                       trd.synthesis_summary_he !== "" && (
@@ -2830,7 +3110,30 @@ const TopicsMotifsTab = memo(function TopicsMotifsTab({
                           >
                             <div className="collective-witness-head">
                               <span className="collective-witness-ref" dir="rtl">
-                                {formatRefUi(w.sefaria_ref, w.display_ref_he)}
+                                {w.sefaria_ref !== undefined && w.sefaria_ref !== "" ? (
+                                  <button
+                                    type="button"
+                                    className="inline-source-chip-btn"
+                                    aria-haspopup="dialog"
+                                    dir="rtl"
+                                    onClick={(e) => {
+                                      handleSourceChipClick(e, {
+                                        id: `motif-w:${motif.motif_id}:${w.sefaria_ref ?? String(idx)}`,
+                                        labelHe: formatRefUi(w.sefaria_ref, w.display_ref_he),
+                                        sefariaRef: w.sefaria_ref,
+                                        externalUrl: safeUrl !== "" ? safeUrl : undefined,
+                                        provider: w.source_provider,
+                                        fragmentHe: w.canonical_excerpt_he,
+                                        quoteSpans: w.quote_spans,
+                                        biurNoteHe: w.note_he,
+                                      });
+                                    }}
+                                  >
+                                    {formatRefUi(w.sefaria_ref, w.display_ref_he)}
+                                  </button>
+                                ) : (
+                                  formatRefUi(w.sefaria_ref, w.display_ref_he)
+                                )}
                               </span>
                               <span className="collective-witness-meta">
                                 {relLabel !== "" && (
@@ -2888,17 +3191,31 @@ const TopicsMotifsTab = memo(function TopicsMotifsTab({
                       const href =
                         actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
                         `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
+                      const chipMeta = yrLbl !== "" ? `${secLbl} · ${yrLbl}` : secLbl;
+                      const chipLabel = occ.anchor_exact_he ?? te?.header_he ?? secLbl;
                       return (
                         <a
                           key={`${motif.motif_id}-occ-${occ.maamar_id}-${String(idx)}`}
                           className="locus-chip"
                           href={href}
+                          aria-haspopup="dialog"
+                          onClick={(e) => {
+                            handleMaamarChipClick(e, {
+                              id: `motif-occ:${motif.motif_id}:${occ.maamar_id}:${String(occ.seg_index)}`,
+                              maamarId: occ.maamar_id,
+                              labelHe: te?.header_he ?? chipLabel,
+                              subLabelHe: chipMeta,
+                              segIndex: occ.seg_index,
+                              href,
+                              fragmentHe: occ.anchor_exact_he,
+                            });
+                          }}
                         >
                           <div className="chip-meta-en" dir={dir}>
-                            {yrLbl !== "" ? `${secLbl} · ${yrLbl}` : secLbl}
+                            {chipMeta}
                           </div>
                           <div dir="rtl">
-                            {occ.anchor_exact_he ?? te?.header_he ?? secLbl}
+                            {chipLabel}
                           </div>
                         </a>
                       );

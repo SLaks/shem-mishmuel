@@ -71,6 +71,7 @@ import {
 import { getCitationSealStatus } from "../../utils/sealStatus.ts";
 import { ChainChips } from "../common/ChainChips.tsx";
 import { HighlightedExcerpt } from "../common/HighlightedExcerpt.tsx";
+import { MasterNameButton } from "../common/MasterNameButton.tsx";
 import {
   ChevronEndIcon,
   ChevronStartIcon,
@@ -1843,7 +1844,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                   {(c.quoted_in_witnesses ?? []).map((qw, idx) => (
                     <div key={`${qw.sefaria_ref}-${String(idx)}`} className={styles["row"] ?? ""}>
                       <div className={styles["rowRef"] ?? ""} dir="rtl">
-                        {qw.display_he}
+                        <MasterNameButton text={qw.display_he} uiLang={uiLang} dir="rtl" />
                       </div>
                       {qw.relationship_note_he !== "" && (
                         <div className={styles["rowNote"] ?? ""} dir="rtl">
@@ -1988,7 +1989,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                           <div className={styles["rowHead"] ?? ""}>
                             <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
                               <span className={styles["rowRef"] ?? ""} dir="rtl">
-                                {exp.displayHe}
+                                <MasterNameButton text={exp.displayHe} uiLang={uiLang} dir="rtl" />
                               </span>
                               <span
                                 className={`stance-chip is-${exp.stance}`}
@@ -2418,7 +2419,16 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
               <span aria-hidden="true">{pRefUi}</span>
             </h3>
             <span className={styles["subMeta"] ?? ""}>
-              {[streamLbl, authorUi].filter(Boolean).join(" · ")}
+              {streamLbl !== "" && <span>{streamLbl}</span>}
+              {streamLbl !== "" && authorUi !== "" && " · "}
+              {authorUi !== "" && (
+                <MasterNameButton
+                  text={authorUi}
+                  matchText={p.target_work.author_he ?? ""}
+                  uiLang={uiLang}
+                  dir={dir}
+                />
+              )}
             </span>
           </div>
           <div className={styles["headerActions"] ?? ""}>

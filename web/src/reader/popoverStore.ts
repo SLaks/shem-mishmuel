@@ -114,7 +114,7 @@ let glossPulseTimer: ReturnType<typeof setTimeout> | null = null;
 let slipAnchorEl: HTMLElement | null = null;
 let slipOverlapCitIds: readonly string[] = [];
 let slipPopHandler: (() => boolean) | null = null;
-let compassPopupPopHandler: (() => boolean) | null = null;
+const transientPopupStack: { readonly id: string; readonly pop: () => boolean }[] = [];
 const slipPulseDispatcher = createSlipPulseDispatcher();
 
 export function registerSlipPopHandler(fn: (() => boolean) | null): void {
@@ -125,12 +125,29 @@ export function popNestedSlipIfAny(): boolean {
   return slipPopHandler !== null ? slipPopHandler() : false;
 }
 
-export function registerCompassPopupPopHandler(fn: (() => boolean) | null): void {
-  compassPopupPopHandler = fn;
+export function pushTransientPopupPopHandler(id: string, pop: () => boolean): void {
+  const existingIdx = transientPopupStack.findIndex((e) => e.id === id);
+  if (existingIdx >= 0) {
+    transientPopupStack.splice(existingIdx, 1);
+  }
+  transientPopupStack.push({ id, pop });
 }
 
-export function popCompassPopupIfAny(): boolean {
-  return compassPopupPopHandler !== null ? compassPopupPopHandler() : false;
+export function unregisterTransientPopupPopHandler(id: string): void {
+  const idx = transientPopupStack.findIndex((e) => e.id === id);
+  if (idx >= 0) {
+    transientPopupStack.splice(idx, 1);
+  }
+}
+
+export function popTransientPopupIfAny(): boolean {
+  while (transientPopupStack.length > 0) {
+    const top = transientPopupStack.pop();
+    if (top?.pop() === true) {
+      return true;
+    }
+  }
+  return false;
 }
 
 export function registerSlipPulseHandler(

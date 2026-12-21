@@ -1,19 +1,14 @@
-import { queryOptions, useQuery } from "@tanstack/react-query";
-import { memo, useMemo, useState, type ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { memo, useMemo, type ReactNode } from "react";
 import { matchesQuery } from "../../../search-matcher.js";
 import { eraAndLineageQueryOptions, hasDataModule } from "../../data/queries.ts";
-import {
-  courtLabelUi,
-  getUiDir,
-  getUiStrings,
-  sectionTitleUi,
-  yearDisplayUi,
-} from "../../i18n/strings.ts";
+import { courtLabelUi, getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import type { DynastyMasterNode, EraAndLineageDocument } from "../../lib/biureiMusagim.ts";
-import { defaultSefariaLookupClient } from "../../lib/sefariaLookup.ts";
-import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
-import { safeHttpUrl } from "../../utils/format.ts";
-import { ExternalLinkIcon } from "../common/Icons.tsx";
+import { useAppSelector } from "../../state/appBridge.ts";
+import {
+  openDynastyMasterPopup,
+  useEntityPopupSelector,
+} from "../../state/entityPopupStore.ts";
 import {
   CHRONOLOGY_TIER_ORDER,
   formatSourceTierLabel,
@@ -58,8 +53,9 @@ export const DynasticLineageMap = memo(function DynasticLineageMap({
 }: DynasticLineageMapProps): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const manifest = useAppSelector((s) => s.manifest);
-  const tocById = useAppSelector((s) => s.tocById);
-  const actions = getAppBridgeActions();
+  const activePopupMasterId = useEntityPopupSelector(
+    (s) => s.dynastyMaster?.masterId ?? null,
+  );
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
   const isEn = uiLang === "en";
@@ -73,9 +69,6 @@ export const DynasticLineageMap = memo(function DynasticLineageMap({
     ...eraAndLineageQueryOptions<EraAndLineageDocument>(path),
     enabled: hasFile,
   });
-
-  const [selectedMasterId, setSelectedMasterId] = useState<string>("avnei_nezer");
-  const [liveTopicRequestedFor, setLiveTopicRequestedFor] = useState<string>("");
 
   const q = searchQuery.trim().toLowerCase();
 
@@ -177,33 +170,6 @@ export const DynasticLineageMap = memo(function DynasticLineageMap({
   );
   const collapseState = useCollapsibleCategories(sectionIds, `dynasty-${params.groupBy}`);
 
-  const visibleMasters = useMemo<readonly DynastyMasterNode[]>(
-    () => groups.flatMap((g) => g.masters),
-    [groups],
-  );
-
-  const selectedMaster = useMemo<DynastyMasterNode | null>(() => {
-    const list = visibleMasters.length > 0 ? visibleMasters : doc?.masters ?? [];
-    return list.find((m) => m.master_id === selectedMasterId) ?? list[0] ?? null;
-  }, [doc, selectedMasterId, visibleMasters]);
-
-  const relatedOral = useMemo(() => {
-    if (selectedMaster === null || doc === undefined) return [];
-    return doc.oral_traditions.filter((o) => o.master_id === selectedMaster.master_id);
-  }, [doc, selectedMaster]);
-
-  const liveSlug = selectedMaster?.sefaria_topic_slug ?? "";
-  const shouldFetchLive =
-    liveSlug !== "" && liveTopicRequestedFor === selectedMaster?.master_id;
-
-  const { data: liveTopicRes, isLoading: liveTopicLoading } = useQuery({
-    ...queryOptions({
-      queryKey: ["sefariaTopicBio", liveSlug] as const,
-      queryFn: ({ signal }) => defaultSefariaLookupClient.lookupTopic(liveSlug, { signal }),
-    }),
-    enabled: shouldFetchLive,
-  });
-
   const groupOptions = useMemo<readonly GroupByOption[]>(
     () => [
       { id: "court", label: dict.topicsGroupLabels["court"] ?? "Court" },
@@ -228,8 +194,8 @@ export const DynasticLineageMap = memo(function DynasticLineageMap({
     >
       <p className="dynasty-sub" style={{ marginBottom: "0.75rem" }}>
         {isEn
-          ? "Select any master to inspect their works, corpus frequency, pre-1932 oral traditions, and live Sefaria Topic bio."
-          : "בחרו בכל אדמו״ר או מקור לצפייה בחיבוריו, היקף הציטוטים בקורפוס, מסורות בעל-פה (עד 1932) וביוגרפיה מספאריא."}
+          ? "Click any master to open their profile card popup with key works, corpus frequency, pre-1932 oral traditions, and live Sefaria Topic bio."
+          : "לחצו על כל אדמו״ר או מקור לפתיחת כרטיס המידע בחלונית עם חיבוריו, היקף הציטוטים בקורפוס, מסורות בעל-פה (עד 1932) וביוגרפיה מספאריא."}
       </p>
 
       <TopicsCategoryFilterBar
@@ -276,16 +242,17 @@ export const DynasticLineageMap = memo(function DynasticLineageMap({
               >
                 <div className="dynasty-court-nodes" dir={dir}>
                   {group.masters.map((m) => {
-                    const isActive = selectedMaster?.master_id === m.master_id;
+                    const isActive = activePopupMasterId === m.master_id;
                     const totalRefs = m.corpus_citation_count + m.corpus_parallel_count;
                     return (
                       <button
                         key={m.master_id}
                         type="button"
-                        aria-pressed={isActive}
+                        aria-haspopup="dialog"
+                        aria-expanded={isActive}
                         className={`dynasty-node-btn${isActive ? " active" : ""}${m.court_id === "sochatchov" ? " is-sochatchov" : ""}`}
-                        onClick={() => {
-                          setSelectedMasterId(m.master_id);
+                        onClick={(e) => {
+                          openDynastyMasterPopup(m.master_id, e.currentTarget);
                         }}
                       >
                         <span className="dynasty-node-name" dir="rtl">
@@ -304,148 +271,6 @@ export const DynasticLineageMap = memo(function DynasticLineageMap({
               </CollapsibleTopicSection>
             );
           })}
-        </div>
-      )}
-
-      {selectedMaster !== null && (
-        <div className="dynasty-inspector" dir={dir}>
-          <div className="dynasty-inspector-head">
-            <div>
-              <strong className="dynasty-inspector-name" dir="rtl">
-                {selectedMaster.name_he}
-              </strong>
-              {isEn && <span className="dynasty-inspector-en"> — {selectedMaster.name_en}</span>}
-              <div className="dynasty-inspector-meta">
-                {isEn ? selectedMaster.title_en : selectedMaster.title_he} · {selectedMaster.era_years} · T{selectedMaster.chronology_tier}
-              </div>
-            </div>
-            <div className="dynasty-inspector-badges">
-              <span className="occ-chip">
-                {courtLabelUi(uiLang, selectedMaster.court_id)}
-              </span>
-              <span className="occ-chip">
-                {isEn
-                  ? `${String(selectedMaster.corpus_citation_count)} citations`
-                  : `${String(selectedMaster.corpus_citation_count)} ציטוטים`}
-              </span>
-              {selectedMaster.corpus_parallel_count > 0 && (
-                <span className="occ-chip">
-                  {isEn
-                    ? `${String(selectedMaster.corpus_parallel_count)} parallels`
-                    : `${String(selectedMaster.corpus_parallel_count)} מקבילות`}
-                </span>
-              )}
-            </div>
-          </div>
-
-          <p className="dynasty-inspector-bio">
-            {isEn ? selectedMaster.bio_short_en : selectedMaster.bio_short_he}
-          </p>
-
-          {selectedMaster.key_works_he.length > 0 && (
-            <div className="dynasty-works-row">
-              <span className="era-block-label">
-                {isEn ? "Key Works:" : "חיבורים מרכזיים:"}
-              </span>
-              {selectedMaster.key_works_he.map((w) => (
-                <span key={w} className="occ-chip" dir="rtl">
-                  {w}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {selectedMaster.sample_maamar_ids.length > 0 && (
-            <div className="dynasty-samples-row">
-              <span className="era-block-label">
-                {isEn ? "Discourses in Corpus:" : "מאמרים לדוגמה בקורפוס:"}
-              </span>
-              <div className="dynasty-sample-links">
-                {selectedMaster.sample_maamar_ids.map((mid) => {
-                  const te = tocById[mid];
-                  const href = actions.buildMaamarUrl?.(mid) ?? `/maamar/${encodeURIComponent(mid)}`;
-                  const secSlug = te?.section_id ?? mid.split("-")[0] ?? mid;
-                  const secLbl = sectionTitleUi(uiLang, secSlug, te?.section_title_he ?? "");
-                  const yrLbl =
-                    te !== undefined
-                      ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
-                      : "";
-                  const label = yrLbl !== "" ? `${secLbl} · ${yrLbl}` : secLbl;
-                  return (
-                    <a key={mid} className="subtle-btn" href={href}>
-                      {label}
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {relatedOral.length > 0 && (
-            <div className="dynasty-oral-list">
-              {relatedOral.map((note) => (
-                <div key={note.note_id} className="oral-tradition-slip">
-                  <div className="oral-slip-head">
-                    <strong>{isEn ? note.title_en : note.title_he}</strong>
-                    <span className="oral-reliability-badge">
-                      {isEn
-                        ? `Oral Tradition · ${String(note.printed_year_ce)}`
-                        : `מסורת בעל-פה · ${String(note.printed_year_ce)}`}
-                    </span>
-                  </div>
-                  <p className="oral-slip-body">{isEn ? note.summary_en : note.summary_he}</p>
-                  <div className="oral-slip-source">
-                    {isEn ? note.printed_source_en : note.printed_source_he}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {liveSlug !== "" && (
-            <div className="dynasty-sefaria-live">
-              {!shouldFetchLive ? (
-                <button
-                  type="button"
-                  className="subtle-btn"
-                  onClick={() => {
-                    setLiveTopicRequestedFor(selectedMaster.master_id);
-                  }}
-                >
-                  {isEn ? "Load Sefaria Topic Bio" : "טען פרטים נוספים מספאריא"}
-                </button>
-              ) : liveTopicLoading ? (
-                <span className="toc-meta-mini">
-                  {isEn ? "Loading Sefaria topic..." : "טוען מספאריא..."}
-                </span>
-              ) : liveTopicRes?.status === "ok" ? (
-                <div className="dynasty-live-card">
-                  <p className="oral-slip-body" dir="auto">
-                    {(isEn
-                      ? liveTopicRes.topic.descriptionEn || liveTopicRes.topic.descriptionHe
-                      : liveTopicRes.topic.descriptionHe || liveTopicRes.topic.descriptionEn) ||
-                      (isEn ? "Topic found on Sefaria." : "הערך נמצא בספאריא.")}
-                  </p>
-                  {safeHttpUrl(liveTopicRes.topic.sefariaUrl) !== "" && (
-                    <a
-                      className="ext-link"
-                      href={safeHttpUrl(liveTopicRes.topic.sefariaUrl)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {isEn ? "Open on Sefaria" : "פתח בספאריא"} <ExternalLinkIcon size={11} />
-                    </a>
-                  )}
-                </div>
-              ) : (
-                <span className="toc-meta-mini">
-                  {isEn
-                    ? "Sefaria topic lookup unavailable offline."
-                    : "שירות ספאריא אינו זמין כעת (מצב לא-מקוון)."}
-                </span>
-              )}
-            </div>
-          )}
         </div>
       )}
     </section>

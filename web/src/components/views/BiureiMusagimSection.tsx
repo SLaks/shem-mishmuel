@@ -17,6 +17,10 @@ import {
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import { intToGematria } from "../../utils/format.ts";
 import {
+  handleMaamarChipClick,
+  handleSourceChipClick,
+} from "../common/chipPopupHandlers.ts";
+import {
   CHRONOLOGY_TIER_ORDER,
   PRIMER_DIFFICULTY_ORDER,
   classifyPrimerFrequencyBucket,
@@ -324,7 +328,24 @@ export const BiureiMusagimSection = memo(function BiureiMusagimSection({
                             <ul className="musag-roots-list">
                               {m.root_sources.map((rs) => (
                                 <li key={rs.sefaria_ref}>
-                                  <strong dir="rtl">{rs.display_ref_he}</strong>{" "}
+                                  <button
+                                    type="button"
+                                    className="inline-source-chip-btn"
+                                    aria-haspopup="dialog"
+                                    dir="rtl"
+                                    onClick={(e) => {
+                                      handleSourceChipClick(e, {
+                                        id: `musag-root:${rs.sefaria_ref}`,
+                                        labelHe: rs.display_ref_he,
+                                        subLabelHe: isEn ? rs.work_en : rs.work_he,
+                                        authorNameHe: rs.work_he,
+                                        sefariaRef: rs.sefaria_ref,
+                                        biurNoteHe: isEn ? rs.note_en : rs.note_he,
+                                      });
+                                    }}
+                                  >
+                                    {rs.display_ref_he}
+                                  </button>{" "}
                                   <span className="toc-meta-mini">
                                     ({isEn ? rs.work_en : rs.work_he})
                                   </span>
@@ -364,6 +385,17 @@ export const BiureiMusagimSection = memo(function BiureiMusagimSection({
                                       key={`${occ.maamar_id}:${String(occ.seg_index)}`}
                                       className="subtle-btn"
                                       href={href}
+                                      aria-haspopup="dialog"
+                                      onClick={(e) => {
+                                        handleMaamarChipClick(e, {
+                                          id: `musag-occ:${occ.maamar_id}:${String(occ.seg_index)}`,
+                                          maamarId: occ.maamar_id,
+                                          labelHe: te?.header_he ?? parts.join(" · "),
+                                          subLabelHe: parts.join(" · "),
+                                          segIndex: occ.seg_index,
+                                          href,
+                                        });
+                                      }}
                                     >
                                       {parts.join(" · ")}
                                     </a>

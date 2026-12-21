@@ -483,6 +483,16 @@ export interface UiStrings {
   readonly graphNodeDirectSource: string;
   readonly graphNodeSharedSource: string;
   readonly graphNodeSearchInSources: string;
+  readonly graphNodeOpenInGraph: string;
+  readonly graphNodeConstellationAria: string;
+  readonly graphNodeViewGraph: string;
+  readonly graphNodeViewList: string;
+  readonly graphNodeOverflowLabel: (count: number) => string;
+  readonly graphNodeConnectedVia: (titleHe: string) => string;
+  readonly graphNodeAllKinds: string;
+  readonly graphNodeLoadingSourceSnippet: string;
+  readonly expoundersOpenAngleInGraph: string;
+  readonly expoundersViewSnippetAria: string;
   readonly graphNodeKindTopic: string;
   readonly graphNodeKindKushya: string;
   readonly graphNodeKindMashal: string;
@@ -1213,6 +1223,16 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     graphNodeDirectSource: "מקור ישיר",
     graphNodeSharedSource: "משותף במאמרים",
     graphNodeSearchInSources: "חפש באינדקס המקורות",
+    graphNodeOpenInGraph: "פתח בגרף הנושאים",
+    graphNodeConstellationAria: "מפת קשרים ומושגים קרובים בגרף",
+    graphNodeViewGraph: "מפה",
+    graphNodeViewList: "רשימה",
+    graphNodeOverflowLabel: (count) => `עוד ${String(count)} מושגים קרובים`,
+    graphNodeConnectedVia: (titleHe) => `דרך המאמר: ${titleHe}`,
+    graphNodeAllKinds: "הכל",
+    graphNodeLoadingSourceSnippet: "טוען לשון המקור…",
+    expoundersOpenAngleInGraph: "פתח זווית בגרף",
+    expoundersViewSnippetAria: "הצג קטע מקור בחלונית",
     graphNodeKindTopic: "מושג משותף",
     graphNodeKindKushya: "קושיא",
     graphNodeKindMashal: "משל",
@@ -2080,6 +2100,16 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     graphNodeDirectSource: "Direct source",
     graphNodeSharedSource: "Shared across discourses",
     graphNodeSearchInSources: "Search in Sources",
+    graphNodeOpenInGraph: "Open in Topic Graph",
+    graphNodeConstellationAria: "Interactive related concepts constellation graph",
+    graphNodeViewGraph: "Graph",
+    graphNodeViewList: "List",
+    graphNodeOverflowLabel: (count) => `${String(count)} more related concepts`,
+    graphNodeConnectedVia: (titleHe) => `Via discourse: ${titleHe}`,
+    graphNodeAllKinds: "All",
+    graphNodeLoadingSourceSnippet: "Loading source excerpt…",
+    expoundersOpenAngleInGraph: "Open angle in graph",
+    expoundersViewSnippetAria: "Open source snippet popup",
     graphNodeKindTopic: "Shared Concept",
     graphNodeKindKushya: "Kushya",
     graphNodeKindMashal: "Mashal",

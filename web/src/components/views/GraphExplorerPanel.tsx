@@ -15,6 +15,10 @@ import {
 } from "../../i18n/strings.ts";
 import { getAppBridgeActions } from "../../state/appBridge.ts";
 import type { TocEntry, UiLang } from "../../types/corpus.ts";
+import {
+  handleMaamarChipClick,
+  handleSourceChipClick,
+} from "../common/chipPopupHandlers.ts";
 import { ArrowEndIcon, LiturgyIcon } from "../common/Icons.tsx";
 import {
   CHRONOLOGY_TIER_ORDER,
@@ -528,7 +532,26 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
                         >
                           <div className="scite-card-head" dir={dir}>
                             <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
-                              <h4 dir="rtl">{item.displayHe}</h4>
+                              <button
+                                type="button"
+                                className="scite-source-chip-btn"
+                                aria-haspopup="dialog"
+                                dir="rtl"
+                                onClick={(e) => {
+                                  handleSourceChipClick(e, {
+                                    id: `scite-src:${item.sourceRef}`,
+                                    labelHe: item.displayHe,
+                                    sefariaRef: item.sourceRef,
+                                    topicPageHref:
+                                      actions.buildTopicNodeUrl?.(
+                                        `source:${item.sourceRef}`,
+                                      ) ??
+                                      `/topics/node?id=${encodeURIComponent(`source:${item.sourceRef}`)}`,
+                                  });
+                                }}
+                              >
+                                {item.displayHe}
+                              </button>
                               {item.category === "liturgy" && (
                                 <span className="category-badge-liturgy" dir={dir}>
                                   <LiturgyIcon size={12} />
@@ -575,16 +598,29 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
                                     actions.buildMaamarUrl?.(occ.maamarId, {
                                       seg: occ.segIndex,
                                     }) ?? `/maamar/${occ.maamarId}/${String(occ.segIndex)}`;
+                                  const chipMeta = `${secLbl} · ${yrLbl} · ${occ.intentLabelHe}`;
+                                  const chipLabel = te?.header_he ?? occ.maamarId;
                                   return (
                                     <a
                                       key={`${occ.maamarId}-${String(occ.segIndex)}-${String(idx)}`}
                                       className="locus-chip"
                                       href={href}
+                                      aria-haspopup="dialog"
+                                      onClick={(e) => {
+                                        handleMaamarChipClick(e, {
+                                          id: `scite-occ:${item.sourceRef}:${occ.maamarId}:${String(occ.segIndex)}`,
+                                          maamarId: occ.maamarId,
+                                          labelHe: chipLabel,
+                                          subLabelHe: chipMeta,
+                                          segIndex: occ.segIndex,
+                                          href,
+                                        });
+                                      }}
                                     >
                                       <div className="chip-meta-en" dir={dir}>
-                                        {secLbl} · {yrLbl} · {occ.intentLabelHe}
+                                        {chipMeta}
                                       </div>
-                                      <div dir="rtl">{te?.header_he ?? occ.maamarId}</div>
+                                      <div dir="rtl">{chipLabel}</div>
                                     </a>
                                   );
                                 })}

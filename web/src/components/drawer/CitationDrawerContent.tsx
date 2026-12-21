@@ -11,6 +11,10 @@ import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { Citation, CollectiveMotifWitness } from "../../types/corpus.ts";
 import { intToGematria, safeHttpUrl } from "../../utils/format.ts";
 import { ChainChips } from "../common/ChainChips.tsx";
+import {
+  handleMaamarChipClick,
+  handleSourceChipClick,
+} from "../common/chipPopupHandlers.ts";
 import { HighlightedExcerpt } from "../common/HighlightedExcerpt.tsx";
 import { LabeledHebrewCard } from "../common/LabeledHebrewCard.tsx";
 import { SourceLicenseBar } from "../common/SourceLicenseBar.tsx";
@@ -301,10 +305,27 @@ export const CitationDrawerContent = memo(function CitationDrawerContent({
                     footnote: occ.citation_id ?? null,
                   })
                 : `/maamar/${encodeURIComponent(occ.maamar_id)}/${String(occ.seg_index)}`;
+              const chipMeta = `${secLbl} · ${yrLbl}`;
               return (
-                <a key={`${occ.maamar_id}-${String(occ.seg_index)}-${String(idx)}`} className="locus-chip" href={href}>
+                <a
+                  key={`${occ.maamar_id}-${String(occ.seg_index)}-${String(idx)}`}
+                  className="locus-chip"
+                  href={href}
+                  aria-haspopup="dialog"
+                  onClick={(e) => {
+                    handleMaamarChipClick(e, {
+                      id: `cit-motif:${occ.maamar_id}:${String(occ.seg_index)}`,
+                      maamarId: occ.maamar_id,
+                      labelHe: occ.maamar_header_he,
+                      subLabelHe: chipMeta,
+                      segIndex: occ.seg_index,
+                      href,
+                      biurNoteHe: occ.cue_he,
+                    });
+                  }}
+                >
                   <div className="chip-meta-en" dir={dir}>
-                    {secLbl} · {yrLbl}
+                    {chipMeta}
                   </div>
                   <div dir="rtl">
                     <strong>{occ.maamar_header_he}</strong> — {occ.cue_he ?? ""}
@@ -323,10 +344,24 @@ export const CitationDrawerContent = memo(function CitationDrawerContent({
           </div>
           <div className="collective-witness-list">
             {cit.quoted_in_witnesses?.map((qw, idx) => (
-              <div key={`${qw.sefaria_ref}-${String(idx)}`} className="provider-pill" dir={dir}>
+              <button
+                key={`${qw.sefaria_ref}-${String(idx)}`}
+                type="button"
+                className="provider-pill is-interactive"
+                aria-haspopup="dialog"
+                dir={dir}
+                onClick={(e) => {
+                  handleSourceChipClick(e, {
+                    id: `quoted-in:${qw.sefaria_ref}`,
+                    labelHe: qw.display_he,
+                    sefariaRef: qw.sefaria_ref,
+                    biurNoteHe: qw.relationship_note_he,
+                  });
+                }}
+              >
                 <strong>{qw.display_he}</strong>
                 {qw.relationship_note_he ? <span> · {qw.relationship_note_he}</span> : null}
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -418,11 +453,26 @@ export const CitationDrawerContent = memo(function CitationDrawerContent({
               const href = actions.buildMaamarUrl
                 ? actions.buildMaamarUrl(a.maamar_id, { seg: a.seg_index })
                 : `/maamar/${encodeURIComponent(a.maamar_id)}/${String(a.seg_index)}`;
+              const chipMeta = `${secLbl} · ${yrLbl}${a.angle_label_he && a.angle_id !== curAid ? ` · ${a.angle_label_he}` : ""}`;
               return (
-                <a key={`${a.maamar_id}-${String(a.seg_index)}-${String(idx)}`} className="locus-chip" href={href}>
+                <a
+                  key={`${a.maamar_id}-${String(a.seg_index)}-${String(idx)}`}
+                  className="locus-chip"
+                  href={href}
+                  aria-haspopup="dialog"
+                  onClick={(e) => {
+                    handleMaamarChipClick(e, {
+                      id: `cit-other:${a.maamar_id}:${String(a.seg_index)}`,
+                      maamarId: a.maamar_id,
+                      labelHe: a.maamar_header_he ?? a.maamar_id,
+                      subLabelHe: chipMeta,
+                      segIndex: a.seg_index,
+                      href,
+                    });
+                  }}
+                >
                   <div className="chip-meta-en" dir={dir}>
-                    {secLbl} · {yrLbl}
-                    {a.angle_label_he && a.angle_id !== curAid ? ` · ${a.angle_label_he}` : ""}
+                    {chipMeta}
                   </div>
                   <div dir="rtl">{a.maamar_header_he}</div>
                 </a>

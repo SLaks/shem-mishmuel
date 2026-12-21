@@ -249,11 +249,15 @@ test.describe("Modals, Keyboard Shortcuts & Secondary Index Views", () => {
       page.getByRole("heading", { name: "בראשית א׳:ב׳" })
     ).toBeHidden();
 
-    // Click an appearance chip -> jumps into Reader
+    // Click an appearance chip -> opens shared snippet popup -> Open full discourse jumps into Reader
     const firstAppearance = page
       .getByRole("link", { name: /פרשת וישב|חנוכה/ })
       .first();
     await firstAppearance.click();
+    const srcPopup = page.locator("#entity-snippet-popup");
+    await expect(srcPopup).toBeVisible();
+    await expect(srcPopup.locator(".compass-popup-excerpt")).toBeVisible({ timeout: 10_000 });
+    await srcPopup.getByRole("link", { name: /פתח מאמר מלא/ }).click();
     await expect(page).toHaveURL(/\/maamar\/.+\/\d+/);
     await waitForReaderReady(page);
 
@@ -313,6 +317,10 @@ test.describe("Modals, Keyboard Shortcuts & Secondary Index Views", () => {
     const firstMotifOcc = page.getByRole("link", { name: /חנוכה/ }).first();
     await expect(firstMotifOcc).toBeVisible();
     await firstMotifOcc.click();
+    const motifPopup = page.locator("#entity-snippet-popup");
+    await expect(motifPopup).toBeVisible();
+    await expect(motifPopup.locator(".compass-popup-excerpt")).toBeVisible({ timeout: 10_000 });
+    await motifPopup.getByRole("link", { name: /פתח מאמר מלא/ }).click();
     await expect(page).toHaveURL(/\/maamar\/chanukah-/);
     await waitForReaderReady(page);
   });

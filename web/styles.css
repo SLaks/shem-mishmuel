@@ -8629,3 +8629,558 @@ a.mistake-item-loc:hover {
   line-height: 1.55;
   color: var(--ink-secondary);
 }
+
+/* Shared Portaled Entity Snippet Popup */
+.compass-node-popup.is-portaled {
+  position: fixed;
+  z-index: 1120;
+  width: min(460px, calc(100vw - 24px));
+  max-height: min(74vh, 560px);
+}
+
+/* Shared Dynasty Master Info Popup */
+.dynasty-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: color-mix(in srgb, var(--ink-1) 28%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+.dynasty-inspector.dynasty-master-popup {
+  margin-top: 0;
+  width: min(680px, 100%);
+  max-height: min(84vh, 720px);
+  overflow-y: auto;
+  background: var(--paper-1);
+  color: var(--ink-1);
+  border: 1px solid var(--slate);
+  border-radius: var(--r2);
+  box-shadow: var(--e2);
+  padding: 1rem 1.15rem;
+  animation: slipEnter var(--t-base, 180ms) var(--ease-out);
+}
+
+.dynasty-inspector.dynasty-master-popup:focus {
+  outline: none;
+}
+
+.dynasty-popup-head-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.dynasty-popup-footer {
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--rule-1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dynasty-popup-footer .dynasty-sefaria-live {
+  margin-top: 0;
+}
+
+/* Interactive Master / Source Inline Link Button (zero fake clickability on plain text) */
+.master-name-link,
+.inline-source-chip-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: color-mix(in srgb, var(--slate) 65%, transparent);
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.master-name-link:hover,
+.master-name-link:focus-visible,
+.inline-source-chip-btn:hover,
+.inline-source-chip-btn:focus-visible {
+  color: var(--slate);
+  text-decoration-style: solid;
+  text-decoration-color: var(--slate);
+}
+
+/* Interactive Provider / Expounder Pill (strictly scoped to buttons) */
+button.provider-pill.is-interactive {
+  appearance: none;
+  width: 100%;
+  text-align: start;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  font: inherit;
+  color: inherit;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+button.provider-pill.is-interactive:hover,
+button.provider-pill.is-interactive:focus-visible {
+  border-color: var(--slate);
+  background: var(--slate-wash);
+}
+
+.expounder-pill-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem;
+}
+
+.expounder-pill-snippet {
+  font-family: var(--font-makor);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  padding-top: 0.2rem;
+  border-top: 1px dashed var(--rule-1);
+}
+
+/* Clickable Source Headings (Scite, Expounders, Halacha Bridges) */
+.scite-source-chip-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r1);
+  padding: 2px 6px;
+  margin-inline-start: -6px;
+  font-family: var(--font-makor);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink-1);
+  text-align: start;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: color-mix(in srgb, var(--slate) 55%, transparent);
+  text-underline-offset: 3px;
+}
+
+.scite-source-chip-btn:hover,
+.scite-source-chip-btn:focus-visible {
+  border-color: var(--slate);
+  background: var(--slate-wash);
+  color: var(--slate);
+  text-decoration-style: solid;
+}
+
+.expounder-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.expounder-graph-link {
+  text-decoration: none;
+}
+
+.expounder-base-snippet {
+  margin: 0.45rem 0 0.25rem;
+  padding: 0.45rem 0.7rem;
+  background: var(--paper-0);
+  border-inline-start: 3px solid var(--slate);
+  border-radius: var(--r1);
+  font-family: var(--font-makor);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--ink-1);
+}
+
+.expounder-angle-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.expounder-angle-link {
+  font-weight: 700;
+  color: var(--ink-1);
+  text-decoration: none;
+}
+
+.expounder-angle-link:hover,
+.expounder-angle-link:focus-visible {
+  color: var(--slate);
+  text-decoration: underline;
+}
+
+.expounder-angle-graph-btn {
+  font-size: 0.74rem;
+  padding: 0.18rem 0.55rem;
+  text-decoration: none;
+}
+
+.rare-pair-head-refs {
+  font-family: var(--font-makor);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink-1);
+}
+
+/* Improved /topics/node Bento Layout & Zero-Hairball Constellation Graph */
+.graph-node-bento-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--s4);
+  align-items: stretch;
+}
+
+@media (max-width: 860px) {
+  .graph-node-bento-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.graph-node-primary-source-card {
+  border-inline-start: 3px solid var(--seal);
+}
+
+.graph-node-source-chip-btn {
+  appearance: none;
+  background: var(--paper-0);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r1);
+  padding: 5px 10px;
+  font-family: var(--font-makor);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-1);
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.graph-node-source-chip-btn:hover,
+.graph-node-source-chip-btn:focus-visible {
+  border-color: var(--slate);
+  background: var(--slate-wash);
+}
+
+.graph-node-source-snippet {
+  margin: 0.35rem 0 0;
+  padding: 0.55rem 0.8rem;
+  background: var(--paper-0);
+  border-inline-start: 3px solid var(--slate);
+  border-radius: var(--r1);
+  font-family: var(--font-makor);
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--ink-1);
+}
+
+.graph-node-chip-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--s2);
+}
+
+.graph-node-chip-grid.is-sources {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.graph-node-discourses-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--s3);
+}
+
+@media (max-width: 680px) {
+  .graph-node-discourses-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+button.graph-node-related-chip {
+  appearance: none;
+  width: 100%;
+  text-align: start;
+  cursor: pointer;
+  font: inherit;
+}
+
+/* Constellation Graph */
+.graph-node-constellation-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.graph-node-constellation-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.graph-node-kind-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.constellation-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 540;
+  min-height: 360px;
+  max-height: 560px;
+  margin-top: var(--s2);
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    color-mix(in srgb, var(--slate-wash) 45%, var(--paper-0)) 0%,
+    var(--paper-0) 72%
+  );
+  border: 1px solid var(--rule-1);
+  border-radius: var(--r2);
+  overflow: hidden;
+}
+
+.constellation-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.constellation-orbit {
+  fill: none;
+  stroke: var(--rule-1);
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+}
+
+.constellation-orbit.is-outer {
+  opacity: 0.7;
+}
+
+.constellation-sector-arc {
+  fill: none;
+  stroke: color-mix(in srgb, var(--slate) 28%, transparent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.constellation-sector-arc.kind-kushya {
+  stroke: color-mix(in srgb, var(--rubric) 32%, transparent);
+}
+
+.constellation-sector-arc.kind-halachabridge {
+  stroke: color-mix(in srgb, var(--seal) 32%, transparent);
+}
+
+.constellation-spoke {
+  fill: none;
+  stroke: color-mix(in srgb, var(--slate) 42%, transparent);
+  transition: opacity 160ms ease, stroke 160ms ease;
+}
+
+.constellation-spoke.kind-kushya {
+  stroke: color-mix(in srgb, var(--rubric) 46%, transparent);
+}
+
+.constellation-spoke.kind-halachabridge {
+  stroke: color-mix(in srgb, var(--seal) 46%, transparent);
+}
+
+.constellation-spoke.is-active {
+  stroke: var(--slate);
+  opacity: 1;
+}
+
+.constellation-spoke.is-peer {
+  stroke: var(--seal);
+  opacity: 0.9;
+}
+
+.constellation-spoke.is-dimmed {
+  opacity: 0.16;
+}
+
+.constellation-peer-arc {
+  fill: none;
+  stroke: var(--seal);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  opacity: 0.85;
+}
+
+.constellation-sector-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--paper-1);
+  border: 1px solid var(--rule-1);
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ink-3);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.constellation-hub {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  max-width: 210px;
+  padding: 10px 14px;
+  border-radius: var(--r2);
+  background: var(--paper-1);
+  border: 2px solid var(--slate);
+  box-shadow: var(--e1);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 3;
+}
+
+.constellation-hub-kind {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--slate);
+}
+
+.constellation-hub-title {
+  font-family: var(--font-makor);
+  font-size: 0.96rem;
+  line-height: 1.25;
+  color: var(--ink-1);
+}
+
+.constellation-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  max-width: min(175px, 19%);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--paper-1);
+  border: 1px solid var(--rule-2);
+  color: var(--ink-1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ink-1) 8%, transparent);
+  z-index: 2;
+  transition: transform 140ms ease, border-color 140ms ease, opacity 140ms ease, background 140ms ease;
+}
+
+.constellation-node.kind-kushya {
+  border-color: color-mix(in srgb, var(--rubric) 48%, var(--rule-2));
+}
+
+.constellation-node.kind-halachabridge {
+  border-color: color-mix(in srgb, var(--seal) 48%, var(--rule-2));
+}
+
+.constellation-node.is-inner {
+  font-weight: 700;
+}
+
+.constellation-node:hover,
+.constellation-node:focus-visible,
+.constellation-node.is-active {
+  z-index: 5;
+  transform: translate(-50%, -50%) scale(1.05);
+  border-color: var(--slate);
+  background: var(--slate-wash);
+}
+
+.constellation-node.is-peer {
+  border-color: var(--seal);
+  background: color-mix(in srgb, var(--seal) 12%, var(--paper-1));
+}
+
+.constellation-node.is-dimmed {
+  opacity: 0.35;
+}
+
+.constellation-node-label {
+  font-family: var(--font-makor);
+  font-size: 0.82rem;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.constellation-node-weight {
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--slate);
+  background: var(--slate-wash);
+  border-radius: 999px;
+  padding: 0 5px;
+  flex: 0 0 auto;
+}
+
+.constellation-status-bar {
+  margin-top: var(--s2);
+  padding: 5px 10px;
+  border-radius: var(--r1);
+  background: var(--paper-0);
+  border: 1px solid var(--rule-1);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  min-height: 1.9rem;
+  display: flex;
+  align-items: center;
+}
+
+.constellation-overflow {
+  margin-top: var(--s3);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--rule-1);
+}
+
+.constellation-mobile-fallback {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .constellation-stage,
+  .constellation-status-bar,
+  .graph-node-mode-toggle {
+    display: none;
+  }
+
+  .constellation-mobile-fallback {
+    display: block;
+    margin-top: var(--s2);
+  }
+}

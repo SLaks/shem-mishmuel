@@ -13,6 +13,7 @@ import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { Parallel } from "../../types/corpus.ts";
 import { safeHttpUrl } from "../../utils/format.ts";
 import { LabeledHebrewCard } from "../common/LabeledHebrewCard.tsx";
+import { MasterNameButton } from "../common/MasterNameButton.tsx";
 import { SourceLicenseBar } from "../common/SourceLicenseBar.tsx";
 
 export const ParallelDrawerContent = memo(function ParallelDrawerContent({ par }: { readonly par: Parallel }): ReactNode {
@@ -107,7 +108,12 @@ export const ParallelDrawerContent = memo(function ParallelDrawerContent({ par }
         </div>
         {authorUi && (
           <div dir={dir} style={{ color: "var(--ink-muted)", fontSize: "0.85rem", marginTop: "0.2rem" }}>
-            {authorUi}
+            <MasterNameButton
+              text={authorUi}
+              matchText={par.target_work.author_he ?? ""}
+              uiLang={uiLang}
+              dir={dir}
+            />
           </div>
         )}
       </div>

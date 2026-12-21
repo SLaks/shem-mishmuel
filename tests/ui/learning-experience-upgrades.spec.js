@@ -362,6 +362,44 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     await bottomLink.click();
     await expect(page.locator("#graph-node-page-title")).toBeVisible();
     await expect(page.locator(".graph-node-page .graph-node-link-card").first()).toBeVisible();
+
+    // Constellation graph renders non-hairball radial spokes + nodes on /topics/node
+    const constellation = page.locator("[data-constellation-graph='1']");
+    await expect(constellation).toBeVisible();
+    expect(await constellation.locator(".constellation-node").count()).toBeGreaterThan(0);
+
+    // Clicking a Classical Source ref chip on /topics/node opens the shared snippet popup
+    const nodeSourceChip = page
+      .locator('.graph-node-chip-grid.is-sources button[data-sefaria-ref]:not([data-sefaria-ref^="External:"])')
+      .first();
+    await expect(nodeSourceChip).toBeVisible();
+    await nodeSourceChip.click();
+    const nodeSrcPopup = page.locator("#entity-snippet-popup");
+    await expect(nodeSrcPopup).toBeVisible();
+    await expect(nodeSrcPopup.locator(".compass-popup-excerpt")).toBeVisible({ timeout: 15_000 });
+    await page.keyboard.press("Escape");
+    await expect(nodeSrcPopup).toHaveCount(0);
+
+    // /topics/expounders displays inline base source snippets and links angles to /topics/node
+    await page.goto("/topics/expounders");
+    await expect(page.locator(".expounder-base-snippet").first()).toBeVisible({ timeout: 20_000 });
+    const firstExtExpounder = page.locator("button.provider-pill.is-interactive").first();
+    await expect(firstExtExpounder).toBeVisible();
+    await firstExtExpounder.click();
+    await expect(nodeSrcPopup).toBeVisible();
+    await expect(
+      nodeSrcPopup.locator(".compass-popup-excerpt, .compass-popup-note, .compass-popup-empty").first(),
+    ).toBeVisible({ timeout: 15_000 });
+    await page.keyboard.press("Escape");
+    await expect(nodeSrcPopup).toHaveCount(0);
+
+    const firstAngleLink = page.locator("a.expounder-angle-link").first();
+    await expect(firstAngleLink).toBeVisible();
+    expect(await firstAngleLink.getAttribute("href")).toContain("/topics/node?id=angle");
+    await firstAngleLink.click();
+    await expect(page.locator("#graph-node-page-title")).toBeVisible();
+    await expect(page.locator(".graph-node-source-snippet")).toBeVisible({ timeout: 15_000 });
+
     // Navigate back to reader for the remaining assertions
     await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
     await waitForReaderReady(page, firstMaamar.title.header_he);

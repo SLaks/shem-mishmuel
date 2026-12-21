@@ -41,9 +41,12 @@ Run this review in a **fresh read-only `research` subagent** (`invoke_subagent`)
    - Verify active/hover highlighting sweeps **every** sibling `.cit-phrase` slice matching `data-cit-ids` (fallback `data-cit-id`), plus matching `.cit-sup`, `.self-ref-link`, and `.ayen-od-link` — never only a single clicked `anchorEl`.
    - Verify any raw-to-nikud offset slicing uses `buildRawToPointedMap()` (preserving *maqaf* `U+05BE`) and snaps snippet windows to word boundaries without chopping Hebrew words.
 
-5. **Stacked Nested Slips, Focus, A11y & Keyboard Flow**
+5. **Stacked Nested Slips, Shared Entity/Dynasty Popups, Focus, A11y & Keyboard Flow**
    - Verify links opening nested footnotes inside `CitationSlip` check plain left-click (`button === 0 && !ctrlKey && !metaKey && !shiftKey && !altKey`), preserve per-card tab state, deduplicate cycles, cap stack depth, and render the newest slip above previous context slips inside `#citation-slip`.
    - Verify every `<aside role="dialog">` has a unique `aria-labelledby` ID, `Close` / `Escape` pops one nested level before closing the stack (`popNestedSlipIfAny()`), and outside-click dismissal ignores clicks on every card in the stack.
+   - Verify new source or *maamar* chips reuse the shared `EntitySnippetPopup` (`chipPopupHandlers.ts` + `entityPopupStore.ts`) rather than introducing duplicate popups, preserve `href` for non-plain clicks, and lazily gate `sourcesIndexQueryOptions()` / `maamarQueryOptions()`.
+   - Verify master/author name buttons use `MasterNameButton` + `masterLookup.ts` (`era_and_lineage.json`), opening `DynastyMasterPopup` only on true matches (inert text otherwise, zero false positives on unrelated scholars sharing a city/title), and register with `pushTransientPopupPopHandler` so LIFO `Escape` and cross-popup outside-click guards work cleanly.
+   - Verify graph visualizations (`RelatedConceptsGraph` / `computeConstellationLayout`) cap visible nodes, group spokes without all-to-all hairballs, keep hover-only secondary arcs non-scrolling, and provide a responsive mobile list fallback.
    - Verify no `tabIndex`, `aria-expanded`, `aria-controls`, or `aria-selected` regressions break WAI-ARIA navigation.
 
 6. **React 19 Hygiene, Selection Stability & Security**

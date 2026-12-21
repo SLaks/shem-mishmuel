@@ -42,7 +42,48 @@ test.describe("Phase 3: Biurei Musagim, Era Context Card, Dynastic Lineage, Chaz
     const kotzkBtn = dynastySection.locator(".dynasty-node-btn", { hasText: "קוצק" }).first();
     await expect(kotzkBtn).toBeVisible();
     await kotzkBtn.click();
-    await expect(dynastySection.locator(".dynasty-inspector")).toContainText("קוצק");
+    const dynastyDialog = page.locator("#dynasty-master-popup");
+    await expect(dynastyDialog).toBeVisible();
+    await expect(dynastyDialog).toContainText("קוצק");
+    await page.keyboard.press("Escape");
+    await expect(dynastyDialog).toBeHidden();
+
+    // Clicking a matched master name in Reader opens the exact same DynastyMasterPopup
+    // and stacking an EntitySnippetPopup from its sample discourse chips pops one level at a time
+    await page.goto("/maamar/vayeshev-5680-01");
+    await expect(page.locator(".maamar-display-title")).toBeVisible();
+    const masterBtn = page.locator("button.master-name-link").first();
+    await expect(masterBtn).toBeVisible();
+    await masterBtn.click();
+    await expect(dynastyDialog).toBeVisible();
+
+    const sampleChip = dynastyDialog.locator(".dynasty-sample-links a").first();
+    await expect(sampleChip).toBeVisible();
+    await sampleChip.click();
+    const nestedSnippet = page.locator("#entity-snippet-popup");
+    await expect(nestedSnippet).toBeVisible();
+    await expect(nestedSnippet.locator(".compass-popup-excerpt")).toBeVisible({ timeout: 15_000 });
+    // Escape pops only the topmost snippet popup, keeping DynastyMasterPopup open
+    await page.keyboard.press("Escape");
+    await expect(nestedSnippet).toHaveCount(0);
+    await expect(dynastyDialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dynastyDialog).toBeHidden();
+
+    // Opening DynastyMasterPopup from inside a CitationSlip parallel card does NOT dismiss the slip
+    await page.goto("/maamar/vayeshev-5680-01?parallel=par-vayeshev-5680-01-02");
+    await expect(page.locator(".maamar-display-title")).toBeVisible();
+    const slipDialog = page.locator('#citation-slip aside[role="dialog"]').first();
+    await expect(slipDialog).toBeVisible();
+    const slipMaster = slipDialog.locator("button.master-name-link").first();
+    await expect(slipMaster).toBeVisible();
+    await slipMaster.click();
+    await expect(dynastyDialog).toBeVisible();
+    await expect(slipDialog).toBeVisible();
+    // Clicking the close button or pressing Escape keeps CitationSlip open
+    await page.keyboard.press("Escape");
+    await expect(dynastyDialog).toBeHidden();
+    await expect(slipDialog).toBeVisible();
   });
 
   test("Study Table pinning and Quiet Chazarah review work in Study Hub", async ({ page }) => {

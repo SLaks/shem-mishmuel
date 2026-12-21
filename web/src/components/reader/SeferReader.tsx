@@ -105,7 +105,9 @@ import {
   VerificationSeal,
 } from "../common/Icons.tsx";
 import { getCitationSealStatus } from "../../utils/sealStatus.ts";
+import { handleSourceChipClick } from "../common/chipPopupHandlers.ts";
 import { LabeledHebrewCard } from "../common/LabeledHebrewCard.tsx";
+import { MasterNameButton } from "../common/MasterNameButton.tsx";
 import { SourceLicenseBar } from "../common/SourceLicenseBar.tsx";
 import { BacklinksFooter } from "./BacklinksFooter.tsx";
 import { CitationSlip } from "./CitationSlip.tsx";
@@ -751,10 +753,37 @@ const IyunimSection = memo(function IyunimSection({
                 {dict.triadRootLabel}
               </div>
               <strong dir="rtl">
-                {(triad.root_nodes ?? [])
-                  .slice(0, 2)
-                  .map((n) => seferTitleUi(n.target_sefer_he ?? ""))
-                  .join(" · ")}
+                {(triad.root_nodes ?? []).slice(0, 2).map((n, idx) => (
+                  <span key={`${n.sefaria_ref ?? n.target_sefer_he ?? ""}-${String(idx)}`}>
+                    {idx > 0 ? " · " : ""}
+                    {n.sefaria_ref !== undefined && n.sefaria_ref !== "" ? (
+                      <button
+                        type="button"
+                        className="inline-source-chip-btn"
+                        aria-haspopup="dialog"
+                        dir="rtl"
+                        onClick={(e) => {
+                          handleSourceChipClick(e, {
+                            id: `reader-triad-rn:${triad.triad_id}:${n.sefaria_ref ?? String(idx)}`,
+                            labelHe: n.display_ref_he ?? seferTitleUi(n.target_sefer_he ?? ""),
+                            authorNameHe: n.author_he,
+                            sefariaRef: n.sefaria_ref,
+                            biurNoteHe: n.one_line_note_he,
+                          });
+                        }}
+                      >
+                        {seferTitleUi(n.target_sefer_he ?? "")}
+                      </button>
+                    ) : (
+                      <MasterNameButton
+                        text={seferTitleUi(n.target_sefer_he ?? "")}
+                        matchText={n.author_he ?? n.target_sefer_he ?? ""}
+                        uiLang={uiLang}
+                        dir="rtl"
+                      />
+                    )}
+                  </span>
+                ))}
               </strong>
             </div>
             <span className="triad-arrow">{triadArrow}</span>
@@ -770,22 +799,54 @@ const IyunimSection = memo(function IyunimSection({
               dir={dir}
             >
               <div style={{ fontSize: "0.72rem", color: "var(--ink-muted)" }}>
-                {dict.triadAvneiNezerLabel}
+                <MasterNameButton
+                  text={dict.triadAvneiNezerLabel}
+                  matchText="אבני נזר"
+                  uiLang={uiLang}
+                  dir={dir}
+                />
               </div>
               <strong dir="rtl">
-                {(triad.avnei_nezer_nodes ?? [])
-                  .slice(0, 2)
-                  .map(
-                    (n) =>
-                      `${n.source_text_available === false ? "○ " : ""}${formatRefUi(n.sefaria_ref, n.display_ref_he)}`,
-                  )
-                  .join(" · ")}
+                {(triad.avnei_nezer_nodes ?? []).slice(0, 2).map((n, idx) => {
+                  const lbl = `${n.source_text_available === false ? "○ " : ""}${formatRefUi(n.sefaria_ref, n.display_ref_he)}`;
+                  return (
+                    <span key={`${n.sefaria_ref ?? lbl}-${String(idx)}`}>
+                      {idx > 0 ? " · " : ""}
+                      {n.sefaria_ref !== undefined && n.sefaria_ref !== "" ? (
+                        <button
+                          type="button"
+                          className="inline-source-chip-btn"
+                          aria-haspopup="dialog"
+                          dir="rtl"
+                          onClick={(e) => {
+                            handleSourceChipClick(e, {
+                              id: `reader-triad-an:${triad.triad_id}:${n.sefaria_ref ?? String(idx)}`,
+                              labelHe: lbl,
+                              authorNameHe: "אבני נזר",
+                              sefariaRef: n.sefaria_ref,
+                              biurNoteHe: n.one_line_note_he,
+                            });
+                          }}
+                        >
+                          {lbl}
+                        </button>
+                      ) : (
+                        lbl
+                      )}
+                    </span>
+                  );
+                })}
               </strong>
             </div>
             <span className="triad-arrow">{triadArrow}</span>
             <div className="triad-tier-box is-target" dir={dir}>
               <div style={{ fontSize: "0.72rem", color: "var(--ink-muted)" }}>
-                {dict.triadTargetLabel}
+                <MasterNameButton
+                  text={dict.triadTargetLabel}
+                  matchText="שם משמואל"
+                  uiLang={uiLang}
+                  dir={dir}
+                />
               </div>
               <strong dir="rtl">{triad.title_he}</strong>
             </div>
@@ -864,7 +925,14 @@ const IyunimSection = memo(function IyunimSection({
                     marginInlineStart: "0.4rem",
                   }}
                 >
-                  ({authorUi})
+                  (
+                  <MasterNameButton
+                    text={authorUi}
+                    matchText={p.target_work.author_he ?? ""}
+                    uiLang={uiLang}
+                    dir={dir}
+                  />
+                  )
                 </span>
               </div>
 

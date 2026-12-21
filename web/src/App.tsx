@@ -39,6 +39,7 @@ import {
   PinBesideIcon,
 } from "./components/common/Icons.tsx";
 import { DisplayPrefsPopover } from "./components/common/DisplayPrefsPopover.tsx";
+import { GlobalEntityPopupHost } from "./components/common/GlobalEntityPopupHost.tsx";
 import { ToastBanner } from "./components/common/ToastBanner.tsx";
 import { SourceDrawerRoot } from "./components/drawer/SourceDrawerRoot.tsx";
 import { TopBar } from "./components/layout/TopBar.tsx";
@@ -78,8 +79,8 @@ import {
   hidePreviewPopover,
   hideRtPopover,
   hideSelectionToolbar,
-  popCompassPopupIfAny,
   popNestedSlipIfAny,
+  popTransientPopupIfAny,
   showSelectionToolbar,
 } from "./reader/popoverStore.ts";
 import {
@@ -89,6 +90,7 @@ import {
   rememberPendingSelection,
   type SelectionCaptureContext,
 } from "./reader/selectionCapture.ts";
+import { closeAllEntityPopups } from "./state/entityPopupStore.ts";
 import {
   bumpMistakeRevision,
   bumpStudyRevision,
@@ -1760,6 +1762,8 @@ export function App(): ReactNode {
         return;
       }
 
+      closeAllEntityPopups();
+
       if (scrollSpyTimer !== undefined) clearTimeout(scrollSpyTimer);
       routeTransitionDepth += 1;
 
@@ -3283,7 +3287,7 @@ export function App(): ReactNode {
           st.activeDrawerSelfRef !== null) &&
         st.activeModalType === null &&
         target.closest(
-          "#citation-slip, #sliding-pane-stack, #word-lookup-popover, .cit-phrase, .cit-sup, .heara-item, .ayen-od-link, .self-ref-link, #modal-card, #modal-backdrop, #display-prefs-popover, #btn-display-prefs",
+          "#citation-slip, #sliding-pane-stack, #word-lookup-popover, [data-dynasty-popup-root='1'], .dynasty-popup-backdrop, [data-entity-popup-root='1'], .cit-phrase, .cit-sup, .heara-item, .ayen-od-link, .self-ref-link, #modal-card, #modal-backdrop, #display-prefs-popover, #btn-display-prefs",
         ) === null
       ) {
         closeDrawerByNav();
@@ -3450,6 +3454,9 @@ export function App(): ReactNode {
           patchAppBridgeSnapshot({ wordLookupTarget: null });
           return;
         }
+        if (popTransientPopupIfAny()) {
+          return;
+        }
         closeMobileToc({ restoreFocus: true });
         closeMobileControls({ restoreFocus: true });
         if (st.isProvenanceModalOpen || st.activeModalType !== null) {
@@ -3464,7 +3471,6 @@ export function App(): ReactNode {
             closeDrawerByNav();
           }
         } else if (st.isCompassOpen) {
-          if (popCompassPopupIfAny()) return;
           st.isCompassOpen = false;
           patchAppBridgeSnapshot({ isCompassOpen: false });
         }
@@ -3971,6 +3977,8 @@ export function App(): ReactNode {
       </div>
 
       <DisplayPrefsPopover />
+
+      <GlobalEntityPopupHost />
 
       <ToastBanner />
     </>
