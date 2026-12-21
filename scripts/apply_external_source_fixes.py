@@ -102,7 +102,7 @@ def main() -> int:
     shard_docs: dict[str, dict[str, Any]] = {}
     scored_overrides = 0
     escalated_overrides: list[str] = []
-    scorer_ctx = CitationCorpusContext.from_sqlite()
+    scorer_ctx = CitationCorpusContext.from_sqlite(dry_run=bool(args.dry_run))
 
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))

@@ -2902,6 +2902,123 @@ def check_corpus_coverage_stage() -> int:
     return 0
 
 
+def _check_generic_blind_stage(
+    run_dir: Path,
+    *,
+    stage_name: str,
+    key_rel: str,
+    verdicts_rel: str,
+    verdict_pattern: str,
+    model_cls: type[Any],
+    ack_red_flags: bool = False,
+) -> int:
+    """Verify Canary gate + verdict completeness + red-flag thresholds for expounder/Phase 2/cross-year blind stages."""
+    from smlib.blind import load_typed_verdicts_map
+    from smlib.io import read_json
+
+    key_path = run_dir / key_rel
+    if not key_path.is_file():
+        print(f"SKIP: {stage_name} key not present at {key_path}")
+        return 0
+    key_raw = read_json(key_path)
+    entries = key_raw.get("entries") or key_raw.get("items") or []
+    if isinstance(entries, dict):
+        entries = list(entries.values())
+    verdicts_dir = run_dir / verdicts_rel
+    verdicts = (
+        load_typed_verdicts_map(verdicts_dir, model_cls, pattern=verdict_pattern) if verdicts_dir.is_dir() else {}
+    )
+
+    missing_real: list[str] = []
+    missing_canary: list[str] = []
+    total_decoys = 0
+    false_accepts = 0
+    accepted = 0
+    rejected = 0
+    for ent in entries:
+        if not isinstance(ent, dict):
+            continue
+        bid = str(ent.get("blind_id") or ent.get("bid") or "")
+        if not bid:
+            continue
+        is_can = bool(ent.get("is_canary"))
+        v_obj = verdicts.get(bid)
+        if v_obj is None:
+            if is_can:
+                missing_canary.append(bid)
+            else:
+                missing_real.append(bid)
+            continue
+        is_acc = bool(getattr(v_obj, "accepted", getattr(v_obj, "is_accepted", getattr(v_obj, "pass_to_s2", False))))
+        if is_can:
+            total_decoys += 1
+            if is_acc:
+                false_accepts += 1
+        elif is_acc:
+            accepted += 1
+        else:
+            rejected += 1
+
+    errors: list[str] = []
+    if missing_canary:
+        errors.append(f"Missing {len(missing_canary)} Canary decoy verdict(s): {missing_canary[:5]}")
+    if missing_real:
+        errors.append(f"Missing {len(missing_real)} real verdict(s): {missing_real[:5]}")
+    canary_rate = (false_accepts / total_decoys) if total_decoys else 0.0
+    if total_decoys > 0 and canary_rate >= 0.03:
+        errors.append(f"Canary decoy false-accept rate {false_accepts}/{total_decoys} ({canary_rate:.1%}) >= 3%")
+
+    base_rc = 3 if (total_decoys > 0 and canary_rate >= 0.03) else (2 if (missing_canary or missing_real) else 0)
+    rf_rc = _finalize_stage_red_flags(
+        stage_name,
+        run_dir,
+        errors=errors,
+        total_items=len(entries),
+        accepted_count=accepted,
+        rejected_count=rejected,
+        canary_false_accepts=false_accepts,
+        canary_total=total_decoys,
+        ack_red_flags=ack_red_flags,
+        base_rc=base_rc,
+    )
+    if rf_rc != 0:
+        return rf_rc
+    print(
+        f"{stage_name.upper()} PASSED! accepted={accepted}, rejected={rejected}, decoys={false_accepts}/{total_decoys}"
+    )
+    return 0
+
+
+def check_phase2_blind_stage(run_dir: Path, *, ack_red_flags: bool = False) -> int:
+    from smlib.schemas import (
+        CorrespondenceBlindVerdict,
+        ExpounderV2BlindVerdict,
+        GirsaVariantBlindVerdict,
+        ImplicitAllusionBlindVerdict,
+    )
+
+    task_models: tuple[tuple[str, type[Any]], ...] = (
+        ("expounders2", ExpounderV2BlindVerdict),
+        ("girsa_diff", GirsaVariantBlindVerdict),
+        ("scite_allusions", ImplicitAllusionBlindVerdict),
+        ("correspondences", CorrespondenceBlindVerdict),
+    )
+    worst_rc = 0
+    for task, m_cls in task_models:
+        rc = _check_generic_blind_stage(
+            run_dir,
+            stage_name=f"phase2-blind:{task}",
+            key_rel=f"phase2_apparatus/{task}/blind_key.json",
+            verdicts_rel=f"phase2_apparatus/{task}/verdicts",
+            verdict_pattern="*verdict_*.json",
+            model_cls=m_cls,
+            ack_red_flags=ack_red_flags,
+        )
+        if rc != 0:
+            worst_rc = max(worst_rc, rc)
+    return worst_rc
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Verify stage outputs, build retry batches & log failures")
     ap.add_argument(
@@ -2921,6 +3038,10 @@ def main() -> int:
             "selfref-blind",
             "typo-triage",
             "typo-blind",
+            "expounder-s1",
+            "expounder-s2",
+            "phase2-blind",
+            "cross-year-blind",
             "post-merge",
             "corpus-coverage",
         ],
@@ -2949,6 +3070,10 @@ def main() -> int:
             "selfref-blind",
             "typo-triage",
             "typo-blind",
+            "expounder-s1",
+            "expounder-s2",
+            "phase2-blind",
+            "cross-year-blind",
         )
         and not args.run_dir
     ):
@@ -2985,6 +3110,44 @@ def main() -> int:
         return check_typo_triage_stage(Path(args.run_dir), ack_red_flags=args.ack_red_flags)
     if args.stage == "typo-blind":
         return check_typo_blind_stage(Path(args.run_dir), ack_red_flags=args.ack_red_flags)
+    if args.stage == "expounder-s1":
+        from smlib.schemas import ExpounderStage1Verdict
+
+        return _check_generic_blind_stage(
+            Path(args.run_dir),
+            stage_name="expounder-s1",
+            key_rel="expounder_s1_manifest.json",
+            verdicts_rel="exp_s1_verdicts",
+            verdict_pattern="es1verdict_*.json",
+            model_cls=ExpounderStage1Verdict,
+            ack_red_flags=args.ack_red_flags,
+        )
+    if args.stage == "expounder-s2":
+        from smlib.schemas import ExpounderStage2Verdict
+
+        return _check_generic_blind_stage(
+            Path(args.run_dir),
+            stage_name="expounder-s2",
+            key_rel="expounder_internal_key.json",
+            verdicts_rel="exp_s2_verdicts",
+            verdict_pattern="es2verdict_*.json",
+            model_cls=ExpounderStage2Verdict,
+            ack_red_flags=args.ack_red_flags,
+        )
+    if args.stage == "phase2-blind":
+        return check_phase2_blind_stage(Path(args.run_dir), ack_red_flags=args.ack_red_flags)
+    if args.stage == "cross-year-blind":
+        from smlib.schemas import CrossYearBlindVerdict
+
+        return _check_generic_blind_stage(
+            Path(args.run_dir),
+            stage_name="cross-year-blind",
+            key_rel="cross_year_blind/cy_blind_key.json",
+            verdicts_rel="cross_year_blind/verdicts",
+            verdict_pattern="cyverdict_*.json",
+            model_cls=CrossYearBlindVerdict,
+            ack_red_flags=args.ack_red_flags,
+        )
     return scan_post_merge(
         Path(args.run_dir) if args.run_dir else None,
         ack_red_flags=args.ack_red_flags,

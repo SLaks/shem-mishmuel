@@ -38,11 +38,15 @@ line-length = 120
 exclude = ["scripts/legacy", ".venv", "node_modules", "data", "local_db"]
 
 [tool.ruff.lint]
-select = ["E", "F", "B", "S101", "PIE", "PERF", "UP", "RUF100", "PLW2901", "SIM114", "RUF012", "RUF021", "RUF059"]
+select = [
+    "E", "F", "B", "S101", "S108", "PIE", "PERF", "UP",
+    "RUF100", "PLW2901", "SIM109", "SIM113", "SIM114", "SIM210", "SIM905",
+    "RET505", "PT011", "PT018", "RUF012", "RUF021", "RUF059",
+]
 ignore = ["E501", "E402", "UP007", "UP017", "UP035"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/python/*.py" = ["S101", "PERF"]
+"tests/python/*.py" = ["S101", "S108", "PERF", "PT011", "PT018", "SIM905"]
 ".agents/skills/shem-mishmuel-pipeline/scripts/run_batch_wave.py" = ["F821", "F704"]
 
 [tool.ty.environment]

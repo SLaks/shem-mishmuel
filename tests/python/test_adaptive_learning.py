@@ -639,7 +639,7 @@ class TestRemainingSixPipelinesSelfHealing(unittest.TestCase):
                 },
                 anchor_by_obj_id={"cit-m1-01": norm_ex},
             )
-            self.assertEqual(core_res["recorded"], 4)
+            self.assertEqual(core_res["recorded"], 3)
             self.assertIn(
                 make_core_pair_key(norm_ex, "Genesis 99:9"),
                 store.get_active_set("core_citation", "rejected_citation_pairs"),

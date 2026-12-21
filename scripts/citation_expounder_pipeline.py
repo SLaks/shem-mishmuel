@@ -1032,6 +1032,7 @@ def merge_s2(
     if changed_writes:
         data_root = changed_writes[0][0].parents[2]
         if (data_root / "indexes").is_dir() and (data_root / "manifest.json").is_file():
+            import build_beit_midrash_graph as bbmg
             from smlib.audits_store import load_audits_doc
             from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
 
@@ -1042,12 +1043,17 @@ def merge_s2(
                     all_shard_docs[str(d_other.get("maamar_id") or sp.stem)] = d_other
             audits_dir = data_root / "audits"
             audits_doc = load_audits_doc(audits_dir, manifest={}, root=ROOT) if audits_dir.exists() else {}
+
+            def _build_exp_graph(docs: dict[str, dict[str, Any]], *, out_path: Path | None = None) -> dict[str, Any]:
+                return bbmg.build_graph(docs, db_path=DEFAULT_DB_PATH, out_path=out_path)
+
             rebuild_and_commit_corpus_indexes(
                 data_dir=data_root,
                 shard_docs=all_shard_docs,
                 audits_doc=audits_doc,
                 sqlite_path=DEFAULT_DB_PATH,
                 changed_shard_writes=changed_writes,
+                build_graph_fn=_build_exp_graph,
                 stage="citation_expounder_merge_s2",
             )
         else:

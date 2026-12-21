@@ -96,7 +96,8 @@ class TestRunAffectedChecks(unittest.TestCase):
         self.assertIn("docs", plan.categories)
         argvs = [c.argv for c in plan.checks]
         self.assertIn(("uv", "run", "ruff", "check"), argvs)
-        self.assertIn(("uv", "run", "ty", "check"), argvs)
+        self.assertIn(("uv", "run", "ty", "check", "--python-platform", "linux"), argvs)
+        self.assertIn(("uv", "run", "ty", "check", "--python-platform", "win32"), argvs)
         self.assertIn(("uv", "run", "pytest", "-n", "auto"), argvs)
         self.assertIn(("uv", "run", "python", "scripts/verify_docs.py"), argvs)
         self.assertNotIn(("npm", "run", "check"), argvs)

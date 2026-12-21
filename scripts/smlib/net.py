@@ -186,13 +186,15 @@ atexit.register(_close_httpx_client)
 def _load_httpx() -> Any:
     global _httpx, _HTTPX_IMPORT_ATTEMPTED
     if not _HTTPX_IMPORT_ATTEMPTED:
-        _HTTPX_IMPORT_ATTEMPTED = True
-        try:
-            import httpx
+        with _HTTPX_CLIENT_LOCK:
+            if not _HTTPX_IMPORT_ATTEMPTED:
+                try:
+                    import httpx
 
-            _httpx = httpx
-        except ImportError:  # pragma: no cover - stdlib fallback
-            _httpx = None
+                    _httpx = httpx
+                except ImportError:  # pragma: no cover - stdlib fallback
+                    _httpx = None
+                _HTTPX_IMPORT_ATTEMPTED = True
     return _httpx
 
 
@@ -438,8 +440,9 @@ def http_post_json_data(
     headers: dict[str, str] | None = None,
     rate_limiter: HostRateLimiter | None = None,
     opener: Callable[..., Any] | None = None,
+    retry_non_idempotent: bool = True,
 ) -> Any:
-    """POST `payload` as JSON, raising `RuntimeError` on failure and returning parsed JSON."""
+    """POST `payload` as JSON to a read-only/idempotent RPC endpoint, raising `RuntimeError` on failure."""
     res = http_post_json(
         url,
         payload,
@@ -448,6 +451,7 @@ def http_post_json_data(
         timeout=float(timeout),
         rate_limiter=rate_limiter,
         opener=opener,
+        retry_non_idempotent=retry_non_idempotent,
     )
     if not res.ok:
         raise RuntimeError(f"Failed POST {url}: status={res.status} err={res.error}")
@@ -494,8 +498,9 @@ def http_post_status_json(
     rate_limiter: HostRateLimiter | None = None,
     opener: Callable[..., Any] | None = None,
     max_retries: int = 3,
+    retry_non_idempotent: bool = True,
 ) -> tuple[int, Any]:
-    """POST `payload` as JSON and return `(status, data)` (`status=0, data=None` on transient failure)."""
+    """POST `payload` as JSON to an idempotent RPC endpoint and return `(status, data)`."""
     res = http_post_json(
         url,
         payload,
@@ -504,6 +509,7 @@ def http_post_status_json(
         max_retries=max_retries,
         rate_limiter=rate_limiter,
         opener=opener,
+        retry_non_idempotent=retry_non_idempotent,
     )
     if res.ok:
         return int(res.status), res.data

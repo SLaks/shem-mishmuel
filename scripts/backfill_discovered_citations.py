@@ -607,13 +607,16 @@ def main(argv: list[str] | None = None) -> int:
     lic_resolver = slr.SourceLicenseResolver()
     g_path = Path(args.graph_path) if args.graph_path else None
     db_path = Path(args.db_path)
-    ctx = CitationCorpusContext.from_sqlite(db_path)
+    ctx = CitationCorpusContext.from_sqlite(db_path, dry_run=bool(args.dry_run))
     memory_doc = load_corpus_quote_memory()
 
     totals = {"shards": len(shard_paths), "modified": 0, "upgraded": 0, "archived_expounders": 0, "bridges": 0}
     changed_writes: list[tuple[Path, dict[str, Any]]] = []
     all_shard_docs: dict[str, dict[str, Any]] = {}
-    with open_sqlite(db_path, readonly=True) as sconn, cg.open_citation_graph(g_path) as gconn:
+    with (
+        open_sqlite(db_path, readonly=True) as sconn,
+        cg.open_citation_graph(g_path, readonly=bool(args.dry_run)) as gconn,
+    ):
         scur = sconn.cursor()
         for sp in shard_paths:
             doc = fast_loads(sp.read_text(encoding="utf-8"))

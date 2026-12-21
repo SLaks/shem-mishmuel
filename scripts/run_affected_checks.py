@@ -95,6 +95,9 @@ def _is_contract_trigger(rel: str) -> bool:
         "web/src/types/corpus.ts",
         "web/citation-highlight.js",
         "tests/js/corpus-smoke.contract.ts",
+        "scripts/smlib/schemas.py",
+        "scripts/smlib/corpus_commit.py",
+        "scripts/citation_highlighter.py",
     )
 
 
@@ -133,7 +136,16 @@ def build_check_plan(
             )
         )
 
-    if has_python:
+    has_local_db_registry = any(
+        f
+        in (
+            "local_db/works_registry.json",
+            "local_db/authority_cues_registry.json",
+            "local_db/rabbinic_nikud_rules.json",
+        )
+        for f in norm_files
+    )
+    if has_python or has_schema or has_local_db_registry:
         categories.append("python")
         checks.extend(
             [
@@ -148,8 +160,13 @@ def build_check_plan(
                     category="python",
                 ),
                 CheckCommand(
-                    label="Ty type check",
-                    argv=("uv", "run", "ty", "check"),
+                    label="Ty type check (linux)",
+                    argv=("uv", "run", "ty", "check", "--python-platform", "linux"),
+                    category="python",
+                ),
+                CheckCommand(
+                    label="Ty type check (win32)",
+                    argv=("uv", "run", "ty", "check", "--python-platform", "win32"),
                     category="python",
                 ),
                 CheckCommand(

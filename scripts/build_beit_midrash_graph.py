@@ -368,7 +368,7 @@ def _build_rare_pair_bridges(
             anchor_df[r] += 1
 
     n_docs = max(1, len(shard_docs))
-    max_df = max(8, int(n_docs * 0.16))
+    max_df = min(60, max(8, int(n_docs * 0.16)))
     eligible = {r for r, df in anchor_df.items() if 2 <= df <= max_df}
 
     pairs: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
@@ -757,26 +757,42 @@ def _build_citation_expounder_graph(
                         "one_line_note_he": str(ex.get("one_line_note_he") or eff_lbl),
                     }
 
-    # Enrich with additional angle clusters persisted in citation_graph.sqlite if present
+    # Enrich with additional angle clusters persisted in citation_graph.sqlite via chunked bulk IN query (avoids N+1)
     eff_gp = cg.DEFAULT_GRAPH_DB_PATH if citation_graph_path is None else citation_graph_path
-    if eff_gp.exists():
+    if eff_gp.exists() and by_base:
         with cg.open_citation_graph(eff_gp, readonly=True) as gconn:
-            for bref, entry in by_base.items():
-                for agrp in cg.get_angle_groups_for_base_ref(gconn, bref):
-                    aid = str(agrp["angle_id"])
+            brefs_sorted = sorted(by_base.keys())
+            for start in range(0, len(brefs_sorted), 400):
+                chunk = brefs_sorted[start : start + 400]
+                placeholders = ",".join("?" for _ in chunk)
+                rows_ag = gconn.execute(
+                    f"""
+                    SELECT e.base_ref, e.angle_id, e.related_ref, n.display_ref_he
+                    FROM citation_graph_edges e
+                    LEFT JOIN citation_graph_nodes n ON n.ref_key = e.related_ref
+                    WHERE e.base_ref IN ({placeholders})
+                      AND e.edge_kind = 'expounds_primary'
+                    ORDER BY e.base_ref, e.related_ref
+                    """,
+                    chunk,
+                ).fetchall()
+                for bref_r, aid_r, rel_ref, disp_he in rows_ag:
+                    entry = by_base.get(str(bref_r))
+                    if not entry:
+                        continue
+                    aid = str(aid_r or "")
                     if aid not in entry["angles"]:
                         continue
                     ang = entry["angles"][aid]
-                    for ext in agrp.get("ext_members") or []:
-                        er = str(ext.get("ref") or "").strip()
-                        if er and er not in ang["external_expounders"] and not er.startswith("sm:"):
-                            ang["external_expounders"][er] = {
-                                "sefaria_ref": er,
-                                "display_he": str(ext.get("display_ref_he") or er),
-                                "sefaria_url": f"https://www.sefaria.org/{er.replace(' ', '_').replace(':', '.')}",
-                                "relationship_tier": "parallel_drasha",
-                                "one_line_note_he": str(ang["angle_label_he"]),
-                            }
+                    er = str(rel_ref or "").strip()
+                    if er and er not in ang["external_expounders"] and not er.startswith("sm:"):
+                        ang["external_expounders"][er] = {
+                            "sefaria_ref": er,
+                            "display_he": str(disp_he or er),
+                            "sefaria_url": f"https://www.sefaria.org/{er.replace(' ', '_').replace(':', '.')}",
+                            "relationship_tier": "parallel_drasha",
+                            "one_line_note_he": str(ang["angle_label_he"]),
+                        }
 
     out: list[dict[str, Any]] = []
     for bref, entry in sorted(by_base.items()):

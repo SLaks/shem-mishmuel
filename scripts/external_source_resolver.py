@@ -2570,9 +2570,12 @@ def find_intra_sm_citation_memory(
 class LocalMultiProviderMatcher:
     """Zero-network matcher across overrides, Sefaria SQLite `segments`, and `external_segments`."""
 
-    def __init__(self, db_path: Path | None = None) -> None:
+    def __init__(self, db_path: Path | None = None, *, readonly: bool = False) -> None:
         self._exit_stack = ExitStack()
-        self.conn = self._exit_stack.enter_context(open_sqlite(db_path if db_path is not None else DB_PATH))
+        self._readonly = bool(readonly)
+        self.conn = self._exit_stack.enter_context(
+            open_sqlite(db_path if db_path is not None else DB_PATH, readonly=self._readonly)
+        )
         try:
             self._init_indexes()
         except BaseException:
@@ -2580,7 +2583,8 @@ class LocalMultiProviderMatcher:
             raise
 
     def _init_indexes(self) -> None:
-        ensure_external_tables(self.conn)
+        if not self._readonly:
+            ensure_external_tables(self.conn)
         self.by_uid, self.by_skey = load_overrides()
         self._work_bucket_cache: dict[tuple[str, tuple[str, ...], str], tuple[list[str], list[str], bool]] = {}
 

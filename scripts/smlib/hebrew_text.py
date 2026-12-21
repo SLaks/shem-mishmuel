@@ -141,6 +141,12 @@ def strip_edge_punct(tok: str | None) -> str:
 
 
 _CHUNK_SUFFIX_RE = re.compile(r"\s*(?:\(קטע\s+[^)]+\)|#\d+)\s*$")
+RAW_CHUNK_MARKER_RE = re.compile(r"#\d+$|\(קטע\s+[^)]+\)")
+
+
+def has_raw_chunk_marker(display_ref_he: str | None) -> bool:
+    """Return True if `display_ref_he` still contains a raw Otzaria `#NNN` or `(קטע ...)` chunk marker."""
+    return bool(RAW_CHUNK_MARKER_RE.search(str(display_ref_he or "").strip()))
 
 
 def strip_raw_chunk_suffix(display_ref_he: str | None) -> str:

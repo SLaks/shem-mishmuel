@@ -53,7 +53,9 @@ jobs:
       - name: Run pytest suite (${{ matrix.mode }})
         env:
           PYTHONOPTIMIZE: ${{ matrix.mode == 'optimized' && '1' || '' }}
-        run: uv run pytest -n auto
+        run: >-
+          uv run pytest -n auto
+          ${{ matrix.os == 'ubuntu-latest' && matrix.mode == 'standard' && '--cov=scripts --cov=.agents/skills/shem-mishmuel-pipeline/scripts --cov-report=term-missing:skip-covered' || '' }}
 
   web-checks:
     name: Web Typecheck, Lint, Unit & Build

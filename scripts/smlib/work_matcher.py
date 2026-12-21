@@ -934,13 +934,24 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: Sequence
             if "מדרש הנעלם" in tail:
                 out.extend(["Zohar, Midrash HaNe'elam", "Zohar Chadash"])
             else:
-                par_part, _, num_part = tail.partition(" ")
                 if tail in he_parsha:
                     out.append(f"Zohar, {he_parsha[tail]}")
-                elif par_part in he_parsha:
-                    locs = _parse_he_locators(num_part)
-                    en_p = he_parsha[par_part]
-                    out.extend(f"Zohar, {en_p} {loc}" for loc in locs) if locs else out.append(f"Zohar, {en_p}")
+                else:
+                    matched_zp = False
+                    for he_p in sorted(he_parsha.keys(), key=len, reverse=True):
+                        if tail.startswith(he_p + " "):
+                            num_part = tail[len(he_p) :].strip()
+                            locs = _parse_he_locators(num_part)
+                            en_p = he_parsha[he_p]
+                            out.extend(f"Zohar, {en_p} {loc}" for loc in locs) if locs else out.append(f"Zohar, {en_p}")
+                            matched_zp = True
+                            break
+                    if not matched_zp:
+                        par_part, _, num_part = tail.partition(" ")
+                        if par_part in he_parsha:
+                            locs = _parse_he_locators(num_part)
+                            en_p = he_parsha[par_part]
+                            out.extend(f"Zohar, {en_p} {loc}" for loc in locs) if locs else out.append(f"Zohar, {en_p}")
             continue
 
         # 3. Cross-work titles

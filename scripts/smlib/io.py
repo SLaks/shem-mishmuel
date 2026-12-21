@@ -108,6 +108,8 @@ def file_lock(
         interval = max(0.5, min(30.0, float(stale_after_s) / 3.0))
         while not stop_heartbeat.wait(interval):
             try:
+                if lock_p.read_text(encoding="ascii") != owner_token:
+                    break
                 os.utime(lock_p, None)
             except OSError:
                 break
@@ -907,6 +909,12 @@ _SEFARIA_INDEX_SPECS: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         "passage_embeddings_chunks",
         ("source_table", "ref_key"),
         "CREATE INDEX IF NOT EXISTS idx_emb_chunks_tbl_ref_nocase ON passage_embeddings_chunks(source_table, ref_key COLLATE NOCASE)",
+    ),
+    (
+        "idx_cite_fast_tbl_ref_nocase",
+        "citation_embeddings_fast",
+        ("source_table", "ref_key"),
+        "CREATE INDEX IF NOT EXISTS idx_cite_fast_tbl_ref_nocase ON citation_embeddings_fast(source_table, ref_key COLLATE NOCASE)",
     ),
     (
         "idx_sm_corpus_section_year",

@@ -42,10 +42,13 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import build_beit_midrash_graph as bbmg
+import citation_chain_builder
 import citation_highlighter
 import merge_vague_citations
 import source_license_resolver
-from smlib.adaptive_learning import AdaptiveLearningStore, resolve_learning_path
+from smlib.adaptive_learning import AdaptiveLearningStore, get_cached_learning_store, resolve_learning_path
+from smlib.audits_store import load_audits_doc
 from smlib.batching import pack_batches
 from smlib.blind import (
     clean_for_blind_llm,
@@ -55,7 +58,8 @@ from smlib.blind import (
     load_typed_verdicts_map,
 )
 from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations
-from smlib.corpus_commit import classify_scite_citation_intent
+from smlib.corpus_commit import classify_scite_citation_intent, rebuild_and_commit_corpus_indexes
+from smlib.editorial_sync import sync_shard_editorial
 from smlib.hebrew_norm import (
     STOPWORDS_HE,
     expand_divine_name,
@@ -69,6 +73,7 @@ from smlib.io import (
     atomic_write_text,
     ensure_utf8_stdio,
     file_lock,
+    get_sqlite_corpus_epoch,
     open_readonly_or_empty_sqlite,
     read_json,
 )
@@ -195,10 +200,13 @@ def _extract_target_locus_suffix(base_ref: str) -> tuple[str, dict[str, tuple[st
 def mine_supercommentary_candidates(
     shard_docs: Mapping[str, Mapping[str, Any]],
     sqlite_cur: sqlite3.Cursor,
+    *,
+    learning_path: Path | None = None,
 ) -> list[dict[str, Any]]:
     """Mine Midrash & Rashi supercommentaries from `sefaria.sqlite` for citations in scope."""
     if not _table_exists(sqlite_cur, "segments"):
         return []
+    lrn_store = get_cached_learning_store(learning_path) if learning_path is not None else None
 
     target_queries: list[tuple[str, str, str, int, str, str, str, str, str, str]] = []
     # (mid, cid, base_ref, seg_idx, super_pref, super_of, super_he, target_locus, seg_raw, base_excerpt)
@@ -316,6 +324,8 @@ def mine_supercommentary_candidates(
                 found_rows.append((co_ref, bk_he, txt))
 
         for s_ref, bk_he, txt in found_rows[:2]:
+            if lrn_store is not None and lrn_store.is_rejected_expounder(base_ref, s_ref):
+                continue
             ckey = (mid, cid, s_ref)
             if ckey in seen_cand:
                 continue
@@ -499,20 +509,45 @@ def refine_scite_citation_intent(
     return base
 
 
-def load_idf_weights(idf_path: Path | None = None) -> dict[str, float]:
-    """Load precomputed Sefaria IDF weights when available, else return empty mapping for fallback IDF."""
+def load_idf_weights(
+    idf_path: Path | None = None,
+    *,
+    sqlite_path: Path | None = None,
+) -> dict[str, float]:
+    """Load precomputed Sefaria IDF weights (`token_df` or legacy `idf`) with `corpus_epoch` check."""
     eff_path = DEFAULT_IDF_PATH if idf_path is None else Path(idf_path)
     if not eff_path.is_file():
         return {}
     raw = read_json(eff_path)
-    if isinstance(raw, dict):
-        tbl = raw.get("idf") if isinstance(raw.get("idf"), dict) else raw
-        if isinstance(tbl, dict):
-            out: dict[str, float] = {}
-            for k, v in tbl.items():
-                if isinstance(k, str) and isinstance(v, (int, float)) and math.isfinite(float(v)):
-                    out[k] = float(v)
-            return out
+    if not isinstance(raw, dict):
+        return {}
+    if sqlite_path is not None and Path(sqlite_path).is_file():
+        cached_epoch = raw.get("corpus_epoch")
+        if cached_epoch is not None:
+            live_epoch = get_sqlite_corpus_epoch(sqlite_path)
+            if int(cached_epoch) != int(live_epoch):
+                log.warning(
+                    "Stale IDF cache %s (epoch %s != sqlite epoch %s); falling back to shard DF.",
+                    eff_path,
+                    cached_epoch,
+                    live_epoch,
+                )
+                return {}
+    token_df = raw.get("token_df")
+    if isinstance(token_df, dict) and token_df:
+        total_docs = float(raw.get("total_docs") or max(1, len(token_df)))
+        out_df: dict[str, float] = {}
+        for k, v in token_df.items():
+            if isinstance(k, str) and isinstance(v, (int, float)) and math.isfinite(float(v)) and float(v) >= 0:
+                out_df[k] = math.log(1.0 + total_docs / (1.0 + float(v)))
+        return out_df
+    tbl = raw.get("idf")
+    if isinstance(tbl, dict):
+        out: dict[str, float] = {}
+        for k, v in tbl.items():
+            if isinstance(k, str) and isinstance(v, (int, float)) and math.isfinite(float(v)):
+                out[k] = float(v)
+        return out
     return {}
 
 
@@ -851,13 +886,24 @@ def _append_allusion_audits(
     audits_dir: Path,
     pending_by_section: Mapping[str, Sequence[dict[str, Any]]],
 ) -> None:
-    """Idempotently append validated `aud-cit-allusion-*` records and sync `index.json` (`files`, `shards`, `total_audits`)."""
+    """Idempotently append validated `aud-cit-allusion-*` records with global cross-section dedup and `index.json` sync."""
     if not pending_by_section:
         return
     audits_dir.mkdir(parents=True, exist_ok=True)
     base_root = audits_dir.parent.parent
     lock_path = audits_dir / "index.json"
     with file_lock(lock_path):
+        global_existing_ids: set[str] = set()
+        for existing_fp in sorted(audits_dir.glob("*.json")):
+            if existing_fp.name == "index.json":
+                continue
+            existing_doc = read_json(existing_fp)
+            if not isinstance(existing_doc, dict) or not isinstance(existing_doc.get("audits"), list):
+                raise ValueError(f"Malformed audit shard {existing_fp}: expected object with 'audits' list")
+            for a_row in existing_doc["audits"]:
+                if isinstance(a_row, Mapping) and a_row.get("audit_id"):
+                    global_existing_ids.add(str(a_row["audit_id"]))
+
         touched_paths: dict[str, Path] = {}
         for sec_id, new_rows in sorted(pending_by_section.items()):
             sec_path = audits_dir / f"{sec_id}.json"
@@ -872,13 +918,12 @@ def _append_allusion_audits(
                 adoc = {"schema_version": "1.0.0", "audits": []}
                 raw_audits = []
             rows: list[Any] = list(raw_audits)
-            existing_ids = {str(a.get("audit_id") or "") for a in rows if isinstance(a, Mapping)}
             changed = False
             for raw_row in new_rows:
                 rec = AuditRecord.model_validate(raw_row)
-                if rec.audit_id not in existing_ids:
+                if rec.audit_id not in global_existing_ids:
                     rows.append(rec.model_dump(mode="json", exclude_none=True))
-                    existing_ids.add(rec.audit_id)
+                    global_existing_ids.add(rec.audit_id)
                     changed = True
             if rows and (changed or not sec_path.is_file()):
                 adoc["audits"] = rows
@@ -919,18 +964,48 @@ def _append_allusion_audits(
             atomic_write_json(idx_path, idx_doc, indent=2)
 
 
+_CANARY_DECOY_SOURCES: tuple[tuple[str, str, str, str], ...] = (
+    (
+        "Psalms 150:6",
+        "תהלים קנ:ו",
+        "כל הנשמה תהלל יה הללויה",
+        "הללו אל בקדשו הללוהו ברקיע עזו",
+    ),
+    (
+        "Mishnah Berakhot 9:5",
+        "משנה ברכות ט:ה",
+        "חייב אדם לברך על הרעה כשם שהוא מברך על הטובה",
+        "בכל לבבך בשני יצריך ביצר טוב וביצר רע",
+    ),
+    (
+        "Proverbs 3:17",
+        "משלי ג:יז",
+        "דרכיה דרכי נעם וכל נתיבותיה שלום",
+        "עץ חיים היא למחזיקים בה ותמכיה מאשר",
+    ),
+    (
+        "Pirkei Avot 4:1",
+        "משנה אבות ד:א",
+        "בן זומא אומר איזהו חכם הלומד מכל אדם",
+        "איזהו גבור הכובש את יצרו",
+    ),
+)
+
+
 def _build_canary_entry(
     task: TaskName,
     idx: int,
     shard_docs: Mapping[str, Mapping[str, Any]],
     rng: random.Random,
 ) -> tuple[Phase2BlindKeyEntry, dict[str, Any]]:
+    """Build a schema-identical realistic Canary decoy for `task` (no giveaway text or decoy-only keys)."""
     mids = sorted(shard_docs.keys())
-    mid = mids[idx % len(mids)] if mids else "canary-maamar"
+    mid = mids[rng.randrange(len(mids))] if mids else "canary-maamar"
     cbid = f"p2_{task}_canary_{idx + 1:03d}"
     doc = shard_docs.get(mid) or {}
     segs = [s for s in (doc.get("segments") or []) if isinstance(s, Mapping)]
-    seg_raw = str(segs[0].get("source_raw") or "דוגמה") if segs else "דוגמה"
+    seg_raw = str(segs[idx % len(segs)].get("source_raw") or "דוגמה") if segs else "דוגמה"
+    cand_ref, cand_disp, cand_exc, base_exc = _CANARY_DECOY_SOURCES[idx % len(_CANARY_DECOY_SOURCES)]
     kent = Phase2BlindKeyEntry(
         blind_id=cbid,
         task=task,
@@ -938,20 +1013,58 @@ def _build_canary_entry(
         maamar_id=mid,
         seg_index=1,
         base_ref="Genesis 1:1",
-        candidate_ref="Psalms 150:6",
-        candidate_display_he="מקור שאינו שייך",
-        candidate_excerpt_he="כל הנשמה תהלל יה הללויה",
+        candidate_ref=cand_ref,
+        candidate_display_he=cand_disp,
+        candidate_excerpt_he=cand_exc,
         supercommentary_of="Rashi" if task == "expounders2" else "",
         correspondence_kind="mashal_nimshal" if task == "correspondences" else None,
-        correspondence_title_he="דוגמה לא קשורה" if task == "correspondences" else "",
+        correspondence_title_he="משל ונמשל" if task == "correspondences" else "",
     )
-    pkt: dict[str, Any] = {
-        "blind_id": cbid,
-        "task": task,
-        "maamar_context_he": clean_for_blind_llm(trim_word_boundary(seg_raw, 220)),
-        "candidate_excerpt_he": clean_for_blind_llm("כל הנשמה תהלל יה הללויה ואין שייכות לענין המאמר כלל"),
-        "nonce": rng.randint(1000, 9999),
-    }
+    if task == "expounders2":
+        pkt: dict[str, Any] = {
+            "blind_id": cbid,
+            "task": "expounders2",
+            "supercommentary_of": "Rashi",
+            "base_excerpt_he": clean_for_blind_llm(base_exc),
+            "maamar_context_he": clean_for_blind_llm(trim_word_boundary(seg_raw, 260)),
+            "candidate_excerpt_he": clean_for_blind_llm(cand_exc),
+            "allowed_stances": ["agrees", "expands", "disagrees", "parallel_reading"],
+        }
+    elif task == "girsa_diff":
+        pkt = {
+            "blind_id": cbid,
+            "task": "girsa_diff",
+            "quote_he": clean_for_blind_llm(trim_word_boundary(seg_raw, 160)),
+            "canonical_excerpt_he": clean_for_blind_llm(cand_exc),
+            "has_verbal_diyuk": False,
+            "diff_summary": {"missing_in_quote": [], "extra_in_quote": [], "overlap_ratio": 0.0},
+            "allowed_kinds": ["memory_paraphrase", "alternative_girsa", "intentional_reframe", "exact_match"],
+        }
+    elif task == "scite_allusions":
+        shingle = trim_word_boundary(cand_exc, 36)
+        pkt = {
+            "blind_id": cbid,
+            "task": "scite_allusions",
+            "matched_shingle_he": clean_for_blind_llm(shingle),
+            "segment_context_he": clean_for_blind_llm(trim_word_boundary(seg_raw, 260)),
+            "candidate_excerpt_he": clean_for_blind_llm(cand_exc),
+            "idf_sum": 12.5,
+        }
+    else:
+        pkt = {
+            "blind_id": cbid,
+            "task": "correspondences",
+            "kind": "mashal_nimshal",
+            "title_he": "משל ונמשל",
+            "pairs": [
+                {
+                    "left_he": clean_for_blind_llm(base_exc),
+                    "right_he": clean_for_blind_llm(cand_exc),
+                    "seg_index": 1,
+                }
+            ],
+            "context_he": clean_for_blind_llm(trim_word_boundary(seg_raw, 260)),
+        }
     return kent, pkt
 
 
@@ -994,7 +1107,8 @@ def prepare_phase2_blind_batches(
     for task in tasks:
         real_pairs: list[tuple[Phase2BlindKeyEntry, dict[str, Any]]] = []
         if task == "expounders2":
-            raw_cands = mine_supercommentary_candidates(shard_docs, sqlite_cur)
+            eff_lrn_prep = resolve_learning_path(rdir, None)
+            raw_cands = mine_supercommentary_candidates(shard_docs, sqlite_cur, learning_path=eff_lrn_prep)
             for idx, c in enumerate(raw_cands, 1):
                 bid = f"exp2_{idx:04d}"
                 kent = Phase2BlindKeyEntry(
@@ -1232,12 +1346,20 @@ def apply_phase2_blind_verdicts(
 
         if task == "expounders2":
             v_map = load_typed_verdicts_map(verdicts_dir, ExpounderV2BlindVerdict, pattern="*verdict_*.json")
+            missing_c = [bid for bid, k in sorted(key_by_id.items()) if k.is_canary and bid not in v_map]
+            gate(
+                not missing_c,
+                f"phase2_apply_{task}",
+                "missing_canary_verdicts",
+                f"Missing {len(missing_c)} Canary decoy verdict(s) in {task}: {missing_c[:5]}",
+            )
             for bid, kent in sorted(key_by_id.items()):
                 if kent.is_canary:
-                    total_decoys += 1
                     v_obj = v_map.get(bid)
-                    if v_obj is not None and v_obj.accepted:
-                        false_accepts += 1
+                    if v_obj is not None:
+                        total_decoys += 1
+                        if v_obj.accepted:
+                            false_accepts += 1
             enforce_canary_gate(
                 total_decoys,
                 false_accepts,
@@ -1292,12 +1414,20 @@ def apply_phase2_blind_verdicts(
 
         elif task == "girsa_diff":
             v_map_g = load_typed_verdicts_map(verdicts_dir, GirsaVariantBlindVerdict, pattern="*verdict_*.json")
+            missing_g = [bid for bid, k in sorted(key_by_id.items()) if k.is_canary and bid not in v_map_g]
+            gate(
+                not missing_g,
+                f"phase2_apply_{task}",
+                "missing_canary_verdicts",
+                f"Missing {len(missing_g)} Canary decoy verdict(s) in {task}: {missing_g[:5]}",
+            )
             for bid, kent in sorted(key_by_id.items()):
                 if kent.is_canary:
-                    total_decoys += 1
                     v_g = v_map_g.get(bid)
-                    if v_g is not None and v_g.accepted:
-                        false_accepts += 1
+                    if v_g is not None:
+                        total_decoys += 1
+                        if v_g.accepted:
+                            false_accepts += 1
             enforce_canary_gate(
                 total_decoys,
                 false_accepts,
@@ -1330,12 +1460,20 @@ def apply_phase2_blind_verdicts(
 
         elif task == "scite_allusions":
             v_map_a = load_typed_verdicts_map(verdicts_dir, ImplicitAllusionBlindVerdict, pattern="*verdict_*.json")
+            missing_a = [bid for bid, k in sorted(key_by_id.items()) if k.is_canary and bid not in v_map_a]
+            gate(
+                not missing_a,
+                f"phase2_apply_{task}",
+                "missing_canary_verdicts",
+                f"Missing {len(missing_a)} Canary decoy verdict(s) in {task}: {missing_a[:5]}",
+            )
             for bid, kent in sorted(key_by_id.items()):
                 if kent.is_canary:
-                    total_decoys += 1
                     v_a = v_map_a.get(bid)
-                    if v_a is not None and v_a.accepted:
-                        false_accepts += 1
+                    if v_a is not None:
+                        total_decoys += 1
+                        if v_a.accepted:
+                            false_accepts += 1
             enforce_canary_gate(
                 total_decoys,
                 false_accepts,
@@ -1458,12 +1596,20 @@ def apply_phase2_blind_verdicts(
 
         elif task == "correspondences":
             v_map_c = load_typed_verdicts_map(verdicts_dir, CorrespondenceBlindVerdict, pattern="*verdict_*.json")
+            missing_c2 = [bid for bid, k in sorted(key_by_id.items()) if k.is_canary and bid not in v_map_c]
+            gate(
+                not missing_c2,
+                f"phase2_apply_{task}",
+                "missing_canary_verdicts",
+                f"Missing {len(missing_c2)} Canary decoy verdict(s) in {task}: {missing_c2[:5]}",
+            )
             for bid, kent in sorted(key_by_id.items()):
                 if kent.is_canary:
-                    total_decoys += 1
                     v_c = v_map_c.get(bid)
-                    if v_c is not None and v_c.accepted:
-                        false_accepts += 1
+                    if v_c is not None:
+                        total_decoys += 1
+                        if v_c.accepted:
+                            false_accepts += 1
             enforce_canary_gate(
                 total_decoys,
                 false_accepts,
@@ -1509,12 +1655,11 @@ def apply_phase2_blind_verdicts(
 
     if not dry_run:
         eff_lrn = resolve_learning_path(rdir, learning_path)
+        eff_sqlite = DEFAULT_SQLITE_PATH if sqlite_path is None else sqlite_path
         if allusion_modified_mids:
-            eff_sqlite = DEFAULT_SQLITE_PATH if sqlite_path is None else sqlite_path
             needed_refs: set[str] = set()
             for mid in sorted(allusion_modified_mids):
                 _sp, s_doc = shard_map[mid]
-                citation_highlighter.annotate_shard_citations(s_doc, learning_path=eff_lrn)
                 for cit in s_doc.get("citations") or []:
                     if isinstance(cit, Mapping) and isinstance(cit.get("sefaria_ref"), str):
                         needed_refs.add(cit["sefaria_ref"])
@@ -1524,8 +1669,12 @@ def apply_phase2_blind_verdicts(
                 idf_cache_path=idf_path,
             )
             with open_readonly_or_empty_sqlite(eff_sqlite) as score_con:
+                score_cur = score_con.cursor()
                 for mid in sorted(allusion_modified_mids):
                     _sp, s_doc = shard_map[mid]
+                    citation_chain_builder.enforce_laminar_citation_spans(s_doc, score_cur)
+                    sync_shard_editorial(s_doc, create_if_missing=False)
+                    citation_highlighter.annotate_shard_citations(s_doc, learning_path=eff_lrn)
                     score_maamar_citations(s_doc, score_ctx, sqlite_conn=score_con, write_into_doc=True)
             lic_resolver = source_license_resolver.SourceLicenseResolver()
             for mid in sorted(allusion_modified_mids):
@@ -1538,9 +1687,36 @@ def apply_phase2_blind_verdicts(
                     eff_audits_dir = DATA_DIR / "audits"
             if eff_audits_dir is not None and pending_allusion_audits:
                 _append_allusion_audits(eff_audits_dir, pending_allusion_audits)
-        for mid in sorted(modified_mids):
-            shard_p, shard_doc = shard_map[mid]
-            atomic_write_json(shard_p, shard_doc, indent=2)
+        shards_root_res = SHARDS_DIR.resolve()
+        is_live_corpus = bool(modified_mids) and all(
+            shard_map[m][0].resolve().is_relative_to(shards_root_res) for m in modified_mids
+        )
+        if is_live_corpus:
+            all_corpus_loaded = load_scoped_shards(SHARDS_DIR, all_shards=True)
+            all_corpus_docs = {m: d for m, (_p, d) in all_corpus_loaded.items()}
+            changed_writes: list[tuple[Path, dict[str, Any]]] = []
+            for mid in sorted(modified_mids):
+                shard_p, shard_doc = shard_map[mid]
+                all_corpus_docs[mid] = shard_doc
+                changed_writes.append((shard_p, shard_doc))
+            live_audits_doc = load_audits_doc(DATA_DIR / "audits" if audits_dir is None else audits_dir, root=ROOT)
+
+            def _build_p2_graph(docs: dict[str, dict[str, Any]], *, out_path: Path | None = None) -> dict[str, Any]:
+                return bbmg.build_graph(docs, db_path=eff_sqlite, out_path=out_path)
+
+            rebuild_and_commit_corpus_indexes(
+                data_dir=DATA_DIR,
+                shard_docs=all_corpus_docs,
+                changed_shard_writes=changed_writes,
+                audits_doc=live_audits_doc,
+                sqlite_path=eff_sqlite,
+                build_graph_fn=_build_p2_graph,
+                stage="phase2_apparatus_apply",
+            )
+        else:
+            for mid in sorted(modified_mids):
+                shard_p, shard_doc = shard_map[mid]
+                atomic_write_json(shard_p, shard_doc, indent=2)
         if expounder_feedback and eff_lrn is not None:
             AdaptiveLearningStore.locked_update(
                 eff_lrn,
@@ -1593,7 +1769,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.prepare_blind:
         eff_sqlite = DEFAULT_SQLITE_PATH if args.sqlite_path is None else args.sqlite_path
-        idf_weights = load_idf_weights(args.idf_path)
+        idf_weights = load_idf_weights(args.idf_path, sqlite_path=eff_sqlite)
         shard_docs = {mid: doc for mid, (_p, doc) in loaded.items()}
         with open_readonly_or_empty_sqlite(eff_sqlite) as con:
             report = prepare_phase2_blind_batches(

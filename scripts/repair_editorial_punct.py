@@ -286,7 +286,6 @@ def _repair_parallels_metadata(doc: dict[str, Any], works_reg: Any) -> bool:
 
 def run_repair(*, run_dir: Path | None = None) -> int:
     lic_resolver = slr.SourceLicenseResolver()
-    lrn_store = AdaptiveLearningStore.load()
     ctx_overrides = rnh.load_contextual_overrides()
     rt_overrides = rtr.load_contextual_overrides()
     works_reg = get_works_registry()
@@ -330,81 +329,86 @@ def run_repair(*, run_dir: Path | None = None) -> int:
         else CitationCorpusContext()
     )
 
-    with open_readonly_or_empty_sqlite(SQLITE_PATH) as conn:
-        cur = conn.cursor()
-        shingle_index = rnh.build_tanach_shingle_index(cur)
-        for mid, doc in sorted(shard_docs.items()):
-            if scoped_mids is not None and mid not in scoped_mids:
-                continue
-            sp = shard_paths[mid]
-            iv_before += sum(1 for c in doc.get("citations", []) if c["citation_id"].startswith("cit-iv-"))
-            ch_cit = ccb.process_shard_chains_and_diyuk(
-                doc,
-                sqlite_cur=cur,
-                audits_by_id=audits_by_id,
-                lic_resolver=lic_resolver,
-            )
-            ch_meta = _repair_citations_metadata_and_anachronisms(doc, cur, works_reg, score_ctx, lrn_store)
-            iv_after += sum(1 for c in doc.get("citations", []) if c["citation_id"].startswith("cit-iv-"))
-            ch_kush = _repair_kushya_links(doc)
-            ch_par = _repair_parallels_metadata(doc, works_reg)
-
-            ch_rt = False
-            by_seg: dict[int, list[dict[str, Any]]] = {}
-            for c in doc.get("citations") or []:
-                by_seg.setdefault(int(c["seg_index"]), []).append(c)
-            ch_punct = False
-            for seg in doc.get("segments", []):
-                si = int(seg["seg_index"])
-                new_rts = rtr.extract_rashei_tevos(
-                    seg["source_raw"],
-                    maamar_id=mid,
-                    seg_index=si,
-                    contextual_overrides=rt_overrides,
+    def _run_with_store(lrn_store: AdaptiveLearningStore) -> None:
+        nonlocal changed_shards, punct_segs_repaired, iv_before, iv_after
+        with open_readonly_or_empty_sqlite(SQLITE_PATH) as conn:
+            cur = conn.cursor()
+            shingle_index = rnh.build_tanach_shingle_index(cur)
+            for mid, doc in sorted(shard_docs.items()):
+                if scoped_mids is not None and mid not in scoped_mids:
+                    continue
+                sp = shard_paths[mid]
+                iv_before += sum(1 for c in doc.get("citations", []) if c["citation_id"].startswith("cit-iv-"))
+                ch_cit = ccb.process_shard_chains_and_diyuk(
+                    doc,
+                    sqlite_cur=cur,
+                    audits_by_id=audits_by_id,
+                    lic_resolver=lic_resolver,
                 )
-                if new_rts != seg.get("rashei_tevos"):
-                    seg["rashei_tevos"] = new_rts
-                    ch_rt = True
-                if mec.repair_segment_editorial_punct(seg, by_seg.get(si, [])):
-                    ch_punct = True
-                    punct_segs_repaired += 1
+                ch_meta = _repair_citations_metadata_and_anachronisms(doc, cur, works_reg, score_ctx, lrn_store)
+                iv_after += sum(1 for c in doc.get("citations", []) if c["citation_id"].startswith("cit-iv-"))
+                ch_kush = _repair_kushya_links(doc)
+                ch_par = _repair_parallels_metadata(doc, works_reg)
 
-            ch_lic = slr.enrich_shard_licenses(doc, lic_resolver)
-            ch_nk = rnh.apply_post_merge_overlay_to_doc(
-                doc, cur, ctx_overrides=ctx_overrides, shingle_index=shingle_index
-            )
-            if ch_punct or ch_cit:
-                sync_shard_editorial(doc, create_if_missing=True)
-            # Recompute quote_spans and diyuk_span LAST after chain/editorial refinements.
-            ch_hl = ch.annotate_shard_citations(doc)
+                ch_rt = False
+                by_seg: dict[int, list[dict[str, Any]]] = {}
+                for c in doc.get("citations") or []:
+                    by_seg.setdefault(int(c["seg_index"]), []).append(c)
+                ch_punct = False
+                for seg in doc.get("segments", []):
+                    si = int(seg["seg_index"])
+                    new_rts = rtr.extract_rashei_tevos(
+                        seg["source_raw"],
+                        maamar_id=mid,
+                        seg_index=si,
+                        contextual_overrides=rt_overrides,
+                    )
+                    if new_rts != seg.get("rashei_tevos"):
+                        seg["rashei_tevos"] = new_rts
+                        ch_rt = True
+                    if mec.repair_segment_editorial_punct(seg, by_seg.get(si, [])):
+                        ch_punct = True
+                        punct_segs_repaired += 1
 
-            needs_score = (
-                ch_cit
-                or ch_meta
-                or any(
-                    ((c.get("verification") or {}).get("accuracy_scores") or {}).get("scorer_version") != SCORER_VERSION
-                    for c in (doc.get("citations") or [])
+                ch_lic = slr.enrich_shard_licenses(doc, lic_resolver)
+                ch_nk = rnh.apply_post_merge_overlay_to_doc(
+                    doc, cur, ctx_overrides=ctx_overrides, shingle_index=shingle_index
                 )
-            )
-            if needs_score and (doc.get("citations") or []):
-                score_maamar_citations(doc, score_ctx, sqlite_conn=conn, write_into_doc=True)
+                if ch_punct or ch_cit:
+                    sync_shard_editorial(doc, create_if_missing=True)
+                # Recompute quote_spans and diyuk_span LAST after chain/editorial refinements.
+                ch_hl = ch.annotate_shard_citations(doc)
 
-            cand_hash = hashlib.sha1(json.dumps(doc, ensure_ascii=False, indent=2).encode("utf-8")).hexdigest()
-            if (
-                ch_cit
-                or ch_meta
-                or ch_kush
-                or ch_par
-                or ch_rt
-                or ch_punct
-                or ch_lic
-                or ch_nk
-                or ch_hl
-                or needs_score
-                or cand_hash != prior_hashes[mid]
-            ):
-                changed_shards += 1
-                changed_shard_writes.append((sp, doc))
+                needs_score = (
+                    ch_cit
+                    or ch_meta
+                    or any(
+                        ((c.get("verification") or {}).get("accuracy_scores") or {}).get("scorer_version")
+                        != SCORER_VERSION
+                        for c in (doc.get("citations") or [])
+                    )
+                )
+                if needs_score and (doc.get("citations") or []):
+                    score_maamar_citations(doc, score_ctx, sqlite_conn=conn, write_into_doc=True)
+
+                cand_hash = hashlib.sha1(json.dumps(doc, ensure_ascii=False, indent=2).encode("utf-8")).hexdigest()
+                if (
+                    ch_cit
+                    or ch_meta
+                    or ch_kush
+                    or ch_par
+                    or ch_rt
+                    or ch_punct
+                    or ch_lic
+                    or ch_nk
+                    or ch_hl
+                    or needs_score
+                    or cand_hash != prior_hashes[mid]
+                ):
+                    changed_shards += 1
+                    changed_shard_writes.append((sp, doc))
+
+    AdaptiveLearningStore.locked_update(None, _run_with_store)
 
     used_cit_aids = {c["verification"]["audit_id"] for d in shard_docs.values() for c in d.get("citations") or []}
     kept_audits = [

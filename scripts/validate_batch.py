@@ -33,14 +33,19 @@ from smlib.hebrew_text import DIACRITICS_RE, is_valid_unpointed_he, strip_diacri
 from smlib.io import ensure_utf8_stdio
 from smlib.schemas import (
     BlindCitationVerdict,
+    CorrespondenceBlindVerdict,
+    CrossYearBlindVerdict,
     CueAuthorDecision,
+    ExpounderStage1Verdict,
+    ExpounderStage2Verdict,
+    ExpounderV2BlindVerdict,
+    GirsaVariantBlindVerdict,
     HydeExpansionDecision,
+    ImplicitAllusionBlindVerdict,
     OptionCBlindVerdict,
     ParallelBlindVerdict,
     ParallelScores,
     RTDisambiguationDecision,
-    ExpounderStage1Verdict,
-    ExpounderStage2Verdict,
     SelfRefAuthorDecision,
     SelfRefBlindVerdict,
     TypoBlindVerdict,
@@ -1320,6 +1325,54 @@ def validate_expounder_s2(in_items: list[Any], out_items: list[Any]) -> tuple[in
     return len(exp_ids), errors, warnings
 
 
+def _validate_pydantic_blind_batch(
+    in_items: list[Any],
+    out_items: list[Any],
+    model_cls: type[Any],
+    label: str,
+) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_ids = [str(it.get("blind_id") or "") for it in in_items if isinstance(it, dict) and it.get("blind_id")]
+    out_by_id: dict[str, dict[str, Any]] = {}
+    for row in out_items:
+        if isinstance(row, dict):
+            bid_val = str(row.get("blind_id") or row.get("bid") or "").strip()
+            if bid_val:
+                out_by_id[bid_val] = row
+    missing = [bid for bid in exp_ids if bid not in out_by_id]
+    if missing:
+        errors.append(f"Missing {len(missing)} {label} verdict(s): {missing[:5]}")
+    for bid in exp_ids:
+        raw_v = out_by_id.get(bid)
+        if not raw_v:
+            continue
+        parsed_v, parse_err = try_parse_verdict(raw_v, model_cls)
+        if parsed_v is None:
+            errors.append(f"[{bid}] Invalid {label} verdict: {parse_err}")
+    return len(exp_ids), errors, warnings
+
+
+def validate_cross_year_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    return _validate_pydantic_blind_batch(in_items, out_items, CrossYearBlindVerdict, "cross_year_blind")
+
+
+def validate_phase2_expounders2(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    return _validate_pydantic_blind_batch(in_items, out_items, ExpounderV2BlindVerdict, "phase2_expounders2")
+
+
+def validate_phase2_girsa_diff(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    return _validate_pydantic_blind_batch(in_items, out_items, GirsaVariantBlindVerdict, "phase2_girsa_diff")
+
+
+def validate_phase2_scite_allusions(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    return _validate_pydantic_blind_batch(in_items, out_items, ImplicitAllusionBlindVerdict, "phase2_scite_allusions")
+
+
+def validate_phase2_correspondences(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    return _validate_pydantic_blind_batch(in_items, out_items, CorrespondenceBlindVerdict, "phase2_correspondences")
+
+
 VALIDATORS = {
     "split": (validate_split, None),
     "option_c": (validate_option_c, None),
@@ -1341,6 +1394,11 @@ VALIDATORS = {
     "typo_blind": (validate_typo_blind, "verdicts"),
     "expounder_s1": (validate_expounder_s1, "verdicts"),
     "expounder_s2": (validate_expounder_s2, "verdicts"),
+    "cross_year_blind": (validate_cross_year_blind, "verdicts"),
+    "phase2_expounders2": (validate_phase2_expounders2, "verdicts"),
+    "phase2_girsa_diff": (validate_phase2_girsa_diff, "verdicts"),
+    "phase2_scite_allusions": (validate_phase2_scite_allusions, "verdicts"),
+    "phase2_correspondences": (validate_phase2_correspondences, "verdicts"),
 }
 
 
@@ -1356,7 +1414,21 @@ def main() -> int:
     out_path = Path(args.out_path)
     validator_fn, out_wrapper = VALIDATORS[args.kind]
 
-    in_wrapper = "items" if args.kind in ("rtbatch", "expounder_s1", "expounder_s2") else None
+    in_wrapper = (
+        "items"
+        if args.kind
+        in (
+            "rtbatch",
+            "expounder_s1",
+            "expounder_s2",
+            "cross_year_blind",
+            "phase2_expounders2",
+            "phase2_girsa_diff",
+            "phase2_scite_allusions",
+            "phase2_correspondences",
+        )
+        else None
+    )
     in_items, in_err = _load_json_list(in_path, wrapper_key=in_wrapper)
     if in_err or in_items is None:
         print(f"ERROR: {in_err}")

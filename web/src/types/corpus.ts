@@ -353,6 +353,7 @@ export interface CitationChainNode {
   readonly display_he?: string;
   readonly source_text_available?: boolean | null;
   readonly source_provider?: string | null;
+  readonly unresolved_source_id?: string;
 }
 
 export interface CitationVerification {
@@ -718,6 +719,7 @@ export interface SourceLocus {
   readonly source_license?: string;
   readonly source_license_url?: string;
   readonly source_version_title?: string;
+  readonly also_in_refs?: readonly string[];
 }
 
 export interface SourceBook {
@@ -756,6 +758,7 @@ export interface CollectiveMotifWitness {
   readonly source_license?: string;
   readonly source_license_url?: string;
   readonly source_version_title?: string;
+  readonly also_in_refs?: readonly string[];
 }
 
 export interface CollectiveMotifOccurrence {

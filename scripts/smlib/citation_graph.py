@@ -845,7 +845,8 @@ def cluster_angles_for_base_ref(
             clusters.append(
                 {
                     "members": [(rel_ref, ekind)],
-                    "vecs": [vec] if vec is not None else [],
+                    "vec_sum": vec.copy() if vec is not None else None,
+                    "vec_cnt": 1 if vec is not None else 0,
                     "centroid": vec,
                     "stem_counts": Counter(stems),
                     "stem_set": set(stems),
@@ -855,8 +856,13 @@ def cluster_angles_for_base_ref(
             cl = clusters[best_idx]
             cl["members"].append((rel_ref, ekind))
             if vec is not None:
-                cl["vecs"].append(vec)
-                cl["centroid"] = normalize_vec(np.mean(np.stack(cl["vecs"], axis=0), axis=0))
+                if cl["vec_sum"] is None:
+                    cl["vec_sum"] = vec.copy()
+                    cl["vec_cnt"] = 1
+                else:
+                    cl["vec_sum"] = cl["vec_sum"] + vec
+                    cl["vec_cnt"] += 1
+                cl["centroid"] = normalize_vec(cl["vec_sum"] / float(cl["vec_cnt"]))
             cl["stem_counts"].update(stems)
             cl["stem_set"].update(stems)
 

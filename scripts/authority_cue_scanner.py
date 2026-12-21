@@ -1324,15 +1324,7 @@ def record_cue_rescan_feedback(
         if not cue_norm:
             continue
         if res == "non_citational":
-            store.record_observation(
-                "authority_cue",
-                "non_citational_cues",
-                cue_norm,
-                outcome="reject",
-                source_id=str(inv_it.get("maamar_id") or ""),
-                run_id=run_id,
-                example=trim_word_boundary(str(inv_it.get("clause_he") or ""), 120),
-            )
+            # Never auto-suppress canonical authority cues globally (selection bias); pin segment-scoped waiver only.
             inv_mid = str(inv_it.get("maamar_id") or "")
             inv_si = inv_it.get("seg_index")
             if inv_mid and inv_si is not None:
@@ -1422,11 +1414,19 @@ def merge_cue_rescan(
         pattern="cbverdict_*.json",
     )
 
-    canary_bids = [bid for bid, m in blind_meta.items() if m["is_canary"]]
+    canary_bids = [bid for bid, m in sorted(blind_meta.items()) if m["is_canary"]]
     real_count = sum(1 for m in blind_meta.values() if not m["is_canary"])
-    false_acc = [bid for bid in canary_bids if bid in verdicts and verdicts[bid].is_canary_false_accept]
+    missing_canary_bids = [bid for bid in canary_bids if bid not in verdicts]
+    gate(
+        not missing_canary_bids,
+        "cue_rescan_merge",
+        "missing_canary_verdicts",
+        f"Missing {len(missing_canary_bids)} Canary decoy verdict(s) in cue_rescan_merge: {missing_canary_bids[:5]}",
+    )
+    eval_canaries = [bid for bid in canary_bids if bid in verdicts]
+    false_acc = [bid for bid in eval_canaries if verdicts[bid].is_canary_false_accept]
     enforce_canary_gate(
-        len(canary_bids),
+        len(eval_canaries),
         len(false_acc),
         max_rate=0.03,
         min_decoys=(1 if real_count > 0 else 0),

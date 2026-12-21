@@ -182,7 +182,7 @@ _TRACTATE_STEMS: tuple[tuple[str, str], ...] = tuple(
 )
 _VALID_BAVLI_TRACTATES: frozenset[str] = frozenset(hrd.BAVLI_TRACTATES_HE.keys())
 _BAVLI_REF_RE = re.compile(
-    r"^(?:Rashi on |Tosafot on |Ritva on |Ran on |Rashba on |Meiri on |Mishnah )?([A-Za-z' ]+?)\s+\d+[ab]?(?::|$)"
+    r"^(?:Rashi on |Tosafot on |Ritva on |Ran on |Rashba on |Meiri on |Rosh on |Ramban on |Maharsha on |Rif on |Jerusalem Talmud |Mishnah )?([A-Za-z' ]+?)\s+\d+[ab]?(?::|$)"
 )
 _COMMENTARY_PREFIXES: tuple[str, ...] = (
     "Rashi on ",
@@ -191,6 +191,13 @@ _COMMENTARY_PREFIXES: tuple[str, ...] = (
     "Ran on ",
     "Rashba on ",
     "Meiri on ",
+    "Rosh on ",
+    "Ramban on ",
+    "Maharsha on ",
+    "Rif on ",
+    "Rabbeinu Chananel on ",
+    "Nimukei Yosef on ",
+    "Shitah Mekubetzet on ",
 )
 _COMMENTARY_CUE_TOKENS: tuple[str, ...] = ('רש"י', 'פירש"י', "תוס'", "תוספות", 'ריטב"א', 'רשב"א', 'ר"ן', "מאירי")
 
@@ -242,7 +249,12 @@ _STRATUM_CATEGORY_RULES: tuple[tuple[tuple[str, ...], int, tuple[str, ...]], ...
         chron.TIER_CHAZAL,
         ("midrash_aggadah", "midrash_halacha"),
     ),
-    (('רמב"ם',), chron.TIER_RISHONIM, ("rishonim",)),
+    (("ספרא", 'תו"כ', "ספרי", "מכילתא"), chron.TIER_CHAZAL, ("midrash_halacha",)),
+    (("ירושלמי",), chron.TIER_CHAZAL, ("yerushalmi",)),
+    (('ש"ס', "גמ'", "גמרא"), chron.TIER_CHAZAL, ("bavli",)),
+    (("משנה", "תוספתא"), chron.TIER_CHAZAL, ("mishnah_tosefta",)),
+    (('רמב"ם',), chron.TIER_RISHONIM, ("rishonim", "halacha")),
+    (('שו"ע', "שולחן ערוך", "טור"), chron.TIER_EARLY_ACHARONIM, ("halacha", "rishonim", "acharonim_chassidus")),
 )
 
 # Prefix-free authority cue stems; proclitics (`ד`, `ו`, `ב`, `כב`, etc.) are matched via `hn.matches_with_proclitics`.
@@ -500,6 +512,7 @@ class CitationCorpusContext:
         *,
         needed_refs: set[str] | None = None,
         idf_cache_path: Path | None = None,
+        dry_run: bool = False,
     ) -> CitationCorpusContext:
         """Build a `CitationCorpusContext` from `local_db/sefaria.sqlite` cleanly without raw sqlite3.connect."""
         eff_sqlite = DEFAULT_SQLITE_PATH if sqlite_path is None else Path(sqlite_path)
@@ -611,7 +624,7 @@ class CitationCorpusContext:
                     df_counter.update(seen_stems)
                 token_df = {k: v for k, v in df_counter.items() if v >= 2}
 
-            if (not loaded_idf or not loaded_zohar) and effective_idf_cache_path:
+            if (not loaded_idf or not loaded_zohar) and effective_idf_cache_path and not dry_run:
                 try:
                     atomic_write_json(
                         effective_idf_cache_path,

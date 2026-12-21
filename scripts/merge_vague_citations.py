@@ -7,6 +7,7 @@ from collections.abc import Mapping
 from contextlib import ExitStack
 import hashlib
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -48,6 +49,7 @@ from smlib.corpus_commit import (
 )
 from smlib.editorial_sync import sync_shard_editorial
 from smlib.io import open_readonly_or_empty_sqlite
+from smlib.work_matcher import canonical_work_key
 from smlib.schemas import BlindCitationVerdict, resolve_citation_mode_and_status
 
 from smlib.works_registry import get_works_registry
@@ -226,8 +228,8 @@ def record_vague_run_feedback(
             store.record_observation(
                 "vague", "rejected_cue_targets", f"{cue}|{sref}", outcome=obs, source_id=mid, run_id=run_id
             )
-            work_pref = sref.split(",")[0].strip()
-            if accepted and work_pref:
+            work_pref = canonical_work_key(sref) or sref.split(",")[0].strip()
+            if accepted and work_pref and not re.search(r"\d", work_pref):
                 store.record_observation(
                     "vague",
                     "learned_cue_work_priors",

@@ -336,7 +336,7 @@ def _run_refresh(
         for c in (d.get("citations") or [])
         if c.get("sefaria_ref")
     }
-    ctx = CitationCorpusContext.from_sqlite(sqlite_path, needed_refs=needed_refs)
+    ctx = CitationCorpusContext.from_sqlite(sqlite_path, needed_refs=needed_refs, dry_run=dry_run)
 
     changed_writes: list[tuple[Path, dict[str, Any]]] = []
     snapshots: dict[str, tuple[list[tuple[int, str, str]], list[str]]] = {}

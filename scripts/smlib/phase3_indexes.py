@@ -9,7 +9,7 @@ Pure `smlib` builders backed by strictly Pydantic-validated curated seed contrac
 from __future__ import annotations
 
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from collections.abc import Mapping
 from datetime import datetime, timezone
 from pathlib import Path
@@ -224,7 +224,12 @@ def build_biurei_musagim_index(
         )
 
         corpus_count = 0
-        occs: list[MusagCorpusOccurrence] = []
+        # Collect first hit per maamar grouped by section_id (cycling eras within each section), then
+        # round-robin across sections so late-alphabet sections (pesach, rosh-hashanah, vayikra, yom-kippur)
+        # are never starved at 68 volumes.
+        candidates_by_sec_era: dict[str, dict[str, list[MusagCorpusOccurrence]]] = defaultdict(
+            lambda: defaultdict(list)
+        )
         seen_maamar_ids: set[str] = set()
 
         for doc in sorted_shards:
@@ -232,6 +237,8 @@ def build_biurei_musagim_index(
             sec_id = str(doc.get("section_id") or "")
             yr_obj = doc.get("year") or {}
             yr_he = str(yr_obj.get("hebrew") or yr_obj.get("he") or "")
+            yr_num = int(yr_obj.get("numeric") or 0)
+            era_b = "pre_wwi" if yr_num <= 5674 else ("wwi" if yr_num <= 5678 else "post_wwi")
             for seg in doc.get("segments") or []:
                 if not isinstance(seg, Mapping) or seg.get("discourse_role") == "year_header":
                     continue
@@ -240,11 +247,11 @@ def build_biurei_musagim_index(
                 if hit is None:
                     continue
                 corpus_count += 1
-                if len(occs) < max_occurrences_per_musag and m_id not in seen_maamar_ids:
+                if m_id not in seen_maamar_ids:
                     seen_maamar_ids.add(m_id)
                     pos, mlen = hit
                     snippet = _extract_centered_snippet(clean, pos, mlen)
-                    occs.append(
+                    candidates_by_sec_era[sec_id][era_b].append(
                         MusagCorpusOccurrence(
                             maamar_id=m_id,
                             seg_index=int(seg.get("seg_index") or 1),
@@ -254,6 +261,42 @@ def build_biurei_musagim_index(
                             step_he=str(seg.get("step_he") or "").strip(),
                         )
                     )
+
+        # Flatten each section's hits interleaved across historical eras, then round-robin across sections
+        per_sec_queues: dict[str, list[MusagCorpusOccurrence]] = {}
+        for sec_k in sorted(candidates_by_sec_era.keys()):
+            era_map = candidates_by_sec_era[sec_k]
+            era_order = [e for e in ("pre_wwi", "wwi", "post_wwi") if era_map.get(e)]
+            q: list[MusagCorpusOccurrence] = []
+            er_idx = 0
+            while era_order:
+                next_eras: list[str] = []
+                for eb in era_order:
+                    elist = era_map[eb]
+                    if er_idx < len(elist):
+                        q.append(elist[er_idx])
+                        if er_idx + 1 < len(elist):
+                            next_eras.append(eb)
+                era_order = next_eras
+                er_idx += 1
+            if q:
+                per_sec_queues[sec_k] = q
+
+        occs: list[MusagCorpusOccurrence] = []
+        sec_keys = sorted(per_sec_queues.keys())
+        round_idx = 0
+        while len(occs) < max_occurrences_per_musag and sec_keys:
+            next_secs: list[str] = []
+            for sk in sec_keys:
+                slist = per_sec_queues[sk]
+                if round_idx < len(slist):
+                    occs.append(slist[round_idx])
+                    if len(occs) >= max_occurrences_per_musag:
+                        break
+                    if round_idx + 1 < len(slist):
+                        next_secs.append(sk)
+            sec_keys = next_secs
+            round_idx += 1
 
         root_models: list[MusagRootSource] = []
         for rs in item.root_sources:

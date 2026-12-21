@@ -36,7 +36,12 @@ from smlib.blind import (
     inject_canary_decoys,
     load_typed_verdicts_map,
 )
-from smlib.cross_year import build_cross_year_matrix
+from smlib.cross_year import (
+    DEFAULT_VERIFIED_CROSS_YEAR_EDGES_PATH,
+    build_cross_year_matrix,
+    load_verified_cross_year_edges,
+    save_verified_cross_year_edges,
+)
 from smlib.hebrew_text import trim_word_boundary
 from smlib.io import atomic_write_json, ensure_utf8_stdio, fast_loads, read_json
 from smlib.logging_utils import get_logger
@@ -175,29 +180,42 @@ def prepare_cross_year_blind_batches(
     def _sample_decoys(rng: random.Random, n_needed: int) -> list[tuple[CrossYearBlindKeyEntry, dict[str, Any]]]:
         if len(all_mids) < 2 or n_needed <= 0:
             return []
-        disjoint_pairs: list[tuple[str, str]] = []
-        for i, m1 in enumerate(all_mids):
-            sec1 = str(shard_docs[m1].get("section_id") or "")
-            for m2 in all_mids[i + 1 :]:
-                if (m1, m2) in seen_pairs or (m2, m1) in seen_pairs:
-                    continue
-                sec2 = str(shard_docs[m2].get("section_id") or "")
-                if sec1 != sec2 and not (refs_by_mid[m1] & refs_by_mid[m2]):
-                    disjoint_pairs.append((m1, m2))
-        if not disjoint_pairs:
-            # Fallback to any non-candidate distinct pair so min_decoys is always satisfiable on tiny fixtures
-            disjoint_pairs = [
-                (m1, m2)
-                for i, m1 in enumerate(all_mids)
-                for m2 in all_mids[i + 1 :]
-                if (m1, m2) not in seen_pairs and (m2, m1) not in seen_pairs
-            ]
-        if not disjoint_pairs:
-            disjoint_pairs = [(all_mids[0], all_mids[-1])]
-        rng.shuffle(disjoint_pairs)
+        sec_by_mid = {m: str(shard_docs[m].get("section_id") or "") for m in all_mids}
+        picked: list[tuple[str, str]] = []
+        picked_set: set[tuple[str, str]] = set()
+        # O(K) rejection sampling avoids O(N^2) enumeration at 68-volume (~3,500-shard) scale
+        max_attempts = max(64, n_needed * 32)
+        n_mids = len(all_mids)
+        for _ in range(max_attempts):
+            if len(picked) >= n_needed:
+                break
+            i = rng.randrange(n_mids)
+            j = rng.randrange(n_mids)
+            if i == j:
+                continue
+            m1, m2 = (all_mids[i], all_mids[j]) if i < j else (all_mids[j], all_mids[i])
+            if (m1, m2) in seen_pairs or (m2, m1) in seen_pairs or (m1, m2) in picked_set:
+                continue
+            if sec_by_mid[m1] != sec_by_mid[m2] and not (refs_by_mid[m1] & refs_by_mid[m2]):
+                picked.append((m1, m2))
+                picked_set.add((m1, m2))
+        if len(picked) < n_needed:
+            # Bounded deterministic fallback for tiny fixtures where disjoint pairs are scarce
+            for i, m1 in enumerate(all_mids[:120]):
+                for m2 in all_mids[i + 1 : 120]:
+                    if len(picked) >= n_needed:
+                        break
+                    if (m1, m2) in seen_pairs or (m2, m1) in seen_pairs or (m1, m2) in picked_set:
+                        continue
+                    picked.append((m1, m2))
+                    picked_set.add((m1, m2))
+                if len(picked) >= n_needed:
+                    break
+        if not picked:
+            picked = [(all_mids[0], all_mids[-1])]
         decoys: list[tuple[CrossYearBlindKeyEntry, dict[str, Any]]] = []
         for k in range(n_needed):
-            m1, m2 = disjoint_pairs[k % len(disjoint_pairs)]
+            m1, m2 = picked[k % len(picked)]
             cbid = f"cy_canary_{k + 1:03d}"
             kent = CrossYearBlindKeyEntry(
                 blind_id=cbid,
@@ -294,6 +312,15 @@ def apply_cross_year_blind_verdicts(
         verdicts_dir = blind_dir
     verdicts_map = load_typed_verdicts_map(verdicts_dir, CrossYearBlindVerdict, pattern="cyverdict_*.json")
 
+    expected_decoys = sum(1 for e in entries if e.is_canary)
+    missing_canary_bids = [bid for bid, kent in sorted(key_by_id.items()) if kent.is_canary and bid not in verdicts_map]
+    gate(
+        not missing_canary_bids,
+        "cross_year_apply",
+        "missing_canary_verdicts",
+        f"Missing {len(missing_canary_bids)} Canary decoy verdict(s) in cross_year_apply: {missing_canary_bids[:5]}",
+    )
+
     total_decoys = 0
     false_accepts = 0
     verified_edges: list[CrossYearEdge] = []
@@ -301,9 +328,10 @@ def apply_cross_year_blind_verdicts(
     for bid, kent in sorted(key_by_id.items()):
         v_obj = verdicts_map.get(bid)
         if kent.is_canary:
-            total_decoys += 1
-            if v_obj is not None and v_obj.accepted and v_obj.relation in _BLIND_RELATIONS:
-                false_accepts += 1
+            if v_obj is not None:
+                total_decoys += 1
+                if v_obj.accepted and v_obj.relation in _BLIND_RELATIONS:
+                    false_accepts += 1
             continue
         if v_obj is None or not v_obj.accepted or v_obj.relation not in _BLIND_RELATIONS:
             continue
@@ -320,7 +348,6 @@ def apply_cross_year_blind_verdicts(
             )
         )
 
-    expected_decoys = sum(1 for e in entries if e.is_canary)
     far = enforce_canary_gate(
         total_decoys,
         false_accepts,
@@ -329,8 +356,25 @@ def apply_cross_year_blind_verdicts(
         stage="cross_year_apply",
     )
 
-    matrix_model = build_cross_year_matrix(shard_docs, verified_edges=verified_edges)
     eff_matrix_path = CROSS_YEAR_MATRIX_PATH if matrix_out_path is None else Path(matrix_out_path)
+    eff_store_path: Path | None = (
+        DEFAULT_VERIFIED_CROSS_YEAR_EDGES_PATH
+        if matrix_out_path is None and rdir.resolve().is_relative_to(ROOT.resolve())
+        else None
+    )
+    existing_store_edges = (
+        load_verified_cross_year_edges(eff_store_path)
+        if eff_store_path is not None and eff_store_path.is_file()
+        else ()
+    )
+    merged_verified: dict[tuple[str, str], CrossYearEdge] = {
+        (e.from_maamar_id, e.to_maamar_id): e for e in existing_store_edges
+    }
+    for e in verified_edges:
+        merged_verified[(e.from_maamar_id, e.to_maamar_id)] = e
+    all_verified_edges = [merged_verified[k] for k in sorted(merged_verified.keys())]
+
+    matrix_model = build_cross_year_matrix(shard_docs, verified_edges=all_verified_edges)
     verified_edges_path = rdir / DEFAULT_VERIFIED_EDGES_FILENAME
 
     if not dry_run:
@@ -343,6 +387,8 @@ def apply_cross_year_blind_verdicts(
             },
             indent=2,
         )
+        if eff_store_path is not None:
+            save_verified_cross_year_edges(verified_edges, path=eff_store_path, run_id=rdir.name)
         atomic_write_json(
             eff_matrix_path,
             matrix_model.model_dump(mode="json", exclude_none=True),

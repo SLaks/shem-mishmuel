@@ -212,24 +212,27 @@ def enrich_all_existing_works(
 
             def _apply_learning_sync(store: AdaptiveLearningStore) -> None:
                 sync_stats["nikud_contextual_overrides"] = sync_contextual_overrides_to_learning(
-                    NIKUD_CONTEXTUAL_OVERRIDES_PATH, eff_shards, store, run_id=sync_run_id
+                    NIKUD_CONTEXTUAL_OVERRIDES_PATH,
+                    eff_shards,
+                    store,
+                    run_id=f"{sync_run_id}:ctx_overrides",
                 )
                 sync_stats["nikud_consensus"] = mine_corpus_nikud_consensus(
                     eff_shards,
                     store,
                     excluded_stems=excluded_stems,
-                    run_id=sync_run_id,
+                    run_id=f"{sync_run_id}:nikud_consensus",
                 )
                 sync_stats["span_edge_particles"] = mine_corpus_span_edge_particles(
                     list(shard_docs.values()),
                     store,
-                    run_id=sync_run_id,
+                    run_id=f"{sync_run_id}:span_particles",
                 )
                 sync_stats["rt_overrides"] = sync_rt_overrides_to_learning(
                     RT_OVERRIDES_PATH,
                     eff_shards,
                     store,
-                    run_id=sync_run_id,
+                    run_id=f"{sync_run_id}:rt_overrides",
                 )
 
             AdaptiveLearningStore.locked_update(eff_learning, _apply_learning_sync)

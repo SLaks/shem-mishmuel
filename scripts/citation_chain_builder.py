@@ -1316,7 +1316,7 @@ def run_semantic_diyuk_check(doc: dict[str, Any]) -> bool:
                 in_sef = _phrase_in_canonical(phrase, excerpt)
                 if not in_sef and is_auto_boilerplate:
                     # Do not raise false variant alarm when phrase is an unverified meta-gloss
-                    in_sef = True if any(mk in phrase for mk in ("לשון", "מלשון", "מיותר", " - ", "מדוע")) else False
+                    in_sef = any(mk in phrase for mk in ("לשון", "מלשון", "מיותר", " - ", "מדוע"))
             new_dc: dict[str, Any] = {
                 "has_verbal_diyuk": has_vd,
                 "diyuk_phrase_in_sefaria": in_sef,

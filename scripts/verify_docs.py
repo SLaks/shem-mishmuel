@@ -146,6 +146,22 @@ def main() -> int:
         if "docs/engineering-fixes/INDEX.md" not in txt:
             errors.append(f"[{label}] Missing reference to docs/engineering-fixes/INDEX.md")
 
+    # Check declarative pipeline manifest DAG & SKILL.md entrypoint parity
+    import sys
+
+    scripts_dir = str(ROOT / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from smlib.pipeline_manifest import PIPELINE_STAGES, validate_manifest_dag
+
+    errors.extend(validate_manifest_dag(repo_root=ROOT))
+    for st in PIPELINE_STAGES:
+        ep_name = Path(st.entrypoint).name
+        if ep_name not in skill_txt:
+            errors.append(
+                f"[SKILL.md] Missing pipeline manifest stage {st.stage_id!r} ({st.step_label}): {st.entrypoint}"
+            )
+
     if errors:
         print(f"DOCS CHECK FAILED ({len(errors)} error(s)):")
         for err in errors:

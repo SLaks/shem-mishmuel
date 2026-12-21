@@ -922,13 +922,13 @@ class TestPhase2ApparatusEnrichment(unittest.TestCase):
                 a_errs = vd.ValidationErrorList()
                 vd.validate_against_schema(sec_doc, a_schema, a_schema, f"audit({sec_f.name})", a_errs)
                 self.assertEqual(a_errs.errors, [], msg=f"Audit schema errors on {sec_f.name}: {a_errs.errors}")
-            # Idempotent re-run must keep exact audit count and zero duplicates
+            # Idempotent re-run must keep exact audit count and zero duplicates (even across section names)
             ep2._append_allusion_audits(
                 audits_tmp,
                 {
                     "chanukah": [
                         {
-                            "audit_id": next(iter(allusion_aud_ids)),
+                            "audit_id": sorted(allusion_aud_ids)[0],
                             "connection_class": "citation",
                             "target_object_id": "dup",
                             "context_isolation_guarantee": {

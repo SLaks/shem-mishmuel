@@ -1233,7 +1233,8 @@ def main() -> int:
                     is_acc_l = str(lo.get("verdict") or "") in ("accepted", "accepted_with_girsa_note")
                     mid_l = str(lo.get("maamar_id") or "")
                     w_ent = reg_wr.lookup_sefaria(sref_l) if sref_l else None
-                    if w_ent is not None:
+                    zh_l = str(lo.get("zone_hint") or "").strip()
+                    if w_ent is not None and (not zh_l or zh_l in ("opening", "discourse")):
                         l_store.record_work_unattributed_outcome(
                             w_ent.work_id,
                             accepted=is_acc_l,

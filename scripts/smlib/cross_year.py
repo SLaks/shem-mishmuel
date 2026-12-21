@@ -18,6 +18,7 @@ from collections.abc import Mapping, Sequence
 from datetime import datetime, timezone
 import hashlib
 import math
+from pathlib import Path
 import re
 from typing import Any, cast
 
@@ -28,6 +29,7 @@ from .catalog import (
     section_title_he,
 )
 from .hebrew_text import trim_word_boundary
+from .io import atomic_write_json, file_lock, read_json
 from .schemas import (
     CrossYearAnchor,
     CrossYearCalendarBridge,
@@ -45,12 +47,63 @@ from .work_matcher import ref_aliases
 from .works_registry import get_works_registry
 
 __all__ = [
+    "DEFAULT_VERIFIED_CROSS_YEAR_EDGES_PATH",
     "HISTORICAL_ERA_BANDS",
     "CALENDAR_BRIDGE_CLUSTERS",
+    "load_verified_cross_year_edges",
+    "save_verified_cross_year_edges",
     "is_calendar_bridge_pair",
     "build_cross_year_matrix",
     "extract_topology_cross_year_edges",
 ]
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+DEFAULT_VERIFIED_CROSS_YEAR_EDGES_PATH = ROOT / "local_db" / "cross_year_verified_edges.json"
+
+
+def load_verified_cross_year_edges(path: Path | None = None) -> tuple[CrossYearEdge, ...]:
+    """Load corpus-wide persisted blind-verified cross-year edges from JSON."""
+    eff_path = DEFAULT_VERIFIED_CROSS_YEAR_EDGES_PATH if path is None else Path(path)
+    if not eff_path.is_file():
+        return ()
+    raw = read_json(eff_path)
+    if not isinstance(raw, Mapping):
+        raise ValueError(f"Malformed verified cross-year edges store {eff_path}: expected JSON object")
+    raw_edges = raw.get("edges")
+    if not isinstance(raw_edges, list):
+        raise ValueError(f"Malformed verified cross-year edges store {eff_path}: expected 'edges' list")
+    by_pair: dict[tuple[str, str], CrossYearEdge] = {}
+    for row in raw_edges:
+        edge = CrossYearEdge.model_validate(row)
+        by_pair[(edge.from_maamar_id, edge.to_maamar_id)] = edge
+    return tuple(by_pair[k] for k in sorted(by_pair.keys()))
+
+
+def save_verified_cross_year_edges(
+    edges: Sequence[CrossYearEdge],
+    *,
+    path: Path | None = None,
+    run_id: str = "",
+) -> Path:
+    """Merge and atomically persist blind-verified cross-year edges into the corpus-wide store."""
+    eff_path = DEFAULT_VERIFIED_CROSS_YEAR_EDGES_PATH if path is None else Path(path)
+    with file_lock(eff_path):
+        merged: dict[tuple[str, str], CrossYearEdge] = {}
+        if eff_path.is_file():
+            for existing in load_verified_cross_year_edges(eff_path):
+                merged[(existing.from_maamar_id, existing.to_maamar_id)] = existing
+        for edge in edges:
+            merged[(edge.from_maamar_id, edge.to_maamar_id)] = edge
+        ordered = [merged[k] for k in sorted(merged.keys())]
+        payload: dict[str, Any] = {
+            "schema_version": "1.0.0",
+            "updated_at": datetime.now(timezone.utc).isoformat(),
+            "edges": [e.model_dump(mode="json", exclude_none=True) for e in ordered],
+        }
+        if run_id:
+            payload["last_run_id"] = run_id
+        return atomic_write_json(eff_path, payload, indent=2)
+
 
 HISTORICAL_ERA_BANDS: tuple[HistoricalEraBand, ...] = (
     HistoricalEraBand(
@@ -109,8 +162,28 @@ CALENDAR_BRIDGE_CLUSTERS: tuple[tuple[str, tuple[str, ...], str], ...] = (
             "yom-kippur",
             "haazinu",
             "sukkot",
+            "shabbat-chol-hamoed-sukkot",
+            "hoshana-rabbah",
+            "shemini-atzeret",
+            "vezos-haberachah",
+            "bereishis",
         ),
-        "גשר ימי תשובה · ראש השנה · סוכות",
+        "גשר ימי תשובה · ראש השנה · סוכות · שמיני עצרת",
+    ),
+    (
+        "three-weeks-nachamu-cycle",
+        ("pinchas", "matos", "masei", "devarim", "vaeschanan", "eikev"),
+        "גשר בין המצרים · תשעה באב · נחמו",
+    ),
+    (
+        "arba-parshiyos-cycle",
+        ("shekalim", "zachor", "parah", "hachodesh", "purim", "pesach"),
+        "גשר ארבע פרשיות · פורים · פסח",
+    ),
+    (
+        "sefirat-haomer-cycle",
+        ("pesach", "acharei-mos", "kedoshim", "emor", "behar", "bechukosai", "shavuot"),
+        "גשר ימי ספירת העומר · פסח · שבועות",
     ),
 )
 

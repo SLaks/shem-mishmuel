@@ -1472,7 +1472,12 @@ def resolve_geresh_token(
         if re.search(r"(?:אות)\s+$", left_ctx):
             return None, None, "skip_letter_name"
         pf = pe_hit[0]
-        # Deterministically separate `פרשה` before Hebrew numeral vs `פרשת` before named Torah parsha!
+        # Deterministically separate `פרק` (before numeral + Talmud/Rambam tractate) vs `פרשה` (Midrash numeral) vs `פרשת` (parsha name)!
+        if re.match(
+            r"^\s+(?:[א-ת]{1,3}\"[א-ת]{1,2}|[א-ט]')\s+(?:ד|מ|ב)(?:ברכות|שבת|עירובין|פסחים|יומא|סוכה|ביצה|ר\"ה|תענית|מגילה|מו\"ק|חגיגה|יבמות|כתובות|נדרים|נזיר|סוטה|גיטין|קידושין|ב\"ק|ב\"מ|ב\"ב|סנהדרין|מכות|שבועות|ע\"ז|הוריות|זבחים|מנחות|חולין|בכורות|ערכין|תמורה|כריתות|מעילה|תמיד|נדה|אבות|הל'|הלכות)",
+            right_ctx,
+        ):
+            return f"{pf}פרק", None, "deterministic_geresh_perek_num"
         if re.match(r"^\s+(?:[א-ת]{1,3}\"[א-ת]{1,2}|[א-ט]')", right_ctx):
             return f"{pf}פרשה", None, "deterministic_geresh_parsha_num"
         if re.match(
@@ -1533,7 +1538,10 @@ def _heuristic_fallback_polysemous(
     pe_fb = strip_proclitic_prefix(norm_tok, ("פ'",), allow_leading_he_drop=False)
     if pe_fb is not None:
         pf = pe_fb[0]
-        if re.match(r"^\s+(?:[א-ת]+\"[א-ת]+|ראשון|שני|שלישי|חלק|החבית|המניח)", right_ctx):
+        if re.match(
+            r"^\s+(?:[א-ת]+\"[א-ת]+|[א-ת]{1,2}['׳]|ראשון|שני|שלישי|רביעי|חמישי|שישי|שביעי|שמיני|חלק|החבית|המניח|ערבי|אלו|השולח|במה|מי|כל|איזהו|הזהב|השוכר|הגוזל|הכונס|החובל|אין|תפילת|כיצד)",
+            right_ctx,
+        ):
             return f"{pf}פרק"
         return f"{pf}פרשת"
     bar_fb = strip_proclitic_prefix(norm_tok, ("בר'",), allow_leading_he_drop=False)

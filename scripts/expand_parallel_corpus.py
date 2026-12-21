@@ -220,6 +220,8 @@ def auth_he_for_cat(cat_l: str) -> str:
         return 'חז"ל'
     if "talmud" in cat_l or "bavli" in cat_l:
         return "תלמוד בבלי"
+    if "liturgy" in cat_l or "siddur" in cat_l or "machzor" in cat_l:
+        return "נוסח התפילה והפיוטים"
     return "ראשונים / קבלה"
 
 
@@ -310,7 +312,7 @@ def fetch_cocitations_phase(dry_run: bool = False) -> None:
                     )
             atomic_write_json(fpath, kept, indent=None)
             return sr, status, len(kept)
-        elif status in (400, 404):
+        if status in (400, 404):
             atomic_write_json(fpath, [], indent=None)
         return sr, status, 0
 
@@ -363,18 +365,19 @@ def _fetch_work_spec_list(
     work_specs: list[tuple[str, list[str], str | None, int]],
     dry_run: bool = False,
 ) -> None:
-    PW_DIR.mkdir(parents=True, exist_ok=True)
-    PW_IDX_DIR.mkdir(parents=True, exist_ok=True)
+    if not dry_run:
+        PW_DIR.mkdir(parents=True, exist_ok=True)
+        PW_IDX_DIR.mkdir(parents=True, exist_ok=True)
     for slug, cand_titles, sec_re_pat, max_leaves in work_specs:
         wdir = PW_DIR / slug
-        wdir.mkdir(parents=True, exist_ok=True)
-        existing_jsons = list(wdir.glob("*.json"))
+        existing_jsons = list(wdir.glob("*.json")) if wdir.is_dir() else []
         if existing_jsons:
             safe_print(f"  [work skip cached] {slug} ({len(existing_jsons)} leaf file(s))")
             continue
         if dry_run:
             safe_print(f"  [work dry-run] {slug} ({cand_titles[0]}) max_leaves={max_leaves}")
             continue
+        wdir.mkdir(parents=True, exist_ok=True)
 
         idx_data = None
         chosen_title = ""

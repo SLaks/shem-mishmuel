@@ -342,10 +342,16 @@ def record_core_citation_feedback(
                             example=trim_word_boundary(anchor_txt, 100),
                         )
                     if is_acc and zone_hint and reg_w.sefer_he in SHARED_TITLES_HE:
+                        sibling_ids = tuple(
+                            w.work_id
+                            for w in get_works_registry().works
+                            if w.sefer_he == reg_w.sefer_he and w.work_id != reg_w.work_id
+                        )
                         store.record_homonymous_title_prior(
                             reg_w.sefer_he,
                             zone_hint,
                             preferred_work_id=reg_w.work_id,
+                            blocked_work_ids=sibling_ids,
                             accepted=True,
                             source_id=sm_ref or obj_id,
                             run_id=optc_cit_run,
@@ -362,22 +368,14 @@ def record_core_citation_feedback(
             ok = v_obj.passes_parallel_merge()
             store.record_channel_metric("parallel", "option_c_parallel", outcome="accepted" if ok else "rejected")
             obs_outcome = "accept" if ok else "reject"
-            if sref:
-                store.record_observation(
-                    "parallel",
-                    "noisy_target_refs",
-                    sref,
-                    outcome=obs_outcome,
-                    source_id=sm_ref or obj_id,
-                    run_id=optc_par_run,
-                )
-                par_recorded += 1
             if sm_ref and sref:
-                mid = (
-                    obj_id.split("-")[1]
-                    if obj_id.startswith("par-") and len(obj_id.split("-")) >= 3
-                    else sm_ref.split(":")[0]
-                )
+                mid = str(meta.get("maamar_id") or "").strip()
+                if not mid:
+                    parts = obj_id.split("-")
+                    if obj_id.startswith("par-") and len(parts) >= 4:
+                        mid = "-".join(parts[1:-1])
+                    else:
+                        mid = sm_ref.split(":")[0]
                 store.record_observation(
                     "parallel",
                     "rejected_pairs",
@@ -799,9 +797,11 @@ def compile_run_shards(
 
             existing_shard_path = DATA_DIR / "maamarim" / sec_id / f"{mid}.json"
             preserved_self_refs: list[dict[str, Any]] = []
+            preserved_correspondences: list[dict[str, Any]] = []
+            prev_cits_by_key: dict[tuple[int, str], dict[str, Any]] = {}
             if existing_shard_path.exists():
                 try:
-                    prev_doc = json.loads(existing_shard_path.read_text(encoding="utf-8"))
+                    prev_doc = fast_loads(existing_shard_path.read_bytes())
                     segs_raw_by_idx = {b["seg_index"]: b["source_raw"] for b in built_segments}
                     for psr in prev_doc.get("self_refs") or []:
                         p_si = psr.get("seg_index")
@@ -810,8 +810,43 @@ def compile_run_shards(
                         raw_p = segs_raw_by_idx.get(p_si, "")
                         if 0 <= cs_p < ce_p <= len(raw_p) and raw_p[cs_p:ce_p] == anc.get("exact_text"):
                             preserved_self_refs.append(psr)
+                    for corr in prev_doc.get("correspondences") or []:
+                        if isinstance(corr, dict) and corr.get("pairs"):
+                            if all(
+                                int(p.get("seg_index", 0)) in segs_raw_by_idx
+                                for p in corr["pairs"]
+                                if isinstance(p, dict)
+                            ):
+                                preserved_correspondences.append(corr)
+                    for pc in prev_doc.get("citations") or []:
+                        if isinstance(pc, dict) and pc.get("sefaria_ref"):
+                            prev_cits_by_key[(int(pc.get("seg_index", 0)), str(pc["sefaria_ref"]))] = pc
                 except (OSError, ValueError, TypeError):
                     preserved_self_refs = []
+                    preserved_correspondences = []
+                    prev_cits_by_key = {}
+
+            # Preserve Phase 2 citation fields (expounding_sources, girsa_variant_kind) across re-compiles
+            if prev_cits_by_key:
+                for cit_obj in built_citations:
+                    prev_c = prev_cits_by_key.get(
+                        (int(cit_obj.get("seg_index", 0)), str(cit_obj.get("sefaria_ref") or ""))
+                    )
+                    if not prev_c:
+                        continue
+                    if prev_c.get("expounding_sources") and not cit_obj.get("expounding_sources"):
+                        cit_obj["expounding_sources"] = prev_c["expounding_sources"]
+                    prev_dk = prev_c.get("diyuk_check")
+                    if isinstance(prev_dk, dict) and prev_dk.get("girsa_variant_kind"):
+                        cur_dk = dict(cit_obj.get("diyuk_check") or {})
+                        cur_dk.setdefault("has_verbal_diyuk", bool(prev_dk.get("has_verbal_diyuk", False)))
+                        cur_dk.setdefault(
+                            "diyuk_phrase_in_sefaria", bool(prev_dk.get("diyuk_phrase_in_sefaria", False))
+                        )
+                        cur_dk["girsa_variant_kind"] = prev_dk["girsa_variant_kind"]
+                        if prev_dk.get("girsa_variant_note_he") and not cur_dk.get("girsa_variant_note_he"):
+                            cur_dk["girsa_variant_note_he"] = prev_dk["girsa_variant_note_he"]
+                        cit_obj["diyuk_check"] = cur_dk
 
             for b_seg in built_segments:
                 seg_subs = (b_seg.get("editorial") or {}).get("sub_segments")
@@ -964,6 +999,7 @@ def compile_run_shards(
                 "segments": built_segments,
                 "citations": built_citations,
                 "parallels": built_parallels,
+                **({"correspondences": preserved_correspondences} if preserved_correspondences else {}),
                 **({"self_refs": preserved_self_refs} if preserved_self_refs else {}),
                 "theme_memberships": [],
             }

@@ -12,6 +12,7 @@ import atexit
 import hashlib
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -46,7 +47,38 @@ PROTECTED_LOCAL_DB_FILES: tuple[str, ...] = (
 PROTECTED_LOCAL_DB_SQLITE: tuple[str, ...] = (
     "sefaria.sqlite",
     "citation_graph.sqlite",
+    "query_embedding_cache.sqlite",
 )
+
+_TRACKED_GUARD_PATHS_CACHE: tuple[str, ...] | None = None
+
+
+def _discover_tracked_guard_paths() -> tuple[str, ...]:
+    """Dynamically discover all git-tracked `local_db/*.json` and `data/manifest.json` files."""
+    global _TRACKED_GUARD_PATHS_CACHE
+    if _TRACKED_GUARD_PATHS_CACHE is not None:
+        return _TRACKED_GUARD_PATHS_CACHE
+    found: set[str] = {f"local_db/{rel}" for rel in PROTECTED_LOCAL_DB_FILES}
+    found.add("data/manifest.json")
+    try:
+        proc = subprocess.run(
+            ["git", "ls-files", "local_db/", "data/manifest.json"],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        if proc.returncode == 0:
+            for line in proc.stdout.splitlines():
+                rel = line.strip().replace("\\", "/")
+                if rel and rel.endswith((".json", ".jsonl")):
+                    found.add(rel)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    _TRACKED_GUARD_PATHS_CACHE = tuple(sorted(found))
+    return _TRACKED_GUARD_PATHS_CACHE
+
 
 _TEMP_ISSUES_DIR: str | None = None
 _UNITTEST_SNAPSHOT: dict[str, tuple[int, str] | None] | None = None
@@ -72,10 +104,10 @@ def install_issues_log_isolation() -> Path:
 
 
 def snapshot_local_db() -> dict[str, tuple[int, str] | None]:
-    """Capture `(size_bytes, sha256_hex)` for tracked `local_db/` files and `(size, epoch)` for SQLite DBs."""
+    """Capture `(size_bytes, sha256_hex)` for all tracked `local_db/` + `data/manifest.json` files and `(size, epoch)` for SQLite DBs."""
     snap: dict[str, tuple[int, str] | None] = {}
-    for rel in PROTECTED_LOCAL_DB_FILES:
-        path = LOCAL_DB_DIR / rel
+    for rel in _discover_tracked_guard_paths():
+        path = REPO_ROOT / rel
         if path.exists():
             raw = path.read_bytes()
             snap[rel] = (len(raw), hashlib.sha256(raw).hexdigest())
@@ -91,9 +123,9 @@ def snapshot_local_db() -> dict[str, tuple[int, str] | None]:
             from smlib.io import get_sqlite_corpus_epoch
 
             epoch = get_sqlite_corpus_epoch(db_p)
-            snap[rel_db] = (int(st.st_size), f"epoch:{epoch}")
+            snap[f"local_db/{rel_db}"] = (int(st.st_size), f"epoch:{epoch}")
         else:
-            snap[rel_db] = None
+            snap[f"local_db/{rel_db}"] = None
     return snap
 
 

@@ -1182,7 +1182,7 @@ def _prepare_candidates_with_con(
                 fallback_refs: set[str] = set()
                 for row in all_units:
                     u_ref, t_sec, _tshe, t_ch, _ss, _es, _tyh, t_yr_raw, *_rest = row
-                    if u_ref == prov_ref or u_ref == src_ch_ref:
+                    if u_ref in (prov_ref, src_ch_ref):
                         continue
                     t_yr = int(t_yr_raw or 0)
                     t_ch_i = int(t_ch or 0)
@@ -1580,9 +1580,7 @@ def prepare_selfref_blind(
         selected_pairs.append((it, chosen))
         chosen_by_sref[it["sref_id"]] = chosen
 
-    seq = 0
-    for it, chosen in selected_pairs:
-        seq += 1
+    for seq, (it, chosen) in enumerate(selected_pairs, 1):
         bid = f"srb-{seq:04d}"
         _sp, doc = shards[it["maamar_id"]]
         seg = next(s for s in doc["segments"] if s["seg_index"] == it["seg_index"])
@@ -1996,11 +1994,19 @@ def merge_selfref_verdicts(
         pattern="srbverdict_*.json",
     )
 
-    canary_bids = [bid for bid, m in blind_meta.items() if m["is_canary"]]
+    canary_bids = [bid for bid, m in sorted(blind_meta.items()) if m["is_canary"]]
     real_count = sum(1 for m in blind_meta.values() if not m["is_canary"])
-    false_acc = [bid for bid in canary_bids if bid in verdicts and verdicts[bid].is_canary_false_accept]
+    missing_canary_bids = [bid for bid in canary_bids if bid not in verdicts]
+    gate(
+        not missing_canary_bids,
+        "selfref_blind_merge",
+        "missing_canary_verdicts",
+        f"Missing {len(missing_canary_bids)} Canary decoy verdict(s) in selfref_blind_merge: {missing_canary_bids[:5]}",
+    )
+    eval_canaries = [bid for bid in canary_bids if bid in verdicts]
+    false_acc = [bid for bid in eval_canaries if verdicts[bid].is_canary_false_accept]
     enforce_canary_gate(
-        len(canary_bids),
+        len(eval_canaries),
         len(false_acc),
         max_rate=0.03,
         min_decoys=(1 if real_count > 0 else 0),

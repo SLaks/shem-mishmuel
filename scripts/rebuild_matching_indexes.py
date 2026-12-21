@@ -34,8 +34,10 @@ from smlib.corpus_commit import (
     build_sharded_sources_indexes,
     rebuild_sources_index,
 )
+from smlib.cross_year import load_verified_cross_year_edges
 from smlib.io import atomic_write_json, fast_loads
 from smlib.logging_utils import get_logger
+from smlib.phase3_indexes import build_biurei_musagim_index, build_era_and_lineage_index
 from smlib.topic_matcher import cluster_topics
 
 log = get_logger("rebuild_matching_indexes")
@@ -76,10 +78,12 @@ def rebuild_indexes(
     only: set[str] | None = None,
     dry_run: bool = False,
 ) -> dict[str, Any]:
-    targets = only or {"sources", "topics", "graph", "concordance", "cross_year"}
+    targets = only or {"sources", "topics", "graph", "concordance", "cross_year", "biurei_musagim", "era_and_lineage"}
     report: dict[str, Any] = {}
     now_iso = datetime.now(timezone.utc).isoformat()
-    needs_shards = bool(targets & {"sources", "graph", "concordance", "cross_year"})
+    needs_shards = bool(
+        targets & {"sources", "graph", "concordance", "cross_year", "biurei_musagim", "era_and_lineage"}
+    )
     shard_docs = _load_shard_docs() if needs_shards else {}
     updated_top_doc: dict[str, Any] | None = None
 
@@ -117,14 +121,15 @@ def rebuild_indexes(
         old_top = fast_loads(TOPICS_PATH.read_bytes())
         old_topics = list(old_top.get("topics") or [])
         embed_fn = None
-        try:
-            import semantic_embeddings as se  # optional CPU dense encoder
+        if not dry_run:
+            try:
+                import semantic_embeddings as se  # optional CPU dense encoder
 
-            embed_fn = se.encode_topics_for_matching
-        except Exception as exc:
-            log.warning(
-                "Could not load semantic_embeddings for topic clustering (%s); using lexical/synonym only.", exc
-            )
+                embed_fn = se.encode_topics_for_matching
+            except Exception as exc:
+                log.warning(
+                    "Could not load semantic_embeddings for topic clustering (%s); using lexical/synonym only.", exc
+                )
         new_topics = cluster_topics(old_topics, embed_fn=embed_fn)
         merged_groups = [(t["term_he"], t.get("aliases_he", [])) for t in new_topics if t.get("aliases_he")]
         updated_top_doc = {
@@ -149,7 +154,12 @@ def rebuild_indexes(
 
     cross_year_model = None
     if "cross_year" in targets or "graph" in targets:
-        cross_year_model = build_cross_year_matrix(shard_docs, generated_at=now_iso)
+        verified_cy_edges = load_verified_cross_year_edges()
+        cross_year_model = build_cross_year_matrix(
+            shard_docs,
+            verified_edges=verified_cy_edges,
+            generated_at=now_iso,
+        )
     if "cross_year" in targets and cross_year_model is not None:
         cy_payload = cross_year_model.model_dump(mode="json", exclude_none=True)
         cy_gz_bytes = len(gzip.compress(json.dumps(cy_payload, ensure_ascii=False, indent=2).encode("utf-8")))
@@ -246,6 +256,26 @@ def rebuild_indexes(
             "gzip_bytes": conc_gz_bytes,
         }
 
+    if "biurei_musagim" in targets:
+        bm_model = build_biurei_musagim_index(shard_docs, sqlite_path=DB_PATH, generated_at=now_iso)
+        bm_payload = bm_model.model_dump(mode="json", exclude_none=True)
+        if not dry_run:
+            atomic_write_json(GRAPH_PATH.parent / "biurei_musagim.json", bm_payload, indent=2)
+        report["biurei_musagim"] = {
+            "total_musagim": bm_model.stats.total_musagim,
+            "total_corpus_occurrences": bm_model.stats.total_corpus_occurrences,
+        }
+
+    if "era_and_lineage" in targets:
+        el_model = build_era_and_lineage_index(shard_docs, generated_at=now_iso)
+        el_payload = el_model.model_dump(mode="json", exclude_none=True)
+        if not dry_run:
+            atomic_write_json(GRAPH_PATH.parent / "era_and_lineage.json", el_payload, indent=2)
+        report["era_and_lineage"] = {
+            "total_eras": el_model.stats.total_eras,
+            "total_masters": el_model.stats.total_masters,
+        }
+
     if not dry_run:
         manifest_candidate = SOURCES_PATH.parent.parent / "manifest.json"
         if manifest_candidate.is_file():
@@ -264,6 +294,10 @@ def rebuild_indexes(
                     eps["concordance_terms"] = "data/indexes/concordance_terms.json"
                 if "cross_year" in targets:
                     eps["cross_year_matrix"] = "data/indexes/cross_year_matrix.json"
+                if "biurei_musagim" in targets:
+                    eps["biurei_musagim"] = "data/indexes/biurei_musagim.json"
+                if "era_and_lineage" in targets:
+                    eps["era_and_lineage"] = "data/indexes/era_and_lineage.json"
                 atomic_write_json(manifest_candidate, man_doc, indent=2)
 
     return report
@@ -275,7 +309,9 @@ def main() -> int:
     )
     ap.add_argument("--dry-run", action="store_true", help="Compute and print report without writing files")
     ap.add_argument(
-        "--only", default="", help="Comma-separated subset of {sources,topics,graph,concordance,cross_year}"
+        "--only",
+        default="",
+        help="Comma-separated subset of {sources,topics,graph,concordance,cross_year,biurei_musagim,era_and_lineage}",
     )
     args = ap.parse_args()
 

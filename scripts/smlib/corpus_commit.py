@@ -26,7 +26,11 @@ from .blind import GateError, gate
 from .catalog import CORPUS_META, ROLE_HE_MAP, SECTION_META_BY_ID, compute_sort_key, era_for_year
 from .chronology import classify_witness_chronology
 from .citation_graph import open_citation_graph
-from .cross_year import build_cross_year_matrix, extract_topology_cross_year_edges
+from .cross_year import (
+    build_cross_year_matrix,
+    extract_topology_cross_year_edges,
+    load_verified_cross_year_edges,
+)
 from .phase3_indexes import (
     DEFAULT_BIUREI_MUSAGIM_CURATED_PATH,
     DEFAULT_ERA_AND_LINEAGE_CURATED_PATH,
@@ -2571,8 +2575,11 @@ def rebuild_and_commit_corpus_indexes(
         topics_doc=eff_topics_doc,
         generated_at=now_iso,
     )
+    cy_edges_path = workspace_local_db / "cross_year_verified_edges.json"
+    verified_cy_edges = load_verified_cross_year_edges(cy_edges_path) if cy_edges_path.is_file() else ()
     cross_year_model = build_cross_year_matrix(
         shard_docs,
+        verified_edges=verified_cy_edges,
         generated_at=now_iso,
     )
     bm_curated = workspace_local_db / "biurei_musagim_curated.json"

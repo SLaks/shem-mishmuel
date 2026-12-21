@@ -589,6 +589,7 @@ class SefariaClient:
             max_retries=self.max_retries,
             allow_statuses=allow_statuses,
             rate_limiter=self.rate_limiter,
+            retry_non_idempotent=True,
         )
 
     def _build_payload(self, ref: str, data: dict[str, Any]) -> TextPayload:

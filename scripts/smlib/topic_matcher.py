@@ -535,6 +535,40 @@ def cluster_topics(
             rel_root_postings[rt].append(c_i)
 
     vec_indices = [i for i, v in enumerate(cluster_vecs) if v is not None] if has_vecs else []
+    # Precompute dense neighbor candidates via vectorized NumPy matmul (avoids O(C^2) pure-Python 768-d dot loops)
+    dense_neighbors: dict[int, dict[int, float]] = defaultdict(dict)
+    if len(vec_indices) >= 2:
+        try:
+            import numpy as np
+
+            mat = np.asarray([cluster_vecs[i] for i in vec_indices], dtype=np.float32)
+            norms = np.linalg.norm(mat, axis=1, keepdims=True)
+            norms = np.where(norms > 1e-8, norms, 1.0)
+            mat /= norms
+            chunk_sz = 256
+            n_v = mat.shape[0]
+            for r0 in range(0, n_v, chunk_sz):
+                r1 = min(n_v, r0 + chunk_sz)
+                sims = mat[r0:r1] @ mat.T
+                hits = np.argwhere(sims >= min_embed_only)
+                for local_r, col_c in hits:
+                    gi = r0 + int(local_r)
+                    gj = int(col_c)
+                    if gi == gj:
+                        continue
+                    ci = vec_indices[gi]
+                    cj = vec_indices[gj]
+                    dense_neighbors[ci][cj] = float(sims[local_r, gj])
+        except ImportError:
+            for ci in vec_indices:
+                va = cluster_vecs[ci]
+                if va is None:
+                    continue
+                for cj in vec_indices:
+                    vb = cluster_vecs[cj]
+                    if ci != cj and vb is not None:
+                        dense_neighbors[ci][cj] = _cosine_dot(va, vb)
+
     base_sim_cache: dict[tuple[int, int], float] = {}
     for c_i, cl in enumerate(clusters):
         v_a = cluster_vecs[c_i]
@@ -543,11 +577,13 @@ def cluster_topics(
         for occ in cl["occurrences"]:
             cand_others.update(mid_to_cidxs[occ["maamar_id"]])
         for st in sig_a.title_stems | sig_a.glossary_stems:
-            cand_others.update(rel_stem_postings[st])
+            post = rel_stem_postings[st]
+            if len(post) <= 40:
+                cand_others.update(post)
         for rt in sig_a.canonical_roots:
             cand_others.update(rel_root_postings[rt])
-        if v_a is not None:
-            cand_others.update(vec_indices)
+        if c_i in dense_neighbors:
+            cand_others.update(dense_neighbors[c_i].keys())
         cand_others.discard(c_i)
 
         co_scores: Counter[int] = Counter()
@@ -563,7 +599,9 @@ def cluster_topics(
             base_sim = base_sim_cache.get(pair_k)
             if base_sim is None:
                 v_b = cluster_vecs[o_i]
-                ecos = _cosine_dot(v_a, v_b) if (v_a is not None and v_b is not None) else None
+                ecos: float | None = dense_neighbors.get(c_i, {}).get(o_i)
+                if ecos is None and v_a is not None and v_b is not None:
+                    ecos = _cosine_dot(v_a, v_b)
                 if ecos is not None and ecos < min_embed_only and co_scores[o_i] == 0:
                     sig_b = cluster_sigs[o_i]
                     if not (sig_a.canonical_roots & sig_b.canonical_roots) and not (

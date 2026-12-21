@@ -189,10 +189,11 @@ uv run python scripts/temporal_selfref_resolver.py --prepare-blind --run-dir loc
 # Run blind-mashgiach (Model: inherit, --kind selfref_blind) -> selfref_blind_verdicts/srbverdict_*.json
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage selfref-blind --run-dir local_db/runs/<run_id>
 uv run python scripts/temporal_selfref_resolver.py --merge --run-dir local_db/runs/<run_id>
-# Run RT-aware authority-cue rescan (Step 6C-bis) when uncovered Tier 1 obligations remain:
+# Run RT-aware authority-cue rescan (Step 6C-bis) and hybrid unresolved hunter (Step 6C-ter) when uncovered obligations or unresolved citations remain:
 #   uv run python scripts/authority_cue_scanner.py --scan-uncovered --run-dir local_db/runs/<run_id>
-uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage post-merge --run-dir local_db/runs/<run_id>
+#   uv run python scripts/resolve_unresolved_citations.py --mode harvest --run-dir local_db/runs/<run_id>
 ```
+*(Note: Run `verify_stage_outputs.py --stage post-merge` in **Step 7** AFTER Step 6F `--fetch-dicta`, Phase 2 apparatus, cross-year evolution, and `enrich_corpus_post_import.py` so `missing_dicta_cache` and Step 7B `P0 == 0` audit gates verify the final post-mutation shards.)*
 *(Both `temporal_selfref_resolver.py --prepare-candidates`/`--merge` and `parallel_retriever.py --retrieve` auto-scope to `<run_dir>/range_plan.json` whenever present; after importing any standalone new range without running Step 6E on older sections, run `uv run python scripts/temporal_selfref_resolver.py --backfill-targets` — also invoked automatically during Step 6 `assemble_and_merge.py` — so older `self_refs` and `intra_shem_mishmuel` parallels link automatically to newly assembled `target_maamar_id` and exact `target_seg_index`.)*
 
 ### Self-Healing Adaptive Learning Across All 9 Verification Pipelines
@@ -217,16 +218,33 @@ uv run python scripts/repair_rashei_tevos.py --apply
 uv run python scripts/backfill_discovered_citations.py --run-dir local_db/runs/<run_id>
 uv run python scripts/citation_expounder_pipeline.py --stage0 --run-dir local_db/runs/<run_id>
 uv run python scripts/citation_expounder_pipeline.py --prepare-s1 --run-dir local_db/runs/<run_id>
-# Stage 1 flash triage -> exp_s1_verdicts/es1verdict_*.json -> --merge-s1 -> --prepare-s2
-# Stage 2 inherit blind verification -> exp_s2_verdicts/es2verdict_*.json -> --merge-s2
+# Stage 1 flash triage -> exp_s1_verdicts/es1verdict_*.json -> verify_stage_outputs --stage expounder-s1 -> --merge-s1 -> --prepare-s2
+# Stage 2 inherit blind verification -> exp_s2_verdicts/es2verdict_*.json -> verify_stage_outputs --stage expounder-s2 -> --merge-s2
+```
+
+### Step 6G & 6H: Phase 2 Apparatus (`enrich_phase2_apparatus.py`) & Cross-Year Evolution (`cross_year_evolution.py`)
+Run Canary-gated Phase 2 enrichment (Expounders 2.0 stances & Midrash/Rashi supercommentaries, typed `girsa_variant_kind`, high-IDF `implicit_allusion`, and `Halacha <-> Chassidus` / `Mashal <-> Nimshal` correspondences) and blind-verified cross-year chronological evolution edges (persisted into corpus-wide `local_db/cross_year_verified_edges.json` so subsequent `corpus_commit` runs preserve all `blind_verified` edges):
+```powershell
+uv run python scripts/enrich_phase2_apparatus.py --prepare-blind --run-dir local_db/runs/<run_id>
+# Run blind-mashgiach (--kind phase2_expounders2 / phase2_girsa_diff / phase2_scite_allusions / phase2_correspondences)
+uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage phase2-blind --run-dir local_db/runs/<run_id>
+uv run python scripts/enrich_phase2_apparatus.py --apply --run-dir local_db/runs/<run_id>
+
+uv run python scripts/cross_year_evolution.py --prepare-blind --run-dir local_db/runs/<run_id>
+# Run blind-mashgiach (--kind cross_year_blind) -> cross_year_blind/verdicts/cyverdict_*.json
+uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage cross-year-blind --run-dir local_db/runs/<run_id>
+uv run python scripts/cross_year_evolution.py --apply --run-dir local_db/runs/<run_id>
 ```
 
 ### Step 7: End-to-End Validation & Health Telemetry
-Run the deterministic schema, consonant, nikud (`>= 97%`), per-paragraph `step_he`, anti-RT-mirror `glosses_he` (`scripts/gloss_filter.py`), Two-Tier parallel, cross-index gates, 10-point systemic process audit, and docs check:
+Run editorial punctuation repair, parallel/excerpt audit refresh, cross-corpus post-import enrichment (which also refreshes Phase 3 `biurei_musagim.json` & `era_and_lineage.json` indexes via `smlib.corpus_commit`), SQLite optimization, the final blocking `--stage post-merge` gate (including `missing_dicta_cache` and Step 7B `P0 == 0`), the blocking `--audit-process` gate, `validate_data.py --report`, and `verify_docs.py`:
 - **Post-Merge Ordering & Hard Gates (incl. Step 7B Auto-Audit)**: Ensure `citation_highlighter.annotate_shard_citations(doc)` runs **after** `citation_chain_builder.process_shard_chains_and_diyuk()` and `editorial_sync.sync_shard_editorial()` (so popped `quote_spans` are always recomputed with adaptive-learning left-edge polarity/clause particles and laminar `quote_spans` x `diyuk_span` nesting), `score_maamar_citations()` scores every citation (`0` missing `accuracy_scores`, `source_text_available=False` capped at `<= 0.45`, cue-masked lexical fidelity and work-dispersion entropy guard active), `POST_1926_ANACHRONISM` citations are replaced or pruned, 1-indexed Bavli amud refs are normalized to `<daf>[ab]`, `verified_girsa_variant` is restricted to `direct_quote`/`composite_quote`, `mavo.kushyos[].resolved_in_segs` stays synced with `segments[].resolves_kushya_ids`, `punct_edits` never split Hebrew words, partial crossing citation overlaps (`PARTIAL_OVERLAP_SPAN`) and duplicate paragraph `implicit_allusion` concepts are eliminated, raw `#<id>` / `(קטע ...)` Otzaria chunk IDs are stripped from `display_ref_he` and `collective_witnesses`, and **Step 7B** (`prepare_citation_review_packets.audit_shard_deterministic` + `summarize_audit_issues`) enforces `P0 == 0` for all in-scope shards inside `verify_stage_outputs.py --stage post-merge`.
 ```powershell
 uv run python scripts/repair_editorial_punct.py --run-dir local_db/runs/<run_id>
+uv run python scripts/refresh_corpus_audit_fixes.py --run-dir local_db/runs/<run_id>
 uv run python scripts/enrich_corpus_post_import.py
+uv run python scripts/optimize_sqlite.py --apply
+uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage post-merge --run-dir local_db/runs/<run_id>
 uv run python scripts/ingest_user_report.py --audit-process --run-dir local_db/runs/<run_id>
 uv run python scripts/validate_data.py --report
 uv run python scripts/verify_docs.py

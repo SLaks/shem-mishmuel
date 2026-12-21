@@ -2860,8 +2860,10 @@ def scan_corpus_candidates(
                     t_idx_m = int(mh["tok_idx"])
                     if not (0 <= t_idx_m < len(tok_spans)):
                         continue
-                    ts_m, te_m, _orig_m = trim_token_span(raw, tok_spans[t_idx_m][0], tok_spans[t_idx_m][1])
+                    ts_m, te_m, orig_m = trim_token_span(raw, tok_spans[t_idx_m][0], tok_spans[t_idx_m][1])
                     if te_m <= ts_m:
+                        continue
+                    if orig_m in learned_known_good or sm_counts.get(orig_m, 0) >= 15:
                         continue
                     bp = b_scores[t_idx_m] if t_idx_m < len(b_scores) else 0.0
                     cand = _ensure_cand(mid, s_idx, ts_m, te_m, t_idx_m, raw, nk_words, tok_spans, bp)
@@ -2874,6 +2876,9 @@ def scan_corpus_candidates(
                 for ca in find_collocation_ocr_anomalies(
                     raw, tok_spans, sm_counts, classical_counts, sm_bigrams, cfg=cfg
                 ):
+                    ca_orig = raw[ca["char_start"] : ca["char_end"]]
+                    if ca_orig in learned_known_good:
+                        continue
                     bp = b_scores[ca["tok_idx"]] if ca["tok_idx"] < len(b_scores) else 0.0
                     cand = _ensure_cand(
                         mid, s_idx, ca["char_start"], ca["char_end"], ca["tok_idx"], raw, nk_words, tok_spans, bp

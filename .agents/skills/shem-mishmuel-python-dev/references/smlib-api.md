@@ -282,4 +282,16 @@ Registry- and `AdaptiveLearningStore`-backed oral-master -> printed disciple-wit
 ---
 
 ## `smlib/phase3_indexes.py`
-Deterministic Phase 3 index builders (`DEFAULT_BIUREI_MUSAGIM_CURATED_PATH`, `DEFAULT_ERA_AND_LINEAGE_CURATED_PATH`, `build_biurei_musagim_index()`, `build_era_and_lineage_index()`) compiling `data/indexes/biurei_musagim.json` (two-level Kabbalistic/Chassidic/Lomdic concept primers with proclitic-aware corpus occurrences and SQLite root-source verification) and `data/indexes/era_and_lineage.json` (Sochatchov–WWI `5670–5686` era cards, yearly milestones, Who-is-Who dynastic lineage nodes, and strictly pre-1932 printed `oral_tradition` notes).
+Deterministic Phase 3 index builders (`DEFAULT_BIUREI_MUSAGIM_CURATED_PATH`, `DEFAULT_ERA_AND_LINEAGE_CURATED_PATH`, `build_biurei_musagim_index()`, `build_era_and_lineage_index()`) compiling `data/indexes/biurei_musagim.json` (two-level Kabbalistic/Chassidic/Lomdic concept primers with proclitic-aware section/era-stratified corpus occurrences and SQLite root-source verification) and `data/indexes/era_and_lineage.json` (Sochatchov–WWI `5670–5686` era cards, yearly milestones, Who-is-Who dynastic lineage nodes, and strictly pre-1932 printed `oral_tradition` notes).
+
+---
+
+## `smlib/pipeline_manifest.py`
+Declarative import-pipeline stage registry (`PipelineStageSpec`, `PIPELINE_STAGES`, `STAGES_BY_ID`, `get_stage()`, `validate_manifest_dag()`, `all_required_verifier_stages()`, `all_required_batch_kinds()`) verified by `scripts/verify_docs.py` and offline zero-token `tests/python/test_e2e_mini_pipeline.py`.
+
+---
+
+## Recent Additions (`smlib/cross_year.py`, `smlib/hebrew_text.py`, `smlib/adaptive_learning.py`)
+- `smlib.cross_year`: `DEFAULT_VERIFIED_CROSS_YEAR_EDGES_PATH`, `load_verified_cross_year_edges()`, `save_verified_cross_year_edges()` (loaded automatically by `corpus_commit` and `rebuild_matching_indexes` so blind-verified cross-year edges survive every subsequent commit).
+- `smlib.hebrew_text`: `RAW_CHUNK_MARKER_RE`, `has_raw_chunk_marker()`.
+- `smlib.adaptive_learning`: `make_parallel_pair_key()`, `make_vague_cue_target_key()`, `make_selfref_pair_key()`, `make_quote_witness_key()`, `backfill_hard_negative_canaries()`, `check_channel_precision_red_flags()`.

@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Declarative Golden Scholarly Regression Replay Bench covering Rabbinic edge cases across all 68 volumes of Shem MiShmuel (0 LLM tokens, 100% offline).",
+  "suites": {
+    "zohar_ref_resolution": [
+      {
+        "id": "zohar-acharei-mot",
+        "display_ref_he": "זוהר הקדוש, אחרי מות נ״ו ע״ב",
+        "expected_prefix": "Zohar, Acharei Mot"
+      },
+      {
+        "id": "zohar-ki-tisa",
+        "display_ref_he": "זוהר הקדוש, כי תשא קפ״ח",
+        "expected_prefix": "Zohar, Ki Tisa"
+      },
+      {
+        "id": "zohar-chayei-sara",
+        "display_ref_he": "זוהר הקדוש, חיי שרה קכ״א",
+        "expected_prefix": "Zohar, Chayei Sara"
+      },
+      {
+        "id": "zohar-shlach",
+        "display_ref_he": "זוהר הקדוש, שלח לך קנ״ח",
+        "expected_prefix": "Zohar, Sh'lach"
+      },
+      {
+        "id": "zohar-lech-lecha",
+        "display_ref_he": "זוהר הקדוש, לך לך ע״ז",
+        "expected_prefix": "Zohar, Lech Lecha"
+      }
+    ],
+    "rt_pe_disambiguation": [
+      {
+        "id": "rt-pe-alef-berakhot",
+        "text": "כדאיתא בפ' א' דברכות",
+        "abbr": "בפ'",
+        "expected": "בפרק"
+      },
+      {
+        "id": "rt-pe-dalet-pesachim",
+        "text": "וכן איתא בפ' ד' דפסחים",
+        "abbr": "בפ'",
+        "expected": "בפרק"
+      },
+      {
+        "id": "rt-pe-arvei-pesachim",
+        "text": "בפ' ערבי פסחים איתא",
+        "abbr": "בפ'",
+        "expected": "בפרק"
+      },
+      {
+        "id": "rt-pe-vayeshev",
+        "text": "כמו שפירש רש\"י בפ' וישב",
+        "abbr": "בפ'",
+        "expected": "בפרשת"
+      },
+      {
+        "id": "rt-pe-vaetchanan",
+        "text": "וכתב בפ' ואתחנן בענין זה",
+        "abbr": "בפ'",
+        "expected": "בפרשת"
+      }
+    ],
+    "diyuk_meta_preservation": [
+      {
+        "id": "diyuk-tetzaveh-ner",
+        "token": "להדליק",
+        "must_not_be_meta": true
+      },
+      {
+        "id": "diyuk-behaalotcha-nerot",
+        "token": "נרות",
+        "must_not_be_meta": true
+      },
+      {
+        "id": "diyuk-genuine-meta",
+        "token": "מיותר",
+        "must_not_be_meta": false
+      }
+    ],
+    "calendar_bridges_68vol": [
+      {
+        "id": "bridge-chanukah-vayeshev",
+        "sec_a": "vayeshev",
+        "sec_b": "chanukah",
+        "expected": true
+      },
+      {
+        "id": "bridge-three-weeks-vaeschanan",
+        "sec_a": "devarim",
+        "sec_b": "vaeschanan",
+        "expected": true
+      },
+      {
+        "id": "bridge-shemini-atzeret-sukkot",
+        "sec_a": "sukkot",
+        "sec_b": "shemini-atzeret",
+        "expected": true
+      },
+      {
+        "id": "bridge-arba-parshiyos-purim",
+        "sec_a": "zachor",
+        "sec_b": "purim",
+        "expected": true
+      },
+      {
+        "id": "bridge-omer-shavuot",
+        "sec_a": "emor",
+        "sec_b": "shavuot",
+        "expected": true
+      },
+      {
+        "id": "bridge-unrelated-noach-purim",
+        "sec_a": "noach",
+        "sec_b": "purim",
+        "expected": false
+      }
+    ],
+    "liturgy_and_strata": [
+      {
+        "id": "liturgy-author-he",
+        "category": "liturgy",
+        "expected_author_he": "נוסח התפילה והפיוטים"
+      },
+      {
+        "id": "stratum-yerushalmi",
+        "cue": "ירושלמי",
+        "expected_cat": "yerushalmi"
+      },
+      {
+        "id": "stratum-midrash-halacha",
+        "cue": "ספרא",
+        "expected_cat": "midrash_halacha"
+      },
+      {
+        "id": "stratum-bavli",
+        "cue": "גמרא",
+        "expected_cat": "bavli"
+      },
+      {
+        "id": "stratum-halacha",
+        "cue": "שו\"ע",
+        "expected_cat": "halacha"
+      }
+    ],
+    "morphology_and_nikud": [
+      {
+        "id": "morph-preserve-middat",
+        "phrase": "מדת רחמים",
+        "must_contain": "מדת"
+      },
+      {
+        "id": "morph-preserve-lanu",
+        "phrase": "אוי לנו מיום הדין",
+        "must_contain": "לנו"
+      },
+      {
+        "id": "nikud-leading-dagesh-mem",
+        "pointed": "מִּדֹּת",
+        "expected_stripped": "מִדֹּת"
+      },
+      {
+        "id": "proclitic-match-rashi",
+        "token": "וברש\"י",
+        "stem": "רש\"י",
+        "expected": true
+      }
+    ],
+    "phase3_era_stratification": [
+      {
+        "id": "stratify-late-alpha-sections",
+        "sections": [
+          "acharei-mos",
+          "balak",
+          "bamidbar",
+          "pesach",
+          "rosh-hashanah",
+          "vayikra",
+          "yom-kippur"
+        ],
+        "max_occurrences": 7,
+        "must_include_sections": [
+          "pesach",
+          "rosh-hashanah",
+          "vayikra",
+          "yom-kippur"
+        ]
+      }
+    ]
+  }
+}

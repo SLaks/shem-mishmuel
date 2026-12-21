@@ -1153,6 +1153,7 @@ def cmd_build(
                     flush=True,
                 )
 
+        bump_sqlite_corpus_epoch(con)
         con.commit()
         compute_stream_centroids(con, config=config)
         write_embedding_meta(con, config=config, detected_dim=config.embed_dim)
@@ -1831,6 +1832,7 @@ def cmd_build_citation_works(
                     flush=True,
                 )
 
+        bump_sqlite_corpus_epoch(con)
         con.commit()
         compute_stream_centroids(con, config=config)
         write_embedding_meta(con, config=config)
@@ -2392,6 +2394,7 @@ def cmd_build_citation_fast(
                 ("updated_at", datetime.now(timezone.utc).isoformat()),
             ],
         )
+        bump_sqlite_corpus_epoch(con)
         con.commit()
     print(f"Completed citation_embeddings_fast checkpoint ({done} chunks) in {time.time() - t0:.1f}s.", flush=True)
     return 0

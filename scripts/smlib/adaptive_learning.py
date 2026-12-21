@@ -112,7 +112,13 @@ __all__ = [
     "get_cached_learning_store",
     "clear_learning_store_cache",
     "make_core_pair_key",
+    "make_parallel_pair_key",
+    "make_vague_cue_target_key",
+    "make_selfref_pair_key",
+    "make_quote_witness_key",
     "make_witness_upgrade_key",
+    "backfill_hard_negative_canaries",
+    "check_channel_precision_red_flags",
     "resolve_learning_path",
     "record_typo_run_feedback",
     "load_nikud_rule_excluded_stems",
@@ -133,6 +139,96 @@ def make_core_pair_key(anchor_text: str, sefaria_ref: str) -> str:
 def make_witness_upgrade_key(old_ref: str, new_ref: str) -> str:
     """Canonical key for `core_citation.learned_witness_upgrades` (`<old_ref>=><new_ref>`)."""
     return f"{str(old_ref or '').strip()}=>{str(new_ref or '').strip()}"
+
+
+def make_parallel_pair_key(maamar_id: str, sefaria_ref: str) -> str:
+    """Canonical key for `parallel.rejected_pairs` (`<full_maamar_id>|<sefaria_ref>`)."""
+    return f"{str(maamar_id or '').strip()}|{str(sefaria_ref or '').strip()}"
+
+
+def make_vague_cue_target_key(cue: str, sefaria_ref: str) -> str:
+    """Canonical key for `vague.rejected_cue_targets` (`<cue>|<sefaria_ref>`)."""
+    return f"{strip_diacritics(str(cue or '')).strip()}|{str(sefaria_ref or '').strip()}"
+
+
+def make_selfref_pair_key(maamar_id: str, seg_index: int, target_ref: str) -> str:
+    """Canonical key for `selfref.rejected_selfref_pairs` (`<maamar_id>:<seg_index>|<target_ref>`)."""
+    return f"{str(maamar_id or '').strip()}:{int(seg_index)}|{str(target_ref or '').strip()}"
+
+
+def make_quote_witness_key(anchor_text: str, sefaria_ref: str) -> tuple[str, list[str]]:
+    """Canonical stemmed key + stems for `core_citation.learned_quote_witnesses` matching `corpus_quote_memory`."""
+    from .hebrew_norm import fold_final_letters, norm_search_text
+
+    cleaned = norm_search_text(strip_diacritics(str(anchor_text or "")))
+    stems = [
+        fold_final_letters(strip_proclitics(w, max_strip=2, min_stem_len=3))
+        for w in cleaned.split()
+        if len(w) >= 2 and w not in STOPWORDS_HE
+    ]
+    stems = [s for s in stems if len(s) >= 2][:5]
+    return f"{' '.join(stems)}=>{str(sefaria_ref or '').strip()}", stems
+
+
+def backfill_hard_negative_canaries(store: AdaptiveLearningStore, *, run_id: str = "backfill_hard_neg_canaries") -> int:
+    """Seed `core_citation.hard_negative_canaries` from existing promoted `rejected_citation_pairs`."""
+    pairs = (store.doc.get("pipelines") or {}).get("core_citation", {}).get("rejected_citation_pairs", {})
+    if not isinstance(pairs, dict):
+        return 0
+    added = 0
+    for raw_key, entry in sorted(pairs.items()):
+        if not isinstance(entry, dict) or entry.get("status") not in ("promoted", "pinned"):
+            continue
+        if "=>" not in raw_key:
+            continue
+        anc, sref = raw_key.split("=>", 1)
+        anc_s, sref_s = anc.strip(), sref.strip()
+        if not anc_s or not sref_s:
+            continue
+        srcs = entry.get("distinct_sources") or []
+        src_id = str(srcs[0]) if srcs else "corpus_backfill"
+        store.record_hard_negative_canary(
+            HardNegativeCanaryRecord(
+                anchor_text=anc_s,
+                bad_sefaria_ref=sref_s,
+                maamar_id=src_id,
+                defect_class="backfilled_rejected_citation_pair",
+                example_context_he=anc_s,
+            ),
+            run_id=run_id,
+        )
+        added += 1
+    return added
+
+
+def check_channel_precision_red_flags(
+    store: AdaptiveLearningStore,
+    *,
+    min_total: int = 50,
+    min_precision: float = 0.15,
+) -> list[str]:
+    """Return Stop-the-Line red-flag alerts for channels with sustained low precision (`N >= min_total`)."""
+    alerts: list[str] = []
+    cm = store.doc.get("channel_metrics") or {}
+    if not isinstance(cm, dict):
+        return alerts
+    for pipe_name, channels in sorted(cm.items()):
+        if not isinstance(channels, dict):
+            continue
+        for chan_name, stats in sorted(channels.items()):
+            if not isinstance(stats, dict):
+                continue
+            acc = int(stats.get("accepted", 0) or 0) + int(stats.get("nikud_only", 0) or 0)
+            rej = int(stats.get("rejected", 0) or 0)
+            tot = acc + rej
+            if tot >= min_total:
+                prec = acc / tot
+                if prec < min_precision:
+                    alerts.append(
+                        f"channel_precision_collapse:{pipe_name}/{chan_name} "
+                        f"({acc}/{tot} = {prec:.1%} < {min_precision:.0%})"
+                    )
+    return alerts
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -435,7 +531,15 @@ class AdaptiveLearningStore:
                     run_id=run_id,
                     example=trim_word_boundary(anchor, 120),
                 )
-                stems = [w for w in anchor.split() if len(w) >= 3][:5]
+                from .hebrew_norm import fold_final_letters, norm_search_text, strip_proclitics
+
+                cleaned_anc = norm_search_text(strip_diacritics(anchor))
+                stems = [
+                    fold_final_letters(strip_proclitics(w, max_strip=2, min_stem_len=3))
+                    for w in cleaned_anc.split()
+                    if len(w) >= 2 and w not in STOPWORDS_HE
+                ]
+                stems = [s for s in stems if len(s) >= 2][:5]
                 if len(stems) >= 3 and any("\u05d0" <= ch <= "\u05ea" for ch in anchor):
                     self.record_observation(
                         "core_citation",
@@ -958,7 +1062,7 @@ class AdaptiveLearningStore:
         for tok in cleaned.split():
             if len(tok) < 2 or tok in STOPWORDS_HE:
                 continue
-            stems.append(fold_final_letters(strip_proclitics(tok, max_strip=2, min_stem_len=2)))
+            stems.append(fold_final_letters(strip_proclitics(tok, max_strip=2, min_stem_len=3)))
         return " ".join(stems)
 
     def is_non_citational_phrase(self, phrase_text: str) -> bool:
@@ -1647,6 +1751,26 @@ def record_typo_run_feedback(
                 _track("suppressed_homograph_rules", rule_key, outcome="reject", source_id=mid, example=ctx)
             elif final_outcome == "nikud_only":
                 _track("suppressed_homograph_rules", rule_key, outcome="accept", source_id=mid, example=ctx)
+
+        if final_outcome == "nikud_only":
+            orig_nk = str(cand.get("orig_nikud") or "").strip()
+            sugg_nk = str(
+                sugg_he or (nh_hint.get("suggested_nikud") if isinstance(nh_hint, dict) else "") or ""
+            ).strip()
+            if orig_nk and sugg_nk and orig_nk != sugg_nk and strip_diacritics(orig_nk) == strip_diacritics(sugg_nk):
+                record_nikud_repair_feedback(
+                    store,
+                    repairs=[
+                        NikudRepairFeedback(
+                            source_id=mid or "typo_blind",
+                            bad_pointed=orig_nk,
+                            good_pointed=sugg_nk,
+                            example=ctx,
+                        )
+                    ],
+                    run_id=f"typo_nikud_repair:{run_id}",
+                    pin_user_reports=False,
+                )
 
         if " " not in orig:
             if final_outcome == "rejected" and (

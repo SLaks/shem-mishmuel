@@ -873,7 +873,16 @@ def main() -> int:
             run_dir=Path(args.run_dir) if args.run_dir else None,
         )
         print(json.dumps(audit_res, ensure_ascii=False, indent=2))
-        return 0
+        p0_keys = (
+            "post_1926_anachronisms",
+            "raw_otzaria_chunk_refs",
+            "crossing_overlaps",
+            "unbalanced_bracket_spans",
+            "illegal_curly_quote_spans",
+            "stale_source_url_mismatches",
+        )
+        p0_total = sum(int(audit_res.get(k, 0) or 0) for k in p0_keys)
+        return 2 if p0_total > 0 else 0
 
     if args.verify_canaries:
         res = verify_never_forget_canaries(canaries_path=Path(args.canaries_path))

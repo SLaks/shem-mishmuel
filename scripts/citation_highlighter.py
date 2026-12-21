@@ -76,7 +76,7 @@ _DIYUK_LEAD_PREFIX_RX = re.compile(
 _DIYUK_TAIL_SPLIT_RX = re.compile(
     r"\s+(?:מלשון|לשון|פירוש|מדוע|שמשמע|כלומר|ואילו|ולא|בלי|בלא|כי|מיותר|ע[\"״]כ|מול|קודם|-|–)(?:\s+|$)"
 )
-_DIYUK_TRAILING_META = frozenset({"המפסיקים", "מיותר", "להדליק", "נרות"})
+_DIYUK_TRAILING_META = frozenset({"המפסיקים", "מיותר"})
 _DIYUK_SINGLE_SKIP = frozenset(
     {
         "את",
