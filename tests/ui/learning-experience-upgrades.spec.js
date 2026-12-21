@@ -273,16 +273,36 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     await page
       .getByRole("tab", { name: "עץ שלשלת המקורות (שכבות 1–7)" })
       .click();
-    await expect(
-      page.getByRole("region", { name: "עץ שלשלת המקורות (שכבות 1–7)" }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("region", { name: "עץ שלשלת המקורות (שכבות 1–7)" }).getByRole("tree").first(),
-    ).toBeVisible();
+    const genRegion = page.getByRole("region", { name: "עץ שלשלת המקורות (שכבות 1–7)" });
+    await expect(genRegion).toBeVisible();
+    await expect(genRegion.getByRole("tree").first()).toBeVisible();
+    // Author & work/source popups inside Citation Genealogy Tree
+    const genAuthorBtn = genRegion.locator("button.master-name-link, button.author-profile-link").first();
+    await expect(genAuthorBtn).toBeVisible();
+    await genAuthorBtn.click();
+    await expect(page.locator("#dynasty-master-popup, #author-work-popup").first()).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#dynasty-master-popup, #author-work-popup")).toHaveCount(0);
 
     await page
       .getByRole("tab", { name: "גשר קצר ביותר בין מאמרים (k=3)" })
       .click();
+    // Zero underscores in Shortest-Path Bridge hop labels / edge labels
+    const bridgeBox = page.locator(".bridge-hops-flow").first();
+    await expect(bridgeBox).toBeVisible();
+    expect(await bridgeBox.innerText()).not.toContain("_");
+    // Clicking a non-maamar bridge hop opens a real popup
+    const bridgeHopBtn = bridgeBox.locator("button").first();
+    await expect(bridgeHopBtn).toBeVisible();
+    await bridgeHopBtn.click();
+    await expect(
+      page.locator("#entity-snippet-popup, #dynasty-master-popup, #author-work-popup").first(),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(
+      page.locator("#entity-snippet-popup, #dynasty-master-popup, #author-work-popup"),
+    ).toHaveCount(0);
+
     const launchBtn = page.getByRole("button", {
       name: "הפעל מסלול מודרך בקורא",
     });

@@ -744,11 +744,16 @@ export function findShortestBridges(
           const step = p.steps[hIdx];
           return {
             nodeId: node.id,
+            nodeKind: node.kind,
             labelHe:
               (cleanMid !== undefined ? tocById[cleanMid]?.header_he : undefined) ??
               node.labelHe,
             kindLabelHe: node.kind,
-            ...(step !== undefined ? { edgeToNextHe: step.edgeKind } : {}),
+            ...(step !== undefined ? { edgeKindName: step.edgeKind } : {}),
+            ...(node.sefariaRef !== undefined ? { sefariaRef: node.sefariaRef } : {}),
+            ...(node.court !== undefined ? { court: node.court } : {}),
+            ...(node.year !== undefined ? { year: node.year } : {}),
+            ...(node.tier !== undefined ? { tier: node.tier } : {}),
             ...(cleanMid !== undefined ? { maamarId: cleanMid, segIndex: null } : {}),
           };
         }),
@@ -770,6 +775,8 @@ export function findShortestBridges(
     {
       readonly labelHe: string;
       readonly kindLabelHe: string;
+      readonly nodeKind?: "Maamar" | "Kushya" | "HalachaBridge" | "Mashal" | "CanonicalSource";
+      readonly sefariaRef?: string;
       readonly maamarId?: string;
       readonly segIndex?: number | null;
     }
@@ -780,6 +787,8 @@ export function findShortestBridges(
     meta: {
       readonly labelHe: string;
       readonly kindLabelHe: string;
+      readonly nodeKind?: "Maamar" | "Kushya" | "HalachaBridge" | "Mashal" | "CanonicalSource";
+      readonly sefariaRef?: string;
       readonly maamarId?: string;
       readonly segIndex?: number | null;
     },
@@ -796,6 +805,7 @@ export function findShortestBridges(
     ensureNode(`m:${te.maamar_id}`, {
       labelHe: te.header_he,
       kindLabelHe: `מאמר (${formatHebrewYearDisplay(te.year_he ?? "")})`,
+      nodeKind: "Maamar",
       maamarId: te.maamar_id,
       segIndex: null,
     });
@@ -809,7 +819,11 @@ export function findShortestBridges(
 
   for (const km of graphDoc.kushya_matrix ?? []) {
     const hid = `km:${km.kushya_id}`;
-    ensureNode(hid, { labelHe: km.label_he, kindLabelHe: "קושיא משותפת" });
+    ensureNode(hid, {
+      labelHe: km.label_he,
+      kindLabelHe: "קושיא משותפת",
+      nodeKind: "Kushya",
+    });
     const c = idfCost(km.occurrences.length);
     for (const occ of km.occurrences) {
       const mid = `m:${occ.maamar_id}`;
@@ -819,8 +833,13 @@ export function findShortestBridges(
   for (const hb of graphDoc.halacha_bridge_graph ?? []) {
     const hid = `hb:${hb.bridge_id}`;
     ensureNode(hid, {
-      labelHe: hb.halacha_display_he ?? hb.halacha_work_he ?? hb.halacha_ref ?? hb.bridge_id,
+      labelHe:
+        hb.halacha_display_he ??
+        hb.halacha_work_he ??
+        hb.halacha_ref ??
+        hb.bridge_id.replace(/_/g, " "),
       kindLabelHe: "גשר הלכה",
+      nodeKind: "HalachaBridge",
     });
     const c = idfCost(hb.occurrences.length);
     for (const occ of hb.occurrences) {
@@ -830,7 +849,11 @@ export function findShortestBridges(
   }
   for (const ms of graphDoc.mashal_index ?? []) {
     const hid = `ms:${ms.mashal_id}`;
-    ensureNode(hid, { labelHe: ms.title_he, kindLabelHe: "משל משותף" });
+    ensureNode(hid, {
+      labelHe: ms.title_he,
+      kindLabelHe: "משל משותף",
+      nodeKind: "Mashal",
+    });
     const c = idfCost(ms.occurrences.length);
     for (const occ of ms.occurrences) {
       const mid = `m:${occ.maamar_id}`;
@@ -840,7 +863,12 @@ export function findShortestBridges(
   for (const ex of graphDoc.citation_expounder_graph ?? []) {
     const hid = `ex:${ex.base_ref}`;
     const occs = ex.angles.flatMap((a) => a.sm_occurrences);
-    ensureNode(hid, { labelHe: ex.display_he, kindLabelHe: "מקור משותף" });
+    ensureNode(hid, {
+      labelHe: ex.display_he,
+      kindLabelHe: "מקור משותף",
+      nodeKind: "CanonicalSource",
+      sefariaRef: ex.base_ref,
+    });
     const c = idfCost(occs.length);
     for (const occ of occs) {
       const mid = `m:${occ.maamar_id}`;
@@ -882,6 +910,8 @@ export function findShortestBridges(
           const edgeNext = cur.edgeLabels[idx];
           return {
             nodeId: nid,
+            ...(meta.nodeKind !== undefined ? { nodeKind: meta.nodeKind } : {}),
+            ...(meta.sefariaRef !== undefined ? { sefariaRef: meta.sefariaRef } : {}),
             labelHe: meta.labelHe,
             kindLabelHe: meta.kindLabelHe,
             ...(edgeNext !== undefined ? { edgeToNextHe: edgeNext } : {}),

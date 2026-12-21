@@ -1196,6 +1196,11 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
         work_lineage: "שושלת חיבורים",
         author_of: "מחבר",
         court_member: "בית חסידים",
+        interprets_via_angle: "זווית פרשנית",
+        angle_on_source: "עיונים במקור",
+        expounds_angle: "פירוש לפי זווית",
+        kushya_anchors_source: "מקור הקושיא",
+        motif_witness: "עד למוטיב משותף",
         halacha_bridge: "גשר הלכה–חסידות",
         shares_topic: "מושג משותף",
         raises_kushya: "קושיא משותפת",
@@ -1204,7 +1209,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
         verified: "קשר מאומת",
         inferred: "קשר משוער",
       };
-      return m[edgeKind] ?? "קשר בגרף";
+      return m[edgeKind] ?? edgeKind.replace(/_/g, " ");
     },
     graphNodeBreadcrumbAria: "ניווט דף נושא בגרף",
     graphNodeBackToMaamar: "חזרה למאמר:",
@@ -2073,6 +2078,11 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
         work_lineage: "Work Lineage",
         author_of: "Author",
         court_member: "Chassidic Court",
+        interprets_via_angle: "Interpretive Angle",
+        angle_on_source: "Angle on Source",
+        expounds_angle: "Expounds Angle",
+        kushya_anchors_source: "Kushya Source Anchor",
+        motif_witness: "Shared Motif Witness",
         halacha_bridge: "Halacha–Chassidus Bridge",
         shares_topic: "Shared Concept",
         raises_kushya: "Shared Kushya",
@@ -2081,7 +2091,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
         verified: "Verified Connection",
         inferred: "Inferred Connection",
       };
-      return m[edgeKind] ?? "Graph Connection";
+      return m[edgeKind] ?? edgeKind.replace(/_/g, " ");
     },
     graphNodeBreadcrumbAria: "Graph topic page navigation",
     graphNodeBackToMaamar: "Back to discourse:",
@@ -2703,6 +2713,39 @@ export function getUiStrings(lang: UiLang): UiStrings {
 
 export function getUiDir(lang: UiLang): "ltr" | "rtl" {
   return lang === "en" ? "ltr" : "rtl";
+}
+
+/**
+ * Shared localized label resolver for all `GraphNodeKind` values (zero raw
+ * CamelCase enums or underscores in Shortest-Path Bridge, GraphNodeView, etc.).
+ */
+export function graphNodeKindLabel(dict: UiStrings, kind: string): string {
+  switch (kind) {
+    case "Topic":
+      return dict.graphNodeKindTopic;
+    case "Kushya":
+      return dict.graphNodeKindKushya;
+    case "Mashal":
+      return dict.graphNodeKindMashal;
+    case "HalachaBridge":
+      return dict.graphNodeKindHalacha;
+    case "Motif":
+      return dict.graphNodeKindMotif;
+    case "InterpretiveAngle":
+      return dict.graphNodeKindAngle;
+    case "CanonicalSource":
+      return dict.graphNodeKindSource;
+    case "Work":
+      return dict.graphNodeKindWork;
+    case "Author":
+      return dict.graphNodeKindAuthor;
+    case "ChassidicCourt":
+      return dict.graphNodeKindCourt;
+    case "Maamar":
+      return dict.graphNodeKindMaamar;
+    default:
+      return kind.replace(/_/g, " ");
+  }
 }
 
 function humanizeSlug(slug: string): string {

@@ -54,6 +54,7 @@ export interface OpenSourceChipOpts {
   readonly provider?: string | undefined;
   readonly fragmentHe?: string | undefined;
   readonly biurNoteHe?: string | undefined;
+  readonly isUnavailable?: boolean | undefined;
   readonly quoteSpans?: readonly (readonly [number, number])[] | undefined;
   readonly expounderContext?: EntityExpounderContext | undefined;
 }
@@ -79,6 +80,7 @@ export function handleSourceChipClick(
       provider: opts.provider,
       fragmentHe: opts.fragmentHe,
       biurNoteHe: opts.biurNoteHe,
+      isUnavailable: opts.isUnavailable,
       quoteSpans: opts.quoteSpans,
       expounderContext: opts.expounderContext,
     },

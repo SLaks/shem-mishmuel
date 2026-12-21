@@ -58,6 +58,7 @@ import type {
   UiLang,
 } from "../../types/corpus.ts";
 import { safeHttpUrl } from "../../utils/format.ts";
+import { AuthorNameButton } from "../common/AuthorNameButton.tsx";
 import {
   handleMaamarChipClick,
   handleSourceChipClick,
@@ -2750,16 +2751,29 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
                                 {seferTitleUi(rn.target_sefer_he ?? "")}
                               </button>
                             ) : (
-                              seferTitleUi(rn.target_sefer_he ?? "")
+                              <AuthorNameButton
+                                text={seferTitleUi(rn.target_sefer_he ?? "")}
+                                matchText={rn.target_sefer_he ?? ""}
+                                kind="Work"
+                                workLabelHe={rn.target_sefer_he}
+                                sefariaRef={rn.sefaria_ref}
+                                noteHe={rn.one_line_note_he}
+                                uiLang={uiLang}
+                                dir="rtl"
+                              />
                             )}
                           </div>
                           {rn.author_he !== undefined && rn.author_he !== "" && (
                             <div className="text-muted-sm" dir={dir}>
-                              <MasterNameButton
+                              <AuthorNameButton
                                 text={authorNameUi(uiLang, rn.author_he)}
                                 matchText={rn.author_he}
+                                kind="Author"
+                                workLabelHe={rn.target_sefer_he}
+                                sefariaRef={rn.sefaria_ref}
+                                noteHe={rn.one_line_note_he}
                                 uiLang={uiLang}
-                                dir={dir}
+                                dir="auto"
                               />
                             </div>
                           )}
@@ -2809,7 +2823,16 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
                                   {seferTitleUi(an.target_sefer_he ?? "")}
                                 </button>
                               ) : (
-                                seferTitleUi(an.target_sefer_he ?? "")
+                                <AuthorNameButton
+                                  text={seferTitleUi(an.target_sefer_he ?? "")}
+                                  matchText={an.target_sefer_he ?? ""}
+                                  kind="Work"
+                                  workLabelHe={an.target_sefer_he}
+                                  sefariaRef={an.sefaria_ref}
+                                  noteHe={an.one_line_note_he}
+                                  uiLang={uiLang}
+                                  dir="rtl"
+                                />
                               )}
                             </div>
                             {an.display_ref_he !== undefined &&
@@ -2823,7 +2846,12 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
                       ) : (
                         <div className="triad-tier-box is-unavailable">
                           <div className="chip-meta-en" dir={dir}>
-                            {dict.triadAvneiNezerLabel}
+                            <MasterNameButton
+                              text={dict.triadAvneiNezerLabel}
+                              matchText="אבני נזר"
+                              uiLang={uiLang}
+                              dir={dir}
+                            />
                           </div>
                           <div className="text-muted-sm" dir={dir}>
                             —

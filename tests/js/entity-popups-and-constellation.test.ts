@@ -1,19 +1,28 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { getUiStrings, graphNodeKindLabel } from "../../web/src/i18n/strings.ts";
+import { buildAuthorWorkProfile, resolveAuthorWorkNode } from "../../web/src/lib/authorWorkLookup.ts";
 import {
   CONSTELLATION_H,
   CONSTELLATION_W,
   computeConstellationLayout,
 } from "../../web/src/lib/constellationLayout.ts";
 import type { GraphNodeRelatedNodeLink } from "../../web/src/lib/graphNodeDetail.ts";
-import { resolveMasterIdForText } from "../../web/src/lib/masterLookup.ts";
+import {
+  buildLineageTriadGenealogyRoots,
+  type CompiledGraphIndex,
+} from "../../web/src/lib/graphQuery.ts";
+import {
+  resolveAllMasterIdsForText,
+  resolveMasterIdForText,
+} from "../../web/src/lib/masterLookup.ts";
 import {
   buildSourcesLocusMap,
   lookupSourceLocus,
   lookupSourceSnippet,
 } from "../../web/src/lib/sourceSnippetLookup.ts";
-import type { SourcesDocument } from "../../web/src/types/corpus.ts";
+import type { GraphDocument, SourcesDocument } from "../../web/src/types/corpus.ts";
 
 describe("sourceSnippetLookup", () => {
   const doc: SourcesDocument = {
@@ -154,5 +163,155 @@ describe("computeConstellationLayout", () => {
     assert.equal(res.sectors.length, 0);
     assert.equal(res.peerArcs.length, 0);
     assert.equal(res.overflowNodes.length, 0);
+  });
+});
+
+describe("resolveAllMasterIdsForText & authorWorkLookup", () => {
+  const miniIndex: CompiledGraphIndex = {
+    totalMaamarim: 2,
+    nodes: [
+      { idx: 0, id: "author:rav_tzadok", kind: "Author", labelHe: "רבי צדוק הכהן מלובלין", df: 8, year: 1900, tier: 6, court: "lublin_izhbitz", centrality: 0.5 },
+      { idx: 1, id: "author:beer_mayim_chaim", kind: "Author", labelHe: "רבי חיים טירר מצ'רנוביץ", df: 3, year: 1816, tier: 6, centrality: 0.3 },
+      { idx: 2, id: "work:pri_tzaddik", kind: "Work", labelHe: "פרי צדיק", df: 8, year: 1900, tier: 6, stream: "izhbitz_radzin_lublin", centrality: 0.4 },
+      { idx: 3, id: "source:Genesis 1:1", kind: "CanonicalSource", labelHe: "בראשית א׳:א׳", df: 5, sefariaRef: "Genesis 1:1", centrality: 0.2 },
+      { idx: 4, id: "maamar:vayeshev-5671-01", kind: "Maamar", labelHe: "יוסף כבחינת שבת", df: 4, centrality: 0.6 },
+    ],
+    edges: [
+      { sourceIdx: 0, targetIdx: 2, kind: "author_of", weight: 1, verified: true },
+      { sourceIdx: 3, targetIdx: 2, kind: "work_lineage", weight: 1, verified: true },
+      { sourceIdx: 4, targetIdx: 3, kind: "quotes_verbatim_corroboration", weight: 1, verified: true },
+    ],
+    nodeById: new Map(),
+    outgoingByIdx: [[], [], [], [], []],
+    incomingByIdx: [[], [], [], [], []],
+  };
+  const nodeById = new Map(miniIndex.nodes.map((n) => [n.id, n]));
+  const outIdx = miniIndex.nodes.map(() => [] as (typeof miniIndex.edges)[number][]);
+  const inIdx = miniIndex.nodes.map(() => [] as (typeof miniIndex.edges)[number][]);
+  for (const e of miniIndex.edges) {
+    outIdx[e.sourceIdx]?.push(e);
+    inIdx[e.targetIdx]?.push(e);
+  }
+  const index: CompiledGraphIndex = {
+    ...miniIndex,
+    nodeById,
+    outgoingByIdx: outIdx,
+    incomingByIdx: inIdx,
+  };
+
+  const graphDoc: GraphDocument = {
+    schema_version: "1.0.0",
+    lineage_triads: [
+      {
+        triad_id: "trd-1",
+        maamar_id: "vayeshev-5671-01",
+        parsha_id: "vayeshev",
+        title_he: "יוסף כבחינת שבת",
+        root_nodes: [
+          {
+            target_sefer_he: "מראה יחזקאל על התורה",
+            author_he: "רבי יחזקאל פנט",
+            sefaria_ref: "Mareh Yechezkel on Torah, Vayera 13",
+            display_ref_he: "מראה יחזקאל, וירא י״ג",
+            one_line_note_he: "ביאור קצר על העניין",
+          },
+        ],
+        avnei_nezer_nodes: [],
+        synthesis_summary_he: "סיכום השושלת",
+      },
+    ],
+  };
+
+  it("extracts both dynasty masters from compound attribution labels", () => {
+    assert.deepEqual(
+      [...resolveAllMasterIdsForText("הבעל שם טוב והמגיד ממזריטש")].sort(),
+      ["besht", "maggid_mezritch"],
+    );
+  });
+
+  it("resolves exact and observed variant author labels without false matches", () => {
+    assert.equal(
+      resolveAuthorWorkNode(index, { kind: "Author", labelHe: "רבי צדוק הכהן מלובלין" })?.id,
+      "author:rav_tzadok",
+    );
+    assert.equal(
+      resolveAuthorWorkNode(index, { kind: "Author", labelHe: "רבי חיים מצ'רנוביץ" })?.id,
+      "author:beer_mayim_chaim",
+    );
+    assert.equal(
+      resolveAuthorWorkNode(index, { kind: "Author", labelHe: "רבי יחזקאל פנט" }),
+      null,
+    );
+  });
+
+  it("builds connected graph profile and triad fallback profile cleanly", () => {
+    const tzadok = buildAuthorWorkProfile(index, graphDoc, {
+      id: "aw:rav_tzadok",
+      kind: "Author",
+      labelHe: "רבי צדוק הכהן מלובלין",
+    });
+    assert.equal(tzadok.linkedWorks[0]?.labelHe, "פרי צדיק");
+    assert.equal(tzadok.linkedSources[0]?.sefariaRef, "Genesis 1:1");
+    assert.equal(tzadok.linkedDiscourses[0]?.maamarId, "vayeshev-5671-01");
+
+    const panet = buildAuthorWorkProfile(index, graphDoc, {
+      id: "aw:panet",
+      kind: "Author",
+      labelHe: "רבי יחזקאל פנט",
+    });
+    assert.equal(panet.linkedWorks[0]?.labelHe, "מראה יחזקאל על התורה");
+    assert.equal(panet.linkedSources[0]?.sefariaRef, "Mareh Yechezkel on Torah, Vayera 13");
+    assert.deepEqual(panet.notesHe, ["ביאור קצר על העניין"]);
+  });
+
+  it("preserves author, work, and ref metadata in buildLineageTriadGenealogyRoots", () => {
+    const roots = buildLineageTriadGenealogyRoots(graphDoc);
+    assert.equal(roots.length, 1);
+    const root = roots[0];
+    assert.ok(root !== undefined);
+    assert.equal(root.authorHe, "רבי יחזקאל פנט");
+    assert.equal(root.workLabelHe, "מראה יחזקאל על התורה");
+    assert.equal(root.sefariaRef, "Mareh Yechezkel on Torah, Vayera 13");
+    assert.equal(root.children[0]?.authorHe, "אבני נזר");
+  });
+
+  it("formats all 25 topology edge kinds and node kinds with zero underscores", () => {
+    const edgeKinds = [
+      "cross_year_evolution",
+      "reinterprets_or_supports",
+      "transmits_via_intermediary",
+      "quotes_verbatim_corroboration",
+      "resolves_contradiction_with",
+      "echoes_without_naming",
+      "parallel_iyun",
+      "interprets_via_angle",
+      "shares_topic",
+      "raises_kushya",
+      "parallel_ayen_od",
+      "calendar_bridge",
+      "targets_with_kushya",
+      "shares_motif",
+      "extracts_verbal_diyuk",
+      "halacha_bridge",
+      "self_ref",
+      "uses_mashal",
+      "work_lineage",
+      "expounds_angle",
+      "author_of",
+      "court_member",
+      "angle_on_source",
+      "kushya_anchors_source",
+      "motif_witness",
+    ];
+    for (const lang of ["he", "en"] as const) {
+      const dict = getUiStrings(lang);
+      for (const ek of edgeKinds) {
+        const lbl = dict.compassPopupEdgeLabel(ek);
+        assert.ok(lbl !== "" && !lbl.includes("_"), `${lang} ${ek} -> ${lbl}`);
+      }
+      assert.equal(dict.compassPopupEdgeLabel("custom_edge_name").includes("_"), false);
+      assert.equal(graphNodeKindLabel(dict, "CanonicalSource").includes("_"), false);
+      assert.equal(graphNodeKindLabel(dict, "InterpretiveAngle").includes("_"), false);
+    }
   });
 });

@@ -6857,6 +6857,11 @@ a.mistake-item-loc:hover {
   color: var(--slate);
 }
 
+.genealogy-node-author {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
 .bridge-selectors-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -8691,8 +8696,9 @@ a.mistake-item-loc:hover {
   margin-top: 0;
 }
 
-/* Interactive Master / Source Inline Link Button (zero fake clickability on plain text) */
+/* Interactive Master / Author / Source Inline Link Button (zero fake clickability on plain text) */
 .master-name-link,
+.author-profile-link,
 .inline-source-chip-btn {
   appearance: none;
   background: none;
@@ -8710,11 +8716,19 @@ a.mistake-item-loc:hover {
 
 .master-name-link:hover,
 .master-name-link:focus-visible,
+.author-profile-link:hover,
+.author-profile-link:focus-visible,
 .inline-source-chip-btn:hover,
 .inline-source-chip-btn:focus-visible {
   color: var(--slate);
   text-decoration-style: solid;
   text-decoration-color: var(--slate);
+}
+
+.author-work-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 /* Interactive Provider / Expounder Pill (strictly scoped to buttons) */

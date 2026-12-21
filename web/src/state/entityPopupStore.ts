@@ -6,6 +6,7 @@
  */
 
 import { useSyncExternalStore } from "react";
+import type { AuthorWorkPopupTarget } from "../lib/authorWorkLookup.ts";
 import type { CompassQuadrant, GraphEdgeKind, GraphNodeKind } from "../lib/graphQuery.ts";
 
 export interface EntityExpounderContext {
@@ -41,6 +42,8 @@ export interface EntitySnippetItem {
   readonly expounderContext?: EntityExpounderContext | undefined;
 }
 
+export type EntityPopupSlotKind = "entity" | "dynasty" | "authorWork";
+
 export interface EntityPopupState {
   readonly entitySnippet: {
     readonly item: EntitySnippetItem;
@@ -50,12 +53,17 @@ export interface EntityPopupState {
     readonly masterId: string;
     readonly anchorEl: HTMLElement | null;
   } | null;
-  readonly order: readonly ("entity" | "dynasty")[];
+  readonly authorWork: {
+    readonly target: AuthorWorkPopupTarget;
+    readonly anchorEl: HTMLElement | null;
+  } | null;
+  readonly order: readonly EntityPopupSlotKind[];
 }
 
 const DEFAULT_STATE: EntityPopupState = {
   entitySnippet: null,
   dynastyMaster: null,
+  authorWork: null,
   order: [],
 };
 
@@ -94,7 +102,7 @@ export function openEntitySnippetPopup(
     closeEntitySnippetPopup();
     return;
   }
-  const nextOrder: ("entity" | "dynasty")[] = state.order.filter((k) => k !== "entity");
+  const nextOrder: EntityPopupSlotKind[] = state.order.filter((k) => k !== "entity");
   nextOrder.push("entity");
   state = {
     ...state,
@@ -123,7 +131,7 @@ export function openDynastyMasterPopup(
     closeDynastyMasterPopup();
     return;
   }
-  const nextOrder: ("entity" | "dynasty")[] = state.order.filter((k) => k !== "dynasty");
+  const nextOrder: EntityPopupSlotKind[] = state.order.filter((k) => k !== "dynasty");
   nextOrder.push("dynasty");
   state = {
     ...state,
@@ -143,8 +151,43 @@ export function closeDynastyMasterPopup(): void {
   emit();
 }
 
+export function openAuthorWorkPopup(
+  target: AuthorWorkPopupTarget,
+  anchorEl: HTMLElement | null,
+): void {
+  if (target.labelHe.trim() === "") return;
+  if (state.authorWork !== null && state.authorWork.target.id === target.id) {
+    closeAuthorWorkPopup();
+    return;
+  }
+  const nextOrder: EntityPopupSlotKind[] = state.order.filter((k) => k !== "authorWork");
+  nextOrder.push("authorWork");
+  state = {
+    ...state,
+    authorWork: { target, anchorEl },
+    order: nextOrder,
+  };
+  emit();
+}
+
+export function closeAuthorWorkPopup(): void {
+  if (state.authorWork === null) return;
+  state = {
+    ...state,
+    authorWork: null,
+    order: state.order.filter((k) => k !== "authorWork"),
+  };
+  emit();
+}
+
 export function closeAllEntityPopups(): void {
-  if (state.entitySnippet === null && state.dynastyMaster === null) return;
+  if (
+    state.entitySnippet === null &&
+    state.dynastyMaster === null &&
+    state.authorWork === null
+  ) {
+    return;
+  }
   state = DEFAULT_STATE;
   emit();
 }

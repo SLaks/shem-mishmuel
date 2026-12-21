@@ -314,8 +314,13 @@ export interface LineageGenealogyNodeView {
   readonly tierLabelHe: string;
   readonly displayHe: string;
   readonly isGhost: boolean;
-  readonly maamarId?: string;
-  readonly segIndex?: number;
+  readonly nodeKind?: "CanonicalSource" | "Work" | "Maamar" | undefined;
+  readonly maamarId?: string | undefined;
+  readonly segIndex?: number | undefined;
+  readonly sefariaRef?: string | undefined;
+  readonly workLabelHe?: string | undefined;
+  readonly authorHe?: string | undefined;
+  readonly oneLineNoteHe?: string | undefined;
   readonly children: readonly LineageGenealogyNodeView[];
 }
 
@@ -366,7 +371,9 @@ export function buildLineageTriadGenealogyRoots(
       tierLabelHe: GENEALOGY_TIER_LABELS_HE[7],
       displayHe: trd.title_he,
       isGhost: false,
+      nodeKind: "Maamar",
       maamarId: trd.maamar_id,
+      authorHe: "שם משמואל",
       children: [],
     };
 
@@ -378,6 +385,17 @@ export function buildLineageTriadGenealogyRoots(
             tierLabelHe: GENEALOGY_TIER_LABELS_HE[6],
             displayHe: formatRef(an.sefaria_ref, an.display_ref_he ?? an.target_sefer_he),
             isGhost: an.source_text_available === false,
+            nodeKind: an.sefaria_ref !== undefined && an.sefaria_ref !== "" ? "CanonicalSource" : "Work",
+            ...(an.sefaria_ref !== undefined && an.sefaria_ref !== ""
+              ? { sefariaRef: an.sefaria_ref }
+              : {}),
+            ...(an.target_sefer_he !== undefined && an.target_sefer_he !== ""
+              ? { workLabelHe: an.target_sefer_he }
+              : {}),
+            authorHe: "אבני נזר",
+            ...(an.one_line_note_he !== undefined && an.one_line_note_he !== ""
+              ? { oneLineNoteHe: an.one_line_note_he }
+              : {}),
             children: idx === 0 ? [smLeaf] : [],
           }))
         : [
@@ -387,6 +405,8 @@ export function buildLineageTriadGenealogyRoots(
               tierLabelHe: "חוליית ביניים משוחזרת",
               displayHe: "מסורת סוכטשוב",
               isGhost: true,
+              nodeKind: "Work",
+              authorHe: "אבני נזר",
               children: [smLeaf],
             },
           ];
@@ -408,6 +428,7 @@ export function buildLineageTriadGenealogyRoots(
           )
         : inferChronologyTier(undefined, trd.shared_anchors?.[0], trd.title_he);
 
+    const rootRef = firstRoot?.sefaria_ref ?? trd.shared_anchors?.[0];
     roots.push({
       id: `gen-root-${trd.triad_id}`,
       tier: rootTier,
@@ -420,6 +441,17 @@ export function buildLineageTriadGenealogyRoots(
             )
           : (trd.shared_anchors?.[0] ?? trd.title_he),
       isGhost: firstRoot?.source_text_available === false,
+      nodeKind: rootRef !== undefined && rootRef !== "" ? "CanonicalSource" : "Work",
+      ...(rootRef !== undefined && rootRef !== "" ? { sefariaRef: rootRef } : {}),
+      ...(firstRoot?.target_sefer_he !== undefined && firstRoot.target_sefer_he !== ""
+        ? { workLabelHe: firstRoot.target_sefer_he }
+        : {}),
+      ...(firstRoot?.author_he !== undefined && firstRoot.author_he !== ""
+        ? { authorHe: firstRoot.author_he }
+        : {}),
+      ...(firstRoot?.one_line_note_he !== undefined && firstRoot.one_line_note_he !== ""
+        ? { oneLineNoteHe: firstRoot.one_line_note_he }
+        : {}),
       children: anNodes,
     });
   }

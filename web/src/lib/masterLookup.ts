@@ -12,7 +12,7 @@ const NIKUD_AND_CANTILLATION_RE = /[\u0591-\u05C7]/g;
 const QUOTES_RE = /["״׳'`]+/g;
 const PUNCT_RE = /[.,;:()[\]{}/\\–—-]+/g;
 
-function normalizeMasterKey(raw: string): string {
+export function normalizeHebrewLookupKey(raw: string): string {
   return raw
     .replace(NIKUD_AND_CANTILLATION_RE, "")
     .replace(QUOTES_RE, "")
@@ -208,12 +208,54 @@ function containsWordPhrase(haystack: string, phrase: string): boolean {
 }
 
 /**
- * Resolve a raw Hebrew or English author/master label to its `master_id`
+ * Resolve all canonical dynasty `master_id`s mentioned in a label (including
+ * compound attributions such as `"הבעל שם טוב והמגיד ממזריטש"`).
+ */
+export function resolveAllMasterIdsForText(
+  raw: string | undefined | null,
+): readonly string[] {
+  if (raw === undefined || raw === null) return [];
+  const norm = normalizeHebrewLookupKey(raw);
+  if (norm === "") return [];
+  if (
+    norm.includes("מהרשא") ||
+    norm.includes("צדוק") ||
+    norm.includes("יעקב ליינר") ||
+    norm.includes("שני לוחות הברית") ||
+    norm.includes("שלה")
+  ) {
+    return [];
+  }
+  // Handle attached Hebrew conjunctive vav (`והבעשט`, `והמגיד`, `והבעל שם טוב`)
+  // without ASCII `\b` (which does not match Hebrew letters in ECMAScript RegExp).
+  const expandedNorm = ` ${norm} `
+    .replace(/ והבעשט(?= )/g, " הבעשט")
+    .replace(/ והמגיד(?= )/g, " המגיד")
+    .replace(/ והבעל שם טוב(?= )/g, " הבעל שם טוב")
+    .trim();
+
+  const found: string[] = [];
+  const seen = new Set<string>();
+  for (const rule of MASTER_ALIAS_RULES) {
+    if (seen.has(rule.masterId)) continue;
+    for (const phrase of rule.phrases) {
+      if (containsWordPhrase(expandedNorm, phrase)) {
+        seen.add(rule.masterId);
+        found.push(rule.masterId);
+        break;
+      }
+    }
+  }
+  return found;
+}
+
+/**
+ * Resolve a raw Hebrew or English author/master label to its single `master_id`
  * in `era_and_lineage.json`, or `null` when unmatched or ambiguous.
  */
 export function resolveMasterIdForText(raw: string | undefined | null): string | null {
   if (raw === undefined || raw === null) return null;
-  const norm = normalizeMasterKey(raw);
+  const norm = normalizeHebrewLookupKey(raw);
   if (norm === "") return null;
 
   for (const marker of AMBIGUOUS_MULTI_MASTER_MARKERS) {

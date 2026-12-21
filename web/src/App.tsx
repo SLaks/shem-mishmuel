@@ -3287,7 +3287,7 @@ export function App(): ReactNode {
           st.activeDrawerSelfRef !== null) &&
         st.activeModalType === null &&
         target.closest(
-          "#citation-slip, #sliding-pane-stack, #word-lookup-popover, [data-dynasty-popup-root='1'], .dynasty-popup-backdrop, [data-entity-popup-root='1'], .cit-phrase, .cit-sup, .heara-item, .ayen-od-link, .self-ref-link, #modal-card, #modal-backdrop, #display-prefs-popover, #btn-display-prefs",
+          "#citation-slip, #sliding-pane-stack, #word-lookup-popover, [data-dynasty-popup-root='1'], [data-author-work-popup-root='1'], .dynasty-popup-backdrop, [data-entity-popup-root='1'], .cit-phrase, .cit-sup, .heara-item, .ayen-od-link, .self-ref-link, #modal-card, #modal-backdrop, #display-prefs-popover, #btn-display-prefs",
         ) === null
       ) {
         closeDrawerByNav();

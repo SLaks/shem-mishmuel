@@ -12,11 +12,10 @@ import {
   formatHebrewYearDisplay,
   getUiDir,
   getUiStrings,
+  graphNodeKindLabel,
   sectionTitleUi,
-  type UiStrings,
 } from "../../i18n/strings.ts";
 import { buildGraphNodeDetail } from "../../lib/graphNodeDetail.ts";
-import type { GraphNodeKind } from "../../lib/graphQuery.ts";
 import { resolveMasterIdForText } from "../../lib/masterLookup.ts";
 import { lookupSourceLocus } from "../../lib/sourceSnippetLookup.ts";
 import { getCompiledTopology } from "../../reader/engineAdapters.ts";
@@ -34,33 +33,6 @@ import { RelatedConceptsGraph } from "./RelatedConceptsGraph.tsx";
 export interface GraphNodeViewProps {
   readonly nodeId: string;
   readonly fromMaamarId: string | null;
-}
-
-function nodeKindLabel(dict: UiStrings, kind: GraphNodeKind): string {
-  switch (kind) {
-    case "Topic":
-      return dict.graphNodeKindTopic;
-    case "Kushya":
-      return dict.graphNodeKindKushya;
-    case "Mashal":
-      return dict.graphNodeKindMashal;
-    case "HalachaBridge":
-      return dict.graphNodeKindHalacha;
-    case "Motif":
-      return dict.graphNodeKindMotif;
-    case "InterpretiveAngle":
-      return dict.graphNodeKindAngle;
-    case "CanonicalSource":
-      return dict.graphNodeKindSource;
-    case "Work":
-      return dict.graphNodeKindWork;
-    case "Author":
-      return dict.graphNodeKindAuthor;
-    case "ChassidicCourt":
-      return dict.graphNodeKindCourt;
-    case "Maamar":
-      return dict.graphNodeKindMaamar;
-  }
 }
 
 export const GraphNodeView = memo(function GraphNodeView({
@@ -267,7 +239,7 @@ export const GraphNodeView = memo(function GraphNodeView({
       <header className="graph-node-hero" dir={dir}>
         <div className="graph-node-meta-row" dir={dir}>
           <span className={`graph-node-kind-badge kind-${detail.kind.toLowerCase()}`} dir={dir}>
-            {nodeKindLabel(dict, detail.kind)}
+            {graphNodeKindLabel(dict, detail.kind)}
           </span>
           {detail.facetLabelHe !== undefined && (
             <span className="occ-chip" dir="rtl">
@@ -342,11 +314,11 @@ export const GraphNodeView = memo(function GraphNodeView({
           <RelatedConceptsGraph
             centerTitleHe={detail.titleHe}
             centerKind={detail.kind}
-            centerKindLabel={nodeKindLabel(dict, detail.kind)}
+            centerKindLabel={graphNodeKindLabel(dict, detail.kind)}
             relatedNodes={detail.relatedNodes}
             fromMaamarId={fromMaamarId}
             uiLang={uiLang}
-            getKindLabel={(kind) => nodeKindLabel(dict, kind)}
+            getKindLabel={(kind) => graphNodeKindLabel(dict, kind)}
           />
 
           {/* Full-width Classical Sources chip grid (clicking any chip opens EntitySnippetPopup) */}

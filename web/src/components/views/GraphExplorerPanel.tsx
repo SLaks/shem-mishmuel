@@ -9,12 +9,25 @@ import {
 import {
   getUiDir,
   getUiStrings,
+  graphNodeKindLabel,
   sectionTitleUi,
   formatHebrewYearDisplay,
   yearDisplayUi,
 } from "../../i18n/strings.ts";
+import { isTopicPageNodeId } from "../../lib/graphNodeDetail.ts";
+import type {
+  ChronologyTier,
+  GraphEdgeKind,
+  GraphNodeKind,
+} from "../../lib/graphQuery.ts";
+import { resolveMasterIdForText } from "../../lib/masterLookup.ts";
 import { getAppBridgeActions } from "../../state/appBridge.ts";
+import {
+  openDynastyMasterPopup,
+  openEntitySnippetPopup,
+} from "../../state/entityPopupStore.ts";
 import type { TocEntry, UiLang } from "../../types/corpus.ts";
+import { AuthorNameButton } from "../common/AuthorNameButton.tsx";
 import {
   handleMaamarChipClick,
   handleSourceChipClick,
@@ -69,8 +82,13 @@ export interface GenealogyTreeNodeView {
   readonly tierLabelHe: string;
   readonly displayHe: string;
   readonly isGhost: boolean;
-  readonly maamarId?: string;
-  readonly segIndex?: number;
+  readonly nodeKind?: "CanonicalSource" | "Work" | "Maamar" | undefined;
+  readonly maamarId?: string | undefined;
+  readonly segIndex?: number | undefined;
+  readonly sefariaRef?: string | undefined;
+  readonly workLabelHe?: string | undefined;
+  readonly authorHe?: string | undefined;
+  readonly oneLineNoteHe?: string | undefined;
   readonly children: readonly GenealogyTreeNodeView[];
 }
 
@@ -79,11 +97,17 @@ export interface ShortestPathBridgeRoute {
   readonly totalCost: number;
   readonly hops: readonly {
     readonly nodeId: string;
+    readonly nodeKind?: GraphNodeKind | undefined;
     readonly labelHe: string;
     readonly kindLabelHe: string;
-    readonly edgeToNextHe?: string;
-    readonly maamarId?: string;
-    readonly segIndex?: number | null;
+    readonly edgeKindName?: GraphEdgeKind | undefined;
+    readonly edgeToNextHe?: string | undefined;
+    readonly sefariaRef?: string | undefined;
+    readonly court?: string | undefined;
+    readonly year?: number | undefined;
+    readonly tier?: ChronologyTier | undefined;
+    readonly maamarId?: string | undefined;
+    readonly segIndex?: number | null | undefined;
   }[];
 }
 
@@ -349,35 +373,112 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
           }) ?? `/maamar/${node.maamarId}`
         : null;
 
-    return (
-      <div key={node.id} className="genealogy-branch">
-        {href !== null ? (
+    if (href !== null && node.maamarId !== undefined) {
+      const maamarId = node.maamarId;
+      return (
+        <div key={node.id} className="genealogy-branch">
           <a
             role="treeitem"
             aria-selected={false}
             className={`genealogy-node-box${node.isGhost ? " is-ghost" : ""}`}
             href={href}
+            aria-haspopup="dialog"
             dir="rtl"
+            onClick={(e) => {
+              handleMaamarChipClick(e, {
+                id: `gen-maamar:${node.id}`,
+                maamarId,
+                labelHe: node.displayHe,
+                subLabelHe: `T${String(node.tier)} · ${node.tierLabelHe}`,
+                segIndex: node.segIndex,
+                href,
+              });
+            }}
           >
             <span className="genealogy-tier-tag">
               T{node.tier} · {node.tierLabelHe}
             </span>
             <strong>{node.displayHe}</strong>
           </a>
-        ) : (
-          <div
-            role="treeitem"
-            aria-selected={false}
-            tabIndex={0}
-            className={`genealogy-node-box${node.isGhost ? " is-ghost" : ""}`}
-            dir="rtl"
-          >
-            <span className="genealogy-tier-tag">
-              T{node.tier} · {node.tierLabelHe}
+          {node.children.length > 0 && (
+            <div className="genealogy-children" role="group">
+              {node.children.map(renderGenealogyNode)}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const hasRealRef =
+      node.sefariaRef !== undefined &&
+      node.sefariaRef !== "" &&
+      !node.sefariaRef.startsWith("External:");
+    const isAuthorDuplicate =
+      node.authorHe !== undefined &&
+      node.authorHe.trim() !== "" &&
+      node.authorHe.trim() === node.displayHe.trim();
+
+    return (
+      <div key={node.id} className="genealogy-branch">
+        <div
+          role="treeitem"
+          aria-selected={false}
+          tabIndex={0}
+          className={`genealogy-node-box${node.isGhost ? " is-ghost" : ""}`}
+          dir="rtl"
+        >
+          <span className="genealogy-tier-tag">
+            T{node.tier} · {node.tierLabelHe}
+          </span>
+          <strong>
+            {hasRealRef ? (
+              <button
+                type="button"
+                className="inline-source-chip-btn"
+                aria-haspopup="dialog"
+                dir="rtl"
+                onClick={(e) => {
+                  handleSourceChipClick(e, {
+                    id: `gen-src:${node.id}`,
+                    labelHe: node.displayHe,
+                    subLabelHe: node.workLabelHe,
+                    authorNameHe: node.authorHe,
+                    sefariaRef: node.sefariaRef,
+                    biurNoteHe: node.oneLineNoteHe,
+                    isUnavailable: node.isGhost,
+                  });
+                }}
+              >
+                {node.displayHe}
+              </button>
+            ) : (
+              <AuthorNameButton
+                text={node.displayHe}
+                matchText={node.workLabelHe ?? node.displayHe}
+                kind="Work"
+                workLabelHe={node.workLabelHe ?? node.displayHe}
+                sefariaRef={node.sefariaRef}
+                noteHe={node.oneLineNoteHe}
+                uiLang={uiLang}
+                dir="rtl"
+              />
+            )}
+          </strong>
+          {node.authorHe !== undefined && node.authorHe.trim() !== "" && !isAuthorDuplicate && (
+            <span className="genealogy-node-author" dir="rtl">
+              ·{" "}
+              <AuthorNameButton
+                text={node.authorHe}
+                kind="Author"
+                workLabelHe={node.workLabelHe}
+                sefariaRef={node.sefariaRef}
+                noteHe={node.oneLineNoteHe}
+                uiLang={uiLang}
+                dir="rtl"
+              />
             </span>
-            <strong>{node.displayHe}</strong>
-          </div>
-        )}
+          )}
+        </div>
         {node.children.length > 0 && (
           <div className="genealogy-children" role="group">
             {node.children.map(renderGenealogyNode)}
@@ -774,12 +875,20 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
                   (h): h is (typeof route.hops)[number] & { readonly maamarId: string } =>
                     h.maamarId !== undefined && h.maamarId !== "",
                 )
-                .map((h) => ({
-                  maamarId: h.maamarId,
-                  segIndex: h.segIndex ?? null,
-                  labelHe: h.labelHe,
-                  ...(h.edgeToNextHe !== undefined ? { edgeLabelHe: h.edgeToNextHe } : {}),
-                }));
+                .map((h) => {
+                  const stopEdgeLabel =
+                    h.edgeKindName !== undefined
+                      ? dict.compassPopupEdgeLabel(h.edgeKindName)
+                      : h.edgeToNextHe !== undefined && h.edgeToNextHe !== ""
+                        ? h.edgeToNextHe.replace(/_/g, " ")
+                        : "";
+                  return {
+                    maamarId: h.maamarId,
+                    segIndex: h.segIndex ?? null,
+                    labelHe: h.labelHe,
+                    ...(stopEdgeLabel !== "" ? { edgeLabelHe: stopEdgeLabel } : {}),
+                  };
+                });
 
               return (
                 <CollapsibleTopicSection
@@ -824,6 +933,38 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
                           hoveredBridgeEdge.routeId === route.pathId &&
                           (hoveredBridgeEdge.edgeIdx === hIdx ||
                             hoveredBridgeEdge.edgeIdx - 1 === hIdx);
+                        const hopKindLabel =
+                          hop.nodeKind !== undefined
+                            ? graphNodeKindLabel(dict, hop.nodeKind)
+                            : hop.kindLabelHe.replace(/_/g, " ");
+                        const edgeLabel =
+                          hop.edgeKindName !== undefined
+                            ? dict.compassPopupEdgeLabel(hop.edgeKindName)
+                            : hop.edgeToNextHe !== undefined && hop.edgeToNextHe !== ""
+                              ? hop.edgeToNextHe.replace(/_/g, " ")
+                              : "";
+                        const maamarHref =
+                          hop.maamarId !== undefined && hop.maamarId !== ""
+                            ? actions.buildMaamarUrl?.(hop.maamarId, {
+                                seg: hop.segIndex ?? null,
+                              }) ?? `/maamar/${encodeURIComponent(hop.maamarId)}`
+                            : null;
+                        const isAuthorWorkOrCourt =
+                          hop.nodeKind === "Author" ||
+                          hop.nodeKind === "Work" ||
+                          hop.nodeKind === "ChassidicCourt";
+                        const ghostMasterId =
+                          hop.nodeKind === "CanonicalSource" &&
+                          (hop.sefariaRef === undefined ||
+                            hop.sefariaRef === "" ||
+                            hop.sefariaRef.startsWith("External:"))
+                            ? resolveMasterIdForText(hop.labelHe)
+                            : null;
+                        const hopTopicHref = isTopicPageNodeId(hop.nodeId, hop.nodeKind)
+                          ? actions.buildTopicNodeUrl?.(hop.nodeId) ??
+                            `/topics/node?id=${encodeURIComponent(hop.nodeId)}`
+                          : undefined;
+
                         return (
                           <div key={`${route.pathId}-${hop.nodeId}-${String(hIdx)}`} className="bridge-hop-cell">
                             {hIdx > 0 && (
@@ -858,11 +999,78 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
                                 <span className="bridge-hop-step-num" dir="ltr">
                                   {String(hIdx + 1)}
                                 </span>
-                                <span className="chip-meta-en">{hop.kindLabelHe}</span>
+                                <span className="chip-meta-en">{hopKindLabel}</span>
                               </div>
-                              <strong>{hop.labelHe}</strong>
-                              {hop.edgeToNextHe !== undefined && hop.edgeToNextHe !== "" && (
-                                <div className="text-muted-sm">{hop.edgeToNextHe}</div>
+                              <strong>
+                                {maamarHref !== null && hop.maamarId !== undefined ? (
+                                  <a
+                                    className="inline-source-chip-btn"
+                                    href={maamarHref}
+                                    aria-haspopup="dialog"
+                                    dir="rtl"
+                                    onClick={(e) => {
+                                      handleMaamarChipClick(e, {
+                                        id: `bridge-maamar:${route.pathId}:${hop.nodeId}`,
+                                        maamarId: hop.maamarId ?? "",
+                                        labelHe: hop.labelHe,
+                                        subLabelHe: hopKindLabel,
+                                        segIndex: hop.segIndex,
+                                        href: maamarHref,
+                                      });
+                                    }}
+                                  >
+                                    {hop.labelHe}
+                                  </a>
+                                ) : isAuthorWorkOrCourt ? (
+                                  <AuthorNameButton
+                                    text={hop.labelHe}
+                                    kind={hop.nodeKind}
+                                    nodeId={hop.nodeId}
+                                    uiLang={uiLang}
+                                    dir="rtl"
+                                  />
+                                ) : ghostMasterId !== null ? (
+                                  <button
+                                    type="button"
+                                    className="master-name-link"
+                                    data-master-id={ghostMasterId}
+                                    aria-haspopup="dialog"
+                                    dir="rtl"
+                                    onClick={(e) => {
+                                      openDynastyMasterPopup(ghostMasterId, e.currentTarget);
+                                    }}
+                                  >
+                                    {hop.labelHe}
+                                  </button>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    className="inline-source-chip-btn"
+                                    aria-haspopup="dialog"
+                                    dir="rtl"
+                                    onClick={(e) => {
+                                      openEntitySnippetPopup(
+                                        {
+                                          id: `bridge-node:${route.pathId}:${hop.nodeId}`,
+                                          labelHe: hop.labelHe,
+                                          edgeKind: "verified",
+                                          badgeLabel: hopKindLabel,
+                                          nodeKind: hop.nodeKind,
+                                          sefariaRef: hop.sefariaRef,
+                                          topicPageHref: hopTopicHref,
+                                        },
+                                        e.currentTarget,
+                                      );
+                                    }}
+                                  >
+                                    {hop.labelHe}
+                                  </button>
+                                )}
+                              </strong>
+                              {edgeLabel !== "" && (
+                                <div className="text-muted-sm" dir={dir}>
+                                  {edgeLabel}
+                                </div>
                               )}
                             </div>
                           </div>

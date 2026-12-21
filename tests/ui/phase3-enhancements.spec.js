@@ -35,6 +35,19 @@ test.describe("Phase 3: Biurei Musagim, Era Context Card, Dynastic Lineage, Chaz
     await expect(musagSection.locator(".musag-card-details").first()).toBeVisible();
 
     await page.goto("/topics/lineage");
+    // Non-dynasty authors on /topics/lineage open AuthorWorkPopup with real corpus links
+    const nonDynastyAuthor = page.locator("button.author-profile-link[data-author-popup='1']").first();
+    await expect(nonDynastyAuthor).toBeVisible();
+    await nonDynastyAuthor.click();
+    const authorPopup = page.locator("#author-work-popup");
+    await expect(authorPopup).toBeVisible();
+    await expect(
+      authorPopup.locator(".dynasty-works-row, .dynasty-samples-row").first(),
+    ).toBeVisible();
+    expect(await authorPopup.innerText()).not.toContain("_");
+    await page.keyboard.press("Escape");
+    await expect(authorPopup).toBeHidden();
+
     await page.getByRole("link", { name: "מי ומי בשושלת" }).click();
     await expect(page).toHaveURL(/\/topics\/dynasty$/);
     const dynastySection = page.locator(".dynasty-lineage-section");
