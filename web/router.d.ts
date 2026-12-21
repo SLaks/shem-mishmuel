@@ -13,13 +13,16 @@ export type ReadingLensLevel = 0 | 1 | 2 | 3 | 4;
 export type TocAxis = "parsha" | "year" | "occasions" | "headers";
 export type TopicSubtab =
   | "concepts"
+  | "primers"
   | "questions"
   | "bridges"
   | "meshalim"
   | "lineage"
+  | "dynasty"
   | "expounders"
   | "motifs"
-  | "graph";
+  | "graph"
+  | "river";
 
 export interface ParsedRoute {
   view: RouteView;

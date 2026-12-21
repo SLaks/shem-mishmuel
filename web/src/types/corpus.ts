@@ -14,10 +14,12 @@ export type TocAxis = "parsha" | "year" | "occasions" | "headers";
 export type ActiveView = "reader" | "topics" | "sources" | "themes";
 export type TopicSubtab =
   | "concepts"
+  | "primers"
   | "questions"
   | "bridges"
   | "meshalim"
   | "lineage"
+  | "dynasty"
   | "expounders"
   | "motifs"
   | "graph"

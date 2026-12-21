@@ -25,6 +25,8 @@ test.describe("Phase 3: Biurei Musagim, Era Context Card, Dynastic Lineage, Chaz
     page,
   }) => {
     await page.goto("/topics/concepts");
+    await page.getByRole("link", { name: "ביאורי מושגים" }).click();
+    await expect(page).toHaveURL(/\/topics\/primers$/);
     const musagSection = page.locator(".musagim-browser-section");
     await expect(musagSection).toBeVisible();
     const firstPrimerBtn = musagSection.locator(".musag-card-toggle").first();
@@ -33,6 +35,8 @@ test.describe("Phase 3: Biurei Musagim, Era Context Card, Dynastic Lineage, Chaz
     await expect(musagSection.locator(".musag-card-details").first()).toBeVisible();
 
     await page.goto("/topics/lineage");
+    await page.getByRole("link", { name: "מי ומי בשושלת" }).click();
+    await expect(page).toHaveURL(/\/topics\/dynasty$/);
     const dynastySection = page.locator(".dynasty-lineage-section");
     await expect(dynastySection).toBeVisible();
     const kotzkBtn = dynastySection.locator(".dynasty-node-btn", { hasText: "קוצק" }).first();

@@ -3512,6 +3512,48 @@ a.source-license-chip:hover {
   color: var(--btn-primary-ink);
 }
 
+.topics-child-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s4);
+  margin: calc(-1 * var(--s2)) 0 var(--s4);
+  border-bottom: 1px solid var(--rule-1);
+}
+
+.topics-child-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--s2) var(--s1);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  color: var(--ink-3);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.topics-child-tab:hover {
+  color: var(--ink-1);
+  border-bottom-color: var(--rule-2);
+}
+
+.topics-child-tab.active {
+  color: var(--slate);
+  font-weight: 700;
+  border-bottom-color: var(--slate);
+}
+
+.topics-single-section-heading {
+  margin: 0.35rem 0 0.7rem;
+  padding: 0.25rem 0 0.4rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
 .topics-search-toolbar {
   display: flex;
   align-items: center;

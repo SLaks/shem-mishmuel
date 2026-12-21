@@ -261,10 +261,11 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     ).toBeVisible();
     expect(requestedMaamarShards).toHaveLength(0);
 
-    // 2. Explore & Graph pillar -> expand Graph Explorer: Scite Intent, Tier 1-7 Genealogy, and IDF Shortest-Path Bridge
+    // 2. Explore & Graph pillar -> Graph Explorer child sub-tab: Scite Intent, Tier 1-7 Genealogy, and IDF Shortest-Path Bridge
     await page.getByRole("link", { name: "התפתחות וגרף" }).click();
     await expect(page).toHaveURL(/\/topics\/river$/);
-    await page.locator('[data-topics-section-toggle="graph-explorer"]').click();
+    await page.getByRole("link", { name: "סייר הגרף והשרשראות" }).click();
+    await expect(page).toHaveURL(/\/topics\/graph$/);
     await expect(
       page.getByRole("tab", { name: "ניתוח כוונת ציטוט (Scite)" }),
     ).toHaveAttribute("aria-selected", "true");

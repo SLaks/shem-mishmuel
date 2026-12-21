@@ -6,10 +6,12 @@
 
 export const VALID_TOPIC_SUBTABS = new Set([
   "concepts",
+  "primers",
   "questions",
   "bridges",
   "meshalim",
   "lineage",
+  "dynasty",
   "expounders",
   "motifs",
   "graph",

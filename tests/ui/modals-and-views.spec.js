@@ -181,13 +181,11 @@ test.describe("Modals, Keyboard Shortcuts & Secondary Index Views", () => {
       page.getByRole("heading", { name: /גשרי זוגות מקורות נדירים/ })
     ).toBeVisible();
 
-    // 4. Meshalim deep section inside Concepts pillar
+    // 4. Meshalim child sub-tab inside Concepts pillar
     await page.getByRole("link", { name: "מושגים ויסודות" }).click();
     await expect(page).toHaveURL(/\/topics$/);
-    const meshalimToggle = page.locator('[data-topics-section-toggle="meshalim"]');
-    await expect(meshalimToggle).toHaveAttribute("aria-expanded", "false");
-    await meshalimToggle.click();
-    await expect(meshalimToggle).toHaveAttribute("aria-expanded", "true");
+    await page.getByRole("link", { name: "מפתח המשלים" }).click();
+    await expect(page).toHaveURL(/\/topics\/meshalim$/);
     await expect(
       page.getByRole("heading", { name: /מפתח משלים ודוגמאות לאורך המאמרים/ })
     ).toBeVisible();
@@ -300,8 +298,8 @@ test.describe("Modals, Keyboard Shortcuts & Secondary Index Views", () => {
       })
     ).toBeVisible({ timeout: 15_000 });
     await expect(
-      page.locator('[data-topics-section-toggle="motifs"]')
-    ).toHaveAttribute("aria-expanded", "true");
+      page.getByRole("link", { name: "קושיות ומקורות שבספרים" })
+    ).toHaveAttribute("aria-current", "page");
 
     const topicSearch = page.getByPlaceholder("סנן מושגים, הגדרות או קושיות...");
     await topicSearch.fill("טומאה");

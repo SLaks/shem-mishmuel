@@ -523,6 +523,10 @@ export interface UiStrings {
   readonly pillarExplore: string;
   readonly biureiMusagimHeading: string;
   readonly dynasticLineageHeading: string;
+  readonly subtabPrimers: string;
+  readonly subtabDynasty: string;
+  readonly topicsPillarsNavAria: string;
+  readonly topicsChildTabsNavAria: string;
   readonly riverCalendarBridgeTag: string;
   readonly riverYearsUnit: string;
   readonly riverEraSochatchov: string;
@@ -1136,6 +1140,10 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     pillarExplore: "התפתחות וגרף",
     biureiMusagimHeading: "ביאורי מושגים — מפתח יסודות",
     dynasticLineageHeading: "מי ומי בשושלת: פשיסחא · קוצק · סוכטשוב",
+    subtabPrimers: "ביאורי מושגים",
+    subtabDynasty: "מי ומי בשושלת",
+    topicsPillarsNavAria: "קטגוריות מפתח הנושאים",
+    topicsChildTabsNavAria: "תתי-לשוניות",
     riverCalendarBridgeTag: "גשר פרשה–מועד",
     riverYearsUnit: "שנים",
     riverEraSochatchov: "סוכטשוב (עת״ר–תער״ד)",
@@ -1782,6 +1790,10 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     pillarExplore: "Explore & Graph",
     biureiMusagimHeading: "Biurei Musagim — Concept Primers",
     dynasticLineageHeading: "Who-is-Who: Peshischa · Kotzk · Sochatchov Dynastic Lineage",
+    subtabPrimers: "Concept Primers",
+    subtabDynasty: "Dynasty Map",
+    topicsPillarsNavAria: "Topics categories",
+    topicsChildTabsNavAria: "Section views",
     riverCalendarBridgeTag: "Parsha ↔ Moed Bridge",
     riverYearsUnit: "years",
     riverEraSochatchov: "Sochatchov (5670–5674)",

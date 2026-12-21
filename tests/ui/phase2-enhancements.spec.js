@@ -292,16 +292,17 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
   test("7. UI Polish: Collapsible /topics sections, clickable tag filters, EN arrow direction, parsha casing, and non-clickable cursor scoping", async ({
     page,
   }) => {
-    // Collapsible sections & Collapse All in /topics/questions (5-pillar layout)
+    // 5-pillar layout + Tier-2 sub-tabs + Collapse All on multi-section /topics/questions
     await page.goto("/topics/questions");
     await expect(page.locator(".index-subtabs a.subtab-btn")).toHaveCount(5);
+    await expect(page.locator(".topics-child-tabs a.topics-child-tab")).toHaveCount(2);
     await expect(page.locator('[data-topics-section-toggle="kushya-matrix"]')).toHaveAttribute(
       "aria-expanded",
       "true",
     );
-    await expect(page.locator('[data-topics-section-toggle="motifs"]')).toHaveAttribute(
+    await expect(page.locator('[data-topics-section-toggle="kushya-single"]')).toHaveAttribute(
       "aria-expanded",
-      "false",
+      "true",
     );
     const collapseAllBtn = page.locator('[data-topics-collapse-all="1"]');
     await expect(collapseAllBtn).toBeVisible();
@@ -311,7 +312,7 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
       "aria-expanded",
       "false",
     );
-    await expect(page.locator('[data-topics-section-toggle="motifs"]')).toHaveAttribute(
+    await expect(page.locator('[data-topics-section-toggle="kushya-single"]')).toHaveAttribute(
       "aria-expanded",
       "false",
     );
@@ -320,13 +321,14 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
       "aria-expanded",
       "true",
     );
-    await expect(page.locator('[data-topics-section-toggle="motifs"]')).toHaveAttribute(
+    await expect(page.locator('[data-topics-section-toggle="kushya-single"]')).toHaveAttribute(
       "aria-expanded",
       "true",
     );
 
-    // Clickable tags in /topics/meshalim
+    // Clickable tags in /topics/meshalim (single-view sub-tab: no Collapse All button)
     await page.goto("/topics/meshalim");
+    await expect(page.locator('[data-topics-collapse-all="1"]')).toHaveCount(0);
     const firstTag = page.locator("[data-mashal-tag-filter]").first();
     await expect(firstTag).toBeVisible();
     await firstTag.click();
