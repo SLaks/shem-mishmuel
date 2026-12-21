@@ -724,7 +724,10 @@ def evaluate_citation_worthiness(
         tail_dis = tail_l[: close_idx + 1] if close_idx >= 0 else tail_l
     win_he = " ".join(p for p in (pre_dis.strip(), exact, tail_dis) if p)
     disambig = reg.disambiguate_ambiguous_work(sref, win_he, store=store, sqlite_cur=sqlite_cur)
-    if not disambig["compatible"]:
+    from .disciple_witnesses import is_registered_disciple_witness_for_window
+
+    is_disciple_witness = is_registered_disciple_witness_for_window(sref, win_he)
+    if not disambig["compatible"] and not is_disciple_witness:
         return WorthinessDecision(False, orig_mode, False, False, True, 0.0, str(disambig["reason"]))
 
     # 3. Chronology & explicit attribution check
@@ -732,7 +735,7 @@ def evaluate_citation_worthiness(
     if era_yr is not None and era_yr > 1926:
         return WorthinessDecision(False, orig_mode, False, False, False, 0.0, "post_1926_anachronism")
 
-    explicit_cue = _has_local_explicit_cue_with_reg(cit, segment_raw, reg=reg)
+    explicit_cue = _has_local_explicit_cue_with_reg(cit, segment_raw, reg=reg) or is_disciple_witness
     log_odds, sm_df, canon_df = compute_prose_log_odds(exact, sqlite_cur=sqlite_cur)
     is_glue = _is_syntactic_discourse_glue(exact)
     ver_flags = {

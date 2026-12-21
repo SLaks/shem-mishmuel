@@ -85,6 +85,10 @@ def finalize_shard(
     if has_cits and (re_score or ch_chain or ch_ed or _shard_needs_rescore(doc)):
         score_maamar_citations(doc, ctx, sqlite_conn=sqlite_conn, write_into_doc=True)
         did_score = True
+        # Re-sync editorial curly quotes after scoring so newly scored triage_tier / action_flags stay in 100% parity
+        if sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing):
+            ch_ed = True
+            ch.annotate_shard_citations(doc)
     ch_lic = slr.enrich_shard_licenses(doc, lic_resolver)
     return {
         "chains_changed": bool(ch_chain or ch_cw),

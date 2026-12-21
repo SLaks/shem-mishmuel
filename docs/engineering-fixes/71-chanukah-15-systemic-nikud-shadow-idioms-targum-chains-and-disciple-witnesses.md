@@ -39,4 +39,6 @@ Fixes implemented:
 
 ### 4. Verification
 
-Covered by offline regression tests in [tests/python/test_chanukah_15_systemic_fixes.py](../../tests/python/test_chanukah_15_systemic_fixes.py), plus `uv run ruff`, `uv run ty check`, `uv run pytest -n auto`, `unittest` (standard & `-O`), `verify_docs.py`, `--audit-process`, `--verify-canaries`, and `validate_data.py`.
+- `scripts/smlib/disciple_witnesses.py` exposes `is_registered_disciple_witness_for_window()`, consumed by `enforce_primary_source_honesty()`, `evaluate_citation_worthiness()`, and `ingest_user_report.py --audit-process` so registered disciple witnesses (`Sefat Emet` witnessing `הרי"ם`/`מקאצק`/`מפשיסחא`) are preserved as authentic printed witnesses rather than demoted as `era_mismatch` or `unattributed_tier5plus`.
+- `sync_shard_citation_invariants()` in `scripts/citation_chain_builder.py` keeps Sefaria `source_url` synchronized with `sefaria_url` whenever a witness is upgraded, and `scripts/shard_finalizer.py` re-runs `sync_shard_editorial()` after `score_maamar_citations()` so curly quotes stay in 100% parity with freshly scored `accuracy_scores`.
+- Covered by offline regression tests in [tests/python/test_chanukah_15_systemic_fixes.py](../../tests/python/test_chanukah_15_systemic_fixes.py), plus `uv run ruff`, `uv run ty check`, `uv run pytest -n auto`, `unittest` (standard & `-O`), `verify_docs.py`, `--audit-process`, `--verify-canaries`, and `validate_data.py`.

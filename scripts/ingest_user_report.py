@@ -30,6 +30,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 from smlib.adaptive_learning import AdaptiveLearningStore, DEFAULT_LEARNING_PATH
 from smlib.audits_store import load_audits_doc
 from smlib.chronology import TIER_EARLY_ACHARONIM, TIER_LATE_ACHARONIM, classify_witness_chronology
+from smlib.disciple_witnesses import is_registered_disciple_witness_for_window
 from smlib.citation_graph import is_clean_angle_label_he
 from smlib.citation_matcher import close_citation_spans, is_quote_only_parallel
 from smlib.citation_scorer import check_status_lattice
@@ -829,6 +830,10 @@ def audit_corpus_process(
                     tier_a >= TIER_EARLY_ACHARONIM
                     and ca.get("source_text_available", True)
                     and not has_local_explicit_cue(ca, raw)
+                    and not is_registered_disciple_witness_for_window(
+                        str(ca.get("sefaria_ref") or ""),
+                        raw[max(0, acs - 55) : min(len(raw), ace + 25)],
+                    )
                 ):
                     metrics["unattributed_tier5plus"] += 1
                 if ca.get("citation_mode") == "implicit_allusion":

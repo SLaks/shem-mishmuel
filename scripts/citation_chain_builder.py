@@ -4014,6 +4014,10 @@ def enforce_primary_source_honesty(
         win = seg_raw[max(0, cs - 60) : min(len(seg_raw), ce + 20)]
         disambig = reg.disambiguate_ambiguous_work(sref, win, store=store, sqlite_cur=sqlite_cur)
         if not disambig["compatible"] and "era_mismatch" in str(disambig.get("reason") or ""):
+            from smlib.disciple_witnesses import is_registered_disciple_witness_for_window
+
+            if is_registered_disciple_witness_for_window(sref, win):
+                continue
             # Move mis-resolved digitized later work (e.g. Chabad Likkutei Torah) into quoted_in_witnesses[]
             witness = {
                 "sefaria_ref": sref,
@@ -4118,6 +4122,19 @@ def sync_shard_citation_invariants(
                 else:
                     cit.pop(chain_field, None)
                 changed = True
+
+        # 2b. Keep Sefaria source_url strictly synchronized with canonical sefaria_url (no stale URL drift)
+        s_prov = str(cit.get("source_provider") or "sefaria")
+        sef_url = str(cit.get("sefaria_url") or "")
+        src_url = str(cit.get("source_url") or "")
+        if (
+            s_prov == "sefaria"
+            and sef_url.startswith("https://www.sefaria.org/")
+            and src_url.startswith("https://www.sefaria.org/")
+            and src_url != sef_url
+        ):
+            cit["source_url"] = sef_url
+            changed = True
 
         # 3. Synchronize audit verdict + local-DB flag with citation availability/verification status
         ver = cit.get("verification")

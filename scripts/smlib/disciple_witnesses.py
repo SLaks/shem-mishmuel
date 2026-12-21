@@ -34,6 +34,7 @@ __all__ = [
     "clear_disciple_rules_cache",
     "load_disciple_witness_rules",
     "detect_oral_master_rule",
+    "is_registered_disciple_witness_for_window",
     "make_disciple_witness_key",
     "find_disciple_witness_matches",
     "record_disciple_witness_learning",
@@ -126,6 +127,22 @@ def detect_oral_master_rule(
         if single_aliases and any(matches_with_proclitics(tok, single_aliases) for tok in toks):
             return rule
     return None
+
+
+def is_registered_disciple_witness_for_window(
+    sefaria_ref: str,
+    window_he: str,
+    *,
+    registry_path: Path | None = None,
+) -> bool:
+    """Return True iff `sefaria_ref` is a registered printed disciple witness for an oral master named in `window_he`."""
+    sref = (sefaria_ref or "").strip()
+    if not sref or not window_he:
+        return False
+    rule = detect_oral_master_rule(window_he, registry_path=registry_path)
+    if rule is None:
+        return False
+    return any(sref.startswith(pref.rstrip("%")) for pref in rule.disciple_sefaria_prefixes if pref.rstrip("%"))
 
 
 def _is_honorific_stop(term: str) -> bool:

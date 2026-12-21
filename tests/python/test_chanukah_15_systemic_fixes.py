@@ -497,6 +497,61 @@ class TestChanukah15SystemicFixes(unittest.TestCase):
             hits = find_memory_quote_matches(raw_inflected, mem)
             self.assertTrue(any(ref == "Bereshit Rabbah 2:4" for _, _, ref, _ in hits))
 
+    def test_disciple_witness_preserved_by_honesty_and_stale_url_synced(self) -> None:
+        from smlib.disciple_witnesses import is_registered_disciple_witness_for_window
+
+        win = 'שהגיד כ"ק אדמו"ר הרי"ם זצללה"ה מגור בפסוק והוצאתי אתכם מתחת סבלות מצרים'
+        self.assertTrue(is_registered_disciple_witness_for_window("Sefat Emet, Exodus, Vaera 1:4", win))
+        self.assertFalse(is_registered_disciple_witness_for_window("Rashi on Exodus 6:6", win))
+
+        doc = {
+            "maamar_id": "chanukah-5678-03",
+            "segments": [{"seg_index": 3, "source_raw": win}],
+            "citations": [
+                {
+                    "citation_id": "cit-dw-chanukah-5678-03-s03-01",
+                    "seg_index": 3,
+                    "sefaria_ref": "Sefat Emet, Exodus, Vaera 1:4",
+                    "display_ref_he": "שפת אמת, שמות, וארא א׳:ד׳",
+                    "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Exodus%2C_Vaera_1.4",
+                    "source_url": "https://www.sefaria.org/Old_Stale_Ref_1.1",
+                    "source_provider": "sefaria",
+                    "source_text_available": True,
+                    "category": "acharonim_chassidus",
+                    "source_anchor": {"char_start": 0, "char_end": len(win), "exact_text": win},
+                    "verification": {"status": "verified_exact"},
+                }
+            ],
+        }
+        with tempfile.TemporaryDirectory() as td:
+            db_p = Path(td) / "sef.sqlite"
+            with open_sqlite(db_p) as conn:
+                conn.execute("CREATE TABLE segments (sefaria_ref TEXT PRIMARY KEY, he_text TEXT)")
+                conn.commit()
+                ccb.enforce_primary_source_honesty(doc, conn.cursor(), {})
+                self.assertEqual(doc["citations"][0]["sefaria_ref"], "Sefat Emet, Exodus, Vaera 1:4")
+                self.assertTrue(doc["citations"][0]["source_text_available"])
+                changed = ccb.sync_shard_citation_invariants(doc, {})
+                self.assertTrue(changed)
+                self.assertEqual(
+                    doc["citations"][0]["source_url"],
+                    "https://www.sefaria.org/Sefat_Emet%2C_Exodus%2C_Vaera_1.4",
+                )
+                # Quote-worthiness must also retain registered disciple witnesses (not archive as unattributed Tier 6 / era_mismatch)
+                from smlib.quote_worthiness import evaluate_citation_worthiness
+                from smlib.works_registry import get_works_registry
+
+                lp = Path(td) / "pl.json"
+                dec = evaluate_citation_worthiness(
+                    doc["citations"][0],
+                    win,
+                    seg_citations=doc["citations"],
+                    sqlite_cur=conn.cursor(),
+                    store=AdaptiveLearningStore.load(lp),
+                    reg=get_works_registry(),
+                )
+                self.assertTrue(dec.keep, f"Expected disciple witness kept, got {dec}")
+
 
 if __name__ == "__main__":
     unittest.main()
