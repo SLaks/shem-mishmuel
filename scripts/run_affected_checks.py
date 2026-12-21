@@ -217,7 +217,21 @@ def build_check_plan(
             )
         )
 
-    if ui_specs:
+    if ui_helpers or has_build_web:
+        categories.append("ui_e2e")
+        label = (
+            "Playwright E2E suite (shared test helper changed)"
+            if ui_helpers and not has_build_web
+            else "Playwright E2E suite (full, web build changed)"
+        )
+        checks.append(
+            CheckCommand(
+                label=label,
+                argv=(npx_exe, "playwright", "test"),
+                category="ui_e2e",
+            )
+        )
+    elif ui_specs:
         categories.append("ui_e2e")
         checks.append(
             CheckCommand(
@@ -226,21 +240,13 @@ def build_check_plan(
                 category="ui_e2e",
             )
         )
-    elif ui_helpers:
-        categories.append("ui_e2e")
-        checks.append(
-            CheckCommand(
-                label="Playwright E2E suite (shared test helper changed)",
-                argv=(npx_exe, "playwright", "test"),
-                category="ui_e2e",
-            )
-        )
-    elif has_build_web:
-        notes.append("Run relevant Playwright specs (`npx playwright test <spec>`) for UI behavior changes.")
 
     if has_data and not (has_web or has_schema or has_python or has_docs or ui_specs or ui_helpers):
         notes.append(
             "Data-only change: skipped `npm run test:unit` and `npm run test:contract` (TS unit tests are hermetic)."
+        )
+        notes.append(
+            "If `data/` changes shifted citation indices, ToC defaults, or manifest counts, run `npx playwright test` before pushing."
         )
 
     return ChangePlan(categories=tuple(dict.fromkeys(categories)), checks=tuple(checks), notes=tuple(notes))

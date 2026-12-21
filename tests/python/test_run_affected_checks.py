@@ -42,14 +42,16 @@ class TestRunAffectedChecks(unittest.TestCase):
         self.assertIn(("npm", "run", "test:contract"), argvs)
         self.assertNotIn(("npm", "run", "check"), argvs)
 
-    def test_web_parser_change_triggers_check_build_and_contract(self) -> None:
-        plan = rac.build_check_plan(["web/src/lib/graphQuery.ts"])
+    def test_web_parser_change_triggers_check_build_contract_and_e2e(self) -> None:
+        plan = rac.build_check_plan(["web/src/lib/graphQuery.ts"], npx_exe="/custom/npx")
         self.assertIn("web", plan.categories)
         self.assertIn("contract", plan.categories)
+        self.assertIn("ui_e2e", plan.categories)
         argvs = [c.argv for c in plan.checks]
         self.assertIn(("npm", "run", "check"), argvs)
         self.assertIn(("npm", "run", "build"), argvs)
         self.assertIn(("npm", "run", "test:contract"), argvs)
+        self.assertIn(("/custom/npx", "playwright", "test"), argvs)
 
     def test_ts_unit_test_only_skips_build_and_contract(self) -> None:
         plan = rac.build_check_plan(["tests/js/graph-query.test.ts"])

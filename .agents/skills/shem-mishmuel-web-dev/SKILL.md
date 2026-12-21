@@ -76,12 +76,12 @@ The interactive reader under `web/` is a **React 19 + strict TypeScript** applic
      - Test both Hebrew (`he`) and English (`en`) modes when changing directional icons, labels, or layout, including verifying computed CSS `transform` on directional SVGs inside `dir="ltr"` containers.
      - Test multi-slice spans (count of `.cit-active` matches total slice count) and nested slip stacking (`newBox.y < prevBox.y` plus `Escape` popping one level).
    - After any non-trivial `web/` edit, run a fresh read-only `research` subagent review using [shem-mishmuel-web-review](../shem-mishmuel-web-review/SKILL.md) paired with a `180s` conditional `schedule(..., TimerCondition=<id>)` watchdog.
-   - Before every frontend/docs commit (kept separate from `data/` commits per `AGENTS.md` Rule 2), update the relevant note in `docs/engineering-fixes/` and verify (or run `uv run python scripts/run_affected_checks.py` to select only affected suites automatically):
+   - Before every frontend/docs commit (kept separate from `data/` commits per `AGENTS.md` Rule 2), update the relevant note in `docs/engineering-fixes/` and run the full verification mirroring CI (or run `uv run python scripts/run_affected_checks.py` to select all affected suites automatically). **Never** skip unrelated Playwright specs after `web/`, `index.html`, `public/`, or shared `tests/ui/` helper edits—header, layout, i18n, and ToC changes routinely break other specs (for example `navigation-routing.spec.js`):
      ```powershell
      npm run check
      npm run test:contract   # only when schema/ or TS corpus parsers change
      npm run build
-     npx playwright test <relevant specs>
+     npx playwright test     # full E2E suite matching CI web-e2e (never only edited specs)
      uv run python scripts/verify_docs.py
      ```
    - **Windows PowerShell note**: If `npm` is not on the default sandbox `PATH`, prepend the `fnm` Node 24 installation (`$env:APPDATA\fnm\node-versions\v24.16.0\installation`) for that command. On Windows, Playwright's `npx vite` `webServer` can occasionally keep stdout open after printing `ok`; pass `--reporter=list --retries=0 --timeout=20000 --workers=1` with `CI=1` and a `NotificationTimeoutSeconds` ceiling, and cancel the background task once all test lines report completion.

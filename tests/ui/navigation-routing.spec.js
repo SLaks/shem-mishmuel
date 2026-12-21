@@ -27,7 +27,7 @@ test.describe("Navigation & Path Routing", () => {
 
     const trustLink = page.getByRole("link", {
       name: new RegExp(
-        `${MANIFEST_TOTAL_MAAMARIM} מאמרים · ${MANIFEST_TOTAL_VERIFIED_LINKS} קישורים מאומתים`
+        `${MANIFEST_TOTAL_MAAMARIM.toLocaleString("en-US")} מאמרים · ${MANIFEST_TOTAL_VERIFIED_LINKS.toLocaleString("en-US")} קישורים מאומתים`
       ),
     });
     await expect(trustLink).toBeVisible();
