@@ -56,6 +56,14 @@ export const RelatedConceptsGraph = memo(function RelatedConceptsGraph({
     [filteredNodes],
   );
 
+  const hoveredNode = useMemo(
+    () =>
+      hoveredNodeId !== null
+        ? filteredNodes.find((n) => n.nodeId === hoveredNodeId) ?? null
+        : null,
+    [filteredNodes, hoveredNodeId],
+  );
+
   const hoveredPos = useMemo(
     () =>
       hoveredNodeId !== null
@@ -64,29 +72,76 @@ export const RelatedConceptsGraph = memo(function RelatedConceptsGraph({
     [hoveredNodeId, layout.nodes],
   );
 
-  const activePeerVia = hoveredPos?.node.viaLabelHe ?? null;
+  const activePeerVia =
+    hoveredNode?.viaLabelHe !== undefined && hoveredNode.viaLabelHe.trim() !== ""
+      ? hoveredNode.viaLabelHe
+      : null;
+  const hasAnyPlottedPeer =
+    activePeerVia !== null &&
+    layout.nodes.some(
+      (np) => np.node.nodeId !== hoveredNodeId && np.node.viaLabelHe === activePeerVia,
+    );
+  const hasCanvasFocus = hoveredPos !== null || hasAnyPlottedPeer;
+
+  const plottedNodes = useMemo(
+    () => layout.nodes.map((np) => np.node),
+    [layout.nodes],
+  );
 
   const buildHref = (nodeId: string): string =>
     actions.buildTopicNodeUrl?.(nodeId, fromMaamarId) ??
     `/topics/node?id=${encodeURIComponent(nodeId)}${fromMaamarId !== null && fromMaamarId !== "" ? `&from=${encodeURIComponent(fromMaamarId)}` : ""}`;
 
-  const renderChipGrid = (nodes: readonly GraphNodeRelatedNodeLink[]): ReactNode => (
+  const renderChipGrid = (
+    nodes: readonly GraphNodeRelatedNodeLink[],
+    inGraph: boolean,
+  ): ReactNode => (
     <ul className="graph-node-chip-grid" dir={dir}>
-      {nodes.map((rn) => (
-        <li key={rn.nodeId}>
-          <a
-            className={`graph-node-related-chip kind-${rn.kind.toLowerCase()}`}
-            href={buildHref(rn.nodeId)}
-            dir="rtl"
-          >
-            <span className="graph-node-related-label">{rn.labelHe}</span>
-            <span className="graph-node-related-meta" dir={dir}>
-              {getKindLabel(rn.kind)}
-              {rn.sharedCount > 1 ? ` · ${String(rn.sharedCount)}` : ""}
-            </span>
-          </a>
-        </li>
-      ))}
+      {nodes.map((rn) => {
+        const isActive = hoveredNodeId === rn.nodeId;
+        const isPeer =
+          activePeerVia !== null && rn.viaLabelHe === activePeerVia && !isActive;
+        const hasHover = hoveredNodeId !== null;
+        const chipCls = [
+          "graph-node-related-chip",
+          `kind-${rn.kind.toLowerCase()}`,
+          inGraph ? "is-in-graph" : "",
+          isActive ? "is-active" : "",
+          isPeer ? "is-peer" : "",
+          hasHover && !isActive && !isPeer ? "is-dimmed" : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+        return (
+          <li key={rn.nodeId}>
+            <a
+              className={chipCls}
+              data-node-id={rn.nodeId}
+              data-in-graph={inGraph ? "1" : "0"}
+              href={buildHref(rn.nodeId)}
+              dir="rtl"
+              onMouseEnter={() => {
+                setHoveredNodeId(rn.nodeId);
+              }}
+              onMouseLeave={() => {
+                setHoveredNodeId((prev) => (prev === rn.nodeId ? null : prev));
+              }}
+              onFocus={() => {
+                setHoveredNodeId(rn.nodeId);
+              }}
+              onBlur={() => {
+                setHoveredNodeId((prev) => (prev === rn.nodeId ? null : prev));
+              }}
+            >
+              <span className="graph-node-related-label">{rn.labelHe}</span>
+              <span className="graph-node-related-meta" dir={dir}>
+                {getKindLabel(rn.kind)}
+                {rn.sharedCount > 1 ? ` · ${String(rn.sharedCount)}` : ""}
+              </span>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   );
 
@@ -173,7 +228,7 @@ export const RelatedConceptsGraph = memo(function RelatedConceptsGraph({
           {dict.graphNodeNoRelated}
         </p>
       ) : viewMode === "list" ? (
-        renderChipGrid(filteredNodes)
+        renderChipGrid(filteredNodes, false)
       ) : (
         <>
           <div className="constellation-stage" data-constellation-graph="1" dir="ltr">
@@ -227,13 +282,12 @@ export const RelatedConceptsGraph = memo(function RelatedConceptsGraph({
                   activePeerVia !== null &&
                   np.node.viaLabelHe === activePeerVia &&
                   !isActive;
-                const hasHover = hoveredNodeId !== null;
                 const cls = [
                   "constellation-spoke",
                   `kind-${np.node.kind.toLowerCase()}`,
                   isActive ? "is-active" : "",
                   isPeer ? "is-peer" : "",
-                  hasHover && !isActive && !isPeer ? "is-dimmed" : "",
+                  hasCanvasFocus && !isActive && !isPeer ? "is-dimmed" : "",
                 ]
                   .filter(Boolean)
                   .join(" ");
@@ -282,14 +336,13 @@ export const RelatedConceptsGraph = memo(function RelatedConceptsGraph({
                 activePeerVia !== null &&
                 np.node.viaLabelHe === activePeerVia &&
                 !isActive;
-              const hasHover = hoveredNodeId !== null;
               const cls = [
                 "constellation-node",
                 `kind-${np.node.kind.toLowerCase()}`,
                 np.ring === 1 ? "is-inner" : "is-outer",
                 isActive ? "is-active" : "",
                 isPeer ? "is-peer" : "",
-                hasHover && !isActive && !isPeer ? "is-dimmed" : "",
+                hasCanvasFocus && !isActive && !isPeer ? "is-dimmed" : "",
               ]
                 .filter(Boolean)
                 .join(" ");
@@ -297,6 +350,7 @@ export const RelatedConceptsGraph = memo(function RelatedConceptsGraph({
                 <a
                   key={np.node.nodeId}
                   className={cls}
+                  data-node-id={np.node.nodeId}
                   href={buildHref(np.node.nodeId)}
                   style={{
                     left: `${String(np.leftPct)}%`,
@@ -327,28 +381,23 @@ export const RelatedConceptsGraph = memo(function RelatedConceptsGraph({
             })}
           </div>
 
-          {/* Mobile fallback list (hidden on desktop by CSS) */}
-          <div className="constellation-mobile-fallback">
-            {renderChipGrid(filteredNodes)}
-          </div>
-
           {/* Dynamic hover bridge readout */}
           <div className="constellation-status-bar" dir={dir} aria-live="polite">
-            {hoveredPos?.node.viaLabelHe !== undefined && hoveredPos.node.viaLabelHe !== "" ? (
+            {hoveredNode?.viaLabelHe !== undefined && hoveredNode.viaLabelHe !== "" ? (
               <span>
-                <bdi dir="rtl"><strong>{hoveredPos.node.labelHe}</strong></bdi>
+                <bdi dir="rtl"><strong>{hoveredNode.labelHe}</strong></bdi>
                 {" · "}
                 <bdi dir={dir}>
                   {uiLang === "en" ? "Via discourse: " : "דרך המאמר: "}
                 </bdi>
-                <bdi dir="rtl">{hoveredPos.node.viaLabelHe}</bdi>
+                <bdi dir="rtl">{hoveredNode.viaLabelHe}</bdi>
               </span>
-            ) : hoveredPos !== null ? (
+            ) : hoveredNode !== null ? (
               <span>
-                <strong dir="rtl">{hoveredPos.node.labelHe}</strong>
+                <strong dir="rtl">{hoveredNode.labelHe}</strong>
                 {" · "}
-                {getKindLabel(hoveredPos.node.kind)}
-                {hoveredPos.node.sharedCount > 1 ? ` · ${String(hoveredPos.node.sharedCount)}` : ""}
+                {getKindLabel(hoveredNode.kind)}
+                {hoveredNode.sharedCount > 1 ? ` · ${String(hoveredNode.sharedCount)}` : ""}
               </span>
             ) : (
               <span>
@@ -359,12 +408,17 @@ export const RelatedConceptsGraph = memo(function RelatedConceptsGraph({
             )}
           </div>
 
+          {/* Synced related concept cards for plotted graph nodes (also serves mobile view) */}
+          <div className="constellation-cards" dir={dir}>
+            {renderChipGrid(plottedNodes, true)}
+          </div>
+
           {layout.overflowNodes.length > 0 && (
             <div className="constellation-overflow" dir={dir}>
               <div className="graph-node-meta-label" style={{ marginBottom: "0.4rem" }}>
                 {dict.graphNodeOverflowLabel(layout.overflowNodes.length)}
               </div>
-              {renderChipGrid(layout.overflowNodes)}
+              {renderChipGrid(layout.overflowNodes, false)}
             </div>
           )}
         </>

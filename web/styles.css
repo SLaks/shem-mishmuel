@@ -6443,11 +6443,36 @@ a.mistake-item-loc:hover {
   background: var(--paper-0);
   color: var(--ink-1);
   text-decoration: none;
+  transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease, opacity 140ms ease;
 }
 
-.graph-node-related-chip:hover {
+.graph-node-related-chip:hover,
+.graph-node-related-chip:focus-visible,
+.graph-node-related-chip.is-active {
   border-color: var(--slate);
   background: var(--slate-wash);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--slate) 28%, transparent);
+}
+
+.graph-node-related-chip.kind-kushya.is-active {
+  border-color: var(--rubric);
+  background: color-mix(in srgb, var(--rubric) 10%, var(--paper-1));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--rubric) 26%, transparent);
+}
+
+.graph-node-related-chip.kind-halachabridge.is-active {
+  border-color: var(--seal);
+  background: color-mix(in srgb, var(--seal) 12%, var(--paper-1));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--seal) 28%, transparent);
+}
+
+.graph-node-related-chip.is-peer {
+  border-color: var(--seal);
+  background: color-mix(in srgb, var(--seal) 10%, var(--paper-1));
+}
+
+.graph-node-related-chip.is-dimmed {
+  opacity: 0.45;
 }
 
 .graph-node-related-label {
@@ -9176,14 +9201,14 @@ button.graph-node-related-chip {
   align-items: center;
 }
 
+.constellation-cards {
+  margin-top: var(--s2);
+}
+
 .constellation-overflow {
   margin-top: var(--s3);
   padding-top: var(--s2);
   border-top: 1px solid var(--rule-1);
-}
-
-.constellation-mobile-fallback {
-  display: none;
 }
 
 @media (max-width: 720px) {
@@ -9191,10 +9216,5 @@ button.graph-node-related-chip {
   .constellation-status-bar,
   .graph-node-mode-toggle {
     display: none;
-  }
-
-  .constellation-mobile-fallback {
-    display: block;
-    margin-top: var(--s2);
   }
 }

@@ -384,9 +384,28 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     await expect(page.locator(".graph-node-page .graph-node-link-card").first()).toBeVisible();
 
     // Constellation graph renders non-hairball radial spokes + nodes on /topics/node
+    // with bidirectional hover highlighting between graph nodes and related concept cards
     const constellation = page.locator("[data-constellation-graph='1']");
     await expect(constellation).toBeVisible();
-    expect(await constellation.locator(".constellation-node").count()).toBeGreaterThan(0);
+    const firstGraphNode = constellation.locator(".constellation-node").first();
+    await expect(firstGraphNode).toBeVisible();
+    await expect(firstGraphNode).toHaveAttribute("data-node-id", /.+/);
+    const hoveredId = await firstGraphNode.getAttribute("data-node-id");
+    const matchingCard = page.locator(
+      `.constellation-cards .graph-node-related-chip[data-node-id="${hoveredId}"]`,
+    );
+    await expect(matchingCard).toBeVisible();
+
+    await firstGraphNode.hover();
+    await expect(firstGraphNode).toHaveClass(/\bis-active\b/);
+    await expect(matchingCard).toHaveClass(/\bis-active\b/);
+
+    await matchingCard.hover();
+    await expect(matchingCard).toHaveClass(/\bis-active\b/);
+    await expect(firstGraphNode).toHaveClass(/\bis-active\b/);
+
+    await firstGraphNode.focus();
+    await expect(matchingCard).toHaveClass(/\bis-active\b/);
 
     // Clicking a Classical Source ref chip on /topics/node opens the shared snippet popup
     const nodeSourceChip = page
