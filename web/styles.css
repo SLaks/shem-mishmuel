@@ -336,7 +336,8 @@ input[dir="ltr"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .top-bar {
+  .top-bar,
+  .reading-progress-bar {
     transition: none;
   }
 }
@@ -3743,7 +3744,7 @@ a.source-license-chip:hover {
   }
 }
 
-/* Reading Progress Bar (2px Slate Hairline) */
+/* Reading Progress Bar (2px Slate Hairline, tracks scroll-aware header) */
 .reading-progress-bar {
   position: sticky;
   top: var(--topbar-h, 48px);
@@ -3753,6 +3754,11 @@ a.source-license-chip:hover {
   margin-bottom: var(--s2);
   border-radius: var(--r0);
   overflow: hidden;
+  transition: transform 0.22s var(--ease-out);
+  will-change: transform;
+}
+.top-bar.is-scroll-hidden ~ .workspace .reading-progress-bar {
+  transform: translateY(calc(-1 * var(--topbar-h, 48px)));
 }
 .reading-progress-fill {
   height: 100%;

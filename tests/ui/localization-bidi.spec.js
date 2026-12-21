@@ -71,12 +71,22 @@ test.describe("Bilingual Localization (עב | EN) & BiDi Isolation", () => {
 
     // Top bar displays current Hebrew year and piece title, hides on scroll down, reveals on scroll up
     const topBarPiece = page.locator(".topbar-current-piece");
+    const progressBar = page.locator("#reading-progress-bar");
     await expect(topBarPiece).toBeVisible();
     await expect(topBarPiece).toContainText(firstMaamar.title.header_he);
+    const topBarH = await page
+      .locator("header.top-bar")
+      .evaluate((el) => el.getBoundingClientRect().height);
     await page.evaluate(() => { window.scrollTo(0, 500); });
     await expect(page.locator("header.top-bar")).toHaveAttribute("data-scroll-hidden", "true");
+    await expect
+      .poll(() => progressBar.evaluate((el) => el.getBoundingClientRect().top))
+      .toBeLessThanOrEqual(2);
     await page.evaluate(() => { window.scrollTo(0, 350); });
     await expect(page.locator("header.top-bar")).not.toHaveAttribute("data-scroll-hidden", "true");
+    await expect
+      .poll(() => progressBar.evaluate((el) => el.getBoundingClientRect().top))
+      .toBeGreaterThanOrEqual(topBarH - 2);
     // Focus inside hidden top bar reveals it immediately
     await page.evaluate(() => { window.scrollTo(0, 550); });
     await expect(page.locator("header.top-bar")).toHaveAttribute("data-scroll-hidden", "true");
