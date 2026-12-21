@@ -161,8 +161,8 @@ test.describe("Modals, Keyboard Shortcuts & Secondary Index Views", () => {
     await expect(page.getByText("לא נמצאו מושגים מתאימים.")).toBeVisible();
     await filterInput.fill("");
 
-    // 2. Questions tab
-    await page.getByRole("link", { name: "מפתח הקושיות והעיונים" }).click();
+    // 2. Questions pillar
+    await page.getByRole("link", { name: "קושיות וחקירות" }).click();
     await expect(page).toHaveURL(/\/topics\/questions$/);
     await expect(
       page.getByRole("heading", { name: /מטריצת קושיות חוזרות לאורך השנים/ })
@@ -171,8 +171,8 @@ test.describe("Modals, Keyboard Shortcuts & Secondary Index Views", () => {
       page.getByRole("heading", { name: /קושיות ושאלות עיון במאמרים/ })
     ).toBeVisible();
 
-    // 3. Bridges tab
-    await page.getByRole("link", { name: /גשר הלכה–חסידות/ }).click();
+    // 3. Bridges pillar
+    await page.getByRole("link", { name: "הלכה וקשרים" }).click();
     await expect(page).toHaveURL(/\/topics\/bridges$/);
     await expect(
       page.getByRole("heading", { name: /מפת גשרי הלכה ואגדה מקובצים/ })
@@ -181,9 +181,13 @@ test.describe("Modals, Keyboard Shortcuts & Secondary Index Views", () => {
       page.getByRole("heading", { name: /גשרי זוגות מקורות נדירים/ })
     ).toBeVisible();
 
-    // 4. Meshalim tab
-    await page.getByRole("link", { name: "מפתח המשלים" }).click();
-    await expect(page).toHaveURL(/\/topics\/meshalim$/);
+    // 4. Meshalim deep section inside Concepts pillar
+    await page.getByRole("link", { name: "מושגים ויסודות" }).click();
+    await expect(page).toHaveURL(/\/topics$/);
+    const meshalimToggle = page.locator('[data-topics-section-toggle="meshalim"]');
+    await expect(meshalimToggle).toHaveAttribute("aria-expanded", "false");
+    await meshalimToggle.click();
+    await expect(meshalimToggle).toHaveAttribute("aria-expanded", "true");
     await expect(
       page.getByRole("heading", { name: /מפתח משלים ודוגמאות לאורך המאמרים/ })
     ).toBeVisible();
@@ -191,8 +195,8 @@ test.describe("Modals, Keyboard Shortcuts & Secondary Index Views", () => {
       page.getByText(graph.mashal_index[0].title_he).first()
     ).toBeVisible();
 
-    // 5. Lineage tab
-    await page.getByRole("link", { name: "שלשלת המסירה" }).click();
+    // 5. Lineage pillar
+    await page.getByRole("link", { name: "שלשלת ומפרשים" }).click();
     await expect(page).toHaveURL(/\/topics\/lineage$/);
     await expect(
       page.getByRole("heading", {
@@ -200,8 +204,8 @@ test.describe("Modals, Keyboard Shortcuts & Secondary Index Views", () => {
       })
     ).toBeVisible();
 
-    // Click back to Questions and click a single-discourse kushya card -> opens Reader with ?kushya=
-    await page.getByRole("link", { name: "מפתח הקושיות והעיונים" }).click();
+    // Click back to Questions pillar and click a single-discourse kushya card -> opens Reader with ?kushya=
+    await page.getByRole("link", { name: "קושיות וחקירות" }).click();
     const kushyaLink = page
       .getByRole("link", { name: /קושיא בגוף המאמר/ })
       .first();
@@ -281,20 +285,23 @@ test.describe("Modals, Keyboard Shortcuts & Secondary Index Views", () => {
     await waitForReaderReady(page);
   });
 
-  test("Topics /motifs subtab renders collective motifs, filters by query, and navigates to occurrence maamar", async ({
+  test("Topics /motifs deep link activates Questions & Inquiries pillar, filters by query, and navigates to occurrence maamar", async ({
     page,
   }) => {
     await page.goto("/topics/motifs");
 
     await expect(
-      page.getByRole("link", { name: "קושיות ומקורות שבספרים", exact: true })
+      page.getByRole("link", { name: "קושיות וחקירות", exact: true })
     ).toHaveAttribute("aria-current", "page");
     await expect(
       page.getByRole("heading", {
         level: 3,
-        name: "מקורות קבוצתיים שבספרים ובמפרשים לאורך השנים",
+        name: /מקורות קבוצתיים שבספרים ובמפרשים לאורך השנים/,
       })
     ).toBeVisible({ timeout: 15_000 });
+    await expect(
+      page.locator('[data-topics-section-toggle="motifs"]')
+    ).toHaveAttribute("aria-expanded", "true");
 
     const topicSearch = page.getByPlaceholder("סנן מושגים, הגדרות או קושיות...");
     await topicSearch.fill("טומאה");

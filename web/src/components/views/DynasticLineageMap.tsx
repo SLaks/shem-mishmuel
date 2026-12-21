@@ -75,11 +75,6 @@ export const DynasticLineageMap = memo(function DynasticLineageMap(): ReactNode 
     >
       <div className="dynasty-header">
         <div>
-          <h3 className="dynasty-title">
-            {isEn
-              ? "Who-is-Who: Peshischa · Kotzk · Sochatchov Dynastic Lineage"
-              : "מי ומי בשושלת: פשיסחא · קוצק · סוכטשוב"}
-          </h3>
           <p className="dynasty-sub">
             {isEn
               ? "Select any master to inspect their works, corpus frequency, pre-1932 oral traditions, and live Sefaria Topic bio."

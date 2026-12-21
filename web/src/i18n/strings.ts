@@ -516,6 +516,13 @@ export interface UiStrings {
   readonly topicsCollapseAllBtn: string;
   readonly topicsExpandAllBtn: string;
   readonly conceptsIndexHeading: string;
+  readonly pillarConcepts: string;
+  readonly pillarQuestions: string;
+  readonly pillarBridges: string;
+  readonly pillarLineage: string;
+  readonly pillarExplore: string;
+  readonly biureiMusagimHeading: string;
+  readonly dynasticLineageHeading: string;
   readonly riverCalendarBridgeTag: string;
   readonly riverYearsUnit: string;
   readonly riverEraSochatchov: string;
@@ -1122,6 +1129,13 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     topicsCollapseAllBtn: "כווץ הכל",
     topicsExpandAllBtn: "הרחב הכל",
     conceptsIndexHeading: "מושגים ונושאים",
+    pillarConcepts: "מושגים ויסודות",
+    pillarQuestions: "קושיות וחקירות",
+    pillarBridges: "הלכה וקשרים",
+    pillarLineage: "שלשלת ומפרשים",
+    pillarExplore: "התפתחות וגרף",
+    biureiMusagimHeading: "ביאורי מושגים — מפתח יסודות",
+    dynasticLineageHeading: "מי ומי בשושלת: פשיסחא · קוצק · סוכטשוב",
     riverCalendarBridgeTag: "גשר פרשה–מועד",
     riverYearsUnit: "שנים",
     riverEraSochatchov: "סוכטשוב (עת״ר–תער״ד)",
@@ -1761,6 +1775,13 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     topicsCollapseAllBtn: "Collapse All",
     topicsExpandAllBtn: "Expand All",
     conceptsIndexHeading: "Concepts & Topics",
+    pillarConcepts: "Ideas & Concepts",
+    pillarQuestions: "Questions & Inquiries",
+    pillarBridges: "Halacha & Bridges",
+    pillarLineage: "Lineage & Expounders",
+    pillarExplore: "Explore & Graph",
+    biureiMusagimHeading: "Biurei Musagim — Concept Primers",
+    dynasticLineageHeading: "Who-is-Who: Peshischa · Kotzk · Sochatchov Dynastic Lineage",
     riverCalendarBridgeTag: "Parsha ↔ Moed Bridge",
     riverYearsUnit: "years",
     riverEraSochatchov: "Sochatchov (5670–5674)",

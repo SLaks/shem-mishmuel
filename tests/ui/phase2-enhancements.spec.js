@@ -292,8 +292,17 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
   test("7. UI Polish: Collapsible /topics sections, clickable tag filters, EN arrow direction, parsha casing, and non-clickable cursor scoping", async ({
     page,
   }) => {
-    // Collapsible sections & Collapse All in /topics/questions
+    // Collapsible sections & Collapse All in /topics/questions (5-pillar layout)
     await page.goto("/topics/questions");
+    await expect(page.locator(".index-subtabs a.subtab-btn")).toHaveCount(5);
+    await expect(page.locator('[data-topics-section-toggle="kushya-matrix"]')).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    await expect(page.locator('[data-topics-section-toggle="motifs"]')).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
     const collapseAllBtn = page.locator('[data-topics-collapse-all="1"]');
     await expect(collapseAllBtn).toBeVisible();
     await collapseAllBtn.click();
@@ -302,8 +311,16 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
       "aria-expanded",
       "false",
     );
+    await expect(page.locator('[data-topics-section-toggle="motifs"]')).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
     await collapseAllBtn.click();
     await expect(page.locator('[data-topics-section-toggle="kushya-matrix"]')).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    await expect(page.locator('[data-topics-section-toggle="motifs"]')).toHaveAttribute(
       "aria-expanded",
       "true",
     );

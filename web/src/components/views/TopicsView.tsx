@@ -195,17 +195,50 @@ interface SingleQuestionItem {
   readonly href: string;
 }
 
-const SUBTAB_SECTION_IDS: Readonly<Record<TopicSubtab, readonly string[]>> = {
-  concepts: ["concepts"],
-  questions: ["kushya-matrix", "kushya-single"],
-  bridges: ["halacha-bridges", "rare-pairs"],
-  meshalim: ["meshalim"],
-  lineage: ["lineage"],
-  expounders: ["expounders"],
-  motifs: ["motifs"],
-  graph: ["graph-explorer"],
-  river: ["river"],
+type TopicPillarId = "concepts" | "questions" | "bridges" | "lineage" | "explore";
+
+const SUBTAB_TO_PILLAR: Readonly<Record<TopicSubtab, TopicPillarId>> = {
+  concepts: "concepts",
+  meshalim: "concepts",
+  questions: "questions",
+  motifs: "questions",
+  bridges: "bridges",
+  lineage: "lineage",
+  expounders: "lineage",
+  river: "explore",
+  graph: "explore",
 };
+
+const PILLAR_SECTION_IDS: Readonly<Record<TopicPillarId, readonly string[]>> = {
+  concepts: ["biurei-musagim", "concepts", "meshalim"],
+  questions: ["kushya-matrix", "kushya-single", "motifs"],
+  bridges: ["halacha-bridges", "rare-pairs"],
+  lineage: ["dynasty-map", "lineage", "expounders"],
+  explore: ["river", "graph-explorer"],
+};
+
+function defaultCollapsedForSubtab(subtab: TopicSubtab): ReadonlySet<string> {
+  switch (subtab) {
+    case "concepts":
+      return new Set(["meshalim"]);
+    case "meshalim":
+      return new Set(["biurei-musagim", "concepts"]);
+    case "questions":
+      return new Set(["motifs"]);
+    case "motifs":
+      return new Set(["kushya-matrix", "kushya-single"]);
+    case "bridges":
+      return new Set();
+    case "lineage":
+      return new Set(["expounders"]);
+    case "expounders":
+      return new Set(["dynasty-map", "lineage"]);
+    case "river":
+      return new Set(["graph-explorer"]);
+    case "graph":
+      return new Set(["river"]);
+  }
+}
 
 function TopicSectionChevron({ collapsed }: { readonly collapsed: boolean }): ReactNode {
   return (
@@ -234,7 +267,7 @@ interface CollapsibleTopicSectionProps {
   readonly dir: "ltr" | "rtl";
   readonly collapsed: boolean;
   readonly onToggle: (id: string) => void;
-  readonly marginTop?: string;
+  readonly marginTop?: string | undefined;
   readonly children: ReactNode;
 }
 
@@ -269,7 +302,7 @@ function CollapsibleTopicSection({
         </button>
       </h3>
       <div className="topics-section-body" hidden={collapsed}>
-        {children}
+        {collapsed ? null : children}
       </div>
     </section>
   );
@@ -342,33 +375,79 @@ const TopicsConceptsTab = memo(function TopicsConceptsTab({
 
   if (topics === null) {
     return (
-      <div className="loading-state" dir={dir}>
-        {dict.loadingCorpus}
-      </div>
+      <>
+        <CollapsibleTopicSection
+          id="biurei-musagim"
+          heading={dict.biureiMusagimHeading}
+          dir={dir}
+          collapsed={collapsedSections.has("biurei-musagim")}
+          onToggle={onToggleSection}
+        >
+          <BiureiMusagimSection searchQuery={q} />
+        </CollapsibleTopicSection>
+        <CollapsibleTopicSection
+          id="concepts"
+          heading={dict.conceptsIndexHeading}
+          dir={dir}
+          collapsed={collapsedSections.has("concepts")}
+          onToggle={onToggleSection}
+          marginTop="1.4rem"
+        >
+          <div className="loading-state" dir={dir}>
+            {dict.loadingCorpus}
+          </div>
+        </CollapsibleTopicSection>
+      </>
     );
   }
 
   if (filtered.length === 0) {
     return (
       <>
-        <BiureiMusagimSection searchQuery={q} />
-        <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
-          {dict.noTopicsFound}
-        </p>
+        <CollapsibleTopicSection
+          id="biurei-musagim"
+          heading={dict.biureiMusagimHeading}
+          dir={dir}
+          collapsed={collapsedSections.has("biurei-musagim")}
+          onToggle={onToggleSection}
+        >
+          <BiureiMusagimSection searchQuery={q} />
+        </CollapsibleTopicSection>
+        <CollapsibleTopicSection
+          id="concepts"
+          heading={`${dict.conceptsIndexHeading} (0)`}
+          dir={dir}
+          collapsed={collapsedSections.has("concepts")}
+          onToggle={onToggleSection}
+          marginTop="1.4rem"
+        >
+          <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
+            {dict.noTopicsFound}
+          </p>
+        </CollapsibleTopicSection>
       </>
     );
   }
 
   return (
     <>
-      <BiureiMusagimSection searchQuery={q} />
+      <CollapsibleTopicSection
+        id="biurei-musagim"
+        heading={dict.biureiMusagimHeading}
+        dir={dir}
+        collapsed={collapsedSections.has("biurei-musagim")}
+        onToggle={onToggleSection}
+      >
+        <BiureiMusagimSection searchQuery={q} />
+      </CollapsibleTopicSection>
       <CollapsibleTopicSection
         id="concepts"
-      heading={`${dict.conceptsIndexHeading} (${String(filtered.length)})`}
-      dir={dir}
-      collapsed={collapsedSections.has("concepts")}
-      onToggle={onToggleSection}
-    >
+        heading={`${dict.conceptsIndexHeading} (${String(filtered.length)})`}
+        dir={dir}
+        collapsed={collapsedSections.has("concepts")}
+        onToggle={onToggleSection}
+        marginTop="1.4rem"
+      >
       <ProgressiveBatchList
         key={`${q}\0${activeFacetId ?? ""}`}
         items={filtered}
@@ -498,9 +577,11 @@ const TopicsQuestionsTab = memo(function TopicsQuestionsTab({
   const hasKushyaShard = hasDataModule(kushyaIndexPath);
   const [activeAnchorRef, setActiveAnchorRef] = useState<string | null>(null);
 
+  const isKushyaOpen =
+    !collapsedSections.has("kushya-matrix") || !collapsedSections.has("kushya-single");
   const { data: kushyaDoc, isLoading: kushyaLoading } = useQuery({
     ...kushyaIndexQueryOptions<KushyaIndexPayload>(kushyaIndexPath),
-    enabled: hasKushyaShard,
+    enabled: hasKushyaShard && isKushyaOpen,
   });
 
   const matrixSource = kushyaDoc?.kushya_matrix ?? graph?.kushya_matrix;
@@ -650,19 +731,61 @@ const TopicsQuestionsTab = memo(function TopicsQuestionsTab({
     return fallback;
   }, [actions, dict, kushyaDoc, matrixSource, q, tocById, uiLang]);
 
-  if ((hasKushyaShard && kushyaLoading) || (!hasKushyaShard && graph === null)) {
+  if (isKushyaOpen && ((hasKushyaShard && kushyaLoading) || (!hasKushyaShard && graph === null))) {
     return (
-      <div className="loading-state" dir={dir}>
-        {dict.loadingQuestions}
-      </div>
+      <>
+        <CollapsibleTopicSection
+          id="kushya-matrix"
+          heading={dict.kushyaMatrixHeading}
+          dir={dir}
+          collapsed={collapsedSections.has("kushya-matrix")}
+          onToggle={onToggleSection}
+        >
+          <div className="loading-state" dir={dir}>
+            {dict.loadingQuestions}
+          </div>
+        </CollapsibleTopicSection>
+        <CollapsibleTopicSection
+          id="kushya-single"
+          heading={dict.kushyaSingleHeading}
+          dir={dir}
+          collapsed={collapsedSections.has("kushya-single")}
+          onToggle={onToggleSection}
+          marginTop="1.4rem"
+        >
+          <div className="loading-state" dir={dir}>
+            {dict.loadingQuestions}
+          </div>
+        </CollapsibleTopicSection>
+      </>
     );
   }
 
   if (matrixCards.length === 0 && singleItems.length === 0) {
     return (
-      <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
-        {dict.noTopicsFound}
-      </p>
+      <>
+        <CollapsibleTopicSection
+          id="kushya-matrix"
+          heading={`${dict.kushyaMatrixHeading} (0)`}
+          dir={dir}
+          collapsed={collapsedSections.has("kushya-matrix")}
+          onToggle={onToggleSection}
+        >
+          <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
+            {dict.noTopicsFound}
+          </p>
+        </CollapsibleTopicSection>
+        <CollapsibleTopicSection
+          id="kushya-single"
+          heading={`${dict.kushyaSingleHeading} (0)`}
+          dir={dir}
+          collapsed={collapsedSections.has("kushya-single")}
+          onToggle={onToggleSection}
+          marginTop="1.4rem"
+        >
+          <div />
+        </CollapsibleTopicSection>
+      </>
     );
   }
 
@@ -794,6 +917,7 @@ interface TopicsGraphSubtabProps extends SectionCollapseProps {
   readonly uiLang: UiLang;
   readonly q: string;
   readonly actions: Partial<AppBridgeActions>;
+  readonly marginTop?: string | undefined;
 }
 
 const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
@@ -805,6 +929,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
   actions,
   collapsedSections,
   onToggleSection,
+  marginTop,
 }: TopicsGraphSubtabProps): ReactNode {
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
@@ -917,19 +1042,78 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
   }, [graph, topicSubtab, q]);
 
   if (graph === null) {
+    if (topicSubtab === "bridges") {
+      return (
+        <>
+          <CollapsibleTopicSection
+            id="halacha-bridges"
+            heading={dict.halachaBridgeGraphHeading}
+            dir={dir}
+            collapsed={collapsedSections.has("halacha-bridges")}
+            onToggle={onToggleSection}
+          >
+            <div className="loading-state" dir={dir}>
+              {dict.loadingBridges}
+            </div>
+          </CollapsibleTopicSection>
+          <CollapsibleTopicSection
+            id="rare-pairs"
+            heading={dict.rarePairBridgeHeading}
+            dir={dir}
+            collapsed={collapsedSections.has("rare-pairs")}
+            onToggle={onToggleSection}
+            marginTop="1.4rem"
+          >
+            <div className="loading-state" dir={dir}>
+              {dict.loadingBridges}
+            </div>
+          </CollapsibleTopicSection>
+        </>
+      );
+    }
+    const sectionId =
+      topicSubtab === "meshalim"
+        ? "meshalim"
+        : topicSubtab === "expounders"
+          ? "expounders"
+          : "lineage";
+    const sectionHeading =
+      topicSubtab === "meshalim"
+        ? dict.mashalIndexHeading
+        : topicSubtab === "expounders"
+          ? dict.expoundersGraphHeading
+          : dict.lineageTriadHeading;
     return (
-      <div className="loading-state" dir={dir}>
-        {topicSubtab === "bridges" ? dict.loadingBridges : dict.noGraphDataHint}
-      </div>
+      <CollapsibleTopicSection
+        id={sectionId}
+        heading={sectionHeading}
+        dir={dir}
+        collapsed={collapsedSections.has(sectionId)}
+        onToggle={onToggleSection}
+        marginTop={marginTop}
+      >
+        <div className="loading-state" dir={dir}>
+          {dict.noGraphDataHint}
+        </div>
+      </CollapsibleTopicSection>
     );
   }
 
   if (topicSubtab === "expounders") {
     if (expounders.length === 0) {
       return (
-        <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
-          {dict.noTopicsFound}
-        </p>
+        <CollapsibleTopicSection
+          id="expounders"
+          heading={`${dict.expoundersGraphHeading} (0)`}
+          dir={dir}
+          collapsed={collapsedSections.has("expounders")}
+          onToggle={onToggleSection}
+          marginTop={marginTop}
+        >
+          <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
+            {dict.noTopicsFound}
+          </p>
+        </CollapsibleTopicSection>
       );
     }
     return (
@@ -939,6 +1123,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
         dir={dir}
         collapsed={collapsedSections.has("expounders")}
         onToggle={onToggleSection}
+        marginTop={marginTop}
       >
         {expounders.map((entry) => (
           <div key={entry.base_ref} className="index-card">
@@ -1006,9 +1191,29 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
   if (topicSubtab === "bridges") {
     if (clusters.length === 0 && rarePairs.length === 0) {
       return (
-        <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
-          {dict.noTopicsFound}
-        </p>
+        <>
+          <CollapsibleTopicSection
+            id="halacha-bridges"
+            heading={`${dict.halachaBridgeGraphHeading} (0)`}
+            dir={dir}
+            collapsed={collapsedSections.has("halacha-bridges")}
+            onToggle={onToggleSection}
+          >
+            <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
+              {dict.noTopicsFound}
+            </p>
+          </CollapsibleTopicSection>
+          <CollapsibleTopicSection
+            id="rare-pairs"
+            heading={`${dict.rarePairBridgeHeading} (0)`}
+            dir={dir}
+            collapsed={collapsedSections.has("rare-pairs")}
+            onToggle={onToggleSection}
+            marginTop="1.4rem"
+          >
+            <div />
+          </CollapsibleTopicSection>
+        </>
       );
     }
 
@@ -1155,9 +1360,18 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
   if (topicSubtab === "meshalim") {
     if (meshalim.length === 0) {
       return (
-        <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
-          {dict.noTopicsFound}
-        </p>
+        <CollapsibleTopicSection
+          id="meshalim"
+          heading={`${dict.mashalIndexHeading} (0)`}
+          dir={dir}
+          collapsed={collapsedSections.has("meshalim")}
+          onToggle={onToggleSection}
+          marginTop={marginTop}
+        >
+          <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
+            {dict.noTopicsFound}
+          </p>
+        </CollapsibleTopicSection>
       );
     }
 
@@ -1168,6 +1382,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
         dir={dir}
         collapsed={collapsedSections.has("meshalim")}
         onToggle={onToggleSection}
+        marginTop={marginTop}
       >
         {meshalim.map((item) => (
           <div key={item.mashal_id} className="index-card">
@@ -1233,9 +1448,18 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
   // lineage
   if (triads.length === 0) {
     return (
-      <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
-        {dict.noTopicsFound}
-      </p>
+      <CollapsibleTopicSection
+        id="lineage"
+        heading={`${dict.lineageTriadHeading} (0)`}
+        dir={dir}
+        collapsed={collapsedSections.has("lineage")}
+        onToggle={onToggleSection}
+        marginTop={marginTop}
+      >
+        <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
+          {dict.noTopicsFound}
+        </p>
+      </CollapsibleTopicSection>
     );
   }
 
@@ -1246,6 +1470,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
       dir={dir}
       collapsed={collapsedSections.has("lineage")}
       onToggle={onToggleSection}
+      marginTop={marginTop}
     >
       {triads.map((trd) => {
         const te = tocById[trd.maamar_id];
@@ -1361,6 +1586,7 @@ interface TopicsMotifsTabProps extends SectionCollapseProps {
   readonly uiLang: UiLang;
   readonly q: string;
   readonly actions: Partial<AppBridgeActions>;
+  readonly marginTop?: string | undefined;
 }
 
 const TopicsMotifsTab = memo(function TopicsMotifsTab({
@@ -1371,6 +1597,7 @@ const TopicsMotifsTab = memo(function TopicsMotifsTab({
   actions,
   collapsedSections,
   onToggleSection,
+  marginTop,
 }: TopicsMotifsTabProps): ReactNode {
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
@@ -1404,17 +1631,35 @@ const TopicsMotifsTab = memo(function TopicsMotifsTab({
 
   if (collectiveMotifs === null) {
     return (
-      <div className="loading-state" dir={dir}>
-        {dict.noGraphDataHint}
-      </div>
+      <CollapsibleTopicSection
+        id="motifs"
+        heading={dict.collectiveMotifsHeading}
+        dir={dir}
+        collapsed={collapsedSections.has("motifs")}
+        onToggle={onToggleSection}
+        marginTop={marginTop}
+      >
+        <div className="loading-state" dir={dir}>
+          {dict.noGraphDataHint}
+        </div>
+      </CollapsibleTopicSection>
     );
   }
 
   if (filtered.length === 0) {
     return (
-      <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
-        {dict.noMotifsFound}
-      </p>
+      <CollapsibleTopicSection
+        id="motifs"
+        heading={`${dict.collectiveMotifsHeading} (0)`}
+        dir={dir}
+        collapsed={collapsedSections.has("motifs")}
+        onToggle={onToggleSection}
+        marginTop={marginTop}
+      >
+        <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
+          {dict.noMotifsFound}
+        </p>
+      </CollapsibleTopicSection>
     );
   }
 
@@ -1425,6 +1670,7 @@ const TopicsMotifsTab = memo(function TopicsMotifsTab({
       dir={dir}
       collapsed={collapsedSections.has("motifs")}
       onToggle={onToggleSection}
+      marginTop={marginTop}
     >
       {filtered.map((motif) => (
         <div key={motif.motif_id} className="index-card">
@@ -1563,9 +1809,16 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
   const dir = getUiDir(uiLang);
   const q = deferredQuery.trim().toLowerCase();
 
+  const activePillar = SUBTAB_TO_PILLAR[topicSubtab];
+  const [prevSubtab, setPrevSubtab] = useState<TopicSubtab>(topicSubtab);
   const [collapsedSections, setCollapsedSections] = useState<ReadonlySet<string>>(
-    () => new Set(),
+    () => defaultCollapsedForSubtab(topicSubtab),
   );
+
+  if (prevSubtab !== topicSubtab) {
+    setPrevSubtab(topicSubtab);
+    setCollapsedSections(defaultCollapsedForSubtab(topicSubtab));
+  }
 
   const toggleSection = useCallback((id: string): void => {
     setCollapsedSections((prev) => {
@@ -1576,7 +1829,7 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
     });
   }, []);
 
-  const currentTabSectionIds = SUBTAB_SECTION_IDS[topicSubtab];
+  const currentTabSectionIds = PILLAR_SECTION_IDS[activePillar];
   const areAllCurrentCollapsed =
     currentTabSectionIds.length > 0 &&
     currentTabSectionIds.every((id) => collapsedSections.has(id));
@@ -1593,6 +1846,12 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
     });
   }, [areAllCurrentCollapsed, currentTabSectionIds]);
 
+  const isMeshalimOpen = activePillar === "concepts" && !collapsedSections.has("meshalim");
+  const isMotifsOpen = activePillar === "questions" && !collapsedSections.has("motifs");
+  const isExpoundersOpen = activePillar === "lineage" && !collapsedSections.has("expounders");
+  const isRiverOpen = activePillar === "explore" && !collapsedSections.has("river");
+  const isGraphOpen = activePillar === "explore" && !collapsedSections.has("graph-explorer");
+
   const kushyaIndexPath =
     manifest?.entrypoints.kushya_index ?? "data/indexes/kushya_index.json";
   const topologyPath =
@@ -1601,7 +1860,7 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
 
   const { data: topologyDoc } = useQuery({
     ...graphTopologyQueryOptions(topologyPath),
-    enabled: topicSubtab === "graph" && hasTopologyFile,
+    enabled: isGraphOpen && hasTopologyFile,
   });
 
   const crossYearPath =
@@ -1609,18 +1868,18 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
   const hasCrossYearFile = hasDataModule(crossYearPath);
   const { data: crossYearDoc, isLoading: crossYearLoading } = useQuery({
     ...crossYearMatrixQueryOptions(crossYearPath),
-    enabled: topicSubtab === "river" && hasCrossYearFile,
+    enabled: isRiverOpen && hasCrossYearFile,
   });
 
   const crossYearGroups = useMemo<readonly CrossYearGroupView[]>(() => {
-    if (topicSubtab !== "river") return [];
+    if (!isRiverOpen) return [];
     const groups = filterCrossYearMatrixGroups(
       crossYearDoc,
       {},
       Object.values(maamarCache),
     );
     return groups.map((g) => mapCrossYearGroupToView(g, tocById));
-  }, [crossYearDoc, maamarCache, tocById, topicSubtab]);
+  }, [crossYearDoc, isRiverOpen, maamarCache, tocById]);
 
   const exactFocusedGroupId = useMemo<string | null>(() => {
     const trimmed = deferredQuery.trim();
@@ -1631,30 +1890,42 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
     return hit?.groupId ?? null;
   }, [crossYearGroups, deferredQuery]);
 
+  const isKushyaOpenForFallback =
+    activePillar === "questions" &&
+    !hasDataModule(kushyaIndexPath) &&
+    (!collapsedSections.has("kushya-matrix") || !collapsedSections.has("kushya-single"));
+
   useEffect(() => {
     if (
-      topicSubtab === "questions" ||
-      topicSubtab === "bridges" ||
-      topicSubtab === "meshalim" ||
-      topicSubtab === "lineage" ||
-      topicSubtab === "expounders" ||
-      topicSubtab === "graph"
+      activePillar === "bridges" ||
+      activePillar === "lineage" ||
+      isMeshalimOpen ||
+      isExpoundersOpen ||
+      isGraphOpen ||
+      isKushyaOpenForFallback
     ) {
-      if (topicSubtab !== "questions" || !hasDataModule(kushyaIndexPath)) {
-        void actions.ensureGraphForTopics?.();
-      }
-    } else if (topicSubtab === "motifs") {
+      void actions.ensureGraphForTopics?.();
+    }
+    if (isMotifsOpen) {
       void actions.ensureCollectiveMotifsForTopics?.();
     }
-  }, [actions, kushyaIndexPath, topicSubtab]);
+  }, [
+    actions,
+    activePillar,
+    isExpoundersOpen,
+    isGraphOpen,
+    isKushyaOpenForFallback,
+    isMeshalimOpen,
+    isMotifsOpen,
+  ]);
 
   const sciteItems = useMemo(
-    () => (topicSubtab === "graph" ? buildSciteExplorerItems(graph, q) : []),
-    [graph, q, topicSubtab],
+    () => (isGraphOpen ? buildSciteExplorerItems(graph, q) : []),
+    [graph, isGraphOpen, q],
   );
   const genealogyRoots = useMemo(
-    () => (topicSubtab === "graph" ? buildGenealogyRoots(graph, q) : []),
-    [graph, q, topicSubtab],
+    () => (isGraphOpen ? buildGenealogyRoots(graph, q) : []),
+    [graph, isGraphOpen, q],
   );
   const computeShortestBridges = useCallback(
     (fromMid: string, toMid: string) =>
@@ -1662,95 +1933,24 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
     [graph, tocById, topologyDoc],
   );
 
-  const subtabs: readonly { readonly id: TopicSubtab; readonly label: string }[] =
-    [
-      { id: "concepts", label: dict.subtabConcepts },
-      { id: "questions", label: dict.subtabQuestions },
-      { id: "bridges", label: dict.subtabBridges },
-      { id: "meshalim", label: dict.subtabMeshalim },
-      { id: "lineage", label: dict.subtabLineage },
-      { id: "expounders", label: dict.subtabExpounders },
-      { id: "motifs", label: dict.subtabMotifs },
-      { id: "graph", label: dict.subtabGraphExplorer },
-      { id: "river", label: dict.subtabRiver },
-    ];
+  const subtabs: readonly {
+    readonly pillar: TopicPillarId;
+    readonly id: TopicSubtab;
+    readonly label: string;
+  }[] = [
+    { pillar: "concepts", id: "concepts", label: dict.pillarConcepts },
+    { pillar: "questions", id: "questions", label: dict.pillarQuestions },
+    { pillar: "bridges", id: "bridges", label: dict.pillarBridges },
+    { pillar: "lineage", id: "lineage", label: dict.pillarLineage },
+    { pillar: "explore", id: "river", label: dict.pillarExplore },
+  ];
 
   let bodyNode: ReactNode;
-  if (topicSubtab === "concepts") {
-    bodyNode = (
-      <TopicsConceptsTab
-        topics={topics}
-        tocById={tocById}
-        uiLang={uiLang}
-        q={q}
-        actions={actions}
-        collapsedSections={collapsedSections}
-        onToggleSection={toggleSection}
-      />
-    );
-  } else if (topicSubtab === "questions") {
-    bodyNode = (
-      <TopicsQuestionsTab
-        graph={graph}
-        kushyaIndexPath={kushyaIndexPath}
-        tocById={tocById}
-        uiLang={uiLang}
-        q={q}
-        actions={actions}
-        collapsedSections={collapsedSections}
-        onToggleSection={toggleSection}
-      />
-    );
-  } else if (topicSubtab === "river") {
-    bodyNode = (
-      <CollapsibleTopicSection
-        id="river"
-        heading={dict.riverHeading}
-        dir={dir}
-        collapsed={collapsedSections.has("river")}
-        onToggle={toggleSection}
-      >
-        <CrossYearMatrixView
-          uiLang={uiLang}
-          groups={crossYearGroups}
-          tocById={tocById}
-          isLoading={hasCrossYearFile && crossYearLoading}
-          initialGroupId={exactFocusedGroupId}
-          q={exactFocusedGroupId !== null ? "" : q}
-        />
-      </CollapsibleTopicSection>
-    );
-  } else if (topicSubtab === "graph") {
-    bodyNode = (
-      <CollapsibleTopicSection
-        id="graph-explorer"
-        heading={dict.graphExplorerHeading}
-        dir={dir}
-        collapsed={collapsedSections.has("graph-explorer")}
-        onToggle={toggleSection}
-      >
-        <GraphExplorerPanel
-          uiLang={uiLang}
-          flatTocList={flatTocList}
-          tocById={tocById}
-          sciteItems={sciteItems}
-          genealogyRoots={genealogyRoots}
-          computeShortestBridges={computeShortestBridges}
-        />
-      </CollapsibleTopicSection>
-    );
-  } else if (
-    topicSubtab === "bridges" ||
-    topicSubtab === "meshalim" ||
-    topicSubtab === "lineage" ||
-    topicSubtab === "expounders"
-  ) {
+  if (activePillar === "concepts") {
     bodyNode = (
       <>
-        {topicSubtab === "lineage" && <DynasticLineageMap />}
-        <TopicsGraphSubtab
-          topicSubtab={topicSubtab}
-          graph={graph}
+        <TopicsConceptsTab
+          topics={topics}
           tocById={tocById}
           uiLang={uiLang}
           q={q}
@@ -1758,12 +1958,49 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
           collapsedSections={collapsedSections}
           onToggleSection={toggleSection}
         />
+        <TopicsGraphSubtab
+          topicSubtab="meshalim"
+          graph={graph}
+          tocById={tocById}
+          uiLang={uiLang}
+          q={q}
+          actions={actions}
+          collapsedSections={collapsedSections}
+          onToggleSection={toggleSection}
+          marginTop="1.4rem"
+        />
       </>
     );
-  } else {
+  } else if (activePillar === "questions") {
     bodyNode = (
-      <TopicsMotifsTab
-        collectiveMotifs={collectiveMotifs}
+      <>
+        <TopicsQuestionsTab
+          graph={graph}
+          kushyaIndexPath={kushyaIndexPath}
+          tocById={tocById}
+          uiLang={uiLang}
+          q={q}
+          actions={actions}
+          collapsedSections={collapsedSections}
+          onToggleSection={toggleSection}
+        />
+        <TopicsMotifsTab
+          collectiveMotifs={collectiveMotifs}
+          tocById={tocById}
+          uiLang={uiLang}
+          q={q}
+          actions={actions}
+          collapsedSections={collapsedSections}
+          onToggleSection={toggleSection}
+          marginTop="1.4rem"
+        />
+      </>
+    );
+  } else if (activePillar === "bridges") {
+    bodyNode = (
+      <TopicsGraphSubtab
+        topicSubtab="bridges"
+        graph={graph}
         tocById={tocById}
         uiLang={uiLang}
         q={q}
@@ -1771,6 +2008,80 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
         collapsedSections={collapsedSections}
         onToggleSection={toggleSection}
       />
+    );
+  } else if (activePillar === "lineage") {
+    bodyNode = (
+      <>
+        <CollapsibleTopicSection
+          id="dynasty-map"
+          heading={dict.dynasticLineageHeading}
+          dir={dir}
+          collapsed={collapsedSections.has("dynasty-map")}
+          onToggle={toggleSection}
+        >
+          <DynasticLineageMap />
+        </CollapsibleTopicSection>
+        <TopicsGraphSubtab
+          topicSubtab="lineage"
+          graph={graph}
+          tocById={tocById}
+          uiLang={uiLang}
+          q={q}
+          actions={actions}
+          collapsedSections={collapsedSections}
+          onToggleSection={toggleSection}
+          marginTop="1.4rem"
+        />
+        <TopicsGraphSubtab
+          topicSubtab="expounders"
+          graph={graph}
+          tocById={tocById}
+          uiLang={uiLang}
+          q={q}
+          actions={actions}
+          collapsedSections={collapsedSections}
+          onToggleSection={toggleSection}
+          marginTop="1.4rem"
+        />
+      </>
+    );
+  } else {
+    bodyNode = (
+      <>
+        <CollapsibleTopicSection
+          id="river"
+          heading={dict.riverHeading}
+          dir={dir}
+          collapsed={collapsedSections.has("river")}
+          onToggle={toggleSection}
+        >
+          <CrossYearMatrixView
+            uiLang={uiLang}
+            groups={crossYearGroups}
+            tocById={tocById}
+            isLoading={hasCrossYearFile && crossYearLoading}
+            initialGroupId={exactFocusedGroupId}
+            q={exactFocusedGroupId !== null ? "" : q}
+          />
+        </CollapsibleTopicSection>
+        <CollapsibleTopicSection
+          id="graph-explorer"
+          heading={dict.graphExplorerHeading}
+          dir={dir}
+          collapsed={collapsedSections.has("graph-explorer")}
+          onToggle={toggleSection}
+          marginTop="1.4rem"
+        >
+          <GraphExplorerPanel
+            uiLang={uiLang}
+            flatTocList={flatTocList}
+            tocById={tocById}
+            sciteItems={sciteItems}
+            genealogyRoots={genealogyRoots}
+            computeShortestBridges={computeShortestBridges}
+          />
+        </CollapsibleTopicSection>
+      </>
     );
   }
 
@@ -1781,12 +2092,13 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
         <p dir={dir}>{dict.topicsHeroSub}</p>
         <nav className="index-subtabs" dir={dir}>
           {subtabs.map((tab) => {
-            const active = topicSubtab === tab.id;
+            const active = activePillar === tab.pillar;
             return (
               <a
-                key={tab.id}
+                key={tab.pillar}
                 className={`subtab-btn${active ? " active" : ""}`}
                 data-subtab={tab.id}
+                data-pillar={tab.pillar}
                 href={actions.buildTopicsUrl?.(tab.id, topicQuery) ?? `/topics/${tab.id}`}
                 aria-current={active ? "page" : undefined}
                 dir={dir}

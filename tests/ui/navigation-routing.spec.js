@@ -156,7 +156,7 @@ test.describe("Navigation & Path Routing", () => {
     // 8. Secondary view deep links (/topics/questions, /sources/tanach, /themes/<id>)
     await page.goto("/topics/questions");
     await expect(
-      page.getByRole("link", { name: "מפתח הקושיות והעיונים" })
+      page.getByRole("link", { name: "קושיות וחקירות" })
     ).toHaveAttribute("aria-current", "page");
     await expect(
       page.getByRole("heading", { name: /מטריצת קושיות חוזרות לאורך השנים/ })

@@ -60,11 +60,6 @@ export const BiureiMusagimSection = memo(function BiureiMusagimSection({
     >
       <div className="musagim-browser-head">
         <div>
-          <h3 className="dynasty-title">
-            {isEn
-              ? `Biurei Musagim — Concept Primers (${String(filtered.length)})`
-              : `ביאורי מושגים — מפתח יסודות (${String(filtered.length)})`}
-          </h3>
           <p className="dynasty-sub">
             {isEn
               ? "Two-level primers: Plain Intuition & Sochatchov angle paired with classical root sources."
