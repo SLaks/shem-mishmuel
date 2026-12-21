@@ -135,6 +135,39 @@ export default defineConfig(
     },
   },
   {
+    name: "shem-mishmuel/hermetic-ts-unit-tests",
+    files: ["tests/js/**/*.test.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "node:fs",
+              message:
+                "TS unit tests (*.test.ts) must stay hermetic with zero live data/ reads. Use tests/js/fixtures/sampleMaamar.ts or move live corpus checks to tests/js/*.contract.ts.",
+            },
+            {
+              name: "fs",
+              message:
+                "TS unit tests (*.test.ts) must stay hermetic with zero live data/ reads. Use tests/js/fixtures/sampleMaamar.ts or move live corpus checks to tests/js/*.contract.ts.",
+            },
+            {
+              name: "node:fs/promises",
+              message:
+                "TS unit tests (*.test.ts) must stay hermetic with zero live data/ reads. Use tests/js/fixtures/sampleMaamar.ts or move live corpus checks to tests/js/*.contract.ts.",
+            },
+            {
+              name: "fs/promises",
+              message:
+                "TS unit tests (*.test.ts) must stay hermetic with zero live data/ reads. Use tests/js/fixtures/sampleMaamar.ts or move live corpus checks to tests/js/*.contract.ts.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     name: "shem-mishmuel/playwright-ui",
     files: ["tests/ui/**/*.js"],
     extends: [playwright.configs["flat/recommended"]],

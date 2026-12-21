@@ -1,6 +1,4 @@
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
 import { test } from "node:test";
 
 import {
@@ -10,28 +8,7 @@ import {
   normalizeExcerptSpans,
 } from "../../web/citation-highlight.js";
 import type { ExcerptHighlightRun } from "../../web/citation-highlight.js";
-
-type RawSpan = readonly [number, number];
-
-interface ExtraAnchor {
-  readonly excerpt_he?: string | null;
-  readonly quote_spans?: readonly RawSpan[] | null;
-}
-
-interface Citation {
-  readonly citation_id: string;
-  readonly canonical_excerpt_he?: string | null;
-  readonly quote_spans?: readonly RawSpan[] | null;
-  readonly diyuk_check?: { readonly diyuk_span?: RawSpan | null } | null;
-  readonly extra_anchors?: readonly ExtraAnchor[] | null;
-}
-
-interface MaamarShard {
-  readonly maamar_id: string;
-  readonly citations?: readonly Citation[] | null;
-}
-
-const CORPUS_DIR = path.resolve(import.meta.dirname, "../../data/maamarim");
+import { SAMPLE_MAAMAR } from "./fixtures/sampleMaamar.ts";
 
 function joinRuns(runs: readonly ExcerptHighlightRun[]): string {
   return runs.map((r) => r.text).join("");
@@ -41,17 +18,6 @@ function assertNonEmptyRuns(runs: readonly ExcerptHighlightRun[], label: string)
   for (const run of runs) {
     assert.ok(run.text.length > 0, `Empty run emitted in ${label}`);
   }
-}
-
-function listJsonFiles(dir: string): string[] {
-  return fs
-    .readdirSync(dir, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
-    .map((entry) => path.join(entry.parentPath, entry.name));
-}
-
-function readShard(file: string): MaamarShard {
-  return JSON.parse(fs.readFileSync(file, "utf8")) as MaamarShard;
 }
 
 test("normalizeExcerptSpans and normalizeDiyukSpan clamp, sort, and drop invalid or overlapping spans", () => {
@@ -155,46 +121,78 @@ test("buildCenteredExcerptPreviewRuns centers a <= 200-char window around late p
   assert.ok(plainFallback.length <= 165);
 });
 
-test("corpus precomputed spans partition across all shards with zero corruption and high coverage", () => {
-  let totalCitations = 0;
-  let primaryQuoted = 0;
-  let extraQuoted = 0;
-  let diyukHighlighted = 0;
+test("fixture citation spans partition cleanly with zero corruption across primary, diyuk, and extra anchors", () => {
+  const doc = SAMPLE_MAAMAR;
+  let checked = 0;
 
-  for (const file of listJsonFiles(CORPUS_DIR)) {
-    const doc = readShard(file);
-    for (const cit of doc.citations ?? []) {
-      const excerpt = cit.canonical_excerpt_he ?? "";
-      if (!excerpt.trim()) continue;
-      totalCitations++;
-      const qSpans = cit.quote_spans ?? null;
-      const dSpan = cit.diyuk_check?.diyuk_span ?? null;
-      if (qSpans !== null && qSpans.length > 0) primaryQuoted++;
-      if (dSpan !== null) diyukHighlighted++;
+  for (const cit of doc.citations ?? []) {
+    const excerpt = cit.canonical_excerpt_he ?? "";
+    if (!excerpt.trim()) continue;
+    checked++;
+    const runs = buildExcerptHighlightRuns(excerpt, {
+      quoteSpans: cit.quote_spans ?? null,
+      diyukSpan: cit.diyuk_check?.diyuk_span ?? null,
+    });
+    assertNonEmptyRuns(runs, `${doc.maamar_id} ${cit.citation_id}`);
+    assert.equal(joinRuns(runs), excerpt, `Corrupted text on ${doc.maamar_id} ${cit.citation_id}`);
 
-      const runs = buildExcerptHighlightRuns(excerpt, { quoteSpans: qSpans, diyukSpan: dSpan });
-      assertNonEmptyRuns(runs, `${doc.maamar_id} ${cit.citation_id}`);
-      assert.equal(joinRuns(runs), excerpt, `Corrupted text on ${doc.maamar_id} ${cit.citation_id}`);
-
-      for (const anchor of cit.extra_anchors ?? []) {
-        const anchorSpans = anchor.quote_spans ?? [];
-        if (anchorSpans.length === 0) continue;
-        extraQuoted++;
-        const anchorExcerpt = anchor.excerpt_he || excerpt;
-        const anchorRuns = buildExcerptHighlightRuns(anchorExcerpt, {
-          quoteSpans: anchorSpans,
-          diyukSpan: anchor.excerpt_he ? null : dSpan,
-        });
-        assertNonEmptyRuns(anchorRuns, `${doc.maamar_id} ${cit.citation_id} anchor`);
-        assert.equal(joinRuns(anchorRuns), anchorExcerpt);
-      }
+    for (const anchor of cit.extra_anchors ?? []) {
+      const anchorSpans = anchor.quote_spans ?? [];
+      if (anchorSpans.length === 0) continue;
+      const anchorExcerpt = anchor.excerpt_he || excerpt;
+      const anchorRuns = buildExcerptHighlightRuns(anchorExcerpt, {
+        quoteSpans: anchorSpans,
+        diyukSpan: anchor.excerpt_he ? null : (cit.diyuk_check?.diyuk_span ?? null),
+      });
+      assertNonEmptyRuns(anchorRuns, `${doc.maamar_id} ${cit.citation_id} anchor`);
+      assert.equal(joinRuns(anchorRuns), anchorExcerpt);
     }
   }
 
-  assert.ok(totalCitations > 2000);
-  assert.ok(primaryQuoted >= 1700, `Expected >= 1700 precomputed primary quote_spans, got ${String(primaryQuoted)}`);
-  assert.ok(extraQuoted >= 200, `Expected >= 200 precomputed extra_anchors quote_spans, got ${String(extraQuoted)}`);
-  assert.ok(diyukHighlighted >= 90, `Expected >= 90 precomputed diyuk_span entries, got ${String(diyukHighlighted)}`);
+  // Exact run assertions guard SAMPLE_MAAMAR fixture offsets against drift.
+  const cit1 = doc.citations?.[0];
+  assert.ok(cit1?.canonical_excerpt_he);
+  const cit1Runs = buildExcerptHighlightRuns(cit1.canonical_excerpt_he, {
+    quoteSpans: cit1.quote_spans ?? null,
+    diyukSpan: cit1.diyuk_check?.diyuk_span ?? null,
+  });
+  assert.equal(
+    cit1Runs
+      .filter((r) => r.isQuote)
+      .map((r) => r.text)
+      .join(""),
+    "וַיְכֻלּוּ הַשָּׁמַיִם",
+  );
+  assert.equal(
+    cit1Runs
+      .filter((r) => r.isDiyuk)
+      .map((r) => r.text)
+      .join(""),
+    "וַיְכֻלּוּ",
+  );
+
+  const cit2 = doc.citations?.[1];
+  assert.ok(cit2?.canonical_excerpt_he);
+  const cit2Runs = buildExcerptHighlightRuns(cit2.canonical_excerpt_he, {
+    quoteSpans: cit2.quote_spans ?? null,
+  });
+  assert.ok(cit2Runs.some((r) => r.isQuote && r.text === "וַיִּנָּפַשׁ"));
+
+  const cit3 = doc.citations?.[2];
+  assert.ok(cit3?.canonical_excerpt_he);
+  const cit3Runs = buildExcerptHighlightRuns(cit3.canonical_excerpt_he, {
+    quoteSpans: cit3.quote_spans ?? null,
+  });
+  assert.ok(cit3Runs.some((r) => r.isQuote && r.text === "שְׁכֶם מָקוֹם מוּכָן לְפֻרְעָנוּת"));
+
+  const extra = cit3.extra_anchors?.[0];
+  assert.ok(extra?.excerpt_he);
+  const extraRuns = buildExcerptHighlightRuns(extra.excerpt_he, {
+    quoteSpans: extra.quote_spans ?? null,
+  });
+  assert.ok(extraRuns.some((r) => r.isQuote && r.text === "צוּרָה שְׁלֵימָה בִּפְנֵי עַצְמָהּ"));
+
+  assert.equal(checked, 3);
 });
 
 /* --------------------------------------------------------------------------

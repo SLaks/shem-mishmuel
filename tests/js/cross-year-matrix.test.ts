@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import fs from "node:fs";
 import { describe, it } from "node:test";
+import { SAMPLE_MAAMAR } from "./fixtures/sampleMaamar.ts";
 
 import {
   bucketGroupRowsByEra,
@@ -221,10 +221,8 @@ describe("Cross-Year Comparative Matrix & Chronological River Engine", () => {
     );
   });
 
-  it("builds a deterministic fallback matrix directly from loaded Maamar shards including real corpus shards", () => {
-    const m1 = JSON.parse(
-      fs.readFileSync("data/maamarim/vayeshev/vayeshev-5671-01.json", "utf8"),
-    ) as Maamar;
+  it("builds a deterministic fallback matrix directly from loaded Maamar shards", () => {
+    const m1: Maamar = SAMPLE_MAAMAR;
     const m2: Maamar = {
       ...m1,
       maamar_id: "chanukah-5677-01",

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import fs from "node:fs";
 import { describe, it } from "node:test";
+import { SAMPLE_GRAPH } from "./fixtures/sampleMaamar.ts";
 import { truncateAtWordBoundary } from "../../web/src/utils/format.ts";
 
 import {
@@ -168,13 +168,10 @@ describe("Phase-1 Nit Fix #1: buildGenealogyRoots accurate chronology tiers (no 
     assert.equal(inferChronologyTier("acharonim_chassidus", "Shulchan Aruch, Orach Chayim 671:1"), 5);
     assert.equal(inferChronologyTier("acharonim_chassidus", "Sefat Emet, Genesis, For Chanuka 4:12"), 6);
 
-    // Real corpus graph.json check: no Sfas Emes root may ever receive Tier 3
-    const realGraph = JSON.parse(
-      fs.readFileSync("data/indexes/graph.json", "utf8"),
-    ) as GraphDocument;
-    const realRoots = buildLineageTriadGenealogyRoots(realGraph);
-    const sfasEmesRoots = realRoots.filter((r) => r.displayHe.includes("שפת אמת"));
-    assert.ok(sfasEmesRoots.length > 0, "Expected real Sfas Emes lineage triads in graph.json");
+    // Fixture graph.json contract check: Sfas Emes roots must always receive Tier 6 (never Tier 3)
+    const sampleRoots = buildLineageTriadGenealogyRoots(SAMPLE_GRAPH);
+    const sfasEmesRoots = sampleRoots.filter((r) => r.displayHe.includes("שפת אמת"));
+    assert.ok(sfasEmesRoots.length > 0, "Expected Sfas Emes lineage triad in SAMPLE_GRAPH");
     for (const seRoot of sfasEmesRoots) {
       assert.equal(seRoot.tier, 6, `Sfas Emes root ${seRoot.id} must be Tier 6, got ${String(seRoot.tier)}`);
     }

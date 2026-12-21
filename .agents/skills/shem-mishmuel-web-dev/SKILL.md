@@ -51,16 +51,18 @@ The interactive reader under `web/` is a **React 19 + strict TypeScript** applic
    - Use `useEffectEvent` (React 19.2+) for non-reactive callbacks read inside Effects instead of ref workarounds, and never pass Effect Events to child components or call them during render. Consider `<Activity mode="visible" | "hidden">` when hiding tabs/drawers that should preserve state/scroll while pausing effects.
 
 6. **Verification, Testing & Pre-Commit Workflow**
-   - Add unit tests under `tests/js/*.test.ts` (run with `node --test`) for pure helpers, providing complete typed fixtures matching `web/src/types/corpus.ts`.
+   - Add unit tests under `tests/js/*.test.ts` (run with `node --test`) for pure helpers, providing complete typed fixtures matching `web/src/types/corpus.ts` (reusing `tests/js/fixtures/sampleMaamar.ts` where appropriate).
+   - **Hermetic TS Unit Tests (Zero Live `data/` Reads, ESLint-Enforced)**: Never import `node:fs` / `fs` or read `data/maamarim/**` / `data/indexes/**` from `tests/js/**/*.test.ts`, and never assert exact counts or coverage floors against live corpus shards (such as `kushyaTethers.length === 2` or `primaryQuoted >= 1700`). Put cross-language structural smoke checks against live `data/` exclusively in `tests/js/*.contract.ts` (run via `npm run test:contract` only when `schema/`, `web/src/lib/`, `web/src/reader/makorSegments.ts`, `web/src/types/corpus.ts`, or `web/citation-highlight.js` changes), and rely on `scripts/validate_data.py` for data-only fixes.
    - Add live-UI Playwright coverage under `tests/ui/*.spec.js` using user-facing ARIA roles, labels, visible text, URLs, and computed styles:
      - Prefer semantic Playwright locators (`getByRole`, `getByLabel`, visible text) and web-first auto-retrying assertions; never use `page.waitForTimeout()`.
      - Assert **resolved** async UI states (for example `<details open>` actually displaying loaded snippet text / `<mark>`, never stopping after checking the `<details>` is open or seeing `"Loading..."`).
      - Test both Hebrew (`he`) and English (`en`) modes when changing directional icons, labels, or layout, including verifying computed CSS `transform` on directional SVGs inside `dir="ltr"` containers.
      - Test multi-slice spans (count of `.cit-active` matches total slice count) and nested slip stacking (`newBox.y < prevBox.y` plus `Escape` popping one level).
    - After any non-trivial `web/` edit, run a fresh read-only `research` subagent review using [shem-mishmuel-web-review](../shem-mishmuel-web-review/SKILL.md) paired with a `180s` conditional `schedule(..., TimerCondition=<id>)` watchdog.
-   - Before every frontend/docs commit (kept separate from `data/` commits per `AGENTS.md` Rule 2), update the relevant note in `docs/engineering-fixes/` and verify:
+   - Before every frontend/docs commit (kept separate from `data/` commits per `AGENTS.md` Rule 2), update the relevant note in `docs/engineering-fixes/` and verify (or run `uv run python scripts/run_affected_checks.py` to select only affected suites automatically):
      ```powershell
      npm run check
+     npm run test:contract   # only when schema/ or TS corpus parsers change
      npm run build
      npx playwright test <relevant specs>
      uv run python scripts/verify_docs.py

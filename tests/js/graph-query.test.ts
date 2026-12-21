@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import fs from "node:fs";
 import { describe, it } from "node:test";
+import { SAMPLE_MAAMAR } from "./fixtures/sampleMaamar.ts";
 
 import {
   buildCitationGenealogyTree,
@@ -292,11 +292,14 @@ describe("Multi-Hop Citation Genealogy Tree & Intra-Maamar Argument Blueprint DA
   });
 
   it("builds Intra-Maamar Argument Blueprint DAG with Kushya -> Tirutz tethers and Kinyan veil flags", () => {
-    const rawJson = fs.readFileSync("data/maamarim/vayeshev/vayeshev-5671-01.json", "utf8");
-    const realShard = JSON.parse(rawJson) as Maamar;
-    const bpReal = buildMaamarArgumentBlueprint(realShard);
-    assert.ok(bpReal.nodes.length >= 2);
-    assert.equal(bpReal.kushyaTethers.length, 2);
+    const bpFixture = buildMaamarArgumentBlueprint(SAMPLE_MAAMAR);
+    assert.ok(bpFixture.nodes.length >= 2);
+    assert.equal(bpFixture.kushyaTethers.length, 2);
+    const fixtureNodeIds = new Set(bpFixture.nodes.map((n) => n.id));
+    for (const edge of bpFixture.edges) {
+      assert.ok(fixtureNodeIds.has(edge.fromNodeId));
+      assert.ok(fixtureNodeIds.has(edge.toNodeId));
+    }
 
     // Multi-segment cross-tether test (`k1` raised in seg 2, resolved in seg 4)
     const multiSegMaamar: Maamar = {

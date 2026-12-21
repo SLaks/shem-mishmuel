@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import fs from "node:fs";
 import { describe, it } from "node:test";
+import { SAMPLE_MAAMAR } from "./fixtures/sampleMaamar.ts";
 
 import {
   buildNoteToNotePointers,
@@ -164,13 +164,12 @@ describe("Consonant-locked Rabbinic discourse-pivot detector", () => {
 });
 
 describe("Objective Lashon difficulty profiler & 2-tier apparatus partition", () => {
-  it("profiles real corpus shard segments with bounded [0, 1] heat and valid time buckets", () => {
-    const rawJson = fs.readFileSync("data/maamarim/vayeshev/vayeshev-5671-01.json", "utf8");
-    const maamar = JSON.parse(rawJson) as Maamar;
+  it("profiles fixture shard segments with bounded [0, 1] heat and valid time buckets", () => {
+    const maamar: Maamar = SAMPLE_MAAMAR;
 
     const prof = profileMaamarDifficulty(maamar);
     assert.equal(prof.maamarId, "vayeshev-5671-01");
-    assert.ok(prof.wordCount > 100);
+    assert.ok(prof.wordCount > 40);
     assert.ok(prof.estMinutes >= 1);
     assert.ok(["5m", "15m", "30m+"].includes(prof.timeBucket));
     assert.ok(prof.overallHeat >= 0 && prof.overallHeat <= 1);

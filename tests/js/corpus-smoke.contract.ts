@@ -1,0 +1,146 @@
+/**
+ * Live-corpus cross-language contract smoke tests (`*.contract.ts`).
+ *
+ * Intentionally excluded from `npm run test:unit` so routine data edits never
+ * fail or slow down pure TS unit tests. Run explicitly via `npm run test:contract`
+ * when `schema/` or cross-boundary JSON engine parsers change.
+ *
+ * Rules: assert ONLY structural invariants (zero corruption, valid parse,
+ * bounded scores, accurate chronology tiers) — NEVER exact counts or floors
+ * like `kushyaTethers.length === 2` or `primaryQuoted >= 1700`.
+ */
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { describe, it } from "node:test";
+
+import {
+  buildExcerptHighlightRuns,
+  type ExcerptHighlightRun,
+} from "../../web/citation-highlight.js";
+import { buildCrossYearMatrixFromMaamarim } from "../../web/src/lib/crossYearMatrix.ts";
+import {
+  buildLineageTriadGenealogyRoots,
+  buildMaamarArgumentBlueprint,
+} from "../../web/src/lib/graphQuery.ts";
+import {
+  partitionMaamarApparatus,
+  profileMaamarDifficulty,
+  resolveReadingLensCapabilities,
+} from "../../web/src/lib/readingLens.ts";
+import { buildAnnotatedMakorNodes } from "../../web/src/reader/makorSegments.ts";
+import type { GraphDocument, Maamar } from "../../web/src/types/corpus.ts";
+
+const CORPUS_DIR = path.resolve(import.meta.dirname, "../../data/maamarim");
+const GRAPH_PATH = path.resolve(import.meta.dirname, "../../data/indexes/graph.json");
+
+function listJsonFiles(dir: string): string[] {
+  return fs
+    .readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
+    .map((entry) => path.join(entry.parentPath, entry.name));
+}
+
+function joinRuns(runs: readonly ExcerptHighlightRun[]): string {
+  return runs.map((r) => r.text).join("");
+}
+
+describe("Live corpus contract smoke checks (structural invariants only)", () => {
+  it("precomputed citation highlight spans partition losslessly across every shard", () => {
+    const files = listJsonFiles(CORPUS_DIR);
+    assert.ok(files.length > 0, "Expected at least one maamar shard in data/maamarim");
+
+    for (const file of files) {
+      const doc = JSON.parse(fs.readFileSync(file, "utf8")) as Maamar;
+      for (const cit of doc.citations ?? []) {
+        const excerpt = cit.canonical_excerpt_he ?? "";
+        if (!excerpt.trim()) continue;
+        const runs = buildExcerptHighlightRuns(excerpt, {
+          quoteSpans: cit.quote_spans ?? null,
+          diyukSpan: cit.diyuk_check?.diyuk_span ?? null,
+        });
+        for (const run of runs) {
+          assert.ok(run.text.length > 0, `Empty run in ${doc.maamar_id} ${cit.citation_id}`);
+        }
+        assert.equal(joinRuns(runs), excerpt, `Corrupted text in ${doc.maamar_id} ${cit.citation_id}`);
+
+        for (const anchor of cit.extra_anchors ?? []) {
+          const anchorSpans = anchor.quote_spans ?? [];
+          if (anchorSpans.length === 0) continue;
+          const anchorExcerpt = anchor.excerpt_he || excerpt;
+          const anchorRuns = buildExcerptHighlightRuns(anchorExcerpt, {
+            quoteSpans: anchorSpans,
+            diyukSpan: anchor.excerpt_he ? null : (cit.diyuk_check?.diyuk_span ?? null),
+          });
+          for (const run of anchorRuns) {
+            assert.ok(run.text.length > 0, `Empty extra_anchor run in ${doc.maamar_id} ${cit.citation_id}`);
+          }
+          assert.equal(joinRuns(anchorRuns), anchorExcerpt, `Corrupted extra_anchor in ${doc.maamar_id} ${cit.citation_id}`);
+        }
+      }
+    }
+  });
+
+  it("classifies Sfas Emes lineage triad roots in live graph.json as Tier 6", () => {
+    const realGraph = JSON.parse(fs.readFileSync(GRAPH_PATH, "utf8")) as GraphDocument;
+    const realRoots = buildLineageTriadGenealogyRoots(realGraph);
+    const sfasEmesRoots = realRoots.filter((r) => r.displayHe.includes("שפת אמת"));
+    for (const seRoot of sfasEmesRoots) {
+      assert.equal(
+        seRoot.tier,
+        6,
+        `Sfas Emes root ${seRoot.id} must be Tier 6, got ${String(seRoot.tier)}`,
+      );
+    }
+  });
+
+  it("parses and executes pure TS reader/graph engines over a real shard without structural errors", () => {
+    const files = listJsonFiles(CORPUS_DIR).sort();
+    const firstFile = files[0];
+    assert.ok(firstFile);
+    const maamar = JSON.parse(fs.readFileSync(firstFile, "utf8")) as Maamar;
+
+    // Difficulty profiler & reading lens partition bounds
+    const prof = profileMaamarDifficulty(maamar);
+    assert.equal(prof.maamarId, maamar.maamar_id);
+    assert.ok(prof.overallHeat >= 0 && prof.overallHeat <= 1);
+    for (const sh of prof.segmentHeats) {
+      assert.ok(sh.heat >= 0 && sh.heat <= 1);
+      assert.ok(sh.rtDensity >= 0 && sh.rtDensity <= 1);
+      assert.ok(sh.aramaicDensity >= 0 && sh.aramaicDensity <= 1);
+    }
+    const biurOnly = partitionMaamarApparatus(maamar, resolveReadingLensCapabilities(1));
+    for (const part of Object.values(biurOnly)) {
+      assert.equal(part.tziyun.citations.length, 0);
+    }
+
+    // Argument blueprint tether endpoints resolve to emitted nodes
+    const bp = buildMaamarArgumentBlueprint(maamar);
+    const nodeIds = new Set(bp.nodes.map((n) => n.id));
+    for (const edge of bp.edges) {
+      assert.ok(nodeIds.has(edge.fromNodeId), `Dangling edge from ${edge.fromNodeId}`);
+      assert.ok(nodeIds.has(edge.toNodeId), `Dangling edge to ${edge.toNodeId}`);
+    }
+
+    // Cross-year matrix accepts real shard shape
+    const matrix = buildCrossYearMatrixFromMaamarim([maamar]);
+    assert.ok(Array.isArray(matrix.groups));
+
+    // Makor node builder renders a body segment with citations cleanly with nikud/punct off
+    const seg =
+      maamar.segments.find(
+        (s) => s.discourse_role !== "year_header" && (maamar.citations ?? []).some((c) => c.seg_index === s.seg_index),
+      ) ?? maamar.segments[0];
+    assert.ok(seg);
+    const nodes = buildAnnotatedMakorNodes({
+      segment: seg,
+      citations: (maamar.citations ?? [])
+        .filter((c) => c.seg_index === seg.seg_index)
+        .map((c, idx) => ({ ...c, _num: idx + 1 })),
+      selfRefs: (maamar.self_refs ?? []).filter((sr) => sr.seg_index === seg.seg_index),
+      showNikud: false,
+      showPunct: false,
+    });
+    assert.ok(nodes.length > 0);
+  });
+});

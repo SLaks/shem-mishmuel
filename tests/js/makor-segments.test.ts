@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import fs from "node:fs";
 import { test } from "node:test";
 import {
   buildAnnotatedMakorNodes,
@@ -7,7 +6,8 @@ import {
   type MakorNode,
   type NumberedCitation,
 } from "../../web/src/reader/makorSegments.ts";
-import type { Maamar, Segment } from "../../web/src/types/corpus.ts";
+import type { Segment } from "../../web/src/types/corpus.ts";
+import { SAMPLE_MAAMAR } from "./fixtures/sampleMaamar.ts";
 
 function flattenVisibleText(nodes: readonly MakorNode[]): string {
   let out = "";
@@ -138,10 +138,9 @@ test("buildAnnotatedMakorNodes composes overlapping citation, gloss, rt, and typ
   assert.deepEqual(nodes, nodesAgain);
 });
 
-test("buildAnnotatedMakorNodes suppresses punct edits when showPunct is false and handles real corpus shard", () => {
-  const rawJson = fs.readFileSync("data/maamarim/vayeshev/vayeshev-5671-01.json", "utf8");
-  const maamar = JSON.parse(rawJson) as Maamar;
-  const seg = maamar.segments[0];
+test("buildAnnotatedMakorNodes suppresses punct edits when showPunct is false on annotated fixture segment", () => {
+  const maamar = SAMPLE_MAAMAR;
+  const seg = maamar.segments[1];
   assert.ok(seg);
   const cits: NumberedCitation[] = (maamar.citations ?? [])
     .filter((c) => c.seg_index === seg.seg_index)
@@ -157,6 +156,21 @@ test("buildAnnotatedMakorNodes suppresses punct edits when showPunct is false an
 
   // Without punct_edits or nikud, flattened visible text equals source_raw verbatim
   assert.equal(flattenVisibleText(nodes), seg.source_raw);
+
+  // With nikud and punct enabled, all fixture layers compose cleanly at exact boundaries
+  const pointedNodes = buildAnnotatedMakorNodes({
+    segment: seg,
+    citations: cits,
+    selfRefs: (maamar.self_refs ?? []).filter((sr) => sr.seg_index === seg.seg_index),
+    showNikud: true,
+    showPunct: true,
+  });
+  const pointedKinds = collectKinds(pointedNodes);
+  assert.ok(pointedKinds.includes("cit-phrase"));
+  assert.ok(pointedKinds.includes("rt"));
+  assert.ok(pointedKinds.includes("gloss"));
+  const pointedVisible = flattenVisibleText(pointedNodes);
+  assert.ok(pointedVisible.includes("”וַיְכֻלּוּ הַשָּׁמַיִם וְגו'“"));
 });
 
 test("buildAnnotatedMakorNodes classifies opening vs closing quote glyphs by glyph identity", () => {

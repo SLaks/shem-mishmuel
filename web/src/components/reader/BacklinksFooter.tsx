@@ -44,7 +44,7 @@ export const BacklinksFooter = memo(function BacklinksFooter({
     trailStops.push({
       maamarId: it.maamarId,
       segIndex: it.segIndex,
-      labelHe: te.header_he ?? it.maamarId,
+      labelHe: te.header_he || it.maamarId,
       edgeLabelHe: it.relationHe,
     });
     if (trailStops.length >= 8) break;
