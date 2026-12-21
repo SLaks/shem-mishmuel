@@ -476,6 +476,28 @@ def _base_ref_of_commentary(sref: str) -> str:
 _CHAIN_BLOCK_DELIMS = ('עכ"ד', 'עכ"ל', 'כ"ק אבי אדמו"ר', 'אבי אדמו"ר')
 _CHAIN_GAP_CUE_RE = re.compile(r"(?:^|[\s,(\[])(?:שכתב|שמפרש|בשם|דאיתא|שנאמר|שנא'|דכתיב|כתיב|כמ\"ש|בפ'|בס'|במאמר|על\s)")
 _CHAIN_QUOTING_VERB_RE = re.compile(r"(?:וז[\"״']ל|שהביא|שמביא|בשם|שכתב|שמפרש)")
+_LITURGY_CHAIN_PREFIXES: tuple[str, ...] = (
+    "Siddur ",
+    "Machzor ",
+    "Pesach Haggadah",
+    "Piyyut",
+    "Selichot",
+    "Kinot",
+    "Zemirot",
+    "Birkat HaMazon",
+)
+
+
+def _is_liturgy_ref(sref: str) -> bool:
+    s = (sref or "").strip()
+    if not s:
+        return False
+    if s.startswith(_LITURGY_CHAIN_PREFIXES):
+        return True
+    w_ent = get_works_registry().lookup_sefaria(s)
+    return bool(w_ent and w_ent.corpus_id == "liturgy")
+
+
 _GIRSA_CLAIM_QUOTE_RE = re.compile(
     r"(?:במקור|בנוסח|בספריא|במקרא)\s*(?:כתוב|מופיע|איתא|נכתב|:)?\s*[\"״'«]([^\"״'»]{2,60})[\"״'»]"
 )
@@ -585,7 +607,12 @@ def _are_chained_outer_inner(
     secondary_cats = {"acharonim_chassidus", "zohar_kabbalah", "maharal", "rishonim"}
     primary_cats = {"tanach", "bavli", "yerushalmi", "mishnah_tosefta", "midrash_aggadah", "midrash_halacha"}
     is_outer_cand = outer.get("source_text_available") is False or outer.get("category") in secondary_cats
-    if is_outer_cand and inner.get("category") in primary_cats and 0 <= (i_cs - o_ce) <= 48:
+    if (
+        is_outer_cand
+        and not _is_liturgy_ref(o_sref)
+        and inner.get("category") in primary_cats
+        and 0 <= (i_cs - o_ce) <= 48
+    ):
         # Never steal an inner citation that is already strictly contained inside another outer block
         if seg_cits and any(
             other.get("citation_id") not in (outer["citation_id"], inner["citation_id"])
@@ -608,6 +635,14 @@ def _are_chained_outer_inner(
             and not any(d in gap for d in _CHAIN_BLOCK_DELIMS)
             and _CHAIN_GAP_CUE_RE.search(gap)
         ):
+            # When outer has canonical text, require either an explicit quoting verb in the gap
+            # or actual lexical evidence that outer quotes inner (prevents Shem MiShmuel's own
+            # explanatory `כי ... כמ"ש` from falsely chaining onto an unrelated preceding source).
+            outer_ex = (outer.get("canonical_excerpt_he") or "").strip()
+            if outer.get("source_text_available", True) and outer_ex and not _CHAIN_QUOTING_VERB_RE.search(gap):
+                inner_txt = str(i_anc.get("exact_text") or "")
+                if czm.asymmetric_word_overlap(inner_txt, outer_ex) < 0.42:
+                    return False
             return True
 
     return False

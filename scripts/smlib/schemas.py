@@ -47,6 +47,8 @@ __all__ = [
     "ZoneRule",
     "CitationZone",
     "ZoneCompatibilityOutcome",
+    "DiscipleWitnessRule",
+    "DiscipleWitnessMatch",
     "RerankSliceKey",
     "CoreCitationOutcome",
     "NikudRepairFeedback",
@@ -783,6 +785,30 @@ class ZoneCompatibilityOutcome(_StrictSchemaModel):
     category: str = Field(default="")
     accepted: bool
     maamar_id: str = Field(default="")
+
+
+class DiscipleWitnessRule(_StrictSchemaModel):
+    """Registry-backed mapping from an oral Chassidic master to printed disciple witness works."""
+
+    master_id: str = Field(min_length=1)
+    master_he: str = Field(min_length=1)
+    aliases_he: tuple[str, ...] = Field(default=())
+    disciple_sefaria_prefixes: tuple[str, ...] = Field(default=())
+    attribution_markers_he: tuple[str, ...] = Field(default=())
+
+
+class DiscipleWitnessMatch(_StrictSchemaModel):
+    """Resolved printed disciple witness preserving an oral master's teaching."""
+
+    master_id: str = Field(min_length=1)
+    sefaria_ref: str = Field(min_length=1)
+    he_ref: str = Field(default="")
+    sefaria_url: str = Field(default="")
+    canonical_excerpt_he: str = Field(default="")
+    overlap_stems: int = Field(ge=0)
+    has_attribution_marker: bool = False
+    score: float = Field(ge=0.0)
+    learned: bool = False
 
 
 class RerankSliceKey(_StrictSchemaModel):

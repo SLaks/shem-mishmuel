@@ -51,6 +51,7 @@ __all__ = [
     "parse_canonical_hebrew_gematria",
     "int_to_hebrew_gematria",
     "is_phonologically_impossible_nikud",
+    "strip_spurious_leading_dagesh",
     "center_excerpt",
     "center_chiddush_excerpt",
     "check_excerpt_footnote_entailment",
@@ -959,7 +960,25 @@ def parse_canonical_hebrew_gematria(tok: str | None, *, max_val: int = 1500) -> 
 _INITIAL_GUTTURAL_SHVA_RE = re.compile(r"^[אהחע]\u05b0")
 _POST_SHE_HEH_SHVA_RE = re.compile(r"ש[\u05bc\u05c1]*\u05b6[\u05bc\u05c1]*ה\u05b0יו\u05bc")
 _GARBLED_PATACH_VAV_RE = re.compile(r"[א-הז-ת](?:\u05b7\u05bc|\u05bc\u05b7)ו(?=[א-הז-ת])")
+_VOWEL_BEFORE_SHURUK_VAV_RE = re.compile(
+    r"[א-הז-ת][\u05bc\u05c1\u05c2]*[\u05b0-\u05bb\u05c7][\u05bc\u05c1\u05c2]*ו[\u05b9\u05ba]*\u05bc[\u05b9\u05ba]*(?=[א-הז-ת])"
+)
+_WORD_INITIAL_NON_BGDKFT_DAGESH_RE = re.compile(r"^([אהזחטילמנסעצקש][\u05b0-\u05bb\u05c1\u05c2\u05c7]*)\u05bc")
+_DAGESH_AFTER_INITIAL_SHURUK_VAV_RE = re.compile(r"^(ו\u05bc[א-ת][\u05b0-\u05bb\u05c1\u05c2\u05c7]*)\u05bc")
 _GUTTURALS = frozenset("אהחער")
+
+
+def strip_spurious_leading_dagesh(pointed: str) -> str:
+    """Strip grammatically impossible word-initial non-begadkefat dagesh or post-shuruk-vav dagesh."""
+    if not pointed:
+        return pointed
+    m_init = _WORD_INITIAL_NON_BGDKFT_DAGESH_RE.match(pointed)
+    if m_init:
+        return m_init.group(1) + pointed[m_init.end() :]
+    m_vav = _DAGESH_AFTER_INITIAL_SHURUK_VAV_RE.match(pointed)
+    if m_vav:
+        return m_vav.group(1) + pointed[m_vav.end() :]
+    return pointed
 
 
 def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str | None:
@@ -971,6 +990,9 @@ def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str
       - `mah_segol_before_non_guttural`: `מֶה` before any non-guttural consonant (only valid before `אהחער`).
       - `kamah_segol`: `כַּמֶּה` / `כַמֶּה` (always `כַּמָּה`).
       - `garbled_patach_vav`: dagesh+patach on a non-vav consonant directly before an unpointed medial `ו` (`כְּבַּוד`).
+      - `vowel_before_shuruk_vav`: consonant with a vowel directly before `וּ` + consonant (`הַוּלְךָ`, `הַוֹּלֵךְ`).
+      - `word_initial_non_bgdkft_dagesh`: word-initial non-begadkefat letter carrying dagesh (`מִּדֹּת`, `נֵּרוֹת`).
+      - `dagesh_after_initial_shuruk_vav`: conjunction `וּ` directly followed by a dageshed consonant (`וּמָּסְרוּ`).
     """
     from .hebrew_text import canonicalize_pointed_hebrew_key
 
@@ -989,6 +1011,12 @@ def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str
         return "kamah_segol"
     if _GARBLED_PATACH_VAV_RE.search(core):
         return "garbled_patach_vav"
+    if _VOWEL_BEFORE_SHURUK_VAV_RE.search(core):
+        return "vowel_before_shuruk_vav"
+    if _WORD_INITIAL_NON_BGDKFT_DAGESH_RE.search(core):
+        return "word_initial_non_bgdkft_dagesh"
+    if _DAGESH_AFTER_INITIAL_SHURUK_VAV_RE.search(core):
+        return "dagesh_after_initial_shuruk_vav"
     return None
 
 

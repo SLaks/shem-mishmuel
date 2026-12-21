@@ -30,6 +30,7 @@ Modules:
 - `smlib.corpus_commit`     Pre-validated, ordered atomic corpus commit (`shards -> indexes -> manifest`).
 - `smlib.corpus_quote_memory` Auto-mined high-consensus corpus citation memory.
 - `smlib.cross_year`        Deterministic cross-year evolution matrix (`5670-5686`) and Parsha<->Moed calendar bridges.
+- `smlib.disciple_witnesses` Oral-master -> printed disciple-witness resolution (`Sefat Emet` for *Chidushei HaRim*, etc.) with adaptive learning.
 - `smlib.watchdog`          Hang-detection heartbeats, slow-item warnings, and self-healing deadlines.
 - `smlib.year_refs`         Offline Sefaria-chapter -> Hebrew-year map for *Sefat Emet* and *Shem MiShmuel*.
 
@@ -53,6 +54,7 @@ __all__ = [
     "corpus_commit",
     "corpus_quote_memory",
     "cross_year",
+    "disciple_witnesses",
     "editorial_sync",
     "hebrew_norm",
     "hebrew_ref_data",

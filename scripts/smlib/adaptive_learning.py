@@ -214,6 +214,7 @@ PIPELINE_POLICIES: dict[str, dict[str, RulePolicy]] = {
         "rejected_citation_pairs": RulePolicy("reject", min_count=1, min_distinct_sources=1, min_rate=1.0),
         "learned_quote_witnesses": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.95),
         "learned_witness_upgrades": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.90),
+        "learned_disciple_witnesses": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.90),
         "non_citational_phrases": RulePolicy("reject", min_count=2, min_distinct_sources=1, min_rate=0.85),
         "non_citational_templates": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.85),
         "work_unattributed_precision": RulePolicy("accept", min_count=3, min_distinct_sources=2, min_rate=0.70),

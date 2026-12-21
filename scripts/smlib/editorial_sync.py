@@ -113,6 +113,8 @@ ALWAYS_INTRO_STEMS: frozenset[str] = frozenset(
         "תנן",
         "תוס'",
         "ירושלמי",
+        "תרגום",
+        "אונקלוס",
         "מפורש",
         'ז"ל',
         "אמרינן",
@@ -270,6 +272,14 @@ _EXTENDED_CLAUSE_BREAKS: frozenset[str] = CLAUSE_BREAK_STEMS | {
 }
 
 
+_LOCATOR_UNIT_WORDS: frozenset[str] = frozenset(
+    {"פרשה", "פרשת", "פרק", "הלכות", "סימן", "דף", "אות", "רמז", "פ'", "פר'", "הל'", "סי'", "ס'"}
+)
+_LOCATOR_EDGE_WORDS: frozenset[str] = frozenset({"ריש", "סוף", "תחילת", "אמצע"})
+_META_BRIDGE_STEMS: frozenset[str] = frozenset({"קאי", "מיירי", "קאמר"})
+_LOCATOR_NUMERAL_RE = re.compile(r"^(?:[א-ת]{1,3}['׳]|[א-ת]{1,3}[\"״][א-ת]{1,2})$")
+
+
 @lru_cache(maxsize=1)
 def _canonical_locator_names() -> tuple[frozenset[str], frozenset[str]]:
     """Build prefix-free single-word and multi-word Parsha/Book/Tractate locator names from `hebrew_ref_data`."""
@@ -292,6 +302,102 @@ def _canonical_locator_names() -> tuple[frozenset[str], frozenset[str]]:
     return frozenset(single), frozenset(multi)
 
 
+@lru_cache(maxsize=1)
+def _canonical_bavli_and_hilchot_names() -> tuple[frozenset[str], frozenset[str]]:
+    """Build prefix-free single-word Bavli tractate names and Mishneh Torah Hilchot words."""
+    bavli: set[str] = set()
+    hilchot: set[str] = set()
+    for t_he in _hrd.BAVLI_TRACTATES_HE.values():
+        c_b = _clean_tok(t_he)
+        if len(c_b.split()) == 1 and len(c_b) >= 2:
+            bavli.add(c_b)
+    for h_he in _hrd.MISHNEH_TORAH_HILCHOT_HE.values():
+        c_h = _clean_tok(h_he)
+        for pref in ('רמב"ם, הלכות ', "הלכות "):
+            if c_h.startswith(pref):
+                body_h = c_h[len(pref) :].strip()
+                if body_h:
+                    for part in body_h.split():
+                        if len(part) >= 2:
+                            hilchot.add(part)
+    hilchot.update({"חנוכה", "מגילה", "תפלה", "תפילה", "תשובה", "דעות", "שבת", "מלכים", "מלאכים"})
+    return frozenset(bavli), frozenset(hilchot)
+
+
+def _match_leading_locator_len(
+    toks: list[dict[str, Any]],
+    w0: int,
+    w1: int,
+    src_stems: set[str],
+    loc_single: frozenset[str],
+    loc_multi: frozenset[str],
+    bavli_single: frozenset[str],
+    hilchot_words: frozenset[str],
+) -> int:
+    """Return number of leading bibliographic locator tokens to trim (>=0), always leaving >=2 quote tokens."""
+    rem = w1 - w0 + 1
+    if rem < 3:
+        return 0
+    c0 = _clean_tok(str(toks[w0]["raw"]))
+    if _token_matches_source(str(toks[w0]["raw"]), src_stems):
+        return 0
+
+    def _is_loc_arg(tok_raw: str) -> bool:
+        cl = _clean_tok(tok_raw)
+        if not cl or _token_matches_source(tok_raw, src_stems):
+            return False
+        if _LOCATOR_NUMERAL_RE.match(cl):
+            return True
+        if cl in loc_single or cl in hilchot_words:
+            return True
+        if cl in ("רבה", "זוטא", "קטן", "גדול", "קמא", "בתרא"):
+            return True
+        return False
+
+    # Pattern A: `(ריש|סוף) + (הלכות/פ'/פרשה/פרק/סי' + arg | book/tractate/hilchot)`
+    # e.g., `ריש הלכות חנוכה`, `ריש פ' בהעלותך`, `ריש פסחים`
+    if c0 in _LOCATOR_EDGE_WORDS and rem >= 4:
+        c1 = _clean_tok(str(toks[w0 + 1]["raw"]))
+        if c1 in _LOCATOR_UNIT_WORDS and not _token_matches_source(str(toks[w0 + 1]["raw"]), src_stems):
+            span = 2
+            while w0 + span <= w1 - 1 and span < 4 and _is_loc_arg(str(toks[w0 + span]["raw"])):
+                span += 1
+            if span >= 3 and (w1 - (w0 + span) + 1) >= 2:
+                return span
+        elif (c1 in loc_single or c1 in bavli_single) and not _token_matches_source(
+            str(toks[w0 + 1]["raw"]), src_stems
+        ):
+            if (w1 - (w0 + 2) + 1) >= 2:
+                return 2
+
+    # Pattern B: `[Book/Tractate]? + (פרשה|פ'|פרק|הלכות|הל'|סימן|סי'|דף|אות|רמז) + [Numeral/Hilchot/Parsha]`
+    # e.g., `ויקרא פרשה כ"ט`, `פרשה נ"ו`, `בראשית פ' כ"ז סי' ז'`, `הלכות חנוכה`
+    if c0 in _LOCATOR_UNIT_WORDS and rem >= 4:
+        span = 1
+        while w0 + span <= w1 - 1 and span < 3 and _is_loc_arg(str(toks[w0 + span]["raw"])):
+            span += 1
+        if span >= 2 and (w1 - (w0 + span) + 1) >= 2:
+            return span
+    if c0 in loc_single and rem >= 5:
+        c1 = _clean_tok(str(toks[w0 + 1]["raw"]))
+        if c1 in _LOCATOR_UNIT_WORDS and not _token_matches_source(str(toks[w0 + 1]["raw"]), src_stems):
+            span = 2
+            while w0 + span <= w1 - 1 and span < 4 and _is_loc_arg(str(toks[w0 + span]["raw"])):
+                span += 1
+            if span >= 3 and (w1 - (w0 + span) + 1) >= 2:
+                return span
+
+    # Pattern C: Bare leading Bavli tractate (e.g., `יומא אל תקרי ונטמאתם בם`) when not in source text
+    if c0 in bavli_single and rem >= 4:
+        return 1
+
+    # Pattern D: Leading meta-commentary bridge (`דקאי`, `דמיירי`) after authority introducer (`ובתרגום דקאי על...`)
+    if matches_with_proclitics(c0, _META_BRIDGE_STEMS) and rem >= 4:
+        return 1
+
+    return 0
+
+
 def trim_anchor_token_bounds(
     raw_full: str,
     toks: list[dict[str, Any]],
@@ -302,10 +408,11 @@ def trim_anchor_token_bounds(
     *,
     is_commentary: bool = False,
 ) -> tuple[int, int]:
-    """Trim swallowed Parsha/Tractate locators, comma+conjunctions, commentary cues, and post-break tails."""
+    """Trim swallowed Parsha/Tractate/Halacha locators, meta-bridges, comma+conjunctions, commentary cues, and post-break tails."""
     loc_single, loc_multi = _canonical_locator_names()
+    bavli_single, hilchot_words = _canonical_bavli_and_hilchot_names()
 
-    # 1. Trim leading Parsha/Tractate locator following `פ'` / `פרשת` / `בש"ס` / `בגמ'` / `במס'`
+    # 1. Trim leading Parsha/Tractate/Halacha/Chapter locators and meta-bridges
     changed_head = True
     while w0 < w1 and changed_head:
         changed_head = False
@@ -324,6 +431,13 @@ def trim_anchor_token_bounds(
                 w0 += 1
                 changed_head = True
                 continue
+        loc_trim = _match_leading_locator_len(
+            toks, w0, w1, src_stems, loc_single, loc_multi, bavli_single, hilchot_words
+        )
+        if loc_trim > 0:
+            w0 += loc_trim
+            changed_head = True
+            continue
         if raw_t0.rstrip().endswith(",") and clean_t0 in _LEADING_CONJ_WITH_COMMA and (w1 - w0) >= 2:
             w0 += 1
             changed_head = True

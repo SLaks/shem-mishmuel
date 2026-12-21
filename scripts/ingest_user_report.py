@@ -110,8 +110,26 @@ def classify_item_signature(item: dict[str, Any]) -> str:
             return "nikud_cohortative_verb"
         if any(p in sel for p in ("סוּר", "מְרַע", "עָשָׂה", "טוֹב")):
             return "nikud_idiom_bigram"
-        if any(k in ctx for k in ("future tense", "noun", "צירה")) or any(
-            w in sel for w in ("וַיַּעֲרוֹךְ", "הִתְוַדְּעוּ", "מַנִּיחַ", "תּוֹאִר", "הָאֱדֹם", "בָּרְכוּ", "מִכִּלָּה", "מִיָּדָן")
+        if any(k in ctx for k in ("future tense", "noun", "צירה", "singular")) or any(
+            w in sel
+            for w in (
+                "וַיַּעֲרוֹךְ",
+                "הִתְעוֹרַרְתְּ",
+                "הִתְוַדְּעוּ",
+                "מַנִּיחַ",
+                "תּוֹאִר",
+                "הָאֱדֹם",
+                "בָּרְכוּ",
+                "מִכִּלָּה",
+                "מִיָּדָן",
+                "מִּדֹּת",
+                "שֶׁשַּׁלְּחוֹ",
+                "וּמָמָה",
+                "מִתַּרְדַּמְתָּם",
+                "וְהֻצְּרוּ",
+                "וּדְחֵיק",
+                "הַוּלְךָ",
+            )
         ):
             return "nikud_tense_or_pos_clash"
         return "uncited_verse_nikud"
@@ -149,6 +167,8 @@ def classify_item_signature(item: dict[str, Any]) -> str:
         )
     ):
         return "secondary_work_hijack"
+    if "should not be linked" in ctx or "cited_via" in ctx:
+        return "false_cited_via_link"
     if any(
         k in ctx
         for k in (
@@ -159,6 +179,7 @@ def classify_item_signature(item: dict[str, Any]) -> str:
             "part of next",
             "one citation",
             "span is too long",
+            "span too long",
             "span is wrong",
             "include previous word",
             "span should start",
@@ -234,6 +255,16 @@ def check_item_detected(
             ex = str(c.get("canonical_excerpt_he") or "").strip()
             if re.match(r"^Zohar,\s+.+\s+\d+:(?:[2-9]|\d{2,})$", sref) and not ex.startswith("["):
                 return True, "zohar_anaphoric_excerpt_check"
+        return False, ""
+
+    if sig == "false_cited_via_link":
+        import copy as _copy
+
+        import citation_chain_builder as _ccb
+
+        probe_doc = _copy.deepcopy(doc)
+        if _ccb.link_citation_chains(probe_doc):
+            return True, "citation_chain_builder.link_citation_chains"
         return False, ""
 
     if sig == "span_boundary_error":
@@ -666,6 +697,9 @@ def audit_corpus_process(
         "crossing_overlaps": 0,
         "unattributed_tier5plus": 0,
         "tier5plus_cited_via": 0,
+        "liturgy_cited_via": 0,
+        "stale_source_url_mismatches": 0,
+        "lekach_tov_citations": 0,
         "raw_otzaria_chunk_refs": 0,
         "unbalanced_bracket_spans": 0,
         "quote_only_parallels": 0,
@@ -683,7 +717,9 @@ def audit_corpus_process(
         r"מ\u05b4כ\u05bc\u05b4ל\u05bc\u05b8ה|א\u05b5ינו\u05b9\s+מ\u05b7נ\u05bc\u05b4יח\u05b7|א\u05b7ח\u05b7ר\s+ה\u05b4ת\u05b0ו\u05b7ד\u05bc\u05b0עו\u05bc|"
         r"פ[\u05bc\u05b0]+גָמוֹ\s+(?:ב[\u05bc\u05b0]?|א\u05b6ת|עוֹד)|(?:^|\s)אֵךְ(?:\s|[.,;:])|"
         r"ש[\u05c1\u05b6]+ל\s+ב[\u05bc\u05b0]+טָל[ֶָ]ה|מִש[\u05c1\u05bc]+ֵם\s+לְכָאן|הַב[\u05bc]?ֶין|"
-        r"הִמ[\u05bc]?ָצְאוּ|ב[\u05bc\u05b0]+אֵד'|כ[\u05bc\u05b0]+אֵלָו|לְש[\u05c1]?וֹן\s+הָעַלְמָה)"
+        r"הִמ[\u05bc]?ָצְאוּ|ב[\u05bc\u05b0]+אֵד'|כ[\u05bc\u05b0]+אֵלָו|לְש[\u05c1]?וֹן\s+הָעַלְמָה|"
+        r"הִתְעוֹרַרְתְּ|לְהִתְעוֹרְרַת|מִתַּרְדַּמְתּ|וּמָמָה|(?:^|\s)מָמָה(?:\s|$)|"
+        r"וּדְחֵיק|וְהֻצְּרוּ\s+לָהֶם|מִיֹּצֵר)"
     )
     learned_malformed_bad: set[str] = set()
     eff_lp = DEFAULT_LEARNING_PATH if learning_path is None else learning_path
@@ -734,9 +770,21 @@ def audit_corpus_process(
             if (era_yr is not None and era_yr > 1926) or "POST_1926_ANACHRONISM" in flags:
                 metrics["post_1926_anachronisms"] += 1
             for via in c.get("cited_via") or []:
-                v_tier, _ = classify_witness_chronology(str(via.get("sefaria_ref") or ""), "")
+                v_ref = str(via.get("sefaria_ref") or "")
+                v_tier, _ = classify_witness_chronology(v_ref, "")
                 if v_tier >= TIER_LATE_ACHARONIM:
                     metrics["tier5plus_cited_via"] += 1
+                if v_ref.startswith(("Siddur ", "Machzor ", "Pesach Haggadah")):
+                    metrics["liturgy_cited_via"] += 1
+            if "Lekach Tov" in sref:
+                metrics["lekach_tov_citations"] += 1
+            s_url_c = str(c.get("source_url") or "")
+            sef_url_c = str(c.get("sefaria_url") or "")
+            if s_url_c and sef_url_c and "sefaria.org/" in s_url_c and "sefaria.org/" in sef_url_c:
+                w1 = s_url_c.split("sefaria.org/")[-1].split("_")[0].split(".")[0]
+                w2 = sef_url_c.split("sefaria.org/")[-1].split("_")[0].split(".")[0]
+                if w1 != w2:
+                    metrics["stale_source_url_mismatches"] += 1
             if c.get("source_text_available", True) and sref and not sref.startswith("External:"):
                 resolved_works.add(disp.split(",")[0].strip())
             elif disp:

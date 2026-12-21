@@ -37,6 +37,7 @@ from smlib.hebrew_norm import (
     skeleton_vav_yod,
     strip_proclitic_prefix,
     strip_proclitics,
+    strip_spurious_leading_dagesh,
 )
 from smlib.hebrew_text import (
     DIACRITICS_RE,
@@ -68,12 +69,94 @@ _SHINGLE_INDEX_CACHE: dict[tuple[str, int], dict[tuple[str, ...], list[tuple[str
 _SHADOW_IDIOM_CACHE: dict[tuple[str, int], dict[tuple[str, str], tuple[str, list[str]]]] = {}
 
 
+# Strictly prefix-free function/stopword stems (matched with 0-3 proclitics via smlib.hebrew_norm).
+_SHADOW_IDIOM_STOPWORDS: frozenset[str] = STOPWORDS_HE | frozenset(
+    {
+        "את",
+        "הוא",
+        "היא",
+        "הם",
+        "הן",
+        "זה",
+        "זו",
+        "זאת",
+        "אלה",
+        "אלו",
+        "עד",
+        "מה",
+        "מי",
+        "כל",
+        "לו",
+        "בו",
+        "בה",
+        "לה",
+        "להם",
+        "להן",
+        "מהם",
+        "מהן",
+        "אלא",
+        "מאד",
+        "מאוד",
+        "אשר",
+        "הנה",
+        "היה",
+        "היתה",
+        "היו",
+        "יהיה",
+        "עצמו",
+        "עצמם",
+        "אליו",
+        "עליו",
+        "עליהם",
+        "אותו",
+        "אותה",
+        "אותם",
+        "אותן",
+        "ממנו",
+        "אף",
+        "בני",
+        "ימי",
+    }
+)
+
+
+def _is_shadow_stopword(tok: str) -> bool:
+    return tok in _SHADOW_IDIOM_STOPWORDS or matches_with_proclitics(tok, _SHADOW_IDIOM_STOPWORDS)
+
+
+def _shadow_idiom_token_key(tok: str, *, allow_strip_vav: bool = False) -> str:
+    """Exact consonantal key for 2-word idioms (optionally stripping only leading conjunction `ו`)."""
+    core = strip_diacritics(tok or "").strip(na.PUNCT_TRIM)
+    if not core or re.search(r"[^\u05D0-\u05EA]", core):
+        return ""
+    if allow_strip_vav and len(core) >= 4 and core.startswith("ו"):
+        return core[1:]
+    return core
+
+
+def _strip_optional_vav_pointed(tok: str) -> str:
+    """Strip only a leading conjunction `ו` from a pointed token and clean any orphaned dagesh."""
+    cons = strip_diacritics(tok)
+    if len(cons) >= 4 and cons.startswith("ו"):
+        i = 1
+        while i < len(tok) and DIACRITICS_RE.match(tok[i]):
+            i += 1
+        return strip_spurious_leading_dagesh(tok[i:])
+    return strip_spurious_leading_dagesh(tok)
+
+
 def build_shadow_idiom_index(
     sqlite_cur: sqlite3.Cursor,
     *,
     categories: tuple[str, ...] = ("tanach", "siddur", "mishnah_tosefta"),
 ) -> dict[tuple[str, str], tuple[str, list[str]]]:
-    """Build a consensus 2-word idiom nikud index from pointed canonical Tanach/Siddur texts."""
+    """Build a high-precision consensus 2-word idiom nikud index from pointed canonical Tanach/Siddur texts.
+
+    Requires BOTH tokens to be non-stopwords, matches exact consonants (allowing only optional
+    leading conjunction `ו` on token 0, never lossy vav/yod collapsing or arbitrary proclitic
+    swaps), requires >= 2 canonical witnesses with >= 0.85 agreement, and rejects phonologically
+    impossible forms.
+    """
     db_file = next(
         (str(row[2] or "") for row in sqlite_cur.execute("PRAGMA database_list").fetchall() if row[1] == "main"),
         "",
@@ -81,7 +164,7 @@ def build_shadow_idiom_index(
     cache_key: tuple[str, int] | None = None
     if db_file:
         epoch = get_sqlite_corpus_epoch(sqlite_cur.connection)
-        cache_key = (f"idiom:{Path(db_file).resolve()}:{','.join(categories)}", epoch)
+        cache_key = (f"idiom_v2:{Path(db_file).resolve()}:{','.join(categories)}", epoch)
         if cache_key in _SHADOW_IDIOM_CACHE:
             return _SHADOW_IDIOM_CACHE[cache_key]
 
@@ -98,19 +181,6 @@ def build_shadow_idiom_index(
     ).fetchall()
     rows = [(sr, ht_v) for sr, cat_v, ht_v in rows_raw if str(cat_v or "") in cat_set]
 
-    def _strip_proclitic_pointed(tok: str) -> str:
-        cons = strip_diacritics(tok)
-        if (
-            len(cons) >= 4
-            and is_valid_proclitic_prefix(cons[0])
-            and strip_proclitics(cons, max_strip=1, min_stem_len=3) != cons
-        ):
-            i = 1
-            while i < len(tok) and DIACRITICS_RE.match(tok[i]):
-                i += 1
-            return tok[i:]
-        return tok
-
     counts: dict[tuple[str, str], Counter[tuple[str, str]]] = defaultdict(Counter)
     sample_ref: dict[tuple[str, str], str] = {}
     for sref, he_txt in rows:
@@ -118,27 +188,37 @@ def build_shadow_idiom_index(
             continue
         cleaned = na.clean_sefaria_for_alignment(str(he_txt).replace("\u05be", " "))
         toks = [t for t in cleaned.split() if na.has_vowel(t)]
-        keys = [_shingle_token_key(t) for t in toks]
         for idx in range(len(toks) - 1):
-            k0, k1 = keys[idx], keys[idx + 1]
-            if not k0 or not k1 or len(k0) < 2 or len(k1) < 2:
-                continue
-            if len(k0) + len(k1) < 5:
-                continue
-            if k0 in STOPWORDS_HE and k1 in STOPWORDS_HE:
-                continue
             _, c0, _ = strip_outer_punct(toks[idx])
             _, c1, _ = strip_outer_punct(toks[idx + 1])
-            p0, p1 = _strip_proclitic_pointed(c0), _strip_proclitic_pointed(c1)
-            sig = (k0, k1)
-            counts[sig][(p0, p1)] += 1
-            sample_ref.setdefault(sig, str(sref))
+            k0_exact = _shadow_idiom_token_key(c0, allow_strip_vav=False)
+            k0_novav = _shadow_idiom_token_key(c0, allow_strip_vav=True)
+            k1 = _shadow_idiom_token_key(c1, allow_strip_vav=False)
+            if not k0_exact or not k1 or len(k0_exact) < 2 or len(k1) < 2:
+                continue
+            if len(k0_exact) + len(k1) < 5:
+                continue
+            if _is_shadow_stopword(k0_exact) or _is_shadow_stopword(k0_novav) or _is_shadow_stopword(k1):
+                continue
+            p0_exact = strip_spurious_leading_dagesh(c0)
+            p1 = strip_spurious_leading_dagesh(c1)
+            if is_phonologically_impossible_nikud(p0_exact, k1) or is_phonologically_impossible_nikud(p1):
+                continue
+            sig_exact = (k0_exact, k1)
+            counts[sig_exact][(p0_exact, p1)] += 1
+            sample_ref.setdefault(sig_exact, str(sref))
+            if k0_novav != k0_exact and len(k0_novav) >= 3:
+                p0_novav = _strip_optional_vav_pointed(c0)
+                if not is_phonologically_impossible_nikud(p0_novav, k1):
+                    sig_nv = (k0_novav, k1)
+                    counts[sig_nv][(p0_novav, p1)] += 1
+                    sample_ref.setdefault(sig_nv, str(sref))
 
     idiom_idx: dict[tuple[str, str], tuple[str, list[str]]] = {}
     for sig, cnt in counts.items():
         total = sum(cnt.values())
         top_pair, top_freq = cnt.most_common(1)[0]
-        if total >= 1 and (top_freq / total) >= 0.85:
+        if total >= 2 and (top_freq / total) >= 0.85:
             idiom_idx[sig] = (sample_ref[sig], [top_pair[0], top_pair[1]])
     if cache_key is not None:
         _SHADOW_IDIOM_CACHE.clear()
@@ -155,17 +235,23 @@ def overlay_shadow_idioms(
     provenance_out: dict[str, Any] | None = None,
     prov_prefix: str = "",
 ) -> int:
-    """Overlay canonical Tanach/Siddur 2-word idiom vocalization (`סוּר מֵרָע`, `עֲשֵׂה טוֹב`) when unanimous."""
+    """Overlay canonical Tanach/Siddur 2-word idiom vocalization (`סוּר מֵרָע`, `עֲשֵׂה טוֹב`) with exact consonant safety."""
     if not idiom_index or len(tok_spans) < 2:
         return 0
     raw_words = [t[2] for t in tok_spans]
-    keys = ["" if na.should_skip_token_nikud(w) else _shingle_token_key(w) for w in raw_words]
+    keys_exact = [
+        "" if na.should_skip_token_nikud(w) else _shadow_idiom_token_key(w, allow_strip_vav=False) for w in raw_words
+    ]
     applied = 0
     for i in range(len(tok_spans) - 1):
-        sig = (keys[i], keys[i + 1])
-        if not sig[0] or not sig[1]:
+        k0, k1 = keys_exact[i], keys_exact[i + 1]
+        if not k0 or not k1:
             continue
-        hit = idiom_index.get(sig)
+        hit = idiom_index.get((k0, k1))
+        if not hit:
+            k0_nv = _shadow_idiom_token_key(raw_words[i], allow_strip_vav=True)
+            if k0_nv and k0_nv != k0:
+                hit = idiom_index.get((k0_nv, k1))
         if not hit:
             continue
         sref, src_toks = hit
@@ -182,28 +268,34 @@ def overlay_shadow_idioms(
             rtok = raw_words[idx]
             st_tok = src_toks[k]
             proj = na.project_nikud_onto_raw(rtok, st_tok)
-            if proj is None:
+            if (
+                proj is None
+                and k == 0
+                and keys_exact[idx].startswith("ו")
+                and len(keys_exact[idx]) == len(strip_diacritics(st_tok)) + 1
+            ):
                 proj = na.project_proclitic_root_nikud(rtok, st_tok)
-            if proj is None:
-                # Handle verse token carrying a leading proclitic absent in raw (`וַעֲשֵׂה` -> `עֲשֵׂה` for `עשה`)
-                st_core = strip_diacritics(st_tok).strip(na.PUNCT_TRIM)
-                rt_core = strip_diacritics(rtok).strip(na.PUNCT_TRIM)
-                if len(st_core) == len(rt_core) + 1 and st_core[1:] == rt_core:
-                    idx_tail = 1
-                    while idx_tail < len(st_tok) and DIACRITICS_RE.match(st_tok[idx_tail]):
-                        idx_tail += 1
-                    st_tail = st_tok[idx_tail:]
-                    proj = na.project_nikud_onto_raw(rtok, st_tail)
-            if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
-                if cur_choices[idx] != proj:
+            if not proj:
+                continue
+            lead_p, core_p, trail_p = strip_outer_punct(proj)
+            clean_core = strip_spurious_leading_dagesh(core_p)
+            clean_p = f"{lead_p}{clean_core}{trail_p}"
+            nxt_c = keys_exact[idx + 1] if idx + 1 < len(keys_exact) else ""
+            if (
+                na.has_vowel(clean_p)
+                and na.strip_nikud(clean_p) == na.strip_nikud(rtok)
+                and na.matches_printer_vowels(rtok, clean_p)
+                and not is_phonologically_impossible_nikud(clean_core, nxt_c)
+            ):
+                if cur_choices[idx] != clean_p:
                     applied += 1
-                cur_choices[idx] = proj
+                cur_choices[idx] = clean_p
                 layer_tags[idx] = "shadow_idiom_overlay"
                 if provenance_out is not None and prov_prefix:
                     provenance_out[f"{prov_prefix}:{idx}"] = {
                         "layer": "shadow_idiom_overlay",
                         "source_ref": sref,
-                        "pointed": proj,
+                        "pointed": clean_p,
                     }
     return applied
 
@@ -1668,18 +1760,32 @@ def apply_collocation_guardrails(
             layer_tags[i] not in _PROTECTED_OVERLAY_TAGS
             and w.endswith("ו")
             and len(w) >= 4
+            and not w.startswith(("ב", "ל", "כ", "מ"))
             and choices[i].rstrip(".,;:?!()[]\"'״׳–—- ").endswith("וֹ")
             and i + 1 < n
             and stripped[i + 1] in ("את", "אותו", "אותה", "אותם", "אותן")
         ):
-            verb_3pl_opt = next(
-                (
-                    o
-                    for o in opts
-                    if o.rstrip(".,;:?!()[]\"'״׳–—- ").endswith("וּ") and na.strip_nikud(o) == na.strip_nikud(rtok)
-                ),
-                None,
-            )
+            nxt_c_val = stripped[i + 1]
+            cand_3pl = [
+                o
+                for o in opts
+                if o.rstrip(".,;:?!()[]\"'״׳–—- ").endswith("וּ")
+                and na.strip_nikud(o) == na.strip_nikud(rtok)
+                and not is_phonologically_impossible_nikud(o, nxt_c_val)
+            ]
+            verb_3pl_opt = None
+            if cand_3pl:
+                if w.startswith("ש"):
+                    verb_3pl_opt = next(
+                        (
+                            o
+                            for o in cand_3pl
+                            if o.lstrip(".,;:?!()[]\"'״׳–—- ").startswith(("שׁ\u05b6", "ש\u05b6\u05c1"))
+                        ),
+                        cand_3pl[0],
+                    )
+                else:
+                    verb_3pl_opt = cand_3pl[0]
             if verb_3pl_opt:
                 choices[i] = verb_3pl_opt
                 layer_tags[i] = "valency_3pl_verb_over_3ms_noun"
@@ -1728,6 +1834,8 @@ def apply_collocation_guardrails(
                     repaired_core = "כַּמָּה"
                 elif phon_defect == "post_she_heh_shva":
                     repaired_core = ch_core.replace("ה\u05b0יו", "ה\u05b8יו", 1)
+                elif phon_defect in ("word_initial_non_bgdkft_dagesh", "dagesh_after_initial_shuruk_vav"):
+                    repaired_core = strip_spurious_leading_dagesh(ch_core)
                 elif w in learned_canonicals:
                     repaired_core = learned_canonicals[w]
                 else:

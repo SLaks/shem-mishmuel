@@ -30,6 +30,7 @@ if __package__ in (None, ""):
     from smlib.works_registry import get_works_registry
     from smlib.hebrew_norm import (
         STOPWORDS_HE,
+        core_hebrew_stem,
         expand_search_abbreviations,
         fold_final_letters,
         norm_search_text,
@@ -46,6 +47,7 @@ else:
     from .works_registry import get_works_registry
     from .hebrew_norm import (
         STOPWORDS_HE,
+        core_hebrew_stem,
         expand_search_abbreviations,
         fold_final_letters,
         norm_search_text,
@@ -92,6 +94,32 @@ def _content_stem(word: str) -> str:
     st = _fold_suffix_mem_nun(strip_proclitics(w, max_strip=2, min_stem_len=3))
     sk = skeleton_word_clean(st) or st
     return _fold_suffix_mem_nun(sk)
+
+
+def _canonicalize_midrash_ref(sref: str) -> str:
+    """Fold alternate `Bereishit Rabbah` spelling onto canonical Sefaria `Bereshit Rabbah`."""
+    if sref.startswith("Bereishit Rabbah"):
+        return "Bereshit Rabbah" + sref[len("Bereishit Rabbah") :]
+    return sref
+
+
+def _core_stem_for_tok(word: str) -> str:
+    norm = norm_search_text(expand_search_abbreviations(word))
+    if not norm:
+        return ""
+    w = norm.split()[0]
+    if len(w) < 3 or w in STOPWORDS_HE:
+        return ""
+    cs = core_hebrew_stem(w, fold_finals=True)
+    # Handle compound feminine-plural + possessive suffixes (`גזירותיהם` -> `גזירות` -> `גזיר`, `גזירתם` -> `גזיר`)
+    for suf in ("ות", "תמ", "תנ", "תי", "תו", "תה"):
+        if len(cs) - len(suf) >= 3 and cs.endswith(suf):
+            cs = cs[: -len(suf)]
+            break
+    if len(cs) < 3 or cs in STOPWORDS_HE:
+        return ""
+    sk = skeleton_word_clean(cs) or cs
+    return _fold_suffix_mem_nun(sk) if len(sk) >= 2 and sk not in STOPWORDS_HE else ""
 
 
 def _tokenize_with_spans(text: str) -> list[tuple[int, int, str, str]]:
@@ -188,6 +216,8 @@ def build_corpus_quote_memory(
 
     # Map signature tuple -> {sefaria_ref: {"mids": set, "roles": list, "cats": list, "sample": str}}
     sig_stats: dict[tuple[str, ...], dict[str, dict[str, Any]]] = defaultdict(dict)
+    # Morphological core-stem bag signatures (catches inflected Chazal allusions like `והחשיכו עיני ישראל בגזירתם`)
+    core_bag_stats: dict[tuple[str, ...], dict[str, dict[str, Any]]] = defaultdict(dict)
     # Track Tier >= TIER_EARLY_ACHARONIM secondary refs separately so they never win as standalone primary entries,
     # while still being captured in `canonical_over_refs` and `witness_canonical_map`.
     secondary_by_sig: dict[tuple[str, ...], set[str]] = defaultdict(set)
@@ -209,7 +239,7 @@ def build_corpus_quote_memory(
                     continue
             if cit.get("source_provider", "sefaria") != "sefaria" or not cit.get("source_text_available", True):
                 continue
-            sref = str(cit.get("sefaria_ref") or "").strip()
+            sref = _canonicalize_midrash_ref(str(cit.get("sefaria_ref") or "").strip())
             if not sref:
                 continue
             cit_cat = str(cit.get("category") or "")
@@ -226,6 +256,24 @@ def build_corpus_quote_memory(
                 toks = [st for _, _, _, st in _tokenize_with_spans(ex) if st]
                 if len(toks) < 2:
                     continue
+                if not is_secondary_witness:
+                    c_stems = list(
+                        dict.fromkeys(
+                            cs for _, _, raw_w, _ in _tokenize_with_spans(ex) if (cs := _core_stem_for_tok(raw_w))
+                        )
+                    )
+                    if 3 <= len(c_stems) <= 6:
+                        for i_cs in range(max(0, len(c_stems) - 3 + 1)):
+                            sub_bag = tuple(sorted(c_stems[i_cs : i_cs + min(4, len(c_stems) - i_cs)]))
+                            if len(sub_bag) >= 3:
+                                c_rec = core_bag_stats[sub_bag].setdefault(
+                                    sref,
+                                    {"mids": set(), "roles": [], "cats": [], "sample": trim_word_boundary(ex, 160)},
+                                )
+                                c_rec["mids"].add(mid)
+                                c_rec["roles"].append(role)
+                                if cit_cat:
+                                    c_rec["cats"].append(cit_cat)
                 # Extract 2..4 word contiguous content windows capped to avoid bloat
                 for n in (3, 4):
                     for i in range(max(0, len(toks) - n + 1)):
@@ -340,16 +388,40 @@ def build_corpus_quote_memory(
                     }
                 )
 
+    core_stem_entries: list[dict[str, Any]] = []
+    for c_sig, by_ref in sorted(core_bag_stats.items(), key=lambda kv: (-len(kv[0]), kv[0])):
+        if len(by_ref) != 1:
+            continue
+        sref, info = next(iter(by_ref.items()))
+        mid_cnt = len(info["mids"])
+        min_df = min((_sqlite_rare_df(sqlite_cur, st, df_cache) for st in c_sig), default=9999)
+        if not ((mid_cnt >= 2 and min_df < 60) or (len(c_sig) >= 4 and min_df < 40)):
+            continue
+        top_role = max(set(info["roles"]), key=info["roles"].count)
+        core_stem_entries.append(
+            {
+                "core_stems": list(c_sig),
+                "sefaria_ref": sref,
+                "default_role": top_role,
+                "distinct_maamarim": mid_cnt,
+                "min_sqlite_df": min_df if min_df < 9999 else None,
+                "sample_he": info["sample"],
+            }
+        )
+
     witness_canonical_map = {
         sec_r: next(iter(prim_set)) for sec_r, prim_set in sorted(wmap_votes.items()) if len(prim_set) == 1
     }
     entries.sort(key=lambda e: (-len(e["stems"]), -e["distinct_maamarim"], e["sefaria_ref"], e["stems"]))
+    core_stem_entries.sort(key=lambda e: (-len(e["core_stems"]), -e["distinct_maamarim"], e["sefaria_ref"]))
     mem_doc = {
         "schema_version": SCHEMA_VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "entry_count": len(entries),
+        "core_stem_entry_count": len(core_stem_entries),
         "witness_canonical_map": witness_canonical_map,
         "entries": entries,
+        "core_stem_entries": core_stem_entries,
     }
     if write and eff_out is not None:
         atomic_write_json(eff_out, mem_doc, indent=2)
@@ -376,7 +448,8 @@ def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list
     Returns `[(char_start, char_end, sefaria_ref, default_role), ...]`.
     """
     entries = memory_doc.get("entries") or []
-    if not raw_text or not entries:
+    core_entries = memory_doc.get("core_stem_entries") or []
+    if not raw_text or (not entries and not core_entries):
         return []
 
     toks = _tokenize_with_spans(raw_text)
@@ -416,6 +489,44 @@ def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list
                     ce_span -= 1
                 if ce_span > cs_span:
                     hits.append((cs_span, ce_span, ent["sefaria_ref"], ent.get("default_role", "proof_text")))
+
+    # Inflection-tolerant morphological core-stem window match (e.g. `והחשיכו עיני ישראל בגזירתם` -> `Bereshit Rabbah 2:4`)
+    if core_entries:
+        core_toks = [
+            (i, cs, ce, raw, cst) for i, (cs, ce, raw, _st) in enumerate(toks) if (cst := _core_stem_for_tok(raw))
+        ]
+        if len(core_toks) >= 3:
+            by_rare_core: dict[str, list[dict[str, Any]]] = defaultdict(list)
+            for ce_ent in core_entries:
+                c_list = ce_ent.get("core_stems") or []
+                if len(c_list) >= 3:
+                    for cst in c_list:
+                        by_rare_core[cst].append(ce_ent)
+            seen_core_hits: set[tuple[int, int, str]] = set()
+            for idx_ct, (ti, _cs_i, _ce_i, _raw_i, cst) in enumerate(core_toks):
+                cand_ents = by_rare_core.get(cst)
+                if not cand_ents:
+                    continue
+                for ce_ent in cand_ents:
+                    req_set = set(ce_ent["core_stems"])
+                    win_end = min(len(core_toks), idx_ct + len(req_set) + 3)
+                    matched_toks = [
+                        ct for ct in core_toks[idx_ct:win_end] if ct[4] in req_set and (ct[0] - ti) <= len(req_set) + 4
+                    ]
+                    matched_stems = {ct[4] for ct in matched_toks}
+                    if req_set <= matched_stems and matched_toks:
+                        cs_span = matched_toks[0][1]
+                        ce_span = matched_toks[-1][2]
+                        while cs_span < ce_span and raw_text[cs_span] in '(["״”’':
+                            cs_span += 1
+                        while ce_span > cs_span and raw_text[ce_span - 1] in '.,;:?!)]"״“‘':
+                            ce_span -= 1
+                        hk = (cs_span, ce_span, ce_ent["sefaria_ref"])
+                        if ce_span > cs_span and hk not in seen_core_hits:
+                            seen_core_hits.add(hk)
+                            hits.append(
+                                (cs_span, ce_span, ce_ent["sefaria_ref"], ce_ent.get("default_role", "proof_text"))
+                            )
 
     # Deduplicate overlapping hits preferring longer spans
     hits.sort(key=lambda h: (-(h[1] - h[0]), h[0]))

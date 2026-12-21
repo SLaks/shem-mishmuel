@@ -114,7 +114,7 @@ Deterministic Cross-Year Chronological Evolution (`5670-5686`) & Calendar-Bridge
 - `norm_quotes(text)`, `expand_divine_name(text, *, include_elokim=True)`, `fold_final_letters(text)`, `expand_piotrkow_contractions(text)`, `expand_search_abbreviations(text, *, include_aramaic=True)`.
 - `norm_search_text(text, *, expand_abbr=False, normalize_divine=True, fold_finals=False)` and `norm_cons(text)` (HTML-clean + `norm_search_consonants` + `expand_divine_name`): maqaf-safe consonantal normalization unifying Divine-Name spellings and collapsing punctuation to spaces.
 - `skeleton_vav_yod(text)`, `strip_proclitics(word, *, max_strip=2, min_stem_len=3)`, `is_valid_proclitic_prefix(prefix)`, `canonical_prefix_free_stem(token, *, min_core_len=2, known_roots=())`, `strip_proclitic_prefix(token, known_stems, *, allow_leading_he_drop=True)`, `expand_proclitic_stem_map(token, stem_map, *, exceptions=None, allow_leading_he_drop=False)`, `expand_proclitic_options_map(token, options_map, *, exceptions=None, allow_leading_he_drop=False)`, `matches_with_proclitics(token, stems)`, `point_proclitic_prefix(prefix, pointed_stem)`, `deduplicate_proclitic_aliases(aliases, *, known_roots=(), min_core_len=2)`, `core_hebrew_stem(word, *, fold_finals=False)`, `aramaic_stem_norm(word)`, `aramaic_skeleton(text)`, `stem_hebrew_word(word, *, aramaic=False, skeleton=True, fold_finals=False)`, `tokenize_hebrew(...)`.
-- `parse_hebrew_gematria(tok, *, max_val=1500)`, `parse_canonical_hebrew_gematria(tok, *, max_val=1500)` (strict hundreds-tens-units order), `int_to_hebrew_gematria(n)`, `center_excerpt(raw_he, query_text, *, max_len=560, anchor_char_pos=None)`.
+- `parse_hebrew_gematria(tok, *, max_val=1500)`, `parse_canonical_hebrew_gematria(tok, *, max_val=1500)` (strict hundreds-tens-units order), `int_to_hebrew_gematria(n)`, `center_excerpt(raw_he, query_text, *, max_len=560, anchor_char_pos=None)`, `is_phonologically_impossible_nikud(tok, next_cons="")`, `strip_spurious_leading_dagesh(tok)`.
 
 ---
 
@@ -273,3 +273,8 @@ Adaptive quote-worthiness gate (`evaluate_citation_worthiness()`, `compute_prose
 
 ## `smlib/year_refs.py`
 Offline canonical Sefaria-chapter -> Hebrew-year mapping for dated *Sefat Emet* (`1,785` chapters) and *Shem MiShmuel* (`838` chapters) sections backed by static `scripts/smlib/year_ref_map.json`: `YEAR_REF_MAP_PATH`, `load_year_ref_map()`, `lookup_year_he()`, `is_year_indexed_ref()`, `has_hebrew_year()`, `normalize_sefat_emet_year_header()`, and `build_year_ref_map()`.
+
+---
+
+## `smlib/disciple_witnesses.py`
+Registry- and `AdaptiveLearningStore`-backed oral-master -> printed disciple-witness resolver (`DEFAULT_REGISTRY_PATH`, `clear_disciple_rules_cache()`, `load_disciple_witness_rules()`, `detect_oral_master_rule()`, `make_disciple_witness_key()`, `find_disciple_witness_matches()`, `record_disciple_witness_learning()`) matching oral Chassidic masters (`harim_gur`, `kotzk`, `peshischa` in `local_db/authority_cues_registry.json`) to printed disciple works (`Sefat Emet`, `Peri Tzadik`, `Tiferet Shlomo`, `Mei HaShiloach`) via BM25 FTS5 + attribution-marker verification + `core_citation.learned_disciple_witnesses`.

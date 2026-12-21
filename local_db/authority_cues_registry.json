@@ -360,10 +360,28 @@
       "category": "rishonim",
       "aliases_he": [
         "תרגום אונקלוס",
-        "תרגום"
+        "תרגום יונתן",
+        "תרגום",
+        "אונקלוס"
       ],
-      "sefaria_book_prefixes": [],
-      "status": "active"
+      "sefaria_book_prefixes": [
+        "Onkelos %",
+        "Targum Jonathan%",
+        "Targum Pseudo-Jonathan%",
+        "Targum %"
+      ],
+      "status": "active",
+      "zone_rule": {
+        "zone_id": "targum",
+        "allowed_sefaria_prefixes": [
+          "Onkelos ",
+          "Targum "
+        ],
+        "allowed_categories": [],
+        "allow_embedded_tanach": true,
+        "is_explicit": true,
+        "merge_window": 3
+      }
     },
     {
       "authority_id": "rashi",
@@ -371,7 +389,8 @@
       "aliases_he": [
         "רש\"י",
         "פירוש רש\"י",
-        "פירש\"י"
+        "פירש\"י",
+        "פרש\"י"
       ],
       "sefaria_book_prefixes": [
         "Rashi on %"
@@ -3027,6 +3046,67 @@
     {
       "token_he": "הרמ\"ע",
       "count": 2
+    }
+  ],
+  "disciple_witness_rules": [
+    {
+      "master_id": "harim_gur",
+      "master_he": "חידושי הרי\"ם מגור",
+      "aliases_he": [
+        "הרי\"ם",
+        "הרי\"מ",
+        "חידושי הרי\"ם",
+        "חדושי הרי\"ם",
+        "אדמו\"ר מגור",
+        "אדומו\"ר מגור",
+        "הרבי מגור"
+      ],
+      "disciple_sefaria_prefixes": [
+        "Sefat Emet%"
+      ],
+      "attribution_markers_he": [
+        "אא\"ז",
+        "מו\"ז",
+        "אמו\"ז"
+      ]
+    },
+    {
+      "master_id": "kotzk",
+      "master_he": "הרבי מקוצק",
+      "aliases_he": [
+        "קוצק",
+        "קאצק"
+      ],
+      "disciple_sefaria_prefixes": [
+        "Sefat Emet%",
+        "Peri Tzadik%"
+      ],
+      "attribution_markers_he": [
+        "קאצק",
+        "קוצק",
+        "קאצ"
+      ]
+    },
+    {
+      "master_id": "peshischa",
+      "master_he": "רבי שמחה בונם מפרשיסחא והיהודי הקדוש",
+      "aliases_he": [
+        "פרשיסחא",
+        "פשיסחא",
+        "היהודי הקדוש"
+      ],
+      "disciple_sefaria_prefixes": [
+        "Sefat Emet%",
+        "Peri Tzadik%",
+        "Tiferet Shlomo%",
+        "Mei HaShiloach%"
+      ],
+      "attribution_markers_he": [
+        "פרשיסחא",
+        "פשיסחא",
+        "בונם",
+        "היהודי"
+      ]
     }
   ]
 }

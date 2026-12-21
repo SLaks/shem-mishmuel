@@ -997,6 +997,7 @@ _TANNAITIC_MISHNAH_PREFIXES: tuple[str, ...] = (
     "Soferim ",
 )
 _MISHNAH_TAMID_RE = re.compile(r"^Tamid\s+(\d+):\d+")
+_MISHNAH_AVOT_RE = re.compile(r"^Avot\s+\d+:\d+")
 
 
 def is_canonical_mishnah_tosefta_ref(sefaria_ref: str) -> bool:
@@ -1005,6 +1006,8 @@ def is_canonical_mishnah_tosefta_ref(sefaria_ref: str) -> bool:
     if not sref or sref.startswith("Mishnah Berurah"):
         return False
     if sref.startswith(_TANNAITIC_MISHNAH_PREFIXES):
+        return True
+    if _MISHNAH_AVOT_RE.match(sref):
         return True
     m_tamid = _MISHNAH_TAMID_RE.match(sref)
     return bool(m_tamid and int(m_tamid.group(1)) < 25)

@@ -729,6 +729,64 @@
       "target_pointed": "הַעְלָמָה",
       "allow_proclitics": true,
       "require_prev_window": {"radius": 3, "match_proclitics": true, "tokens": ["לשון", "לעלם", "לעולם", "הסתר", "העלם"]}
+    },
+    {
+      "rule_id": "colloc_midat_construct",
+      "stem": "מדת",
+      "target_pointed": "מִדַּת",
+      "allow_proclitics": true,
+      "require_chosen_contains": ["\u05b9"],
+      "forbid_window": {
+        "radius": 2,
+        "match_proclitics": false,
+        "tokens": ["שתי", "שני", "שלש", "שלשה", "ארבע", "ארבעה", "חמש", "חמשה", "שש", "ששה", "שבע", "שבעה", "שמנה", "עשר", "י\"ג", "שבעים", "הרעות", "הטובות", "הקדושות", "העליונות", "התחתונות", "האלו", "אלו"]
+      }
+    },
+    {
+      "rule_id": "colloc_mimah",
+      "stem": "ממה",
+      "target_pointed": "מִמָּה",
+      "allowed_prefixes": ["", "ו"],
+      "require_chosen_contains": ["מָמָ"]
+    },
+    {
+      "rule_id": "colloc_hitorerut_defective",
+      "stem": "התעוררת",
+      "target_pointed": "הִתְעוֹרְרֻת",
+      "allow_proclitics": true,
+      "forbid_prev": ["את", "שאת"]
+    },
+    {
+      "rule_id": "colloc_tardemat_pl",
+      "stem": "תרדמתם",
+      "target_pointed": "תַּרְדֵּמָתָם",
+      "allow_proclitics": true
+    },
+    {
+      "rule_id": "colloc_tardemat_f",
+      "stem": "תרדמתה",
+      "target_pointed": "תַּרְדֵּמָתָהּ",
+      "allow_proclitics": true
+    },
+    {
+      "rule_id": "colloc_hetzeru_dative",
+      "stem": "הצרו",
+      "target_pointed": "הֵצֵרוּ",
+      "allowed_prefixes": ["", "ו", "ש", "וש"],
+      "require_next": ["להם", "לו", "לנו", "לישראל", "להן"]
+    },
+    {
+      "rule_id": "colloc_dachik",
+      "stem": "דחיק",
+      "target_pointed": "דָחִיק",
+      "allowed_prefixes": ["", "ו", "ד", "ש"]
+    },
+    {
+      "rule_id": "colloc_meitzer",
+      "stem": "מיצר",
+      "target_pointed": "מֵיצֵר",
+      "allowed_prefixes": ["", "ו", "ש", "ה"],
+      "require_chosen_contains": ["יֹּצ", "יּוֹצ"]
     }
   ]
 }
