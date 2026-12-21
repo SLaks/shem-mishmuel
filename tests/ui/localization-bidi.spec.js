@@ -69,11 +69,81 @@ test.describe("Bilingual Localization (עב | EN) & BiDi Isolation", () => {
     await expect(toc.getByText('Year תער"א').first()).toBeVisible();
     await expect(toc.getByText("Year 5671")).toHaveCount(0);
 
-    // Top bar displays current Hebrew year and piece title, hides on scroll down, reveals on scroll up
+    // Top bar displays logo, subtitle hierarchy, GitHub link, uniform non-wrapping toolbar, and current Hebrew year/title
+    await expect(page.locator(".brand-logo-svg")).toBeVisible();
+    await expect(page.locator(".brand-sub")).toBeVisible();
+    const ghLink = page.locator("#btn-github-link");
+    await expect(ghLink).toBeVisible();
+    await expect(ghLink).toHaveAttribute("href", "https://github.com/SLaks/shem-mishmuel");
+    const trustPill = page.locator("#btn-audit-modal");
+    await expect(trustPill).toBeVisible();
+    await expect(trustPill).toContainText(/verified/i);
+    const checkHeaderFit = async () => {
+      const res = await page.locator("header.top-bar .top-bar-inner").evaluate((inner) => {
+        const brand = inner.querySelector(".brand-group");
+        const nav = inner.querySelector(".main-tabs");
+        const bar = inner.querySelector("#toolbar-actions");
+        if (!brand || !nav || !bar) return null;
+        const br = brand.getBoundingClientRect();
+        const nr = nav.getBoundingClientRect();
+        const tr = bar.getBoundingClientRect();
+        const controls = Array.from(bar.querySelectorAll("button, a")).filter((el) => {
+          const r = el.getBoundingClientRect();
+          return r.width > 0 && r.height > 0;
+        });
+        const heights = controls.map((c) => Math.round(c.getBoundingClientRect().height));
+        const allSameHeight = heights.every((h) => Math.abs(h - heights[0]) <= 1);
+        const navOverlapsBar =
+          Math.min(nr.right, tr.right) - Math.max(nr.left, tr.left) > 1;
+        const navOverlapsBrand =
+          Math.min(nr.right, br.right) - Math.max(nr.left, br.left) > 1;
+        let childOverflow = false;
+        for (const c of controls) {
+          const cr = c.getBoundingClientRect();
+          for (const ch of c.children) {
+            const chr = ch.getBoundingClientRect();
+            if (chr.width === 0 || chr.height === 0) continue;
+            if (chr.left < cr.left - 1 || chr.right > cr.right + 1 || chr.bottom > cr.bottom + 1) {
+              childOverflow = true;
+            }
+          }
+        }
+        return { allSameHeight, heights, navOverlapsBar, navOverlapsBrand, childOverflow };
+      });
+      expect(res).not.toBeNull();
+      expect(res.allSameHeight).toBe(true);
+      expect(res.navOverlapsBar).toBe(false);
+      expect(res.navOverlapsBrand).toBe(false);
+      expect(res.childOverflow).toBe(false);
+    };
+    await checkHeaderFit();
+    for (const width of [1024, 1150, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      await checkHeaderFit();
+    }
+    await page.setViewportSize({ width: 1280, height: 720 });
     const topBarPiece = page.locator(".topbar-current-piece");
     const progressBar = page.locator("#reading-progress-bar");
     await expect(topBarPiece).toBeVisible();
     await expect(topBarPiece).toContainText(firstMaamar.title.header_he);
+
+    // Header navigation tab positions stay pixel-consistent between Reader and other main tabs
+    const getMainTabBoxes = () =>
+      page.locator(".main-tabs .main-tab").evaluateAll((els) =>
+        els.map((el) => {
+          const r = el.getBoundingClientRect();
+          return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) };
+        })
+      );
+    const readerTabBoxes = await getMainTabBoxes();
+    for (const tabRoute of ["/topics", "/sources", "/themes"]) {
+      await page.goto(tabRoute);
+      await expect(page.locator(".main-tabs .main-tab").first()).toBeVisible();
+      const otherTabBoxes = await getMainTabBoxes();
+      expect(otherTabBoxes).toEqual(readerTabBoxes);
+    }
+    await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
+    await waitForReaderReady(page, firstMaamar.title.header_he);
     const topBarH = await page
       .locator("header.top-bar")
       .evaluate((el) => el.getBoundingClientRect().height);

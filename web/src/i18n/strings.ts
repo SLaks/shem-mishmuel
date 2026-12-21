@@ -24,6 +24,7 @@ export interface UiStrings {
   readonly brandEmblem: string;
   readonly brandMain: string;
   readonly brandSub: string;
+  readonly brandSubShort: string;
   readonly brandHomeTitle: string;
   readonly mainNavAria: string;
   readonly tabReader: string;
@@ -35,8 +36,10 @@ export interface UiStrings {
   readonly tabThemes: string;
   readonly tabThemesShort: string;
   readonly auditBtnTitle: string;
+  readonly githubLinkTitle: string;
   readonly trustDefault: string;
   readonly trustSummary: (m: number, links: number) => string;
+  readonly trustCompact: (m: number, links: number) => string;
   readonly langSwitchTitle: string;
   readonly nikudBtn: string;
   readonly nikudBtnTitle: string;
@@ -690,6 +693,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     brandEmblem: "ש״מ",
     brandMain: "שם משמואל",
     brandSub: "רבי שמואל בורנשטיין מסוכטשוב · מהדורת עיון מנוקדת ומקושרת",
+    brandSubShort: "סוכטשוב · מהדורת עיון",
     brandHomeTitle: "חזרה לתחילת הספר",
     mainNavAria: "ניווט ראשי",
     tabReader: "עיון בספר",
@@ -701,9 +705,11 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     tabThemes: "חבורות ונושאים משותפים",
     tabThemesShort: "חבורות",
     auditBtnTitle: "צפה בדו״ח האימות העיוור ומקורות המהדורה",
+    githubLinkTitle: "קוד המקור ב-GitHub",
     trustDefault: "אימות עיוור פעיל",
     trustSummary: (m, links) =>
-      `${String(m)} מאמרים · ${String(links)} קישורים מאומתים`,
+      `${m.toLocaleString("en-US")} מאמרים · ${links.toLocaleString("en-US")} קישורים מאומתים`,
+    trustCompact: (_m, links) => `${links.toLocaleString("en-US")} מאומתים`,
     langSwitchTitle: "שפת תוויות הממשק: עברית / English (L)",
     nikudBtn: "ניקוד",
     nikudBtnTitle: "הצג / הסתר ניקוד במקור (N)",
@@ -1545,6 +1551,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     brandMain: "Shem MiShmuel",
     brandSub:
       "R' Shmuel Bornsztain of Sochatchov · Vocalized & Blind-Verified Edition",
+    brandSubShort: "Sochatchov · Study Edition",
     brandHomeTitle: "Return to first discourse",
     mainNavAria: "Primary navigation",
     tabReader: "Sefer Reader",
@@ -1556,9 +1563,11 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     tabThemes: "Thematic Pathways",
     tabThemesShort: "Pathways",
     auditBtnTitle: "View Blind Verification Report & Edition Provenance",
+    githubLinkTitle: "Source code on GitHub",
     trustDefault: "Blind Verification Active",
     trustSummary: (m, links) =>
-      `${String(m)} Discourses · ${String(links)} Verified Links`,
+      `${m.toLocaleString("en-US")} Discourses · ${links.toLocaleString("en-US")} Verified Links`,
+    trustCompact: (_m, links) => `${links.toLocaleString("en-US")} verified`,
     langSwitchTitle: "UI Labels Language: Hebrew / English (L)",
     nikudBtn: "Nikud",
     nikudBtnTitle: "Show / Hide Vowel Points (Nikud) in Source (N)",

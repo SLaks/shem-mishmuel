@@ -3,14 +3,19 @@ import { getMistakeCount } from "../../../mistake-store.js";
 import { formatHebrewYearDisplay, getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { ActiveView } from "../../types/corpus.ts";
+import { safeHttpUrl } from "../../utils/format.ts";
 import {
   BookmarkIcon,
+  BrandLogo,
   DisplayPrefsIcon,
   FlagIcon,
+  GitHubIcon,
   SearchIcon,
   TocIcon,
   VerificationSeal,
 } from "../common/Icons.tsx";
+
+const GITHUB_REPO_URL = safeHttpUrl("https://github.com/SLaks/shem-mishmuel");
 
 interface MainTabSpec {
   readonly view: ActiveView;
@@ -50,6 +55,7 @@ export const TopBar = memo(function TopBar(): ReactNode {
   const mistakeCount = mistakeRevision >= 0 ? getMistakeCount() : 0;
 
   let trustText = dict.trustDefault;
+  let trustCompactText = "";
   if (manifest?.verification_summary !== undefined) {
     const vs = manifest.verification_summary;
     const totalVerifiedLinks =
@@ -57,6 +63,7 @@ export const TopBar = memo(function TopBar(): ReactNode {
       vs.citations_verified_blind_agent +
       vs.parallels_verified_blind_agent;
     trustText = dict.trustSummary(vs.total_maamarim, totalVerifiedLinks);
+    trustCompactText = dict.trustCompact(vs.total_maamarim, totalVerifiedLinks);
   }
 
   const tabs: readonly MainTabSpec[] = [
@@ -83,51 +90,215 @@ export const TopBar = memo(function TopBar(): ReactNode {
   ];
 
   return (
-    <div className="top-bar-inner">
-      <div className="header-start">
+    <>
+      <div className="top-bar-inner">
+        <div className="header-start">
+          <button
+            type="button"
+            id="btn-mobile-toc"
+            className="mobile-bar-btn mobile-only"
+            aria-controls="toc-sidebar"
+            aria-expanded={isMobileTocOpen}
+            title={dict.mobileTocTitle}
+            aria-label={dict.mobileTocTitle}
+            dir={dir}
+            onClick={() => actions.toggleMobileToc?.()}
+          >
+            <TocIcon size={18} className="btn-svg-icon" />
+            <span className="mobile-btn-label" dir={dir}>
+              {dict.mobileTocShort}
+            </span>
+          </button>
+
+          <a
+            className="brand-group"
+            id="brand-home"
+            href="/"
+            title={dict.brandHomeTitle}
+            dir={dir}
+          >
+            <div className="brand-emblem" aria-hidden="true">
+              <BrandLogo size={38} />
+            </div>
+            <div className="brand-titles" dir={dir}>
+              <h1 className="brand-main" dir={dir}>
+                {dict.brandMain}
+              </h1>
+              <span className="brand-sub" dir={dir} title={dict.brandSub}>
+                {dict.brandSubShort}
+              </span>
+            </div>
+          </a>
+        </div>
+
         <button
           type="button"
-          id="btn-mobile-toc"
-          className="mobile-bar-btn mobile-only"
-          aria-controls="toc-sidebar"
-          aria-expanded={isMobileTocOpen}
-          title={dict.mobileTocTitle}
-          aria-label={dict.mobileTocTitle}
+          id="btn-mobile-controls"
+          className={`mobile-bar-btn mobile-only${isMobileControlsOpen ? " active" : ""}`}
+          aria-controls="toolbar-actions"
+          aria-expanded={isMobileControlsOpen}
+          title={dict.mobileDisplayTitle}
+          aria-label={dict.mobileDisplayTitle}
           dir={dir}
-          onClick={() => actions.toggleMobileToc?.()}
+          onClick={() => actions.toggleMobileControls?.()}
         >
-          <TocIcon size={18} className="btn-svg-icon" />
+          <DisplayPrefsIcon size={16} className="btn-svg-icon" />
           <span className="mobile-btn-label" dir={dir}>
-            {dict.mobileTocShort}
+            {dict.mobileDisplayShort}
           </span>
         </button>
 
-        <a
-          className="brand-group"
-          id="brand-home"
-          href="/"
-          title={dict.brandHomeTitle}
+        <nav className="main-tabs" aria-label={dict.mainNavAria} dir={dir}>
+          {tabs.map((tab) => {
+            const isActive = activeView === tab.view;
+            return (
+              <a
+                key={tab.view}
+                className={`main-tab${isActive ? " active" : ""}`}
+                data-view={tab.view}
+                href={mainTabHrefs[tab.view]}
+                aria-current={isActive ? "page" : undefined}
+                title={tab.fullLabel}
+                dir={dir}
+              >
+                <span className="tab-label-full" dir={dir}>
+                  {tab.fullLabel}
+                </span>
+                <span className="tab-label-short" dir={dir}>
+                  {tab.shortLabel}
+                </span>
+              </a>
+            );
+          })}
+        </nav>
+
+        <div
+          id="toolbar-actions"
+          className={`toolbar-actions${isMobileControlsOpen ? " mobile-open" : ""}`}
           dir={dir}
         >
-          <div className="brand-emblem" dir={dir}>
-            {dict.brandEmblem}
-          </div>
-          <div className="brand-titles" dir={dir}>
-            <h1 className="brand-main" dir={dir}>
-              {dict.brandMain}
-            </h1>
-            <span className="brand-sub" dir={dir}>
-              {dict.brandSub}
+          <button
+            type="button"
+            id="btn-open-search"
+            className="icon-btn"
+            title={dict.searchBtnTitle}
+            aria-label={dict.searchBtnTitle}
+            dir={dir}
+            onClick={() => actions.openSearchModal?.()}
+          >
+            <SearchIcon size={17} />
+            <span className="btn-label-inline" dir={dir}>
+              {dict.searchBtnShort}
             </span>
-          </div>
-        </a>
+          </button>
 
-        {(pieceYearHe !== "" || pieceTitleHe !== "") && (
+          <button
+            type="button"
+            id="btn-open-study"
+            className="icon-btn"
+            title={dict.studyHubBtnTitle}
+            aria-label={dict.studyHubBtnTitle}
+            dir={dir}
+            onClick={() => actions.openStudyHubModal?.()}
+          >
+            <BookmarkIcon size={17} />
+            <span className="btn-label-inline" dir={dir}>
+              {dict.studyHubBtnShort}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-open-mistakes"
+            className="icon-btn"
+            title={dict.mistakesBtnTitle}
+            aria-label={dict.mistakesBtnTitle}
+            dir={dir}
+            onClick={() => actions.openMistakeReportFromTopbar?.()}
+          >
+            <FlagIcon size={17} />
+            <span className="mobile-only-label" dir={dir}>
+              {dict.mistakesBtnShort}
+            </span>
+            <span
+              id="mistakes-count-badge"
+              className={`mistakes-count-badge${mistakeCount === 0 ? " hidden" : ""}`}
+              aria-hidden="true"
+            >
+              {mistakeCount}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-display-prefs"
+            className={`icon-btn${isDisplayPrefsOpen ? " active" : ""}`}
+            aria-expanded={isDisplayPrefsOpen}
+            aria-controls="display-prefs-popover"
+            title={dict.displayPrefsTitle}
+            aria-label={dict.displayPrefsTitle}
+            dir={dir}
+            onClick={(e) => {
+              e.stopPropagation();
+              actions.toggleDisplayPrefs?.();
+            }}
+          >
+            <DisplayPrefsIcon size={17} />
+            <span className="mobile-only-label" dir={dir}>
+              {dict.mobileDisplayShort}
+            </span>
+          </button>
+
+          {GITHUB_REPO_URL !== "" && (
+            <a
+              id="btn-github-link"
+              className="icon-btn"
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={dict.githubLinkTitle}
+              aria-label={dict.githubLinkTitle}
+              dir={dir}
+            >
+              <GitHubIcon size={17} />
+              <span className="mobile-only-label" dir={dir}>
+                GitHub
+              </span>
+            </a>
+          )}
+
+          <a
+            id="btn-audit-modal"
+            className="trust-pill"
+            href={provenanceHref}
+            title={`${dict.auditBtnTitle} — ${trustText}`}
+            aria-label={`${dict.auditBtnTitle} — ${trustText}`}
+            dir={dir}
+          >
+            <VerificationSeal status="blind" size={14} />
+            <span id="trust-pill-text" className="trust-pill-full" dir={dir}>
+              {trustText}
+            </span>
+            {trustCompactText !== "" && (
+              <span className="trust-pill-compact" dir="ltr" aria-hidden="true">
+                {trustCompactText}
+              </span>
+            )}
+          </a>
+        </div>
+      </div>
+
+      {(pieceYearHe !== "" || pieceTitleHe !== "") && (
+        <div className="topbar-piece-bar">
           <button
             type="button"
             className="topbar-current-piece"
             dir="rtl"
-            title={pieceYearHe !== "" && pieceTitleHe !== "" ? `${pieceYearHe} · ${pieceTitleHe}` : pieceTitleHe || pieceYearHe}
+            title={
+              pieceYearHe !== "" && pieceTitleHe !== ""
+                ? `${pieceYearHe} · ${pieceTitleHe}`
+                : pieceTitleHe || pieceYearHe
+            }
             onClick={() => {
               const prefersReduced =
                 typeof window.matchMedia === "function" &&
@@ -151,140 +322,8 @@ export const TopBar = memo(function TopBar(): ReactNode {
               </span>
             )}
           </button>
-        )}
-      </div>
-
-      <button
-        type="button"
-        id="btn-mobile-controls"
-        className={`mobile-bar-btn mobile-only${isMobileControlsOpen ? " active" : ""}`}
-        aria-controls="toolbar-actions"
-        aria-expanded={isMobileControlsOpen}
-        title={dict.mobileDisplayTitle}
-        aria-label={dict.mobileDisplayTitle}
-        dir={dir}
-        onClick={() => actions.toggleMobileControls?.()}
-      >
-        <DisplayPrefsIcon size={16} className="btn-svg-icon" />
-        <span className="mobile-btn-label" dir={dir}>
-          {dict.mobileDisplayShort}
-        </span>
-      </button>
-
-      <nav className="main-tabs" aria-label={dict.mainNavAria} dir={dir}>
-        {tabs.map((tab) => {
-          const isActive = activeView === tab.view;
-          return (
-            <a
-              key={tab.view}
-              className={`main-tab${isActive ? " active" : ""}`}
-              data-view={tab.view}
-              href={mainTabHrefs[tab.view]}
-              aria-current={isActive ? "page" : undefined}
-              title={tab.fullLabel}
-              dir={dir}
-            >
-              <span className="tab-label-full" dir={dir}>
-                {tab.fullLabel}
-              </span>
-              <span className="tab-label-short" dir={dir}>
-                {tab.shortLabel}
-              </span>
-            </a>
-          );
-        })}
-      </nav>
-
-      <div
-        id="toolbar-actions"
-        className={`toolbar-actions${isMobileControlsOpen ? " mobile-open" : ""}`}
-        dir={dir}
-      >
-        <button
-          type="button"
-          id="btn-open-search"
-          className="icon-btn"
-          title={dict.searchBtnTitle}
-          aria-label={dict.searchBtnTitle}
-          dir={dir}
-          onClick={() => actions.openSearchModal?.()}
-        >
-          <SearchIcon size={17} />
-          <span className="btn-label-inline" dir={dir}>
-            {dict.searchBtnShort}
-          </span>
-        </button>
-
-        <button
-          type="button"
-          id="btn-open-study"
-          className="icon-btn"
-          title={dict.studyHubBtnTitle}
-          aria-label={dict.studyHubBtnTitle}
-          dir={dir}
-          onClick={() => actions.openStudyHubModal?.()}
-        >
-          <BookmarkIcon size={17} />
-          <span className="btn-label-inline" dir={dir}>
-            {dict.studyHubBtnShort}
-          </span>
-        </button>
-
-        <button
-          type="button"
-          id="btn-open-mistakes"
-          className="icon-btn"
-          title={dict.mistakesBtnTitle}
-          aria-label={dict.mistakesBtnTitle}
-          dir={dir}
-          onClick={() => actions.openMistakeReportFromTopbar?.()}
-        >
-          <FlagIcon size={17} />
-          <span className="btn-label-inline mobile-only-label" dir={dir}>
-            {dict.mistakesBtnShort}
-          </span>
-          <span
-            id="mistakes-count-badge"
-            className={`mistakes-count-badge${mistakeCount === 0 ? " hidden" : ""}`}
-            aria-hidden="true"
-          >
-            {mistakeCount}
-          </span>
-        </button>
-
-        <button
-          type="button"
-          id="btn-display-prefs"
-          className={`icon-btn${isDisplayPrefsOpen ? " active" : ""}`}
-          aria-expanded={isDisplayPrefsOpen}
-          aria-controls="display-prefs-popover"
-          title={dict.displayPrefsTitle}
-          aria-label={dict.displayPrefsTitle}
-          dir={dir}
-          onClick={(e) => {
-            e.stopPropagation();
-            actions.toggleDisplayPrefs?.();
-          }}
-        >
-          <DisplayPrefsIcon size={17} />
-          <span className="mobile-only-label" dir={dir}>
-            {dict.mobileDisplayShort}
-          </span>
-        </button>
-
-        <a
-          id="btn-audit-modal"
-          className="trust-pill"
-          href={provenanceHref}
-          title={dict.auditBtnTitle}
-          dir={dir}
-        >
-          <VerificationSeal status="blind" size={14} />
-          <span id="trust-pill-text" dir={dir}>
-            {trustText}
-          </span>
-        </a>
-      </div>
-    </div>
+        </div>
+      )}
+    </>
   );
 });

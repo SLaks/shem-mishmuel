@@ -2804,7 +2804,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
           (entry.kind === "sr" && cardTabs.srTab !== null);
         const tickTone =
           placedAbove && isLast
-            ? isTop && entry.kind === "cit"
+            ? isTop && (!isMobileViewport || entry.kind === "cit")
               ? "paper2"
               : hasOpenLayerTwo
                 ? "paper0"
@@ -2829,36 +2829,36 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                 : entry.kind === "par"
                   ? renderParallelCardBody(entry, isTop, titleId)
                   : renderSelfRefCardBody(entry, isTop, titleId)}
+              {isTop && !isMobileViewport && (
+                <div className={styles["resizeRail"] ?? ""}>
+                  <div
+                    className={styles["resizeEdgeBottom"] ?? ""}
+                    data-slip-resize-y="1"
+                    aria-hidden="true"
+                    onPointerDown={handleResizeBottomPointerDown}
+                    onPointerMove={handleResizePointerMove}
+                    onPointerUp={handleResizePointerEnd}
+                    onPointerCancel={handleResizePointerEnd}
+                    onLostPointerCapture={handleResizePointerEnd}
+                    onDoubleClick={handleResizeReset}
+                  />
+                  <button
+                    type="button"
+                    className={styles["resizeHandle"] ?? ""}
+                    data-slip-resize="1"
+                    title={dict.slipResizeHandleLabel}
+                    aria-label={dict.slipResizeHandleLabel}
+                    onPointerDown={handleResizePointerDown}
+                    onPointerMove={handleResizePointerMove}
+                    onPointerUp={handleResizePointerEnd}
+                    onPointerCancel={handleResizePointerEnd}
+                    onLostPointerCapture={handleResizePointerEnd}
+                    onDoubleClick={handleResizeReset}
+                    onKeyDown={handleResizeKeyDown}
+                  />
+                </div>
+              )}
             </div>
-            {isTop && !isMobileViewport && (
-              <>
-                <div
-                  className={styles["resizeEdgeBottom"] ?? ""}
-                  data-slip-resize-y="1"
-                  aria-hidden="true"
-                  onPointerDown={handleResizeBottomPointerDown}
-                  onPointerMove={handleResizePointerMove}
-                  onPointerUp={handleResizePointerEnd}
-                  onPointerCancel={handleResizePointerEnd}
-                  onLostPointerCapture={handleResizePointerEnd}
-                  onDoubleClick={handleResizeReset}
-                />
-                <button
-                  type="button"
-                  className={styles["resizeHandle"] ?? ""}
-                  data-slip-resize="1"
-                  title={dict.slipResizeHandleLabel}
-                  aria-label={dict.slipResizeHandleLabel}
-                  onPointerDown={handleResizePointerDown}
-                  onPointerMove={handleResizePointerMove}
-                  onPointerUp={handleResizePointerEnd}
-                  onPointerCancel={handleResizePointerEnd}
-                  onLostPointerCapture={handleResizePointerEnd}
-                  onDoubleClick={handleResizeReset}
-                  onKeyDown={handleResizeKeyDown}
-                />
-              </>
-            )}
           </aside>
         );
       })}

@@ -131,7 +131,9 @@ export interface TopicsCategoryFilterBarProps {
 }
 
 /**
- * Shared sticky filter bar for every `/topics` sub-view:
+ * Shared filter bar for every `/topics` sub-view (normal document flow so it
+ * scrolls away naturally with the page and never overlaps content or floats
+ * detached when the main header hides):
  *  - Optional segmented `Group by` switcher
  *  - Category pills with live counts
  *  - Optional `Sort` dropdown + `Detailed / Compact` density toggle
@@ -183,7 +185,7 @@ export function TopicsCategoryFilterBar({
 
   return (
     <div
-      className="topics-filter-bar is-sticky"
+      className="topics-filter-bar"
       dir={dir}
       data-topics-filter-bar={dataTestId ?? "1"}
     >

@@ -101,8 +101,21 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
 
     // Opening a source from the Cross-Year River launches the guided trail bar
     await riverView.locator(".river-stop-card").first().click();
-    await expect(page.locator("#graph-trail-bar")).toBeVisible();
-    await page.locator("#graph-trail-bar").getByRole("button", { name: "סיום מסלול" }).click();
+    const trailBar = page.locator("#graph-trail-bar");
+    await expect(trailBar).toBeVisible();
+    // Graph Trail slides away with the main header when scrolling down and returns on scroll up
+    await page.evaluate(() => { window.scrollTo(0, 500); });
+    await expect(page.locator("header.top-bar")).toHaveAttribute("data-scroll-hidden", "true");
+    await expect
+      .poll(() => trailBar.evaluate((el) => el.getBoundingClientRect().bottom))
+      .toBeLessThanOrEqual(2);
+    await page.evaluate(() => { window.scrollTo(0, 350); });
+    await expect(page.locator("header.top-bar")).not.toHaveAttribute("data-scroll-hidden", "true");
+    await expect
+      .poll(() => trailBar.evaluate((el) => el.getBoundingClientRect().top))
+      .toBeGreaterThanOrEqual(40);
+    await page.evaluate(() => { window.scrollTo(0, 0); });
+    await trailBar.getByRole("button", { name: "סיום מסלול" }).click();
 
     // GraphExplorerPanel does NOT duplicate the "נהר השנים" tab or the collapsible heading
     await page.goto("/topics/graph");

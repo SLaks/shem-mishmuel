@@ -40,6 +40,28 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     expect(slipBox).not.toBeNull();
     expect(slipBox.y).toBeGreaterThanOrEqual(supBox.y + supBox.height - 8);
 
+    // Resize handle and bottom edge sit in their own rail with zero overlap over any slip button
+    const overlapCount = await drawer.evaluate((el) => {
+      const handles = Array.from(
+        el.querySelectorAll('[data-slip-resize="1"], [data-slip-resize-y="1"]')
+      );
+      const btns = Array.from(el.querySelectorAll("button, a")).filter(
+        (b) => !handles.includes(b) && b.getBoundingClientRect().width > 0
+      );
+      let overlaps = 0;
+      for (const h of handles) {
+        const hr = h.getBoundingClientRect();
+        for (const b of btns) {
+          const br = b.getBoundingClientRect();
+          const ix = Math.max(0, Math.min(hr.right, br.right) - Math.max(hr.left, br.left));
+          const iy = Math.max(0, Math.min(hr.bottom, br.bottom) - Math.max(hr.top, br.top));
+          if (ix > 0.5 && iy > 0.5) overlaps += 1;
+        }
+      }
+      return overlaps;
+    });
+    expect(overlapCount).toBe(0);
+
     // Layer 2: Verification & Attribution metadata lives inside tabs, keeping Layer 1 pure
     await expect(drawer.getByText(/לשון הציטוט בשם משמואל/)).toBeHidden();
     await drawer.getByRole("tab", { name: "אימות" }).click();

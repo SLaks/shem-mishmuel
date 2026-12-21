@@ -29,8 +29,37 @@ test.describe("Phase 3: Biurei Musagim, Era Context Card, Dynastic Lineage, Chaz
     await expect(page).toHaveURL(/\/topics\/primers$/);
     const musagSection = page.locator(".musagim-browser-section");
     await expect(musagSection).toBeVisible();
+    // Topics filter bar scrolls away naturally (not sticky)
+    const filterBarPos = await musagSection
+      .locator(".topics-filter-bar")
+      .first()
+      .evaluate((el) => getComputedStyle(el).position);
+    expect(filterBarPos).not.toBe("sticky");
     const firstPrimerBtn = musagSection.locator(".musag-card-toggle").first();
     await expect(firstPrimerBtn).toBeVisible();
+    // Collapsed primer toggle fills the entire enclosing card so hover covers the whole card
+    const collapsedMetrics = await musagSection.locator(".musag-card").evaluateAll((cards) => {
+      return cards.slice(0, 8).map((card) => {
+        const btn = card.querySelector(".musag-card-toggle");
+        if (!btn) return null;
+        const c = card.getBoundingClientRect();
+        const b = btn.getBoundingClientRect();
+        return {
+          cw: c.width,
+          ch: c.height,
+          bw: b.width,
+          bh: b.height,
+          cardBorder: getComputedStyle(card).borderTopWidth,
+        };
+      });
+    });
+    expect(collapsedMetrics.length).toBeGreaterThan(0);
+    for (const m of collapsedMetrics) {
+      expect(m).not.toBeNull();
+      const borderPx = parseFloat(m.cardBorder) * 2 || 0;
+      expect(Math.abs(m.bw - (m.cw - borderPx))).toBeLessThanOrEqual(2);
+      expect(Math.abs(m.bh - (m.ch - borderPx))).toBeLessThanOrEqual(2);
+    }
     await firstPrimerBtn.click();
     await expect(musagSection.locator(".musag-card-details").first()).toBeVisible();
 
