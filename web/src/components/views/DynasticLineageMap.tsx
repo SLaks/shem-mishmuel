@@ -1,27 +1,48 @@
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 import { memo, useMemo, useState, type ReactNode } from "react";
+import { matchesQuery } from "../../../search-matcher.js";
 import { eraAndLineageQueryOptions, hasDataModule } from "../../data/queries.ts";
-import { getUiDir, sectionTitleUi, yearDisplayUi } from "../../i18n/strings.ts";
+import {
+  courtLabelUi,
+  getUiDir,
+  getUiStrings,
+  sectionTitleUi,
+  yearDisplayUi,
+} from "../../i18n/strings.ts";
 import type { DynastyMasterNode, EraAndLineageDocument } from "../../lib/biureiMusagim.ts";
 import { defaultSefariaLookupClient } from "../../lib/sefariaLookup.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import { safeHttpUrl } from "../../utils/format.ts";
 import { ExternalLinkIcon } from "../common/Icons.tsx";
+import { useCollapsibleCategories } from "./topicsGroupingHelpers.ts";
+import {
+  CollapsibleTopicSection,
+  TopicsCategoryFilterBar,
+  type CategoryFilterOption,
+} from "./topicsSectionPrimitives.tsx";
 
-const GENERATION_LABELS: readonly { readonly he: string; readonly en: string }[] = [
-  { he: "שורשים (צפת ופראג)", en: "Roots (Safed & Prague)" },
-  { he: "ראשית החסידות", en: "Early Chassidus" },
-  { he: "לובלין ופשיסחא", en: "Lublin & Peshischa" },
-  { he: "פשיסחא וקוצק", en: "Peshischa & Kotzk" },
-  { he: "אבני נזר · גור · איזביצה", en: "Avnei Nezer · Ger · Izhbitz" },
-  { he: "שם משמואל · שפת אמת", en: "Shem MiShmuel · Sfas Emes" },
+const COURT_ORDER: readonly string[] = [
+  "sochatchov",
+  "kotzk",
+  "gur",
+  "peshischa",
+  "izbica",
+  "lublin_kozhnitz",
+  "besht_maggid",
 ];
 
-export const DynasticLineageMap = memo(function DynasticLineageMap(): ReactNode {
+export interface DynasticLineageMapProps {
+  readonly searchQuery?: string | undefined;
+}
+
+export const DynasticLineageMap = memo(function DynasticLineageMap({
+  searchQuery = "",
+}: DynasticLineageMapProps): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const manifest = useAppSelector((s) => s.manifest);
   const tocById = useAppSelector((s) => s.tocById);
   const actions = getAppBridgeActions();
+  const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
   const isEn = uiLang === "en";
 
@@ -34,21 +55,91 @@ export const DynasticLineageMap = memo(function DynasticLineageMap(): ReactNode 
   });
 
   const [selectedMasterId, setSelectedMasterId] = useState<string>("avnei_nezer");
+  const [activeCourt, setActiveCourt] = useState<string | null>(null);
   const [liveTopicRequestedFor, setLiveTopicRequestedFor] = useState<string>("");
 
-  const columns = useMemo<readonly (readonly DynastyMasterNode[])[]>(() => {
-    const cols: DynastyMasterNode[][] = [[], [], [], [], [], []];
+  const q = searchQuery.trim().toLowerCase();
+
+  const searchFilteredMasters = useMemo<readonly DynastyMasterNode[]>(() => {
+    const all = doc?.masters ?? [];
+    if (q === "") return all;
+    return all.filter((m) =>
+      matchesQuery(
+        [
+          m.name_he,
+          m.name_en,
+          m.title_he,
+          m.title_en,
+          m.bio_short_he,
+          m.bio_short_en,
+          courtLabelUi("he", m.court_id),
+          courtLabelUi("en", m.court_id),
+          ...m.key_works_he,
+        ],
+        q,
+        { domain: "topic" },
+      ),
+    );
+  }, [doc, q]);
+
+  const courtOrder = useMemo<readonly string[]>(() => {
+    const seen = new Set<string>(COURT_ORDER);
+    const extras: string[] = [];
     for (const m of doc?.masters ?? []) {
-      const idx = Math.max(0, Math.min(5, m.generation_col));
-      cols[idx]?.push(m);
+      if (!seen.has(m.court_id)) {
+        seen.add(m.court_id);
+        extras.push(m.court_id);
+      }
     }
-    return cols;
+    return [...COURT_ORDER, ...extras];
   }, [doc]);
 
+  const filterOptions = useMemo<readonly CategoryFilterOption[]>(() => {
+    const counts = new Map<string, number>();
+    for (const m of searchFilteredMasters) {
+      counts.set(m.court_id, (counts.get(m.court_id) ?? 0) + 1);
+    }
+    return courtOrder
+      .map((cid) => ({
+        id: cid,
+        label: courtLabelUi(uiLang, cid),
+        count: counts.get(cid) ?? 0,
+      }))
+      .filter((opt) => opt.count > 0 || activeCourt === opt.id);
+  }, [activeCourt, courtOrder, searchFilteredMasters, uiLang]);
+
+  const courtGroups = useMemo(() => {
+    const map = new Map<string, DynastyMasterNode[]>();
+    for (const m of searchFilteredMasters) {
+      if (activeCourt !== null && m.court_id !== activeCourt) continue;
+      const list = map.get(m.court_id) ?? [];
+      list.push(m);
+      map.set(m.court_id, list);
+    }
+    return courtOrder
+      .map((cid) => ({
+        courtId: cid,
+        label: courtLabelUi(uiLang, cid),
+        masters: (map.get(cid) ?? []).sort((a, b) => a.generation_col - b.generation_col),
+      }))
+      .filter((g) => g.masters.length > 0);
+  }, [activeCourt, courtOrder, searchFilteredMasters, uiLang]);
+
+  const sectionIds = useMemo(
+    () => courtGroups.map((g) => `court-${g.courtId}`),
+    [courtGroups],
+  );
+  const collapseState = useCollapsibleCategories(sectionIds, "dynasty");
+
+  const visibleMasters = useMemo<readonly DynastyMasterNode[]>(
+    () => courtGroups.flatMap((g) => g.masters),
+    [courtGroups],
+  );
+
   const selectedMaster = useMemo<DynastyMasterNode | null>(() => {
-    const list = doc?.masters ?? [];
+    const list = visibleMasters.length > 0 ? visibleMasters : doc?.masters ?? [];
     return list.find((m) => m.master_id === selectedMasterId) ?? list[0] ?? null;
-  }, [doc, selectedMasterId]);
+  }, [doc, selectedMasterId, visibleMasters]);
 
   const relatedOral = useMemo(() => {
     if (selectedMaster === null || doc === undefined) return [];
@@ -60,8 +151,10 @@ export const DynasticLineageMap = memo(function DynasticLineageMap(): ReactNode 
     liveSlug !== "" && liveTopicRequestedFor === selectedMaster?.master_id;
 
   const { data: liveTopicRes, isLoading: liveTopicLoading } = useQuery({
-    queryKey: ["sefariaTopicBio", liveSlug] as const,
-    queryFn: ({ signal }) => defaultSefariaLookupClient.lookupTopic(liveSlug, { signal }),
+    ...queryOptions({
+      queryKey: ["sefariaTopicBio", liveSlug] as const,
+      queryFn: ({ signal }) => defaultSefariaLookupClient.lookupTopic(liveSlug, { signal }),
+    }),
     enabled: shouldFetchLive,
   });
 
@@ -73,55 +166,77 @@ export const DynasticLineageMap = memo(function DynasticLineageMap(): ReactNode 
       aria-label={isEn ? "Who-is-Who Chassidic Dynastic Lineage Map" : "מפת שושלת בית סוכטשוב וקוצק"}
       dir={dir}
     >
-      <div className="dynasty-header">
-        <div>
-          <p className="dynasty-sub">
-            {isEn
-              ? "Select any master to inspect their works, corpus frequency, pre-1932 oral traditions, and live Sefaria Topic bio."
-              : "בחרו בכל אדמו״ר או מקור לצפייה בחיבוריו, היקף הציטוטים בקורפוס, מסורות בעל-פה (עד 1932) וביוגרפיה מספאריא."}
-          </p>
-        </div>
-      </div>
+      <p className="dynasty-sub" style={{ marginBottom: "0.75rem" }}>
+        {isEn
+          ? "Select any master to inspect their works, corpus frequency, pre-1932 oral traditions, and live Sefaria Topic bio."
+          : "בחרו בכל אדמו״ר או מקור לצפייה בחיבוריו, היקף הציטוטים בקורפוס, מסורות בעל-פה (עד 1932) וביוגרפיה מספאריא."}
+      </p>
 
-      <div className="dynasty-grid" dir={dir}>
-        {columns.map((colMasters, colIdx) => {
-          const genLbl = GENERATION_LABELS[colIdx];
-          return (
-            <div key={String(colIdx)} className="dynasty-col">
-              <div className="dynasty-col-header">
-                {genLbl ? (isEn ? genLbl.en : genLbl.he) : ""}
-              </div>
-              <div className="dynasty-col-nodes">
-                {colMasters.map((m) => {
-                  const isActive = selectedMaster?.master_id === m.master_id;
-                  const totalRefs = m.corpus_citation_count + m.corpus_parallel_count;
-                  return (
-                    <button
-                      key={m.master_id}
-                      type="button"
-                      aria-pressed={isActive}
-                      className={`dynasty-node-btn${isActive ? " active" : ""}${m.court_id === "sochatchov" ? " is-sochatchov" : ""}`}
-                      onClick={() => {
-                        setSelectedMasterId(m.master_id);
-                      }}
-                    >
-                      <span className="dynasty-node-name" dir="rtl">
-                        {m.name_he}
-                      </span>
-                      <span className="dynasty-node-years">{m.era_years}</span>
-                      {totalRefs > 0 && (
-                        <span className="dynasty-node-count">
-                          {isEn ? `${String(totalRefs)} refs` : `${String(totalRefs)} מראי מקום`}
+      <TopicsCategoryFilterBar
+        uiLang={uiLang}
+        ariaLabel={dict.dynastyFilterCourtAria}
+        totalCount={searchFilteredMasters.length}
+        options={filterOptions}
+        activeId={activeCourt}
+        onSelect={(id) => {
+          setActiveCourt(id);
+          if (id !== null) collapseState.expandSection(`court-${id}`);
+        }}
+        collapseState={collapseState}
+        dataTestId="dynasty"
+      />
+
+      {courtGroups.length === 0 ? (
+        <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
+          {dict.dynastyNoMatches}
+        </p>
+      ) : (
+        <div className="dynasty-court-groups">
+          {courtGroups.map((group, gIdx) => {
+            const secId = `court-${group.courtId}`;
+            return (
+              <CollapsibleTopicSection
+                key={secId}
+                id={secId}
+                heading={group.label}
+                count={group.masters.length}
+                dir={dir}
+                collapsed={collapseState.collapsedSections.has(secId)}
+                onToggle={collapseState.toggleSection}
+                marginTop={gIdx > 0 ? "0.95rem" : undefined}
+              >
+                <div className="dynasty-court-nodes" dir={dir}>
+                  {group.masters.map((m) => {
+                    const isActive = selectedMaster?.master_id === m.master_id;
+                    const totalRefs = m.corpus_citation_count + m.corpus_parallel_count;
+                    return (
+                      <button
+                        key={m.master_id}
+                        type="button"
+                        aria-pressed={isActive}
+                        className={`dynasty-node-btn${isActive ? " active" : ""}${m.court_id === "sochatchov" ? " is-sochatchov" : ""}`}
+                        onClick={() => {
+                          setSelectedMasterId(m.master_id);
+                        }}
+                      >
+                        <span className="dynasty-node-name" dir="rtl">
+                          {m.name_he}
                         </span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+                        <span className="dynasty-node-years">{m.era_years}</span>
+                        {totalRefs > 0 && (
+                          <span className="dynasty-node-count">
+                            {isEn ? `${String(totalRefs)} refs` : `${String(totalRefs)} מראי מקום`}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </CollapsibleTopicSection>
+            );
+          })}
+        </div>
+      )}
 
       {selectedMaster !== null && (
         <div className="dynasty-inspector" dir={dir}>
@@ -136,6 +251,9 @@ export const DynasticLineageMap = memo(function DynasticLineageMap(): ReactNode 
               </div>
             </div>
             <div className="dynasty-inspector-badges">
+              <span className="occ-chip">
+                {courtLabelUi(uiLang, selectedMaster.court_id)}
+              </span>
               <span className="occ-chip">
                 {isEn
                   ? `${String(selectedMaster.corpus_citation_count)} citations`
@@ -231,7 +349,7 @@ export const DynasticLineageMap = memo(function DynasticLineageMap(): ReactNode 
                 <span className="toc-meta-mini">
                   {isEn ? "Loading Sefaria topic..." : "טוען מספאריא..."}
                 </span>
-              ) : liveTopicRes?.status === "ok" && liveTopicRes.topic !== null ? (
+              ) : liveTopicRes?.status === "ok" ? (
                 <div className="dynasty-live-card">
                   <p className="oral-slip-body" dir="auto">
                     {(isEn

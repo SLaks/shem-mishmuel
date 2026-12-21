@@ -515,6 +515,28 @@ export interface UiStrings {
   readonly riverBridgesOnlyBtn: string;
   readonly topicsCollapseAllBtn: string;
   readonly topicsExpandAllBtn: string;
+  readonly topicsFilterAll: string;
+  readonly topicsClearFiltersBtn: string;
+  readonly topicsFilterByCategoryAria: string;
+  readonly topicsShowAllInGroup: (n: number) => string;
+  readonly topicsShowLessInGroup: string;
+  readonly questionsFilterRecurring: string;
+  readonly questionsFilterKushya: string;
+  readonly questionsFilterParallel: string;
+  readonly bridgesFilterRarePairs: string;
+  readonly bridgesFilterAllStreams: string;
+  readonly mashalFamilyLabels: Readonly<Record<string, string>>;
+  readonly motifCueFamilyLabels: Readonly<Record<string, string>>;
+  readonly riverBasisLabels: Readonly<Record<string, string>>;
+  readonly riverFilterGroupsAria: string;
+  readonly riverBasisCalendarBridge: string;
+  readonly riverBasisKushyaTarget: string;
+  readonly riverBasisOpeningAnchor: string;
+  readonly dynastyFilterCourtAria: string;
+  readonly dynastyNoMatches: string;
+  readonly sciteFilterByTierAria: string;
+  readonly genealogyFilterByTierAria: string;
+  readonly bridgeRouteSectionHeading: (idx: number, cost: string) => string;
   readonly conceptsIndexHeading: string;
   readonly pillarConcepts: string;
   readonly pillarQuestions: string;
@@ -1132,6 +1154,42 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     riverBridgesOnlyBtn: "גשרי פרשה ומועד בלבד",
     topicsCollapseAllBtn: "כווץ הכל",
     topicsExpandAllBtn: "הרחב הכל",
+    topicsFilterAll: "הכל",
+    topicsClearFiltersBtn: "נקה סינון",
+    topicsFilterByCategoryAria: "סנן לפי קטגוריה",
+    topicsShowAllInGroup: (n) => `הצג את כל ${String(n)} הפריטים`,
+    topicsShowLessInGroup: "הצג פחות",
+    questionsFilterRecurring: "קושיות חוזרות",
+    questionsFilterKushya: "קושיות במאמר",
+    questionsFilterParallel: "עיונים והשוואות",
+    bridgesFilterRarePairs: "זוגות נדירים",
+    bridgesFilterAllStreams: "כל הזרמים",
+    mashalFamilyLabels: {
+      nature_light: "אור, שמן ומאורות השמים",
+      royal_society: "מלכות, מסחר ומלחמה",
+      craft_body: "אומן, לבוש וגוף–נשמה",
+      general: "משלים ודוגמאות כלליות",
+    },
+    motifCueFamilyLabels: {
+      mefarshim: "מפרשי המקרא והגמרא",
+      kabbalah_chachmei_haemet: "זוהר וקבלה (חכמי האמת)",
+      rishonim_acharonim: "ראשונים ואחרונים",
+      seforim_general: "ספרים ומקורות כלליים",
+    },
+    riverBasisLabels: {
+      calendar_bridge: "גשרי פרשה ↔ מועד",
+      kushya_target: "קושיות חוזרות לאורך השנים",
+      opening_anchor: "מקור פתיחה חוזר",
+    },
+    riverFilterGroupsAria: "סנן קבוצות לפי סוג קשר",
+    riverBasisCalendarBridge: "גשר פרשה ↔ מועד",
+    riverBasisKushyaTarget: "קושיא חוזרת",
+    riverBasisOpeningAnchor: "מקור פתיחה",
+    dynastyFilterCourtAria: "סנן אדמו״רים לפי חצר",
+    dynastyNoMatches: "לא נמצאו אדמו״רים התואמים לסינון.",
+    sciteFilterByTierAria: "סנן לפי שכבת מקור",
+    genealogyFilterByTierAria: "סנן עץ מקורות לפי שכבה",
+    bridgeRouteSectionHeading: (idx, cost) => `מסלול #${String(idx)} · עלות IDF ${cost}`,
     conceptsIndexHeading: "מושגים ונושאים",
     pillarConcepts: "מושגים ויסודות",
     pillarQuestions: "קושיות וחקירות",
@@ -1782,6 +1840,42 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     riverBridgesOnlyBtn: "Parsha ↔ Moed Bridges Only",
     topicsCollapseAllBtn: "Collapse All",
     topicsExpandAllBtn: "Expand All",
+    topicsFilterAll: "All",
+    topicsClearFiltersBtn: "Clear Filters",
+    topicsFilterByCategoryAria: "Filter by category",
+    topicsShowAllInGroup: (n) => `Show all ${String(n)}`,
+    topicsShowLessInGroup: "Show less",
+    questionsFilterRecurring: "Recurring Matrix",
+    questionsFilterKushya: "Discourse Kushyos",
+    questionsFilterParallel: "Chassidic Parallels",
+    bridgesFilterRarePairs: "Rare Pairs",
+    bridgesFilterAllStreams: "All Streams",
+    mashalFamilyLabels: {
+      nature_light: "Light, Oil & Heavenly Luminaries",
+      royal_society: "Royalty, Commerce & Battle",
+      craft_body: "Craft, Garment & Body–Soul",
+      general: "General Parables",
+    },
+    motifCueFamilyLabels: {
+      mefarshim: "Classical Commentators (Mefarshim)",
+      kabbalah_chachmei_haemet: "Zohar & Kabbalah",
+      rishonim_acharonim: "Rishonim & Acharonim",
+      seforim_general: "General Sefarim & Works",
+    },
+    riverBasisLabels: {
+      calendar_bridge: "Parsha ↔ Moed Bridges",
+      kushya_target: "Recurring Kushya Cycles",
+      opening_anchor: "Opening Source Cycles",
+    },
+    riverFilterGroupsAria: "Filter groups by relation type",
+    riverBasisCalendarBridge: "Parsha ↔ Moed Bridge",
+    riverBasisKushyaTarget: "Recurring Kushya",
+    riverBasisOpeningAnchor: "Opening Source",
+    dynastyFilterCourtAria: "Filter masters by court",
+    dynastyNoMatches: "No masters match your filter.",
+    sciteFilterByTierAria: "Filter by source tier",
+    genealogyFilterByTierAria: "Filter genealogy roots by tier",
+    bridgeRouteSectionHeading: (idx, cost) => `Route #${String(idx)} · IDF Cost ${cost}`,
     conceptsIndexHeading: "Concepts & Topics",
     pillarConcepts: "Ideas & Concepts",
     pillarQuestions: "Questions & Inquiries",

@@ -2049,7 +2049,8 @@ a.index-card-link:hover {
   background: var(--slate-wash);
 }
 
-.index-card h3 {
+.index-card h3,
+.index-card h4 {
   margin: 0 0 var(--s1);
   font-family: var(--font-makor);
   font-size: var(--fs-h3);
@@ -3571,6 +3572,98 @@ a.source-license-chip:hover {
 .topics-collapse-all-btn {
   flex-shrink: 0;
   white-space: nowrap;
+}
+
+.topics-filter-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.55rem 0.85rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 0.85rem;
+  margin: 0 0 1rem;
+  background: var(--paper-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r3);
+}
+
+.topics-filter-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex: 1 1 320px;
+}
+
+.topics-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  padding: 0.28rem 0.68rem;
+}
+
+.topics-pill-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  padding: 0.05rem 0.34rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  opacity: 0.9;
+}
+
+.topics-filter-pill.active .topics-pill-count {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+  opacity: 1;
+}
+
+.topics-filter-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+
+.topics-clear-filter-btn {
+  white-space: nowrap;
+}
+
+.dynasty-court-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.dynasty-court-nodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.6rem;
+}
+
+.cross-year-basis-sections {
+  margin-bottom: 1rem;
+}
+
+.graph-grouped-sections {
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 640px) {
+  .topics-filter-bar {
+    padding: 0.55rem 0.65rem;
+  }
+
+  .topics-filter-actions {
+    width: 100%;
+    justify-content: flex-end;
+    margin-inline-start: 0;
+  }
 }
 
 .topics-section-heading-wrap {

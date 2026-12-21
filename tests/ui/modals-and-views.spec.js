@@ -153,7 +153,9 @@ test.describe("Modals, Keyboard Shortcuts & Secondary Index Views", () => {
     ).toBeVisible();
 
     // 1. Concepts tab
-    await expect(page.getByText(topics.topics[0].term_he).first()).toBeVisible();
+    await expect(
+      page.locator("#topics-content").getByText(topics.topics[0].term_he).first()
+    ).toBeVisible();
     const filterInput = page.getByPlaceholder(
       "סנן מושגים, הגדרות או קושיות..."
     );
@@ -292,11 +294,14 @@ test.describe("Modals, Keyboard Shortcuts & Secondary Index Views", () => {
       page.getByRole("link", { name: "קושיות וחקירות", exact: true })
     ).toHaveAttribute("aria-current", "page");
     await expect(
+      page.locator('[data-topics-filter-bar="motifs"]')
+    ).toBeVisible({ timeout: 15_000 });
+    await expect(
       page.getByRole("heading", {
         level: 3,
-        name: /מקורות קבוצתיים שבספרים ובמפרשים לאורך השנים/,
+        name: /מפרשי המקרא והגמרא/,
       })
-    ).toBeVisible({ timeout: 15_000 });
+    ).toBeVisible();
     await expect(
       page.getByRole("link", { name: "קושיות ומקורות שבספרים" })
     ).toHaveAttribute("aria-current", "page");

@@ -137,10 +137,11 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
 
     // Genealogy Tree verifies accurate chronology tier tags (Sfas Emes = T6, never hardcoded T3)
     await page.getByRole("tab", { name: "עץ שלשלת המקורות (שכבות 1–7)" }).click();
-    const tree = page.getByRole("tree", { name: "עץ שלשלת המקורות (שכבות 1–7)" });
-    await expect(tree).toBeVisible();
+    const treeRegion = page.getByRole("region", { name: "עץ שלשלת המקורות (שכבות 1–7)" });
+    await expect(treeRegion).toBeVisible();
+    await expect(treeRegion.getByRole("tree").first()).toBeVisible();
 
-    const sfasEmesNode = tree
+    const sfasEmesNode = treeRegion
       .locator(".genealogy-node-box")
       .filter({ hasText: "שפת אמת" })
       .first();
@@ -326,9 +327,10 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
       "true",
     );
 
-    // Clickable tags in /topics/meshalim (single-view sub-tab: no Collapse All button)
+    // Clickable tags + category filter bar + collapsible sections in /topics/meshalim
     await page.goto("/topics/meshalim");
-    await expect(page.locator('[data-topics-collapse-all="1"]')).toHaveCount(0);
+    await expect(page.locator('[data-topics-filter-bar="meshalim"]')).toBeVisible();
+    await expect(page.locator('[data-topics-collapse-all="1"]')).toBeVisible();
     const firstTag = page.locator("[data-mashal-tag-filter]").first();
     await expect(firstTag).toBeVisible();
     await firstTag.click();
@@ -336,6 +338,26 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     await expect(page).toHaveURL(/[?&]q=/);
     await firstTag.click();
     await expect(firstTag).toHaveAttribute("aria-pressed", "false");
+
+    // /topics concepts filter bar & collapsible facet sections
+    await page.goto("/topics");
+    const conceptsBar = page.locator('[data-topics-filter-bar="concepts"]');
+    await expect(conceptsBar).toBeVisible();
+    const allSectionCount = await page.locator("#topics-content [data-topics-section^='facet-']").count();
+    expect(allSectionCount).toBeGreaterThan(1);
+    const secondFacetPill = conceptsBar.locator("[data-topics-filter-pill]").nth(1);
+    await secondFacetPill.click();
+    await expect(secondFacetPill).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#topics-content [data-topics-section^='facet-']")).toHaveCount(1);
+    await expect(page.locator('[data-topics-clear-filters="1"]')).toBeVisible();
+    await page.locator('[data-topics-clear-filters="1"]').click();
+    await expect(conceptsBar.locator('[data-topics-filter-pill="all"]')).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(page.locator("#topics-content [data-topics-section^='facet-']")).toHaveCount(
+      allSectionCount,
+    );
 
     // /topics/expounders has no raw lowercase "vayeshev" in card metadata
     await page.goto("/topics/expounders");

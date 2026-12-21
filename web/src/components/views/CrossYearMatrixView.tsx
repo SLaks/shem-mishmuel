@@ -7,6 +7,12 @@ import {
 } from "../../i18n/strings.ts";
 import { getAppBridgeActions } from "../../state/appBridge.ts";
 import type { TocEntry, UiLang } from "../../types/corpus.ts";
+import { useCollapsibleCategories } from "./topicsGroupingHelpers.ts";
+import {
+  CollapsibleTopicSection,
+  TopicsCategoryFilterBar,
+  type CategoryFilterOption,
+} from "./topicsSectionPrimitives.tsx";
 
 export type CrossYearEraBandId =
   | "pre_wwi_sochatchov"
@@ -41,6 +47,7 @@ export interface CrossYearEdgeView {
 export interface CrossYearGroupView {
   readonly groupId: string;
   readonly titleHe: string;
+  readonly basis?: string;
   readonly anchorRef?: string;
   readonly isCalendarBridge: boolean;
   readonly sectionsInvolved: readonly string[];
@@ -169,6 +176,19 @@ function shortenQuadEnd(
   };
 }
 
+const RIVER_BASIS_ORDER: readonly string[] = [
+  "calendar_bridge",
+  "kushya_target",
+  "opening_anchor",
+];
+
+function resolveGroupBasis(grp: CrossYearGroupView): string {
+  if (grp.basis !== undefined && RIVER_BASIS_ORDER.includes(grp.basis)) {
+    return grp.basis;
+  }
+  return grp.isCalendarBridge ? "calendar_bridge" : "opening_anchor";
+}
+
 function isPlainLeftClick(e: MouseEvent<HTMLElement>): boolean {
   return e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
 }
@@ -187,7 +207,10 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
   const markerBaseId = useId();
 
   const [showFullDetails, setShowFullDetails] = useState(false);
-  const [bridgesOnly, setBridgesOnly] = useState(false);
+  const [activeBasis, setActiveBasis] = useState<string | null>(null);
+  const [expandedBasisLists, setExpandedBasisLists] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
   const [selectedGroupId, setSelectedGroupId] = useState<string | null>(initialGroupId);
   const [mobileYearKey, setMobileYearKey] = useState<string>("");
   const [hoveredMaamarId, setHoveredMaamarId] = useState<string | null>(null);
@@ -212,10 +235,9 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
     }
   }, []);
 
-  const filteredGroups = useMemo(() => {
+  const queryFilteredGroups = useMemo(() => {
     const qClean = q.trim().toLowerCase();
     return groups.filter((g) => {
-      if (bridgesOnly && !g.isCalendarBridge) return false;
       if (qClean === "") return true;
       const hay = [
         g.groupId,
@@ -235,7 +257,49 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
         .toLowerCase();
       return hay.includes(qClean);
     });
-  }, [bridgesOnly, groups, q]);
+  }, [groups, q]);
+
+  const basisFilterOptions = useMemo<readonly CategoryFilterOption[]>(() => {
+    const counts = new Map<string, number>();
+    for (const g of queryFilteredGroups) {
+      const b = resolveGroupBasis(g);
+      counts.set(b, (counts.get(b) ?? 0) + 1);
+    }
+    return RIVER_BASIS_ORDER.map((b) => ({
+      id: b,
+      label: dict.riverBasisLabels[b] ?? b,
+      count: counts.get(b) ?? 0,
+    })).filter((opt) => opt.count > 0 || activeBasis === opt.id);
+  }, [activeBasis, dict.riverBasisLabels, queryFilteredGroups]);
+
+  const filteredGroups = useMemo(
+    () =>
+      activeBasis === null
+        ? queryFilteredGroups
+        : queryFilteredGroups.filter((g) => resolveGroupBasis(g) === activeBasis),
+    [activeBasis, queryFilteredGroups],
+  );
+
+  const groupedByBasis = useMemo(() => {
+    const map = new Map<string, CrossYearGroupView[]>();
+    for (const g of filteredGroups) {
+      const b = resolveGroupBasis(g);
+      const list = map.get(b) ?? [];
+      list.push(g);
+      map.set(b, list);
+    }
+    return RIVER_BASIS_ORDER.map((b) => ({
+      basis: b,
+      label: dict.riverBasisLabels[b] ?? b,
+      items: map.get(b) ?? [],
+    })).filter((grp) => grp.items.length > 0);
+  }, [dict.riverBasisLabels, filteredGroups]);
+
+  const basisSectionIds = useMemo(
+    () => groupedByBasis.map((g) => `river-${g.basis}`),
+    [groupedByBasis],
+  );
+  const collapseState = useCollapsibleCategories(basisSectionIds, "river");
 
   const activeGroup = useMemo<CrossYearGroupView | null>(() => {
     if (filteredGroups.length === 0) return null;
@@ -367,8 +431,21 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
             {dict.riverSubtitle}
           </p>
         </div>
+      </div>
 
-        <div className="cross-year-controls" dir={dir}>
+      <TopicsCategoryFilterBar
+        uiLang={uiLang}
+        ariaLabel={dict.riverFilterGroupsAria}
+        totalCount={queryFilteredGroups.length}
+        options={basisFilterOptions}
+        activeId={activeBasis}
+        onSelect={(id) => {
+          setActiveBasis(id);
+          if (id !== null) collapseState.expandSection(`river-${id}`);
+        }}
+        collapseState={collapseState}
+        dataTestId="river"
+        extraControls={
           <button
             type="button"
             className={`pill-filter${showFullDetails ? " active" : ""}`}
@@ -380,20 +457,8 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
           >
             {showFullDetails ? dict.riverHideFullDetailsBtn : dict.riverShowFullDetailsBtn}
           </button>
-
-          <button
-            type="button"
-            className={`pill-filter${bridgesOnly ? " active" : ""}`}
-            aria-pressed={bridgesOnly}
-            data-filter-calendar-bridges="1"
-            onClick={() => {
-              setBridgesOnly((prev) => !prev);
-            }}
-          >
-            {dict.riverBridgesOnlyBtn}
-          </button>
-        </div>
-      </div>
+        }
+      />
 
       {filteredGroups.length === 0 ? (
         <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
@@ -401,31 +466,73 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
         </p>
       ) : (
         <>
-          <div className="cross-year-group-strip" dir="rtl">
-            {filteredGroups.slice(0, 36).map((grp) => {
-              const isSelected = activeGroup?.groupId === grp.groupId;
+          <div className="cross-year-basis-sections">
+            {groupedByBasis.map((section, sIdx) => {
+              const secId = `river-${section.basis}`;
+              const isExpandedAll = expandedBasisLists.has(section.basis);
+              const visibleSlice = isExpandedAll ? section.items : section.items.slice(0, 12);
+              const hasMore = section.items.length > 12;
+
               return (
-                <button
-                  key={grp.groupId}
-                  type="button"
-                  className={`cross-year-group-pill${isSelected ? " active" : ""}${grp.isCalendarBridge ? " is-bridge" : ""}`}
-                  aria-pressed={isSelected}
-                  data-cross-year-group={grp.groupId}
-                  onClick={() => {
-                    setSelectedGroupId(grp.groupId);
-                    setMobileYearKey("");
-                    setHoveredMaamarId(null);
-                    setSelectedMaamarId(null);
-                  }}
+                <CollapsibleTopicSection
+                  key={secId}
+                  id={secId}
+                  heading={section.label}
+                  count={section.items.length}
+                  headingTag="h4"
+                  dir={dir}
+                  collapsed={collapseState.collapsedSections.has(secId)}
+                  onToggle={collapseState.toggleSection}
+                  marginTop={sIdx > 0 ? "0.75rem" : undefined}
                 >
-                  <span className="cross-year-group-title" dir="rtl">
-                    {grp.titleHe}
-                  </span>
-                  <span className="cross-year-group-meta" dir={dir}>
-                    {grp.rows.length} {dict.riverYearsUnit}
-                    {grp.isCalendarBridge ? ` · ${dict.riverCalendarBridgeTag}` : ""}
-                  </span>
-                </button>
+                  <div className="cross-year-group-strip" dir="rtl">
+                    {visibleSlice.map((grp) => {
+                      const isSelected = activeGroup?.groupId === grp.groupId;
+                      return (
+                        <button
+                          key={grp.groupId}
+                          type="button"
+                          className={`cross-year-group-pill${isSelected ? " active" : ""}${grp.isCalendarBridge ? " is-bridge" : ""}`}
+                          aria-pressed={isSelected}
+                          data-cross-year-group={grp.groupId}
+                          onClick={() => {
+                            setSelectedGroupId(grp.groupId);
+                            setMobileYearKey("");
+                            setHoveredMaamarId(null);
+                            setSelectedMaamarId(null);
+                          }}
+                        >
+                          <span className="cross-year-group-title" dir="rtl">
+                            {grp.titleHe}
+                          </span>
+                          <span className="cross-year-group-meta" dir={dir}>
+                            {grp.rows.length} {dict.riverYearsUnit}
+                            {grp.isCalendarBridge ? ` · ${dict.riverCalendarBridgeTag}` : ""}
+                          </span>
+                        </button>
+                      );
+                    })}
+                    {hasMore && (
+                      <button
+                        type="button"
+                        className="subtle-btn"
+                        dir={dir}
+                        onClick={() => {
+                          setExpandedBasisLists((prev) => {
+                            const next = new Set(prev);
+                            if (next.has(section.basis)) next.delete(section.basis);
+                            else next.add(section.basis);
+                            return next;
+                          });
+                        }}
+                      >
+                        {isExpandedAll
+                          ? dict.topicsShowLessInGroup
+                          : dict.topicsShowAllInGroup(section.items.length)}
+                      </button>
+                    )}
+                  </div>
+                </CollapsibleTopicSection>
               );
             })}
           </div>

@@ -350,6 +350,7 @@ export interface CrossYearRow {
 export interface CrossYearGroup {
   readonly groupId: string;
   readonly titleHe: string;
+  readonly basis?: string;
   readonly anchorRef?: string;
   readonly anchorDisplayHe?: string;
   readonly sectionIds: readonly string[];
@@ -758,6 +759,7 @@ function finalizeCompiledMatrix(
 function buildFinalizedGroup(params: {
   readonly groupId: string;
   readonly titleHe: string;
+  readonly basis?: string;
   readonly anchorRef?: string;
   readonly anchorDisplayHe?: string;
   readonly explicitCalendarBridge?: boolean;
@@ -836,6 +838,7 @@ function buildFinalizedGroup(params: {
   return {
     groupId: params.groupId,
     titleHe: params.titleHe,
+    ...(params.basis !== undefined && params.basis !== "" ? { basis: params.basis } : {}),
     ...(params.anchorRef !== undefined && params.anchorRef !== ""
       ? { anchorRef: params.anchorRef }
       : {}),
@@ -928,9 +931,11 @@ export function compileCrossYearMatrix(rawDoc: unknown): CompiledCrossYearMatrix
           ? rg["calendar_bridge"]
           : undefined;
 
+    const basis = typeof rg["basis"] === "string" ? rg["basis"].trim() : "";
     const finalized = buildFinalizedGroup({
       groupId,
       titleHe,
+      ...(basis !== "" ? { basis } : {}),
       ...(anchorRef !== "" ? { anchorRef } : {}),
       ...(anchorDisplayHe !== "" ? { anchorDisplayHe } : {}),
       ...(explicitBridge !== undefined ? { explicitCalendarBridge: explicitBridge } : {}),

@@ -274,7 +274,10 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
       .getByRole("tab", { name: "עץ שלשלת המקורות (שכבות 1–7)" })
       .click();
     await expect(
-      page.getByRole("tree", { name: "עץ שלשלת המקורות (שכבות 1–7)" }),
+      page.getByRole("region", { name: "עץ שלשלת המקורות (שכבות 1–7)" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("region", { name: "עץ שלשלת המקורות (שכבות 1–7)" }).getByRole("tree").first(),
     ).toBeVisible();
 
     await page
